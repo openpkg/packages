@@ -60,7 +60,7 @@ PreReq:       fsl >= 1.2.0
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
-Conflicts:    sendmail, postfix, ssmtp
+Conflicts:    postfix, sendmail, ssmtp
 
 %description
     Exim is a message transfer agent (MTA) developed at the University

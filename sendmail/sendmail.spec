@@ -81,7 +81,7 @@ PreReq:       mysql
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
-Conflicts:    ssmtp, exim, postfix
+Conflicts:    exim, postfix, ssmtp
 
 %description
     Sendmail is the most popular Mail Transfer Agent (MTA). This copy

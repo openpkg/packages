@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      2.48
-Release:      20030721
+Release:      20030723
 
 #   package options
 %option       with_fsl  yes
@@ -57,7 +57,7 @@ PreReq:       fsl >= 1.2.0
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
-Conflicts:    sendmail, exim, postfix
+Conflicts:    exim, postfix, sendmail
 
 %description
     This is sSMTP, a program that replaces sendmail on workstations

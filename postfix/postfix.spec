@@ -94,7 +94,7 @@ PreReq:       whoson
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
-Conflicts:    sendmail, ssmtp, exim
+Conflicts:    exim, sendmail, ssmtp
 
 %description
     Postfix is a new-generation Mail Transfer Agent (MTA) able to fully
