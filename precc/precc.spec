@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      Open Source
 Version:      2.51e
-Release:      20020821
+Release:      20030706
 
 #   list of sources
 Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
@@ -87,6 +87,7 @@ AutoReqProv:  no
        $RPM_BUILD_ROOT%{l_prefix}/include/precc/
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/libcc1.a \
        $RPM_BUILD_ROOT%{l_prefix}/lib/libprecc.a
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
