@@ -56,10 +56,6 @@ AutoReqProv:  no
     %setup -q -n tidy
 
 %build
-    echo $PATH
-    echo $LDFLAGS
-    echo $CFLAGS
-    echo $CPPFLAGS
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc} %{l_cflags -O}"
 
