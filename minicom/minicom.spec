@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Communication
 License:      BSD
 Version:      2.1
-Release:      20030518
+Release:      20030529
 
 #   list of sources
 Source0:      http://alioth.debian.org/download.php/123/minicom-%{version}.tar.gz
@@ -55,10 +55,11 @@ AutoReqProv:  no
 %build
     #   determine default serial device
     device="/dev/modem"
+    lockdir="/var/lock"
     case "%{l_target}" in
-        *-freebsd* ) device=/dev/cuaa0 ;;
-        *-linux*   ) device=/dev/ttyS0 ;;
-        *-solaris* ) device=/dev/cua/a ;;
+        *-freebsd* ) device=/dev/cuaa0; lockdir=/var/spool/lock  ;;
+        *-linux*   ) device=/dev/ttyS0; lockdir=/var/lock        ;;
+        *-solaris* ) device=/dev/cua/a; lockdir=/var/spool/locks ;;
     esac
 
     #   configure sources
@@ -67,6 +68,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/minicom \
+        --enable-lock-dir=$lockdir \
         --enable-dfl-port=$device \
         --disable-nls
 
