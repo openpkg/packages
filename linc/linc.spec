@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030503
+Release:      20030508
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{version}.tar.gz
@@ -57,6 +57,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;/linc-1\.0;/linc;g' \
+        Makefile.in linc-config.in linc.pc.in \
+        include/linc/Makefile.in
 
 %build
     CC="%{l_cc}" \
