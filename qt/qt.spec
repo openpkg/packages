@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.0.5
-Release:      20021003
+Release:      20021004
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/qt/source/qt-x11-free-%{version}.tar.gz
@@ -76,7 +76,9 @@ AutoReqProv:  no
         -platform $oscomp -thread -stl \
         -qt-libpng -qt-libjpeg -qt-libmng \
         -no-nas-sound -no-tablet -no-xkb \
-        -xft -sm -xinerama -xrender
+        -xft -sm -xinerama -xrender \
+        -L`%{l_prefix}/etc/rc --query x11_libdir` \
+        -R`%{l_prefix}/etc/rc --query x11_libdir`
     %{l_make} %{l_mflags -O} \
         MAKE="%{l_make} %{l_mflags -O}" \
         symlinks src-qmake src-moc sub-src sub-tools
