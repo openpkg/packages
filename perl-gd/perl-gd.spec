@@ -27,7 +27,7 @@
 %define       V_gd             2.06
 %define       V_gdtextutil     0.84
 %define       V_gdbarcode      1.13
-%define       V_gdgraph        1.35
+%define       V_gdgraph        1.36
 %define       V_gdgraph3d      0.56
 %define       V_gdgraphmap     1.05
 %define       V_chart          2.1
@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030205
-Release:      20030205
+Version:      20030210
+Release:      20030210
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz
