@@ -1,0 +1,11 @@
+Index: conf_file.c
+--- conf_file.c.orig	2000-10-23 04:36:18 +0200
++++ conf_file.c	2004-10-06 21:27:31 +0200
+@@ -34,6 +34,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <errno.h>
+ 
+ #include <conf_file.h>
+ 

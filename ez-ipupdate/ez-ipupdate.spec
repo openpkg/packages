@@ -34,11 +34,12 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      3.0.10
-Release:      20040207
+Release:      20041006
 
 #   list of sources
 Source0:      http://ez-ipupdate.com/dist/ez-ipupdate-%{version}.tar.gz
 Source1:      ez-ipupdate.conf
+Patch0:       ez-ipupdate.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   config package
