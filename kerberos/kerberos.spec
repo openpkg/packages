@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      MIT
-Version:      1.2.5
-Release:      20020822
+Version:      1.2.6
+Release:      20020923
 
 #   list of sources
 Source0:      http://www.crypto-publish.org/dist/mit-kerberos5/krb5-%{version}.tar.gz
