@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
-Version:      0.37
-Release:      20031031
+Version:      0.38
+Release:      20031223
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/jocr/gocr-%{version}.tar.gz
