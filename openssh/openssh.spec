@@ -42,7 +42,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20040225
+Release:      20040312
 
 #   package options
 %option       with_fsl      yes
@@ -50,6 +50,7 @@ Release:      20040225
 %option       with_skey     no
 %option       with_x11      no
 %option       with_chroot   no
+%option       with_alias    no
 %option       with_watchdog no
 %option       with_ldap     no
 %option       with_wrap     no
@@ -65,8 +66,10 @@ Source6:      ssh-keyman
 Source7:      ssh-keyman.1
 Source8:      ssh-keyman.pod
 Patch0:       openssh.patch
-Patch1:       http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-%{V_watchdog}-watchdog.patch.tgz
-Patch2:       http://ldappubkey.gcu-squad.org/%{V_ldap_vers1}/ldappubkey-ossh%{V_ldap_base}-%{V_ldap_vers2}.patch
+Patch1:       openssh.patch.chroot
+Patch2:       openssh.patch.alias
+Patch3:       http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-%{V_watchdog}-watchdog.patch.tgz
+Patch4:       http://ldappubkey.gcu-squad.org/%{V_ldap_vers1}/ldappubkey-ossh%{V_ldap_base}-%{V_ldap_vers2}.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -128,10 +131,16 @@ AutoReqProv:  no
 %prep
     #   unpack and patch distribution
     %setup -q
-    %patch -p0
+    %patch -p0 -P 0
     %{l_shtool} subst \
         -e 's;@l_openpkg_release@;%{l_openpkg_release -F "OpenPKG-%s"};' \
         version.h
+%if "%{with_chroot}" == "yes"
+    %patch -p0 -P 1
+%endif
+%if "%{with_alias}" == "yes"
+    %patch -p0 -P 2
+%endif
 %if "%{with_watchdog}" == "yes"
     %{l_gzip} -d -c %{SOURCE openssh-%{V_watchdog}-watchdog.patch.tgz} | %{l_tar} xf -
     %{l_patch} -p0 <openssh-%{V_watchdog}-watchdog.patch
@@ -146,6 +155,9 @@ AutoReqProv:  no
     ldflags=""
 %if "%{with_chroot}" == "yes"
     cflags="$cflags -DUSE_CHROOT"
+%endif
+%if "%{with_alias}" == "yes"
+    cflags="$cflags -DUSE_ALIAS"
 %endif
 %if "%{with_pam}" == "yes"
     cflags="$cflags -I`%{l_prefix}/etc/rc --query pam_incdir`"
