@@ -56,7 +56,7 @@ Patch0:       mplayer.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, gcc, sed
+BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, gcc, make, sed
 PreReq:       OpenPKG, openpkg >= 20030909, X11
 BuildPreReq:  zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo
 PreReq:       zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo
