@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20020717
+Release:      20030617
 
 #   list of sources
 Source0:      ftp://ftp.cs.rhul.ac.uk/pub/rdp/rdp%{V_real}.tar.gz
@@ -56,6 +56,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n rdp
+    %{l_shtool} subst \
+        -e 's/static FILE \* messages = stdout;.*/#define messages stdout/' \
+        rdp_supp/textio.c
 
 %build
     %{l_make} %{l_mflags -O} \
