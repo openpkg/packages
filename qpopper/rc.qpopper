@@ -31,26 +31,29 @@
 
 %start -u @l_susr@
     rcService qpopper enable yes || exit 0
+    rcService qpopper active yes && exit 0
     @l_prefix@/sbin/qpopper ${qpopper_bind} -S -f @l_prefix@/etc/qpopper/qpopper.config
 
 %stop -u @l_susr@
     rcService qpopper enable yes || exit 0
+    rcService qpopper active no  && exit 0
     qpopper_signal TERM
+    sleep 2
     rm -f $qpopper_pidfile >/dev/null 2>&1 || true
 
 %restart -u @l_susr@
     rcService qpopper enable yes || exit 0
-    qopper_signal TERM
-    rm -f $qpopper_pidfile >/dev/null 2>&1 || true
-    sleep 2
-    @l_prefix@/sbin/qpopper ${qpopper_bind} -S -f @l_prefix@/etc/qpopper/qpopper.config
+    rcService qpopper active no  && exit 0
+    rc qpopper stop start
 
 %daily -u @l_susr@
     rcService qpopper enable yes || exit 0
+
+    #   rotate logfile
     shtool rotate -f \
         -n ${qpopper_log_numfiles} -s ${qpopper_log_minsize} -d \
-        -z ${qpopper_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${qpopper_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${qpopper_log_prolog}" \
-        -E "${qpopper_log_epilog}" \
+        -E "${qpopper_log_epilog} && rc qpopper restart" \
         $POP_logfile
 

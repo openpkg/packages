@@ -159,11 +159,20 @@ Conflicts:    teapop
     fi
 %endif
 
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} qpopper status 2>/dev/null`
+    [ ".$qpopper_active" = .yes ] && %{l_rc} qpopper restart
+    exit 0
+
 %preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} qpopper stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/qpopper/qpopper.log* >/dev/null 2>&1 || true
 %if "%{with_pam}" == "yes"
     #   remove PAM configuration entry
-    if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=qpopper
-    fi
+    $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=qpopper
 %endif
+    exit 0
 
