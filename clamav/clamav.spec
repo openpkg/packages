@@ -34,10 +34,10 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      0.70
-Release:      20040401
+Release:      20040417
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}-rc.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
 Source1:      rc.clamav
 Patch0:       clamav.patch
 
@@ -63,13 +63,13 @@ AutoReqProv:  no
 
 %track
     prog clamav = {
-        version   = %{version}-rc
+        version   = %{version}
         url       = http://osdn.dl.sourceforge.net/clamav/
         regex     = clamav-(__VER__(-rc)?)\.tar\.gz
     }
 
 %prep
-    %setup -q -n clamav-%{version}-rc
+    %setup -q
     %patch -p0
 
 %build
