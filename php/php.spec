@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      PHP
-Version:      4.2.1
-Release:      20020514
+Version:      4.2.2
+Release:      20020722
 
 #   list of sources
 Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
