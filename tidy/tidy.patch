@@ -1,9 +1,0 @@
---- src/attrdict.h.orig	Fri Apr 11 09:15:56 2003
-+++ src/attrdict.h	Fri Apr 11 09:22:02 2003
-@@ -119,4 +119,4 @@
- extern AttrVersion W3CAttrsFor_VAR[];
- extern AttrVersion W3CAttrsFor_XMP[];
- 
--#endif /* __ATTRDICT_H__ */
-\ No newline at end of file
-+#endif /* __ATTRDICT_H__ */
