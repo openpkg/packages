@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20050216
+Release:      20050217
 
 #   package options
 %option       with_server   yes
@@ -484,10 +484,11 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
 %if "%{with_server}" == "yes"
         %{l_files_std} `cat perl-openpkg-files` \
+%if "%{with_slony1}" == "yes" || "%{with_pgpool}" == "yes"
         '%config %{l_prefix}/etc/postgresql/*' \
+%endif
         '%attr(700,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/postgresql/db' \
-        '%attr(755,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/postgresql/run' \
-        '%config %{l_prefix}/var/postgresql/db/*.conf'
+        '%attr(755,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/postgresql/run'
 %else
         %{l_files_std} `cat perl-openpkg-files`
 %endif
