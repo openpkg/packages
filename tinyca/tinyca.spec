@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      GPL
-Version:      0.5.2
-Release:      20030902
+Version:      0.5.3
+Release:      20030929
 
 #   list of sources
 Source0:      http://tinyca.sm-zone.net/tinyca-%{version}.tar.gz
