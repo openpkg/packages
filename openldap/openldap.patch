@@ -23,17 +23,3 @@ Index: servers/slapd/slapd.conf
 +#updatedn        "cn=admin,dc=example,dc=org"
 +#updateref       ldap://master.example.org
 +
-Index: build/top.mk
---- build/top.mk.orig	2003-12-03 02:48:54.000000000 +0100
-+++ build/top.mk	2003-12-05 21:57:14.000000000 +0100
-@@ -148,8 +148,8 @@
- LDAP_LIBLDAP_LA = $(LDAP_LIBDIR)/libldap/libldap.la
- LDAP_LIBLDAP_R_LA = $(LDAP_LIBDIR)/libldap_r/libldap_r.la
- 
--LDAP_LIBLDBMA_A_no =
--LDAP_LIBLDBMA_A_yes = $(LDAP_LIBDIR)/libldbm/libldbm.a
-+LDAP_LIBLDBM_A_no =
-+LDAP_LIBLDBM_A_yes = $(LDAP_LIBDIR)/libldbm/libldbm.a
- 
- LDAP_LIBAVL_A = $(LDAP_LIBDIR)/libavl/libavl.a
- LDAP_LIBLDBM_A = $(LDAP_LIBLDBM_A_@BUILD_LDBM@)
