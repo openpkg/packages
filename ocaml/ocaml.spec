@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_major 3.07
-%define       V_minor pl2
+%define       V_major 3.08
+%define       V_minor 0
 
 #   package information
 Name:         ocaml
@@ -37,8 +37,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      LGPL+QPL
-Version:      %{V_major}%{V_minor}
-Release:      20040521
+Version:      %{V_major}.%{V_minor}
+Release:      20040713
 
 #   list of sources
 Source0:      http://caml.inria.fr/distrib/ocaml-%{V_major}/ocaml-%{version}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n ocaml-%{V_major}
+    %setup -q
 
 %build
     ./configure \
@@ -93,6 +93,11 @@ AutoReqProv:  no
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
       for opt in *.opt; do
           mv $opt `echo $opt | sed -e 's;\.opt$;;'` || exit $?
+      done
+    ) || exit $?
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/man/man3
+      for man in *.3o; do
+          mv $man `echo $man | sed -e 's;\.3o$;.3;'` || exit $?
       done
     ) || exit $?
     ( echo "%{l_prefix}/lib/ocaml/stublibs"
