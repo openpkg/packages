@@ -33,11 +33,11 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      Artistic or GPL
 Version:      5.6.1
-Release:      20020426
+Release:      20020502
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/%{name}-%{version}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/CGI/CGI.pm-3.02.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/CGI/CGI.pm-2.81.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-6.1.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Date/TimeDate-1.10.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Date/DateManip-5.40.tar.gz
@@ -48,13 +48,13 @@ Source8:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-0.36.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/Net/Net-Server-0.82.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Net/Net-ext-1.011.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/Net/libnet-1.11.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/URI/URI-1.17.tar.gz
+Source12:     http://www.cpan.org/modules/by-module/URI/URI-1.18.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-0.98.tar.gz
 Source14:     http://www.cpan.org/modules/by-module/Time/Time-HiRes-01.20.tar.gz
 Source15:     http://www.cpan.org/modules/by-module/MIME/MIME-tools-5.411.tar.gz 
 Source16:     http://www.cpan.org/modules/by-module/MIME/MIME-Base64-2.12.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/Digest/Digest-MD5-2.17.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/WWW/libwww-perl-5.62.tar.gz
+Source17:     http://www.cpan.org/modules/by-module/Digest/Digest-MD5-2.19.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/WWW/libwww-perl-5.64.tar.gz
 Source19:     http://www.cpan.org/modules/by-module/Image/Image-Info-1.09.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/Alias/Alias-2.32.tar.gz
 Source21:     http://www.cpan.org/modules/by-module/Archive/Archive-Tar-0.22.tar.gz
@@ -64,7 +64,7 @@ Source24:     http://www.cpan.org/modules/by-module/Image/Image-Size-2.96.tar.gz
 Source25:     http://www.cpan.org/modules/by-module/Inline/Inline-0.43.tar.gz
 Source26:     http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-0.78.tar.gz
 Source27:     http://www.cpan.org/modules/by-module/Set/Set-Scalar-1.16.tar.gz
-Source28:     http://www.cpan.org/modules/by-module/Mail/MailTools-1.41.tar.gz
+Source28:     http://www.cpan.org/modules/by-module/Mail/MailTools-1.44.tar.gz
 Source29:     http://www.cpan.org/modules/by-module/Date/Date-Calc-5.0.tar.gz
 Source30:     http://www.cpan.org/modules/by-module/File/File-Tail-0.98.tar.gz
 Source31:     http://www.cpan.org/modules/by-module/Net/Net-Netmask-1.9002.tar.gz
@@ -168,7 +168,7 @@ AutoReqProv:  no
     mkdir $RPM_BUILD_DIR/%{name}-%{version}-modules
     cd $RPM_BUILD_DIR/%{name}-%{version}-modules
     for mod in \
-        CGI.pm-3.02.tar.gz \
+        CGI.pm-2.81.tar.gz \
         Bit-Vector-6.1.tar.gz \
         Set-Scalar-1.16.tar.gz \
         TimeDate-1.10.tar.gz \
@@ -181,12 +181,12 @@ AutoReqProv:  no
         libnet-1.11.tar.gz \
         Unix-Syslog-0.98.tar.gz \
         Time-HiRes-01.20.tar.gz \
-        Digest-MD5-2.17.tar.gz \
+        Digest-MD5-2.19.tar.gz \
         HTML-Parser-3.26.tar.gz \
-        URI-1.17.tar.gz \
+        URI-1.18.tar.gz \
         MIME-tools-5.411.tar.gz \
         MIME-Base64-2.12.tar.gz \
-        libwww-perl-5.62.tar.gz \
+        libwww-perl-5.64.tar.gz \
         Image-Info-1.09.tar.gz \
         Image-Size-2.96.tar.gz \
         Alias-2.32.tar.gz \
@@ -195,7 +195,7 @@ AutoReqProv:  no
         IPC-Shareable-0.60.tar.gz \
         Inline-0.43.tar.gz \
         Mail-Sendmail-0.78.tar.gz \
-        MailTools-1.41.tar.gz \
+        MailTools-1.44.tar.gz \
         Date-Calc-5.0.tar.gz \
         File-Tail-0.98.tar.gz \
         Net-Netmask-1.9002.tar.gz; \
