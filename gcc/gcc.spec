@@ -23,12 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: bounds checking patch requires never version
-
 #   package version
 %define       V_full         3.3.1
 %define       V_comp         %nil
-%define       V_bounds       3.3-1.01
+%define       V_bounds       3.3.1-1.00
 %define       V_spp          3.3-3
 
 #   package information
@@ -41,7 +39,7 @@ Distribution: OpenPKG [CORE]
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20030808
+Release:      20030809
 
 #   package options
 %option       with_cxx       yes
