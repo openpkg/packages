@@ -19,6 +19,7 @@
               -n ${heise_idx_numfiles} -s 0 \
               -z ${heise_idx_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
               inhalt.frm \
-          && @l_prefix@/bin/unzip -jop register.zip INHALT.FRM >inhalt.frm
+          && @l_prefix@/bin/unzip -jopC register.zip inhalt.frm \
+              >inhalt.frm 2>/dev/null || true
     )
 

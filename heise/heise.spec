@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      %{V_vl}
-Release:      20040207
+Release:      20040216
 
 #   list of sources
 Source0:      ftp://ftp.heise.de/pub/ct/register/regpl%{V_vs}.zip
