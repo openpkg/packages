@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      1.10
-Release:      20040207
+Version:      1.11
+Release:      20040227
 
 #   package options
 %option       with_x11   yes
