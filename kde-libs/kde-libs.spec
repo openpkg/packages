@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_kde      3.2.3
-%define       V_libs     3.2.3
+%define       V_kde      3.3.1
+%define       V_libs     3.3.1
 
 #   package information
 Name:         kde-libs
@@ -38,11 +38,10 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_libs}
-Release:      20040920
+Release:      20041026
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.tar.bz2
-Patch0:       kde-libs.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,7 +72,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n kdelibs-%{V_libs}
-    %patch -p0
 
     #   GCC 3.3 with -pedantic is too restrictive for most vendor system headers.
     %{l_shtool} subst \
