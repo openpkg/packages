@@ -7,7 +7,7 @@
     cvs_pserverd_enable="no"
     cvs_pserverd_gflags=""
     cvs_pserverd_lflags=""
-    cvs_pserverd_listen="127.0.0.1"
+    cvs_pserverd_listen="127.0.0.1:2401"
 
 %common
     cvs_pserverd_pidfile="@l_prefix@/var/cvs/pserverd.pid"
