@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD-style
 Version:      3.17.1
-Release:      20030920
+Release:      20031009
 
 #   package options
 %option       with_perl   no
@@ -45,7 +45,7 @@ Source1:      rc.spread
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, flex, bison, sed
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, flex, bison, sed, perl
 PreReq:       OpenPKG, openpkg >= 20020206
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
