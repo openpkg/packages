@@ -59,8 +59,8 @@
     rcService mico enable yes || exit 0
     rcService mico active no && exit 0
     mico_signal TERM
-    rm -f $mcio_micod_pidfile 2>/dev/null || true
-    rm -f $mcio_nsd_pidfile 2>/dev/null || true
+    rm -f $mico_micod_pidfile 2>/dev/null || true
+    rm -f $mico_nsd_pidfile 2>/dev/null || true
 
 %restart -u @l_rusr@
     rcService mico enable yes || exit 0

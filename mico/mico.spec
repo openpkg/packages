@@ -195,7 +195,8 @@ AutoReqProv:  no
     ) || exit $?
 
     #   generate files listing
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+        '%attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mico'
 
 %files -f files
 
