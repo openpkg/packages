@@ -8,7 +8,7 @@ ident (.+)/mail q{
         timezone=local
     )
     -> file(
-        path="@l_prefix@/var/sendmail/log/sendmail.log", 
+        path="@l_prefix@/var/sendmail/sendmail.log", 
         append=1, 
         perm=0644
     )
