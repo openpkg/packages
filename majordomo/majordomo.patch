@@ -18,7 +18,7 @@
  
  sub do_which {
      local($subscriber) = join(" ", @_) || &valid_addr($reply_to);
-+    if ($subscriber !~ /^[0-9a-zA-Z\.\-\_]+\@[0-9a-zA-Z\.\-]+\.[a-zA-Z]{2,3}$/) {
++    if ($subscriber !~ /^[0-9a-zA-Z\.\-\_]+(\+[0-9a-zA-Z\.\-\_]+)?\@[0-9a-zA-Z\.\-]+\.[a-zA-Z]{2,3}$/) {
 +       
 +       &log("which abuse -> $subscriber passed as an argument.");
 +       exit(0);
