@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_bind 9.2.2
-%define       V_dlz  0.4.0
+%define       V_dlz  0.4.1
 
 #   package information
 Name:         bind
@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20030414
+Release:      20030415
 
 #   package options
 %option       with_dlz_mysql      no
