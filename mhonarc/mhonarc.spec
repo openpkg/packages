@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      2.5.14
-Release:      20021222
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.mhonarc.org/tar/MHonArc%{version}.tar.bz2
@@ -67,7 +67,7 @@ AutoReqProv:  no
         -binpath $RPM_BUILD_ROOT%{l_prefix}/bin \
         -docpath $RPM_BUILD_ROOT%{l_prefix}/share/mhonarc \
         -libpath $RPM_BUILD_ROOT%{l_prefix}/libexec/mhonarc \
-        -manpath $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        -manpath $RPM_BUILD_ROOT%{l_prefix}/man \
         -perl %{l_prefix}/bin/perl
 
     #   post-fix paths in installation files
