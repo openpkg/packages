@@ -38,6 +38,7 @@ Release:      20030312
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/xfig.%{version}.code_only.tar.gz
 Source1:      xfig.sh
+Patch0:       xfig.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n xfig.%{version}
+    %patch -p0
 
 %build
     #   configure package

@@ -1,0 +1,29 @@
+--- Fig.ad.orig	Thu Dec 19 01:05:41 2002
++++ Fig.ad	Wed Mar 12 22:09:36 2003
+@@ -3,6 +3,9 @@
+ 
+ Fig.version:			3.2.4
+ 
++! disable splash screen
++Fig.splash: off
++
+ ! some sample settings you may want to change
+ 
+ ! The following fixes a problem that some window managers have
+@@ -515,11 +518,11 @@
+ 
+ ! move scrollbar via wheel rotation
+ !
+-Fig*Scrollbar.translations: #override \
+-    <Btn4Down>: StartScroll(Backward) StartScroll(Backward) \
+-        StartScroll(Backward) StartScroll(Backward) StartScroll(Backward) \n\
+-    <Btn5Down>: StartScroll(Forward) StartScroll(Forward) \
+-        StartScroll(Forward) StartScroll(Forward) StartScroll(Forward)
++! Fig*Scrollbar.translations: #override \
++!     <Btn4Down>: StartScroll(Backward) StartScroll(Backward) \
++!         StartScroll(Backward) StartScroll(Backward) StartScroll(Backward) \n\
++!     <Btn5Down>: StartScroll(Forward) StartScroll(Forward) \
++!         StartScroll(Forward) StartScroll(Forward) StartScroll(Forward)
+ 
+ ! popup drawing/editing menu via wheel rotation.
+ ! if Control is pressed, zoom in/zoom out via wheel rotation.
