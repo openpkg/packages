@@ -37,7 +37,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20050311
+Release:      20050404
 
 #   package options
 %option       with_dlz            no
