@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist 2.0beta1
-%define       V_opkg 2.0b1
+%define       V_dist 2.0
+%define       V_opkg 2.0
 
 #   package information
 Name:         xmlcatmgr
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SGML
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040207
+Release:      20040327
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/xmlcatmgr/xmlcatmgr-%{V_dist}.tar.gz
