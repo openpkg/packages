@@ -24,7 +24,7 @@
 
 #   package information
 Name:         flawfinder
-Summary:      Finds Programming Flows in C Code
+Summary:      Finds Programming Flaws in C Code
 URL:          http://www.dwheeler.com/flawfinder/
 Vendor:       David A. Wheeler
 Packager:     The OpenPKG Project
