@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      2.1.14
-Release:      20030723
+Release:      20030731
 
 #   package options
 %option       with_fsl    yes
@@ -77,6 +77,8 @@ AutoReqProv:  no
     %patch1 -p0
 %endif
     %{l_shtool} subst \
+        -e 's;-L/usr/local/lib;;g' \
+        -e 's;-I/usr/local/include;;g' \
         -e 's;db-4.1;db;g' \
         configure
 
