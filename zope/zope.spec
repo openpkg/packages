@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Web
 License:      GPL
-Version:      2.4.2
-Release:      20020206
+Version:      2.6.0
+Release:      20021019
 
 #   list of sources
 Source0:      http://www.zope.org/Products/Zope/%{version}/Zope-%{version}-src.tgz
