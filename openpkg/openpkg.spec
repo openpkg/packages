@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg 20030404
+%define       V_openpkg 20030410
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -1330,10 +1330,10 @@ Provides:     OpenPKG
     [ ".$1" != .0 ] && exit 0
 
     #   remove files which are not RPM controlled
-    rm -rf %{l_prefix}/RPM/TMP/* >/dev/null 2>&1 || true
-    rm -rf %{l_prefix}/RPM/SRC/* >/dev/null 2>&1 || true
-    rm -rf %{l_prefix}/RPM/PKG/* >/dev/null 2>&1 || true
-    rm -rf %{l_prefix}/RPM/DB/*  >/dev/null 2>&1 || true
+    rm -rf %{l_prefix}/RPM/TMP/* %{l_prefix}/RPM/TMP/.[a-z]* >/dev/null 2>&1 || true
+    rm -rf %{l_prefix}/RPM/SRC/* %{l_prefix}/RPM/SRC/.[a-z]* >/dev/null 2>&1 || true
+    rm -rf %{l_prefix}/RPM/PKG/* %{l_prefix}/RPM/PKG/.[a-z]* >/dev/null 2>&1 || true
+    rm -rf %{l_prefix}/RPM/DB/*  %{l_prefix}/RPM/DB/.[a-z]*  >/dev/null 2>&1 || true
 
     #   The following code usually would be done in a %postun section.
     #   But because we already had to remove the database in this %preun
