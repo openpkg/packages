@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Misc
 License:      PD
-Version:      4.4.2
-Release:      20030704
+Version:      4.4.3
+Release:      20030716
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/jargon/jargon-%{version}.tar.gz
@@ -64,6 +64,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/share/jargon
 
+    chmod u+w *.css
     cp *.css     $RPM_BUILD_ROOT%{l_prefix}/share/jargon/
     cp -r html/* $RPM_BUILD_ROOT%{l_prefix}/share/jargon/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/jargon/*-frame.html
