@@ -27,7 +27,7 @@
 %define       V_curses          1.06
 %define       V_curses_ui       0.71
 %define       V_curses_widgets  1.992
-%define       V_cdk_perl        20010421
+%define       V_cdk_perl        20020728
 
 #   package information
 Name:         perl-curses
@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020517
-Release:      20020517
+Version:      20020729
+Release:      20020729
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
