@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major   1.6
-%define       V_minor   0
+%define       V_minor   1
 
 #   package information
 Name:         tin
@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030715
+Release:      20030811
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/v%{V_major}/tin-%{version}.tar.bz2
