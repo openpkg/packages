@@ -2,7 +2,7 @@
 ##  fsl.honeyd -- OSSP fsl configuration
 ##
 
-ident honeyd q{
+ident (honeyd)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )

@@ -37,5 +37,5 @@
         -z${pks_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${pks_log_prolog}" \
         -E "${pks_log_epilog}" \
-        @l_prefix@/var/pks/pksd.log
+        @l_prefix@/var/pks/pks.log
 

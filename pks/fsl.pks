@@ -8,7 +8,7 @@ ident (pksd)/.+ q{
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/pks/pksd.log",
+            path="@l_prefix@/var/pks/pks.log",
             perm=0644
         )
     }

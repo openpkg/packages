@@ -49,7 +49,7 @@
         -z${openssh_log_complevel} -o@l_susr@ -g@l_sgrp@ -m644 \
         -P "${openssh_log_prolog}" \
         -E "${openssh_log_epilog}" \
-        @l_prefix@/var/openssh/sshd.log
+        @l_prefix@/var/openssh/openssh.log
     if [ ".`cat $hintfile`" = ".epilog" ]; then
         openssh_signal TERM
         sleep 2

@@ -2,9 +2,9 @@
 ##  fsl.portfwd -- OSSP fsl configuration
 ##
 
-ident portfwd/.+ q{
+ident (portfwd)/.+ q{
     prefix(
-        prefix="%b %d %H:%M:%S %N <%L> portfwd[%P]: "
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )
     -> {
         debug: file(
