@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        News
 License:      GPL
-Version:      1.5.11
-Release:      20020206
+Version:      1.5.12
+Release:      20020501
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/v1.5/tin-%{version}.tar.bz2
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.tin.org/pub/news/clients/tin/v1.5/tin-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, ncurses, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20020206, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20020206, ncurses, libiconv, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20020206, ncurses, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,17 +51,16 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst -e 's;strcasestr;my_strcasestr;' */*.[ch]
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -I%{l_prefix}/include -I%{l_prefix}/include/ncurses" \
     LDFLAGS="-L%{l_prefix}/lib" \
+    LIBS="-liconv" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-inews-dir=%{l_prefix}/bin \
-        --disable-locale \
         --enable-nntp-only \
         --with-nntp-default-server=news \
         --with-mime-default-charset=US-ASCII \
@@ -70,7 +69,8 @@ AutoReqProv:  no
         --enable-forgery \
         --disable-pgp-gpg \
         --with-gpg=%{l_prefix}/bin/gpg \
-        --enable-break-long-lines
+        --enable-break-long-lines \
+        --disable-nls
     %{l_make} %{l_mflags -O} build
 
 %install
