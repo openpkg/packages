@@ -22,7 +22,6 @@
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
 ##  SUCH DAMAGE.
 ##
-# FIXME thl problem building XML::XSH on dv9 on Mon Jan 13 18:50:36 2003 looks like a filesystem space or filer permission issue
 
 #   versions of individual parts
 %define       V_xml_parser           2.31
@@ -62,13 +61,13 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030112
-Release:      20030112
+Version:      20030115
+Release:      20030115
 
 #   package options
-%option       with_libxml            %{l_test -p libxml}
-%option       with_libxslt           %{l_test -p libxslt}
-%option       with_libgdome          %{l_test -p libgdome}
+%option       with_libxml            no
+%option       with_libxslt           no
+%option       with_libgdome          no
 
 #   package option dependencies
 %if "%{with_libxslt}" == "yes"

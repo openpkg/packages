@@ -33,10 +33,10 @@ Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
 Version:      21.2
-Release:      20030113
+Release:      20030115
 
 #   package options
-%option       with_x11       %{l_test -p x11}
+%option       with_x11       no
 %option       with_jpeg      no
 %option       with_png       no
 

@@ -38,10 +38,10 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20030103
+Release:      20030115
 
 #   package options
-%option       with_x11 %{l_test -p x11}
+%option       with_x11  no
 
 #   list of sources
 Source0:      ftp://ftp.scriptics.com/pub/tcl/tcl%{V_major}_%{V_minor}/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz

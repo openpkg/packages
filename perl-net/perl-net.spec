@@ -38,11 +38,6 @@
 %define       V_plrpc                 0.2016
 %define       V_curl_easy             1.35
 
-#   package options
-%ifndef       with_curl
-%define       with_curl               %{l_test -p curl}
-%endif
-
 #   package information
 Name:         perl-net
 Summary:      Perl Modules for use with networks
@@ -52,8 +47,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021202
-Release:      20021202
+Version:      20030115
+Release:      20030115
+
+#   package options
+%option       with_curl   no
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-%{V_net_daemon}.tar.gz
@@ -73,8 +71,8 @@ Source12:     http://curl.haxx.se/libcurl/perl/Curl-easy-%{V_curl_easy}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021002, perl >= 5.8.0
-PreReq:       OpenPKG, openpkg >= 20021002, perl >= 5.8.0
+BuildPreReq:  OpenPKG, openpkg >= 20030114, perl >= 5.8.0
+PreReq:       OpenPKG, openpkg >= 20030114, perl >= 5.8.0
 %if "%{with_curl}" == "yes"
 BuildPreReq:  curl
 %endif

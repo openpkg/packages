@@ -41,10 +41,10 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20030112
+Release:      20030115
 
 #   package options
-%option       with_x11     %{l_test -p x11}
+%option       with_x11     no
 
 #   list of sources
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs%{V_mini}/ghostscript-%{V_real}.tar.bz2
