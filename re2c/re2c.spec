@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Compiler
 License:      GPL
-Version:      0.9.1
-Release:      20040508
+Version:      0.9.2
+Release:      20040526
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/re2c/re2c-%{version}.tar.gz
-Patch0:       re2c.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,13 +65,15 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
-    %{l_make} %{l_mflags} \
-        CC="%{l_cxx}" \
-        CFLAGS="%{l_cflags -O} -I. -Wno-unused -Wno-parentheses -Wno-deprecated" \
-        LEX="flex" YACC="bison -y"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    CXXFLAGS="%{l_cxxflags -O} -I. -Wno-unused -Wno-parentheses -Wno-deprecated" \
+    ./configure \
+        --prefix=%{l_prefix}
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
