@@ -1155,10 +1155,11 @@ sub build_list ($$) {
 sub target2rpm ($$) {
     my($target,$c) = @_;
     my($tmpl) = $c->{template};
+    my($popt) = $target->{PROXY} ? '+PROXY' : '';
 
     $tmpl =~ s/%{NAME}/$target->{name}/;
     $tmpl =~ s/%{VERSION}/$target->{version}/;
-    $tmpl =~ s/%{RELEASE}/$target->{release}/;
+    $tmpl =~ s/%{RELEASE}/$target->{release}$popt/;
 
     return $c->{rpmdir}.'/'.$tmpl;
 }
