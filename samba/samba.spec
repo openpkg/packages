@@ -32,14 +32,14 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
-Version:      2.2.7a
-Release:      20030207
+Version:      2.2.8
+Release:      20030316
 
 #   package options
 %option       with_pam  no
 
 #   list of sources
-Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.bz2
+Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.gz
 Source1:      smb.conf
 Source2:      smb.hosts
 Source3:      rc.samba
