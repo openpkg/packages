@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        DNS
 License:      ISC
-Version:      9.2.0
-Release:      20020226
+Version:      9.2.1
+Release:      20020502
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{version}/bind-%{version}.tar.gz
