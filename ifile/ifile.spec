@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
-Version:      1.3.2
-Release:      20030624
+Version:      1.3.3
+Release:      20030728
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/ifile/default.pkg/%{version}/ifile-%{version}.tar.gz
