@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      4.2.1
-Release:      20040207
+Release:      20040407
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.gz
+Patch0:       sharutils.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,6 +72,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch
 
 %build
     CC="%{l_cc}" \
