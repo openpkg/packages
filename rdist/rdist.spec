@@ -39,13 +39,13 @@ Class:        PLUS
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}
-Release:      20040207
+Release:      20040609
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.rge.com/pub/admin/rdist/rdist-%{V_base}-%{V_pl}.tar.gz
+Source0:      http://www.magnicomp.com/download/rdist/rdist-%{V_base}-%{V_pl}.tar.gz
 Source1:      rc.rdist
 Source2:      fsl.rdist
 Patch0:       rdist.patch
@@ -70,8 +70,8 @@ AutoReqProv:  no
 %track
     prog rdist = {
         version   = %{V_base}-%{V_pl}
-        url       = ftp://ftp.rge.com/pub/admin/rdist/
-        regex     = rdist-(__VER__)\.tar\.gz
+        url       = http://www.magnicomp.com/cgi-bin/mcdownload.cgi
+        regex     = VALUE="rdist.(__VER__)"
     }
 
 %prep
