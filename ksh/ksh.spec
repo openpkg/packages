@@ -70,18 +70,16 @@ Conflicts:    pdksh
 %build
     #   the supplied Mamfiles work only for standard UNIX environment
     case "%{l_target}" in
-    *solaris*)
-        %{l_shtool} subst \
-            -e '/^exec.*-o ksh/s/\(\${mam_libm}\)/\1 -lsecdb/' \
-            src/cmd/ksh93/Mamfile
-        ;;
-    sparc*-linux*)
-        %{l_shtool} subst \
-            -e '/^exec.*-o ksh/s/\(\${mam_libm}\)/\1 -ldll/' \
-            src/cmd/ksh93/Mamfile
-        ;;
-    *)
-        ;;
+        *solaris*)
+            %{l_shtool} subst \
+                -e '/^exec.*-o ksh/s/\(\${mam_libm}\)/\1 -lsecdb/' \
+                src/cmd/ksh93/Mamfile
+            ;;
+        sparc*-linux*)
+            %{l_shtool} subst \
+                -e '/^exec.*-o ksh/s/\(\${mam_libm}\)/\1 -ldll/' \
+                src/cmd/ksh93/Mamfile
+            ;;
     esac
     ./bin/package "read" || true
     ./bin/package "make" CC="%{l_cc}"
