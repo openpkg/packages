@@ -72,12 +72,12 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}"
     case "%{l_target}" in
         *-freebsd* )
-            if ( %{l_cc} --version | grep -i -e "gcc" ); then
+            if ( %{l_cc} --version | egrep -i -e "gcc" ); then
                 CFLAGS="$CFLAGS -pthread"
             fi
             ;;
         *-solaris* )
-            if ( %{l_cc} --version | grep -i -e "gcc" ); then
+            if ( %{l_cc} --version | egrep -i -e "gcc" ); then
                 CFLAGS="$CFLAGS -pthreads"
             fi
             ;;
