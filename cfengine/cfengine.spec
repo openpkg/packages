@@ -23,6 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: reasonable default configuration missing
+
 #   package information
 Name:         cfengine
 Summary:      Automated System Administration Tool
@@ -32,8 +34,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
-Version:      2.0.8
-Release:      20031019
+Version:      2.1.0
+Release:      20031109
 
 #   package options
 %option       with_fsl  yes
@@ -90,7 +92,8 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/share/cfengine/doc
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
