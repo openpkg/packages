@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.7.3
-Release:      20040517
+Version:      0.8.0
+Release:      20040527
 
 #   list of sources
 Source0:      http://www.air.rzeszow.pl/smbc/smbc/%{version}/smbc-%{version}.tgz
@@ -60,8 +60,8 @@ AutoReqProv:  no
 %track
     prog smbc = {
         version   = %{version}
-        url       = http://www.air.rzeszow.pl/smbc/smbc/en/download.php
-        regex     = smbc/(__VER__)/
+        url       = http://www.air.rzeszow.pl/smbc/smbc/en/index.php
+        regex     = smbc-(__VER__)
     }
 
 %prep
