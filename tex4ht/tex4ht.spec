@@ -140,8 +140,12 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
+    echo "Running mktexlsr to rebuild teTeX ls-R database..." |\
+        %{l_rpmtool} msg -t notice
     %{l_prefix}/bin/mktexlsr 2>&1 >/dev/null || true
 
 %postun
+    echo "Running mktexlsr to rebuild teTeX ls-R database..." |\
+        %{l_rpmtool} msg -t notice
     %{l_prefix}/bin/mktexlsr 2>&1 >/dev/null || true
 
