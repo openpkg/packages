@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PHP
 Version:      4.3.2
-Release:      20030715
+Release:      20030725
 
 #   package options (analog to apache.spec)
 %option       with_calendar      no
@@ -207,13 +207,26 @@ AutoReqProv:  no
     ldflags="$ldflags %{l_ldflags}"
     libs="$libs -lndbm -lgdbm"
 %endif
-%if "%{with_oci7}" == "yes" || "%{with_oci8}" == "yes"
-    ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
-    export ORACLE_HOME
+%if "%{with_gd}" == "yes"
+    libs="$libs -lpng -lz"
+%endif
+%if "%{with_gettext}" == "yes"
+    libs="$libs -liconv"
 %endif
 %if  "%{with_openldap}" == "yes" && "%{with_openldapsasl}" == "yes"
     libs="$libs -lsasl2"
 %endif
+%if "%{with_imap}" == "yes"
+    libs="$libs -lssl -lcrypto"
+%endif
+%if "%{with_db}" == "yes"
+    libs="$libs -ldb"
+%endif
+%if "%{with_oci7}" == "yes" || "%{with_oci8}" == "yes"
+    ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
+    export ORACLE_HOME
+%endif
+
     CC="%{l_cc}" \
     CFLAGS="$cflags" \
     LDFLAGS="$ldflags" \
@@ -245,7 +258,7 @@ AutoReqProv:  no
         --with-freetype-dir=%{l_prefix} \
 %endif
 %if "%{with_db}" == "yes"
-        --with-db3=%{l_prefix} \
+        --with-db4=%{l_prefix} \
 %endif
 %if "%{with_debug}" == "yes"
         --with-debug=yes \
