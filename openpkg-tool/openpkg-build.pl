@@ -359,7 +359,7 @@ sub parse_options ($) {
     return if ($l !~ m/(--define|%option)/s);
     my $with = {};
     $l =~ s/--define\s*'(\S+)\s+(\S+?)'/$with->{$1} = $2, ''/ge; # before openpkg-20021230
-    $l =~ s/%option\s*(\S+)\s+(\S+)/$with->{$1} = $2, ''/ge;     # after  openpkg-20021230
+    $l =~ s/%option\s+(\S+)\s+(\S+)/$with->{$1} = $2, ''/ge;     # after  openpkg-20021230
     return $with;
 }
 
