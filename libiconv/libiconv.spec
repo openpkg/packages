@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      LGPL
 Version:      1.9.1
-Release:      20030623
+Release:      20030624
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz
@@ -51,6 +51,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    #   use library in build directory
+    %{l_shtool} subst \
+        -e 's;-L\$(libdir);-L$(DESTDIR)$(libdir);' \
+        src/Makefile.in
 
 %build
     CC="%{l_cc}" \
