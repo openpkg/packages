@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040625
+Release:      20040628
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -350,8 +350,8 @@ BuildPreReq:  MTA
 PreReq:       MTA
 %endif
 %if "%{with_mod_php_crack}" == "yes"
-BuildPreReq:  libcrack
-PreReq:       libcrack
+BuildPreReq:  cracklib
+PreReq:       cracklib
 %endif
 %endif
 %if "%{with_mod_auth_ldap}" == "yes"

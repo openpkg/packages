@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_real}
-Release:      20040625
+Release:      20040628
 
 #   package options
 %option       with_crack   no
@@ -55,8 +55,8 @@ PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
 %if "%{with_crack}" == "yes"
-BuildPreReq:  libcrack
-PreReq:       libcrack
+BuildPreReq:  cracklib
+PreReq:       cracklib
 %endif
 AutoReq:      no
 AutoReqProv:  no
