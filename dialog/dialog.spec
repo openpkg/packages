@@ -25,7 +25,7 @@
 
 #   version information
 %define       V_maj 0.9b
-%define       V_min 20030130
+%define       V_min 20030302
 
 #   package information
 Name:         dialog
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20030131
+Release:      20030304
 
 #   list of sources
 Source0:      ftp://invisible-island.net/dialog/dialog-%{V_maj}-%{V_min}.tgz
