@@ -62,7 +62,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040207
+Release:      20040212
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -131,6 +131,7 @@ Release:      20040207
 %option       with_mod_php_pear         no
 %option       with_mod_php_exif         no
 %option       with_mod_php_iconv        no
+%option       with_mod_php_sendmail     no
 
 #   package options (braindead ones only)
 %option       with_gdbm_ndbm            yes
@@ -309,6 +310,10 @@ PreReq:       unixodbc
 %if "%{with_mod_php_iconv}" == "yes"
 BuildPreReq:  libiconv
 PreReq:       libiconv
+%endif
+%if "%{with_mod_php_sendmail}" == "yes"
+BuildPreReq:  MTA
+PreReq:       MTA
 %endif
 %endif
 %if "%{with_mod_auth_ldap}" == "yes"
@@ -594,7 +599,11 @@ AutoReqProv:  no
           -e 's;OCI8_DIR/lib;OCI8_DIR/lib32;' \
           configure
 %endif
-      PROG_SENDMAIL="%{l_prefix}/sbin/sendmail"
+%if "%{with_mod_php_sendmail}" == "yes"
+      PROG_SENDMAIL="%{l_prefix}/sbin/sendmail" \
+%else
+      PROG_SENDMAIL="`%{l_shtool} path false`" \
+%endif
       export PROG_SENDMAIL
       ./configure \
           --prefix=%{l_prefix} \
@@ -737,10 +746,6 @@ AutoReqProv:  no
           --enable-inline-optimization \
           --enable-track-vars
       %{l_make} %{l_mflags}
-      %{l_shtool} subst \
-          -e "s;^\\(EXTENSION_DIR = \\)\\(%{l_prefix}\\);\\1$RPM_BUILD_ROOT\\2;" \
-          -e "s;^\\(PEAR_INSTALLDIR = \\)\\(%{l_prefix}\\);\\1$RPM_BUILD_ROOT\\2;" \
-          config_vars.mk
       %{l_make} %{l_mflags} install \
           INSTALL_ROOT=$RPM_BUILD_ROOT
     ) || exit $?
