@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
 License:      MIT/X11-style
-Version:      0.9.1
-Release:      20040113
+Version:      0.9.2
+Release:      20040115
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{version}.tar.gz
