@@ -1,0 +1,23 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.fsl -- Run-Commands
+##
+
+%config
+    fsl_enable="yes"
+    fsl_log_prolog="true"
+    fsl_log_epilog="true"
+    fsl_log_numfiles="10"
+    fsl_log_minsize="1M"
+    fsl_log_complevel="9"
+
+%daily -u @l_susr@
+    opServiceEnabled fsl || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${fsl_log_numfiles} -s${fsl_log_minsize} -d \
+        -z${fsl_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${fsl_log_prolog}" \
+        -E "${fsl_log_epilog}" \
+        @l_prefix@/var/fsl/fsl.log

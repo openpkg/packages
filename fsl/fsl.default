@@ -22,7 +22,7 @@ default (.+)/.+ q{
         timezone=local
     ) -> 
     file(
-        path="@l_prefix@/var/fsl/default.log", 
+        path="@l_prefix@/var/fsl/fsl.log", 
         append=1, 
         perm=0644
     )
