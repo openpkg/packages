@@ -25,7 +25,7 @@
 
 #   package information
 Name:         freetype
-Summary:      A TrueType Font (TTF) Rendering Library
+Summary:      TrueType Font (TTF) Rendering Library
 URL:          http://www.freetype.org/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
@@ -37,6 +37,7 @@ Release:      20031107
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/freetype/freetype2/freetype-%{version}.tar.gz
+Patch0:       freetype.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -47,10 +48,20 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    FreeType is a full-featured rendering library for TrueType Fonts (TTF).
+    FreeType is a software font engine that is designed to be small,
+    efficient, highly customizable and portable while capable of
+    producing high-quality output (glyph images). It can be used in
+    graphics libraries, display servers, font conversion tools, text
+    image generation tools, and many other products as well. FreeType
+    is a font service and doesn't provide APIs to perform higher-level
+    features, like text layout or graphics processing (e.g. colored text
+    rendering, "hollowing", etc..). However, it greatly simplifies these
+    tasks by providing a simple, easy to use and uniform interface to
+    access the content of font files.
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags} setup \
@@ -62,7 +73,10 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/*.orig
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/lib/pkgconfig' \
+        '%not %dir %{l_prefix}/share/aclocal'
 
 %files -f files
 
