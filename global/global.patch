@@ -1,0 +1,11 @@
+Index: gnusort/sort.c
+--- gnusort/sort.c.orig	2004-11-11 06:32:19.000000000 +0100
++++ gnusort/sort.c	2005-02-16 22:25:51.863316831 +0100
+@@ -27,6 +27,7 @@
+ #include <signal.h>
+ #include <stdio.h>
+ #include <assert.h>
++#include <fcntl.h>
+ #include "system.h"
+ #include "long-options.h"
+ #include "error.h"
