@@ -2,6 +2,8 @@
 2003
 ====
 
+20030915 remove the librpmmisc.a library because its contents RPM includes in librpmio.a
+20030915 Berkeley-DB fixes for fcntl(2) usage and Linux O_DIRECT issue
 20030913 update to latest OSSP platform for even more accurate Linux product recognition
 20030913 fix ordering of libraries in "rpm-config --libs"
 20030912 add -pipe to %{l_cflags} only if %{l_cc} is GCC and as(1) is GNU as
