@@ -263,7 +263,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         abiword-docs/Manual/en/Abiword_Manual.abw \
         $RPM_BUILD_ROOT%{l_prefix}/share/abiword/docs/
-    cp -f abiword-docs/help $RPM_BUILD_ROOT%{l_prefix}/share/abiword/
+    cp -rf abiword-docs/help $RPM_BUILD_ROOT%{l_prefix}/share/abiword/
     %{l_shtool} install -c -m 644 \
         abi/src/af/xap/unix/*.glade \
         abi/src/wp/ap/unix/*.glade \
