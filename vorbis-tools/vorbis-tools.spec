@@ -45,7 +45,7 @@ Source0:      http://www.vorbis.com/files/%{V_whole}/unix/vorbis-tools-%{V_tools
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, bison, vorbis-libs, curl, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, bison, vorbis-libs, curl, libiconv
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
