@@ -30,7 +30,7 @@ URL:          http://www.lesstif.org/
 Vendor:       Chris Toshok
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        Misc
+Group:        XWindow
 License:      LGPL
 Version:      0.93.36
 Release:      20030128
