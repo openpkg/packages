@@ -32,13 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD-style
-Version:      0.9.6d
-Release:      20020728
+Version:      0.9.6e
+Release:      20020730
 
 #   list of sources
-Source0:      ftp://ftp.openssl.org/source/%{name}-%{version}.tar.gz
+Source0:      ftp://ftp.openssl.org/source/openssl-%{version}.tar.gz
 Patch0:       openssl.patch
-Patch1:       ftp://ftp.openssl.org/???/openssl-0.9.6d-sec.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +59,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch0 -p0
-    %patch1 -p0
+    %{l_shtool} subst -e 's;-m486;-march=i486;g' Configure
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
