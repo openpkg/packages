@@ -24,7 +24,7 @@ default (.+)/.+ q{
     file(
         path="@l_prefix@/var/fsl/default.log", 
         append=1, 
-        perm=432
+        perm=0644
     )
 };
 
