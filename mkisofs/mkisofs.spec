@@ -64,7 +64,7 @@ AutoReqProv:  no
         *-freebsd* )
             arch=`uname -m`
             if [ ".$arch" != .i386 -a ! -f RULES/$arch-freebsd-cc.rul ]; then
-                ln -s RULES/i386-freebsd-cc.rul RULES/$arch-freebsd-cc.rul
+                ln -s i386-freebsd-cc.rul RULES/$arch-freebsd-cc.rul
             fi
             ;;
     esac
