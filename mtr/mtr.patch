@@ -1,20 +1,7 @@
-
---- net.c.orig	Wed Mar  6 12:27:37 2002
-+++ net.c
-@@ -219,7 +219,9 @@
-     rv = sendto(sendsock, packet, packetsize, 0, 
- 		(struct sockaddr *)&remoteaddress, sizeof(remoteaddress));
-     if (rv >= 0) {
-+#if 0
-       fprintf (stderr, "You've got a broken (FreeBSD?) system\n");
-+#endif
-       BSDfix = 1;
-     }
-   }
-
---- dns.c.orig	Sat Nov 23 18:24:16 2002
-+++ dns.c	Thu Jan  9 16:25:23 2003
-@@ -743,8 +743,8 @@
+Index: dns.c
+--- dns.c.orig	2004-04-05 13:58:22.000000000 +0200
++++ dns.c	2004-04-06 09:25:25.000000000 +0200
+@@ -744,8 +744,8 @@
  void dorequest(char *s,int type,word id){
     packetheader *hp;
     int r,i;
@@ -25,3 +12,27 @@
     if (r == -1){
        restell("Resolver error: Query too large.");
        return;
+Index: net.c
+--- net.c.orig	2004-04-01 17:54:00.000000000 +0200
++++ net.c	2004-04-06 09:25:25.000000000 +0200
+@@ -240,7 +240,9 @@
+     rv = sendto(sendsock, packet, abs(packetsize), 0, 
+ 		(struct sockaddr *)&remoteaddress, sizeof(remoteaddress));
+     if (rv >= 0) {
++#if 0
+       fprintf (stderr, "You've got a broken (FreeBSD?) system\n");
++#endif
+       BSDfix = 1;
+     }
+   }
+Index: raw.c
+--- raw.c.orig	2004-04-05 13:57:17.000000000 +0200
++++ raw.c	2004-04-06 09:26:34.000000000 +0200
+@@ -22,6 +22,7 @@
+ #include <ctype.h>
+ #include <stdlib.h>
+ #include <stdio.h>
++#include <sys/types.h>
+ #include <sys/socket.h>
+ #include <netinet/in.h>
+ #include <arpa/inet.h>
