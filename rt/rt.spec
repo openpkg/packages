@@ -26,12 +26,12 @@
 #   FIXME: rse: Error: MM: mm:core: failed to open semaphore file (Permission denied): OS: No such file or directory
 
 #   package versions
-%define       V_real                       3-0-2
-%define       V_here                       3.0.2
+%define       V_real                       3-0-3
+%define       V_here                       3.0.3
 %define       V_log_dispatch               2.04
 %define       V_html_mason                 1.21
 %define       V_libapreq                   1.1
-%define       V_www_mechanize              0.45
+%define       V_www_mechanize              0.48
 %define       V_mldbm                      2.01
 %define       V_html_format                2.03
 %define       V_test_inline                0.15
@@ -49,7 +49,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030617
+Release:      20030623
 
 #   package options
 %option       with_color_primary   336699
