@@ -26,7 +26,7 @@
 #   package versions
 %define       V_postgresql      7.3.2
 %define       V_libpqpp         4.0
-%define       V_libpqxx         1.4.0
+%define       V_libpqxx         1.4.1
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        7.2.5
 
@@ -40,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030212
+Release:      20030213
 
 #   package options
 %option       with_cxx      no
@@ -202,7 +202,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/pgaccess.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/pgtclsh.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/pgtksh.1
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.so*
+    #rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.so*
 
     #   namespace adjustments to installation
     for prog in \
