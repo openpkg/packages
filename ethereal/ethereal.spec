@@ -43,16 +43,17 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
-Version:      0.9.6
-Release:      20020927
+Version:      0.9.7
+Release:      20020930
 
 #   list of sources
 Source0:      http://www.ethereal.com/distribution/ethereal-%{version}.tar.bz2
+Patch0:       ethereal.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, glib, gtk, libpcap, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, glib, gtk, libpcap, gcc, make, perl
 PreReq:       OpenPKG, openpkg >= 20020206, glib, gtk, libpcap
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
@@ -79,6 +80,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
