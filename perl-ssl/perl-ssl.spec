@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020331
-Release:      20020331
+Version:      20020410
+Release:      20020410
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-1.14.tar.gz
+Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-1.15.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Crypt/Crypt-SSLeay-0.37.tar.gz
 
 #   build information
@@ -49,8 +49,8 @@ AutoReqProv:  no
 
 %description
     Various Perl modules for use with SSL/TLS (OpenSSL):
-    - Net::SSLeay (1.07)
-    - Crypt::SSLeay (0.29)
+    - Net::SSLeay (1.15)
+    - Crypt::SSLeay (0.37)
 
 %prep
     %setup0 -q -c -n %{name}-%{version}
