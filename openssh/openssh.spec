@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20030710
+Release:      20030714
 
 #   package options
 %option       with_fsl     yes
@@ -72,8 +72,8 @@ BuildPreReq:  PAM
 PreReq:       PAM
 %endif
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl
-PreReq:       fsl
+BuildPreReq:  fsl >= 1.2.0
+PreReq:       fsl >= 1.2.0
 %endif
 %if "%{with_pcre}" == "yes"
 BuildPreReq:  pcre

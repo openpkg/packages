@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      2.1.22
-Release:      20030710
+Release:      20030714
 
 #   package options
 %option       with_fsl  yes
@@ -52,8 +52,8 @@ PreReq:       OpenPKG, openpkg >= 20030710
 BuildPreReq:  openssl, db >= 4.1.24
 PreReq:       openssl, db >= 4.1.24
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl
-PreReq:       fsl
+BuildPreReq:  fsl >= 1.2.0
+PreReq:       fsl >= 1.2.0
 %endif
 %if "%{with_sasl}" == "yes"
 BuildPreReq:  sasl

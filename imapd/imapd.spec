@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      2.1.14
-Release:      20030710
+Release:      20030714
 
 #   package options
 %option       with_fsl         yes
@@ -56,8 +56,8 @@ PreReq:       OpenPKG, openpkg >= 20030710, perl, MTA
 BuildPreReq:  sasl, db >= 4.1.24, openssl
 PreReq:       sasl, db >= 4.1.24, openssl
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl
-PreReq:       fsl
+BuildPreReq:  fsl >= 1.2.0
+PreReq:       fsl >= 1.2.0
 %endif
 AutoReq:      no
 AutoReqProv:  no

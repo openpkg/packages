@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.0b1
-Release:      20030713
+Release:      20030714
 
 #   package options
 %option       with_fsl  yes
@@ -50,8 +50,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030710, bison, flex
 PreReq:       OpenPKG, openpkg >= 20030710, MTA
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl
-PreReq:       fsl
+BuildPreReq:  fsl >= 1.2.0
+PreReq:       fsl >= 1.2.0
 %endif
 AutoReq:      no
 AutoReqProv:  no

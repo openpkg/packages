@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      1.4.1
-Release:      20030710
+Release:      20030714
 
 #   package options
 %option       with_fsl  yes
@@ -51,8 +51,8 @@ PreReq:       OpenPKG, openpkg >= 20030710
 BuildPreReq:  openssl, lzo >= 1.08-20021122
 PreReq:       openssl, lzo >= 1.08-20021122
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl
-PreReq:       fsl
+BuildPreReq:  fsl >= 1.2.0
+PreReq:       fsl >= 1.2.0
 %endif
 AutoReq:      no
 AutoReqProv:  no

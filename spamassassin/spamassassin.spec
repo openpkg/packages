@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL/Artistic
 Version:      2.55
-Release:      20030710
+Release:      20030714
 
 #   package options
 %option       with_fsl  yes
@@ -50,8 +50,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030710, perl, perl-xml, perl-openpkg, make
 PreReq:       OpenPKG, openpkg >= 20030710, perl, perl-xml
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl
-PreReq:       fsl
+BuildPreReq:  fsl >= 1.2.0
+PreReq:       fsl >= 1.2.0
 %endif
 AutoReq:      no
 AutoReqProv:  no

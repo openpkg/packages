@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      3.2
-Release:      20030710
+Release:      20030714
 
 #   package options
 %option       with_fsl   yes
@@ -52,8 +52,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030710, make, gcc, bison, flex
 PreReq:       OpenPKG, openpkg >= 20030710
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl
-PreReq:       fsl
+BuildPreReq:  fsl >= 1.2.0
+PreReq:       fsl >= 1.2.0
 %endif
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
