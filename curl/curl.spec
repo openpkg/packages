@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      7.12.2
-Release:      20041018
+Version:      7.12.3
+Release:      20041220
 
 #   package options
 %option       with_ssl   yes
