@@ -46,8 +46,8 @@ Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib2 >= %{V_glib_major}, freetype, libiconv
-PreReq:       OpenPKG, openpkg >= 20020206, X11, glib2 >= %{V_glib_major}, freetype, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20021218, X11, glib2 >= %{V_glib_major}, freetype, libiconv
+PreReq:       OpenPKG, openpkg >= 20021218, X11, glib2 >= %{V_glib_major}, freetype, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,6 +66,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
