@@ -1,6 +1,8 @@
 ##
 ##  rpmx -- RPM eXtension (Perl program)
-##  Copyright (c) 2001-2003 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>
 ##
 ##  list all files in the hierarchy which are not listed in RPM database
 ##  $ rpm --stowaway

@@ -40,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030710
+Release:      20030715
 
 #   package options
 %option       with_cxx      no

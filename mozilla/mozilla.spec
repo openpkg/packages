@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
 Version:      %{V_mozilla}
-Release:      20030701
+Release:      20030715
 
 #   package options
 %option       with_mailnews   no
