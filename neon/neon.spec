@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      LGPL
-Version:      0.24.4
-Release:      20040207
+Version:      0.24.5
+Release:      20040414
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
