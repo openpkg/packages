@@ -50,17 +50,15 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    nmap is a utility for port scanning large networks, although it
-    works fine for single hosts. The guiding philosophy for the creation
-    of nmap was TMTOWTDI (There's More Than One Way To Do It). This is
-    the Perl slogan, but it is equally applicable to scanners. Sometimes
-    you need speed, other times you may need stealth. In some cases,
-    bypassing firewalls may be required. Not to mention the fact that
-    you may want to scan different protocols (UDP, TCP, ICMP, etc.). You
-    just can't do all this with one scanning mode. And you don't want to
-    have 10 different scanners around, all with different interfaces and
-    capabilities. Thus I incorporated virtually every scanning technique
-    I know into nmap.
+    Nmap is a utility for network exploration or security auditing. It
+    supports ping scanning (determine which hosts are up), many port
+    scanning techniques (determine what services the hosts are
+    offering), and TCP/IP fingerprinting (remote host operating system
+    identification). Nmap also offers flexible target and port
+    specification, decoy/stealth scanning, sunRPC scanning, and more.
+    Most UNIX and Windows platforms are supported in both GUI and
+    command-line modes. Several popular handheld devices are also
+    supported, including the Sharp Zaurus and the iPAQ.
 
 %prep
     %setup -q -n nmap-%{V_real}
