@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
-Version:      0.41
-Release:      20030117
+Version:      0.42
+Release:      20030206
 
 #   list of sources
 Source0:      http://www.inf.bme.hu/~pts/sam2p-%{version}.tar.gz
