@@ -16,20 +16,20 @@
     rsync_logfile="@l_prefix@/var/rsync/rsync.log"
     rsync_pidfile="@l_prefix@/var/rsync/rsync.pid"
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     if opServiceEnabled rsync; then
         nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags \
              --daemon --config=$rsync_cfgfile
     fi
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     if opServiceEnabled rsync; then
         if [ -f $rsync_pidfile ]; then
             kill -TERM `cat $rsync_pidfile`
         fi
     fi
 
-%restart -u root
+%restart -u @l_susr@
     if opServiceEnabled rsync; then
         if [ -f $rsync_pidfile ]; then
             kill -TERM `cat $rsync_pidfile`
@@ -39,7 +39,7 @@
              --daemon --config=$rsync_cfgfile
     fi
 
-%daily -u root
+%daily -u @l_susr@
     if opServiceEnabled rsync; then
         shtool rotate -f \
             -n ${rsync_log_numfiles} -s ${rsync_log_minsize} \
