@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD
 Version:      5.0.8
-Release:      20030826
+Release:      20030904
 
 #   package options
 %option       with_fsl      yes
@@ -68,10 +68,10 @@ AutoReqProv:  no
 
 %description
     This is a toolkit relating to the Simple Network Management Protocol
-    (SNMP), including: an extensible agent; an SNMP library; tools to
-    request or set information from SNMP agents; tools to generate and
-    handle SNMP traps; a version of the unix 'netstat' command using
-    SNMP; etc.
+    (SNMP), including an extensible agent, an SNMP library, tools to
+    request or set information from SNMP agents, tools to generate and
+    handle SNMP traps, a version of the unix 'netstat' command using
+    SNMP, etc.
 
 %prep
     #   unpack and patch package
@@ -173,9 +173,9 @@ AutoReqProv:  no
     #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/snmpinform
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/ipf-mod.pl
-    ln $RPM_BUILD_ROOT%{l_prefix}/bin/snmptrap \
-       $RPM_BUILD_ROOT%{l_prefix}/bin/snmpinform
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/snmptrap \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/snmpinform
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*  >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
 
     #   install run-command script

@@ -13,7 +13,6 @@
 
 %common
     snmp_pidfile="@l_prefix@/var/snmp/snmpd.pid"
-    snmp_config="@l_prefix@/etc/snmp/snmpd.conf"
     snmp_signal () {
         [ -f $snmp_pidfile ] && kill -$1 `cat $snmp_pidfile`
     }
@@ -22,7 +21,7 @@
     snmp_usable="no"
     snmp_active="no"
     rcService snmp enable yes && \
-        [ -f $snmp_config ] && snmp_usable="yes"
+        snmp_usable="yes"
     rcService snmp enable yes && \
         snmp_signal 0 && snmp_active="yes"
     echo "snmp_enable=\"$snmp_enable\""
@@ -31,24 +30,23 @@
 
 %start -u @l_susr@
     rcService snmp enable yes || exit 0
-    if [ -f $snmp_config ]; then
-        @l_prefix@/sbin/snmpd -s -P $snmp_pidfile
-    fi
+    rcService snmp active yes && exit 0
+    @l_prefix@/sbin/snmpd -s -P $snmp_pidfile
 
 %stop -u @l_susr@
     rcService snmp enable yes || exit 0
+    rcService snmp active no  && exit 0
     snmp_signal TERM
 
 %restart -u @l_susr@
     rcService snmp enable yes || exit 0
+    rcService snmp active no  && exit 0
     rc snmp stop
     sleep 2
     rc snmp start
 
 %daily -u @l_susr@
     rcService snmp enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${snmp_log_numfiles} -s ${snmp_log_minsize} -d \
         -z ${snmp_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
