@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.0.48
-Release:      20040513
+Release:      20040702
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       rrdtool.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 5.8.3-20040126, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 5.8.3-20040126, gcc, png, zlib
+PreReq:       OpenPKG, openpkg >= 20040130, perl, png, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,17 +67,21 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch
+    %patch -p0
 
 %build
     #   configure package
     echo "ac_cv_path_PERL=no" >config.cache
     CC="%{l_cc}" \
+    CPPFLAGS="%{l_cppflags}" \
     CFLAGS="%{l_cflags -O}" \
+    LDLAGS="%{l_ldflags}" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --disable-shared
+        --disable-shared \
+        --enable-local-libpng \
+        --enable-local-zlib
 
     #   build package
     %{l_make} %{l_mflags -O}
