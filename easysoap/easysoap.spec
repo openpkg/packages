@@ -31,9 +31,9 @@ Vendor:       David Crowley
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
-License:      GPL
+License:      LGPL
 Version:      0.6.1
-Release:      20021210
+Release:      20021211
 
 #   list of sources
 Source0:      http://download.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz
