@@ -30,3 +30,18 @@ Index: version.h
  
 -#define SSH_VERSION	"OpenSSH_3.9p1"
 +#define SSH_VERSION	"OpenSSH_3.9p1 @l_openpkg_release@"
+Index: openbsd-compat/fake-rfc2553.h
+--- openbsd-compat/fake-rfc2553.h.orig	2004-03-10 11:06:33 +0100
++++ openbsd-compat/fake-rfc2553.h	2004-12-27 19:42:35 +0100
+@@ -115,7 +115,11 @@
+ 
+ #ifndef EAI_NODATA
+ # define EAI_NODATA	1
++#endif
++#ifndef EAI_MEMORY
+ # define EAI_MEMORY	2
++#endif
++#ifndef EAI_NONAME
+ # define EAI_NONAME	3
+ #endif
+ 
