@@ -3,6 +3,6 @@
    It contains all package source files provided by the OpenPKG project.
    It is originally located in the OpenPKG CVS repository.
 
-   o  Web: http://www.openpkg.org/cvsweb/cvsweb.cgi/openpkg-src/
+   o  Web: http://cvs.openpkg.org/openpkg-src/
    o  CVS: openpkg-cvs@cvs.openpkg.org:/e/openpkg/cvs [module openpkg-src]
 
