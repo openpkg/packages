@@ -1,7 +1,7 @@
 Index: gcc/config/i386/sol2.h
 --- gcc/config/i386/sol2.h.orig	2004-06-14 19:31:27 +0200
 +++ gcc/config/i386/sol2.h	2004-06-21 09:53:21 +0200
-@@ -69,6 +69,9 @@
+@@ -78,6 +78,9 @@
  #undef ASM_QUAD
  #endif
  
