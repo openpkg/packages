@@ -39,6 +39,12 @@ Release:      20030606
 %option       with_mysql  no
 %option       with_pam    no
 %option       with_pgsql  no
+%option       with_ldap   no
+
+#   checking option conflicts
+%if "%{with_mysql}" == "yes" && "%{with_pgsql}" == "yes"
+RPM ERROR: with_mysql conflicts with with_pgsql
+%endif
 
 #   list of sources
 Source0:      ftp://ftp.proftpd.net/distrib/source/proftpd-%{version}.tar.bz2
@@ -61,6 +67,10 @@ PreReq:       PAM
 %endif
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql, openssl
+%endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap, openssl
+PreReq:       openldap
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -90,10 +100,23 @@ AutoReqProv:  no
         -e 's;\(\$(BUILD_FTPTOP_OBJS).*\);\1 %{l_ldflags} -lgetopt;g' \
         -e 's;\(\$(BUILD_FTPWHO_OBJS).*\);\1 %{l_ldflags} -lgetopt;g' \
         Makefile.in
-    #   libpq also requires openssl
+%if "%{with_mysql}" == "yes"
+    libs=`mysql_config --libs`
+    #   libmysqlclient may require more libraries
     %{l_shtool} subst \
-        -e 's;-lpq;-lpq -lssl -lcrypto;g' \
+        -e "s;\(-lmysqlclient\);$libs;g" \
+        contrib/mod_sql_mysql.c
+%endif
+    #   libpq also requires openssl
+    #   postgresql also doesn't provide its own inlude subdirectory
+    %{l_shtool} subst \
+        -e 's;\(-lpq\);\1 -lssl -lcrypto;g' \
+        -e 's;^\(#include <\)pgsql/\(libpq-fe.h>.*\)$;\1\2;' \
         contrib/mod_sql_postgres.c
+    #   libldap also requires openssl
+    %{l_shtool} subst \
+        -e 's;\(-llber\);\1 -lssl -lcrypto;g' \
+        contrib/mod_ldap.c
 
 %build
     #   make non-standard "rundir" the same as standard "sysconfdir"
@@ -114,14 +137,13 @@ AutoReqProv:  no
     MOD="$MOD:mod_sql"
 %if "%{with_mysql}" == "yes"
     MOD="$MOD:mod_sql_mysql"
-    MOD_LIB="MOD_LIB:%{l_prefix}/lib/mysql"
 %endif
 %if "%{with_pgsql}" == "yes"
     MOD="$MOD:mod_sql_postgres"
-    %{l_shtool} subst \
-        -e 's;^\(#include <\)pgsql/\(libpq-fe.h>.*\)$;\1\2;' \
-        contrib/mod_sql_postgres.c
 %endif
+%endif
+%if "%{with_ldap}" == "yes"
+    MOD="$MOD:mod_ldap"
 %endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
