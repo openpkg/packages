@@ -33,11 +33,12 @@ Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      4.5.4
-Release:      20030112
+Release:      20030117
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/coreutils/coreutils-%{version}.tar.bz2
 Patch0:       coreutils.patch
+Patch1:       coreutils-dirent.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,7 +66,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
+    %patch0 -p0
+    %patch1 -p0
 
 %build
     CC="%{l_cc}" \
