@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
-Version:      4.05
-Release:      20020622
+Version:      4.10
+Release:      20020722
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/exim-%{version}.tar.bz2
