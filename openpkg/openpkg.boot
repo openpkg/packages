@@ -175,9 +175,9 @@ if [ ".$bs" = .1 ]; then
     sh $tmpdir/.sh
     rm -f $tmpdir/.sh
     sed <$srcdir/aux.wrapsrc.sh >$pkgdir/$name-$version-$release.src.sh \
-        -e "s;@DIR@;$name-$version-$release.src;" -e "s;@TGZ@;$name-$version-$release.src.tar.Z;"
+        -e "s;@DIR@;$name-$version-$release.src;" -e "s;@TGZ@;$name-$version-$release.src.tar;"
     (cd $tmpdir && tar cf - *) |\
-    uuencode $name-$version-$release.src.tar.Z |\
+    uuencode $name-$version-$release.src.tar |\
         dd bs=64000 2>/dev/null >>$pkgdir/$name-$version-$release.src.sh
     rm -rf $tmpdir
     exit 0
@@ -540,7 +540,7 @@ sed <`SOURCE aux.wrapbin.sh` \
     -e "s;@MUID@;$muid;" -e "s;@MGID@;$mgid;" \
     -e "s;@RUID@;$ruid;" -e "s;@RGID@;$rgid;" \
     -e "s;@NUID@;$nuid;" -e "s;@NGID@;$ngid;" \
-    -e "s;@l_prefix@;$prefix;" -e "s;@TGZ@;openpkg-$v.$t.tar.Z;" \
+    -e "s;@l_prefix@;$prefix;" -e "s;@TGZ@;openpkg-$v.$t.tar;" \
     -e "/^@PRE@/r $tmpdir/rpm.pre" |\
     sed -e '/^@PRE@/d' >$dstdir/openpkg-$v.$t.sh
 files=`cat $spec |\
@@ -554,7 +554,7 @@ for dbfile in Basenames Conflictname Group Name Packages Providename \
 done
 ( cd $RPM_BUILD_ROOT$prefix;
   $RPM_BUILD_ROOT$prefix/lib/openpkg/tar --no-recursion -cf - $files) |\
-$l_uuencode openpkg-$v.$t.tar.Z >>$dstdir/openpkg-$v.$t.sh
+$l_uuencode openpkg-$v.$t.tar >>$dstdir/openpkg-$v.$t.sh
 
 #   cleanup
 echo "++ cleaning up"

@@ -2,6 +2,7 @@
 2003
 ====
 
+20030820 name internal bootstrapping tarball just .tar instead of .tar.Z -- it is no longer compressed.
 20030806 fix "rcTmp -f" functionality
 20030805 trick cURL to skip some useless F77 autoconf checks to get it working under NetBSD again
 20030805 allow variables with other characters than A-Z (e.g. LD_LIBRARY_PATH) to be set in %env, too.
