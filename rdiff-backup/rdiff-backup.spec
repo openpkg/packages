@@ -37,7 +37,7 @@ Version:      0.13.4
 Release:      20041109
 
 #   list of sources
-Source0:      http://http://www.nongnu.org/rdiff-backup/rdiff-backup-%{version}.tar.gz
+Source0:      http://www.nongnu.org/rdiff-backup/rdiff-backup-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
