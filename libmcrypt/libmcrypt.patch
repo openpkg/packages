@@ -15,3 +15,14 @@
   for i in $ALG
   do \
 
+--- configure.dist	2003-07-10 23:36:18.000000000 +0200
++++ configure	2003-07-10 23:36:34.000000000 +0200
+@@ -3446,7 +3446,7 @@
+ 
+ 
+ EXTRA_OBJECTS=""
+-ALG=`echo -n $opt_include_algos|sed "s/,/ /g"|sed "s/\n/ /g"`
++ALG=`echo $opt_include_algos|sed "s/,/ /g"|sed "s/\n/ /g"`
+ for i in $ALG
+ do \
+ test -f modules/algorithms/$i.c && EXTRA_OBJECTS="$EXTRA_OBJECTS ../modules/algorithms/$i.lo"
