@@ -26,7 +26,7 @@
 #   package information
 Name:         tiff
 Summary:      Tag Image File Format (TIFF) Image Library
-URL:          http://www.libtiff.org/
+URL:          http://www.remotesensing.org/libtiff/
 Vendor:       Sam Leffler
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      3.7.1
-Release:      20050118
+Release:      20050121
 
 #   package options
 %option       with_cxx  no
