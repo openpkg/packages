@@ -1,0 +1,69 @@
+Index: src/modules/rlm_x99_token/x99_rlm.c
+--- src/modules/rlm_x99_token/x99_rlm.c.orig	2004-02-26 20:04:37 +0100
++++ src/modules/rlm_x99_token/x99_rlm.c	2004-07-22 21:47:04 +0200
+@@ -517,8 +517,8 @@
+ 	    }
+ 
+ 	    /* Fast path if we didn't protect the state. */
+-	    if (!(user_info.card_id & X99_CF_AM))
+-		goto good_state;
++	    if ((user_info.card_id & X99_CF_AM))
++		{ /* defeat gcc "label at end of compound statement" error */
+ 
+ 	    /* Verify the state. */
+ 	    (void) memset(challenge, 0, sizeof(challenge));
+@@ -544,7 +544,7 @@
+ 			"auth: bad state for [%s]: expired", username);
+ 		return RLM_MODULE_REJECT;
+ 	    }
+-good_state:
++        }
+ 	    /* State is good! */
+ 
+ 	} else {
+Index: src/main/radiusd.c
+--- src/main/radiusd.c.orig	2004-05-28 16:42:27 +0200
++++ src/main/radiusd.c	2004-07-22 21:57:29 +0200
+@@ -1443,6 +1443,7 @@
+ 			 *	doing something with it.
+ 			 */
+ 			if (spawn_flag) {
++#ifdef HAVE_PTHREAD_H
+ 				if (!thread_pool_addrequest(request, fun)) {
+ 					/*
+ 					 *	FIXME: Maybe just drop
+@@ -1451,6 +1452,7 @@
+ 					request_reject(request);
+ 					request->finished = TRUE;
+ 				}
++#endif
+ 			} else {
+ 				rad_respond(request, fun);
+ 			}
+Index: src/modules/rlm_ldap/rlm_ldap.c
+--- src/modules/rlm_ldap/rlm_ldap.c.orig	2004-04-30 09:54:56 +0200
++++ src/modules/rlm_ldap/rlm_ldap.c	2004-07-22 23:12:09 +0200
+@@ -193,6 +193,7 @@
+  *      every use of the pthread functions.
+  */
+ #define pthread_mutex_lock(a)
++#define pthread_mutex_trylock(a) 0
+ #define pthread_mutex_unlock(a)
+ #define pthread_mutex_init(a,b)
+ #define pthread_mutex_destroy(a)
+Index: src/modules/rlm_sql/drivers/Makefile.in
+--- src/modules/rlm_sql/drivers/Makefile.in.orig	2003-10-09 06:00:26.000000000 +0200
++++ src/modules/rlm_sql/drivers/Makefile.in	2004-07-23 00:20:38.766269000 +0200
+@@ -18,10 +18,10 @@
+ 
+ common: 
+ 	@[ -d lib/ ] || mkdir lib
+-	@for mod in $(SQL_MODULES); do \
++	@for mod in $(SQL_MODULES) NOOP; do \
+ 		what=$(WHAT_TO_MAKE); \
+ 		[ "$$what" = "all" ] && what="$(TARGET_LIBS)"; \
+ 		echo "Making $$what in $$mod..."; \
+-		(cd $$mod && $(MAKE) $(MFLAGS) $$what) || exit 1;\
++		[ -d $$mod ] || exit 0; (cd $$mod && $(MAKE) $(MFLAGS) $$what) || exit 1;\
+ 	done
+ 
