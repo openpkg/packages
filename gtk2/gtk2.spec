@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_gtk         2.2.2
+%define       V_gtk         2.2.3
 %define       V_gtk_major   2.2
 %define       V_glib_major  2.2
 %define       V_pango_major 1.2
@@ -40,7 +40,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20030709
+Release:      20030827
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
