@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040113
+%define       V_openpkg  20040119
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1100,6 +1100,7 @@ Provides:     openpkg = 1.3.1-1.3.1
 %pre
     #   always performed for upgrades and because it doesn't harm!
     #   [ ".$1" != .1 ] && exit 0
+    set -x
 
     #   this procedure is only usable with root privileges
     #   (for non-root installations it is not required at all)
