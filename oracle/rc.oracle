@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.oracle -- Run-Commands for ORACLE
+##  rc.oracle -- Run-Commands
 ##
 
 %config

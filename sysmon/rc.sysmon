@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.sysmon -- Run-Commands for SYSMON daemon
+##  rc.sysmon -- Run-Commands
 ##
 
 %config

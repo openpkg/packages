@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.samba -- Run-Commands for Samba Daemon
+##  rc.samba -- Run-Commands
 ##
 
 %config

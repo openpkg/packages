@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.monit -- Run-Commands for Monit
+##  rc.monit -- Run-Commands
 ##
 
 %config

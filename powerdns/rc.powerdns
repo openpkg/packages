@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.powerdns -- Run-Commands for PowerDNS DNS-Server
+##  rc.powerdns -- Run-Commands
 ##
 
 %config

@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.arpd -- Run-Commands for ARP daemon
+##  rc.arpd -- Run-Commands
 ##
 
 %config

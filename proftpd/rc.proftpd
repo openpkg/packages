@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.proftpd -- Run-Commands for ProFTPD
+##  rc.proftpd -- Run-Commands
 ##
 
 %config

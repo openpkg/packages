@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.j2ee -- Run-Commands for the Sun Java 2 Platform, Standard Edition
+##  rc.j2ee -- Run-Commands
 ##
 
 %config

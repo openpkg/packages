@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.rt -- RT Administration Run-Commands
+##  rc.rt -- Run-Commands
 ##
 
 %config

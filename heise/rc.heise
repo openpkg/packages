@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.heise -- Run-Commands for heise
+##  rc.heise -- Run-Commands
 ##
 
 %config

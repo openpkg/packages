@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.dcron -- Run-Commands for DCRON Daemon
+##  rc.dcron -- Run-Commands
 ##
 
 %config

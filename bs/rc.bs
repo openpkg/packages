@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.bs -- Run-Commands for Big Sister
+##  rc.bs -- Run-Commands
 ##
 
 %config

@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.cvs -- Run-Commands for CVS pserver Daemon
+##  rc.cvs -- Run-Commands
 ##
 
 %config

@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.pam -- Run-Commands for PAM
+##  rc.pam -- Run-Commands
 ##
 
 %config

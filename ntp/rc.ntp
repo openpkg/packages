@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.ntp -- Run-Commands for NTP Daemon
+##  rc.ntp -- Run-Commands
 ##
 
 %config

@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.tftp-hpa -- Run-Commands for TFTP Daemon
+##  rc.tftp -- Run-Commands
 ##
 
 %config

@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.lmtp2nntp -- Run-Commands for LMTP2NNTP Daemon
+##  rc.lmtp2nntp -- Run-Commands
 ##
 
 %config

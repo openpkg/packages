@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.whoson -- Whoson Administration Run-Commands
+##  rc.whoson -- Run-Commands
 ##
 
 %config

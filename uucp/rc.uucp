@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.uucp -- Run-Commands for UUCP Daemon
+##  rc.uucp -- Run-Commands
 ##
 
 %config

@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.postgresql -- Run-Command for PostgreSQL Database
+##  rc.postgresql -- Run-Commands
 ##
 
 %config

@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.perforce -- Run-Commands for P4 Daemon
+##  rc.perforce -- Run-Commands
 ##
 
 %config

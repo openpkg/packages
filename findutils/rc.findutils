@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.findutils -- Run-Commands for GNU find utilities
+##  rc.findutils -- Run-Commands
 ##
 
 %config

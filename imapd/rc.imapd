@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.imapd -- Run-Commands for IMAP Daemon
+##  rc.imapd -- Run-Commands
 ##
 
 %config

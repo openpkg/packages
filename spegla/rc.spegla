@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.spegla -- Run-Commands for Spegla
+##  rc.spegla -- Run-Commands
 ##
 
 %config

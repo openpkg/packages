@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.ant -- Run-Commands for Apache Ant build tool
+##  rc.ant -- Run-Commands
 ##
 
 %config

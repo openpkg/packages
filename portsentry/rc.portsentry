@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.bind -- Run-Commands for Portsentry Daemon
+##  rc.portsentry -- Run-Commands
 ##
 
 %config

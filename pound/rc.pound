@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.pound -- Run-Commands for Pound Daemon
+##  rc.pound -- Run-Commands
 ##
 
 %config

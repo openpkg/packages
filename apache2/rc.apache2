@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.apache2 -- Run-Commands for Apache 2
+##  rc.apache2 -- Run-Commands
 ##
 
 %config

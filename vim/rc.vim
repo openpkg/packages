@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.vim -- Run-Commands for vim(1)
+##  rc.vim -- Run-Commands
 ##
 
 %env

@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.smtpfeed -- Run-Commands for SMTPfeed Daemon
+##  rc.smtpfeed -- Run-Commands
 ##
 
 %config

@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.pks -- Run-Commands for PKS Daemon
+##  rc.pks -- Run-Commands
 ##
 
 %config

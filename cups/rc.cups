@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.teapop -- Run-Commands for CUPS
+##  rc.cups -- Run-Commands
 ##
 
 %config

@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.squid -- Run-Commands for Squid
+##  rc.squid -- Run-Commands
 ##
 
 %config

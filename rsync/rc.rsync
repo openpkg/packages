@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.rsync -- OpenPKG run-commands
+##  rc.rsync -- Run-Commands
 ##
 
 %config

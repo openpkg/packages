@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.tomcat -- Run-Commands for Tomcat 4.x
+##  rc.tomcat4 -- Run-Commands
 ##
 
 %config

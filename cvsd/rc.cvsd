@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.cvsd -- Run-Commands for CVS Daemon
+##  rc.cvsd -- Run-Commands
 ##
 
 %config

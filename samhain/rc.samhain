@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.samhain -- Run-Commands for SAMHAIN
+##  rc.samhain -- Run-Commands
 ##
 
 %config

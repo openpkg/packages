@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.inn -- Run-Commands for INN Daemon
+##  rc.inn -- Run-Commands
 ##
 
 %config

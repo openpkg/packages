@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.djbdns -- djbdns Run-Commands
+##  rc.djbdns -- Run-Commands
 ##
 
 %config

@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.x11 -- Run-Commands for X11
+##  rc.x11 -- Run-Commands
 ##
 
 %config

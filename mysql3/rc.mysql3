@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.mysql3 -- Run-Command for MySQL3 Database
+##  rc.mysql3 -- Run-Commands
 ##
 
 %config

@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.dss -- Run-Commands for Darwin Streaming Server
+##  rc.dss -- Run-Commands
 ##
 
 %config

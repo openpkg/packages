@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.pureftpd -- Run-Commands for PureFTPD
+##  rc.pureftpd -- Run-Commands
 ##
 
 %config

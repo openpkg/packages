@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.portfwd -- Run-Commands for portfwd daemon
+##  rc.portfwd -- Run-Commands
 ##
 
 %config

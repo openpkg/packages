@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.j2se14 -- Run-Commands for J2SE 1.4
+##  rc.j2se14 -- Run-Commands
 ##
 
 %config

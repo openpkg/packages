@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.qpopper -- Run-Commands for QPopper Daemon
+##  rc.qpopper -- Run-Commands
 ##
 
 %config
