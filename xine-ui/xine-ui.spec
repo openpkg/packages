@@ -29,7 +29,7 @@ Summary:      Media Player User Interface
 URL:          http://www.xinehq.de/
 Vendor:       Guenter Bartsch et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Video
 License:      GPL
 Version:      0.9.20
