@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      Commercial
 Version:      %{V_real}
-Release:      20030618
+Release:      20030711
 
 #   list of sources
 Source0:      ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/linux-%{V_comp}.tar.gz
@@ -117,6 +117,11 @@ AutoReqProv:  no
                 $RPM_BUILD_ROOT%{l_prefix}/libexec/acroread/Reader/intellinux/bin/*
             ;;
     esac
+
+    #   FIXME mlelstv
+    #   -- this DLL contains a buffer overflow in acroread-5.07
+    #   http://www.securityfocus.org/archive/1/328649/2003-07-08/2003-07-14/0
+    rm -f %RPM_BUILD_ROOT%{l_prefix}/libexec/acroread/Reader/intellinux/plug_ins/wwwlink.api
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
