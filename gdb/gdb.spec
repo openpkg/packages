@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Development
 License:      GPL
 Version:      6.3
-Release:      20041209
+Release:      20041210
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       gdb.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, libiconv, make, flex
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, libiconv, make, flex, m4
 PreReq:       OpenPKG, openpkg >= 20040130, ncurses, libiconv
 AutoReq:      no
 AutoReqProv:  no
