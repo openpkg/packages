@@ -12,5 +12,5 @@ ident (ssh(d|-.+)?|scp|sftp(-server)?)/.+ q{
             append=1, perm=0644
         )
     }
-}
+};
 
