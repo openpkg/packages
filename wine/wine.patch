@@ -21,3 +21,15 @@
  y.tab.c y.tab.h: sql.y
  	$(YACC) -d -t $(SRCDIR)/sql.y
  
+--- scheduler/pthread.c.orig	2003-09-11 03:09:09.000000000 +0200
++++ scheduler/pthread.c	2003-09-12 11:18:49.000000000 +0200
+@@ -156,7 +156,9 @@
+     initial_descr.cancel_type  = PTHREAD_CANCEL_ASYNCHRONOUS;
+     writejump( "__errno_location", __errno_location );
+     writejump( "__h_errno_location", __h_errno_location );
++#if !defined(__FreeBSD__)
+     writejump( "__res_state", __res_state );
++#endif
+     if (libc_uselocale) libc_uselocale( -1 /*LC_GLOBAL_LOCALE*/ );
+ }
+ 

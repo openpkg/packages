@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        X11
 License:      LGPL
-Version:      20030813
-Release:      20030815
+Version:      20030911
+Release:      20030912
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/ALPHA/wine/development/Wine-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       wine.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, X11, xpm, perl, gcc, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030717, X11, xpm, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, xpm, perl, gcc, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20030909, X11, xpm, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,8 +65,8 @@ AutoReqProv:  no
     %patch -p0
 
     #   pre-check the build platform in advance
-    case "%{l_target}" in
-        *x86-linux* | *x86-freebsd* | *x86-netbsd* | *x86-solaris* ) ;;
+    case "%{l_platform -t}" in
+        *i?86-linux* | *i?86-freebsd* | *i?86-netbsd* | *i?86-sunos* ) ;;
         * ) echo "Linux/FreeBSD/NetBSD/Solaris on Intel x86 supported only"; exit 1 ;;
     esac
 
