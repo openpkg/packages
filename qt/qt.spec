@@ -35,6 +35,10 @@ License:      GPL
 Version:      3.2.0
 Release:      20030729
 
+#   package options
+%option       with_pgsql    no
+%option       with_mysql    no
+
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
 
@@ -43,6 +47,14 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc
 PreReq:       OpenPKG, openpkg >= 20030103, X11
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
+%endif
+%if "%{with_mysql}" == "yes"
+BuildPreReq:  mysql
+PreReq:       mysql
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -86,13 +98,18 @@ AutoReqProv:  no
 
     #   special trolltech configuration
     echo "yes" | ./configure \
+%if "%{with_pgsql}" == "yes"
+        -qt-sql-psql \
+%endif
+%if "%{with_mysql}" == "yes"
+        -qt-sql-mysql \
+%endif
         -platform $oscomp \
         -prefix %{l_prefix} \
         -docdir %{l_prefix}/share/qt/doc \
         -datadir %{l_prefix}/share/qt/data \
         -release -static -stl -sm -qt-zlib \
         -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
-        -qt-sql-psql -qt-sql-odbc -qt-sql-mysql \
         -no-nis -no-cups -no-nas-sound -no-xinerama \
         -no-xrender -no-xft -no-tablet -no-xkb \
         -no-thread
@@ -105,13 +122,18 @@ AutoReqProv:  no
 
     #   run configure a second time to get threaded libs as well
     echo "yes" | ./configure \
+%if "%{with_pgsql}" == "yes"
+        -qt-sql-psql \
+%endif
+%if "%{with_mysql}" == "yes"
+        -qt-sql-mysql \
+%endif
         -platform $oscomp \
         -prefix %{l_prefix} \
         -docdir %{l_prefix}/share/qt/doc \
         -datadir %{l_prefix}/share/qt/data \
         -release -static -stl -sm -qt-zlib \
         -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
-        -qt-sql-psql -qt-sql-odbc -qt-sql-mysql \
         -no-nis -no-cups -no-nas-sound -no-xinerama \
         -no-xrender -no-xft -no-tablet -no-xkb \
         -thread
