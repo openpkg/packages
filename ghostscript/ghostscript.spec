@@ -140,6 +140,7 @@ AutoReqProv:  no
     done
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/ps2pdf13 \
        $RPM_BUILD_ROOT%{l_prefix}/bin/ps2pdf
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/ps2pdf13.1
     for prg in fixmswrd.pl lprsetup.sh pj-gs.sh pv.sh sysvlp.sh unix-lpr.sh; do
         rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$prg
     done
