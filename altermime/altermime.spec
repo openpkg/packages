@@ -30,11 +30,11 @@ URL:          http://www.pldaniels.com/altermime/
 Vendor:       PLD Software
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      0.3.5
-Release:      20040918
+Release:      20041011
 
 #   list of sources
 Source0:      http://www.pldaniels.com/altermime/altermime-%{version}.tar.gz
