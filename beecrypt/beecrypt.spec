@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      LGPL
 Version:      3.1.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog beecrypt = {
-        version   = 3.1.0
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/beecrypt/
         regex     = beecrypt-(__VER__)\.tar\.gz
     }

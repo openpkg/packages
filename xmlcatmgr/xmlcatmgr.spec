@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SGML
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/xmlcatmgr/xmlcatmgr-%{V_dist}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog xmlcatmgr = {
-        version   = 2.0beta1
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/xmlcatmgr/
         regex     = xmlcatmgr-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.7
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog unixodbc = {
-        version   = 2.2.7
+        version   = %{version}
         url       = http://www.unixodbc.org/download.html
         regex     = unixODBC-(__VER__)\.tar\.gz
       dlexplicit = http://www.unixodbc.org/unixODBC-(__VER__)\.tar\.gz

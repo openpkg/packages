@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Compression
 License:      GPL
 Version:      1.3.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog gzip = {
-        version   = 1.3.5
+        version   = %{version}
         url       = ftp://alpha.gnu.org/gnu/gzip/
         regex     = gzip-(__VER__)\.tar(\.gz)?
     }

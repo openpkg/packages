@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Utility
 License:      GPL
 Version:      2.5.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/patch/patch-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog patch:alpha = {
-        version   = 2.5.9
+        version   = %{version}
         url       = ftp://alpha.gnu.org/gnu/patch/
         regex     = patch-(__VER__)\.tar\.gz
     }

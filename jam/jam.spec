@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Development
 License:      Freely distributable
 Version:      2.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.perforce.com/pub/jam/jam-%{version}.tar
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog jam = {
-        version   = 2.5
+        version   = %{version}
         url       = ftp://ftp.perforce.com/pub/jam/
         regex     = jam-(__VER__)\.tar
     }

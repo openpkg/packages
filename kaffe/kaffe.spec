@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.1.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.kaffe.org/pub/kaffe/v1.1.x-development/kaffe-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog kaffe = {
-        version   = 1.1.3
+        version   = %{version}
         url       = ftp://ftp.kaffe.org/pub/kaffe/v1.1.x-development/
         regex     = kaffe-(__VER__)\.tar\.gz
     }

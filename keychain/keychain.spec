@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.0.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://gentoo.oregonstate.edu/distfiles/keychain-%{version}.tar.bz2
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog keychain = {
-        version   = 2.0.3
+        version   = %{version}
         url       = http://www.gentoo.org/projects/keychain/
         regex     = keychain-(__VER__)\.tar\.bz2
     }

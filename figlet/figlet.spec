@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Text
 License:      BSD
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.plig.org/pub/figlet/program/unix/figlet%{V_orig}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog figlet = {
-        version   = 221
+        version   = %{V_orig}
         url       = ftp://ftp.plig.org/pub/figlet/program/unix/
         regex     = figlet(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/doclifter/doclifter-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog doclifter = {
-        version   = 1.6
+        version   = %{version}
         url       = http://www.catb.org/~esr/doclifter/
         regex     = doclifter-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      2.10c
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.eecs.harvard.edu/pub/nr/noweb-%{version}.tgz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog noweb = {
-        version   = 2.10c
+        version   = %{version}
         url       = ftp://ftp.eecs.harvard.edu/pub/nr/
         regex     = noweb-(__VER__)\.tgz
     }

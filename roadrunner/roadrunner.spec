@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      OSI
 Version:      0.9.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.codefactory.se/pub/RoadRunner/source/roadrunner/roadrunner-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog roadrunner = {
-        version   = 0.9.1
+        version   = %{version}
         url       = ftp://ftp.codefactory.se/pub/RoadRunner/source/roadrunner/
         regex     = roadrunner-(__VER__)\.tar\.gz
     }

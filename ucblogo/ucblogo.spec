@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Interpreter
 License:      GPL
 Version:      5.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://anarres.cs.berkeley.edu/pub/ucblogo/ucblogo-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog ucblogo = {
-        version   = 5.3
+        version   = %{version}
         url       = ftp://anarres.cs.berkeley.edu/pub/ucblogo/
         regex     = ucblogo-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.22
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_xpm  no
@@ -67,7 +67,7 @@ AutoReqProv:  no
 
 %track
     prog gd = {
-        version   = 2.0.22
+        version   = %{version}
         url       = http://www.boutell.com/gd/http/
         regex     = gd-(__VER__)\.tar\.gz
     }

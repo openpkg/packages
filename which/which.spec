@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      2.16
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~carlo17/which/which-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog which = {
-        version   = 2.16
+        version   = %{version}
         url       = http://www.xs4all.nl/~carlo17/which/
         regex     = which-(__VER__)\.tar\.gz
     }

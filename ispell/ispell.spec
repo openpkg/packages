@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Text
 License:      BSD
 Version:      %{V_ispell}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz
@@ -64,12 +64,12 @@ AutoReqProv:  no
 
 %track
     prog ispell = {
-        version   = 3.2.06
+        version   = %{version}
         url       = http://fmg-www.cs.ucla.edu/geoff/tars/
         regex     = ispell-(__VER__)\.tar\.gz
     }
     prog ispell:igerman98 = {
-        version   = 20030222
+        version   = %{V_igerman98}
         url       = http://lisa.goe.net/~bjacke/igerman98/dict/
         regex     = igerman98-(__VER__)\.tar\.bz2
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        SGML
 License:      GPL
 Version:      1.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/OpenSP-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog opensp = {
-        version   = 1.5
+        version   = %{version}
         url       = http://download.sourceforge.net/openjade/
         regex     = OpenSP-(\d+\.\d+)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.1
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_ex  no
@@ -65,7 +65,7 @@ AutoReqProv:  no
 
 %track
     prog al = {
-        version   = 0.9.1
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/lib/al/
         regex     = al-(__VER__)\.tar\.gz
     }

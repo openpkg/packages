@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.0.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://gopher.quux.org:70/devel/offlineimap/offlineimap_%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog offlineimap = {
-        version   = 4.0.0
+        version   = %{version}
         url       = http://gopher.quux.org:70/devel/offlineimap
         regex     = offlineimap_(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Development
 License:      GPL
 Version:      %{V_latest}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source1:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog autoconf = {
-        version   = 2.59
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/autoconf/
         regex     = autoconf-(__VER__)\.tar\.gz
     }

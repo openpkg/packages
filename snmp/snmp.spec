@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      5.0.9
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl      yes
@@ -77,7 +77,7 @@ AutoReqProv:  no
 %track
     prog snmp = {
         comment   = "rse: 5.1: contains network structure fiddling which breaks under FreeBSD4"
-        version   = 5.0.9
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/net-snmp/
         regex     = net-snmp-(\d+\.\d+\.\d+[a-z]?)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      12.17.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog sox = {
-        version   = 12.17.4
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/sourceforge/sox/
         regex     = sox-(__VER__)\.tar\.gz
     }

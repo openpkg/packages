@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/transfig.%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog transfig = {
-        version   = 3.2.4
+        version   = %{version}
         url       = http://www.xfig.org/xfigdist/
         regex     = transfig\.(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      4.6.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/global/global-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog global = {
-        version   = 4.6.1
+        version   = %{version}
         url       = ftp://ftp.gnu.org/pub/gnu/global/
         regex     = global-(__VER__)\.tar\.gz
     }

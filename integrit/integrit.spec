@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/integrit/integrit-%{version}.tar.gz
@@ -74,7 +74,7 @@ AutoReqProv:  no
 
 %track
     prog integrit = {
-        version   = 3.02.00
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/integrit/
         regex     = integrit-(__VER__)\.tar\.gz
     }

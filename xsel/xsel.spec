@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      X11
 Version:      0.04.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.niksula.cs.hut.fi/~vherva/xsel/xsel.c
@@ -57,7 +57,7 @@ AutoReqProv:  no
     prog xsel = {
         disabled
         comment   = "rse: author does not provide versioned distribution files"
-        version   = 0.04.1
+        version   = %{version}
         url       = http://www.niksula.cs.hut.fi/~vherva/xsel/
         regex     = xsel.c
     }

@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -70,19 +70,19 @@ AutoReqProv:  no
 
 %track
     prog ncurses = {
-        version   = 5.3
+        version   = %{V_base}
         url       = ftp://invisible-island.net/ncurses/
         regex     = ncurses-(__VER__)\.tar\.gz
     }
     prog ncurses:patchbase = {
-        version   = 20040110
+        version   = %{V_patch0}
         url       = ftp://invisible-island.net/ncurses/
         regex     = (\d+\.\d+)
         url       = ftp://invisible-island.net/ncurses/__NEWVER__/
         regex     = patch-__NEWVER__-(\d+)\.sh(\.gz)?
     }
     prog ncurses:patchset = {
-        version   = 20040131
+        version   = %{V_patch4}
         url       = ftp://invisible-island.net/ncurses/
         regex     = (\d+\.\d+)
         url       = ftp://invisible-island.net/ncurses/__NEWVER__/

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      0.6.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://as.is.eu.cw.com/source/as-cui-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog as-cui = {
-        version   = 0.6.5
+        version   = %{version}
         url       = http://as.is.eu.cw.com/source/
         regex     = as-cui-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      %{V_mkisofs}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{V_cdrtools}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog mkisofs:cdrtools = {
-        version   = 2.00.3
+        version   = %{V_cdrtools}
         url       = ftp://ftp.berlios.de/pub/cdrecord/
         regex     = cdrtools-(__VER__)\.tar\.gz
     }

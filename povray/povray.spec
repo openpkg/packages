@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Povray
 Version:      3.50c
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.povray.org/pub/povray/Official/Unix/povuni_s.tgz
@@ -57,7 +57,7 @@ AutoReqProv:  no
     prog povray = {
         disabled
         comment   = "rse: non-versioned tarball available only"
-        version   = 3.50c
+        version   = %{version}
         url       = ftp://ftp.povray.org/pub/povray/Official/Unix/
         regex     = povuni_s.tgz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      2.6.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz
@@ -67,7 +67,7 @@ AutoReqProv:  no
 
 %track
     prog mcrypt = {
-        version   = 2.6.4
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/mcrypt/
         regex     = mcrypt-(__VER__)\.tar\.gz
     }

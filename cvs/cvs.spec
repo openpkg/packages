@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_fsl         yes
@@ -85,12 +85,12 @@ AutoReqProv:  no
 
 %track
     prog cvs = {
-        version   = 1.12.5
+        version   = %{version}
         url       = http://ccvs.cvshome.org/servlets/ProjectDownloadList
         regex     = cvs-(__VER__)\.tar\.bz2
     }
     prog cvs:cvslock = {
-        version   = 0.2
+        version   = %{V_cvslock}
         url       = ftp://riemann.iam.uni-bonn.de/pub/users/roessler/cvslock/
         regex     = cvslock-(__VER__)\.tar\.gz
     }

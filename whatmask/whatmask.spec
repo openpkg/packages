@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://moog.laffeycomputer.com:8080/whatmask-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog whatmask = {
-        version   = 1.2
+        version   = %{version}
         url       = http://www.laffeycomputer.com/whatmask.html
         regex     = whatmask-(__VER__)\.tar\.gz
     }

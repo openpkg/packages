@@ -39,8 +39,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Zlib-%{V_compress_zlib}.tar.gz
@@ -67,22 +67,22 @@ AutoReqProv:  no
 
 %track
     prog perl-comp:Compress-Bzip2 = {
-        version   = 1.00
+        version   = %{V_compress_bzip2}
         url       = http://www.cpan.org/modules/by-module/Compress/
         regex     = Compress-Bzip2-(__VER__)\.tar\.gz
     }
     prog perl-comp:Compress-LZO = {
-        version   = 1.08
+        version   = %{V_compress_lzo}
         url       = http://www.cpan.org/modules/by-module/Compress/
         regex     = Compress-LZO-(__VER__)\.tar\.gz
     }
     prog perl-comp:Compress-Zlib = {
-        version   = 1.33
+        version   = %{V_compress_zlib}
         url       = http://www.cpan.org/modules/by-module/Compress/
         regex     = Compress-Zlib-(__VER__)\.tar\.gz
     }
     prog perl-comp:IO-Zlib = {
-        version   = 1.01
+        version   = %{V_io_zlib}
         url       = http://www.cpan.org/modules/by-module/IO/
         regex     = IO-Zlib-(__VER__)\.tar\.gz
     }

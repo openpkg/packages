@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      2.9.15
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl   yes
@@ -86,7 +86,7 @@ Conflicts:    bind, bind8
 
 %track
     prog powerdns = {
-        version   = 2.9.15
+        version   = %{version}
         url       = http://downloads.powerdns.com/releases/
         regex     = pdns-(__VER__)\.tar\.gz
     }

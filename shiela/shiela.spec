@@ -34,7 +34,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      1.0.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog shiela = {
-        version   = 1.0.4
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/tool/shiela/
         regex     = shiela-(__VER__)\.tar\.gz
     }

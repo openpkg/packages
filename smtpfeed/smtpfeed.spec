@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.18
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_fsl yes
@@ -66,7 +66,7 @@ AutoReqProv:  no
 %track
     prog smtpfeed = {
         comment   = "thl: master site down and only known mirror is netsw!"
-        version   = 1.18
+        version   = %{version}
         url       = ftp://ftp.kyoto.wide.ad.jp/pub/mail/smtpfeed/
         regex     = smtpfeed-(__VER__)\.tar\.gz
     }

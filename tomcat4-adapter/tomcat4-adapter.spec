@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      4.1.29
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.apache.org/dist/jakarta/tomcat-4/v%{version}/src/jakarta-tomcat-connectors-%{version}-src.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog tomcat4-adapter = {
-        version   = 4.1.29
+        version   = %{version}
         url       = http://www.apache.org/dist/jakarta/tomcat-4/
         regex     = (v\d+\.\d+\.\d+)
         url       = http://www.apache.org/dist/jakarta/tomcat-4/__NEWVER__/src/

@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_expect_tar}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz
@@ -70,12 +70,12 @@ AutoReqProv:  no
 
 %track
     prog expect:expect = {
-        version   = 5.40.0
+        version   = %{version}
         url       = http://expect.nist.gov/src/
         regex     = expect-(__VER__)\.tar\.gz
     }
     prog expect:tcl = {
-        version   = 8.4.5
+        version   = %{V_tcl}
         url       = ftp://ftp.scriptics.com/pub/tcl/tcl8_4/
         regex     = tcl(__VER__)-src\.tar\.gz
     }

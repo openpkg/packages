@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      1.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://regexps.srparish.net/src/tla/tla-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog tla = {
-        version   = 1.1
+        version   = %{version}
         url       = http://regexps.srparish.net/src/tla/
         regex     = tla-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }

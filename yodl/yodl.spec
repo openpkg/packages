@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.31.18
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.lilypond.org/pub/yodl/development/yodl-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog yodl = {
-        version   = 1.31.18
+        version   = %{version}
         url       = ftp://ftp.lilypond.org/pub/yodl/development/
         regex     = yodl-(__VER__)\.tar\.gz
     }

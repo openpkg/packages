@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL/Artistic
 Version:      2.63
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -68,7 +68,7 @@ AutoReqProv:  no
 
 %track
     prog spamassassin = {
-        version   = 2.63
+        version   = %{version}
         url       = http://www.spamassassin.org/released/
         regex     = Mail-SpamAssassin-(__VER__)\.tar\.gz
     }

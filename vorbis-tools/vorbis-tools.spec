@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Audio
 License:      GPL
 Version:      %{V_tools}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.vorbis.com/files/%{V_whole}/unix/vorbis-tools-%{V_tools}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog vorbis-tools = {
-        version   = 1.0.1
+        version   = %{V_tools}
         url       = http://www.vorbis.com/files/
         regex     = (\d+\.\d+(\.\d+))
         url       = http://www.vorbis.com/files/__NEWVER__/unix/

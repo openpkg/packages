@@ -34,7 +34,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      6.0.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %track
     prog amd = {
-        version   = 6.0.9
+        version   = %{version}
         url       = ftp://ftp.am-utils.org/pub/am-utils/
         regex     = am-utils-(6\.0\.\d+)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.24
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.dwheeler.com/flawfinder/flawfinder-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog flawfinder = {
-        version   = 1.24
+        version   = %{version}
         url       = http://www.dwheeler.com/flawfinder/
         regex     = flawfinder-(__VER__)\.tar\.gz
     }

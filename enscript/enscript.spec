@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Converter
 License:      GPL
 Version:      1.6.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/enscript/enscript-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog enscript = {
-        version   = 1.6.1
+        version   = %{version}
         url       = ftp://ftp.gnu.org/pub/gnu/enscript/
         regex     = enscript-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Text
 License:      MPL
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/saxon/saxon%{V_real}.zip
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog saxon = {
-        version   = 6_5_3
+        version   = %{V_real}
         url       = http://prdownloads.sourceforge.net/saxon/
         regex     = saxon(6[\d_]+)\.zip
     }

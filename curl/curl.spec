@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      7.11.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://curl.haxx.se/download/curl-%{version}.tar.bz2
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog curl = {
-        version   = 7.11.0
+        version   = %{version}
         url       = http://curl.haxx.se/download/
         regex     = curl-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      1.1.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xdelta/xdelta-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog xdelta = {
-        version   = 1.1.3
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/xdelta/
         regex     = xdelta-(\d+\.\d+\.\d+)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Converter
 License:      GPL
 Version:      1.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/mpack/mpack-%{version}-src.tar.Z
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog mpack = {
-        version   = 1.5
+        version   = %{version}
         url       = ftp://ftp.andrew.cmu.edu/pub/mpack/
         regex     = mpack-(__VER__)-src\.tar\.Z
     }

@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Network
 License:      BSD
 Version:      0.8.7
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -66,7 +66,7 @@ AutoReqProv:  no
 
 %track
     prog vrrpd = {
-        version   = 0.8.7
+        version   = %{version}
         url       = http://www.bsdshell.net/hut_fvrrpd.html
         regex     = freevrrpd-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Compiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://cs.ru.ac.za/pub/coco/cocorc%{V_real}.tgz
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %track
     prog cocor = {
-        version   = 17
+        version   = %{V_real}
         url       = ftp://cs.ru.ac.za/pub/coco/
         regex     = cocorc(__VER__)\.tgz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      4.5.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/strace/strace-%{version}.tar.bz2
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog strace = {
-        version   = 4.5.1
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/strace/
         regex     = strace-(__VER__)\.tar\.bz2
     }

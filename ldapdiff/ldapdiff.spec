@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      1.0.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://webtomware.rhoen.de/ldapdiff-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog ldapdiff = {
-        version   = 1.0.0
+        version   = %{version}
         url       = http://webtomware.rhoen.de/
         regex     = ldapdiff-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      0.9.6
-Release:      20040206
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -66,7 +66,7 @@ AutoReqProv:  no
 
 %track
     prog pks = {
-        version   = 0.9.6
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/pks/
         regex     = pks-(__VER__)\.tar\.gz
     }

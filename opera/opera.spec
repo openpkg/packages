@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_real}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_comp}/final/en/static/opera-%{V_real}-%{V_date}-static-qt.i386.freebsd-en.tar.bz2
@@ -59,17 +59,17 @@ AutoReqProv:  no
 
 %track
     prog opera:freebsd = {
-        version   = 723
+        version   = %{V_comp}
         url       = ftp://ftp.opera.com/pub/opera/unix/freebsd/
         regex     = (\d\d\d)
     }
     prog opera:linux = {
-        version   = 723
+        version   = %{V_comp}
         url       = ftp://ftp.opera.com/pub/opera/linux/
         regex     = (\d\d\d)
     }
     prog opera:solaris = {
-        version   = 723
+        version   = %{V_comp}
         url       = ftp://ftp.opera.com/pub/opera/unix/solaris/
         regex     = (\d\d\d)
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      2.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://atrey.karlin.mff.cuni.cz/~clock/twibright/links/download/links-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog links = {
-        version   = 2.0
+        version   = %{version}
         url       = http://atrey.karlin.mff.cuni.cz/~clock/twibright/links/download/
         regex     = links-(\d+\.\d+(\.\d+)?)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      5.7
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog rcs = {
-        version   = 5.7
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/rcs/
         regex     = rcs-(__VER__)\.tar\.gz
     }

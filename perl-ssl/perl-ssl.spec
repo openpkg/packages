@@ -38,8 +38,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net_ssleay}.tar.gz
@@ -62,17 +62,17 @@ AutoReqProv:  no
 
 %track
     prog perl-ssl:Crypt-SSLeay = {
-        version   = 0.51
+        version   = %{V_crypt_ssleay}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-SSLeay-(__VER__)\.tar\.gz
     }
     prog perl-ssl:IO-Socket-SSL = {
-        version   = 0.901
+        version   = %{V_io_socket_ssl}
         url       = http://www.cpan.org/modules/by-module/IO/
         regex     = IO-Socket-SSL-(__VER__)\.tar\.gz
     }
     prog perl-ssl:Net-SSLeay = {
-        version   = 1.25
+        version   = %{V_net_ssleay}
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net_SSLeay.pm-(__VER__)\.tar\.gz
     }

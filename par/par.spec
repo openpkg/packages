@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Text
 License:      PD/BSD-style
 Version:      %{V_real}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.nicemice.net/par/Par%{V_comp}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog par = {
-        version   = 152
+        version   = %{V_comp}
         url       = http://www.nicemice.net/par/
         regex     = Par(__VER__)\.tar\.gz
     }

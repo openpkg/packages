@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      4.1.0
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://prtr-13.ucsc.edu/pub/libungif/giflib-%{version}.tar.gz
@@ -60,14 +60,14 @@ AutoReqProv:  no
     prog giflib:giflib = {
         disabled
         comment   = "rse: URL valid according to homepage, but FTP server empty"
-        version   = 4.1.0
+        version   = %{version}
         url       = ftp://prtr-13.ucsc.edu/pub/libungif/
         regex     = giflib-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog giflib:libungif = {
         disabled
         comment   = "rse: URL valid according to homepage, but FTP server empty"
-        version   = 4.1.0
+        version   = %{version}
         url       = ftp://prtr-13.ucsc.edu/pub/libungif/
         regex     = libungif-(\d+\.\d+\.\d+)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      4.1.20
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog findutils = {
-        version   = 4.1.20
+        version   = %{version}
         url       = ftp://alpha.gnu.org/gnu/findutils/
         regex     = findutils-(__VER__)\.tar\.gz
     }

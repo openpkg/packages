@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD-style
 Version:      1.4.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog tcpreplay = {
-        version   = 1.4.6
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/tcpreplay/
         regex     = tcpreplay-(\d+\.\d+\.\d+)\.tar\.gz
     }

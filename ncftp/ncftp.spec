@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      3.1.7
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ncftp.com/ncftp/ncftp-%{version}-src.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog ncftp = {
-        version   = 3.1.7
+        version   = %{version}
         url       = ftp://ftp.ncftp.com/ncftp/
         regex     = ncftp-(__VER__)-src\.tar\.gz
     }

@@ -44,8 +44,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
@@ -74,32 +74,32 @@ AutoReqProv:  no
 
 %track
     prog perl-conv:Convert-ASN1 = {
-        version   = 0.18
+        version   = %{V_convert_asn1}
         url       = http://www.cpan.org/modules/by-module/Convert/
         regex     = Convert-ASN1-(__VER__)\.tar\.gz
     }
     prog perl-conv:Convert-BER = {
-        version   = 1.3101
+        version   = %{V_convert_ber}
         url       = http://www.cpan.org/modules/by-module/Convert/
         regex     = Convert-BER-(__VER__)\.tar\.gz
     }
     prog perl-conv:Convert-EBCDIC = {
-        version   = 0.06
+        version   = %{V_convert_ebcdic}
         url       = http://www.cpan.org/modules/by-module/Convert/
         regex     = Convert-EBCDIC-(__VER__)\.tar\.gz
     }
     prog perl-conv:Convert-Scalar = {
-        version   = 0.1e
+        version   = %{V_convert_scalar}
         url       = http://www.cpan.org/modules/by-module/Convert/
         regex     = Convert-Scalar-(__VER__)\.tar\.gz
     }
     prog perl-conv:Convert-Units = {
-        version   = 0.43
+        version   = %{V_convert_units}
         url       = http://www.cpan.org/modules/by-module/Convert/
         regex     = Convert-Units-(__VER__)\.tar\.gz
     }
     prog perl-conv:Convert-UUlib = {
-        version   = 1.0
+        version   = %{V_convert_uulib}
         url       = http://www.cpan.org/modules/by-module/Convert/
         regex     = Convert-UUlib-(__VER__)\.tar\.gz
     }

@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog pango = {
-        version   = 1.2.5
+        version   = %{version}
         url       = ftp://ftp.gtk.org/pub/gtk/
         regex     = (v2\.[246])
         url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/

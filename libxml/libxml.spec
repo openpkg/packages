@@ -34,7 +34,7 @@ Class:        BASE
 Group:        SGML
 License:      LGPL
 Version:      2.6.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog libxml = {
-        version   = 2.6.5
+        version   = %{version}
         url       = ftp://xmlsoft.org/
         regex     = libxml2-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.2.12
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ibr.cs.tu-bs.de/pub/local/scli/scli-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog scli = {
-        version   = 0.2.12
+        version   = %{version}
         url       = ftp://ftp.ibr.cs.tu-bs.de/pub/local/scli/
         regex     = scli-(__VER__)\.tar\.gz
     }

@@ -40,7 +40,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_cxx       yes
@@ -86,19 +86,19 @@ Provides:     gcc = %{version}-%{release}
 
 %track
     prog gcc = {
-        version   = 3.3.2
+        version   = %{version}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
         regex     = ((\d+\.)+\d+)
         url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
         regex     = gcc-(__VER__)\.tar\.bz2
     }
     prog gcc:bounds = {
-        version   = 3.3.2-1.00
+        version   = %{V_bounds}
         url       = http://web.inter.nl.net/hcc/Haj.Ten.Brugge/
         regex     = bounds-checking-gcc-(__VER__).patch.bz2
     }
     prog gcc:spp = {
-        version   = 3.3-7
+        version   = %{V_ssp}
         url       = http://www.trl.ibm.com/projects/security/ssp/
         regex     = protector-(__VER__).tar.gz
     }

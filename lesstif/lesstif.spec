@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      LGPL
 Version:      0.93.94
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog lesstif = {
-        version   = 0.93.94
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/lesstif/
         regex     = lesstif-(__VER__)\.tar\.gz
     }

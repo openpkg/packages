@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      1.10
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_x11   yes
@@ -65,7 +65,7 @@ AutoReqProv:  no
 
 %track
     prog graphviz = {
-        version   = 1.10
+        version   = %{version}
         url       = http://www.graphviz.org/pub/graphviz/ARCHIVE/
         regex     = graphviz-(\d+\.\d+(\.\d+)*)\.tar.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      4.6.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/mc-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog mc = {
-        version   = 4.6.0
+        version   = %{version}
         url       = http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/
         regex     = mc-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }

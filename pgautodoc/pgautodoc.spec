@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Misc
 License:      BSD
 Version:      1.21
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.rbt.ca/autodoc/binaries/postgresql_autodoc-%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog pgautodoc = {
-        version   = 1.21
+        version   = %{version}
         url       = http://www.rbt.ca/autodoc/releasenotes.html
         regex     = postgresql_autodoc-(\d+.\d+)\.tar\.gz
     }

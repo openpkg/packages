@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog libidl = {
-        version   = 0.8.3
+        version   = %{version}
         url       = ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/
         regex     = (\d+\.\d+(\.\d+)*)\b
         url       = ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/__NEWVER__/

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      4.1.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://fast.cs.utah.edu/pub/skill/skill-%{version}.tgz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog skill = {
-        version   = 4.1.1
+        version   = %{version}
         url       = ftp://fast.cs.utah.edu/pub/skill/
         regex     = skill-(__VER__)\.tgz
     }

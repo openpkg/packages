@@ -34,7 +34,7 @@ Class:        BASE
 Group:        System
 License:      MIT-style
 Version:      6.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog gc = {
-        version   = 6.2
+        version   = %{version}
         url       = http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/
         regex     = gc(\d+\.\d+)\.tar\.gz
     }

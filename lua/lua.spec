@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      MIT
 Version:      5.0.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.lua.org/ftp/lua-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog lua = {
-        version   = 5.0.1
+        version   = %{version}
         url       = http://www.lua.org/ftp/
         regex     = lua-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.4.2
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl     yes
@@ -65,7 +65,7 @@ AutoReqProv:  no
 
 %track
     prog inetutils = {
-        version   = 1.4.2
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/inetutils/
         regex     = inetutils-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      0.6.4
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_agrep  no
@@ -66,7 +66,7 @@ AutoReqProv:  no
 
 %track
     prog tre = {
-        version   = 0.6.4
+        version   = %{version}
         url       = http://laurikari.net/tre/download.html
         regex     = tre-(__VER__)\.tar\.bz2
     }

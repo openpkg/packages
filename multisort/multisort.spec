@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      1.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.xach.com/multisort/multisort-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog multisort = {
-        version   = 1.1
+        version   = %{version}
         url       = http://www.xach.com/multisort/
         regex     = multisort-(__VER__)\.tar\.gz
     }

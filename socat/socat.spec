@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.dest-unreach.org/socat/download/socat-%{version}.tar.bz2
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog socat = {
-        version   = 1.3.2.2
+        version   = %{version}
         url       = http://www.dest-unreach.org/socat/download/
         regex     = socat-(__VER__)\.tar\.bz2
     }

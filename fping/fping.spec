@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      Open Source
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.fping.com/download/fping-%{V_real}.tar.gz
@@ -68,7 +68,7 @@ AutoReqProv:  no
 
 %track
     prog fping = {
-        version   = 2.4b2_to
+        version   = %{V_real}
         url       = http://www.fping.com/download/
         regex     = fping-(\d+\.\w+)\.tar\.gz
     }

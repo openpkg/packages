@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      %{V_djbdns}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://cr.yp.to/djbdns/djbdns-%{V_djbdns}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog djbdns = {
-        version   = 1.05
+        version   = %{version}
         url       = http://cr.yp.to/djbdns/install.html
         regex     = djbdns-(__VER__)\.tar\.gz
     }

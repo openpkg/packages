@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      5.0931
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.maplefish.com/todd/aft-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog aft = {
-        version   = 5.0931
+        version   = %{version}
         url       = http://www.maplefish.com/todd/aft.html
         regex     = aft-(\d+\.\d+)\.tar\.gz
     }

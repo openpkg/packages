@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      2.48
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -70,7 +70,7 @@ Conflicts:    exim, postfix, sendmail
 
 %track
     prog ssmtp = {
-        version   = 2.48
+        version   = %{version}
         url       = ftp://metalab.unc.edu/pub/Linux/system/mail/mta/
         regex     = ssmtp-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.91.20
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_snmp no
@@ -71,7 +71,7 @@ AutoReqProv:  no
 
 %track
     prog sysmon = {
-        version   = 0.91.20
+        version   = %{version}
         url       = ftp://puck.nether.net/pub/jared/
         regex     = sysmon-(__VER__)\.tar\.gz
     }

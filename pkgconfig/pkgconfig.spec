@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.15.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.freedesktop.org/software/pkgconfig/releases/pkgconfig-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog pkgconfig = {
-        version   = 0.15.0
+        version   = %{version}
         url       = http://www.freedesktop.org/software/pkgconfig/releases/
         regex     = pkgconfig-(__VER__)\.tar\.gz
     }

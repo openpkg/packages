@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      1.2.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://xmms.org/files/1.2.x/xmms-%{version}.tar.bz2
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog xmms = {
-        version   = 1.2.9
+        version   = %{version}
         url       = http://xmms.org/download.php
         regex     = xmms-(\d+\.\d+\.\d+)\.tar\.bz2
     }

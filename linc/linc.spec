@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog linc = {
-        version   = 1.1.1
+        version   = %{version}
         url       = ftp://ftp.gnome.org/pub/GNOME/sources/linc/
         regex     = (\d\.\d+(\.\d+)*)\b
         url       = ftp://ftp.gnome.org/pub/GNOME/sources/linc/__NEWVER__/

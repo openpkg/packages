@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Benchmark
 License:      GPL
 Version:      2.59
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.joedog.org/pub/siege/siege-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog siege = {
-        version   = 2.59
+        version   = %{version}
         url       = ftp://ftp.joedog.org/pub/siege/
         regex     = siege-(__VER__)\.tar\.gz
     }

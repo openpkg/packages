@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Text
 License:      LGPL
 Version:      0.10.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://download.sourceforge.net/fribidi/fribidi-%{version}.tar.bz2
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog fribidi = {
-        version   = 0.10.4
+        version   = %{version}
         url       = http://download.sourceforge.net/fribidi/
         regex     = fribidi-(__VER__)\.tar\.bz2
     }

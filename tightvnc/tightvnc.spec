@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.2.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/vnc-tight/tightvnc-%{version}_unixsrc.tar.bz2
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog tightvnc = {
-        version   = 1.2.9
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/vnc-tight/
         regex     = tightvnc-(__VER__)_unixsrc\.tar\.bz2
     }

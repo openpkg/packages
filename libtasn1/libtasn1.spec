@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      LGPL
 Version:      0.2.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/libtasn1-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog libtasn1 = {
         comment   = "ms: no passive FTP transfers allowed"
-        version   = 0.2.6
+        version   = %{version}
         url       = ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/
         regex     = libtasn1-(__VER__)\.tar\.gz
     }

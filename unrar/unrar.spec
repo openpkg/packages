@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Archiver
 License:      freely distributable
 Version:      3.3.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://files10.rarlab.com/rar/unrarsrc-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog unrar = {
-        version   = 3.3.6
+        version   = %{version}
         url       = http://www.rarlab.com/rar_add.htm
         regex     = unrarsrc-(__VER__)\.tar\.gz
     }

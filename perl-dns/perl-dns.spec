@@ -36,8 +36,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040203
-Release:      20040203
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-DNS-%{V_net_dns}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog perl-dns:Net-DNS = {
-        version   = 0.45
+        version   = %{V_net_dns}
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-DNS-(__VER__)\.tar\.gz
     }

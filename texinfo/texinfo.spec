@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      4.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog texinfo = {
-        version   = 4.6
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/texinfo/
         regex     = texinfo-(__VER__)\.tar\.gz
     }

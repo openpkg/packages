@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        DNS
 License:      MIT-style
 Version:      2.1a3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ee.lbl.gov/nslint-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog nslint = {
-        version   = 2.1a3
+        version   = %{version}
         url       = ftp://ftp.ee.lbl.gov/
         regex     = nslint-(__VER__)\.tar\.gz
     }

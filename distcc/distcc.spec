@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.12.1
-Release:      20040203
+Release:      20040207
 
 #   package option
 %option       with_x11 no
@@ -68,7 +68,7 @@ AutoReqProv:  no
 
 %track
     prog distcc = {
-        version   = 2.12.1
+        version   = %{version}
         url       = http://distcc.samba.org/download.html
         regex     = distcc-(__VER__)\.tar\.bz2
     }

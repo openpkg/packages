@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      0.22
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://pgp.iijlab.net/pub/pgp/tools/pgpdump-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog pgpdump = {
-        version   = 0.22
+        version   = %{version}
         url       = http://www.pgpdump.net/version.html
         regex     = pgpdump-(__VER__)\.tar\.gz
     }

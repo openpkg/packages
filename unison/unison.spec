@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      2.9.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cis.upenn.edu/~bcpierce/unison/download/stable/unison-%{version}/src.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog unison = {
-        version   = 2.9.1
+        version   = %{version}
         url       = http://www.cis.upenn.edu/~bcpierce/unison/download/stable/
         regex     = unison-(\d+\.\d+\.\d+)
     }

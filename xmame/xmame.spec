@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      0.78.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog xmame = {
-        version   = 0.78.1
+        version   = %{version}
         url       = http://x.mame.net/xmame-doc-7.html
         regex     = xmame-(__VER__)\.tar\.bz2
     }

@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Development
 License:      GPL
 Version:      1.6.2
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_shtoolize  yes
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog shtool = {
-        version   = 1.6.2
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/shtool/
         regex     = shtool-(__VER__)\.tar\.gz
     }

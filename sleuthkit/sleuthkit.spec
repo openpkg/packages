@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      1.67
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
 
 %track
     prog sleuthkit = {
-        version   = 1.67
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/sleuthkit/
         regex     = sleuthkit-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Editor
 License:      BSD
 Version:      0.1.4c
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.netsw.org/system/tools/fileutils/edit/hexer-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog hexer = {
-        version   = 0.1.4c
+        version   = %{version}
         url       = ftp://ftp.netsw.org/system/tools/fileutils/edit/
         regex     = hexer-(__VER__)\.tar\.gz
     }

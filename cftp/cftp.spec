@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        FTP
 License:      GPL
 Version:      0.12
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://ftp.giga.or.at/pub/nih/cftp/cftp-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog cftp = {
-        version   = 0.12
+        version   = %{version}
         url       = http://ftp.giga.or.at/pub/nih/cftp/
         regex     = cftp-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Compression
 License:      GPL
 Version:      1.01
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzop/download/lzop-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog lzop = {
-        version   = 1.01
+        version   = %{version}
         url       = http://www.oberhumer.com/opensource/lzop/download/
         regex     = lzop-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{version}.tar.bz2
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %track
     prog dia = {
-        version   = 0.92.2
+        version   = %{version}
         url       = ftp://ftp.gnome.org/pub/gnome/sources/dia/
         regex     = (\d+\.\d+)
         url       = ftp://ftp.gnome.org/pub/gnome/sources/dia/__NEWVER__/

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      1.3.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog rdesktop = {
-        version   = 1.3.1
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/rdesktop/
         regex     = rdesktop-(__VER__)\.tar\.gz
     }

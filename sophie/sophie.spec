@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      3.04rc2
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl yes
@@ -71,7 +71,7 @@ AutoReqProv:  no
 
 %track
     prog sophie = {
-        version   = 3.04rc2
+        version   = %{version}
         url       = http://www.vanja.com/tools/sophie/
         regex     = sophie-(__VER__)\.tar\.bz2
     }

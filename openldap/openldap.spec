@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.5
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -74,7 +74,7 @@ AutoReqProv:  no
 
 %track
     prog openldap = {
-        version   = 2.2.5
+        version   = %{version}
         url       = ftp://ftp.openldap.org/pub/openldap/openldap-release/
         regex     = openldap-(__VER__)\.tgz
     }

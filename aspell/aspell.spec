@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_perl  no
@@ -77,22 +77,22 @@ AutoReqProv:  no
 
 %track
     prog aspell:aspell = {
-        version   = 0.50.4.1
+        version   = %{version}
         url       = http://aspell.net/
         regex     = aspell-(__VER__)\.tar\.gz
     }
     prog aspell:aspell-de = {
-        version   = 0.50-2
+        version   = %{V_aspell_de}
         url       = ftp://ftp.gnu.org/gnu/aspell/dict/de/
         regex     = aspell-de-(__VER__)\.tar\.bz2
     }
     prog aspell:aspell-en = {
-        version   = 0.51-0
+        version   = %{V_aspell_en}
         url       = ftp://ftp.gnu.org/gnu/aspell/dict/en/
         regex     = aspell-en-(__VER__)\.tar\.bz2
     }
     prog aspell:aspell-perl = {
-        version   = 0.04
+        version   = %{V_aspell_perl}
         url       = http://www.cpan.org/modules/by-module/Text/
         regex     = Text-Aspell-(__VER__)\.tar\.gz
     }

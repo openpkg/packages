@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Archiver
 License:      Open Source
 Version:      %{V_base}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://http.us.debian.org/debian/pool/non-free/u/unarj/unarj_%{V_base}.orig.tar.gz
@@ -58,12 +58,12 @@ AutoReqProv:  no
 
 %track
     prog unarj = {
-        version   = 2.65
+        version   = %{version}
         url       = http://http.us.debian.org/debian/pool/non-free/u/unarj/
         regex     = unarj_(__VER__)\.orig\.tar\.gz
     }
     prog unarj:patch = {
-        version   = 2.65-1
+        version   = %{version}-%{V_diff}
         url       = http://http.us.debian.org/debian/pool/non-free/u/unarj/
         regex     = unarj_(__VER__)\.diff\.gz
     }

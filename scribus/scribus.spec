@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      1.1.4
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_python  no
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %track
     prog scribus = {
-        version   = 1.1.4
+        version   = %{version}
         url       = http://web2.altmuehlnet.de/fschmid/download.html
         regex     = scribus-(\d+\.\d+\.\d+).tar.gz
     }

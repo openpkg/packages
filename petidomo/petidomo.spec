@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      4.0b1
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -66,7 +66,7 @@ AutoReqProv:  no
 
 %track
     prog petidomo = {
-        version   = 4.0b1
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/tool/petidomo/
         regex     = petidomo-(__VER__)\.tar\.gz
     }

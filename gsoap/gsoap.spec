@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      gSOAP 1.1
 Version:      2.1.10
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gsoap2/gsoap-%{version}.tar.gz

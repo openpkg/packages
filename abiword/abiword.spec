@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://download.sourceforge.net/sourceforge/abiword/abiword-%{V_dist}.tar.gz
@@ -76,7 +76,7 @@ AutoReqProv:  no
 
 %track
     prog abiword = {
-        version   = 2.1.0
+        version   = %{version}
         url       = http://download.sourceforge.net/sourceforge/abiword/
         regex     = abiword-(\d+\.\d+\.\d+(-\d+)?)\.tar\.gz
     }

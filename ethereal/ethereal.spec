@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.10.0a
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_zlib    yes
@@ -85,7 +85,7 @@ AutoReqProv:  no
 
 %track
     prog ethereal = {
-        version   = 0.10.0a
+        version   = %{version}
         url       = http://www.ethereal.com/distribution/
         regex     = ethereal-(__VER__)\.tar\.bz2
     }

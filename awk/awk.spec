@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Language
 License:      BSD
 Version:      20030731
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://cm.bell-labs.com/who/bwk/awk.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog awk = {
         disabled
         comment   = "rse: non-versioned vendor distribution tarball"
-        version   = 20030731
+        version   = %{version}
         url       = http://cm.bell-labs.com/who/bwk/
         regex     = awk\.tar\.gz
     }

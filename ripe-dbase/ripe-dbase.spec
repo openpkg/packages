@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/ripe/dbase/software/ripe-dbase-%{version}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog ripe-dbase = {
-        version   = 3.2.0
+        version   = %{version}
         url       = ftp://ftp.ripe.net/ripe/dbase/software/
         regex     = ripe-dbase-(__VER__)\.tar\.gz
     }

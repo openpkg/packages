@@ -45,7 +45,7 @@ Class:        PLUS
 Group:        SGML
 License:      BSD
 Version:      4.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml}/docbook-xml-%{V_dtd_xml}.zip
@@ -78,27 +78,27 @@ AutoReqProv:  no
 
 %track
     prog docbook:docbook-dsssl = {
-        version   = 1.78
+        version   = %{V_ss_dsssl}
         url       = http://prdownloads.sourceforge.net/docbook/
         regex     = docbook-dsssl-(__VER__)\.tar\.gz
     }
     prog docbook:docbook-sgml = {
-        version   = 4.2
+        version   = %{version}
         url       = http://www.oasis-open.org/docbook/sgml/4.2/
         regex     = docbook-(__VER__)\.zip
     }
     prog docbook:docbook-simple = {
-        version   = 1.0
+        version   = %{V_dtd_simple}
         url       = http://www.oasis-open.org/docbook/xml/simple/1.0/
         regex     = docbook-simple-(__VER__)\.zip
     }
     prog docbook:docbook-xml = {
-        version   = 4.2
+        version   = %{version}
         url       = http://www.oasis-open.org/docbook/xml/4.2/
         regex     = docbook-xml-(__VER__)\.zip
     }
     prog docbook:docbook-xsl = {
-        version   = 1.64.1
+        version   = %{V_ss_xsl}
         url       = http://prdownloads.sourceforge.net/docbook/
         regex     = docbook-xsl-(__VER__)\.tar\.gz
     }

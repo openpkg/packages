@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gqclient/gq-%{V_dist}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog gq = {
-        version   = 1.0beta1
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/gqclient/
         regex     = gq-(__VER__)\.tar\.gz
     }

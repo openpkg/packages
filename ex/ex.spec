@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      1.0.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/ex/ex-%{version}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog ex = {
-        version   = 1.0.2
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/lib/ex/
         regex     = ex-(__VER__)\.tar\.gz
     }

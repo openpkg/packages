@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Development
 License:      GPL
 Version:      1.8.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/automake/automake-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog automake = {
-        version   = 1.8.2
+        version   = %{version}
         url       = ftp://sources.redhat.com/pub/automake/
         regex     = automake-(__VER__)\.tar\.gz
     }

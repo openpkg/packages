@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      0.9.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQLCC/mysqlcc-%{version}-src.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog mysqlcc = {
-        version   = 0.9.4
+        version   = %{version}
         url       = http://www.mysql.com/downloads/mysqlcc.html
         regex     = mysqlcc-(__VER__)-src\.tar\.gz
     }

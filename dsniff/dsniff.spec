@@ -50,7 +50,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD-style
 Version:      %{V_dsniff}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.monkey.org/~dugsong/dsniff/dsniff-%{V_dsniff}.tar.gz
@@ -80,7 +80,7 @@ AutoReqProv:  no
 
 %track
     prog dsniff = {
-        version   = 2.3
+        version   = %{version}
         url       = http://www.monkey.org/~dugsong/dsniff/
         regex     = dsniff-(__VER__)\.tar\.gz
     }

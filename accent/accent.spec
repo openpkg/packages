@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      0.8
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://accent.compilertools.net/accent-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog accent = {
-        version   = 0.8
+        version   = %{version}
         url       = http://accent.compilertools.net/distribution.html
         regex     = accent-(__VER__)\.tar\.gz
     }

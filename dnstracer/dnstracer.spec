@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        DNS
 License:      BSD
 Version:      1.7
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dnstracer-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog dnstracer = {
-        version   = 1.7
+        version   = %{version}
         url       = http://www.mavetju.org/download/
         regex     = dnstracer-(__VER__)\.tar\.gz
     }

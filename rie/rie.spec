@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Compiler
 License:      GPL
 Version:      1.0.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.is.titech.ac.jp/pub/Rie/rie-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
 
 %track
     prog rie = {
-        version   = 1.0.6
+        version   = %{version}
         url       = ftp://ftp.is.titech.ac.jp/pub/Rie/
         regex     = rie-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.ozone.fmi.fi/KEH/elm-%{V_base}ME+%{V_me}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog elm = {
-        version   = 2.4ME+111
+        version   = %{V_base}ME+%{V_me}
         url       = http://www.ozone.fmi.fi/KEH/
         regex     = elm-(2.4ME\+1\d+S?)\.tar\.gz
     }

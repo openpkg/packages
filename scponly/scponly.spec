@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      3.9
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog scponly = {
-        version   = 3.9
+        version   = %{version}
         url       = http://www.sublimation.org/scponly/
         regex     = scponly-(__VER__)\.tgz
     }

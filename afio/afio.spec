@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Archiver
 License:      LGPL
 Version:      2.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://members.brabant.chello.nl/~k.holtman/afio-%{version}.tgz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog afio = {
-        version   = 2.5
+        version   = %{version}
         url       = http://freshmeat.net/projects/afio/
         regex     = afio-(__VER__)\.tgz
     }

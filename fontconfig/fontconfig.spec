@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.2.90
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/fontconfig-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog fontconfig = {
-        version   = 2.2.90
+        version   = %{version}
         url       = http://freedesktop.org/software/fontconfig/releases/
         regex     = fontconfig-(\d+\.\d+\.\d+)\.tar\.gz
     }

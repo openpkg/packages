@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      3.00
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog xpdf = {
-        version   = 3.00
+        version   = %{version}
         url       = http://foolabs.com/xpdf/download.html
         regex     = xpdf-(__VER__)\.tar\.gz
     }

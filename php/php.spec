@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      4.3.4
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_calendar      no
@@ -212,7 +212,7 @@ AutoReqProv:  no
 
 %track
     prog php = {
-        version   = 4.3.4
+        version   = %{version}
         url       = http://www.php.net/downloads.php
         regex     = php-(\d+\.\d+\.\d+)\.tar\.gz
     }

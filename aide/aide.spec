@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      0.10
-Release:      20040206
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -66,7 +66,7 @@ AutoReqProv:  no
 
 %track
     prog aide = {
-        version   = 0.10
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/aide/
         regex     = aide-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      2.8.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog diffutils = {
-        version   = 2.8.4
+        version   = %{version}
         url       = ftp://alpha.gnu.org/gnu/diffutils/
         regex     = diffutils-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      2.58
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://cord.de/tools/squid/calamaris/calamaris-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog calamaris = {
-        version   = 2.58
+        version   = %{version}
         url       = http://cord.de/tools/squid/calamaris/Welcome.html
         regex     = calamaris-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_compat no
@@ -69,12 +69,12 @@ AutoReqProv:  no
 
 %track
     prog db = {
-        version   = 4.2.52
+        version   = %{V_version}
         url       = http://www.sleepycat.com/download/patchlogsdb.shtml
         regex     = db-(__VER__)\.tar\.gz
     }
     prog db:patch = {
-        version   = 4.2.52.2
+        version   = %{version}
         url       = http://www.sleepycat.com/download/patchlogsdb.shtml
         regex     = db-(__VER__)\.tar\.gz
         url       = http://www.sleepycat.com/update/__NEWVER__/patch.__NEWVER__.html

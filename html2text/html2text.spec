@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Converter
 License:      GPL
 Version:      1.3.2a
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/www/converters/html2text-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog html2text = {
-        version   = 1.3.2a
+        version   = %{version}
         url       = ftp://ftp.ibiblio.org/pub/linux/apps/www/converters/
         regex     = html2text-(__VER__)\.tar\.gz
     }

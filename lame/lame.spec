@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Audio
 License:      GPL
 Version:      %{V_logic}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog lame = {
-        version   = 3.95.1
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/lame/
         regex     = lame-(__VER__)\.tar\.gz
     }

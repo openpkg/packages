@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.2.26
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.bz2
@@ -71,7 +71,7 @@ AutoReqProv:  no
 
 %track
     prog patchutils = {
-        version   = 0.2.26
+        version   = %{version}
         url       = http://cyberelk.net/tim/data/patchutils/stable/
         regex     = patchutils-(\d+\.\d+\.\d+)\.tar\.bz2
     }

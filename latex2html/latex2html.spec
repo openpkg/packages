@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://saftsack.fs.uni-bayreuth.de/~latex2ht/current/latex2html-%{V_dist}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog latex2html = {
-        version   = 2002-2-1
+        version   = %{V_dist}
         url       = http://saftsack.fs.uni-bayreuth.de/~latex2ht/current/
         regex     = latex2html-(__VER__)\.tar\.gz
     }

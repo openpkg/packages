@@ -45,8 +45,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
@@ -86,52 +86,52 @@ AutoReqProv:  no
 
 %track
     prog perl-term:IO-Stty = {
-        version   = .02
+        version   = %{V_io_stty}
         url       = http://www.cpan.org/modules/by-module/IO/
         regex     = IO-Stty-(__VER__)\.tar\.gz
     }
     prog perl-term:IO-Tty = {
-        version   = 1.02
+        version   = %{V_io_tty}
         url       = http://www.cpan.org/modules/by-module/IO/
         regex     = IO-Tty-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-ANSIScreen = {
-        version   = 1.40
+        version   = %{V_term_ansiscreen}
         url       = http://www.cpan.org/modules/by-module/Term/
         regex     = Term-ANSIScreen-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-InKey = {
-        version   = 1.02
+        version   = %{V_term_inkey}
         url       = http://www.cpan.org/modules/by-module/Term/
         regex     = Term-InKey-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-Query = {
-        version   = 2.0
+        version   = %{V_term_query}
         url       = http://www.cpan.org/modules/by-module/Term/
         regex     = Term-Query-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-ReadLine-Gnu = {
-        version   = 1.14
+        version   = %{V_term_readline_gnu}
         url       = http://www.cpan.org/modules/by-module/Term/
         regex     = Term-ReadLine-Gnu-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-ReadLine-Perl = {
-        version   = 1.0203
+        version   = %{V_term_readline_perl}
         url       = http://www.cpan.org/modules/by-module/Term/
         regex     = Term-ReadLine-Perl-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-Size = {
-        version   = 0.2
+        version   = %{V_term_size}
         url       = http://www.cpan.org/modules/by-module/Term/
         regex     = Term-Size-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-VT102 = {
-        version   = 0.79
+        version   = %{V_term_vt102}
         url       = http://www.cpan.org/modules/by-module/Term/
         regex     = Term-VT102-(__VER__)\.tar\.gz
     }
     prog perl-term:TermReadKey = {
-        version   = 2.21
+        version   = %{V_term_readkey}
         url       = http://www.cpan.org/modules/by-module/Term/
         regex     = TermReadKey-(__VER__)\.tar\.gz
     }

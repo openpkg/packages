@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL/LGPL with exceptions
 Version:      1.1.20
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_ssl   no
@@ -70,7 +70,7 @@ AutoReqProv:  no
 
 %track
     prog cups = {
-        version   = 1.1.20
+        version   = %{version}
         url       = ftp://ftp.easysw.com/pub/cups/
         regex     = ((\d+\.)+\d+)
         url       = ftp://ftp.easysw.com/pub/cups/__NEWVER__/

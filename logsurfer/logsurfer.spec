@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Security
 License:      MIT
 Version:      1.5b
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cert.dfn.de/pub/tools/audit/logsurfer/logsurfer-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog logsurfer = {
-        version   = 1.5b
+        version   = %{version}
         url       = ftp://ftp.cert.dfn.de/pub/tools/audit/logsurfer/
         regex     = logsurfer-(__VER__)\.tar
     }

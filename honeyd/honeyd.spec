@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Security
 License:      BSD
 Version:      0.8
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -88,7 +88,7 @@ AutoReqProv:  no
 
 %track
     prog honeyd = {
-        version   = 0.8
+        version   = %{version}
         url       = http://www.citi.umich.edu/u/provos/honeyd/
         regex     = honeyd-(__VER__)\.tar\.gz
     }

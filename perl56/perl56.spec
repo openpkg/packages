@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
 Version:      5.6.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -60,7 +60,7 @@ Conflicts:    perl < %{version}, perl > %{version}
 
 %track
     prog perl56 = {
-        version   = 5.6.2
+        version   = %{version}
         url       = ftp://ftp.cpan.org/pub/CPAN/src/
         regex     = perl-(5\.6\.\d+)\.tar\.gz
     }

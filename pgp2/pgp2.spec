@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/src/pgp%{V_strip}is.tar.gz
@@ -68,6 +68,13 @@ AutoReqProv:  no
     warnings regarding RSA patent rights, and allows key generation and
     processing of up to 4096 bits in length. For more information, please see
     http://www.richw.org/pgp/263i-4k-patch.
+
+%track
+    prog pgp2 = {
+        version   = %{V_strip}
+        url       = ftp://ftp.pgpi.org/pub/pgp/2.x/src/
+        regex     = pgp(__VER__)is\.tar\.gz
+    }
 
 %prep
     #   extract distribution

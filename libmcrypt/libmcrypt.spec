@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      2.5.7
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mcrypt/libmcrypt-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog libmcrypt = {
-        version   = 2.5.7
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/mcrypt/
         regex     = libmcrypt-(__VER__)\.tar\.gz
     }

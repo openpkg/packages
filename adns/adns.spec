@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      1.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.chiark.greenend.org.uk/users/ian/adns/adns-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog adns = {
-        version   = 1.1
+        version   = %{version}
         url       = ftp://ftp.chiark.greenend.org.uk/users/ian/adns/
         regex     = adns-(__VER__)\.tar\.gz
     }

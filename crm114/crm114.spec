@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.src.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog crm114 = {
-        version   = 20031219-RC12
+        version   = %{V_dist}
         url       = http://crm114.sourceforge.net/
         regex     = crm114-(__VER__)\.src\.tar\.gz
     }

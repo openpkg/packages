@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      1.33mr33
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.polhode.com/pccts133mr.zip
@@ -58,7 +58,7 @@ AutoReqProv:  no
     prog pccts = {
         disabled
         comment   = "rse: non-versioned distribution file only"
-        version   = 1.33mr33
+        version   = %{version}
         url       = http://www.polhode.com/pccts.html
         regex     = pccts(__VERSION)\.zip
     }

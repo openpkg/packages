@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.11
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_ssl      no
@@ -90,7 +90,7 @@ AutoReqProv:  no
 
 %track
     prog mico = {
-        version   = 2.3.11
+        version   = %{version}
         url       = http://www.mico.org/FrameDescription.html#source
         regex     = mico-(__VER__)\.tar\.gz
     }

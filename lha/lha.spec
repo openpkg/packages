@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Archiver
 License:      PD
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www2m.biglobe.ne.jp/~dolphin/lha/prog/lha-%{V_major}%{V_minor}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog lha = {
-        version   = 114i
+        version   = %{V_major}%{V_minor}
         url       = http://www2m.biglobe.ne.jp/~dolphin/lha/prog/
         regex     = lha-(__VER__)\.tar\.gz
     }

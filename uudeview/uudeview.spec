@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.5.19
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.fpx.de/fp/Software/UUDeview/download/uudeview-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog uudeview = {
-        version   = 0.5.19
+        version   = %{version}
         url       = http://www.fpx.de/fp/Software/UUDeview
         regex     = uudeview-(__VER__).tar.gz
       dlexplicit = http://www.fpx.de/fp/Software/UUDeview/download/uudeview-__VER__\.tar\.gz

@@ -59,8 +59,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
@@ -125,122 +125,122 @@ AutoReqProv:  no
 
 %track
     prog perl-util:Alias = {
-        version   = 2.32
+        version   = %{V_alias}
         url       = http://www.cpan.org/modules/by-module/Alias/
         regex     = Alias-(__VER__)\.tar\.gz
     }
     prog perl-util:Attribute-Handlers = {
-        version   = 0.78
+        version   = %{V_attribute_handlers}
         url       = http://www.cpan.org/modules/by-module/Attribute/
         regex     = Attribute-Handlers-(__VER__)\.tar\.gz
     }
     prog perl-util:Class-Container = {
-        version   = 0.10
+        version   = %{V_class_container}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-Container-(__VER__)\.tar\.gz
     }
     prog perl-util:Class-Data-Inheritable = {
-        version   = 0.02
+        version   = %{V_class_data_inheritable}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-Data-Inheritable-(__VER__)\.tar\.gz
     }
     prog perl-util:Class-Factory = {
-        version   = 1.00
+        version   = %{V_class_factory}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-Factory-(__VER__)\.tar\.gz
     }
     prog perl-util:Class-Factory-Util = {
-        version   = 1.6
+        version   = %{V_class_factory_util}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-Factory-Util-(__VER__)\.tar\.gz
     }
     prog perl-util:Class-Loader = {
-        version   = 2.02
+        version   = %{V_class_loader}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-Loader-(__VER__)\.tar\.gz
     }
     prog perl-util:Class-MakeMethods = {
-        version   = 1.009
+        version   = %{V_class_makemethods}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-MakeMethods-(__VER__)\.tar\.gz
     }
     prog perl-util:Class-MethodMaker = {
-        version   = 2.00
+        version   = %{V_class_methodmaker}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-MethodMaker-(__VER__)\.tar\.gz
     }
     prog perl-util:Class-ReturnValue = {
-        version   = 0.52
+        version   = %{V_class_returnvalue}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-ReturnValue-(__VER__)\.tar\.gz
     }
     prog perl-util:Class-XPath = {
-        version   = 1.3
+        version   = %{V_class_xpath}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-XPath-(__VER__)\.tar\.gz
     }
     prog perl-util:Data-Locations = {
-        version   = 5.2-fixed
+        version   = %{V_data_locations}
         url       = http://www.cpan.org/modules/by-module/Data/
         regex     = Data-Locations-(__VER__(-fixed)?)\.tar\.gz
     }
     prog perl-util:Devel-StackTrace = {
-        version   = 1.04
+        version   = %{V_devel_stacktrace}
         url       = http://www.cpan.org/modules/by-module/Devel/
         regex     = Devel-StackTrace-(__VER__)\.tar\.gz
     }
     prog perl-util:Exception-Class = {
-        version   = 1.16
+        version   = %{V_exception_class}
         url       = http://www.cpan.org/modules/by-module/Exception/
         regex     = Exception-Class-(__VER__)\.tar\.gz
     }
     prog perl-util:Geography-Countries = {
-        version   = 1.4
+        version   = %{V_geography_countries}
         url       = http://www.cpan.org/modules/by-module/Geography/
         regex     = Geography-Countries-(__VER__)\.tar\.gz
     }
     prog perl-util:Object-Realize-Later = {
-        version   = 0.15
+        version   = %{V_object_realize_later}
         url       = http://www.cpan.org/modules/by-module/Object/
         regex     = Object-Realize-Later-(__VER__)\.tar\.gz
     }
     prog perl-util:Params-Validate = {
-        version   = 0.72
+        version   = %{V_params_validate}
         url       = http://www.cpan.org/modules/by-module/Attribute/
         regex     = Params-Validate-(__VER__)\.tar\.gz
     }
     prog perl-util:Startup = {
-        version   = 0.103
+        version   = %{V_startup}
         url       = http://www.cpan.org/authors/id/M/MS/MSCHWARTZ/
         regex     = Startup-(__VER__)\.tar\.gz
     }
     prog perl-util:String-Divert = {
-        version   = 0.93
+        version   = %{V_string_divert}
         url       = http://www.cpan.org/modules/by-module/String/
         regex     = String-Divert-(__VER__)\.tar\.gz
     }
     prog perl-util:Test = {
-        version   = 1.24
+        version   = %{V_test}
         url       = http://www.cpan.org/modules/by-module/Test/
         regex     = Test-(__VER__)\.tar\.gz
     }
     prog perl-util:Test-Harness = {
-        version   = 2.40
+        version   = %{V_test_harness}
         url       = http://www.cpan.org/modules/by-module/Test/
         regex     = Test-Harness-(__VER__)\.tar\.gz
     }
     prog perl-util:Test-Inline = {
-        version   = 0.16
+        version   = %{V_test_inline}
         url       = http://www.cpan.org/modules/by-module/Test/
         regex     = Test-Inline-(__VER__)\.tar\.gz
     }
     prog perl-util:Test-Manifest = {
-        version   = 0.92
+        version   = %{V_test_manifest}
         url       = http://www.cpan.org/modules/by-module/Test/
         regex     = Test-Manifest-(__VER__)\.tar\.gz
     }
     prog perl-util:Test-Simple = {
-        version   = 0.47
+        version   = %{V_test_simple}
         url       = http://www.cpan.org/modules/by-module/Test/
         regex     = Test-Simple-(__VER__)\.tar\.gz
     }

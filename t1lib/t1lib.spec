@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      5.0.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://sunsite.unc.edu/pub/Linux/libs/graphics/t1lib-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog t1lib = {
-        version   = 5.0.0
+        version   = %{version}
         url       = ftp://sunsite.unc.edu/pub/Linux/libs/graphics/
         regex     = t1lib-(__VER__)\.tar\.gz
     }

@@ -38,8 +38,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Inline/Inline-%{V_inline}.tar.gz
@@ -62,17 +62,17 @@ AutoReqProv:  no
 
 %track
     prog perl-inline:Inline = {
-        version   = 0.44
+        version   = %{V_inline}
         url       = http://www.cpan.org/modules/by-module/Inline/
         regex     = Inline-(__VER__)\.tar\.gz
     }
     prog perl-inline:Inline-CPP = {
-        version   = 0.25
+        version   = %{V_inline_cpp}
         url       = http://www.cpan.org/modules/by-module/Inline/
         regex     = Inline-CPP-(__VER__)\.tar\.gz
     }
     prog perl-inline:Inline-Struct = {
-        version   = 0.06
+        version   = %{V_inline_struct}
         url       = http://www.cpan.org/modules/by-module/Inline/
         regex     = Inline-Struct-(__VER__)\.tar\.gz
     }

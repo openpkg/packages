@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -75,7 +75,7 @@ AutoReqProv:  no
     prog gated = {
         disabled
         comment   = "rse: disabled because gated source no longer distributed"
-        version   = 3-6
+        version   = %{V_minus}
         url       = ftp://ftp.gated.merit.edu/net-research/gated/
         regex     = gated-(\d+-\d+)\.tar\.gz
     }

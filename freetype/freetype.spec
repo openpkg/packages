@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.1.7
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/freetype/freetype2/freetype-%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog freetype = {
-        version   = 2.1.7
+        version   = %{version}
         url       = ftp://ftp.freetype.org/freetype/freetype2/
         regex     = freetype-(\d+\.\d+(\.\d+)?)\.tar\.gz
     }

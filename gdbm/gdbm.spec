@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.8.3
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_ndbm    yes
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog gdbm = {
-        version   = 1.8.3
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/gdbm/
         regex     = gdbm-(__VER__)\.tar\.gz
     }

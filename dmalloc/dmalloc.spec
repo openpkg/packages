@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Development
 License:      GPL
 Version:      5.3.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog dmalloc = {
-        version   = 5.3.0
+        version   = %{version}
         url       = http://dmalloc.com/releases/
         regex     = dmalloc-(__VER__)\.tgz
     }

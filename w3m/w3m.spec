@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      0.4.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog w3m = {
-        version   = 0.4.2
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/w3m/
         regex     = w3m-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cs.arizona.edu/icon/packages/unix/icon.v%{V_real}src.tgz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog icon = {
-        version   = 942
+        version   = %{V_real}
         url       = ftp://ftp.cs.arizona.edu/icon/packages/unix/
         regex     = icon.v(__VER__)src.tgz
     }

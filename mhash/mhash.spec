@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      0.8.18
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://dl.sourceforge.net/sourceforge/mhash/mhash-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog mhash = {
-        version   = 0.8.18
+        version   = %{version}
         url       = http://dl.sourceforge.net/sourceforge/mhash/
         regex     = (?<!-)mhash-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      IBMPL
 Version:      1.19
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://oss.software.ibm.com/pub/jikes/%{version}/jikes-%{version}.tar.bz2
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog jikes = {
-        version   = 1.19
+        version   = %{version}
         url       = http://oss.software.ibm.com/pub/jikes/
         regex     = (__VER__)/
         url       = http://oss.software.ibm.com/pub/jikes/__NEWVER__/

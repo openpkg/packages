@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      1.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dhcping-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog dhcping = {
-        version   = 1.2
+        version   = %{version}
         url       = http://www.mavetju.org/download/
         regex     = dhcping-(__VER__)\.tar\.gz
     }

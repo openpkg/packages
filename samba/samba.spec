@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      2.2.8a
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_pam  no
@@ -68,7 +68,7 @@ AutoReqProv:  no
     prog samba = {
         disabled
         comment   = "rse: disabled because no longer trackable"
-        version   = 2.2.8a
+        version   = %{version}
         url       = http://download.samba.org/samba/ftp/
         regex     = samba-(2\.\d+\.\d+[a-z]?)\.tar\.gz
     }

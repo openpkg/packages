@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      MIT-style
 Version:      3.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.gentoo.com/di/di-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog di = {
-        version   = 3.9
+        version   = %{version}
         url       = http://www.gentoo.com/di/
         regex     = di-(__VER__)\.tar\.gz
     }

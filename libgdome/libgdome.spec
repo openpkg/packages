@@ -34,7 +34,7 @@ Class:        BASE
 Group:        SGML
 License:      LGPL
 Version:      0.8.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://gdome2.cs.unibo.it/tarball/gdome2-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog libgdome = {
-        version   = 0.8.1
+        version   = %{version}
         url       = http://gdome2.cs.unibo.it/tarball/
         regex     = gdome2-(__VER__)\.tar\.gz
     }

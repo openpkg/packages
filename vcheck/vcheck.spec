@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      Artistic
 Version:      1.2.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.tu-ilmenau.de/~gomar/stuff/vcheck/vcheck-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog vcheck = {
         comment   = "rse: webserver currently broken"
-        version   = 1.2.1
+        version   = %{version}
         url       = http://www.tu-ilmenau.de/~gomar/stuff/vcheck/
         regex     = vcheck-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        SGML
 License:      MIT
 Version:      1.2.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog xmlsec = {
-        version   = 1.2.4
+        version   = %{version}
         url       = http://www.aleksey.com/xmlsec/download.html
         regex     = xmlsec1-(__VER__)\.tar\.gz
     }

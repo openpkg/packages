@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Development
 License:      GPL
 Version:      3.80
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog make = {
-        version   = 3.80
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/make/
         regex     = make-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      20021109
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://people.redhat.com/yshao/ttmkfdir2.%{version}.tar.bz2
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog ttmkfdir = {
-        version   = 20021109
+        version   = %{version}
         url       = http://people.redhat.com/yshao/
         regex     = ttmkfdir2\.(__VER__)\.tar\.bz2
     }

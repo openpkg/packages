@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      0.35
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.winfield.demon.nl/linux/antiword-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog antiword = {
-        version   = 0.35
+        version   = %{version}
         url       = http://www.winfield.demon.nl/linux/
         regex     = antiword-(__VER__)\.tar\.gz
     }

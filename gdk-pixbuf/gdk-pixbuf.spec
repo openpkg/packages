@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.bz2
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog gdk-pixbuf = {
-        version   = 0.22.0
+        version   = %{version}
         url       = http://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/
         regex     = "href=\"(\\d+.\\d+)/\">"
         url       = http://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/__NEWVER__/

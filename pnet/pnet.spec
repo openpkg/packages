@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.6.2
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_threads no
@@ -65,7 +65,7 @@ Conflicts:    pth::with_pthread = yes
 
 %track
     prog pnet = {
-        version   = 0.6.2
+        version   = %{version}
         url       = http://www.southern-storm.com.au/portable_net.html
         regex     = pnet-(__VER__)\.tar\.gz
     }

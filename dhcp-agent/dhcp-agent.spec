@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Converter
 License:      MIT-style
 Version:      0.41
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -68,7 +68,7 @@ AutoReqProv:  no
 
 %track
     prog dhcp-agent = {
-        version   = 0.41
+        version   = %{version}
         url       = http://dhcp-agent.sourceforge.net/
         regex     = dhcp-agent-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      2.0.10
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-libraries-%{version}.tar.gz
@@ -56,14 +56,14 @@ AutoReqProv:  no
 
 %track
     prog nessus-libs:libnasl = {
-        version   = 2.0.10
+        version   = %{version}
         url       = ftp://ftp.nessus.org/pub/nessus/
         regex     = (nessus-\d+\.\d+\.\d+)
         url       = ftp://ftp.nessus.org/pub/nessus/__NEWVER__/src/
         regex     = libnasl-(__VER__)\.tar\.gz
     }
     prog nessus-libs:nessus-libraries = {
-        version   = 2.0.10
+        version   = %{version}
         url       = ftp://ftp.nessus.org/pub/nessus/
         regex     = (nessus-\d+\.\d+\.\d+)
         url       = ftp://ftp.nessus.org/pub/nessus/__NEWVER__/src/

@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cs.uni-sb.de/pub/graphics/vcg/vcg.%{V_vendor}.tgz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog vcg = {
-        version   = 1.30.r3.17
+        version   = %{V_vendor}
         url       = ftp://ftp:openpkg@ftp.cs.uni-sb.de/pub/graphics/vcg/
         regex     = vcg.(__VER__)\.tgz
     }

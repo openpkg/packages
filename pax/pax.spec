@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      AT&T
 Version:      %{V_here}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
@@ -62,12 +62,12 @@ AutoReqProv:  no
 
 %track
     prog pax = {
-        version   = 2003-07-24
+        version   = %{V_base}
         url       = http://www.research.att.com/~gsf/cgi-bin/download.cgi?action=list&name=ast-base
         regex     = ast-base.([\d-]+)\.tgz
     }
     prog pax:init = {
-        version   = 2003-07-24
+        version   = %{V_base}
         url       = http://www.research.att.com/~gsf/cgi-bin/download.cgi?action=list&name=INIT
         regex     = INIT\.([\d-]+)\.tgz
     }

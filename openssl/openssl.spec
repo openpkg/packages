@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.7c
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_zlib     no
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog openssl = {
-        version   = 0.9.7c
+        version   = %{version}
         url       = ftp://ftp.openssl.org/source/
         regex     = openssl-(\d+\.\d+\.\d+[a-z]?)\.tar\.gz
     }

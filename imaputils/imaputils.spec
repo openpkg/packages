@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      2000
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/mail/imap-utils.tar.Z
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog imaputils = {
         disabled
         comment   = "ms - has no version history"
-        version   = 2000
+        version   = %{version}
         url       = ftp://ftp.cac.washington.edu/mail/
         regex     = imap-utils.tar.Z
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      Shareware
 Version:      7.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.sanface.com/archive/txt2pdf-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog txt2pdf = {
-        version   = 7.1
+        version   = %{version}
         url       = http://www.sanface.com/txt2pdf.html
         regex     = "Version ((\\d+\\.)*\\d+)"
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.14.1
-Release:      20040206
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog gettext = {
-        version   = 0.14.1
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/gettext/
         regex     = gettext-(__VER__)\.tar\.gz
     }

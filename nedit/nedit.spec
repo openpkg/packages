@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.nedit.org/pub/v%{V_major}_%{V_minor}/nedit-%{version}-source.tar.bz2
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog nedit = {
-        version   = 5.4
+        version   = %{version}
         url       = ftp://ftp.nedit.org/pub/
         regex     = (v\d+_\d+(_\d+)*)
         url       = ftp://ftp.nedit.org/pub/__NEWVER__/

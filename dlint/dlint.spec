@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.4.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.domtools.com/pub/dlint%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog dlint = {
-        version   = 1.4.0
+        version   = %{version}
         url       = http://www.domtools.com/pub/
         regex     = dlint(__VER__)\.tar\.gz
     }

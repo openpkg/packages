@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.2.9
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_ifsession  no
@@ -100,7 +100,7 @@ AutoReqProv:  no
 
 %track
     prog proftpd = {
-        version   = 1.2.9
+        version   = %{version}
         url       = ftp://ftp.proftpd.net/distrib/source/
         regex     = proftpd-(__VER__)\.tar\.bz2
     }

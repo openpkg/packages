@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.dcs.ed.ac.uk/pub/ajcd/psutils-%{V_real}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog psutils = {
-        version   = p17
+        version   = %{V_real}
         url       = ftp://ftp.dcs.ed.ac.uk/pub/ajcd/
         regex     = psutils-(p\d+)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        System
 License:      LGPL
 Version:      20030307
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/getopt/getopt-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog getopt = {
-        version   = 20030307
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/lib/getopt/
         regex     = getopt-(__VER__)\.tar\.gz
     }

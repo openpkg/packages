@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      1.1
-Release:      20040206
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog ldapvi = {
-        version   = 1.1
+        version   = %{version}
         url       = http://www.lichteblau.com/src.html
         regex     = ldapvi-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      3.22
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %track
     prog procmail = {
-        version   = 3.22
+        version   = %{version}
         url       = ftp://ftp.procmail.org/pub/procmail/
         regex     = procmail-(__VER__)\.tar\.gz
     }

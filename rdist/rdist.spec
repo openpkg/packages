@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %track
     prog rdist = {
-        version   = 7.0.0-alpha10
+        version   = %{V_base}-%{V_pl}
         url       = ftp://ftp.rge.com/pub/admin/rdist/
         regex     = rdist-(__VER__)\.tar\.gz
     }

@@ -40,8 +40,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   package options
 %option       with_gtk1          yes
@@ -84,27 +84,27 @@ AutoReqProv:  no
 
 %track
     prog perl-gtk:Gtk-Perl = {
-        version   = 0.7009
+        version   = %{V_gtk_perl}
         url       = http://www.cpan.org/modules/by-module/Gtk/
         regex     = Gtk-Perl-(__VER__)\.tar\.gz
     }
     prog perl-gtk:Gtk2-Perl:ExtUtils-Depends = {
-        version   = 0.104
+        version   = %{V_extutils_depends}
         url       = http://prdownloads.sourceforge.net/gtk2-perl/
         regex     = ExtUtils-Depends-(__VER__)\.tar\.gz
     }
     prog perl-gtk:Gtk2-Perl:ExtUtils-PkgConfig = {
-        version   = 1.02
+        version   = %{V_extutils_pkgconfig}
         url       = http://prdownloads.sourceforge.net/gtk2-perl/
         regex     = ExtUtils-PkgConfig-(__VER__)\.tar\.gz
     }
     prog perl-gtk:Gtk2-Perl:Glib = {
-        version   = 1.033
+        version   = %{V_glib}
         url       = http://prdownloads.sourceforge.net/gtk2-perl/
         regex     = Glib-(__VER__)\.tar\.gz
     }
     prog perl-gtk:Gtk2-Perl:Gtk = {
-        version   = 1.033
+        version   = %{V_gtk2}
         url       = http://prdownloads.sourceforge.net/gtk2-perl/
         regex     = Gtk2-(__VER__)\.tar\.gz
     }

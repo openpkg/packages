@@ -41,8 +41,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
@@ -73,32 +73,32 @@ AutoReqProv:  no
 
 %track
     prog perl-curses:cdk-perl = {
-        version   = 20031210
+        version   = %{V_cdk_perl}
         url       = ftp://invisible-island.net/cdk/
         regex     = cdk-perl-(__VER__)\.tgz
     }
     prog perl-curses:Curses = {
-        version   = 1.06
+        version   = %{V_curses}
         url       = http://www.cpan.org/modules/by-module/Curses/
         regex     = Curses-(__VER__)\.tar\.gz
     }
     prog perl-curses:Curses-UI = {
-        version   = 0.85
+        version   = %{V_curses_ui}
         url       = http://www.cpan.org/modules/by-module/Curses/
         regex     = Curses-UI-(__VER__)\.tar\.gz
     }
     prog perl-curses:Curses-UI-DelimitedTextViewer = {
-        version   = 0.10
+        version   = %{V_curses_ui_dtv}
         url       = http://www.cpan.org/modules/by-module/Curses/
         regex     = Curses-UI-DelimitedTextViewer-(__VER__)\.tar\.gz
     }
     prog perl-curses:CursesForms = {
-        version   = 1.997
+        version   = %{V_curses_forms}
         url       = http://www.cpan.org/modules/by-module/Curses/
         regex     = CursesForms-(__VER__)\.tar\.gz
     }
     prog perl-curses:CursesWidgets = {
-        version   = 1.997
+        version   = %{V_curses_forms}
         url       = http://www.cpan.org/modules/by-module/Curses/
         regex     = CursesWidgets-(__VER__)\.tar\.gz
     }

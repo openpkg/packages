@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.2.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog apg = {
-        version   = 2.2.3
+        version   = %{version}
         url       = http://www.adel.nursat.kz/apg/download.shtml
         regex     = apg-(\d+\.\d+\.\d+)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Misc
 License:      PD
 Version:      3.2.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.dewn.com/rfc/rfc-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog rfc = {
         disabled
         comment   = "website no longer has any link to (still existing) tarball"
-        version   = 3.2.3
+        version   = %{version}
         url       = http://www.dewn.com/rfc/
         regex     = rfc-(__VER__)\.tar\.gz
     }

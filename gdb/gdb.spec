@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Development
 License:      GPL
 Version:      6.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog gdb = {
-        version   = 6.0
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/gdb/
         regex     = gdb-(__VER__)\.tar\.gz
     }

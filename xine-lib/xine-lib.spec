@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-lib-%{V_dist}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog xine-lib = {
-        version   = 1-rc3a
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/xine/
         regex     = xine-lib-(__VER__)\.tar\.gz
     }

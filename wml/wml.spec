@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.0.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %track
     prog wml = {
-        version   = 2.0.9
+        version   = %{version}
         url       = ftp://thewml.org/distrib/
         regex     = wml-(__VER__)\.tar\.gz
     }

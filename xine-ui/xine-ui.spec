@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      0.9.23
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-ui-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog xine-ui = {
-        version   = 0.9.23
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/xine/
         regex     = xine-ui-(__VER__)\.tar\.gz
     }

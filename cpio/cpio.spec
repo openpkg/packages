@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      2.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/cpio/cpio-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog cpio = {
-        version   = 2.5
+        version   = %{version}
         url       = ftp://ftp.gnu.org/pub/gnu/cpio/
         regex     = cpio-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.12.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netrik/netrik-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog netrik = {
-        version   = 1.12.0
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/netrik/
         regex     = netrik-(__VER__)\.tar\.gz
     }

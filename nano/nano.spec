@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_major}/nano-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog nano = {
-        version   = 1.3.1
+        version   = %{version}
         url       = http://www.nano-editor.org/download.html
         regex     = nano-(__VER__)\.tar\.gz
     }

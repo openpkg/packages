@@ -47,8 +47,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
@@ -89,62 +89,62 @@ AutoReqProv:  no
 
 %track
     prog perl-sys:Archive-Tar = {
-        version   = 1.08
+        version   = %{V_archive_tar}
         url       = http://www.cpan.org/modules/by-module/Archive/
         regex     = Archive-Tar-(__VER__)\.tar\.gz
     }
     prog perl-sys:Archive-Zip = {
-        version   = 1.09
+        version   = %{V_archive_zip}
         url       = http://www.cpan.org/modules/by-module/Archive/
         regex     = Archive-Zip-(__VER__)\.tar\.gz
     }
     prog perl-sys:Authen-SASL = {
-        version   = 2.06
+        version   = %{V_authen_sasl}
         url       = http://www.cpan.org/modules/by-module/Authen/
         regex     = Authen-SASL-(__VER__)\.tar\.gz
     }
     prog perl-sys:Expect = {
-        version   = 1.15
+        version   = %{V_expect}
         url       = http://www.cpan.org/modules/by-module/Expect/
         regex     = Expect-(__VER__)\.tar\.gz
     }
     prog perl-sys:File-Tail = {
-        version   = 0.98
+        version   = %{V_file_tail}
         url       = http://www.cpan.org/modules/by-module/File/
         regex     = File-Tail-(__VER__)\.tar\.gz
     }
     prog perl-sys:FileHandle-Deluxe = {
-        version   = 0.92
+        version   = %{V_filehandle_deluxe}
         url       = http://www.cpan.org/modules/by-module/FileHandle/
         regex     = FileHandle-Deluxe-(__VER__)\.tar\.gz
     }
     prog perl-sys:FileHandle-Rollback = {
-        version   = 1.05
+        version   = %{V_filehandle_rollback}
         url       = http://www.cpan.org/modules/by-module/FileHandle/
         regex     = FileHandle-Rollback-(__VER__)\.tar\.gz
     }
     prog perl-sys:FileHandle-Unget = {
-        version   = 0.13
+        version   = %{V_filehandle_unget}
         url       = http://www.cpan.org/modules/by-module/FileHandle/
         regex     = FileHandle-Unget-(__VER__)\.tar\.gz
     }
     prog perl-sys:FreezeThaw = {
-        version   = 0.43
+        version   = %{V_freezethaw}
         url       = http://www.cpan.org/modules/by-module/FreezeThaw/
         regex     = FreezeThaw-(__VER__)\.tar\.gz
     }
     prog perl-sys:IPC-Shareable = {
-        version   = 0.60
+        version   = %{V_ipc_shareable}
         url       = http://www.cpan.org/modules/by-module/IPC/
         regex     = IPC-Shareable-(__VER__)\.tar\.gz
     }
     prog perl-sys:Storable = {
-        version   = 2.09
+        version   = %{V_storable}
         url       = http://www.cpan.org/modules/by-module/Storable/
         regex     = Storable-(__VER__)\.tar\.gz
     }
     prog perl-sys:Unix-Syslog = {
-        version   = 0.99
+        version   = %{V_unix_syslog}
         url       = http://www.cpan.org/modules/by-module/Unix/
         regex     = Unix-Syslog-(__VER__)\.tar\.gz
     }

@@ -43,8 +43,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
@@ -75,32 +75,32 @@ AutoReqProv:  no
 
 %track
     prog perl-time:Benchmark-Timer = {
-        version   = 0.5
+        version   = %{V_benchmark_timer}
         url       = http://www.cpan.org/modules/by-module/Benchmark/
         regex     = Benchmark-Timer-(__VER__)\.tar\.gz
     }
     prog perl-time:Class-Date = {
-        version   = 1.1.7
+        version   = %{V_class_date}
         url       = http://hacks.dlux.hu/Class-Date/download/
         regex     = Class-Date-(__VER__)\.tar\.gz
     }
     prog perl-time:Date-Calc = {
-        version   = 5.3
+        version   = %{V_date_calc}
         url       = http://www.cpan.org/modules/by-module/Date/
         regex     = Date-Calc-(__VER__)\.tar\.gz
     }
     prog perl-time:DateManip = {
-        version   = 5.42a
+        version   = %{V_date_manip}
         url       = http://www.cpan.org/modules/by-module/Date/
         regex     = DateManip-(__VER__)\.tar\.gz
     }
     prog perl-time:Time-modules = {
-        version   = 2003.1126
+        version   = %{V_time_modules}
         url       = http://www.cpan.org/modules/by-authors/id/MUIR/modules/
         regex     = Time-modules-(__VER__)\.tar\.gz
     }
     prog perl-time:TimeDate = {
-        version   = 1.1301
+        version   = %{V_time_date}
         url       = http://www.cpan.org/modules/by-module/Date/
         regex     = TimeDate-(__VER__)\.tar\.gz
     }

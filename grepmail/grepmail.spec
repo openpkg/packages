@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      5.22
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog grepmail = {
-        version   = 5.22
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/grepmail/
         regex     = grepmail-(__VER__)\.tar\.gz
     }

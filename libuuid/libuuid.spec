@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Text
 License:      LGPL
 Version:      1.34
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog libuuid = {
-        version   = 1.34
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/e2fsprogs/
         regex     = e2fsprogs-(__VER__)\.tar\.gz
     }

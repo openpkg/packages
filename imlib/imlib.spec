@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/imlib/%{V_major}/imlib-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog imlib = {
-        version   = 1.9.14
+        version   = %{version}
         url       = ftp://ftp.gnome.org/pub/GNOME/sources/imlib/
         regex     = (\d+\.\d+)\b
         url       = ftp://ftp.gnome.org/pub/GNOME/sources/imlib/__NEWVER__/

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        DNS
 License:      GPL
 Version:      4.6.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.linux.it/~md/software/whois_%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog whois = {
-        version   = 4.6.9
+        version   = %{version}
         url       = http://www.linux.it/~md/software/
         regex     = whois_(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      1.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.speculate.de/styx/styx-%{version}.tgz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog styx = {
-        version   = 1.5
+        version   = %{version}
         url       = http://www.speculate.de/styx/
         regex     = styx-(__VER__)\.tgz
     }

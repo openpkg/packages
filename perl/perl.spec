@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Language
 License:      GPL/Artistic
 Version:      5.8.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog perl = {
-        version   = 5.8.3
+        version   = %{version}
         url       = ftp://ftp.cpan.org/pub/CPAN/src/
         regex     = perl-(5\.8\.\d+)\.tar\.gz
     }

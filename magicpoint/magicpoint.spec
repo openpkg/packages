@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      1.10a
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog magicpoint = {
-        version   = 1.10a
+        version   = %{version}
         url       = ftp://ftp.mew.org/pub/mgp/
         regex     = magicpoint-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      Open Source
 Version:      1.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.zope.org/Members/matt/dco2/DCOracle2-%{version}.tgz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog dcoracle2 = {
-        version   = 1.2
+        version   = %{version}
         url       = http://www.zope.org/Members/matt/dco2/
         regex     = DCOracle2-(\d+\.[\d\.]+)\.tgz
     }

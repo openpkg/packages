@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      2.6.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog rsync = {
-        version   = 2.6.0
+        version   = %{version}
         url       = http://rsync.samba.org/ftp/rsync/
         regex     = rsync-(\d+\.\d+\.\d+)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.0.46
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog rrdtool = {
-        version   = 1.0.46
+        version   = %{version}
         url       = http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/
         regex     = rrdtool-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.2.13
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_iconv   no
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog icewm = {
-        version   = 1.2.13
+        version   = %{version}
         url       = http://ftp1.sourceforge.net/icewm/
         regex     = icewm-(\d+\.\d+\.\d+)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      0.17.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog bogofilter = {
-        version   = 0.17.0
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/bogofilter/
         regex     = bogofilter-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      1.2.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v1.2/v%{version}/gimp-%{version}.tar.bz2
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog gimp = {
-        version   = 1.2.5
+        version   = %{version}
         url       = ftp://ftp.gimp.org/pub/gimp/
         regex     = (?<!\w)v(1\.[24])
         url       = ftp://ftp.gimp.org/pub/gimp/v__NEWVER__/

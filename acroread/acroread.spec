@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Commercial
 Version:      %{V_real}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/linux-%{V_comp}.tar.gz
@@ -58,12 +58,12 @@ AutoReqProv:  no
 
 %track
     prog acroread:linux = {
-        version   = 508
+        version   = %{V_comp}
         url       = ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/
         regex     = linux-(__VER__)\.tar\.gz
     }
     prog acroread:solaris = {
-        version   = 508
+        version   = %{V_comp}
         url       = ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/
         regex     = sol-(__VER__)\.tar\.gz
     }

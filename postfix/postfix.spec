@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_fsl       yes
@@ -116,17 +116,17 @@ Conflicts:    exim, sendmail, ssmtp
 
 %track
     prog postfix = {
-        version   = 2.0.18
+        version   = %{V_postfix}
         url       = ftp://ftp.porcupine.org/mirrors/postfix-release/official/
         regex     = postfix-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog postfix:pfixtls = {
-        version   = 0.8.16-2.0.16-0.9.7b
+        version   = %{V_tls}
         url       = ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/
         regex     = pfixtls-([^-]+-[^-]+-[^-]+)\.tar\.gz
     }
     prog postfix:pflogsumm = {
-        version   = 1.1.0
+        version   = %{V_pflogsumm}
         url       = http://jimsun.linxnet.com/postfix_contrib.html
         regex     = pflogsumm-(__VER__)\.tar\.gz
     }
@@ -137,7 +137,7 @@ Conflicts:    exim, sendmail, ssmtp
         regex     = qshape
     }
     prog postfix:whoson = {
-        version   = 2.0.0.2
+        version   = %{V_whoson}
         url       = ftp://victor.teaser.fr/pub/lwa/postfix/
         regex     = postfix-(__VER__)-whoson.patch
     }

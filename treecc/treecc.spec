@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.2.8
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/treecc-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog treecc = {
-        version   = 0.2.8
+        version   = %{version}
         url       = http://www.southern-storm.com.au/treecc.html
         regex     = treecc-(__VER__)\.tar\.gz
     }

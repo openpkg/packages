@@ -37,7 +37,7 @@ Class:        JUNK
 Group:        Network
 License:      GPL
 Version:      1.5.0
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %track
     prog openvpn = {
-        version   = 1.5.0
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/openvpn/
         regex     = openvpn-(\d+.\d+\.\d+)\.tar\.gz
     }

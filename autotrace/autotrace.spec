@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      0.31.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autotrace/autotrace-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog autotrace = {
-        version   = 0.31.1
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/autotrace/
         regex     = autotrace-(__VER__)\.tar\.gz
     }

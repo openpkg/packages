@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      5.1.2
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_legacy  no
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %track
     prog coreutils:alpha = {
-        version   = 5.1.2
+        version   = %{version}
         url       = ftp://alpha.gnu.org/gnu/coreutils/
         regex     = coreutils-(__VER__)\.tar\.(gz|bz2)
     }

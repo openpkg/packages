@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      PDFlib
 Version:      %{V_long}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.pdflib.com/products/pdflib/download/%{V_comp}src/PDFlib-Lite-%{V_long}-Unix-src.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog pdflib = {
-        version   = 5.0.3
+        version   = %{version}
         url       = http://www.pdflib.com/products/pdflib/download-source.html
         regex     = PDFlib-Lite-(__VER__)-Unix-src\.tar\.gz
     }

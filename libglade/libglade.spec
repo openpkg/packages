@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Development
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/%{V_major}/libglade-%{version}.tar.bz2
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog libglade = {
-        version   = 2.0.1
+        version   = %{version}
         url       = ftp://ftp.gnome.org/pub/GNOME/sources/libglade/2.0/
         regex     = libglade-(__VER__)\.tar\.bz2
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.2.8
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog snmpdx = {
-        version   = 0.2.8
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/tool/snmpdx/
         regex     = snmpdx-(__VER__)\.tar\.gz
     }

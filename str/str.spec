@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      MIT/BSD-style
 Version:      0.9.8
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/str/str-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog str = {
-        version   = 0.9.8
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/lib/str/
         regex     = str-(__VER__)\.tar\.gz
     }

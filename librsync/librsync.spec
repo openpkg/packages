@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      LGPL
 Version:      0.9.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/rproxy/librsync-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog librsync = {
-        version   = 0.9.5
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/rproxy/
         regex     = librsync-(__VER__)\.tar\.gz
     }

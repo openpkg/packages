@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      1.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/lemon/lemon.c
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog lemon = {
         disabled
         comment   = "rse: non-versioned distribution files only"
-        version   = 1.0
+        version   = %{version}
         url       = http://www.hwaci.com/sw/lemon/
         regex     = lemon.c
     }

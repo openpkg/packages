@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      15.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cscope/cscope-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog cscope = {
-        version   = 15.5
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/cscope/
         regex     = cscope-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      3.0.10
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://ez-ipupdate.com/dist/ez-ipupdate-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog ez-ipupdate = {
-        version   = 3.0.10
+        version   = %{version}
         url       = http://ez-ipupdate.com/
         regex     = ez-ipupdate-(\d+\.\d+\.\d+)\.tar\.gz
     }

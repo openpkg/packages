@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      LGPL
 Version:      1.0.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libmng/libmng-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog mng = {
         comment   = "rse: 1.0.6 as of 19-Oct-2003 had no pre-generated Autoconf/Automake files at all"
-        version   = 1.0.6
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/libmng/
         regex     = libmng-(\d+\.\d+\.\d+)\.tar\.gz
     }

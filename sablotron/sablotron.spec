@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        SGML
 License:      MPL 1.1
 Version:      1.0.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://download-2.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog sablotron = {
-        version   = 1.0.1
+        version   = %{version}
         url       = http://www.gingerall.com/charlie/ga/xml/d_sab.xml
         regex     = Sablot-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }

@@ -39,8 +39,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage-%{V_ole_storage}.tar.gz
@@ -65,22 +65,22 @@ AutoReqProv:  no
 
 %track
     prog perl-ole:OLE-Storage = {
-        version   = 0.386
+        version   = %{V_ole_storage}
         url       = http://www.cpan.org/modules/by-module/OLE/
         regex     = OLE-Storage-(__VER__)\.tar\.gz
     }
     prog perl-ole:OLE-Storage-Lite = {
-        version   = 0.11
+        version   = %{V_ole_storage_light}
         url       = http://www.cpan.org/modules/by-module/OLE/
         regex     = OLE-Storage_Lite-(__VER__)\.tar\.gz
     }
     prog perl-ole:Spreadsheet-ParseExcel = {
-        version   = 0.2602
+        version   = %{V_spreadsheet_parseexcel}
         url       = http://www.cpan.org/modules/by-module/Spreadsheet/
         regex     = Spreadsheet-ParseExcel-(__VER__)\.tar\.gz
     }
     prog perl-ole:Spreadsheet-WriteExcel = {
-        version   = 0.42
+        version   = %{V_spreadsheet_writeexcel}
         url       = http://www.cpan.org/modules/by-module/Spreadsheet/
         regex     = Spreadsheet-WriteExcel-(__VER__)\.tar\.gz
     }

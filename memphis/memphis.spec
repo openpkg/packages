@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Compiler
 License:      GPL
 Version:      1.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://memphis.compilertools.net/memphis-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog memphis = {
-        version   = 1.6
+        version   = %{version}
         url       = http://memphis.compilertools.net/distribution.html
         regex     = memphis-(__VER__)\.tar\.gz
     }

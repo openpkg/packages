@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20040205
+Release:      20040207
 
 #   build options
 %option       with_comp      no
@@ -80,33 +80,33 @@ Conflicts:    mutt15
 
 %track
     prog mutt = {
-        version   = 1.4.1i
+        version   = %{version}
         url       = ftp://ftp.mutt.org/mutt/
         regex     = mutt-(__VER__i)\.tar\.gz
     }
     prog mutt:patch_rr_compressed = {
-        version   = 1.4.1
+        version   = %{V_mutt}
         url       = ftp://ftp.mutt.org.ua/pub/mutt/
         regex     = mutt-(1\.4(\.\d+)?)
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.rr\.compressed\.gz
     }
     prog mutt:patch_vvv_initials = {
-        version   = 1.4.1
+        version   = %{V_mutt}
         url       = ftp://ftp.mutt.org.ua/pub/mutt/
         regex     = mutt-(1\.4(\.\d+)?)
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.vvv\.initials\.gz
     }
     prog mutt:patch_vvv_nntp = {
-        version   = 1.4.1
+        version   = %{V_mutt}
         url       = ftp://ftp.mutt.org.ua/pub/mutt/
         regex     = mutt-(1\.4(\.\d+)?)
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.vvv\.nntp\.gz
     }
     prog mutt:patch_vvv_quote = {
-        version   = 1.4.1
+        version   = %{V_mutt}
         url       = ftp://ftp.mutt.org.ua/pub/mutt/
         regex     = mutt-(1\.4(\.\d+)?)
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      1.9.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog wget = {
-        version   = 1.9.1
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/wget/
         regex     = wget-(__VER__)\.tar\.gz
     }

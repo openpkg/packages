@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      2.9.8
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/joe-editor/joe-%{version}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog joe = {
-        version   = 2.9.8
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/joe-editor/
         regex     = joe-(__VER__)\.tar\.gz
     }

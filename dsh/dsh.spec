@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Shell
 License:      GPL
 Version:      %{V_dsh}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.netfort.gr.jp/~dancer/software/downloads/dsh-%{V_dsh}.tar.gz
@@ -60,12 +60,12 @@ AutoReqProv:  no
 
 %track
     prog dsh = {
-        version   = 0.25.1
+        version   = %{version}
         url       = http://www.netfort.gr.jp/~dancer/software/downloads/
         regex     = dsh-(__VER__)\.tar\.gz
     }
     prog dsh:libdshconfig = {
-        version   = 0.20.10
+        version   = %{V_dshconfig}
         url       = http://www.netfort.gr.jp/~dancer/software/downloads/
         regex     = libdshconfig-(__VER__)\.tar\.gz
     }

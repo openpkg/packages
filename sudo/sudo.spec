@@ -34,7 +34,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      1.6.7p5
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl    yes
@@ -68,7 +68,7 @@ AutoReqProv:  no
 
 %track
     prog sudo = {
-        version   = 1.6.7p5
+        version   = %{version}
         url       = ftp://ftp.courtesan.com/pub/sudo/
         regex     = sudo-(__VER__)\.tar\.gz
     }

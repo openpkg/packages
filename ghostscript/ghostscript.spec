@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_x11     yes
@@ -80,24 +80,24 @@ AutoReqProv:  no
 
 %track
     prog ghostscript = {
-        version   = 8.13
+        version   = %{version}
         url       = ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/
         regex     = gs(\d+)
         url       = ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs__NEWVER__/
         regex     = ghostscript-(__VER__)\.tar\.bz2
     }
     prog ghostscript:jpegsrc = {
-        version   = v6b
+        version   = v%{V_jpeg}
         url       = ftp://ftp.uu.net/graphics/jpeg/
         regex     = jpegsrc.(__VER__)\.tar\.gz
     }
     prog ghostscript:png = {
-        version   = 1.2.5
+        version   = %{V_png}
         url       = http://prdownloads.sourceforge.net/libpng/
         regex     = libpng-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog ghostscript:zlib = {
-        version   = 1.2.1
+        version   = %{V_zlib}
         url       = http://www.gzip.org/zlib/
         regex     = zlib-(__VER__)\.tar\.gz
     }

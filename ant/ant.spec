@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Development
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.apache.org/dist/ant/binaries/apache-ant-%{V_real}-bin.tar.bz2
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog ant = {
-        version   = 1.6.0
+        version   = %{version}
         url       = http://www.apache.org/dist/ant/binaries/
         regex     = apache-ant-(__VER__)-bin\.tar\.bz2
     }

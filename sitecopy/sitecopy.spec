@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      0.13.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog sitecopy = {
-        version   = 0.13.4
+        version   = %{version}
         url       = http://www.lyra.org/sitecopy/
         regex     = sitecopy-(__VER__)\.tar\.gz
     }

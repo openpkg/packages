@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog imap = {
-        version   = 2004.RC6
+        version   = %{V_real}
         url       = ftp://ftp.cac.washington.edu/imap/
         regex     = imap-(__VER__)\.tar\.Z
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      LGPL
 Version:      1.2.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.libsdl.org/release/SDL-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog sdl = {
-        version   = 1.2.6
+        version   = %{version}
         url       = http://www.libsdl.org/release/
         regex     = SDL-(__VER__)\.tar\.gz
     }

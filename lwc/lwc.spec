@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Compiler
 License:      Freeware
 Version:      1.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://students.ceid.upatras.gr/~sxanth/lwc/lwc-%{version}.tar.bz2
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog lwc = {
-        version   = 1.0
+        version   = %{version}
         url       = http://students.ceid.upatras.gr/~sxanth/lwc/
         regex     = lwc-(__VER__)\.tar\.bz2
     }

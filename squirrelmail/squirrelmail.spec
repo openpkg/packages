@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      1.5.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://download.sourceforge.net/squirrelmail/squirrelmail-%{version}.tar.bz2
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog squirrelmail = {
-        version   = 1.5.0
+        version   = %{version}
         url       = http://download.sourceforge.net/squirrelmail/
         regex     = squirrelmail-(__VER__)\.tar\.bz2
     }

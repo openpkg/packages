@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      4.16
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog aegis = {
-        version   = 4.16
+        version   = %{version}
         url       = http://aegis.sourceforge.net/download.html
         regex     = aegis-(__VER__)\.tar\.gz
     }

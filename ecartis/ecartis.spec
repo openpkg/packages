@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ecartis.org/pub/ecartis/snapshots/tar/ecartis-%{V_main}-snap%{V_snap}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
 
 %track
     prog ecartis = {
-        version   = 1.0.0-snap20031228
+        version   = %{V_main}-snap%{V_snap}
         url       = ftp://ftp.ecartis.org/pub/ecartis/snapshots/tar
         regex     = ecartis-((\d+\.)*\d+(-snap\d{8})?)\.tar\.gz
     }

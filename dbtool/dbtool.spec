@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      1.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.daemon.de/scip/Apps/dbtool/dbtool-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog dbtool = {
-        version   = 1.6
+        version   = %{version}
         url       = ftp://ftp.daemon.de/scip/Apps/dbtool/
         regex     = dbtool-(__VER__)\.tar\.gz
     }

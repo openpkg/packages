@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        FTP
 License:      Artistic
 Version:      0.5.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.wxftp.seul.org/pub/wxftp/axyftp-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog axyftp = {
-        version   = 0.5.1
+        version   = %{version}
         url       = ftp://ftp.wxftp.seul.org/pub/wxftp/
         regex     = axyftp-(\d+\.\d+\.\d+)\.tar\.gz
     }

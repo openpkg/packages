@@ -41,8 +41,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Text/Text-Template-%{V_text_template}.tar.gz
@@ -71,32 +71,32 @@ AutoReqProv:  no
 
 %track
     prog perl-text:Locale-Maketext = {
-        version   = 1.08
+        version   = %{V_locale_maketext}
         url       = http://www.cpan.org/modules/by-module/Locale/
         regex     = Locale-Maketext-(__VER__)\.tar\.gz
     }
     prog perl-text:Text-Autoformat = {
-        version   = 1.12
+        version   = %{V_text_autoformat}
         url       = http://www.cpan.org/modules/by-module/Text/
         regex     = Text-Autoformat-(__VER__)\.tar\.gz
     }
     prog perl-text:Text-Quoted = {
-        version   = 1.5
+        version   = %{V_text_quoted}
         url       = http://www.cpan.org/modules/by-module/Text/
         regex     = Text-Quoted-(__VER__)\.tar\.gz
     }
     prog perl-text:Text-Reform = {
-        version   = 1.11
+        version   = %{V_text_reform}
         url       = http://www.cpan.org/modules/by-module/Text/
         regex     = Text-Reform-(__VER__)\.tar\.gz
     }
     prog perl-text:Text-Template = {
-        version   = 1.44
+        version   = %{V_text_template}
         url       = http://www.cpan.org/modules/by-module/Text/
         regex     = Text-Template-(__VER__)\.tar\.gz
     }
     prog perl-text:Text-Wrapper = {
-        version   = 1.000
+        version   = %{V_text_wrapper}
         url       = http://www.cpan.org/modules/by-module/Text/
         regex     = Text-Wrapper-(__VER__)\.tar\.gz
     }

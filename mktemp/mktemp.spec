@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      BSD
 Version:      1.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.mktemp.org/pub/mktemp/mktemp-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog mktemp = {
-        version   = 1.5
+        version   = %{version}
         url       = ftp://ftp.mktemp.org/pub/mktemp/
         regex     = mktemp-(__VER__)\.tar\.gz
     }

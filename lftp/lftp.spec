@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      2.6.12
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lftp-%{version}.tar.bz2
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog lftp = {
-        version   = 2.6.12
+        version   = %{version}
         url       = http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/
         regex     = lftp-(__VER__)\.tar\.bz2
     }

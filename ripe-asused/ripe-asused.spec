@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      RIPE NCC
 Version:      3.72
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/tools/asused-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog ripe-asused = {
-        version   = 3.72
+        version   = %{version}
         url       = ftp://ftp.ripe.net/tools/
         regex     = asused-(__VER__)\.tar\.gz
     }

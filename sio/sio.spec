@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.2
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_ex    no
@@ -78,7 +78,7 @@ AutoReqProv:  no
 
 %track
     prog sio = {
-        version   = 0.9.2
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/lib/sio/
         regex     = sio-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      1.4a12
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ee.lbl.gov/traceroute-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog traceroute = {
-        version   = 1.4a12
+        version   = %{version}
         url       = ftp://ftp.ee.lbl.gov/
         regex     = traceroute-(__VER__)\.tar\.gz
     }

@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20040206
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.balabit.com/downloads/syslog-ng/%{V_sl_major}/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz
@@ -67,14 +67,14 @@ AutoReqProv:  no
 
 %track
     prog syslog-ng:libol = {
-        version   = 0.3.13
+        version   = %{V_ol_major}.%{V_ol_minor}
         url       = http://www.balabit.com/downloads/libol/
         regex     = (0\.\d+)
         url       = http://www.balabit.com/downloads/libol/__NEWVER__/
         regex     = libol-(__VER__)\.tar\.gz
     }
     prog syslog-ng:syslog-ng = {
-        version   = 1.6.2
+        version   = %{V_sl_major}.%{V_sl_minor}
         url       = http://www.balabit.com/downloads/syslog-ng/
         regex     = (1\.[6-8])
         url       = http://www.balabit.com/downloads/syslog-ng/__NEWVER__/src/

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      1.3.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/mm/mm-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog mm = {
-        version   = 1.3.0
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/lib/mm/
         regex     = mm-(__VER__)\.tar\.gz
     }

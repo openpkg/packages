@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.7.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.star.le.ac.uk/~tjg/rc/release/rc-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog rc = {
-        version   = 1.7.1
+        version   = %{version}
         url       = http://www.star.le.ac.uk/~tjg/rc/
         regex     = rc-(__VER__)\.tar\.gz
     }

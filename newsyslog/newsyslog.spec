@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      BSD
 Version:      1.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.weird.com/pub/local/newsyslog-%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog newsyslog = {
-        version   = 1.1
+        version   = %{version}
         url       = ftp://ftp.weird.com/pub/local/
         regex     = newsyslog-(__VER__)\.tar\.gz
     }

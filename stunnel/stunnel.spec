@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      4.04
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -71,7 +71,7 @@ AutoReqProv:  no
 
 %track
     prog stunnel = {
-        version   = 4.04
+        version   = %{version}
         url       = http://www.stunnel.org/download/stunnel/src/
         regex     = stunnel-(__VER__)\.tar\.gz
     }

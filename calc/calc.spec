@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      2.11.8.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.isthe.com/chongo/src/calc/calc-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog calc = {
-        version   = 2.11.8.1
+        version   = %{version}
         url       = http://www.isthe.com/chongo/src/calc/
         regex     = calc-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      2.2.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog indent = {
-        version   = 2.2.9
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/indent/
         regex     = indent-(__VER__)\.tar\.gz
     }

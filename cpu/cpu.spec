@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_real}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog cpu = {
-        version   = 1.4.3
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/cpu/
         regex     = cpu-(__VER__)\.tar\.gz
     }

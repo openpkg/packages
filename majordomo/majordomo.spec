@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog majordomo = {
-        version   = 1.94.5
+        version   = %{version}
         url       = http://www.greatcircle.com/majordomo/
         regex     = majordomo-(__VER__)\.tar\.gz
     }

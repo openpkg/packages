@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      0.3.8
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl yes
@@ -65,7 +65,7 @@ Conflicts:    qpopper
 
 %track
     prog teapop = {
-        version   = 0.3.8
+        version   = %{version}
         url       = ftp://www.toontown.org/pub/teapop/
         regex     = teapop-(__VER__)\.tar\.gz
     }

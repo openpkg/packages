@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      1.0.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/var/var-%{version}.tar.gz
@@ -66,7 +66,7 @@ AutoReqProv:  no
 
 %track
     prog var = {
-        version   = 1.0.0
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/lib/var/
         regex     = var-(__VER__)\.tar\.gz
     }

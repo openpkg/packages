@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        SGML
 License:      GPL
 Version:      0.0.18
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/xmlto/stable/xmlto-%{version}.tar.bz2
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog xmlto = {
-        version   = 0.0.18
+        version   = %{version}
         url       = http://cyberelk.net/tim/data/xmlto/stable/
         regex     = xmlto-(\d+\.\d+\.\d+).tar.bz2
     }

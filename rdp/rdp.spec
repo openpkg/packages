@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Compiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cs.rhul.ac.uk/pub/rdp/rdp%{V_real}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog rdp = {
-        version   = 1_5
+        version   = %{V_real}
         url       = ftp://ftp.cs.rhul.ac.uk/pub/rdp/
         regex     = rdp(__VER__)\.tar\.gz
     }

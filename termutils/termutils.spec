@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      2.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/termutils/termutils-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog termutils = {
-        version   = 2.0
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/termutils/
         regex     = termutils-(__VER__)\.tar\.gz
     }

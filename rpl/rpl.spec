@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      copyrighted freeware
 Version:      1.4.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://downloads.laffeycomputer.com/current_builds/rpl-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog rpl = {
-        version   = 1.4.0
+        version   = %{version}
         url       = http://downloads.laffeycomputer.com/current_builds/
         regex     = rpl-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      Freely Redistributable
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.spang.uk.eu.org/top/top-%{V_dist}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog top = {
-        version   = 3.5beta12.10
+        version   = %{V_dist}
         url       = http://www.spang.uk.eu.org/top/
         regex     = top-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Utility
 License:      GPL
 Version:      0.7.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/rc/rc-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog openpkg-rc = {
-        version   = 0.7.3
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/tool/rc/
         regex     = rc-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      LGPL
 Version:      1.7
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.1.x/popt-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog popt = {
-        version   = 1.7
+        version   = %{version}
         url       = ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.1.x/
         regex     = popt-(__VER__)\.tar\.gz
     }

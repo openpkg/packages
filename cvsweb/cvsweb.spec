@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      BSD
 Version:      2.0.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://people.freebsd.org/~scop/cvsweb/cvsweb-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog cvsweb = {
-        version   = 2.0.6
+        version   = %{version}
         url       = http://people.freebsd.org/~scop/cvsweb/
         regex     = cvsweb-(__VER__)\.tar\.gz
     }

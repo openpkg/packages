@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{V_dist}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog mozilla-mplayer = {
-        version   = 1.2
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/mplayerplug-in/
         regex     = mplayerplug-in-(__VER__)\.tar\.gz
     }

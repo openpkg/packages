@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_pth           no
@@ -73,7 +73,7 @@ AutoReqProv:  no
 
 %track
     prog xerces-c = {
-        version   = 2.4.0
+        version   = %{version}
         url       = http://xml.apache.org/dist/xerces-c/stable/
         regex     = \bxerces-c-src(__VER__)\.tar\.gz
     }

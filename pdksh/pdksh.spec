@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Shell
 License:      unknown
 Version:      5.2.14
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cs.mun.ca/pub/pdksh/pdksh-%{version}.tar.gz
@@ -59,7 +59,7 @@ Conflicts:    ksh
 
 %track
     prog pdksh = {
-        version   = 5.2.14
+        version   = %{version}
         url       = ftp://ftp.cs.mun.ca/pub/pdksh/
         regex     = pdksh-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      6b
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.uu.net/graphics/jpeg/jpegsrc.v%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog jpegsrc = {
-        version   = v6b
+        version   = v%{version}
         url       = ftp://ftp.uu.net/graphics/jpeg/
         regex     = jpegsrc.(__VER__)\.tar\.gz
     }

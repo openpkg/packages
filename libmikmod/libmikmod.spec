@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Audio
 License:      LGPL
 Version:      3.1.10
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/Linux/apps/sound/libs/libmikmod-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog libmikmod = {
-        version   = 3.1.10
+        version   = %{version}
         url       = ftp://ftp.ibiblio.org/pub/Linux/apps/sound/libs/
         regex     = libmikmod-(__VER__)\.tar\.gz
     }

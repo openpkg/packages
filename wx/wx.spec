@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      2.4.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog wx = {
-        version   = 2.4.2
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/wxwindows/
         regex     = wxGTK-(__VER__)\.tar\.bz2
     }

@@ -69,8 +69,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   package options
 %option       with_libxml            no
@@ -189,177 +189,172 @@ AutoReqProv:  no
 
 %track
     prog perl-xml:HTML-Parser = {
-        version   = 3.35
+        version   = %{V_html_parser}
         url       = http://www.cpan.org/modules/by-module/HTML/
         regex     = HTML-Parser-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-SimpleParse = {
-        version   = 0.12
+        version   = %{V_html_simpleparse}
         url       = http://www.cpan.org/modules/by-module/HTML/
         regex     = HTML-SimpleParse-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-Table = {
-        version   = 1.20
+        version   = %{V_html_table}
         url       = http://www.cpan.org/modules/by-module/HTML/
         regex     = HTML-Table-(\d+\.\d+)\.tar\.gz
     }
     prog perl-xml:HTML-TagReader = {
-        version   = 1.06
+        version   = %{V_html_tagreader}
         url       = http://www.cpan.org/modules/by-module/HTML/
         regex     = HTML-TagReader-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-Tagset = {
-        version   = 3.03
+        version   = %{V_html_tagset}
         url       = http://www.cpan.org/modules/by-module/HTML/
         regex     = HTML-Tagset-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-Tree = {
-        version   = 3.18
+        version   = %{V_html_tree}
         url       = http://www.cpan.org/modules/by-module/HTML/
         regex     = HTML-Tree-(__VER__)\.tar\.gz
     }
     prog perl-xml:libxml-perl = {
-        version   = 0.07
+        version   = %{V_xml_libxml_perl}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = libxml-perl-(__VER__)\.tar\.gz
     }
-    prog perl-xml:RPC-XML = {
-        version   = 0.53
-        url       = http://www.cpan.org/modules/by-module/RPC/
-        regex     = RPC-XML-(__VER__)\.tar\.gz
-    }
     prog perl-xml:XML-DOM = {
-        version   = 1.43
+        version   = %{V_xml_dom}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-DOM-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-DTDParser = {
-        version   = 1.7
+        version   = %{V_xml_dtdparser}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-DTDParser-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-EasyOBJ = {
-        version   = 1.12
+        version   = %{V_xml_easyobj}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-EasyOBJ-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-GDOME = {
-        version   = 0.85
+        version   = %{V_xml_gdome}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-GDOME-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-LibXML = {
-        version   = 1.56
+        version   = %{V_xml_libxml}
         url       = http://www.cpan.org/authors/id/P/PH/PHISH/
         regex     = XML-LibXML-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-LibXML-Common = {
-        version   = 0.13
+        version   = %{V_xml_libxml_common}
         url       = http://www.cpan.org/authors/id/P/PH/PHISH/
         regex     = XML-LibXML-Common-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-LibXML-Iterator = {
-        version   = 1.00
+        version   = %{V_xml_libxml_iterator}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-LibXML-Iterator-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-LibXML-XPathContext = {
-        version   = 0.06
+        version   = %{V_xml_libxml_xpathcontext}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-LibXML-XPathContext-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-LibXSLT = {
-        version   = 1.53
+        version   = %{V_xml_libxslt}
         url       = http://www.cpan.org/authors/id/M/MS/MSERGEANT/
         regex     = XML-LibXSLT-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-NamespaceSupport = {
-        version   = 1.08
+        version   = %{V_xml_namespacesupport}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-NamespaceSupport-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-NodeFilter = {
-        version   = 0.01
+        version   = %{V_xml_nodefilter}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-NodeFilter-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Parser = {
-        version   = 2.34
+        version   = %{V_xml_parser}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-Parser-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Quote = {
-        version   = 1.02
+        version   = %{V_xml_quote}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-Quote-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-RegExp = {
-        version   = 0.03
+        version   = %{V_xml_regexp}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-RegExp-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-RSS = {
-        version   = 1.02
+        version   = %{V_xml_rss}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-RSS-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-SAX = {
-        version   = 0.12
+        version   = %{V_xml_sax}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-SAX-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-SAX-Base = {
-        version   = 1.02
+        version   = %{V_xml_sax_base}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-SAX-Base-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-SAX-Expat = {
-        version   = 0.37
+        version   = %{V_xml_sax_expat}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-SAX-Expat-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Simple = {
-        version   = 2.09
+        version   = %{V_xml_simple}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-Simple-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Twig = {
-        version   = 3.13
+        version   = %{V_xml_twig}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-Twig-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Writer = {
-        version   = 0.4
+        version   = %{V_xml_writer}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-Writer-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Writer-String = {
-        version   = 0.1
+        version   = %{V_xml_writer_string}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-Writer-String-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-XPath = {
-        version   = 1.13
+        version   = %{V_xml_xpath}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-XPath-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-XPath-Simple = {
-        version   = 0.05
+        version   = %{V_xml_xpath_simple}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-XPath-Simple-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-XSH = {
-        version   = 1.8.2
+        version   = %{V_xml_xsh}
         url       = http://prdownloads.sourceforge.net/xsh/
         regex     = XML-XSH-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-XSLT = {
-        version   = 0.45
+        version   = %{V_xml_xslt}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-XSLT-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-XUpdate-LibXML = {
-        version   = 0.5.0
+        version   = %{V_xml_xupdate_libxml}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-XUpdate-LibXML-(__VER__)\.tar\.gz
     }

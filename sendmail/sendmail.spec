@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      8.12.11
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_fsl      yes
@@ -92,7 +92,7 @@ Conflicts:    exim, postfix, ssmtp
 
 %track
     prog sendmail = {
-        version   = 8.12.11
+        version   = %{version}
         url       = ftp://ftp.sendmail.org/pub/sendmail/
         regex     = sendmail.(\d+\.\d+\.\d+)\.tar\.gz
     }

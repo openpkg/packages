@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_dns       no
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog webalizer = {
-        version   = 2.01-10
+        version   = %{V_real}
         url       = ftp://ftp.mrunix.net/pub/webalizer/
         regex     = webalizer-(__VER__)-src\.tgz
     }

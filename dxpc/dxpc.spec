@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      BSD-style
 Version:      3.8.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog dxpc = {
         comment   = "rse: domain vigor.nu disappeared on the Internet. No new location known."
-        version   = 3.8.2
+        version   = %{version}
         url       = http://www.vigor.nu/dxpc/
         regex     = dxpc-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.0b3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.tdb.uu.se/~jan/html2ps-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog html2ps = {
-        version   = 1.0b3
+        version   = %{version}
         url       = http://www.tdb.uu.se/~jan/
         regex     = html2ps-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.2.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version}/src/jakarta-tomcat-%{version}-src.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog tomcat-adapter = {
         disabled
-        version   = 3.2.4
+        version   = %{version}
         comment   = "rse: upgrade needed (ANY HELP APPRECIATED!)"
         url       = http://jakarta.apache.org/builds/jakarta-tomcat/release/
         regex     = v((\d+\.)*\d+)/

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        SGML
 License:      LGPL
 Version:      1.1.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog libxslt = {
-        version   = 1.1.2
+        version   = %{version}
         url       = ftp://xmlsoft.org/
         regex     = libxslt-(__VER__)\.tar\.gz
     }

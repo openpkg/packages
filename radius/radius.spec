@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog radius = {
-        version   = 1.2
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/radius/
         regex     = radius-(__VER__)\.tar\.gz
     }

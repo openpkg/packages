@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      3.0.18
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_mysql         no
@@ -108,7 +108,7 @@ AutoReqProv:  no
 
 %track
     prog php3 = {
-        version   = 3.0.18
+        version   = %{version}
         url       = http://www.php.net/releases.php
         regex     = php-(3.\d+\.\d+)\.tar\.gz
     }

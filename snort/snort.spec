@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.1.0
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_mysql  no
@@ -77,7 +77,7 @@ AutoReqProv:  no
 
 %track
     prog snort = {
-        version   = 2.1.0
+        version   = %{version}
         url       = http://www.snort.org/dl/
         regex     = snort-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      0.7.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpa/gpa-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog gpa = {
-        version   = 0.7.0
+        version   = %{version}
         url       = ftp://ftp.gnupg.org/gcrypt/alpha/gpa/
         regex     = gpa-(__VER__)\.tar\.gz
     }

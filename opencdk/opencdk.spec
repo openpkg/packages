@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      0.5.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/opencdk/opencdk-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog opencdk = {
-        version   = 0.5.3
+        version   = %{version}
         url       = ftp://gnutls.hellug.gr/pub/gnutls/opencdk/
         regex     = opencdk-(__VER__)\.tar\.(gz|bz2)
     }

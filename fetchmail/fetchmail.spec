@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      6.2.5
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog fetchmail = {
-        version   = 6.2.5
+        version   = %{version}
         url       = http://www.catb.org/~esr/fetchmail/
         regex     = fetchmail-(__VER__)\.tar\.gz
     }

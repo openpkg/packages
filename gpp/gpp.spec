@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      LGPL
 Version:      2.20
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.nothingisreal.com/gpp/gpp-%{version}.tar.bz2
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog gpp = {
-        version   = 2.20
+        version   = %{version}
         url       = http://www.nothingisreal.com/gpp/
         regex     = gpp-(__VER__)\.tar\.bz2
     }

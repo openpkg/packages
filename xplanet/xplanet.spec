@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0.94
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/xplanet/xplanet-nomap-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog xplanet = {
-        version   = 0.94
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/xplanet/
         regex     = xplanet-nomap-(__VER__)\.tar\.gz
     }

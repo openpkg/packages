@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_x11  no
@@ -73,14 +73,14 @@ AutoReqProv:  no
 
 %track
     prog tetex:tetex-src = {
-        version   = 2.0.2
+        version   = %{V_src}
         url       = ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/
         regex     = ((\d+\.)+\d+)
         url       = ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/__NEWVER__/distrib/
         regex     = tetex-src-(__VER__)\.tar\.gz
     }
     prog tetex:tetex-texmf = {
-        version   = 2.0.2
+        version   = %{V_texmf}
         url       = ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/
         regex     = ((\d+\.)+\d+)
         url       = ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/__NEWVER__/distrib/

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.3.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%{version}.src.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog doxygen = {
-        version   = 1.3.5
+        version   = %{version}
         url       = ftp://ftp.stack.nl/pub/users/dimitri/
         regex     = doxygen-(\d+\.\d+(\.\d+)?)\.src\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      %{V_vl}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.heise.de/pub/ct/register/regpl%{V_vs}.zip
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog heise = {
-        version   = 219
+        version   = %{V_vs}
         url       = ftp://ftp.heise.de/pub/ct/register/
         regex     = regpl(__VER__)\.zip
     }

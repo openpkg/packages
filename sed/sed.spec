@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      4.0.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog sed = {
-        version   = 4.0.9
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/sed/
         regex     = sed-(__VER__)\.tar\.gz
     }

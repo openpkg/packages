@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      1.4.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/distcache/distcache-%{version}.tar.bz2
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog distcache = {
-        version   = 1.4.2
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/distcache/
         regex     = distcache-(__VER__)\.tar\.bz2
     }

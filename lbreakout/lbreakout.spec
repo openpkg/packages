@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      2.4.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog lbreakout = {
-        version   = 2.4.1
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/lgames/
         regex     = lbreakout2-(\d+\.\d+(\.\d+)?)\.tar\.gz
     }

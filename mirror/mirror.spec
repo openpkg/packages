@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      BSD
 Version:      2.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://sunsite.org.uk/packages/mirror/mirror-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog mirror = {
-        version   = 2.9
+        version   = %{version}
         url       = ftp://sunsite.org.uk/packages/mirror/
         regex     = mirror-(__VER__)\.tar\.gz
     }

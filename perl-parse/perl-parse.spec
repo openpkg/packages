@@ -45,8 +45,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
@@ -82,47 +82,47 @@ AutoReqProv:  no
 
 %track
     prog perl-parse:Config-General = {
-        version   = 2.24
+        version   = %{V_config_general}
         url       = http://www.cpan.org/modules/by-module/Config/
         regex     = Config-General-(__VER__)\.tar\.gz
     }
     prog perl-parse:Config-IniFiles = {
-        version   = 2.38
+        version   = %{V_config_inifiles}
         url       = http://www.cpan.org/modules/by-module/Config/
         regex     = Config-IniFiles-(__VER__)\.tar\.gz
     }
     prog perl-parse:Config-Simple = {
-        version   = 4.55
+        version   = %{V_config_simple}
         url       = http://www.cpan.org/modules/by-module/Config/
         regex     = Config-Simple-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-RecDescent = {
-        version   = 1.94
+        version   = %{V_parse_recdescent}
         url       = http://www.cpan.org/modules/by-module/Parse/
         regex     = Parse-RecDescent-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-RecDescent-Consumer = {
-        version   = 1.03
+        version   = %{V_parse_recdescent_consumer}
         url       = http://www.cpan.org/modules/by-module/Parse/
         regex     = Parse-RecDescent-Consumer-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-RecDescent-Deparse = {
-        version   = 1.00
+        version   = %{V_parse_recdescent_deparse}
         url       = http://www.cpan.org/modules/by-module/Parse/
         regex     = Parse-RecDescent-Deparse-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-RecDescent-FAQ = {
-        version   = 3.9
+        version   = %{V_parse_recdescent_faq}
         url       = http://www.cpan.org/modules/by-module/Parse/
         regex     = Parse-RecDescent-FAQ-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-Yapp = {
-        version   = 1.05
+        version   = %{V_parse_yapp}
         url       = http://www.cpan.org/modules/by-module/Parse/
         regex     = Parse-Yapp-(__VER__)\.tar\.gz
     }
     prog perl-parse:ParseLex = {
-        version   = 2.15
+        version   = %{V_parse_lex}
         url       = http://www.cpan.org/modules/by-module/Parse/
         regex     = ParseLex-(__VER__)\.tar\.gz
     }

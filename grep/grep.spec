@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      2.5.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog grep = {
-        version   = 2.5.1
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/grep/
         regex     = grep-(__VER__)\.tar\.gz
     }

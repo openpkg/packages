@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      1.2.10
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/gtk+-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog gtk = {
-        version   = 1.2.10
+        version   = %{version}
         url       = ftp://ftp.gtk.org/pub/gtk/
         regex     = (v1.2)\b
         url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/

@@ -44,8 +44,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   package options
 %option       with_dbd_mysql   no
@@ -103,47 +103,47 @@ AutoReqProv:  no
 
 %track
     prog perl-dbi:DBD-AnyData = {
-        version   = 0.06
+        version   = %{V_dbd_anydata}
         url       = http://www.cpan.org/modules/by-module/DBD/
         regex     = DBD-AnyData-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-mysql = {
-        version   = 2.9003
+        version   = %{V_dbd_mysql}
         url       = http://www.cpan.org/modules/by-module/DBD/
         regex     = DBD-mysql-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-ODBC = {
-        version   = 1.06
+        version   = %{V_dbd_odbc}
         url       = http://www.cpan.org/modules/by-module/DBD/
         regex     = DBD-ODBC-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-Oracle = {
-        version   = 1.15
+        version   = %{V_dbd_oracle}
         url       = http://www.cpan.org/modules/by-module/DBD/
         regex     = DBD-Oracle-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-Pg = {
-        version   = 1.31
+        version   = %{V_dbd_pgsql}
         url       = http://www.cpan.org/modules/by-module/DBD/
         regex     = DBD-Pg-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-Sprite = {
-        version   = 0.47
+        version   = %{V_dbd_sprite}
         url       = http://www.cpan.org/modules/by-module/DBD/
         regex     = DBD-Sprite-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-SQLite = {
-        version   = 0.29
+        version   = %{V_dbd_sqlite}
         url       = http://www.cpan.org/modules/by-module/DBD/
         regex     = DBD-SQLite-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBI = {
-        version   = 1.40
+        version   = %{V_dbi}
         url       = http://www.cpan.org/modules/by-module/DBI/
         regex     = DBI-(\d+\.\d\d)\.tar\.gz
     }
     prog perl-dbi:SQL-Statement = {
-        version   = 1.005
+        version   = %{V_sql_statement}
         url       = http://www.cpan.org/modules/by-module/SQL/
         regex     = SQL-Statement-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Misc
 License:      Open Source
 Version:      1.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pcal/lcal-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog lcal = {
-        version   = 1.2
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/pcal/
         regex     = lcal-(__VER__)\.tar\.gz
     }

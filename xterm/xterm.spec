@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        XWindow
 License:      X11
 Version:      %{V_whole}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
@@ -64,17 +64,17 @@ AutoReqProv:  no
 
 %track
     prog xterm = {
-        version   = 184
+        version   = %{V_xterm}
         url       = ftp://dickey.his.com/xterm/
         regex     = xterm-(__VER__)\.tgz
     }
     prog xterm:xtermcontrol = {
-        version   = 2.3
+        version   = %{V_xtermcontrol}
         url       = http://www.thrysoee.dk/xtermcontrol/
         regex     = xtermcontrol-(__VER__)\.tar\.gz
     }
     prog xterm:xtermset = {
-        version   = 0.5.2
+        version   = %{V_xtermset}
         url       = http://prdownloads.sourceforge.net/clts/
         regex     = xtermset-(__VER__)\.tar\.gz
     }

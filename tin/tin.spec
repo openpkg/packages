@@ -38,7 +38,7 @@ Class:        BASE
 Group:        News
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/v%{V_major}/tin-%{version}.tar.bz2
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog tin = {
-        version   = 1.6.2
+        version   = %{version}
         url       = ftp://ftp.tin.org/pub/news/clients/tin/stable/
         regex     = tin-(\d+\.\d+\.\d+)\.tar\.(gz|bz2)
     }

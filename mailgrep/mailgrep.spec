@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      0.5.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.obsidian.co.za/pub/mailgrep/mailgrep-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog mailgrep = {
         disabled
         comment   = "rse: URL correct, but server broken"
-        version   = 0.5.0
+        version   = %{version}
         url       = ftp://ftp.obsidian.co.za/pub/mailgrep/
         regex     = mailgrep-(__VER__)\.tar\.gz
     }

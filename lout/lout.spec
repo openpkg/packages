@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      3.29
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.tar.gz
@@ -67,7 +67,7 @@ AutoReqProv:  no
 
 %track
     prog lout = {
-        version   = 3.29
+        version   = %{version}
         url       = ftp://ftp.cs.usyd.edu.au/jeff/lout/
         regex     = lout-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      Commercial
 Version:      %{V_version}.%{V_built}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.vmware.com/::/VMware-console-%{V_version}-%{V_built}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog vmware-console = {
         disabled
-        version   = 2.5.1-6192
+        version   = %{V_version}-%{V_built}
         url       = http://www.vmware.com/
         regex     = vmware-console-(__VER__)\.tar\.gz
     }

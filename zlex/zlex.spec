@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.02
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cs.binghamton.edu/~zdu/dist/zlex-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog zlex = {
-        version   = 1.02
+        version   = %{version}
         url       = http://www.cs.binghamton.edu/~zdu/dist/
         regex     = zlex-(__VER__)\.tar\.gz
     }

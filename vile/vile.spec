@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_x11   no
@@ -73,12 +73,12 @@ AutoReqProv:  no
 
 %track
     prog vile = {
-        version   = 9.4
+        version   = %{V_base}
         url       = ftp://invisible-island.net/vile/
         regex     = vile-(__VER__)\.tgz
     }
     prog vile:patches = {
-        version   = 9.4d
+        version   = %{V_base}%{V_patchL}
         url       = ftp://invisible-island.net/vile/patches/
         regex     = vile-(__VER__)\.patch\.gz
     }

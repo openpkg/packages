@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      0.12.20
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.ohse.de/uwe/releases/lrzsz-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog lrzsz = {
-        version   = 0.12.20
+        version   = %{version}
         url       = http://www.ohse.de/uwe/software/lrzsz.html
         regex     = lrzsz-(__VER__)\.tar\.gz
     }

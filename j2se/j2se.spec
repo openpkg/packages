@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_native  yes
@@ -87,7 +87,7 @@ Conflicts:    j2se14
 
 %track
     prog j2se = {
-        version   = 1.3.1_10
+        version   = %{V_lnx_fsys}
         url       = http://java.sun.com/j2se/1.3/download.html
         regex     = "Java 2 SDK, Standard Edition, v (1.3.1_\\d+)"
     }

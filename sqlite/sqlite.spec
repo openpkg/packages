@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      2.8.11
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_utf8            no
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %track
     prog sqlite = {
-        version   = 2.8.11
+        version   = %{version}
         url       = http://www.hwaci.com/sw/sqlite/download.html
         regex     = sqlite-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.enst.fr/pub/unix/a2ps/a2ps-%{V_major}%{V_minor}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog a2ps = {
-        version   = 4.13b
+        version   = %{version}
         url       = ftp://ftp.enst.fr/pub/unix/a2ps/
         regex     = a2ps-(__VER__)\.tar\.gz
     }

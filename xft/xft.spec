@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.1.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/xft-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog xft = {
-        version   = 2.1.2
+        version   = %{version}
         url       = http://freedesktop.org/software/fontconfig/releases/
         regex     = xft-(__VER__)\.tar\.gz
     }

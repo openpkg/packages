@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.4.17
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.fvwm.org/pub/fvwm/version-2/fvwm-%{version}.tar.bz2
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog fvwm = {
-        version   = 2.4.17
+        version   = %{version}
         url       = ftp://ftp.fvwm.org/pub/fvwm/version-2/
         regex     = fvwm-(2\.4\.\d+)\.tar\.gz
     }

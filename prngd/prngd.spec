@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Security
 License:      PD
 Version:      0.9.27
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -73,7 +73,7 @@ AutoReqProv:  no
 
 %track
     prog prngd = {
-        version   = 0.9.27
+        version   = %{version}
         url       = ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/related/prngd/
         regex     = prngd-(__VER__)\.tar\.gz
     }

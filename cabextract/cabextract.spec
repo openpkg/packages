@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      0.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.kyz.uklinux.net/downloads/cabextract-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog cabextract = {
-        version   = 0.6
+        version   = %{version}
         url       = http://www.kyz.uklinux.net/cabextract.php
         regex     = cabextract-(__VER__)\.tar\.gz
     }

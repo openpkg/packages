@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      3.2.0b5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog htdig = {
-        version   = 3.2.0b5
+        version   = %{version}
         url       = http://www.htdig.org/files/
         regex     = htdig-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      Apache
 Version:      0.9.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
@@ -57,7 +57,7 @@ Conflicts:    apache2
 
 %track
     prog apr = {
-        version   = 0.9.4
+        version   = %{version}
         url       = http://www.apache.org/dist/apr/
         regex     = apr-(__VER__)\.tar\.gz
     }

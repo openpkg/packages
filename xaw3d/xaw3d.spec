@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      1.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/Xaw3d-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog xaw3d = {
-        version   = 1.5
+        version   = %{version}
         url       = ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/
         regex     = Xaw3d-(__VER__)\.tar\.gz
     }

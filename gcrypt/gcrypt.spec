@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      1.1.91
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/libgcrypt-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog gcrypt = {
-        version   = 1.1.91
+        version   = %{version}
         url       = ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/
         regex     = libgcrypt-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Text
 License:      BSD
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.siber.com/btyacc/btyacc-%{V_real}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog btyacc = {
-        version   = 3-0
+        version   = %{V_real}
         url       = http://www.siber.com/btyacc/
         regex     = btyacc-(__VER__)\.tar\.gz
     }

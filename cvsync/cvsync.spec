@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        SCM
 License:      BSD
 Version:      0.24.13
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cvsync.org/pub/cvsync/cvsync-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog cvsync = {
-        version   = 0.24.13
+        version   = %{version}
         url       = http://www.cvsync.org/
         regex     = cvsync-(__VER__)\.tar\.gz
     }

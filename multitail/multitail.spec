@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      3.0.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog multitail = {
-        version   = 3.0.6
+        version   = %{version}
         url       = http://www.vanheusden.com/multitail/download.html
         regex     = multitail-(__VER__)\.tgz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      Non-Profit
 Version:      4.17.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog glimpse = {
         comment   = "rse: website still does not show latest version"
-        version   = 4.17.4
+        version   = %{version}
         url       = http://webglimpse.net/download.php
         regex     = glimpse-(__VER__)\.tar\.gz
     }

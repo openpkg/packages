@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Converter
 License:      TUM Open-Source
 Version:      7.4.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www2.informatik.tu-muenchen.de/pub/sw/max-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog max = {
         comment   = "rse: distribution no longer available on the net"
-        version   = 7.4.2
+        version   = %{version}
         url       = http://www2.informatik.tu-muenchen.de/pub/sw/
         regex     = max-(__VER__)\.tar\.gz
     }

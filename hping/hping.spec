@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.hping.org/hping%{V_dst}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog hping = {
-        version   = 2.0.0-rc2
+        version   = %{V_dst}
         url       = http://www.hping.org/download.html
         regex     = hping(__VER__)\.tar\.gz
     }

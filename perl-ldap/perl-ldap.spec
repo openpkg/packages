@@ -36,8 +36,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040203
-Release:      20040203
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/perl-ldap-%{V_perl_ldap}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog perl-ldap:perl-ldap = {
-        version   = 0.31
+        version   = %{V_perl_ldap}
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = perl-ldap-(\d+\.\d\d)\.tar\.gz
     }

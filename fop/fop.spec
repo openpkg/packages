@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      0.20.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.apache.de/pub/apache/xml/fop/fop-%{version}-bin.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog fop = {
-        version   = 0.20.5
+        version   = %{version}
         url       = ftp://ftp.apache.de/pub/apache/xml/fop
         regex     = fop-(\d+\.\d+\.\d+)-bin\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Communication
 License:      BSD
 Version:      2.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://alioth.debian.org/download.php/123/minicom-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog minicom = {
-        version   = 2.1
+        version   = %{version}
         url       = http://alioth.debian.org/project/showfiles.php?group_id=31&release_id=57
         regex     = minicom-(__VER__)\.tar\.gz
     }

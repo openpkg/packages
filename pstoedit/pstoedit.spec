@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      3.33
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://home.t-online.de/home/helga.glunz/wglunz/pstoedit/pstoedit-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog pstoedit = {
-        version   = 3.33
+        version   = %{version}
         url       = http://home.t-online.de/home/helga.glunz/wglunz/pstoedit/
         regex     = pstoedit-(__VER__)\.tar\.gz
     }

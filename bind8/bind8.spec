@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      8.4.4
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
@@ -65,7 +65,7 @@ Conflicts:    bind, powerdns
 
 %track
     prog bind8 = {
-        version   = 8.4.4
+        version   = %{version}
         url       = ftp://ftp.isc.org/isc/bind/src/
         regex     = (\d+\.\d+\.\d+)
     }

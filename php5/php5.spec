@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      5.0.0b3
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_calendar      no
@@ -217,7 +217,7 @@ AutoReqProv:  no
 
 %track
     prog php5 = {
-        version   = 5.0.0b3
+        version   = %{version}
         url       = http://www.php.net/downloads.php
         regex     = php-(5.\d+\.\d+(b\d+)?)\.tar\.gz
     }

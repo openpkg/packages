@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Mail
 License:      Free but restricted
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_ssl  no
@@ -75,7 +75,7 @@ AutoReqProv:  no
 
 %track
     prog pine = {
-        version   = 4.58
+        version   = %{V_real}
         url       = ftp://ftp.cac.washington.edu/pine
         regex     = pine(__VER__)\.tar\.bz2
     }

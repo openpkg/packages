@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Misc
 License:      LGPL
 Version:      2.1
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog bochs = {
-        version   = 2.1
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/bochs/
         regex     = bochs-(\d+\.\d+(\.\d+)?)\.tar\.gz
     }

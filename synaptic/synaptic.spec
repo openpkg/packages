@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      0.47
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/synaptic/synaptic.pkg/%{version}/synaptic-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog synaptic = {
         comment   = "rse. savannah.nongnu.org partly down"
-        version   = 0.47
+        version   = %{version}
         url       = http://savannah.nongnu.org/files/?group=synaptic
         regex     = synaptic-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      97
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.first.gmd.de/gentle/gentle-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog gentle = {
-        version   = 97
+        version   = %{version}
         url       = http://www.first.gmd.de/gentle/distribution.html
         regex     = gentle-(__VER__)\.tar\.gz
     }

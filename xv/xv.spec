@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      XV
 Version:      3.10a
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.tar.gz
@@ -67,7 +67,7 @@ AutoReqProv:  no
 
 %track
     prog xv = {
-        version   = 3.10a
+        version   = %{version}
         url       = ftp://ftp.cis.upenn.edu/pub/xv/
         regex     = xv-(\d+\.\d+[a-z]?)\.tar\.gz
     }

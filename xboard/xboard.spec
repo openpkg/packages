@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      4.2.7
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/xboard/xboard-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog xboard = {
-        version   = 4.2.7
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/xboard/
         regex     = xboard-(__VER__)\.tar\.gz
     }

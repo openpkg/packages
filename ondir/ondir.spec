@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      0.2.2
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_localrc  no
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog ondir = {
-        version   = 0.2.2
+        version   = %{version}
         url       = http://swapoff.org/OnDir
         regex     = ondir-(__VER__)\.tar\.gz
     }

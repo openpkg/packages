@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      20030709
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog ircii = {
-        version   = 20030709
+        version   = %{version}
         url       = ftp://ircii.warped.com/pub/ircII/
         regex     = ircii-(__VER__)\.tar\.bz2
     }

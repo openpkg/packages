@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      0.6.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://download.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog easysoap = {
-        version   = 0.6.1
+        version   = %{version}
         url       = http://download.sourceforge.net/easysoap/
         regex     = EasySoap\+\+-(__VER__)\.tar\.gz
     }

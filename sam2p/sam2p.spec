@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      0.42
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.inf.bme.hu/~pts/sam2p-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
     prog sam2p = {
         disabled
         comment   = "rse: author does not provide access to versioned distribution files"
-        version   = 0.42
+        version   = %{version}
         url       = http://www.inf.bme.hu/~pts/sam2p/
         regex     = sam2p-(__VER__)\.tar\.gz
     }

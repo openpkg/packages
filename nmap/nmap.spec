@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      3.50
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog nmap = {
-        version   = 3.50
+        version   = %{version}
         url       = http://www.insecure.org/nmap/dist/
         regex     = nmap-(\d+\.\d+)\.tgz
     }

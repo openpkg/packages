@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      2.00.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog cdrecord:cdrtools = {
-        version   = 2.00.3
+        version   = %{version}
         url       = ftp://ftp.berlios.de/pub/cdrecord/
         regex     = cdrtools-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Language
 License:      GPL
 Version:      1.4o
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.seindal.dk/pub/rene/gnu/m4-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog m4 = {
-        version   = 1.4o
+        version   = %{version}
         url       = ftp://ftp.seindal.dk/pub/rene/gnu/
         regex     = m4-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      1.12
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://http.us.debian.org/debian/pool/main/e/editline/editline_%{version}.orig.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog editline = {
-        version   = 1.12
+        version   = %{version}
         url       = http://http.us.debian.org/debian/pool/main/e/editline/
         regex     = editline_(__VER__)\.orig\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Security
 License:      Open Source
 Version:      1.1
-Release:      20040206
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -66,7 +66,7 @@ AutoReqProv:  no
     prog portsentry = {
         disabled
         comment   = "rse: download URL not browsable, no other working possibility"
-        version   = 1.1
+        version   = %{version}
         url       = http://www.psionic.com/products/portsentry.html
         regex     = ??
     }

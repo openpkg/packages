@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      LGPL
 Version:      4.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog pcre = {
-        version   = 4.5
+        version   = %{version}
         url       = ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/
         regex     = pcre-(__VER__)\.tar\.gz
     }

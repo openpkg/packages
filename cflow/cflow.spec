@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Language
 License:      PD
 Version:      %{V_cflow}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/devel/lang/c/cflow-%{V_cflow}.tar.gz
@@ -60,12 +60,12 @@ AutoReqProv:  no
 
 %track
     prog cflow:cflow = {
-        version   = 2.0
+        version   = %{version}
         url       = http://www.ibiblio.org/pub/Linux/devel/lang/c/
         regex     = cflow-(__VER__)\.tar\.gz
     }
     prog cflow:cflow2vcg = {
-        version   = 0.5
+        version   = %{V_cflow2vcg}
         url       = http://prdownloads.sourceforge.net/cflow2vcg/
         regex     = cflow2vcg-(__VER__)\.tar\.gz
     }

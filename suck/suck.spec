@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      4.3.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.sucknews.org/suck-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog suck = {
-        version   = 4.3.2
+        version   = %{version}
         comment   = "rse: domain expired, still no new home known"
         url       = http://www.sucknews.org/
         regex     = suck-(__VER__)\.tar\.gz

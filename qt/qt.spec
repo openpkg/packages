@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.2.3
-Release:      20040203
+Release:      20040207
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -80,7 +80,7 @@ AutoReqProv:  no
 
 %track
     prog qt = {
-        version   = 3.2.3
+        version   = %{version}
         url       = ftp://ftp.planetmirror.com.au/pub/trolltech/qt/source/
         regex     = qt-x11-free-(\d+\.\d+\.\d+)\.tar\.gz
     }

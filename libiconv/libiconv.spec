@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Converter
 License:      LGPL
 Version:      1.9.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog libiconv = {
-        version   = 1.9.2
+        version   = %{version}
         url       = ftp://ftp.gnu.org/pub/gnu/libiconv/
         regex     = libiconv-(__VER__)\.tar\.gz
     }

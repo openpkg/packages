@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      5.32
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.analog.cx/analog-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog analog = {
-        version   = 5.32
+        version   = %{version}
         url       = http://www.analog.cx/download.html
         regex     = analog-(\d+\.\d+)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Misc
 License:      Open Source
 Version:      4.7.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pcal/pcal-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog pcal = {
-        version   = 4.7.1
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/pcal/
         regex     = pcal-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      2.0.48
-Release:      20040206
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
@@ -63,7 +63,7 @@ Conflicts:    apache, apr
 
 %track
     prog apache2 = {
-        version   = 2.0.48
+        version   = %{version}
         url       = http://www.apache.org/dist/httpd/
         regex     = httpd-(__VER__)\.tar\.gz
     }

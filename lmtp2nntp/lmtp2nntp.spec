@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.2.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/lmtp2nntp/lmtp2nntp-%{version}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog lmtp2nntp = {
-        version   = 1.2.0
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/tool/lmtp2nntp/
         regex     = lmtp2nntp-(__VER__)\.tar\.gz
     }

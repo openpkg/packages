@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      0.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgpg-error/libgpg-error-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog gpg-error = {
-        version   = 0.6
+        version   = %{version}
         url       = ftp://ftp.gnupg.org/gcrypt/alpha/libgpg-error/
         regex     = gpg-error-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Terminal
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/newt-%{V_major}-%{V_minor}.src.rpm
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog newt = {
-        version   = 0.51.6-2
+        version   = %{V_major}-%{V_minor}
         url       = ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/
         regex     = newt-(__VER__)\.src\.rpm
     }

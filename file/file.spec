@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      4.07
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/file/file-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog file = {
-        version   = 4.07
+        version   = %{version}
         url       = ftp://ftp.astron.com/pub/file/
         regex     = file-(__VER__)\.tar\.gz
     }

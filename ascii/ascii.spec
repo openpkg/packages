@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      3.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/ascii/ascii-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog ascii = {
-        version   = 3.6
+        version   = %{version}
         url       = http://www.catb.org/~esr/ascii/
         regex     = ascii-(__VER__)\.tar\.gz
     }

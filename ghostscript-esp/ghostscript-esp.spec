@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_espgs}
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_cups no
@@ -72,17 +72,17 @@ AutoReqProv:  no
 
 %track
     prog ghostscript-esp = {
-        version   = 7.07.1
+        version   = %{version}
         url       = http://osdn.dl.sourceforge.net/sourceforge/espgs/
         regex     = espgs-(\d+\.\d+\.\d+)-source\.tar\.bz2
     }
     prog ghostscript-esp:gnu-gs-fonts-other = {
-        version   = 6.0
+        version   = %{V_fonts}
         url       = ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/gnu/fonts/
         regex     = gnu-gs-fonts-other-(__VER__)\.tar\.gz
     }
     prog ghostscript-esp:gnu-gs-fonts-std = {
-        version   = 6.0
+        version   = %{V_fonts}
         url       = ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/gnu/fonts/
         regex     = gnu-gs-fonts-std-(__VER__)\.tar\.gz
     }

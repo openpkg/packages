@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      0.7.5
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_mico    yes
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog as-gui = {
-        version   = 0.7.5
+        version   = %{version}
         url       = http://as.is.eu.cw.com/source/
         regex     = as-gui-(__VER__)\.tar\.gz
     }

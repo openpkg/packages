@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        SGML
 License:      BSD
 Version:      1.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/instant/instant-%{version}.tar.gz

@@ -38,8 +38,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/BerkeleyDB/BerkeleyDB-%{V_berkeleydb}.tar.gz
@@ -62,17 +62,17 @@ AutoReqProv:  no
 
 %track
     prog perl-db:BerkeleyDB = {
-        version   = 0.25
+        version   = %{V_berkeleydb}
         url       = http://www.cpan.org/modules/by-module/BerkeleyDB/
         regex     = BerkeleyDB-(__VER__)\.tar\.gz
     }
     prog perl-db:DB_File = {
-        version   = 1.808
+        version   = %{V_db_file}
         url       = http://www.cpan.org/modules/by-module/DB_File/
         regex     = DB_File-(__VER__)\.tar\.gz
     }
     prog perl-db:DB_File-Lock = {
-        version   = 0.05
+        version   = %{V_db_file_lock}
         url       = http://www.cpan.org/modules/by-module/DB_File/
         regex     = DB_File-Lock-(__VER__)\.tar\.gz
     }

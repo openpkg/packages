@@ -91,67 +91,67 @@ AutoReqProv:  no
 
 %track
     prog perl-mail:Mail-Box = {
-        version   = 2.054
+        version   = %{V_mail_box}
         url       = http://www.cpan.org/modules/by-module/Mail/
         regex     = Mail-Box-(__VER__)\.tar\.gz
     }
     prog perl-mail:Mail-IMAPClient = {
-        version   = 2.2.9
+        version   = %{V_mail_imapclient}
         url       = http://www.cpan.org/modules/by-module/Mail/
         regex     = Mail-IMAPClient-(__VER__)\.tar\.gz
     }
     prog perl-mail:Mail-Mbox-MessageParser = {
-        version   = 1.13
+        version   = %{V_mail_mbox_messageparser}
         url       = http://www.cpan.org/modules/by-module/Mail/
         regex     = Mail-Mbox-MessageParser-(__VER__)\.tar\.gz
     }
     prog perl-mail:Mail-MboxParser = {
-        version   = 0.45
+        version   = %{V_mail_mboxparser}
         url       = http://www.cpan.org/modules/by-module/Mail/
         regex     = Mail-MboxParser-(__VER__)\.tar\.gz
     }
     prog perl-mail:Mail-Sender = {
-        version   = 0.8.10
+        version   = %{V_mail_sender}
         url       = http://www.cpan.org/modules/by-module/Mail/
         regex     = Mail-Sender-(__VER__)\.tar\.gz
     }
     prog perl-mail:Mail-Sendmail = {
-        version   = 0.79
+        version   = %{V_mail_sendmail}
         url       = http://www.cpan.org/modules/by-module/Mail/
         regex     = Mail-Sendmail-(__VER__)\.tar\.gz
     }
     prog perl-mail:MailTools = {
-        version   = 1.60
+        version   = %{V_mailtools}
         url       = http://www.cpan.org/modules/by-module/Mail/
         regex     = MailTools-(\d+\.\d\d)\.tar\.gz
     }
     prog perl-mail:MIME-Base64 = {
-        version   = 3.00
+        version   = %{V_mime_base64}
         url       = http://www.cpan.org/modules/by-module/MIME/
         regex     = MIME-Base64-(__VER__)\.tar\.gz
     }
     prog perl-mail:MIME-Explode = {
-        version   = 0.29
+        version   = %{V_mime_explode}
         url       = http://www.cpan.org/modules/by-module/MIME/
         regex     = MIME-Explode-(__VER__)\.tar\.gz
     }
     prog perl-mail:MIME-Lite = {
-        version   = 3.01
+        version   = %{V_mime_lite}
         url       = http://www.cpan.org/modules/by-module/MIME/
         regex     = MIME-Lite-(__VER__)\.tar\.gz
     }
     prog perl-mail:MIME-tools = {
-        version   = 5.411
+        version   = %{V_mime_tools}
         url       = http://www.cpan.org/modules/by-module/MIME/
         regex     = MIME-tools-(\d+\.\d+)\.tar\.gz
     }
     prog perl-mail:MIME-Types = {
-        version   = 1.12
+        version   = %{V_mime_types}
         url       = http://www.cpan.org/modules/by-module/MIME/
         regex     = MIME-Types-(__VER__)\.tar\.gz
     }
     prog perl-mail:User-Identity = {
-        version   = 0.07
+        version   = %{V_user_identity}
         url       = http://www.cpan.org/modules/by-module/User/
         regex     = User-Identity-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/download/ccrypt-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog ccrypt = {
-        version   = 1.6
+        version   = %{version}
         url       = http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/
         regex     = ccrypt-(__VER__)\.tar\.gz
     }

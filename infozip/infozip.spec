@@ -39,8 +39,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Archiver
 License:      BSD
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip%{V_zip_real}.tar.gz
@@ -62,12 +62,12 @@ AutoReqProv:  no
 
 %track
     prog infozip:unzip = {
-        version   = 550
+        version   = %{V_unzip_real}
         url       = ftp://ftp.info-zip.org/pub/infozip/src/
         regex     = unzip(__VER__)\.tar\.gz
     }
     prog infozip:zip = {
-        version   = 23
+        version   = %{V_zip_real}
         url       = ftp://ftp.info-zip.org/pub/infozip/src/
         regex     = [^n]zip(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Converter
 License:      GPL
 Version:      1.0.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog wv = {
-        version   = 1.0.0
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/wvware/
         regex     = wv-(__VER__)\.tar\.gz
     }

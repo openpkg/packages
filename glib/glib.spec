@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib_major}.%{V_glib_minor}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_threads  no
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog glib = {
-        version   = 1.2.10
+        version   = %{version}
         url       = ftp://ftp.gtk.org/pub/gtk/v1.2/
         regex     = glib-(__VER__)\.tar\.gz
     }

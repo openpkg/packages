@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      1.1.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/noexec/noexec-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog noexec = {
-        version   = 1.1.0
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/noexec/
         regex     = noexec-(__VER__)\.tar\.gz
     }

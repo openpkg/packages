@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      MIT
 Version:      1.3.1
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -70,7 +70,7 @@ AutoReqProv:  no
 
 %track
     prog kerberos = {
-        version   = 1.3.1
+        version   = %{version}
         url       = http://www.crypto-publish.org/mit-kerberos5/index.html
         regex     = krb5-(__VER__)\.tar\.gz
     }

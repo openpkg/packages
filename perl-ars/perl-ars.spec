@@ -39,8 +39,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      Commercial
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ARS/ARSperl-%{V_arsperl}.tgz
@@ -72,12 +72,12 @@ AutoReqProv:  no
 
 %track
     prog perl-ars:ARSperl = {
-        version   = 1.81
+        version   = %{V_arsperl}
         url       = http://www.cpan.org/modules/by-module/ARS/
         regex     = ARSperl-(__VER__)\.tgz
     }
     prog perl-ars:Remedy-ARStools = {
-        version   = 0.7
+        version   = %{V_remedy_arstools}
         url       = http://www.cpan.org/modules/by-module/Remedy/
         regex     = Remedy-ARSTools-(__VER__)\.tar.gz
     }

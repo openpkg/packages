@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      1.8.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog ruby = {
-        version   = 1.8.1
+        version   = %{version}
         url       = ftp://ftp.ruby-lang.org/pub/ruby/
         regex     = ruby-(__VER__)\.tar\.gz
     }

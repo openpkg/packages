@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Utility
 License:      GPL
 Version:      2.14
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog binutils = {
-        version   = 2.14
+        version   = %{version}
         url       = ftp://sources.redhat.com/pub/binutils/releases/
         regex     = binutils-(__VER__)\.tar\.bz2
     }

@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Development
 License:      GPL
 Version:      1.5.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog libtool = {
-        version   = 1.5.2
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/libtool/
         regex     = libtool-(__VER__)\.tar\.gz
     }

@@ -40,8 +40,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        KDE
 License:      GPL
-Version:      20040206
-Release:      20040206
+Version:      20040207
+Release:      20040207
 
 #   package options
 %option       with_cf   no
@@ -80,12 +80,12 @@ AutoReqProv:  no
 
 %track
     prog kolab-cf = {
-        version   = 1.0.2
+        version   = %{V_cf}
         url       = ftp://ftp.zfos.org/brew/kolab/DST/
         regex     = cfkolab-(__VER__)\.tar\.bz2
     }
     prog kolab-ei = {
-        version   = 1.0-1.0.14
+        version   = %{V_ei_eng}-%{V_ei_eng}.14
         url       = http://www.erfrakon.de/projects/kolab/download/kolab-server-1.0/src/
         regex     = kolab-(__VER__)\.src\.rpm
     }

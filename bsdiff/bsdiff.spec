@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Utility
 License:      BSD Protection License
 Version:      4.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.daemonology.net/bsdiff/bsdiff-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog bsdiff = {
-        version   = 4.1
+        version   = %{version}
         url       = http://www.daemonology.net/bsdiff/
         regex     = bsdiff-(__VER__)\.tar\.gz
     }

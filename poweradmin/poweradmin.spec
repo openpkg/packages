@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      QPL
 Version:      1.2.7
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog poweradmin = {
-        version   = 1.2.7
+        version   = %{version}
         url       = http://osdn.dl.sourceforge.net/poweradmin/
         regex     = poweradmin-(__VER__)\.tar\.gz
     }

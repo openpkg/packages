@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      0.43
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.pangeia.com.br/pub/seg/pac/chkrootkit-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog chkrootkit = {
-        version   = 0.43
+        version   = %{version}
         url       = ftp://ftp.pangeia.com.br/pub/seg/pac/
         regex     = chkrootkit-(\d+\.\d+[^a]?)\.tar\.gz
     }

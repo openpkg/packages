@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_arts}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/arts-%{V_arts}.tar.bz2
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog kde-arts = {
-        version   = 1.1.4
+        version   = %{version}
         url       = ftp://ftp.kde.org/pub/kde/stable/
         regex     = (\d+\.\d+\.\d+)
         url       = ftp://ftp.kde.org/pub/kde/stable/__NEWVER__/src/

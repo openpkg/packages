@@ -34,7 +34,7 @@ Class:        JUNK
 Group:        Network
 License:      Open Source
 Version:      4.8.1
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_x11 no
@@ -65,7 +65,7 @@ AutoReqProv:  no
 
 %track
     prog irrtoolset = {
-        version   = 4.8.1
+        version   = %{version}
         url       = ftp://ftp.ripe.net/tools/IRRToolSet/
         regex     = IRRToolSet-(__VER__)
         url       = ftp://ftp.ripe.net/tools/IRRToolSet/IRRToolSet-__NEWVER__/

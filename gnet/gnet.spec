@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      1.1.9
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_threads no
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog gnet = {
-        version   = 2.0.4
+        version   = %{version}
         url       = http://www.gnetlibrary.org/src/
         regex     = gnet-(__VER__)\.tar\.gz
     }

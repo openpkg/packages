@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_real}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_real}.tar.gz
@@ -69,12 +69,12 @@ AutoReqProv:  no
 
 %track
     prog bash = {
-        version   = 2.05b
+        version   = %{version}
         url       = ftp://ftp.cwru.edu/pub/bash/
         regex     = bash-(__VER__)\.tar\.gz
     }
     prog bash:patches = {
-        version   = 205b-007
+        version   = %{V_comp}-007
         url       = ftp://ftp.cwru.edu/pub/bash/
         regex     = (bash-\d+\.\d+[a-z]+-patches)
         url       = ftp://ftp.cwru.edu/pub/bash/__NEWVER__/

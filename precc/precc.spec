@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Compiler
 License:      Open Source
 Version:      2.51e
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog precc = {
-        version   = 2.51e
+        version   = %{version}
         url       = ftp://oboe.it.uc3m.es/pub/Programs/
         regex     = precc-(__VER__)\.tgz
     }

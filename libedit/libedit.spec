@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      2.6.7
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_readline no
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog libedit = {
-        version   = 2.6.7
+        version   = %{version}
         url       = http://www.canonware.com/download/libedit/
         regex     = libedit-(__VER__)\.tar\.gz
     }

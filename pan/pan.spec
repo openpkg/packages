@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        News
 License:      GPL
 Version:      0.14.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://pan.rebelbase.com/download/releases/%{version}/SOURCE/pan-%{version}.tar.bz2
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog pan = {
-        version   = 0.14.2
+        version   = %{version}
         url       = http://pan.rebelbase.com/download/releases/
         regex     = (0\.\d+(\.\d+)?)
         url       = http://pan.rebelbase.com/download/releases/__NEWVER__/SOURCE/

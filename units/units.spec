@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.80
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog units = {
-        version   = 1.80
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/units/
         regex     = units-(__VER__)\.tar\.gz
     }

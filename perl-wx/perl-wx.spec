@@ -37,8 +37,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Wx/Wx-%{V_wx}.tar.gz
@@ -60,12 +60,12 @@ AutoReqProv:  no
 
 %track
     prog perl-wx:Wx = {
-        version   = 0.18
+        version   = %{V_wx}
         url       = http://www.cpan.org/modules/by-module/Wx/
         regex     = Wx-(__VER__)\.tar\.gz
     }
     prog perl-wx:Wx-Perl-TreeChecker = {
-        version   = 1.08
+        version   = %{V_wx_perl_treechecker}
         url       = http://www.cpan.org/modules/by-module/Wx/
         regex     = Wx-Perl-TreeChecker-(__VER__)\.tar\.gz
     }

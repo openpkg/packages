@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_api_c}
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_perl   no
@@ -65,12 +65,12 @@ AutoReqProv:  no
 
 %track
     prog geoip = {
-        version   = 1.3.1
+        version   = %{version}
         url       = http://maxmind.com/download/geoip/api/c/
         regex     = GeoIP-(__VER__)\.tar\.gz
     }
     prog geoip:perl = {
-        version   = 1.21
+        version   = %{V_api_pl}
         url       = http://www.cpan.org/modules/by-module/Geo/
         regex     = Geo-IP-(__VER__)\.tar\.gz
     }

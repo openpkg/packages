@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      3.3.8
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog ddd = {
-        version   = 3.3.8
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/ddd/
         regex     = ddd-(__VER__)\.tar\.gz
     }

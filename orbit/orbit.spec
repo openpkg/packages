@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      0.5.17
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit/0.5/ORBit-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog orbit = {
-        version   = 0.5.17
+        version   = %{version}
         url       = ftp://ftp.gnome.org/pub/GNOME/sources/ORBit/0.5/
         regex     = ORBit-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.17
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl    yes
@@ -87,7 +87,7 @@ AutoReqProv:  no
 
 %track
     prog sasl = {
-        version   = 2.1.17
+        version   = %{version}
         url       = ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/
         regex     = cyrus-sasl-(\d+\.\d+\.\d+)\.tar\.gz
     }

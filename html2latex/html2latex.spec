@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/html2latex/html2latex-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog html2latex = {
-        version   = 1.1
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/html2latex/
         regex     = html2latex-(__VER__)\.tar\.gz
     }

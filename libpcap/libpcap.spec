@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      0.8.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/libpcap-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog libpcap = {
-        version   = 0.8.1
+        version   = %{version}
         url       = http://www.tcpdump.org/release/
         regex     = libpcap-(__VER__)\.tar\.gz
     }

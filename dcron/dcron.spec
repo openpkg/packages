@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://apollo.backplane.com/FreeSrc/dcron%{V_major}%{V_minor}.tgz
@@ -60,9 +60,9 @@ AutoReqProv:  no
 
 %track
     prog dcron = {
-        version   = 2.3.3
-        url       = http://www.ibiblio.org/pub/Linux/system/daemons/cron/
-        regex     = dcron-(__VER__)\.tar\.gz
+        version   = %{V_major}%{V_minor}
+        url       = http://apollo.backplane.com/FreeSrc/
+        regex     = dcron(__VER__)\.tgz
     }
 
 %prep

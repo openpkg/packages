@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      3.5.8
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftpthep.physik.uni-mainz.de/pub/gv/unix/gv-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog gv = {
-        version   = 3.5.8
+        version   = %{version}
         url       = ftp://ftpthep.physik.uni-mainz.de/pub/gv/unix/
         regex     = gv-(\d+\.\d+\.\d+)\.tar\.gz
     }

@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.1.1
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -71,7 +71,7 @@ AutoReqProv:  no
 
 %track
     prog cfengine = {
-        version   = 2.1.1
+        version   = %{version}
         url       = ftp://ftp.iu.hio.no/pub/cfengine/
         regex     = \bcfengine-(\d+.\d+\.\d+)\.tar\.gz
     }

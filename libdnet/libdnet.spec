@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      1.7
-Release:      20040206
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog libdnet = {
-        version   = 1.7
+        version   = %{version}
         url       = http://libdnet.sourceforge.net/
         regex     = libdnet-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      2.44
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.red-bean.com/cvs2cl/cvs2cl.pl
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog cvs2cl = {
         disabled
         comment   = "rse: author does not provide versioned distribution file"
-        version   = 2.44
+        version   = %{version}
         url       = http://www.red-bean.com/cvs2cl/
         regex     = cvs2cl\.pl
     }

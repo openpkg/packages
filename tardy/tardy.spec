@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      1.11
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.canb.auug.org.au/~millerp/tardy-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog tardy = {
-        version   = 1.11
+        version   = %{version}
         url       = http://www.canb.auug.org.au/~millerp/tardy.html
         regex     = tardy-(__VER__)\.tar\.gz
     }

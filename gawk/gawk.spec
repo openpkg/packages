@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      3.1.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gawk/gawk-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog gawk = {
-        version   = 3.1.3
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/gawk/
         regex     = gawk-(__VER__)\.tar\.gz
     }

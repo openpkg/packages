@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      4.1.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog gmp = {
-        version   = 4.1.2
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/gmp/
         regex     = gmp-(__VER__)\.tar\.gz
     }

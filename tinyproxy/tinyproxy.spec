@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.7.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tinyproxy/tinyproxy-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog tinyproxy = {
-        version   = 1.7.0
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/tinyproxy/
         regex     = tinyproxy-(__VER__)\.tar\.gz
     }

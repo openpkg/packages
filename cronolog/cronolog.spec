@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      1.6.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cronolog.org/download/cronolog-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog cronolog = {
-        version   = 1.6.2
+        version   = %{version}
         url       = http://www.cronolog.org/download/
         regex     = cronolog-(__VER__)\.tar\.gz
     }

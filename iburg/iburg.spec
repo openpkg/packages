@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Compiler
 License:      Open Source
 Version:      19970812
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cs.princeton.edu/pub/packages/iburg.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog iburg = {
         disabled
         comment   = "rse: non-versioned distribution file only"
-        version   = 19970812
+        version   = %{version}
         url       = ftp://ftp.cs.princeton.edu/pub/packages/
         regex     = iburg\.tar\.gz
     }

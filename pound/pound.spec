@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.6
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -71,7 +71,7 @@ AutoReqProv:  no
 
 %track
     prog pound = {
-        version   = 1.6
+        version   = %{version}
         url       = http://www.apsis.ch/pound/
         regex     = Pound-(__VER__)\.tgz
     }

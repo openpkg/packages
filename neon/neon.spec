@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      LGPL
 Version:      0.24.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog neon = {
-        version   = 0.24.4
+        version   = %{version}
         url       = http://www.webdav.org/neon/
         regex     = neon-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        System
 License:      GPL
 Version:      2.0.0
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_optimize no
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog pth = {
-        version   = 2.0.0
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/pth/
         regex     = pth-(__VER__)\.tar\.gz
     }

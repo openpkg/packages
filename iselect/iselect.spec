@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      1.2.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.engelschall.com/sw/iselect/iselect-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog iselect = {
-        version   = 1.2.0
+        version   = %{version}
         url       = ftp://ftp.engelschall.com/sw/iselect/
         regex     = iselect-(__VER__)\.tar\.gz
     }

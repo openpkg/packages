@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.3.1a
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.apache.org/dist/jakarta/tomcat-3/src/jakarta-tomcat-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog tomcat = {
-        version   = 3.3.1a
+        version   = %{version}
         url       = http://www.apache.org/dist/jakarta/tomcat-3/src/
         regex     = jakarta-tomcat-(\d+\.\d+\.\w+)-src.tar.gz
     }

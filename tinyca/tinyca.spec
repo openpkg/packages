@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Misc
 License:      GPL
 Version:      0.5.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://tinyca.sm-zone.net/tinyca-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog tinyca = {
-        version   = 0.5.4
+        version   = %{version}
         url       = http://tinyca.sm-zone.net/
         regex     = tinyca-(__VER__)\.tar\.gz
     }

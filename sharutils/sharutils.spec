@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      4.2.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog sharutils = {
-        version   = 4.2.1
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/sharutils/
         regex     = sharutils-(__VER__)\.tar\.gz
     }

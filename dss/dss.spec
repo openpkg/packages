@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Video
 License:      APSL
 Version:      5.0
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/release/DarwinStreamingSrc%{version}.zip
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog dss = {
-        version   = 5.0
+        version   = %{version}
         url       = http://developer.apple.com/darwin/projects/streaming/
         regex     = DarwinStreamingSrc(__VER__)\.zip
     }

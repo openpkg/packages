@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      1.1p4
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_ipv6  no
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog spegla = {
-        version   = 1.1p4
+        version   = %{version}
         url       = ftp://subzero.campus.luth.se/pub/spegla/
         regex     = spegla-(__VER__)\.tar\.gz
     }

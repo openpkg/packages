@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_milter no
@@ -71,7 +71,7 @@ AutoReqProv:  no
 
 %track
     prog amavisd = {
-        version   = 20030616-p7
+        version   = %{V_major}-%{V_minor}
         url       = http://www.ijs.si/software/amavisd/
         regex     = amavisd-new-(__VER__)\.tar\.gz
     }

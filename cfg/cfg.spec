@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        System
 License:      MIT-style
 Version:      0.9.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/cfg/cfg-%{version}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog cfg = {
-        version   = 0.9.2
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/lib/cfg/
         regex     = cfg-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      1.4.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://space.mit.edu/pub/davis/slang/v1.4/slang-%{version}.tar.bz2
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog slang = {
-        version   = 1.4.9
+        version   = %{version}
         url       = ftp://space.mit.edu/pub/davis/slang/v1.4/
         regex     = slang-(__VER__)\.tar\.bz2
     }

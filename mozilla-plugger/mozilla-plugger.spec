@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.5.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://mozdev.mirrors.nyphp.org/mozplugger/mozplugger-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog mozilla-plugger = {
-        version   = 1.5.0
+        version   = %{version}
         url       = http://mozplugger.mozdev.org/
         regex     = mozplugger-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      1.07
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog uucp = {
-        version   = 1.07
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/uucp/
         regex     = uucp-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      1.0.28
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/dailystrips/dailystrips-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog dailystrips = {
-        version   = 1.0.28
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/dailystrips/
         regex     = dailystrips-(1\.0\.\d+)\.tar\.gz
     }

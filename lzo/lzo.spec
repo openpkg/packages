@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Compression
 License:      GPL
 Version:      1.08
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzo/download/lzo-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog lzo = {
-        version   = 1.08
+        version   = %{version}
         url       = http://www.oberhumer.com/opensource/lzo/download/
         regex     = lzo-(__VER__)\.tar\.gz
     }

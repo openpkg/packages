@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Archiver
 License:      GPL
 Version:      1.13.92
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz
@@ -58,8 +58,7 @@ AutoReqProv:  no
 
 %track
     prog tar = {
-        comment   = "rse: 1.13.90 generates broken Makefile (LIB_CLOCK_GETTIME)"
-        version   = 1.13.92
+        version   = %{version}
         url       = ftp://alpha.gnu.org/gnu/tar/
         regex     = tar-(\d+\.\d+\d.(2\d|9[1-9]))\.tar\.gz
     }

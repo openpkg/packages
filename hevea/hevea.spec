@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Text
 License:      QPL
 Version:      1.07
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://para.inria.fr/~maranget/hevea/distri/hevea-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog hevea = {
-        version   = 1.07
+        version   = %{version}
         url       = http://para.inria.fr/~maranget/hevea/
         regex     = hevea-(__VER__)\.tar\.gz
     }

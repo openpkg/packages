@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      1.6.4
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog guile = {
-        version   = 1.6.4
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/guile/
         regex     = guile-(__VER__)\.tar\.gz
     }

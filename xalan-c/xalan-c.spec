@@ -40,7 +40,7 @@ Class:        JUNK
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_threads  no
@@ -72,7 +72,7 @@ AutoReqProv:  no
 
 %track
     prog xalan-c = {
-        version   = 1_6
+        version   = %{V_dist}
         url       = http://xml.apache.org/dist/xalan-c/
         regex     = \bXalan-C_(__VER__)-src\.tar\.gz
     }

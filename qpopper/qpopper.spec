@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      4.0.5
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -69,7 +69,7 @@ Conflicts:    teapop
 
 %track
     prog qpopper = {
-        version   = 4.0.5
+        version   = %{version}
         url       = ftp://ftp.qualcomm.com/eudora/servers/unix/popper/
         regex     = qpopper(__VER__)\.tar\.gz
     }

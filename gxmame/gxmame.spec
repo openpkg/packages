@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      0.34b
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gxmame/gxmame-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog gxmame = {
-        version   = 0.34b
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/gxmame/
         regex     = gxmame-(__VER__)\.tar\.gz
     }

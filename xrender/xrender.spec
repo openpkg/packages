@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_xrender}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/render-%{V_render}.tar.gz
@@ -57,12 +57,12 @@ AutoReqProv:  no
 
 %track
     prog xrender:render = {
-        version   = 0.8
+        version   = %{V_render}
         url       = http://freedesktop.org/software/fontconfig/releases/
         regex     = \brender-(__VER__)\.tar\.gz
     }
     prog xrender:xrender = {
-        version   = 0.8.3
+        version   = %{version}
         url       = http://freedesktop.org/software/fontconfig/releases/
         regex     = xrender-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://invisible-island.net/dialog/dialog-%{V_maj}-%{V_min}.tgz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog dialog = {
-        version   = 0.9b-20031207
+        version   = %{V_maj}-%{V_min}
         url       = ftp://invisible-island.net/dialog/
         regex     = dialog-(__VER__)\.tgz
     }

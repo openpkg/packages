@@ -34,7 +34,7 @@ Class:        JUNK
 Group:        Network
 License:      GPL
 Version:      0.95
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://ipaudit.sourceforge.net/download/ipaudit-%{version}.tgz
@@ -67,7 +67,7 @@ AutoReqProv:  no
 
 %track
     prog ipaudit = {
-        version   = 0.95
+        version   = %{version}
         url       = http://ipaudit.sourceforge.net/download/
         regex     = ipaudit-(__VER__)\.tgz
     }

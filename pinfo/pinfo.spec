@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      0.6.8
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://dione.ids.pl/~pborys/software/pinfo/pinfo-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog pinfo = {
-        version   = 0.6.8
+        version   = %{version}
         url       = http://dione.ids.pl/~pborys/software/pinfo/
         regex     = pinfo-(__VER__)\.tar\.gz
     }

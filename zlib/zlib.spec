@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Compression
 License:      BSD
 Version:      1.2.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.gzip.org/zlib/zlib-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog zlib = {
-        version   = 1.2.1
+        version   = %{version}
         url       = http://www.gzip.org/zlib/
         regex     = zlib-(__VER__)\.tar\.gz
     }

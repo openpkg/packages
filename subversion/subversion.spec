@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        SCM
 License:      Apache/BSD
 Version:      0.37.0
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_cvs2svn  no
@@ -65,7 +65,7 @@ AutoReqProv:  no
 
 %track
     prog subversion = {
-        version   = 0.37.0
+        version   = %{version}
         url       = http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=260
         regex     = subversion-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      0.2.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.68k.org/~michael/audiofile/audiofile-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog audiofile = {
-        version   = 0.2.5
+        version   = %{version}
         url       = http://www.68k.org/~michael/audiofile/
         regex     = audiofile-(__VER__)\.tar\.gz
     }

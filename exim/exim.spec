@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Mail
 License:      GPL
 Version:      4.30
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -75,7 +75,7 @@ Conflicts:    postfix, sendmail, ssmtp
 
 %track
     prog exim = {
-        version   = 4.30
+        version   = %{version}
         url       = ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/
         regex     = exim-(__VER__)\.tar\.bz2
     }

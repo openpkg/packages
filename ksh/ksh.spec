@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Shell
 License:      AT&T
 Version:      %{V_pkg}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
@@ -66,12 +66,12 @@ Conflicts:    pdksh
 
 %track
     prog ksh = {
-        version   = 2003-07-24
+        version   = %{V_init}
         url       = http://www.research.att.com/~gsf/cgi-bin/download.cgi?action=list&name=ast-ksh
         regex     = ast-ksh\.([\d-]+)\.tgz
     }
     prog ksh:init = {
-        version   = 2003-07-24
+        version   = %{V_init}
         url       = http://www.research.att.com/~gsf/cgi-bin/download.cgi?action=list&name=INIT
         regex     = INIT\.([\d-]+)\.tgz
     }

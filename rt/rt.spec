@@ -48,7 +48,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_color_primary   336699
@@ -120,50 +120,50 @@ AutoReqProv:  no
 
 %track
     prog rt = {
-        version   = 3-0-8
+        version   = %{V_real}
         url       = http://bestpractical.com/pub/rt/release/
         regex     = rt-([\d-]+)\.tar\.gz
     }
     prog rt:cache-cache = {
-        version   = 1.02
+        version   = %{V_cache_cache}
         url       = http://www.cpan.org/modules/by-authors/id/D/DC/DCLINTON/
         regex     = Cache-Cache-(__VER__).tar.gz
     }
     prog rt:html-format = {
-        version   = 2.03
+        version   = %{V_html_format}
         url       = http://www.cpan.org/modules/by-authors/id/S/SB/SBURKE/
         regex     = HTML-Format-(__VER__).tar.gz
     }
     prog rt:html-mason = {
-        version   = 1.2500
+        version   = %{V_html_mason}00
         url       = http://www.cpan.org/modules/by-module/HTML/
         regex     = HTML-Mason-(__VER__)\.tar\.gz
         transform = "s/^(\\d+\\.\\d\\d)$/${1}00/; $_"
     }
     prog rt:locale-maketext-fuzzy = {
-        version   = 0.02
+        version   = %{V_locale_maketext_fuzzy}
         url       = http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/
         regex     = Locale-Maketext-Fuzzy-(__VER__).tar.gz
     }
     prog rt:locale-maketext-lexicon = {
-        version   = 0.34
+        version   = %{V_locale_maketext_lexicon}
         url       = http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/
         regex     = Locale-Maketext-Lexicon-(__VER__).tar.gz
     }
     prog rt:log-dispatch = {
         disabled
         comment   = "rse: 2.05 and higher have too nasty dependencies like YAML, Module::Build, etc"
-        version   = 2.04
+        version   = %{V_log_dispatch}
         url       = http://www.cpan.org/modules/by-module/Log/
         regex     = Log-Dispatch-(__VER__)\.tar\.gz
     }
     prog rt:mldbm = {
-        version   = 2.01
+        version   = %{V_mldbm}
         url       = http://www.cpan.org/modules/by-authors/id/C/CH/CHAMAS/
         regex     = MLDBM-(__VER__).tar.gz
     }
     prog rt:regexp-common = {
-        version   = 2.113
+        version   = %{V_regexp_common}
         url       = http://www.cpan.org/modules/by-authors/id/A/AB/ABIGAIL/
         regex     = Regexp-Common-(__VER__).tar.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      21.3
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_x11       no
@@ -76,7 +76,7 @@ AutoReqProv:  no
 
 %track
     prog emacs = {
-        version   = 21.3
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/emacs/
         regex     = emacs-(__VER__)\.tar\.gz
     }

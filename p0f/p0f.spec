@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      2.0.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://lcamtuf.coredump.cx/p0f.tgz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog p0f = {
-        version   = 2.0.3
+        version   = %{version}
         url       = http://lcamtuf.coredump.cx/p0f/
         regex     = p0f-(__VER__)\.tgz
     }

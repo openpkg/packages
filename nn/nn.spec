@@ -34,7 +34,7 @@ Class:        BASE
 Group:        News
 License:      BSD-style
 Version:      6.6.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.nndev.org/pub/nn-6.6/nn-%{version}.tar.Z
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog nn = {
-        version   = 6.6.5
+        version   = %{version}
         url       = ftp://ftp.nndev.org/pub/nn-6.6/
         regex     = nn-(__VER__)\.tar\.Z
     }

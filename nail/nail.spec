@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      10.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://omnibus.ruf.uni-freiburg.de/~gritter/archive/nail/nail-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog nail = {
-        version   = 10.6
+        version   = %{version}
         url       = http://omnibus.ruf.uni-freiburg.de/~gritter/
         regex     = nail-(__VER__)\.tar\.gz
     }

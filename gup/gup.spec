@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      Public Domain
 Version:      0.5.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog gup = {
-        version   = 0.5.9
+        version   = %{version}
         url       = ftp://ftp.debian.org/debian/pool/main/g/gup/
         regex     = gup_(__VER__)\.tar\.gz
     }

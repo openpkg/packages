@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Misc
 License:      PD
 Version:      4.4.7
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/jargon/jargon-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog jargon = {
-        version   = 4.4.7
+        version   = %{version}
         url       = http://www.catb.org/~esr/jargon/download.html
         regex     = jargon-(__VER__)\.tar\.gz
     }

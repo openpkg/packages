@@ -38,8 +38,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
@@ -62,17 +62,17 @@ AutoReqProv:  no
 
 %track
     prog perl-dbix:DBIx-DataSource = {
-        version   = 0.02
+        version   = %{V_dbix_datasource}
         url       = http://www.cpan.org/modules/by-module/DBIx/
         regex     = DBIx-DataSource-(__VER__)\.tar\.gz
     }
     prog perl-dbix:DBIx-DBSchema = {
-        version   = 0.22
+        version   = %{V_dbix_dbschema}
         url       = http://www.cpan.org/modules/by-module/DBIx/
         regex     = DBIx-DBSchema-(__VER__)\.tar\.gz
     }
     prog perl-dbix:DBIx-SearchBuilder = {
-        version   = 0.96
+        version   = %{V_dbix_searchbuilder}
         url       = http://www.cpan.org/modules/by-module/DBIx/
         regex     = DBIx-SearchBuilder-(__VER__)\.tar\.gz
     }

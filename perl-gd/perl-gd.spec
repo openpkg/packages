@@ -45,8 +45,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040206
-Release:      20040206
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz
@@ -85,52 +85,52 @@ AutoReqProv:  no
 
 %track
     prog perl-gd:Chart = {
-        version   = 2.3
+        version   = %{V_chart}
         url       = http://www.cpan.org/modules/by-module/Chart/
         regex     = Chart-(__VER__)\.tar\.gz
     }
     prog perl-gd:Chart-Plot = {
-        version   = 0.11
+        version   = %{V_chartplot}
         url       = http://www.cpan.org/modules/by-module/Chart/
         regex     = Chart-Plot-(__VER__)\.tar\.gz
     }
     prog perl-gd:Chart-ThreeD = {
-        version   = 0.01
+        version   = %{V_chartthreed}
         url       = http://www.cpan.org/modules/by-module/Chart/
         regex     = Chart-ThreeD-(__VER__)\.tar\.gz
     }
     prog perl-gd:GD = {
-        version   = 2.12
+        version   = %{V_gd}
         url       = http://www.cpan.org/modules/by-module/GD/
         regex     = GD-(__VER__)\.tar\.gz
     }
     prog perl-gd:GD-Barcode = {
-        version   = 1.14
+        version   = %{V_gdbarcode}
         url       = http://www.cpan.org/modules/by-module/GD/
         regex     = GD-Barcode-(__VER__)\.tar\.gz
     }
     prog perl-gd:GDGraph = {
-        version   = 1.43
+        version   = %{V_gdgraph}
         url       = http://www.cpan.org/modules/by-module/GD/
         regex     = GDGraph-(__VER__)\.tar\.gz
     }
     prog perl-gd:GDGraph-Map = {
-        version   = 1.05
+        version   = %{V_gdgraphmap}
         url       = http://www.cpan.org/modules/by-module/GD/
         regex     = GDGraph-Map-(__VER__)\.tgz
     }
     prog perl-gd:GDGraph3d = {
-        version   = 0.56
+        version   = %{V_gdgraph3d}
         url       = http://www.cpan.org/modules/by-module/GD/
         regex     = GDGraph3d-(__VER__)\.tar\.gz
     }
     prog perl-gd:GDTextUtil = {
-        version   = 0.86
+        version   = %{V_gdtextutil}
         url       = http://www.cpan.org/modules/by-module/GD/
         regex     = GDTextUtil-(__VER__)\.tar\.gz
     }
     prog perl-gd:Image-Timeline = {
-        version   = 0.08
+        version   = %{V_imagetimeline}
         url       = http://www.cpan.org/modules/by-module/Image/
         regex     = Image-Timeline-(__VER__)\.tar\.gz
     }

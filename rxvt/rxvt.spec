@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.7.10
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.rxvt.org/pub/rxvt/rxvt-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog rxvt = {
-        version   = 2.7.10
+        version   = %{version}
         url       = ftp://ftp.rxvt.org/pub/rxvt/
         regex     = rxvt-(__VER__)\.tar\.gz
     }

@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_bdb       yes
@@ -78,7 +78,7 @@ Provides:     mysql = %{version}-%{release}
 
 %track
     prog mysql41 = {
-        version   = 4.1.1-alpha
+        version   = 4.%{V_minor}.%{V_minor}-alpha
         url       = http://www.mysql.com/downloads/mysql-4.1.html
         regex     = mysql-(__VER__)\.tar\.gz
     }

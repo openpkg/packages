@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      3.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/recode/recode-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog recode = {
-        version   = 3.6
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/recode/
         regex     = recode-(__VER__)\.tar\.gz
     }

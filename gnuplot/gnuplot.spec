@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      3.7.3
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_x11 no
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog gnuplot = {
-        version   = 3.7.3
+        version   = %{version}
         url       = ftp://ftp.gnuplot.info/pub/gnuplot/
         regex     = gnuplot-(__VER__)\.tar\.gz
     }

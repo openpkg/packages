@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      1.55
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://jewfish.net/downloads/hexcurse-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog hexcurse = {
-        version   = 1.55
+        version   = %{version}
         url       = http://jewfish.net/downloads/
         regex     = hexcurse-(__VER__)\.tar\.gz
     }

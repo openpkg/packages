@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      7.6k
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.web-insights.net/socket_wrappers/socket_wrappers-%{version}.tar.gz
@@ -67,7 +67,7 @@ AutoReqProv:  no
 
 %track
     prog tcpwrappers = {
-        version   = 7.6k
+        version   = %{version}
         url       = http://www.web-insights.net/socket_wrappers/
         regex     = socket_wrappers-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://jabberd.jabberstudio.org/%{V_major}/dist/jabberd-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog jabberd:jabber = {
-        version   = 1.4.3
+        version   = %{version}
         url       = http://jabberd.jabberstudio.org/1.4/
         regex     = jabberd-(__VER__)\.tar\.gz
     }

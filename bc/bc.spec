@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      1.06
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bc/bc-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog bc = {
-        version   = 1.06
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/bc/
         regex     = bc-(__VER__)\.tar\.gz
     }

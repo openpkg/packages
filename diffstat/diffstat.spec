@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.34
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://invisible-island.net/diffstat/diffstat-%{version}.tgz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog diffstat = {
-        version   = 1.34
+        version   = %{version}
         url       = ftp://invisible-island.net/diffstat/
         regex     = diffstat-(__VER__)\.tgz
     }

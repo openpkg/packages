@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      %{V_whole}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.xiph.org/ao/src/libao-%{V_libao}.tar.gz
@@ -61,19 +61,19 @@ AutoReqProv:  no
 
 %track
     prog vorbis-libs:libao = {
-        version   = 0.8.4
+        version   = %{V_libao}
         url       = http://www.xiph.org/ao/
         regex     = libao-(__VER__)\.tar\.gz
     }
     prog vorbis-libs:libogg = {
-        version   = 1.1
+        version   = %{V_libogg}
         url       = http://www.vorbis.com/files/
         regex     = (\d+\.\d+(\.\d+))
         url       = http://www.vorbis.com/files/__NEWVER__/unix/
         regex     = libogg-(__VER__)\.tar\.gz
     }
     prog vorbis-libs:libvorbis = {
-        version   = 1.0.1
+        version   = %{V_libvorbis}
         url       = http://www.vorbis.com/files/
         regex     = (\d+\.\d+(\.\d+))
         url       = http://www.vorbis.com/files/__NEWVER__/unix/

@@ -56,8 +56,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040206
-Release:      20040206
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -116,102 +116,102 @@ AutoReqProv:  no
 
 %track
     prog perl-www:CGI-Application = {
-        version   = 3.21
+        version   = %{V_cgi_application}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-Application-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Auth = {
-        version   = 3.00
+        version   = %{V_cgi_auth}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-Auth-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Echo = {
-        version   = 1.03
+        version   = %{V_cgi_echo}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-Echo-(__VER__)\.tgz
     }
     prog perl-www:CGI-FormBuilder = {
-        version   = 2.12
+        version   = %{V_cgi_formbuilder}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-FormBuilder-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-FormMagick = {
-        version   = 0.89
+        version   = %{V_cgi_formmagick}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-FormMagick-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Lite = {
-        version   = 2.02
+        version   = %{V_cgi_lite}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-Lite-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Minimal = {
-        version   = 1.11
+        version   = %{V_cgi_minimal}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-Minimal-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Panel = {
-        version   = 0.97
+        version   = %{V_cgi_panel}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-Panel-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Safe = {
-        version   = 1.24
+        version   = %{V_cgi_safe}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-Safe-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Session = {
-        version   = 3.95
+        version   = %{V_cgi_session}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-Session-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Simple = {
-        version   = 0.071
+        version   = %{V_cgi_simple}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = Cgi-Simple-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Untaint = {
-        version   = 1.00
+        version   = %{V_cgi_untaint}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-Untaint-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI.pm = {
-        version   = 3.04
+        version   = %{V_cgi}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI.pm-(3\.\d\d)\.tar\.gz
     }
     prog perl-www:FCGI = {
-        version   = 0.67
+        version   = %{V_fcgi}
         url       = http://www.cpan.org/modules/by-module/FCGI/
         regex     = FCGI-(__VER__)\.tar\.gz
     }
     prog perl-www:libwww-perl = {
-        version   = 5.76
+        version   = %{V_libwww_perl}
         url       = http://www.cpan.org/modules/by-module/WWW/
         regex     = libwww-perl-(__VER__)\.tar\.gz
     }
     prog perl-www:RPC-XML = {
-        version   = 0.53
+        version   = %{V_rpc_xml}
         url       = http://www.cpan.org/modules/by-module/RPC/
         regex     = RPC-XML-(__VER__)\.tar\.gz
     }
     prog perl-www:SOAP-Lite = {
-        version   = 0.55
+        version   = %{V_soap_lite}
         url       = http://www.cpan.org/modules/by-module/SOAP/
         regex     = SOAP-Lite-(__VER__)\.tar\.gz
     }
     prog perl-www:SOAP-Lite-SmartProxy = {
-        version   = 0.11
+        version   = %{V_soap_lite_smartproxy}
         url       = http://www.cpan.org/modules/by-module/SOAP/
         regex     = SOAP-Lite-SmartProxy-(__VER__)\.tar\.gz
     }
     prog perl-www:SOAP-payload = {
-        version   = 1.02
+        version   = %{V_soap_payload}
         url       = http://www.cpan.org/modules/by-module/SOAP/
         regex     = SOAP-payload-(__VER__)\.tar\.gz
     }
     prog perl-www:URI = {
-        version   = 1.30
+        version   = %{V_uri}
         url       = http://www.cpan.org/modules/by-module/URI/
         regex     = URI-(__VER__)\.tar\.gz
     }

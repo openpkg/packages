@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      Open Group Public License
 Version:      %{V_long}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.uk.linux.org/pub/linux/openmotif/%{V_short}/src/openMotif-%{V_long}.tar.gz
@@ -60,7 +60,7 @@ Conflicts:    lesstif
 
 %track
     prog openmotif = {
-        version   = 2.2.2
+        version   = %{version}
         url       = ftp://ftp.uk.linux.org/pub/linux/openmotif/
         regex     = (\d+\.\d+)
         url       = ftp://ftp.uk.linux.org/pub/linux/openmotif/__NEWVER__/src/

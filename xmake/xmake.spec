@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Development
 License:      no restrictions
 Version:      1.06
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://apollo.backplane.com/xmake/xmake-%{version}.tgz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog xmake = {
-        version   = 1.06
+        version   = %{version}
         url       = http://apollo.backplane.com/xmake/
         regex     = xmake-(__VER__)\.tgz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Security
 License:      AiCrypto
 Version:      0.81
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://mars.elcom.nitech.ac.jp/security/AiCA-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog aica = {
-        version   = 0.81
+        version   = %{version}
         url       = http://mars.elcom.nitech.ac.jp/security/
         regex     = AiCA-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.26
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl yes
@@ -67,7 +67,7 @@ AutoReqProv:  no
 
 %track
     prog portfwd = {
-        version   = 0.26
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/portfwd/
         regex     = portfwd-(__VER__)\.tar\.gz
     }

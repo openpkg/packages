@@ -34,7 +34,7 @@ Class:        CORE
 Group:        System
 License:      MIT-style
 Version:      1.4.0
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog fsl = {
-        version   = 1.4.0
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/lib/fsl/
         regex     = fsl-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      3.6.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.remotesensing.org/pub/libtiff/tiff-v%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog tiff = {
-        version   = 3.6.1
+        version   = %{version}
         url       = ftp://ftp.remotesensing.org/pub/libtiff/
         regex     = tiff-v((\d+\.)*\d+)\.tar\.gz
     }

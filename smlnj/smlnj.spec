@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Languages
 License:      BSD-like
 Version:      110.44
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_x11  no
@@ -81,7 +81,7 @@ AutoReqProv:  no
 
 %track
     prog smlnj = {
-        version   = 110.44
+        version   = %{version}
         url       = http://smlnj.cs.uchicago.edu/dist/working/
         regex     = (11\d\.\d+)
     }

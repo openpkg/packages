@@ -38,7 +38,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_dlz_mysql      no
@@ -107,7 +107,7 @@ Conflicts:    bind8, powerdns
 
 %track
     prog bind = {
-        version   = 9.2.3
+        version   = %{version}
         url       = ftp://ftp.isc.org/isc/bind9/
         regex     = (\d+\.\d+\.\d+[^a-z].*)
         transform = "s/(\\d+\\.\\d+\\.\\d+)([^a-z].*$)/$1/; $_"
@@ -115,7 +115,7 @@ Conflicts:    bind8, powerdns
         regex     = bind-(__VER__)\.tar\.gz
     }
     prog bind:DLZ = {
-        version   = 0.6.0
+        version   = %{V_dlz}
         url       = http://osdn.dl.sourceforge.net/bind-dlz/
         regex     = DLZ-(__VER__)\.tar\.gz
     }

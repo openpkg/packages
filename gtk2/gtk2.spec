@@ -41,7 +41,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
@@ -66,7 +66,7 @@ AutoReqProv:  no
 
 %track
     prog gtk2 = {
-        version   = 2.2.4
+        version   = %{version}
         url       = ftp://ftp.gtk.org/pub/gtk/
         regex     = (v2\.[246])
         url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/

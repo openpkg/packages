@@ -37,8 +37,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
@@ -59,12 +59,12 @@ AutoReqProv:  no
 
 %track
     prog perl-gfx:Image-Info = {
-        version   = 1.16
+        version   = %{V_image_info}
         url       = http://www.cpan.org/modules/by-module/Image/
         regex     = Image-Info-(__VER__)\.tar\.gz
     }
     prog perl-gfx:Image-Size = {
-        version   = 2.992
+        version   = %{V_image_size}
         url       = http://www.cpan.org/modules/by-module/Image/
         regex     = Image-Size-(__VER__)\.tar\.gz
     }

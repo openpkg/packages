@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      1.1.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/cvstrac/cvstrac-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog cvstrac = {
-        version   = 1.1.2
+        version   = %{version}
         url       = ftp://ftp.cvstrac.org/cvstrac/
         regex     = cvstrac-(__VER__)\.tar\.gz
     }

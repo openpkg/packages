@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      0.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/libpcapnav-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog libpcapnav = {
-        version   = 0.4
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/netdude/
         regex     = libpcapnav-(__VER__)\.tar\.gz
     }

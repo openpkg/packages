@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.54
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_x11   no
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog mtr = {
-        version   = 0.54
+        version   = %{version}
         url       = ftp://ftp.bitwizard.nl/mtr/
         regex     = mtr-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      1.08
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clpbar/bar-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog bar = {
-        version   = 1.08
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/clpbar/
         regex     = bar-(\d+\.\d+)\.tar\.gz
     }

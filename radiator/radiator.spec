@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      Commercial
 Version:      3.7.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.open.com.au/radiator/downloads/dl.cgi/Radiator-%{version}.tgz
@@ -67,7 +67,7 @@ AutoReqProv:  no
     prog radiator = {
         disabled
         comment   = "rse: radiator is a commercial product, no public download possible"
-        version   = 3.7.1
+        version   = %{version}
         url       = http://www.open.com.au/radiator/
         regex     = radiator-(__VER__)\.tar\.gz
     }

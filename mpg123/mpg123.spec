@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      0.59r
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.mpg123.de/mpg123/mpg123-%{version}-pl1.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog mpg123 = {
-        version   = 0.59r
+        version   = %{version}
         url       = http://www.mpg123.de/
         regex     = mpg123-(__VER__)\.tar\.gz
     }

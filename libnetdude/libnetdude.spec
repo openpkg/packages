@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      0.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/libnetdude-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog libnetdude = {
-        version   = 0.4
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/netdude/
         regex     = libnetdude-(__VER__)\.tar\.gz
     }

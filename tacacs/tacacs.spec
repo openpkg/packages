@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      %{V_opkg}
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_fsl     yes
@@ -95,7 +95,7 @@ AutoReqProv:  no
     prog tacacs = {
         disabled
         comment   = "rse: no real chance for tracking AFAIK"
-        version   = 4.4beta2
+        version   = %{V_dist}
         url       = http://www.networkforums.net/modules.php?name=Downloads&d_op=viewdownload&cid=1
         regex     = .+
     }

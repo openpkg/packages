@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Terminal
 License:      GPL
 Version:      4.0.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog screen = {
-        version   = 4.0.2
+        version   = %{version}
         url       = ftp://ftp.uni-erlangen.de/pub/utilities/screen/
         regex     = screen-(__VER__)\.tar\.gz
     }

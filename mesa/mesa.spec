@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      5.0.2
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaLib-%{version}.tar.bz2
@@ -57,12 +57,12 @@ AutoReqProv:  no
 
 %track
     prog mesa:MesaDemos = {
-        version   = 5.0.2
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/mesa3d/
         regex     = MesaDemos-(\d+\.[0248](\.\d+)+)\.tar\.bz2
     }
     prog mesa:MesaLib = {
-        version   = 5.0.2
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/mesa3d/
         regex     = MesaLib-(\d+\.[0248](\.\d+)+)\.tar\.bz2
     }

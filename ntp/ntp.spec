@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      4.2.0
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_fsl     yes
@@ -80,7 +80,7 @@ AutoReqProv:  no
 
 %track
     prog ntp = {
-        version   = 4.2.0
+        version   = %{version}
         url       = ftp://ftp.udel.edu/pub/ntp/ntp4/
         regex     = ntp-(\d+\.\d+\.[0-6]?[0-9][a-z]?(-rc\d+)?)\.tar\.gz
     }

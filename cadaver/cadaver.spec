@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      0.22.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog cadaver = {
-        version   = 0.22.0
+        version   = %{version}
         url       = http://www.webdav.org/cadaver/
         regex     = cadaver-(__VER__)\.tar\.gz
     }

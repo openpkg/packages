@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      3.51.06
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/MyODBC-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog myodbc = {
-        version   = 3.51.06
+        version   = %{version}
         url       = http://www.mysql.com/downloads/api-myodbc-3.51.html
         regex     = MyODBC-(__VER__)\.tar\.gz
     }

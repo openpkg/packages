@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      2.6.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.mysunrise.ch/users/bhaak/vilistextum/vilistextum-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog vilistextum = {
-        version   = 2.6.3
+        version   = %{version}
         url       = http://www.mysunrise.ch/users/bhaak/vilistextum/
         regex     = vilistextum-(__VER__)\.tar\.gz
     }

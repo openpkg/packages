@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.03
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cs.binghamton.edu/~zdu/dist/zyacc-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog zyacc = {
-        version   = 1.03
+        version   = %{version}
         url       = http://www.cs.binghamton.edu/~zdu/zyacc/
         regex     = zyacc-(__VER__)\.tar\.gz
     }

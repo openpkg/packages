@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl   yes
@@ -75,7 +75,7 @@ AutoReqProv:  no
 
 %track
     prog squid = {
-        version   = 2.5.STABLE4
+        version   = %{V_maj}.%{V_min}.STABLE%{V_rev}
         url       = http://www.squid-cache.org/Versions/v2/2.5/
         regex     = squid-(2\.\d+\.STABLE\d+)\.tar\.gz
     }

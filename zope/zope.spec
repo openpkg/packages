@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      Zope Public License
 Version:      2.6.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.zope.org/Products/Zope/%{version}/Zope-%{version}-src.tgz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog zope = {
-        version   = 2.6.3
+        version   = %{version}
         url       = http://www.zope.org/Products/Zope/
         regex     = Zope-(\d+\.\d+\.\d+)-src\.tgz
     }

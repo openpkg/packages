@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      0.94
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz
@@ -69,7 +69,7 @@ Conflicts:    quagga
 
 %track
     prog zebra = {
-        version   = 0.94
+        version   = %{version}
         url       = ftp://ftp.zebra.org/pub/zebra/
         regex     = zebra-(__VER__)\.tar\.gz
     }

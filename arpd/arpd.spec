@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -70,7 +70,7 @@ AutoReqProv:  no
 %track
     prog arpd = {
         comment   = "rse: website hidden behind form because of law issues"
-        version   = 0.2
+        version   = %{version}
         url       = http://www.citi.umich.edu/u/provos/honeyd/
         regex     = arpd-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      0.6.2
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://libslack.org/daemon/download/daemon-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog daemon = {
-        version   = 0.6.2
+        version   = %{version}
         url       = http://libslack.org/daemon/
         regex     = daemon-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      2.95.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog gcc2 = {
-        version   = 2.95.3
+        version   = %{version}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
         regex     = (gcc-2\.(.*))
         url       = ftp://gcc.gnu.org/pub/gcc/releases/__NEWVER__/

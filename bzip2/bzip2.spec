@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Compression
 License:      GPL
 Version:      %{V_long}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/bzip2/v%{V_short}/bzip2-%{V_long}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog bzip2 = {
-        version   = 1.0.2
+        version   = %{version}
         url       = ftp://sources.redhat.com/pub/bzip2/
         regex     = v(\d+)
         url       = ftp://sources.redhat.com/pub/bzip2/v__NEWVER__/

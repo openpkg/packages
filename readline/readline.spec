@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      4.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/readline/readline-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog readline = {
-        version   = 4.3
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/readline/
         regex     = readline-(__VER__)\.tar\.gz
     }

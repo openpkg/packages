@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Misc
 License:      GPL
 Version:      %{V_linkchecker}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz
@@ -57,12 +57,12 @@ AutoReqProv:  no
 
 %track
     prog linkchecker = {
-        version   = 1.12.0
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/linkchecker/
         regex     = linkchecker-(__VER__)\.tar\.gz
     }
     prog linkchecker:pydns = {
-        version   = 2.3.0
+        version   = %{V_pydns}
         url       = http://prdownloads.sourceforge.net/pydns/
         regex     = pydns-(__VER__)\.tgz
     }

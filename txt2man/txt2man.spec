@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.4.8
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://mvertes.free.fr/download/txt2man-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog txt2man = {
-        version   = 1.4.8
+        version   = %{version}
         url       = http://mvertes.free.fr/download/
         regex     = txt2man-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://micans.org/zoem/src/zoem-%{V_major}-%{V_minor}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog zoem = {
-        version   = 03-300
+        version   = %{V_major}-%{V_minor}
         url       = http://micans.org/zoem/src/
         regex     = zoem-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      4.1.1
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_fsl   yes
@@ -70,7 +70,7 @@ AutoReqProv:  no
 
 %track
     prog monit = {
-        version   = 4.1.1
+        version   = %{version}
         url       = http://www.tildeslash.com/monit/dist/
         regex     = monit-(__VER__)\.tar\.gz
     }

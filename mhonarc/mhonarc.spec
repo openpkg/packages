@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      2.6.8
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.mhonarc.org/tar/MHonArc-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog mhonarc = {
-        version   = 2.6.8
+        version   = %{version}
         url       = http://www.mhonarc.org/tar/
         regex     = MHonArc-(__VER__).tar.gz
     }

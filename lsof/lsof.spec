@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      4.70
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog lsof = {
-        version   = 4.70
+        version   = %{version}
         url       = ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/
         regex     = lsof_(__VER__)\.tar\.gz
     }

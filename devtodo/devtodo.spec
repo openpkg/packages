@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      0.1.17
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://swapoff.org/files/devtodo/devtodo-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog devtodo = {
-        version   = 0.1.17
+        version   = %{version}
         url       = http://swapoff.org/DevTodo
         regex     = devtodo-(__VER__)\.tar\.gz
     }

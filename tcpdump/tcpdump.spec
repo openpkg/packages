@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      3.8.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog tcpdump = {
-        version   = 3.8.1
+        version   = %{version}
         url       = http://www.tcpdump.org/release/
         regex     = tcpdump-(__VER__)\.tar\.gz
     }

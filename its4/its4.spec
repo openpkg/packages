@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Development
 License:      OSS-style
 Version:      1.1.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cigital.com/its4/-NO-DIRECT-URL-/its4-%{version}.tgz
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog its4 = {
         disabled
         comment   = "rse: no direct URL for tracking"
-        version   = 1.1.1
+        version   = %{version}
         url       = http://www.cigital.com/its4/-NO-DIRECT-URL-/
         regex     = its4-(__VER__)\.tgz
     }

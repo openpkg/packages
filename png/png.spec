@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      BSD
 Version:      1.2.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog png = {
-        version   = 1.2.5
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/libpng/
         regex     = libpng-(\d+\.\d+\.\d+)\.tar\.gz
     }

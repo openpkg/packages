@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      1.2.4
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_idea  no
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog gnupg = {
-        version   = 1.2.4
+        version   = %{version}
         url       = ftp://ftp.gnupg.org/gcrypt/gnupg/
         regex     = gnupg-(__VER__)\.tar\.gz
     }

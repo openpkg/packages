@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      20020826
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://printing.kde.org/downloads/poster.tar.bz2
@@ -57,7 +57,7 @@ AutoReqProv:  no
     prog poster = {
         disabled
         comment   = "non-versioned tarball"
-        version   = 20020826
+        version   = %{version}
         url       = http://printing.kde.org/downloads/
         regex     = poster\.tar\.gz
     }

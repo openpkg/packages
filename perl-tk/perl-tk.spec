@@ -65,8 +65,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040203
-Release:      20040203
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
@@ -143,147 +143,147 @@ AutoReqProv:  no
 
 %track
     prog perl-tk:Tk = {
-        version   = 804.025_beta14
+        version   = %{V_tk}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-CanvasFig = {
-        version   = 1.014
+        version   = %{V_tk_canvasfig}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-CanvasFig-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-CheckbuttonGroup = {
-        version   = 0.2.1
+        version   = %{V_tk_checkbuttongroup}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-CheckbuttonGroup-(__VER__)\.tgz
     }
     prog perl-tk:Tk-CollapsableFrame = {
-        version   = 1.2
+        version   = %{V_tk_collapsableframe}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-CollapsableFrame-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-Date = {
-        version   = 0.40
+        version   = %{V_tk_date}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-Date-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-DateEntry = {
-        version   = 1.37
+        version   = %{V_tk_dateentry}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-DateEntry-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-ExecuteCommand = {
-        version   = 1.5
+        version   = %{V_tk_executecommand}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-ExecuteCommand-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-GBARR = {
-        version   = 2.06
+        version   = %{V_tk_gbarr}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-GBARR-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-Graph = {
-        version   = 0.06
+        version   = %{V_tk_graph}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-Graph-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-HistEntry = {
-        version   = 0.42
+        version   = %{V_tk_histentry}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-HistEntry-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-IPEntry = {
-        version   = 0.03
+        version   = %{V_tk_ipentry}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-IPEntry-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-JComboBox = {
-        version   = 0.02
+        version   = %{V_tk_jcombobox}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-JComboBox-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-JPEG = {
-        version   = 2.014
+        version   = %{V_tk_jpeg}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-JPEG-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-LCD = {
-        version   = 1.3
+        version   = %{V_tk_lcd}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-LCD-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-MDI = {
-        version   = 0.2
+        version   = %{V_tk_mdi}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-MDI-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-Multi = {
-        version   = 1.004
+        version   = %{V_tk_multi}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-Multi-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-ObjectHandler = {
-        version   = 0.03
+        version   = %{V_tk_objecthandler}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-ObjectHandler-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-PNG = {
-        version   = 2.005
+        version   = %{V_tk_png}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-PNG-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-PopEntry = {
-        version   = 0.06
+        version   = %{V_tk_popentry}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-PopEntry-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-ProgressBar-Mac = {
-        version   = 1.2
+        version   = %{V_tk_progressbarmac}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-ProgressBar-Mac-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-RadiobuttonGroup = {
-        version   = 0.2.2
+        version   = %{V_tk_radiobuttongroup}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-RadiobuttonGroup-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-RotCanvas = {
-        version   = 1.2
+        version   = %{V_tk_rotcanvas}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-RotCanvas-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-Splashscreen = {
-        version   = 1.0
+        version   = %{V_tk_splashscreen}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-Splashscreen-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-Task = {
-        version   = 1.1
+        version   = %{V_tk_task}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-Task-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-TextANSIColor = {
-        version   = 0.15
+        version   = %{V_tk_textansicolor}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-TextANSIColor-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-TIFF = {
-        version   = 0.09
+        version   = %{V_tk_tiff}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-TIFF-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-TreeGraph = {
-        version   = 1.027
+        version   = %{V_tk_treegraph}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-TreeGraph-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-Workspace = {
-        version   = 1.75
+        version   = %{V_tk_workspace}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-Workspace-(__VER__)\.tar\.gz
     }
     prog perl-tk:Tk-WorldCanvas = {
-        version   = 1.2.7
+        version   = %{V_tk_worldcanvas}
         url       = http://www.cpan.org/modules/by-module/Tk/
         regex     = Tk-WorldCanvas-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog cdk = {
-        version   = 4.9.11-20031210
+        version   = %{V_maj}-%{V_min}
         url       = ftp://invisible-island.net/cdk/
         regex     = cdk-(\d+\.\d+\.\d+-\d+)\.tgz
     }

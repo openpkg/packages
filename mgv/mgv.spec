@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GNU
 Version:      3.1.5
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.trends.net/~mu/mgv-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog mgv = {
-        version   = 3.1.5
+        version   = %{version}
         url       = http://www.trends.net/~mu/
         regex     = mgv-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      4.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/glpk/glpk-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog glpk = {
-        version   = 4.4
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/glpk/
         regex     = glpk-(__VER__)\.tar\.gz
     }

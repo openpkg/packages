@@ -42,7 +42,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl      yes
@@ -115,12 +115,12 @@ AutoReqProv:  no
 
 %track
     prog openssh = {
-        version   = 3.7.1p2
+        version   = %{version}
         url       = ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/
         regex     = openssh-(__VER__)\.tar\.gz
     }
     prog openssh:watchdog = {
-        version   = 3.7.1p1
+        version   = %{V_watchdog}
         url       = http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-watchdog.html
         regex     = HREF=.openssh-(__VER__)-watchdog\.patch\.tgz
     }

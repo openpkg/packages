@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Games
 License:      GPL
 Version:      5.07
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/chess/gnuchess-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog gnuchess = {
-        version   = 5.07
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/chess/
         regex     = gnuchess-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://tidy.sourceforge.net/src/tidy_src_%{V_real}.tgz
@@ -58,7 +58,7 @@ AutoReqProv:  no
     prog tidy = {
         disabled
         comment   = "rse: author releases snapshot mostly every day -- no need to track this fast"
-        version   = 031002
+        version   = %{V_real}
         url       = http://tidy.sourceforge.net/src/
         regex     = tidy_src_(__VER__)\.tgz
     }

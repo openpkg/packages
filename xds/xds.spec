@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/xds/xds-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog xds = {
-        version   = 0.9.0
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/lib/xds/
         regex     = xds-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL/Artistic
 Version:      2.21
-Release:      20040206
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/txt2html/txt2html-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog txt2html = {
-        version   = 2.21
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/txt2html/
         regex     = txt2html-(__VER__)\.tar\.gz
     }

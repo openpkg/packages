@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      0.27.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.student.lu.se/~nbi98oli/src/atool-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog atool = {
-        version   = 0.27.0
+        version   = %{version}
         url       = http://www.student.lu.se/~nbi98oli/src/
         regex     = atool-(__VER__)\.tar\.gz
     }

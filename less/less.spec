@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      381
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
 
 %track
     prog less = {
-        version   = 381
+        version   = %{version}
         url       = http://www.greenwoodsoftware.com/less/download.html
         regex     = less-(__VER__)\.tar\.gz
     }

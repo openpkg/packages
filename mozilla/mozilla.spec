@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.6
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_optimize   yes
@@ -66,7 +66,7 @@ AutoReqProv:  no
 
 %track
     prog mozilla = {
-        version   = 1.6
+        version   = %{version}
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/
         regex     = mozilla(1\.\d+(\.\d+)*)\b
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla__NEWVER__/src/

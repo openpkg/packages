@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      2.0rc1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cobite.com/cvsps/cvsps-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog cvsps = {
-        version   = 2.0rc1
+        version   = %{version}
         url       = http://www.cobite.com/cvsps/
         regex     = cvsps-(__VER__)\.tar\.gz
     }

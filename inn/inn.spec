@@ -34,7 +34,7 @@ Class:        BASE
 Group:        News
 License:      ISC
 Version:      2.4.1
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -66,7 +66,7 @@ AutoReqProv:  no
 
 %track
     prog inn = {
-        version   = 2.4.1
+        version   = %{version}
         url       = ftp://ftp.isc.org/isc/inn/
         regex     = inn-(__VER__)\.tar\.gz
     }

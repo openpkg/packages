@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      1.1.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/pdnsd-%{version}-par.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog pdnsd = {
-        version   = 1.1.9
+        version   = %{version}
         url       = http://www.phys.uu.nl/~rombouts/pdnsd.html
         regex     = pdnsd-(__VER__)-par\.src\.rpm
     }

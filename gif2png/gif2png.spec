@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      2.5.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog gif2png = {
-        version   = 2.5.1
+        version   = %{version}
         url       = http://www.catb.org/~esr/gif2png/
         regex     = gif2png-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      3.0.1
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_pam  no
@@ -67,7 +67,7 @@ Provides:     samba
 
 %track
     prog samba3 = {
-        version   = 3.0.1
+        version   = %{version}
         url       = http://download.samba.org/samba/ftp/
         regex     = samba-(__VER__)\.tar\.gz
     }

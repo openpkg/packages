@@ -40,8 +40,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
@@ -68,27 +68,27 @@ AutoReqProv:  no
 
 %track
     prog perl-ds:Bit-Vector = {
-        version   = 6.3
+        version   = %{V_bit_vector}
         url       = http://www.cpan.org/modules/by-module/Bit/
         regex     = Bit-Vector-(__VER__)\.tar\.gz
     }
     prog perl-ds:IO-String = {
-        version   = 1.04
+        version   = %{V_io_string}
         url       = http://www.cpan.org/modules/by-module/IO/
         regex     = IO-String-(__VER__)\.tar\.gz
     }
     prog perl-ds:IO-stringy = {
-        version   = 2.109
+        version   = %{V_io_stringy}
         url       = http://www.cpan.org/modules/by-module/IO/
         regex     = IO-stringy-(__VER__)\.tar\.gz
     }
     prog perl-ds:Set-Scalar = {
-        version   = 1.18
+        version   = %{V_set_scalar}
         url       = http://www.cpan.org/modules/by-module/Set/
         regex     = Set-Scalar-(__VER__)\.tar\.gz
     }
     prog perl-ds:Tie-IxHash = {
-        version   = 1.21
+        version   = %{V_tie_ixhash}
         url       = http://www.cpan.org/modules/by-module/Tie/
         regex     = Tie-IxHash-(__VER__)\.tar\.gz
     }

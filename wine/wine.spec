@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      20040121
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/ALPHA/wine/development/Wine-%{version}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog wine = {
-        version   = 20040121
+        version   = %{version}
         url       = http://www.ibiblio.org/pub/Linux/ALPHA/wine/development/
         regex     = Wine-(__VER__)\.tar\.gz
     }

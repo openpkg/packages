@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL+QPL
 Version:      %{V_major}%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://caml.inria.fr/distrib/ocaml-%{V_major}/ocaml-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog ocaml = {
-        version   = 3.07pl2
+        version   = %{version}
         url       = http://caml.inria.fr/ocaml/distrib.html
         regex     = ocaml-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      1.6
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dhcpdump-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog dhcpdump = {
-        version   = 1.6
+        version   = %{version}
         url       = http://www.mavetju.org/download/
         regex     = dhcpdump-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      3.1.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.splint.org/downloads/splint-%{version}.src.tgz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog splint = {
-        version   = 3.1.1
+        version   = %{version}
         url       = http://www.splint.org/downloads/
         regex     = splint-(__VER__)\.src\.tgz
     }

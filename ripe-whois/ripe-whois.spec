@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      RIPE NCC
 Version:      3.1.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/tools/ripe-whois-%{version}v6.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %track
     prog ripe-whois = {
-        version   = 3.1.1v6
+        version   = %{version}v6
         url       = ftp://ftp.ripe.net/tools/
         regex     = ripe-whois-(__VER__)\.tar\.gz
     }

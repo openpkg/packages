@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20040205
+Release:      20040207
 
 #   list of sources
 Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{V_base}cnc%{V_rev}.tar.bz2
@@ -70,7 +70,7 @@ AutoReqProv:  no
     prog apt = {
         disabled
         comment   = "rse: vcheck does not support HTTPS and HTTP access is not possible"
-        version   = 0.5.15cnc5
+        version   = %{V_base}cnc%{V_rev}
         url       = http://moin.conectiva.com.br/AptRpm
         regex     = apt-(__VER__)\.tar\.bz2
     }

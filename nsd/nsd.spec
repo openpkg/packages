@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      1.2.4
-Release:      20040203
+Release:      20040207
 
 #   package option
 %option       with_fsl  yes
@@ -76,7 +76,7 @@ AutoReqProv:  no
 
 %track
     prog nsd = {
-        version   = 1.2.4
+        version   = %{version}
         url       = http://www.nlnetlabs.nl/nsd/index.html
         regex     = nsd-(\d+\.\d+\.\d+)\.tar\.gz
     }

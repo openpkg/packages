@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.cs.utwente.nl/pub/src/kimwitu/kc-distr.V%{V_real}.tar.gz
@@ -66,7 +66,7 @@ AutoReqProv:  no
 
 %track
     prog kimwitu = {
-        version   = 4_6_1
+        version   = %{V_real}
         url       = ftp://ftp.cs.utwente.nl/pub/src/kimwitu/
         regex     = kc-distr.V(__VER__)\.tar\.gz
     }

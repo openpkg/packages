@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Development
 License:      Development
 Version:      2.1.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://developer.kde.org/~sewardj/valgrind-%{version}.tar.bz2
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog valgrind = {
-        version   = 2.1.0
+        version   = %{version}
         url       = http://valgrind.kde.org/downloads.html
         regex     = valgrind-(__VER__)\.tar\.bz2
     }

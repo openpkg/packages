@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      0.38
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/jocr/gocr-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog gocr = {
-        version   = 0.38
+        version   = %{version}
         url       = http://jocr.sourceforge.net/download.html
         regex     = gocr-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Benchmark
 License:      Open Source
 Version:      %{V_logic}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog iozone = {
-        version   = 3_217
+        version   = %{V_real}
         url       = http://www.iozone.org/src/current/
         regex     = iozone(__VER__)\.tar
     }

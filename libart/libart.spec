@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/%{V_major}/libart_lgpl-%{version}.tar.bz2
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog libart = {
-        version   = 2.3.16
+        version   = %{version}
         url       = ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/
         regex     = (\d+.\d+)\b
         url       = ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/__NEWVER__/

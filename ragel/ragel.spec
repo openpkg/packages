@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Compiler
 License:      GPL
 Version:      3.0
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.essemage.com/ragel/ragel-%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog ragel = {
-        version   = 3.0
+        version   = %{version}
         url       = http://www.essemage.com/ragel/
         regex     = ragel-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.0.17a
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -74,7 +74,7 @@ AutoReqProv:  no
 
 %track
     prog pureftpd = {
-        version   = 1.0.17a
+        version   = %{version}
         url       = ftp://ftp.pureftpd.org/pub/pure-ftpd/releases/
         regex     = pure-ftpd-(__VER__)\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20040205
+Release:      20040207
 
 #   package options
 %option       with_xforms no
@@ -74,13 +74,13 @@ AutoReqProv:  no
 
 %track
     prog lyx = {
-        version   = 1.3.3
+        version   = %{version}
         url       = ftp://ftp.lyx.org/pub/lyx/stable/
         regex     = lyx-(__VER__)\.tar\.gz
     }
     prog lyx:xforms = {
         comment   = "rse: savannah.nongnu.org partly down"
-        version   = 1.0
+        version   = %{V_xforms}
         url       = http://savannah.nongnu.org/download/xforms/stable.pkg/
         regex     = (1\.\d+(\.\d+)?)
         url       = http://savannah.nongnu.org/download/xforms/stable.pkg/__NEWVER__/

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      2.3
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://ccache.samba.org/ftp/ccache/ccache-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog ccache = {
-        version   = 2.3
+        version   = %{version}
         url       = http://ccache.samba.org/ftp/ccache/
         regex     = ccache-(__VER__)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Shell
 License:      BSD-style
 Version:      4.0.9
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.zsh.org/pub/zsh/zsh-%{version}.tar.bz2
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog zsh = {
-        version   = 4.0.9
+        version   = %{version}
         url       = ftp://ftp.zsh.org/pub/
         regex     = zsh-(\d+\.[02468]\.\d+)\.tar\.bz2
     }

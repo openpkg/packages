@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      1.7
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~dws/software/mailgraph/pub/mailgraph-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog postfix-mailgraph = {
-        version   = 1.7
+        version   = %{version}
         url       = http://people.ee.ethz.ch/~dws/software/mailgraph/pub/
         regex     = mailgraph-(__VER__)\.tar\.gz
     }

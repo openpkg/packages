@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Archiver
 License:      Commercial/Free-Trial
 Version:      520.611
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.aladdinsys.com/downloads/files/stuffit520.611solaris-i386.tar.gz
@@ -67,7 +67,7 @@ AutoReqProv:  no
     prog stuffit = {
         disabled
         comment   = "ms: HTTP server disallows directory listing"
-        version   = 520.611
+        version   = %{version}
         url       = http://www.aladdinsys.com/downloads/files/
         regex     = stuffit(__VER__)linux-i386\.tar\.gz
     }

@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.research.canon.com.au/pub/misc/c2man/c2man-%{V_real}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog c2man = {
         comment   = "thl: ftp server is very slow; curl cannot connect at all"
-        version   = 2.0@42
+        version   = %{V_real}
         url       = ftp://ftp.research.canon.com.au/pub/misc/c2man/
         regex     = c2man-([\d.@]+)\.tar\.gz
     }

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      20031021
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/perltidy/Perl-Tidy-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog perltidy = {
-        version   = 20031021
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/perltidy/
         regex     = Perl-Tidy-(__VER__)\.tar\.gz
     }

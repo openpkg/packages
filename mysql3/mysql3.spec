@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_bdb         yes
@@ -77,7 +77,7 @@ Provides:     mysql = %{version}-%{release}
 
 %track
     prog mysql3:mysql = {
-        version   = 3.23.58
+        version   = %{version}
         url       = http://www.mysql.com/downloads/mysql-3.23.html
         regex     = mysql-(3\.23\.\d+)\.tar\.gz
     }

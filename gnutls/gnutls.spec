@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      1.0.4
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog gnutls = {
-        version   = 1.0.4
+        version   = %{version}
         url       = ftp://gnutls.hellug.gr/pub/gnutls/
         regex     = gnutls-(__VER__)\.tar\.gz
     }

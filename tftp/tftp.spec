@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.36
-Release:      20040203
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog tftp = {
-        version   = 0.36
+        version   = %{version}
         url       = http://www.kernel.org/pub/software/network/tftp/
         regex     = tftp-hpa-(__VER__)\.tar\.gz
     }

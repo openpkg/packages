@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      MIT-style
 Version:      10.18.7
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog netpbm = {
-        version   = 10.18.7
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/netpbm/
         regex     = netpbm-(\d+\.\d+\.\d+)\.tgz
     }
