@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      2.03
-Release:      20040207
+Release:      20040221
 
 #   package options
 %option       with_fsl  yes
@@ -56,8 +56,8 @@ BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
 %endif
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl, perl-openpkg >= 20040126
-PreReq:       perl, perl-openpkg >= 20040126
+BuildPreReq:  perl, perl-openpkg >= 5.8.3-20040126
+PreReq:       perl, perl-openpkg >= 5.8.3-20040126
 %endif
 AutoReq:      no
 AutoReqProv:  no

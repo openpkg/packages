@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20040213
+Release:      20040221
 
 #   package options
 %option       with_perl  no
@@ -58,8 +58,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, ncurses
 PreReq:       OpenPKG, openpkg >= 20040130, ncurses, perl
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl, perl-openpkg >= 20040126
-PreReq:       perl, perl-openpkg >= 20040126
+BuildPreReq:  perl, perl-openpkg >= 5.8.3-20040126
+PreReq:       perl, perl-openpkg >= 5.8.3-20040126
 %endif
 AutoReq:      no
 AutoReqProv:  no

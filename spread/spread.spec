@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD-style
 Version:      3.17.1
-Release:      20040203
+Release:      20040221
 
 #   package options
 %option       with_perl   no
@@ -49,8 +49,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, flex, bison, sed, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl, perl-openpkg >= 20040126
-PreReq:       perl, perl-openpkg >= 20040126
+BuildPreReq:  perl, perl-openpkg >= 5.8.3-20040126
+PreReq:       perl, perl-openpkg >= 5.8.3-20040126
 %endif
 AutoReq:      no
 AutoReqProv:  no
