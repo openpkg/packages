@@ -23,8 +23,12 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_xalan            1.4
-%define       Vs_xalan           1_4
+#   package version
+%define       V_opkg             1.4
+%define       V_dist             1_4
+
+#   package options
+%option       with_threads       no
 
 #   package information
 Name:         xalan-c
@@ -35,17 +39,18 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
-Version:      %{V_xalan}
-Release:      20021206
+Version:      %{V_opkg}
+Release:      20030102
 
 #   list of sources
-Source0:      http://xml.apache.org/dist/xalan-c/Xalan-C_%{Vs_xalan}-src.tar.gz
+Source0:      http://xml.apache.org/dist/xalan-c/Xalan-C_%{V_dist}-src.tar.gz
+Patch0:       xalan-c.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021120, autoconf, gcc, make, xerces-c >= 2.1.0
-PreReq:       OpenPKG, openpkg >= 20021120, xerces-c >= 2.1.0
+BuildPreReq:  OpenPKG, openpkg >= 20020206, autoconf, gcc, make, xerces-c >= 2.1.0
+PreReq:       OpenPKG, openpkg, xerces-c >= 2.1.0
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,35 +62,100 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n xml-xalan
+    %patch0 -p0
 
 %build
     rm -rf $RPM_BUILD_ROOT
-    ( XALANCROOT=`pwd` ; \
-      XERCESCROOT=%{l_prefix} ; \
-      export XALANCROOT XERCESCROOT ; \
-      cd c/src ; \
-      pf=LINUX; \
-      case "%{l_target}" in \
-        *-freebsd*)     pf=LINUX ;; \
-        *-linux*)       pf=LINUX ;; \
-        *-hpux*)        pf=HPUX ;; \
-        *-solaris*)     pf=SOLARIS ;; \
-        *-aix*)         pf=AIX ;; \
-      esac ; \
-      CC="%{l_cc}" \
+    ( XALANCROOT=`pwd` ;
+      XERCESCROOT=%{l_prefix} ;
+      export XALANCROOT XERCESCROOT ;
+      cd c/src ;
+      %{l_shtool} subst \
+          -e 's;@l_ar@;%{l_libtool} --mode=link c++ -static -o;' \
+          Makefile.in ;
+      pf=LINUX;
+      cf="";
+      lf="";
+%if "%{with_threads}" == "yes"
+      case "%{l_target}" in
+        *-freebsd*)     pf=LINUX
+                        cf="-pthread"
+                        lf=""
+                        ;;
+        *-linux*)       pf=LINUX
+                        cf="-pthread"
+                        lf=""
+                        ;;
+        *-hpux*)        pf=LINUX
+                        cf="-pthread"
+                        lf=""
+                        ;;
+        *-solaris*)     pf=LINUX
+                        cf=""
+                        lf="-lpthread -lsocket -lnsl"
+                        ;;
+        *-aix*)         pf=AIX;
+                        cf="-pthread"
+                        lf=""
+                        ;;
+      esac ;
+%else
+      case "%{l_target}" in
+        *-freebsd*)     pf=LINUX
+                        cf=""
+                        lf=""
+                        ;;
+        *-linux*)       pf=LINUX
+                        cf=""
+                        lf=""
+                        ;;
+        *-hpux*)        pf=LINUX
+                        cf=""
+                        lf=""
+                        ;;
+        *-solaris*)     pf=LINUX
+                        cf=""
+                        lf="-lsocket -lnsl"
+                        ;;
+        *-aix*)         pf=AIX;
+                        cf=""
+                        lf=""
+                        ;;
+      esac ;
+%endif
+      CC="%{l_cc} $cf" \
+      CXX="%{l_cxx} $cf" \
       CFLAGS="%{l_cflags -O}" \
+      LDFLAGS="%{l_ldflags} $lf" \
       ./configure \
         --prefix=%{l_prefix} ; \
-      %{l_make} %{l_mflags -O} PLATFORM="$pf" \
+      %{l_make} %{l_mflags} PLATFORM="$pf"
     )
 
 %install
-    ( XALANCROOT=`pwd` ; \
-      export XALANCROOT ; \
-      cd c/src ; \
-      %{l_make} %{l_mflags} install "PREFIX=$RPM_BUILD_ROOT%{l_prefix}"
+    %{l_shtool} mkdir -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
+    %{l_shtool} install -c -s -m 755 \
+        bin/Xalan $RPM_BUILD_ROOT%{l_prefix}/bin
+    %{l_shtool} mkdir -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/lib
+    %{l_shtool} install -c -m 644 \
+        lib/libxalan-c.a $RPM_BUILD_ROOT%{l_prefix}/lib
+    %{l_shtool} mkdir -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/share/xalan-c
+    ( cd c
+      for f in `find samples xdocs -type d \( -name CVS -prune -o -print \)`; do
+          %{l_shtool} mkdir -m 755 $RPM_BUILD_ROOT%{l_prefix}/share/xalan-c/$f
+      done
+      for f in `find samples xdocs -type d -name CVS -prune -o -type f -print`; do
+          %{l_shtool} install -c -m 644 \
+              $f $RPM_BUILD_ROOT%{l_prefix}/share/xalan-c/
+      done
+      cd src
+      for f in */*.hpp ; do
+          %{l_shtool} mkdir -p -m 755 \
+              $RPM_BUILD_ROOT%{l_prefix}/include/xalan/`dirname $f`
+          %{l_shtool} install -c -m 644 \
+              $f $RPM_BUILD_ROOT%{l_prefix}/include/xalan/
+      done
     )
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
