@@ -2,6 +2,7 @@
 2004
 ====
 
+20040602 add evil hack to workaround Debian 3.1 install-info(8) conflicts
 20040602 remove unused code from run-command processor
 20040602 prevent gcc 2.95 from optimizing RPM DB's sha1.c and run into a virtual memory exhaustion situation
 20040601 fixate path to GnuPG, because RPM 4.2 passes argument directly to execve(2)
