@@ -34,12 +34,13 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      2.0.49
-Release:      20040608
+Release:      20040629
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
 Source1:      rc.apache2
 Patch0:       apache2.patch
+Patch1:       http://archive.apache.org/dist/httpd/patches/apply_to_%{version}/CAN-2004-0493.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,7 +71,7 @@ Conflicts:    apache, apr
 
 %prep
     %setup -q -n httpd-%{version}
-    %patch -p0
+    %patch -p0 -P 0 1
     %{l_shtool} subst \
         -e 's;^\(PROGRAM_LDADD.*\)$;\1 -liconv;' \
         Makefile.in support/Makefile.in
