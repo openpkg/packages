@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20020808
-%define       R_openpkg 20020808
+%define       V_openpkg 20020809
+%define       R_openpkg 20020809
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -506,18 +506,18 @@ Provides:     OpenPKG
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* \
           $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/* >/dev/null 2>&1 || true
     for dir in man/ja man/pl man/ru man/sk src; do
-        rm -rf $RPM_BUILD_ROOT%{l_prefix}/$dir
+        rm -rf $RPM_BUILD_ROOT%{l_prefix}/$dir >/dev/null 2>&1 || true
     done
     for file in rpmbuild rpmdb rpme rpmi rpmsign rpmu rpmverify rpmquery gendiff; do
-        rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$file
+        rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$file >/dev/null 2>&1 || true
     done
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/*
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/*
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man3/*
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/rpmpopt
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/rpmrc
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.la
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/lib
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man3/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/rpmpopt >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/rpmrc >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.la >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/lib >/dev/null 2>&1 || true
     for file in \
         u_pkg.sh vpkg-provides.sh vpkg-provides2.sh rpmdiff.cgi rpmdiff \
         perl.prov perl.req mkinstalldirs magic.prov magic.req http.req \
@@ -526,7 +526,7 @@ Provides:     OpenPKG
         rpmputtext rpmgettext brp-compress brp-redhat brp-sparc64-linux \
         brp-strip brp-strip-shared brp-strip-comment-note rpmrc \
         config.guess config.sub; do
-        rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/$file
+        rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/$file >/dev/null 2>&1 || true
     done
 
     #   add additional development files
