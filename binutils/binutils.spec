@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Utility
 License:      GPL
 Version:      2.14
-Release:      20040529
+Release:      20040530
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -63,9 +63,10 @@ AutoReqProv:  no
 
 %track
     prog binutils = {
+        comment   = "rse: 2.15 is broken (segfaults on multiple platforms once built with gcc 3.4.0)"
         version   = %{version}
         url       = ftp://sources.redhat.com/pub/binutils/releases/
-        regex     = binutils-(__VER__)\.tar\.bz2
+        regex     = binutils-(\d+\.(14|15\.\d+|1[6-9](\.\d+)?))\.tar\.bz2
     }
 
 %prep
