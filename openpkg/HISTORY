@@ -2,6 +2,10 @@
 2004
 ====
 
+20040825 **** RELEASE AS PART OF OPENPKG 2.1.2 ***
+20040825 applied security bugfixes for ZLIB 1.2.1
+
+20040811 **** RELEASE AS PART OF OPENPKG 2.1.1 ***
 20040811 upgrade to cURL 7.12.1
 20040811 apply more fixes for GNU Bash 3.0
 20040810 fix uid/gid determination loops by not being confused by multiple query results
