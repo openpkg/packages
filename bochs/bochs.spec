@@ -56,7 +56,7 @@ AutoReqProv:  no
     Pentium CPU. Bochs is capable of running most Operating Systems
     inside the emulation including Linux, Windows, DOS, etc.
 
-    This package also contains a pre-configured FreeBSD 8h1 image
+    This package also contains a pre-configured FreeDOS 8h1 image
     for Bochs demonstration purposes and to see Bochs running easily.
 
 %prep
