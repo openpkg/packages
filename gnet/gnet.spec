@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      LGPL
-Version:      1.1.9
-Release:      20040207
+Version:      2.0.4
+Release:      20040210
 
 #   package options
 %option       with_threads no
@@ -86,6 +86,7 @@ AutoReqProv:  no
         --disable-pthreads \
 %if "%{with_threads}" != "yes"
         --enable-threadsafe-gethostbyname \
+        --enable-threadsafe-getaddrinfo \
 %endif
         --disable-shared
     %{l_make} %{l_mflags -O}
