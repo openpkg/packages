@@ -26,7 +26,7 @@
 #   package version
 %define       V_full         3.4
 %define       V_comp         34
-%define       V_snap         20040324
+%define       V_snap         20040331
 
 #   package information
 Name:         gcc34
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20040327
+Release:      20040401
 
 #   package options
 %option       with_cxx       yes
