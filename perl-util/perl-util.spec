@@ -38,7 +38,7 @@
 %define       V_class_xpath              1.3
 %define       V_data_locations           5.2-fixed
 %define       V_devel_stacktrace         1.05
-%define       V_exception_class          1.17
+%define       V_exception_class          1.18
 %define       V_geography_countries      1.4
 %define       V_object_realize_later     0.15
 %define       V_params_validate          0.72
@@ -61,7 +61,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040221
+Release:      20040222
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
@@ -186,6 +186,7 @@ AutoReqProv:  no
         regex     = Data-Locations-(__VER__(-fixed)?)\.tar\.gz
     }
     prog perl-util:Devel-StackTrace = {
+        comment   = "rse: 1.07 already required Module::Build!"
         version   = %{V_devel_stacktrace}
         url       = http://www.cpan.org/modules/by-module/Devel/
         regex     = Devel-StackTrace-(__VER__)\.tar\.gz
