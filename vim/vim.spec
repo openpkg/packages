@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.1
 %define       V_vs  61
-%define       V_pl  224
+%define       V_pl  227
 
 #   package options
 %ifndef       with_x11
@@ -43,7 +43,7 @@ Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20021014
+Release:      20021015
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src1.tar.gz
@@ -77,6 +77,9 @@ Patch221:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.221
 Patch222:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.222
 Patch223:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.223
 Patch224:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.224
+Patch225:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.225
+Patch226:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.226
+Patch227:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.227
 
 #   build information
 Prefix:       %{l_prefix}
