@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Development
 License:      GPL
-Version:      1.8.1
-Release:      20040112
+Version:      1.8.2
+Release:      20040113
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/automake/automake-%{version}.tar.gz
