@@ -58,7 +58,7 @@
 %define       V_www_search_yahoo     2.401
 %define       V_www_search_lycos     2.22
 %define       V_www_search_alltheweb 1.5
-%define       V_http_daemon_ssl      1.01
+%define       V_http_daemon_ssl      1.02
 %define       V_http_proxy           0.13
 %define       V_http_recorder        0.02
 %define       V_wddx                 1.02
@@ -74,7 +74,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041212
+Release:      20041216
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
