@@ -132,8 +132,8 @@ AutoReqProv:  no
     %{l_shtool} subst -e "s;\|O_SYNC;;g" libs/libwww/HTMemLog.c
     %{l_shtool} subst -e "s;strnstr;my_strnstr;g" libs/libwww/HTReader.c
     %{l_shtool} subst \
-      -e '1s;/usr/bin/perl;/usr/bin/env perl;' \
-      texk/*/t1mapper
+        -e '1s;/usr/bin/perl;/usr/bin/env perl;' \
+        texk/*/t1mapper
 
 %build
     #   configure the system by using the (wrong) paths to the temporary
