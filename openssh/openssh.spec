@@ -22,7 +22,7 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_openssh  2.9p2
+%define       V_openssh  2.9.9p2
 %define       V_scanssh  1.55
 
 #   package information
