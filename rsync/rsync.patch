@@ -56,3 +56,32 @@ Index: zlib/infcodes.c
        while (c->len)
        {
          NEEDOUT
+Index: options.c
+--- options.c.orig	2004-09-23 19:39:05 +0200
++++ options.c	2005-01-02 17:30:40 +0100
+@@ -769,6 +769,12 @@
+ 		}
+ 	}
+ 
++	if (bwlimit) {
++		bwlimit_writemax = (size_t)bwlimit * 128;
++		if (bwlimit_writemax < 512)
++			bwlimit_writemax = 512;
++	}
++
+ 	if (daemon_opt) {
+ 		daemon_opt = 0;
+ 		am_daemon = 1;
+@@ -807,12 +813,6 @@
+ 	if (do_progress && !verbose)
+ 		verbose = 1;
+ 
+-	if (bwlimit) {
+-		bwlimit_writemax = (size_t)bwlimit * 128;
+-		if (bwlimit_writemax < 512)
+-			bwlimit_writemax = 512;
+-	}
+-
+ 	if (inplace) {
+ #if HAVE_FTRUNCATE
+ 		if (partial_dir) {
