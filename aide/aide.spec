@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Security
 License:      GPL
 Version:      0.9
-Release:      20030114
+Release:      20030115
 
 #   list of sources
 Source0:      http://www.cs.tut.fi/~rammer/aide-0.9.tar.gz
@@ -55,6 +55,11 @@ AutoReqProv:  no
     %patch -p1
 
 %build
+    # marvelling about its beauty
+    for i in src/*.c; do
+        %{l_shtool} subst -e 's;//\(.*\);/*\1*/;g' $i
+    done
+
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
