@@ -398,7 +398,15 @@ case $tool in
                     fi
                     ;;
                 *:HP-UX:*:* )
-                    n=1 # FIXME
+                    if [ ".$isgmake" = .yes ]; then
+                        n=`ioscan -d processor -k -F | wc -l`
+                        if [ ".$n" != . ]; then
+                            if [ $n -gt 1 ]; then
+                                n=`expr $n \* 2`
+                                mflags="$mflags -j$n"
+                            fi
+                        fi
+                    fi
                     ;;
                 *:IRIX64:6.*:* )
                     if [ ".$isgmake" = .yes ]; then
