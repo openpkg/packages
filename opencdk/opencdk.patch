@@ -1,5 +1,6 @@
---- src/keyserver.c.orig	Tue Jan 21 23:32:35 2003
-+++ src/keyserver.c	Sun Feb  2 11:07:54 2003
+Index: src/keyserver.c
+--- src/keyserver.c.orig	2003-10-31 08:11:48.000000000 +0100
++++ src/keyserver.c	2003-11-03 09:45:20.000000000 +0100
 @@ -24,6 +24,7 @@
  #endif
  #include <stdio.h>
@@ -8,8 +9,9 @@
  # include <sys/socket.h>
  # include <netinet/in.h>
  # include <arpa/inet.h>
---- src/misc.c.dist	2003-07-11 11:19:24.000000000 +0200
-+++ src/misc.c	2003-07-11 11:20:48.000000000 +0200
+Index: src/misc.c
+--- src/misc.c.orig	2003-10-31 08:10:15.000000000 +0100
++++ src/misc.c	2003-11-03 09:45:20.000000000 +0100
 @@ -470,7 +470,7 @@
  }
  
@@ -19,3 +21,14 @@
  /* 
   * Like vsprintf but provides a pointer to malloc'd storage, which
   * must be freed by the caller (gcry_free).  Taken from libiberty as
+Index: configure
+--- configure.orig	2003-10-31 09:07:40.000000000 +0100
++++ configure	2003-11-03 09:45:29.000000000 +0100
+@@ -18837,7 +18837,6 @@
+ fi;
+ 
+   if test x$libgcrypt_config_prefix != x ; then
+-     libgcrypt_config_args="$libgcrypt_config_args --prefix=$libgcrypt_config_prefix"
+      if test x${LIBGCRYPT_CONFIG+set} != xset ; then
+         LIBGCRYPT_CONFIG=$libgcrypt_config_prefix/bin/libgcrypt-config
+      fi

@@ -32,18 +32,18 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
-Version:      0.5.1
-Release:      20030918
+Version:      0.5.2
+Release:      20031103
 
 #   list of sources
-Source0:      ftp://gnutls.hellug.gr/pub/gnutls/opencdk/opencdk-%{version}.tar.bz2
+Source0:      ftp://gnutls.hellug.gr/pub/gnutls/opencdk/opencdk-%{version}.tar.gz
 Patch0:       opencdk.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcrypt, zlib, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030909, gcrypt, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcrypt >= 1.1.43, zlib, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030909, gcrypt >= 1.1.43, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,6 +66,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags} $defs" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="`%{l_prefix}/bin/gpg-error-config --libs`" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-libgcrypt-prefix=%{l_prefix} \
