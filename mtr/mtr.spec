@@ -37,12 +37,13 @@ Release:      20030130
 
 #   list of sources
 Source0:      ftp://ftp.bitwizard.nl/mtr/mtr-%{version}.tar.gz
+Patch0:       mtr.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gtk
+PreReq:       OpenPKG, openpkg >= 20030103, gtk
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch0 -p0
 
 %build
     CC="%{l_cc}" \
@@ -61,7 +63,9 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --with-gtk-prefix=%{l_prefix} \
+        --with-gtk-exec-prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
 %install
