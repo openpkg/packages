@@ -46,7 +46,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20021003
+Release:      20021013
 
 #   list of sources
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs%{V_mini}/ghostscript-%{V_real}.tar.bz2
@@ -134,10 +134,12 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/ghostscript/fonts/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/ghostscript/%{V_real}/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/de
-    for prg in eps2eps gsbj gsdj gslj gsdj500 ps2pdf12 ps2pdf13; do
+    for prg in eps2eps gsbj gsdj gslj gsdj500 ps2pdf12; do
         rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$prg
         rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/$prg.1
     done
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/ps2pdf13 \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/ps2pdf
     for prg in fixmswrd.pl lprsetup.sh pj-gs.sh pv.sh sysvlp.sh unix-lpr.sh; do
         rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$prg
     done
