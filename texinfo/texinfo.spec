@@ -31,11 +31,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Text
 License:      GPL
-Version:      4.0
+Version:      4.0d
 Release:      20011121.0
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/texinfo/texinfo-%{version}.tar.gz
+Source0:      ftp://alpha.gnu.org/gnu/texinfo-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
