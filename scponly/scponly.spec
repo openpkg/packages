@@ -34,10 +34,11 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      4.0
-Release:      20041203
+Release:      20050209
 
 #   package options
-%option       with_fsl  yes
+%option       with_fsl     yes
+%option       with_chroot  no
 
 #   list of sources
 Source0:      http://www.sublimation.org/scponly/scponly-%{version}.tgz
@@ -85,7 +86,12 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --enable-rsync \
+        --enable-rsync-compat \
+        --enable-unison-compat \
+        --enable-svn-compat \
+%if "%{with_chroot}" == "yes"
+        --enable-chrooted-binary \
+%endif
         PACKAGE_NAME=scponly
     %{l_make} %{l_mflags -O} all debuglevel
 
@@ -103,6 +109,14 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         debuglevel $RPM_BUILD_ROOT%{l_prefix}/etc/scponly/
 
+    #   install scponlyc if building with chroot environment
+%if "%{with_chroot}" == "yes"
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin
+    %{l_shtool} install -c -s -m 755 \
+        scponly $RPM_BUILD_ROOT%{l_prefix}/sbin/scponlyc
+%endif
+
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -118,8 +132,12 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+%if "%{with_chroot}" == "yes"
+        '%attr(4555,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/scponlyc' \
+%endif
         '%not %dir %{l_prefix}/etc/fsl' \
-        '%config %{l_prefix}/etc/fsl/fsl.scponly'
+        '%config %{l_prefix}/etc/fsl/fsl.scponly' \
+        '%config %{l_prefix}/etc/scponly/*'
 
 %files -f files
 
