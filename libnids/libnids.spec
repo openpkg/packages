@@ -31,7 +31,7 @@ Vendor:       Rafal Wojtczuk
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Network
-License:      LGPL
+License:      GPL
 Version:      1.16
 Release:      20020105
 

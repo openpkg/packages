@@ -31,7 +31,7 @@ Vendor:       Dug Song
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter
-License:      GPL
+License:      BSD-style
 Version:      2.3
 Release:      20020205
 
