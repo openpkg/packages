@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      GPL
 Version:      1.3.2
-Release:      20030731
+Release:      20031003
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/openjade-%{version}.tar.gz
@@ -71,6 +71,9 @@ AutoReqProv:  no
         --datadir=%{l_prefix}/share/sgml/openjade \
         --enable-default-catalog=%{l_prefix}/share/sgml/catalog \
         --enable-default-search-path=%{l_prefix}/share/sgml \
+        --enable-spincludedir=%{l_prefix}/include/OpenSP \
+        --enable-splibdir=%{l_prefix}/lib \
+        --enable-http \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
