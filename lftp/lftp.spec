@@ -41,7 +41,7 @@ Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lft
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20021204, make, gcc, readline
 PreReq:       OpenPKG, openpkg >= 20021204
 AutoReq:      no
 AutoReqProv:  no
@@ -58,10 +58,12 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
     ./configure \
         --srcdir=$srcdir \
         --prefix=%{l_prefix} \
-        --sysconfdir=%{l_prefix}/etc/lftp
+        --sysconfdir=%{l_prefix}/etc/lftp \
+        --without-included-readline
     %{l_make} %{l_mflags -O}
 
 %install
