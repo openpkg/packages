@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
-Version:      2.11.2
-Release:      20031127
+Version:      2.12
+Release:      20031219
 
 #   package option
 %option       with_x11 no
