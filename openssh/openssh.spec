@@ -41,7 +41,7 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20031204
+Release:      20031223
 
 #   package options
 %option       with_fsl      yes
