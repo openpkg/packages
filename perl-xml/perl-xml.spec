@@ -39,6 +39,7 @@
 %define       V_html_tagset          3.03
 %define       V_html_parser          3.26
 %define       V_soap_lite            0.55
+%define       V_rpc_xml              0.44
 
 #   package information
 Name:         perl-xml
@@ -66,8 +67,9 @@ Source9:      http://www.cpan.org/modules/by-module/XML/XML-RSS-%{V_xml_rss}.tar
 Source10:     http://www.cpan.org/modules/by-module/HTML/HTML-Tagset-%{V_html_tagset}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/HTML/HTML-Parser-%{V_html_parser}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-%{V_xml_libxml}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/XML/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
+Source13:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
+Source14:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-%{V_xml_libxml}.tar.gz
+Source15:     http://www.cpan.org/modules/by-module/XML/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -94,6 +96,7 @@ AutoReqProv:  no
     - HTML::Tagset (%{V_html_tagset})
     - HTML::Parser (%{V_html_parser})
     - SOAP::Lite (%{V_soap_lite})
+    - RPC::XML (%{V_rpc_xml})
 
 %prep
     %setup0  -q -c -n %{name}-%{version}
@@ -111,6 +114,7 @@ AutoReqProv:  no
     %setup12 -q -T -D -a 12
     %setup13 -q -T -D -a 13
     %setup14 -q -T -D -a 14
+    %setup15 -q -T -D -a 15
 
 %build
 
@@ -143,7 +147,7 @@ AutoReqProv:  no
     #   build standard modules
     for mod in \
         %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4}  %{SOURCE5}  %{SOURCE6} \
-        %{SOURCE7} %{SOURCE8} %{SOURCE9} %{SOURCE10} %{SOURCE11} %{SOURCE12} \
+        %{SOURCE7} %{SOURCE8} %{SOURCE9} %{SOURCE10} %{SOURCE11} %{SOURCE12} %{SOURCE13} \
     ; do
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
