@@ -37,6 +37,7 @@ Release:      20030128
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz
+Patch0:       ddd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,7 +65,6 @@ AutoReqProv:  no
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    ./configure --prefix=/tmp/ddd --x-includes=/usr/X11R6/include --x-libraries=/usr/X11R6/lib --with-xpm-includes=/sw --with-motif-includes=/sw --with-motif-libraries=/sw --with-readline-libraries=/sw
     ./configure \
         --prefix=%{l_prefix} \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
@@ -73,6 +73,7 @@ AutoReqProv:  no
         --with-motif-includes=%{l_prefix} \
         --with-motif-libraries=%{l_prefix} \
         --with-readline-libraries=%{l_prefix}
+    %{l_patch} -p1 <%{SOURCE ddd.patch}
     %{l_make} %{l_mflags -O}
 
 %install

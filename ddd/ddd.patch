@@ -1,0 +1,60 @@
+diff -Naur ddd-3.3.1.orig/ddd/config.h ddd-3.3.1/ddd/config.h
+--- ddd-3.3.1.orig/ddd/config.h	Tue Jan 28 14:28:12 2003
++++ ddd-3.3.1/ddd/config.h	Fri Jan 31 14:53:34 2003
+@@ -139,7 +139,7 @@
+ /* #undef HAVE_FREEZE_OSTRSTREAMBUF */
+ 
+ /* Define if the ios::iostate type is defined or declared in <iostream.h>. */
+-/* #undef HAVE_IOSTATE */
++#define HAVE_IOSTATE 1
+ 
+ /* Define if your C++ compiler supports long long types. */
+ #define HAVE_LONG_LONG 1
+diff -Naur ddd-3.3.1.orig/ddd/logplayer.C ddd-3.3.1/ddd/logplayer.C
+--- ddd-3.3.1.orig/ddd/logplayer.C	Wed Jan 29 17:55:33 2003
++++ ddd-3.3.1/ddd/logplayer.C	Wed Jan 29 17:55:51 2003
+@@ -42,12 +42,14 @@
+ #include "config.h"
+ #include "streampos.h"
+ 
+-#include <iostream.h>
+-#include <fstream.h>
+-#include <stdlib.h>
+-#include <stdio.h>
++#include <iostream>
++#include <fstream>
++#include <cstdlib>
++#include <cstdio>
+ #include <unistd.h>
+-#include <ctype.h>
++#include <cctype>
++
++using std::ifstream;
+ 
+ #include <setjmp.h>
+ #include <signal.h>
+diff -Naur ddd-3.3.1.orig/ddd/strclass.C ddd-3.3.1/ddd/strclass.C
+--- ddd-3.3.1.orig/ddd/strclass.C	Fri Mar 30 14:31:46 2001
++++ ddd-3.3.1/ddd/strclass.C	Thu Jan 30 13:59:13 2003
+@@ -41,14 +41,16 @@
+ #include "strclass.h"
+ #include "config.h"
+ #include "return.h"
+-#include <ctype.h>
+-#include <limits.h>
+-#include <new.h>
+-#include <stdlib.h>
++#include <cctype>
++#include <climits>
++#include <new>
++#include <cstdlib>
+ 
+ #if HAVE_LIMITS_H
+-#include <limits.h>
++#include <climits>
+ #endif
++
++using std::ifstream;
+ 
+ void string::error(const char* msg) const
+ {
