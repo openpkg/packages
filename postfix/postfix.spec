@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030116
+Release:      20030117
 
 #   package options
 %option       with_tls       no
@@ -57,9 +57,8 @@ Patch0:       pflogsumm.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, fsl
+BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, fsl, pcre, db
 PreReq:       OpenPKG, openpkg >= 20030103, perl, fsl, procmail, perl-time
-BuildPreReq:  db, pcre
 %if "%{with_tls}" == "yes"
 BuildPreReq:  openssl
 %endif
