@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      GPL
-Version:      0.0.15
-Release:      20031007
+Version:      0.0.16
+Release:      20031118
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/xmlto/stable/xmlto-%{version}.tar.bz2
