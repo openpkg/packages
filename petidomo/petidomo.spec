@@ -33,11 +33,12 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.0b1
-Release:      20020911
+Release:      20021031
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/petidomo/petidomo-%{version}.tar.gz
 Source1:      etc.petidomo.tar
+Source2:      fsl.petidomo
 
 #   build information
 Prefix:       %{l_prefix}
