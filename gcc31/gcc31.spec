@@ -27,7 +27,7 @@
 %define       V_major  3.1
 %define       V_snap_Y 2002
 %define       V_snap_M 03
-%define       V_snap_D 11
+%define       V_snap_D 25
 
 #   derived version shortcuts
 %define       V_here   %{V_major}s%{V_snap_Y}%{V_snap_M}%{V_snap_D}
@@ -73,6 +73,7 @@ AutoReqProv:  no
     options=""
     case "%{l_target}" in
        *-linux* | *-freebsd* ) options="--with-gnu-as --with-gnu-ld" ;;
+       sparc64-solaris2.8    ) options="sparc64-sun-solaris2.8"      ;;
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
@@ -161,7 +162,7 @@ AutoReqProv:  no
       done
     )
     ( cd $RPM_BUILD_ROOT%{l_prefix}/lib
-      for file in *; do
+      for file in *.*; do
           mv ${file} `echo ${file} | sed -e 's;^\([^.]*\)\(\..*\)$;\131\2;'`
       done
     )
