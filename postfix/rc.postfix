@@ -35,7 +35,7 @@
 
     #   generate logfile summary
     shtool rotate -f \
-        -n${postfix_log_numfiles} -s0
+        -n${postfix_log_numfiles} -s0 \
         -z${postfix_log_complevel} -o@l_fsusr@ -o@l_fsgrp@ -m644 \
         @l_prefix@/var/postfix/log/postfix.sum
     logfiles="@l_prefix@/var/postfix/log/postfix.log"
@@ -49,7 +49,7 @@
 
     #   rotate logfile
     shtool rotate -f \
-        -n${postfix_log_numfiles} -s${postfix_log_minsize} -d
+        -n${postfix_log_numfiles} -s${postfix_log_minsize} -d \
         -z${postfix_log_complevel} -o@l_fsusr@ -o@l_fsgrp@ -m644 \
         -P "$postfix_log_prolog" \
         -E "$postfix_log_epilog" \
