@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Misc
 License:      GPL
 Version:      %{V_linkchecker}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
-    %setup -q -D -T -a1
+    %setup -q -T -D -a 1
     #   c99 me harder
     %{l_shtool} subst \
         -e '/<stdint\.h>/d' \

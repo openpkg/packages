@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://download.sourceforge.net/sourceforge/abiword/abiword-%{V_dist}.tar.gz
@@ -82,22 +82,22 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -n abiword-%{V_dist}
-    %patch0 -p0
+    %setup -q -n abiword-%{V_dist}
+    %patch -p0
     case "%{l_platform -t}" in
         sparc*-* )
-            %setup2  -q -n abiword-%{V_dist} -T -D -a 2
-            %setup4  -q -n abiword-%{V_dist} -T -D -a 4
-            %setup6  -q -n abiword-%{V_dist} -T -D -a 6
-            %setup8  -q -n abiword-%{V_dist} -T -D -a 8
-            %setup10 -q -n abiword-%{V_dist} -T -D -a 10
+            %setup -q -n abiword-%{V_dist} -T -D -a 2
+            %setup -q -n abiword-%{V_dist} -T -D -a 4
+            %setup -q -n abiword-%{V_dist} -T -D -a 6
+            %setup -q -n abiword-%{V_dist} -T -D -a 8
+            %setup -q -n abiword-%{V_dist} -T -D -a 10
             ;;
         *86*-* )
-            %setup1 -q -n abiword-%{V_dist} -T -D -a 1
-            %setup3 -q -n abiword-%{V_dist} -T -D -a 3
-            %setup5 -q -n abiword-%{V_dist} -T -D -a 5
-            %setup7 -q -n abiword-%{V_dist} -T -D -a 7
-            %setup9 -q -n abiword-%{V_dist} -T -D -a 9
+            %setup -q -n abiword-%{V_dist} -T -D -a 1
+            %setup -q -n abiword-%{V_dist} -T -D -a 3
+            %setup -q -n abiword-%{V_dist} -T -D -a 5
+            %setup -q -n abiword-%{V_dist} -T -D -a 7
+            %setup -q -n abiword-%{V_dist} -T -D -a 9
             ;;
         * ) echo "Only SPARC and ix86 architectures are supported" 2>&1
             exit 1

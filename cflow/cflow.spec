@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Language
 License:      PD
 Version:      %{V_cflow}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/devel/lang/c/cflow-%{V_cflow}.tar.gz
@@ -71,9 +71,9 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
-    %patch0 -p0
+    %setup -q -c
+    %setup -q -T -D -a 1
+    %patch -p0
 
 %build
     ( cd cflow-%{V_cflow}

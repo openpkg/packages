@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        XWindow
 License:      X11
 Version:      %{V_whole}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
@@ -80,9 +80,9 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
-    %setup2 -q -T -D -a 2
+    %setup -q -c
+    %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
     %{l_shtool} subst \
         -e 's;\(ACLOCAL\)=.*;\1=true;g' \
         -e 's;\(AUTOCONF\)=.*;\1=true;g' \

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      4.1.0
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      ftp://prtr-13.ucsc.edu/pub/libungif/giflib-%{version}.tar.gz
@@ -73,9 +73,9 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
-    %setup2 -q -T -D -a 2
+    %setup -q -c
+    %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
     for file in ltmain.sh ltconfig config.guess config.sub; do
         cp libtool-*/$file giflib-%{version}/
         cp libtool-*/$file libungif-%{version}/

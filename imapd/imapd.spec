@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      2.2.3
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_fsl    yes
@@ -80,9 +80,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n cyrus-imapd-%{version}
-    %patch0 -p0
+    %patch -p0
 %if "%{with_group}" == "yes"
-    %patch1 -p0
+    %patch -p0 -P 1
     %{l_shtool} subst \
         -e 's;/etc/imapd\.group;%{l_prefix}/etc/imapd/imapd.group;' \
         lib/auth_unix.c

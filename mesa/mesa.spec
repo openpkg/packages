@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      5.0.2
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaLib-%{version}.tar.bz2
@@ -68,8 +68,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -n Mesa-%{version}
-    %setup1 -q -n Mesa-%{version} -T -D -b 1
+    %setup -q -n Mesa-%{version}
+    %setup -q -n Mesa-%{version} -T -D -b 1
     %patch -p0
 
 %build

@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_fsl         yes
@@ -96,8 +96,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
+    %setup -q -c
+    %setup -q -T -D -a 1
 
     #   apply patches
     ( cd cvs-%{V_cvs}

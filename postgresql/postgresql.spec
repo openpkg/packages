@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_cxx      no
@@ -118,17 +118,17 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q
-    %patch0 -p0
+    %setup -q
+    %patch -p0
 %if "%{with_cxx}" == "yes"
-    %setup1 -q -T -D -a 1
-    %setup2 -q -T -D -a 2
+    %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
 %endif
 %if "%{with_perl}" == "yes"
-    %setup3 -q -T -D -a 3
+    %setup -q -T -D -a 3
 %endif
 %if "%{with_odbc}" == "yes"
-    %setup4 -q -T -D -a 4
+    %setup -q -T -D -a 4
 %endif
 
     #   adjust source tree

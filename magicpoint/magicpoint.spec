@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      1.10a
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz
@@ -62,9 +62,9 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q
-    %setup1 -q -T -D -a 1
-    %patch0 -p0
+    %setup -q
+    %setup -q -T -D -a 1
+    %patch -p0
 
 %build
     #   patch paths to data directory

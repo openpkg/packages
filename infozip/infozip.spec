@@ -39,8 +39,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Archiver
 License:      BSD
-Version:      20040203
-Release:      20040203
+Version:      20040205
+Release:      20040205
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip%{V_zip_real}.tar.gz
@@ -73,9 +73,9 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
-    %patch0 -p0
+    %setup -q -c
+    %setup -q -T -D -a 1
+    %patch -p0
     %{l_shtool} subst \
         -e 's;@l_cpp@;%{l_cc} -E;' \
         zip-%{V_zip_here}/unix/configure

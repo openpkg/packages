@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_xrender}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/render-%{V_render}.tar.gz
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
-    %setup -q -D -T -a 1
+    %setup -q -T -D -a 1
 
 %build
     ( cd render-%{V_render}

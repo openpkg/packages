@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      2.0.10
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_fsl  yes
@@ -85,10 +85,10 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
+    %setup -q -c
+    %setup -q -T -D -a 1
     cd nessus-core
-    %patch0 -p0
+    %patch -p0
 
 %build
     #   build nessus-core part

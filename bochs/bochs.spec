@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Misc
 License:      LGPL
 Version:      2.1
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
@@ -66,9 +66,9 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q
-    %setup1 -q -T -D -a 1
-    %patch0 -p0
+    %setup -q
+    %setup -q -T -D -a 1
+    %patch -p0
 
     #   remove CVS sub-directories because they would be
     #   picked up by "make install" later.

@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Language
 License:      GPL
 Version:      %{V_release}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_beta  yes
@@ -79,9 +79,9 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c -n bison-%{V_release}
+    %setup -q -c -n bison-%{V_release}
 %if "%{with_beta}" == "yes"
-    %setup1 -q -T -D -a 1
+    %setup -q -T -D -a 1
     ( cd bison-%{V_beta}
       %patch -p0
     ) || exit $?

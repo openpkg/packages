@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      %{V_djbdns}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://cr.yp.to/djbdns/djbdns-%{V_djbdns}.tar.gz
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %setup -q -D -T -a 1
+    %setup -q -T -D -a 1
     %patch -p0
 
 %build

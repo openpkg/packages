@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_x11     yes
@@ -103,14 +103,14 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
-    %setup2 -q -T -D -a 2
-    %setup3 -q -T -D -a 3
-    %setup4 -q -T -D -a 4
-    %setup5 -q -T -D -a 5
+    %setup -q -c
+    %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
     ( cd ghostscript-%{version}
-      %patch0 -p0
+      %patch -p0
     ) || exit $?
     mv jpeg-%{V_jpeg}  ghostscript-%{version}/jpeg
     mv libpng-%{V_png} ghostscript-%{version}/libpng

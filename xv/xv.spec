@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      XV
 Version:      3.10a
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.tar.gz
@@ -73,12 +73,12 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q
-    %setup1 -q -T -D -a 1
-    %patch0 -p0
-    %patch1 -p0
-    %patch2 -p0
-    %patch3 -p1
+    %setup -q
+    %setup -q -T -D -a 1
+    %patch -p0
+    %patch -p0 -P 1
+    %patch -p0 -P 2
+    %patch -p1 -P 3
     %{l_patch} -p1 <xvpng.diff
 
     #   use our own gunzip command

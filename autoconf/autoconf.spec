@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Development
 License:      GPL
 Version:      %{V_latest}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source1:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz
@@ -70,9 +70,9 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c -n autoconf-%{V_latest}
-    %setup1 -q -T -D -a 1
-    %patch0 -p0
+    %setup -q -c -n autoconf-%{V_latest}
+    %setup -q -T -D -a 1
+    %patch -p0
 
 %build
     #   configure and build Autoconf (deprecated version)

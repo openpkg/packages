@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      4.0b1
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_fsl  yes
@@ -72,8 +72,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
+    %setup -q -c
+    %setup -q -T -D -a 1
     %patch -p0
 
 %build

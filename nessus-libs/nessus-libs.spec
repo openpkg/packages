@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      2.0.10
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-libraries-%{version}.tar.gz
@@ -71,8 +71,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
+    %setup -q -c
+    %setup -q -T -D -a 1
 
 %build
     tmproot=`pwd`/tmp

@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_fsl       yes
@@ -144,12 +144,12 @@ Conflicts:    exim, sendmail, ssmtp
 
 %prep
     #   unpack distribution files
-    %setup0 -q
+    %setup -q
 %if "%{with_ssl}" == "yes"
-    %setup1 -q -T -D -a 1
+    %setup -q -T -D -a 1
 %endif
-    %setup2 -q -T -D -a 2
-    %setup4 -q -T -D -a 4
+    %setup -q -T -D -a 2
+    %setup -q -T -D -a 4
 
     #   apply SSL/TLS patch
 %if "%{with_ssl}" == "yes"
@@ -157,14 +157,14 @@ Conflicts:    exim, sendmail, ssmtp
 %endif
 
     #   apply OpenLDAP API patch
-    %patch0 -p0
+    %patch -p0
 
     #   apply pflogsumm patch
     ( cd pflogsumm-%{V_pflogsumm} && %{l_patch} -p0 <%{PATCH1} ) || exit $?
 
     #   apply WHOSON patch
 %if "%{with_whoson}" == "yes"
-    %patch2 -p0
+    %patch -p0 -P 2
 %endif
 
 %build

@@ -34,7 +34,7 @@ Class:        PRIV
 Group:        Database
 License:      Commercial
 Version:      9.2.0.1
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://www.oracle.com/::/oracle-barebone-%{version}.ix86-linux.cpio.bz2
@@ -67,7 +67,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -D -T -c
+    %setup -T -D -c
 
 %build
 

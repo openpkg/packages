@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_espgs}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_cups no
@@ -88,10 +88,10 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -n espgs-%{V_espgs}
-    %setup1 -q -n espgs-%{V_espgs} -T -D -a 1
-    %setup2 -q -n espgs-%{V_espgs} -T -D -a 2
-    %patch0 -p0
+    %setup -q -n espgs-%{V_espgs}
+    %setup -q -n espgs-%{V_espgs} -T -D -a 1
+    %setup -q -n espgs-%{V_espgs} -T -D -a 2
+    %patch -p0
 
 %build
     CUPSCONFIG="%{l_prefix}/bin/cups-config" \

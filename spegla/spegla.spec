@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      1.1p4
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_ipv6  no
@@ -67,8 +67,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch0 -p0
-    %patch1 -p0
+    %patch -p0
+    %patch -p0 -P 1
 
 %build
     cp Makefile.linux Makefile

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        SCM
 License:      Commercial
 Version:      2003.2
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/perforce/perforce-%{version}.tar.bz2
@@ -74,8 +74,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
+    %setup -q -c
+    %setup -q -T -D -a 1
 
 %build
     ( cd c4-1.6

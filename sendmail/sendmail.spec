@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      8.12.11
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_fsl      yes
@@ -100,7 +100,7 @@ Conflicts:    exim, postfix, ssmtp
 %prep
     #   unpack standard tarballs
     %setup -q
-    %setup -q -D -T -a 1
+    %setup -q -T -D -a 1
     %patch -p0
 
     #   make install process unprivileged

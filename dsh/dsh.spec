@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Shell
 License:      GPL
 Version:      %{V_dsh}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://www.netfort.gr.jp/~dancer/software/downloads/dsh-%{V_dsh}.tar.gz
@@ -71,9 +71,9 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q
-    %setup1 -q -T -D -a 1
-    %patch0 -p0
+    %setup -q
+    %setup -q -T -D -a 1
+    %patch -p0
 
 %build
     #   build libdshconfig

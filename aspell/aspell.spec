@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_perl  no
@@ -105,7 +105,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 3
 %endif
     cd aspell-%{V_aspell}
-    %patch -p0 -P 0
+    %patch -p0
 
 %build
     ( cd aspell-%{V_aspell}

@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_beta  no
@@ -81,11 +81,11 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c -n flex-%{version}
+    %setup -q -c -n flex-%{version}
 %if "%{with_beta}" == "yes"
-    %setup1 -q -T -D -a 1
+    %setup -q -T -D -a 1
     ( cd flex-%{V_beta}
-      %patch0 -p0
+      %patch -p0
     ) || exit $?
 %endif
 

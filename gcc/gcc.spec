@@ -40,7 +40,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_cxx       yes
@@ -105,9 +105,9 @@ Provides:     gcc = %{version}-%{release}
 
 %prep
     %setup -q -n gcc-%{version}
-    %patch0 -p0
+    %patch -p0
 %if "%{with_bounds}" == "yes"
-    %patch1 -p1
+    %patch -p1 -P 1
 %endif
 %if "%{with_ssp}" == "yes"
     ( cd gcc

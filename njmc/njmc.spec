@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      0.5
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://www.eecs.harvard.edu/~nr/toolkit/base.tar.gz
@@ -67,9 +67,9 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
-    %patch0 -p0
+    %setup -q -c
+    %setup -q -T -D -a 1
+    %patch -p0
 
 %build
     cd base

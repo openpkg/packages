@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_x11        no
@@ -339,11 +339,11 @@ AutoReqProv:  no
 
 %prep
     #   unpack base distribution parts
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
-    %setup2 -q -T -D -a 2
-    %setup3 -q -T -D -a 3
-    %patch0 -p0
+    %setup -q -c
+    %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
+    %patch -p0
 
     #   apply initial jumbo patches
     #   %{l_gzip} -d -c $RPM_SOURCE_DIR/%{V_vl}.1-100.gz |\

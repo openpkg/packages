@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.18
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_fsl yes
@@ -72,8 +72,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
+    %setup -q -c
+    %setup -q -T -D -a 1
     %{l_shtool} subst \
         -e 's;5\.8*;5.[89]* | 5.10*;g' \
         smtpfeed-%{version}/configure

@@ -69,8 +69,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040203
-Release:      20040203
+Version:      20040205
+Release:      20040205
 
 #   package options
 %option       with_libxml            no
@@ -365,40 +365,40 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0  -q -c
-    %setup1  -q -T -D -a 1
-    %setup2  -q -T -D -a 2
-    %setup3  -q -T -D -a 3
-    %setup4  -q -T -D -a 4
-    %setup5  -q -T -D -a 5
-    %setup6  -q -T -D -a 6
-    %setup7  -q -T -D -a 7
-    %setup8  -q -T -D -a 8
-    %setup9  -q -T -D -a 9
-    %setup10 -q -T -D -a 10
-    %setup11 -q -T -D -a 11
-    %setup12 -q -T -D -a 12
-    %setup13 -q -T -D -a 13
-    %setup14 -q -T -D -a 14
-    %setup15 -q -T -D -a 15
-    %setup16 -q -T -D -a 16
-    %setup17 -q -T -D -a 17
-    %setup18 -q -T -D -a 18
-    %setup19 -q -T -D -a 19
-    %setup20 -q -T -D -a 20
-    %setup21 -q -T -D -a 21
-    %setup22 -q -T -D -a 22
-    %setup23 -q -T -D -a 23
-    %setup24 -q -T -D -a 24
-    %setup25 -q -T -D -a 25
-    %setup26 -q -T -D -a 26
-    %setup27 -q -T -D -a 27
-    %setup28 -q -T -D -a 28
-    %setup29 -q -T -D -a 29
-    %setup30 -q -T -D -a 30
-    %setup31 -q -T -D -a 31
-    %setup32 -q -T -D -a 32
-    %setup33 -q -T -D -a 33
+    %setup -q -c
+    %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
+    %setup -q -T -D -a 6
+    %setup -q -T -D -a 7
+    %setup -q -T -D -a 8
+    %setup -q -T -D -a 9
+    %setup -q -T -D -a 10
+    %setup -q -T -D -a 11
+    %setup -q -T -D -a 12
+    %setup -q -T -D -a 13
+    %setup -q -T -D -a 14
+    %setup -q -T -D -a 15
+    %setup -q -T -D -a 16
+    %setup -q -T -D -a 17
+    %setup -q -T -D -a 18
+    %setup -q -T -D -a 19
+    %setup -q -T -D -a 20
+    %setup -q -T -D -a 21
+    %setup -q -T -D -a 22
+    %setup -q -T -D -a 23
+    %setup -q -T -D -a 24
+    %setup -q -T -D -a 25
+    %setup -q -T -D -a 26
+    %setup -q -T -D -a 27
+    %setup -q -T -D -a 28
+    %setup -q -T -D -a 29
+    %setup -q -T -D -a 30
+    %setup -q -T -D -a 31
+    %setup -q -T -D -a 32
+    %setup -q -T -D -a 33
     #   FIXME: rse: required in XML-LibXML 1.56 for libxml 2.6.x
     %{l_shtool} subst \
         -e 's;LIBXML_DLL_IMPORT extern;LIBXML_DLL_IMPORT;g' \

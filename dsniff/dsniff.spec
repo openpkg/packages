@@ -50,7 +50,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD-style
 Version:      %{V_dsniff}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://www.monkey.org/~dugsong/dsniff/dsniff-%{V_dsniff}.tar.gz
@@ -86,10 +86,10 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q
-    %setup1 -q -T -D -a 1
-    %setup2 -q -T -D -a 2
-    %patch0 -p0
+    %setup -q
+    %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
+    %patch -p0
 
 %build
     ( cd Libnet-%{V_libnet}

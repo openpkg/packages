@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Bootstrapping
 License:      GPL
-Version:      20040203
-Release:      20040203
+Version:      20040205
+Release:      20040205
 
 #   list of sources
 Source0:      openpkg.sh
@@ -59,7 +59,7 @@ AutoReqProv:  no
     existing RPM packages ("openpkg build").
 
 %prep
-   %setup -c -T
+    %setup -c -T
 
 %build
 

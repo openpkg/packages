@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      6.2.5
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
@@ -67,7 +67,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0 -P 0
+    %patch -p0
 
     #   don't outguess configure parameters
     %{l_shtool} subst \

@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20040204
+Release:      20040205
 
 #   build options
 %option       with_gui    no
@@ -93,9 +93,9 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -n MPlayer-%{V_mplayer}
-    %setup5 -q -n MPlayer-%{V_mplayer} -T -D -a 5
-    %patch0 -p0
+    %setup -q -n MPlayer-%{V_mplayer}
+    %setup -q -n MPlayer-%{V_mplayer} -T -D -a 5
+    %patch -p0
     %{l_shtool} subst \
         -e 's;u_int\([0-9]*\)_t;uint\1_t;g' \
         drivers/radeon/radeonfb.c \

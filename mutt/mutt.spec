@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20040203
+Release:      20040205
 
 #   build options
 %option       with_comp      no
@@ -129,10 +129,10 @@ Conflicts:    mutt15
         %{l_patch} -p1
 %endif
 %if "%{with_initials}" == "yes"
-    %patch2 -p1
+    %patch -p1 -P 2
 %endif
 %if "%{with_quote}" == "yes"
-    %patch3 -p1
+    %patch -p1 -P 3
 %endif
 
 %build

@@ -421,21 +421,21 @@ AutoReqProv:  no
 
 %prep
     #   unpack Apache distribution
-    %setup0 -q -c
-    %patch0 -p0
+    %setup -q -c
+    %patch -p0
     %{l_shtool} subst \
         -e 's;"Unix";"%{l_openpkg_release -F "OpenPKG/%%s"}";g' \
         apache_%{V_apache}/src/os/unix/os.h
 
     #   unpack optional extension modules
 %if "%{with_mod_ssl}" == "yes"
-    %setup1 -q -T -D -a 1
+    %setup -q -T -D -a 1
 %endif
 %if "%{with_mod_perl}" == "yes"
-    %setup2 -q -T -D -a 2
+    %setup -q -T -D -a 2
 %endif
 %if "%{with_mod_php}" == "yes"
-    %setup3 -q -T -D -a 3
+    %setup -q -T -D -a 3
     ( cd php-%{V_mod_php}
       %{l_shtool} subst \
           -e 's;\(/include\)/freetype2;\1;' \
@@ -444,38 +444,38 @@ AutoReqProv:  no
     ) || exit $?
 %endif
 %if "%{with_mod_dav}" == "yes"
-    %setup4 -q -T -D -a 4
+    %setup -q -T -D -a 4
 %endif
 %if "%{with_mod_layout}" == "yes"
-    %setup5 -q -T -D -a 5
+    %setup -q -T -D -a 5
 %endif
 %if "%{with_mod_macro}" == "yes"
-    %setup6 -q -T -D -a 6
+    %setup -q -T -D -a 6
 %endif
 %if "%{with_mod_auth_pam}" == "yes"
-    %setup7 -q -T -D -a 7
+    %setup -q -T -D -a 7
 %endif
 %if "%{with_mod_fastcgi}" == "yes"
-    %setup9 -q -T -D -a 9
+    %setup -q -T -D -a 9
 %endif
 %if "%{with_mod_throttle}" == "yes"
-    %setup10 -q -T -D -a 10
+    %setup -q -T -D -a 10
 %endif
 %if "%{with_mod_access_referer}" == "yes"
-    %setup11 -q -T -D -a 11
+    %setup -q -T -D -a 11
 %endif
 %if "%{with_mod_roaming}" == "yes"
-    %setup12 -q -T -D -a 12
+    %setup -q -T -D -a 12
 %endif
 %if "%{with_mod_relocate}" == "yes"
-    %setup13 -q -T -D -a 13
+    %setup -q -T -D -a 13
 %endif
-    %setup14 -q -T -D -a 14
+    %setup -q -T -D -a 14
 %if "%{with_suphp}" == "yes"
-    %setup15 -q -T -D -a 15
+    %setup -q -T -D -a 15
 %endif
 %if "%{with_mod_auth_mysql}" == "yes"
-    %setup16 -q -T -D -a 16
+    %setup -q -T -D -a 16
 %endif
 
 %build

@@ -48,7 +48,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_color_primary   336699
@@ -182,7 +182,7 @@ AutoReqProv:  no
 
     #   patch RT distribution
     cd rt-%{V_real}
-    %patch0 -p0
+    %patch -p0
     %{l_shtool} install -c -m 0644 %{l_value -s -a} \
         %{SOURCE config.layout} .
     %{l_shtool} subst \

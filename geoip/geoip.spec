@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_api_c}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_perl   no
@@ -78,7 +78,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n GeoIP-%{V_api_c}
 %if "%{with_perl}" == "yes"
-    %setup -q -D -T -a 1 -n GeoIP-%{V_api_c}
+    %setup -q -T -D -a 1 -n GeoIP-%{V_api_c}
 %endif
     %{l_shtool} subst \
         -e 's;-Wall;;g' \

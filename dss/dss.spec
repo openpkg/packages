@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Video
 License:      APSL
 Version:      5.0
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/release/DarwinStreamingSrc%{version}.zip
@@ -66,7 +66,7 @@ AutoReqProv:  no
     #   bunch of crap to handle zip format
     rm -rf DarwinStreamingSrc%{version}
     %{l_prefix}/bin/unzip -x %{SOURCE0}
-    %setup -D -T -n DarwinStreamingSrc%{version}
+    %setup -T -D -n DarwinStreamingSrc%{version}
 
     #   just a few corrections to source files
     %{l_shtool} subst \

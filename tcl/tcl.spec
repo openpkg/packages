@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_x11  no
@@ -77,8 +77,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c -n tcl-%{V_major}.%{V_minor}.%{V_level}
-    %setup1 -q -T -D -a 1
+    %setup -q -c -n tcl-%{V_major}.%{V_minor}.%{V_level}
+    %setup -q -T -D -a 1
 
 %build
     #   build Tcl

@@ -59,8 +59,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040203
-Release:      20040203
+Version:      20040205
+Release:      20040205
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
@@ -246,30 +246,30 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0  -q -c
-    %setup1  -q -T -D -a 1
-    %setup2  -q -T -D -a 2
-    %setup3  -q -T -D -a 3
-    %setup4  -q -T -D -a 4
-    %setup5  -q -T -D -a 5
-    %setup6  -q -T -D -a 6
-    %setup7  -q -T -D -a 7
-    %setup8  -q -T -D -a 8
-    %setup9  -q -T -D -a 9
-    %setup10 -q -T -D -a 10
-    %setup11 -q -T -D -a 11
-    %setup12 -q -T -D -a 12
-    %setup13 -q -T -D -a 13
-    %setup14 -q -T -D -a 14
-    %setup15 -q -T -D -a 15
-    %setup16 -q -T -D -a 16
-    %setup17 -q -T -D -a 17
-    %setup18 -q -T -D -a 18
-    %setup19 -q -T -D -a 19
-    %setup20 -q -T -D -a 20
-    %setup21 -q -T -D -a 21
-    %setup22 -q -T -D -a 22
-    %setup23 -q -T -D -a 23
+    %setup -q -c
+    %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
+    %setup -q -T -D -a 6
+    %setup -q -T -D -a 7
+    %setup -q -T -D -a 8
+    %setup -q -T -D -a 9
+    %setup -q -T -D -a 10
+    %setup -q -T -D -a 11
+    %setup -q -T -D -a 12
+    %setup -q -T -D -a 13
+    %setup -q -T -D -a 14
+    %setup -q -T -D -a 15
+    %setup -q -T -D -a 16
+    %setup -q -T -D -a 17
+    %setup -q -T -D -a 18
+    %setup -q -T -D -a 19
+    %setup -q -T -D -a 20
+    %setup -q -T -D -a 21
+    %setup -q -T -D -a 22
+    %setup -q -T -D -a 23
 
 %build
 

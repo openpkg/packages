@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Shell
 License:      AT&T
 Version:      %{V_pkg}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
@@ -77,8 +77,8 @@ Conflicts:    pdksh
     }
 
 %prep
-    %setup0 -q -c -n ksh-%{version}
-    %setup1 -q -T -D -a 1
+    %setup -q -c -n ksh-%{version}
+    %setup -q -T -D -a 1
 
 %build
     #   the supplied Mamfiles work only for standard UNIX environment

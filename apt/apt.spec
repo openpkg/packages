@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{V_base}cnc%{V_rev}.tar.bz2
@@ -77,7 +77,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n apt-%{V_base}cnc%{V_rev}
-    %patch -p0 -P 0
+    %patch -p0
 
     #   replace hard-coded paths with OpenPKG ones
     l_rpmlibs_base="`%{l_prefix}/bin/rpm-config --libs`"

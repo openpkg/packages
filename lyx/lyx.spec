@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_xforms no
@@ -92,7 +92,7 @@ AutoReqProv:  no
 %if "%{with_xforms}" == "yes"
     %setup -q -T -D -a 1
     ( cd xforms-%{V_xforms}
-      %patch0 -p0
+      %patch -p0
     ) || exit 1
 %endif
     %{l_shtool} subst \

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      %{V_opkg}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_fsl     yes
@@ -102,7 +102,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n tac_plus-%{V_dist}
-    %patch -p0 -P 0
+    %patch -p0
     %patch -p0 -P 1
 
 %build

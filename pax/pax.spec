@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      AT&T
 Version:      %{V_here}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
@@ -73,8 +73,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup0 -q -c -n pax-%{version}
-    %setup1 -q -T -D -a 1
+    %setup -q -c -n pax-%{version}
+    %setup -q -T -D -a 1
 
 %build
     ./bin/package "read" || true

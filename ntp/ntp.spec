@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      4.2.0
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_fsl     yes
@@ -88,7 +88,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %setup -q -T -D -a 1
-    %patch -p0 -P 0
+    %patch -p0
 
 %build
     #   configure program

@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_real}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_real}.tar.gz
@@ -83,14 +83,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch0 -p0
-    %patch1 -p0
-    %patch2 -p0
-    %patch3 -p0
-    %patch4 -p0
-    %patch5 -p0
-    %patch6 -p0
-    %patch7 -p0
+    %patch -p0
+    %patch -p0 -P 1
+    %patch -p0 -P 2
+    %patch -p0 -P 3
+    %patch -p0 -P 4
+    %patch -p0 -P 5
+    %patch -p0 -P 6
+    %patch -p0 -P 7
     %{l_shtool} subst \
         -e 's;@l_openpkg_release@;%{l_openpkg_release};' \
         version.c

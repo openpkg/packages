@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      1.6.4
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch
+    %patch -p0
 
 %build
     opt="%{l_cflags -O}"
