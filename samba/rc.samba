@@ -15,10 +15,10 @@
 %common
     samba_signal () {
         local retcode=0
-        local dAemons=
-        for dAemons in $samba_daemons; do
-            [ -f @l_prefix@/var/samba/run/${dAemons}.pid ] \
-            && kill -$1 `cat @l_prefix@/var/samba/run/${dAemons}.pid`
+        local daemons=
+        for daemons in $samba_daemons; do
+            [ -f @l_prefix@/var/samba/run/${daemons}.pid ] \
+            && kill -$1 `cat @l_prefix@/var/samba/run/${daemons}.pid`
             retcode=$(($retcode+$?))
         done
         return $retcode
@@ -36,16 +36,16 @@
 %start -u @l_susr@
     rcService samba enable yes || exit 0
     rcService samba active yes && exit 0
-    for dAemons in $samba_daemons; do
-        case $dAemons in
+    for daemons in $samba_daemons; do
+        case $daemons in
             ?mbd)
-                @l_prefix@/sbin/$dAemons -D
+                @l_prefix@/sbin/$daemons -D
                 ;;
             winbindd)
-                @l_prefix@/sbin/$dAemons -B
+                @l_prefix@/sbin/$daemons -B
                 ;;
             *)
-                @l_prefix@/sbin/$dAemons
+                @l_prefix@/sbin/$daemons
                 ;;
         esac
     done
@@ -54,8 +54,8 @@
     rcService samba enable yes || exit 0
     samba_signal TERM
     sleep 2
-    for dAemons in $samba_daemons; do
-        rm -f @l_prefix@/var/samba/run/${dAemons}.pid
+    for daemons in $samba_daemons; do
+        rm -f @l_prefix@/var/samba/run/${daemons}.pid
     done
 
 %restart -u @l_susr@
@@ -69,14 +69,14 @@
 
 %daily -u @l_susr@
     rcService samba enable yes || exit 0
-    Logfiles=
-    for dAemons in $samba_daemons; do
-        Logfiles="$Logfiles @l_prefix@/var/samba/run/log.$dAemons"
+    logfiles=
+    for daemons in $samba_daemons; do
+        logfiles="$logfiles @l_prefix@/var/samba/run/log.$daemons"
     done
     shtool rotate -f \
         -n ${samba_log_numfiles} -s ${samba_log_minsize} -d \
         -z ${samba_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${samba_log_prolog}" \
         -E "${samba_log_epilog}; rc samba restart" \
-        $Logfiles
+        $logfiles
 
