@@ -30,11 +30,11 @@ URL:          http://www.xinetd.org/
 Vendor:       Panos
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Network
 License:      GPL
 Version:      2.3.13
-Release:      20040206
+Release:      20040702
 
 #   list of sources
 Source0:      http://www.xinetd.org/xinetd-%{version}.tar.gz

@@ -30,11 +30,11 @@ URL:          http://www.greatcircle.com/majordomo/
 Vendor:       Great Circle Associates
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
-Release:      20040207
+Release:      20040702
 
 #   list of sources
 Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{version}.tar.gz

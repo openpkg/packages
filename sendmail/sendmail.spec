@@ -30,11 +30,11 @@ URL:          http://www.sendmail.org/
 Vendor:       Eric Allman
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      8.13.0
-Release:      20040621
+Release:      20040702
 
 #   package options
 %option       with_fsl      yes
