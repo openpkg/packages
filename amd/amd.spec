@@ -84,7 +84,7 @@ AutoReqProv:  no
         --sysconfdir=%{l_prefix}/etc/amd \
         --disable-debug \
         --disable-shared \
-        --with-ldap=no
+        --without-ldap
     %{l_make} %{l_mflags}
 
 %install
