@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      2.0
-Release:      20041126
+Version:      2.1
+Release:      20041221
 
 #   list of sources
 Source0:      http://students.ceid.upatras.gr/~sxanth/ncc/ncc-%{version}.tar.gz
