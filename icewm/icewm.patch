@@ -35,7 +35,7 @@ Index: src/acpustatus.h
 Index: src/wmapp.cc
 --- src/wmapp.cc.orig	2004-08-16 06:58:30 +0200
 +++ src/wmapp.cc	2004-08-16 20:12:37 +0200
-@@ -1450,6 +1450,9 @@
+@@ -1429,6 +1429,9 @@
  #endif
  
  int main(int argc, char **argv) {
