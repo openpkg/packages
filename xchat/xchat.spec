@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 2.0
-%define       V_minor 8
+%define       V_minor 9
 
 #   package information
 Name:         xchat
@@ -38,11 +38,10 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040528
+Release:      20040604
 
 #   list of sources
 Source0:      http://www.xchat.org/files/source/%{V_major}/xchat-%{version}.tar.bz2
-Patch0:       http://xchat.org/files/source/%{V_major}/patches/xc208-fixsocks5.diff
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,7 +68,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1
 
 %build
     CC="%{l_cc}" \
