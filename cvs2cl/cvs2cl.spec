@@ -42,7 +42,7 @@ Source0:      http://www.red-bean.com/cvs2cl/cvs2cl.pl
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, perl
-PreReq:       OpenPKG, openpkg >= 20030103, perl
+PreReq:       OpenPKG, openpkg >= 20030103, perl, cvs
 AutoReq:      no
 AutoReqProv:  no
 
