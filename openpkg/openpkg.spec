@@ -509,7 +509,6 @@ Provides:     openpkg = 1.3.1-1.3.1
         echo 'lt_cv_sys_max_cmd_len=100'
       ) >config.cache
       CC="${l_cc}" \
-      CXX="${l_cxx}" \
       CFLAGS="-I`pwd`/../zlib-%{V_zlib}" \
       CPPFLAGS="-I`pwd`/../zlib-%{V_zlib}" \
       LDFLAGS="-L`pwd`/../zlib-%{V_zlib}" \
