@@ -55,7 +55,7 @@ AutoReqProv:  no
     %{l_tar} xf lsof_%{version}_src.tar
     %{l_shtool} subst \
         -e 's;^\(#.*\)inet_pto$;\1inet_pton;' \
-        lsof_4.69_src/dialects/sun/dlsof.h
+        lsof_%{version}_src/dialects/sun/dlsof.h
 
 %build
     cd lsof_%{version}_src
