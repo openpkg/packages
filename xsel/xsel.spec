@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      X11
 Version:      0.04.1
-Release:      20030114
+Release:      20030116
 
 #   list of sources
 Source0:      http://www.niksula.cs.hut.fi/~vherva/xsel/xsel.c
@@ -42,7 +42,7 @@ Source1:      http://www.niksula.cs.hut.fi/~vherva/xsel/xsel.man
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, gcc
 PreReq:       OpenPKG, openpkg >= 20020206, X11
 AutoReq:      no
 AutoReqProv:  no
