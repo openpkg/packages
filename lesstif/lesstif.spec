@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      LGPL
-Version:      0.93.49
-Release:      20030804
+Version:      0.93.91
+Release:      20030916
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
