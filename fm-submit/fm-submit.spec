@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
-Version:      0.0.4
-Release:      20031220
+Version:      0.0.5
+Release:      20031223
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/fm-submit/fm-submit-%{version}.tar.gz
