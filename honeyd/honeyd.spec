@@ -42,6 +42,8 @@ Release:      20030626
 Source0:      http://niels.xtdnet.nl/honeyd/honeyd-%{version}.tar.gz
 Source1:      rc.honeyd
 Source2:      honeyd.conf
+Source3:      honeyd.service
+Source4:      fsl.honeyd
 Patch0:       honeyd.patch
 
 #   build information
