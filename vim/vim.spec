@@ -25,7 +25,7 @@
 
 %define       V_vl  6.0
 %define       V_vs  60
-%define       V_pl  144
+%define       V_pl  156
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Distribution: OpenPKG [REL]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20020122
+Release:      20020130
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src1.tar.gz
@@ -189,6 +189,18 @@ Patch140:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.141
 Patch141:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.142
 Patch142:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.143
 Patch143:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.144
+Patch144:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.145
+Patch145:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.146
+Patch146:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.147
+Patch147:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.148
+Patch148:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.149
+Patch149:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.150
+Patch150:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.151
+Patch151:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.152
+Patch152:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.153
+Patch153:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.154
+Patch154:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.155
+Patch155:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.156
 
 #   build information
 Prefix:       %{l_prefix}
@@ -356,6 +368,18 @@ AutoReqProv:  no
     %patch141 -p0
     %patch142 -p0
     %patch143 -p0
+    %patch144 -p0
+    %patch145 -p0
+    %patch146 -p0
+    %patch147 -p0
+    %patch148 -p0
+    %patch149 -p0
+    %patch150 -p0
+    %patch151 -p0
+    %patch152 -p0
+    %patch153 -p0
+    %patch154 -p0
+    %patch155 -p0
     #   prevent execution of autoconf
     touch src/auto/configure
 
