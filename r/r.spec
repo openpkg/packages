@@ -45,7 +45,7 @@ Source0:      http://cran.r-project.org/src/base/R-2/R-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_f77 = yes, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  readline, png, jpeg, zlib, bzip2, pcre
 PreReq:       readline, png, jpeg, zlib, bzip2, pcre
