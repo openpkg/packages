@@ -19,6 +19,7 @@
 %common
     postgrey_wlclnt="@l_prefix@/etc/postgrey/whitelist.clients"
     postgrey_wlrcpt="@l_prefix@/etc/postgrey/whitelist.recipients"
+    postgrey_logfile="@l_prefix@/var/postgrey/postgrey.log"
     postgrey_pidfile="@l_prefix@/var/postgrey/postgrey.pid"
     postgrey_socket="@l_prefix@/var/postgrey/postgrey.socket"
     postgrey_dbdir="@l_prefix@/var/postgrey"
