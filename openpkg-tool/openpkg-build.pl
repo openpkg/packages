@@ -1469,6 +1469,7 @@ sub make_dep ($$$$$$$) {
     # mark this as a target before reverse dependencies trigger
     # it again
     push(@{$env->{built}->{$target->{name}}->{vs($target)}}, $target);
+    $target->{LIMBO} = 1;
 
     $d = target_depends($target, $env->{repository});
     $k = target_keeps($target, $env->{repository});
@@ -1492,6 +1493,9 @@ sub make_dep ($$$$$$$) {
             if ($t) {
                 if ($old) {
                     print "# $target->{name} uses ".vsn($t)." for $_\n";
+                    if ($t->{LIMBO}) {
+                        print "# ATTENTION: ".vsn($t)." is in LIMBO\n";
+                    }
                     next;
                 }
 
@@ -1523,6 +1527,7 @@ sub make_dep ($$$$$$$) {
     $target->{WHO} = $who;
     $target->{WHY} = $target->{STATUS};
     push(@$list, $target);
+    $target->{LIMBO} = 0;
 
     foreach (@{$target->{nosource}}) {
         my($p) = $target->{source}->[$_];
