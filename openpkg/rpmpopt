@@ -26,17 +26,10 @@
 ##  OpenPKG specific extensions and adjustments.
 ##
 
-#   RPM extensions: "rpm --stowaway"
-rpm exec --stowaway rpmx.sh --stowaway \
-    --POPTdesc=$"show files not covered by RPM database"
-
-#   RPM extensions: "rpm --makeproxy"
-rpm exec --makeproxy rpmx.sh --makeproxy \
-    --POPTdesc=$"build proxy binary RPM from foreign binary RPM"
-
-#   RPM extensions: "rpm --stowaway"
-rpm exec --fetch rpmx.sh --fetch \
-    --POPTdesc=$"fetch all Source/Patch files of a package"
+#   backward compatibility for old RPM extensions
+rpm exec --stowaway  echo "install \"openpkg-tools\" and use \"openpkg stowaway\" now please."
+rpm exec --makeproxy echo "install \"openpkg-tools\" and use \"openpkg makeproxy\" now please."
+rpm exec --fetch     echo "install \"openpkg-tools\" and use \"openpkg fetch\" now please."
 
 #   RPM exentsion: "rpm -bs --[no]restriction"
 rpm alias --restriction   --define "restriction yes" \

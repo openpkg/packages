@@ -97,43 +97,40 @@ Source25:     lsync
 Source26:     lsync.8
 Source27:     lsync.pod
 Source28:     make.patch
-Source29:     mkproxyrpm.pl
-Source30:     openpkg.boot
-Source31:     openpkg.pgp
-Source32:     pod2man.sh
-Source33:     rc
-Source34:     rc.8
-Source35:     rc.conf
-Source36:     rc.func
-Source37:     rc.openpkg
-Source38:     rc.pod
-Source39:     root.README
-Source40:     rpm-config.8
-Source41:     rpm-config.pod
-Source42:     rpm-config.sh
-Source43:     rpm.patch.bugfix
-Source44:     rpm.patch.feature
-Source45:     rpm.patch.porting
-Source46:     rpm.patch.regen
-Source47:     rpmdb
-Source48:     rpmmacros
-Source49:     rpmpopt
-Source50:     rpmrc
-Source51:     rpmtool
-Source52:     rpmtool.8
-Source53:     rpmtool.pod
-Source54:     rpmx.pl
-Source55:     rpmx.sh
-Source56:     shtool
-Source57:     uuid.sh
-Source58:     openpkg.sh
-Source59:     openpkg.pod
-Source60:     openpkg.1
-Source61:     install.sh
-Source62:     man.sh
-Source63:     uuid.pod
-Source64:     uuid.8
-Source65:     tar.patch
+Source29:     install.sh
+Source30:     man.sh
+Source31:     openpkg.1
+Source32:     openpkg.boot
+Source33:     openpkg.pgp
+Source34:     openpkg.pod
+Source35:     openpkg.sh
+Source36:     pod2man.sh
+Source37:     rc
+Source38:     rc.8
+Source39:     rc.conf
+Source40:     rc.func
+Source41:     rc.openpkg
+Source42:     rc.pod
+Source43:     root.README
+Source44:     rpm-config.8
+Source45:     rpm-config.pod
+Source46:     rpm-config.sh
+Source47:     rpm.patch.bugfix
+Source48:     rpm.patch.feature
+Source49:     rpm.patch.porting
+Source50:     rpm.patch.regen
+Source51:     rpmdb
+Source52:     rpmmacros
+Source53:     rpmpopt
+Source54:     rpmrc
+Source55:     rpmtool
+Source56:     rpmtool.8
+Source57:     rpmtool.pod
+Source58:     shtool
+Source59:     tar.patch
+Source60:     uuid.8
+Source61:     uuid.pod
+Source62:     uuid.sh
 
 #   build information
 Prefix:       %{l_prefix}
@@ -959,15 +956,6 @@ Provides:     openpkg = 2.0.1-2.0.1
         -e "s;@l_mgrp@;%{l_mgrp};g" \
         <`SOURCE rpmdb` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmdb
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmdb
-    sed -e "s;@l_prefix@;%{l_prefix};g" \
-        <`SOURCE rpmx.sh` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmx.sh
-    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmx.sh
-    sed -e "s;@l_prefix@;%{l_prefix};g" \
-        <`SOURCE rpmx.pl` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmx.pl
-    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmx.pl
-    sed -e "s;@l_prefix@;%{l_prefix};g" \
-        <`SOURCE mkproxyrpm.pl` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/mkproxyrpm.pl
-    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/mkproxyrpm.pl
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE rpmtool` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmtool
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmtool
@@ -1160,7 +1148,6 @@ Provides:     openpkg = 2.0.1-2.0.1
     %{l_prefix}/lib/openpkg/magic.mgc
     %{l_prefix}/lib/openpkg/magic.mime
     %{l_prefix}/lib/openpkg/magic.mime.mgc
-    %{l_prefix}/lib/openpkg/mkproxyrpm.pl
     %{l_prefix}/lib/openpkg/patch
     %{l_prefix}/lib/openpkg/rc
     %{l_prefix}/lib/openpkg/rpmb
@@ -1178,8 +1165,6 @@ Provides:     openpkg = 2.0.1-2.0.1
     %{l_prefix}/lib/openpkg/rpmtool
     %{l_prefix}/lib/openpkg/rpmu
     %{l_prefix}/lib/openpkg/rpmv
-    %{l_prefix}/lib/openpkg/rpmx.pl
-    %{l_prefix}/lib/openpkg/rpmx.sh
     %{l_prefix}/lib/openpkg/shtool
     %{l_prefix}/lib/openpkg/tar
     %{l_prefix}/lib/openpkg/librpm.a
