@@ -85,6 +85,7 @@ AutoReqProv:  no
 
 %track
     prog ethereal = {
+        comment   = "rse: 0.10.1: missing files (.xpm) in distribution"
         version   = %{version}
         url       = http://www.ethereal.com/distribution/
         regex     = ethereal-(__VER__)\.tar\.bz2
