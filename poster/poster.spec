@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      20020826
-Release:      20040207
+Version:      1.0.1
+Release:      20040209
 
 #   list of sources
-Source0:      http://printing.kde.org/downloads/poster.tar.bz2
+Source0:      ftp://ftp.kde.org/pub/kde/printing/poster.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
