@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      GPL
-Version:      1.5.2
-Release:      20030708
+Version:      1.5.3
+Release:      20030711
 
 #   list of sources
 Source0:      http://www.essemage.com/ragel/ragel-%{version}.tar.gz
