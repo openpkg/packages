@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Web
 License:      BSD
-Version:      0.3.2.2
-Release:      20030102
+Version:      0.4
+Release:      20030223
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
-Patch0:       w3m-ssl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +55,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch0 -p0
 
 %build
     ( echo "# Configuration at `hostname`"
