@@ -27,6 +27,7 @@
 %define       V_perl           5.8.6
 %define       V_dbi            1.46
 %define       V_sql_statement  1.09
+%define       V_sql_abstract   1.17
 %define       V_dbd_anydata    0.08
 %define       V_dbd_sprite     0.50
 %define       V_dbd_sqlite     1.07
@@ -47,7 +48,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041220
+Release:      20041230
 
 #   package options
 %option       with_dbd_sqlite  no
@@ -60,14 +61,15 @@ Release:      20041220
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBI/DBI-%{V_dbi}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/SQL/SQL-Statement-%{V_sql_statement}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/DBD/DBD-AnyData-%{V_dbd_anydata}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/DBD/DBD-Sprite-%{V_dbd_sprite}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/DBD/DBD-SQLite-%{V_dbd_sqlite}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/DBD/DBD-mysql-%{V_dbd_mysql}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/DBD/DBD-Pg-%{V_dbd_pgsql}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracle}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/DBD/DBD-ODBC-%{V_dbd_odbc}.tar.gz
-Source9:      http://www.peppler.org/downloads/DBD-Sybase-%{V_dbd_sybase}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/SQL/SQL-Abstract-%{V_sql_abstract}.tar.gz
+Source3:      http://www.cpan.org/modules/by-module/DBD/DBD-AnyData-%{V_dbd_anydata}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/DBD/DBD-Sprite-%{V_dbd_sprite}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/DBD/DBD-SQLite-%{V_dbd_sqlite}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/DBD/DBD-mysql-%{V_dbd_mysql}.tar.gz
+Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Pg-%{V_dbd_pgsql}.tar.gz
+Source8:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracle}.tar.gz
+Source9:      http://www.cpan.org/modules/by-module/DBD/DBD-ODBC-%{V_dbd_odbc}.tar.gz
+Source10:     http://www.peppler.org/downloads/DBD-Sybase-%{V_dbd_sybase}.tar.gz
 Patch0:       perl-dbi.patch
 
 #   build information
@@ -75,8 +77,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  perl-net
-PreReq:       perl-net
+BuildPreReq:  perl-util, perl-net
+PreReq:       perl-util, perl-net
 %if "%{with_dbd_sqlite}" == "yes"
 BuildPreReq:  sqlite, sqlite::with_v3 = yes
 PreReq:       sqlite, sqlite::with_v3 = yes
@@ -108,6 +110,7 @@ AutoReqProv:  no
     Various modules for using the DBI API of Perl:
     - DBI (%{V_dbi})
     - SQL::Statement (%{V_sql_statement})
+    - SQL::Abstract (%{V_sql_abstract})
     - DBD::AnyData (%{V_dbd_anydata})
     - DBD::Sprite (%{V_dbd_sprite})
     - DBD::SQLite (%{V_dbd_sqlite}) [%{with_dbd_sqlite}]
@@ -168,6 +171,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/SQL/
         regex     = SQL-Statement-(__VER__)\.tar\.gz
     }
+    prog perl-dbi:SQL-Abstract = {
+        version   = %{V_sql_abstract}
+        url       = http://www.cpan.org/modules/by-module/SQL/
+        regex     = SQL-Abstract-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -180,6 +188,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
+    %setup -q -T -D -a 10
     %patch -p0 -d DBD-SQLite-%{V_dbd_sqlite}
 
 %build
@@ -193,6 +202,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE3} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE4} configure build install
 
 %if "%{with_dbd_sqlite}" == "yes"
     #   build DBD::SQLite
