@@ -40,8 +40,8 @@ Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011107, JDK, apache, gcc
-PreReq:       OpenPKG, openpkg >= 20011107, JDK
+BuildPreReq:  OpenPKG, openpkg >= 20011201, JDK, apache, gcc
+PreReq:       OpenPKG, openpkg >= 20011201, JDK
 AutoReq:      no
 AutoReqProv:  no
 
