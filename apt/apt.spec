@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20031231
+Release:      20040124
 
 #   list of sources
 Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{V_base}cnc%{V_rev}.tar.bz2
@@ -53,8 +53,8 @@ Patch0:       apt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030913, ncurses, readline, make, gcc, autoconf
-PreReq:       OpenPKG, openpkg >= 20030913, ncurses, readline
+BuildPreReq:  OpenPKG, openpkg >= 20030913, ncurses, readline, bzip2, make, gcc, autoconf
+PreReq:       OpenPKG, openpkg >= 20030913, ncurses, readline, bzip2
 AutoReq:      no
 AutoReqProv:  no
 
