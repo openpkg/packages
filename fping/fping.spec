@@ -89,7 +89,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8
-    %{l_shtool} install -c -m 755 \
+    %{l_shtool} install -c \
         fping $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
         fping.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
