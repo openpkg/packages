@@ -1,0 +1,29 @@
+Index: Makefile
+--- Makefile.orig	1997-12-12 17:13:00.000000000 +0100
++++ Makefile	2004-02-01 11:25:24.000000000 +0100
+@@ -18,12 +18,12 @@
+ ##				see LDFLAGS, below, if you set this.
+ ##	-DNEED_PERROR		Don't have perror() (used in testit)
+ ##	-DDO_SIGTSTP		Send SIGTSTP on "suspend" key
+-DEFS	= -DANSI_ARROWS -DHAVE_STDLIB -DHAVE_TCGETATTR -DHIDE -DUSE_DIRENT -DSYS_UNIX -DNEED_STRDUP
++DEFS	= -DANSI_ARROWS -DHAVE_STDLIB -DHAVE_TCGETATTR -DHIDE -DUSE_DIRENT -DSYS_UNIX
+ 
+ ##  Set your C compiler:
+ WARN	= -Wall -Wshadow -Wpointer-arith -Wcast-qual -Wwrite-strings \
+ 	-Wunused -Wcomment -Wswitch
+-CC	= gcc -ansi $(WARN)
++CC	= gcc
+ #CFLAGS	= $(DEFS) -O -g
+ #CC	= gcc
+ CFLAGS	= $(DEFS) -g
+Index: editline.c
+--- editline.c.orig	1997-05-22 20:13:00.000000000 +0200
++++ editline.c	2004-02-01 11:23:28.000000000 +0100
+@@ -5,6 +5,7 @@
+ #include "editline.h"
+ #include <signal.h>
+ #include <ctype.h>
++#include <unistd.h>
+ 
+ /*
+ **  Manifest constants.
