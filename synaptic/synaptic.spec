@@ -42,7 +42,7 @@ Patch0:       synaptic.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gtk, libglade, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gtk, libglade, apt, gcc, make
 PreReq:       OpenPKG, openpkg >= 20030103, X11, gtk, libglade, apt
 AutoReq:      no
 AutoReqProv:  no
