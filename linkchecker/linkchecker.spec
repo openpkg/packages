@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      GPL
 Version:      %{V_linkchecker}
-Release:      20031016
+Release:      20031019
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz
@@ -46,7 +46,7 @@ Source1:      http://osdn.dl.sourceforge.net/sourceforge/pydns/pydns-%{V_pydns}.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, python
+BuildPreReq:  OpenPKG, openpkg >= 20020206, python, gcc
 PreReq:       OpenPKG, openpkg >= 20020206, python
 AutoReq:      no
 AutoReqProv:  no
