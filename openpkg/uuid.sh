@@ -28,7 +28,7 @@
 prefix="@l_prefix@"
 musr="@l_musr@"
 mgrp="@l_mgrp@"
-prog_rpm="$prefix/bin/rpm"
+prog_rpm="$prefix/libexec/openpkg/rpm"
 prog_shtool="$prefix/lib/openpkg/shtool"
 prog_uuid="$prefix/lib/openpkg/uuid"
 file_uuid="$prefix/etc/openpkg/uuid"

@@ -163,7 +163,7 @@ echo "++ fixating OpenPKG instance filesystem hierarchy"
   echo '    chown "$2" "$4"'
   echo '    chgrp "$3" "$4"'
   echo '}'
-  $l_prefix/bin/rpm -qa \
+  $l_prefix/bin/openpkg rpm -qa \
       --qf '[fixate %7.7{FILEMODES:octal} %{FILEUSERNAME:shescape} %{FILEGROUPNAME:shescape} ::%{FILENAMES:shescape}\n]' |\
       grep -v '(none)' | sed 's/^fixate .../fixate /' | sed -e "s; ::\\(.\\)@l_prefix@; \\1$l_prefix;"
 ) | sh 2>/dev/null || true
@@ -193,24 +193,24 @@ set -- 1 # emulate RPM's $1 when executing scripts
   echo "Details about this installed OpenPKG instance you can easily"
   echo "determine by running the following typical RPM query commands:"
   echo ""
-  echo "    \$ ${l_prefix}/bin/rpm -qa"
-  echo "    \$ ${l_prefix}/bin/rpm -qi  openpkg"
-  echo "    \$ ${l_prefix}/bin/rpm -qlv openpkg"
+  echo "    \$ ${l_prefix}/bin/openpkg rpm -qa"
+  echo "    \$ ${l_prefix}/bin/openpkg rpm -qi  openpkg"
+  echo "    \$ ${l_prefix}/bin/openpkg rpm -qlv openpkg"
   echo ""
   echo "The integrity of the whole OpenPKG instance you can check at any"
   echo "time by running the RPM verify command:"
   echo ""
-  echo "    \$ ${l_prefix}/bin/rpm -Va"
+  echo "    \$ ${l_prefix}/bin/openpkg rpm -Va"
   echo ""
   echo "For installing software packages into this OpenPKG instance, just run"
   echo "the following two RPM build commands for each package:"
   echo ""
-  echo "    \$ ${l_prefix}/bin/rpm --rebuild /path/to/foo-*.src.rpm"
-  echo "    \$ ${l_prefix}/bin/rpm -Uvh ${l_prefix}/RPM/PKG/foo-*.rpm"
+  echo "    \$ ${l_prefix}/bin/openpkg rpm --rebuild /path/to/foo-*.src.rpm"
+  echo "    \$ ${l_prefix}/bin/openpkg rpm -Uvh ${l_prefix}/RPM/PKG/foo-*.rpm"
   echo ""
   echo "If you later want to remove a software package, just run:"
   echo ""
-  echo "    \$ ${l_prefix}/bin/rpm -e foo"
+  echo "    \$ ${l_prefix}/bin/openpkg rpm -e foo"
   echo ""
   echo "For removing the whole OpenPKG instance under prefix ${l_prefix},"
   echo "just remove every package. Once you finally removed the package"

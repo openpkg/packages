@@ -39,7 +39,7 @@ my $CFG = {
 
 #   determine path to executables
 my $prefix = shift(@ARGV);
-$CFG->{PRG}->{"rpm"}   = $prefix."/bin/rpm";
+$CFG->{PRG}->{"rpm"}   = $prefix."/libexec/openpkg/rpm";
 $CFG->{PRG}->{"curl"}  = $prefix."/lib/openpkg/curl";
 $CFG->{PRG}->{"bzip2"} = $prefix."/lib/openpkg/bzip2";
 $CFG->{PRG}->{"gzip"}  = $prefix."/lib/openpkg/gzip";

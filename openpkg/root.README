@@ -5,13 +5,13 @@
 
   Short OpenPKG RPM query command summary:
 
-  $ @l_prefix@/bin/rpm -qa
+  $ @l_prefix@/bin/openpkg rpm -qa
     (q)uery list of (a)ll installed packages
 
-  $ @l_prefix@/bin/rpm -qi <name>
+  $ @l_prefix@/bin/openpkg rpm -qi <name>
     (q)uery (i)nformation about package <name>
 
-  $ @l_prefix@/bin/rpm -qlv <name>
+  $ @l_prefix@/bin/openpkg rpm -qlv <name>
     (q)uery (v)erbose (l)ist of installed files of package <name>
 
   Use "eval `@l_prefix@/etc/rc --eval all env`" from within a user's

@@ -2,6 +2,7 @@
 2004
 ====
 
+20040216 change filesystem layout for final OpenPKG 2.0 namespace clean layout
 20040216 config.{guess,sub} scripts are no longer installed
 20040216 fixed --tag processing in bootstrapping situation
 20040216 upgraded to OSSP uuid 1.0.0

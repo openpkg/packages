@@ -1,0 +1,90 @@
+##
+##  openpkg -- OpenPKG Tool Chain
+##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+##  openpkg.pod: Minimum Execution Frontend (Language: Perl POD)
+##
+
+=pod
+
+=head1 NAME
+
+B<OpenPKG> -- Cross-Platform Unix Software Packaging Facility
+
+=head1 SYNOPSIS
+
+=over 4
+
+=item Command Line Interface
+
+$ B<openpkg> [I<opt> ...] I<cmd> [I<cmd_opt> ...] [I<cmd_arg> ...]
+
+$ B<openpkg> B<man> I<cmd>
+
+=item Project Locations
+
+ http://www.openpkg.org/       web service
+ http://cvs.openpkg.org/       repository service
+ http://pgp.openpkg.org/       OpenPGP service
+ http://rt.openpkg.org/        request tracking service
+ ftp://ftp.openpkg.org/        download service
+
+=item Project Forums
+
+ petidomo@openpkg.org          mailing-list manager
+ openpkg-announce@openpkg.org  project announcements
+ openpkg-dev@openpkg.org       developer forum
+ openpkg-users@openpkg.org     users forum
+ openpkg-bugdb@openpkg.org     users forum
+
+=item Local Documentation
+
+ openpkg-rpm(1)                RPM package manager
+ openpkg-rpmbuild(1)           RPM package manager (build only)
+ openpkg-rpm2cpio(1)           RPM payload utility
+ openpkg-rpm-config(1)         RPM C API utility
+ openpkg-lsync(1)              local area synchronization
+ openpkg-rc(1)                 run-command facility
+ openpkg-tools(1)              OpenPKG Tool Chain (optional)
+
+=back
+
+=head1 DESCRIPTION
+  
+OpenPKG is the world leading instrument for deployment and maintenance
+of Open Source software when administration crosses Unix platform
+boundaries. The OpenPKG project is a collaboration effort with the
+goal of creating and maintaining portable and easy to install software
+packages for use on the major Unix server platforms.
+
+The unique OpenPKG architecture leverages proven technologies like
+Red Hat Package Manager (RPM) to establish a unified administration
+environment, independent of the underlying operating system. OpenPKG
+is completely self-contained and does not even need a preinstallation
+of RPM. Instead, RPM is provided as an OpenPKG RPM package itself plus
+a tricky bootstrapping procedure in order to allow one to create from
+scratch the initial state of the whole OpenPKG software packaging
+system.
+
+=cut
+

@@ -117,7 +117,7 @@ if [ ".$dbpath" = . ]; then
     dbpath="$prefix/RPM/DB"
 fi
 if [ ".$rpm" = . ]; then
-    rpm="$prefix/bin/rpm"
+    rpm="$prefix/bin/openpkg rpm"
 fi
 
 ##
@@ -209,7 +209,7 @@ db_wait () {
     verbose 2 "waiting for RPM database to be available"
     local i=0
     while [ $i -lt 10 ]; do
-        if $prefix/bin/rpm -q openpkg >/dev/null 2>&1; then
+        if $prefix/libexec/openpkg/rpm -q openpkg >/dev/null 2>&1; then
             break
         fi
         sleep 1
@@ -361,7 +361,7 @@ fi
 if [ ! -d $prefix ]; then
     error "OpenPKG instance directory \"$prefix\" not found"
 fi
-if [ ! -x $prefix/bin/rpm ]; then
+if [ ! -x $prefix/bin/openpkg ]; then
     error "OpenPKG instance directory \"$prefix\" not valid"
 fi
 

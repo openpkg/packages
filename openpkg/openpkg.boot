@@ -411,7 +411,7 @@ if [ -f "$tmpdir/rpm" ]; then
     exit 1
 fi
 ( echo "#!/bin/sh"
-  echo "exec $RPM_BUILD_ROOT$prefix/bin/rpm \\"
+  echo "exec $RPM_BUILD_ROOT$prefix/libexec/openpkg/rpm \\"
   echo "    --rcfile \"$tmpdir/rpm.1\" \\"
   echo "    --define \"__platform $RPM_BUILD_ROOT$prefix/etc/openpkg/platform\" \\"
   echo "    \"\$@\""
