@@ -142,11 +142,17 @@
                     _______ Supported ________
   Operating System  Still    Official Already 
   ----------------- -------- -------- --------
-  FreeBSD           4.[0-2]  4.3-S    5.0-C
-  Debian GNU/Linux  -        2.2      3.0
-  Solaris           2.[67]   2.8      -
+  FreeBSD           4.[0-4]  4.5      5.0-C
+  Debian GNU/Linux  -        2.2      3.0-pre
+  RedHat Linux      7.[01]   7.2      -
+  Solaris           2.[67]   2.8      2.9
   ----------------- -------- -------- --------
-  NetBSD            1.5      1.5.1    -
+  NetBSD            1.5.[01] 1.5.2    -
   OpenBSD           -        2.9      -
   Tru64             -        5.0A     5.1A
+  HP/UX             -        10.20    -
+  ----------------- -------- -------- --------
+  UnixWare          -        -        -
+  IRIX              -        -        -
+  AIX               -        -        -
 
