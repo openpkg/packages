@@ -34,8 +34,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        unknown
 License:      GPL
-Version:      2.9.6
-Release:      20030312
+Version:      2.9.7
+Release:      20030320
 
 #   list of sources
 Source0:      http://downloads.powerdns.com/releases/pdns-%{version}.tar.gz
@@ -129,8 +129,7 @@ AutoReqProv:  no
 %endif
         --with-modules="$MODULES" \
         --with-dynmodules="" \
-        --disable-shared \
-        --enable-verbose-logging
+        --disable-shared
          %{l_make} %{l_mflags -O} \
             CXXFLAGS="%{l_cxxflags -O} -DDLLIMPORT= -DHAVE_NAMESPACE_STD" \
             CPPFLAGS="%{l_cppflags} -DDLLIMPORT= -DHAVE_NAMESPACE_STD"
