@@ -19,3 +19,14 @@ Index: doc/Makefile.in
  
  installcheck: installcheck-am
  install-strip:
+--- src/cfservd.c.orig	2003-05-15 09:25:34.000000000 +0200
++++ src/cfservd.c	2003-07-24 15:21:29.000000000 +0200
+@@ -723,7 +723,7 @@
+       {
+       Debug("Bound to address %s on %s=%d\n",sockaddr_ntop(ap->ai_addr),CLASSTEXT[VSYSTEMHARDCLASS],VSYSTEMHARDCLASS);
+ 
+-      if (VSYSTEMHARDCLASS == openbsd)
++      if (VSYSTEMHARDCLASS == openbsd || VSYSTEMHARDCLASS == freebsd)
+ 	 {
+ 	 continue;  /* openbsd doesn't map ipv6 addresses */
+ 	 }
