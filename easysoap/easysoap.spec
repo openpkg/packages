@@ -42,15 +42,15 @@ Patch0:       easysoap.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, expat, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, expat
+BuildPreReq:  OpenPKG, openpkg >= 20021204, expat, openssl, gcc
+PreReq:       OpenPKG, openpkg >= 20021204, expat, openssl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-EasySoap++ is a lightweight SOAP implementation written in C++. It implements
-most of the SOAP specification, and interoperates well with many other soap
-implementations.
+    EasySoap++ is a lightweight SOAP implementation written in C++. It
+    implements most of the SOAP specification, and interoperates well
+    with many other soap implementations.
 
 %prep
     %setup -q -n EasySoap++-%{version}
@@ -61,7 +61,8 @@ implementations.
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="-I%{l_prefix}/include" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
@@ -69,12 +70,9 @@ implementations.
 
 %install
     rm -rf $RPM_BUILD_ROOT
-
-    #   make directory structure
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include/easysoap
-
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
