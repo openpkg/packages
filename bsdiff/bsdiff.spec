@@ -31,9 +31,9 @@ Vendor:       Colin Percival
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Utility
-License:      BSD
+License:      BSD Protection License
 Version:      4.1
-Release:      20031018
+Release:      20031020
 
 #   list of sources
 Source0:      http://www.daemonology.net/bsdiff/bsdiff-%{version}.tar.gz
