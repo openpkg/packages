@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      Apache Software License
 Version:      1.5.1
-Release:      20021129
+Release:      20030108
 
 #   list of sources
 Source0:      http://www.apache.org/dist/ant/binaries/jakarta-ant-%{version}-bin.tar.bz2
@@ -44,7 +44,7 @@ Source2:      rc.ant
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, j2se, perl, python
+PreReq:       OpenPKG, openpkg >= 20020206, JRE, perl, python
 AutoReq:      no
 AutoReqProv:  no
 
