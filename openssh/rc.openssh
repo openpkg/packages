@@ -13,10 +13,18 @@
 
 %common
     openssh_signal () {
-        if [ -f "@l_prefix@/var/openssh/sshd.pid" ]; then
-            kill -$1 `cat @l_prefix@/var/openssh/sshd.pid`
-        fi
+        openssh_pidfile="@l_prefix@/var/openssh/sshd.pid"
+        [ -f $openssh_pidfile ] && kill -$1 `cat $openssh_pidfile`
     }
+
+%status -p 200 -u @l_susr@ -o
+    openssh_usable="unknown"
+    openssh_active="no"
+    opServiceEnabled openssh && \
+        openssh_signal 0 && openssh_active="yes"
+    echo "openssh_enable=\"$openssh_enable\""
+    echo "openssh_usable=\"$openssh_usable\""
+    echo "openssh_active=\"$openssh_active\""
 
 %start -p 200 -u @l_susr@
     opServiceEnabled openssh || exit 0
@@ -25,6 +33,8 @@
 %stop -p 200 -u @l_susr@
     opServiceEnabled openssh || exit 0
     openssh_signal TERM
+    #   sshd removes the pidfile itself
+    #   rm -f $openssh_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
     opServiceEnabled openssh || exit 0

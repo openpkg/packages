@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20030715
+Release:      20030717
 
 #   package options
 %option       with_fsl     yes
@@ -63,8 +63,8 @@ Source9:      http://chrootssh.sourceforge.net/download/osshChroot-%{V_chroot}.d
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, perl
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030716, perl
+PreReq:       OpenPKG, openpkg >= 20030716
 BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
 %if "%{with_pam}" == "yes"
