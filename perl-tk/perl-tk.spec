@@ -41,7 +41,7 @@
 %define       V_tk_ipentry           0.02
 %define       V_tk_lcd               1.1
 %define       V_tk_mdi               0.2
-%define       V_tk_macprogressbar    1.0
+%define       V_tk_progressbarmac    1.1
 %define       V_tk_multi             1.004
 %define       V_tk_objecthandler     0.03
 %define       V_tk_pathentry         2.17
@@ -64,8 +64,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021001
-Release:      20021001
+Version:      20021012
+Release:      20021012
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
@@ -85,7 +85,7 @@ Source13:     http://www.cpan.org/modules/by-module/Tk/Tk-JComboBox-%{V_tk_jcomb
 Source14:     http://www.cpan.org/modules/by-module/Tk/Tk-IPEntry-%{V_tk_ipentry}.tar.gz
 Source15:     http://www.cpan.org/modules/by-module/Tk/Tk-LCD-%{V_tk_lcd}.tar.gz
 Source16:     http://www.cpan.org/modules/by-module/Tk/Tk-MDI-%{V_tk_mdi}.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/Tk/Tk-MacProgressBar-%{V_tk_macprogressbar}.tar.gz
+Source17:     http://www.cpan.org/modules/by-module/Tk/Tk-ProgressBar-Mac-%{V_tk_progressbarmac}.tar.gz
 Source18:     http://www.cpan.org/modules/by-module/Tk/Tk-Multi-%{V_tk_multi}.tar.gz
 Source19:     http://www.cpan.org/modules/by-module/Tk/Tk-ObjectHandler-%{V_tk_objecthandler}.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/Tk/Tk-PathEntry-%{V_tk_pathentry}.tar.gz
@@ -126,7 +126,7 @@ AutoReqProv:  no
     - Tk::IPEntry (%{V_tk_ipentry})
     - Tk::LCD (%{V_tk_lcd})
     - Tk::MDI (%{V_tk_mdi})
-    - Tk::MacProgressBar (%{V_tk_macprogressbar})
+    - Tk::ProgressBar::Mac (%{V_tk_progressbarmac})
     - Tk-Multi (%{V_tk_multi})
     - Tk::ObjectHandler (%{V_tk_objecthandler})
     - Tk::PathEntry (%{V_tk_pathentry})
