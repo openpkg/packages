@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
-Version:      0.96.3
-Release:      20031008
+Version:      0.96.4
+Release:      20031102
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
