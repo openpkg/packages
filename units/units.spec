@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.80
-Release:      20030417
+Release:      20030718
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020717
+PreReq:       OpenPKG, openpkg >= 20020717
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +55,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;\(sed.*\)\\";\1/";g' \
+        units.c
 
 %build
     CC="%{l_cc}" \
