@@ -40,12 +40,12 @@
     ( nohup @l_prefix@/sbin/cfservd \
           --no-fork $cfengine_cfservd_flags \
           </dev/null >/dev/null 2>&1 &
-      echo "$!" >$cfengine_cfservd_pidfile
+      echo $! >$cfengine_cfservd_pidfile
     ) >/dev/null 2>&1
     ( nohup @l_prefix@/sbin/cfenvd \
           --no-fork $cfengine_cfenvd_flags \
           </dev/null >/dev/null 2>&1 &
-      echo "$!" >$cfengine_cfenvd_pidfile
+      echo $! >$cfengine_cfenvd_pidfile
     ) >/dev/null 2>&1
 
 %stop -u @l_susr@

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      1.12
-Release:      20040414
+Release:      20040427
 
 #   package options
 %option       with_fsl     yes
