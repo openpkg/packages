@@ -124,6 +124,9 @@ Release:      20030211
 %option       with_mod_php3_openssl   no
 %option       with_mod_php3_zlib      no
 
+#   package options (braindead ones only)
+%option       with_gdbm_ndbm          no
+
 #   fixing implicit inter-module dependencies and correlations
 %if "%{with_mod_php}" == "yes"
 %if "%{with_mod_php3}" == "yes"
@@ -153,6 +156,10 @@ ERROR: with_mod_php conflicts with with_mod_php3
 %undefine     with_mod_php3_zlib
 %define       with_mod_php3_zlib      yes
 %endif
+%endif
+%if "%{with_php_gdbm}" == "yes"
+%undefine     with_gdbm_ndbm
+%define       with_gdbm_ndbm          yes
 %endif
 
 #   list of sources
@@ -278,6 +285,9 @@ BuildPreReq:  openldap, openssl
 %if "%{with_mod_auth_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
+%endif
+%if "%{with_gdbm_ndbm}" == "yes"
+BuildPreReq:  gdbm, gdbm::with_ndbm = yes
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -701,6 +711,11 @@ AutoReqProv:  no
       cflags="$cflags -I%{l_prefix}/include"
       ldflags="$ldflags -L%{l_prefix}/lib"
       libs="$libs -lldap -llber -lssl -lcrypto"
+%endif
+%if "%{with_gdbm_ndbm}" == "yes"
+      cflags="$cflags -I%{l_prefix}/include"
+      ldflags="$ldflags -L%{l_prefix}/lib"
+      libs="$libs -lndbm -lgdbm"
 %endif
       CC="%{l_cc}" \
       CFLAGS="$cflags" \
