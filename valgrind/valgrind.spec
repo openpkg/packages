@@ -28,7 +28,7 @@
 #   package information
 Name:         valgrind
 Summary:      A memory debugger
-URL:          http://developer.kde.org/~sewardj/
+URL:          http://www.valgrind.org/
 Vendor:       Julian Seward
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -36,10 +36,10 @@ Class:        JUNK
 Group:        Development
 License:      Development
 Version:      2.2.0
-Release:      20040831
+Release:      20050323
 
 #   list of sources
-Source0:      http://developer.kde.org/~sewardj/valgrind-%{version}.tar.bz2
+Source0:      http://www.valgrind.org/downloads/valgrind-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,7 +65,7 @@ AutoReqProv:  no
 %track
     prog valgrind = {
         version   = %{version}
-        url       = http://valgrind.kde.org/downloads.html
+        url       = http://www.valgrind.org/
         regex     = valgrind-(__VER__)\.tar\.bz2
     }
 
