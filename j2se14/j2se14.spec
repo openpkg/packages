@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20050308
+Release:      20050318
 
 #   package options
 %option       with_demo     no
@@ -139,17 +139,23 @@ Conflicts:    j2se
                 echo "yes" | sh $pkgfile \
                     >$RPM_BUILD_ROOT%{l_prefix}/share/j2se14/COPYING.32
                 ;;
-            sun4u-sunos5.[6-9]* )
+            sun4u-sunos5.[6-9]* | sun4u-sunos5.10 )
                 echo "yes" | sh $pkgfile \
-                    >$RPM_BUILD_ROOT%{l_prefix}/share/j2se14/COPYING.32
+                    >$RPM_BUILD_ROOT%{l_prefix}/share/j2se14/COPYING.32 && \
                 echo "yes" | sh $suppfile \
                     >$RPM_BUILD_ROOT%{l_prefix}/share/j2se14/COPYING.64
                 ;;
-            i?86-sunos5.[6-9]* | sun4u-sunos5.10 )
+            i?86-sunos5.[6-9]* | i?86-sunos5.10 )
                 echo "yes" | sh $pkgfile \
                     >$RPM_BUILD_ROOT%{l_prefix}/share/j2se14/COPYING.32
                 ;;
+            *) false
+                ;;
         esac
+        if [ $? != 0 ]; then
+            echo "ERROR: unpacking failed" 1>&2
+            exit 1
+        fi
         mv $pkgdir j2se14
     ) || exit $?
 
@@ -159,7 +165,7 @@ Conflicts:    j2se
         cd $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/jre/bin
         find . -type f -print | xargs chmod u+w
         case "%{l_platform -t}" in
-            sun4u-sunos5.[6-9]* )
+            sun4u-sunos5.[6-9]* | sun4u-sunos5.10 )
                 cd $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/bin/sparcv9
                 find . -type f -print | xargs chmod u+w
                 cd $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/jre/bin/sparcv9
