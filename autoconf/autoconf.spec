@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
 Version:      %{V_latest}
-Release:      20031007
+Release:      20031015
 
 #   list of sources
 Source1:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz
@@ -87,6 +87,11 @@ AutoReqProv:  no
           configure
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
+      ACLOCAL=true \
+      AUTOMAKE=true \
+      AUTOCONF=true \
+      AUTOHEADER=true \
+      MAKEINFO=true \
       ./configure \
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags}
