@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL/Artistic
-Version:      2.02
-Release:      20030713
+Version:      2.03
+Release:      20030716
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/txt2html/txt2html-%{version}.tar.gz
