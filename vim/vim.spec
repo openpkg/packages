@@ -178,7 +178,6 @@ AutoReqProv:  no
           --with-x \
           --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
           --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
-          --enable-gui \
           --enable-gui=gtk \
           --with-gtk-prefix=%{l_prefix} \
           --disable-gtktest \
