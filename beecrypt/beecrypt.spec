@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      4.1.1
-Release:      20041221
+Version:      4.1.2
+Release:      20041225
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{version}.tar.gz
@@ -60,7 +60,6 @@ AutoReqProv:  no
 %track
     prog beecrypt = {
         version   = %{version}
-        comment   = "msvb: 4.1.2, seems the developers forgot to distribute sha_k.h"
         url       = http://prdownloads.sourceforge.net/beecrypt/
         regex     = beecrypt-(__VER__)\.tar\.gz
     }
