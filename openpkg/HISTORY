@@ -2,6 +2,7 @@
 2005
 ====
 
+20050314 fix rc env processing: do not assign to the variable "_" (which is read-only in some shells like zsh)
 20050308 remove GNU gcc specific and unused stuff from <beecrypt/gnu.h>, because it breaks under non-GCC
 20050305 upgrade to latest version of GNU config.* scripts
 20050304 upgrade to cURL 7.13.1
