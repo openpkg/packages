@@ -29,11 +29,11 @@ Summary:      GNU Data Display Debugger
 URL:          http://www.ddd.org/
 Vendor:       Dorothea LÜTKEHAUS, Andreas ZELLER
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      GPL
 Version:      3.3.1
-Release:      20030128
+Release:      20030131
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz
@@ -78,7 +78,17 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/ddd-%{version}/ddd \
+        $RPM_BUILD_ROOT%{l_prefix}/share/ddd-%{version}/themes \
+        $RPM_BUILD_ROOT%{l_prefix}/share/ddd-%{version}/vsllib
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/info
+    rm $RPM_BUILD_ROOT%{l_prefix}/share/ddd-%{version}/COPYING
+    rm $RPM_BUILD_ROOT%{l_prefix}/share/ddd-%{version}/NEWS
+    mv $RPM_BUILD_ROOT%{l_prefix}/share/ddd-%{version} $RPM_BUILD_ROOT%{l_prefix}/share/ddd
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
