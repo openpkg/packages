@@ -37,7 +37,7 @@
 %define       V_cgi_application      3.31
 %define       V_cgi_formbuilder      2.12
 %define       V_cgi_formmagick       0.89
-%define       V_cgi_minimal          1.11
+%define       V_cgi_minimal          1.12
 %define       V_cgi_safe             1.24
 %define       V_cgi_session          3.95
 %define       V_fcgi                 0.67
@@ -52,7 +52,7 @@
 %define       V_www_mechanize_shell  0.34
 %define       V_www_mechanize_sleepy 0.5
 %define       V_www_mechanize_timed  0.42
-%define       V_www_search           2.472
+%define       V_www_search           2.473
 %define       V_www_search_google    0.21
 %define       V_www_search_yahoo     2.399
 %define       V_www_search_lycos     2.22
