@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_image_info    1.12
+%define       V_image_info    1.15
 %define       V_image_size    2.992
 
 #   package information
@@ -36,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030721
-Release:      20030721
+Version:      20031007
+Release:      20031007
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
