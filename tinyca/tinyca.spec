@@ -23,6 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: broken because requires also not existing GNOME part of perl-gtk
+
 #   package information
 Name:         tinyca
 Summary:      Certificate Authority GUI
@@ -33,7 +35,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      GPL
 Version:      0.5.4
-Release:      20031004
+Release:      20031212
 
 #   list of sources
 Source0:      http://tinyca.sm-zone.net/tinyca-%{version}.tar.gz
