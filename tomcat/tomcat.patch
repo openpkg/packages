@@ -6,7 +6,7 @@
          <LogSetter name="tc_log" timestamps="true"
 -		   verbosityLevel="INFORMATION"  />
 +		   verbosityLevel="INFORMATION"
-+           path="@l_prefix@/var/tomcat/log/tomcat.log />
++           path="@l_prefix@/var/tomcat/log/tomcat.log" />
  
          <LogEvents enabled="false" />
          
