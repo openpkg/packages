@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Development
 License:      GPL
 Version:      4.8.2
-Release:      20020206
+Release:      20030210
 
 #   list of sources
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz
@@ -47,13 +47,13 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-     The debug memory allocation (dmalloc) library has been designed as
-     a drop in replacement for the system's malloc, realloc, calloc,
-     free and other memory management routines while providing powerful
-     debugging facilities configurable at runtime. These facilities
-     include such things as memory-leak tracking, fence-post write
-     detection, file/line number reporting, and general logging of
-     statistics.
+    The debug memory allocation (dmalloc) library has been designed as
+    a drop in replacement for the system's malloc, realloc, calloc,
+    free and other memory management routines while providing powerful
+    debugging facilities configurable at runtime. These facilities
+    include such things as memory-leak tracking, fence-post write
+    detection, file/line number reporting, and general logging of
+    statistics.
 
 %prep
     %setup -q
@@ -69,10 +69,14 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install \
+    %{l_make} %{l_mflags} install installinfo \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dmalloc
+    %{l_shtool} install -c -m 644 \
+        dmallocrc $RPM_BUILD_ROOT%{l_prefix}/share/dmalloc/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
