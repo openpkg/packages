@@ -1568,6 +1568,8 @@ Provides:     OpenPKG
                       echo "#   PROVIDE: openpkg-${name}"
                       echo "#   REQUIRE: LOGIN"
                       echo ""
+                      echo ". /etc/rc.subr"
+                      echo ""
                       echo "name=\"openpkg_${name}\""
                       echo "start_cmd=\"openpkg_rc_all start\""
                       echo "stop_cmd=\"openpkg_rc_all stop\""
