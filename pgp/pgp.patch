@@ -56,7 +56,7 @@
   # include <netdb.h>
   #endif
   
-+ #ifdef __FreeBSD__
++ #if defined( __FreeBSD__ ) || defined ( __NetBSD__ )
 + # include <sys/ioctl.h>		/* Need FIONREAD */
 + #endif
 + 
@@ -428,7 +428,7 @@
   #include <stdio.h>
   #include <ctype.h>
   
-+ #ifdef __FreeBSD__
++ #if defined( __FreeBSD__ ) || defined ( __NetBSD__ )
 + #include <sys/time.h>
 + #endif
 + 
@@ -583,9 +583,17 @@
  #if PGP_UNIX_LINUX || PGP_UNIX_HPUX || PGP_UNIX_AIX
  int gethostname (char * name, size_t namelen);
  #else
-+#if !defined(__FreeBSD__)
++#if !defined(__FreeBSD__)  && !defined ( __NetBSD__ )
  int gethostname (char * name, int namelen);
 +#endif
  #endif /* PGP_UNIX_LINUX */
  #endif
  
+--- libs/network/ldaplib/build/platforms/netbsd-gcc/Make-platform.orig	2004-06-02 15:16:24.000000000 +0200
++++ libs/network/ldaplib/build/platforms/netbsd-gcc/Make-platform	2004-06-02 15:16:32.000000000 +0200
+@@ -13,4 +13,4 @@
+ # -------------------------------------------------------------------------
+ CC	= gcc
+ 
+-PLATFORMCFLAGS=	-Dnetbsd
++PLATFORMCFLAGS=	-Dnetbsd -DPGP_UNIX=1
