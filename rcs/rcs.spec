@@ -26,18 +26,18 @@
 #   package information
 Name:         rcs
 Summary:      Revision Control System
-URL:          http://www.gnu.org/software/rcs/
-Vendor:       Free Software Foundation
+URL:          http://www.cs.purdue.edu/homes/trinkle/RCS/
+Vendor:       Walter F. Tichy, Paul Eggert
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      5.7
-Release:      20040207
+Release:      20040702
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz
+Source0:      ftp://ftp.cs.purdue.edu/pub/RCS/rcs-%{version}.tar.Z
 
 #   build information
 Prefix:       %{l_prefix}
