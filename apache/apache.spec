@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040618
+Release:      20040621
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -489,6 +489,11 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;"Unix";"%{l_openpkg_release -F "OpenPKG/%%s"}";g' \
         apache_%{V_apache}/src/os/unix/os.h
+
+    #   beautify printenv output
+    %{l_shtool} subst \
+        -e 's;"\\n";"<br>\\n";g' \
+        apache_%{V_apache}/cgi-bin/printenv
 
     #   unpack optional extension modules
 %if "%{with_mod_ssl}" == "yes"
