@@ -45,7 +45,7 @@
 %define       V_xml_quote            1.02
 %define       V_xml_xupdate_libxml   0.4.0
 %define       V_html_tagset          3.03
-%define       V_html_parser          3.28
+%define       V_html_parser          3.29
 %define       V_html_tree            3.17
 %define       V_html_table           1.18a
 %define       V_html_tagreader       1.04
@@ -62,8 +62,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030813
-Release:      20030813
+Version:      20030815
+Release:      20030815
 
 #   package options
 %option       with_libxml            no
