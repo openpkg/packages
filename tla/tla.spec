@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        SCM
 License:      GPL
-Version:      1.1pre7
-Release:      20031001
+Version:      1.1pre8
+Release:      20031024
 
 #   list of sources
 Source0:      http://regexps.srparish.net/src/tla/tla-%{version}.tar.gz
