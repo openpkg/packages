@@ -24,8 +24,8 @@
 ##
 
 #   package component versions
-%define       V_php                     4.3.7
-%define       V_php_hardened            0.1.2
+%define       V_php                     4.3.8
+%define       V_php_hardened            0.2.0
 
 #   package information
 Name:         php
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20040611
+Release:      20040714
 
 #   package options
 %option       with_bc                   no
@@ -239,7 +239,7 @@ AutoReqProv:  no
     prog php = {
         version   = %{V_php}
         url       = http://www.php.net/downloads.php
-        regex     = php-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = php-(4\.\d+\.\d+)\.tar\.gz
     }
     prog php:hardened = {
         version   = %{V_php_hardened}
