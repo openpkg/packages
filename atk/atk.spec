@@ -24,9 +24,9 @@
 ##
 
 #   package version
-%define       V_atk         1.6.1
-%define       V_glib_major  2.4
-%define       V_gtk_major   2.4
+%define       V_atk         1.9.0
+%define       V_glib_major  2.6
+%define       V_gtk_major   2.6
 
 #   package information
 Name:         atk
@@ -39,10 +39,10 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_atk}
-Release:      20040920
+Release:      20041224
 
 #   list of sources
-Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/atk-%{V_atk}.tar.gz
+Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/atk-%{V_atk}.tar.bz2
 Patch0:       atk.patch
 
 #   build information
@@ -63,9 +63,9 @@ AutoReqProv:  no
     prog atk = {
         version   = %{version}
         url       = ftp://ftp.gtk.org/pub/gtk/
-        regex     = (v2\.[246])
+        regex     = (v2\.[2468])
         url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
-        regex     = atk-(__VER__)\.tar\.gz
+        regex     = atk-(__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
@@ -74,6 +74,8 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/atk-1\.0;/atk;g' \
         -e 's;libatk-1\.0\.la;libatk.la;g' \
+        -e 's;-$(ATK_API_VERSION);;g' \
+        -e 's;-$(VERSION);;g' \
         Makefile.in */Makefile.in
     %{l_shtool} subst \
         -e 's;/atk-1\.0;/atk;g' \
@@ -102,7 +104,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/locale
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
