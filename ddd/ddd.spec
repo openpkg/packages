@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Development
 License:      GPL
-Version:      3.3.9
-Release:      20041011
+Version:      3.3.10
+Release:      20041021
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz
