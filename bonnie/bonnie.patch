@@ -41,6 +41,15 @@ Index: Bonnie.c
    printf("%5d %4.1f %5d %4.1f %5d %4.1f ",
      (int) (((double) size) / (delta[(int) Putc][Elapsed] * 1024.0)),
      delta[(int) Putc][CPU] / delta[(int) Putc][Elapsed] * 100.0,
+@@ -458,7 +464,7 @@
+ usage()
+ {
+   fprintf(stderr,
+-    "usage: Bonnie [-d scratch-dir] [-s size-in-Mb] [-html] [-m machine-label]\n");
++    "usage: bonnie [-d scratch-dir] [-s size-in-Mb] [-html] [-m machine-label]\n");
+   exit(1);
+ }
+ 
 @@ -529,7 +535,7 @@
  {
    char buf[Chunk];
