@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.3.4
-Release:      20040605
+Release:      20040615
 
 #   list of sources
 Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tgz
@@ -43,7 +43,7 @@ Patch0:       python.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, zlib
 PreReq:       OpenPKG, openpkg >= 20040130, gcc
 AutoReq:      no
 AutoReqProv:  no
