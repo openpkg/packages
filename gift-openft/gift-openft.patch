@@ -1,0 +1,11 @@
+--- configure.orig	Fri Sep  5 01:16:52 2003
++++ configure	Fri Sep  5 01:16:58 2003
+@@ -8790,7 +8790,7 @@
+ echo "${ECHO_T}$found_libdb" >&6
+       CFLAGS="$ac_save_CFLAGS"
+       LIBS="$ac_save_LIBS"
+-      if test x$found_libdb == xyes; then break; fi
++      if test x$found_libdb = xyes; then break; fi
+     done
+   use_libdb=$found_libdb
+ else

@@ -38,6 +38,7 @@ Release:      20040520
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gift/gift-openft-%{version}.tar.bz2
+Patch0:       gift-openft.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
