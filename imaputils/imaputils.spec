@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      University of Washington's Free-Fork License
-Version:      2000
-Release:      20040209
+Version:      2002
+Release:      20040829
 
 #   list of sources
-Source0:      ftp://ftp.cac.washington.edu/mail/imap-utils.tar.Z
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/imaputils/imap-utils-%{version}.tar.Z
 Patch0:       imaputils.patch
 
 #   build information
@@ -58,11 +58,9 @@ AutoReqProv:  no
 
 %track
     prog imaputils = {
-        disabled
-        comment   = "ms - has no version history"
         version   = %{version}
-        url       = ftp://ftp.cac.washington.edu/mail/
-        regex     = imap-utils.tar.Z
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/imaputils/
+        regex     = imap-utils-(__VER__)\.tar\.Z
     }
 
 %prep
