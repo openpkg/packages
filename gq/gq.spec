@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20041006
+Release:      20041228
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gqclient/gq-%{V_dist}.tar.gz
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  X11, glib, gtk, openldap, openssl, libxml
-PreReq:       X11, glib, gtk, openldap, openssl, libxml
+BuildPreReq:  X11, glib2, gtk2, openldap, openssl, libxml
+PreReq:       X11, glib2, gtk2, openldap, openssl, libxml
 AutoReq:      no
 AutoReqProv:  no
 
