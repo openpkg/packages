@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030717
+Release:      20031031
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/integrit/integrit-%{version}.tar.gz
@@ -78,6 +78,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    STATIC="" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
