@@ -80,6 +80,11 @@ rpm alias --db-private --define "_rpmdb_private yes" \
 rpm alias --track -bt \
     --POPTdesc=$"run package vendor source tracking script (%track)"
 
+#   RPM extension: "rpm --track-dump"
+rpm alias --track-dump -bt --define '___track_dump yes' \
+    --pipe="sed -e '/^Executing(%track)/d'" \
+    --POPTdesc=$"dump the vendor source tracking script (%track)"
+
 #   RPM extension: "rpm --test"
 rpm alias --test -q --qf '%{TEST}\n' \
     --pipe "grep -v \(none\) | /openpkg-dev/lib/openpkg/bash" \
