@@ -80,7 +80,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    echo "%{l_platform -t}"
     case "%{l_platform -t}" in
         sun4*-* )
             %setup -q -T -D -a 2
