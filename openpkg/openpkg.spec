@@ -39,15 +39,15 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20020515
-%define       R_openpkg 20020515
+%define       V_openpkg 20020525
+%define       R_openpkg 20020525
 
 #   the used software versions
 %define       V_rpm     4.0.2
 %define       V_zlib    1.1.4
 %define       V_bzip2   1.0.2
 %define       V_db      3.2.9
-%define       V_curl    7.9.6
+%define       V_curl    7.9.7
 %define       V_make    3.79.1
 %define       V_gzip    1.3.3
 %define       V_patch   2.5.4
@@ -111,6 +111,7 @@ Source40:     rc.conf
 Source41:     aux.prereq.sh
 Source42:     aux.usrgrp.sh
 Source43:     mkproxyrpm.pl
+Source44:     curl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -316,6 +317,11 @@ Provides:     OpenPKG
     #   apply OpenPKG patches to DB distribution tree
     ( cd db-%{V_db}
       ${l_patch} -p0 <`SOURCE db-%{V_db}.patch`
+    )
+
+    #   apply OpenPKG patches to cURL distribution tree
+    ( cd curl-%{V_curl}
+      ${l_patch} -p0 <`SOURCE curl.patch`
     )
   
 %build
