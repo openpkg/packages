@@ -9,3 +9,15 @@
  #include <net/if.h>
  #else
  #include <asm/types.h>
+Index: reg_ld_str.c
+--- fpu/reg_ld_str.c.orig	2004-06-03 14:34:47.000000000 +0200
++++ fpu/reg_ld_str.c	2004-06-03 14:34:53.000000000 +0200
+@@ -315,7 +315,7 @@
+ 
+ 
+ /* Get a short from user memory */
+-int  BX_CPP_AttrRegparmN(1)
++int  BX_CPP_AttrRegparmN(2)
+ FPU_load_int16(bx_address _s, FPU_REG *loaded_data)
+ {
+   s16 s, negative;
