@@ -17,6 +17,10 @@ my @list = (qw(
     network
     ocommon/
     !ocommon/nls/lbuilder/jlib/
+    bin/sqlplus
+    sqlplus/
+    oracore/zoneinfo/
+    network/admin/samples/
 ));
 
 #   determine effective file list
