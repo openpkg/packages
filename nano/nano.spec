@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 1.2
-%define       V_minor 1
+%define       V_minor 2
 
 #   package information
 Name:         nano
@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030707
+Release:      20030813
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_major}/nano-%{version}.tar.gz
