@@ -1,0 +1,8 @@
+##
+##  rbldnsd.zones -- rbldnsd(8) zone definitions
+##
+##  Format is <zone>:<type>:<file>
+##
+
+rbl.example.com:combined:zone.rbl
+
