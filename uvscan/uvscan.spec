@@ -35,11 +35,11 @@ Summary:      McAfee VirusScan
 URL:          http://www.mcafee-at-home.com/
 Vendor:       Network Associates, Inc (NAI)
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PRIV]
+Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_datfiles}
-Release:      20021231
+Release:      20030108
 
 #   list of sources
 Source0:      ftp://ftp.nai.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
@@ -47,12 +47,16 @@ Source1:      http://download.nai.com/products/evaluation/virusscan/english/cmdl
 Source2:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/linux/version_%{V_engine_dist}/vlnx%{V_engine_dist2}e.tar.Z
 Source3:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/sun/version_%{V_engine_dist}/vsun%{V_engine_dist2}e.tar.Z
 Source4:      uvscan.sh
+%NoSource     0
+%NoSource     1
+%NoSource     2
+%NoSource     3
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030108
+PreReq:       OpenPKG, openpkg >= 20030108
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,9 +65,8 @@ AutoReqProv:  no
     command line virus scanner for Unix.
 
 %prep
-    rm -rf uvscan-%{version}
-    mkdir uvscan-%{version}
-    cd uvscan-%{version}
+    %integrity
+    %setup -q -c -T
     case "%{l_target}" in
         *-freebsd* ) engine="%{SOURCE1}" ;;
         *-linux*   ) engine="%{SOURCE2}" ;;
@@ -82,7 +85,6 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    cd uvscan-%{version}
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/uvscan \
@@ -97,10 +99,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/uvscan.1
     %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE uvscan.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/uvscan
-    %{l_rpmtool} files -v -o files -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
-%files -f uvscan-%{version}/files
+%files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
+    #rm -rf $RPM_BUILD_ROOT
 
