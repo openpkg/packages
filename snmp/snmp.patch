@@ -130,18 +130,6 @@ Index: include/net-snmp/library/system.h
  #endif
  
      int             calculate_time_diff(struct timeval *,
-Index: include/net-snmp/system/freebsd.h
---- include/net-snmp/system/freebsd.h.orig	2004-03-05 02:11:29 +0100
-+++ include/net-snmp/system/freebsd.h	2004-08-07 20:15:20 +0200
-@@ -6,7 +6,7 @@
-  * udp_inpcb list symbol 
-  */
- #undef INP_NEXT_SYMBOL
--#define INP_NEXT_SYMBOL inp_next
-+#define INP_NEXT_SYMBOL inp_list.le_next
- 
- #undef TCP_TTL_SYMBOL
- #define TCP_TTL_SYMBOL "ip_defttl"
 Index: snmplib/system.c
 --- snmplib/system.c.orig	2004-05-20 03:02:09 +0200
 +++ snmplib/system.c	2004-08-07 20:15:20 +0200
