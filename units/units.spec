@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.80
-Release:      20020617
+Release:      20030417
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
@@ -47,7 +47,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Recode converts files between various character sets and surfaces.
+    Units converts quantities expressed in various scales to their
+    equivalents in other scales. The units program can only handle
+    multiplicative scale changes. For example, it cannot convert Celsius
+    to Fahrenheit but it can convert temperature differences between those
+    temperature scales.
 
 %prep
     %setup -q

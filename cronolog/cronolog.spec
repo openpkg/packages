@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      1.6.2
-Release:      20020613
+Release:      20030417
 
 #   list of sources
 Source0:      http://www.cronolog.org/download/cronolog-%{version}.tar.gz
@@ -47,8 +47,6 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Recode converts files between various character sets and surfaces.
-
     Cronolog is a simple program that reads log messages from its input and
     writes them to a set of output files, the names of which are constructed
     using template and the current date and time. The template uses the same
