@@ -42,8 +42,10 @@ Source0:      http://arpoison.sourceforge.net/arpoison-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  libnet
+PreReq:       libnet
 AutoReq:      no
 AutoReqProv:  no
 
