@@ -42,10 +42,11 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20030918
+Release:      20031011
 
 #   package options
 %option       with_x11     yes
+%option       with_def_a4  no
 
 #   list of sources
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs%{V_comp}/ghostscript-%{V_real}.tar.bz2
@@ -116,7 +117,11 @@ AutoReqProv:  no
          -e 's;DEVICE_DEVS=.*$;DEVICE_DEVS=;' \
          src/unix-gcc.mak
 %endif
+%if "%{with_def_a4}" == "yes"
+    %{l_make} %{l_mflags} -f src/unix-gcc.mak XCFLAGS="-DA4"
+%else
     %{l_make} %{l_mflags} -f src/unix-gcc.mak
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
