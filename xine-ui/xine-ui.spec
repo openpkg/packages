@@ -35,8 +35,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Video
 License:      GPL
-Version:      0.9.20
-Release:      20030511
+Version:      0.9.21
+Release:      20030518
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-ui-%{version}.tar.gz
