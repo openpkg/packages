@@ -1,0 +1,16 @@
+##
+##  fsl.petidomo -- OSSP fsl configuration for petidomo
+##
+
+ident (petidomo)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/petidomo/petidomo.log",
+            append=1, perm=0644
+        )
+    }
+}
+
