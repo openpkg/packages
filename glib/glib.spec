@@ -36,7 +36,7 @@ Version:      1.2.10
 Release:      20030131
 
 #   package options
-%option       with_threads  yes
+%option       with_threads  no
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/glib-%{version}.tar.gz
