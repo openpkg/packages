@@ -466,6 +466,7 @@ AutoReqProv:  no
           --with-gd=%{l_prefix} \
 %endif
 %if "%{with_mod_php_freetype}" == "yes"
+          --enable-gd-imgstrttf \
           --enable-gd-native-ttf \
           --with-freetype-dir=%{l_prefix} \
 %endif
