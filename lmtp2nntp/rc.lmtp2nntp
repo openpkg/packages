@@ -20,12 +20,12 @@
 
     #   determine start command
     cmd_start="$lmtp2nntp_run_cmd"
-    cmd_start="$cmd_start -D"
+    cmd_start="$cmd_start --daemonize"
     cmd_start="$cmd_start --include=$lmtp2nntp_run_cfg"
 
     #   determine stop command
     cmd_stop="$lmtp2nntp_run_cmd"
-    cmd_stop="$cmd_stop -K"
+    cmd_stop="$cmd_stop --kill"
     cmd_stop="$cmd_stop --include=$lmtp2nntp_run_cfg"
 
 %start -p 200 -u root
