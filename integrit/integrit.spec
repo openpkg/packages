@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20020909
+Release:      20020927
 
 #   list of sources
 Source0:      http://unc.dl.sourceforge.net/sourceforge/integrit/integrit-%{version}.tar.gz
