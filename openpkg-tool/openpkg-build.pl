@@ -1744,9 +1744,9 @@ sub make_dep ($$$$$$$) {
         } elsif ($env->{zero}) {
             target_setstatus($target,'ZERO',1);
             print "# rebuilding $target->{name} (zero)\n";
-        } elsif ($why = target_better($env, $target, $env->{installed})) {
+        } elsif (vs($target) ne vs($t)) {
             target_setstatus($target,'UPDATE',3);
-            print "# rebuilding $target->{name} ($why)\n";
+            print "# rebuilding $target->{name} (update)\n";
         } elsif (!target_suitable($t, $env->{with}, 0)) {
             target_setstatus($target,'MISMATCH',2);
             print "# rebuilding $target->{name} (parameter mismatch)\n";
