@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      2.1.3
-Release:      20021014
+Release:      20030107
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/freetype/freetype2/freetype-%{version}.tar.gz
@@ -54,15 +54,12 @@ AutoReqProv:  no
 
 %build
     %{l_make} %{l_mflags} setup \
-        CFG="--prefix=$RPM_BUILD_ROOT%{l_prefix} --disable-shared"
+        CFG="--prefix=%{l_prefix} --disable-shared"
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install
-    %{l_shtool} subst \
-        -e 's;^\(prefix=\).*;\1%{l_prefix};' \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/freetype-config
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/*.orig
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
