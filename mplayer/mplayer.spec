@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20030906
+Release:      20030908
 
 #   build options
 %option       with_gui    no
@@ -91,36 +91,12 @@ AutoReqProv:  no
         TVout/fbset/fbset.c \
         TVout/fbset/fb.h \
         TVout/con2fb/con2fb.c \
-        live/groupsock/GroupEId.cpp \
-        live/groupsock/Groupsock.cpp \
-        live/groupsock/GroupsockHelper.cpp \
-        live/groupsock/NetAddress.cpp \
-        live/groupsock/include/NetAddress.hh \
-        live/groupsock/include/NetCommon.h \
-        live/groupsock/include/GroupEId.hh \
-        live/groupsock/include/Groupsock.hh \
-        live/groupsock/include/GroupsockHelper.hh \
-        live/groupsock/include/TunnelEncaps.hh \
-        live/liveMedia/AC3AudioRTPSink.cpp \
-        live/liveMedia/AC3AudioStreamFramer.cpp \
-        live/liveMedia/AMRAudioRTPSink.cpp \
-        live/liveMedia/JPEGVideoRTPSink.cpp \
-        live/liveMedia/MPEG1or2VideoRTPSource.cpp \
-        live/liveMedia/MPEG4ESVideoRTPSink.cpp \
-        live/liveMedia/MPEG4GenericRTPSink.cpp \
-        live/liveMedia/MPEG4VideoStreamFramer.cpp \
-        live/liveMedia/MPEGVideoStreamParser.hh \
-        live/liveMedia/RTSPClient.cpp \
-        live/liveMedia/RTPSource.cpp \
-        live/liveMedia/StreamParser.hh \
-        live/liveMedia/include/AC3AudioRTPSink.hh \
-        live/liveMedia/include/AMRAudioFileSource.hh \
-        live/liveMedia/include/JPEGVideoSource.hh \
-        live/liveMedia/include/MediaSession.hh \
-        live/liveMedia/include/MPEG4GenericRTPSink.hh \
-        live/liveMedia/include/MPEG4VideoStreamFramer.hh \
-        live/liveMedia/include/RTPSource.hh \
-        live/liveMedia/include/RTSPClient.hh
+        live/groupsock/*.cpp \
+        live/groupsock/include/*.h \
+        live/groupsock/include/*.hh \
+        live/liveMedia/*.cpp \
+        live/liveMedia/*.hh \
+        live/liveMedia/include/*.hh
 
 %build
     #   translate target names into qmake system types
