@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 20030616
-%define       V_minor p6
+%define       V_minor p7
 
 #   package information
 Name:         amavisd
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20031202
+Release:      20040105
 
 #   package options
 %option       with_milter no
