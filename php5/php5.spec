@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      PHP
-Version:      5.0.0b2
-Release:      20031127
+Version:      5.0.0b3
+Release:      20031222
 
 #   package options
 %option       with_calendar      no
