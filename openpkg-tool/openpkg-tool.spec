@@ -30,11 +30,11 @@ URL:          http://www.openpkg.org/
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      20040217
-Release:      20040217
+Release:      20040218
 
 #   list of sources
 Source0:      openpkg-index.pl
