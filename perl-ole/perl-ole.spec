@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030123
-Release:      20030123
+Version:      20030207
+Release:      20030207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage-%{V_ole_storage}.tar.gz
@@ -50,8 +50,8 @@ Source3:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-Pars
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-parse
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-parse
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-parse, perl-util
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-parse, perl-util
 AutoReq:      no
 AutoReqProv:  no
 
