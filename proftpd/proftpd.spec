@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
-Version:      1.2.9rc3
-Release:      20031016
+Version:      1.2.9
+Release:      20031031
 
 #   package options
 %option       with_ifsession  no
@@ -181,7 +181,7 @@ AutoReqProv:  no
 %endif
 
     #   build ProFTPd programs
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
