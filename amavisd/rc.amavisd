@@ -1,0 +1,22 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.amavisd -- AmavisD Administration Run-Commands
+##
+
+%config
+    amavisd_enable="yes"
+    amavisd_config="@l_prefix@/etc/amavisd/amavisd.conf"
+
+%start -p 200 -u @l_rusr@
+    opServiceEnabled amavisd || exit 0
+    @l_prefix@/sbin/amavisd -c $amavisd_config
+
+%stop -p 200 -u @l_rusr@
+    opServiceEnabled amavisd || exit 0
+    @l_prefix@/sbin/amavisd -c $amavisd_config stop
+
+%restart -u @l_rusr@
+    opServiceEnabled amavisd || exit 0
+    @l_prefix@/sbin/amavisd -c $amavisd_config stop
+    @l_prefix@/sbin/amavisd -c $amavisd_config
+
