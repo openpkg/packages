@@ -26,7 +26,7 @@
 #   package information
 Name:         mysqlcc
 Summary:      MySQL Control Center
-URL:          http://www.mysql.com/
+URL:          http://www.mysql.com/products/mysqlcc/
 Vendor:       MySQL AB
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      0.9.4
-Release:      20040207
+Release:      20040518
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQLCC/mysqlcc-%{version}-src.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog mysqlcc = {
         version   = %{version}
-        url       = http://www.mysql.com/downloads/mysqlcc.html
+        url       = http://dev.mysql.com/downloads/mysqlcc.html
         regex     = mysqlcc-(__VER__)-src\.tar\.gz
     }
 
