@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Converter
 License:      Shareware
-Version:      5.6
-Release:      20020313
+Version:      5.7
+Release:      20020510
 
 #   list of sources
 Source0:      http://www.sanface.com/archive/txt2pdf-%{version}.tar.gz
