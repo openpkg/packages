@@ -26,7 +26,7 @@
 #   package information
 Name:         rrdtool
 Summary:      Round Robin Database
-URL:          http://ee-staff.ethz.ch/~oetiker/webtools/rrdtool/
+URL:          http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/
 Vendor:       Tobias Oetiker
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
@@ -36,7 +36,7 @@ Version:      1.0.37
 Release:      20020415
 
 #   list of sources
-Source0:      http://ee-staff.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
+Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
