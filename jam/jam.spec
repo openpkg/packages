@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      Freely distributable
 Version:      2.5
-Release:      20030915
+Release:      20040124
 
 #   list of sources
 Source0:      ftp://ftp.perforce.com/pub/jam/jam-%{version}.tar
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.perforce.com/pub/jam/jam-%{version}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, bison
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
