@@ -13,7 +13,7 @@
     clamav_log_complevel="9"
 
 %common
-    clamav_cfgfile="@l_prefix@/etc/clamav/clamav.conf"
+    clamav_cfgfile="@l_prefix@/etc/clamav/clamd.conf"
     clamav_pidfile="@l_prefix@/var/clamav/clamd.pid"
     clamav_signal () {
         [ -f $clamav_pidfile ] && kill -$1 `cat $clamav_pidfile`
