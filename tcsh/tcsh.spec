@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Shell
 License:      BSD
-Version:      6.12.00
-Release:      20040208
+Version:      6.13.00
+Release:      20040519
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/tcsh/tcsh-%{version}.tar.gz
