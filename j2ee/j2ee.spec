@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20031117
+Release:      20031215
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdkee-%{V_sunjava}-solsparc.sh
@@ -50,7 +50,7 @@ Source2:      rc.j2ee
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20031117, j2se, tar, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20031117, j2se
 PreReq:       OpenPKG, openpkg >= 20031117, j2se
 AutoReq:      no
 AutoReqProv:  no
