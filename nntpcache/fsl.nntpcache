@@ -9,7 +9,7 @@ ident (nntpcache.*)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/nntpcache/nntpcache.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

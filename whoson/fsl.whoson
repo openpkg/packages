@@ -10,7 +10,7 @@ ident (whosond)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/whoson/log/whosond.log",
-            append=1, perm=0600
+            perm=0600
         );
     }
 };

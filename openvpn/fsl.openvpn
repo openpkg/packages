@@ -9,7 +9,7 @@ ident (openvpn)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/openvpn/openvpn.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

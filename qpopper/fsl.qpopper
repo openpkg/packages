@@ -9,7 +9,7 @@ ident .*(qpopper)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/qpopper/qpopper.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

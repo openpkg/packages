@@ -9,7 +9,7 @@ ident honeyd q{
     -> {
         debug: file(
             path="@l_prefix@/var/honeyd/honeyd.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

@@ -10,7 +10,7 @@ ident (saslauthd)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/sasl/log/saslauthd.log",
-            append=1, perm=0600
+            perm=0600
         );
     }
 };

@@ -9,7 +9,7 @@ ident .*(sysmon[d]?)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/sysmon/sysmon.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

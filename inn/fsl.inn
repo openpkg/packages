@@ -13,9 +13,9 @@ ident (.+)/news q{
         timezone=local
     )
     -> {
-        critical: file(path="@l_prefix@/var/inn/log/news.crit",   append=1, perm=0644);
-        error:    file(path="@l_prefix@/var/inn/log/news.err",    append=1, perm=0644);
-        notice:   file(path="@l_prefix@/var/inn/log/news.notice", append=1, perm=0644)
+        critical: file(path="@l_prefix@/var/inn/log/news.crit",   perm=0644);
+        error:    file(path="@l_prefix@/var/inn/log/news.err",    perm=0644);
+        notice:   file(path="@l_prefix@/var/inn/log/news.notice", perm=0644)
     }
 };
 

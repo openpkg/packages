@@ -9,7 +9,7 @@ ident (krlogind|krshd|login|ftpd|sserver|telnetd|kpropd)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/kerberos/kerberos.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

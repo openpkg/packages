@@ -9,7 +9,7 @@ ident (arpd)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/arpd/arpd.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

@@ -9,7 +9,7 @@ ident (Yule|Samhain)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/samhain/samhain.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

@@ -9,7 +9,7 @@ ident (imapd)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/imapd.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };
@@ -21,7 +21,7 @@ ident (pop3d)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/pop3d.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };
@@ -33,7 +33,7 @@ ident (timsieved)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/timsieved.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };
@@ -45,7 +45,7 @@ ident (lmtpd)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/lmtpd.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };
@@ -57,7 +57,7 @@ ident (idled)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/idled.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };
@@ -69,7 +69,7 @@ ident (notifyd)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/notifyd.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };
@@ -81,7 +81,7 @@ ident (cyrdeliver)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/cyrdeliver.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };
@@ -93,7 +93,7 @@ ident (master)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/master.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

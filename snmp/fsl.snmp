@@ -9,7 +9,7 @@ ident (snmpd|snmptrapd|net-snmp)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/snmp/snmp.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

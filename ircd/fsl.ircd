@@ -9,7 +9,7 @@ ident (ircd.*|iauth)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/ircd/ircd.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

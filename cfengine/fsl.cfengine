@@ -9,7 +9,7 @@ ident (cfagent|cfenvd|cfexecd|cfkey|cfrun|cfservd)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/cfengine/cfengine.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

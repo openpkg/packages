@@ -9,7 +9,7 @@ ident (prngd)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/prngd/prngd.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

@@ -9,7 +9,7 @@ ident (gdc|gated).*/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/gated/gated.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

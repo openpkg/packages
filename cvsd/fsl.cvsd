@@ -9,7 +9,7 @@ ident (cvsd)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/cvsd/cvsd.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };

@@ -9,7 +9,7 @@ ident (petidomo)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/petidomo/petidomo.log",
-            append=1, perm=0644
+            perm=0644
         )
     }
 };
