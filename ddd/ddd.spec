@@ -75,6 +75,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --without-athena \
         --with-xpm-includes=%{l_prefix} \
         --with-motif-includes=%{l_prefix} \
         --with-motif-libraries=%{l_prefix} \

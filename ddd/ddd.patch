@@ -55,3 +55,21 @@
  };
  
  #define RECENT_MENU \
+--- termcap/termcap.h	2003-03-07 16:27:07.230932080 +0100
++++ termcap/termcap.h	2003-03-07 16:27:52.213431935 +0100
+@@ -26,7 +26,6 @@
+ extern int tgetflag (const char *name);
+ extern char *tgetstr (const char *name, char **area);
+ 
+-extern char PC;
+ extern short ospeed;
+ extern void tputs (const char *string, int nlines, int (*outfun) ());
+ 
+@@ -45,7 +44,6 @@
+ extern int tgetflag ();
+ extern char *tgetstr ();
+ 
+-extern char PC;
+ extern short ospeed;
+ 
+ extern void tputs ();
