@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      LGPL
 Version:      0.6.1
-Release:      20030114
+Release:      20030120
 
 #   list of sources
 Source0:      http://download.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz
