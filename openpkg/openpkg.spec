@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20021204
-%define       R_openpkg 20021204
+%define       V_openpkg 20021217
+%define       R_openpkg 20021217
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -457,6 +457,8 @@ Provides:     OpenPKG
           mv rpmio/macro.c.n rpmio/macro.c
       ( echo 'ac_cv_path_MSGFMT=${ac_cv_path_MSGFMT=no}' 
         echo 'ac_cv_path_GMSGFMT=${ac_cv_path_GMSGFMT=no}' 
+        echo 'ac_cv_path_MKDIR=mkdir}'
+        echo 'ac_cv_path___MKDIR=mkdir}'
       ) >config.cache
       case `sh ./config.guess` in
           *-*-linux* ) nlsopt="--disable-nls" ;;
