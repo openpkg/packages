@@ -27,8 +27,8 @@
 #   FIXME: ms: ...package xine-ui instead, but I'm not sure.
 
 #   package version
-%define       V_dist   1-beta12
-%define       V_opkg   1.0b12
+%define       V_dist   1-rc0a
+%define       V_opkg   1rc0a
 
 #   package information
 Name:         xine-lib
@@ -40,7 +40,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Video
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030604
+Release:      20030811
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-lib-%{V_dist}.tar.gz
@@ -65,6 +65,9 @@ AutoReqProv:  no
 %prep
     %setup -q -n xine-lib-%{V_dist}
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;<stdint.h>;<sys/types.h>;g' \
+        `find . -name "*.[ch]" -type f -print`
 
 %build
     CC="%{l_cc}" \
