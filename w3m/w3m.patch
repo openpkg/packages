@@ -1,0 +1,11 @@
+--- Makefile.in.orig    2004-03-24 11:29:09.000000000 +0100
++++ Makefile.in 2004-03-24 11:30:52.000000000 +0100
+@@ -35,7 +35,7 @@
+ ETC_DIR = $(sysconfdir)
+ CONF_DIR = $(sysconfdir)/$(PACKAGE)
+ 
+-CFLAGS = $(OPTS) @CFLAGS@ $(DEFS)
++CFLAGS = $(OPTS) @CFLAGS@ -I$(includedir) $(DEFS)
+ WCCFLAGS = @WCCFLAGS@
+ CPPFLAGS = @CPPFLAGS@
+ DEFS = @DEFS@ -I. -I$(top_srcdir) -DAUXBIN_DIR=\"$(AUXBIN_DIR)\" \

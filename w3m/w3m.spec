@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      0.5
-Release:      20040322
+Release:      20040324
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
+Patch0:       w3m.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;^\(#define JP_CHARSET\);/*\1*/;g' \
         fm.h \
