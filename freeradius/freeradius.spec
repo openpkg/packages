@@ -25,7 +25,6 @@
 
 #   FIXME: rse: default configuration is a little bit fat
 #   FIXME: rse: still not run-time tested
-#   FIXME: rse: either remove lib/freeradius/* modules are build as DSOs
 
 #   package version
 %define       V_real 1.0.0-pre3
@@ -42,7 +41,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_here}
-Release:      20040723
+Release:      20040806
 
 #   list of sources
 Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{V_real}.tar.gz
@@ -131,6 +130,8 @@ AutoReqProv:  no
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/etc/freeradius/*.sample
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/freeradius/doc
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/sbin/rc.radiusd
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/freeradius/*%{V_real}*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/freeradius/rlm_*
 
     #   adjust default configuration
     %{l_shtool} subst \
