@@ -24,14 +24,12 @@
 ##
 
 #   the additionally used features
+#   (jpeg and png options depend on with_x11)
 %ifndef       with_x11
 %define       with_x11              no
-%endif
-
-#   more optional settings
-#   (requires with_x11 set to "yes" above)
 %define       with_jpeg             no
 %define       with_png              no
+%endif
 
 #   package information
 Name:         emacs
