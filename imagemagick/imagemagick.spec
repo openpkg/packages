@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 5.5.7
-%define       V_minor 15
+%define       V_minor 16
 %if "%{V_minor}" == "0"
 %define       V_dist  %{V_major}
 %else
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_perl   no
@@ -83,7 +83,7 @@ AutoReqProv:  no
 
 %track
     prog imagemagick = {
-        version   = 5.5.7-15
+        version   = %{V_major}-%{V_minor}
         url       = ftp://ftp.imagemagick.org/pub/ImageMagick/
         regex     = ImageMagick-(\d+\.\d+\.\d+(-\d+)?)\.tar\.gz
     }
