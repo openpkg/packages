@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
-Version:      2.1.25
-Release:      20031206
+Version:      2.2.4
+Release:      20031231
 
 #   package options
 %option       with_fsl  yes
@@ -51,8 +51,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc
 PreReq:       OpenPKG, openpkg >= 20030718
-BuildPreReq:  readline, openssl, db >= 4.1.24
-PreReq:       readline, openssl, db >= 4.1.24
+BuildPreReq:  readline, openssl, db >= 4.2
+PreReq:       readline, openssl, db >= 4.2
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -81,13 +81,13 @@ AutoReqProv:  no
     #   (2. make sure our Berkeley-DB is picked up first)
     %{l_shtool} subst \
         -e 's;ln -s;ln;g' \
-        -e 's;-ldb41;-ldb;g' \
+        -e 's;-ldb42;-ldb;g' \
+        -e 's;<db\.h>;"db.h";g' \
         configure
 %if "%{with_sasl}" == "yes"
-    #   (3. hard-code configure to use SASL2 library)
-    %{l_shtool} subst \
-        -e '4s/.*/ac_cv_lib_sasl2_sasl_client_init=yes/' \
-        configure
+    #   hard-code use of SASL2 library
+    ( echo "ac_cv_lib_sasl2_sasl_client_init=yes"
+    ) >config.cache
     cf="%{l_cppflags sasl}"
 %else
     cf="%{l_cppflags}"
@@ -122,6 +122,8 @@ AutoReqProv:  no
         --with-ldbm-type=btree \
         --enable-bdb \
         --with-bdb-module=static \
+        --enable-hdb \
+        --with-hdb-module=static \
         --enable-ldap \
         --with-ldap-module=static \
         --enable-meta \
@@ -138,6 +140,8 @@ AutoReqProv:  no
         --enable-perl \
         --with-perl-module=static \
 %endif
+        --with-dyngroup \
+        --with-proxycache \
         --enable-slurpd
 
     #   build toolkit
