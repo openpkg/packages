@@ -33,18 +33,26 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL/Artistic
 Version:      2.55
-Release:      20030704
+Release:      20030708
+
+#   package options
+%option       with_fsl  yes
 
 #   list of sources
 Source0:      http://www.spamassassin.org/released/Mail-SpamAssassin-%{version}.tar.gz
 Source1:      rc.spamassassin
 Source2:      local.cf
+Source3:      fsl.spamassassin
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-xml, perl-openpkg, make
-PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20030415, perl, perl-xml, perl-openpkg, make
+PreReq:       OpenPKG, openpkg >= 20030415, perl, perl-xml
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,18 +67,26 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n Mail-SpamAssassin-%{version}
+%if "%{with_fsl}" == "yes"
+    %{l_shtool} subst \
+        -e 's/openlog.*(\(.*\),\(.*\),.*)/openlog(\1,\2, LOG_USER)/' \
+        spamd/spamc.c
+%endif
 
 %build
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/spamassassin
 
     #   build & install spamassassin
     eval `%{l_prefix}/bin/perl -V:sitelib`
     %{l_prefix}/bin/perl-openpkg prolog
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+    LIBS="%{l_fsl_libs}" \
     %{l_prefix}/bin/perl-openpkg install \
         INST_PREFIX="%{l_prefix}" \
         INST_SITELIB="$sitelib" \
@@ -89,16 +105,6 @@ AutoReqProv:  no
         %{SOURCE local.cf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/spamassassin/
 
-    #   install run-command script
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
-        -e 's;@l_sgrp@;%{l_sgrp};g' \
-        %{SOURCE rc.spamassassin} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-
     #   create directory for PID file
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/spamassassin
@@ -107,8 +113,28 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
 
-    #   generate file list
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_susr@;%{l_susr};g' \
+        -e 's;@l_rusr@;%{l_rusr};g' \
+        -e 's;@l_rgrp@;%{l_rgrp};g' \
+        %{SOURCE rc.spamassassin} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install OSSP fsl configuration
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE fsl.spamassassin} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.spamassassin' \
         '%config %{l_prefix}/etc/spamassassin/*'
 
 %files -f files

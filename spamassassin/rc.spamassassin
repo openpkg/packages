@@ -7,6 +7,12 @@
     spamassassin_enable="yes"
     spamassassin_iface="127.0.0.1"
     spamassassin_port="783"
+    spamassassin_enable="yes"
+    spamassassin_log_prolog="true"
+    spamassassin_log_epilog="true"
+    spamassassin_log_numfiles="10"
+    spamassassin_log_minsize="1M"
+    spamassassin_log_complevel="9"
 
 %common
     spamassassin_pidfile="@l_prefix@/var/spamassassin/spamassassin.pid"
@@ -27,4 +33,15 @@
             kill -TERM `cat "${spamassassin_pidfile}"`
         fi
     fi
+
+%daily -u @l_susr@
+    opServiceEnabled spamassassin || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${spamassassin_log_numfiles} -s${spamassassin_log_minsize} -d \
+        -z${spamassassin_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${spamassassin_log_prolog}" \
+        -E "${spamassassin_log_epilog}" \
+        @l_prefix@/var/spamassassin/spamassassin.log
 
