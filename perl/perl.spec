@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      Artistic or GPL
 Version:      5.6.1
-Release:      20020404
+Release:      20020408
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/%{name}-%{version}.tar.gz
@@ -46,7 +46,7 @@ Source6:      http://www.cpan.org/modules/by-module/Parse/Parse-RecDescent-1.80.
 Source7:      http://www.cpan.org/modules/by-module/HTML/HTML-Parser-3.26.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-0.36.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/Net/Net-Server-0.82.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/Net/Net-ext-1.0.tar.gz
+Source10:     http://www.cpan.org/modules/by-module/Net/Net-ext-0.932.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/Net/libnet-1.11.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/URI/URI-1.17.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-0.98.tar.gz
@@ -175,7 +175,7 @@ AutoReqProv:  no
         Parse-RecDescent-1.80.tar.gz \
         Net-Daemon-0.36.tar.gz \
         Net-Server-0.82.tar.gz \
-        Net-ext-1.0.tar.gz \
+        Net-ext-0.932.tar.gz \
         libnet-1.11.tar.gz \
         Unix-Syslog-0.98.tar.gz \
         Time-HiRes-01.20.tar.gz \
