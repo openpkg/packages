@@ -74,6 +74,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
+Provides:     MYSQL
+Conflicts:    mysql4
 
 %description
     MySQL is a multi-user Relational Database Management System (RDBMS),
