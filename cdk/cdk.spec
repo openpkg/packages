@@ -25,7 +25,7 @@
 
 #   version information
 %define       V_maj 4.9.10
-%define       V_min 20020430
+%define       V_min 20020727
 
 #   package information
 Name:         cdk
@@ -37,7 +37,7 @@ Distribution: OpenPKG [REL]
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20020501
+Release:      20020728
 
 #   list of sources
 Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
