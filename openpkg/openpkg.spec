@@ -49,7 +49,7 @@
 %define       V_db      3.2.9
 %define       V_curl    7.9.5
 %define       V_make    3.79.1
-%define       V_gzip    1.3.2
+%define       V_gzip    1.3.3
 %define       V_patch   2.5.4
 %define       V_tar     1.13.25
 %define       V_bash    2.05a
@@ -76,7 +76,7 @@ Source5:      rpm-%{V_rpm}.patch.porting
 Source6:      rpm-%{V_rpm}.patch.regen
 Source7:      http://www.sleepycat.com/update/%{V_db}/db-%{V_db}.tar.gz
 Source8:      ftp://sources.redhat.com/pub/bzip2/v102/bzip2-%{V_bzip2}.tar.gz
-Source9:      ftp://ftp.freesoftware.com/pub/infozip/zlib/zlib-%{V_zlib}.tar.gz
+Source9:      ftp://ftp.info-zip.org/pub/infozip/zlib/zlib-%{V_zlib}.tar.gz
 Source10:     http://curl.haxx.se/download/curl-%{V_curl}.tar.gz
 Source11:     rpmpopt
 Source12:     rpmrc
