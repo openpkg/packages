@@ -24,6 +24,8 @@
 ##
 
 #FIXME: ms Unreproducible building by hand. Can this be a new gcc limitation?
+#FIXME: thl dv1:/cw/bin/gcc 3.2.1-20021125 OK
+#FIXME: thl dv1:/cw/bin/gcc 3.2.1-20030109 FAILURE
 #   package information
 Name:         python
 Summary:      The Python Programming Language
