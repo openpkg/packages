@@ -73,6 +73,7 @@ AutoReqProv:  no
     case "%{l_target}" in
        *-freebsd* ) ;;
        *-linux*   ) ;;
+       *-solaris2.6* ) CFLAGS="$CFLAGS -DSOLARIS26"; LIBS="$SYSLIBS -lsocket -lnsl" ;;
        *-solaris* ) CFLAGS="$CFLAGS -DSOLARIS"; LIBS="$SYSLIBS -lsocket -lnsl" ;;
     esac
     %{l_make} %{l_mflags} \
