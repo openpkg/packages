@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      0.5.9
-Release:      20021219
+Version:      0.5.10
+Release:      20021220
 
 #   list of sources
 Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
@@ -48,8 +48,7 @@ AutoReqProv:  no
 
 %description
     Accounting System (AS) is the Cable & Wireless time tracking and
-    Accounting system. AS GUI is the graphical user interface for
-    Unix/X11/Qt and Windows/Qt.
+    accounting system. AS GUI is the graphical user interface client.
 
 %prep
     %setup -q -n %{name}-%{version}
