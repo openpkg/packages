@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_dist}
-Release:      20040606
+Release:      20040719
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/aa-project/aalib-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    AAlib is an portable ASCII art graphcis library. It allows rendering
+    AAlib is an portable ASCII art graphics library. It allows rendering
     of bitmap graphics as ASCII art graphics.
 
 %track
