@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      GPL
-Version:      0.3.0
-Release:      20030529
+Version:      0.4.0
+Release:      20030620
 
 #   list of sources
 Source0:      http://unc.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{version}.tar.gz
