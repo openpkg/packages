@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
-Version:      4.1.30
-Release:      20040920
+Version:      4.1.31
+Release:      20041011
 
 #   list of sources
 Source0:      http://www.apache.org/dist/jakarta/tomcat-4/v%{version}/bin/jakarta-tomcat-%{version}.tar.gz
