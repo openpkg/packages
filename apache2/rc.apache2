@@ -52,8 +52,6 @@
 
 %daily -u @l_susr@
     rcService apache2 enable yes || exit 0
-
-    #   rotate logfiles
     rcTmp -i
     hintfile=`rcTmp -f -n hint`
     shtool rotate -f \
@@ -68,7 +66,6 @@
         -P "$apache2_err_rotprolog" \
         -E "$apache2_err_rotepilog && echo 1 >$hintfile" \
         ${apache2_err_files}
-
     if [ -s $hintfile ]; then
         @l_prefix@/sbin/apachectl restart
     fi
