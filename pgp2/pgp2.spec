@@ -37,10 +37,12 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20020621
+Release:      20020629
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/src/pgp%{V_strip}is.tar.gz
+Patch0:       keygen.patch
+Patch1:       system.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,10 +62,17 @@ AutoReqProv:  no
     explains the questionable security features of newer versions of PGP, and
     the reasons that PGP %{V_long} might be the most secure version to date.
 
+    This version includes '4k' patch code from Rich WALES. It will not display
+    warnings regarding RSA patent rights, and allows key generation and
+    processing of up to 4096 bits in length. For more information, please see
+    http://www.richw.org/pgp/263i-4k-patch.
+
 %prep
     #   extract distribution
     %setup -c -n pgp-%{V_long}
     %{l_prefix}/bin/tar -xf pgp%{V_strip}ii.tar
+    %patch0 -p0
+    %patch1 -p0
 
     #   patch distribution
     chmod u+w src/fileio.h

@@ -1,0 +1,11 @@
+--- src/system.c.orig	Tue Aug 27 12:53:39 2002
++++ src/system.c	Tue Aug 27 12:53:38 2002
+@@ -344,7 +344,7 @@
+ #if (defined(MACH) || defined(SVR2) || defined(_BSD)) && !defined(NEXT) \
+ && !defined(AUX) && !defined(__MACHTEN__) || (defined(sun) && defined(i386))
+ int remove(name)
+-char *name;
++const char *name;
+ {
+ 	return unlink(name);
+ }
