@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Database
 License:      GPL
-Version:      1.1.1
-Release:      20050217
+Version:      1.1.2
+Release:      20050225
 
 #   list of sources
 Source0:      http://webtomware.rhoen.de/ldapdiff-%{version}.tar.gz
