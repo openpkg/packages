@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      2.1.15
-Release:      20030918
+Release:      20030922
 
 #   package options
 %option       with_fsl    yes
@@ -51,7 +51,7 @@ Patch1:       imapd.patch.vhost
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, perl-openpkg, make
+BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, perl-openpkg >= 20030514, make
 PreReq:       OpenPKG, openpkg >= 20030909, perl, MTA
 BuildPreReq:  sasl, db >= 4.1.24, openssl
 PreReq:       sasl, db >= 4.1.24, openssl
