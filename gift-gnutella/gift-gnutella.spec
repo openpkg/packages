@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.0.9.2
-Release:      20040701
+Release:      20040707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gift/gift-gnutella-%{version}.tar.bz2
@@ -42,7 +42,7 @@ Source0:      http://osdn.dl.sourceforge.net/gift/gift-gnutella-%{version}.tar.b
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, pkgconfig, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  gift, zlib, libxml
 PreReq:       gift, zlib, libxml
