@@ -38,6 +38,7 @@ Release:      20040603
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
+Patch0:       libxslt.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,13 +62,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
-    CXXCPP="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lz -liconv" \
     ./configure \
