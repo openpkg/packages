@@ -31,7 +31,7 @@
     sleep 2
     @l_prefix@/sbin/saslauthd -a ${sasl_authmech} -n ${sasl_threads}
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     opServiceEnabled sasl || exit 0
 
     #   rotate logfile

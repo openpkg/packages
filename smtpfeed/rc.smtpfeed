@@ -58,7 +58,7 @@
     sleep 1
     smtpfeed_start
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     opServiceEnabled smtpfeed || exit 0
 
     #   rotate logfile
