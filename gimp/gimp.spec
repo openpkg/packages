@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libiconv, gtk2, glib2, tiff, jpeg, png, xpm, zlib
-PreReq:       libiconv, gtk2, glib2, tiff, jpeg, png, xpm, zlib
+BuildPreReq:  libiconv, gtk2, glib2, tiff, jpeg, png, mng, xpm, zlib, libwmf, gettext, libiconv, fontconfig, pango, freetype
+PreReq:       libiconv, gtk2, glib2, tiff, jpeg, png, mng, xpm, zlib, libwmf, gettext, libiconv, fontconfig, pango, freetype
 AutoReq:      no
 AutoReqProv:  no
 
@@ -76,7 +76,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O} %{l_cppflags tiff gtk2 glib2}" \
     CPPFLAGS="%{l_cppflags tiff gtk2 glib2}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lpangoft2" \
+    LIBS="-lpangoft2 -lm -ljpeg" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
@@ -84,6 +84,12 @@ AutoReqProv:  no
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
         --with-gimpdir=.gimp \
         --with-html-dir=%{l_prefix}/share/gimp/doc \
+        --with-libtiff \
+        --with-libjpeg \
+        --with-libpng \
+        --with-libmng \
+        --without-libexif \
+        --without-aa \
         --disable-print \
         --disable-static \
         --enable-shared
