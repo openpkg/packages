@@ -33,18 +33,17 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      Artistic
-Version:      1.0.2
-Release:      20041207
+Version:      1.2.0
+Release:      20050225
 
 #   list of sources
-Source0:      ftp://ftp.de.postgresql.org/mirror/postgresql/pgadmin3/release/v%{version}/src/pgadmin3-%{version}.tar.gz
-Patch0:       pgadmin.patch
+Source0:      ftp://ftp.postgresql.org/pub/pgadmin3/release/v%{version}/src/pgadmin3-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, wx, postgresql, openssl
-PreReq:       OpenPKG, openpkg >= 20040130, X11, wx, postgresql, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, wx >= 2.5.4, postgresql, openssl
+PreReq:       OpenPKG, openpkg >= 20040130, X11, wx >= 2.5.4, postgresql, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,7 +53,6 @@ AutoReqProv:  no
 
 %track
     prog pgadmin = {
-        comment   = "ms: 1.2.0 configure stops, announcing missing 'stc package'"
         version   = %{version}
         url       = ftp://ftp.de.postgresql.org/mirror/postgresql/pgadmin3/release/
         regex     = v(__VER__)
@@ -64,16 +62,15 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n pgadmin3-%{version}
-    %patch -p1
 
 %build
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O} `wx-config --cxxflags`" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lpq -lssl -lcrypto -lcrypt" \
+    LIBS="`wx-config --libs` `wx-config --libs stc` -lpq -lssl -lcrypto -lcrypt" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-wx=%{l_prefix} \
