@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
-Version:      0.2.12
-Release:      20020420
+Version:      0.2.13
+Release:      20020509
 
 #   list of sources
-Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.gz
+Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
