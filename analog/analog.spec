@@ -34,17 +34,18 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      5.32
-Release:      20040429
+Release:      20040629
 
 #   list of sources
 Source0:      http://www.analog.cx/analog-%{version}.tar.gz
-Patch0:       analog.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  gd, png, jpeg, zlib, pcre
+PreReq:       gd, png, jpeg, zlib, pcre
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,17 +64,17 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch
 
 %build
     cd src
-    libs="-lm"
+    libs="-lgd -lpng -ljpeg -lz -lpcre -lm"
     case "%{l_platform -t}" in
         *-sunos5* ) libs="-lnsl $libs" ;;
     esac
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
-        CFLAGS='%{l_cflags -O} -DDEFAULTCONFIGFILE=\"%{l_prefix}/etc/analog/analog.cfg\"' \
+        CFLAGS='%{l_cflags -O} %{l_cppflags} -DDEFAULTCONFIGFILE=\"%{l_prefix}/etc/analog/analog.cfg\"' \
+        DEFS="-DHAVE_GD -DHAVE_ZLIB -DHAVE_PCRE" \
         LIBS="$libs"
 
 %install
