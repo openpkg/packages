@@ -13,7 +13,7 @@
     rcService openpkg enable yes || exit 0
 
     #   determine append (low prio) or prepend (high prio) mode
-    local opt_prepend=""
+    opt_prepend=""
     if [ ".$openpkg_envprio" = ".high" ]; then
         opt_prepend="-p"
     fi
@@ -46,4 +46,7 @@
         /lib /usr/lib
     rcPath -a ${opt_prepend} LD_LIBRARY_PATH \
         @l_prefix@/lib @l_prefix@/local/lib
+
+    #   cleanup
+    unset opt_prepend
 
