@@ -262,7 +262,7 @@ for cmd in $cmds; do
                 shift
             done
             if [ ".$s_user" != ".$user" -a ".$user" != ".root" ]; then
-                echo "$0:ERROR: require root priviledges to run \`$rcdir/rc.$s_name:$cmd' as user \`$s_user'" 1>&2
+                echo "$0:ERROR: require root privileges to run \`$rcdir/rc.$s_name:$cmd' as user \`$s_user'" 1>&2
                 exit 1
             fi
             #   skip script if disabled
