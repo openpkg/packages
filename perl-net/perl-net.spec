@@ -35,6 +35,7 @@
 %define       V_net_tftp              0.16
 %define       V_net_telnet            3.03
 %define       V_net_telnet_cisco      1.10
+%define       V_plrpc                 0.2016
 %define       V_curl_easy             1.35
 
 #   package options
@@ -51,8 +52,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021116
-Release:      20021116
+Version:      20021202
+Release:      20021202
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-%{V_net_daemon}.tar.gz
@@ -66,7 +67,8 @@ Source7:      http://www.cpan.org/modules/by-module/Net/Net-Services-%{V_net_ser
 Source8:      http://www.cpan.org/modules/by-module/Net/Net-TFTP-%{V_net_tftp}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/Net/Net-Telnet-%{V_net_telnet}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Net/Net-Telnet-Cisco-%{V_net_telnet_cisco}.tar.gz
-Source11:     http://curl.haxx.se/libcurl/perl/Curl-easy-%{V_curl_easy}.tar.gz
+Source11:     http://www.cpan.org/modules/by-module/RPC/PlRPC-%{V_plrpc}.tar.gz
+Source12:     http://curl.haxx.se/libcurl/perl/Curl-easy-%{V_curl_easy}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -104,6 +106,7 @@ AutoReqProv:  no
     - Net::UDP (%{V_net_ext})
     - Net::UNIX (%{V_net_ext})
     - Net::UNIX::Server (%{V_net_ext})
+    - RPC::PlServer, RPC::PlClient (%{V_plrpc})
 %if "%{with_curl}" == "yes"
     - Curl::easy (%{V_curl_easy})
 %endif
@@ -121,6 +124,7 @@ AutoReqProv:  no
     %setup9  -q -T -D -a 9
     %setup10 -q -T -D -a 10
     %setup11 -q -T -D -a 11
+    %setup12 -q -T -D -a 12
 
 %build
 
@@ -140,8 +144,9 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE9}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE10}
-%if "%{with_curl}" == "yes"
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE11}
+%if "%{with_curl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
 %endif
 
     #   perform common epilog operations
