@@ -23,6 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: send-mail -i nntpcache-gdb-bug-reports@nntpcache.org; tracked down to nntpcache-gdb.sh
+
 #   package information
 Name:         nntpcache
 Summary:      NNTP Caching Proxy
@@ -33,7 +35,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      BSD
 Version:      3.0.1
-Release:      20030723
+Release:      20030728
 
 #   package options
 %option       with_fsl  yes
@@ -42,6 +44,7 @@ Release:      20030723
 Source0:      ftp://ftp.nntpcache.org/pub/nntpcache/nntpcache-%{version}.tar.gz
 Source1:      rc.nntpcache
 Source2:      fsl.nntpcache
+Patch0:       nntpcache.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,6 +71,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
+%if "%{with_fsl}" == "yes"
+    %{l_shtool} subst \
+        -e 's;\(openlog.*\)LOG_NEWS\(.*\);\1LOG_USER\2;' \
+        src/nntpcache.c
+%endif
 
 %build
     #   configure package
@@ -77,15 +86,26 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/etc/nntpcache/\(newshound\.conf\);%{l_prefix}/etc/nntpcache/\1;' \
         contrib/newshound/getconf.c
+    %{l_shtool} subst -s \
+        -e 's;^\(pidFile .*\);#\1 ;' \
+        -e 's;^\(adminEmail \).*;\1 %{l_musr}@example.com;' \
+        -e 's;^/usr/local/\(etc|var.*\);%{l_prefix}/\1;' \
+        cf/nntpcache.config-dist
+
+    (
+      echo "nc_cv_UID=%{l_musr}"
+      echo "nc_cv_GID=%{l_rgrp}"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --sysconfdir=%{l_prefix}/etc/nntpcache \
-        --libexecdir=%{l_prefix}/libexec/nntpcache \
-        --localstatedir=%{l_prefix}/var/nntpcache
+        --sysconfdir=%{l_prefix}/etc \
+        --libexecdir=%{l_prefix}/libexec \
+        --localstatedir=%{l_prefix}/var
 
     #   build package
     %{l_make} %{l_mflags}
@@ -149,4 +169,17 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} nntpcache status 2>/dev/null`
+    [ ".$nntpcache_active" = .yes ] && %{l_rc} nntpcache restart
+    exit 0
+
+%preun
+    #   before erase, stop service
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} nntpcache stop 2>/dev/null
+    exit 0
 
