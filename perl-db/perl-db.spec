@@ -56,7 +56,10 @@ AutoReqProv:  no
 %description
     Various modules for using the GD library from within the Perl
     language plus additional functionality for drawing various types of
-    charts and graphs.
+    charts and graphs:
+    - BerkeleyDB (%{V_berkeleydb})
+    - DB_File (%{V_db_file})
+    - DB_File::Lock (%{V_db_file_lock})
 
 %prep
     %setup0  -q -c -n %{name}-%{version}

@@ -48,7 +48,9 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Perl Modules for use with SSL.
+    Various Perl modules for use with SSL/TLS (OpenSSL):
+    - Net::SSLeay (1.07)
+    - Crypt::SSLeay (0.29)
 
 %prep
     %setup0 -q -c -n %{name}-%{version}
