@@ -1,0 +1,25 @@
+--- Makefile.orig	2003-03-13 02:12:25.000000000 +0100
++++ Makefile	2003-03-13 18:06:37.000000000 +0100
+@@ -1,9 +1,8 @@
+ MAJOR=2
+ MINOR=0b1
+-CC?=gcc
+-CFLAGS?=-g -O2 -Wall 
+-CFLAGS+=-I. -DVERSION=\"$(MAJOR).$(MINOR)\"
+-prefix?=/usr/local
++CC=gcc
++CFLAGS=-Wall -I. -DVERSION=\"$(MAJOR).$(MINOR)\"
++prefix=/usr/local
+ OBJS=\
+ 	cbtcommon/debug.o\
+ 	cbtcommon/hash.o\
+@@ -14,6 +13,9 @@
+ 
+ all: cvsps
+ 
++.c.o:
++	$(CC) $(CFLAGS) -c -o $@ $<
++
+ cvsps: $(OBJS)
+ 	$(CC) -o cvsps $(OBJS)
+ 

@@ -32,11 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      GPL
-Version:      1.3.3
-Release:      20021219
+Version:      2.0b1
+Release:      20030313
 
 #   list of sources
 Source0:      http://www.cobite.com/cvsps/cvsps-%{version}.tar.gz
+Patch0:       cvsps.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,9 +58,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
-    %{l_shtool} subst -e 's;\?=;=;g' Makefile
     %{l_make} %{l_mflags -O}
 
 %install
