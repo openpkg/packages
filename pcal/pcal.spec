@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Misc
 License:      Open Source
-Version:      4.7.1
-Release:      20040207
+Version:      4.8.0
+Release:      20041216
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/pcal/pcal-%{version}.tar.gz
-Patch0:       pcal.patch
+Source0:      http://osdn.dl.sourceforge.net/pcal/pcal-%{version}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,12 +55,11 @@ AutoReqProv:  no
     prog pcal = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/pcal/
-        regex     = pcal-(__VER__)\.tar\.gz
+        regex     = pcal-(__VER__)\.tgz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \
@@ -77,18 +75,18 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/share/pcal
     %{l_shtool} install -c -s -m 755 \
-        pcal $RPM_BUILD_ROOT%{l_prefix}/bin/
+        exec/pcal $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        pcal.man $RPM_BUILD_ROOT%{l_prefix}/man/man1/pcal.1
+        doc/pcal.man $RPM_BUILD_ROOT%{l_prefix}/man/man1/pcal.1
     %{l_shtool} install -c -m 644 \
         -e 's;/yourpath/pcal;%{l_prefix}/bin/pcal;' \
-        -e 's;/yourpath/calendar;%{l_prefix}/share/pcal/calendar;' \
-        pcal.cgi $RPM_BUILD_ROOT%{l_prefix}/share/pcal/
+        -e 's;/yourpath/calendar;%{l_prefix}/share/pcal/calendar_uk.txt;' \
+        html/pcal.cgi $RPM_BUILD_ROOT%{l_prefix}/share/pcal/
     %{l_shtool} install -c -m 644 \
         -e 's;http://yourpath/cgi-bin/pcal.cgi;pcal.cgi;' \
-        pcal.html $RPM_BUILD_ROOT%{l_prefix}/share/pcal/
+        html/pcal.html $RPM_BUILD_ROOT%{l_prefix}/share/pcal/
     %{l_shtool} install -c -m 644 \
-        calendar $RPM_BUILD_ROOT%{l_prefix}/share/pcal/
+        examples/calendar* $RPM_BUILD_ROOT%{l_prefix}/share/pcal/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
