@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      2.0.9
-Release:      20021211
+Release:      20030112
 
 #   list of sources
 Source0:      http://www.boutell.com/gd/http/gd-%{version}.tar.gz
@@ -71,7 +71,7 @@ Provides:     GD
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --with-x \
+        --without-x \
         --with-png=%{l_prefix} \
         --with-freetype=%{l_prefix} \
         --with-jpeg=%{l_prefix} \
