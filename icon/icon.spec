@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
 Version:      %{V_here}
-Release:      20031019
+Release:      20040124
 
 #   list of sources
 Source0:      ftp://ftp.cs.arizona.edu/icon/packages/unix/icon.v%{V_real}src.tgz
@@ -84,8 +84,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/icon
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/libcfunc.so \
        $RPM_BUILD_ROOT%{l_prefix}/share/icon/
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/* \
-       $RPM_BUILD_ROOT%{l_prefix}/share/icon/
+    for file in $RPM_BUILD_ROOT%{l_prefix}/lib/*; do
+       mv $file $RPM_BUILD_ROOT%{l_prefix}/share/icon/
+    done
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
