@@ -68,6 +68,7 @@ Provides:     openpgp
         --prefix=%{l_prefix} \
         --with-included-zlib \
         --with-included-gettext \
+        --disable-dynload \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
