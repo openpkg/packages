@@ -26,7 +26,7 @@
 #   package version
 %define       V_major  8
 %define       V_minor  4
-%define       V_level  0
+%define       V_level  1
 
 #   package options
 %ifndef       with_x11
@@ -43,7 +43,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20021017
+Release:      20021023
 
 #   list of sources
 Source0:      ftp://ftp.scriptics.com/pub/tcl/tcl%{V_major}_%{V_minor}/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
