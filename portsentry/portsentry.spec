@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Security
 License:      Open Source
 Version:      1.1
-Release:      20040207
+Release:      20040602
 
 #   package options
 %option       with_fsl  yes
@@ -90,6 +90,7 @@ AutoReqProv:  no
         *-freebsd* ) os="freebsd" ;;
         *-sunos*   ) os="solaris" ;;
         *-linux*   ) os="linux"   ;;
+        *-netbsd*   ) os="netbsd"   ;;
     esac
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
