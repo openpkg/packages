@@ -29,11 +29,11 @@ Summary:      Postscript to Vector Graphic Format Conversion
 URL:          http://www.pstoedit.net/
 Vendor:       Wolfgang Glunz
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      3.33
-Release:      20030111
+Release:      20030114
 
 #   list of sources
 Source0:      http://home.t-online.de/home/helga.glunz/wglunz/pstoedit/pstoedit-%{version}.tar.gz

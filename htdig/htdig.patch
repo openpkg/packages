@@ -162,11 +162,12 @@
  };
 --- htsearch/Display.cc.orig	2001-02-23 01:31:34.000000000 +0100
 +++ htsearch/Display.cc	2002-12-16 10:37:22.000000000 +0100
-@@ -36,6 +36,7 @@
+@@ -36,6 +36,8 @@
  #include <syslog.h>
  #include <locale.h>
  #include <math.h>
-+#include <values.h>
++#include <limits.h>
++#include <float.h>
  
  #if !defined(DBL_MAX) && defined(MAXFLOAT)
  # define DBL_MAX MAXFLOAT

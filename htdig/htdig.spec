@@ -29,11 +29,11 @@ Summary:      Web Crawler
 URL:          http://www.htdig.org/
 Vendor:       The ht://Dig Group
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      GPL
 Version:      3.2.0b3
-Release:      20021216
+Release:      20030114
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz

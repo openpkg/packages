@@ -29,11 +29,11 @@ Summary:      Powerful project making make program
 URL:          http://apollo.backplane.com/xmake/
 Vendor:       Matt Dillon
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Development
 License:      no restrictions
 Version:      1.06
-Release:      20021208
+Release:      20030114
 
 #   list of sources
 Source0:      http://apollo.backplane.com/xmake/xmake-%{version}.tgz

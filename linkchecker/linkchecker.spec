@@ -33,11 +33,11 @@ Summary:      HTML Hyperlink Checker
 URL:          http://linkchecker.sf.net/
 Vendor:       Bastian Kleineidam
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      GPL
 Version:      %{V_linkchecker}
-Release:      20030113
+Release:      20030114
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz

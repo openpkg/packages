@@ -29,11 +29,11 @@ Summary:      Squid Logfile Statistics Tool
 URL:          http://cord.de/tools/squid/calamaris/
 Vendor:       Cord Beermann
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      GPL
 Version:      2.54
-Release:      20021124
+Release:      20030114
 
 #   list of sources
 Source0:      http://cord.de/tools/squid/calamaris/calamaris-%{version}.tar.gz
