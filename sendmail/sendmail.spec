@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.10
-Release:      20031020
+Release:      20031023
 
 #   package options
 %option       with_fsl      yes
@@ -243,7 +243,7 @@ Conflicts:    exim, postfix, ssmtp
 
     #   remember the Sendmail M4 stuff for re-configuration
     ( %{l_tar} cf $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.tar cf ) || exit $?
-    compress $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.tar
+    %{l_gzip} $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.tar
     %{l_shtool} install -c -m 644 cf/README \
         $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.README
     %{l_shtool} install -c -m 755 \
