@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      2.9.16
-Release:      20040229
+Version:      2.9.17
+Release:      20050112
 
 #   package options
 %option       with_fsl   yes
@@ -93,9 +93,10 @@ Conflicts:    bind, bind8
 
 %prep
     %setup -q -n pdns-%{version}
-    %patch -p1
+    %patch -p0
     %{l_shtool} subst \
         -e 's;\([^a-zA-Z0-9]\)PC\([^a-zA-Z0-9]\);\1PCa\2;g' \
+        pdns/communicator.cc \
         pdns/packethandler.cc \
         pdns/tcpreceiver.cc \
         pdns/ueberbackend.cc \

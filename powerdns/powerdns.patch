@@ -1,6 +1,6 @@
-diff -Naur pdns-2.9.11.orig/pdns/backends/bind/bindbackend.cc pdns-2.9.11/pdns/backends/bind/bindbackend.cc
---- pdns-2.9.11.orig/pdns/backends/bind/bindbackend.cc	2003-08-22 15:33:31.000000000 +0200
-+++ pdns-2.9.11/pdns/backends/bind/bindbackend.cc	2003-10-09 18:24:43.000000000 +0200
+diff -Naur pdns/backends/bind/bindbackend.cc.orig pdns/backends/bind/bindbackend.cc
+--- pdns/backends/bind/bindbackend.cc.orig	2003-08-22 15:33:31.000000000 +0200
++++ pdns/backends/bind/bindbackend.cc	2003-10-09 18:24:43.000000000 +0200
 @@ -40,9 +40,21 @@
  #include "misc.hh"
  #include "dynlistener.hh"
@@ -23,10 +23,10 @@ diff -Naur pdns-2.9.11.orig/pdns/backends/bind/bindbackend.cc pdns-2.9.11/pdns/b
  cmap_t BindBackend::d_qnames;
  map<int,vector<vector<BBResourceRecord>* > > BindBackend::d_zone_id_map;  
  set<string> BindBackend::s_contents;
-diff -Naur pdns-2.9.11.orig/pdns/backends/bind/bindbackend2.cc pdns-2.9.11/pdns/backends/bind/bindbackend2.cc
---- pdns-2.9.11.orig/pdns/backends/bind/bindbackend2.cc	2003-08-22 15:33:31.000000000 +0200
-+++ pdns-2.9.11/pdns/backends/bind/bindbackend2.cc	2003-10-09 18:24:11.000000000 +0200
-@@ -40,8 +40,21 @@
+diff -Naur pdns/backends/bind/bindbackend2.cc.orig pdns/backends/bind/bindbackend2.cc
+--- pdns/backends/bind/bindbackend2.cc.orig	2003-08-22 15:33:31.000000000 +0200
++++ pdns/backends/bind/bindbackend2.cc	2003-10-09 18:24:11.000000000 +0200
+@@ -42,8 +42,21 @@
  #include "misc.hh"
  #include "dynlistener.hh"
  #include "lock.hh"
@@ -48,10 +48,10 @@ diff -Naur pdns-2.9.11.orig/pdns/backends/bind/bindbackend2.cc pdns-2.9.11/pdns/
  /** new scheme of things:
      we have zone-id map
      a zone-id has a vector of DNSResourceRecords */
-diff -Naur pdns-2.9.11.orig/pdns/backends/gsql/gsqlbackend.cc pdns-2.9.11/pdns/backends/gsql/gsqlbackend.cc
---- pdns-2.9.11.orig/pdns/backends/gsql/gsqlbackend.cc	2003-08-22 15:33:31.000000000 +0200
-+++ pdns-2.9.11/pdns/backends/gsql/gsqlbackend.cc	2003-10-09 18:25:07.000000000 +0200
-@@ -17,6 +17,18 @@
+diff -Naur pdns/backends/gsql/gsqlbackend.cc.orig pdns/backends/gsql/gsqlbackend.cc
+--- pdns/backends/gsql/gsqlbackend.cc.orig	2003-08-22 15:33:31.000000000 +0200
++++ pdns/backends/gsql/gsqlbackend.cc	2003-10-09 18:25:07.000000000 +0200
+@@ -19,6 +19,18 @@
  
  #include <sstream>
  
@@ -70,9 +70,9 @@ diff -Naur pdns-2.9.11.orig/pdns/backends/gsql/gsqlbackend.cc pdns-2.9.11/pdns/b
  void GSQLBackend::setNotified(u_int32_t domain_id, u_int32_t serial)
  {
    char output[1024];
-diff -Naur pdns-2.9.11.orig/pdns/randombackend.cc pdns-2.9.11/pdns/randombackend.cc
---- pdns-2.9.11.orig/pdns/randombackend.cc	2003-08-22 14:57:14.000000000 +0200
-+++ pdns-2.9.11/pdns/randombackend.cc	2003-10-09 18:25:23.000000000 +0200
+diff -Naur pdns/randombackend.cc.orig pdns/randombackend.cc
+--- pdns/randombackend.cc.orig	2003-08-22 14:57:14.000000000 +0200
++++ pdns/randombackend.cc	2003-10-09 18:25:23.000000000 +0200
 @@ -24,6 +24,18 @@
  #include "ahuexception.hh"
  #include "logger.hh"
