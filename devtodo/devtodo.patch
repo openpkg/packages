@@ -16,3 +16,24 @@
  #include "c_regex.h"
  
  #ifndef CRASH_REGEX_CACHE_THRESHOLD
+Index: src/todoterm.cc
+--- src/todoterm.cc.orig	2004-08-29 11:59:48.000000000 +0200
++++ src/todoterm.cc	2004-10-08 22:10:04.913180000 +0200
+@@ -15,13 +15,13 @@
+ 
+ int getWidth() {
+ 	if (!term_initialized) {
+-	char const *termtype = getenv("TERM");
++	char *termtype = getenv("TERM");
+ 		if (!termtype) {
+ 			cerr << "can't get terminal type, defaulting to vt100." << endl;
+ 			cerr << "please set the TERM env variable." << endl;
+-			setenv("TERM", "vt100", 0);
++			termtype = "vt100";
+ 		}
+-	int result = tgetent(info, getenv("TERM"));
++	int result = tgetent(info, termtype);
+ 		if (result < 0)
+ 			throw runtime_error("could not access termcap database");
+ 		if (result == 0)
+
