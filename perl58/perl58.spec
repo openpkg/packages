@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.8.0
-Release:      20020720
+Release:      20020809
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -45,7 +45,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
-Provides:     perl
+Conflicts:    perl
+#Provides:    perl
 
 %description
     Perl ("Practical Reporting and Extraction Language") is a very
