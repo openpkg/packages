@@ -43,7 +43,7 @@
 %define       V_xml_rss              1.02
 %define       V_xml_dtdparser        1.7
 %define       V_xml_quote            1.02
-%define       V_xml_xupdate_libxml   0.4.0
+%define       V_xml_xupdate_libxml   0.5.0
 %define       V_html_tagset          3.03
 %define       V_html_parser          3.31
 %define       V_html_tree            3.18
@@ -64,8 +64,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030924
-Release:      20030924
+Version:      20030929
+Release:      20030929
 
 #   package options
 %option       with_libxml            no
