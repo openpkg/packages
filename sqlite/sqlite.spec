@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_v2  2.8.15
-%define       V_v3  3.0.8
+%define       V_v2  2.8.16
+%define       V_v3  3.1.2
 
 #   package information
 Name:         sqlite
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v2}
-Release:      20050131
+Release:      20050215
 
 #   package options
 %option       with_utf8            no
@@ -92,7 +92,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
-    mv sqlite sqlite-%{V_v2}
 %if "%{with_v3}" == "yes"
     %setup -q -D -T -a 1
     mv sqlite sqlite-%{V_v3}
@@ -167,7 +166,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
       %{l_shtool} install -c -m 644 \
-          sqlite.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlite3.1
+          sqlite3.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlite3.1
     ) || exit $?
 %endif
     ( cd sqlite-%{V_v2}
