@@ -32,7 +32,7 @@ Distribution: OpenPKG [REL]
 Group:        Mail
 License:      BSD
 Version:      2.1.3
-Release:      20020405
+Release:      20020426
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
@@ -47,7 +47,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Cyrus IMAP Server is a IMAP and POP daemon.
+    Cyrus IMAP Server is an IMAP4 and POP3 daemon.
 
 %prep
     %setup -q -n cyrus-imapd-%{version}
@@ -58,9 +58,7 @@ AutoReqProv:  no
     cflags="-I%{l_prefix}/include"
     ldflags="-L%{l_prefix}/lib"
     case "%{l_target}" in
-        *-freebsd* ) ldflags="$ldflags -lpam -lcrypt" ;;
-        *-solaris* ) ldflags="$ldflags -lpam -lsocket -lnsl" ;;
-        *-linux*   ) ldflags="$ldflags -lpam -lcrypt" ;;
+        *-solaris* ) ldflags="$ldflags -lsocket -lnsl" ;;
     esac
     CC="%{l_cc}" \
     CPPFLAGS="$cflags" \
