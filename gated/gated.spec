@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      %{V_here}
-Release:      20020529
+Release:      20030617
 
 #   list of sources
 Source0:      gated-%{V_minus}.tar.gz
