@@ -24,11 +24,11 @@
 ##
 
 #   package versions
-%define       V_real       7.04
-%define       V_mini       704
+%define       V_real       8.00
+%define       V_mini       800
 %define       V_font       6.0
 %define       V_jpeg       6b
-%define       V_png        1.2.1
+%define       V_png        1.2.5
 %define       V_zlib       1.1.4
 
 #   package options
@@ -46,7 +46,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20021013
+Release:      20021122
 
 #   list of sources
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs%{V_mini}/ghostscript-%{V_real}.tar.bz2
@@ -85,9 +85,9 @@ AutoReqProv:  no
     %setup3 -q -T -D -a 3
     %setup4 -q -T -D -a 4
     %setup5 -q -T -D -a 5
-    mv jpeg-%{V_jpeg}  gs%{version}/jpeg
-    mv libpng-%{V_png} gs%{version}/libpng
-    mv zlib-%{V_zlib}  gs%{version}/zlib
+    mv jpeg-%{V_jpeg}  ghostscript-%{version}/jpeg
+    mv libpng-%{V_png} ghostscript-%{version}/libpng
+    mv zlib-%{V_zlib}  ghostscript-%{version}/zlib
 
 %build
     mtcflags=""
@@ -97,7 +97,7 @@ AutoReqProv:  no
         *-linux*   ) mtcflags=""; mtldflags="-lpthread" ;;
         *-solaris* ) mtcflags=""; mtldflags="-lpthread" ;;
     esac
-    cd gs%{version}
+    cd ghostscript-%{version}
 %if "%{with_x11}" == "yes"
     x11_inc="-I`%{l_prefix}/etc/rc --query x11_incdir`"
     x11_lib="-L`%{l_prefix}/etc/rc --query x11_libdir`"
@@ -123,7 +123,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd gs%{version}
+    ( cd ghostscript-%{version}
       %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
       %{l_make} %{l_mflags} -f src/unix-gcc.mak install DEVICE_DEVS="" \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
@@ -134,13 +134,12 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/ghostscript/fonts/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/ghostscript/%{V_real}/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/de
-    for prg in eps2eps gsbj gsdj gslj gsdj500 ps2pdf12; do
+    for prg in eps2eps gsbj gsdj gslj gsdj500 ps2pdf12 ps2pdf13; do
         rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$prg
         rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/$prg.1
     done
-    mv $RPM_BUILD_ROOT%{l_prefix}/bin/ps2pdf13 \
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/ps2pdf14 \
        $RPM_BUILD_ROOT%{l_prefix}/bin/ps2pdf
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/ps2pdf13.1
     for prg in fixmswrd.pl lprsetup.sh pj-gs.sh pv.sh sysvlp.sh unix-lpr.sh; do
         rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$prg
     done
