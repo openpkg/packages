@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_here}
-Release:      20050102
+Release:      20050216
 
 #   list of sources
 Source0:      ftp://ftp.ecartis.org/pub/ecartis/snapshots/tar/ecartis-%{V_main}-snap%{V_snap}.tar.gz
@@ -51,7 +51,7 @@ Patch0:       ecartis.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, MTA
 AutoReq:      no
 AutoReqProv:  no
