@@ -23,12 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: before 2.0 release, remove crap
-
 #   package versions
 %define       V_base    5.4
-%define       V_patch0  20040110
-%define       V_patch1  20040207
+%define       V_patch1  20040214
 %define       V_patchL  %{V_patch1}
 %define       V_patches 1
 
@@ -42,14 +39,12 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Terminal
 License:      GPL
-#   Version:  %{V_base}.%{V_patchL}
-Version:      %{V_base}
-Release:      20040212
+Version:      %{V_base}.%{V_patchL}
+Release:      20040215
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
-#   Patch0:   ftp://invisible-island.net/ncurses/%{V_base}/patch-%{V_base}-%{V_patch0}.sh
-#   Patch1:   ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
+Patch1:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
@@ -70,13 +65,6 @@ AutoReqProv:  no
         url       = ftp://invisible-island.net/ncurses/
         regex     = ncurses-(__VER__)\.tar\.gz
     }
-    prog ncurses:patchbase = {
-        version   = %{V_patch0}
-        url       = ftp://invisible-island.net/ncurses/
-        regex     = (\d+\.\d+)
-        url       = ftp://invisible-island.net/ncurses/__NEWVER__/
-        regex     = patch-__NEWVER__-(\d+)\.sh(\.gz)?
-    }
     prog ncurses:patchset = {
         version   = %{V_patchL}
         url       = ftp://invisible-island.net/ncurses/
@@ -87,20 +75,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n ncurses-%{V_base}
-%if 0
-    ( cat %{PATCH0} >patchbase.sh
-      %{l_shtool} subst \
-          -e 's;gzip -dc;%{l_gzip} -dc;' \
-          -e 's;patch -p1;%{l_patch} -p1;' \
-          patchbase.sh
-      sh patchbase.sh
-    ) || exit $?
     for patchfile in \
         %{expand:%(i=1; while [ $i -le %{V_patches} ]; do %{l_shtool} echo -n " %%{PATCH$i}"; i=`expr $i + 1`; done)}
     do
         %{l_gzip} -d -c $patchfile | %{l_patch} -p1 || true
     done
-%endif
     %patch -p0 -P 100
 
 %build
