@@ -66,3 +66,18 @@
  
  
  
+--- Makefile.dist	2003-07-28 09:32:28.000000000 +0200
++++ Makefile	2003-07-28 09:34:55.000000000 +0200
+@@ -54,9 +54,9 @@
+ # Adding "configure" to the dependencies serializes this with running
+ # autoconf, because there are apparently race conditions between
+ # autoconf and autoheader.
+-acconfig.h.in: configure.in configure aclocal.m4
+-	rm -f acconfig.h.in acconfig.h
+-	autoheader
++#acconfig.h.in: configure.in configure aclocal.m4
++#	rm -f acconfig.h.in acconfig.h
++#	autoheader
+ 
+ configure: configure.in aclocal.m4
+ 	rm -f MCONFIG configure config.log acconfig.h config.cache
