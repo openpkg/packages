@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      2.0.53
-Release:      20050211
+Release:      20050301
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -98,7 +98,7 @@ Conflicts:    apache
     prog apache2 = {
         version   = %{version}
         url       = http://www.apache.org/dist/httpd/
-        regex     = httpd-(__VER__)\.tar\.gz
+        regex     = httpd-(2.[02468]\.\d+)\.tar\.gz
     }
 
 %prep
