@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Filesystem
 License:      BSD
-Version:      4.10
-Release:      20040725
+Version:      4.11
+Release:      20041122
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/file/file-%{version}.tar.gz
