@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_major 20030616
-%define       V_minor p10
+%define       V_major 20040701
+%define       V_minor %nil
 
 #   package information
 Name:         amavisd
@@ -38,13 +38,13 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040702
+Release:      20040705
 
 #   package options
 %option       with_milter no
 
 #   list of sources
-Source0:      http://www.ijs.si/software/amavisd/amavisd-new-%{V_major}-%{V_minor}.tar.gz
+Source0:      http://www.ijs.si/software/amavisd/amavisd-new-%{V_major}.tar.gz
 Source1:      http://homepages.hs-bremen.de/~renegat/amavislogsumm
 Source2:      rc.amavisd
 
