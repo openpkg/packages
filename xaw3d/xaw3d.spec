@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      1.5
-Release:      20030406
+Release:      20030407
 
 #   list of sources
 Source0:      ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/Xaw3d-%{version}.tar.gz
@@ -71,10 +71,10 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's; -M mapfile;;g' \
         Makefile
-    %{l_make} %{l_mflags -O} LD="ld"
+    %{l_make} %{l_mflags -O} LD=ld
     if [ ! -f libXaw3d.a ]; then
-        %{__ar} cr libXaw3d.a *.o
-        %{__ranlib} libXaw3d.a
+        ar cr libXaw3d.a *.o
+        ranlib libXaw3d.a
     fi
 
 %install
