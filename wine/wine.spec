@@ -139,7 +139,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin/winesetup
 
     #   determine installation files
-    %{l_rpmtool} files-wine -v -ofiles -r$RPM_BUILD_ROOT \
+    %{l_rpmtool} files -v -ofiles-wine -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/share/aclocal'
 
