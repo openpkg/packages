@@ -31,12 +31,13 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Communication
 License:      BSD
-Version:      1.83.1
-Release:      20020529
+Version:      2.00.0
+Release:      20020622
 
 #   list of sources
 Source0:      http://www.netsonic.fi/~walker/minicom-%{version}.src.tar.gz
-Patch0:       minicom.patch
+Source1:      getopt.c
+Source2:      getopt.h
 
 #   build information
 Prefix:       %{l_prefix}
@@ -51,47 +52,59 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
+
+    #   patch sources to use a stand-alone glibc getopt_long
+    #   and make sure the commands are really linked against it.
+    cp %{SOURCE getopt.c} lib/getopt_long.c
+    cp %{SOURCE getopt.h} lib/
+    %{l_shtool} subst \
+        -e 's;^\(minicom_LDADD = @INTLLIBS@\);\1 $(LDADD);' \
+        -e 's;^\(runscript_LDADD = @INTLLIBS@\);\1 $(LDADD);' \
+        src/Makefile.in
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"
-    export PATH
-    %{l_shtool} subst \
-        -e "s;/usr/bin/;%{l_prefix}/bin;g" \
-        -e "s;/usr/local/bin/;%{l_prefix}/bin;g" \
-        src/rwconf.c
-    cd src
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc}" \
-        FLAGS="%{l_cflags -O} -I%{l_prefix}/include -D_SELECT -D_POSIX -D_DCDFLOW" \
-        PROGS="minicom runscript ascii-xfr" \
-        LFLAGS="-L%{l_prefix}/lib" \
-        LIBS="-ltermcap -lintl -liconv" \
-        BINDIR="%{l_prefix}/bin" \
-        LIBDIR="%{l_prefix}/etc/minicom" \
-        DOCDIR="%{l_prefix}/share/minicom" \
-        MANDIR="%{l_prefix}/man/man1"
+    #   determine default serial device
+    device="/dev/modem"
+    case "%{l_target}" in
+        *-freebsd* ) device=/dev/cuaa0 ;;
+        *-linux*   ) device=/dev/ttyS0 ;;
+        *-solaris* ) device=/dev/cua/a ;;
+    esac
+
+    #   configure sources
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/minicom \
+        --enable-dfl-port=$device \
+        --disable-nls
+
+    #   build programs
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    PATH="%{l_prefix}/bin:$PATH"
+    
+    #   pre-create installation area
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/minicom \
         $RPM_BUILD_ROOT%{l_prefix}/share/minicom
-    for tool in minicom runscript ascii-xfr; do
-        %{l_shtool} install -c -s -m 755 \
-            src/$tool $RPM_BUILD_ROOT%{l_prefix}/bin/
-        %{l_shtool} install -c -m 644 \
-            man/$tool.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    done
+
+    #   install programs
+    %{l_make} %{l_mflags} install \
+        prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+
+    #   add configuration files
     %{l_shtool} install -c -m 644 \
-        src/minicom.users $RPM_BUILD_ROOT%{l_prefix}/etc/minicom/
+        doc/minicom.users $RPM_BUILD_ROOT%{l_prefix}/etc/minicom/
     %{l_shtool} install -c -m 644 \
-        src/minirc.dfl $RPM_BUILD_ROOT%{l_prefix}/etc/minicom/
-    %{l_shtool} install -c -m 644 \
-        tables/* $RPM_BUILD_ROOT%{l_prefix}/share/minicom/
+        doc/minirc.dfl $RPM_BUILD_ROOT%{l_prefix}/etc/minicom/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/minicom'
