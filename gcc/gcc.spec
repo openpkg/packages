@@ -39,10 +39,13 @@ Distribution: OpenPKG [CORE]
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20030812
+Release:      20030822
 
 #   package options
 %option       with_cxx       yes
+%option       with_objc      yes
+%option       with_java      yes
+%option       with_f77       yes
 %option       with_optimize  yes
 %option       with_binutils  yes
 %option       with_threads   yes
@@ -124,6 +127,15 @@ Provides:     gcc = %{version}-%{release}
     l_enable_languages="c"
 %if "%{with_cxx}" == "yes"
     l_enable_languages="${l_enable_languages},c++"
+%endif
+%if "%{with_objc}" == "yes"
+    l_enable_languages="${l_enable_languages},objc"
+%endif
+%if "%{with_java}" == "yes"
+    l_enable_languages="${l_enable_languages},java"
+%endif
+%if "%{with_f77}" == "yes"
+    l_enable_languages="${l_enable_languages},f77"
 %endif
 
     #   configure the package
@@ -207,6 +219,10 @@ Provides:     gcc = %{version}-%{release}
     mv $RPM_BUILD_ROOT%{l_prefix}/${triple}/include/* \
        $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}-lib/${triple}/%{V_full}/include/ \
            >/dev/null 2>&1 || true
+%if "%{with_java}" == "yes"
+    mv $RPM_BUILD_ROOT%{l_prefix}/share/java \
+       $RPM_BUILD_ROOT%{l_prefix}/share/gcc
+%endif
 
     #   strip installation tree
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/${triple}
