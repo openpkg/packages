@@ -2,6 +2,7 @@
 2003
 ====
 
+20030908 upgrade "platform" script to new "OSSP platform" implementation and provide %{l_platform}
 20030907 add rpm-config(8) utility and add librpmbeecrypt.a to installation tree
 20030904 apply new BeeCrypt and Bash patch files
 20030904 remove obsoleted patch files from CVS

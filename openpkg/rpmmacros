@@ -71,11 +71,11 @@
 %l_host_os               %{_host_os}
 %l_host                  %{_host_cpu}-%{_host_os}
 
-#   standard OpenPKG platform identification
-%l_target_arch           %{_host_cpu}             
-%l_target_vendor         %{_host_vendor}          
-%l_target_os             %{_host_os}              
-%l_target                %{_host_cpu}-%{_host_os} 
+#   new OpenPKG platform identification
+%l_platform(cptF:)       %(if [ ".%{?-F}" != . ]; then fmt="%{-F*}"; else T="%{?-c:c}%{?-p:p}%{?-t:t}"; [ ".$T" = . ] && T="p"; fmt="%%<a$T>-%%<s$T>"; fi; @l_prefix@/lib/openpkg/platform -n -L -S "" -C "+" -F "$fmt")
+
+#   old OpenPKG platform identification
+%l_target                %{l_platform -t}
 
 #   the *S*uper-user user/group name/id pair
 %l_susr                  @SUSR@

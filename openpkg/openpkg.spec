@@ -844,8 +844,10 @@ Provides:     OpenPKG
         mkdir $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg
 
     #   install platform identification program and output
-    cp `SOURCE platform`  $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/platform
-    sh `SOURCE platform` >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/platform
+    cp `SOURCE platform` \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/platform
+    sh `SOURCE platform` -n -L -S "" -C "+" -F "%<ap>-any-%<sp>" \
+        >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/platform
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/platform
     chmod 644 $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/platform
 
