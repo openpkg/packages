@@ -71,9 +71,9 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_rpmtool} subst \
-        "s;chown;true;g" "s;chgrp;true;g" \
-        -- `find . -type f -name Makefile -print`
+    %{l_shtool} subst \
+        -e "s;chown;true;g" "s;chgrp;true;g" \
+        `find . -type f -name Makefile -print`
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \

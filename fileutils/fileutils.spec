@@ -67,8 +67,8 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     mv $RPM_BUILD_ROOT%{l_prefix}/info/coreutils.info \
        $RPM_BUILD_ROOT%{l_prefix}/info/fileutils.info
-    %{l_rpmtool} subst 's;coreutils;fileutils;g' \
-        -- $RPM_BUILD_ROOT%{l_prefix}/info/fileutils.info
+    %{l_shtool} subst -e 's;coreutils;fileutils;g' \
+        $RPM_BUILD_ROOT%{l_prefix}/info/fileutils.info
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib

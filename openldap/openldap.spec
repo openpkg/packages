@@ -72,11 +72,11 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_rpmtool} subst -v -s \
-        "s;^\\(prefix[^=]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};g" \
-        "s;^\\(exec_prefix[^=]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};g" \
-        "s;^\\(localstatedir[^=]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/var/openldap;g" \
-        -- `find . -name Makefile -print`
+    %{l_shtool} subst -v -s \
+        -e "s;^\\(prefix[^=]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};g" \
+        -e "s;^\\(exec_prefix[^=]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};g" \
+        -e "s;^\\(localstatedir[^=]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/var/openldap;g" \
+        `find . -name Makefile -print`
     %{l_make} %{l_mflags} install
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*.default
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*/*.default

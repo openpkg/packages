@@ -71,11 +71,11 @@ AutoReqProv:  no
     %setup -q 
 
 %build
-    %{l_rpmtool} subst \
-        's;/${version}/;/;g' \
-        's;/${version};;g' \
-        's;/${configuration};;g' \
-        -- configure
+    %{l_shtool} subst \
+        -e 's;/${version}/;/;g' \
+        -e 's;/${version};;g' \
+        -e 's;/${configuration};;g' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="-I%{l_prefix}/include" \

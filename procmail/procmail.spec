@@ -60,14 +60,14 @@ AutoReqProv:  no
     %setup -q 
 
 %build
-    %{l_rpmtool} subst \
-        's;^\(BASENAME[^=]*=\).*;\1 %{l_prefix};' \
-        -- Makefile
-    %{l_rpmtool} subst \
-        's;^/\*\(#define NO_fcntl_LOCK\);\1;' \
-        's;\(#define.*ETCRC[^"]"\)[^"]*\(".*\);\1%{l_prefix}/etc/procmail/procmailrc\2;' \
-        's;\(#define.*ETCRCS[^"]"\)[^"]*\(".*\);\1%{l_prefix}/etc/procmail/\2;' \
-        -- config.h
+    %{l_shtool} subst \
+        -e 's;^\(BASENAME[^=]*=\).*;\1 %{l_prefix};' \
+        Makefile
+    %{l_shtool} subst \
+        -e 's;^/\*\(#define NO_fcntl_LOCK\);\1;' \
+        -e 's;\(#define.*ETCRC[^"]"\)[^"]*\(".*\);\1%{l_prefix}/etc/procmail/procmailrc\2;' \
+        -e 's;\(#define.*ETCRCS[^"]"\)[^"]*\(".*\);\1%{l_prefix}/etc/procmail/\2;' \
+        config.h
     ( unset LD_LIBRARY_PATH 2>/dev/null || true
       dirlist=""
       for dir in "$HOME/tmp" /tmp $RPM_SOURCE_DIR $RPM_BUILD_DIR; do
@@ -78,9 +78,9 @@ AutoReqProv:  no
       echo "$dirlist" |\
       %{l_make} %{l_mflags} autoconf.h CC="%{l_cc}" CFLAGS="%{l_cflags -O}"
     )
-    %{l_rpmtool} subst \
-       's;\(#define.*SENDMAIL[^"]*"\)[^"]*\(".*\);\1%{l_prefix}/sbin/sendmail\2;' \
-        -- autoconf.h
+    %{l_shtool} subst \
+        -e 's;\(#define.*SENDMAIL[^"]*"\)[^"]*\(".*\);\1%{l_prefix}/sbin/sendmail\2;' \
+        autoconf.h
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}"

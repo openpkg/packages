@@ -59,11 +59,11 @@ AutoReqProv:  no
     %setup -q -n cyrus-sasl-%{version}
 
 %build
-    %{l_rpmtool} subst \
-        "s;javac;javac-xxx;g" \
-        "s;javah;javah-xxx;g" \
-        "s;javadoc;javadoc-xxx;g" \
-    -- configure
+    %{l_shtool} subst \
+        -e "s;javac;javac-xxx;g" \
+        -e "s;javah;javah-xxx;g" \
+        -e "s;javadoc;javadoc-xxx;g" \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
     LDFLAGS="-L%{l_prefix}/lib" \

@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_rpmtool} subst 's;-traditional;;' -- src/regexp/Makefile
+    %{l_shtool} subst -e 's;-traditional;;' src/regexp/Makefile
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH

@@ -74,9 +74,9 @@ AutoReqProv:  no
         --with-zlib \
         --disable-dsm
     ( cd *-*-*
-      %{l_rpmtool} subst \
-          's;^#undef ZIP_LINKS;#define ZIP_LINKS;' \
-          -- config.h
+      %{l_shtool} subst \
+          -e 's;^#undef ZIP_LINKS;#define ZIP_LINKS;' \
+          config.h
       %{l_make} %{l_mflags -O} server \
           ircd_dir=%{l_prefix} \
           ircd_conf_dir=%{l_prefix}/etc/ircd \

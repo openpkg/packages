@@ -62,12 +62,12 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_rpmtool} subst \
-        's;^\(#define.*SYS_PROFILE["^]*\).*;\1 "%{l_prefix}/etc/bash/profile";' \
-        -- pathnames.h
-    %{l_rpmtool} subst \
-        's;/etc/profile;%{l_prefix}/etc/bash/profile;' \
-        -- doc/bash.1
+    %{l_shtool} subst \
+        -e 's;^\(#define.*SYS_PROFILE["^]*\).*;\1 "%{l_prefix}/etc/bash/profile";' \
+        pathnames.h
+    %{l_shtool} subst \
+        -e 's;/etc/profile;%{l_prefix}/etc/bash/profile;' \
+        doc/bash.1
     %{l_make} %{l_mflags}
 
 %install

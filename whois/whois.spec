@@ -53,7 +53,7 @@ AutoReqProv:  no
     %setup -q -n whois-%{version}
 
 %build
-    %{l_rpmtool} subst "s;perl;%{l_prefix}/bin/perl;" -- Makefile
+    %{l_shtool} subst -e "s;perl;%{l_prefix}/bin/perl;" Makefile
     ldflags=""
     case "%{l_target}" in
         *-solaris* ) ldflags="-lnsl -lsocket" ;;

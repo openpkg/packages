@@ -123,9 +123,9 @@ AutoReqProv:  no
     makeargs="PERL=$perl FULLPERL=$perl"
 
     #   make sure our Perl is used
-    %{l_rpmtool} subst \
-        "s:\$^X:'$perl':g" \
-        -- `find . -name Makefile.PL -print`
+    %{l_shtool} subst \
+        -e "s:\$^X:'$perl':g" \
+        `find . -name Makefile.PL -print`
 
     #   build and install GD glue module
     ( cd GD-%{V_gd}

@@ -60,40 +60,40 @@ AutoReqProv:  no
     %setup -q -n rt-%{V_real}
 
 %build
-    %{l_rpmtool} subst \
-        's;^\(PERL *= *\).*;\1%{l_prefix}/bin/perl;g' \
-        's;^\(BIN_OWNER *= *\).*;\1%{l_musr};g' \
-        's;^\(RTGROUP *= *\).*;\1%{l_mgrp};g' \
-        's;^\(LIBS_OWNER *= *\).*;\1%{l_musr};g' \
-        's;^\(LIBS_GROUP *= *\).*;\1%{l_mgrp};g' \
-        's;^\(RT_PATH *= *\).*;\1%{l_prefix}/share/rt;g' \
-        's;^\(RT_LIB_PATH *= *\).*;\1%{l_prefix}/share/rt;g' \
-        's;^\(RT_ETC_PATH *= *\).*;\1%{l_prefix}/etc/rt;g' \
-        's;^\(RT_BIN_PATH *= *\).*;\1%{l_prefix}/bin;g' \
-        's;^\(RT_MAN_PATH *= *\).*;\1%{l_prefix}/man;g' \
-        's;^\(MASON_LOCAL_HTML_PATH *= *\).*;\1%{l_prefix}/share/rt/mason;g' \
-        's;^\(MASON_DATA_PATH *= *\).*;\1%{l_prefix}/var/rt/mason-data;g' \
-        's;^\(MASON_SESSION_PATH *= *\).*;\1%{l_prefix}/var/rt/mason-session;g' \
-        's;^\(RT_LOG_PATH *= *\).*;\1%{l_prefix}/var/rt/log;g' \
-        's;^\(RT_MODPERL_HANDLER *= *\).*;\1%{l_prefix}/cgi/rt/webmux.pl;g' \
-        's;^\(RT_FASTCGI_HANDLER *= *\).*;\1%{l_prefix}/cgi/rt/mason_handler.fcgi;g' \
-        's;^\(RT_SPEEDYCGI_HANDLER *= *\).*;\1%{l_prefix}/cgi/rt/mason_handler.scgi;g' \
-        's;^\(DB_TYPE *= *\).*;\1mysql;g' \
-        's;^\(DB_HOST *= *\).*;\1localhost;g' \
-        's;^\(DB_PORT *= *\).*;\1;g' \
-        's;^\(DB_HOME *= *\).*;\1%{l_prefix};g' \
-        's;^\(DB_DBA *= *\).*;\1root;g' \
-        's;^\(DB_DBA_PASSWORD *= *\).*;\1XXX;g' \
-        's;^\(DB_RT_HOST *= *\).*;\1localhost;g' \
-        's;^\(DB_DATABASE *= *\).*;\1RT;g' \
-        's;^\(DB_RT_USER *= *\).*;\1RT;g' \
-        's;^\(DB_RT_PASS *= *\).*;\1XXX;g' \
-        's;^\(WEB_USER *= *\).*;\1%{l_nusr};g' \
-        's;^\(WEB_GROUP *= *\).*;\1%{l_ngrp};g' \
-        's;chown;true;g' \
-        's;chgrp;true;g' \
-        's;mkdir -p;%{l_shtool} mkdir -p;g' \
-        -- Makefile
+    %{l_shtool} subst \
+        -e 's;^\(PERL *= *\).*;\1%{l_prefix}/bin/perl;g' \
+        -e 's;^\(BIN_OWNER *= *\).*;\1%{l_musr};g' \
+        -e 's;^\(RTGROUP *= *\).*;\1%{l_mgrp};g' \
+        -e 's;^\(LIBS_OWNER *= *\).*;\1%{l_musr};g' \
+        -e 's;^\(LIBS_GROUP *= *\).*;\1%{l_mgrp};g' \
+        -e 's;^\(RT_PATH *= *\).*;\1%{l_prefix}/share/rt;g' \
+        -e 's;^\(RT_LIB_PATH *= *\).*;\1%{l_prefix}/share/rt;g' \
+        -e 's;^\(RT_ETC_PATH *= *\).*;\1%{l_prefix}/etc/rt;g' \
+        -e 's;^\(RT_BIN_PATH *= *\).*;\1%{l_prefix}/bin;g' \
+        -e 's;^\(RT_MAN_PATH *= *\).*;\1%{l_prefix}/man;g' \
+        -e 's;^\(MASON_LOCAL_HTML_PATH *= *\).*;\1%{l_prefix}/share/rt/mason;g' \
+        -e 's;^\(MASON_DATA_PATH *= *\).*;\1%{l_prefix}/var/rt/mason-data;g' \
+        -e 's;^\(MASON_SESSION_PATH *= *\).*;\1%{l_prefix}/var/rt/mason-session;g' \
+        -e 's;^\(RT_LOG_PATH *= *\).*;\1%{l_prefix}/var/rt/log;g' \
+        -e 's;^\(RT_MODPERL_HANDLER *= *\).*;\1%{l_prefix}/cgi/rt/webmux.pl;g' \
+        -e 's;^\(RT_FASTCGI_HANDLER *= *\).*;\1%{l_prefix}/cgi/rt/mason_handler.fcgi;g' \
+        -e 's;^\(RT_SPEEDYCGI_HANDLER *= *\).*;\1%{l_prefix}/cgi/rt/mason_handler.scgi;g' \
+        -e 's;^\(DB_TYPE *= *\).*;\1mysql;g' \
+        -e 's;^\(DB_HOST *= *\).*;\1localhost;g' \
+        -e 's;^\(DB_PORT *= *\).*;\1;g' \
+        -e 's;^\(DB_HOME *= *\).*;\1%{l_prefix};g' \
+        -e 's;^\(DB_DBA *= *\).*;\1root;g' \
+        -e 's;^\(DB_DBA_PASSWORD *= *\).*;\1XXX;g' \
+        -e 's;^\(DB_RT_HOST *= *\).*;\1localhost;g' \
+        -e 's;^\(DB_DATABASE *= *\).*;\1RT;g' \
+        -e 's;^\(DB_RT_USER *= *\).*;\1RT;g' \
+        -e 's;^\(DB_RT_PASS *= *\).*;\1XXX;g' \
+        -e 's;^\(WEB_USER *= *\).*;\1%{l_nusr};g' \
+        -e 's;^\(WEB_GROUP *= *\).*;\1%{l_ngrp};g' \
+        -e 's;chown;true;g' \
+        -e 's;chgrp;true;g' \
+        -e 's;mkdir -p;%{l_shtool} mkdir -p;g' \
+        Makefile
     %{l_make} %{l_mflags}
 
 %install

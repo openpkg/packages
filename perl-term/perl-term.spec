@@ -104,9 +104,9 @@ AutoReqProv:  no
 
     #   make sure our Perl is used
     chmod -R u+w .
-    %{l_rpmtool} subst \
-        "s:\$^X:'$perl':g" \
-        -- `find . -name Makefile.PL -print`
+    %{l_shtool} subst \
+        -e "s:\$^X:'$perl':g" \
+        `find . -name Makefile.PL -print`
 
     #   build Term::ReadKey
     ( cd TermReadKey-%{V_term_readkey}

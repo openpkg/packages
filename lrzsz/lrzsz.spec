@@ -66,9 +66,9 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_rpmtool} subst \
-        's;rm -f $(bindir);rm -f $(DESTDIR)/$(bindir);g' \
-        -- src/Makefile
+    %{l_shtool} subst \
+        -e 's;rm -f $(bindir);rm -f $(DESTDIR)/$(bindir);g' \
+        src/Makefile
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
         DESTDIR=$RPM_BUILD_ROOT

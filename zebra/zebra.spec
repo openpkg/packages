@@ -66,9 +66,9 @@ AutoReqProv:  no
 
 %build
     #   patch configure script for correct pid directory
-    %{l_rpmtool} subst \
-        's;^ac_piddir=\$ZEBRA_PID_DIR;ac_piddir=%{l_prefix}/var/zebra;' \
-        -- configure
+    %{l_shtool} subst \
+        -e 's;^ac_piddir=\$ZEBRA_PID_DIR;ac_piddir=%{l_prefix}/var/zebra;' \
+        configure
 
     #   configure package
     CC="%{l_cc}" \

@@ -94,28 +94,28 @@ AutoReqProv:  no
     cd obj
 
     #   redirect to temporary build root
-    %{l_rpmtool} subst -v -s \
-        "s;^\\(prefix[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
-        "s;^\\(exec_prefix[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
-        "s;^\\(gcc_gxx_include_dir[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/include/g++;" \
-        "s;^\\(gxx_include_dir[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/include/g++;" \
-        "s;^\\(glibcppinstalldir[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/include/g++;" \
-        "s;^\\(local_prefix[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/lib/gcc-lib;" \
-        -- `find . -name Makefile -type f -print`
+    %{l_shtool} subst -v -s \
+        -e "s;^\\(prefix[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
+        -e "s;^\\(exec_prefix[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
+        -e "s;^\\(gcc_gxx_include_dir[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/include/g++;" \
+        -e "s;^\\(gxx_include_dir[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/include/g++;" \
+        -e "s;^\\(glibcppinstalldir[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/include/g++;" \
+        -e "s;^\\(local_prefix[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/lib/gcc-lib;" \
+        `find . -name Makefile -type f -print`
 
     #   make sure the install procedure doesn't compile anything
     #   (or else we would have wrong paths hard-coded in the programs)
-    %{l_rpmtool} subst -v -s \
-        's;^install-cpp:.*;install-cpp:;' \
-        's;^install-common:.*;install-common: installdirs lang.install-common;' \
-        's;^install-driver:.*;install-driver:;' \
-        's;^install-libgcc:.*;install-libgcc: installdirs;' \
-        's;^install-build:.*;install-build:;' \
-        's;^install-collect2:.*;install-collect2: installdirs;' \
-        's;^install-assert-h:.*;install-assert-h: installdirs;' \
-        's;^install: stmp-dirs ./libgcc.a;install: stmp-dirs;' \
-        's;^\(install-.*:.*\) all *\(.*\)$;\1\2;' \
-        -- gcc/Makefile gcc/libgcc.mk gcc/*/Makefile
+    %{l_shtool} subst -v -s \
+        -e 's;^install-cpp:.*;install-cpp:;' \
+        -e 's;^install-common:.*;install-common: installdirs lang.install-common;' \
+        -e 's;^install-driver:.*;install-driver:;' \
+        -e 's;^install-libgcc:.*;install-libgcc: installdirs;' \
+        -e 's;^install-build:.*;install-build:;' \
+        -e 's;^install-collect2:.*;install-collect2: installdirs;' \
+        -e 's;^install-assert-h:.*;install-assert-h: installdirs;' \
+        -e 's;^install: stmp-dirs ./libgcc.a;install: stmp-dirs;' \
+        -e 's;^\(install-.*:.*\) all *\(.*\)$;\1\2;' \
+        gcc/Makefile gcc/libgcc.mk gcc/*/Makefile
 
     #   make sure the Makefiles are not re-generated
     for file in `find . -name config.status -print`; do

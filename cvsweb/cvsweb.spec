@@ -56,10 +56,10 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    %{l_rpmtool} subst \
-        's;#!/usr/bin/perl;#!%{l_prefix}/bin/perl;' \
-        's;/usr/local/etc/cvsweb/cvsweb.conf;!%{l_prefix}/etc/cvsweb/cvsweb.conf;' \
-        -- cvsweb.cgi
+    %{l_shtool} subst \
+        -e 's;#!/usr/bin/perl;#!%{l_prefix}/bin/perl;' \
+        -e 's;/usr/local/etc/cvsweb/cvsweb.conf;!%{l_prefix}/etc/cvsweb/cvsweb.conf;' \
+        cvsweb.cgi
 
 %install
     rm -rf $RPM_BUILD_ROOT

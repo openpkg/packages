@@ -71,9 +71,9 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix} \
           --program-suffix=-old
-      %{l_rpmtool} subst \
-          's;\(acdatadir = $(datadir)/autoconf\);\1/old;' \
-          -- Makefile
+      %{l_shtool} subst \
+          -e 's;\(acdatadir = $(datadir)/autoconf\);\1/old;' \
+          Makefile
       %{l_make} %{l_mflags} 
     )
     ( cd autoconf-%{V_latest}

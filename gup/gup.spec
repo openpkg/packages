@@ -54,12 +54,12 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    %{l_rpmtool} subst \
-        's;/usr/sbin/sendmail;%{l_prefix}/sbin/sendmail;' \
-        's;/var/lib/news;%{l_prefix}/var/gup;' \
-        's;"news";"postmaster";' \
-        's;USE_FLOCK;USE_DOTLOCK;' \
-        -- config.h
+    %{l_shtool} subst \
+        -e 's;/usr/sbin/sendmail;%{l_prefix}/sbin/sendmail;' \
+        -e 's;/var/lib/news;%{l_prefix}/var/gup;' \
+        -e 's;"news";"postmaster";' \
+        -e 's;USE_FLOCK;USE_DOTLOCK;' \
+        config.h
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
         P_CFLAGS="%{l_cflags -O}"

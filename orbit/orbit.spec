@@ -63,8 +63,8 @@ AutoReqProv:  no
         --with-glib-prefix=%{l_prefix} \
         --disable-shared \
         --disable-nls
-    %{l_rpmtool} subst \
-        's;^\(SUBDIRS.*\)test\(.*\)$;\1 \2;' -- Makefile
+    %{l_shtool} subst \
+        -e 's;^\(SUBDIRS.*\)test\(.*\)$;\1 \2;' Makefile
     %{l_make} %{l_mflags}
 
 %install

@@ -76,9 +76,9 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     ( cd samhain-%{version}
-      %{l_rpmtool} subst \
-          "s; %{l_prefix}; $RPM_BUILD_ROOT%{l_prefix};g" \
-          -- Makefile Makefile_D
+      %{l_shtool} subst \
+          -e "s; %{l_prefix}; $RPM_BUILD_ROOT%{l_prefix};g" \
+          Makefile Makefile_D
       %{l_make} %{l_mflags} install install-man
     )
     %{l_shtool} mkdir -f -p -m 755 \

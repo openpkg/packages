@@ -72,10 +72,10 @@ AutoReqProv:  no
         --enable-snmp \
         --disable-pam \
         --disable-nls
-    %{l_rpmtool} subst \
-        "s;/var/log;%{l_prefix}/var/radius/log;g" \
-        "s;/var/run;%{l_prefix}/var/radius/run;g" \
-        -- config.status config.cache
+    %{l_shtool} subst \
+        -e "s;/var/log;%{l_prefix}/var/radius/log;g" \
+        -e "s;/var/run;%{l_prefix}/var/radius/run;g" \
+        config.status config.cache
     ./config.status
     %{l_make} %{l_mflags -O}
 
@@ -85,10 +85,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/var/radius/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/radius/run
-    %{l_rpmtool} subst \
-        "s;%{l_prefix}/etc;$RPM_BUILD_ROOT%{l_prefix}/etc;g" \
-        "s;%{l_prefix}/var;$RPM_BUILD_ROOT%{l_prefix}/var;g" \
-        -- `find . -name Makefile -print`
+    %{l_shtool} subst \
+        -e "s;%{l_prefix}/etc;$RPM_BUILD_ROOT%{l_prefix}/etc;g" \
+        -e "s;%{l_prefix}/var;$RPM_BUILD_ROOT%{l_prefix}/var;g" \
+        `find . -name Makefile -print`
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \

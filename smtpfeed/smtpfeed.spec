@@ -74,9 +74,9 @@ AutoReqProv:  no
 
     #   build SMTPfeed
     ( cd smtpfeed-%{version}
-      %{l_rpmtool} subst \
-          's;smtpfeed 1.[0-9]*;smtpfeed %{version};' \
-          -- version.c
+      %{l_shtool} subst \
+          -e 's;smtpfeed 1.[0-9]*;smtpfeed %{version};' \
+          version.c
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       LDFLAGS="-L$fakesyslogdir" \

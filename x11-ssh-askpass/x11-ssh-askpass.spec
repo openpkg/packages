@@ -57,9 +57,9 @@ AutoReqProv:  no
 %build
     x11_bindir=`%{l_prefix}/etc/rc --query x11_bindir`
     PATH="$x11_bindir:$PATH"; export PATH
-    %{l_rpmtool} subst \
-        's;rgb:70/80/90;rgb:ff/33/33;g' \
-        -- SshAskpass-1337.ad
+    %{l_shtool} subst \
+        -e 's;rgb:70/80/90;rgb:ff/33/33;g' \
+        SshAskpass-1337.ad
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \

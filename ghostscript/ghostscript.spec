@@ -75,13 +75,13 @@ AutoReqProv:  no
         *-solaris* ) mtcflags=""; mtldflags="-lpthread" ;;
     esac
     cd gs%{version}
-    %{l_rpmtool} subst \
-         "s;^STDLIBS=-lpthread -lm;STDLIBS=$mtldflags -lm;" \
-         "s;^prefix = /usr/local;prefix = %{l_prefix};" \
-         "s;CC=gcc;CC=%{l_cc};" \
-         "s;GCFLAGS=.*(-f.*)\$;GCFLAGS=\$1;" \
-         "s;XCFLAGS=.*\$;XCFLAGS=$mtcflags;" \
-     -- src/unix-gcc.mak
+    %{l_shtool} subst \
+         -e "s;^STDLIBS=-lpthread -lm;STDLIBS=$mtldflags -lm;" \
+         -e "s;^prefix = /usr/local;prefix = %{l_prefix};" \
+         -e "s;CC=gcc;CC=%{l_cc};" \
+         -e "s;GCFLAGS=.*(-f.*)\$;GCFLAGS=\$1;" \
+         -e "s;XCFLAGS=.*\$;XCFLAGS=$mtcflags;" \
+         src/unix-gcc.mak
     %{l_make} %{l_mflags} -f src/unix-gcc.mak DEVICE_DEVS=""
 
 %install

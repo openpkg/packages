@@ -79,10 +79,10 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/sudo/log/
-    %{l_rpmtool} subst \
-        "s;-m 4111;-m 4511;" \
-        "s;-m 0111;-m 0511;" \
-        -- Makefile
+    %{l_shtool} subst \
+        -e "s;-m 4111;-m 4511;" \
+        -e "s;-m 0111;-m 0511;" \
+        Makefile
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \

@@ -66,8 +66,8 @@ AutoReqProv:  no
     %setup -q -n nmap-%{V_real}
 
 %build
-    %{l_rpmtool} subst "s;nmapfe;;g" -- configure
-    %{l_rpmtool} subst "s;nmapfe/nmapfe;;g" -- Makefile.in
+    %{l_shtool} subst -e "s;nmapfe;;g" configure
+    %{l_shtool} subst -e "s;nmapfe/nmapfe;;g" Makefile.in
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \

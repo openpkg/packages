@@ -63,12 +63,12 @@ AutoReqProv:  no
 
 %build
     ( cd uucp-%{version}
-      %{l_rpmtool} subst \
-          's;chown;true;g' \
-          's;owner = uucp;owner = %{l_musr};' \
-          's;\(sbindir = $(exec_prefix)\)/lib/uucp;\1/sbin;' \
-          's;/conf/uucp;/etc/uucp;' \
-          -- Makefile.in
+      %{l_shtool} subst \
+          -e 's;chown;true;g' \
+          -e 's;owner = uucp;owner = %{l_musr};' \
+          -e 's;\(sbindir = $(exec_prefix)\)/lib/uucp;\1/sbin;' \
+          -e 's;/conf/uucp;/etc/uucp;' \
+          Makefile.in
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \

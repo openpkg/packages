@@ -68,9 +68,9 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_rpmtool} subst -v \
-        "s;\\(prefix *= *\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
-        -- Makefile
+    %{l_shtool} subst -v \
+        -e "s;\\(prefix *= *\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
+        Makefile
     %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix} 
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true

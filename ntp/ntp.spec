@@ -72,9 +72,9 @@ AutoReqProv:  no
       CFLAGS="%{l_cflags -O}" \
       ./configure \
           --prefix=%{l_prefix}
-      %{l_rpmtool} subst \
-          's;\(CONFIG_FILE[^"]*"\)/etc/ntp.conf;\1%{l_prefix}/etc/ntp/ntp.conf;' \
-          -- include/ntp_config.h ntpdate/ntptime_config.c 
+      %{l_shtool} subst \
+          -e 's;\(CONFIG_FILE[^"]*"\)/etc/ntp.conf;\1%{l_prefix}/etc/ntp/ntp.conf;' \
+          include/ntp_config.h ntpdate/ntptime_config.c 
       %{l_make} %{l_mflags -O}
     )
 

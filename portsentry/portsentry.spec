@@ -56,13 +56,13 @@ AutoReqProv:  no
     %setup -q 
 
 %build
-    %{l_rpmtool} subst \
-        's;^\(.*CONFIG_FILE.*"\)[^"]*\("\);%{l_prefix}/etc/portsentry/portsentry.conf;' \
-        's;^\(.*WRAPPER_HOSTS_DENY.*"\)[^"]*\("\);%{l_prefix}/etc/portsentry/portsentry.deny;' \
-        -- portsentry_conf.h
-    %{l_rpmtool} subst \
-        's;/usr/local/psionic/portsentry/;%{l_prefix}/etc/portsentry/;g' \
-        -- portsentry.conf
+    %{l_shtool} subst \
+        -e 's;^\(.*CONFIG_FILE.*"\)[^"]*\("\);%{l_prefix}/etc/portsentry/portsentry.conf;' \
+        -e 's;^\(.*WRAPPER_HOSTS_DENY.*"\)[^"]*\("\);%{l_prefix}/etc/portsentry/portsentry.deny;' \
+        portsentry_conf.h
+    %{l_shtool} subst \
+        -e 's;/usr/local/psionic/portsentry/;%{l_prefix}/etc/portsentry/;g' \
+        portsentry.conf
     case "%{l_target}" in
         *-freebsd* ) os="freebsd" ;;
         *-solaris* ) os="solaris" ;;

@@ -51,7 +51,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q 
-    %{l_rpmtool} subst 's;dirname(;mydirname(;g' -- *.[ch]
+    %{l_shtool} subst -e 's;dirname(;mydirname(;g' *.[ch]
 
 %build
     CC="%{l_cc}" \

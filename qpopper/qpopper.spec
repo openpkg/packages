@@ -89,9 +89,9 @@ Provides:     POP
           --enable-nonauth-file=%{l_prefix}/etc/qpopper/users.deny \
           --with-openssl=%{l_prefix} \
           --disable-nls
-      %{l_rpmtool} subst \
-          's;\(MAIL_COMMAND[^"]*"\)[^"]*;\1%{l_prefix}/sbin/sendmail;' \
-          -- config.h
+      %{l_shtool} subst \
+          -e 's;\(MAIL_COMMAND[^"]*"\)[^"]*;\1%{l_prefix}/sbin/sendmail;' \
+          config.h
       %{l_make} %{l_mflags -O}
     )
 

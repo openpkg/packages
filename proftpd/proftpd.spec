@@ -73,9 +73,9 @@ AutoReqProv:  no
 
 %build
     #   make non-standard "rundir" the same as standard "sysconfdir"
-    %{l_rpmtool} subst \
-        's;^\(rundir=@localstatedir@\)/proftpd;\1;' \
-        -- Make.rules.in
+    %{l_shtool} subst \
+        -e 's;^\(rundir=@localstatedir@\)/proftpd;\1;' \
+        Make.rules.in
 
     #   configure the ProFTPd source tree
     CC="%{l_cc}" \
@@ -95,10 +95,10 @@ AutoReqProv:  no
 
     #   make sure the "install" procedure does not try
     #   to perform explicit ownership assignments
-    %{l_rpmtool} subst -v \
-        's;-o $(INSTALL_USER) -g $(INSTALL_GROUP);;g' \
-        's;chown;true;g' \
-        -- Makefile
+    %{l_shtool} subst -v \
+        -e 's;-o $(INSTALL_USER) -g $(INSTALL_GROUP);;g' \
+        -e 's;chown;true;g' \
+        Makefile
 
     #   perform the "install" procedure while redirecting
     #   it to the temporarily install area

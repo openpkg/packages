@@ -97,9 +97,9 @@ AutoReqProv:  no
 
     #   make sure our Perl is used
     chmod -R u+w .
-    %{l_rpmtool} subst \
-        "s:\$^X:'$perl':g" \
-        -- `find . -name Makefile.PL -print`
+    %{l_shtool} subst \
+        -e "s:\$^X:'$perl':g" \
+        `find . -name Makefile.PL -print`
 
     #   build Curses
     ( cd Curses-%{V_curses}
@@ -112,10 +112,10 @@ AutoReqProv:  no
       if [ -f hints/c-$hint.h ]; then
           cp hints/c-$hint.h c-config.h
       fi
-      %{l_rpmtool} subst \
-          's:my $inc;:my $inc = "-I%{l_prefix}/include -I%{l_prefix}/include/ncurses";:' \
-          's:my $libs;:my $libs = "-L%{l_prefix}/lib -lpanel -lmenu -lform -lncurses";:' \
-          -- Makefile.PL
+      %{l_shtool} subst \
+          -e 's:my $inc;:my $inc = "-I%{l_prefix}/include -I%{l_prefix}/include/ncurses";:' \
+          -e 's:my $libs;:my $libs = "-L%{l_prefix}/lib -lpanel -lmenu -lform -lncurses";:' \
+          Makefile.PL
       $perl Makefile.PL $perlargs PANELS MENUS FORMS
       $make $makeargs all
       $make $makeargs install
@@ -137,11 +137,11 @@ AutoReqProv:  no
 
     #   build Cdk
     ( cd cdk-perl-%{V_cdk_perl}
-      %{l_rpmtool} subst \
-          's;-L/usr/local/lib;-L%{l_prefix}/lib;' \
-          's;-I/usr/include/ncurses;-I%{l_prefix}/include/ncurses;' \
-          's;-I/usr/local/include/cdk;-I%{l_prefix}/include/cdk;' \
-          -- Makefile.PL
+      %{l_shtool} subst \
+          -e 's;-L/usr/local/lib;-L%{l_prefix}/lib;' \
+          -e 's;-I/usr/include/ncurses;-I%{l_prefix}/include/ncurses;' \
+          -e 's;-I/usr/local/include/cdk;-I%{l_prefix}/include/cdk;' \
+          Makefile.PL
       $perl Makefile.PL $perlargs
       $make $makeargs all
       $make $makeargs install

@@ -310,8 +310,8 @@ AutoReqProv:  no
       mkdir $RPM_BUILD_ROOT%{l_prefix}/perl5
       mv $RPM_BUILD_ROOT%{l_prefix}/lib/* $RPM_BUILD_ROOT%{l_prefix}/perl5/
       mv $RPM_BUILD_ROOT%{l_prefix}/perl5 $RPM_BUILD_ROOT%{l_prefix}/lib/
-      %{l_rpmtool} subst "s;^\\(PERL = \\).*;\\1 $perl;" \
-          -- ../apache_%{V_apache}/src/modules/perl/mod_perl.config
+      %{l_shtool} subst -e "s;^\\(PERL = \\).*;\\1 $perl;" \
+          ../apache_%{V_apache}/src/modules/perl/mod_perl.config
     )
 %endif
 %if "%{mod_php}" == "yes"
@@ -374,10 +374,10 @@ AutoReqProv:  no
           --disable-shared \
           --enable-track-vars
       %{l_make} %{l_mflags} 
-      %{l_rpmtool} subst \
-          "s;^\\(EXTENSION_DIR = \\)\\(%{l_prefix}\\);\\1$RPM_BUILD_ROOT\\2;" \
-          "s;^\\(PEAR_INSTALLDIR = \\)\\(%{l_prefix}\\);\\1$RPM_BUILD_ROOT\\2;" \
-          -- config_vars.mk
+      %{l_shtool} subst \
+          -e "s;^\\(EXTENSION_DIR = \\)\\(%{l_prefix}\\);\\1$RPM_BUILD_ROOT\\2;" \
+          -e "s;^\\(PEAR_INSTALLDIR = \\)\\(%{l_prefix}\\);\\1$RPM_BUILD_ROOT\\2;" \
+          config_vars.mk
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
     )
@@ -420,7 +420,7 @@ AutoReqProv:  no
 %if "%{mod_zmod}" == "yes"
     ( cd src
       mkdir ../apache_%{V_apache}/src/modules/zmod
-      %{l_rpmtool} subst 's;"compat.h";"ap_compat.h";' -- modules/zmod/mod_zmod.c
+      %{l_shtool} subst -e 's;"compat.h";"ap_compat.h";' modules/zmod/mod_zmod.c
       cp modules/zmod/* ../apache_%{V_apache}/src/modules/zmod/
     )
 %endif

@@ -67,10 +67,10 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_rpmtool} subst \
-        "s;^\\(prefix[ 	]*=[ 	]*\\)%{l_prefix}.*$;\\1$RPM_BUILD_ROOT%{l_prefix};" \
-        "s;^\\(sysconfdir[ 	]*=[ 	]*\\)%{l_prefix}.*$;\\1$RPM_BUILD_ROOT%{l_prefix}/etc/wget;" \
-        -- Makefile */Makefile
+    %{l_shtool} subst \
+        -e "s;^\\(prefix[ 	]*=[ 	]*\\)%{l_prefix}.*$;\\1$RPM_BUILD_ROOT%{l_prefix};" \
+        -e "s;^\\(sysconfdir[ 	]*=[ 	]*\\)%{l_prefix}.*$;\\1$RPM_BUILD_ROOT%{l_prefix}/etc/wget;" \
+        Makefile */Makefile
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/wget
     %{l_make} %{l_mflags} install
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

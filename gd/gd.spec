@@ -56,14 +56,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q 
-    %{l_rpmtool} subst \
-        's;default:.*;all: libgd.a $(PROGRAMS);' \
-        's;install:.*;install:;' \
-        's;--verbose;;' \
-        -- Makefile
-    %{l_rpmtool} subst \
-        's;^\(#define DEFAULT_FONTPATH\).*$;\1 "%{l_prefix}/share/fonts/truetype";' \
-        -- gd.h
+    %{l_shtool} subst \
+        -e 's;default:.*;all: libgd.a $(PROGRAMS);' \
+        -e 's;install:.*;install:;' \
+        -e 's;--verbose;;' \
+        Makefile
+    %{l_shtool} subst \
+        -e 's;^\(#define DEFAULT_FONTPATH\).*$;\1 "%{l_prefix}/share/fonts/truetype";' \
+        gd.h
 
 %build
     %{l_make} %{l_mflags} \

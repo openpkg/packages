@@ -53,9 +53,9 @@ AutoReqProv:  no
     %setup -q -n links-%{version}
 
 %build
-    %{l_rpmtool} subst \
-        's;/usr/local/openssl;%{l_prefix};' \
-        -- configure
+    %{l_shtool} subst \
+        -e 's;/usr/local/openssl;%{l_prefix};' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
     CPPFLAGS="-I%{l_prefix}/include" \

@@ -85,16 +85,16 @@ Provides:     MTA
       echo "PERL_COMMAND=%{l_prefix}/bin/perl"
       echo "CHOWN_COMMAND=true"
     ) >>Local/Makefile
-    %{l_rpmtool} subst \
-        's;^\(BIN_DIRECTORY=\).*;\1%{l_prefix}/bin;' \
-        's;^\(COMPRESS_COMMAND=\).*;\1%{l_prefix}/bin/gzip;' \
-        's;^\(ZCAT_COMMAND=\).*;\1%{l_prefix}/bin/zcat;' \
-        's;^\(CONFIGURE_FILE=\).*;\1%{l_prefix}/etc/exim/exim.conf;' \
-        's;^\(EXIM_MONITOR=.*\);#\1;' \
-        -- Local/Makefile
-    %{l_rpmtool} subst \
-        's;^\(CHOWN_COMMAND=\).*;\1true;' \
-        -- OS/Makefile-`uname`
+    %{l_shtool} subst \
+        -e 's;^\(BIN_DIRECTORY=\).*;\1%{l_prefix}/bin;' \
+        -e 's;^\(COMPRESS_COMMAND=\).*;\1%{l_prefix}/bin/gzip;' \
+        -e 's;^\(ZCAT_COMMAND=\).*;\1%{l_prefix}/bin/zcat;' \
+        -e 's;^\(CONFIGURE_FILE=\).*;\1%{l_prefix}/etc/exim/exim.conf;' \
+        -e 's;^\(EXIM_MONITOR=.*\);#\1;' \
+        Local/Makefile
+    %{l_shtool} subst \
+        -e 's;^\(CHOWN_COMMAND=\).*;\1true;' \
+        OS/Makefile-`uname`
     make="%{l_make}"
     mflags="%{l_mflags}"
     case "%{l_target}" in
@@ -105,14 +105,14 @@ Provides:     MTA
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_rpmtool} subst -s \
-        "s;^\\(BIN_DIRECTORY=*\\).*\\(%{l_prefix}/.*\\)$;\\1$RPM_BUILD_ROOT\\2;" \
-        "s;^\\(CONFIGURE_FILE=\\).*\\(%{l_prefix}/.*\\)$;\\1$RPM_BUILD_ROOT\\2;" \
-        "s;^\\(SPOOL_DIRECTORY=\\).*\\(%{l_prefix}/.*\\)$;\\1$RPM_BUILD_ROOT\\2;" \
-        "s;^\\(INFO_DIRECTORY=\\).*\\(%{l_prefix}/.*\\)$;\\1$RPM_BUILD_ROOT\\2;" \
-        "s;^\\(LOG_FILE_PATH=\\).*\\(%{l_prefix}/.*\\)$;\\1$RPM_BUILD_ROOT\\2;" \
-        "s;^\\(PID_FILE_PATH=\\).*\\(%{l_prefix}/.*\\)$;\\1$RPM_BUILD_ROOT\\2;" \
-        -- Local/Makefile
+    %{l_shtool} subst -s \
+        -e "s;^\\(BIN_DIRECTORY=*\\).*\\(%{l_prefix}/.*\\)$;\\1$RPM_BUILD_ROOT\\2;" \
+        -e "s;^\\(CONFIGURE_FILE=\\).*\\(%{l_prefix}/.*\\)$;\\1$RPM_BUILD_ROOT\\2;" \
+        -e "s;^\\(SPOOL_DIRECTORY=\\).*\\(%{l_prefix}/.*\\)$;\\1$RPM_BUILD_ROOT\\2;" \
+        -e "s;^\\(INFO_DIRECTORY=\\).*\\(%{l_prefix}/.*\\)$;\\1$RPM_BUILD_ROOT\\2;" \
+        -e "s;^\\(LOG_FILE_PATH=\\).*\\(%{l_prefix}/.*\\)$;\\1$RPM_BUILD_ROOT\\2;" \
+        -e "s;^\\(PID_FILE_PATH=\\).*\\(%{l_prefix}/.*\\)$;\\1$RPM_BUILD_ROOT\\2;" \
+        Local/Makefile
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/bin \

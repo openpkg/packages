@@ -53,16 +53,16 @@ AutoReqProv:  no
     specifically designed to trivialize the construction of compilation rules.
 
 %prep
-%setup -q -n xmake
+    %setup -q -n xmake
 
 %build
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}"
-    %{l_rpmtool} subst \
-        's;cc;%{l_cc};g' \
-        's;^\(\.set CFLAGS\).*;\1 %{l_cflags -O};' \
-        -- XMakefile
+    %{l_shtool} subst \
+        -e 's;cc;%{l_cc};g' \
+        -e 's;^\(\.set CFLAGS\).*;\1 %{l_cflags -O};' \
+        XMakefile
     ./xmake -f XMakefile
 
 %install

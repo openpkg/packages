@@ -70,7 +70,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man \
         $RPM_BUILD_ROOT%{l_prefix}/share
-    %{l_rpmtool} subst 's;install ;%{l_shtool} install ;g' -- Makefile.unix
+    %{l_shtool} subst -e 's;install ;%{l_shtool} install ;g' Makefile.unix
     %{l_make} %{l_mflags} -f Makefile.unix \
         PERL="%{l_prefix}/bin/perl" \
         CC="%{l_cc}" \

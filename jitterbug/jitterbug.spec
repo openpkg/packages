@@ -62,9 +62,9 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/jitterbug
-    %{l_rpmtool} subst \
-        's;^\(LIBS *=.*\)$;\1 -L%{l_prefix}/lib -lz;' \
-        -- Makefile
+    %{l_shtool} subst \
+        -e 's;^\(LIBS *=.*\)$;\1 -L%{l_prefix}/lib -lz;' \
+        Makefile
     %{l_make} %{l_mflags -O}
 
 %install
@@ -75,19 +75,19 @@ AutoReqProv:  no
     ( cd config
       l_hostname=`%{l_shtool} echo -e %h`
       l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
-      %{l_rpmtool} subst -v \
-          "s;@l_hostname@;$l_hostname;g" \
-          "s;@l_domainname@;$l_domainname;g" \
-          's;@l_prefix@;%{l_prefix};g' \
-          's;@l_musr@;%{l_musr};g' \
-          's;@l_muid@;%{l_muid};g' \
-          's;@l_mgrp@;%{l_mgrp};g' \
-          's;@l_mgid@;%{l_mgid};g' \
-          's;@l_nusr@;%{l_nusr};g' \
-          's;@l_nuid@;%{l_nuid};g' \
-          's;@l_ngrp@;%{l_ngrp};g' \
-          's;@l_ngid@;%{l_ngid};g' \
-          -- `find . -type f -print`
+      %{l_shtool} subst -v \
+          -e "s;@l_hostname@;$l_hostname;g" \
+          -e "s;@l_domainname@;$l_domainname;g" \
+          -e 's;@l_prefix@;%{l_prefix};g' \
+          -e 's;@l_musr@;%{l_musr};g' \
+          -e 's;@l_muid@;%{l_muid};g' \
+          -e 's;@l_mgrp@;%{l_mgrp};g' \
+          -e 's;@l_mgid@;%{l_mgid};g' \
+          -e 's;@l_nusr@;%{l_nusr};g' \
+          -e 's;@l_nuid@;%{l_nuid};g' \
+          -e 's;@l_ngrp@;%{l_ngrp};g' \
+          -e 's;@l_ngid@;%{l_ngid};g' \
+          `find . -type f -print`
       rm -rf */*.orig */.[a-z]*.orig >/dev/null 2>&1 || true
       %{l_shtool} mkdir -f -p -m 755 \
           $RPM_BUILD_ROOT%{l_prefix}/etc/jitterbug

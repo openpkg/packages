@@ -60,9 +60,9 @@ AutoReqProv:  no
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
-    %{l_rpmtool} subst \
-        's;-g -O -Usun -DSVR4;-g -Usun -DSVR4;g' \
-        -- makefile
+    %{l_shtool} subst \
+        -e 's;-g -O -Usun -DSVR4;-g -Usun -DSVR4;g' \
+        makefile
     case "%{l_target}" in
         *-freebsd*    ) os="freebsd4"   ;;
         *-solaris2.7* ) os="solaris7g"  ;;

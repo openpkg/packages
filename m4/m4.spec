@@ -57,9 +57,9 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    %{l_rpmtool} subst -v \
-        "s;/usr/bin/perl;%{l_prefix}/bin/perl;g" \
-        -- doc/helptoman.pl
+    %{l_shtool} subst -v \
+        -e "s;/usr/bin/perl;%{l_prefix}/bin/perl;g" \
+        doc/helptoman.pl
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \

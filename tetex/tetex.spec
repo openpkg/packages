@@ -121,7 +121,7 @@ AutoReqProv:  no
     )
 
     #   minor fixes to the teTeX sources
-    %{l_rpmtool} subst "s;\|O_SYNC;;g" -- libs/libwww/HTMemLog.c
+    %{l_shtool} subst -e "s;\|O_SYNC;;g" libs/libwww/HTMemLog.c
 
 %build
     #   we cannot use %{l_make}, because teTeX dislikes absolute
@@ -134,9 +134,9 @@ AutoReqProv:  no
     #   performs the run-time searches). This way we get all the magic
     #   of the teTeX build system without problems, but still make sure
     #   that the built-in paths are correct.
-    %{l_rpmtool} subst -s -v \
-        's;^vartexfonts =.*;vartexfonts = %{l_prefix}/var/tetex/fonts;' \
-        -- texk/make/paths.mk 
+    %{l_shtool} subst -s -v \
+        -e 's;^vartexfonts =.*;vartexfonts = %{l_prefix}/var/tetex/fonts;' \
+        texk/make/paths.mk 
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -154,9 +154,9 @@ AutoReqProv:  no
         --disable-multiplatform \
         --enable-gf
     ( cd texk/kpathsea
-      %{l_rpmtool} subst -v \
-          "s;$RPM_BUILD_ROOT%{l_prefix};%{l_prefix};" \
-          -- `find . -type f -print`
+      %{l_shtool} subst -v \
+          -e "s;$RPM_BUILD_ROOT%{l_prefix};%{l_prefix};" \
+          `find . -type f -print`
       make %{l_mflags} all
     )
 
@@ -189,9 +189,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/tetex/fonts
 
     #   adjust paths in manual pages
-    %{l_rpmtool} subst -s -v \
-        "s;$RPM_BUILD_ROOT%{l_prefix};%{l_prefix};g" \
-        -- $RPM_BUILD_ROOT%{l_prefix}/man/man1/*.1
+    %{l_shtool} subst -s -v \
+        -e "s;$RPM_BUILD_ROOT%{l_prefix};%{l_prefix};g" \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/*.1
 
     #   cleanup the installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/install-info

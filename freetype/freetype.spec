@@ -81,9 +81,9 @@ AutoReqProv:  no
     )
     ( cd freetype-%{V_two}
       %{l_make} %{l_mflags} install
-      %{l_rpmtool} subst \
-          's;^\(prefix=\).*;\1%{l_prefix};' \
-          -- $RPM_BUILD_ROOT%{l_prefix}/bin/freetype-config
+      %{l_shtool} subst \
+          -e 's;^\(prefix=\).*;\1%{l_prefix};' \
+          $RPM_BUILD_ROOT%{l_prefix}/bin/freetype-config
       rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/*.orig
     )
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

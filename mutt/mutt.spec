@@ -100,7 +100,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_rpmtool} subst "s;chmod 2755;true;" "s;chgrp mail;true;" -- Makefile
+    %{l_shtool} subst -e "s;chmod 2755;true;" "s;chgrp mail;true;" Makefile
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/mutt/[A-Za-d]*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/mutt/html

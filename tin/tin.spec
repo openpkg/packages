@@ -51,7 +51,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_rpmtool} subst 's;strcasestr;my_strcasestr;' -- */*.[ch]
+    %{l_shtool} subst -e 's;strcasestr;my_strcasestr;' */*.[ch]
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH

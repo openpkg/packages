@@ -59,7 +59,7 @@ AutoReqProv:  no
     LDFLAGS="-L%{l_prefix}/lib" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_rpmtool} subst 's;-I/usr/include;;' 's;-L/usr/lib;;' -- Makefile
+    %{l_shtool} subst -e 's;-I/usr/include;;' 's;-L/usr/lib;;' Makefile
     %{l_make} %{l_mflags -O}
 
 %install

@@ -58,9 +58,9 @@ AutoReqProv:  no
     %setup -q 
 
 %build
-    %{l_rpmtool} subst -s \
-        's;^\(SIEGERC.*=\).*;\1 $(sysconfdir)/siegerc;' \
-        -- doc/Makefile.in
+    %{l_shtool} subst -s \
+        -e 's;^\(SIEGERC.*=\).*;\1 $(sysconfdir)/siegerc;' \
+        doc/Makefile.in
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
     LDFLAGS="-L%{l_prefix}/lib" \

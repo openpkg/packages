@@ -62,7 +62,7 @@ AutoReqProv:  no
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
     chmod -R u+w .
-    %{l_rpmtool} subst "s;<malloc.h>;<stdlib.h>;" -- *.[ch]
+    %{l_shtool} subst -e "s;<malloc.h>;<stdlib.h>;" *.[ch]
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \

@@ -72,7 +72,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     eval `%{l_prefix}/bin/perl -V:installarchlib`
     installarchlib=`echo $installarchlib | sed -e "s;^%{l_prefix};;"`
-    %{l_rpmtool} subst "s;/lib/perl;$installarchlib;g" -- Makefile
+    %{l_shtool} subst -e "s;/lib/perl;$installarchlib;g" Makefile
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/contrib

@@ -53,14 +53,15 @@ AutoReqProv:  no
     %setup -q -n antiword.%{version}
 
 %build
-    %{l_rpmtool} subst 's;".antiword";"antiword";g' -- antiword.h
-    %{l_rpmtool} subst \
-        's;const char.*szHome;const char *szHome = "%{l_prefix}/share";g' \
-        -- fonts_u.c options.c
-    %{l_rpmtool} subst \
-        's;szHome = szGetHomeDirectory()\;;;g' \
-        -- fonts_u.c options.c
-#sleep 120
+    %{l_shtool} subst \
+        -e 's;".antiword";"antiword";g' \
+        antiword.h
+    %{l_shtool} subst \
+        -e 's;const char.*szHome;const char *szHome = "%{l_prefix}/share";g' \
+        fonts_u.c options.c
+    %{l_shtool} subst \
+        -e 's;szHome = szGetHomeDirectory()\;;;g' \
+        fonts_u.c options.c
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     %{l_make} %{l_mflags -O} antiword

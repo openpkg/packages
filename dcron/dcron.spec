@@ -58,12 +58,12 @@ AutoReqProv:  no
     %patch -p1
 
 %build
-    %{l_rpmtool} subst \
-        's;/var/spool/cron/crontabs;%{l_prefix}/var/dcron/crontabs;' \
-        's;/usr/lib/sendmail;%{l_prefix}/sbin/sendmail;' \
-        's;/usr/bin/vi;%{l_prefix}/bin/vi;' \
-        's;/var/run/dcron.pid;%{l_prefix}/var/dcron/dcron.pid;' \
-        -- defs.h
+    %{l_shtool} subst \
+        -e 's;/var/spool/cron/crontabs;%{l_prefix}/var/dcron/crontabs;' \
+        -e 's;/usr/lib/sendmail;%{l_prefix}/sbin/sendmail;' \
+        -e 's;/usr/bin/vi;%{l_prefix}/bin/vi;' \
+        -e 's;/var/run/dcron.pid;%{l_prefix}/var/dcron/dcron.pid;' \
+        defs.h
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags}"

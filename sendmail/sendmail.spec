@@ -101,9 +101,9 @@ Provides:     MTA
 
       #   indicate with a plus sign that we use a patched version
       chmod u+w sendmail/version.c
-      %{l_rpmtool} subst \
-          's;\(Version\[\][^"]*\)"[^"]*";\1"%{V_sendmail}+";' \
-          -- sendmail/version.c
+      %{l_shtool} subst \
+          -e 's;\(Version\[\][^"]*\)"[^"]*";\1"%{V_sendmail}+";' \
+          sendmail/version.c
 
       #   configure Sendmail
       (   echo "define(\`confMAPDEF', \`-DMAP_REGEX')dnl"
@@ -180,15 +180,15 @@ Provides:     MTA
              grep "^${myusr}:" | awk -F: '{ print $4; }' | head -1`
       mygrp=`(cat /etc/group; ypcat group) 2>/dev/null |\
              grep ":${mygrp}:" | awk -F: '{ print $1; }' | head -1`
-      %{l_rpmtool} subst \
-          "s;^\\(SBINOWN.*=\\).*;\\1 $myusr;" \
-          "s;^\\(SBINGRP.*=\\).*;\\1 $mygrp;" \
-          "s;^\\(UBINOWN.*=\\).*;\\1 $myusr;" \
-          "s;^\\(UBINGRP.*=\\).*;\\1 $mygrp;" \
-          "s;^\\(MANOWN.*=\\).*;\\1 $myusr;" \
-          "s;^\\(MANGRP.*=\\).*;\\1 $mygrp;" \
-          's;ln -s *;$(LN) $(LNOPTS) $(DESTDIR);' \
-          -- Makefile */Makefile */*/Makefile
+      %{l_shtool} subst \
+          -e "s;^\\(SBINOWN.*=\\).*;\\1 $myusr;" \
+          -e "s;^\\(SBINGRP.*=\\).*;\\1 $mygrp;" \
+          -e "s;^\\(UBINOWN.*=\\).*;\\1 $myusr;" \
+          -e "s;^\\(UBINGRP.*=\\).*;\\1 $mygrp;" \
+          -e "s;^\\(MANOWN.*=\\).*;\\1 $myusr;" \
+          -e "s;^\\(MANGRP.*=\\).*;\\1 $mygrp;" \
+          -e 's;ln -s *;$(LN) $(LNOPTS) $(DESTDIR);' \
+          Makefile */Makefile */*/Makefile
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
       mv $RPM_BUILD_ROOT%{l_prefix}/bin/rmail \
          $RPM_BUILD_ROOT%{l_prefix}/sbin/rmail

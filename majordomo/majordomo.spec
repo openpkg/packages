@@ -53,15 +53,15 @@ AutoReqProv:  no
     %setup -q 
 
 %build
-    %{l_rpmtool} subst \
-        's;^\(PERL =\).*;\1 %{l_prefix}/bin/perl;' \
-        's;^\(CC =\).*;\1 %{l_prefix}/bin/gcc;' \
-        's;^\(W_HOME =\).*;\1 %{l_prefix};' \
-        's;^\(W_USER =\).*;\1 %{l_muid};' \
-        's;^\(W_GROUP =\).*;\1 %{l_mgid};' \
-        's;^\(W_SHELL =\).*;\1 %{l_prefix}/bin/bash;' \
-        's;^\(TMPDIR =\).*;\1 %{l_prefix}/var/majordomo/tmp;' \
-        -- Makefile
+    %{l_shtool} subst \
+        -e 's;^\(PERL =\).*;\1 %{l_prefix}/bin/perl;' \
+        -e 's;^\(CC =\).*;\1 %{l_prefix}/bin/gcc;' \
+        -e 's;^\(W_HOME =\).*;\1 %{l_prefix};' \
+        -e 's;^\(W_USER =\).*;\1 %{l_muid};' \
+        -e 's;^\(W_GROUP =\).*;\1 %{l_mgid};' \
+        -e 's;^\(W_SHELL =\).*;\1 %{l_prefix}/bin/bash;' \
+        -e 's;^\(TMPDIR =\).*;\1 %{l_prefix}/var/majordomo/tmp;' \
+        Makefile
     %{l_make} %{l_mflags -O} wrapper
 
 %install

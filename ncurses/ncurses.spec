@@ -91,7 +91,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_rpmtool} subst "s;ln -s;ln;g" -- man/edit_man.sh
+    %{l_shtool} subst -e "s;ln -s;ln;g" man/edit_man.sh
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ( 
       cd $RPM_BUILD_ROOT%{l_prefix}/man

@@ -53,10 +53,10 @@ AutoReqProv:  no
     %setup -q 
 
 %build
-    %{l_rpmtool} subst \
-        's;/bin/sh;%{l_prefix}/bin/bash;g' \
-        's;awk;%{l_prefix}/bin/gawk;g' \
-        -- txt2man
+    %{l_shtool} subst \
+        -e 's;/bin/sh;%{l_prefix}/bin/bash;g' \
+        -e 's;awk;%{l_prefix}/bin/gawk;g' \
+        txt2man
     ./txt2man -h | ./txt2man >txt2man.1
 
 %install

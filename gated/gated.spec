@@ -68,9 +68,9 @@ AutoReqProv:  no
       echo 'ac_cv_dir_DUMPDIR=${ac_cv_dir_DUMPDIR=%{l_prefix}/var/gated}'
       echo 'ac_cv_dir_SBINDIR=${ac_cv_dir_SBINDIR=%{l_prefix}/sbin}'
     ) >config.cache
-    %{l_rpmtool} subst \
-        's;/etc/\(.\)s.conf;%{l_prefix}/etc/gated/\1s.conf;' \
-        -- src/gated/paths.h.in
+    %{l_shtool} subst \
+        -e 's;/etc/\(.\)s.conf;%{l_prefix}/etc/gated/\1s.conf;' \
+        src/gated/paths.h.in
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
