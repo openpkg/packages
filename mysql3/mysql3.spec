@@ -77,7 +77,7 @@ Conflicts:    mysql
     %setup -q -n mysql-%{version}
     %patch -p0
     #   fix broken conftest
-    %{l_shtool} -e \
+    %{l_shtool} subst \
         -e 's; close(file); fclose(file);g' \
         configure
 
