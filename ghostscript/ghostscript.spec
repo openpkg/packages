@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20040429
+Release:      20040602
 
 #   package options
 %option       with_x11     yes
@@ -82,7 +82,7 @@ AutoReqProv:  no
     prog ghostscript = {
         version   = %{version}
         url       = ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/
-        regex     = gs(\d+)
+        regex     = gs(8[12]\d|9\d\d)
         url       = ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs__NEWVER__/
         regex     = ghostscript-(__VER__)\.tar\.bz2
     }
