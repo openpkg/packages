@@ -83,6 +83,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/radius/raddb \
         $RPM_BUILD_ROOT%{l_prefix}/var/radius/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/radius/run
     %{l_shtool} subst \
