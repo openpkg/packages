@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.2
 %define       V_vs  62
-%define       V_pl  225
+%define       V_pl  238
 
 #   package information
 Name:         vim
@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20040205
+Release:      20040206
 
 #   package options
 %option       with_x11        no
@@ -280,6 +280,19 @@ Patch222:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.222
 Patch223:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.223
 Patch224:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.224
 Patch225:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.225
+Patch226:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.226
+Patch227:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.227
+Patch228:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.228
+Patch229:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.229
+Patch230:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.230
+Patch231:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.231
+Patch232:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.232
+Patch233:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.233
+Patch234:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.234
+Patch235:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.235
+Patch236:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.236
+Patch237:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.237
+Patch238:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.238
 
 #   build information
 Prefix:       %{l_prefix}
@@ -312,27 +325,27 @@ AutoReqProv:  no
 
 %track
     prog vim:patchlevel = {
-        version   = 6.2.225
+        version   = %{V_vl}.%{V_pl}
         url       = ftp://ftp.vim.org/pub/vim/patches/
         regex     = (\d+\.\d+\.\d+)
     }
     prog vim:rt1 = {
-        version   = 6.2
+        version   = %{V_vl}
         url       = ftp://ftp.vim.org/pub/vim/unix/
         regex     = vim-(\d+.\d+)-rt1\.tar\.gz
     }
     prog vim:rt2 = {
-        version   = 6.2
+        version   = %{V_vl}
         url       = ftp://ftp.vim.org/pub/vim/unix/
         regex     = vim-(\d+.\d+)-rt2\.tar\.gz
     }
     prog vim:src1 = {
-        version   = 6.2
+        version   = %{V_vl}
         url       = ftp://ftp.vim.org/pub/vim/unix/
         regex     = vim-(\d+.\d+)-src1\.tar\.gz
     }
     prog vim:src2 = {
-        version   = 6.2
+        version   = %{V_vl}
         url       = ftp://ftp.vim.org/pub/vim/unix/
         regex     = vim-(\d+.\d+)-src2\.tar\.gz
     }
