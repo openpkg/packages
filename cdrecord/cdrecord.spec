@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Disk
 License:      GPL
-Version:      2.0
-Release:      20030516
+Version:      2.00.3
+Release:      20030529
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{version}.tar.gz
-Patch0:       cdrecord.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +52,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n cdrtools-%{version}
-    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \
