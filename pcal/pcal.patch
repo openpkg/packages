@@ -1,0 +1,28 @@
+--- pcal.man.orig	Wed Feb  9 17:06:23 2000
++++ pcal.man	Fri Feb 21 20:46:31 2003
+@@ -443,14 +443,14 @@
+ `&#NNN;' (NNN = any three decimal digits) are also supported.  These will
+ be propagated intact (be sure to escape the `#' in `&#NNN;') if the output
+ is specified as HTML (see the
+-.B -\H
++.B \-H
+ flag); otherwise they will be converted to their ASCII equivalents.  This
+ allows a common date file to be used regardless of whether the desired
+ output format is HTML, PostScript, or
+ Un*x
+ .I "calendar(1)"
+ (see the
+-.B -\c
++.B \-c
+ flag) input.
+ .PP
+ Lines in the
+@@ -538,7 +538,7 @@
+ .BR include .
+ Note that these are not preceded by `#' as they are in C.
+ Symbol names defined using these keywords (or via the 
+-.B -D
++.B \-D
+ option) are case-insensitive.
+ It is not an error to
+ .BR undef

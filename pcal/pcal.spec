@@ -37,6 +37,7 @@ Release:      20030221
 
 #   list of sources
 Source0:      http://fronzek.akshor.com/pcal/pcal-%{version}.tar.gz
+Patch0:       pcal.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,6 +53,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \
