@@ -9,3 +9,15 @@
      db_check(dblib) and break
    end
  end
+Index: configure
+--- configure.orig	2004-12-25 03:24:04 +0100
++++ configure	2005-03-17 13:07:01 +0100
+@@ -13991,7 +13991,7 @@
+                         rb_cv_dlopen=yes ;;
+ 	esix*|uxpds*) 	: ${LDSHARED="ld -G"}
+ 			rb_cv_dlopen=yes ;;
+-	osf*) 		: ${LDSHARED="ld -shared -expect_unresolved \"*\""}
++	osf*) 		: ${LDSHARED="ld -shared -expect_unresolved -oldstyle_liblookup \"*\""}
+ 			rb_cv_dlopen=yes ;;
+ 	bsdi3*) 	case "$CC" in
+ 			*shlicc*)	: ${LDSHARED="$CC -r"}
