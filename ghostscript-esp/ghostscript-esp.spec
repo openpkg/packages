@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      %{V_espgs}
-Release:      20030617
+Release:      20030709
 
 #   package options
 %option       with_cups no
@@ -52,12 +52,12 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, gcc
 BuildPreReq:  glib, zlib, jpeg, png
-%if "%{with_cpus}" == "yes"
+%if "%{with_cups}" == "yes"
 BuildPreReq:  cups
 %endif
 PreReq:       OpenPKG, openpkg >= 20030103, X11
 PreReq:       glib, zlib, jpeg, png
-%if "%{with_cpus}" == "yes"
+%if "%{with_cups}" == "yes"
 PreReq:       cups
 %endif
 AutoReq:      no
@@ -94,7 +94,7 @@ AutoReqProv:  no
         --disable-cups \
 %endif
         --with-ijs
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
