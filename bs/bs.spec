@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_major 0.97
-%define       V_patch p2
+%define       V_major 0.98
+%define       V_patch b5
 
 #   package information
 Name:         bs
@@ -37,7 +37,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      GNU
 Version:      %{V_major}%{V_patch}
-Release:      20030723
+Release:      20030822
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
     Sister instances or foreign network monitors.
 
 %prep
-    %setup -q -n bs-%{V_major}
+    %setup -q
 
 %build
 
@@ -94,8 +94,10 @@ AutoReqProv:  no
     find $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins -type f -exec chmod 644 {} \;
 
     #   perform standard installation procedure
+    ./configure \
+        --prefix=%{l_prefix}/libexec/bs
     %{l_make} %{l_mflags} install \
-        DEST=$RPM_BUILD_ROOT%{l_prefix}/libexec/bs \
+        DESTDIR=$RPM_BUILD_ROOT \
         PERL=%{l_prefix}/bin/perl \
         CGIPATH=/bs-cgi \
         WEBROOT=%{l_prefix}/share/bs \
@@ -103,7 +105,7 @@ AutoReqProv:  no
         USER=%{l_rusr}
 
     #   move var to var
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/var
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/var || true
     ln -s %{l_prefix}/var/bs $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/var
 
     #   we are not on win32, so remove eventlog
