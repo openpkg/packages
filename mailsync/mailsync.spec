@@ -59,6 +59,7 @@ AutoReqProv:  no
 
 %track
     prog mailsync = {
+        comment   = "thl: 5.2beta tarball is a almost empty file"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mailsync/
         regex     = mailsync-(__VER__)\.tar\.gz
