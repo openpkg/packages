@@ -9,7 +9,7 @@ ident (.*sudo)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/sudo/sudo.log",
-            perm=0644
+            perm=0600
         )
     }
 };

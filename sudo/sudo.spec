@@ -34,7 +34,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      1.6.8p1
-Release:      20041018
+Release:      20041105
 
 #   package options
 %option       with_fsl    yes
@@ -83,12 +83,12 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_fsl_ldflags}" \
-    LIBS="%{l_fsl_libs}" \
+    SUDO_LIBS="%{l_fsl_libs}" \
 %if "%{with_pam}" == "yes"
     CPPFLAGS="-I`%{l_rc} --query pam_incdir`" \
     LDFLAGS="-L`%{l_rc} --query pam_libdir` ${LDFLAGS}" \
 %endif
-    true=`%{l_shtool} path true`
+    true=`%{l_shtool} path true` \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/sudo \
@@ -148,6 +148,7 @@ AutoReqProv:  no
         '%attr(4111,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/sudo' \
         '%attr(4111,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/sudoedit' \
         '%attr(0111,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/visudo' \
+        '%attr(0700,%{l_susr},%{l_mgrp}) %dir %{l_prefix}/var/sudo' \
         '%config %attr(0400,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/sudo/sudoers'
 
 %files -f files
