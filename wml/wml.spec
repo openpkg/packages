@@ -26,17 +26,17 @@
 #   package information
 Name:         wml
 Summary:      Website META Language
-URL:          http://www.engelschall.com/sw/wml/
+URL:          http://thewml.org/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
 Version:      2.0.8
-Release:      20020217
+Release:      20020627
 
 #   list of sources
-Source0:      ftp://ftp.engelschall.com/sw/wml/wml-%{version}.tar.gz
+Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
