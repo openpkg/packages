@@ -30,11 +30,11 @@ URL:          http://www.net-snmp.org/
 Vendor:       University of California Davis
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Network
 License:      BSD
 Version:      5.1.1
-Release:      20040618
+Release:      20040701
 
 #   package options
 %option       with_fsl      yes
