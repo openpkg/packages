@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      0.8.6
-Release:      20040520
+Version:      0.8.7
+Release:      20040620
 
 #   list of sources
 Source0:      http://download.berlios.de/gift-fasttrack/giFT-FastTrack-%{version}.tar.gz
