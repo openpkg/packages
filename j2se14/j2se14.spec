@@ -27,6 +27,7 @@
 %define       V_sunjava 1_4_2_05
 %define       V_filesys 1.4.2_05
 %define       V_openpkg 1.4.2.05
+%define       V_sunsupp 1_4_2
 
 #   package information
 Name:         j2se14
@@ -39,18 +40,27 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20040707
+Release:      20040922
+
+#   package options
+%option       with_demo     no
+%option       with_docs     no
+%option       with_jce      no
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-linux-i586.bin
 Source1:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-solaris-sparc.sh
 Source2:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-solaris-sparcv9.sh
 Source3:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-solaris-i586.sh
-Source4:      rc.j2se14
+Source4:      http://java.sun.com/j2se/::/j2sdk-%{V_sunsupp}-doc.zip
+Source5:      http://java.sun.com/j2se/::/jce_policy-%{V_sunsupp}.zip
+Source6:      rc.j2se14
 %NoSource     0
 %NoSource     1
 %NoSource     2
 %NoSource     3
+%NoSource     4
+%NoSource     5
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,8 +83,8 @@ Conflicts:    j2se
     prog j2se14 = {
         disabled
         comment   = "rse: no tracking possible"
-        version   = 1.4.2.05
-        url       = http://www.sun.com/java/
+        version   = %{V_sunjava}
+        url       = http://java.sun.com/j2se/
         regex     = j2se-(__VER__)\.tar\.gz
     }
 
@@ -89,6 +99,8 @@ Conflicts:    j2se
     #   select vendor source
     pkgfile=""
     suppfile=""
+    docsfile="%{SOURCE j2sdk-%{V_sunsupp}-doc.zip}"
+    cryptfile="%{SOURCE jce_policy-%{V_sunsupp}.zip}"
     pkgdir=%{V_filesys}
     case "%{l_platform -t}" in
         i?86-linux2.[2-6]* | i?86-freebsd[45]* )
@@ -168,21 +180,41 @@ Conflicts:    j2se
             ;;
     esac
 
-    #   copy man pages to a final location
+    #   move man pages to a canonical location
     if [ -d $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/man/man1 ]; then
-        cp $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/man/man1/* \
-           $RPM_BUILD_ROOT%{l_prefix}/man/man1
+        mv $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/man/man1/* \
+           $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     elif [ -d $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/man/sman1 ]; then
-        cp $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/man/sman1/* \
-           $RPM_BUILD_ROOT%{l_prefix}/man/man1
+        mv $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/man/sman1/* \
+           $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     fi
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/man 2>/dev/null || true
 
-    #   remove unwanted files
+    #   remove man pages conflicting with Kerberos
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/kinit.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/klist.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/ktab.1
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/man 2>/dev/null || true
+
+    #   remove demos if unwanted
+%if "%{with_demo}" == "no"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/demo 2>/dev/null || true
+%endif
+
+    #   unpack docs if wanted
+%if "%{with_docs}" == "yes"
+    unzip $docsfile
+    mv docs $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/
+%endif
+
+    #   install Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy
+    #   under confirmation of the US Export Administration Regulations (EAR)
+%if "%{with_jce}" == "yes"
+    unzip $cryptfile
+    cp jce/COPYRIGHT.html $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/JCE_COPYRIGHT.html
+    cp jce/README.txt $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/JCE_README.txt
+    cp -f jce/US_export_policy.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/jre/lib/security/
+    cp -f jce/local_policy.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/jre/lib/security/
+%endif
 
     #   link developer binaries
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
@@ -200,6 +232,7 @@ Conflicts:    j2se
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.j2se14} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

@@ -9,6 +9,14 @@
     JRE_home=$j2se14_home
     JDK_home=$j2se14_home
 
+%status -u root -o
+    j2se14_usable="unknown"
+    j2se14_active="no"
+    ${j2se14_home}/bin/java -version >/dev/null 2>&1 && j2se14_usable="yes"
+    echo "j2se14_enable=\"$j2se14_enable\""
+    echo "j2se14_usable=\"$j2se14_usable\""
+    echo "j2se14_active=\"$j2se14_active\""
+
 %env
     rcService j2se14 enable yes || exit 0
     JAVA_HOME="$JDK_home"
