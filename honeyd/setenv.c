@@ -35,7 +35,6 @@
 
 /*
 ** Implements setenv C library function for platforms not including it
-**
 */
 int setenv(const char *kszName, const char *kszValue, int nOverwrite)
 {
@@ -55,11 +54,9 @@ int setenv(const char *kszName, const char *kszValue, int nOverwrite)
     strcpy(szPair, kszName);
     strcat(szPair, "=");
     strcat(szPair, kszValue);
+    putenv(szPair);     /* Handoff */
 
-    if (getenv(szPair) != NULL)
-        putenv(szPair);     /* Handoff */
-
-    return 0;               /* Success */
+    return 0;           /* Success */
 }
 #endif /* !HAVE_SETENV */
 
