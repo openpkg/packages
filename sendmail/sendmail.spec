@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.7
-Release:      20030129
+Release:      20030130
 
 #   package options
 %option       with_tls      no
