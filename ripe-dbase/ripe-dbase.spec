@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20040326
+Release:      20040402
 
 #   package options
 %option       with_extobjs  no
@@ -61,7 +61,7 @@ PreReq:       gnupg, glib, glib::with_threads = yes, mysql3
 BuildPreReq:  libxml, libxslt, imap, zlib, openssl
 PreReq:       libxml, libxslt, imap, zlib, openssl
 %if "%{with_extobjs}" == "yes"
-PreReq:       ripe-asused
+PreReq:       ripe-asused, perl-net
 %endif
 AutoReq:      no
 AutoReqProv:  no
