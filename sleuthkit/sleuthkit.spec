@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      1.67
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
@@ -66,7 +66,8 @@ AutoReqProv:  no
     %setup -q
     %{l_shtool} subst \
         -e 's;/usr/local/bin/;%{l_prefix}/bin/;' \
-        src/timeline/config-perl
+        -e 's;read perlexe;exit 1;' \
+        src/sorter/install src/timeline/config-perl
 
 %build
     #   build programs
