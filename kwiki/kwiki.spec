@@ -149,6 +149,7 @@ Source52:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Theme-TabNav-%{V
 Source53:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-ForeignLinkGlyphs-%{V_kwiki_foreignlinkglyphs}.tar.gz
 Source100:    kwiki-apache.conf
 Source101:    kwiki-plugins.txt
+Source102:    kwiki-rules.wiki
 Patch0:       kwiki.patch
 
 #   build information
@@ -575,12 +576,12 @@ AutoReqProv:  no
         -e 's; $;;' \
         kwiki-update $RPM_BUILD_ROOT%{l_prefix}/bin/
 
-    #   install default plugin list
+    #   install template files
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/kwiki
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE kwiki-plugins.txt} \
-        $RPM_BUILD_ROOT%{l_prefix}/share/kwiki/plugins
+        %{SOURCE kwiki-plugins.txt} %{SOURCE kwiki-rules.wiki} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/kwiki/
 
     #   install Kwiki state directory
     %{l_shtool} mkdir -f -p -m 755 \
@@ -612,8 +613,10 @@ AutoReqProv:  no
           echo "++ Generating new standard Kwiki in $RPM_INSTALL_PREFIX/var/kwiki/"
           $RPM_INSTALL_PREFIX/bin/kwiki -quiet -new
           echo "++ Pre-configuring Kwiki in $RPM_INSTALL_PREFIX/var/kwiki/"
-          cp $RPM_INSTALL_PREFIX/share/kwiki/plugins \
+          cp $RPM_INSTALL_PREFIX/share/kwiki/kwiki-plugins.txt \
              $RPM_INSTALL_PREFIX/var/kwiki/plugins
+          cp $RPM_INSTALL_PREFIX/share/kwiki/kwiki-rules.wiki \
+             $RPM_INSTALL_PREFIX/var/kwiki/database/KwikiFormattingRules
           echo "++ Generating administrator view of Kwiki in $RPM_INSTALL_PREFIX/var/kwiki/admin/"
           $RPM_INSTALL_PREFIX/bin/kwiki -quiet -new_view admin
           ( echo "+Kwiki::PagePrivacy"
