@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        System
 License:      MIT/X11-style
-Version:      0.9.7
-Release:      20040213
+Version:      1.0.0
+Release:      20040216
 
 #   package options
 %option       with_dce  no
