@@ -38,7 +38,7 @@
 %define       V_data_locations           5.2-fixed
 %define       V_devel_stacktrace         1.03
 %define       V_exception_class          1.14
-%define       V_object_realize_later     0.11
+%define       V_object_realize_later     0.12
 %define       V_params_validate          0.62
 %define       V_startup                  0.103
 %define       V_string_divert            0.92
@@ -55,8 +55,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030705
-Release:      20030707
+Version:      20030708
+Release:      20030708
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
