@@ -27,7 +27,7 @@
 %define       V_unix_syslog       0.99
 %define       V_archive_tar       0.22
 %define       V_expect            1.15
-%define       V_storable          2.05
+%define       V_storable          2.06
 %define       V_ipc_shareable     0.60
 %define       V_file_tail         0.98
 
@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021116
-Release:      20021116
+Version:      20021126
+Release:      20021126
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
