@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      0.8.3
-Release:      20040331
+Release:      20041209
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/libpcap-%{version}.tar.gz
+Patch0:       libpcap.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
