@@ -39,7 +39,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20050126
+Release:      20050301
 
 #   package options
 %option       with_cvs2svn  no
@@ -58,8 +58,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  diffutils, libxml, db, openssl, zlib
-PreReq:       diffutils, libxml, db, openssl, zlib
+BuildPreReq:  diffutils, libxml, db, openssl, zlib, neon
+PreReq:       diffutils, libxml, db, openssl, zlib, neon
 %if "%{with_cvs2svn}" == "yes"
 PreReq:       rcs, python
 %endif
@@ -110,7 +110,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-berkeley-db=%{l_prefix} \
-        --with-ssl \
+        --with-neon=%{l_prefix} \
         --with-zlib \
         --enable-static \
         --disable-nls \
