@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      Commercial/Free-Private-Use
-Version:      4.4.8
-Release:      20041119
+Version:      4.5.0
+Release:      20041222
 
 #   list of sources
 Source0:      ftp://ftp.f-prot.com/pub/bsd/fp-freebsd-ws-%{version}.tar.gz
