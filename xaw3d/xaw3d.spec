@@ -71,10 +71,10 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's; -M mapfile;;g' \
         Makefile
-    %{l_make} %{l_mflags -O} LD=ld
+    %{l_make} %{l_mflags -O} LD="ld"
     if [ ! -f libXaw3d.a ]; then
-        ar cr libXaw3d.a *.o
-        ranlib libXaw3d.a
+        %{__ar} cr libXaw3d.a *.o
+        %{__ranlib} libXaw3d.a
     fi
 
 %install
