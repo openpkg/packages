@@ -28,7 +28,7 @@
 %define       V_config_general            2.24
 %define       V_config_simple             4.55
 %define       V_parse_recdescent          1.94
-%define       V_parse_recdescent_faq      3.8
+%define       V_parse_recdescent_faq      3.9
 %define       V_parse_recdescent_deparse  1.00
 %define       V_parse_recdescent_consumer 1.03
 %define       V_parse_yapp                1.05
@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031022
-Release:      20031022
+Version:      20031023
+Release:      20031023
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
