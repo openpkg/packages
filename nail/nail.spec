@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      BSD
-Version:      11.1
-Release:      20040808
+Version:      11.2
+Release:      20040816
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/nail/nail-%{version}.tar.bz2
