@@ -26,7 +26,7 @@
 #   package versions
 %define       V_release        2.5.4a
 %define       V_release_maj    2.5.4
-%define       V_beta           2.5.27
+%define       V_beta           2.5.31
 
 #   package information
 Name:         flex
@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20030218
+Release:      20030402
 
 #   package options
 %option       with_beta  yes
