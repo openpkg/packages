@@ -33,10 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      Apache Software License
 Version:      1.5.1
-Release:      20021010
+Release:      20021129
 
 #   list of sources
-Source0:      http://jakarta.apache.org/builds/jakarta-ant/release/v%{version}/bin/jakarta-ant-%{version}-bin.tar.bz2
+Source0:      http://www.apache.org/dist/ant/binaries/jakarta-ant-%{version}-bin.tar.bz2
 Source1:      ant.conf
 Source2:      rc.ant
 
