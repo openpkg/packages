@@ -412,6 +412,7 @@ case $tool in
         #   what we can do here in Bourne-Shell.
         perl=''
         for dir in `echo $PATH | sed -e 's/:/ /g'` .; do
+            [ ".$dir" = .. -o ".$dir" = . ] && continue
             for tool in perl5 perl miniperl; do
                 if [ -f "$dir/$tool" ]; then
                     perl="$dir/$tool"
