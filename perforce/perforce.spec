@@ -23,6 +23,12 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_main_full 2003.2
+%define       V_main_dist r03.2
+%define       V_next_full 2004.1
+%define       V_next_dist r04.1
+
 #   package information
 Name:         perforce
 Summary:      The Perforce SCM System
@@ -33,20 +39,20 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        SCM
 License:      Commercial
-Version:      2003.2
-Release:      20040205
+Version:      %{V_main_full}
+Release:      20040608
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/DST/perforce/perforce-%{version}.tar.bz2
-Source1:      ftp://ftp.perforce.com/perforce/utils/c4/c4.tar.gz
-Source2:      http://www.perforce.com/perforce/doc.021/man/p4.1
-Source3:      http://www.perforce.com/perforce/doc.021/man/p4d.1
-Source4:      http://www.perforce.com/perforce/doc.021/manuals/p4guide/p4guide.pdf
-Source5:      http://www.perforce.com/perforce/doc.021/manuals/p4sag/p4sag.pdf
-Source6:      http://www.perforce.com/perforce/doc.021/manuals/cmdref/cmdref.pdf
-Source7:      http://www.perforce.com/perforce/doc.021/manuals/p4ftp/p4ftp.pdf
-Source8:      rc.perforce
-%NoSource     0
+Source0:      ftp://ftp.openpkg.org/sources/CPY/perforce/perforce-%{V_main_full}.tar.bz2
+Source1:      ftp://ftp.openpkg.org/sources/CPY/perforce/perforce-%{V_next_full}.tar.bz2
+Source2:      ftp://ftp.perforce.com/perforce/utils/c4/c4.tar.gz
+Source3:      http://www.perforce.com/perforce/doc.021/man/p4.1
+Source4:      http://www.perforce.com/perforce/doc.021/man/p4d.1
+Source5:      http://www.perforce.com/perforce/doc.021/manuals/p4guide/p4guide.pdf
+Source6:      http://www.perforce.com/perforce/doc.021/manuals/p4sag/p4sag.pdf
+Source7:      http://www.perforce.com/perforce/doc.021/manuals/cmdref/cmdref.pdf
+Source8:      http://www.perforce.com/perforce/doc.021/manuals/p4ftp/p4ftp.pdf
+Source9:      rc.perforce
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +63,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Perforce (P4) is a commercial (but freely available and useable
+    Perforce (P4) is a commercial (but freely available and usable
     for Open Source projects) Software Configuration Management (SCM)
     system. It is superior to Concurrent Versions System (CVS) and
     even (with the help of an existing CVS to P4 repository conversion
@@ -68,7 +74,7 @@ AutoReqProv:  no
 
 %track
     prog perforce = {
-        version   = r03.2
+        version   = %{V_next_dist}
         url       = ftp://ftp.perforce.com/perforce/
         regex     = (r0[2-9].\d)
     }
@@ -76,9 +82,10 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
 
 %build
-    ( cd c4-1.6
+    ( cd c4-*
       %{l_make} %{l_mflags} \
           CC="%{l_cc}" CFLAGS="%{l_cflags -O}"
     ) || exit $?
@@ -93,14 +100,13 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/perforce \
         $RPM_BUILD_ROOT%{l_prefix}/share/perforce \
         $RPM_BUILD_ROOT%{l_prefix}/var/perforce/p4d.depot
-    subdir="perforce-%{version}/bin"
     case "%{l_platform -t}" in
-        *686*-freebsd* ) subdir="$subdir.freebsd4"       ;;
-        *686*-linux*   ) subdir="$subdir.linux24x86"     ;;
-        *sun*-sunos*   ) subdir="$subdir.solaris8sparc"  ;;
+        *686*-freebsd* ) subdir="bin.freebsd4"       ;;
+        *686*-linux*   ) subdir="bin.linux24x86"     ;;
+        *sun*-sunos*   ) subdir="bin.solaris8sparc"  ;;
         * ) echo "platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
-    ( cd $subdir
+    ( cd perforce-%{V_main_full}/$subdir
       %{l_shtool} install -c -m 755 \
           p4 $RPM_BUILD_ROOT%{l_prefix}/bin/
       %{l_shtool} install -c -m 755 \
@@ -112,7 +118,21 @@ AutoReqProv:  no
           %{SOURCE cmdref.pdf} %{SOURCE p4ftp.pdf} \
           $RPM_BUILD_ROOT%{l_prefix}/share/perforce/
     ) || exit $?
-    ( cd c4-1.6
+    ( cd perforce-%{V_next_full}/$subdir
+      %{l_gzip} -d -c p4v.t* | %{l_tar} xf -
+      %{l_shtool} install -c -m 755 \
+          p4v $RPM_BUILD_ROOT%{l_prefix}/libexec/perforce/
+      ( echo "#!/bin/sh"
+        echo "P4VRES=\"%{l_prefix}/share/perforce/P4VResources\""
+        echo "export P4VRES"
+        echo "exec %{l_prefix}/libexec/perforce/p4v \${1+\"\$@\"}"
+      ) >p4v.sh
+      %{l_shtool} install -c -m 755 \
+          p4v.sh $RPM_BUILD_ROOT%{l_prefix}/bin/p4v
+      cp -rp P4VResources \
+          $RPM_BUILD_ROOT%{l_prefix}/share/perforce/
+    ) || exit $?
+    ( cd c4-*
       %{l_shtool} install -c -m 755 \
           c4 $RPM_BUILD_ROOT%{l_prefix}/bin/
       %{l_shtool} install -c -m 644 \
