@@ -539,19 +539,23 @@ sub override_options ($$$) {
 #
 # pull in OPTIONS for a package or an RPM file
 #
-sub get_with ($;$) {
-    my($t,$fn) = @_;
+sub get_with ($$;$) {
+    my($env,$t,$fn) = @_;
     my(@l,%with);
+    my($opt);
 
-    unless ($t->{OPTIONS}) {
+    if (($env && $env->{zero}) || $t->{OPTIONS}) {
+        $opt = $t->{OPTIONS};
+    } else {
         if (defined $fn) {
             @l = `$RPM_NPRIV -qi -p $fn`;
         } else {
             @l = `$RPM_NPRIV -qi $t->{name}`;
         }
-        $t->{OPTIONS} = parse_options(\@l);
+        $opt = parse_options(\@l);
+        $t->{OPTIONS} = $opt if $env;
     }
-    return $t->{OPTIONS};
+    return $opt;
 }
 
 #
@@ -729,6 +733,12 @@ sub simple_text_parser ($$$$) {
         } elsif ($tag eq 'Prefixes') {
             $prefix = $body;
         } elsif ($tag eq 'rdf:li' || $tag eq 'resource') {
+            if (defined $attrname) {
+                $body = {
+                    $attrname => $attrval,
+                    content   => $body
+                };
+            }
             if ($section eq 'prereq') {
                 push(@prereq, $body);
             } elsif ($section eq 'bprereq') {
@@ -1225,7 +1235,7 @@ sub dep2target ($$) {
     if ($i && (@vers = get_versions($i, $cond))) {
         foreach (@vers) {
             $t = $i->{$_}->[0];
-            get_with($t);
+            get_with($env,$t);
             if (target_suitable($t, $env->{with})) {
                 $tdef = $t;
                 unless ($env->{upgrade}) {
@@ -1289,7 +1299,6 @@ sub make_dep ($$$$$$$) {
             return;
         }
         # pull in options
-        get_with($t);
         if ($target->{REBUILD}) {
             target_setstatus($target,'DEPEND',1);
             print "# rebuilding $target->{name} (dependency)\n";
@@ -1307,7 +1316,7 @@ sub make_dep ($$$$$$$) {
             return;
         }
         # use options from installed base
-        override_options(get_with($target), get_with($t),
+        override_options(get_with($env,$target), get_with($env,$t),
                          $env->{config}->{optreg});
         # remember this is a rebuild for a proxy package
         $target->{PROXY} = $t->{PROXY};
@@ -1609,7 +1618,7 @@ sub binary_target ($$) {
     my(%target) = %$t;
 
     # pull in options from binary RPM file
-    get_with(\%target, $fn);
+    get_with(undef,\%target, $fn);
 
     return \%target;
 }
