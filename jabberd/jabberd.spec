@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}%{V_minor}
-Release:      20041201
+Release:      20050217
 
 #   package options
 %option       with_mysql  no
@@ -53,10 +53,10 @@ Patch0:       jabberd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, config
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  pth, openssl, libidn
-PreReq:       pth, openssl, libidn
+BuildPreReq:  pth, openssl, libidn, libiconv
+PreReq:       pth, openssl, libidn, libiconv
 BuildPreReq:  db
 PreReq:       db
 %if "%{with_mysql}" == "yes"
@@ -91,6 +91,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n jabberd-%{version}
     %patch -p0
+    %{l_prefix}/bin/config install
     %{l_shtool} subst \
         -e 's;exec perl;exec %{l_prefix}/bin/perl;' \
         tools/jabberd.in
