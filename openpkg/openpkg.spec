@@ -39,7 +39,7 @@
 
 #   the package version and release
 %define       V_openpkg 0.9
-%define       R_openpkg 20011022.0
+%define       R_openpkg 20011023.0
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -63,7 +63,7 @@ Distribution: OpenPKG [EXP]
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_openpkg}
-Release:      %{l_branch}.0
+Release:      %{R_openpkg}
 
 #   list of sources
 Source0:      README
