@@ -34,7 +34,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.1rc13
-Release:      20040207
+Release:      20040524
 
 #   package options
 %option       with_fsl  yes
@@ -87,6 +87,8 @@ AutoReqProv:  no
       echo 'FFMANEXT     = .5'
       echo 'LIBMANDIR    = %{l_prefix}/man/man3'
       echo 'LIBMANEXT    = .3'
+      echo 'USRMANDIR    = %{l_prefix}/man/man1'
+      echo 'USRMANEXT    = .1'
       echo 'MANCAT       = man'
       echo 'ETC          = %{l_prefix}/etc/dhcpd'
       echo 'VARRUN       = %{l_prefix}/var/dhcpd'

@@ -23,6 +23,7 @@
 %status -u @l_susr@ -o
     dhcpd_usable="unknown"
     dhcpd_active="no"
+    @l_prefix@/sbin/dhcpd -q -t || dhcpd_usable="no"
     [ ".$dhcpd_if" = . ] && dhcpd_usable="no"
     rcService dhcpd enable yes && \
         dhcpd_signal 0 && dhcpd_active="yes"
