@@ -114,11 +114,13 @@ AutoReqProv:  no
         --disable-i18n
 
     #   fix sloppy library defs for selected platforms
-    ARCH_LIB=`grep '^ARCH_LIB' config.mak | sed -e 's;^ARCH_LIB[ \t]*=[ \t]*\(.*\);\1;'`
+    ARCH_LIB=`grep '^ARCH_LIB' config.mak | \
+        sed -e 's;^ARCH_LIB[ \t]*=[ \t]*\(.*\);\1;'`
     case "%{l_target}" in
         *-solaris*)
             if echo $ARCH_LIB | grep '\-pthread[^s]'; then
-                ARCH_LIB=`grep '^ARCH_LIB' config.mak | sed -e 's;^ARCH_LIB[ \t]*=[ \t]*\(.*\)-pthread[^s]\(.*\);\1 -pthreads \2 -ldl -lrt;'`
+                ARCH_LIB=`grep '^ARCH_LIB' config.mak | \
+                    sed -e 's;^ARCH_LIB[ \t]*=[ \t]*\(.*\)-pthread[^s]\(.*\);\1 -pthreads \2 -ldl -lrt;'`
             fi
         ;;
     esac
@@ -134,7 +136,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mplayer \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-%if "%{with_win32}" == "yes"
+%if "%{with_gui}" == "yes"
         $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/Skin \
 %endif
         $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/font
@@ -163,7 +165,7 @@ AutoReqProv:  no
         etc/codecs.conf \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mplayer/
 
-%if "%{with_win32}" == "yes"
+%if "%{with_gui}" == "yes"
     #   install a default skin
     (  cd $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/Skin
        %{l_bzip2} -dc %{SOURCE Blue-%{V_blue}.tar.bz2} | %{l_tar} -xvf -
