@@ -29,11 +29,11 @@ Summary:      TCP/IP Swiss Army Knife
 URL:          http://199.103.168.8:3529/web1/hak/netcat.html
 Vendor:       Avian Research
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Net
 License:      no restrictions
 Version:      1.10
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://avian.org/src/hacks/nc110.tgz

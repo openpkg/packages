@@ -29,11 +29,11 @@ Summary:      String Library
 URL:          http://www.engelschall.com/sw/str/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Text
 License:      MIT/BSD-style
 Version:      0.9.6
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.engelschall.com/sw/str/str-%{version}.tar.gz

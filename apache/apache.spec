@@ -67,11 +67,11 @@ Summary:      Apache HTTP Server
 URL:          http://httpd.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD-style
 Version:      %{V_apache}
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://httpd.apache.org/dist/httpd/apache_%{V_apache}.tar.gz

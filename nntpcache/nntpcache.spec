@@ -29,11 +29,11 @@ Summary:      NNTP Caching Proxy
 URL:          http://www.nntpcache.org/
 Vendor:       Julian Assange, Luke Bowker
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        News
 License:      BSD
 Version:      2.3.3
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.nntpcache.org/pub/nntpcache/nntpcache-%{version}.tar.gz

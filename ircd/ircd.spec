@@ -29,11 +29,11 @@ Summary:      Internet Relay Chat (IRC) Server
 URL:          http://www.irc.org/~irc/server/
 Vendor:       Jarkko Oikarinen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        IRC
 License:      BSD
 Version:      2.10.3p3
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.irc.org/irc/server/irc%{version}.tgz

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      GPL
 Version:      5.4.0
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{version}-5.tar.gz

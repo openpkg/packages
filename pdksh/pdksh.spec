@@ -29,11 +29,11 @@ Summary:      Public-Domain Korn Shell
 URL:          http://www.cs.mun.ca/~michael/pdksh/
 Vendor:       Eric Gisin, Charles Forsyth
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Shell
 License:      ?
 Version:      5.2.14
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.cs.mun.ca/pub/pdksh/pdksh-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      XML Stylesheet Language (XSL) Transformation Library
 URL:          http://xmlsoft.org/XSLT/
 Vendor:       Daniel Veillard
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        SGML
 License:      LGPL
 Version:      1.0.8
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz

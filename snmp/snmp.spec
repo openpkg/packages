@@ -29,11 +29,11 @@ Summary:      Simple Network Management Protocol (SNMP) Toolkit
 URL:          http://www.net-snmp.org/
 Vendor:       University of California Davis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Net
 License:      BSD
 Version:      4.2.1
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://download.sourceforge.net/net-snmp/ucd-snmp-%{version}.tar.gz

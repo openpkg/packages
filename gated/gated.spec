@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Net
 License:      GPL
 Version:      3.6
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.gated.merit.edu/net-research/gated/gated-3-6.tar.gz

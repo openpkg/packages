@@ -29,11 +29,11 @@ Summary:      Midnight Commander
 URL:          http://www.gnome.org/mc/
 Vendor:       The GNOME Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Terminal
 License:      GPL
 Version:      4.5.55
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/stable/sources/mc/mc-%{version}.tar.gz
@@ -57,8 +57,8 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
-    CPPFLAGS="-I%{l_prefix}/include" \
+    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include -I%{l_prefix}/include/ncurses" \
+    CPPFLAGS="-I%{l_prefix}/include -I%{l_prefix}/include/ncurses" \
     LDFLAGS="-L%{l_prefix}/lib" \
     ./configure \
         --prefix=%{l_prefix} \

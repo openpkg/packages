@@ -29,11 +29,11 @@ Summary:      LMTP Mailer for Mass Delivery via SMTP
 URL:          ftp://ftp.kyoto.wide.ad.jp/pub/mail/smtpfeed/
 Vendor:       Motonori Nakamura
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
 Version:      1.16
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.kyoto.wide.ad.jp/pub/mail/smtpfeed/smtpfeed-%{version}.tar.gz

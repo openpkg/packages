@@ -29,11 +29,11 @@ Summary:      Extensible Markup Language (XML) Parsing Library
 URL:          http://xmlsoft.org/
 Vendor:       Daniel Veillard
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        SGML
 License:      LGPL
 Version:      2.4.11
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz

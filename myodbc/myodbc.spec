@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
 Version:      2.50.39
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.mysql.com/Downloads/MyODBC/MyODBC-%{version}.tar.gz

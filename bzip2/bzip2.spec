@@ -29,11 +29,11 @@ Summary:      De-/Compression with BZIP2 Algorithm
 URL:          http://sources.redhat.com/bzip2/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Compression
 License:      GPL
 Version:      1.0.1
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://sourceware.cygnus.com/pub/bzip2/v100/bzip2-%{version}.tar.gz

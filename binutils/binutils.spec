@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        GNU
 License:      GPL
 Version:      2.11.2
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://sourceware.cygnus.com/pub/binutils/releases/binutils-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Vi-style Hexadecimal Binary Editor
 URL:          ftp://vieta.math.uni-sb.de/pub/misc/
 Vendor:       Sascha Demetrio
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Editor
 License:      BSD
 Version:      0.1.4c
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://vieta.math.uni-sb.de/pub/misc/hexer-%{version}.tar.gz

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Development
 License:      GPL
 Version:      3.36
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.concerto.demon.co.uk/UPS/src/ups-%{version}.tar.gz

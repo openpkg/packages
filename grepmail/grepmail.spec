@@ -29,11 +29,11 @@ Summary:      Mail Folder Grep Tool
 URL:          http://grepmail.sourceforge.net/
 Vendor:       David Coppit
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
 Version:      4.60
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/grepmail/grepmail-%{version}.tar.gz

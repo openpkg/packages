@@ -33,11 +33,11 @@ Summary:      Preety Good Privacy
 URL:          http://www.pgpi.org/
 Vendor:       Philip Zimmerman
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/%{V_long}/pgpsrc%{V_strip}unix.tar.gz

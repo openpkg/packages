@@ -29,11 +29,11 @@ Summary:      Virtual Screen Manager
 URL:          http://www.gnu.org/software/screen/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Terminal
 License:      GPL
 Version:      3.9.10
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz

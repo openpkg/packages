@@ -29,11 +29,11 @@ Summary:      GNU Shell Utilities
 URL:          http://www.gnu.org/software/sh-utils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        GNU
 License:      GPL
 Version:      2.0.11
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/fetish/sh-utils-%{version}.tar.gz

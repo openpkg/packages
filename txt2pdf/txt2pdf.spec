@@ -29,11 +29,11 @@ Summary:      Text to PDF Conversion Tool
 URL:          http://www.sanface.com/txt2pdf.html
 Vendor:       SANFACE Software
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      G
 Version:      5.2
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.sanface.com/archive/txt2pdf.tar.gz

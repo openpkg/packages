@@ -29,11 +29,11 @@ Summary:      PNG Image Format with Lossless Compression
 URL:          http://www.libpng.org/pub/png/
 Vendor:       Greg Roelofs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Graphics
 License:      BSD
 Version:      1.2.0
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/libpng/libpng-%{version}.tar.gz

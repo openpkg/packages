@@ -84,7 +84,7 @@ foreach my $p (@pkg) {
             $all = 1;
         }
         if ($ok =~ m/^(?:Y|y)(?:es)?\n?$/s or $ok eq '') {
-            $spec =~ s|(\nRelease:\s+)(\d+)|$1 . sprintf("%d", $2+1)|se;
+            # $spec =~ s|(\nRelease:\s+)(\d+)|$1 . sprintf("%d", $2+1)|se;
             print "Ok: Edited $p/$p.spec\n";
             open(SPEC, ">$p/$p.spec") || die;
             print SPEC $spec;

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      GPL
 Version:      1.2.2
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v1.2/testing/gimp-%{version}.tar.bz2

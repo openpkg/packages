@@ -29,11 +29,11 @@ Summary:      Website Logfile Analysing and Reporting
 URL:          http://www.statslab.cam.ac.uk/~sret1/analog/
 Vendor:       Stephen Turner
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Web
 License:      GPL
 Version:      5.03
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.statslab.cam.ac.uk/~sret1/analog/analog-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Text to Manual Page Conversion Tool
 URL:          http://mvertes.free.fr/
 Vendor:       Marc Vertes
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      1.4.3
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://mvertes.free.fr/download/txt2man-%{version}.tar.gz

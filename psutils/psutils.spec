@@ -32,11 +32,11 @@ Summary:      Postscript Utilities
 URL:          http://www.dcs.ed.ac.uk/home/ajcd/psutils/
 Vendor:       Angus Duggan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.tardis.ed.ac.uk/users/ajcd/psutils-%{V_real}.tar.gz

@@ -29,11 +29,11 @@ Summary:      DHCP Daemon
 URL:          http://www.isc.org/products/ISC/
 Vendor:       Internet Software Consortium
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.1rc4
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{version}.tar.gz

@@ -39,7 +39,7 @@ Summary:      Fast Lexical Analyzer Generator
 URL:          http://www.gnu.org/software/flex/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Language
 License:      BSD
 %if "%{V_branch}" == "release"
@@ -47,7 +47,7 @@ Version:      %{V_release}
 %else
 Version:      %{V_devel}
 %endif
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 %if "%{V_branch}" == "release"

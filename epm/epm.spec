@@ -29,11 +29,11 @@ Summary:      ESP Package Manager
 URL:          http://www.easysw.com/epm/
 Vendor:       Easy Software Products
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        System
 License:      GPL
 Version:      3.2.1
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.easysw.com/pub/epm/epm-%{version}-source.tar.bz2

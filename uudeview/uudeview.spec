@@ -29,11 +29,11 @@ Summary:      UU Encode/Decoding Tool
 URL:          http://www.informatik.uni-frankfurt.de/~fp/uudeview/
 Vendor:       Frank Pilhofer
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      0.5.13
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.informatik.uni-frankfurt.de/~fp/uudeview/Apps/frank/uudeview-%{version}.tar.gz

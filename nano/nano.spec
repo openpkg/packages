@@ -29,11 +29,11 @@ Summary:      GNU clone of the PICO text editor
 URL:          http://www.nano-editor.org/
 Vendor:       Chris Allegretta
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Editor
 License:      GPL
 Version:      1.0.6
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v1.0/nano-%{version}.tar.gz

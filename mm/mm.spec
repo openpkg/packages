@@ -28,11 +28,11 @@ Summary:      Shared Memory Library
 URL:          http://www.engelschall.com/sw/mm/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
 Version:      1.1.3
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.engelschall.com/sw/mm/mm-%{version}.tar.gz

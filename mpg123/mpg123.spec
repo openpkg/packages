@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Audio
 License:      GPL
 Version:      0.59r
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.mpg123.de/mpg123/mpg123-%{version}-pl1.tar.gz

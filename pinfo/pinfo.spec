@@ -29,11 +29,11 @@ Summary:      Texinfo Info Page Viewer
 URL:          http://zeus.polsl.gliwice.pl/~pborys/
 Vendor:       Przemek Borys
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
 Version:      0.6.3
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://zeus.polsl.gliwice.pl/~pborys/stable-version/pinfo-%{version}.tar.gz

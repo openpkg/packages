@@ -33,11 +33,11 @@ Summary:      Fast Relational Database Management System
 URL:          http://www.mysql.com/
 Vendor:       MySQL AB
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Database
 License:      GPL
 Version:      3.23.45
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://download.sourceforge.net/mysql/mysql-%{version}.tar.gz

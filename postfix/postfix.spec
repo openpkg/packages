@@ -49,7 +49,7 @@ Summary:      Mail Transfer Agent (MTA)
 URL:          http://www.postfix.org/
 Vendor:       Wietse Venema
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Mail
 License:      IPL
 %if "%{branch}" == "stable"
@@ -57,7 +57,7 @@ Version:      %{V_here}
 %else
 Version:      %{V_unstable}
 %endif
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.porcupine.org/mirrors/postfix-release/official/postfix-%{V_real}.tar.gz

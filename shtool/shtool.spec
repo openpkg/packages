@@ -29,11 +29,11 @@ Summary:      GNU Portable Shell Tool
 URL:          http://www.gnu.org/software/shtool/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Development
 License:      GPL
 Version:      1.5.4
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/shtool/shtool-%{version}.tar.gz

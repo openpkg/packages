@@ -29,11 +29,11 @@ Summary:      Dillon's cron
 URL:          http://www.ibiblio.org/pub/Linux/system/daemons/cron/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [BRK]
 Group:        System
 License:      GPL
 Version:      2.3.3
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/system/daemons/cron/dcron-%{version}.tar.gz

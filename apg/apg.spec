@@ -29,11 +29,11 @@ Summary:      Automated Password Generator
 URL:          http://www.adel.nursat.kz/apg/
 Vendor:       Adel I. Mirzazhanov
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        System
 License:      GPL
 Version:      2.0.0b1
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz

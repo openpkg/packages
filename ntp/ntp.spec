@@ -29,11 +29,11 @@ Summary:      Network Time Protocol (NTP) Daemon
 URL:          http://www.ntp.org/
 Vendor:       David L. Mills
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Net
 License:      BSD-style
 Version:      4.1.0
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.eecis.udel.edu/~ntp/ntp_spool/ntp4/ntp-%{version}.tar.gz

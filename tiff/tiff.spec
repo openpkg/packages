@@ -29,11 +29,11 @@ Summary:      Tag Image File Format (TIFF) Image Library
 URL:          http://www.libtiff.org/
 Vendor:       SGI
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Graphics
 License:      GPL
 Version:      3.5.7
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.remotesensing.org/pub/libtiff/tiff-v%{version}.tar.gz

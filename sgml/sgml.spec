@@ -29,11 +29,11 @@ Summary:      SGML DTD Framework
 URL:          http://www.sgml.com/
 Vendor:       Unknown
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        SGML
 License:      PD
 Version:      1.0
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      mkcatalog

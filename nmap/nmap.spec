@@ -32,11 +32,11 @@ Summary:      Network Mapping Tool
 URL:          http://www.insecure.org/nmap/
 Vendor:       Fyodor
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Net
 License:      GPL
 Version:      %{V_ours}
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{V_real}.tgz

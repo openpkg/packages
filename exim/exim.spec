@@ -29,11 +29,11 @@ Summary:      Exim Mail Transfer Agent
 URL:          http://www.exim.org/
 Vendor:       Philip Hazel
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
 Version:      3.33
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim3/exim-%{version}.tar.bz2

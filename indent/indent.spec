@@ -29,11 +29,11 @@ Summary:      C/C++ Source Code Re-Formatting
 URL:          http://www.xs4all.nl/~carlo17/indent/
 Vendor:       UCB, FSF et al
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
 Version:      2.2.6
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz

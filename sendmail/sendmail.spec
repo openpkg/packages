@@ -32,11 +32,11 @@ Summary:      Mail Transfer Agent
 URL:          http://www.sendmail.org/
 Vendor:       Eric Allman
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Mail
 License:      BSD
 Version:      %{V_sendmail}
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{V_sendmail}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Unit Conversion Tool
 URL:          http://www.gnu.org/software/units/
 Vendor:       Adrian Mariano
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      1.74
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/units/units-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      The KERMIT Communication Package
 URL:          http://www.kermit-project.org/
 Vendor:       Columbia Univerity
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Communication
 License:      GPL
 Version:      8.0.200
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://kermit.columbia.edu/kermit/archive/cku197.tar.gz

@@ -29,11 +29,11 @@ Summary:      Z-Shell
 URL:          http://www.zsh.org/
 Vendor:       Paul Falstad
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Shell
 License:      BSD-style
 Version:      4.0.4
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.zsh.org/pub/zsh/zsh-%{version}.tar.bz2

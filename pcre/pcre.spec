@@ -29,11 +29,11 @@ Summary:      Perl Compatible Regular Expressions
 URL:          ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/
 Vendor:       Paul Hazel
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Text
 License:      LGPL
 Version:      3.7
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      POP3 Daemon
 URL:          http://www.eudora.com/qpopper/
 Vendor:       Qualcom
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
 Version:      4.0.3
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.qualcomm.com/eudora/servers/unix/popper/qpopper%{version}.tar.gz

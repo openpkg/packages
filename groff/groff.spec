@@ -29,11 +29,11 @@ Summary:      GNU Roff Typesetting System
 URL:          http://www.gnu.org/software/groff/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
 Version:      1.17.2
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz

@@ -31,11 +31,11 @@ Summary:      GNU Source Autoconfiguration
 URL:          http://www.gnu.org/software/autoconf/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Development
 License:      GPL
 Version:      %{V_latest}
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source1:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz

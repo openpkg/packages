@@ -29,11 +29,11 @@ Summary:      Multi-purpose Application-Level Network Gateway
 URL:          http://www.delegate.org/
 Vendor:       Yutaka Sato
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Net
 License:      GPL
 Version:      7.7.0
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.bz2

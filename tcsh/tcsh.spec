@@ -29,11 +29,11 @@ Summary:      TENEX C-Shell
 URL:          http://www2.wbs.ne.jp/~znc/tcsh/
 Vendor:       Christos Zoulas, William Joy et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Shell
 License:      BSD
 Version:      6.11
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/tcsh/tcsh-%{version}.tar.gz

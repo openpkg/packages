@@ -29,11 +29,11 @@ Summary:      Auto-Mounting Daemon
 URL:          http://www.am-utils.org/
 Vendor:       UCB
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
 Version:      6.0.7
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz

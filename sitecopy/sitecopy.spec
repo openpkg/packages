@@ -29,11 +29,11 @@ Summary:      Interactive Client for HTTP and DAV protocol
 URL:          http://www.lyra.org/sitecopy/
 Vendor:       Joe Orton
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Web
 License:      GPL
 Version:      0.10.15
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz

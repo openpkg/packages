@@ -29,11 +29,11 @@ Summary:      News User Agent
 URL:          http://www.tin.org/
 Vendor:       Ian Lea et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        News
 License:      GPL
 Version:      1.5.10
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/unstable/tin-%{version}.tar.bz2

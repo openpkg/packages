@@ -29,11 +29,11 @@ Summary:      GNU Find Utilities
 URL:          http://www.gnu.org/software/findutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        GNU
 License:      GPL
 Version:      4.1.7
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils-%{version}.tar.gz

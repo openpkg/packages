@@ -29,11 +29,11 @@ Summary:      Pseudo Random Number Generator Daemon
 URL:          http://www.aet.tu-cottbus.de/personen/jaenicke/postfix_tls/prngd.html
 Vendor:       Lutz Jänicke
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Security
 License:      PD
 Version:      0.9.23
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/related/prngd/prngd-%{version}.tar.gz

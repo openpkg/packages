@@ -29,11 +29,11 @@ Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP Protocols
 URL:          http://artax.karlin.mff.cuni.cz/~mikulas/links/
 Vendor:       Stranka Mikulase Patocky
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
 Version:      0.96
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://artax.karlin.mff.cuni.cz/~mikulas/links/download/links-%{version}.tar.gz

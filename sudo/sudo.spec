@@ -29,11 +29,11 @@ Summary:      Flexible Switch User Command
 URL:          http://www.courtesan.com/sudo/
 Vendor:       Todd Miller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
 Version:      1.6.3p7
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz

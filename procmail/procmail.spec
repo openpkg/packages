@@ -29,11 +29,11 @@ Summary:      Local Mail Filtering and Delivering Tool
 URL:          http://www.procmail.org/
 Vendor:       Stephen R. van den Berg
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
 Version:      3.22
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.procmail.org/pub/procmail/procmail-%{version}.tar.gz

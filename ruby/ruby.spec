@@ -29,11 +29,11 @@ Summary:      The Ruby Scripting Language
 URL:          http://www.ruby-lang.org/
 Vendor:       Yukihiro ``Matz'' Matsumoto
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
 Version:      1.6.5
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{version}.tar.gz

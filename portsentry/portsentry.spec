@@ -29,11 +29,11 @@ Summary:      Port Scanning Detection Daemon
 URL:          http://www.psionic.com/abacus/portsentry/
 Vendor:       Psionic Software, Inc
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Security
 License:      Open Source
 Version:      1.1
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.psionic.com/tools/portsentry-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Unix to Unix CoPy
 URL:          http://www.gnu.org/software/uucp/
 Vendor:       Ian Lance Taylor
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Communication
 License:      GPL
 Version:      1.06.1
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz

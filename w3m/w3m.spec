@@ -32,11 +32,11 @@ Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP Protocols
 URL:          http://w3m.sourceforge.net/
 Vendor:       Akinori Ito
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
 Version:      %{V_here}
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/w3m/w3m-%{V_real}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Character Translation Library
 URL:          http://clisp.cons.org/~haible/packages-libiconv.html
 Vendor:       Bruno Haible
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      LGPL
 Version:      1.7
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.ilog.fr/pub/Users/haible/gnu/libiconv-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      GNU Documentation System
 URL:          http://www.gnu.org/software/texinfo/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
 Version:      4.0d
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/texinfo-%{version}.tar.gz

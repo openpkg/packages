@@ -29,11 +29,11 @@ Summary:      Cryptography and SSL/TLS Toolkit
 URL:          http://www.openssl.org/
 Vendor:       The OpenSSL Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.6b
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.openssl.org/source/%{name}-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      S/Key One Time Password (OTP) Facility
 URL:          http://www.sparc.spb.su/Skey/
 Vendor:       OpenBSD
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD
 Version:      1.1.5
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.sparc.spb.su/Skey/skey-%{version}.tar.gz

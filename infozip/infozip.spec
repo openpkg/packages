@@ -29,11 +29,11 @@ Summary:      Un-/Packing Tools for [PK]ZIP Files
 URL:          http://www.info-zip.org/pub/infozip/
 Vendor:       Samuel H. Smith, Greg Roelofs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Archiver
 License:      BSD
 Version:      2.3
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip23.tar.gz

@@ -29,11 +29,11 @@ Summary:      Tool Command Language (TCL)
 URL:          http://www.tcltk.com/
 Vendor:       John Ousterhout
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
 Version:      8.3.4
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.scriptics.com/pub/tcl/tcl8_3/tcl%{version}.tar.gz

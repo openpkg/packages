@@ -29,11 +29,11 @@ Summary:      Simple/Stream Fast I/O Library (OSSP version)
 URL:          http://www.ossp.org/pkg/sfio/
 Vendor:       David Korn & Kiem-Phong Vo
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
 Version:      1999.4
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/sfio/ossp-sfio-%{version}.tar.gz

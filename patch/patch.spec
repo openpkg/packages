@@ -29,11 +29,11 @@ Summary:      Applies Textual Patches to Files
 URL:          http://www.gnu.org/software/patch/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        CVS
 License:      GPL
 Version:      2.5.4
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/patch/patch-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Interactive Selection Tool
 URL:          http://www.engelschall.com/sw/iselect/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Terminal
 License:      BSD
 Version:      1.2.0
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.engelschall.com/sw/iselect/distrib/iselect-%{version}.tar.gz

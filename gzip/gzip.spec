@@ -29,11 +29,11 @@ Summary:      De-/Compression with GZIP Algorithm
 URL:          http://www.gzip.org/
 Vendor:       Jean-loup Gailly, Mark Adler
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Compression
 License:      GPL
 Version:      1.3.2
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{version}.tar

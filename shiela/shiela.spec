@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        CVS
 License:      GPL
 Version:      0.9.1
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/shiela/shiela-%{version}.tar.gz

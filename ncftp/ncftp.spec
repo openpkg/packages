@@ -29,11 +29,11 @@ Summary:      Interactive Client for FTP protocol
 URL:          http://www.ncftp.com/
 Vendor:       Mike Gleason
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        FTP
 License:      GPL
 Version:      3.0.4
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.ncftp.com/ncftp/ncftp-%{version}-src.tar.gz

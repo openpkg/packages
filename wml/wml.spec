@@ -29,11 +29,11 @@ Summary:      Website META Language
 URL:          http://www.engelschall.com/sw/wml/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
 Version:      2.0.7
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.engelschall.com/sw/wml/wml-%{version}.tar.gz

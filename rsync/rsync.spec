@@ -29,11 +29,11 @@ Summary:      Remote Filesystem Synchronization
 URL:          http://rsync.samba.org/
 Vendor:       Andrew Tridgell & Paul Mackerras
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Filesystem
 License:      GPL
 Version:      2.5.0
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz

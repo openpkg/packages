@@ -29,11 +29,11 @@ Summary:      CVS Repository Web-Browsing
 URL:          http://www.idaemons.org/~knu/cvsweb/
 Vendor:       Bill Fenner, Henner Zeller, Akinori MUSHA
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
 Version:      2.0.0
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.idaemons.org/distfiles/cvsweb-%{version}.tar.gz

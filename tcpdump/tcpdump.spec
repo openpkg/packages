@@ -29,11 +29,11 @@ Summary:      Network Packet Dumping Tool
 URL:          http://www.tcpdump.org/
 Vendor:       The Tcpdump Group
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Net
 License:      GPL
 Version:      3.6.2
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz

@@ -32,11 +32,11 @@ Summary:      C Source Manual Page Extraction Tool
 URL:          ftp://ftp.research.canon.com.au/pub/misc/c2man/
 Vendor:       Graham Stoney
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.research.canon.com.au/pub/misc/c2man/c2man-%{V_real}.tar.gz

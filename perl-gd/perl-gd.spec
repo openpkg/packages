@@ -42,11 +42,11 @@ Summary:      Perl Modules for use with GD
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
 Version:      1.0
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz

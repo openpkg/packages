@@ -29,11 +29,11 @@ Summary:      Mailing List Server
 URL:          http://www.ossp.org/pkg/petidomo/
 Vendor:       Peter Simons
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
 Version:      4.0b1
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/petidomo/petidomo-%{version}.tar.gz

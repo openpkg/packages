@@ -29,11 +29,11 @@ Summary:      Secure Shell (SSH)
 URL:          http://www.monkey.org/~provos/scanssh/
 Vendor:       Niels Provos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Security
 License:      BSD
 Version:      1.6
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      SSL/TLS Tunneling Tool
 URL:          http://www.stunnel.org/
 Vendor:       Michal Trojnara
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Net
 License:      GPL
 Version:      3.21c
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.stunnel.org/download/stunnel/src/stunnel-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Subnet Mask Calculation Tool
 URL:          http://www.laffeycomputer.com/whatmask.html
 Vendor:       Joe Laffey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Net
 License:      GPL
 Version:      1.1
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      http://downloads.laffeycomputer.com/current_builds/whatmask/whatmask-%{version}.tar.gz

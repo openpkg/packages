@@ -29,11 +29,11 @@ Summary:      Ghostscript, Postscript and PDF Rendering Engine
 URL:          http://www.cs.wisc.edu/~ghost/
 Vendor:       Aladdin Enterprises
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Graphics
 License:      Aladdin
 Version:      6.50
-Release:      20011126.0
+Release:      20011201.0
 
 #   list of sources
 Source0:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-%{version}.tar.bz2
