@@ -38,7 +38,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20040629
+Release:      20040706
 
 #   package options
 %option       with_dlz            no
@@ -264,8 +264,8 @@ Conflicts:    bind8, powerdns
     rm -rf $RPM_BUILD_ROOT
 
 %post
-    if [ $1 -eq 1 ]; then
-        #   generate local rndc key
+    if [ ! -f $RPM_INSTALL_PREFIX/etc/bind/rndc.key ]; then
+        #   generate local rndc(8) key
         ( echo "Generating RSA key for RNDC operation in $RPM_INSTALL_PREFIX/etc/bind/rndc.key."
           echo "Please be patient, this takes a non-deterministic amount of time."
         ) | %{l_rpmtool} msg -b -t notice
