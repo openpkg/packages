@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_nagios          1.2
-%define       V_nagios_plugins  1.3.1
+%define       V_nagios_plugins  1.4
 
 #   package information
 Name:         nagios
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      %{V_nagios}
-Release:      20041210
+Release:      20050227
 
 #   package options
 %option       with_eperl  yes
@@ -93,7 +93,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;LDAPLIBS=.*-lldap.*;LDAPLIBS="-lldap -llber -lssl -lcrypto";' \
         -e 's;LDAPINCLUDE=.*-I.*;LDAPINCLUDE="-I/%{l_prefix}/include";' \
-        nagios-plugins-1.3.1/configure
+        nagios-plugins-%{V_nagios_plugins}/configure
 
 %build
     CC="%{l_cc}" \
