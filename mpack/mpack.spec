@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
 Version:      1.5
-Release:      20020206
+Release:      20030405
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/mpack/mpack-%{version}-src.tar.Z
@@ -53,7 +53,7 @@ AutoReqProv:  no
     %setup -q -n mpack
 
 %build
-    %{l_make} %{l_mflags -O} CC="%{l_cc}" OPT="%{l_cflags -O}" \
+    %{l_make} %{l_mflags -O} CC="%{l_cc}" OPT="%{l_cflags -O}"
 
 %install
     rm -rf $RPM_BUILD_ROOT
