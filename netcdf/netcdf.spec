@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 3.6.0
+%define       V_minor p1
+
 #   package information
 Name:         netcdf
 Summary:      Network Common Data Format
@@ -33,11 +37,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      Open Source
-Version:      3.6.0
-Release:      20050108
+Version:      %{V_major}%{V_minor}
+Release:      20050323
 
 #   list of sources
-Source0:      ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-%{version}.tar.gz
+Source0:      ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-%{V_major}-%{V_minor}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +67,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n netcdf-%{version}/src
+    %setup -q -n netcdf-%{V_major}-%{V_minor}/src
 
 %build
     CC="%{l_cc}" \
