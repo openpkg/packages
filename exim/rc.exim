@@ -37,20 +37,24 @@
 
 %start -u @l_susr@
     rcService exim enable yes || exit 0
+    rcService exim active yes && exit 0
     @l_prefix@/bin/exim ${exim_flags}
 
 %stop -u @l_susr@
     rcService exim enable yes || exit 0
+    rcService exim active no && exit 0
     exim_signal TERM
 
 %restart -u @l_susr@
     rcService exim enable yes || exit 0
+    rcService exim active no && exit 0
     exim_signal TERM
     sleep 1
     @l_prefix@/bin/exim ${exim_flags}
 
 %reload -u @l_susr@
     rcService exim enable yes || exit 0
+    rcService exim active no && exit 0
     exim_signal HUP
 
 %daily -u @l_susr@

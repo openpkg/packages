@@ -9,7 +9,7 @@ ident (.+)/mail q{
     -> {
         debug: file(
             path="@l_prefix@/var/exim/exim.log",
-            perm=0644
+            perm=0644, monitor=3600
         )
     }
 };
