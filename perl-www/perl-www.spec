@@ -27,6 +27,12 @@
 %define       V_libwww_perl          5.76
 %define       V_uri                  1.28
 %define       V_cgi                  3.00
+%define       V_cgi_untaint          1.00
+%define       V_cgi_auth             2.4.3
+%define       V_cgi_simple           0.071
+%define       V_cgi_echo             1.03
+%define       V_cgi_lite             2.02
+%define       V_cgi_panel            0.97
 %define       V_cgi_application      3.1
 %define       V_cgi_formbuilder      2.12
 %define       V_cgi_formmagick       0.89
@@ -49,25 +55,31 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031201
-Release:      20031201
+Version:      20031204
+Release:      20031204
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/WWW/libwww-perl-%{V_libwww_perl}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/CGI/CGI.pm-%{V_cgi}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/CGI/CGI-Application-%{V_cgi_application}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/CGI/CGI-FormBuilder-%{V_cgi_formbuilder}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/CGI/CGI-FormMagick-%{V_cgi_formmagick}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/CGI/CGI-Minimal-%{V_cgi_minimal}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/CGI/CGI-Safe-%{V_cgi_safe}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/CGI/CGI-Session-%{V_cgi_session}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/FCGI/FCGI-%{V_fcgi}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
-Source14:     http://www.cpan.org/modules/by-authors/id/P/PE/PETDANCE/WWW-Mechanize-%{V_www_mechanize}.tar.gz
+Source3:      http://www.cpan.org/modules/by-module/CGI/CGI-Untaint-%{V_cgi_untaint}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/CGI/CGI-Auth-%{V_cgi_auth}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/CGI/Cgi-Simple-%{V_cgi_simple}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/CGI/CGI-Echo-%{V_cgi_echo}.tgz
+Source7:      http://www.cpan.org/modules/by-module/CGI/CGI-Lite-%{V_cgi_lite}.tar.gz
+Source8:      http://www.cpan.org/modules/by-module/CGI/CGI-Panel-%{V_cgi_panel}.tar.gz
+Source9:      http://www.cpan.org/modules/by-module/CGI/CGI-Application-%{V_cgi_application}.tar.gz
+Source10:     http://www.cpan.org/modules/by-module/CGI/CGI-FormBuilder-%{V_cgi_formbuilder}.tar.gz
+Source11:     http://www.cpan.org/modules/by-module/CGI/CGI-FormMagick-%{V_cgi_formmagick}.tar.gz
+Source12:     http://www.cpan.org/modules/by-module/CGI/CGI-Minimal-%{V_cgi_minimal}.tar.gz
+Source13:     http://www.cpan.org/modules/by-module/CGI/CGI-Safe-%{V_cgi_safe}.tar.gz
+Source14:     http://www.cpan.org/modules/by-module/CGI/CGI-Session-%{V_cgi_session}.tar.gz
+Source15:     http://www.cpan.org/modules/by-module/FCGI/FCGI-%{V_fcgi}.tar.gz
+Source16:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
+Source17:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
+Source19:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
+Source20:     http://www.cpan.org/modules/by-authors/id/P/PE/PETDANCE/WWW-Mechanize-%{V_www_mechanize}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -88,6 +100,12 @@ AutoReqProv:  no
     - CGI::Minimal (%{V_cgi_minimal})
     - CGI::Safe (%{V_cgi_safe})
     - CGI::Session (%{V_cgi_session})
+    - CGI::Untaint (%{V_cgi_untaint})
+    - CGI::Auth (%{V_cgi_auth})
+    - CGI::Simple (%{V_cgi_simple})
+    - CGI::Echo (%{V_cgi_echo})
+    - CGI::Lite (%{V_cgi_lite})
+    - CGI::Panel (%{V_cgi_panel})
     - FCGI (%{V_fcgi})
     - RPC::XML (%{V_rpc_xml})
     - SOAP::Lite (%{V_soap_lite})
@@ -111,6 +129,12 @@ AutoReqProv:  no
     %setup12 -q -T -D -a 12
     %setup13 -q -T -D -a 13
     %setup14 -q -T -D -a 14
+    %setup15 -q -T -D -a 15
+    %setup16 -q -T -D -a 16
+    %setup17 -q -T -D -a 17
+    %setup18 -q -T -D -a 18
+    %setup19 -q -T -D -a 19
+    %setup20 -q -T -D -a 20
 
 %build
 
@@ -134,6 +158,12 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE13}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE14}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE15}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE16}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE17}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE18}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE19}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE20}
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
