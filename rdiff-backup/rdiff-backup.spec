@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Network
 License:      GPL
-Version:      0.5.3
-Release:      20020306
+Version:      0.6.0
+Release:      20020315
 
 #   list of sources
-Source0:      http://www.stanford.edu/~bescoto/rdiff-backup/%{version}/rdiff-backup-%{version}.tar.gz
+Source0:      http://www.stanford.edu/~bescoto/rdiff-backup/rdiff-backup-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
