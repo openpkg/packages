@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl          5.8.3
 %define       V_image_info    1.16
 %define       V_image_size    2.992
 
@@ -37,8 +38,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040207
-Release:      20040207
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
@@ -47,8 +48,8 @@ Source1:      http://www.cpan.org/modules/by-module/Image/Image-Size-%{V_image_s
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-ds
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-ds
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-ds
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-ds
 AutoReq:      no
 AutoReqProv:  no
 

@@ -24,6 +24,7 @@
 ##
 
 #   package versions
+%define       V_perl               5.8.3
 %define       V_gtk_perl           0.7009
 %define       V_extutils_depends   0.201
 %define       V_extutils_pkgconfig 1.03
@@ -40,8 +41,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
-Version:      20040213
-Release:      20040213
+Version:      %{V_perl}
+Release:      20040218
 
 #   package options
 %option       with_gtk1          yes
@@ -57,8 +58,8 @@ Source4:      http://osdn.dl.sourceforge.net/gtk2-perl/Gtk2-%{V_gtk2}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 %if "%{with_gtk1}" == "yes"
 BuildPreReq:  gtk, perl-xml
 PreReq:       gtk, perl-xml

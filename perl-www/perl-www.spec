@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl                 5.8.3
 %define       V_libwww_perl          5.76
 %define       V_uri                  1.30
 %define       V_cgi                  3.04
@@ -56,8 +57,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040214
-Release:      20040214
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -85,8 +86,8 @@ Source20:     http://www.cpan.org/modules/by-authors/id/P/PE/PETDANCE/WWW-Mechan
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-crypto, perl-mail, perl-xml, perl-net
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-crypto, perl-mail, perl-xml, perl-net
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-crypto, perl-mail, perl-xml, perl-net
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-crypto, perl-mail, perl-xml, perl-net
 AutoReq:      no
 AutoReqProv:  no
 

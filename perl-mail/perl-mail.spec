@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl                    5.8.3
 %define       V_mail_box                2.054
 %define       V_mail_imapclient         2.2.9
 %define       V_mail_mbox_messageparser 1.14
@@ -48,8 +49,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040211
-Release:      20040211
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
@@ -69,8 +70,8 @@ Source12:     http://www.cpan.org/modules/by-module/Mail/Mail-Sender-%{V_mail_se
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-ds, perl-util >= 20031204
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-ds, perl-util >= 20031204
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-ds, perl-util >= 20031204
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-ds, perl-util >= 20031204
 AutoReq:      no
 AutoReqProv:  no
 

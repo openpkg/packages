@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl                  5.8.3
 %define       V_net_daemon            0.38
 %define       V_net_server            0.87
 %define       V_net_ext               1.011
@@ -49,8 +50,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040215
-Release:      20040215
+Version:      %{V_perl}
+Release:      20040218
 
 #   package options
 %option       with_curl   no
@@ -75,8 +76,8 @@ Patch0:       perl-net.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-crypto
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-crypto
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-crypto
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-crypto
 %if "%{with_curl}" == "yes"
 BuildPreReq:  curl
 PreReq:       curl

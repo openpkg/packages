@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl          5.8.3
 %define       V_inline        0.44
 %define       V_inline_cpp    0.25
 %define       V_inline_struct 0.06
@@ -38,8 +39,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040207
-Release:      20040207
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Inline/Inline-%{V_inline}.tar.gz
@@ -49,8 +50,8 @@ Source2:      http://www.cpan.org/modules/by-module/Inline/Inline-Struct-%{V_inl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-crypto, perl-parse
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-crypto, perl-parse
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-crypto, perl-parse
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-crypto, perl-parse
 AutoReq:      no
 AutoReqProv:  no
 

@@ -24,6 +24,7 @@
 ##
 
 #   package versions
+%define       V_perl            5.8.3
 %define       V_arsperl         1.81
 %define       V_array_refelem   0.02
 %define       V_data_dumpxml    1.03
@@ -39,8 +40,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      Commercial
-Version:      20040207
-Release:      20040207
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ARS/ARSperl-%{V_arsperl}.tgz
@@ -55,8 +56,8 @@ Source5:      ftp://ftp.openpkg.org/sources/DST/perl-ars/ars-c-api-lnx.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-xml
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-xml
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-xml
 AutoReq:      no
 AutoReqProv:  no
 

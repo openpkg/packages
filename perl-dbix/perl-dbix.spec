@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl                         5.8.3
 %define       V_dbix_dbschema                0.23
 %define       V_dbix_datasource              0.02
 %define       V_dbix_searchbuilder           0.97
@@ -38,8 +39,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040217
-Release:      20040217
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
@@ -49,8 +50,8 @@ Source2:      http://www.cpan.org/modules/by-module/DBIx/DBIx-SearchBuilder-%{V_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-dbi, perl-util, perl-sys
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-dbi, perl-util, perl-sys
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-dbi, perl-util, perl-sys
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-dbi, perl-util, perl-sys
 AutoReq:      no
 AutoReqProv:  no
 

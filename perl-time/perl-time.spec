@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl               5.8.3
 %define       V_time_date          1.1301
 %define       V_time_hires         1.38
 %define       V_date_manip         5.42a
@@ -43,8 +44,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040207
-Release:      20040207
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
@@ -58,8 +59,8 @@ Source6:      http://www.cpan.org/modules/by-authors/id/MUIR/modules/Time-module
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-ds
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-ds
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-ds
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-ds
 AutoReq:      no
 AutoReqProv:  no
 

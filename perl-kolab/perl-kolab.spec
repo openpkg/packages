@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl                            5.8.3
 %define       V_kolab                           0.9
 %define       V_kolab_util                      0.9
 %define       V_kolab_ldap                      0.9
@@ -46,8 +47,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Language
 License:      GPL/Artistic
-Version:      20040207
-Release:      20040207
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STEPHANB/Kolab-%{V_kolab}.tar.gz
@@ -65,8 +66,8 @@ Source10:     http://www.cpan.org/authors/id/S/ST/STEPHANB/Kolab-Mailer-%{V_kola
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-db, perl-mail, perl-ldap
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-db, perl-mail, perl-ldap
 AutoReq:      no
 AutoReqProv:  no
 

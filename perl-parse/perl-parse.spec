@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl                      5.8.3
 %define       V_config_inifiles           2.38
 %define       V_config_general            2.24
 %define       V_config_simple             4.55
@@ -45,8 +46,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040207
-Release:      20040207
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
@@ -63,8 +64,8 @@ Source9:      http://www.cpan.org/modules/by-module/Parse/ParseLex-%{V_parse_lex
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 AutoReq:      no
 AutoReqProv:  no
 

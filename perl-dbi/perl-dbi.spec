@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl           5.8.3
 %define       V_dbi            1.40
 %define       V_sql_statement  1.005
 %define       V_dbd_anydata    0.06
@@ -44,8 +45,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040215
-Release:      20040215
+Version:      %{V_perl}
+Release:      20040218
 
 #   package options
 %option       with_dbd_mysql   no
@@ -68,8 +69,8 @@ Patch0:       perl-dbi.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-net
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-net
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-net
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-net
 %if "%{with_dbd_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql

@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl                     5.8.3
 %define       V_convert_asn1             0.18
 %define       V_convert_ber              1.3101
 %define       V_convert_ebcdic           0.06
@@ -45,8 +46,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040210
-Release:      20040210
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
@@ -60,8 +61,8 @@ Source6:      http://www.cpan.org/modules/by-module/Convert/Convert-TNEF-%{V_con
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 AutoReq:      no
 AutoReqProv:  no
 

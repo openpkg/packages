@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl            5.8.3
 %define       V_curses          1.06
 %define       V_curses_ui       0.85
 %define       V_curses_ui_dtv   0.10
@@ -41,8 +42,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040207
-Release:      20040207
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
@@ -56,8 +57,8 @@ Patch0:       perl-curses.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, ncurses, cdk >= 4.9.11.20031210, perl-term
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, ncurses, cdk >= 4.9.11.20031210, perl-term
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, ncurses, cdk >= 4.9.11.20031210, perl-term
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, ncurses, cdk >= 4.9.11.20031210, perl-term
 AutoReq:      no
 AutoReqProv:  no
 

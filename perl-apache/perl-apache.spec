@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl                     5.8.3
 %define       V_apache_authcookie        3.05
 %define       V_apache_authcookiedbi     1.19
 %define       V_apache_admin_config      0.91
@@ -50,7 +51,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
-Version:      20040218
+Version:      %{V_perl}
 Release:      20040218
 
 #   list of sources
@@ -74,8 +75,8 @@ Patch0:       perl-apache.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, apache::with_mod_perl == yes, perl-dbi
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, apache::with_mod_perl == yes, perl-dbi
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, apache::with_mod_perl == yes, perl-dbi
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, apache::with_mod_perl == yes, perl-dbi
 AutoReq:      no
 AutoReqProv:  no
 

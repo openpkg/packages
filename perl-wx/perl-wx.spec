@@ -24,6 +24,7 @@
 ##
 
 #   package versions
+%define       V_perl                5.8.3
 %define       V_wx                  0.18
 %define       V_wx_perl_treechecker 1.08
 
@@ -37,8 +38,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
-Version:      20040212
-Release:      20040212
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Wx/Wx-%{V_wx}.tar.gz
@@ -48,8 +49,8 @@ Patch0:       perl-wx.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040212, perl, perl-openpkg >= 20040126, wx
-PreReq:       OpenPKG, openpkg >= 20040212, perl, perl-openpkg >= 20040126, wx
+BuildPreReq:  OpenPKG, openpkg >= 20040212, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, wx
+PreReq:       OpenPKG, openpkg >= 20040212, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, wx
 AutoReq:      no
 AutoReqProv:  no
 

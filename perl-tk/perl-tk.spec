@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl                 5.8.3
 %define       V_tk                   804.025_beta14
 %define       V_tk_tiff              0.09
 %define       V_tk_jpeg              2.014
@@ -65,8 +66,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040207
-Release:      20040207
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
@@ -103,8 +104,8 @@ Source29:     http://www.cpan.org/modules/by-module/Tk/Tk-WorldCanvas-%{V_tk_wor
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, X11, tiff, jpeg, png, zlib
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, X11, tiff, jpeg, png, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, X11, tiff, jpeg, png, zlib
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, X11, tiff, jpeg, png, zlib
 AutoReq:      no
 AutoReqProv:  no
 

@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl                     5.8.3
 %define       V_alias                    2.32
 %define       V_attribute_handlers       0.78
 %define       V_class_container          0.10
@@ -59,7 +60,7 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040218
+Version:      %{V_perl}
 Release:      20040218
 
 #   list of sources
@@ -91,8 +92,8 @@ Source23:     http://www.cpan.org/modules/by-module/Geography/Geography-Countrie
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 AutoReq:      no
 AutoReqProv:  no
 

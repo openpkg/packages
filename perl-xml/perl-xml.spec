@@ -24,6 +24,7 @@
 ##
 
 #   versions of individual parts
+%define       V_perl                    5.8.3
 %define       V_html_parser             3.35
 %define       V_html_simpleparse        0.12
 %define       V_html_table              1.20
@@ -69,8 +70,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040216
-Release:      20040216
+Version:      %{V_perl}
+Release:      20040218
 
 #   package options
 %option       with_libxml            no
@@ -126,8 +127,8 @@ Source33:     http://www.cpan.org/modules/by-module/XML/XML-GDOME-%{V_xml_gdome}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-util >= 20031202
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-util >= 20031202
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-util >= 20031202
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-util >= 20031202
 BuildPreReq:  expat
 PreReq:       expat
 %if "%{with_libxml}" == "yes"

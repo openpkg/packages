@@ -23,6 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_perl   5.8.3
+
 #   package information
 Name:         perl-openpkg
 Summary:      OpenPKG Perl Module Build Utility
@@ -33,8 +36,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      PD
-Version:      20040217
-Release:      20040217
+Version:      %{V_perl}
+Release:      20040218
 
 #   list of sources
 Source0:      perl-openpkg.pl
@@ -42,8 +45,8 @@ Source0:      perl-openpkg.pl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040217, perl >= 5.8.3
-PreReq:       OpenPKG, openpkg >= 20040217, perl >= 5.8.3
+BuildPreReq:  OpenPKG, openpkg >= 20040217, perl >= %{V_perl}
+PreReq:       OpenPKG, openpkg >= 20040217, perl >= %{V_perl}
 AutoReq:      no
 AutoReqProv:  no
 
