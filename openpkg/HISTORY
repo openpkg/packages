@@ -2,6 +2,7 @@
 2003
 ====
 
+20030928 add partial UnixWare 7.1.x support to bootstrap; add IRIX, UnixWare and QNX support to "platform"
 20030927 make %{error:<msg>} really stop SPEC processing
 20030927 add new macro %{l_openpkg_release} for expanding the release id
 20030922 remove stale temporary files in /etc

@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20030927
+%define       V_openpkg  20030928
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1215,7 +1215,7 @@ Provides:     OpenPKG
                         entry="${usr}:*:${uid}:${gid}:${realname}:${prefix}:${shell}"
                         update="(PATH=\$PATH:/usr/sbin; pwconv)"
                         ;;
-                    SunOS/5.* )
+                    SunOS/5.* | UnixWare/* )
                         file=/etc/passwd
                         entry="${usr}:*:${uid}:${gid}:${realname}:${prefix}:${shell}"
                         update="(PATH=\$PATH:/usr/sbin; pwconv)"
@@ -1468,6 +1468,29 @@ Provides:     OpenPKG
                     ) || exit $?
                 fi
                 ;;
+            UnixWare/* )
+                if [ ! -f /etc/init.d/${name} ]; then
+                    #   install transfer script
+                    ( echo "#!/bin/sh"
+                      echo "##"
+                      echo "##  ${name} -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
+                      echo "##"
+                      echo ""
+                      echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
+                      echo "case \$1 in"
+                      echo "    start ) exec ${prefix}/etc/rc all start ;;"
+                      echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
+                      echo "esac"
+                    ) >/etc/init.d/${name}
+                    chmod 755 /etc/init.d/${name}
+                    #   create corresponding symbolic links
+                    ( cd /etc
+                      ln init.d/${name} rc2.d/S99${name}
+                      ln init.d/${name} rc0.d/K00${name}
+                      ln init.d/${name} rc1.d/K00${name}
+                    ) || exit $?
+                fi
+                ;;
             OSF1/V5.* )
                 if [ ! -f /sbin/init.d/${name} ]; then
                     #   install transfer script
@@ -1584,7 +1607,7 @@ Provides:     OpenPKG
                     ) >>/etc/crontab
                 fi
                 ;;
-            SunOS/5.* | OSF1/V5.* | NetBSD/* | HP-UX/* )
+            SunOS/5.* | OSF1/V5.* | NetBSD/* | HP-UX/* | UnixWare/* )
                 exists=`crontab -l | grep "$prefix/etc/rc"`
                 if [ ".$exists" = . ]; then
                     EDITOR=/tmp/vipw.$$
@@ -1737,7 +1760,7 @@ Provides:     OpenPKG
                         ( PATH="$PATH:/usr/sbin"; pwd_mkdb -p /etc/master.passwd ) || exit $?
                         rm -f /etc/master.passwd.bak >/dev/null 2>&1
                         ;;
-                    Linux/* | SunOS/5.* )
+                    Linux/* | SunOS/5.* | UnixWare/* )
                         cp /etc/passwd /etc/passwd.bak && \
                         grep -v "^${usr}:" /etc/passwd.bak >/etc/passwd
                         ( PATH="$PATH:/usr/sbin"; pwconv ) || exit $?
@@ -1852,6 +1875,12 @@ Provides:     OpenPKG
                 rm -f /etc/rc0.d/K00${name} >/dev/null 2>&1
                 rm -f /etc/rc1.d/K00${name} >/dev/null 2>&1
                 ;;
+            UnixWare/* )
+                rm -f /etc/init.d/${name} >/dev/null 2>&1
+                rm -f /etc/rc2.d/S99${name} >/dev/null 2>&1
+                rm -f /etc/rc0.d/K00${name} >/dev/null 2>&1
+                rm -f /etc/rc1.d/K00${name} >/dev/null 2>&1
+                ;;
             OSF1/V5.* )
                 rm -f /sbin/init.d/${name} >/dev/null 2>&1
                 rm -f /sbin/rc3.d/S99${name} >/dev/null 2>&1
@@ -1888,7 +1917,7 @@ Provides:     OpenPKG
                     rm -f /etc/crontab.bak >/dev/null 2>&1
                 fi
                 ;;
-            SunOS/5.* | OSF1/V5.* | NetBSD/* | HP-UX/* )
+            SunOS/5.* | OSF1/V5.* | NetBSD/* | HP-UX/* | UnixWare/* )
                 EDITOR=/tmp/vipw.$$
                 VISUAL="$EDITOR"
                 export EDITOR
