@@ -37,11 +37,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
-Version:      3.1.0
-Release:      20021125
+Version:      3.1.1
+Release:      20021217
 
 #   list of sources
-Source0:      ftp://ftp.silug.org/pub/qt/source/qt-x11-free-%{version}.tar.gz
+Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
