@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major  1.5
-%define       V_minor  a50
+%define       V_minor  a51
 
 #   package information
 Name:         star
