@@ -32,11 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
-Version:      3.22
-Release:      20020820
+Version:      4.00
+Release:      20020831
 
 #   list of sources
 Source0:      http://www.stunnel.org/download/stunnel/src/stunnel-%{version}.tar.gz
+Source1:      stunnel.pem
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,7 +65,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-ssl=%{l_prefix}
-    touch stunnel.pem
+    cp %{SOURCE stunnel.pem} tools/
     %{l_make} %{l_mflags}
 
 %install
