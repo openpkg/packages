@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      MIT
 Version:      1.2.5
-Release:      20020821
+Release:      20020822
 
 #   list of sources
 Source0:      http://www.crypto-publish.org/dist/mit-kerberos5/krb5-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.crypto-publish.org/dist/mit-kerberos5/krb5-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20020206, flex, bison, make
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
