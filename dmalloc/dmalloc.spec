@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Development
 License:      GPL
-Version:      5.2.2
-Release:      20030909
+Version:      5.2.3
+Release:      20030930
 
 #   list of sources
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz
@@ -57,6 +57,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;\(.*\)\(/$(INFOFILE.*\);\1/docs\2;g' \
+        -e 's;\(.*\)\(/$(HTMLFILE.*\);\1/docs\2;g' \
+        Makefile.in
 
 %build
     CC="%{l_cc}" \
