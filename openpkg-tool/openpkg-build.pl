@@ -430,7 +430,7 @@ sub get_index ($$$) {
         die "FATAL: cannot open '$fetch' ($!)\n";
 
     eval {
-        require XML::Somple;
+        require XML::Simple;
     };
     if ($@) {
 
