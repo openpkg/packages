@@ -32,7 +32,7 @@
 %define       V_class_factory            1.00
 %define       V_class_factory_util       1.6
 %define       V_class_loader             2.02
-%define       V_class_makemethods        1.009
+%define       V_class_makemethods        1.01
 %define       V_class_methodmaker        2.02
 %define       V_class_returnvalue        0.52
 %define       V_class_xpath              1.4
@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040903
+Release:      20040909
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
