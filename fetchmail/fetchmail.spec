@@ -40,7 +40,7 @@ Source0:      http://www.tuxedo.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, openssl, make, flex
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, openssl, make, flex, bison
 PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
 AutoReq:      no
 AutoReqProv:  no
