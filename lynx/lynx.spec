@@ -23,8 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
 %define       V_file 2-8-4
 %define       V_real 2.8.4
+%define       V_pl   1d
 
 #   package information
 Name:         lynx
@@ -35,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Web
 License:      BSD
-Version:      %{V_real}
-Release:      20030514
+Version:      %{V_real}.%{V_pl}
+Release:      20030610
 
 #   list of sources
 Source0:      http://lynx.isc.org/release/lynx%{V_real}.tar.bz2
@@ -65,9 +67,9 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
-    CPPFLAGS="-I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/lynx \
