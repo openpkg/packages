@@ -19,7 +19,7 @@
     cfengine_signal () {
         [ -f $cfengine_cfservd_pidfile ] \
             && kill -$1 `cat $cfengine_cfservd_pidfile`
-            local rc=$?
+        local rc=$?
         [ -f $cfengine_cfenvd_pidfile ] \
             && kill -$1 `cat $cfengine_cfenvd_pidfile` \
             && [ $rc -eq 0 ]
