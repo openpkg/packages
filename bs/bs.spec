@@ -88,8 +88,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins
 
     #   install skins manually
-    (cd skins && tar cf - *) |\
-    (cd $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins && tar xf -)
+    (cd skins && %{l_tar} cf - *) |\
+    (cd $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins && %{l_tar} xf -)
     find $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins -type d -exec chmod 755 {} \;
     find $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins -type f -exec chmod 644 {} \;
 
