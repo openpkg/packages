@@ -119,7 +119,8 @@ AutoReqProv:  no
         -Dlocincpth="%{l_prefix}/include" \
         -Dldflags="-L%{l_prefix}/lib" \
         -Dlibpth="%{l_prefix}/lib /lib /usr/lib /usr/ccs/lib" \
-        -Uinstallusrbinperl
+        -Uinstallusrbinperl \
+        -Ui_db
 
     #   build the Perl package
     %{l_make} %{l_mflags -O} -f Makefile
