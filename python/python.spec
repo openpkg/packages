@@ -32,8 +32,8 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
-Version:      2.2.1
-Release:      20020820
+Version:      2.2.2
+Release:      20021015
 
 #   list of sources
 Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tgz
