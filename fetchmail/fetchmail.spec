@@ -34,10 +34,13 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      6.2.5
-Release:      20050309
+Release:      20050310
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
+Source1:      rc.fetchmail
+Source2:      fetchmail.master
+Source3:      fetchmail.users
 Patch0:       fetchmail.patch
 
 #   build information
@@ -95,16 +98,41 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/fetchmail \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fetchmail
-
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/fetchmail \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fetchmail \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE fetchmail.master} \
+        %{SOURCE fetchmail.users} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fetchmail/
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE rc.fetchmail} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/fetchmail/fetchmail.master' \
+        '%config %{l_prefix}/etc/fetchmail/fetchmail.users'
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} fetchmail status 2>/dev/null`
+    [ ".$fetchmail_active" = .yes ] && %{l_rc} fetchmail restart
+    exit 0
+
+%preun
+    #   before erase, stop service
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} fetchmail stop 2>/dev/null
+    exit 0
 
