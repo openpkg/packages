@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Networtk
 License:      GPL
 Version:      0.34
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_fsl  yes
@@ -64,6 +64,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n tftp-hpa-%{version}
     %patch -p0
+    touch acconfig.h.in
 
 %build
     CC="%{l_cc}" \
@@ -73,6 +74,7 @@ AutoReqProv:  no
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --with-remap \
         --without-tcpwrappers \
         --without-readline
     %{l_make} %{l_mflags -O}
