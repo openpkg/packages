@@ -31,7 +31,7 @@
 %define       V_ipv6      20010228pl04-v6-20010913a
 %define       V_tls       0.7.11-20010228-pl05-0.9.6b
 %define       V_pflogsumm 1.0.3
-%define       V_unstable  20011008
+%define       V_unstable  20011105
 
 #   build options
 #   (attention: ipv6 and tls at the same time conflicts!)
