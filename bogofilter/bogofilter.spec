@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      0.93.5
-Release:      20050123
+Release:      20050207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.bz2
@@ -82,7 +82,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/bogofilter \
-        --with-libdb-prefix=%{l_prefix}
+        --with-libdb-prefix=%{l_prefix} \
+        --disable-dbshared-test
     %{l_make} %{l_mflags -O}
 
 %install
