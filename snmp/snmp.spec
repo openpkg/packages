@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Net
 License:      BSD
-Version:      4.2.5
-Release:      20020508
+Version:      5.0.1
+Release:      20020527
 
 #   list of sources
-Source0:      http://download.sourceforge.net/net-snmp/ucd-snmp-%{version}.tar.gz
+Source0:      http://telia.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +54,7 @@ AutoReqProv:  no
     SNMP; etc.
 
 %prep
-    %setup -q -n ucd-snmp-%{version}
+    %setup -q -n net-snmp-%{version}
 
 %build
     ./configure \
@@ -78,6 +78,9 @@ AutoReqProv:  no
         -e "s;^\\(persistentdir.*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/var/snmp;g" \
         `find . -type f -name Makefile -print`
     %{l_make} %{l_mflags} install
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/snmpinform
+    ln $RPM_BUILD_ROOT%{l_prefix}/bin/snmptrap \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/snmpinform
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
