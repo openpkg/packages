@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      MIT
 Version:      1.3.1
-Release:      20040207
+Release:      20040216
 
 #   package options
 %option       with_fsl  yes
