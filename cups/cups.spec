@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL/LGPL with exceptions
-Version:      1.1.19
-Release:      20030811
+Version:      1.1.20
+Release:      20031124
 
 #   package options
 %option       with_openssl   no
