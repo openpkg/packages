@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Development
 License:      GPL
-Version:      1.6.2
-Release:      20040207
+Version:      2.0.0
+Release:      20040702
 
 #   package options
 %option       with_shtoolize  yes
