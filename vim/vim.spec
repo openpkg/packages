@@ -163,8 +163,8 @@ Patch106:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.106
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030927
+PreReq:       OpenPKG, openpkg >= 20030927
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, gtk
 PreReq:       X11, gtk
