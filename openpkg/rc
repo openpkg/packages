@@ -293,7 +293,10 @@ for cmd in $cmds; do
         fi
         if [ ".$print" = .1 -o ".$eval" = .1 ]; then
             echo ". $rcfunc" >>$tmpfile
-            sed <$rcdir/rc.$s_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
+            scripts=`ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;"`
+            for l_name in $scripts; do
+                sed <$rcdir/rc.$l_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
+            done
             echo ". $rcconf" >>$tmpfile
             sed <$rcdir/rc.$s_name >>$tmpfile -e "1,/^%common/d" -e '/^%.*/,$d'
             sed <$rcdir/rc.$s_name >>$tmpfile -e "1,/^%$cmd/d" -e '/^%.*/,$d'
@@ -305,7 +308,10 @@ for cmd in $cmds; do
             echo "set -x" >>$tmpfile
         fi
         echo ". $rcfunc" >>$tmpfile
-        sed <$rcdir/rc.$s_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
+        scripts=`ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;"`
+        for l_name in $scripts; do
+            sed <$rcdir/rc.$l_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
+        done
         echo ". $rcconf" >>$tmpfile
         sed <$rcdir/rc.$s_name >>$tmpfile -e "1,/^%common/d" -e '/^%.*/,$d'
         sed <$rcdir/rc.$s_name >>$tmpfile -e "1,/^%$cmd/d" -e '/^%.*/,$d'
