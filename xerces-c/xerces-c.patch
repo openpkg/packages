@@ -1,5 +1,11 @@
 --- obj/Makefile.in.dist	Mon Feb 10 15:35:07 2003
-+++ obj/Makefile.in	Mon Feb 10 15:36:50 2003
++++ obj/Makefile.in	Tue Feb 11 10:46:55 2003
+@@ -1,4 +1,4 @@
+-#
++
+ # The Apache Software License, Version 1.1
+ #
+ # Copyright (c) 1999-2000 The Apache Software Foundation.  All rights
 @@ -83,6 +83,9 @@
  include ../version.incl
  include ../src/xercesc/Makefile.incl
@@ -34,15 +40,16 @@
  
  ## Start OS390 ##
  ifeq (${PLATFORM},OS390)
-@@ -224,7 +223,7 @@
+@@ -224,8 +223,7 @@
  	$(CP) $(XML_LIB_DIR)/${LIBNAME}${SO_TARGET_VERSION}${SHLIBSUFFIX}.a ${DESTDIR}${PREFIX}/lib
  	(cd ${DESTDIR}$(PREFIX)/lib; rm -f ${LINK_NAME}.a libxerces.dll.a; ln -s ${LIBNAME}${SO_TARGET_VERSION}${SHLIBSUFFIX}.a ${LINK_NAME}.a; ln -s ${LIBNAME}${SO_TARGET_VERSION}${SHLIBSUFFIX}.a libxerces.dll.a)
  else
 -	$(CP) ${FQ_REAL_NAME} ${DESTDIR}$(PREFIX)/lib
+-	(cd ${DESTDIR}$(PREFIX)/lib; ln -s ${REAL_NAME} ${SO_NAME}; ln -s ${REAL_NAME} ${LINK_NAME})
 +	$(CP) ${FQ_LINK_NAME:.so=.a} ${DESTDIR}$(PREFIX)/lib
- 	(cd ${DESTDIR}$(PREFIX)/lib; ln -s ${REAL_NAME} ${SO_NAME}; ln -s ${REAL_NAME} ${LINK_NAME})
  endif
  ifeq (${PLATFORM},OS390)
+ 	$(CP) ${LIBNAME}${VER}${OS390SIDEDECK} ${DESTDIR}$(PREFIX)/lib
 --- samples/Makefile.incl.dist	Mon Feb 10 16:47:03 2003
 +++ samples/Makefile.incl	Tue Feb 11 09:23:20 2003
 @@ -71,8 +71,8 @@
