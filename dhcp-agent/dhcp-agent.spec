@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      MIT-style
 Version:      0.40
-Release:      20030710
+Release:      20030711
 
 #   package options
 %option       with_fsl  yes
@@ -72,7 +72,7 @@ AutoReqProv:  no
     #   API was renamed inconsistently
     %{l_shtool} subst \
         -e 's;FATAL_ERROR;FATAL_MESSAGE;g' \
-        src/dhcp_daemon.c
+        src/dhcp-daemon.c
 
 %build
     case "%{l_target}" in
