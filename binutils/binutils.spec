@@ -29,7 +29,7 @@ Summary:      GNU Binary Utilities
 URL:          http://sources.redhat.com/binutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        GNU
 License:      GPL
 Version:      2.12.1

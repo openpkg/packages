@@ -36,7 +36,7 @@ Summary:      Sun Java Development Kit (JDK)
 URL:          http://java.sun.com/j2se/
 Vendor:       Sun Microsystems, Inc.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}

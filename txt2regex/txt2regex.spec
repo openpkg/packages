@@ -29,7 +29,7 @@ Summary:      Regular Expression Calculator
 URL:          http://txt2regex.sourceforge.net/
 Vendor:       Aurélio Marinho Jargas
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      0.7

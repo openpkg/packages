@@ -29,7 +29,7 @@ Summary:      Perl Source Code Indenter and Reformatter
 URL:          http://perltidy.sourceforge.net/
 Vendor:       Steve Hancock
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Development
 License:      GPL
 Version:      20020225

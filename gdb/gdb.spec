@@ -30,7 +30,7 @@ Group:        Development
 URL:          http://www.gnu.org/software/gdb/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 License:      GPL
 Version:      5.2
 Release:      20020430

@@ -29,7 +29,7 @@ Summary:      PostgreSQL Database
 URL:          http://www.postgresql.org/
 Vendor:       PostgreSQL Group
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Database
 License:      GPL
 Version:      7.2.1

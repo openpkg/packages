@@ -28,7 +28,7 @@ Summary:      Serial Line Terminal Program
 URL:          http://www.netsonic.fi/~walker/minicom.html
 Vendor:       Jukka Lahtinen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Communication
 License:      BSD
 Version:      2.00.0

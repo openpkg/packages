@@ -29,7 +29,7 @@ Summary:      Spam Mail Bouncer
 URL:          http://www.spambouncer.org/
 Vendor:       Catherine A. Hampton
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
 Version:      1.5

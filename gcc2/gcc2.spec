@@ -29,7 +29,7 @@ Summary:      Old GNU C/C++ Compiler (2.95)
 URL:          http://gcc.gnu.org/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
 Version:      2.95.3

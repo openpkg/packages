@@ -28,7 +28,7 @@ Summary:      Socket Abstraction Library
 URL:          http://www.ossp.org/pkg/lib/sa/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.1

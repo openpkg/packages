@@ -29,7 +29,7 @@ Summary:      X11 Pass Phrase Dialog for OpenSSH
 URL:          http://www.ntrnet.net/~jmknoble/software/x11-ssh-askpass/
 Vendor:       Jim Knoble
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      1.2.4.1

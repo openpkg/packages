@@ -29,7 +29,7 @@ Summary:      Group Communication Toolkit
 URL:          http://www.spread.org/
 Vendor:       Spread Concepts LLC & CNDS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Network
 License:      BSD-style
 Version:      3.16.2

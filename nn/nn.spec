@@ -29,7 +29,7 @@ Summary:      No News Is Good News
 URL:          http://www.nndev.org/
 Vendor:       Kim Fabricius Storm
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        News
 License:      BSD-style
 Version:      6.6.3

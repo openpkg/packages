@@ -33,7 +33,7 @@ Summary:      X/Open Archiving Tool
 URL:          http://www.research.att.com/~gsf/
 Vendor:       AT&T Bell Labs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Filesystem
 License:      AT&T
 Version:      %{V_here}

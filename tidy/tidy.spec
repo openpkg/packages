@@ -32,7 +32,7 @@ Summary:      HTML Tidy
 URL:          http://tidy.sourceforge.net/
 Vendor:       Dave Raggett
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
 Version:      %{V_here}

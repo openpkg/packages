@@ -29,7 +29,7 @@ Summary:      Option Parsing Library
 URL:          http://www.gnu.org/software/recode/
 Vendor:       Eric Troja
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      1.6.4

@@ -29,7 +29,7 @@ Summary:      Information Resource for PAM
 URL:          -
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Meta
 License:      PD
 Version:      20020311

@@ -42,7 +42,7 @@ Summary:      Send/Expect Scripting Language
 URL:          http://expect.nist.gov/
 Vendor:       NIST
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
 Version:      %{V_expect}

@@ -29,7 +29,7 @@ Summary:      SQL Lite
 URL:          http://www.hwaci.com/sw/sqlite/
 Vendor:       D. Richard Hipp
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Database
 License:      PD
 Version:      2.5.1
