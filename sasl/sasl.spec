@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.1
-Release:      20020206
+Release:      20020305
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-sasl-%{version}.tar.gz
@@ -72,8 +72,10 @@ AutoReqProv:  no
         --with-plugindir=%{l_prefix}/lib/sasl \
         --with-dbpath=%{l_prefix}/var/sasl \
         --with-dblib=berkeley \
-        --disable-java \
+        --with-bdb-incdir=%{l_prefix}/include \
+        --with-bdb-libdir=%{l_prefix}/lib \
         --disable-shared \
+        --disable-java \
         --disable-sample \
         --disable-krb4 \
         --disable-gssapi
@@ -82,7 +84,8 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    mv $RPM_BUILD_ROOT%{l_prefix}/lib/sasl2 \
+       $RPM_BUILD_ROOT%{l_prefix}/lib/sasl
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
