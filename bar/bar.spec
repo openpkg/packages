@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      1.08
-Release:      20040207
+Version:      1.09
+Release:      20040529
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clpbar/bar-%{version}.tar.gz
