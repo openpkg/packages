@@ -1,0 +1,15 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.j2se14 -- Run-Commands for J2SE 1.4
+##
+
+%config
+    j2se14_enable="yes"
+    j2se14_home="@l_prefix@/libexec/j2se14"
+
+%env
+    if opServiceEnabled j2se14; then
+        JAVA_HOME="$j2se14_home"
+        export JAVA_HOME
+    fi
+
