@@ -1,0 +1,259 @@
+Index: src/Makefile.in
+--- src/Makefile.in.orig	2003-09-19 21:51:15.000000000 +0200
++++ src/Makefile.in	2003-09-20 21:03:46.000000000 +0200
+@@ -65,7 +65,7 @@
+ OBJEXT = @OBJEXT@
+ PATH_SEPARATOR = @PATH_SEPARATOR@
+ 
+-pkgincludedir = $(includedir)/libnetdude/$(version_major).$(version_minor)
++pkgincludedir = $(includedir)/libnetdude
+ AMTAR = @AMTAR@
+ AS = @AS@
+ AWK = @AWK@
+Index: protocols/arp/Makefile.in
+--- protocols/arp/Makefile.in.orig	2003-09-19 21:51:18.000000000 +0200
++++ protocols/arp/Makefile.in	2003-09-20 21:03:46.000000000 +0200
+@@ -64,7 +64,7 @@
+ EXEEXT = @EXEEXT@
+ OBJEXT = @OBJEXT@
+ PATH_SEPARATOR = @PATH_SEPARATOR@
+-pkgincludedir = $(includedir)/libnetdude/$(version_major).$(version_minor)/protocols/arp
++pkgincludedir = $(includedir)/libnetdude/protocols/arp
+ AMTAR = @AMTAR@
+ AS = @AS@
+ AWK = @AWK@
+@@ -100,7 +100,7 @@
+ 
+ INCLUDES = @glib_cflags@ @pcapnav_cflags@ -I$(top_srcdir) -I$(top_srcdir)/libltdl -I$(top_srcdir)/src -W -Wall
+ 
+-pkgdir = $(pkgdatadir)/$(version_major).$(version_minor)/protocols
++pkgdir = $(pkgdatadir)/protocols
+ 
+ pkg_LTLIBRARIES = libnd_arp.la 
+ 
+Index: protocols/ether/Makefile.in
+--- protocols/ether/Makefile.in.orig	2003-09-19 21:51:20.000000000 +0200
++++ protocols/ether/Makefile.in	2003-09-20 21:03:46.000000000 +0200
+@@ -102,7 +102,7 @@
+ 
+ INCLUDES = @glib_cflags@ @pcapnav_cflags@ -I$(top_srcdir) -I$(top_srcdir)/libltdl -I$(top_srcdir)/src -W -Wall
+ 
+-pkgdir = $(pkgdatadir)/$(version_major).$(version_minor)/protocols
++pkgdir = $(pkgdatadir)/protocols
+ 
+ pkg_LTLIBRARIES = libnd_ethernet.la 
+ 
+Index: protocols/fddi/Makefile.in
+--- protocols/fddi/Makefile.in.orig	2003-09-19 21:51:22.000000000 +0200
++++ protocols/fddi/Makefile.in	2003-09-20 21:03:46.000000000 +0200
+@@ -64,7 +64,7 @@
+ EXEEXT = @EXEEXT@
+ OBJEXT = @OBJEXT@
+ PATH_SEPARATOR = @PATH_SEPARATOR@
+-pkgincludedir = $(includedir)/libnetdude/$(version_major).$(version_minor)/protocols/fddi
++pkgincludedir = $(includedir)/libnetdude/protocols/fddi
+ AMTAR = @AMTAR@
+ AS = @AS@
+ AWK = @AWK@
+@@ -100,7 +100,7 @@
+ 
+ INCLUDES = @glib_cflags@ @pcapnav_cflags@ -I$(top_srcdir) -I$(top_srcdir)/libltdl -I$(top_srcdir)/src -W -Wall
+ 
+-pkgdir = $(pkgdatadir)/$(version_major).$(version_minor)/protocols
++pkgdir = $(pkgdatadir)/protocols
+ 
+ pkg_LTLIBRARIES = libnd_fddi.la 
+ pkginclude_HEADERS = libnd_fddi.h
+Index: protocols/icmp/Makefile.in
+--- protocols/icmp/Makefile.in.orig	2003-09-19 21:51:23.000000000 +0200
++++ protocols/icmp/Makefile.in	2003-09-20 21:03:46.000000000 +0200
+@@ -64,7 +64,7 @@
+ EXEEXT = @EXEEXT@
+ OBJEXT = @OBJEXT@
+ PATH_SEPARATOR = @PATH_SEPARATOR@
+-pkgincludedir = $(includedir)/libnetdude/$(version_major).$(version_minor)/protocols/icmp
++pkgincludedir = $(includedir)/libnetdude/protocols/icmp
+ AMTAR = @AMTAR@
+ AS = @AS@
+ AWK = @AWK@
+@@ -100,7 +100,7 @@
+ 
+ INCLUDES = @glib_cflags@ @pcapnav_cflags@ -I$(top_srcdir) -I$(top_srcdir)/libltdl -I$(top_srcdir)/src -W -Wall
+ 
+-pkgdir = $(pkgdatadir)/$(version_major).$(version_minor)/protocols
++pkgdir = $(pkgdatadir)/protocols
+ 
+ pkg_LTLIBRARIES = libnd_icmp.la 
+ pkginclude_HEADERS = libnd_icmp.h
+Index: protocols/ip/Makefile.in
+--- protocols/ip/Makefile.in.orig	2003-09-19 21:51:25.000000000 +0200
++++ protocols/ip/Makefile.in	2003-09-20 21:03:46.000000000 +0200
+@@ -64,7 +64,7 @@
+ EXEEXT = @EXEEXT@
+ OBJEXT = @OBJEXT@
+ PATH_SEPARATOR = @PATH_SEPARATOR@
+-pkgincludedir = $(includedir)/libnetdude/$(version_major).$(version_minor)/protocols/ip
++pkgincludedir = $(includedir)/libnetdude/protocols/ip
+ AMTAR = @AMTAR@
+ AS = @AS@
+ AWK = @AWK@
+@@ -100,7 +100,7 @@
+ 
+ INCLUDES = @glib_cflags@ @pcapnav_cflags@ -I$(top_srcdir) -I$(top_srcdir)/libltdl -I$(top_srcdir)/src -W -Wall
+ 
+-pkgdir = $(pkgdatadir)/$(version_major).$(version_minor)/protocols
++pkgdir = $(pkgdatadir)/protocols
+ 
+ pkg_LTLIBRARIES = libnd_ip.la 
+ pkginclude_HEADERS = libnd_ip.h
+Index: protocols/linux-sll/Makefile.in
+--- protocols/linux-sll/Makefile.in.orig	2003-09-19 21:51:26.000000000 +0200
++++ protocols/linux-sll/Makefile.in	2003-09-20 21:03:46.000000000 +0200
+@@ -64,7 +64,7 @@
+ EXEEXT = @EXEEXT@
+ OBJEXT = @OBJEXT@
+ PATH_SEPARATOR = @PATH_SEPARATOR@
+-pkgincludedir = $(includedir)/libnetdude/$(version_major).$(version_minor)/protocols/sll
++pkgincludedir = $(includedir)/libnetdude/protocols/sll
+ AMTAR = @AMTAR@
+ AS = @AS@
+ AWK = @AWK@
+@@ -100,7 +100,7 @@
+ 
+ INCLUDES = @glib_cflags@ @pcapnav_cflags@ -I$(top_srcdir) -I$(top_srcdir)/libltdl -I$(top_srcdir)/src -W -Wall
+ 
+-pkgdir = $(pkgdatadir)/$(version_major).$(version_minor)/protocols
++pkgdir = $(pkgdatadir)/protocols
+ 
+ pkg_LTLIBRARIES = libnd_sll.la 
+ 
+Index: protocols/snap/Makefile.in
+--- protocols/snap/Makefile.in.orig	2003-09-19 21:51:28.000000000 +0200
++++ protocols/snap/Makefile.in	2003-09-20 21:03:46.000000000 +0200
+@@ -64,7 +64,7 @@
+ EXEEXT = @EXEEXT@
+ OBJEXT = @OBJEXT@
+ PATH_SEPARATOR = @PATH_SEPARATOR@
+-pkgincludedir = $(includedir)/libnetdude/$(version_major).$(version_minor)/protocols/snap
++pkgincludedir = $(includedir)/libnetdude/protocols/snap
+ AMTAR = @AMTAR@
+ AS = @AS@
+ AWK = @AWK@
+@@ -100,7 +100,7 @@
+ 
+ INCLUDES = @glib_cflags@ @pcapnav_cflags@ -I$(top_srcdir) -I$(top_srcdir)/libltdl -I$(top_srcdir)/src -W -Wall
+ 
+-pkgdir = $(pkgdatadir)/$(version_major).$(version_minor)/protocols
++pkgdir = $(pkgdatadir)/protocols
+ 
+ pkg_LTLIBRARIES = libnd_snap.la 
+ 
+Index: protocols/tcp/Makefile.in
+--- protocols/tcp/Makefile.in.orig	2003-09-19 21:51:30.000000000 +0200
++++ protocols/tcp/Makefile.in	2003-09-20 21:03:46.000000000 +0200
+@@ -64,7 +64,7 @@
+ EXEEXT = @EXEEXT@
+ OBJEXT = @OBJEXT@
+ PATH_SEPARATOR = @PATH_SEPARATOR@
+-pkgincludedir = $(includedir)/libnetdude/$(version_major).$(version_minor)/protocols/tcp
++pkgincludedir = $(includedir)/libnetdude/protocols/tcp
+ AMTAR = @AMTAR@
+ AS = @AS@
+ AWK = @AWK@
+@@ -100,7 +100,7 @@
+ 
+ INCLUDES = @glib_cflags@ @pcapnav_cflags@ -I$(top_srcdir) -I$(top_srcdir)/libltdl -I$(top_srcdir)/src -W -Wall
+ 
+-pkgdir = $(pkgdatadir)/$(version_major).$(version_minor)/protocols
++pkgdir = $(pkgdatadir)/protocols
+ 
+ pkg_LTLIBRARIES = libnd_tcp.la 
+ 
+Index: protocols/udp/Makefile.in
+--- protocols/udp/Makefile.in.orig	2003-09-19 21:51:31.000000000 +0200
++++ protocols/udp/Makefile.in	2003-09-20 21:03:46.000000000 +0200
+@@ -64,7 +64,7 @@
+ EXEEXT = @EXEEXT@
+ OBJEXT = @OBJEXT@
+ PATH_SEPARATOR = @PATH_SEPARATOR@
+-pkgincludedir = $(includedir)/libnetdude/$(version_major).$(version_minor)/protocols/udp
++pkgincludedir = $(includedir)/libnetdude/protocols/udp
+ AMTAR = @AMTAR@
+ AS = @AS@
+ AWK = @AWK@
+@@ -100,7 +100,7 @@
+ 
+ INCLUDES = @glib_cflags@ @pcapnav_cflags@ -I$(top_srcdir) -I$(top_srcdir)/libltdl -I$(top_srcdir)/src -W -Wall
+ 
+-pkgdir = $(pkgdatadir)/$(version_major).$(version_minor)/protocols
++pkgdir = $(pkgdatadir)/protocols
+ 
+ pkg_LTLIBRARIES = libnd_udp.la 
+ pkginclude_HEADERS = libnd_udp.h
+Index: plugins/ChecksumFix/Makefile.in
+--- plugins/ChecksumFix/Makefile.in.orig	2003-09-19 21:51:35.000000000 +0200
++++ plugins/ChecksumFix/Makefile.in	2003-09-20 21:03:46.000000000 +0200
+@@ -64,7 +64,7 @@
+ EXEEXT = @EXEEXT@
+ OBJEXT = @OBJEXT@
+ PATH_SEPARATOR = @PATH_SEPARATOR@
+-pkgincludedir = $(includedir)/libnetdude/$(version_major).$(version_minor)/plugins/
++pkgincludedir = $(includedir)/libnetdude/plugins/
+ AMTAR = @AMTAR@
+ AS = @AS@
+ AWK = @AWK@
+@@ -104,7 +104,7 @@
+ LDFLAGS = -L$(top_srcdir)/src
+ INCLUDES = @glib_cflags@ @pcapnav_cflags@ -I$(top_srcdir) -I$(top_srcdir)/libltdl -I$(top_srcdir)/src -W -Wall
+ 
+-pkgdir = $(pkgdatadir)/$(version_major).$(version_minor)/plugins
++pkgdir = $(pkgdatadir)/plugins
+ 
+ pkg_LTLIBRARIES = libnd_cksumfix.la
+ pkginclude_HEADERS = libnd_cksumfix.h
+Index: plugins/BPF-Filter/Makefile.in
+--- plugins/BPF-Filter/Makefile.in.orig	2003-09-19 21:51:36.000000000 +0200
++++ plugins/BPF-Filter/Makefile.in	2003-09-20 21:03:46.000000000 +0200
+@@ -64,7 +64,7 @@
+ EXEEXT = @EXEEXT@
+ OBJEXT = @OBJEXT@
+ PATH_SEPARATOR = @PATH_SEPARATOR@
+-pkgincludedir = $(includedir)/libnetdude/$(version_major).$(version_minor)/plugins/
++pkgincludedir = $(includedir)/libnetdude/plugins/
+ AMTAR = @AMTAR@
+ AS = @AS@
+ AWK = @AWK@
+@@ -104,7 +104,7 @@
+ LDFLAGS = -L$(top_srcdir)/src
+ INCLUDES = @glib_cflags@ @pcapnav_cflags@ -I$(top_srcdir) -I$(top_srcdir)/libltdl -I$(top_srcdir)/src -W -Wall
+ 
+-pkgdir = $(pkgdatadir)/$(version_major).$(version_minor)/plugins
++pkgdir = $(pkgdatadir)/plugins
+ 
+ pkg_LTLIBRARIES = libnd_bpf.la
+ pkginclude_HEADERS = libnd_bpf.h
+Index: libnetdude-config.in
+--- libnetdude-config.in.orig	2003-09-17 15:22:19.000000000 +0200
++++ libnetdude-config.in	2003-09-20 21:04:22.000000000 +0200
+@@ -35,7 +35,7 @@
+       if test @includedir@ != /usr/include ; then
+         includes=-I@includedir@
+       fi
+-      echo $includes -I$prefix/include/libnetdude/@version_major@.@version_minor@ @glib_cflags@ @pcapnav_cflags@
++      echo $includes -I$prefix/include/libnetdude @glib_cflags@ @pcapnav_cflags@
+ 
+       ;;
+     --libs)
+@@ -43,10 +43,10 @@
+       echo $libdirs @glib_libs@ @pcapnav_libs@ -lnetdude
+       ;;
+     --plugin-dir)
+-      echo @PACKAGE_DATA_DIR@/@version_major@.@version_minor@/plugins
++      echo @PACKAGE_DATA_DIR@/plugins
+       ;;
+     --proto-dir)
+-      echo @PACKAGE_DATA_DIR@/@version_major@.@version_minor@/protocols
++      echo @PACKAGE_DATA_DIR@/protocols
+       ;;
+     *)
+       echo "${usage}" 1>&2
