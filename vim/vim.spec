@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.1
 %define       V_vs  61
-%define       V_pl  424
+%define       V_pl  434
 
 #   package information
 Name:         vim
@@ -81,6 +81,16 @@ Patch421:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.421
 Patch422:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.422
 Patch423:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.423
 Patch424:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.424
+Patch425:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.425
+Patch426:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.426
+Patch427:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.427
+Patch428:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.428
+Patch429:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.429
+Patch430:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.430
+Patch431:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.431
+Patch432:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.432
+Patch433:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.433
+Patch434:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.434
 
 #   build information
 Prefix:       %{l_prefix}
