@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
-Version:      1.6.2.2
-Release:      20020308
+Version:      1.6.2.3
+Release:      20020425
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/jitterbug/ossp-jitterbug-%{version}.tar.gz
+Source0:      ossp-jitterbug-%{version}.tar.gz
 Source1:      config.tar
 
 #   build information
