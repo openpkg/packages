@@ -26,18 +26,18 @@
 #   package information
 Name:         gv
 Summary:      User Interface for Ghostscript
-URL:          http://wwwthep.physik.uni-mainz.de/~plass/gv/
+URL:          http://www.gnu.org/software/gv/
 Vendor:       Johannes Plass
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      GPL
-Version:      3.5.8
-Release:      20040920
+Version:      3.6.1
+Release:      20041228
 
 #   list of sources
-Source0:      ftp://ftpthep.physik.uni-mainz.de/pub/gv/unix/gv-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/gv/gv-%{version}.tar.gz
 Source1:      gv.sh
 Patch0:       gv.patch
 
@@ -59,67 +59,35 @@ AutoReqProv:  no
 %track
     prog gv = {
         version   = %{version}
-        url       = ftp://ftpthep.physik.uni-mainz.de/pub/gv/unix/
+        url       = ftp://ftp.gnu.org/gnu/gv/
         regex     = gv-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %patch -p1
+    %patch -p0
 
 %build
-    #   workaround problems with macros on #include commands
-    %{l_shtool} subst \
-        -e 's;\(include[ 	]*\)INC_X11(\([^)]*\));\1<X11/\2>;g' \
-        -e 's;\(include[ 	]*\)INC_XMU(\([^)]*\));\1<X11/Xmu/\2>;g' \
-        -e 's;\(include[ 	]*\)INC_XAW(\([^)]*\));\1<X11/Xaw3d/\2>;g' \
-        `find . -name "*.[ch]" -print`
-
-    #   workaround trouble with manpage building
-    cp doc/gv.man source/gv.man
-
-    #   make sure OpenPKG Xaw3d is found
-    %{l_shtool} subst \
-        -e 's;^\(DEFINES[ 	]*=\)\(.*\);\1 %{l_cppflags} \2;' \
-        -e 's;^\(SYS_LIBS_1[ 	]*=\)\(.*\);\1 %{l_ldflags} \2;' \
-        source/Imakefile
-
-    #   generate Makefiles and build gv
-    PATH=$PATH:`%{l_rc} --query x11_bindir`
-    #   xmkmf -a
-    x11config=`%{l_rc} --query x11_libdir`/X11/config
-    imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
-    %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
-    %{l_make} includes
-    %{l_make} CC="%{l_cc}" RMAN="true"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags} -I`%{l_rc} --query x11_incdir`" \
+    LDFLAGS="%{l_ldflags} -L`%{l_rc} --query x11_libdir`" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --bindir=%{l_prefix}/libexec/gv \
+        --with-x \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir`
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-
-    #   create hierarchy
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/gv \
-        $RPM_BUILD_ROOT%{l_prefix}/share/gv
-
-    #   install gv
-    %{l_shtool} install -c -s -m 755 \
-        source/gv $RPM_BUILD_ROOT%{l_prefix}/libexec/gv/
-
-    #   install manpages
-    %{l_shtool} install -c -m 644 \
-        doc/gv.man $RPM_BUILD_ROOT%{l_prefix}/man/man1/gv.1
-
-    #   install application resource
-    %{l_shtool} install -c -m 644 \
-        -e 's;\(:[ 	]*\)\(gs\);\1%{l_prefix}/bin/\2;' \
-        source/GV.ad $RPM_BUILD_ROOT%{l_prefix}/share/gv/GV.ad
-
-    #   install executable wrapper
+        $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE gv.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/gv
-
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
