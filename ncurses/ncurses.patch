@@ -1,5 +1,6 @@
---- include/curses.h.in.dist	2003-07-30 15:13:01.000000000 +0200
-+++ include/curses.h.in	2003-07-30 15:15:08.000000000 +0200
+Index: include/curses.h.in
+--- include/curses.h.in.orig	2004-01-18 10:36:33.000000000 +0100
++++ include/curses.h.in	2004-01-18 10:39:17.000000000 +0100
 @@ -115,6 +115,9 @@
   * Otherwise, let it remain a typedef to avoid conflicts with other #define's.
   * In either case, make a typedef for NCURSES_BOOL which can be used if needed
@@ -10,19 +11,12 @@
   */
  
  #undef TRUE
-@@ -127,13 +130,13 @@
+@@ -132,7 +135,7 @@
  
- #if @USE_CXX_BOOL@ /* !__cplusplus, etc. */
+ #else			/* c89, c99, etc. */
  
 -#if @cf_cv_header_stdbool_h@
 +#if defined(__STDC__) && (__STDC_VERSION__ >= 199901L)
  #include <stdbool.h>
- #endif
- 
- #undef bool
- 
--#if @cf_cv_header_stdbool_h@
-+#if defined(__STDC__) && (__STDC_VERSION__ >= 199901L)
- #define bool NCURSES_BOOL
- #else
- typedef NCURSES_BOOL bool;
+ /* use whatever the C compiler decides bool really is */
+ #define NCURSES_BOOL bool
