@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      BSD-style
-Version:      2.4.4p3
-Release:      20041011
+Version:      2.4.4p4
+Release:      20041023
 
 #   package options
 %option       with_server      no
@@ -115,7 +115,7 @@ AutoReqProv:  no
 %endif
 
     #   build package
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
