@@ -29,11 +29,11 @@ Summary:      The Qt Toolkit
 URL:          http://www.trolltech.com/products/qt/x11.html
 Vendor:       TrollTech AS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BRK]
+Distribution: OpenPKG [EXP]
 Group:        X11
 License:      GPL
-Version:      3.0.3
-Release:      20020401
+Version:      3.0.4
+Release:      20020529
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/qt/source/qt-x11-free-%{version}.tar.gz
@@ -68,12 +68,12 @@ AutoReqProv:  no
         -release -shared \
         -sm -no-nas-sound -no-thread -qt-gif -system-libjpeg \
         -system-libpng -system-zlib \
-        -I`%{l_prefix}/etc/rc --query x11_incdir` \
-        -L`%{l_prefix}/etc/rc --query x11_libdir` \
-        -R`%{l_prefix}/etc/rc --query x11_libdir` \
         -I%{l_prefix}/include \
         -L%{l_prefix}/lib \
         -R%{l_prefix}/lib \
+        -I`%{l_prefix}/etc/rc --query x11_incdir` \
+        -L`%{l_prefix}/etc/rc --query x11_libdir` \
+        -R`%{l_prefix}/etc/rc --query x11_libdir` \
         -ljpeg -lpng -lz
     %{l_make} %{l_mflags -O} \
         MAKE="%{l_make} %{l_mflags -O}" \
@@ -85,12 +85,20 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include/qt \
+        $RPM_BUILD_ROOT%{l_prefix}/include/qt/private \
         $RPM_BUILD_ROOT%{l_prefix}/man/man3
     %{l_shtool} install -c -s -m 755 \
         bin/designer bin/moc bin/uic \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
+# FIXME Extreme hack
+    touch include/qt_windows.h
     %{l_shtool} install -c -m 644 \
         include/* $RPM_BUILD_ROOT%{l_prefix}/include/qt/
+# FIXME This is a kludge, too
+    rm $RPM_BUILD_ROOT%{l_prefix}/include/qt/qt_windows.h
+# FIXME This line should be integrated into the last shtool install
+    %{l_shtool} install -c -m 644 \
+        include/private/* $RPM_BUILD_ROOT%{l_prefix}/include/qt/private/
     ( cd lib && tar cf - * ) |\
     ( cd $RPM_BUILD_ROOT%{l_prefix}/lib && tar xf - )
     ( cd doc/man/man3
