@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Cryptography
 License:      GPL
-Version:      0.4.0
-Release:      20020402
+Version:      0.4.1
+Release:      20020407
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz
