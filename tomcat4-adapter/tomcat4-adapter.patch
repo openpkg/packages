@@ -110,15 +110,3 @@
  
  # +++ EXPERIMENTAL +++ LIBTOOL COMPILE, APXS LINK +++
  # SOURCE = mod_webapp.c
-Index: webapp/lib/pr_warp_network.c
---- webapp/lib/pr_warp_network.c.orig	2004-01-25 14:24:04 +0100
-+++ webapp/lib/pr_warp_network.c	2004-09-08 12:37:52 +0200
-@@ -142,7 +142,7 @@
-     apr_status_t ret=APR_SUCCESS;
-     apr_socket_t *sock=NULL;
- 
--    ret=apr_socket_create(&sock,AF_INET,SOCK_STREAM,wa_pool);
-+    ret=apr_socket_create(&sock,AF_INET,SOCK_STREAM,APR_PROTO_TCP,wa_pool);
-     if (ret!=APR_SUCCESS) {
-         sock=NULL;
-         wa_log(WA_MARK,"Cannot create socket for conn. \"%s\"",conn->name);

@@ -160,7 +160,7 @@ AutoReqProv:  no
     #   optionally install mod_jk DSO
 %if "%{with_mod_jk}" == "yes"
     %{l_shtool} install -c -m 755 \
-        jk/native/apache-1.3/mod_jk.so.0.0.0 \
+        jk/native/apache-1.3/mod_jk.so.0 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat4-adapter/mod_jk.so
 %endif
 
