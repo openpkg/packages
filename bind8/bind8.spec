@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        DNS
 License:      GPL
-Version:      8.3.2
-Release:      20020620
+Version:      8.3.3
+Release:      20020628
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
@@ -65,7 +65,7 @@ Conflicts:    bind
 %prep
     %setup0 -q -c -n bind8-%{version}
     %setup1 -q -T -D -a 1
-    %patch0 -p0
+    #%patch0 -p0
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
