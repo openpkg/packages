@@ -27,7 +27,7 @@
 %define       V_engine       4.1.6
 %define       V_engine_dist1 4.16
 %define       V_engine_dist2 416
-%define       V_datfiles     4203
+%define       V_datfiles     4204
 
 #   package information
 Name:         uvscan
@@ -37,9 +37,9 @@ Vendor:       Network Associates, Inc (NAI)
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Filesystem
-License:      Commercial/Free-Trail
+License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_datfiles}
-Release:      20020517
+Release:      20020523
 
 #   list of sources
 Source0:      ftp://ftp.nai.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
