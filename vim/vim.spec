@@ -46,6 +46,8 @@ Release:      20050325
 %option       with_multibyte  no
 %option       with_perl       no
 %option       with_python     no
+%option       with_tcl        no
+%option       with_ruby       no
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src1.tar.gz
@@ -139,6 +141,14 @@ PreReq:       perl
 %if "%{with_python}" == "yes"
 BuildPreReq:  python
 PreReq:       python
+%endif
+%if "%{with_tcl}" == "yes"
+BuildPreReq:  tcl
+PreReq:       tcl
+%endif
+%if "%{with_ruby}" == "yes"
+BuildPreReq:  ruby
+PreReq:       ruby
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -250,10 +260,16 @@ AutoReqProv:  no
         --enable-multibyte \
 %endif
 %if "%{with_perl}" == "yes"
-        --enable-perlinterp=%{l_prefix}/bin/perl \
+        --enable-perlinterp \
 %endif
 %if "%{with_python}" == "yes"
-        --enable-pythoninterp=%{l_prefix}/bin/python \
+        --enable-pythoninterp \
+%endif
+%if "%{with_tcl}" == "yes"
+        --enable-tclinterp \
+%endif
+%if "%{with_ruby}" == "yes"
+        --enable-rubyinterp \
 %endif
         --disable-nls
     %{l_shtool} subst \
