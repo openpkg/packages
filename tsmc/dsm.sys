@@ -1,0 +1,24 @@
+**
+**  @l_prefix@/etc/tsmc/dsm.sys -- TSM System Configuration
+**
+
+Servername tsm.example.com
+   CommMethod          TCPip
+   TCPServerAddress    192.168.0.1
+   TCPPort             1500
+   PasswordAccess      prompt
+   NodeName            foo.example.com
+   SchedLogName        @l_prefix@/var/tsmc/dsm.sched.log
+   ErrorLogName        @l_prefix@/var/tsmc/dsm.error.log
+   VirtualMountPoint   @l_prefix@
+   Domain              @l_prefix@
+   SchedMode           prompted
+   TCPNoDelay          yes
+   ChangingRetries     3
+   ErrorLogRetention   7 D
+   MaxCmdRetries       3
+   ResourceUtilization 5
+   RetryPeriod         15
+   SchedLogRetention   7 D
+   MemoryEff           yes
+

@@ -1,0 +1,14 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.tsmc -- Run-Commands for TSMC
+##
+
+%config
+    tsmc_enable="yes"
+
+%start -p 200 -u root
+    opServiceEnabled tsmc || exit 0
+
+%stop -p 200 -u root
+    opServiceEnabled tsmc || exit 0
+
