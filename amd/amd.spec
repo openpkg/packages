@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      6.0.9
-Release:      20030724
+Release:      20030801
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -45,7 +45,7 @@ Patch0:       amd.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030718, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030718
+PreReq:       OpenPKG, openpkg >= 20030718, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -93,6 +93,7 @@ AutoReqProv:  no
     AMTAR=true \
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    PERL="%{l_prefix}/bin/perl" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/amd \
