@@ -96,3 +96,73 @@
  <%ARGS>
  $user => ""
  $pass => undef
+--- lib/RT/Ticket_Overlay.pm.dist	2003-05-15 12:39:54.000000000 +0200
++++ lib/RT/Ticket_Overlay.pm	2003-05-20 10:27:45.000000000 +0200
+@@ -1727,6 +1727,7 @@
+ Returns true if the specified principal (or the one corresponding to the
+ specified address) is a member of the group Type for this ticket.
+ 
++
+ =cut
+ 
+ sub IsWatcher {
+@@ -2996,7 +2997,16 @@
+     my $NewOwner = shift;
+     my $Type     = shift || "Give";
+ 
+-    unless ( $self->CurrentUserHasRight('ModifyTicket') ) {
++    # we want to allow to take over tickets from Nobody even
++    # when we currently are not allowed to modify the ticket
++    # but might own it.
++    # it is also ok to assign it to a third user as we could
++    # get to the same result by first owning the ticket ourselves
++    # and then give it away to the third user.
++    # -- mlelstv
++    unless ( $self->CurrentUserHasRight('ModifyTicket')
++             or ( $self->CurrentUserHasRight('OwnTicket') and 
++                  $self->OwnerObj->Id == $RT::Nobody->Id ) ) {
+         return ( 0, $self->loc("Permission Denied") );
+     }
+ 
+@@ -3047,10 +3057,14 @@
+     # Delete the owner in the owner group, then add a new one
+     # TODO: is this safe? it's not how we really want the API to work 
+     # for most things, but it's fast.
+-    my ($del_id, $del_msg) = $self->OwnerGroup->MembersObj->First->Delete();
+-    unless ($del_id) {
++    #
++    # it is neither safe nor working -- mlelstv
++    # -> find old owner, add new owner, modify ticket, remove old owner
++
++    my ( $old_owner ) = $self->OwnerGroup->MembersObj->First;
++    unless ($old_owner) {
+         $RT::Handle->Rollback();
+-        return(0, $self->loc("Could not change owner. "). $del_msg);
++        return(0, $self->loc("Could not find owner. "));
+     }
+ 
+     my ( $add_id, $add_msg ) = $self->OwnerGroup->_AddMember(
+@@ -3058,7 +3072,7 @@
+                                        InsideTransaction => 1 );
+     unless ($add_id) {
+         $RT::Handle->Rollback();
+-        return(0, $self->loc("Could not change owner. "). $add_msg);
++        return(0, $self->loc("Could not add owner. "). $add_msg);
+     }
+    
+     # We call set twice with slightly different arguments, so 
+@@ -3074,7 +3088,13 @@
+ 
+     unless ($val) {
+         $RT::Handle->Rollback;
+-        return(0, $self->loc("Could not change owner. "). $msg);
++        return(0, $self->loc("Could not set owner. "). $msg);
++    }
++
++    my ($del_id, $del_msg) = $old_owner->Delete();
++    unless ($del_id) {
++        $RT::Handle->Rollback();
++        return(0, $self->loc("Could not remove owner. "). $del_msg);
+     }
+ 
+     $RT::Handle->Commit();
