@@ -15,31 +15,31 @@
     postfix_log_complevel="9"
     postfix_sum_flags=""
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     opServiceEnabled postfix || exit 0
     @l_prefix@/sbin/postfix start
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     opServiceEnabled postfix || exit 0
     @l_prefix@/sbin/postfix stop
 
-%restart -u root
+%restart -u @l_susr@
     opServiceEnabled postfix || exit 0
     @l_prefix@/sbin/postfix stop
     sleep 2
     @l_prefix@/sbin/postfix start
 
-%reload -u root
+%reload -u @l_susr@
     opServiceEnabled postfix || exit 0
     @l_prefix@/sbin/postfix reload
 
-%daily -u root
+%daily -u @l_susr@
     opServiceEnabled postfix || exit 0
 
     #   generate logfile summary
     shtool rotate -f \
         -n${postfix_log_numfiles} -s0 \
-        -z${postfix_log_complevel} -o@l_fsusr@ -g@l_fsgrp@ -m644 \
+        -z${postfix_log_complevel} -o@l_musr@ -g@l_mgrp@ -m644 \
         @l_prefix@/var/postfix/log/postfix.sum
     logfiles="@l_prefix@/var/postfix/log/postfix.log"
     if [ -f "@l_prefix@/var/postfix/log/postfix.log.0" ]; then
@@ -53,7 +53,7 @@
     #   rotate logfile
     shtool rotate -f \
         -n${postfix_log_numfiles} -s${postfix_log_minsize} -d \
-        -z${postfix_log_complevel} -o@l_fsusr@ -g@l_fsgrp@ -m644 \
+        -z${postfix_log_complevel} -o@l_musr@ -g@l_mgrp@ -m644 \
         -P "$postfix_log_prolog" \
         -E "@l_prefix@/sbin/postfix reload; $postfix_log_epilog" \
         @l_prefix@/var/postfix/log/postfix.log
