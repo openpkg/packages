@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.2
 %define       V_vs  62
-%define       V_pl  270
+%define       V_pl  279
 
 #   package information
 Name:         vim
@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20040217
+Release:      20040219
 
 #   package options
 %option       with_x11        no
@@ -325,6 +325,15 @@ Patch267:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.267
 Patch268:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.268
 Patch269:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.269
 Patch270:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.270
+Patch271:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.271
+Patch272:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.272
+Patch273:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.273
+Patch274:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.274
+Patch275:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.275
+Patch276:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.276
+Patch277:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.277
+Patch278:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.278
+Patch279:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.279
 
 #   build information
 Prefix:       %{l_prefix}
