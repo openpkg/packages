@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 0.92
-%define       V_minor 1
+%define       V_minor 2
 
 #   package information
 Name:         dia
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031026
+Release:      20031102
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{version}.tar.bz2
