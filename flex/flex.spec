@@ -50,7 +50,7 @@ Version:      %{V_devel}
 %else
 Version:      %{V_release}
 %endif
-Release:      20020313
+Release:      20020320
 
 #   list of sources
 %if "%{with_devel}" == "yes"
