@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PD
-Version:      20030514
-Release:      20030514
+Version:      20030515
+Release:      20030515
 
 #   list of sources
 Source0:      perl-openpkg.sh

@@ -75,6 +75,14 @@ case $cmd in
             fi
         fi
 
+        #   optionally provide installation path
+        if [ ".$1" = ".-p" ]; then
+            shift
+            sitelib="$1"
+            shift
+            perl_args="${perl_args} INSTALLSITELIB=$sitelib"
+        fi
+
         #   configuring Perl module
         log "configuring Perl module"
         chmod -R u+rw Makefile.PL
