@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.11
-Release:      20040526
+Release:      20040527
 
 #   package options
 %option       with_ssl      no
@@ -151,6 +151,7 @@ AutoReqProv:  no
 %endif
         --disable-mini-stl \
         --disable-shared
+    touch cpp/.depend
     %{l_make} %{l_mflags}
 
 %install
