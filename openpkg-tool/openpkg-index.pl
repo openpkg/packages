@@ -654,6 +654,7 @@ EOFEOF
 
 sub rpm2spec ($) {
     my($fn) = @_;
+    local($SIG{'PIPE'}) = 'IGNORE';
     my($pipe) = new FileHandle "$R2C '$fn' |"
         or die "FATAL: cannot read '$fn' ($!)\n";
     my($buf,@hdr,$n,$m,$name,$step);
