@@ -57,6 +57,8 @@ B<build>
 [B<-Z>]
 [B<-i>]
 [B<-q>]
+[B<-s>]
+[B<-S>]
 [B<-P> I<priv-cmd>]
 [B<-N> I<non-priv-cmd>]
 [B<-p> I<platform>]
@@ -189,6 +191,63 @@ phase fails the install phase is still skipped.
 
 Ignore all reverse dependencies.
 I<ATTENTION: this might break already installed packages!>
+
+=item B<-s>
+
+Print a status map instead of the install script. The map consists
+of 3 columns: "old", "tag" and "new". "old" shows the installed
+version of a package or just the package name if no package of
+that name is installed and "new" shows the repository version
+of a package if it is considered for installation. "tag" has the
+following possible values:
+
+=over 4
+
+=item OK
+
+The installed package is suitable and will not be touched.
+
+=item ADD
+
+There is no installed package yet.
+
+=item UPGRADE
+
+The installed package is outdated and requires an update.
+
+=item DEPEND
+
+The installed package needs rebuilding because one of its
+dependencies is rebuilt.
+
+=item MISMATCH
+
+The installed package needs rebuilding because it was build
+with different parameters.
+
+=item CONFLICT
+
+The required new package cannot be installed because it
+conflicts with some already installed package.
+
+=item UNDEF
+
+The package has an invalid or ambigous dependency.
+
+=back
+
+=item B<-S>
+
+Similar to B<-s> but also lists the newest versions in the
+repository. The following tag might appear in the map.
+
+=over 4
+
+=item NEW
+
+The package exists in the repository but isn't required yet.
+
+=back
 
 =item B<-P> I<priv-cmd>
 
