@@ -18,8 +18,8 @@
 
 %start -p 200 -u @l_susr@
     opServiceEnabled pb4sd || exit 0
-    pb4sd_popserver="${pop_type:-qpopper}"
-    pb4sd_infile="${pop_logfile:-@l_prefix@/var/qpopper/qpopper.log}"
+    pb4sd_popserver="${POP_type:-qpopper}"
+    pb4sd_infile="${POP_logfile:-@l_prefix@/var/qpopper/qpopper.log}"
     @l_prefix@/sbin/pb4sd \
         --daemon \
         --popserver="${pb4sd_popserver}" \

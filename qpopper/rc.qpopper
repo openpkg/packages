@@ -11,8 +11,8 @@
     qpopper_log_numfiles="10"
     qpopper_log_minsize="1M"
     qpopper_log_complevel="9"
-    pop_type="qpopper"
-    pop_logfile="@l_prefix@/var/qpopper/qpopper.log"
+    POP_type="qpopper"
+    POP_logfile="@l_prefix@/var/qpopper/qpopper.log"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled qpopper || exit 0
@@ -41,5 +41,5 @@
         -z${qpopper_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${qpopper_log_prolog}" \
         -E "${qpopper_log_epilog}" \
-        $pop_logfile
+        $POP_logfile
 

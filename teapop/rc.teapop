@@ -10,8 +10,8 @@
     teapop_log_numfiles="10"
     teapop_log_minsize="1M"
     teapop_log_complevel="9"
-    pop_type="teapop"
-    pop_logfile="@l_prefix@/var/teapop/teapop.log"
+    POP_type="teapop"
+    POP_logfile="@l_prefix@/var/teapop/teapop.log"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled teapop || exit 0

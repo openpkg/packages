@@ -10,8 +10,8 @@
     imapd_log_numfiles="10"
     imapd_log_minsize="1M"
     imapd_log_complevel="9"
-    pop_type="cyrus"
-    pop_logfile="@l_prefix@/var/imapd/log/pop3d.log"
+    POP_type="cyrus"
+    POP_logfile="@l_prefix@/var/imapd/log/pop3d.log"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled imapd || exit 0
