@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      0.0.4
-Release:      20041006
+Release:      20050206
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/libjit-%{version}.tar.gz
@@ -70,6 +70,8 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    ( echo "ac_cv_header_tgmath_h=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -77,6 +79,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --disable-shared
     %{l_make} %{l_mflags}
