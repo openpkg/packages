@@ -6,6 +6,11 @@
 %config
     nagios_enable="yes"
     nagios_cfg="nagios.cfg"
+    nagios_log_prolog="true"
+    nagios_log_epilog="true"
+    nagios_log_numfiles="10"
+    nagios_log_minsize="1M"
+    nagios_log_complevel="9"
 
 %start -p 200
     opServiceEnabled nagios || exit 0
@@ -31,3 +36,13 @@
         kill -HUP `cat @l_prefix@/var/nagios/nagios.lock`
     fi
 
+%daily -u @l_susr@
+    opServiceEnabled nagios || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${nagios_log_numfiles} -s${nagios_log_minsize} -d \
+        -z${nagios_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${nagios_log_prolog}" \
+        -E "${nagios_log_epilog}" \
+        @l_prefix@/var/nagios/nagios.log
