@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030328
+Release:      20030404
 
 #   package options (suexec related)
 %option       with_suexec             yes
@@ -876,7 +876,8 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/apache/ssl.key/*.key' \
         '%config %{l_prefix}/etc/apache/ssl.prm/*.prm' \
 %endif
-        '%config %attr(444,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/apache/apache.base'
+        '%config %attr(444,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/apache/apache.base' \
+        '%config(noreplace) %attr(444,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/apache/apache.vhost'
 
 %files -f files
 
