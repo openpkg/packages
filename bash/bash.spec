@@ -25,20 +25,18 @@
 #   package information
 Name:         bash
 Summary:      Bourne-Again Shell
-URL:          http://www.gnu.org/software/bash/
+URL:          http://cnswww.cns.cwru.edu/~chet/bash/bashtop.html
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Shell
 License:      GPL
-Version:      2.05
+Version:      2.05a
 Release:      %{l_branch}.0
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/bash/bash-%{version}.tar.gz
+Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{version}.tar.gz
 Source1:      profile
-Patch0:       bash-%{version}.patch.1
-Patch1:       bash-%{version}.patch.2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,8 +55,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q 
-    %patch0 -p0
-    %patch1 -p0
 
 %build
     CC="%{l_cc}" \
@@ -71,7 +67,7 @@ AutoReqProv:  no
     %{l_rpmtool} subst \
         's;/etc/profile;%{l_prefix}/etc/bash/profile;' \
         -- doc/bash.1
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
