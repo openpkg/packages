@@ -34,7 +34,7 @@ Summary:      Big Sister
 URL:          http://bigsister.graeff.com/
 Vendor:       Thomas Aeby
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GNU 
 Version:      %{V_version}%{V_patch}
@@ -42,6 +42,9 @@ Release:      20030226
 
 #   list of sources
 Source0:      http://easynews.dl.sorceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
+Source1:      rc.bs
+Source2:      bsapache.conf
+Source3:      bsapachectl
 
 #   build information
 Prefix:       %{l_prefix}
@@ -84,7 +87,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/bs/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/var/bs/ \
+        $RPM_BUILD_ROOT%{l_prefix}/var/bs \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/alt_contentsicons \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/bigbro13 \
@@ -134,7 +137,7 @@ AutoReqProv:  no
     make install \
         DEST=$RPM_BUILD_ROOT%{l_prefix}/libexec/bs \
 		PERL=%{l_prefix}/bin/perl \
-		CGIPATH=%{l_prefix}/share/bs/cgi \
+		CGIPATH=/bs-cgi \
         WEBROOT=%{prefix}/share/bs \
 		EXEC=%{l_prefix}/libexec/bs
 
@@ -155,11 +158,47 @@ AutoReqProv:  no
          -e 's;@l_bsdir@;%{l_prefix}/libexec/bs;g' \
           %{SOURCE rc.bs} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
+    #    install apache environment
+
+    #   apachectl wrapper
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/tools
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE bsapachectl} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/tools/
+
+    #   apache config
+    l_hostname=`%{l_shtool} echo -e %h`
+    l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_rusr@;%{l_rusr};g' \
+        -e 's;@l_rgrp@;%{l_rgrp};g' \
+        -e 's;@l_hostname@;${l_hostname};g' \
+        -e 's;@l_domainame@;${l_domainname};g' \
+        %{SOURCE bsapache.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/etc
+
+    #   apache data
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/bs/run
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/bs/log
+
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%attr(0755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bs' 
    
 %files -f files
 
+
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%preun
+    if [ $1 -eq 0 ]; then
+        $RPM_INSTALL_PREFIX/etc/rc bs stop
+        rm -f $RPM_INSTALL_PREFIX/var/bs/log/*
+        rm -f $RPM_INSTALL_PREFIX/var/bs/run/*
+    fi
 
