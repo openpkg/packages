@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      5.6.2
-Release:      20040519
+Release:      20040623
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
@@ -73,6 +73,9 @@ AutoReqProv:  no
     case "%{l_platform -t}" in
         *-freebsd* ) %{l_shtool} subst -e 's/regcomp=no/regcomp=yes/g' configure ;;
     esac
+    %{l_shtool} subst \
+        -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     CC="%{l_cc}" \
