@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GNU
-Version:      6.21
-Release:      20040521
+Version:      6.22
+Release:      20040620
 
 #   package options
 %option       with_ical   no
@@ -140,7 +140,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/citadel/messages/
 
     %{l_shtool} install -c -m 744 %{l_value -s -a} \
-        network/filterlist network/mail.aliases network/mailinglists network/rnews.xref \
+        network/mail.aliases \
         $RPM_BUILD_ROOT%{l_prefix}/var/citadel/network/
 
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
