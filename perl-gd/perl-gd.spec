@@ -30,7 +30,7 @@
 %define       V_gdgraph        1.33
 %define       V_gdgraph3d      0.56
 %define       V_gdgraphmap     1.05
-%define       V_chart          1.0
+%define       V_chart          1.0.1
 %define       V_chartpnggraph  1.21
 %define       V_chartthreed    0.01
 %define       V_chartplot      0.11
