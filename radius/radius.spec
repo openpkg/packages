@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      0.96.4
-Release:      20020819
+Release:      20020903
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/gnu-radius-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source1:      rc.radius
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, flex, bison, m4, gcc, guile, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, flex, bison, m4, gcc, libtool
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -68,6 +68,8 @@ AutoReqProv:  no
         --enable-add-includes="-I%{l_prefix}/include" \
         --enable-add-libs="-L%{l_prefix}/lib" \
         --disable-maintainer-mode \
+        --without-guile \
+        --without-server-guile \
         --enable-snmp \
         --disable-pam \
         --disable-nls
