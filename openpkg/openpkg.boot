@@ -194,6 +194,22 @@ for dir in /usr/ccs/bin /usr/xpg4/bin; do
 done
 export PATH
 
+#   find reasonable UUENCODE
+l_uuencode=''
+for t in guuencode uuencode; do
+    for p in `IFS=":"; echo . $PATH`; do
+        if [ -f "$p/$t" ]; then
+            l_uuencode="$p/$t"
+            break
+        fi
+    done
+    [ ".$l_uuencode" != . ] && break
+done
+if [ ".$l_uuencode" = . ]; then
+    echo "$0:FAILED: required UUENCODE not found"
+    exit 1
+fi
+
 #   find reasonable TAR
 l_tar=''
 for t in gtar tar; do
@@ -477,7 +493,7 @@ for dbfile in Basenames Conflictname Group Name Packages Providename \
 done
 ( cd $RPM_BUILD_ROOT$prefix;
   $RPM_BUILD_ROOT$prefix/lib/openpkg/tar --no-recursion -cf - $files) |\
-uuencode openpkg-$v.$t.tar.Z >>$dstdir/openpkg-$v.$t.sh
+$l_uuencode openpkg-$v.$t.tar.Z >>$dstdir/openpkg-$v.$t.sh
 
 #   cleanup
 echo "++ cleaning up"
