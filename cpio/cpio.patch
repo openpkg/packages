@@ -1,0 +1,38 @@
+Index: src/userspec.c
+--- src/userspec.c.orig	2004-09-06 14:23:06 +0200
++++ src/userspec.c	2004-12-20 19:58:04 +0100
+@@ -20,6 +20,7 @@
+ #include <system.h>
+ 
+ #ifdef __GNUC__
++#undef  alloca
+ #define alloca __builtin_alloca
+ #else
+ #ifdef HAVE_ALLOCA_H
+@@ -72,7 +73,7 @@
+    otherwise return 0. */
+ 
+ static int
+-isnumber (const char *str)
++my_isnumber (const char *str)
+ {
+   for (; *str; str++)
+     if (!isdigit (*str))
+@@ -136,7 +137,7 @@
+       if (pwd == NULL)
+ 	{
+ 
+-	  if (!isnumber (u))
++	  if (!my_isnumber (u))
+ 	    error_msg = _("invalid user");
+ 	  else
+ 	    {
+@@ -182,7 +183,7 @@
+       grp = getgrnam (g);
+       if (grp == NULL)
+ 	{
+-	  if (!isnumber (g))
++	  if (!my_isnumber (g))
+ 	    error_msg = _("invalid group");
+ 	  else
+ 	    *gid = atoi (g);
