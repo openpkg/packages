@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_vendor   2.3-beta-1
-%define       V_openpkg  2.3b1
+%define       V_vendor   2.3-beta-2
+%define       V_openpkg  2.3b2
 
 #   package information
 Name:         mapson
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20030105
+Release:      20030118
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mapson/mapson-%{V_vendor}.tar.gz
