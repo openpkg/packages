@@ -63,3 +63,23 @@
  #ifdef PROTO_INET6
  #include "krt_ipv6multi/krt_ipv6multi.h"
  #endif
+Index: src/gated/lexer.l
+--- src/gated/lexer.l.orig	2000-03-17 07:00:20 +0100
++++ src/gated/lexer.l	2005-02-06 16:07:23 +0100
+@@ -178,8 +178,6 @@
+ 
+ #define	YYTEXT	yytext
+ 
+-int yylineno = 0;
+-
+ #undef	YY_INPUT
+ #define	YY_INPUT(buf, result, max_size) \
+ { \
+@@ -207,6 +205,7 @@
+ 
+ %}
+ 
++%option yylineno
+ %s CONFIG PP
+ %a 3300
+ %o 5000

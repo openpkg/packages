@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_here}
-Release:      20040920
+Release:      20050206
 
 #   package options
 %option       with_fsl  yes
