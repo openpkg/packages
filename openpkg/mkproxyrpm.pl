@@ -171,7 +171,7 @@ if (not -x $rpm) {
     $rpm = &fullpath($rpm);
 }
 my $rpmvers = `$rpm --version 2>/dev/null`; 
-$rpmvers =~ s|^RPM version\s+([0-9.]+)\s*$|$1|s || die "program '$rpm' seems to be not RPM";
+$rpmvers =~ s|^OpenPKG\s+RPM\s+([0-9.]+)\s*$|$1|s || die "program '$rpm' seems to be not RPM";
 &verbose("++ determining RPM program");
 &verbose("-- $rpm ($rpmvers)");
 

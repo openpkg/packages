@@ -2,6 +2,7 @@
 2003
 ====
 
+20031008 fix --makeproxy command after recent OpenPKG branding in "rpm --version" output
 20031006 add 'Provides: openpkg = 1.3.1-1.3.1' for easier mixing with OpenPKG 1.3 release packages 
 20031006 add OpenPKG branding to "rpm --version" output
 20031005 check availability of unpacking tools in .src.sh script
