@@ -29,11 +29,11 @@ Summary:      GNOME XML/DOM Library
 URL:          http://gdome2.cs.unibo.it/
 Vendor:       Paolo Casarini
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        SGML
 License:      LGPL
 Version:      0.7.2
-Release:      20030114
+Release:      20030115
 
 #   list of sources
 Source0:      http://gdome2.cs.unibo.it/tarball/gdome2-%{version}.tar.gz
