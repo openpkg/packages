@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20031017
+Release:      20031028
 
 #   package options
 %option       with_fsl       yes
@@ -182,7 +182,10 @@ Conflicts:    exim, sendmail, ssmtp
     CCARGS="$CCARGS -DHAS_LDAP"
     AUXLIBS="$AUXLIBS -lldap -llber -lssl -lcrypto"
 %endif
+%if "%{with_fsl}" == "yes"
     AUXLIBS="$AUXLIBS %{l_fsl_ldflags} %{l_fsl_libs}"
+    CCARGS="$CCARGS -DUSE_SOFTLIMITONLY"
+%endif
 %if "%{with_fdsetsize}" != "no"
 %if "%{with_fdsetsize}" == "yes"
     CCARGS="$CCARGS -DFD_SETSIZE=1024"
