@@ -13,7 +13,7 @@
 +    PGresult *result = NULL;
 +    ExecStatusType status;
 +
-+    if (DBIc_has(imp_dbh, DBIcf_AutoCommit) == TRUE)
++    if (DBIc_has(imp_dbh, DBIcf_AutoCommit))
 +        return 1;
 +
 +    if (imp_dbh->pg_need_begin == 0)
