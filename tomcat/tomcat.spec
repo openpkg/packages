@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
-Version:      3.2.4
-Release:      20030108
+Version:      3.3.1a
+Release:      20030201
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version}/bin/jakarta-tomcat-%{version}.tar.gz
@@ -70,7 +70,7 @@ AutoReqProv:  no
 
     #   unpack vendor distribution and relocate to final location
     %{l_tar} -cf - --exclude lib/test \
-        bin/*.sh bin/ant bin/antRun conf lib src webapps |\
+        bin/*.sh conf lib webapps |\
     (   umask 022; \
         cd $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/; \
         %{l_tar} -xf - )
