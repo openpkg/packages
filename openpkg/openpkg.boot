@@ -412,7 +412,7 @@ if [ -f "$tmpdir/rpm" ]; then
     exit 1
 fi
 echo "#!/bin/sh" >$tmpdir/rpm
-echo "exec $RPM_BUILD_ROOT$prefix/bin/rpm --rcfile $tmpdir/rpm.1 \"\$@\"" >>$tmpdir/rpm
+echo "exec $RPM_BUILD_ROOT$prefix/lib/openpkg/rpm --rcfile $tmpdir/rpm.1 \"\$@\"" >>$tmpdir/rpm
 chmod a+x $tmpdir/rpm
 
 #   direct our own "rpm" tool to adjusted macro sets
@@ -421,8 +421,7 @@ sed <`SOURCE rpmrc` >$tmpdir/rpm.1 \
 
 #   use an adjusted vendor macro set
 sed <$RPM_BUILD_ROOT$prefix/lib/openpkg/macros >$tmpdir/rpm.2 \
-    -e "s;$prefix;$RPM_BUILD_ROOT$prefix;g" \
-    -e 's;^\(%check_files\);#\1;'
+    -e "s;$prefix;$RPM_BUILD_ROOT$prefix;g"
 
 #   override the vendor macro set
 sed <`SOURCE rpmmacros` >$tmpdir/rpm.3 \
@@ -464,14 +463,6 @@ echo "++ initializing RPM database"
 $tmpdir/rpm --initdb
 
 ##
-##   save empty DB file so that we can install yet untouched
-##   databases with correct owner and permissions
-##
-
-cp $RPM_BUILD_ROOT$prefix/RPM/DB/Packages \
-   $RPM_BUILD_ROOT/empty-db-file
-
-##
 ##   now turn over and re-iterate over the RPM spec, but this time
 ##   with the real RPM tool.
 ##
@@ -494,7 +485,7 @@ $tmpdir/rpm -bb $spec
 ##
 
 echo "++ overwriting RPM installation by installing via RPM itself"
-$tmpdir/rpm -vvv --install --justdb \
+$tmpdir/rpm -Uvh --force --noscripts --notriggers --justdb --ignoresize \
     $RPM_BUILD_ROOT$prefix/RPM/PKG/openpkg-*.rpm
 
 ##  Puhhhh!!! what a tricky bootstrapping procedure. But now we are
@@ -557,15 +548,8 @@ files=`cat $spec |\
        grep -v '^ *$' | grep -v '%defattr' |\
        sed -e 's;%config(noreplace) *;;' -e 's;%config *;;' \
            -e 's;%dir *;;' -e 's;%{l_prefix}/;;' -e 's;^ *;;' -e "s;%{V_rpm};${V_rpm};"`
-for dbfile in \
-    Packages Name Basenames Group Requirename Providename Conflictname \
-    Triggername Dirnames Requireversion Provideversion Installtid \
-    Sigmd5 Sha1header Filemd5s Depends Pubkeys \
-    ; do
-    if [ ! -f $RPM_BUILD_ROOT$prefix/RPM/DB/$dbfile ]; then
-        cp $RPM_BUILD_ROOT/empty-db-file \
-           $RPM_BUILD_ROOT$prefix/RPM/DB/$dbfile
-    fi
+for dbfile in Basenames Conflictname Group Name Packages Providename \
+    Requirename Triggername; do
     files="$files RPM/DB/$dbfile"
 done
 ( cd $RPM_BUILD_ROOT$prefix;
