@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_new      1.875
+%define       V_new      1.875d
 %define       V_old      1.35
 
 #   package information
@@ -41,7 +41,7 @@ Version:      %{V_new}
 Release:      20041031
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
+Source0:      ftp://alpha.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
 Source1:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_old}.tar.gz
 Patch0:       bison.patch
 
@@ -66,7 +66,7 @@ AutoReqProv:  no
 %track
     prog bison:new = {
         version   = %{V_new}
-        url       = ftp://ftp.gnu.org/gnu/bison/
+        url       = ftp://alpha.gnu.org/gnu/bison/
         regex     = bison-(1\.[5-9]\d+)\.tar\.gz
     }
     prog bison:old = {
