@@ -16,22 +16,34 @@
 
 %common
     cvs_pserverd_pidfile="@l_prefix@/var/cvs/pserverd.pid"
+    cvs_pserverd_signal () {
+        [ -f $cvs_pserverd_pidfile ] && kill -$1 `cat $cvs_pserverd_pidfile`
+    }
+
+%status -p 200 -u root -o
+    cvs_usable="unknown"
+    cvs_active="no"
+    opServiceEnabled cvs && \
+        cvs_pserverd_signal 0 && cvs_active="yes"
+    echo "cvs_enable=\"$cvs_enable\""
+    echo "cvs_usable=\"$cvs_usable\""
+    echo "cvs_active=\"$cvs_active\""
 
 %start -p 200 -u @l_susr@
     opServiceEnabled cvs || exit 0
-    rm -f $cvs_pserverd_pidfile >/dev/null 2>&1 || true
+    @l_prefix@/bin/cvs --version | grep RSE >/dev/null || exit 0
     @l_prefix@/bin/cvs -f $cvs_gflags \
         pserverd -d -p $cvs_pserverd_pidfile \
         -l $cvs_listen $cvs_lflags
 
 %stop -p 200 -u @l_susr@
     opServiceEnabled cvs || exit 0
-    if [ -f $cvs_pserverd_pidfile ]; then
-        kill -TERM `cat $cvs_pserverd_pidfile` >/dev/null 2>&1 || true
-        sleep 2
-        kill -KILL `cat $cvs_pserverd_pidfile` >/dev/null 2>&1 || true
-        rm -f $cvs_pserverd_pidfile >/dev/null 2>&1 || true
-    fi
+    cvs_pserverd_signal TERM
+    rm -f $cvs_pserverd_pidfile 2>/dev/null || true
+
+%restart -p 200 -u @l_susr@
+    opServiceEnabled cvs || exit 0
+    rc cvs stop start
 
 %daily -u @l_susr@
     opServiceEnabled cvs || exit 0

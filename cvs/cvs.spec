@@ -37,11 +37,11 @@ Distribution: OpenPKG [CORE]
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20030714
+Release:      20030717
 
 #   optional support for applying the RSE patches
 %option       with_fsl                      yes
-%option       with_rse_patches              no
+%option       with_rse_patches              yes
 %option       with_rse_patch_cvsuser_caller cvs
 
 #   list of sources
@@ -55,8 +55,8 @@ Patch0:       cvs.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, perl, patch
-PreReq:       OpenPKG, openpkg >= 20030710, perl, patch
+BuildPreReq:  OpenPKG, openpkg >= 20030716, perl, patch
+PreReq:       OpenPKG, openpkg >= 20030716, perl, patch
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
