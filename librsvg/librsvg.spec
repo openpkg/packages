@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major   2.8
-%define       V_minor   0
+%define       V_minor   1
 
 #   package information
 Name:         librsvg
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040906
+Release:      20040913
 
 #   list of sources
 Source0:      http://fgo-temp.acc.umu.se/pub/gnome/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
@@ -72,11 +72,14 @@ AutoReqProv:  no
         Makefile.in
 
 %build
+    ( echo "ac_cv_path_MOZILLA_CONFIG=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --disable-shared
     %{l_make} %{l_mflags -O}
