@@ -2,6 +2,7 @@
 2004
 ====
 
+20040421 add hack to "rpmtool cflags -O" processing because Tru64 doesn't know plain "-O" option
 20040421 POSIX compliance: replace "head -1" with "sed -e 'q'" and "tail -1" with "sed -n -e '$p'"
 
 20040418 **** RELEASE AS PART OF OPENPKG 2.0.2 ***

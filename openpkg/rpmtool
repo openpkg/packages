@@ -451,7 +451,10 @@ case $tool in
                     cflags="$cflags -pipe"
                 fi
             else
-                cflags="-O"
+                case $platform in
+                   *:OSF1:*:* ) cflags="-O1" ;;
+                   *          ) cflags="-O"  ;;
+                esac
             fi
         fi
         echo "x$cflags" | sed -e 's;^x;;'
