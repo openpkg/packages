@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Meta
 License:      PD
-Version:      20030715
-Release:      20030717
+Version:      20030902
+Release:      20030902
 
 #   list of sources
 Source0:      pamtool

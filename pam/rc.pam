@@ -10,7 +10,7 @@
     pam_incdir='@pam_incdir@'
     pam_libdir='@pam_libdir@'
 
-%info
+%info -o
     echo "PAM Enabled:           ${pam_enable}"
     echo "PAM Config  Location:  ${pam_cfgloc}"
     echo "PAM Module  Prefix:    ${pam_modpfx}"

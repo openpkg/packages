@@ -11,7 +11,7 @@
     oracle_incdir="@l_oracle_incdir@"
     oracle_libdir="@l_oracle_libdir@"
 
-%info
+%info -o
     echo "Oracle Enable:      ${oracle_enable}"
     echo "Oracle Owner:       ${oracle_owner}"
     echo "Oracle Base:        ${oracle_base}"

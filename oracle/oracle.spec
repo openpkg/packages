@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Meta
 License:      PD
-Version:      20030408
-Release:      20030719
+Version:      20030902
+Release:      20030902
 
 #   package options
 %option       with_oracle_owner   none
