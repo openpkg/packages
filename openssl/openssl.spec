@@ -64,7 +64,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --openssldir=%{l_prefix}/etc/openssl \
         no-idea no-threads
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
