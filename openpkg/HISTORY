@@ -2,6 +2,7 @@
 2003
 ====
 
+20031027 try to cleanup glob(3) replacement hacks in RPM
 20031021 fix RPM GCC building on Unixware by using Linux i386 assembly specific stuff on Linux only.
 20031020 include "trigger argument passing patch" from RPM BugDB 
 20031020 make "rpm --setperms" and "rpm --setugids" more portable by using Bash
