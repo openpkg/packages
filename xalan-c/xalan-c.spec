@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030103
+Release:      20030111
 
 #   package options
 %option       with_threads  no
@@ -49,8 +49,15 @@ Patch0:       xalan-c.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, autoconf, gcc, make, xerces-c >= 2.1.0
+BuildPreReq:  OpenPKG, openpkg >= 20030103, autoconf, libtool, gcc, make, xerces-c >= 2.1.0
 PreReq:       OpenPKG, openpkg >= 20030103, xerces-c >= 2.1.0
+%if "%{with_threads}" == "yes"
+BuildPreReq:  xerces-c::with_threads = yes
+PreReq:       xerces-c::with_threads = yes
+%else
+BuildPreReq:  xerces-c::with_threads = no
+PreReq:       xerces-c::with_threads = no
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -123,11 +130,12 @@ AutoReqProv:  no
 %endif
       CC="%{l_cc} $cf" \
       CXX="%{l_cxx} $cf" \
-      CFLAGS="%{l_cflags -O}" \
+      CFLAGS="-O0 -g" \
+      CXXFLAGS="-O0 -g" \
       LDFLAGS="%{l_ldflags} $lf" \
       ./configure \
-        --prefix=%{l_prefix} ; \
-      %{l_make} %{l_mflags} PLATFORM="$pf"
+        --prefix=%{l_prefix}
+      %{l_make} %{l_mflags -O} PLATFORM="$pf"
     )
 
 %install
