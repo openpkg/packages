@@ -29,7 +29,7 @@ Summary:      GNU SSL/TLS Library
 URL:          http://www.gnutls.org/
 Vendor:       The GnuTLS Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
 Version:      0.8.1
@@ -42,8 +42,8 @@ Source1:      getopt.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcrypt
-PreReq:       OpenPKG, openpkg >= 20020206, gcrypt
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcrypt, libtasn1, opencdk, lzo
+PreReq:       OpenPKG, openpkg >= 20020206, gcrypt, libtasn1, opencdk, lzo
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,35 +54,33 @@ AutoReqProv:  no
     group (RFC2246, TLS 1.0).
 
 %prep
-    %setup0 -q -c
+    %setup0 -q
     %setup1 -q -T -D -a 1
 
 %build
     ( cd getopt
       %{l_make} %{l_mflags} \
-          CC="%{l_cc}" CFLAGS="%{l_cflags -O}" \
-    )
-    ( cd gnutls-%{version}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O} -I`pwd`/../getopt -I%{l_prefix}/include" \
-      CPPFLAGS="%{l_cppflags} -I`pwd`/../getopt -I%{l_prefix}/include" \
-      LDFLAGS="%{l_ldflags} -L`pwd`/../getopt" \
-      LIBS="-lgetopt" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --with-libgcrypt-prefix=%{l_prefix} \
-          --disable-shared
-      
-      %{l_make} %{l_mflags -O}
-    )
+          CC="%{l_cc}" CFLAGS="%{l_cflags -O}" )
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O} -I`pwd`/getopt %{l_cppflags lzo}" \
+    CPPFLAGS="%{l_cppflags} -I`pwd`/getopt %{l_cppflags lzo}" \
+    LDFLAGS="%{l_ldflags} -L`pwd`/getopt" \
+    LIBS="-lgetopt" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --with-libgcrypt-prefix=%{l_prefix} \
+        --with-libopencdk-prefix=%{l_prefix} \
+        --disable-libopencdktest \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd gnutls-%{version}
-      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    )
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/share/aclocal'
 
 %files -f files
 
