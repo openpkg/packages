@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        SGML
 License:      LGPL
-Version:      1.1.13
-Release:      20050314
+Version:      1.1.14
+Release:      20050403
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       libxslt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libxml >= 2.6.15, make
-PreReq:       OpenPKG, openpkg >= 20040130, libxml >= 2.6.15
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libxml >= 2.6.17, make
+PreReq:       OpenPKG, openpkg >= 20040130, libxml >= 2.6.17
 AutoReq:      no
 AutoReqProv:  no
 
