@@ -40,8 +40,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      20040217
-Release:      20040217
+Version:      20040421
+Release:      20040421
 
 #   package options
 %option       with_genuine   no
@@ -55,7 +55,7 @@ Source2:      rc.kolab
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040216
-PreReq:       OpenPKG, openpkg >= 20040216, openldap >= 2.2.5-20040212, postfix, imapd, sasl, apache, proftpd, perl, perl-ldap
+PreReq:       OpenPKG, openpkg >= 20040216, openldap >= 2.2.5-20040419, postfix, imapd, sasl, apache, proftpd, perl, perl-ldap
 PreReq:       sasl >= 2.1.15-20031122, sasl::with_ldap = yes, sasl::with_login = yes
 PreReq:       proftpd >= 1.2.9-20031031, proftpd::with_ldap = yes
 PreReq:       gdbm >= 1.8.3-20030213, gdbm::with_ndbm = yes
@@ -114,7 +114,7 @@ AutoReqProv:  no
         -e "s;\(>Version \).[^<]*<;\1ei-%{V_ei_maj}.%{V_ei_min}<;" \
         admin/kolab/index.php
     awk <slapd.conf.template \
-        '// { if ($1 == "pidfile") { print $0"\nreplica-pidfile @@@kolab_prefix@@@/var/openldap/slurpd.pid" } else print }' \
+        '// { if ($1 == "pidfile") { print $0"\nreplica-pidfile @@@kolab_prefix@@@/var/openldap/run/slurpd.pid" } else print }' \
         >slapd.conf.template.NEW && mv slapd.conf.template.NEW slapd.conf.template
     %{l_shtool} subst \
         -e 's;@@@kolab_prefix@@@;@l_prefix@;g' \
@@ -137,6 +137,9 @@ AutoReqProv:  no
         -e 's;\(system("killall -9 slapd >/dev/null 2>&1")\);#\1;' \
         kolab_bootstrap
 %endif
+    %{l_shtool} subst \
+        -e 's;var/openldap/\(sl[aur]*pd.pid\);var/openldap/run/\1;' \
+        slapd.conf.template
 
 %build
 
