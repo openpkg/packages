@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_major 4.4
+%define       V_major 4.4.92
 %define       V_minor 1
 
 #   package information
@@ -36,7 +36,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      GPL
 Version:      %{V_major}
-Release:      20020820
+Release:      20030120
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/strace/strace_%{V_major}-%{V_minor}.tar.gz

@@ -1,13 +1,33 @@
---- process.c.orig	Fri Aug  3 13:51:28 2001
-+++ process.c	Sat Nov 24 19:40:05 2001
-@@ -1771,7 +1771,9 @@
- 	{ PT_READ_D,		"PT_READ_D"		},
- 	{ PT_WRITE_I,		"PT_WRITE_I"		},
- 	{ PT_WRITE_D,		"PT_WRITE_D"		},
--	{ PT_READ_U,		"PT_WRITE_U"		},
-+#ifdef PT_READ_U
-+	{ PT_READ_U,		"PT_READ_U"		},
-+#endif
- 	{ PT_CONTINUE,		"PT_CONTINUE"		},
- 	{ PT_KILL,		"PT_KILL"		},
- 	{ PT_STEP,		"PT_STEP"		},
+--- net.c.orig	Mon Jan 20 12:42:42 2003
++++ net.c	Mon Jan 20 12:45:46 2003
+@@ -43,12 +43,8 @@
+ #endif
+ 
+ #include <netinet/in.h>
+-#ifdef HAVE_NETINET_TCP_H
+ #include <netinet/tcp.h>
+-#endif
+-#ifdef HAVE_NETINET_UDP_H
+ #include <netinet/udp.h>
+-#endif
+ #include <arpa/inet.h>
+ #include <net/if.h>
+ #if defined(LINUX)
+@@ -860,17 +856,12 @@
+ 	tprintf(", msg_iov(%lu)=", (unsigned long)msg.msg_iovlen);
+ 	tprint_iov(tcp, msg.msg_iovlen, (long) msg.msg_iov);
+ 
+-#ifdef HAVE_STRUCT_MSGHDR_MSG_CONTROL
+ 	tprintf(", msg_controllen=%lu", (unsigned long)msg.msg_controllen);
+ 	if (msg.msg_controllen)
+ 		tprintf(", msg_control=%#lx, ", (unsigned long) msg.msg_control);
+ 	tprintf(", msg_flags=");
+ 	if (printflags(msg_flags, msg.msg_flags)==0)
+ 		tprintf("0");
+-#else /* !HAVE_STRUCT_MSGHDR_MSG_CONTROL */
+-	tprintf("msg_accrights=%#lx, msg_accrightslen=%u",
+-		(unsigned long) msg.msg_accrights, msg.msg_accrightslen);
+-#endif /* !HAVE_STRUCT_MSGHDR_MSG_CONTROL */
+ 	tprintf("}");
+ }
+ 
