@@ -12,12 +12,12 @@ The following procedure was used to create this:
    553239173 May 10  2003 lnx_920_disk1.cpio.gz
    588798999 May 10  2003 lnx_920_disk2.cpio.gz
    442087410 May 10  2003 lnx_920_disk3.cpio.gz
-   583760199 May 10  2003 solaris64_9.2.0.1.0.Disk1.cpio.gz
-   603564525 May 10  2003 solaris64_9.2.0.1.0.Disk2.cpio.gz
-   334966194 May 10  2003 solaris64_9.2.0.1.0.Disk3.cpio.gz
+   502320826 May 10  2003 92010Sol_Disk1.cpio.gz (32-bit download)
+   597226006 May 10  2003 92010Sol_Disk2.cpio.gz (32-bit download)
+   379469467 May 10  2003 92010Sol_Disk3.cpio.gz (32-bit download)
 
    Actually on Linux/ix86 only Disk 1 is required while
-   on Solaris/sparc64 only Disk 1 and Disk 2 is required.
+   on Solaris/sparc64 Disk 1 and Disk 2 are required.
 
 2. On the target machine, create an "oracle" user and group plus an
    empty directory /oracle which is owned by this user/group. Then copy
@@ -51,6 +51,16 @@ The following procedure was used to create this:
 
    As a result you get CPIO archives like this one:
 
-   11440049 Dec 18 20:43 oracle-barebone-9.2.0.1.ix86-linux.cpio.bz2
-   15694520 Dec 18 20:46 oracle-barebone-9.2.0.1.sparc64-solaris.cpio.bz2
+   24650873 Dec 18 20:43 oracle-barebone-9.2.0.1.ix86-linux.cpio.bz2
+   27713659 Dec 18 20:46 oracle-barebone-9.2.0.1.sparc64-solaris.cpio.bz2
+
+5. Copy the newly-created CPIO archive to:
+   %{l_prefix}/RPM/SRC/oracle-barebone/
+
+6. To build an oracle-barebone binary RPM, go to 
+   %{l_prefix}/RPM/SRC/oracle-barebone and run:
+   rpm -bb oracle-barebone.spec
+
+7. Note that you will still need to build and install the oracle RPM
+   in order to satisfy the dependencies of any package requiring ORACLE.
 

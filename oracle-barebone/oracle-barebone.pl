@@ -7,10 +7,11 @@ my @list = (qw(
     lib/*.a
     lib/*.so*
     lib/sysliblist
+    lib
     lib32/*.a
     lib32/*.so*
     lib32/sysliblist
-    lib
+    lib32
     rdbms/
     !rdbms/jlib/
     network/mesg/
@@ -18,8 +19,11 @@ my @list = (qw(
     ocommon/
     !ocommon/nls/lbuilder/jlib/
     bin/sqlplus
+    bin
     sqlplus/
     oracore/zoneinfo/
+    oracore
+    network/admin/
     network/admin/samples/
 ));
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PRIV]
 Group:        Database
 License:      Commercial
 Version:      9.2.0.1
-Release:      20040105
+Release:      20040124
 
 #   list of sources
 Source0:      http://www.oracle.com/::/oracle-barebone-%{version}.ix86-linux.cpio.bz2
@@ -90,8 +90,14 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/oracle-barebone
-    mv  $RPM_BUILD_ROOT%{l_prefix}/share/oracle-barebone/network/admin/samples/*.ora \
-        $RPM_BUILD_ROOT%{l_prefix}/share/oracle-barebone/network/admin/
+    if [ ! -f $RPM_BUILD_ROOT%{l_prefix}/share/oracle-barebone/network/admin/sqlnet.ora ]; then
+        mv  $RPM_BUILD_ROOT%{l_prefix}/share/oracle-barebone/network/admin/samples/sqlnet.ora \
+            $RPM_BUILD_ROOT%{l_prefix}/share/oracle-barebone/network/admin/
+    fi
+    if [ ! -f $RPM_BUILD_ROOT%{l_prefix}/share/oracle-barebone/network/admin/tnsnames.ora ]; then
+        mv  $RPM_BUILD_ROOT%{l_prefix}/share/oracle-barebone/network/admin/samples/tnsnames.ora \
+            $RPM_BUILD_ROOT%{l_prefix}/share/oracle-barebone/network/admin/
+    fi
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/oracle-barebone/network/admin/samples
     %{l_shtool} mkln -s \
         $RPM_BUILD_ROOT%{l_prefix}/share/oracle-barebone/network/admin/*.ora \
