@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.8.0
-Release:      20030103
+Release:      20030123
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -95,10 +95,10 @@ AutoReqProv:  no
     ( cd /usr/include
       PERL5LIB=$RPM_BUILD_ROOT%{l_prefix}/lib/perl
       export PERL5LIB
-      eval `$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installsitearch`
+      eval `$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installarchlib`
       echo *.h sys/*.h |\
       xargs $RPM_BUILD_ROOT%{l_prefix}/bin/perl \
-          $RPM_BUILD_ROOT%{l_prefix}/bin/h2ph
+          $RPM_BUILD_ROOT%{l_prefix}/bin/h2ph -h -d $installarchlib
     )
 
     #   install OpenPKG utility for Perl module packages
