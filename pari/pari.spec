@@ -23,9 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-# FIXME       ps     pari is not running with the last gcc(openpkg) version under 
-# FIXME       ps     freebsd 4.7 . 
-              
+#   package version
 %define       V_major 2.1
 %define       V_minor 4
 
@@ -39,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20020821
+Release:      20030114
 
 #   list of sources
 Source0:      ftp://www.gn-50uma.de/gn/gn-50uma.de/pari-%{V_major}/pari-%{version}.tar.gz
@@ -62,6 +60,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst -e 's;-O3;-O2;g' Configure
 
 %build
     CC="%{l_cc}" \
