@@ -223,8 +223,8 @@ Provides:     mysql = %{version}-%{release}
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
 %if "%{with_server}" == "yes"
         %{l_files_std} \
-        '%config %{l_prefix}/etc/mysql/my.cnf' \
-        '%config %attr(600,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/mysql/my.pwd' \
+        '%config %attr(644,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/mysql/my.cnf' \
+        '%config %attr(600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/mysql/my.pwd' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql/tmp'
 %else
@@ -251,9 +251,6 @@ Provides:     mysql = %{version}-%{release}
         #   after install, create initial database
         $RPM_INSTALL_PREFIX/bin/mysql_install_db \
             --defaults-file=$RPM_INSTALL_PREFIX/etc/mysql/my.cnf >/dev/null 2>&1
-        chown %{l_rusr}:%{l_rgrp} \
-            $RPM_INSTALL_PREFIX/etc/mysql/my.cnf \
-            $RPM_INSTALL_PREFIX/etc/mysql/my.pwd
         chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mysql/*
         ( echo "An initial MySQL DB was created. The owner of the database"
           echo "is the DB user 'root'. Its initial password is empty."
