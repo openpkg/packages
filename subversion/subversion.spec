@@ -24,9 +24,9 @@
 ##
 
 #   package version
-%define       V_release 0.16.0
-%define       V_subdir  15/2123
-%define       V_built   3987
+%define       V_release 0.18.0
+%define       V_subdir  15/2979
+%define       V_built   4973
 
 #   package information
 Name:         subversion
@@ -38,11 +38,10 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_release}
-Release:      20030114
+Release:      20030222
 
 #   list of sources
 Source0:      http://subversion.tigris.org/files/documents/%{V_subdir}/subversion-r%{V_built}.tar.gz
-Patch0:       subversion.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,11 +53,11 @@ AutoReqProv:  no
 
 %description
     Subversion is a new version control system that is a compelling
-    replacement for CVS.
+    replacement for CVS. Currently this package only provides the
+    Subversion client.
 
 %prep
     %setup -q -n subversion-r%{V_built}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
