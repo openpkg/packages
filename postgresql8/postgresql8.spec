@@ -27,11 +27,11 @@
 %define       V_postgresql      8.0.0
 %define       V_postgresql_beta 4
 %define       V_libpqpp         4.0
-%define       V_libpqxx         2.4.1
+%define       V_libpqxx         2.4.2
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        07.03.0200
 %define       V_slony1          1.0.5
-%define       V_pgpool          2.3
+%define       V_pgpool          2.3.1
 
 #   package information
 Name:         postgresql8
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}b%{V_postgresql_beta}
-Release:      20041105
+Release:      20041115
 
 #   package options
 %option       with_server   yes
