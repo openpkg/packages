@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      Zope Public License
-Version:      2.6.3
-Release:      20040207
+Version:      2.6.4
+Release:      20040212
 
 #   list of sources
 Source0:      http://www.zope.org/Products/Zope/%{version}/Zope-%{version}-src.tgz
