@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20030508
+Release:      20030509
 
 #   package options
 %option       with_xforms no
@@ -103,6 +103,11 @@ AutoReqProv:  no
 %else
       echo "qt_cv_libname=qt" >config.cache
       EXTRALIBS="-lqt"
+      case "%{l_target}" in
+          *-freebsd*)
+              EXTRALIBS="$EXTRALIBS -lGL"
+              ;;
+      esac
 %endif
       CC="%{l_cc}" \
       CXX="%{l_cxx}" \
