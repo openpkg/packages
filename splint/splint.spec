@@ -29,7 +29,7 @@ Summary:      C/C++ Source Lint Checker
 URL:          http://www.splint.org/
 Vendor:       Larch
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      3.0.1.6

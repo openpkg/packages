@@ -29,7 +29,7 @@ Summary:      MIME Toolkit
 URL:          http://spruce.sourceforge.net/gmime/
 Vendor:       Jeffrey Stedfast
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      1.0.1

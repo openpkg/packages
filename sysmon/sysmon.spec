@@ -29,7 +29,7 @@ Summary:      System Monitoring Tool
 URL:          http://www.sysmon.org/
 Vendor:       Jared Mauch
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Network
 License:      GPL
 Version:      0.91.11

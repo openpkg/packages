@@ -29,7 +29,7 @@ Summary:      MP3 Encoder
 URL:          http://www.mp3dev.org/
 Vendor:       Mike Cheng
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Audio
 License:      GPL
 Version:      3.92

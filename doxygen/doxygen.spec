@@ -29,7 +29,7 @@ Summary:      Source Code Documentation Extraction Tool
 URL:          http://www.stack.nl/~dimitri/doxygen/
 Vendor:       Dimitri van Heesch
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
 Version:      1.2.16

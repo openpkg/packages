@@ -29,7 +29,7 @@ Summary:      Super-Kill
 URL:          ftp://jaguar.cs.utah.edu/pub/skill/
 Vendor:       Jeff Forys
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
 Version:      4.1

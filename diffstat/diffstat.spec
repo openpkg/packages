@@ -29,7 +29,7 @@ Summary:      Difference File Statistics
 URL:          http://invisible-island.net/diffstat/diffstat.html
 Vendor:       Thomas E. Dickey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      1.29

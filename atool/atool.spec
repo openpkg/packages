@@ -29,7 +29,7 @@ Summary:      Archiving Tool
 URL:          http://www.student.lu.se/~nbi98oli/
 Vendor:       Oskar Liljeblad
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Archiver
 License:      GPL
 Version:      0.17.0
