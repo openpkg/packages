@@ -37,9 +37,9 @@ Vendor:       The LyX Team
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Print
-License:      GPL2
+License:      GPL
 Version:      %{V_lyx}
-Release:      20030324
+Release:      20030405
 
 #   package options
 %option       with_xforms yes
@@ -111,7 +111,7 @@ AutoReqProv:  no
 
     ( cd lyx-%{V_lyx}
 %if "%{with_qt}" == "yes"
-      echo "qt_cv_libname=qt-mt" > config.cache
+      echo "qt_cv_libname=qt-mt" >config.cache
 %endif
       CC="%{l_cc}" \
       CXX="%{l_cxx}" \
@@ -120,7 +120,7 @@ AutoReqProv:  no
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
       ./configure \
-          --cache-file=config.cache \
+          --cache-file=./config.cache \
           --prefix=%{l_prefix} \
           --with-libiconv-prefix=%{l_prefix} \
           --x-includes=$x11_inc \
