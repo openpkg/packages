@@ -11,7 +11,7 @@ diff -N src/README.RSE
 +
 +  This is the patched version of CVS from Ralf S. Engelschall
 +  <rse@engelschall.com> - an enhanced version of the official CVS
-+  version 1.11.3 (see http://www.cvshome.org/).
++  version 1.11.4 (see http://www.cvshome.org/).
 +
 +  The following changes against the vendor CVS version are provided:
 +    - new `cvs pserverd' for running stand-alone pserver daemons
