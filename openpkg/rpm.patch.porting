@@ -540,7 +540,7 @@ Index: rpmio/Makefile.in
 +---------------------------------------------------------------------------
 Index: rpmio/fts.c
 --- rpmio/fts.c	18 Jan 2003 16:13:17 -0000	1.1.1.3
-+++ rpmio/fts.c	15 Oct 2003 11:48:23 -0000
++++ rpmio/fts.c	15 Oct 2003 15:12:49 -0000
 @@ -34,6 +34,8 @@
  static char sccsid[] = "@(#)fts.c	8.6 (Berkeley) 8/14/94";
  #endif /* LIBC_SCCS and not lint */
@@ -564,7 +564,19 @@ Index: rpmio/fts.c
  #include "system.h"
  #include "fts.h"
  #include "rpmio.h"
-@@ -107,9 +116,13 @@
+@@ -73,7 +82,11 @@
+ /* Largest alignment size needed, minus one.
+    Usually long double is the worst case.  */
+ #ifndef ALIGNBYTES
++#if defined(__GNUC__)
+ #define ALIGNBYTES	(__alignof__ (long double) - 1)
++#else
++#define ALIGNBYTES	((long double) - 1)
++#endif
+ #endif
+ /* Align P to that size.  */
+ #ifndef ALIGN
+@@ -107,9 +120,13 @@
  	/*@modifies fileSystem, internalState @*/;
  
  #ifndef MAX
