@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      GPL
 Version:      3.3.1
-Release:      20030307
+Release:      20030424
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       ddd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, x11, gcc, MOTIF, xpm, readline, ncurses
-PreReq:       OpenPKG, openpkg >= 20030103, x11, xterm
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc, MOTIF, xpm, readline, ncurses
+PreReq:       OpenPKG, openpkg >= 20030103, X11, xterm
 AutoReq:      no
 AutoReqProv:  no
 

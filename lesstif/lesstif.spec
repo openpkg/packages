@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      LGPL
 Version:      0.93.41
-Release:      20030405
+Release:      20030424
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://osdn.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, x11
-PreReq:       OpenPKG, openpkg >= 20030103, x11
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11
+PreReq:       OpenPKG, openpkg >= 20030103, X11
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MOTIF
