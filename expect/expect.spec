@@ -35,7 +35,7 @@
 #   package versions
 %define       V_expect_tar  5.39.0
 %define       V_expect_dir  5.39
-%define       V_tcl         8.4.4
+%define       V_tcl         8.4.5
 
 #   package information
 Name:         expect
@@ -47,12 +47,11 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_expect_tar}
-Release:      20030911
+Release:      20031211
 
 #   list of sources
 Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz
 Source1:      ftp://ftp.scriptics.com/pub/tcl/tcl8_4/tcl%{V_tcl}-src.tar.gz
-Patch0:       expect.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,7 +70,6 @@ AutoReqProv:  no
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1
-    %patch0 -p0
 
 %build
     ( cd tcl%{V_tcl}/unix
