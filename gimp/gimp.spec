@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      GPL
 Version:      1.2.5
-Release:      20030723
+Release:      20031019
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v1.2/v%{version}/gimp-%{version}.tar.bz2
@@ -42,7 +42,7 @@ Patch0:       gimp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libiconv, gtk, glib
+BuildPreReq:  OpenPKG, openpkg >= 20020206, libiconv, gtk, glib, gcc
 BuildPreReq:  tiff, jpeg, png, zlib, xpm, make
 PreReq:       OpenPKG, openpkg >= 20020206, libiconv, gtk, glib
 PreReq:       tiff, jpeg, png, zlib, xpm
