@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      MIT
-Version:      5.0
-Release:      20030919
+Version:      5.0.1
+Release:      20031203
 
 #   list of sources
 Source0:      http://www.lua.org/ftp/lua-%{version}.tar.gz
