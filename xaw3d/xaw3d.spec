@@ -23,6 +23,15 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: ms: This is rather nasty, but various platforms have different
+#              requirements after xmkmf gets through with xaw3d's Imakefile.
+#              The requirements for any given single platform are actually
+#              less than what is specified.
+#   FIXME: ms: Passing 'LD=ld' to make, and the next block explicitly
+#              building a static library should be removed when a better
+#              solution (such as implementing imake templates into the x11
+#              package) is found.
+
 #   package information
 Name:         xaw3d
 Summary:      X-Window Athena Widgets 3D
