@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      MIT-style
-Version:      10.18.8
-Release:      20040208
+Version:      10.18.9
+Release:      20040307
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
