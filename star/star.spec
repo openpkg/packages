@@ -42,6 +42,7 @@ Release:      20040211
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/star/alpha/star-%{version}.tar.bz2
+Patch0:       star.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,6 +74,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n star-%{V_major}
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \
