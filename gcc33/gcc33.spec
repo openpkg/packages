@@ -26,8 +26,8 @@
 #   package version
 %define       V_full         3.3.1
 %define       V_comp         33
-%define       V_snap_dash    2003-06-10
-%define       V_snap_comp    20030616
+%define       V_snap_dash    2003-06-23
+%define       V_snap_comp    20030623
 
 #   package information
 Name:         gcc33
@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      %{V_full}s%{V_snap_comp}
-Release:      20030617
+Release:      20030624
 
 #   package options
 %option       with_cxx       yes
