@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      1.0.17a
-Release:      20040207
+Version:      1.0.18
+Release:      20040304
 
 #   package options
 %option       with_fsl  yes
