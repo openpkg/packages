@@ -95,6 +95,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_susr@;%{l_susr};g' \
+        -e 's;@l_sgrp@;%{l_sgrp};g' \
         %{SOURCE rc.monit} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     %{l_shtool} mkdir -f -p -m 755 \
