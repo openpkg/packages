@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_mplayer     1.0pre2
+%define       V_mplayer     1.0pre3
 %define       V_blue        1.0
 %define       V_live        2003.11.25
 
@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20031202
+Release:      20031210
 
 #   build options
 %option       with_gui    no
@@ -205,7 +205,7 @@ AutoReqProv:  no
 
     #   install manpages
     %{l_shtool} install -c -m 644 \
-        DOCS/en/mplayer.1 \
+        DOCS/man/en/mplayer.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} mkln -s -f \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/mplayer.1 \
