@@ -41,7 +41,7 @@ Source0:      http://osdn.dl.sourceforge.net/mailsync/mailsync_%{version}.orig.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, bash
 BuildPreReq:  imap, openssl
 PreReq:       OpenPKG, openpkg >= 20020206
 PreReq:       imap, openssl
@@ -74,7 +74,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags imap openssl}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lcrypt" \
-    ./configure \
+    %{l_bash} ./configure \
         --prefix=%{l_prefix} \
         --with-openssl=%{l_prefix} \
         --with-c-client=%{l_prefix} \
