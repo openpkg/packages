@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      3.1.0
-Release:      20040702
+Version:      4.0.0
+Release:      20040728
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{version}.tar.gz
@@ -69,12 +69,18 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    ( echo "bc_cv_as_noexecstack=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --without-cplusplus \
+        --without-java \
+        --without-python \
         --disable-threads \
         --disable-shared
     %{l_make} %{l_mflags -O}
