@@ -1,0 +1,43 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.ripe-filter -- Run-Commands
+##
+
+%config
+    ripe_filter_enable="$openpkg_rc_def"
+
+%common
+    ripe_filter_pidfile="@l_prefix@/var/ripe-dbase/whois_filt.pid"
+    ripe_filter_signal () {
+        [ -f $ripe_filter_pidfile ] && kill -$1 `cat $ripe_filter_pidfile`
+    }
+
+%status -u @l_susr@ -o
+    ripe_filter_usable="unknown"
+    ripe_filter_active="no"
+    rcService ripe-filter enable yes && \
+        ripe_filter_signal 0 && ripe_filter_active="yes"
+    echo "ripe_filter_enable=\"$ripe_filter_enable\""
+    echo "ripe_filter_usable=\"$ripe_filter_usable\""
+    echo "ripe_filter_active=\"$ripe_filter_active\""
+
+%start -u @l_susr@
+    rcService ripe-filter enable yes || exit 0
+    rcService ripe-filter active yes && exit 0
+    @l_prefix@/bin/whois_filt &
+
+%stop -u @l_susr@
+    rcService ripe-filter enable yes || exit 0
+    rcService ripe-filter active no  && exit 0
+    ripe_filter_signal TERM
+    rm -f ${ripe_filter_pidfile}
+    sleep 2
+
+%restart -u @l_susr@
+    rcService ripe-filter enable yes || exit 0
+    rcService ripe-filter active no  && exit 0
+    rc ripe-filter stop start
+
+%daily -u @l_susr@
+    rcService ripe-filter enable yes || exit 0
+

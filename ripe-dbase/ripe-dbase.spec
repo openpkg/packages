@@ -45,8 +45,9 @@ Source1:      ripe-dbase-setup.sh
 Source2:      ripe-dbase-modify.sh
 Source3:      rc.ripe-dbase
 Source4:      rc.ripe-dbase.extobjs
-Source5:      whois_filt.pl
-Source6:      whois_filt.config
+Source5:      rc.ripe-filter
+Source6:      whois_filt.pl
+Source7:      whois_filt.config
 Patch0:       ripe-dbase.patch
 Patch1:       ripe-dbase.patch.extobjs
 
@@ -158,7 +159,9 @@ AutoReqProv:  no
         %{SOURCE whois_filt.config} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/ripe-dbase/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE rc.ripe-dbase.extobjs} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.ripe-dbase.extobjs} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/rc.ripe-dbase
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.ripe-filter} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 %endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
