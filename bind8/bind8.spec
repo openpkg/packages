@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      GPL
 Version:      8.4.1
-Release:      20030723
+Release:      20030814
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
@@ -153,20 +153,24 @@ Conflicts:    bind, powerdns
     rm -rf $RPM_BUILD_ROOT
 
 %pre
-    if [ $1 -gt 1 ]; then
-        #   stop daemon before any upgrade
-        ls >/dev/null 2>&1 $RPM_INSTALL_PREFIX/var/bind/ndc \
-            && $RPM_INSTALL_PREFIX/sbin/ndc stop >/dev/null 2>&1 \
-            || true
+    #   before upgrade, save status and stop service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} bind8 status 2>/dev/null | tee %{l_tmpfile}`
+    %{l_rc} bind8 stop 2>/dev/null
+    exit 0
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restore status
+        eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
+        [ ".$bind8_active" = .yes ] && %{l_rc} bind8 start
     fi
+    exit 0
 
 %preun
-    if [ $1 -eq 0 ]; then
-        #   stop daemon before removing package
-        ls >/dev/null 2>&1 $RPM_INSTALL_PREFIX/var/bind/ndc \
-            && $RPM_INSTALL_PREFIX/sbin/ndc stop >/dev/null 2>&1 \
-            || true
-        #   remove dynamically generated files
-        rm -f $RPM_INSTALL_PREFIX/var/bind/*
-    fi
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} bind8 stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/bind/*.log.* >/dev/null 2>&1 || true
+    exit 0
 
