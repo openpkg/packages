@@ -25,7 +25,7 @@
 
 #   versions of individual parts
 %define       V_perl           5.8.3
-%define       V_dbi            1.40
+%define       V_dbi            1.41
 %define       V_sql_statement  1.005
 %define       V_dbd_anydata    0.06
 %define       V_dbd_sprite     0.47
@@ -33,7 +33,7 @@
 %define       V_dbd_mysql      2.9003
 %define       V_dbd_pgsql      1.31
 %define       V_dbd_oracle     1.15
-%define       V_dbd_odbc       1.06
+%define       V_dbd_odbc       1.07
 
 #   package information
 Name:         perl-dbi
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040218
+Release:      20040224
 
 #   package options
 %option       with_dbd_mysql   no
