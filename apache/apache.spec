@@ -210,6 +210,7 @@ PreReq:       perl
 %endif
 %if "%{with_mod_php}" == "yes"
 BuildPreReq:  gcc, sed, flex, bison
+PreReq:       MTA
 %if "%{with_mod_php_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -503,6 +504,8 @@ AutoReqProv:  no
       ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
       export ORACLE_HOME
 %endif
+      PROG_SENDMAIL="%{l_prefix}/sbin/sendmail"
+      export PROG_SENDMAIL
       ./configure \
           --prefix=%{l_prefix} \
           --with-apache=../apache_%{V_apache} \
