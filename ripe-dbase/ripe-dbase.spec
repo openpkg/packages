@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20040123
+Release:      20040128
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/ripe/dbase/software/ripe-dbase-%{version}.tar.gz
@@ -136,11 +136,6 @@ AutoReqProv:  no
 
 %post
     if [ $1 -eq 1 ]; then
-#   probably have to set some acls after the fact
-#   setfacl -m group:ripeadm:rwx $RPM_INSTALL_PREFIX/var/ripe-dbase/tmp \
-#                                $RPM_INSTALL_PREFIX/var/ripe-dbase/log/upd \
-#                                $RPM_INSTALL_PREFIX/var/ripe-dbase/log/forw \
-#                                $RPM_INSTALL_PREFIX/var/ripe-dbase/log/ack
         #   display final hints on initial installation
         ( echo "1. To complete this installation of the RIPE Whois server,"
           echo "   please change all 'pwd' text in the following files:"

@@ -1,5 +1,5 @@
 ##
-##  ntpd.spec -- OpenPKG RPM Specification
+##  ntp.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Network
 License:      BSD-style
 Version:      4.2.0
-Release:      20031019
+Release:      20040128
 
 #   package options
 %option       with_fsl     yes
