@@ -194,14 +194,6 @@ DefaultType text/plain
     BrowserMatch "JDK/1\.0"        force-response-1.0
 </IfModule>
 
-#   IVW access logging
-<IfModule mod_zmod.c>
-    ZModSubPath   /cgi-bin/ivw
-    ZModFormat    ZMODS
-    ZModLog       @l_prefix@/var/apache/log/zmod.log
-    #ZModFileBase @l_prefix@/share/apache/htdocs/ivw/pics
-</IfModule>
-
 #   SSL/TLS support
 <IfModule mod_ssl.c>
     SSLRandomSeed           startup builtin
