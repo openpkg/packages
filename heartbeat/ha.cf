@@ -15,7 +15,8 @@ msgfmt        classic
 auto_failback on
 #
 udpport	      694
-ucast eth0    192.168.1.2
+udp           eth0
+#ucast        eth0 192.168.1.2
 #
 node          @l_hostname@ my-peer-hostname
 #
