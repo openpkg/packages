@@ -35,6 +35,7 @@ l_release="@l_release@"
 l_version="@l_version@"
 
 #   establish standard environment
+PATH="$PATH:/bin:/sbin:/usr/bin:/usr/sbin"
 LC_CTYPE=C
 export LC_CTYPE
 umask 022
