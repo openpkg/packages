@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040912
+%define       V_openpkg  20040920
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1930,6 +1930,11 @@ Provides:     OpenPKG
 
 %preun
     [ ".$1" != .0 ] && exit 0
+
+    #   remove override files
+    if [ -d %{l_prefix}/lib/openpkg/override ]; then
+        rm -rf %{l_prefix}/lib/openpkg/override >/dev/null 2>&1 || true
+    fi
 
     #   remove files which are not RPM controlled
     rm -rf %{l_prefix}/RPM/TMP/* %{l_prefix}/RPM/TMP/.[a-z]* >/dev/null 2>&1 || true
