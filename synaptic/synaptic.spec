@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
-Version:      0.52
-Release:      20040706
+Version:      0.53.3
+Release:      20040903
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/synaptic/synaptic-%{version}.tar.gz
