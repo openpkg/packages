@@ -235,17 +235,19 @@ Conflicts:    bind8
         ) | %{l_rpmtool} msg -b -t notice
         $RPM_INSTALL_PREFIX/sbin/rndc-confgen -a
         chown %{l_musr}:%{l_mgrp} $RPM_INSTALL_PREFIX/etc/bind/rndc.key
-    elif [ $1 -gt 1 ]; then
-        #   reload daemon
-        $RPM_INSTALL_PREFIX/sbin/rndc reload >/dev/null 2>&1 || true
     fi
 
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} bind status 2>/dev/null`
+    [ ".$bind_active" = .yes ] && %{l_rc} bind restart
+    exit 0
+
 %preun
-    if [ $1 -eq 0 ]; then
-        #   stop daemon
-        $RPM_INSTALL_PREFIX/sbin/rndc stop >/dev/null 2>&1 || true
-        #   remove dynamically generated files
-        rm -f $RPM_INSTALL_PREFIX/etc/bind/rndc.key
-        rm -f $RPM_INSTALL_PREFIX/var/bind/*
-    fi
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} bind stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/etc/bind/rndc.key
+    rm -f $RPM_INSTALL_PREFIX/var/bind/*
+    exit 0
 
