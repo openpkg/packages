@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      0.7.5
-Release:      20040728
+Version:      0.7.6
+Release:      20040812
 
 #   package options
 %option       with_mico    yes
