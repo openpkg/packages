@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Development
 License:      GPL
-Version:      1.7.7
-Release:      20030919
+Version:      1.7.8
+Release:      20031009
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/automake/automake-%{version}.tar.gz
+Source0:      ftp://sources.redhat.com/pub/automake/automake-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
