@@ -38,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031017
+Release:      20031019
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.src.tar.gz
@@ -46,7 +46,7 @@ Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.src.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
