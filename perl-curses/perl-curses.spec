@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_perl            5.8.3
 %define       V_curses          1.06
-%define       V_curses_ui       0.90
+%define       V_curses_ui       0.91
 %define       V_curses_ui_dtv   0.10
 %define       V_curses_widgets  1.997
 %define       V_curses_forms    1.997
