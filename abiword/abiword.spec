@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      2.2.3
-Release:      20050113
+Release:      20050114
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz
@@ -151,6 +151,12 @@ AutoReqProv:  no
         abi/src/wp/ap/win/ap_Win32Dialog_Background.cpp \
         abi/src/wp/ap/xp/ap_EditMethods.cpp
     %{l_shtool} subst \
+        -e 's;\(strlen(getAbiSuiteLibDir())\) + strlen(ABIWORD_APP_LIBDIR);\1;' \
+        -e 's;\(sprintf(buf,"%s\)/%s\(.*",getAbiSuiteLibDir()\),ABIWORD_APP_LIBDIR);\1\2);' \
+        abi/src/wp/ap/beos/ap_BeOSApp.cpp \
+        abi/src/wp/ap/qnx/ap_QNXApp.cpp \
+        abi/src/wp/ap/unix/ap_UnixApp.cpp
+    %{l_shtool} subst \
         -e 's;\/@PACKAGE@;;' \
         `find . -name "GNUmakefile.in" -print`
 
@@ -179,6 +185,9 @@ AutoReqProv:  no
     ../abi/configure \
         --prefix=%{l_prefix} \
         --cache-file=./config.cache \
+        --datadir=%{l_prefix}/share/abiword \
+        --sysconfdir=%{l_prefix}/etc/abiword \
+        --localstatedir=%{l_prefix}/var/abiword \
         --with-x \
         --x-includes=$l_x11_incdir \
         --x-libraries=$l_x11_libdir \
