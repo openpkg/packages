@@ -30,11 +30,11 @@ URL:          ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.1.x/
 Vendor:       Eric Troja
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        System
 License:      LGPL
 Version:      1.7
-Release:      20040207
+Release:      20040704
 
 #   list of sources
 Source0:      ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.1.x/popt-%{version}.tar.gz
