@@ -23,14 +23,14 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: ms: This is rather nasty, but various platforms have different
-#              requirements after xmkmf gets through with xaw3d's Imakefile.
-#              The requirements for any given single platform are actually
-#              less than what is specified.
-#   FIXME: ms: Passing 'LD=ld' to make, and the next block explicitly
-#              building a static library should be removed when a better
-#              solution (such as implementing imake templates into the x11
-#              package) is found.
+#   FIXME: ms:  This is rather nasty, but various platforms have different
+#               requirements after xmkmf gets through with xaw3d's Imakefile.
+#               The requirements for any given single platform are actually
+#               less than what is specified.
+#   FIXME: ms:  Passing 'LD=ld' to make, and the next block explicitly
+#               building a static library should be removed when a better
+#               solution (such as implementing imake templates into the x11
+#               package) is found.
 
 #   package information
 Name:         xaw3d
@@ -42,7 +42,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      1.5
-Release:      20030407
+Release:      20030408
 
 #   list of sources
 Source0:      ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/Xaw3d-%{version}.tar.gz
@@ -95,6 +95,7 @@ AutoReqProv:  no
         xc/lib/Xaw3d/*.h $RPM_BUILD_ROOT%{l_prefix}/include/X11/Xaw3d/
     %{l_shtool} install -c -m 644 \
         xc/lib/Xaw3d/libXaw3d.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+    ln -s Xaw3d $RPM_BUILD_ROOT%{l_prefix}/include/X11/Xaw
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
