@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      BSD
-Version:      0.6a
-Release:      20031009
+Version:      0.7
+Release:      20031125
 
 #   package options
 %option       with_fsl  yes
@@ -87,7 +87,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1
+    %patch -p0
+    %{l_shtool} subst \
+        -e 's;AF_LOCAL;AF_UNIX;' \
+        *.c
+    %{l_shtool} subst \
+        -e 's;^\(honeyd_SOURCES *=[^\\]*\);\1 setenv.c ;' \
+        -e 's;^\(honeyd_OBJECTS *=[^\\]*\);\1 setenv.o ;' \
+        Makefile.in
     cp -f %{SOURCE setenv.c} .
     cp -f %{SOURCE setenv.h} .
     cp -f %{SOURCE cdefs.h} .
@@ -102,10 +109,8 @@ AutoReqProv:  no
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
-        --prefix=%{l_prefix} \
-        --with-libdnet=%{l_prefix} \
-        --with-libpcap=%{l_prefix} \
-        --with-libevent=%{l_prefix}
+        --without-python \
+        --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
 
 %install
