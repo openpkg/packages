@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20050315
+Release:      20050401
 
 #   package options
 %option       with_fsl       yes
@@ -219,7 +219,7 @@ Conflicts:    exim, sendmail, ssmtp
     fi
 %endif
 %if "%{with_ssl}" == "yes"
-    CCARGS="$CCARGS -DHAS_TLS"
+    CCARGS="$CCARGS -DUSE_TLS"
     AUXLIBS="$AUXLIBS -lssl -lcrypto"
 %endif
 %if "%{with_spf}" == "yes"
