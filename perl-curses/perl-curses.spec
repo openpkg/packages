@@ -50,14 +50,18 @@ Source3:      ftp://invisible-island.net/cdk/cdk-perl-%{V_cdk_perl}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, perl, ncurses, cdk
+BuildPreReq:  OpenPKG, openpkg >= 20011227, perl, ncurses, cdk, perl-term
 PreReq:       OpenPKG, openpkg >= 20011227, perl, ncurses, cdk
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Various modules for using the Curses library from within the Perl
-    language plus additional widgets.
+    language plus additional widgets:
+    - Curses (%{V_curses})
+    - Curses::UI (%{V_curses_ui})
+    - Curses::Widgets (%{V_curses_widgets})
+    - Cdk (%{V_cdk_perl})
 
 %prep
     %setup0  -q -c -n %{name}-%{version}
