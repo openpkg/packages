@@ -1,0 +1,27 @@
+Index: mempcpy.c
+--- mempcpy.c.orig	2004-07-16 16:07:01 +0200
++++ mempcpy.c	2004-10-22 11:06:40 +0200
+@@ -29,19 +29,17 @@
+ 
+ */
+ 
+-#include <ansidecl.h>
++#include <string.h>
+ #ifdef ANSI_PROTOTYPES
+ #include <stddef.h>
+ #else
+ #define size_t unsigned long
+ #endif
+ 
+-extern PTR memcpy PARAMS ((PTR, const PTR, size_t));
+-
+-PTR
++void *
+ mempcpy (dst, src, len)
+-     PTR dst;
+-     const PTR src;
++     void * dst;
++     const void * src;
+      size_t len;
+ {
+   return (char *) memcpy (dst, src, len) + len;

@@ -33,11 +33,12 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Archiver
 License:      GPL
-Version:      1.0
-Release:      20041019
+Version:      1.1
+Release:      20041022
 
 #   list of sources
 Source0:      http://www.kyz.uklinux.net/downloads/cabextract-%{version}.tar.gz
+Patch0:       cabextract.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,7 +53,6 @@ AutoReqProv:  no
 
 %track
     prog cabextract = {
-        comment   = "ms: 1.1 undefined PTR and PARAMS decls, and missing ansidecl.h"
         version   = %{version}
         url       = http://www.kyz.uklinux.net/cabextract.php
         regex     = cabextract-(__VER__)\.tar\.gz
@@ -60,6 +60,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
