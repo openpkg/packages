@@ -34,10 +34,10 @@ Class:        PLUS
 Group:        System
 License:      MPL
 Version:      4.4.1
-Release:      20040204
+Release:      20040715
 
 #   list of sources
-Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
+Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
 Patch0:       nspr.patch
 
 #   build information
@@ -58,9 +58,9 @@ AutoReqProv:  no
 %track
     prog nspr = {
         version   = %{version}
-        url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/nspr/releases/
+        url       = ftp://ftp.mozilla.org/pub/mozilla.org/nspr/releases/
         regex     = v(__VER__)
-        url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/nspr/releases/v__NEWVER__/src/
+        url       = ftp://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v__NEWVER__/src/
         regex     = nspr-(__VER__)\.tar\.gz
     }
 
