@@ -466,7 +466,8 @@ case $tool in
         fi
         if [ ".$opt_i" = .yes ]; then
             arch="unknown"; os_name="unknown"; os_vers="0"
-            eval `sh $prog_path -U -S ":" -C "" -F "%<ac>:%<st>" |\
+            platform=`echo $prog_path | sed -e 's;/[^/]*$;/platform;'`
+            eval `sh $platform -U -S ":" -C "" -F "%<ac>:%<st>" |\
                   sed -e 's/^\(.*\):\(.*\):\(.*\)$/arch="\1"; os_name="\2"; os_vers="\3";/'`
             V=0; R=0; L=0
             eval `echo "$os_vers" |\
