@@ -41,7 +41,7 @@
 %define       V_exception_class          1.19
 %define       V_geography_countries      1.4
 %define       V_object_realize_later     0.15
-%define       V_params_validate          0.72
+%define       V_params_validate          0.73
 %define       V_startup                  0.103
 %define       V_string_divert            0.93
 %define       V_test                     1.24
@@ -61,7 +61,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040318
+Release:      20040329
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
