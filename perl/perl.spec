@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Language
 License:      GPL/Artistic
 Version:      5.8.5
-Release:      20041108
+Release:      20041115
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -75,6 +75,10 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's; */usr/local/lib;;' \
         hints/freebsd.sh hints/netbsd.sh
+    case "%{l_platform -t}" in
+        amd64-* ) optimize="%{l_cflags}"    ;;
+        *-*     ) optimize="%{l_cflags -O}" ;;
+    esac
     ./Configure \
         -d -e -s \
         -Dprefix=%{l_prefix} \
@@ -83,7 +87,7 @@ AutoReqProv:  no
         -Dinstallstyle="lib/perl5" \
         -Dman1dir=%{l_prefix}/man/man1 \
         -Dman3dir=%{l_prefix}/man/man3 \
-        -Dcc="%{l_cc}" -Doptimize="%{l_cflags -O}" \
+        -Dcc="%{l_cc}" -Doptimize="$optimize" \
         -Dlocincpth="%{l_prefix}/include" \
         -Dloclibpth="%{l_prefix}/lib" \
         -Dldflags="%{l_ldflags}" \
