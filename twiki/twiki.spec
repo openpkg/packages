@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      20040119
-Release:      20040214
+Version:      20040320
+Release:      20040322
 
 #   list of sources
 Source0:      http://TWikiGuest:guest@twiki.org/release/TWiki%{version}beta.zip
