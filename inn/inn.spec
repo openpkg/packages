@@ -219,6 +219,10 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/*         2>/dev/null || true
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/* 2>/dev/null || true
 
+    #   create temporary directory
+    %{l_shtool} mkdir -f -p -m 770 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/inn/tmp
+
     #   determine file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
