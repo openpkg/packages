@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Text
 License:      PD/BSD-style
 Version:      %{V_real}
-Release:      20040417
+Release:      20040422
 
 #   list of sources
 Source0:      http://www.nicemice.net/par/Par%{V_comp}.tar.gz
