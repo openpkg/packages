@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      Public Domain
 Version:      0.5.8
-Release:      20020315
+Release:      20020625
 
 #   list of sources
 Source0:      ftp://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz
@@ -105,7 +105,7 @@ AutoReqProv:  no
         gup="$gup -a $RPM_INSTALL_PREFIX/var/inn/db/active"
         gup="$gup -n $RPM_INSTALL_PREFIX/var/inn/db/newsgroups"
         echo "gup: \"|$gup\"" |\
-        $RPM_INSTALL_PREFIX/sbin/rpmtool config \
+        $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
             -a -i "$RPM_INSTALL_PREFIX:gup" $aliases_file
     fi
     if [ ".$update_command" != . ]; then
@@ -116,7 +116,7 @@ AutoReqProv:  no
     aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query mta_aliases_file`
     update_command=`$RPM_INSTALL_PREFIX/etc/rc --query mta_aliases_update`
     if [ ".$aliases_file" != . ]; then
-        $RPM_INSTALL_PREFIX/sbin/rpmtool config \
+        $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
             -r -i "$RPM_INSTALL_PREFIX:gup" $aliases_file
     fi
     if [ ".$update_command" != . ]; then
