@@ -15,6 +15,7 @@
 
 %daily -u @l_susr@
     rcService findutils enable yes || exit 0
+    TMPDIR="$findutils_tmpdir" \
     @l_prefix@/bin/updatedb \
         --localpaths="${findutils_localpaths}" \
         --netpaths="${findutils_netpaths}" \

@@ -34,11 +34,12 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      4.2.17
-Release:      20050208
+Release:      20050211
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
 Source1:      rc.findutils
+Patch0:       findutils.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,9 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;| sort ;| %{l_prefix}/bin/gsort -T `%{l_rc} --query findutils_tmpdir` ;g' \
-        locate/updatedb.sh
+    %patch -p0
 
 %build
     CC="%{l_cc}"
@@ -71,7 +70,8 @@ AutoReqProv:  no
     case "%{l_platform -t}" in
         *-freebsd* ) CPPFLAGS="-DHAVE_F_FSTYPENAME_IN_STATFS" ;;
     esac
-    export CC CFLAGS CPPFLAGS
+    SORT="%{l_prefix}/bin/gsort"
+    export CC CFLAGS CPPFLAGS SORT
     ./configure \
         --prefix=%{l_prefix} \
         --libexecdir=%{l_prefix}/libexec/findutils \
