@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
-Version:      0.2.0
-Release:      20030111
+Version:      0.2.2
+Release:      20030208
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/treecc-%{version}.tar.gz
