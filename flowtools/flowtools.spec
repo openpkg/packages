@@ -39,9 +39,10 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20041217
+Release:      20041218
 
 #   package options
+%option       with_fsl   yes
 %option       with_perl  yes
 
 #   list of sources
@@ -49,6 +50,7 @@ Source0:      ftp://ftp.eng.oar.net/pub/flow-tools/flow-tools-%{V_flowtools}.tar
 Source1:      http://security.uchicago.edu/tools/net-forensics/files/flowextract-%{V_flowextract}.cpio.gz
 Source2:      http://net.doit.wisc.edu/~plonka/Cflow/Cflow-%{V_cflow}.tar.gz
 Source3:      rc.flowtools
+Source4:      fsl.flowtools
 Patch0:       flowtools.patch
 
 #   build information
@@ -58,6 +60,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, cpio, flex, bison
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib
 PreReq:       zlib
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl >= 1.2.0
+PreReq:       fsl >= 1.2.0
+%endif
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
@@ -104,7 +110,8 @@ AutoReqProv:  no
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
+      LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+      LIBS="%{l_fsl_libs}" \
       ./configure \
           --prefix=%{l_prefix} \
           --includedir=%{l_prefix}/include/flowtools \
@@ -167,19 +174,26 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.flowtools} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
+    #   install OSSP fsl configuration
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE fsl.flowtools} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
     #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   create additional directories
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/flowtools/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/flowtools/db
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} `cat perl-openpkg-files` \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/flowtools/db' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/flowtools/run'
+        '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.flowtools' \
+        '%dir %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/flowtools/db' \
+        '%dir %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/flowtools'
 
 %files -f files
 
@@ -197,7 +211,8 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} flowtools stop 2>/dev/null
-    rm -rf $RPM_INSTALL_PREFIX/var/flowtools/db/*  >/dev/null 2>&1 || true
-    rm -f  $RPM_INSTALL_PREFIX/var/flowtools/run/* >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/flowtools/db/*          >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/flowtools/flowtools.pid >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/flowtools/flowtools.log >/dev/null 2>&1 || true
     exit 0
 

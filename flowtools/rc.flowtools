@@ -6,7 +6,7 @@
 %config
     flowtools_enable="$openpkg_rc_def"
     flowtools_capture="no"
-    flowtools_capture_flags="-V5 -N-1 -n95 -E10M -z4"
+    flowtools_capture_flags="-V5 -N-1 -n95 -e665 -z4 -S5"
     flowtools_capture_workdir="@l_prefix@/var/flowtools/db"
     flowtools_capture_listen="127.0.0.1/0/4432"
     flowtools_capture_log_prolog="true"
@@ -16,8 +16,8 @@
     flowtools_capture_log_complevel="9"
 
 %common
-    flowtools_capture_logfile="@l_prefix@/var/flowtools/run/flow-capture.log"
-    flowtools_capture_pidfile="@l_prefix@/var/flowtools/run/flow-capture.pid"
+    flowtools_capture_logfile="@l_prefix@/var/flowtools/flowtools.log"
+    flowtools_capture_pidfile="@l_prefix@/var/flowtools/flowtools.pid"
     flowtools_capture_signal () {
         [ -f $flowtools_capture_pidfile ] && kill -$1 `cat $flowtools_capture_pidfile`
     }
@@ -58,6 +58,7 @@
 %daily -u @l_rusr@
     rcService flowtools enable yes || exit 0
     rcVarIsYes flowtools_capture || exit 0
+    rmdir $flowtools_capture_workdir/* >/dev/null 2>&1 || true
     shtool rotate -f \
         -n ${flowtools_capture_log_numfiles} -s ${flowtools_capture_log_minsize} -d \
         -z ${flowtools_capture_log_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
