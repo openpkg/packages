@@ -32,12 +32,13 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
-Version:      3.28
-Release:      20030708
+Version:      3.29
+Release:      20030814
 
 #   list of sources
 Source0:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.tar.gz
 Source1:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.user.ps.gz
+Patch0:       lout.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} lout prg2lout \
