@@ -1,0 +1,44 @@
+Index: main.c
+--- main.c.orig	2004-02-12 01:01:08.000000000 +0100
++++ main.c	2004-02-13 12:32:13.000000000 +0100
+@@ -138,9 +138,20 @@
+ 			fatal("%s: unknown suffix\n", control->infile);
+ 		}
+ 		
++#if 0
+ 		control->outfile = strndup(control->infile, 
+ 					   strlen(control->infile) - 
+ 					   strlen(control->suffix));
++#else
++        {
++            int n;
++            n = (strlen(control->infile) - strlen(control->suffix));
++            if ((control->outfile = malloc(n + 1)) == NULL)
++                fatal("failed to allocate memory\n");
++            memcpy(control->outfile, control->infile, n);
++            control->outfile[n] = '\0';
++        }
++#endif
+ 	}
+ 
+ 	fd_in = open(control->infile,O_RDONLY);
+Index: Makefile.in
+--- Makefile.in.orig	2003-10-06 13:53:00.000000000 +0200
++++ Makefile.in	2004-02-13 12:35:35.000000000 +0100
+@@ -9,6 +9,7 @@
+ LIBS=@LIBS@
+ CC=@CC@
+ CFLAGS=@CFLAGS@
++LDFLAGS=@LDFLAGS@
+ 
+ INSTALLCMD=@INSTALL@
+ 
+@@ -37,7 +38,7 @@
+ 	${INSTALLCMD} -m 644 $(srcdir)/rzip.1 ${INSTALL_MAN}/man1/
+ 
+ rzip: $(OBJS)
+-	$(CC) $(CFLAGS) -o rzip $(OBJS) $(LIBS)
++	$(CC) $(LDFLAGS) -o rzip $(OBJS) $(LIBS)
+ 
+ rzip.1: rzip.yo
+ 	yodl2man -o rzip.1 rzip.yo
