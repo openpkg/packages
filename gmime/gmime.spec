@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      2.1.1
+Version:      2.1.2
 Release:      20040207
 
 #   list of sources
