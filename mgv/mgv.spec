@@ -43,8 +43,8 @@ Patch0:       mgv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030211, X11, lesstif, make
-PreReq:       OpenPKG, openpkg >= 20030211, X11, lesstif, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20030211, X11, MOTIF, make
+PreReq:       OpenPKG, openpkg >= 20030211, X11, MOTIF, ghostscript
 AutoReq:      no
 AutoReqProv:  no
 
