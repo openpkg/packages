@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      4.7
-Release:      20040411
+Release:      20040421
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.gz
@@ -64,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    chmod u+x install-sh
 
 %build
     CC="%{l_cc}" \
