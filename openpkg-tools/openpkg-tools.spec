@@ -33,8 +33,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Bootstrapping
 License:      MIT
-Version:      0.8.27
-Release:      20050108
+Version:      0.8.28
+Release:      20050124
+
+#   package options
+%option       with_bf        no
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/openpkg-tools/openpkg-tools-%{version}.tar.gz
@@ -44,6 +47,9 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040409
 PreReq:       OpenPKG, openpkg >= 20040409, perl
+%if "%{with_bf}" == "yes"
+PreReq:       apache, make, openssh, ossp-cfg, perl-dbi::with_sqlite = yes, rsync, screen
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
