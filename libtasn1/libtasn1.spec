@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      LGPL
-Version:      0.2.7
-Release:      20040227
+Version:      0.2.8
+Release:      20040415
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/libtasn1-%{version}.tar.gz
@@ -53,7 +53,6 @@ AutoReqProv:  no
 
 %track
     prog libtasn1 = {
-        comment   = "ms: no passive FTP transfers allowed"
         version   = %{version}
         url       = ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/
         regex     = libtasn1-(__VER__)\.tar\.gz
