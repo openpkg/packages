@@ -62,7 +62,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/%{name} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}
     %{l_shtool} install -c -m 755 \
-        -e 's;#!/usr/bin/perl -w;#!{l_prefix}/bin/perl;' \
+        -e 's;#!/usr/bin/perl -w;#!%{l_prefix}/bin/perl;' \
         -e "s;'\./lib';'%{l_prefix}/libexec/%{name}';g" \
         -e 's;"\./templates";"%{l_prefix}/etc/%{name}";g' \
         -e 's;/usr/bin/openssl;%{l_prefix}/bin/openssl;g' \
