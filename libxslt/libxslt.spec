@@ -34,11 +34,10 @@ Class:        BASE
 Group:        SGML
 License:      LGPL
 Version:      1.1.7
-Release:      20040603
+Release:      20040604
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
-Patch0:       libxslt.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +61,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
+    %{l_shtool} subst \
+        -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     CC="%{l_cc}" \
