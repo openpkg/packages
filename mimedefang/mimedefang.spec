@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_mimedefang}
-Release:      20041003
+Release:      20041006
 
 #   package options
 %option       with_clamav    no
@@ -52,7 +52,7 @@ Patch0:       mimedefang.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, perl-openpkg
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  sendmail > 8.12.0, perl, perl-mail, perl-crypto, perl-ds
 PreReq:       sendmail > 8.12.0, perl, perl-mail, perl-crypto, perl-ds
