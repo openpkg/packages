@@ -34,10 +34,12 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      0.6.8
-Release:      20040209
+Release:      20040210
 
 #   list of sources
 Source0:      http://dione.ids.pl/~pborys/software/pinfo/pinfo-%{version}.tar.gz
+Source1:      config.guess
+Source2:      config.sub
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +63,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    cp %{SOURCE config.guess} %{SOURCE config.sub} .
+    chmod a+x config.guess config.sub
 
 %build
     CC="%{l_cc}" \
