@@ -23,8 +23,22 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_sendmail  8.11.6
-%define       V_wide      8.11.6+3.4W
+# TODO:
+# 1 Check out if old patches are still relevant or needed
+# 2 Add fakesyslog library
+# 3 Make smtpfeed an option, possibly reducing patching
+# 4 Ensure that no new programs are in $RPM_BUILD_ROOT left unaccounted in .spec
+# 5 See if BuildPreReq and PreReq lists are still correct
+#
+# Bugs:
+# 1 All mitgelieferte config files use 8.11.6 options
+# 2 Waehrend den %install kommt:
+# NOTE: This version of mail.local is not suited for some operating
+#       systems such as HP-UX and Solaris.  Please consult the
+#       README file in the mail.local directory.  You can force
+#       the install using 'Build force-install'.
+
+%define       V_sendmail  8.12.5
 
 #   package information
 Name:         sendmail
@@ -36,28 +50,25 @@ Distribution: OpenPKG [BRK]
 Group:        Mail
 License:      BSD
 Version:      %{V_sendmail}
-Release:      20020206
+Release:      20020808
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{V_sendmail}.tar.gz
-Source1:      fakesyslog.tar.gz
-Source2:      etc.sendmail.tar
-Source3:      cf.tar
-Source4:      rc.sendmail
-Patch0:       ftp://ftp.kyoto.wide.ad.jp/pub/mail/sendmail/sendmail%{V_wide}.patch.gz
-Patch1:       sendmail.%{V_sendmail}.patch.autonomous
+Source1:      etc.sendmail.tar
+Source2:      cf.tar
+Source2:      rc.sendmail
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  openpkg >= 20020206.0, m4, make, db, openssl, sfio, patch
-PreReq:       openpkg >= 20020206.0, m4, make, perl, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20020206, m4, make, db, openssl, sfio
+PreReq:       OpenPKG, openpkg >= 20020206, m4, make, perl, procmail
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
 
 %description
-    Sendmail is the most-popular Mail Transfer Agent (MTA).
+    Sendmail is the most popular Mail Transfer Agent (MTA).
 
     Local specifics in this OpenPKG version:
     o Sendmail uses two process pools (incoming and outgoing)
@@ -69,14 +80,6 @@ Provides:     MTA
     #   unpack standard tarballs
     %setup0 -q -c
     %setup1 -q -T -D -a 1
-    %setup2 -q -T -D -a 2
-
-    #   apply Sendmail patch manually
-    ( cd sendmail-%{V_sendmail}/sendmail
-      %{l_gzip} -dc %{SOURCE sendmail%{V_wide}.patch.gz} |\
-      sed -e 's;LOG_INFO;LOG_DEBUG;' | %{l_patch} -p1
-      %{l_patch} -p1 <%{SOURCE sendmail.%{V_sendmail}.patch.autonomous}
-    )
 
     #   add own M4 stuff to Sendmail configuration set
     ( cd sendmail-%{V_sendmail}
@@ -85,16 +88,6 @@ Provides:     MTA
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
-
-    #   build faked syslog(3) library
-    fakesyslogdir="`pwd`/fakesyslog"
-    ( cd fakesyslog
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      ./configure \
-          --with-logfile=%{l_prefix}/var/sendmail/sendmail.log
-      %{l_make} %{l_mflags}
-    )
 
     #   build Sendmail
     ( cd sendmail-%{V_sendmail}
@@ -129,7 +122,6 @@ Provides:     MTA
           echo "define(\`confUBINDIR', \`%{l_prefix}/bin')dnl"
           echo "define(\`confLNOPTS', \`-f')dnl"
           echo "define(\`confFORCE_RMAIL', \`yes')dnl"
-          echo "APPENDDEF(\`confENVDEF', \`-DPATCH_AUTONOMOUS')dnl"
           echo "APPENDDEF(\`confENVDEF', \`-D_PATH_SENDMAILCF=\\\"%{l_prefix}/etc/sendmail/sendmail.cf\\\"')dnl"
           echo "APPENDDEF(\`confENVDEF', \`-D_PATH_SENDMAILPID=\\\"%{l_prefix}/var/sendmail/sendmail.pid\\\"')dnl"
           echo "APPENDDEF(\`confENVDEF', \`-DSFIO')dnl"
@@ -141,8 +133,6 @@ Provides:     MTA
           echo "APPENDDEF(\`confLIBS', \`-lsfio')dnl"
           echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DSTARTTLS')dnl"
           echo "APPENDDEF(\`conf_sendmail_LIBS', \`-lssl -lcrypto')dnl"
-          echo "APPENDDEF(\`confLIBDIRS', \`-L$fakesyslogdir')dnl"
-          echo "APPENDDEF(\`confLIBS', \`-lfakesyslog')dnl"
       ) >devtools/Site/site.config.m4
 
       #   build Sendmail package
@@ -185,11 +175,24 @@ Provides:     MTA
           -e "s;^\\(SBINGRP.*=\\).*;\\1 $mygrp;" \
           -e "s;^\\(UBINOWN.*=\\).*;\\1 $myusr;" \
           -e "s;^\\(UBINGRP.*=\\).*;\\1 $mygrp;" \
+          -e "s;^\\(GBINOWN.*=\\).*;\\1 $myusr;" \
+          -e "s;^\\(GBINGRP.*=\\).*;\\1 $mygrp;" \
           -e "s;^\\(MANOWN.*=\\).*;\\1 $myusr;" \
           -e "s;^\\(MANGRP.*=\\).*;\\1 $mygrp;" \
+          -e "s;^\\(CFOWN.*=\\).*;\\1 $myusr;" \
+          -e "s;^\\(CFGRP.*=\\).*;\\1 $mygrp;" \
+          -e "s;^\\(MBINOWN.*=\\).*;\\1 $myusr;" \
+          -e "s;^\\(MBINGRP.*=\\).*;\\1 $mygrp;" \
+          -e "s;^\\(MSPQOWN.*=\\).*;\\1 $myusr;" \
+          -e "s;^\\(MSPQGRP.*=\\).*;\\1 $mygrp;" \
+          -e "s;^\\(LIBOWN.*=\\).*;\\1 $myusr;" \
+          -e "s;^\\(LIBGRP.*=\\).*;\\1 $mygrp;" \
+          -e "s;^\\(INCOWN.*=\\).*;\\1 $myusr;" \
+          -e "s;^\\(INCGRP.*=\\).*;\\1 $mygrp;" \
           -e 's;ln -s *;$(LN) $(LNOPTS) $(DESTDIR);' \
           Makefile */Makefile */*/Makefile
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT \
+          MSPQ=%{l_prefix}$MSPQ MAILDIR=%{l_prefix}
       mv $RPM_BUILD_ROOT%{l_prefix}/bin/rmail \
          $RPM_BUILD_ROOT%{l_prefix}/sbin/rmail
       #   remember the Sendmail M4 stuff for re-configuration
@@ -236,7 +239,9 @@ Provides:     MTA
         %{SOURCE rc.sendmail} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   create important files which have to be present from the beginning
-    %{l_shtool} mkdir -f -p -m 700 $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/mqueue
+    %{l_shtool} mkdir -f -p -m 700 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/mqueue \
+        $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/clientmqueue
     touch $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/sendmail.in.pid
     touch $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/sendmail.out.pid
     touch $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/sendmail.log
@@ -251,16 +256,17 @@ Provides:     MTA
     #   determine file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,root,%{l_mgrp})        %{l_prefix}/sbin/sendmail' \
+        '%attr(4755,root,%{l_rgrp})        %{l_prefix}/sbin/sendmail' \
         '%attr(4755,root,%{l_mgrp})        %{l_prefix}/bin/hoststat' \
         '%attr(4755,root,%{l_mgrp})        %{l_prefix}/bin/mailq' \
         '%attr(4755,root,%{l_mgrp})        %{l_prefix}/bin/newaliases' \
         '%attr(4755,root,%{l_mgrp})        %{l_prefix}/bin/purgestat' \
-        '%config                            %{l_prefix}/etc/sendmail/*' \
+        '%config                           %{l_prefix}/etc/sendmail/*' \
         '%config %attr(644,root,%{l_mgrp}) %{l_prefix}/etc/sendmail/ca.crt' \
         '%config %attr(644,root,%{l_mgrp}) %{l_prefix}/etc/sendmail/sendmail.crt' \
         '%config %attr(600,root,%{l_mgrp}) %{l_prefix}/etc/sendmail/sendmail.key' \
         '%attr(700,root,%{l_mgrp})         %{l_prefix}/var/sendmail/mqueue' \
+        '%attr(700,%{l_rusr},%{l_rgrp})    %{l_prefix}/var/sendmail/clientmqueue' \
         '%attr(644,root,%{l_mgrp})         %{l_prefix}/var/sendmail/sendmail.log' \
         '%attr(644,root,%{l_mgrp})         %{l_prefix}/var/sendmail/sendmail.*.pid'
 
