@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Archiver
 License:      GPL
-Version:      1.14
-Release:      20040515
+Version:      1.15
+Release:      20041220
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/tar/tar-%{version}.tar.gz
