@@ -35,6 +35,12 @@
 %define       V_net_tftp              0.16
 %define       V_net_telnet            3.03
 %define       V_net_telnet_cisco      1.10
+%define       V_curl_easy             1.35
+
+#   package options
+%ifndef       with_curl
+%define       with_curl               no
+%endif
 
 #   package information
 Name:         perl-net
@@ -45,8 +51,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020923
-Release:      20020923
+Version:      20021001
+Release:      20021001
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-%{V_net_daemon}.tar.gz
@@ -60,12 +66,16 @@ Source7:      http://www.cpan.org/modules/by-module/Net/Net-Services-%{V_net_ser
 Source8:      http://www.cpan.org/modules/by-module/Net/Net-TFTP-%{V_net_tftp}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/Net/Net-Telnet-%{V_net_telnet}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Net/Net-Telnet-Cisco-%{V_net_telnet_cisco}.tar.gz
+Source11:     http://curl.haxx.se/libcurl/perl/Curl-easy-%{V_curl_easy}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
 PreReq:       OpenPKG, openpkg >= 20020206, perl
+%if "%{with_curl}" == "yes"
+BuildPreReq:  curl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -94,6 +104,9 @@ AutoReqProv:  no
     - Net::UDP (%{V_net_ext})
     - Net::UNIX (%{V_net_ext})
     - Net::UNIX::Server (%{V_net_ext})
+%if "%{with_curl}" == "yes"
+    - Curl::easy (%{V_curl_easy})
+%endif
 
 %prep
     %setup0  -q -c -n %{name}-%{version}
@@ -107,6 +120,7 @@ AutoReqProv:  no
     %setup8  -q -T -D -a 8
     %setup9  -q -T -D -a 9
     %setup10 -q -T -D -a 10
+    %setup11 -q -T -D -a 11
 
 %build
 
@@ -130,8 +144,12 @@ AutoReqProv:  no
     # uncompress and build modules
     for mod in \
         %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4} \
-        %{SOURCE5} %{SOURCE6} %{SOURCE7} %{SOURCE8} %{SOURCE9}
-    do
+        %{SOURCE5} %{SOURCE6} %{SOURCE7} %{SOURCE8} %{SOURCE9} \
+        %{SOURCE10} \
+%if "%{with_curl}" == "yes"
+        %{SOURCE11} \
+%endif
+    ; do
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
         chmod -R u+rw .
