@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20030415
+Release:      20030613
 
 #   package options
 %option       with_fsl yes
@@ -45,6 +45,7 @@ Release:      20030415
 #   list of sources
 Source0:      http://www.citi.umich.edu/u/provos/honeyd/arpd-%{version}.tar.gz
 Source1:      rc.arpd
+Source2:      fsl.arpd
 
 #   build information
 Prefix:       %{l_prefix}
