@@ -175,10 +175,9 @@ AutoReqProv:  no
          $RPM_BUILD_ROOT/%{l_prefix}/include/subversion-1/svn*.h
     ( cd $RPM_BUILD_ROOT%{l_prefix}/lib
       for i in libapr*; do
-          mv $i `echo "$i" | sed -e 's;^libapr\(.*\)$;libsnv_apr\1;'`
+          mv $i `echo "$i" | sed -e 's;^libapr\(.*\)$;libsvn_apr\1;'`
       done
     ) || exit $?
-    
 %if "%{with_perl}" == "yes"
     %{l_make} %{l_mflags} install-swig-pl DESTDIR=$RPM_BUILD_ROOT
 %endif
@@ -206,6 +205,10 @@ AutoReqProv:  no
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/svn-python \
        $RPM_BUILD_ROOT%{l_prefix}/lib/python
 %endif
+
+    #   install svn-config(1) tool
+    %{l_shtool} install -c -m 755 \
+        svn-config $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install svn_load_dirs(1) tool
     %{l_shtool} install -c -m 755 \
