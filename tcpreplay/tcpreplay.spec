@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      BSD-style
-Version:      1.4.6
-Release:      20040207
+Version:      2.0.2
+Release:      20040226
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
@@ -55,7 +55,6 @@ AutoReqProv:  no
 
 %track
     prog tcpreplay = {
-        comment   = "rse: 1.4.6-2.0.1: FreeBSD: collect2: ld terminated with signal 11"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/tcpreplay/
         regex     = tcpreplay-(\d+\.\d+\.\d+)\.tar\.gz
@@ -65,10 +64,14 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    export CC="%{l_cc}"
+    #   FIXME: evil hack to workaround ld(1) segfaults
+    case "%{l_platform -t}" in
+        *-freebsd4* ) CC="/usr/bin/gcc" ;;
+    esac
+    export CFLAGS="%{l_cflags}"
+    export CPPFLAGS="%{l_cppflags}"
+    export LDFLAGS="%{l_ldflags}"
     ./configure \
         --prefix=%{l_prefix} \
         --with-libnet=%{l_prefix}
