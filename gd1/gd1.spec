@@ -22,6 +22,9 @@
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
 ##  SUCH DAMAGE.
 ##
+# FIXME thl error includes malloc/stdlib solution but
+# FIXME thl 1.) is it safe to replace malloc.h with stdlib.h for *every* platform?
+# FIXME thl 2.) is there a specific reason why calc does it in %prep and styx does it in %build?
 
 #   package information
 Name:         gd1
