@@ -87,10 +87,10 @@ Conflicts:    sendmail, exim, postfix
         -e 's;.B ssmtp;.B %{l_prefix}/sbin/ssmtp;' \
         -e 's;.B /usr/lib/sendmail;.B %{l_prefix}/sbin/sendmail;' \
         ssmtp.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
-    ln $RPM_BUILD_ROOT%{l_prefix}/sbin/ssmtp \
-       $RPM_BUILD_ROOT%{l_prefix}/sbin/sendmail
-    ln $RPM_BUILD_ROOT%{l_prefix}/man/man8/ssmtp.8 \
-       $RPM_BUILD_ROOT%{l_prefix}/man/man8/sendmail.8
+    ln  $RPM_BUILD_ROOT%{l_prefix}/sbin/ssmtp \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/sendmail
+    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man8/ssmtp.8 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8/sendmail.8
     %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE ssmtp.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/ssmtp/
