@@ -43,12 +43,30 @@ Index: build/parsePrep.c
  }
 
 +---------------------------------------------------------------------------
+| Fix INCPATH checks by replacing an incorrect (because unescaped)
+| "[...]" construct with the usual m4 workaround using an explicit
+| "test" construct.
++---------------------------------------------------------------------------
+Index: configure.ac
+--- configure.ac	2 Jul 2003 19:20:52 -0000	1.1.1.4
++++ configure.ac	12 Sep 2003 15:10:58 -0000
+@@ -348,7 +349,7 @@
+ 
+ 	AC_MSG_CHECKING(for $dir/include in INCPATH)
+ 	if test -d $dir/include 2>/dev/null ; then
+-		if [ "$dir" != "/usr/local" ] ; then
++		if test "$dir" != "/usr/local"; then
+ 		    INCPATH="$INCPATH -I$dir/include"
+ 		fi
+ 		AC_MSG_RESULT(yes)
+
++---------------------------------------------------------------------------
 | Remove access to not-existing beecrypt/ subdirectory
 | to avoid the configure script to break building.
 +---------------------------------------------------------------------------
 Index: configure.ac
 --- configure.ac	2 Jul 2003 19:20:52 -0000	1.1.1.4
-+++ configure.ac	1 Sep 2003 09:26:45 -0000
++++ configure.ac	12 Sep 2003 15:10:58 -0000
 @@ -1274,7 +1298,6 @@
  	python/rpmdb/Makefile
  	python/test/Makefile
