@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20041228
+Release:      20041231
 
 #   package options
 %option       with_server    yes
@@ -48,6 +48,7 @@ Release:      20041228
 %option       with_innodb    no
 %option       with_ssl       no
 %option       with_ndb       no
+%option       with_embedded  no
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
@@ -130,6 +131,9 @@ AutoReqProv:  no
 %if "%{with_ndb}" == "yes"
         --with-ndbcluster \
         --with-ndb-shm \
+%endif
+%if "%{with_embedded}" == "yes"
+        --with-embedded-server \
 %endif
         --without-readline \
         --without-libedit \
