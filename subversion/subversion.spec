@@ -36,7 +36,7 @@ Version:      0.37.0
 Release:      20040201
 
 #   package options
-%option       with_cvs2svn  yes
+%option       with_cvs2svn  no
 
 #   list of sources
 Source0:      http://subversion.tigris.org/tarballs/subversion-%{version}.tar.gz
