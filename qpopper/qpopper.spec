@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      4.0.5
-Release:      20030313
+Release:      20030404
 
 #   package options
 %option       with_pam  no
@@ -56,6 +56,7 @@ PreReq:       PAM
 AutoReq:      no
 AutoReqProv:  no
 Provides:     POP
+Conflicts:    teapop
 
 %description
     Qualcom Popper is a full-featured POP3 daemon.
