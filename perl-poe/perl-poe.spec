@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_poe                             0.26
+%define       V_poe                             0.27
 %define       V_poe_component_child             1.31
 %define       V_poe_component_server_http       0.03
 %define       V_poe_component_server_preforktcp 0.11
@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030625
-Release:      20030625
+Version:      20030928
+Release:      20030928
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/POE/POE-%{V_poe}.tar.gz
