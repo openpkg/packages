@@ -25,7 +25,7 @@
 
 %define       V_vl  6.0
 %define       V_vs  60
-%define       V_pl  101
+%define       V_pl  129
 
 #   package information
 Name:         vim
@@ -146,6 +146,34 @@ Patch97:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.098
 Patch98:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.099
 Patch99:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.100
 Patch100:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.101
+Patch101:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.102
+Patch102:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.103
+Patch103:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.104
+Patch104:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.105
+Patch105:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.106
+Patch106:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.107
+Patch107:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.108
+Patch108:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.109
+Patch109:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.110
+Patch110:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.111
+Patch111:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.112
+Patch112:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.113
+Patch113:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.114
+Patch114:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.115
+Patch115:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.116
+Patch116:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.117
+Patch117:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.118
+Patch118:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.119
+Patch119:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.120
+Patch120:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.121
+Patch121:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.122
+Patch122:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.123
+Patch123:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.124
+Patch124:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.125
+Patch125:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.126
+Patch126:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.127
+Patch127:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.128
+Patch128:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.129
 
 #   build information
 Prefix:       %{l_prefix}
@@ -270,6 +298,34 @@ AutoReqProv:  no
     %patch98 -p0
     %patch99 -p0
     %patch100 -p0
+    %patch101 -p0
+    %patch102 -p0
+    %patch103 -p0
+    %patch104 -p0
+    #%patch105 -p0
+    #%patch106 -p0
+    %patch107 -p0
+    %patch108 -p0
+    %patch109 -p0
+    %patch110 -p0
+    %patch111 -p0
+    %patch112 -p0
+    %patch113 -p0
+    #%patch114 -p0
+    #%patch115 -p0
+    #%patch116 -p0
+    %patch117 -p0
+    #%patch118 -p0
+    %patch119 -p0
+    #%patch120 -p0
+    #%patch121 -p0
+    #%patch122 -p0
+    %patch123 -p0
+    #%patch124 -p0
+    %patch125 -p0
+    %patch126 -p0
+    %patch127 -p0
+    %patch128 -p0
     #   prevent execution of autoconf
     touch src/auto/configure
 
