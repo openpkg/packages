@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD
 Version:      5.0.8
-Release:      20030818
+Release:      20030819
 
 #   package options
 %option       with_fsl      yes
@@ -126,7 +126,7 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --with-cc="%{l_cc}" \
-        --with-cflags="%{l_cflags -O} %{l_cppflags} -fpic" \
+        --with-cflags="%{l_cflags -O} %{l_cppflags}" \
         --with-ldflags="%{l_ldflags} %{l_fsl_ldflags}" \
         --with-libs="%{l_fsl_libs}" \
         --prefix=%{l_prefix} \

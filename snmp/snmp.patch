@@ -56,3 +56,19 @@
  #ifdef HAVE_LIBRPM
      rpmdbClose(swi->swi_rpmdb); /* or only on finishing ? */
      swi->swi_rpmdb = NULL;
+--- agent/mibgroup/ucd-snmp/memory_solaris2.c.dist	Tue Aug 19 09:46:12 2003
++++ agent/mibgroup/ucd-snmp/memory_solaris2.c	Tue Aug 19 09:51:30 2003
+@@ -1,3 +1,4 @@
++#undef _FILE_OFFSET_BITS /* swapctl doesn't support 64bit off_t */
+ #include <net-snmp/net-snmp-config.h>   /* local SNMP configuration details */
+ #if HAVE_STRING_H
+ #include <string.h>
+--- agent/mibgroup/ucd-snmp/proc.c.dist	2003-08-19 10:26:49.000000000 +0200
++++ agent/mibgroup/ucd-snmp/proc.c	2003-08-19 10:27:45.000000000 +0200
+@@ -1,3 +1,6 @@
++#ifdef solaris2
++#undef _FILE_OFFSET_BITS /* solaris procfs doesn't support 64bit off_t */
++#endif
+ #include <net-snmp/net-snmp-config.h>
+ 
+ #ifdef solaris2
