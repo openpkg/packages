@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Meta
 License:      PD
-Version:      20030728
-Release:      20030728
+Version:      20030902
+Release:      20030902
 
 #   list of sources
 Source0:      rc.x11
@@ -69,6 +69,7 @@ Provides:     X11
         /usr/[xX]11*/bin \
         /usr/[xX]386/bin \
         /usr/[xX]ree86/bin \
+        /usr/bin/[xX]11* \
         /usr/local/[xX]/bin \
         /usr/local/[xX]11*/bin \
         /usr/local/[xX]386/bin \
