@@ -1148,3 +1148,23 @@ Index: rpmpopt.in
  
  rpm	exec --initdb		rpmd --initdb
  rpm	exec --rebuilddb	rpmd --rebuilddb
+
++---------------------------------------------------------------------------
+| Allow "-bb --short-circuit" for continuing building a binary package
+| after the %install step (usually previously fixed and repeated with
+| "-bi --short-circuit".
++---------------------------------------------------------------------------
+Index: rpmqv.c
+--- rpmqv.c	4 Mar 2003 15:32:57 -0000	1.1.1.8
++++ rpmqv.c	12 Sep 2003 11:58:25 -0000
+@@ -682,6 +682,10 @@
+ 	case 'b':
+ 	    ba->buildAmount |= RPMBUILD_PACKAGEBINARY;
+ 	    ba->buildAmount |= RPMBUILD_CLEAN;
++#ifdef OPENPKG
++	    if ((ba->buildChar == 'b') && ba->shortCircuit)
++		/*@innerbreak@*/ break;
++#endif
+ 	    /*@fallthrough@*/
+ 	case 'i':
+ 	    ba->buildAmount |= RPMBUILD_INSTALL;
