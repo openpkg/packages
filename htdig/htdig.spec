@@ -32,13 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      GPL
-Version:      3.2.0b3
-Release:      20030707
+Version:      3.2.0b5
+Release:      20031108
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
 Source1:      htdig.patch.pl
-Patch0:       htdig.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +62,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     %{l_prefix}/bin/perl %{SOURCE htdig.patch.pl} htcommon/defaults.cc
 
 %build
