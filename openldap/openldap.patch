@@ -1,6 +1,6 @@
 Index: servers/slapd/slapd.conf
 --- servers/slapd/slapd.conf.orig	2003-05-25 01:19:14.000000000 +0200
-+++ servers/slapd/slapd.conf	2003-11-14 20:27:06.000000000 +0100
++++ servers/slapd/slapd.conf	2003-12-05 10:43:58.000000000 +0100
 @@ -64,4 +64,21 @@
  # Mode 700 recommended.
  directory	%LOCALSTATEDIR%/openldap-data
@@ -23,18 +23,17 @@ Index: servers/slapd/slapd.conf
 +#updatedn        "cn=admin,dc=example,dc=org"
 +#updateref       ldap://master.example.org
 +
-Index: configure
---- configure.orig	2003-11-15 15:39:31.000000000 +0100
-+++ configure	2003-11-15 15:44:31.000000000 +0100
-@@ -7809,9 +7809,9 @@
- 	else
- 		PERL_CPPFLAGS="`$PERLBIN -MExtUtils::Embed -e ccopts`"
- 		if test x"$ol_with_perl_module" = "xstatic" ; then
--			SLAPD_PERL_LDFLAGS="`$PERLBIN -MExtUtils::Embed -e ldopts|sed -e s/-lc//`"
-+			SLAPD_PERL_LDFLAGS="`$PERLBIN -MExtUtils::Embed -e ldopts|sed -e 's/-lc$//' -e 's/-lc / /'`"
- 		else
--			MOD_PERL_LDFLAGS="`$PERLBIN -MExtUtils::Embed -e ldopts|sed -e s/-lc//`"
-+			MOD_PERL_LDFLAGS="`$PERLBIN -MExtUtils::Embed -e ldopts|sed -e 's/-lc$//' -e 's/-lc / /'`"
- 		fi
- 				ol_link_perl=yes
- 	fi
+Index: build/top.mk
+--- build/top.mk.orig	2003-12-03 02:48:54.000000000 +0100
++++ build/top.mk	2003-12-05 21:57:14.000000000 +0100
+@@ -148,8 +148,8 @@
+ LDAP_LIBLDAP_LA = $(LDAP_LIBDIR)/libldap/libldap.la
+ LDAP_LIBLDAP_R_LA = $(LDAP_LIBDIR)/libldap_r/libldap_r.la
+ 
+-LDAP_LIBLDBMA_A_no =
+-LDAP_LIBLDBMA_A_yes = $(LDAP_LIBDIR)/libldbm/libldbm.a
++LDAP_LIBLDBM_A_no =
++LDAP_LIBLDBM_A_yes = $(LDAP_LIBDIR)/libldbm/libldbm.a
+ 
+ LDAP_LIBAVL_A = $(LDAP_LIBDIR)/libavl/libavl.a
+ LDAP_LIBLDBM_A = $(LDAP_LIBLDBM_A_@BUILD_LDBM@)

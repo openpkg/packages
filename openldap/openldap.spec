@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
-Version:      2.1.23
-Release:      20031125
+Version:      2.1.24
+Release:      20031205
 
 #   package options
 %option       with_fsl  yes
