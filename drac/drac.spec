@@ -143,7 +143,7 @@ AutoReqProv:  no
         rpc.dracd.1m $RPM_BUILD_ROOT%{l_prefix}/man/man8/dracd.8
 
     #   install library
-    %{l_shtool} install -c -s -m 755 \
+    %{l_shtool} install -c -m 755 \
         libdrac.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
         dracauth.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
