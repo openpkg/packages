@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      1.2
-Release:      20040830
+Release:      20040911
 
 #   list of sources
 Source0:      http://web2.altmuehlnet.de/fschmid/scribus-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
     prog scribus = {
         version   = %{version}
         url       = http://web2.altmuehlnet.de/fschmid/download.html
-        regex     = scribus-(\d+\.\d+(\.\d+)*).tar.gz
+        regex     = scribus-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
 %prep

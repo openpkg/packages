@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20040727
+Release:      20040911
 
 #   build options
 %option       with_gui    no
@@ -84,14 +84,14 @@ AutoReqProv:  no
     prog mplayer:blue = {
         version   = %{V_blue}
         url       = ftp://ftp.mplayerhq.hu/MPlayer/Skin/
-        regex     = Blue-(__VER__).tar.bz2
+        regex     = Blue-(__VER__)\.tar\.bz2
     }
     prog mplayer:live = {
         disabled
         comment   = "rse: new snapshots occur every second day and there is no need to upgrade such fast"
         version   = %{V_live}
         url       = http://www.live.com/liveMedia/public/
-        regex     = live.(__VER__).tar.gz
+        regex     = live\.(__VER__)\.tar\.gz
     }
 
 %prep

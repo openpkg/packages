@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20040907
+Release:      20040911
 
 #   package options
 %option       with_cxx       yes
@@ -88,7 +88,7 @@ Provides:     gcc = %{version}-%{release}
     prog gcc:spp = {
         version   = %{V_ssp}
         url       = http://www.trl.ibm.com/projects/security/ssp/
-        regex     = protector-(__VER__).tar.gz
+        regex     = protector-(__VER__)\.tar\.gz
     }
 
 %prep

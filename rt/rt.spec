@@ -47,7 +47,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_rt}
-Release:      20040829
+Release:      20040911
 
 #   package options
 %option       with_color_primary   336699
@@ -126,12 +126,12 @@ AutoReqProv:  no
     prog rt:cache-cache = {
         version   = %{V_cache_cache}
         url       = http://www.cpan.org/modules/by-authors/id/D/DC/DCLINTON/
-        regex     = Cache-Cache-(__VER__).tar.gz
+        regex     = Cache-Cache-(__VER__)\.tar\.gz
     }
     prog rt:html-format = {
         version   = %{V_html_format}
         url       = http://www.cpan.org/modules/by-authors/id/S/SB/SBURKE/
-        regex     = HTML-Format-(__VER__).tar.gz
+        regex     = HTML-Format-(__VER__)\.tar\.gz
     }
     prog rt:html-mason = {
         version   = %{V_html_mason}00
@@ -149,22 +149,22 @@ AutoReqProv:  no
     prog rt:mldbm = {
         version   = %{V_mldbm}
         url       = http://www.cpan.org/modules/by-authors/id/C/CH/CHAMAS/
-        regex     = MLDBM-(__VER__).tar.gz
+        regex     = MLDBM-(__VER__)\.tar\.gz
     }
     prog rt:regexp-common = {
         version   = %{V_regexp_common}
         url       = http://www.cpan.org/modules/by-authors/id/A/AB/ABIGAIL/
-        regex     = Regexp-Common-(__VER__).tar.gz
+        regex     = Regexp-Common-(__VER__)\.tar\.gz
     }
     prog rt:html-scrubber = {
         version   = %{V_html_scrubber}
         url       = http://www.cpan.org/modules/by-authors/id/P/PO/PODMASTER/
-        regex     = HTML-Scrubber-(__VER__).tar.gz
+        regex     = HTML-Scrubber-(__VER__)\.tar\.gz
     }
     prog rt:module-version = {
         version   = %{V_module_version}
         url       = http://www.cpan.org/modules/by-authors/id/S/SB/SBURKE/
-        regex     = Module-Versions-Report-(__VER__).tar.gz
+        regex     = Module-Versions-Report-(__VER__)\.tar\.gz
     }
 
 %prep

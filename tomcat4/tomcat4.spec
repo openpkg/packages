@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      4.1.30
-Release:      20040706
+Release:      20040911
 
 #   list of sources
 Source0:      http://www.apache.org/dist/jakarta/tomcat-4/v%{version}/bin/jakarta-tomcat-%{version}.tar.gz
@@ -60,7 +60,7 @@ Conflicts:    tomcat
         url       = http://www.apache.org/dist/jakarta/tomcat-4/
         regex     = (v\d+\.\d+\.\d+)
         url       = http://www.apache.org/dist/jakarta/tomcat-4/__NEWVER__/bin/
-        regex     = jakarta-tomcat-(\d+\.\d+\.\d+).tar.gz
+        regex     = jakarta-tomcat-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
