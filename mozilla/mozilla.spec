@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      MPL
-Version:      1.7.3
-Release:      20041205
+Version:      1.7.5
+Release:      20041220
 
 #   package options
 %option       with_optimize   yes
@@ -43,7 +43,7 @@ Release:      20041205
 %option       with_sdk        no
 
 #   list of sources
-Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
+Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla%{version}/source/mozilla-source-%{version}.tar.bz2
 Source1:      ftp://ftp.openpkg.org/sources/CPY/mozilla/mozilla-1.7.2-libart.tar.bz2
 Source2:      mozilla.sh
 Source3:      mozilla.pod
