@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050124
+Release:      20050131
 
 #   package options
 %option       with_server    yes
@@ -64,6 +64,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  zlib, readline, ncurses
 PreReq:       zlib, readline, ncurses
+%if "%{with_ssl}" == "yes"
+BuildPreReq:  openssl
+PreReq:       openssl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
