@@ -29,6 +29,7 @@
 %define       V_class_makemethods 1.005
 %define       V_class_methodmaker 1.08
 %define       V_class_returnvalue 0.40
+%define       V_devel_stacktrace  1.02
 
 #   package information
 Name:         perl-util
@@ -47,7 +48,8 @@ Source0:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.g
 Source1:      http://www.cpan.org/modules/by-module/Class/Class-Loader-%{V_class_loader}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Class/Class-MakeMethods-%{V_class_makemethods}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Class/Class-MethodMaker-%{V_class_methodmaker}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Class/Class-ReturnValue-%{V_class_returnvalue}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/Devel/Devel-StackTrace-%{V_devel_stacktrace}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/Class/Class-ReturnValue-%{V_class_returnvalue}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +65,8 @@ AutoReqProv:  no
     - Class::Loader (%{V_class_loader})
     - Class::MakeMethods (%{V_class_makemethods})
     - Class::MethodMaker (%{V_class_methodmaker})
+    - Class::ReturnValue (%{V_class_returnvalue})
+    - Devel::StackTrace  (%{V_devel_stacktrace})
 
 %prep
     %setup0 -q -c
@@ -70,6 +74,7 @@ AutoReqProv:  no
     %setup2 -q -T -D -a 2
     %setup3 -q -T -D -a 3
     %setup4 -q -T -D -a 4
+    %setup5 -q -T -D -a 5
 
 %build
 
@@ -83,6 +88,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE5}
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
