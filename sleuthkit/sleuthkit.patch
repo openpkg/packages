@@ -74,9 +74,24 @@ Index: src/fstools/ntfs.c
  		/* Get the type of this attribute */
  		u_int32_t	type = getu32(fs, attr->type);
 Index: src/mmtools/mm_tools.h
---- src/mmtools/mm_tools.h.orig	2004-04-18 21:50:51.000000000 +0200
-+++ src/mmtools/mm_tools.h	2004-06-18 11:02:00.686157000 +0200
-@@ -94,6 +94,16 @@
+--- src/mmtools/mm_tools.h.orig	2004-07-30 07:22:58 +0200
++++ src/mmtools/mm_tools.h	2004-08-02 10:42:54 +0200
+@@ -77,6 +77,14 @@
+ #define SUPPORTED
+ #define STRTOUL		strtoul
+ #endif /* FREEBSD */
++#if defined(FREEBSD2) || defined(FREEBSD3) || defined(FREEBSD4)
++#   ifndef PRIx64
++#      define PRIx64      "llx"   /* uint64_t */
++#   endif
++#   ifndef PRIu64
++#      define PRIu64      "llu"   /* uint64_t */
++#   endif
++#endif /* FREEBSD */
+ 
+  /*
+   * BSD/OS can handle filesystems > 2GB.
+@@ -94,6 +102,16 @@
  #define STRTOUL		strtoul
  #endif
  
