@@ -37,9 +37,10 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20030404
+Release:      20030408
 
 #   package options
+%option       with_gtk      yes
 %option       with_sumo     yes
 
 #   list of sources
@@ -49,8 +50,13 @@ Source1:      ftp://ftp.xemacs.org/pub/xemacs/packages/xemacs-sumo-%{V_sumo}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, ncurses, gtk, jpeg, png, zlib, tiff, db, xpm, make
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, ncurses, jpeg, png, zlib, tiff, db, xpm, make
 PreReq:       OpenPKG, openpkg >= 20030103, X11, ncurses
+%if "%{with_gtk}" == "yes"
+BuildPreReq:  gtk
+%else
+BuildPreReq:  xaw3d
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -72,7 +78,11 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+%if "%{with_gtk}" == "yes"
         --with-gtk \
+%else
+        --without-gtk \
+%endif
         --with-x \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
