@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 2.1
-%define       V_minor 8
+%define       V_minor 9
 
 #   package information
 Name:         gmime
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040823
+Release:      20041001
 
 #   list of sources
 Source0:      http://spruce.sourceforge.net/gmime/sources/v%{V_major}/gmime-%{version}.tar.gz
