@@ -151,7 +151,7 @@ Provides:     MTA
     CCARGS="$CCARGS -DUSE_SASL_AUTH -I%{l_prefix}/include/sasl"
     AUXLIBS="$AUXLIBS -lsasl2"
     if [ -f /usr/lib/libdl.so -o -f /usr/lib/libdl.a ]; then
-        AUXLIBS="$AUXLIBS -ldl" ;;
+        AUXLIBS="$AUXLIBS -ldl"
     fi
 %endif
     AUXLIBS="$AUXLIBS -L$fakesyslogdir -lfakesyslog"
