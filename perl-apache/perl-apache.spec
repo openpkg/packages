@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_apache_authcookie        3.04
+%define       V_apache_authcookie        3.05
 %define       V_apache_authcookiedbi     1.19
 %define       V_apache_admin_config      0.91
 %define       V_apache_dbi               0.93
@@ -49,8 +49,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040127
+Release:      20040127
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Apache/Apache-AuthCookie-%{V_apache_authcookie}.tar.gz
