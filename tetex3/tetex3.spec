@@ -24,8 +24,8 @@
 ##
 
 #   package versions
-%define       V_src     2.99.10.20050123
-%define       V_texmf   2.99.10.20050123
+%define       V_src     2.99.11.20050131
+%define       V_texmf   2.99.11.20050131
 
 #   package information
 Name:         tetex3
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20050123
+Release:      20050131
 
 #   package options
 %option       with_x11  no
@@ -243,7 +243,6 @@ Conflicts:    tetex
         '%config %{l_prefix}/share/texmf/dvipdfm/config/config' \
         '%config %{l_prefix}/share/texmf/dvips/config/config.ps' \
         '%config %{l_prefix}/share/texmf/metafont/misc/modes.mf' \
-        '%config %{l_prefix}/share/texmf/web2c/mf.base' \
         '%config %{l_prefix}/share/texmf/web2c/mktex.cnf'
 
 %files -f files
