@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      5.32
-Release:      20040630
+Version:      6.0
+Release:      20041220
 
 #   list of sources
 Source0:      http://www.analog.cx/analog-%{version}.tar.gz
