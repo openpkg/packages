@@ -36,8 +36,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Network
 License:      GPL
-Version:      1.5.0
-Release:      20040207
+Version:      1.6.0
+Release:      20040510
 
 #   package options
 %option       with_fsl  yes
