@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      JOSL/GPL
 Version:      1.4.2
-Release:      20030827
+Release:      20031007
 
 #   list of sources
 Source0:      http://jabberd.jabberstudio.org/downloads/jabber-%{version}.tar.gz
@@ -109,10 +109,24 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/jabberd/*' \
-        '%dir %attr(700,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jabberd'
+        '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jabberd'
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} jabberd status 2>/dev/null`
+    [ ".$jabberd_active" = .yes ] && %{l_rc} jabberd restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} jabberd stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/jabberd/*.log* >/dev/null 2>&1 || true
+    exit 0
 
