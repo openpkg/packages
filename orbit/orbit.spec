@@ -33,10 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      0.5.17
-Release:      20020702
+Release:      20021230
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/GNOME/stable/sources/ORBit/ORBit-%{version}.tar.gz
+Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit/0.5/ORBit-%{version}.tar.gz
 Patch0:       orbit.patch
 
 #   build information
