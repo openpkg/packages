@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      1.18
-Release:      20040207
+Version:      1.19
+Release:      20040808
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libnids/libnids-%{version}.tar.gz
