@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      Open Source
 Version:      %{V_here}
-Release:      20030830
+Release:      20030912
 
 #   list of sources
 Source0:      http://www.fping.com/download/fping-%{V_real}.tar.gz
@@ -80,7 +80,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-        '%attr(0700,%{l_susr},%{l_sgrp}) %{l_prefix}/sbin/fping'
+        '%attr(4711,%{l_susr},%{l_sgrp}) %{l_prefix}/sbin/fping'
 
 %files -f files
 
