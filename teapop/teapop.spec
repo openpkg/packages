@@ -33,7 +33,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      BSD
 Version:      0.3.5
-Release:      20021121
+Release:      20021122
 
 #   list of sources
 Source0:      http://www.toontown.org/pub/teapop/teapop-%{version}.tar.gz
@@ -43,8 +43,8 @@ Source2:      fsl.teapop
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, fsl
-PreReq:       OpenPKG, openpkg >= 20020206, fsl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, fsl >= 1.0.6
+PreReq:       OpenPKG, openpkg >= 20020206, fsl >= 1.0.6
 AutoReq:      no
 AutoReqProv:  no
 Provides:     POP
