@@ -2,6 +2,7 @@
 2003
 ====
 
+20030719 openpkg.boot: try to make build environment more sane by setting umask and unsetting some strange aliases
 20030718 rc.func: opXXX replaced by rcXXX; add rc(8) manual page; add pod2man.sh; fix perl/ warnings under building
 20030717 rc.func: add opService, switch to Bash; rc: rewrite --eval to use Bash; rpmmacros: add l_tmp{dir,file}
 20030716 cleaned and enhanced "rc" again; added %{l_value} killer macro

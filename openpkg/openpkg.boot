@@ -229,6 +229,10 @@ for dir in /usr/ccs/bin /usr/xpg4/bin; do
 done
 export PATH
 
+#   make environment at least partly sane
+umask 022
+unset ls rm mv cp sed grep awk >/dev/null 2>&1 || true
+
 #   find reasonable UUENCODE
 l_uuencode=''
 for t in guuencode uuencode; do
