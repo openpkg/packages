@@ -1,3 +1,33 @@
+Index: flow-tools-0.67/configure
+--- flow-tools-0.67/configure.orig	2003-12-04 07:19:41 +0100
++++ flow-tools-0.67/configure	2004-12-24 21:23:56 +0100
+@@ -3209,7 +3209,7 @@
+ 
+ 
+ if test "x$WHERE_MYSQL" != "x"; then
+-  LIBS="-L$WHERE_MYSQL/lib/mysql"
++  LIBS="-L$WHERE_MYSQL/lib/mysql $LIBS"
+   echo "$as_me:$LINENO: checking for my_init in -lmysqlclient" >&5
+ echo $ECHO_N "checking for my_init in -lmysqlclient... $ECHO_C" >&6
+ if test "${ac_cv_lib_mysqlclient_my_init+set}" = set; then
+@@ -3279,7 +3279,7 @@
+ fi
+ 
+ if test "x$WHERE_PGSQL" != "x"; then
+-  LIBS="-L$WHERE_PGSQL/lib/pgsql"
++  LIBS="-L$WHERE_PGSQL/lib $LIBS"
+   echo "$as_me:$LINENO: checking for PQsetdbLogin in -lpq" >&5
+ echo $ECHO_N "checking for PQsetdbLogin in -lpq... $ECHO_C" >&6
+ if test "${ac_cv_lib_pq_PQsetdbLogin+set}" = set; then
+@@ -3336,7 +3336,7 @@
+ echo "${ECHO_T}$ac_cv_lib_pq_PQsetdbLogin" >&6
+ if test $ac_cv_lib_pq_PQsetdbLogin = yes; then
+ 
+-      PGSQLCFLAGS="-L$WHERE_PGSQL/lib -I$WHERE_PGSQL/include/pgsql"
++      PGSQLCFLAGS="-L$WHERE_PGSQL/lib -I$WHERE_PGSQL/include/postgresql"
+       PGSQLLIB="-lpq"
+       cat >>confdefs.h <<\_ACEOF
+ #define HAVE_PGSQL 1
 Index: flow-tools-0.67/docs/flow-capture.1.in
 --- flow-tools-0.67/docs/flow-capture.1.in.orig	2003-11-29 07:41:31 +0100
 +++ flow-tools-0.67/docs/flow-capture.1.in	2004-12-17 19:48:35 +0100
@@ -80,6 +110,107 @@ Index: flow-tools-0.67/src/flow-receive.c
  
      } /* if FD_ISSET */
  
+Index: flow-tools-0.67/src/flow-export.c
+--- flow-tools-0.67/src/flow-export.c.orig	2003-12-04 06:55:31 +0100
++++ flow-tools-0.67/src/flow-export.c	2004-12-24 21:33:22 +0100
+@@ -51,12 +51,12 @@
+ 
+ #include <mysql.h>
+ 
+-#define DB_DEFAULT_DBHOST "localhost"
+-#define DB_DEFAULT_DBNAME "netflow"
+-#define DB_DEFAULT_DBPORT 3306
+-#define DB_DEFAULT_DBTABLE "raw"
+-#define DB_DEFAULT_DBUSER "netflow"
+-#define DB_DEFAULT_DBPWD "netflow"
++#define MYSQL_DB_DEFAULT_DBHOST "localhost"
++#define MYSQL_DB_DEFAULT_DBNAME "netflow"
++#define MYSQL_DB_DEFAULT_DBPORT 3306
++#define MYSQL_DB_DEFAULT_DBTABLE "raw"
++#define MYSQL_DB_DEFAULT_DBUSER "netflow"
++#define MYSQL_DB_DEFAULT_DBPWD "netflow"
+ 
+ #endif /* MYSQL */
+ 
+@@ -64,12 +64,12 @@
+ 
+ #include <libpq-fe.h>
+ 
+-#define DB_DEFAULT_DBHOST "localhost"
+-#define DB_DEFAULT_DBNAME "netflow"
+-#define DB_DEFAULT_DBPORT "5432"
+-#define DB_DEFAULT_DBTABLE "raw"
+-#define DB_DEFAULT_DBUSER "netflow"
+-#define DB_DEFAULT_DBPWD "netflow"
++#define PGSQL_DB_DEFAULT_DBHOST "localhost"
++#define PGSQL_DB_DEFAULT_DBNAME "netflow"
++#define PGSQL_DB_DEFAULT_DBPORT "5432"
++#define PGSQL_DB_DEFAULT_DBTABLE "raw"
++#define PGSQL_DB_DEFAULT_DBUSER "netflow"
++#define PGSQL_DB_DEFAULT_DBPWD "netflow"
+ 
+ #endif /* PGSQL*/
+ 
+@@ -694,12 +694,12 @@
+ 
+   MYSQL mysql;
+ 
+-  db_host = DB_DEFAULT_DBHOST;
+-  db_name = DB_DEFAULT_DBNAME;
+-  db_port = DB_DEFAULT_DBPORT;
+-  db_user = DB_DEFAULT_DBUSER;
+-  db_table = DB_DEFAULT_DBTABLE;
+-  db_pwd = DB_DEFAULT_DBPWD;
++  db_host = MYSQL_DB_DEFAULT_DBHOST;
++  db_name = MYSQL_DB_DEFAULT_DBNAME;
++  db_port = MYSQL_DB_DEFAULT_DBPORT;
++  db_user = MYSQL_DB_DEFAULT_DBUSER;
++  db_table = MYSQL_DB_DEFAULT_DBTABLE;
++  db_pwd = MYSQL_DB_DEFAULT_DBPWD;
+ 
+   /* parse URI string */
+ 
+@@ -758,10 +758,6 @@
+       strcat (query, values);
+       strcat (query, ")");
+ 
+-      if (debug)
+-        fprintf(stderr, "field=%s\n val=%s\n query=%s\n", fields, values,
+-          query);
+-
+       if (mysql_real_query(&mysql, query, strlen(query)) != 0) 
+         fterr_warnx("mysql_real_query(): %s", mysql_error(&mysql));
+ 
+@@ -871,12 +867,12 @@
+   PGconn     *conn;
+   PGresult   *res;
+ 
+-  db_host = DB_DEFAULT_DBHOST;
+-  db_name = DB_DEFAULT_DBNAME;
+-  db_port = DB_DEFAULT_DBPORT;
+-  db_user = DB_DEFAULT_DBUSER;
+-  db_table = DB_DEFAULT_DBTABLE;
+-  db_pwd = DB_DEFAULT_DBPWD;
++  db_host = PGSQL_DB_DEFAULT_DBHOST;
++  db_name = PGSQL_DB_DEFAULT_DBNAME;
++  db_port = PGSQL_DB_DEFAULT_DBPORT;
++  db_user = PGSQL_DB_DEFAULT_DBUSER;
++  db_table = PGSQL_DB_DEFAULT_DBTABLE;
++  db_pwd = PGSQL_DB_DEFAULT_DBPWD;
+ 
+   /* parse URI string */
+ 
+@@ -929,10 +925,6 @@
+       strcat (query, values);
+       strcat (query, ")");
+ 
+-      if (debug)
+-        fprintf(stderr, "field=%s\n val=%s\n query=%s\n", fields, values,
+-          query);
+-
+       res = PQexec(conn, query);
+       if (!res || PQresultStatus(res) != PGRES_COMMAND_OK) {
+         PQclear(res);
 Index: flow-tools-0.67/lib/support.c
 --- flow-tools-0.67/lib/support.c.orig	2003-02-13 03:38:43 +0100
 +++ flow-tools-0.67/lib/support.c	2004-12-17 23:17:21 +0100

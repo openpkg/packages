@@ -2,7 +2,7 @@
 ##  fsl.flowtools -- OSSP fsl configuration
 ##
 
-ident (flow-capture)/.+ q{
+ident (flow-fanout|flow-capture)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )

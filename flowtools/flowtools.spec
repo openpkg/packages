@@ -39,11 +39,13 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20041223
+Release:      20041224
 
 #   package options
 %option       with_fsl   yes
 %option       with_perl  yes
+%option       with_mysql no
+%option       with_pgsql no
 
 #   list of sources
 Source0:      ftp://ftp.eng.oar.net/pub/flow-tools/flow-tools-%{V_flowtools}.tar.gz
@@ -67,6 +69,14 @@ PreReq:       fsl >= 1.2.0
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
+%endif
+%if "%{with_mysql}" == "yes"
+BuildPreReq:  mysql
+PreReq:       mysql
+%endif
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -107,12 +117,25 @@ AutoReqProv:  no
 %build
     #   build flow-tools
     ( cd flow-tools-%{V_flowtools}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-      LIBS="%{l_fsl_libs}" \
+      export CC="%{l_cc}"
+      export CFLAGS="%{l_cflags -O}"
+      export CPPFLAGS="%{l_cppflags}"
+      export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
+      export LIBS="%{l_fsl_libs}"
+%if "%{with_mysql}" == "yes"
+      LDFLAGS="$LDFLAGS %{l_ldflags mysql}"
+      LIBS="$LIBS -lssl -lcrypto -lm"
+%endif
+%if "%{with_pgsql}" == "yes"
+      LIBS="$LIBS -lssl -lcrypto -lcrypt"
+%endif
       ./configure \
+%if "%{with_mysql}" == "yes"
+          --with-mysql=%{l_prefix} \
+%endif
+%if "%{with_pgsql}" == "yes"
+          --with-pgsql=%{l_prefix} \
+%endif
           --prefix=%{l_prefix} \
           --includedir=%{l_prefix}/include/flowtools \
           --localstatedir=%{l_prefix}/var/flowtools
