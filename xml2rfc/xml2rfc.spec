@@ -30,11 +30,11 @@ URL:          http://xml.resource.org/
 Vendor:       Marshall T. Rose
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        SGML
 License:      Open Source
 Version:      1.26
-Release:      20040929
+Release:      20041011
 
 #   list of sources
 Source0:      http://xml.resource.org/authoring/xml2rfc-%{version}.tgz

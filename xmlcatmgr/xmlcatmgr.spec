@@ -34,11 +34,11 @@ URL:          http://xmlcatmgr.sourceforge.net/
 Vendor:       Julio M. Merino Vidal
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        SGML
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040902
+Release:      20041011
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/xmlcatmgr/xmlcatmgr-%{V_dist}.tar.gz

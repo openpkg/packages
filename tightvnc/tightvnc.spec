@@ -30,11 +30,11 @@ URL:          http://www.tightvnc.org/
 Vendor:       Constantin Kaplinsky
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      1.2.9
-Release:      20040920
+Release:      20041011
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/vnc-tight/tightvnc-%{version}_unixsrc.tar.bz2
