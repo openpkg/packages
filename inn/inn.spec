@@ -42,7 +42,7 @@ Distribution: OpenPKG [REL]
 Group:        News
 License:      ISC
 Version:      %{V_inn}
-Release:      20020730
+Release:      20020801
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/inn/inn-%{V_inn}.tar.gz
