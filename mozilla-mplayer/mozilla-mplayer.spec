@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist  1.0pre2
-%define       V_opkg  1.0p2
+%define       V_dist  1.0
+%define       V_opkg  1.0
 
 #   package information
 Name:         mozilla-mplayer
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031029
+Release:      20031203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{V_dist}.tar.gz
