@@ -24,9 +24,9 @@
 ##
 
 #   package version
-%define       V_dist 20041209
-%define       V_opkg 20041209
-%define       V_name BlameFidelisEvenMore
+%define       V_dist 20041231
+%define       V_opkg 20041231
+%define       V_name BlameSanAndreas
 
 #   package information
 Name:         crm114
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20041209
+Release:      20050102
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.%{V_name}.src.tar.gz
