@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      Apache Software License
-Version:      1.5.1
-Release:      20030108
+Version:      1.5.2
+Release:      20030309
 
 #   list of sources
-Source0:      http://www.apache.org/dist/ant/binaries/jakarta-ant-%{version}-bin.tar.bz2
+Source0:      http://www.apache.org/dist/ant/binaries/apache-ant-%{version}-bin.tar.bz2
 Source1:      ant.conf
 Source2:      rc.ant
 
@@ -53,7 +53,7 @@ AutoReqProv:  no
     without make's wrinkles.
 
 %prep
-    %setup -q -n jakarta-ant-%{version}
+    %setup -q -n apache-ant-%{version}
 
 %build
     #   Note that there is nothing to build since the Ant binary distribution
@@ -62,45 +62,38 @@ AutoReqProv:  no
     #   and egg problem. But in the end this doesn't hurt very much since we
     #   are talking about Java byte code and shell scripts which are portable
     #   anyway.
-
-    #   The only things done here are some minor path adjustments and remove
-    #   those nasty Windows line breaks
     ( cd bin
       %{l_shtool} subst \
-          -e 's;^#!/usr/bin/perl;#! @l_prefix@/bin/perl;' \
+          -e 's;^#!/usr/bin/perl;#!@l_prefix@/bin/perl;' \
           antRun.pl complete-ant-cmd.pl runant.pl
       %{l_shtool} subst \
-          -e 's;^#!/usr/bin/python;#! @l_prefix@/bin/python;' \
+          -e 's;^#!/usr/bin/python;#!@l_prefix@/bin/python;' \
           runant.py
       %{l_shtool} subst \
           -e 's;/etc/ant.conf;@l_prefix@/etc/ant/ant.conf;' \
           ant
       %{l_shtool} subst \
           -e 's;\r$;;' \
-          ant antRun antRun.pl complete-ant-cmd.pl runant.pl runant.py
-    )
+          ant antRun antRun.pl complete-ant-cmd.pl runant.pl runant.py )
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/ant
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/lib
-
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/ant \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/lib
     for i in ant antRun antRun.pl complete-ant-cmd.pl runant.pl runant.py; do
-        %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
+        %{l_shtool} install -c -m 755 \
+            -e 's;@l_prefix@;%{l_prefix};g' \
             bin/$i $RPM_BUILD_ROOT%{l_prefix}/bin/
     done
-
     %{l_shtool} install -c -m 644 \
         lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/lib/
-
     %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE ant.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/ant/
-
     %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE rc.ant} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
