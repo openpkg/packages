@@ -23,7 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_apr               0.9.4
+#   package version
+%define       V_tomcat 4.1.31
+%define       V_apr    1.0.0
 
 #   package information
 Name:         tomcat4-adapter
@@ -35,17 +37,17 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
-Version:      4.1.30
-Release:      20040909
+Version:      %{V_tomcat}
+Release:      20041011
 
 #   package options
 %option       with_mod_webapp yes
 %option       with_mod_jk     no
 
 #   list of sources
-Source0:      http://www.apache.org/dist/jakarta/tomcat-4/v%{version}/src/jakarta-tomcat-connectors-%{version}-src.tar.gz
-Source1:      tomcat4-adapter.conf
-Source2:      http://www.apache.org/dist/apr/apr-%{V_apr}.tar.gz
+Source0:      http://www.apache.org/dist/jakarta/tomcat-4/v%{V_tomcat}/src/jakarta-tomcat-connectors-%{V_tomcat}-src.tar.gz
+Source1:      http://www.apache.org/dist/apr/apr-%{V_apr}.tar.gz
+Source2:      tomcat4-adapter.conf
 Patch0:       tomcat4-adapter.patch
 
 #   build information
@@ -77,7 +79,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n jakarta-tomcat-connectors-%{version}-src
-    %setup -q -T -D -a 2 -n jakarta-tomcat-connectors-%{version}-src
+    %setup -q -T -D -a 1 -n jakarta-tomcat-connectors-%{version}-src
     %patch -p0
 
 %build
