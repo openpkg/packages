@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Editor
 License:      BSD
 Version:      0.1.4c
-Release:      20040207
+Release:      20040715
 
 #   list of sources
 Source0:      ftp://ftp.netsw.org/system/tools/fileutils/edit/hexer-%{version}.tar.gz
