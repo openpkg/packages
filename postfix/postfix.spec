@@ -29,7 +29,7 @@
 %define       V_spf          2.1.3-4
 %define       V_srs          2.1.4-1
 %define       V_pflogsumm    1.1.0
-%define       V_whoson       2.0.0.2
+%define       V_whoson       2.1.4
 
 #   package information
 Name:         postfix
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20040717
+Release:      20040725
 
 #   package options
 %option       with_fsl       yes
@@ -64,7 +64,7 @@ Source4:      fsl.postfix
 Source5:      rc.postfix
 Patch0:       postfix.patch
 Patch1:       postfix.patch.pfls
-Patch2:       ftp://victor.teaser.fr/pub/lwa/postfix/postfix-%{V_whoson}-whoson.patch
+Patch2:       ftp://ftp.openpkg.org/sources/CPY/postfix/postfix-%{V_whoson}-whoson.patch
 Patch3:       http://www.ipnet6.org/postfix/download/postfix-libspf2-%{V_spf}.patch
 Patch4:       http://www.libsrs2.org/patch/postfix-libsrs2-%{V_srs}.patch
 
@@ -155,7 +155,7 @@ Conflicts:    exim, sendmail, ssmtp
     }
     prog postfix:whoson = {
         version   = %{V_whoson}
-        url       = ftp://victor.teaser.fr/pub/lwa/postfix/
+        url       = ftp://ftp.openpkg.org/sources/CPY/postfix/
         regex     = postfix-(__VER__)-whoson.patch
     }
 
