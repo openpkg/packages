@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20030509
+Release:      20030519
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.gz
@@ -70,8 +70,14 @@ AutoReqProv:  no
         -e 's;lib\(p[a-zA-Z0-9]*\)-\$(PANGO_API_VERSION);lib\1;g' \
         -e 's;-@PANGO_API_VERSION@;;g' \
         -e '/moduledir =/s;/\$(PANGO_MODULE_VERSION);;g' \
+        -e 's;\(pango_querymodules_LDFLAGS *=\);\1 -static;' \
         Makefile.in */Makefile.in */*/Makefile.in \
         pango\*.pc.in
+
+    #   hangul requires Xft2
+    %{l_shtool} subst \
+        -e 's;\$hangul_modules,;;' \
+        configure
 
 %build
     CC="%{l_cc}" \
@@ -83,8 +89,10 @@ AutoReqProv:  no
         --with-x \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --with-html-dir="%{l_prefix}/share/pango" \
         --disable-nls \
         --with-native-locale=no \
+        --with-included-modules=yes \
         --enable-shm \
         --disable-debug \
         --disable-rebuilds \
