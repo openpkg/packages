@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_mime_tools        5.411
 %define       V_mime_lite         2.117
-%define       V_mime_base64       2.13
+%define       V_mime_base64       2.14
 %define       V_mime_explode      0.15
 %define       V_mime_types        1.005
 %define       V_mailtools         1.53
@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021228
-Release:      20021228
+Version:      20030102
+Release:      20030102
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mime_tools}.tar.gz
@@ -60,8 +60,8 @@ Source8:      http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-%{V_mail_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-ds, perl-util
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-ds, perl-util
+BuildPreReq:  OpenPKG, openpkg >= 20021230, perl >= 5.8.0, perl-ds, perl-util
+PreReq:       OpenPKG, openpkg >= 20021230, perl >= 5.8.0, perl-ds, perl-util
 AutoReq:      no
 AutoReqProv:  no
 
