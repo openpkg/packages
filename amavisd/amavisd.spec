@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      2.1.2
-Release:      20040907
+Version:      2.2.0
+Release:      20041103
 
 #   package options
 %option       with_milter no
