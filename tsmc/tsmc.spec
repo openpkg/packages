@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      Commercial
 Version:      4.2.2.1
-Release:      20020531
+Release:      20020808
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/maintenance/client/v4r2/Linux86/v4221/IP22508_1.tar
@@ -194,6 +194,7 @@ AutoReqProv:  no
                 ( echo "Please make sure you have the vendor libstdc++ 2.9 package installed:"
                   echo "- RedHat Linux 7.x:     compat-libstdc++-6.2-2.9.0.16"
                   echo "- Debian GNU/Linux 2.2: libstdc++2.9-glibc2.1"
+                  echo "- Debian GNU/Linux 3.0: libstdc++2.9-glibc2.1"
                   echo "The resulting library file has to be named libstdc++-libc6.1-1.so.2"
                 ) | %{l_rpmtool} msg -b
                 ;;
