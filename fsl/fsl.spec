@@ -24,9 +24,7 @@
 ##
 
 #   package options
-%ifndef       with_fsl_debug
-%define       with_fsl_debug   no
-%endif
+%option       with_fsl_debug   no
 
 #   package information
 Name:         fsl
@@ -38,7 +36,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      MIT-style
 Version:      1.0.6
-Release:      20021109
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/fsl/fsl-%{version}.tar.gz
@@ -47,8 +45,8 @@ Source1:      fsl.default
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc
+PreReq:       OpenPKG, openpkg >= 20021230
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,8 +60,7 @@ AutoReqProv:  no
     third-party programs without the requirement to change the source code
     of the program.
 
-    Options:
-    --define 'with_fsl_debug %{with_fsl_debug}'
+    %options
 
 %prep
     %setup -q

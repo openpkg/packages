@@ -23,12 +23,15 @@
 ##  SUCH DAMAGE.
 ##
 
-#   the additionally used features
-#   (jpeg and png options depend on with_x11)
-%ifndef       with_x11
-%define       with_x11              no
-%define       with_jpeg             no
-%define       with_png              no
+#   package options
+%option       with_x11       no
+%option       with_jpeg      no
+%option       with_png       no
+
+#   package option dependencies
+%if "%{with_jpeg}" == "yes" || "%{with_png}" == "yes"
+%undefine     with_x11
+%define       with_x11       yes
 %endif
 
 #   package information
@@ -41,7 +44,7 @@ Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
 Version:      21.2
-Release:      20020819
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.gz
@@ -49,8 +52,8 @@ Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, texinfo
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021230, make, texinfo
+PreReq:       OpenPKG, openpkg >= 20021230
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -67,11 +70,7 @@ AutoReqProv:  no
 %description
     The popular GNU EMACS text editor.
 
-    Options:
-    --define 'with_fsl    %{with_fsl}'
-    --define 'with_x11    %{with_x11}'
-    --define 'with_jpeg   %{with_jpeg}'
-    --define 'with_png    %{with_png}'
+    %options -p10
 
 %prep
     %setup -q

@@ -24,9 +24,7 @@
 ##
 
 #   package options
-%ifndef       with_beta
-%define       with_beta        yes
-%endif
+%option       with_beta        yes
 
 #   package versions
 %define       V_release        1.35
@@ -42,7 +40,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_release}
-Release:      20021015
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_release}.tar.gz
@@ -52,8 +50,8 @@ Patch0:       bison.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, m4
-PreReq:       OpenPKG, openpkg >= 20020206, m4
+BuildPreReq:  OpenPKG, openpkg >= 20021230, make, m4
+PreReq:       OpenPKG, openpkg >= 20021230, m4
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,8 +65,7 @@ AutoReqProv:  no
     with no change. Anyone familiar with yacc should be able to use bison with
     little trouble.
 
-    Options: 
-    --define 'with_beta %{with_beta}'
+    %options
 
 %prep
     %setup0 -q -c -n bison-%{V_release}

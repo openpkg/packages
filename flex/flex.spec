@@ -24,9 +24,7 @@
 ##
 
 #   package options
-%ifndef       with_beta
-%define       with_beta        yes
-%endif
+%option       with_beta        yes
 
 #   package versions
 %define       V_release        2.5.4a
@@ -43,7 +41,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20021203
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/non-gnu/flex/flex-%{V_release}.tar.gz
@@ -52,8 +50,8 @@ Source1:      ftp://ftp.uncg.edu/people/wlestes/flex-%{V_beta}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, bison, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021230, bison, make
+PreReq:       OpenPKG, openpkg >= 20021230
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,8 +65,7 @@ AutoReqProv:  no
     is run, it analyzes its input for occurrences of the regular expressions.
     Whenever it finds one, it executes the corresponding C code.
 
-    Options: 
-    --define 'with_beta %{with_beta}'
+    %options
 
 %prep
     %setup0 -q -c -n flex-%{version}
