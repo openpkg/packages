@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20041216
+Release:      20041224
 
 #   package options
 %option       with_threads  no
@@ -67,9 +67,9 @@ AutoReqProv:  no
     prog glib2 = {
         version   = %{version}
         url       = ftp://ftp.gtk.org/pub/gtk/
-        regex     = (v2\.[246])
+        regex     = (v2\.[2468])
         url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
-        regex     = glib-(__VER__)\.tar\.gz
+        regex     = glib-(__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
