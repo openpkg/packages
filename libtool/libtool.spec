@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Development
 License:      GPL
 Version:      1.5.2
-Release:      20040207
+Release:      20040308
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz
@@ -61,6 +61,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's/if.*mkdir.*tmpdir.*chmod.*tmpdir.*then.*:/( umask 077 \&\& mkdir $tmpdir \&\& chmod 700 $tmpdir ); if [ $? -eq 0 ]; then :/' \
+        ltmain.in ltmain.sh
 
 %build
     #   configure package
