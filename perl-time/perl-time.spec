@@ -33,7 +33,7 @@
 %define       V_class_date         1.1.7
 %define       V_benchmark_timer    0.7.0
 %define       V_time_modules       2003.1126
-%define       V_time_tai64         2.03
+%define       V_time_tai64         2.04
 
 #   package information
 Name:         perl-time
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041202
+Release:      20041207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
@@ -124,7 +124,7 @@ AutoReqProv:  no
     }
     prog perl-time:Time-TAI64 = {
         version   = %{V_time_tai64}
-        url       = http://www.cpan.org/modules/by-module/Date/
+        url       = http://www.cpan.org/modules/by-module/Time/
         regex     = Time-TAI64-(__VER__)\.tar\.gz
     }
 
