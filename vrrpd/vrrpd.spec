@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      BSD
 Version:      0.8.7
-Release:      20030918
+Release:      20031001
 
 #   package options
 %option       with_fsl  yes
@@ -117,4 +117,18 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} vrrpd status 2>/dev/null`
+    [ ".$vrrpd_active" = .yes ] && %{l_rc} vrrpd restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} vrrpd stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/vrrpd/vrrpd.log* >/dev/null 2>&1 || true
+    exit 0
 
