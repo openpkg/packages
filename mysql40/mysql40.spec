@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050105
+Release:      20050113
 
 #   package options
 %option       with_server    yes
