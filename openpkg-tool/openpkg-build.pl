@@ -496,8 +496,8 @@ sub get_revdep ($$) {
     my($env, $i) = @_;
     my($r) = $env->{'repository'};
     my($pkg, %dep, %dlist, %rev);
-    my(@vers,$t);
-    my($d,$k,%d);
+    my(@vers,$t,$t1,$t2,$with,$name);
+    my($d,$k,%d,$old,%name);
 
     print "# computing reverse dependencies\n";
 
@@ -509,27 +509,36 @@ sub get_revdep ($$) {
         }
 
         #
-        # get list of package versions from repository
-        #
-        @vers = get_versions($r->{$pkg}, sub { 1; });
-
-        #
         # get forward dependencies from repository packages
+        # but blend in options from installed packages
         #
         # dep{a}{b} is true if b depends directly on a
         # dlist{a}  is list of packages that depend on a
         #
+        @vers = get_versions($r->{$pkg}, sub { 1; });
         foreach (@vers) {
             foreach $t (@{$r->{$pkg}->{$_}}) {
-                next unless $i->{$t->{name}};
-                $d = target_depends($t, $env);
-                $k = target_keeps($t, $env);
+                $with = get_with($t);
+                $t2 = find_target($t->{name}, $i);
+                if ($t2) {
+                    $with = { %$with };
+                    override_options($with, get_with($t2), '');
+                }
+                $d = target_attribute($t, $env, 'depends', $with);
+                $k = target_attribute($t, $env, 'keeps', $with);
                 next unless @$d || @$k;
                 %d = unique_map($d,$k);
                 foreach (keys %d) {
-                    unless ($dep{$_}{$t->{name}}) {
-                        $dep{$_}{$t->{name}} = 1;
-                        push @{$dlist{$_}}, $t;
+                    next if $_ eq 'OpenPKG';
+                    # resolve target
+                    unless ($name{$_}) {
+                        ($t1,$old) = dep2target($d{$_}, $env);
+                        $name{$_} = $t1 ? $t1->{name} : $_;
+                    }
+                    $name = $name{$_};
+                    unless ($dep{$name}{$t->{name}}) {
+                        $dep{$name}{$t->{name}} = 1;
+                        push @{$dlist{$name}}, $t;
                     }
                 }
             }
@@ -1281,20 +1290,19 @@ sub target_lookup ($$) {
 #
 # retrieve conditional target attributes in map
 #
-sub target_attribute ($$$) {
-    my($target, $env, $attr) = @_;
-    my($with)   = $env->{with};
+sub target_attribute ($$$;$) {
+    my($target, $env, $attr, $with) = @_;
     my($optreg) = $env->{config}->{optreg};
     my($name,@out);
 
     return unless $target;
     $name = $target->{name};
 
-    my(%mywith) = %{$target->{OPTIONS}};
-    override_options(\%mywith, name_with($name, $with), $optreg);
+    my($mywith) = $with ? $with : get_with($target);
+    override_options($mywith, name_with($name, $env->{with}), $optreg);
 
     foreach (@{$target->{$attr}}) {
-        next unless conditional($_->{'cond'}, \%mywith);
+        next unless conditional($_->{'cond'}, $mywith);
         push @out, $_->{'value'};
     }
     return \@out;
@@ -1707,6 +1715,7 @@ sub make_dep ($$$$$$$) {
         $target->{PROXY} = $t->{PROXY};
         $target->{REBUILD} = 1;
     } else {
+        print "# creating $target->{name}\n";
         target_setstatus($target,'ADD',3);
     }
 
@@ -1784,7 +1793,7 @@ sub make_dep ($$$$$$$) {
     $target->{LIMBO} = 0;
      
     # remember new options
-    override_options($target->{OPTIONS},
+    override_options(get_with($target),
                      name_with($target->{name}, $env->{with}),
                      '');
 
@@ -1800,9 +1809,7 @@ sub make_dep ($$$$$$$) {
     #
     return if $conflict;
 
-    if (!$env->{quick} &&
-        $target->{name} ne 'openpkg' &&
-        $target->{REBUILD}) {
+    if (!$env->{quick} && $target->{name} ne 'openpkg' ) {
 
         unless ($env->{revdep}) {
             $env->{revdep} = get_revdep($env, $env->{installed});
