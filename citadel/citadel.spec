@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GNU
-Version:      6.20p1
-Release:      20040402
+Version:      6.21
+Release:      20040521
 
 #   package options
 %option       with_ical   no
@@ -42,7 +42,6 @@ Release:      20040402
 
 #   list of sources
 Source0:      http://uncensored.citadel.org/pub/citadel/citadel-ux-%{version}.tar.gz
-Patch0:       citadel.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,7 +73,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n citadel
-    %patch
     [ -d files ] && rmdir files
 
 %build
