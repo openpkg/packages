@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040616
+Release:      20040618
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -143,6 +143,7 @@ Release:      20040616
 %option       with_mod_php_exif         no
 %option       with_mod_php_iconv        no
 %option       with_mod_php_sendmail     no
+%option       with_mod_php_crack        no
 
 #   package options (braindead ones only)
 %option       with_gdbm_ndbm            yes
@@ -342,6 +343,10 @@ PreReq:       libiconv
 %if "%{with_mod_php_sendmail}" == "yes"
 BuildPreReq:  MTA
 PreReq:       MTA
+%endif
+%if "%{with_mod_php_crack}" == "yes"
+BuildPreReq:  libcrack
+PreReq:       libcrack
 %endif
 %endif
 %if "%{with_mod_auth_ldap}" == "yes"
@@ -826,6 +831,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_iconv}" == "yes"
           --with-iconv=%{l_prefix} \
+%endif
+%if "%{with_mod_php_crack}" == "yes"
+          --with-crack=%{l_prefix} \
 %endif
           --disable-cli \
           --without-pear \
