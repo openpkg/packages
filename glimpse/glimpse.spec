@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      Non-Profit
-Version:      4.17.4
-Release:      20040207
+Version:      4.18.0
+Release:      20040715
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
         comment   = "rse: website still does not show latest version"
         version   = %{version}
         url       = http://webglimpse.net/download.php
-        regex     = glimpse-(__VER__)\.tar\.gz
+        regex     = Glimpse.(__VER__)
     }
 
 %prep
