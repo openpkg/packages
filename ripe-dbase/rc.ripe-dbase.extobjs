@@ -5,10 +5,10 @@
 
 %config
     ripe_dbase_enable="$openpkg_rc_def"
+    ripe_dbase_cfgfile="@l_prefix@/etc/ripe-dbase/rip.config.sample"
 
 %common
     ripe_dbase_pidfile="@l_prefix@/var/ripe-dbase/whois_rip.pid"
-    ripe_dbase_cfgfile="@l_prefix@/etc/ripe-dbase/rip.config.sample"
     ripe_dbase_signal () {
         [ -f $ripe_dbase_pidfile ] && kill -$1 `cat $ripe_dbase_pidfile`
     }
