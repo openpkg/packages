@@ -28,6 +28,7 @@
 mozilla_dir="@l_prefix@/lib/mozilla"
 mozilla_bin="@l_prefix@/lib/mozilla/mozilla"
 xsel_bin="@l_prefix@/bin/xsel"
+wmctrl_bin="@l_prefix@/bin/wmctrl"
 
 #   option parsing
 opt_v=no
@@ -190,6 +191,9 @@ for url in "$@"; do
                 i=`expr $i + 1`
             done
         fi
+
+        #   try to activate (and bring to foreground) the Mozilla window
+        $wmctrl_bin -a "Mozilla" >/dev/null 2>&1 || true
 
         #   determine remote command
         if [ ".$opt_w" = .yes ]; then

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.7.3
-Release:      20040920
+Release:      20041205
 
 #   package options
 %option       with_optimize   yes
@@ -53,7 +53,7 @@ Patch0:       mozilla.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, perl, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130, xsel
+PreReq:       OpenPKG, openpkg >= 20040130, xsel, wmctrl
 BuildPreReq:  X11, glib, gtk, png, jpeg, orbit, libiconv
 BuildPreReq:  infozip, zlib, openssl, freetype
 PreReq:       X11, glib, gtk, png, jpeg, orbit, libiconv
