@@ -50,7 +50,7 @@
     @l_prefix@/bin/mysqld_safe >/dev/null 2>&1 \
         --mysqld=@l_mysqld@ \
         --pid-file="$mysql_pid_file" \
-        --err-log="$mysql_log_err" &
+        --err-log="$mysql_err_log" &
 
 %stop -p 600 -u @l_susr@
     rcService mysql enable yes || exit 0
