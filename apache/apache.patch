@@ -1,5 +1,5 @@
---- apache_1.3.27/configure.orig	Tue May 21 14:24:59 2002
-+++ apache_1.3.27/configure	Mon Feb 10 11:08:40 2003
+--- apache_1.3.28/configure.orig	Tue May 21 14:24:59 2002
++++ apache_1.3.28/configure	Mon Feb 10 11:08:40 2003
 @@ -1216,10 +1216,10 @@
  ##   or we cannot support the case where the relative
  ##   path is just the emtpy one, i.e. ""]
@@ -15,8 +15,8 @@
  
  ##
  ##  check and debug
---- apache_1.3.27/src/Configure.dist	2003-06-11 11:59:51.000000000 +0200
-+++ apache_1.3.27/src/Configure	2003-06-11 12:46:14.000000000 +0200
+--- apache_1.3.28/src/Configure.dist	2003-06-11 11:59:51.000000000 +0200
++++ apache_1.3.28/src/Configure	2003-06-11 12:46:14.000000000 +0200
 @@ -1190,14 +1190,20 @@
  	    SHLIB_SUFFIX_DEPTH=0
  	    ;;
