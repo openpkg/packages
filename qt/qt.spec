@@ -170,6 +170,7 @@ AutoReqProv:  no
 
     #   make directory structure
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig \
         $RPM_BUILD_ROOT%{l_prefix}/include/qt/private \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
