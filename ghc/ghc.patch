@@ -1,0 +1,14 @@
+Index: mk/config.mk.in
+--- mk/config.mk.in.orig	2005-03-01 20:19:08 +0100
++++ mk/config.mk.in	2005-03-06 09:10:47 +0100
+@@ -535,8 +535,8 @@
+ # Unix: override libdir and datadir to put project-specific stuff in
+ # a subdirectory with the version number included.
+ #
+-libdir     = $(if $(ProjectNameShort),$(libdir0)/$(ProjectNameShort)-$(ProjectVersion),$(libdir0))
+-datadir    = $(if $(ProjectNameShort),$(datadir0)/$(ProjectNameShort)-$(ProjectVersion),$(datadir0))
++libdir     = $(if $(ProjectNameShort),$(libdir0)/$(ProjectNameShort),$(libdir0))
++datadir    = $(if $(ProjectNameShort),$(datadir0)/$(ProjectNameShort),$(datadir0))
+ 
+ endif # Windows
+ 
