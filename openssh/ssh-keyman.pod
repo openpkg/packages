@@ -127,10 +127,7 @@ Version information. Display a version summary on F<stdout>.
 F<.xsession>:
 
  eval `ssh-keyman -q -s -e`
- ssh-keyman -q -a </dev/null \
-     ~/.ssh/id_rsa_1 \
-     ~/.ssh/id_rsa_2 \
-     ~/.ssh/id_rsa_3
+ ssh-keyman -q -a </dev/null ~/.ssh/id_rsa ~/.ssh/id_dsa
 
 F<.bash_login>:
  

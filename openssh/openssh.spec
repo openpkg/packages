@@ -41,7 +41,7 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20031231
+Release:      20040101
 
 #   package options
 %option       with_fsl      yes
@@ -199,9 +199,11 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/openssh/* 2>/dev/null || true
 
     #   install ssh-askpass wrapper
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/libexec/openssh
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/openssh
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE ssh-askpass} $RPM_BUILD_ROOT%{l_prefix}/libexec/openssh/
+        %{SOURCE ssh-askpass} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/openssh/
 
     #   make sure the state directory exists
     %{l_shtool} mkdir -f -p -m 755 \
@@ -213,25 +215,33 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE ssh-keyman} $RPM_BUILD_ROOT%{l_prefix}/bin/
+        %{SOURCE ssh-keyman} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE ssh-keyman.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        %{SOURCE ssh-keyman.1} \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   install run-command script
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE rc.openssh} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.openssh} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install reasonable ssh server and client configuration files
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/openssh
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/openssh
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         -e 's;@l_x11forwarding@;%{with_x11};' \
-        %{SOURCE sshd_config} $RPM_BUILD_ROOT%{l_prefix}/etc/openssh/
+        %{SOURCE sshd_config} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/openssh/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE ssh_config} $RPM_BUILD_ROOT%{l_prefix}/etc/openssh/
+        %{SOURCE ssh_config} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/openssh/
 
     #   install OSSP fsl configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.openssh} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
@@ -251,7 +261,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
-    #   generate server RSA1 (SSHv1) key
+    #   generate server RSA1 (SSH1) key
     if [ ! -f "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_key" -o \
          ! -s "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_key" ] ; then
         $RPM_INSTALL_PREFIX/bin/ssh-keygen -t rsa1 -b 2048 \
@@ -259,7 +269,7 @@ AutoReqProv:  no
             -N '' -C `hostname` 1>&2
     fi
 
-    #   generate server RSA (SSHv2) key
+    #   generate server RSA (SSH2) key
     if [ ! -f "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_rsa_key" -o \
          ! -s "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_rsa_key" ] ; then
         $RPM_INSTALL_PREFIX/bin/ssh-keygen -t rsa -b 2048 \
@@ -267,7 +277,7 @@ AutoReqProv:  no
             -N '' -C `hostname` 1>&2
     fi
 
-    #   generate server DSA (SSHv2) key
+    #   generate server DSA (SSH2) key
     if [ ! -f "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_dsa_key" -o \
          ! -s "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_dsa_key" ] ; then
         $RPM_INSTALL_PREFIX/bin/ssh-keygen -t dsa -b 2048 \

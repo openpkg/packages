@@ -9,33 +9,37 @@ Subsystem                sftp @l_prefix@/libexec/openssh/sftp-server
 
 Protocol                 2,1
 HostKey                  @l_prefix@/etc/openssh/ssh_host_key
+HostKey                  @l_prefix@/etc/openssh/ssh_host_rsa_key
 HostKey                  @l_prefix@/etc/openssh/ssh_host_dsa_key
 ServerKeyBits            768
-KeyRegenerationInterval  3600
+KeyRegenerationInterval  1h
 
-PidFile                  @l_prefix@/var/openssh/sshd.pid
+PidFile                  @l_prefix@/var/openssh/openssh.pid
 SyslogFacility           AUTH
 LogLevel                 INFO
 
 PubkeyAuthentication     yes
 RSAAuthentication        yes
 PasswordAuthentication   yes
-RhostsAuthentication     no
+HostbasedAuthentication  no
 RhostsRSAAuthentication  no
 
 StrictModes              yes
 IgnoreRhosts             yes
 KeepAlive                yes
 GatewayPorts             no
+AllowTcpForwarding       yes
 X11Forwarding            @l_x11forwarding@
 Compression              yes
 
 UsePrivilegeSeparation   no
-LoginGraceTime           600
+LoginGraceTime           2m
 MaxStartups              10:30:60
 PermitRootLogin          no
 PermitEmptyPasswords     no
 UseLogin                 no
+UseDNS                   yes
 PrintMotd                yes
+PrintLastLog             yes
 PermitUserEnvironment    yes
 

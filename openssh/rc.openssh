@@ -13,7 +13,7 @@
 
 %common
     openssh_signal () {
-        openssh_pidfile="@l_prefix@/var/openssh/sshd.pid"
+        openssh_pidfile="@l_prefix@/var/openssh/openssh.pid"
         [ -f $openssh_pidfile ] && kill -$1 `cat $openssh_pidfile`
     }
 
