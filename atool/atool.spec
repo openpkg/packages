@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Archiver
 License:      GPL
 Version:      0.27.0
-Release:      20031121
+Release:      20031206
 
 #   list of sources
 Source0:      http://www.student.lu.se/~nbi98oli/src/atool-%{version}.tar.gz
@@ -57,6 +57,8 @@ AutoReqProv:  no
 %prep
     %setup -q
     %{l_shtool} subst \
+        -e 's;install -d;%{l_shtool} install -d;' \
+        -e 's;install -m;%{l_shtool} install -c -m;' \
         -e 's;ln -s -f;ln;g' \
         Makefile.in
 
