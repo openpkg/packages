@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        System
 License:      MIT-style
-Version:      1.5a2
-Release:      20040422
+Version:      1.5a3
+Release:      20040423
 
 #   package options
 %option       with_fsl_debuglogcode   no
