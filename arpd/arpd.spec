@@ -23,22 +23,17 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: On FreeBSD arpd is not starting (broken kevent used by libevent)
-#   FIXME: Log is not written
-#   FIXME: MSvB: Logging problem is possibly fixed by recent fsl additions
-#   FIXME: mlelstv: junk because of too many problems
-
 #   package information
 Name:         arpd
 Summary:      Address Resolution Protocol (ARP) Reply Daemon
 URL:          http://www.citi.umich.edu/u/provos/honeyd/
 Vendor:       Niels Provos, Dug Song
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20030722
+Release:      20030924
 
 #   package options
 %option       with_fsl  yes
@@ -127,4 +122,25 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%pre
+    #   before upgrade, save status and stop service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} arpd status 2>/dev/null | tee %{l_tmpfile}`
+    %{l_rc} arpd stop 2>/dev/null
+    exit 0
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restore status
+        eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
+        [ ".$arpd_active" = .yes ] && %{l_rc} arpd start
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} arpd stop 2>/dev/null
+    exit 0
 

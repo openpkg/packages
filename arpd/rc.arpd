@@ -30,6 +30,7 @@
 
 %start -u @l_susr@
     rcService arpd enable yes || exit 0
+    rcService arpd active yes && exit 0
     opts=""
     if [ ".$arpd_interface" != . ]; then
         opts="$opts -i $arpd_interface"
@@ -41,16 +42,19 @@
 
 %stop -u @l_susr@
     rcService arpd enable yes || exit 0
+    rcService arpd active no && exit 0
     arpd_signal TERM
 
 %restart -u @l_susr@
     rcService arpd enable yes || exit 0
+    rcService arpd active no && exit 0
     rc arpd start
     sleep 2
     rc arpd stop
 
 %reload -u @l_susr@
     rcService arpd enable yes || exit 0
+    rcService arpd active no && exit 0
     arpd_signal HUP
 
 %daily -u @l_susr@
@@ -61,6 +65,6 @@
         -n ${arpd_log_numfiles} -s ${arpd_log_minsize} -d \
         -z ${arpd_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${arpd_log_prolog}" \
-        -E "${arpd_log_epilog}" \
+        -E "${arpd_log_epilog} && rc arpd restart" \
         @l_prefix@/var/arpd/arpd.log
 
