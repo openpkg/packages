@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      1.3.2
-Release:      20021122
+Release:      20030508
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/openvpn/openvpn-%{version}.tar.gz
