@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist   1.0.1
-%define       V_opkg   1.0.1
+%define       V_dist   1.0.2
+%define       V_opkg   1.0.2
 
 #   package information
 Name:         subversion
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20040416
+Release:      20040420
 
 #   package options
 %option       with_cvs2svn  no
@@ -49,7 +49,6 @@ Source0:      http://subversion.tigris.org/tarballs/subversion-%{V_dist}.tar.gz
 Source1:      http://svnbook.red-bean.com/book.pdf
 Source2:      http://svn2cvs.tigris.org/nonav/source/browse/*checkout*/svn2cvs/src/svn2cvs.pl
 Source3:      rc.subversion
-Patch0:       subversion.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -82,10 +81,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n subversion-%{V_dist}
-    %patch -p0
 
 %build
     #   configure package
+    %{l_shtool} subst \
+        -e 's;\($ac_abs_srcdir/configure\) $ac_configure_args;\1;' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags libxml2 .}" \
