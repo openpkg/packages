@@ -39,8 +39,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        X11
 License:      X11
-Version:      6.8.0
-Release:      20040917
+Version:      6.8.1
+Release:      20040918
 
 #   package options
 %option       with_static  yes
@@ -79,7 +79,6 @@ AutoReqProv:  no
 
 %track
     prog xorg = {
-        comment   = "tho: 17.09.04: There are still no tar files for 6.8.1"
         version   = %{version}
         url       = http://freedesktop.org/~xorg/
         regex     = Release.(__VER__)
