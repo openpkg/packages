@@ -37,7 +37,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
 Version:      %{V_short}
-Release:      20020517
+Release:      20020518
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_long}/gcc-%{V_long}.tar.bz2
@@ -56,6 +56,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n gcc-%{V_long}
+    %{l_shtool} subst -v -s \
+        -e "s;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g" \
+        gcc/configure
 
 %build
     #   configure the package
@@ -70,6 +73,7 @@ AutoReqProv:  no
     ../configure \
         --prefix=%{l_prefix} \
         --exec-prefix=%{l_prefix} \
+        --includedir=%{l_prefix}/include/gcc \
         --with-gxx-include-dir=%{l_prefix}/include/g++ \
         --with-local-prefix=%{l_prefix}/lib/gcc-lib \
         --enable-languages="c,c++" \
