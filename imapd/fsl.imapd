@@ -26,3 +26,27 @@ ident .*(pop3d/.+) q{
     }
 };
 
+ident .*(lmtpd/.+) q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/imapd/log/lmtpd.log",
+            append=1, perm=0644
+        )
+    }
+};
+
+ident .*(master/.+) q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/imapd/log/master.log",
+            append=1, perm=0644
+        )
+    }
+};
+
