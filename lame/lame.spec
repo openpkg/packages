@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      GPL
 Version:      3.92
-Release:      20020416
+Release:      20020821
 
 #   list of sources
 Source0:      http://belnet.dl.sourceforge.net/sourceforge/lame/lame-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://belnet.dl.sourceforge.net/sourceforge/lame/lame-%{version}.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
