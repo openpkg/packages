@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD
 Version:      5.0.8
-Release:      20030722
+Release:      20030807
 
 #   package options
 %option       with_fsl      yes
@@ -80,6 +80,10 @@ AutoReqProv:  no
 
 %build
     #   configure package
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --with-cc="%{l_cc}" \
         --with-cflags="%{l_cflags -O}" \
