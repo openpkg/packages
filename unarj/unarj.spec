@@ -37,11 +37,12 @@ Distribution: OpenPKG [EVAL]
 Group:        Archiver
 License:      Open Source
 Version:      %{V_base}
-Release:      20030726
+Release:      20040124
 
 #   list of sources
 Source0:      http://http.us.debian.org/debian/pool/non-free/u/unarj/unarj_%{V_base}.orig.tar.gz
 Patch0:       http://http.us.debian.org/debian/pool/non-free/u/unarj/unarj_%{V_base}-%{V_diff}.diff.gz
+Patch1:       unarj.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +57,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1
+    %patch -p1 -P 0
+    %patch -p0 -P 1
 
 %build
     %{l_cc} %{l_cflags -O} -DUNIX -I. -o unarj unarj.c decode.c environ.c
