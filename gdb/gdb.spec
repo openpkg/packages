@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Development
 License:      GPL
 Version:      6.1
-Release:      20040405
+Release:      20040601
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
+Patch0:       gdb.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
