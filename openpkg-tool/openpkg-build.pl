@@ -537,12 +537,20 @@ sub parse_options ($) {
 # where option already exists in old or option key
 # matches regular expression
 #
+# return true if anything was actually changed or augmented
+#
 sub override_options ($$$) {
     my($old, $new, $reg) = @_;
+    my($rc);
 
     foreach my $k (keys %$new) {
-        $old->{$k} = $new->{$k} if exists $old->{$k} || $k =~ /^$reg$/;
+        if ((exists $old->{$k} && $old->{$k} ne $new->{$k}) || $k =~ /^$reg$/) {
+            $old->{$k} = $new->{$k};
+            $rc = 1;
+        }
     }
+
+    return $rc;
 }
 
 #
@@ -1684,7 +1692,9 @@ sub make_defines ($$$) {
     #
     if ($old) {
         $old = { %$old };
-        override_options($old, $new, $c->{optreg});
+        unless (override_options($old, $new, $c->{optreg})) {
+            return '';
+        }
     } else {
         $old = $new;
     }
@@ -1732,7 +1742,7 @@ sub print_list1 ($$$@$) {
         # OR existing binary package doesn't satisfy wanted options
         #
         $cmd1 = undef;
-        if ($uncond || !-f $bpkg || $_->{REBUILD} ||
+        if ($uncond || !-f $bpkg ||
             !target_suitable(binary_target($_, $bpkg),$with)) {
 
             $opt = make_defines($_->{OPTIONS}, $with, $c);
