@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20030722
+Release:      20030729
 
 #   package options
 %option       with_milter no
@@ -54,7 +54,7 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030718
 PreReq:       OpenPKG, openpkg >= 20030718, perl
 PreReq:       perl-net, perl-util, perl-mail, perl-time
-PreReq:       perl-sys, perl-comp, perl-conv, spamassassin
+PreReq:       perl-sys, perl-comp, perl-conv
 %if "%{with_milter}" == "yes"
 BuildPreReq:  sendmail, sendmail::with_milter = yes
 PreReq:       sendmail, sendmail::with_milter = yes
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %description
     amavisd-new is a high-performance interface between mailer (MTA) and
-    content checkers: virus scanners, and/or SpamAssasin. It is written
+    content checkers: virus scanners, and/or SpamAssassin. It is written
     in Perl for maintainability, without paying a significant price
     for speed. It talks to MTA via (E)SMTP or LMTP, or by using helper
     programs. Best with Postfix, works with Exim, sendmail/milter, or
@@ -114,7 +114,7 @@ AutoReqProv:  no
         -e 's;/var/amavis/clamd;%{l_prefix}/var/clamav/clamd.sock;g' \
         -e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
         -e 's;/var/virusmails;%{l_prefix}/var/amavisd/virusmails;g' \
-        -e 's;/usr/bin/sendmail;%{l_prefix}/bin/sendmail;g' \
+        -e 's;/usr/bin/sendmail;%{l_prefix}/sbin/sendmail;g' \
         -e 's; -C/etc/sendmail.orig.cf ;;g' \
         -e 's;/usr/bin/exim;%{l_prefix}/bin/exim;g' \
         -e 's;/usr/local/sbin;%{l_prefix}/sbin;g' \
