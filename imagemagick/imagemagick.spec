@@ -30,7 +30,7 @@
 
 #   package version
 %define       V_major 5.5.1
-%define       V_minor 2
+%define       V_minor 3
 %if "%{V_minor}" == "0"
 %define       V_dist  %{V_major}
 %else
@@ -47,7 +47,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20021017
+Release:      20021022
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.tar.gz
