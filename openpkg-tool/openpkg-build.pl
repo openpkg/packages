@@ -103,7 +103,7 @@ if (open(FH, "< $ENV{'HOME'}/.openpkg/build")) {
         } elsif (my($opt,$val) = /^\-([$go])\s*(.*?)\s*$/) {
             $val = 1 unless defined $val;
             if (exists $env->{$opt}) {
-                $env->{$opt} = " $val";
+                $env->{$opt} .= " $val";
             } else {
                 $env->{$opt} = $val;
             }
