@@ -133,6 +133,7 @@ Index: conf/nfs_prot/nfs_prot_freebsd3.h
  #ifdef HAVE_NFSCLIENT_NFS_H
  # include <nfsclient/nfs.h>
  #endif /* HAVE_NFSCLIENT_NFS_H */
+Index: libamu/mount_fs.c
 --- libamu/mount_fs.c.orig	2003-01-23 23:13:02.000000000 +0100
 +++ libamu/mount_fs.c	2004-02-02 16:15:59.986753646 +0100
 @@ -624,8 +624,10 @@
@@ -146,6 +147,7 @@ Index: conf/nfs_prot/nfs_prot_freebsd3.h
  
  #ifdef MNT2_NFS_OPT_SPONGY
    if (hasmntopt(mntp, MNTTAB_OPT_SPONGY) != NULL) {
+Index: conf/mount/mount_linux.c
 --- conf/mount/mount_linux.c.orig	2002-12-28 15:49:09.000000000 +0100
 +++ conf/mount/mount_linux.c	2004-02-02 20:07:31.668824640 +0100
 @@ -50,7 +50,9 @@
@@ -159,4 +161,3 @@ Index: conf/nfs_prot/nfs_prot_freebsd3.h
  
  struct opt_map {
    const char *opt;		/* option name */
-

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      6.0.9
-Release:      20040902
+Release:      20041221
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -98,6 +98,7 @@ AutoReqProv:  no
     MAKEINFO=true \
     AMTAR=true \
     CC="%{l_cc}" \
+    LEX=flex-old \
     CFLAGS="%{l_cflags -O}" \
     PERL="%{l_prefix}/bin/perl" \
     ./configure \
