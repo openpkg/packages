@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        CVS
 License:      GPL
-Version:      0.9.6
-Release:      20020226
+Version:      0.9.7
+Release:      20020330
 
 #   list of sources
 Source0:      http://tiefighter.et.tudelft.nl/~arthur/cvsd/cvsd-%{version}.tar.gz
