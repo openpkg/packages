@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_path    0.92
-%define       V_prog    pre5
+%define       V_prog    pre6
 
 #   package information
 Name:         dia
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      %{V_path}%{V_prog}
-Release:      20031011
+Release:      20031013
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_path}/dia-%{V_path}-%{V_prog}.tar.gz
