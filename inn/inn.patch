@@ -5,7 +5,7 @@
  HASEXITED=false
  
 -while { sleep ${NEXTSLEEP} & wait; } ; : ; do
-+SLEEPTINY=1
++SLEEPTINY=4
 +while { sleep ${SLEEPTINY} & wait; } ; : ; do
 +    NEXTSLEEP=`expr ${NEXTSLEEP} - ${SLEEPTINY}`
 +    if [ $NEXTSLEEP -gt 0 ]; then

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
 Version:      2.4.0
-Release:      20030723
+Release:      20030821
 
 #   package options
 %option       with_fsl  yes
