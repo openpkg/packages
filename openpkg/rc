@@ -238,6 +238,7 @@ for cmd in $cmds; do
         if [ -d @l_prefix@/etc/$s_name ]; then
             if [ ".`find @l_prefix@/etc/$s_name -print 2>/dev/null | egrep '.*\.rpm(new|orig|save)$'`" != . ]; then
                 echo "openpkg:rc:WARNING: package \"$s_name\" has unresolved configuration file conflicts" 1>&2
+                echo "openpkg:rc:WARNING: indicated by \"*.rpm(new|orig|save)\" files in \"@l_prefix@/etc/$s_name\"" 1>&2
             fi
         fi
 
