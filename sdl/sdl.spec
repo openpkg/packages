@@ -33,10 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      LGPL
 Version:      1.2.6
-Release:      20030831
+Release:      20030917
 
 #   list of sources
 Source0:      http://www.libsdl.org/release/SDL-%{version}.tar.gz
+Patch0:       sdl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,6 +55,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n SDL-%{version}
+    %patch -p1
 
 %build
     CC="%{l_cc}" \
