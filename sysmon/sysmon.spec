@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      0.91.12
-Release:      20020821
+Version:      0.91.13
+Release:      20021004
 
 #   list of sources
 Source0:      ftp://puck.nether.net/pub/jared/sysmon-%{version}.tar.gz
