@@ -37,28 +37,12 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030318
+Release:      20030324
 
 #   package options
 %option       with_berkeleydb  yes
 %option       with_innobase    no
 %option       with_gemini      no
-
-#   package option decisions
-%if "%{with_berkeleydb}" == "yes"
-%define       mysql_bdb_cache_size        8M
-%define       mysql_bdb_log_buffer_size   32k
-%define       mysql_bdb_max_lock          10000
-%else
-%define       mysql_bdb_cache_size        0
-%define       mysql_bdb_log_buffer_size   0
-%define       mysql_bdb_max_lock          0
-%endif
-%if "%{with_berkeleydb}" == "yes" || "%{with_innobase}" == "yes" || "%{with_gemini}" == "yes"
-%define       mysqld     mysqld
-%else
-%define       mysqld     mysqld-max
-%endif
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{version}.tar.gz
@@ -177,14 +161,30 @@ Conflicts:    mysql4
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/*     2>/dev/null || true
     strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/* 2>/dev/null || true
 
+    #   determine default parameters
+%if "%{with_berkeleydb}" == "yes"
+    l_mysql_bdb_cache_size=8M
+    l_mysql_bdb_log_buffer_size=32k
+    l_mysql_bdb_max_lock=10000
+%else
+    l_mysql_bdb_cache_size=0
+    l_mysql_bdb_log_buffer_size=0
+    l_mysql_bdb_max_lock=0
+%endif
+%if "%{with_berkeleydb}" == "yes" || "%{with_innobase}" == "yes" || "%{with_gemini}" == "yes"
+    l_mysqld=mysqld
+%else
+    l_mysqld=mysqld-max
+%endif
+
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@mysql_bdb_cache_size@;%{mysql_bdb_cache_size};g' \
-        -e 's;@mysql_bdb_log_buffer_size@;%{mysql_bdb_log_buffer_size};g' \
-        -e 's;@mysql_bdb_max_lock@;%{mysql_bdb_max_lock};g' \
+        -e "s;@l_mysql_bdb_cache_size@;${l_mysql_bdb_cache_size};g" \
+        -e "s;@l_mysql_bdb_log_buffer_size@;${l_mysql_bdb_log_buffer_size};g" \
+        -e "s;@l_mysql_bdb_max_lock@;${l_mysql_bdb_max_lock};g" \
         %{SOURCE my.cnf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mysql/
     %{l_shtool} install -c -m 600 \
@@ -197,7 +197,7 @@ Conflicts:    mysql4
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_rusr@;%{l_rusr};g' \
         -e 's;@l_rgrp@;%{l_rgrp};g' \
-        -e 's;@mysqld@;%{mysqld};g' \
+        -e "s;@l_mysqld@;${l_mysqld};g" \
         %{SOURCE rc.mysql} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   make sure the database directory exists

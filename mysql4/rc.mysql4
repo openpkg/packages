@@ -24,7 +24,7 @@
     opServiceEnabled mysql4 || exit 0
     cd @l_prefix@
     @l_prefix@/bin/mysqld_safe >/dev/null 2>&1 \
-        --mysqld=@mysqld@ \
+        --mysqld=@l_mysqld@ \
         --pid-file="$mysql4_pid_file" \
         --err-log="$mysql4_log_err" &
 
@@ -41,7 +41,7 @@
         --defaults-extra-file=${mysql4_pwd_file} \
         shutdown
     @l_prefix@/bin/mysqld_safe >/dev/null 2>&1 \
-        --mysqld=@mysqld@ \
+        --mysqld=@l_mysqld@ \
         --pid-file="$mysql4_pid_file" \
         --err-log="$mysql4_log_err" &
 
