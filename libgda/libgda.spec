@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL/LGPL
 Version:      1.0.4
-Release:      20040608
+Release:      20040706
 
 #   package options
 %option       with_sqlite  yes
@@ -128,7 +128,7 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \

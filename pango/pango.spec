@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20040406
+Release:      20040706
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.gz
@@ -109,8 +109,8 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so.*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol].*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.la
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.a
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc

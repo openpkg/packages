@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      %{V_whole}
-Release:      20040320
+Release:      20040706
 
 #   list of sources
 Source0:      http://www.xiph.org/ao/src/libao-%{V_libao}.tar.gz
@@ -143,7 +143,7 @@ AutoReqProv:  no
     #   install libraries
     ( cd libao-%{V_libao}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-      rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/*.so* >/dev/null 2>&1 || true
+      rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]* >/dev/null 2>&1 || true
       %{l_shtool} subst \
           -e 's;^\(dlname\)=.*;\1="";' \
           -e 's;^\(library_names\)=.*;\1="";' \

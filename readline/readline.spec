@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      %{V_real}.%{V_patch}
-Release:      20040604
+Release:      20040706
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/readline/readline-%{V_real}.tar.gz
@@ -90,7 +90,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

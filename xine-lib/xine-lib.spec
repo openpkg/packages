@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040621
+Release:      20040706
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/xine/xine-lib-%{V_dist}.tar.gz
@@ -102,7 +102,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/*.so* \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]* \
         $RPM_BUILD_ROOT%{l_prefix}/share/aclocal \
         $RPM_BUILD_ROOT%{l_prefix}/share/doc \
         $RPM_BUILD_ROOT%{l_prefix}/share/locale

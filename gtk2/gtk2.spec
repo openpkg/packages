@@ -41,7 +41,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20040613
+Release:      20040706
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
@@ -191,8 +191,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk2
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/locale
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.so
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.so.*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol].*
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/gtk2/immodules/*
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/*-[0-9][0-9.]*

@@ -225,8 +225,8 @@ AutoReqProv:  no
     #   remove libtool cruft
     rm -f \
         $RPM_BUILD_ROOT%{l_prefix}/lib/*.la \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/*.so \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/*.so.* \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol] \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol].* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/sasl2/*.la \
         $RPM_BUILD_ROOT%{l_prefix}/lib/sasl2/*.a
 

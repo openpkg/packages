@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040520
+Release:      20040706
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/GConf/%{V_major}/GConf-%{version}.tar.bz2
@@ -95,7 +95,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/GConf/2/lib*.la
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/GConf/2/lib*.a
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.so*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.s[ol]*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/share/aclocal' \

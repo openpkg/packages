@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      3.3
-Release:      20040314
+Release:      20040706
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/regina-rexx/Regina-REXX-%{version}.tar.gz
@@ -79,7 +79,7 @@ AutoReqProv:  no
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
