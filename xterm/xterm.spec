@@ -24,8 +24,7 @@
 ##
 
 #   package versions
-%define       V_whole        1.88
-%define       V_xterm        188
+%define       V_xterm        189
 %define       V_xtermset     0.5.2
 %define       V_xtermcontrol 2.4
 
@@ -39,8 +38,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      X11
-Version:      %{V_whole}
-Release:      20040513
+Version:      %{V_xterm}
+Release:      20040517
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
