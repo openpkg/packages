@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_pkg   20030621
-%define       V_ksh   2003-06-21
-%define       V_init  2003-06-21
+%define       V_pkg   20030724
+%define       V_ksh   2003-07-24
+%define       V_init  2003-07-24
 
 #   package information
 Name:         ksh
@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Shell
 License:      AT&T
 Version:      %{V_pkg}
-Release:      20030709
+Release:      20030726
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
