@@ -126,10 +126,14 @@ AutoReqProv:  no
         -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE dsm.opt} %{SOURCE dsm.sys} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/
-    ln $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/dsm.sys \
+    mv $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/dsm.sys \
        $RPM_BUILD_ROOT%{l_prefix}/etc/tsmc/dsm.sys
-    ln $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/dsm.opt \
+    ln -s ../../etc/tsmc/dsm.sys \
+       $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/
+    mv $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/dsm.opt \
        $RPM_BUILD_ROOT%{l_prefix}/etc/tsmc/dsm.opt
+    ln -s ../../etc/tsmc/dsm.opt \
+       $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/
 
     #   install run-command script
     %{l_shtool} install -c -m 755 \
