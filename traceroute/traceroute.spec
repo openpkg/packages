@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      1.4a12
-Release:      20040207
+Release:      20041001
 
 #   list of sources
 Source0:      ftp://ftp.ee.lbl.gov/traceroute-%{version}.tar.gz
+Patch0:       traceroute.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \

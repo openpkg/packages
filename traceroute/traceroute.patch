@@ -1,0 +1,12 @@
+Index: findsaddr-socket.c
+--- findsaddr-socket.c.orig	2000-11-23 21:17:21 +0100
++++ findsaddr-socket.c	2004-10-01 23:52:58 +0200
+@@ -189,7 +189,7 @@
+ 				break;
+ 
+ 			default:
+-				/* empty */
++				break;
+ 			}
+ 
+ 			if (SALEN(sa) == 0)
