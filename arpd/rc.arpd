@@ -7,6 +7,11 @@
     arpd_enable="yes"
     arpd_interface=""
     arpd_listen=""
+    arpd_log_prolog="true"
+    arpd_log_epilog="true"
+    arpd_log_numfiles="10"
+    arpd_log_minsize="1M"
+    arpd_log_complevel="9"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled arpd || exit 0
@@ -30,3 +35,13 @@
         kill -HUP `cat @l_prefix@/var/arpd/arpd.pid`
     fi
 
+%daily -u @l_susr@
+    opServiceEnabled arpd || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${arpd_log_numfiles} -s${arpd_log_minsize} -d \
+        -z${arpd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${arpd_log_prolog}" \
+        -E "${arpd_log_epilog}" \
+        @l_prefix@/var/arpd/log/arpd.log

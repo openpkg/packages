@@ -35,10 +35,13 @@
 
 %daily -u @l_susr@
     opServiceEnabled teapop || exit 0
+
+    #   rotate logfile
+    prolog="$teapop_log_prolog"
+    epilog="$teapop_log_epilog && @l_prefix@/etc/rc teapop restart || true"
     shtool rotate -f \
         -n${teapop_log_numfiles} -s${teapop_log_minsize} -d \
-        -z${teapop_log_complevel} -o@l_susr@ -g@l_sgrp@ -m600 \
-        -P "${teapop_log_prolog}" \
-        -E "@l_prefix@/etc/rc.d/rc.teapop restart; ${teapop_log_epilog}" \
-        $pop_logfile
-
+        -z${teapop_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${prolog}" \
+        -E "${epilog}" \
+        @l_prefix@/var/teapop/log/teapop.log

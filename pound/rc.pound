@@ -5,6 +5,11 @@
 
 %config
     pound_enable="yes"
+    pound_log_prolog="true"
+    pound_log_epilog="true"
+    pound_log_numfiles="10"
+    pound_log_minsize="1M"
+    pound_log_complevel="9"
 
 %start -p 100 -u @l_susr@
     if opServiceEnabled pound; then
@@ -17,3 +22,13 @@
         sleep 1
     fi
 
+%daily -u @l_susr@
+    opServiceEnabled pound || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${pound_log_numfiles} -s${pound_log_minsize} -d \
+        -z${pound_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${pound_log_prolog}" \
+        -E "${pound_log_epilog}" \
+        @l_prefix@/var/pound/log/pound.log

@@ -38,9 +38,12 @@
 
 %daily -u @l_susr@
     opServiceEnabled monit || exit 0
+
+    #   rotate logfile
     shtool rotate -f \
         -n${monit_log_numfiles} -s${monit_log_minsize} -d \
-        -z${monit_log_complevel} -o@l_susr@ -g@l_sgrp@ -m600 \
+        -z${monit_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${monit_log_prolog}" \
-        -E "@l_prefix@/etc/rc.d/rc.monit reload; ${monit_log_epilog}" \
-        @l_prefix@/var/monit/monit.log
+        -E "${monit_log_epilog}" \
+        @l_prefix@/var/monit/log/monit.log
+

@@ -60,10 +60,12 @@
 
 %daily -u @l_susr@
     opServiceEnabled smtpfeed || exit 0
+
+    #   rotate logfile
     shtool rotate -f \
         -n${smtpfeed_log_numfiles} -s${smtpfeed_log_minsize} -d \
-        -z${smtpfeed_log_complevel} -o@l_musr@ -g@l_mgrp@ -m644 \
-        -P "$smtpfeed_log_prolog" \
-        -E "$smtpfeed_log_epilog" \
+        -z${smtpfeed_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${smtpfeed_log_prolog}" \
+        -E "${smtpfeed_log_epilog}" \
         @l_prefix@/var/smtpfeed/smtpfeed.log
 

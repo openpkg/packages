@@ -5,6 +5,11 @@
 
 %config
     pks_enable="yes"
+    pks_log_prolog="true"
+    pks_log_epilog="true"
+    pks_log_numfiles="10"
+    pks_log_minsize="1M"
+    pks_log_complevel="9"
 
 %start -p 200 -u @l_rusr@
     opServiceEnabled pks || exit 0
@@ -25,3 +30,13 @@
         rm -f @l_prefix@/var/pks/pks-queue-run.pid
     fi
 
+%daily -u @l_susr@
+    opServiceEnabled pks || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${pks_log_numfiles} -s${pks_log_minsize} -d \
+        -z${pks_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${pks_log_prolog}" \
+        -E "${pks_log_epilog}" \
+        @l_prefix@/var/pks/log/pksd.log

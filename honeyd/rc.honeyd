@@ -5,6 +5,11 @@
 
 %config
     honeyd_enable="yes"
+    honeyd_log_prolog="true"
+    honeyd_log_epilog="true"
+    honeyd_log_numfiles="10"
+    honeyd_log_minsize="1M"
+    honeyd_log_complevel="9"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled honeyd || exit 0
@@ -35,3 +40,13 @@
         kill -HUP `cat @l_prefix@/var/honeyd/honeyd.pid`
     fi
 
+%daily -u @l_susr@
+    opServiceEnabled honeyd || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${honeyd_log_numfiles} -s${honeyd_log_minsize} -d \
+        -z${honeyd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${honeyd_log_prolog}" \
+        -E "${honeyd_log_epilog}" \
+        @l_prefix@/var/honeyd/log/honeyd.log

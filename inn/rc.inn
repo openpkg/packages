@@ -40,7 +40,14 @@
         -E "${inn_log_epilog}" \
         @l_prefix@/var/inn/log/*.log
 
+    #   rotate logfile
+    shtool rotate -f \
+        -n${inn_log_numfiles} -s${inn_log_minsize} -d \
+        -z${inn_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${inn_log_prolog}" \
+        -E "${inn_log_epilog}" \
+        @l_prefix@/var/inn/log/news.*
+
 %quarterly -u @l_rusr@
     opServiceEnabled inn || exit 0
     opServiceEnabled inn_nntpsend && @l_prefix@/bin/nntpsend || true
-

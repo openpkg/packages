@@ -1,0 +1,22 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.petidomo -- Run-Commands
+##
+
+%config
+    petidomo_log_prolog="true"
+    petidomo_log_epilog="true"
+    petidomo_log_numfiles="10"
+    petidomo_log_minsize="1M"
+    petidomo_log_complevel="9"
+
+%daily -u @l_susr@
+    opServiceEnabled petidomo || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${petidomo_log_numfiles} -s${petidomo_log_minsize} -d \
+        -z${petidomo_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${petidomo_log_prolog}" \
+        -E "${petidomo_log_epilog}" \
+        @l_prefix@/var/petidomo/log/petidomo.log

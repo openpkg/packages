@@ -7,6 +7,11 @@
     sasl_enable="yes"
     sasl_authmech="@l_authmech@"
     sasl_threads="2"
+    sasl_log_prolog="true"
+    sasl_log_epilog="true"
+    sasl_log_numfiles="10"
+    sasl_log_minsize="1M"
+    sasl_log_complevel="9"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled sasl || exit 0
@@ -26,3 +31,13 @@
     sleep 2
     @l_prefix@/sbin/saslauthd -a ${sasl_authmech} -n ${sasl_threads}
 
+%daily -u @l_susr@
+    opServiceEnabled sasl || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${sasl_log_numfiles} -s${sasl_log_minsize} -d \
+        -z${sasl_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${sasl_log_prolog}" \
+        -E "${sasl_log_epilog}" \
+        @l_prefix@/var/sasl/log/saslauthd.log

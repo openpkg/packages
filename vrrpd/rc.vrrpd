@@ -5,6 +5,11 @@
 
 %config
     vrrpd_enable="yes"
+    vrrpd_log_prolog="true"
+    vrrpd_log_epilog="true"
+    vrrpd_log_numfiles="10"
+    vrrpd_log_minsize="1M"
+    vrrpd_log_complevel="9"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled vrrpd || exit 0
@@ -14,3 +19,13 @@
     opServiceEnabled vrrpd || exit 0
     /usr/bin/killall vrrpd >/dev/null 2>&1
 
+%daily -u @l_susr@
+    opServiceEnabled vrrpd || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${vrrpd_log_numfiles} -s${vrrpd_log_minsize} -d \
+        -z${vrrpd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${vrrpd_log_prolog}" \
+        -E "${vrrpd_log_epilog}" \
+        @l_prefix@/var/vrrpd/log/vrrpd.log

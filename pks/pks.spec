@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
 Version:      0.9.6
-Release:      20030623
+Release:      20030624
 
 #   package options
 %option       with_fsl  yes

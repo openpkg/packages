@@ -6,6 +6,11 @@
 %config
     portfwd_enable="yes"
     portfwd_flags=""
+    portfwd_log_prolog="true"
+    portfwd_log_epilog="true"
+    portfwd_log_numfiles="10"
+    portfwd_log_minsize="1M"
+    portfwd_log_complevel="9"
 
 %start -p 100 -u @l_susr@
     if opServiceEnabled portfwd; then
@@ -17,3 +22,13 @@
         rpmtool signal -d 1 -m @l_prefix@/sbin/portfwd TERM KILL >/dev/null 2>&1 || true
     fi
 
+%daily -u @l_susr@
+    opServiceEnabled portfwd || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${portfwd_log_numfiles} -s${portfwd_log_minsize} -d \
+        -z${portfwd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${portfwd_log_prolog}" \
+        -E "${portfwd_log_epilog}" \
+        @l_prefix@/var/portfwd/log/portfwd.log

@@ -5,6 +5,11 @@
 
 %config
 	whoson_enable="yes"
+    whoson_log_prolog="true"
+    whoson_log_epilog="true"
+    whoson_log_numfiles="10"
+    whoson_log_minsize="1M"
+    whoson_log_complevel="9"
 
 %common
 	whoson_pidfile="@l_prefix@/var/whoson/whoson.pid"
@@ -27,3 +32,13 @@
     rm -f $whoson_pidfile
 	@l_prefix@/sbin/whosond
 
+%daily -u @l_susr@
+    opServiceEnabled whoson || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${whoson_log_numfiles} -s${whoson_log_minsize} -d \
+        -z${whoson_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${whoson_log_prolog}" \
+        -E "${whoson_log_epilog}" \
+        @l_prefix@/var/whoson/log/whosond.log

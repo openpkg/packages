@@ -34,6 +34,7 @@
 
 %daily -u @l_susr@
     opServiceEnabled openssh || exit 0
+
     opTmpDirGen openssh
     opTmpDirFile openssh hint hintfile
     prolog="true"
@@ -44,17 +45,20 @@
     if [ ".$openssh_log_epilog" != . ]; then
         epilog="$epilog; $openssh_log_epilog"
     fi
+
+    #   rotate logfile
     shtool rotate -f \
-        -n${openssh_log_numfiles} -s${openssh_log_minsize} \
-        -d -z${openssh_log_complevel} \
-        -o@l_musr@ -g@l_mgrp@ -m644 \
-        -P "$prolog" \
-        -E "$epilog" \
-        @l_prefix@/var/openssh/sshd.log
+        -n${openssh_log_numfiles} -s${openssh_log_minsize} -d \
+        -z${openssh_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${openssh_log_prolog}" \
+        -E "${openssh_log_epilog}" \
+        @l_prefix@/var/openssh/log/sshd.log
+
     if [ ".`cat $hintfile`" = ".epilog" ]; then
         openssh_signal TERM
         sleep 2
         @l_prefix@/bin/sshd
     fi
     opTmpDirDel openssh
+
 

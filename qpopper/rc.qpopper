@@ -36,10 +36,11 @@
 
 %daily -u @l_susr@
     opServiceEnabled qpopper || exit 0
+
+    #   rotate logfile
     shtool rotate -f \
         -n${qpopper_log_numfiles} -s${qpopper_log_minsize} -d \
-        -z${qpopper_log_complevel} -o@l_musr@ -g@l_mgrp@ -m644 \
+        -z${qpopper_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${qpopper_log_prolog}" \
         -E "${qpopper_log_epilog}" \
         $pop_logfile
-
