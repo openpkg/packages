@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050131
+Release:      20050324
 
 #   package options
 %option       with_server    yes
@@ -84,6 +84,7 @@ Provides:     mysql = %{version}-%{release}
 
 %track
     prog mysql40 = {
+        comment   = "rse: 4.0.24 fails to build .texi files"
         version   = %{V_mysql}
         url       = http://dev.mysql.com/downloads/mysql/%{V_major}.html
         regex     = mysql-(4\.0\.\d+)\.tar\.gz
