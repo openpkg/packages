@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      5.1.2
-Release:      20041130
+Release:      20041207
 
 #   package options
 %option       with_fsl        yes
@@ -153,6 +153,7 @@ AutoReqProv:  no
         --with-ldflags="%{l_ldflags} %{l_fsl_ldflags}" \
         --with-libs="%{l_fsl_libs} $loclibs" \
         --prefix=%{l_prefix} \
+        --with-logfile=/dev/null \
         --with-persistent-directory=%{l_prefix}/var/snmp \
         --with-openssl=%{l_prefix} \
         --enable-silent-libtool \
