@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.9.20040820
-Release:      20040826
+Version:      1.9.20040916
+Release:      20040920
 
 #   list of sources
-Source0:      http://www.spambouncer.org/sb.tar.Z
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/spambouncer/sb-%{version}.tar.Z
 Source1:      spambouncer.rc
 
 #   build information
@@ -55,11 +55,9 @@ AutoReqProv:  no
 
 %track
     prog spambouncer = {
-        disabled
-        comment   = "rse: non-versioned distribution file only"
-        version   = 1.9
-        url       = http://www.spambouncer.org/
-        regex     = sb.tar.Z
+        version   = %{version}
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/spambouncer/
+        regex     = sb-(__VER__).tar.Z
     }
 
 %prep
