@@ -48,7 +48,7 @@ Patch0:       swig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, libtool
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -84,6 +84,8 @@ AutoReqProv:  no
           --with-swiglibdir=%{l_prefix}/libexec/swig/old \
           --disable-shared \
           --without-x
+      mv libtool libtool.orig
+      ln -s %{l_prefix}/bin/libtool .
       echo "**** EXPECT VARIOUS BUILD FAILURES INSIDE SWIG EXAMPLES! IT IS OK! ****"
       %{l_make} %{l_mflags}
       %{l_make} %{l_mflags} runtime
