@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_xemacs          21.4.13
-%define       V_sumo            2003-04-14
+%define       V_sumo            2003-06-29
 
 #   package information
 Name:         xemacs
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20030527
+Release:      20030701
 
 #   package options
 %option       with_gtk      yes
