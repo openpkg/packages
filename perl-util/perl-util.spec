@@ -63,7 +63,7 @@
 %define       V_startup                  0.103
 %define       V_string_divert            0.93
 %define       V_test                     1.25
-%define       V_test_harness             2.44
+%define       V_test_harness             2.46
 %define       V_test_inline              0.16
 %define       V_test_manifest            1.11
 %define       V_test_simple              0.54
@@ -92,7 +92,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050119
+Release:      20050121
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
