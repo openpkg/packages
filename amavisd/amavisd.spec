@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 20030616
-%define       V_minor p8
+%define       V_minor p9
 
 #   package information
 Name:         amavisd
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040309
+Release:      20040403
 
 #   package options
 %option       with_milter no
