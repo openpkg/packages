@@ -40,7 +40,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20020206
+Release:      20020606
 
 #   list of sources
 Source0:      j2sdk-%{V_sunjava}-linux-i386.bin
@@ -77,7 +77,7 @@ Provides:     JDK
             pkgfile="j2sdk-%{V_sunjava}-linux-i386.bin"
             pkgdir="jdk%{V_filesys}"
             ;;
-        sparc64-solaris2.[6-8]*)
+        sparc64-solaris2.[6-9]*)
             pkgfile="j2sdk-%{V_sunjava}-solsparc.sh"
             pkgdir="j2sdk%{V_sunjava}"
             ;;
