@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v2}
-Release:      20050129
+Release:      20050131
 
 #   package options
 %option       with_utf8            no
@@ -142,6 +142,11 @@ AutoReqProv:  no
               --enable-utf8 \
 %endif
               --disable-shared
+%if "%{with_assert}" == "yes"
+          %{l_shtool} subst \
+              -e 's;-DNDEBUG;;' \
+              Makefile
+%endif
 %if "%{with_v3}" == "yes"
           %{l_make} %{l_mflags -O} LIBPTHREAD=""
 %else
