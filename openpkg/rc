@@ -26,8 +26,8 @@
 
 #   provide hook for "openpkg-rc" package which contains the
 #   new OSSP rc implementation as a replacement for this script.
-if [ -f @l_prefix@/lib/openpkg/rc ]; then
-    exec @l_prefix@/lib/openpkg/rc ${1+"$@"}
+if [ -f @l_prefix@/lib/openpkg/rcng ]; then
+    exec @l_prefix@/lib/openpkg/rcng ${1+"$@"}
 fi
 
 #   program name, version and date

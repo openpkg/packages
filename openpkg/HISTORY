@@ -2,6 +2,7 @@
 2003
 ====
 
+20030714 add convinience macros %l_rc and %l_rpm; resolve conflict with openpkg-rc package
 20030714 bugfix verbose output; add "rc" command to search path for run-command sections
 20030710 rename openpkg_runall to openpkg_rc_all, support new openpkg_rc_def.
 20030709 fully work-off rc script
