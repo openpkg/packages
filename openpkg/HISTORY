@@ -2,6 +2,7 @@
 2005
 ====
 
+20050224 upgrade to GNU shtool 2.0.1
 20050224 update aux.prereq.sh for OpenPKG 2.3's list of platforms
 
 20050223 **** RELEASE AS PART OF OPENPKG 2.3.0 ***
