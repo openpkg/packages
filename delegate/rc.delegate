@@ -5,7 +5,6 @@
 
 %config
     delegate_enable="$openpkg_rc_def"
-    delegate_params=""
     delegate_bind="127.0.0.1"
     delegate_port="8080"
     delegate_log_prolog="true"
@@ -22,21 +21,14 @@
     delegate_start () {
         @l_prefix@/sbin/delegated \
             -P${delegate_bind}${delegate_bind:+:}${delegate_port:-8080} \
-            OWNER="@l_musr@/@l_mgrp@" \
-            DGROOT="@l_prefix@/var/delegate" \
-            LOGDIR="@l_prefix@/var/delegate" \
-            LOGFILE="common.log" \
-            PROTOLOG="proto.log" \
-            ERRORLOG="error.log" \
-            TRACELOG="trace.log" \
-            PIDFILE=$delegate_pidfile $delegate_params
+            +=@l_prefix@/etc/delegate/delegated.cf
     }
     delegate_stop () {
         delegate_signal TERM
         rm -f $delegate_pidfile 2>/dev/null || true
     }
 
-%status -u @l_susr@ -o
+%status -u @l_rusr@ -o
     delegate_usable="unknown"
     delegate_active="no"
     rcService delegate enable yes && \
@@ -45,17 +37,17 @@
     echo "delegate_usable=\"$delegate_usable\""
     echo "delegate_active=\"$delegate_active\""
 
-%start -u @l_susr@
+%start -u @l_rusr@
     rcService delegate enable yes || exit 0
     rcService delegate active yes && exit 0
     delegate_start
 
-%stop -u @l_susr@
+%stop -u @l_rusr@
     rcService delegate enable yes || exit 0
     rcService delegate active no  && exit 0
     delegate_stop
 
-%restart -u @l_susr@
+%restart -u @l_rusr@
     rcService delegate enable yes || exit 0
     rcService delegate active no  && exit 0
     rc delegate stop start
@@ -66,11 +58,12 @@
     #   rotate logfile
     shtool rotate -f \
         -n ${delegate_log_numfiles} -s ${delegate_log_minsize} -d \
-        -z ${delegate_log_complevel} -m 644 -o @l_musr@ -g @l_mgrp@ \
+        -z ${delegate_log_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
         -P "${delegate_log_prolog}" \
         -E "${delegate_log_epilog} && rc delegate restart" \
+        @l_prefix@/var/delegate/abort.log" \
         @l_prefix@/var/delegate/common.log" \
-        @l_prefix@/var/delegate/proto.log" \
         @l_prefix@/var/delegate/error.log" \
+        @l_prefix@/var/delegate/proto.log" \
         @l_prefix@/var/delegate/trace.log"
 

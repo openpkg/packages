@@ -1,0 +1,6 @@
+##
+##  @l_prefix@/etc/delegate/delegated.cf -- DeleGate configuration file
+##
+
+ADMIN=root@example.com
+
