@@ -29,24 +29,29 @@
 
 %start -u @l_susr@
     rcService portfwd enable yes || exit 0
+    rcService portfwd active yes && exit 0
     @l_prefix@/sbin/portfwd -p $portfwd_pidfile $portfwd_flags
 
 %stop -u @l_susr@
     rcService portfwd enable yes || exit 0
+    rcService portfwd active no && exit 0
     portfwd_signal TERM
 
 %restart -u @l_susr@
     rcService portfwd enable yes || exit 0
+    rcService portfwd active no && exit 0
     rc portfwd stop
     sleep 2
     rc portfwd start
 
 %daily -u @l_susr@
     rcService portfwd enable yes || exit 0
+
+    #   rotate logfile
     shtool rotate -f \
         -n ${portfwd_log_numfiles} -s ${portfwd_log_minsize} -d \
-        -z ${portfwd_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${portfwd_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${portfwd_log_prolog}" \
-        -E "${portfwd_log_epilog}" \
+        -E "${portfwd_log_epilog} && rc portfwd restart" \
         @l_prefix@/var/portfwd/portfwd.log
 
