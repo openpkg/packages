@@ -31,11 +31,11 @@ Summary:      Name Server Daemon
 URL:          http://www.nlnetlabs.nl/nsd/
 Vendor:       NLNet Labs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      GPL
 Version:      1.2.4
-Release:      20040108
+Release:      20040126
 
 #   package option
 %option       with_fsl  yes
