@@ -27,18 +27,12 @@
     /*
      * Disable core dumps...
 --- backend/usb.c.dist	2003-08-11 15:10:48.000000000 +0200
-+++ backend/usb.c	2003-08-11 15:11:16.000000000 +0200
-@@ -60,11 +60,8 @@
- #endif /* __linux */
- 
- #ifdef __sun
--#  ifdef __sparc
--#    include <sys/ecppio.h>
--#  else
--#    include <sys/ecppsys.h>
--#  endif /* __sparc */
-+#  include <sys/types.h>
-+#  include <sys/ecppio.h>
++++ backend/usb.c	2003-08-11 16:36:10.000000000 +0200
+@@ -63,6 +63,7 @@
+ #  ifdef __sparc
+ #    include <sys/ecppio.h>
+ #  else
++#    include <sys/ioctl.h>
+ #    include <sys/ecppsys.h>
+ #  endif /* __sparc */
  #endif /* __sun */
- 
- 
