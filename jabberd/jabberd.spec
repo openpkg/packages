@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 2.0
-%define       V_minor s5
+%define       V_minor s6
 
 #   package information
 Name:         jabberd
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}%{V_minor}
-Release:      20041126
+Release:      20041201
 
 #   package options
 %option       with_mysql  no
