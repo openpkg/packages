@@ -33,10 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      GPL
 Version:      1.3.1
-Release:      20030424
+Release:      20030711
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/freetype/freetype1/freetype-%{version}.tar.gz
+Patch0:       freetype1.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,6 +53,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n freetype-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
