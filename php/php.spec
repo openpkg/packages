@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      PHP
-Version:      4.3.6
-Release:      20040524
+Version:      4.3.7
+Release:      20040603
 
 #   package options
 %option       with_calendar      no
