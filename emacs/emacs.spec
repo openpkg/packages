@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
-Version:      21.2
-Release:      20030115
+Version:      21.3
+Release:      20030319
 
 #   package options
 %option       with_x11       no
