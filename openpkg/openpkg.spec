@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20030907
+%define       V_openpkg  20030908
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -724,8 +724,8 @@ Provides:     OpenPKG
     #   install rpm-config tool
     ( l_prefix="%{l_prefix}"
       l_cc="%{l_cc}"
-      l_cflags="-DOPENPKG"
-      l_cppflags="-I${l_prefix}/include/rpm -I${l_prefix}/include"
+      l_cflags=""
+      l_cppflags="-DOPENPKG -I${l_prefix}/include/rpm -I${l_prefix}/include"
       l_ldflags="-L${l_prefix}/lib"
       l_libs="-lrpmbuild -lrpm -lrpmio -lrpmpopt -lrpmbeecrypt -lrpmdb -lrpmbz2 -lrpmz"
       sed -e "s:@l_prefix@:%{l_prefix}:g" \
