@@ -35,8 +35,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Mail
 License:      GPL
-Version:      6.1
-Release:      20040922
+Version:      6.2
+Release:      20041108
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/awstats/awstats-%{version}.tgz
