@@ -138,16 +138,25 @@ buildostranslate:   FreeBSD4.0: freebsd4.0
 buildostranslate:   FreeBSD4.1: freebsd4.1
 buildostranslate:   FreeBSD4.2: freebsd4.2
 buildostranslate:   FreeBSD4.3: freebsd4.3
+buildostranslate:   FreeBSD4.4: freebsd4.4
+buildostranslate:   FreeBSD4.5: freebsd4.5
+buildostranslate:   FreeBSD4.6: freebsd4.6
 buildostranslate:   FreeBSD5.0: freebsd5.0
 os_canon:           freebsd4.0: freebsd4.0 8
 os_canon:           freebsd4.1: freebsd4.1 8
 os_canon:           freebsd4.2: freebsd4.2 8
 os_canon:           freebsd4.3: freebsd4.3 8
+os_canon:           freebsd4.4: freebsd4.4 8
+os_canon:           freebsd4.5: freebsd4.5 8
+os_canon:           freebsd4.6: freebsd4.6 8
 os_compat:          FreeBSD4.0: freebsd4.0 linux2.0 linux2.2
 os_compat:          FreeBSD4.1: freebsd4.1 freebsd4.0 linux2.0 linux2.2
 os_compat:          FreeBSD4.2: freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
 os_compat:          FreeBSD4.3: freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
-os_compat:          FreeBSD5.0: freebsd5.0 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
+os_compat:          FreeBSD4.4: freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
+os_compat:          FreeBSD4.5: freebsd4.5 freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
+os_compat:          FreeBSD4.6: freebsd4.6 freebsd4.5 freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
+os_compat:          FreeBSD5.0: freebsd5.0 freebsd4.6 freebsd4.5 freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
 
 #   Tru64
 buildostranslate:   osf15.0:    osf5.0
