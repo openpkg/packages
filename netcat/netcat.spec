@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      no restrictions
 Version:      1.10
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      http://www.atstake.com/research/tools/nc110.tgz
@@ -50,12 +50,12 @@ AutoReqProv:  no
 
 %description
     A simple Unix utility which reads and writes data across network
-    connections using TCP or UDP protocol.  It is designed to be a reliable
-    "back-end" tool that can be used directly or easily driven by other
-    programs and scripts. At the same time it is a feature-rich network
-    debugging and exploration tool, since it can create almost any kind of
-    connection you would need and has several interesting built-in
-    capabilities.
+    connections using TCP or UDP protocol. It is designed to be a
+    reliable "back-end" tool that can be used directly or easily driven
+    by other programs and scripts. At the same time it is a feature-rich
+    network debugging and exploration tool, since it can create almost
+    any kind of connection you would need and has several interesting
+    built-in capabilities.
 
 %track
     prog netcat = {
@@ -78,11 +78,13 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} $os
 
 %install
-    test -d $RPM_BUILD_ROOT && rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 nc $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 %{SOURCE nc.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_shtool} install -c -m 644 %{SOURCE nc.1} \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
