@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
-Version:      2.0.6
-Release:      20030408
+Version:      2.0.7
+Release:      20030516
 
 #   list of sources
 Source0:      ftp://ftp.iu.hio.no/pub/cfengine/cfengine-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.iu.hio.no/pub/cfengine/cfengine-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, db, openssl, bison, flex, autoconf, automake, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20020206, db, openssl, bison, flex
 PreReq:       OpenPKG, openpkg >= 20020206, db, openssl
 AutoReq:      no
 AutoReqProv:  no
@@ -62,6 +62,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-berkeleydb=%{l_prefix} \
