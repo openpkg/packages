@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Utility
 License:      GPL
 Version:      2.5.9
-Release:      20040207
+Release:      20040715
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/patch/patch-%{version}.tar.gz
@@ -54,6 +54,8 @@ AutoReqProv:  no
 
 %track
     prog patch:alpha = {
+        disabled
+        comment   = "rse: alpha area of tar is gone"
         version   = %{version}
         url       = ftp://alpha.gnu.org/gnu/patch/
         regex     = patch-(__VER__)\.tar\.gz
