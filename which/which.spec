@@ -29,11 +29,11 @@ Summary:      Locate Programs
 URL:          http://www.xs4all.nl/~carlo17/which/
 Vendor:       Carlo Wood
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Terminal
 License:      GPL
 Version:      2.16
-Release:      20030915
+Release:      20031221
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~carlo17/which/which-%{version}.tar.gz

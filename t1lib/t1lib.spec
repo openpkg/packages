@@ -29,11 +29,11 @@ Summary:      Postscript Type-1 Font Library
 URL:          ftp://sunsite.unc.edu/pub/Linux/libs/graphics/
 Vendor:       Rainer Menzner
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      LGPL
 Version:      5.0.0
-Release:      20031012
+Release:      20031221
 
 #   list of sources
 Source0:      ftp://sunsite.unc.edu/pub/Linux/libs/graphics/t1lib-%{version}.tar.gz

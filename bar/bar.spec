@@ -29,11 +29,11 @@ Summary:      Command Line Progression Bar
 URL:          http://clpbar.sourceforge.net/
 Vendor:       Michael Peek
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Terminal
 License:      GPL
 Version:      1.07
-Release:      20031216
+Release:      20031221
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clpbar/bar-%{version}.tar.gz

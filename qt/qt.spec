@@ -29,11 +29,11 @@ Summary:      The Qt Toolkit
 URL:          http://www.trolltech.com/products/qt/x11.html
 Vendor:       TrollTech AS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      3.2.3
-Release:      20031202
+Release:      20031221
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no

@@ -29,11 +29,11 @@ Summary:      Extraction Tool for Microsoft CAB Format Files
 URL:          http://www.kyz.uklinux.net/cabextract.php
 Vendor:       Stuart Caie
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Archiver
 License:      GPL
 Version:      0.6
-Release:      20030726
+Release:      20031221
 
 #   list of sources
 Source0:      http://www.kyz.uklinux.net/downloads/cabextract-%{version}.tar.gz

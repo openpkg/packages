@@ -29,11 +29,11 @@ Summary:      Portable Document Format (PDF) Viewer
 URL:          http://foolabs.com/xpdf/
 Vendor:       FooLabs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      GPL
 Version:      2.03
-Release:      20031111
+Release:      20031221
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{version}.tar.gz
