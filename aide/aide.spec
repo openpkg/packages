@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      GPL
 Version:      0.9
-Release:      20030111
+Release:      20030112
 
 #   list of sources
 Source0:      http://www.cs.tut.fi/~rammer/aide-0.9.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-dbhmactype=sha1 \
         --with-dbhmackey=T3BlblBLRyBNYWludGFpbmVy \
-        --with-zlib
+        --with-zlib=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
 %install
