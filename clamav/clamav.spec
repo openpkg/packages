@@ -33,10 +33,10 @@ Distribution: OpenPKG [PLUS]
 Group:        Filesystem
 License:      GPL
 Version:      0.60
-Release:      20030722
+Release:      20030810
 
 #   list of sources
-Source0:      http://www.clamav.org/stable/clamav-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
 Source1:      rc.clamav
 Patch0:       clamav.patch
 
