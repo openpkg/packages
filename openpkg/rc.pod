@@ -31,7 +31,7 @@ B<@l_prefix@/etc/rc> - OpenPKG Run-Command Processor
 
 =head1 SYNOPSIS
 
-B<@l_prefix@/etc/rc> [B<-s>|B<--silent>] [B<-v>|B<--verbose>] [B<-d>|B<--debug>] I<package> I<command> [I<command> ...]
+B<@l_prefix@/etc/rc> [B<-s>|B<--silent>] [B<-v>|B<--verbose>] [B<-d>|B<--debug>] [B<-k>|B<--keep>] I<package> I<command> [I<command> ...]
 
 B<@l_prefix@/etc/rc> B<-p>|B<--print> I<package> I<command> [I<command> ...]
 
@@ -58,7 +58,7 @@ procedures with periodical procedures into a single approach.
 
 =over 4
 
-=item B<@l_prefix@/etc/rc> [B<-s>|B<--silent>] [B<-v>|B<--verbose>] [B<-d>|B<--debug>] I<package> I<command> [I<command> ...]
+=item B<@l_prefix@/etc/rc> [B<-s>|B<--silent>] [B<-v>|B<--verbose>] [B<-d>|B<--debug>] [B<-k>|B<--keep>] I<package> I<command> [I<command> ...]
 
 B<Run-Command Execution.> This executes one or more specified
 I<command>s in a particular I<package> or in all installed packages if
@@ -67,6 +67,8 @@ disable progress messages on C<stderr>. Option B<--verbose> can be used
 to explicitly enable progress messages on C<stderr>. By default, B<rc>
 automatically determines whether progress messages should be displayed
 or not depending on whether C<stderr> is connected to a terminal device.
+Option B<--keep> can be used for debugging purposes to keep the
+temporary files were generated during internal processing.
 
 =item B<@l_prefix@/etc/rc> B<-p>|B<--print> I<package> I<command> [I<command> ...]
 
