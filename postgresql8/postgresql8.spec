@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_postgresql      8.0.0
-%define       V_postgresql_rc   1
+%define       V_postgresql_rc   5
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.4.2
 %define       V_pgperl          2.0.2
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}rc%{V_postgresql_rc}
-Release:      20050110
+Release:      20050117
 
 #   package options
 %option       with_server   yes
