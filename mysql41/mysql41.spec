@@ -25,8 +25,8 @@
 
 #   package version
 %define       V_major   4.1
-%define       V_minor   2
-%define       V_mysql   %{V_major}.%{V_minor}-alpha
+%define       V_minor   3
+%define       V_mysql   %{V_major}.%{V_minor}-beta
 %define       V_opkg    %{V_major}.%{V_minor}
 
 #   package information
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040609
+Release:      20040701
 
 #   package options
 %option       with_bdb       yes
