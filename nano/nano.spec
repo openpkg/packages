@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 1.2
+%define       V_minor 0
+
 #   package information
 Name:         nano
 Summary:      GNU clone of the PICO text editor
@@ -32,11 +36,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
-Version:      1.0.9
-Release:      20030117
+Version:      %{V_major}.%{V_minor}
+Release:      20030120
 
 #   list of sources
-Source0:      http://www.nano-editor.org/dist/v1.0/nano-%{version}.tar.gz
+Source0:      http://www.nano-editor.org/dist/v%{V_major}/nano-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,7 +56,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst -s -e "s;strcasestr;nano_strcasestr;g" *.[ch]
 
 %build
     CC="%{l_cc}" \
