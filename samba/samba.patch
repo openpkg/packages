@@ -1,4 +1,4 @@
-Some vendor patches for Samba 3.0.4.
+Allow others to connect to the winbindd(8) socket.
 
 Index: source/nsswitch/winbindd_util.c
 --- source/nsswitch/winbindd_util.c.orig	2004-07-20 18:28:01 +0200
