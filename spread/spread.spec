@@ -27,7 +27,7 @@
 Name:         spread
 Summary:      Group Communication Toolkit
 URL:          http://www.spread.org/
-Vendor:       ?
+Vendor:       Spread Concepts LLC & CNDS
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Network
