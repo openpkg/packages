@@ -31,7 +31,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL
-Version:      2.2b1
+Version:      2.2b2
 Release:      %{l_branch}.0
 
 #   list of sources
