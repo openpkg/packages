@@ -154,3 +154,17 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} monit status 2>/dev/null`
+    [ ".$monit_active" = .yes ] && %{l_rc} monit restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} monit stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/monit/*
+    exit 0
+
