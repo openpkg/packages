@@ -1,0 +1,12 @@
+--- gentle/yytab.c.orig	Thu Aug 20 15:56:10 1998
++++ gentle/yytab.c	Mon Jan 13 14:11:57 2003
+@@ -113,7 +113,8 @@
+ #include <memory.h>
+ #endif
+ 
+-#include <values.h>
++#include <limits.h>
++#include <float.h>
+ 
+ #ifdef __cplusplus
+ 

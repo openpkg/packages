@@ -33,10 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      97
-Release:      20020821
+Release:      20030113
 
 #   list of sources
 Source0:      http://www.first.gmd.de/gentle/gentle-%{version}.tar.gz
+Patch0:       gentle.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,6 +58,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst -e 's;CC=cc;CC="%{l_cc} %{l_cflags -O}";' gentle/build
     %{l_shtool} subst -e 's;CC=cc;CC="%{l_cc} %{l_cflags -O}";' lib/build
     %{l_shtool} subst -e 's;cc;%{l_cc} %{l_cflags -O};' reflex/build
