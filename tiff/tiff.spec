@@ -34,10 +34,13 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      3.6.1
-Release:      20040714
+Release:      20041014
 
 #   list of sources
 Source0:      ftp://ftp.remotesensing.org/pub/libtiff/tiff-v%{version}.tar.gz
+Patch0:       ftp://ftp.altlinux.org/pub/people/ldv/tiff/libtiff-3.6.1-alt-bound.patch
+Patch1:       ftp://ftp.altlinux.org/pub/people/ldv/tiff/libtiff-3.6.1-chris-bound.patch
+Patch2:       tiff.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +64,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n tiff-v%{version}
+    %patch -p1 -P 0 1
+    %patch -p0 -P 2
 
 %build
     CC="%{l_cc}" \
