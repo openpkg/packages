@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
 Version:      1.1
-Release:      20020206
+Release:      20021203
 
 #   list of sources
 Source0:      http://mkgallery.sourceforge.net/mkgallery-%{version}.tgz
