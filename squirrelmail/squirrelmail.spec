@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      1.4.0
-Release:      20030625
+Release:      20030626
 
 #   list of sources
 Source0:      http://download.sourceforge.net/squirrelmail/squirrelmail-%{version}.tar.bz2
@@ -121,8 +121,8 @@ AutoReqProv:  no
     done
     #   replace false config paths throught
     %{l_shtool} subst \
-        -e "s;config/config.php;%{l_prefix}/etc/squirrelmail/config.php;g" \
-        -e "s;require_once(SM_PATH \. \(.*\)%{l_prefix};require_once(\1%{l_prefix};g" \
+        -e 's;SM_PATH \. \(.\)config/;\1%{l_prefix}/etc/squirrelmail/;g' \
+        -e 's;require_once(SM_PATH \. \(.*\)%{l_prefix};require_once(\1%{l_prefix};g' \
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/functions/*.php \
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/include/*.php \
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/plugins/abook_take/*.php \
