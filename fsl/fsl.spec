@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        System
 License:      MIT-style
-Version:      1.2.0
-Release:      20030910
+Version:      1.2.1
+Release:      20030915
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -42,7 +42,6 @@ Release:      20030910
 Source0:      ftp://ftp.ossp.org/pkg/lib/fsl/fsl-%{version}.tar.gz
 Source1:      rc.fsl
 Source2:      fsl.fsl
-Patch0:       fsl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,7 +63,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e 's;pcre;fsl_pcre;g' \
         -e '/#include/s;fsl_pcre;pcre;g' \
