@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      0.2.3
-Release:      20050111
+Release:      20050112
 
 #   package options
 %option       with_qt       no
@@ -63,9 +63,9 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Libodbc++ is a C++ class library for accessing SQL databases. It is
-    designed with standards in mind, so it provides a subset of the
-    well-known JDBC 2.0(tm) and runs on top of ODBC. The main goal of the
+    Libodbc++ is a C++ class library for accessing SQL databases. It
+    is designed with standards in mind, so it provides a subset of the
+    well known JDBC 2.0(tm) and runs on top of ODBC. The main goal of the
     libodbc++ project is to create a complete C++ development environment
     for SQL database access in form of a class library and a set of tools.
 
@@ -73,7 +73,7 @@ AutoReqProv:  no
     prog libodbcplus = {
         version   = %{version}
         url       = http://osdn.dl.sourceforge.net/libodbcxx/
-        regex     = libodbc++-(__VER__)\.tar\.gz
+        regex     = libodbc\+\+-(__VER__)\.tar\.gz
     }
 
 %prep
