@@ -88,7 +88,7 @@ AutoReqProv:  no
         --enable-all-optimizations \
         --enable-cdrom \
         --enable-ne2000 \
-        --disable-shared \
+        --disable-shared 
 
     #   build the sources
     %{l_make} %{l_mflags -O}
@@ -157,7 +157,7 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-#    rm -rf $RPM_BUILD_ROOT
+    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then
