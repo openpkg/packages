@@ -5,22 +5,18 @@
 
 %config
     zope_enable="$openpkg_rc_def"
-    zope_access_prolog="true"
-    zope_access_epilog="true"
-    zope_access_numfiles="10"
-    zope_access_minsize="1M"
-    zope_access_complevel="9"
-    zope_event_log_level="0"
-    zope_event_prolog="true"
-    zope_event_epilog="true"
-    zope_event_numfiles="10"
-    zope_event_minsize="1M"
-    zope_event_complevel="9"
-    zope_trace_prolog="true"
-    zope_trace_epilog="true"
-    zope_trace_numfiles="10"
-    zope_trace_minsize="1M"
-    zope_trace_complevel="9"
+    zope_log_access_file="@l_prefix@/var/zope/log/Z2.log"
+    zope_log_access_prolog="true"
+    zope_log_access_epilog="true"
+    zope_log_access_numfiles="10"
+    zope_log_access_minsize="1M"
+    zope_log_access_complevel="9"
+    zope_log_event_file="@l_prefix@/var/zope/log/event.log"
+    zope_log_event_prolog="true"
+    zope_log_event_epilog="true"
+    zope_log_event_numfiles="10"
+    zope_log_event_minsize="1M"
+    zope_log_event_complevel="9"
 
 %status -u @l_rusr@ -o
     zope_usable="unknown"
@@ -53,9 +49,15 @@
 %daily -u @l_rusr@
     rcService zope enable yes || exit 0
     shtool rotate -f \
-        -n ${zope_log_numfiles} -s ${zope_log_minsize} -d \
-        -z ${zope_log_complevel} -m 600 -o @l_rusr@ -g @l_rgrp@ \
-        -P "$zope_log_prolog" \
-        -E "$zope_log_epilog && rc zope reload" \
-        $zope_log_file
+        -n ${zope_log_access_numfiles} -s ${zope_log_access_minsize} -d \
+        -z ${zope_log_access_complevel} -m 600 -o @l_rusr@ -g @l_rgrp@ \
+        -P "$zope_log_access_prolog" \
+        -E "$zope_log_access_epilog && rc zope reload" \
+        $zope_log_access_file
+    shtool rotate -f \
+        -n ${zope_log_event_numfiles} -s ${zope_log_event_minsize} -d \
+        -z ${zope_log_event_complevel} -m 600 -o @l_rusr@ -g @l_rgrp@ \
+        -P "$zope_log_event_prolog" \
+        -E "$zope_log_event_epilog && rc zope reload" \
+        $zope_log_event_file
 

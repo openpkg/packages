@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      Zope Public License
 Version:      2.7.0
-Release:      20040314
+Release:      20040511
 
 #   list of sources
 Source0:      http://zope.org/Products/Zope/%{version}/Zope-%{version}.tgz
