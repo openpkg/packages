@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      2.6.7
-Release:      20030829
+Release:      20030908
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lftp-%{version}.tar.bz2
@@ -53,11 +53,13 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    srcdir=`pwd`
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
+        --srcdir=$srcdir \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/lftp
     %{l_make} %{l_mflags -O}
