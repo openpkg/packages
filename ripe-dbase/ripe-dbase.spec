@@ -222,10 +222,10 @@ AutoReqProv:  no
     if [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} ripe-dbase status 2>/dev/null`
-        [ ".$ripe-dbase_active" = .yes ] && %{l_rc} ripe-dbase restart
+        [ ".$ripe_dbase_active" = .yes ] && %{l_rc} ripe-dbase restart
 %if "%{with_extobjs}" == "yes"
         eval `%{l_rc} ripe-filter status 2>/dev/null`
-        [ ".$ripe-filter_active" = .yes ] && %{l_rc} ripe-filter restart
+        [ ".$ripe_filter_active" = .yes ] && %{l_rc} ripe-filter restart
 %endif
     fi
     exit 0
