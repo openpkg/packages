@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040429
+Release:      20040528
 
 #   package options
 %option       with_milter no
@@ -80,8 +80,10 @@ AutoReqProv:  no
 %prep
     %setup -q -n amavisd-new-%{V_major}
     %{l_shtool} subst \
-        -e "s;'clamscan';%{l_prefix}/bin/clamscan;g" \
-        -e "s;'uvscan';%{l_prefix}/bin/uvscan;g" \
+        -e "s;'clamscan';'%{l_prefix}/bin/clamscan';g" \
+        -e "s;'uvscan';'%{l_prefix}/bin/uvscan';g" \
+        -e "s;'sweep';'%{l_prefix}/bin/sweep';g" \
+        -e "s;'f-prot';'%{l_prefix}/bin/f-prot';g" \
         -e 's;/var/amavis/clamd;%{l_prefix}/var/clamav/clamd.sock;g' \
         -e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
         -e 's;/var/virusmails;%{l_prefix}/var/amavisd/virusmails;g' \
