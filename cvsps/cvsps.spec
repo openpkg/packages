@@ -61,8 +61,12 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    extra_libs=""
+    case "%{l_target}" in
+        *-solaris* ) extra_libs="-lsocket -lnsl" ;;
+    esac
     %{l_make} %{l_mflags -O} \
-        CC="%{l_cc} %{l_cppflags}" LDFLAGS="%{l_ldflags}"
+        CC="%{l_cc} %{l_cppflags}" LDFLAGS="%{l_ldflags} ${extra_libs}"
 
 %install
     rm -rf $RPM_BUILD_ROOT
