@@ -2,23 +2,15 @@ Index: gettext-tools/configure.ac
 diff -Nau gettext-tools/configure.ac.orig gettext-tools/configure.ac
 --- gettext-tools/configure.ac.orig	2004-05-26 12:18:02.593003000 +0200
 +++ gettext-tools/configure.ac	2004-05-26 12:23:56.228010000 +0200
-@@ -116,6 +116,20 @@
+@@ -116,6 +116,12 @@
  AC_TYPE_MODE_T
  gt_TYPE_SIG_ATOMIC_T
  
 +dnl Checks whether environ is declared in <stdlib.h>
 +AC_MSG_CHECKING(environ declared in <stdlib.h>)
-+AC_CACHE_VAL(gtext_cv_header_environ_decl,[
-+    gtext_cv_header_environ_decl=no
-+    if test $gtext_cv_header_environ_decl = no ; then
-+        AC_TRY_COMPILE([#include <stdlib.h>], [char **e = environ;], gtext_cv_header_environ_decl=yes)
-+    fi
-+    ]
-+)  
-+if test $gtext_cv_header_environ_decl != no ; then
-+    AC_DEFINE(HAVE_DEFINED_ENVIRON)
-+fi
-+AC_MSG_RESULT(${gtext_cv_header_environ_decl})
++AC_COMPILE_IFELSE([AC_LANG_PROGRAM(#include <stdlib.h>, char **e = environ;],
++                  [AC_DEFINE(HAVE_DEFINED_ENVIRON) AC_MSG_RESULT(yes)],
++                  [AC_MSG_RESULT(no)])
 +
  dnl Checks for library functions.
  gl_ALLOCSA
