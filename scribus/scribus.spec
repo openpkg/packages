@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      1.1.7
-Release:      20040616
+Release:      20040727
 
 #   list of sources
 Source0:      http://web2.altmuehlnet.de/fschmid/scribus-%{version}.tar.gz
@@ -45,9 +45,9 @@ Patch0:       scribus.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, qt, freetype, libart
-BuildPreReq:  ghostscript, png, jpeg, tiff, zlib, lcms, pkgconfig
+BuildPreReq:  ghostscript, png, jpeg, tiff, zlib, lcms, pkgconfig, make
 PreReq:       OpenPKG, openpkg >= 20040130, qt, freetype, libart
-PreReq:       ghostscript, png, jpeg, tiff, zlib, lcms
+PreReq:       ghostscript, png, jpeg, tiff, zlib, lcms, gimp
 AutoReq:      no
 AutoReqProv:  no
 
@@ -80,17 +80,16 @@ AutoReqProv:  no
         scribus/profiles/Makefile.in \
         scribus/qm/Makefile.in \
         scribus/plugins/psimport/Makefile.in \
-        scribus/plugins/fontpreview/Makefile.in
+        scribus/plugins/fontpreview/Makefile.in \
+        scribus/plugins/scriptplugin/doc/en/Makefile.in
     %{l_shtool} subst \
         -e 's;\(pluginsdir = \)$(DESTDIR)\($(prefix)\);\1\2;' \
+        scribus/plugins/fontpreview/Makefile.in \
         scribus/plugins/psimport/Makefile.in \
-        scribus/plugins/fontpreview/Makefile.in
-    %{l_shtool} subst \
-        -e 's;\([^=] *\)$(prefix);\1$(DESTDIR)$(prefix);' \
         scribus/libpostscript/Makefile.in \
         scribus/libpdf/Makefile.in
     %{l_shtool} subst \
-        -e 's;\(pluginsdir = \)$(DESTDIR)\($(prefix)\);\1\2;' \
+        -e 's;\([^=] *\)$(prefix);\1$(DESTDIR)$(prefix);' \
         scribus/libpostscript/Makefile.in \
         scribus/libpdf/Makefile.in
     %{l_shtool} subst \
