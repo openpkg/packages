@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.2.8
-Release:      20040730
+Release:      20040819
 
 #   package options
 %option       with_fsl    yes
