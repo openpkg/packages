@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      MIT-style
 Version:      10.26.7
-Release:      20050328
+Release:      20050405
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
@@ -63,6 +63,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;#define _XOPEN_SOURCE;#define _PATCHED_XOPEN_SOURCE;' \
+        converter/other/jpeg2000/jpeg2ktopam.c \
+        converter/other/jpeg2000/pamtojpeg2k.c
 
 %build
     ( cat Makefile.config.in
