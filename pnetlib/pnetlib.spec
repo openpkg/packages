@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Language
 License:      GPL
-Version:      0.6.10
-Release:      20041030
+Version:      0.6.12
+Release:      20050116
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/pnetlib-%{version}.tar.gz
