@@ -33,7 +33,7 @@ Distribution: OpenPKG [PRIV]
 Group:        Database
 License:      Commercial
 Version:      9.2.0.1
-Release:      20040124
+Release:      20040130
 
 #   list of sources
 Source0:      http://www.oracle.com/::/oracle-barebone-%{version}.ix86-linux.cpio.bz2
