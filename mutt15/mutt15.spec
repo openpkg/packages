@@ -36,7 +36,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20030817
+Release:      20030818
 
 #   build options
 %option       with_comp      no
@@ -74,10 +74,17 @@ Provides:     mutt
 %prep
     %setup -q -n mutt-%{V_mutt}
 %if "%{with_comp}" == "yes"
-    %patch0 -p1
+    %{l_gzip} -d -c <%{PATCH0} |\
+        sed -e '/^diff.*Makefile\.am/,/^diff/d' \
+            -e '/^diff.*configure\.in /,/^diff/d' \
+            -e '/^diff.*acconfig\.h /,/^diff/d' |\
+        %{l_patch} -p1
 %endif
 %if "%{with_nntp}" == "yes"
-    %patch1 -p1
+    %{l_gzip} -d -c <%{PATCH1} |\
+        sed -e '/^diff.*configure\.in /,/^diff/d' \
+            -e '/^diff.*acconfig\.h /,/^diff/d' |\
+        %{l_patch} -p1
 %endif
 %if "%{with_initials}" == "yes"
     %patch2 -p1
@@ -96,7 +103,7 @@ Provides:     mutt
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="-DICONV_CONST=const" \
+    CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="-Limap %{l_ldflags}" \
     ./configure \
         --cache-file=./config.cache \
@@ -114,6 +121,7 @@ Provides:     mutt
         --enable-nntp \
 %endif
         --enable-buffy-size \
+        --disable-warnings \
         --without-iconv \
         --without-wc-funcs \
         --disable-nls \
