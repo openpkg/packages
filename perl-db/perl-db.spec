@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_berkeleydb     0.20
+%define       V_berkeleydb     0.21
 %define       V_db_file        1.806
 %define       V_db_file_lock   0.05
 
@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030123
-Release:      20030123
+Version:      20030512
+Release:      20030512
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/BerkeleyDB/BerkeleyDB-%{V_berkeleydb}.tar.gz
