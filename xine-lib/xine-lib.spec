@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040920
+Release:      20041026
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/xine/xine-lib-%{V_dist}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog xine-lib = {
-        comment   = "ms: 1-rc5: INT16_MIN undeclared on FreeBSD"
+        comment   = "ms: 1-rc6a: now PRIx32 is left undeclared"
         version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/xine/
         regex     = xine-lib-(__VER__)\.tar\.gz
