@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20030216
+Release:      20030222
 
 #   package options
 %option       with_x11  no
@@ -199,6 +199,8 @@ AutoReqProv:  no
     )
 
     #   create dynamically generated font directory
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/tetex
     %{l_shtool} mkdir -f -p -m 777 \
         $RPM_BUILD_ROOT%{l_prefix}/var/tetex/fonts
 
