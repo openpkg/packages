@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030915
+Release:      20030918
 
 #   package options
 %option       with_berkeleydb  yes
@@ -54,8 +54,8 @@ Patch0:       mysql3.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20030718, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20030909, perl
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -88,28 +88,23 @@ Provides:     mysql = %{version}-%{release}
         mysys/default.c
 
     #   patch socklen_t for Sol6
-    case "%{l_target}" in
-        *-solaris2.6* )
+    case "%{l_platform -t}" in
+        *-sunos5.6* )
             %{l_shtool} subst \
                 -e 's;socklen_t;size_t;g' \
-                acinclude.m4 \
-                aclocal.m4 \
-                configure \
-                include/global.h \
-                include/my_global.h \
-                libmysql/acinclude.m4
+                acinclude.m4 aclocal.m4 configure include/global.h \
+                include/my_global.h libmysql/acinclude.m4
             %{l_shtool} subst \
                 -e 's;socklen_t;size_socket;g' \
-                sql/mini_client.cc \
-                sql/mysqld.cc
+                sql/mini_client.cc sql/mysqld.cc
         ;;
     esac
 
     #   determine additional configure options
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
         *-linux*   ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
-        *-solaris* ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
+        *-sunos*   ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
     esac
 
     #   configure source tree

@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Communication
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030721
+Release:      20030918
 
 #   package options
 %option       with_fsl  yes
@@ -50,8 +50,8 @@ Source2:      fsl.kermit
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -74,11 +74,11 @@ AutoReqProv:  no
         -e 's;-g -O;-g;g' \
         -e 's;ln -s;ln;g' \
         makefile
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd*    ) os="freebsd4"   ;;
-        *-solaris2.7* ) os="solaris7g"  ;;
-        *-solaris2.8* ) os="solaris8g"  ;;
-        *-solaris*    ) os="solaris2xg" ;;
+        *-sunos5.7*   ) os="solaris7g"  ;;
+        *-sunos5.8*   ) os="solaris8g"  ;;
+        *-sunos*      ) os="solaris2xg" ;;
         *-linux*      ) os="linux"      ;;
     esac
     %{l_make} %{l_mflags} -f makefile \

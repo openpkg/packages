@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      GPL
 Version:      0.59r
-Release:      20030825
+Release:      20030918
 
 #   list of sources
 Source0:      http://www.mpg123.de/mpg123/mpg123-%{version}-pl1.tar.gz
@@ -42,8 +42,8 @@ Patch0:       mpg123.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,9 +55,9 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd*   ) os="freebsd"     ;;
-        *-solaris*   ) os="solaris"     ;;
+        *-sunos*     ) os="solaris"     ;;
         sparc-linux* ) os="linux-sparc" ;;
         *-linux*     ) os="linux"       ;;
     esac

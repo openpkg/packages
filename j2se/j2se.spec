@@ -42,7 +42,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030723
+Release:      20030918
 
 #   package options
 %option       with_native  yes
@@ -60,8 +60,8 @@ Source4:      j2se.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030909
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 Provides:     JDK, JRE
@@ -95,7 +95,7 @@ Conflicts:    j2se14
     #   unpack source distribution
     ( umask 022
       cd $RPM_BUILD_ROOT%{l_prefix}/libexec
-      case "%{l_target}" in
+      case "%{l_platform -t}" in
           ix86-freebsd[45]* )
 %if "%{with_native}" == "yes"
               %{l_gzip} -d -c %{SOURCE jdk-%{V_bsd_dist}.tgz} | %{l_tar} xf -
@@ -115,12 +115,12 @@ Conflicts:    j2se14
               echo "yes" | sh $RPM_SOURCE_DIR/j2sdk-%{V_lnx_dist}-linux-i586.bin >/dev/null
               mv jdk%{V_lnx_fsys} j2se
               ;;
-          sparc64-solaris2.[6-9]* )
+          sparc64-sunos5.[6-9]* )
               echo "yes" | sh $RPM_SOURCE_DIR/j2sdk-%{V_sol_dist}-solaris-sparc.sh >/dev/null
               mv j2sdk%{V_sol_fsys} j2se
               ;;
           * )
-              echo "Sorry, unsupported architecture '%{l_target}'" |\
+              echo "Sorry, unsupported architecture '%{l_platform -t}'" |\
                   %{l_rpmtool} msg -b -t error 1>&2
               exit 1
               ;;

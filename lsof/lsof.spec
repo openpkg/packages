@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      BSD
 Version:      4.68
-Release:      20030723
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://vic.cc.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://vic.cc.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,11 +56,11 @@ AutoReqProv:  no
 
 %build
     cd lsof_%{version}_src
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) platform="freebsd" ;;
         *-linux* )   platform="linux"   ;;
-        *-solaris* ) platform="solaris" ;;
-        * ) echo "Platform %{l_target} not supported" 1>&2; exit 1 ;;
+        *-sunos*   ) platform="solaris" ;;
+        * ) echo "Platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     PATH=/bin:/usr/bin:$PATH ./Configure -n $platform
     %{l_make} %{l_mflags}
@@ -74,10 +74,10 @@ AutoReqProv:  no
       %{l_shtool} install -c lsof.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     ) || exit $?
     setgid=""
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) setgid="kmem" ;;
         *-linux* )   setgid="kmem" ;;
-        *-solaris* ) setgid="sys"  ;;
+        *-sunos*   ) setgid="sys"  ;;
     esac
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \

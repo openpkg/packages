@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      MIT-style
 Version:      1.7
-Release:      20030723
+Release:      20030918
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, bison, flex, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909, bison, flex, make
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,7 +59,7 @@ AutoReqProv:  no
     touch configure
 
 %build
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd5* ) echo "ac_cv_header_netinet_ip_fw_h=no" >config.cache ;;
     esac
     CC="%{l_cc}" \

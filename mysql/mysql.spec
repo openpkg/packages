@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030910
+Release:      20030918
 
 #   package options
 %option       with_berkeleydb  yes
@@ -55,8 +55,8 @@ Patch0:       mysql.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20030718, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20030909, perl
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -80,10 +80,10 @@ AutoReqProv:  no
         mysys/default.c
 
     #   determine additional configure options
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
         *-linux*   ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
-        *-solaris* ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
+        *-sunos*   ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
     esac
 
     #   configure source tree

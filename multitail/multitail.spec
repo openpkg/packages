@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
 Version:      2.9.1
-Release:      20030710
+Release:      20030918
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -41,8 +41,8 @@ Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, ncurses
-PreReq:       OpenPKG, openpkg >= 20030103, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20030909, ncurses
+PreReq:       OpenPKG, openpkg >= 20030909, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %build
     libs="-lncurses"
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* | *-linux* ) libs="$libs -lutil" ;;
     esac
     %{l_make} %{l_mflags} \

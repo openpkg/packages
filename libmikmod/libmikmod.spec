@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      LGPL
 Version:      3.1.10
-Release:      20030801
+Release:      20030918
 
 #   list of sources
 Source0:      http://www.mikmod.org/files/libmikmod/libmikmod-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       libmikmod.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,8 +55,8 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p1
-    case "%{l_target}" in
-        *-solaris* )
+    case "%{l_platform -t}" in
+        *-sunos* )
             %{l_shtool} subst \
                 -e 's;-pthread;-pthreads;g' \
                 configure \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Communication
 License:      BSD
 Version:      2.1
-Release:      20030615
+Release:      20030918
 
 #   list of sources
 Source0:      http://alioth.debian.org/download.php/123/minicom-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://alioth.debian.org/download.php/123/minicom-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, lrzsz, make
-PreReq:       OpenPKG, openpkg >= 20020206, lrzsz
+BuildPreReq:  OpenPKG, openpkg >= 20030909, lrzsz, make
+PreReq:       OpenPKG, openpkg >= 20030909, lrzsz
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,10 +58,10 @@ AutoReqProv:  no
     #   determine default serial device
     device="/dev/modem"
     lockdir="/var/lock"
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) device=/dev/cuaa0; lockdir=/var/spool/lock  ;;
         *-linux*   ) device=/dev/ttyS0; lockdir=/var/lock        ;;
-        *-solaris* ) device=/dev/cua/a; lockdir=/var/spool/locks ;;
+        *-sunos*   ) device=/dev/cua/a; lockdir=/var/spool/locks ;;
     esac
 
     #   configure sources
@@ -115,16 +115,16 @@ AutoReqProv:  no
     #   determine installation files
     attr_cfg="644,uucp,%{l_mgrp}"
     attr_dev="4755,uucp,%{l_mgrp}"
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* )
             attr_cfg="644,uucp,%{l_mgrp}"
             attr_dev="6755,uucp,dialer"
             ;;
-        *-linux*   )
+        *-linux* )
             attr_cfg="644,%{l_musr},%{l_mgrp}"
             attr_dev="2755,%{l_musr},`ls -l /dev/ttyS0 | awk '{print $4;}'`"
             ;;
-        *-solaris* )
+        *-sunos* )
             attr_cfg="644,uucp,%{l_mgrp}"
             attr_dev="4755,uucp,%{l_mgrp}"
             ;;

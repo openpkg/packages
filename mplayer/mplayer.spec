@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20030917
+Release:      20030918
 
 #   build options
 %option       with_gui    no
@@ -56,8 +56,8 @@ Patch0:       mplayer.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030509, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20030509, X11
+BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20030909, X11
 BuildPreReq:  zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo
 PreReq:       zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo
 %if "%{with_gui}" == "yes"
@@ -101,10 +101,10 @@ AutoReqProv:  no
 %build
     #   translate target names into qmake system types
     case "%{l_platform -t}" in
-        *-sunos*) host=solaris ;;
-        *-linux*)   host=linux ;;
-        *-freebsd*) host=freebsd ;;
-        *)          host=`uname | tr A-Z a-z` ;;
+        *-sunos*   ) host=solaris ;;
+        *-linux*   ) host=linux   ;;
+        *-freebsd* ) host=freebsd ;;
+        *          ) host=`uname | tr A-Z a-z` ;;
     esac
 
     #   build live streaming libs first
@@ -161,8 +161,8 @@ AutoReqProv:  no
     #   fix sloppy library defs for selected platforms
     ARCH_LIB=`grep '^ARCH_LIB' config.mak | \
         sed -e 's;^ARCH_LIB[ \t]*=[ \t]*\(.*\);\1;'`
-    case "%{l_target}" in
-        *-solaris*)
+    case "%{l_platform -t}" in
+        *-sunos* )
             if echo $ARCH_LIB | grep '\-pthread[^s]'; then
                 ARCH_LIB=`grep '^ARCH_LIB' config.mak | \
                     sed -e 's;^ARCH_LIB[ \t]*=[ \t]*\(.*\)-pthread[^s]\(.*\);\1 -pthreads \2 -ldl -lrt;'`

@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030723
+Release:      20030918
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdkee-%{V_sunjava}-solsparc.sh
@@ -50,8 +50,8 @@ Source2:      rc.j2ee
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, j2se, tar, gzip
-PreReq:       OpenPKG, openpkg >= 20030718, j2se
+BuildPreReq:  OpenPKG, openpkg >= 20030909, j2se, tar, gzip
+PreReq:       OpenPKG, openpkg >= 20030909, j2se
 AutoReq:      no
 AutoReqProv:  no
 
@@ -88,7 +88,7 @@ AutoReqProv:  no
     #   unpack vendor distribution
     ( umask 022
       cd $RPM_BUILD_ROOT%{l_prefix}/libexec
-      case "%{l_target}" in
+      case "%{l_platform -t}" in
           ix86-freebsd[45]* )
               %{l_gzip} -d -c %{SOURCE j2sdkee-%{V_sunjava}-linux.tar.gz} |\
                   %{l_tar} xf -
@@ -103,12 +103,12 @@ AutoReqProv:  no
                   %{l_tar} xf -
               mv j2sdkee%{V_filesys} j2ee
               ;;
-          sparc64-solaris2.[6-9]* )
+          sparc64-sunos5.[6-9]* )
               echo "yes" | sh %{SOURCE j2sdkee-%{V_sunjava}-solsparc.sh} >/dev/null
               mv j2sdkee%{V_filesys} j2ee
               ;;
           * )
-              echo "Sorry, unsupported architecture '%{l_target}'" 1>&2
+              echo "Sorry, unsupported architecture '%{l_platform -t}'" 1>&2
               exit 1
               ;;
       esac

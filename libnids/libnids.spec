@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20030609
+Release:      20030918
 
 #   list of sources
 Source0:      http://www.packetfactory.net/projects/libnids/dist/libnids-%{version}.tar.gz
@@ -46,8 +46,8 @@ Patch0:       libnids.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libnet, libpcap, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, libnet, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20030909, libnet, libpcap, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030909, libnet, libpcap
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %build
     define="LIBNET_LIL_ENDIAN"
-    case "%{l_target}" in
+    case "%{l_platform -p}" in
         sparc*-* ) define="LIBNET_BIG_ENDIAN" ;;
         *68*-*   ) define="LIBNET_BIG_ENDIAN" ;;
     esac

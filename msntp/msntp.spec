@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      OSS-style
 Version:      1.6
-Release:      20030828
+Release:      20030918
 
 #   package options
 %option       with_fsl    yes
@@ -47,8 +47,8 @@ Patch0:       msntp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909
+PreReq:       OpenPKG, openpkg >= 20030909
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -69,8 +69,8 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}"
     LDFLAGS="%{l_fsl_ldflags}"
     LIBS="%{l_fsl_libs} -lm"
-    case "%{l_target}" in
-        *-solaris* ) LIBS="$LIBS -lsocket -lnsl" ;;
+    case "%{l_platform -t}" in
+        *-sunos* ) LIBS="$LIBS -lsocket -lnsl" ;;
     esac
     %{l_make} %{l_mflags -O} \
          CC="$CC" \

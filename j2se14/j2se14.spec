@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030723
+Release:      20030918
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-linux-i586.bin
@@ -52,8 +52,8 @@ Source3:      rc.j2se14
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030909
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 Provides:     JDK, JRE
@@ -79,19 +79,19 @@ Conflicts:    j2se
     pkgfile=""
     suppfile=""
     pkgdir=%{V_filesys}
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         ix86-linux2.[2-5]* | ix86-freebsd[45]* )
             pkgfile="%{SOURCE j2sdk-%{V_sunjava}-linux-i586.bin}"
             pkgdir="j2sdk%{V_filesys}"
             ;;
-        sparc64-solaris2.[6-9]*)
+        sparc64-sunos5.[6-9]* )
             pkgfile="%{SOURCE j2sdk-%{V_sunjava}-solaris-sparc.sh}"
             suppfile="%{SOURCE j2sdk-%{V_sunjava}-solaris-sparcv9.sh}"
             pkgdir="j2sdk%{V_filesys}"
             ;;
     esac
     if [ ".$pkgfile" = . ]; then
-        echo "Sorry, unsupported architecture '%{l_target}'" 1>&2
+        echo "Sorry, unsupported architecture '%{l_platform -t}'" 1>&2
         exit 1
     fi
 
@@ -107,12 +107,12 @@ Conflicts:    j2se
     #   unpack vendor distribution
     (   umask 022
         cd $RPM_BUILD_ROOT%{l_prefix}/libexec
-        case "%{l_target}" in
+        case "%{l_platform -t}" in
             ix86-linux2.[2-5]* | ix86-freebsd4* )
                 echo "yes" | sh $pkgfile \
                     >$RPM_BUILD_ROOT%{l_prefix}/share/j2se14/doc/COPYING.32
                 ;;
-            sparc64-solaris2.[6-9]*)
+            sparc64-sunos5.[6-9]* )
                 echo "yes" | sh $pkgfile \
                     >$RPM_BUILD_ROOT%{l_prefix}/share/j2se14/doc/COPYING.32
                 echo "yes" | sh $suppfile \
@@ -127,8 +127,8 @@ Conflicts:    j2se
         find . -type f -print | xargs chmod u+w
         cd $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/jre/bin
         find . -type f -print | xargs chmod u+w
-        case "%{l_target}" in
-            sparc64-solaris2.[6-9]*)
+        case "%{l_platform -t}" in
+            sparc64-sunos5.[6-9]* )
                 cd $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/bin/sparcv9
                 find . -type f -print | xargs chmod u+w
                 cd $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/jre/bin/sparcv9
@@ -138,7 +138,7 @@ Conflicts:    j2se
     ) || exit $?
 
     #   optionally brand ELF binaries (FreeBSD only)
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         ix86-freebsd4* )
             brandelf -t Linux \
                 `find $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/bin/ -type f -print` \

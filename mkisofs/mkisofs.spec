@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      %{V_mkisofs}
-Release:      20030731
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{V_cdrtools}.tar.gz
@@ -45,8 +45,8 @@ Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{V_cdrtools}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,7 +60,7 @@ AutoReqProv:  no
     %setup -q -n cdrtools-%{V_cdrtools}
 
 %build
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* )
             arch=`uname -m`
             if [ ".$arch" != .i386 -a ! -f RULES/$arch-freebsd-cc.rul ]; then

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      0.9.2
-Release:      20030813
+Release:      20030918
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQLCC/mysqlcc-%{version}-src.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQLCC/m
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030909, X11
 BuildPreReq:  mysql, qt, zlib
 PreReq:       mysql, qt, zlib
 AutoReq:      no
@@ -63,17 +63,11 @@ AutoReqProv:  no
 
 %build
     #   translate target names into qmake system types
-    case "%{l_target}" in
-        *-freebsd*) host=freebsd-g++
-            LIBS="-lm"
-            ;;
-        *-linux*)   host=linux-g++
-            LIBS="-lm"
-            ;;
-        *-solaris*) host=solaris-g++
-            LIBS="-lm -lnsl -lsocket"
-            ;;
-        *)          host=`uname | tr A-Z a-z`-g++ ;;
+    case "%{l_platform -t}" in
+        *-freebsd* ) host=freebsd-g++; LIBS="-lm" ;;
+        *-linux*   ) host=linux-g++;   LIBS="-lm" ;;
+        *-sunos*   ) host=solaris-g++; LIBS="-lm -lnsl -lsocket" ;;
+        *          ) host=`uname | tr A-Z a-z`-g++ ;;
     esac
     echo "ac_cv_host=\"$host\"" >./config.cache
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        KDE
 License:      GPL
 Version:      3.1.2
-Release:      20030905
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
@@ -42,8 +42,8 @@ Source1:      kde-qt.pc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20030909, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -83,11 +83,11 @@ AutoReqProv:  no
     export QTDIR=`pwd`
 
     #   determine target platform for building
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) oscomp="freebsd-g++"  ;;
         *-linux*   ) oscomp="linux-g++"    ;;
-        *-solaris* ) oscomp="solaris-g++"  ;;
-        * ) echo "platform %{l_target} not supported" 2>&1; exit 1 ;;
+        *-sunos*   ) oscomp="solaris-g++"  ;;
+        * ) echo "platform %{l_platform -t} not supported" 2>&1; exit 1 ;;
     esac
 
     #   configure Qt for target platform
