@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040401
+%define       V_openpkg  20040403
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -206,7 +206,7 @@ Provides:     openpkg = 2.0.0-2.0.0
     prog openpkg:tar = {
         version   = %{V_tar}
         url       = ftp://alpha.gnu.org/gnu/tar/
-        regex     = tar-(\d+\.\d+\d.(2\d|9[4-9]))\.tar\.gz
+        regex     = tar-(\d+\.\d+\d\.(2\d|9[4-9]))\.tar\.gz
     }
     prog openpkg:zlib = {
         version   = %{V_zlib}
