@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
-Version:      4.0.14
-Release:      20020306
+Version:      4.1.24
+Release:      20020916
 
 #   list of sources
-Source0:      http://www.sleepycat.com/update/%{version}/db-%{version}.tar.gz
+Source0:      http://www.sleepycat.com/update/snapshot/db-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
