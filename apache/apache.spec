@@ -44,7 +44,7 @@
 %define       V_mod_auth_ldap      2.4.2
 %define       V_mod_auth_radius    1.5.7
 %define       V_mod_auth_mysql     2.9.0
-%define       V_mod_gzip           1.3.19.1a
+%define       V_mod_gzip           1.3.26.1a
 %define       V_mod_fastcgi        2.4.2
 %define       V_mod_throttle       312
 %define       V_mod_access_referer 1.0.2
@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20050309
+Release:      20050325
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -188,7 +188,7 @@ Source4:      http://www.webdav.org/mod_dav/mod_dav-%{V_mod_dav}.tar.gz
 Source5:      http://download.tangent.org/mod_layout-%{V_mod_layout}.tar.gz
 Source6:      http://www.cri.ensmp.fr/~coelho/mod_macro/mod_macro-%{V_mod_macro}.tar.gz
 Source7:      http://pam.sourceforge.net/mod_auth_pam/dist/mod_auth_pam.tar.gz
-Source8:      http://www.remotecommunications.com/apache/mod_gzip/src/%{V_mod_gzip}/mod_gzip.c
+Source8:      http://osdn.dl.sourceforge.net/sourceforge/mod-gzip/mod_gzip-%{V_mod_gzip}.tgz
 Source9:      http://www.fastcgi.com/dist/mod_fastcgi-%{V_mod_fastcgi}.tar.gz
 Source10:     http://www.snert.com/Software/mod_throttle/mod_throttle%{V_mod_throttle}.tgz
 Source11:     http://osdn.dl.sourceforge.net/accessreferer/mod_access_referer-%{V_mod_access_referer}.tar.gz
@@ -415,6 +415,11 @@ AutoReqProv:  no
         url       = http://www.webdav.org/mod_dav/
         regex     = mod_dav-(__VER__)\.tar\.gz
     }
+    prog apache:mod_gzip = {
+        version   = %{V_mod_gzip}
+        url       = http://prdownloads.sourceforge.net/mod-gzip/
+        regex     = mod_gzip-(__VER__)\.tgz
+    }
     prog apache:mod_fastcgi = {
         version   = %{V_mod_fastcgi}
         url       = http://www.fastcgi.com/dist/
@@ -533,6 +538,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_auth_pam}" == "yes"
     %setup -q -T -D -a 7
+%endif
+%if "%{with_mod_gzip}" == "yes"
+    %setup -q -T -D -a 8
 %endif
 %if "%{with_mod_fastcgi}" == "yes"
     %setup -q -T -D -a 9
@@ -929,9 +937,13 @@ AutoReqProv:  no
         mod_auth_mysql.c \
         apache_%{V_apache}/src/modules/extra/
 %endif
+
     #   optionally prepare mod_gzip
 %if "%{with_mod_gzip}" == "yes"
-    cp %{SOURCE mod_gzip.c} apache_%{V_apache}/src/modules/extra/
+    ( cd mod_gzip-%{V_mod_gzip}
+      mkdir ../apache_%{V_apache}/src/modules/gzip
+      cp -rp * ../apache_%{V_apache}/src/modules/gzip/
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_fastcgi
@@ -1134,7 +1146,7 @@ AutoReqProv:  no
           --activate-module=src/modules/extra/mod_auth_mysql.o \
 %endif
 %if "%{with_mod_gzip}" == "yes"
-          --activate-module=src/modules/extra/mod_gzip.o \
+          --activate-module=src/modules/gzip/libgzip.a \
 %endif
 %if "%{with_mod_fastcgi}" == "yes"
           --activate-module=src/modules/fastcgi/libfastcgi.a \
