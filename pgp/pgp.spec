@@ -51,43 +51,53 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    ...
+    PGP (Pretty Good Privacy) is a public key encryption program
+    originally written by Phil Zimmermann in 1991.
 
 %prep
+    %setup -c -n pgp-%{V_long}
     rm -rf pgpsrc pgp-%{V_long}
     %{l_gzip} -d -c %{SOURCE pgpsrc%{V_strip}unix.tar.gz} | %{l_tar} xf -
     %{l_gzip} -d -c pgpsrc%{V_strip}unix.tar.gz | %{l_tar} xf -
-    mv pgpsrc pgp-%{V_long}
-    cd pgp-%{V_long}
+    cd pgpsrc
     %{l_patch} -p0 <%{SOURCE pgpsrc%{V_strip}unix.patch}
 
 %build
-    cd pgp-%{V_long}
+    cd pgpsrc
     ( cd libs/pfl
       CC="%{l_cc}" CFLAGS="%{l_cflags -O}" ./configure
-      %{l_make} %{l_mflags} OPT=%{l_cflags -O} DEBUG=0
+      %{l_make} %{l_mflags} OPT="%{l_cflags -O}" DEBUG=0
     )
     ( cd libs/pgpcdk
       CC="%{l_cc}" CFLAGS="%{l_cflags -O}" ./configure
       %{l_make} %{l_mflags} headers
-      %{l_make} %{l_mflags} OPT=%{l_cflags -O} DEBUG=0
+      %{l_make} %{l_mflags} OPT="%{l_cflags -O}" DEBUG=0
     )
     ( cd clients/pgp/shared
       CC="%{l_cc}" CFLAGS="%{l_cflags -O}" ./configure
-      %{l_make} %{l_mflags} OPT=%{l_cflags -O} DEBUG=0
+      %{l_make} %{l_mflags} OPT="%{l_cflags -O}" DEBUG=0
     )
     ( cd clients/pgp/cmdline
-      CC="%{l_cc}" CFLAGS="%{l_cflags -O}" ./configure
-      %{l_make} %{l_mflags} OPT=%{l_cflags -O} DEBUG=0
+      CFLAGS="%{l_cflags -O}"
+      case "%{l_target}" in
+          *-freebsd* ) CFLAGS="$CFLAGS -pthread" ;;
+      esac
+      CC="%{l_cc}" CFLAGS="$CFLAGS" LIBS="$LIBS" ./configure
+      %{l_make} %{l_mflags} OPT="%{l_cflags -O}" DEBUG=0
     )
 
 %install
-    exit 0
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    ( cd pgpsrc/clients/pgp/cmdline
+      %{l_shtool} install -c -s -m 755 \
+          pgp $RPM_BUILD_ROOT%{l_prefix}/bin/
+      %{l_shtool} install -c -m 644 \
+          packaging/pgp-*/man/man1/pgp.1 \
+          $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    )
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
