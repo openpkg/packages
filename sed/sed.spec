@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      GPL
-Version:      4.1.2
-Release:      20050120
+Version:      4.1.4
+Release:      20050129
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
@@ -55,7 +55,6 @@ AutoReqProv:  no
 
 %track
     prog sed = {
-        comment   = "msvb: 4.1.3: Build succeeds, but sed(1) fails with a segfault at runtime with some substitutions."
         version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/sed/
         regex     = sed-(__VER__)\.tar\.gz
