@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      MIT/X11-style
-Version:      1.95.5
-Release:      20030115
+Version:      1.95.6
+Release:      20030126
 
 #   list of sources
 Source0:      http://download.sourceforge.net/expat/expat-%{version}.tar.gz
