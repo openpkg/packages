@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Shell
 License:      GPL
-Version:      2.05a
-Release:      20020416
+Version:      2.05b
+Release:      20020718
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{version}.tar.gz
