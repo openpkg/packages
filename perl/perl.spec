@@ -57,10 +57,10 @@ Source18:     http://www.cpan.org/modules/by-module/WWW/libwww-perl-5.53.tar.gz
 Source19:     http://www.cpan.org/modules/by-module/Image/Image-Info-1.07.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/Alias/Alias-2.32.tar.gz
 Source21:     http://www.cpan.org/modules/by-module/Archive/Archive-Tar-0.22.tar.gz
-Source22:     http://www.cpan.org/modules/by-module/Expect/Expect-1.11.tar.gz
+Source22:     http://www.cpan.org/modules/by-module/Expect/Expect-1.12.tar.gz
 Source23:     http://www.cpan.org/modules/by-module/IPC/IPC-Shareable-0.60.tar.gz
 Source24:     http://www.cpan.org/modules/by-module/Image/Image-Size-2.94.tar.gz
-Source25:     http://www.cpan.org/modules/by-module/Inline/Inline-0.42.tar.gz
+Source25:     http://www.cpan.org/modules/by-module/Inline/Inline-0.43.tar.gz
 Source26:     http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-0.78.tar.gz
 Source27:     http://www.cpan.org/modules/by-module/Set/Set-Scalar-1.09.tar.gz
 Source28:     http://www.cpan.org/modules/by-module/Mail/MailTools-1.15.tar.gz
@@ -144,13 +144,13 @@ AutoReqProv:  no
         MIME-tools-5.411.tar.gz \
         MIME-Base64-2.12.tar.gz \
         libwww-perl-5.53.tar.gz \
-        Image-Info-1.07.tar.gz \
+        Image-Info-1.08.tar.gz \
         Image-Size-2.94.tar.gz \
         Alias-2.32.tar.gz \
         Archive-Tar-0.22.tar.gz \
-        Expect-1.11.tar.gz \
+        Expect-1.12.tar.gz \
         IPC-Shareable-0.60.tar.gz \
-        Inline-0.42.tar.gz \
+        Inline-0.43.tar.gz \
         Mail-Sendmail-0.78.tar.gz \
         MailTools-1.15.tar.gz \
         Date-Calc-4.3.tar.gz; \
