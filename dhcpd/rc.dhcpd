@@ -16,10 +16,16 @@
 
 %common
     dhcpd_pidfile="@l_prefix@/var/dhcpd/dhcpd.pid"
+    dhcpd_leases="@l_prefix@/var/dhcpd/dhcpd.leases"
     dhcpd_signal () {
         [ -f $dhcpd_pidfile ] && kill -$1 `cat $dhcpd_pidfile`
     }
     dhcpd_start () {
+        if [ ! -f $dhcpd_leases ]; then
+            touch $dhcpd_leases
+            chmod 644 $dhcpd_leases
+            chown @l_susr@:@l_mgrp@ $dhcpd_leases
+        fi
         local cmd="@l_prefix@/sbin/dhcpd"
         cmd="$cmd $dhcpd_flags"
         echo ".$dhcpd_flags" | grep -- -p >/dev/null 2>&1
