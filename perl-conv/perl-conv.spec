@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030123
-Release:      20030123
+Version:      20030130
+Release:      20030130
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
@@ -66,7 +66,6 @@ AutoReqProv:  no
     - Convert::EBCDIC (%{V_convert_ebcdic})
     - Convert::Scalar (%{V_convert_scalar})
     - Convert::Units (%{V_convert_units})
-    - Convert::UU (%{V_convert_uu})
     - Convert::UUlib (%{V_convert_uulib})
 
 %prep

@@ -47,8 +47,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030129
-Release:      20030129
+Version:      20030130
+Release:      20030130
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
@@ -75,19 +75,19 @@ AutoReqProv:  no
 
 %description
     Perl modules for general utility usage:
-    - Alias                       (%{V_alias})
-    - Class::Loader               (%{V_class_loader})
-    - Class::MakeMethods          (%{V_class_makemethods})
-    - Class::MethodMaker          (%{V_class_methodmaker})
-    - Class::ReturnValue          (%{V_class_returnvalue})
-    - Devel::StackTrace           (%{V_devel_stacktrace})
-    - Attribute::Handlers         (%{V_attribute_handlers})
-    - Params::Validate            (%{V_params_validate})
-    - Class::Data::Inheritable    (%{V_class_data_inheritable})
-    - Exception::Class            (%{V_exception_class})
-    - Object::Realize::Later      (%{V_object_realize_later})
-    - Class::Container            (%{V_class_container})
-    - Cache::Cache                (%{V_cache_cache})
+    - Alias (%{V_alias})
+    - Class::Loader (%{V_class_loader})
+    - Class::MakeMethods (%{V_class_makemethods})
+    - Class::MethodMaker (%{V_class_methodmaker})
+    - Class::ReturnValue (%{V_class_returnvalue})
+    - Devel::StackTrace (%{V_devel_stacktrace})
+    - Attribute::Handlers (%{V_attribute_handlers})
+    - Params::Validate (%{V_params_validate})
+    - Class::Data::Inheritable (%{V_class_data_inheritable})
+    - Exception::Class (%{V_exception_class})
+    - Object::Realize::Later (%{V_object_realize_later})
+    - Class::Container (%{V_class_container})
+    - Cache::Cache (%{V_cache_cache})
 
 %prep
     %setup0  -q -c
