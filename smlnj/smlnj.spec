@@ -31,10 +31,10 @@ Vendor:       University of Chicago
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Languages
+Group:        Language
 License:      BSD-like
 Version:      110.44
-Release:      20040207
+Release:      20040209
 
 #   package options
 %option       with_x11  no

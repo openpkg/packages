@@ -31,10 +31,10 @@ Vendor:       Brian Harvey
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Interpreter
+Group:        Language
 License:      GPL
 Version:      5.3
-Release:      20040207
+Release:      20040209
 
 #   list of sources
 Source0:      ftp://anarres.cs.berkeley.edu/pub/ucblogo/ucblogo-%{version}.tar.gz
