@@ -45,7 +45,7 @@
 %define       V_soap_lite            0.60a
 %define       V_soap_lite_smartproxy 0.11
 %define       V_soap_payload         1.02
-%define       V_www_mechanize        0.74
+%define       V_www_mechanize        0.76
 
 #   package information
 Name:         perl-www
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040407
+Release:      20040408
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
