@@ -26,17 +26,17 @@
 #   package information
 Name:         audiofile
 Summary:      Library to handle various audio file formats
-URL:          http://oss.sgi.com/projects/audiofile/
-Vendor:       SGI
+URL:          http://www.68k.org/~michael/audiofile/
+Vendor:       SGI, Michael Pruett
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      LGPL
 Version:      0.2.4
-Release:      20030926
+Release:      20031010
 
 #   list of sources
-Source0:      ftp://oss.sgi.com/projects/audiofile/download/audiofile-%{version}.tar.gz
+Source0:      http://www.68k.org/~michael/audiofile/audiofile-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
