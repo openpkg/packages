@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
-Version:      2.1.11
-Release:      20030201
+Version:      2.1.12
+Release:      20030204
 
 #   package options
 %option       with_fsl    no
