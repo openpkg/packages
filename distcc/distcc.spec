@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.18.3
-Release:      20041207
+Release:      20050124
 
 #   package option
 %option       with_x11 no
@@ -85,7 +85,6 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --sysconfdir=%{l_prefix}/etc/distcc \
 %if "%{with_x11}" == "yes"
         --with-gtk \
 %endif
