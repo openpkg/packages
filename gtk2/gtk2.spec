@@ -40,7 +40,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20030613
+Release:      20030709
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
@@ -174,6 +174,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so.*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/gtk2/immodules/*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/*-[0-9][0-9.]*
 
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
