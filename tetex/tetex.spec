@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20030428
+Release:      20030614
 
 #   package options
 %option       with_x11  no
@@ -171,6 +171,7 @@ AutoReqProv:  no
           -e "s;$RPM_BUILD_ROOT%{l_prefix};%{l_prefix};" \
           `find . -type f -print`
       eval "make all"
+      %{l_shtool} subst -e 's;readlink;tetex-readlink;g' mktexlsr
     )
 
     #   build the sources
@@ -185,6 +186,12 @@ AutoReqProv:  no
     #   for make. Instead we work-around via $PATH. The redundant
     #   "eval" around the call is just to shut-up speclint)
     eval "make install"
+
+    #   readlink utility conflicts with readlink from coreutils
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/readlink \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/tetex-readlink
+    mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/readlink.1 \
+       $RPM_BUILD_ROOT%{l_prefix}/man/man1/tetex-readlink.1
 
     #   perform manual steps for installing XMLTeX
     ( TEXMFMAIN="$RPM_BUILD_ROOT%{l_prefix}/share/texmf"
@@ -210,16 +217,6 @@ AutoReqProv:  no
     %{l_shtool} subst -s -v \
         -e "s;$RPM_BUILD_ROOT%{l_prefix};%{l_prefix};g" \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/*.1
-
-    #   readlink utility conflicts with readlink from coreutils
-    mv $RPM_BUILD_ROOT%{l_prefix}/bin/readlink \
-       $RPM_BUILD_ROOT%{l_prefix}/bin/tetex-readlink
-    mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/readlink.1 \
-       $RPM_BUILD_ROOT%{l_prefix}/man/man1/tetex-readlink.1
-    %{l_shtool} subst \
-        -e 's;readlink;tetex-readlink;g' \
-       $RPM_BUILD_ROOT%{l_prefix}/bin/mktexlsr \
-       $RPM_BUILD_ROOT%{l_prefix}/bin/texhash
 
     #   cleanup the installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/install-info
