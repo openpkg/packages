@@ -33,10 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      GPL
 Version:      1.2.7
-Release:      20030424
+Release:      20030503
 
 #   list of sources
-Source0:      ftp://ftp.xmms.org/xmms/1.2.x/xmms-%{version}.tar.bz2
+Source0:      http://xmms.org/files/1.2.x/xmms-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}

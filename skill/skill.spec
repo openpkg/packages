@@ -26,17 +26,17 @@
 #   package information
 Name:         skill
 Summary:      Super-Kill
-URL:          ftp://jaguar.cs.utah.edu/pub/skill/
+URL:          ftp://fast.cs.utah.edu/pub/skill/
 Vendor:       Jeff Forys
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      4.1
-Release:      20030423
+Release:      20030503
 
 #   list of sources
-Source0:      ftp://jaguar.cs.utah.edu/pub/skill/skill-%{version}.tgz
+Source0:      ftp://fast.cs.utah.edu/pub/skill/skill-%{version}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
