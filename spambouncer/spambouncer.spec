@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.8.20040204
-Release:      20040209
+Version:      1.9.20040628
+Release:      20040705
 
 #   list of sources
 Source0:      http://www.spambouncer.org/sb.tar.Z
@@ -57,7 +57,7 @@ AutoReqProv:  no
     prog spambouncer = {
         disabled
         comment   = "rse: non-versioned distribution file only"
-        version   = 1.7
+        version   = 1.9
         url       = http://www.spambouncer.org/
         regex     = sb.tar.Z
     }
