@@ -29,7 +29,7 @@
 %define       V_xml_libxslt          1.51
 %define       V_xml_simple           1.08
 %define       V_xml_namespacesupport 1.08
-%define       V_xml_sax              0.10
+%define       V_xml_sax              0.11
 %define       V_xml_xslt             0.40
 %define       V_xml_twig             3.05
 %define       V_xml_xpath            1.12
@@ -49,8 +49,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020831
-Release:      20020831
+Version:      20020904
+Release:      20020904
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/XML/XML-Parser-%{V_xml_parser}.tar.gz
