@@ -31,8 +31,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
-Version:      1.2.1
-Release:      20020728
+Version:      1.2.2
+Release:      20021223
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/mm/mm-%{version}.tar.gz
