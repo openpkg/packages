@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
 Version:      4.2.6
-Release:      20030405
+Release:      20030406
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/xboard/xboard-%{version}.tar.gz
@@ -51,7 +51,9 @@ AutoReqProv:  no
     chessboard on the screen, accepts moves made with the mouse,
     and loads and saves games in Portable Game Notation (PGN).
     It serves as a front end for many different chess services
-    including chess engines and chess servers.
+    including chess engines and chess servers. This version is
+    patched to start GNU chess 5.XX (gnuchess not gnuchessx)
+    when launched with no server options.
 
 %prep
     %setup -q
