@@ -23,6 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
+# FIXME        ps   nfs_args not found in FreeBSD 5.0-CURRENT
+
 #   package information
 Name:         amd
 Summary:      Auto-Mounting Daemon
