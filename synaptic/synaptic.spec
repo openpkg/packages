@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      0.53.3
-Release:      20040903
+Release:      20041001
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/synaptic/synaptic-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       synaptic.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040217, X11, gtk, libglade, apt, gcc, make, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040217, X11, gtk, libglade, apt, gcc, make, pkgconfig, perl, perl-xml
 PreReq:       OpenPKG, openpkg >= 20040217, X11, gtk, libglade, apt
 AutoReq:      no
 AutoReqProv:  no
