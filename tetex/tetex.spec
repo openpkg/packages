@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20030305
+Release:      20030423
 
 #   package options
 %option       with_x11  no
@@ -191,7 +191,7 @@ AutoReqProv:  no
       cd $RPM_BUILD_ROOT%{l_prefix}/share/texmf/web2c
       $RPM_BUILD_ROOT%{l_prefix}/bin/tex -ini "&latex" xmltex.ini
       $RPM_BUILD_ROOT%{l_prefix}/bin/pdftex -ini "&pdflatex" pdfxmltex.ini
-	  $RPM_BUILD_ROOT%{l_prefix}/bin/mktexlsr
+      $RPM_BUILD_ROOT%{l_prefix}/bin/mktexlsr
       ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
         ln -s tex xmltex
         ln -s pdftex pdfxmltex
