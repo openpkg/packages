@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      ASF
-Version:      2.0.42
-Release:      20020925
+Version:      2.0.43
+Release:      20021004
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
@@ -79,9 +79,6 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    rm $RPM_BUILD_ROOT%{l_prefix}/lib/libexpat.a \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/libexpat.la \
-       $RPM_BUILD_ROOT%{l_prefix}/include/apache2/expat.h
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
