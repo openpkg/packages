@@ -34,10 +34,10 @@ Class:        BASE
 Group:        Converter
 License:      MIT/X11-style
 Version:      1.95.7
-Release:      20040207
+Release:      20040524
 
 #   list of sources
-Source0:      http://download.sourceforge.net/expat/expat-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/expat/expat-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog expat = {
         version   = %{version}
-        url       = http://download.sourceforge.net/expat/
+        url       = http://prdownloads.sourceforge.net/expat/
         regex     = expat-(__VER__)\.tar\.gz
     }
 

@@ -34,10 +34,10 @@ Class:        PLUS
 Group:        SGML
 License:      GPL
 Version:      1.3.2
-Release:      20040207
+Release:      20040524
 
 #   list of sources
-Source0:      http://download.sourceforge.net/openjade/openjade-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/openjade/openjade-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog openjade = {
         version   = %{version}
-        url       = http://download.sourceforge.net/openjade/
+        url       = http://prdownloads.sourceforge.net/openjade/
         regex     = openjade-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
