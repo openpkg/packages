@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_gtk_perl   0.7008
+%define       V_gtk_perl   0.7009
 
 #   package information
 Name:         perl-gtk
@@ -35,8 +35,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030409
-Release:      20030409
+Version:      20030630
+Release:      20030630
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Gtk/Gtk-Perl-%{V_gtk_perl}.tar.gz
