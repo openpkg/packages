@@ -30,7 +30,7 @@
 #   package information
 Name:         unarj
 Summary:      Unpacker for ARJ Format Files
-URL:          http://www.arjsoft.com/arj.htm
+URL:          http://www.arjsoftware.com/
 Vendor:       ARJ Software
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -38,11 +38,11 @@ Class:        PLUS
 Group:        Archiver
 License:      Open Source
 Version:      %{V_base}
-Release:      20040220
+Release:      20050116
 
 #   list of sources
-Source0:      http://http.us.debian.org/debian/pool/non-free/u/unarj/unarj_%{V_base}.orig.tar.gz
-Patch0:       http://http.us.debian.org/debian/pool/non-free/u/unarj/unarj_%{V_base}-%{V_diff}.diff.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/unarj/unarj_%{V_base}.orig.tar.gz
+Patch0:       ftp://ftp.openpkg.org/sources/CPY/unarj/unarj_%{V_base}-%{V_diff}.diff.gz
 Patch1:       unarj.patch
 
 #   build information
@@ -59,12 +59,12 @@ AutoReqProv:  no
 %track
     prog unarj = {
         version   = %{version}
-        url       = http://http.us.debian.org/debian/pool/non-free/u/unarj/
+        url       = ftp://ftp.openpkg.org/sources/CPY/unarj/
         regex     = unarj_(__VER__)\.orig\.tar\.gz
     }
     prog unarj:patch = {
         version   = %{version}-%{V_diff}
-        url       = http://http.us.debian.org/debian/pool/non-free/u/unarj/
+        url       = ftp://ftp.openpkg.org/sources/CPY/unarj/
         regex     = unarj_(__VER__)\.diff\.gz
     }
 
