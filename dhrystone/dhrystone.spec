@@ -26,7 +26,7 @@
 #   package information
 Name:         dhrystone
 Summary:      The Dhrystone CPU Integer Arithmetic Benchmark
-URL:          http://www.dhrystone.org/
+URL:          http://ftp.digital.com/pub/misc/
 Vendor:       Reinhold Weicker
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -69,8 +69,8 @@ AutoReqProv:  no
 %track
     prog dhrystone = {
         version   = %{version}
-        url       = ftp://ftp.dhrystone.org/pub/dhrystone/
-        regex     = dhrystone-(__VER__)\.tar\.gz
+        url       = http://ftp.digital.com/pub/misc/
+        regex     = dhry(__VER__)\.tar\.Z
     }
 
 %prep
