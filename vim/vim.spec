@@ -23,9 +23,15 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
 %define       V_vl  6.1
 %define       V_vs  61
 %define       V_pl  82
+
+#   package options
+%ifndef       with_x11
+%define       with_x11  no
+%endif
 
 #   package information
 Name:         vim
@@ -133,6 +139,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, gzip, patch
 PreReq:       OpenPKG, openpkg >= 20020206
+%if "%{with_x11}" == "yes"
+BuildPreReq:  X11, gtk
+PreReq:       X11, gtk
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -164,9 +174,19 @@ AutoReqProv:  no
           --prefix=%{l_prefix} \
           --enable-max-features \
           --with-tlib=termcap \
-          --enable-gui=auto \
-          --enable-gtk-check \
-          --enable-gnome-check
+%if "%{with_x11}" == "yes"
+          --with-x \
+          --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+          --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+          --enable-gui \
+          --enable-gui=gtk \
+          --with-gtk-prefix=%{l_prefix} \
+          --disable-gtktest \
+          --without-gnome
+%else
+          --without-x \
+          --disable-gui
+%endif
       %{l_make} %{l_mflags -O}
     )
 
