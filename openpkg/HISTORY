@@ -2,6 +2,7 @@
 2005
 ====
 
+20050305 upgrade to latest version of GNU config.* scripts
 20050304 upgrade to cURL 7.13.1
 20050224 upgrade to GNU shtool 2.0.1
 20050224 update aux.prereq.sh for OpenPKG 2.3's list of platforms
