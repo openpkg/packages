@@ -32,7 +32,7 @@
 
 %start -u @l_susr@
     rcService pb4sd enable yes || exit 0
-    rcService pb4sd active no && exit 0
+    rcService pb4sd active yes && exit 0
     pb4sd_popserver="${POP_type:-qpopper}"
     pb4sd_infile="${POP_logfile:-@l_prefix@/var/qpopper/qpopper.log}"
     @l_prefix@/sbin/pb4sd \
