@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      2.1.13
-Release:      20030530
+Release:      20030609
 
 #   package options
 %option       with_vhost_hack  no

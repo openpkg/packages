@@ -26,6 +26,18 @@ ident (pop3d)/.+ q{
     }
 };
 
+ident (timsieved)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/imapd/log/timsieved.log",
+            append=1, perm=0644
+        )
+    }
+};
+
 ident (lmtpd)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
