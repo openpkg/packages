@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        X11
 License:      BSD-style
-Version:      3.8.1
-Release:      20020912
+Version:      3.8.2
+Release:      20021115
 
 #   list of sources
 Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tar.gz
-Patch0:       dxpc.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +53,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
