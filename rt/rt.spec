@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
 %define       V_real         2-0-15
 %define       V_here         2.0.15
 %define       V_log_dispatch 2.01
@@ -35,11 +36,11 @@ Summary:      Request Tracker
 URL:          http://www.fsck.com/projects/rt/
 Vendor:       Fsck
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030129
+Release:      20030202
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dispatch}.tar.gz
