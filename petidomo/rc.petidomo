@@ -10,10 +10,8 @@
     petidomo_log_minsize="1M"
     petidomo_log_complevel="9"
 
-%daily -u @l_rusr@
+%daily -u @l_susr@
     opServiceEnabled petidomo || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n${petidomo_log_numfiles} -s${petidomo_log_minsize} -d \
         -z${petidomo_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
