@@ -1,3 +1,4 @@
+Index: config.guess
 --- config.guess.orig	Thu Jan 30 23:32:36 2003
 +++ config.guess	Wed Feb  5 09:54:43 2003
 @@ -189,7 +189,7 @@
@@ -21,9 +22,10 @@ Index: gcc/config/i386/sol2.h
  
  /* The Solaris assembler wants a .local for non-exported aliases.  */
  #define ASM_OUTPUT_DEF_FROM_DECLS(FILE, DECL, TARGET)	\
+Index: gcc/system.h
 --- gcc/system.h.orig	2003-08-23 20:03:05.000000000 +0200
 +++ gcc/system.h	2003-09-03 20:02:11.000000000 +0200
-@@ -315,10 +315,6 @@
+@@ -319,10 +319,6 @@
  extern char *strstr (const char *, const char *);
  #endif
  
@@ -37,7 +39,7 @@ Index: gcc/config/i386/sol2.h
 Index: gcc/config/alpha/osf.h
 --- gcc/config/alpha/osf.h.orig	2003-12-12 02:19:23.000000000 +0100
 +++ gcc/config/alpha/osf.h	2004-04-26 21:25:14.000000000 +0200
-@@ -79,7 +79,7 @@
+@@ -78,7 +78,7 @@
     constructor and call-frame data structures are not accidentally
     overridden.  */
  #define LINK_SPEC  \
