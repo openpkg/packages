@@ -31,7 +31,7 @@
 %define       V_dbd_sprite     0.47
 %define       V_dbd_sqlite     0.31
 %define       V_dbd_mysql      2.9003
-%define       V_dbd_pgsql      1.31
+%define       V_dbd_pgsql      1.32
 %define       V_dbd_oracle     1.15
 %define       V_dbd_odbc       1.07
 
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040224
+Release:      20040226
 
 #   package options
 %option       with_dbd_mysql   no
@@ -64,7 +64,6 @@ Source5:      http://www.cpan.org/modules/by-module/DBD/DBD-mysql-%{V_dbd_mysql}
 Source6:      http://www.cpan.org/modules/by-module/DBD/DBD-Pg-%{V_dbd_pgsql}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracle}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/DBD/DBD-ODBC-%{V_dbd_odbc}.tar.gz
-Patch0:       perl-dbi.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -159,7 +158,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
-    %patch -p0
 
 %build
 
@@ -184,7 +182,10 @@ AutoReqProv:  no
 %if "%{with_dbd_pgsql}" == "yes"
     #   build DBD::Pg
     ( cd DBD-Pg-%{V_dbd_pgsql}
-      %{l_shtool} subst -e 's;-lpq;-lpq -lssl -lcrypto -lcrypt;' Makefile.PL
+      %{l_shtool} subst \
+          -e 's;/include;/include/postgresql;' \
+          -e 's;-lpq;-lpq -lssl -lcrypto -lcrypt;' \
+          Makefile.PL
       POSTGRES_HOME=%{l_prefix}
       export POSTGRES_HOME
     ) || exit $?
