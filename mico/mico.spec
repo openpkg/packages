@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.10
-Release:      20030613
+Release:      20030627
 
 #   package options
 %option       with_ssl      no
@@ -85,7 +85,8 @@ AutoReqProv:  no
 %endif
     CPPFLAGS="%{l_cppflags}"
     LDFLAGS="%{l_ldflags}"
-    export CC CXX CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
+    JAVAC=no
+    export CC CXX CFLAGS CXXFLAGS CPPFLAGS LDFLAGS JAVAC
     ./configure \
         --prefix=%{l_prefix} \
 %if "%{with_ssl}" == "yes"
@@ -102,7 +103,7 @@ AutoReqProv:  no
 %endif
         --disable-mini-stl \
         --disable-shared
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
