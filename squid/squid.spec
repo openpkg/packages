@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20050129
+Release:      20050206
 
 #   package options
 %option       with_fsl   yes
@@ -117,6 +117,7 @@ AutoReqProv:  no
         -e 's;wbinfo;%{l_prefix}/bin/wbinfo;' \
         helpers/external_acl/wbinfo_group/wbinfo_group.pl
 %endif
+    find . -name "*.orig" -print | xargs rm -f
 
 %build
     #   configure package
@@ -178,7 +179,6 @@ AutoReqProv:  no
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/Run*
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/RunCache
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/etc/squid/*.default
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/etc/squid/*.orig
 %if "%{with_snmp}" != "yes"
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/squid/mib.txt
 %endif
