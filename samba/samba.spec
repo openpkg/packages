@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.4
-Release:      20040706
+Release:      20040722
 
 #   package options
 %option       with_pam  no
@@ -120,6 +120,7 @@ AutoReqProv:  no
         --with-privatedir=%{l_prefix}/var/samba/run/private \
         --with-swatdir=%{l_prefix}/share/samba \
         --without-included-popt \
+        --with-winbind \
 %if "%{with_acl}" == "yes"
         --with-acl-support \
 %endif
