@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      1.2.14
+Version:      1.2.15
 Release:      20040811
 
 #   package options
@@ -63,7 +63,6 @@ AutoReqProv:  no
 
 %track
     prog icewm = {
-        comment   = "tho 11.8.04: Version 1.2.15 depends on libXrandr, that's not available on all platforms"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/icewm/
         regex     = icewm-(\d+\.\d+\.\d+)\.tar\.gz
@@ -118,7 +117,8 @@ AutoReqProv:  no
 %endif
         --enable-corefonts \
         --disable-nls \
-        --disable-xinerama
+        --disable-xinerama \
+        --disable-xrandr
     %{l_make} %{l_mflags -O}
 
 %install
