@@ -72,3 +72,15 @@
  #include <net-snmp/net-snmp-config.h>
  
  #ifdef solaris2
+--- agent/mibgroup/util_funcs.c.dist	2003-08-26 11:37:52.000000000 +0200
++++ agent/mibgroup/util_funcs.c	2003-08-26 11:39:00.000000000 +0200
+@@ -372,6 +372,9 @@
+     int             fd[2][2], i, cnt;
+     char            ctmp[STRMAX], *cptr1, *cptr2, argvs[STRMAX], **argv,
+         **aptr;
++
++    *pid = -1;  /* open_persist_pipe ignores return code but checks *pid */
++
+     /*
+      * Setup our pipes 
+      */
