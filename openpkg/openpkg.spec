@@ -132,6 +132,7 @@ Source60:     uuid.8
 Source61:     uuid.pod
 Source62:     uuid.sh
 Source63:     zlib.patch
+Source64:     curl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -643,6 +644,7 @@ Provides:     OpenPKG
 
     #   build cURL tool
     ( cd curl-%{V_curl}
+      ${l_patch} -p0 <`SOURCE curl.patch`
       sh $shtool subst \
           -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
           configure
