@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030224
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.dest-unreach.org/socat/download/socat-%{version}.tar.bz2
@@ -45,8 +45,10 @@ Source0:      http://www.dest-unreach.org/socat/download/socat-%{version}.tar.bz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, readline, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  readline, openssl
+PreReq:       readline, openssl
 AutoReq:      no
 AutoReqProv:  no
 
