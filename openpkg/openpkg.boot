@@ -97,9 +97,12 @@ if [ ".$bs" = .0 -a ".$prefix" = . ]; then
     help=1
 fi
 if [ ".$help" = .1 ]; then
-    echo "Usage: sh $me [-h|--help] [-v|--verbose]" 2>&1
-    echo "       --prefix=<prefix> [--user=<usr>] [--group=<grp>] [--tag=<str>]" 2>&1
+    echo "Usage: sh $me" 2>&1
+    echo "       [--prefix=<prefix>]" 2>&1
+    echo "       [--user=<usr>] [--group=<grp>] [--tag=<str>]" 2>&1
     echo "       [--{s,m,r,n}usr=<usr>] [--{s,m,r,n}grp=<grp>]" 2>&1
+    echo "       [--{s,m,r,n}uid=<uid>] [--{s,m,r,n}gid=<gid>]" 2>&1
+    echo "       [-t|--tar] [-h|--help] [-v|--version]" 2>&1
     exit 1
 fi
 
