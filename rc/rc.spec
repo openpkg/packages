@@ -31,10 +31,10 @@ Vendor:       Byron Rakitzis
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Shell
 License:      GPL
 Version:      1.7.1
-Release:      20040207
+Release:      20040209
 
 #   list of sources
 Source0:      http://www.star.le.ac.uk/~tjg/rc/release/rc-%{version}.tar.gz
