@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
 Version:      2.4.0
-Release:      20030623
+Release:      20030624
 
 #   package options
 %option       with_fsl  yes
@@ -204,9 +204,14 @@ AutoReqProv:  no
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
         '%config %{l_prefix}/etc/inn/*' \
-        '%attr(4550,root,%{l_mgrp}) %{l_prefix}/bin/rnews' \
-        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/libexec/inn/inndstart' \
-        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/libexec/inn/startinnfeed' \
+        '%attr(4550,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/rnews' \
+        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/inn/inndstart' \
+        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/inn/startinnfeed' \
+        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/db' \
+        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/log' \
+        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/run' \
+        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/spool' \
+        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/tmp' \
         '%config %{l_prefix}/var/inn/db/*'
 
 %files -f files
