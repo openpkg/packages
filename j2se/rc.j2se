@@ -1,0 +1,15 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.j2se -- Run-Commands for the Sun Java 2 Platform, Standard Edition
+##
+
+%config
+    j2se_enable="yes"
+    j2se_home="@l_prefix@/libexec/j2se"
+
+%env
+    if opServiceEnabled j2se; then
+        JAVA_HOME="$j2se_home"
+        export JAVA_HOME
+    fi
+
