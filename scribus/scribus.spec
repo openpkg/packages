@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      1.1.2
-Release:      20031103
+Version:      1.1.3
+Release:      20031129
 
 #   package options
 %option       with_python  no
