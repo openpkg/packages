@@ -34,8 +34,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Networking
 License:      BSD
-Version:      0.8.6
-Release:      20030328
+Version:      0.8.7
+Release:      20030525
 
 #   list of sources
 Source0:      http://www.bsdshell.net/download/freevrrpd-%{version}.tar.gz
