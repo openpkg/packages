@@ -1,6 +1,6 @@
---- Makefile.orig	2003-03-13 02:12:25.000000000 +0100
-+++ Makefile	2003-03-13 18:06:37.000000000 +0100
-@@ -1,9 +1,8 @@
+--- Makefile.orig	Fri Apr 11 16:06:01 2003
++++ Makefile	Mon Jun 30 09:43:43 2003
+@@ -1,9 +1,10 @@
  MAJOR=2
  MINOR=0rc1
 -CC?=gcc
@@ -9,11 +9,13 @@
 -prefix?=/usr/local
 +CC=gcc
 +CFLAGS=-Wall -I. -DVERSION=\"$(MAJOR).$(MINOR)\"
++LDFLAGS=
++LIBS=-lz
 +prefix=/usr/local
  OBJS=\
  	cbtcommon/debug.o\
  	cbtcommon/hash.o\
-@@ -14,6 +13,9 @@
+@@ -19,8 +20,11 @@
  
  all: cvsps
  
@@ -21,5 +23,8 @@
 +	$(CC) $(CFLAGS) -c -o $@ $<
 +
  cvsps: $(OBJS)
- 	$(CC) -o cvsps $(OBJS)
+-	$(CC) -o cvsps $(OBJS) -lz
++	$(CC) -o cvsps $(OBJS) $(LDFLAGS) $(LIBS)
  
+ install:
+ 	[ -d $(prefix)/bin ] || mkdir -p $(prefix)/bin

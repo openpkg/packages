@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      GPL
 Version:      2.0rc1
-Release:      20030618
+Release:      20030630
 
 #   list of sources
 Source0:      http://www.cobite.com/cvsps/cvsps-%{version}.tar.gz
@@ -61,7 +61,8 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} \
+        CC="%{l_cc}" LDFLAGS="%{l_ldflags}"
 
 %install
     rm -rf $RPM_BUILD_ROOT
