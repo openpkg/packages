@@ -1,6 +1,6 @@
 Index: nessus-core/doc/nessusd.8.in
 --- nessus-core/doc/nessusd.8.in.orig	2004-10-19 17:21:05 +0200
-+++ nessus-core/doc/nessusd.8.in	2004-12-28 10:43:29 +0100
++++ nessus-core/doc/nessusd.8.in	2005-03-23 11:59:54 +0100
 @@ -183,7 +183,7 @@
  .SH USERS MANAGEMENT
  
@@ -20,9 +20,9 @@ Index: nessus-core/doc/nessusd.8.in
  
  To remove a given user, use the command nessus-rmuser(8).
 Index: nessus-core/nessus-mkcert.in
---- nessus-core/nessus-mkcert.in.orig	2004-12-10 20:41:46 +0100
-+++ nessus-core/nessus-mkcert.in	2004-12-28 10:46:00 +0100
-@@ -424,31 +424,12 @@
+--- nessus-core/nessus-mkcert.in.orig	2004-12-10 20:40:22 +0100
++++ nessus-core/nessus-mkcert.in	2005-03-23 12:00:24 +0100
+@@ -407,31 +407,12 @@
  
  chmod a+r $CACERT $SRVCERT #cln $CLNCERT
  
@@ -48,9 +48,9 @@ Index: nessus-core/nessus-mkcert.in
  
  if [ -s "$CACERT" -a -s "$CAKEY" -a -s "$SRVCERT" -a -s "$SRVKEY" ];
   then
-  test -z "$QUIET" && gettext "Congratulations. Your server certificate was properly created."; echo
+  test -z "$QUIET" && echo "Congratulations. Your server certificate was properly created."
   
 - mv -f "$CF.tmp" "$CF"
   test -z "$QUIET" && { 
   echo
-  eval_gettext "\$CF updated"; echo
+  echo "$CF updated

@@ -33,15 +33,15 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Security
 License:      GPL
-Version:      2.3.0
-Release:      20041228
+Version:      2.2.4
+Release:      20050323
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-core-%{version}.tar.gz
-Source1:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-plugins-%{version}.tar.gz
+Source1:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-plugins-GPL-%{version}.tar.gz
 Source2:      nessusd.conf
 Source3:      nessusd.rules
 Source4:      nessusd.users
