@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040721
+%define       V_openpkg  20040725
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -138,7 +138,6 @@ BuildRoot:    %{l_buildroot}
 AutoReq:      no
 AutoReqProv:  no
 Provides:     OpenPKG
-Provides:     openpkg = 2.1.0-2.1.0
 
 %description
     This is the bootstrap package for the RPM-based Unix Software
