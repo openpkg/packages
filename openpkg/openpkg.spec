@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20030826
+%define       V_openpkg  20030827
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1518,18 +1518,13 @@ Provides:     OpenPKG
     fi
 
 %post
-    #   On upgrades (especially from OpenPKG 1.2 or earlier), make
-    #   sure the OpenPKG OpenPGP public key is available to RPM for
-    #   out-of-the-box package signature verification.
-    if [ ".$1" = .2 ]; then
-        %{l_prefix}/bin/rpm -q gpg-pubkey-63c4cb9f-3c591eda >/dev/null 2>&1 || \
-            %{l_prefix}/bin/rpm --import %{l_prefix}/etc/openpkg/openpkg.pgp
-    fi
-
-    #   Finally, rebuild the RPM database with the newly installed RPM
-    #   program on upgrades. Because of RPM internal database locking we
-    #   have to play a little trick here and delay the operation until RPM
-    #   thinks this "post" script has already terminated.
+    #   Finally, rebuild the RPM database with the newly installed
+    #   RPM program on upgrades (especially important on upgrade from
+    #   RPM-4.0.x/DB-3.2.x to RPM-4.2.x/DB-4.1.x in order to upgrade
+    #   from DB version 7 to DB version 8 hash format files). Because
+    #   of RPM internal database locking we have to play a little trick
+    #   here and delay the operation until RPM thinks this "%post"
+    #   script has already terminated.
     if [ ".$1" = .2 ]; then
         ( #   wait until RPM has released the database
           i=0
@@ -1538,10 +1533,15 @@ Provides:     OpenPKG
               sleep 1
               i=`expr $i + 1`
           done
+
           #   rebuild the RPM database
-          #   (especially important on upgrade from RPM-4.0.x/DB-3.2.x in order
-          #   to upgrade from DB version 7 to DB version 8 format files)
           %{l_prefix}/bin/rpm --rebuilddb || true
+
+          #   import OpenPKG OpenPGP public key into RPM database
+          %{l_prefix}/bin/rpm -q gpg-pubkey-63c4cb9f-3c591eda >/dev/null 2>&1 || \
+              %{l_prefix}/bin/rpm --import %{l_prefix}/etc/openpkg/openpkg.pgp || true
+
+          #   fix ownership of (especially newly created) RPM database files
           chown %{l_musr}:%{l_mgrp} %{l_prefix}/RPM/DB/* || true
         ) </dev/null >/dev/null 2>/dev/null &
     fi
@@ -1786,6 +1786,9 @@ Provides:     OpenPKG
 
     #   delayed removal of top-level directory.
     ( sleep 10
+      rm -rf %{l_prefix}/RPM/DB/* %{l_prefix}/RPM/DB/.[a-z]* >/dev/null 2>&1 || true
+      rmdir %{l_prefix}/RPM/DB >/dev/null 2>&1 || true
+      rmdir %{l_prefix}/RPM >/dev/null 2>&1 || true
       rmdir %{l_prefix} >/dev/null 2>&1 || true
     ) </dev/null >/dev/null 2>/dev/null &
 
