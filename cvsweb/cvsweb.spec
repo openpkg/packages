@@ -26,17 +26,17 @@
 #   package information
 Name:         cvsweb
 Summary:      CVS Repository Web-Browsing
-URL:          http://www.idaemons.org/~knu/cvsweb/
+URL:          http://www.freebsd.org/projects/cvsweb.html
 Vendor:       Bill Fenner, Henner Zeller, Akinori MUSHA
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
-Version:      2.0.3
-Release:      20020522
+Version:      2.0.4
+Release:      20020719
 
 #   list of sources
-Source0:      http://www.idaemons.org/distfiles/cvsweb-%{version}.tar.gz
+Source0:      ftp://ftp.FreeBSD.org/pub/FreeBSD/ports/local-distfiles/scop/cvsweb-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
