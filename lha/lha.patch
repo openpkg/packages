@@ -1,6 +1,6 @@
 The following patches fix two security bugs:
 1. buffer overflows (CAN-2004-0234)
-2. directory traversal problems (CAN-2004-0235)dd
+2. directory traversal problems (CAN-2004-0235)
 3. symlink vulnerability
 
 --- src/header.c.orig	2000-10-05 19:36:03.000000000 +0200
