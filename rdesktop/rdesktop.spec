@@ -37,17 +37,18 @@ Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
 Version:      %{V_major}.%{V_patch_here}
-Release:      20020517
+Release:      20021231
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{V_major}.tar.gz
 Patch0:       http://bibl4.oru.se/projects/rdesktop/rdesktop-unified-patch%{V_patch_real}.bz2
+Patch1:       rdesktop.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, X11, openssl
-PreReq:       OpenPKG, openpkg >= 20020206, X11
+BuildPreReq:  OpenPKG, openpkg >= 20021230, make, gcc, X11, openssl
+PreReq:       OpenPKG, openpkg >= 20021230, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,11 +62,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n rdesktop-%{V_major}
-    %patch -p2
+    %patch0 -p2
+    %patch1 -p0
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
         --with-openssl=%{l_prefix} \
@@ -74,7 +74,8 @@ AutoReqProv:  no
         --with-gui=xwin \
         --with-gui-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --with-gui-libs=`%{l_prefix}/etc/rc --query x11_libdir`
-    %{l_make} %{l_mflags} all
+    %{l_make} %{l_mflags} all \
+        CC="%{l_cc} %{l_cflags -O} %{l_cppflags}"
 
 %install
     rm -rf $RPM_BUILD_ROOT
