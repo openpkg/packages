@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      %{V_here}
-Release:      20040207
+Release:      20040324
 
 #   package options
 %option       with_dns       no
@@ -53,6 +53,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  gd, png, zlib, db >= 4.1.24
 PreReq:       gd, png, zlib, db >= 4.1.24
+%if "%{with_dns}" == "yes"
+BuildPreReq:  db::with_compat = yes
+PreReq:       db::with_compat = yes
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
