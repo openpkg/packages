@@ -1,0 +1,16 @@
+##
+##  fsl.ngircd -- OSSP fsl configuration
+##
+
+ident (ngircd)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/ngircd/log/ngircd.log",
+            perm=0600
+        )
+    }
+};
+
