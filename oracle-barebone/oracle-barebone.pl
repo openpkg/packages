@@ -49,7 +49,7 @@ foreach my $file (@list) {
          push(@paths, glob($file));
      }
      if ($not) {
-         my @files2 = grep { 
+         my @files2 = grep {
              my $x = $_;
              not grep(/^\Q$x\E$/, @paths);
          } @files;
@@ -59,7 +59,6 @@ foreach my $file (@list) {
          push(@files, @paths);
      }
 }
-
 
 #  roll CPIO archives
 my $io = new IO::File

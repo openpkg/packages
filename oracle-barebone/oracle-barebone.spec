@@ -23,6 +23,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major     9.2.0
+%define       V_minor_lnx 4
+%define       V_minor_sol 1
+
 #   package information
 Name:         oracle-barebone
 Summary:      Oracle Barebone Distribution
@@ -33,13 +38,13 @@ Distribution: OpenPKG
 Class:        PRIV
 Group:        Database
 License:      Commercial
-Version:      9.2.0
+Version:      %{V_major}
 Release:      20040525
 
 #   list of sources
-Source0:      http://www.oracle.com/::/oracle-barebone-%{version}.4.ix86-linux.cpio.bz2
-Source1:      http://www.oracle.com/::/oracle-barebone-%{version}.1.sun4u-sunos5.8.cpio.bz2
-Source2:      http://www.oracle.com/::/oracle-barebone-%{version}.1.sun4u-sunos5.9.cpio.bz2
+Source0:      http://www.oracle.com/::/oracle-barebone-%{V_major}.%{V_minor_lnx}.ix86-linux.cpio.bz2
+Source1:      http://www.oracle.com/::/oracle-barebone-%{V_major}.%{V_minor_sol}.sun4u-sunos5.8.cpio.bz2
+Source2:      http://www.oracle.com/::/oracle-barebone-%{V_major}.%{V_minor_sol}.sun4u-sunos5.9.cpio.bz2
 Source3:      oracle-barebone.txt
 Source4:      oracle-barebone.pl
 %NoSource     0
@@ -56,8 +61,8 @@ AutoReqProv:  no
 
 %description
     This is the Oracle Barebone distribution, containing the Oracle 9i
-    9.2.0.X Client C API. It is a stripped down installation file set of
-    a standard Oracle 9i Client Run-Time installation.
+    %{V_major}.X Client C API. It is a stripped down installation file
+    set of a standard Oracle 9i Client Run-Time installation.
 
 %track
     prog oracle-barebone = {
@@ -69,9 +74,6 @@ AutoReqProv:  no
     }
 
 %prep
-    echo "%{l_platform -p}"
-    echo "%{l_platform -t}"
-    echo "%{l_platform -c}"
     %setup -T -D -c
 
 %build
@@ -86,7 +88,7 @@ AutoReqProv:  no
     #   (rpmlint workaround: %{SOURCE3} %{SOURCE4})
     ( cd $RPM_BUILD_ROOT%{l_prefix}/libexec/oracle-barebone
       case "%{l_platform -t}" in
-          i?86*-linux*  ) cpio="%{SOURCE0}" ;;
+          i?86*-linux*    ) cpio="%{SOURCE0}" ;;
           sun4*-sunos5.8* ) cpio="%{SOURCE1}" ;;
           sun4*-sunos5.9* ) cpio="%{SOURCE2}" ;;
           * ) echo "Platform \"%{l_platform -t}\" not supported" 1>&2; exit 1 ;;
@@ -118,24 +120,17 @@ AutoReqProv:  no
     %{l_shtool} mkln -s \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/oracle-barebone/network/admin/*.ora \
         $RPM_BUILD_ROOT%{l_prefix}/etc/oracle-barebone/
-    ( echo "#!/bin/sh"
-      echo "ORACLE_HOME=\"%{l_prefix}/libexec/oracle-barebone\""
-      echo "export ORACLE_HOME"
-      echo "LD_LIBRARY_PATH=\"%{l_prefix}/libexec/oracle-barebone/lib:/usr/lib\""
-      echo "export LD_LIBRARY_PATH"
-      echo "exec %{l_prefix}/libexec/oracle-barebone/bin/sqlplus \${1+\"\$@\"}"
-    ) >sqlplus
-    %{l_shtool} install -c -m 755 \
-        sqlplus $RPM_BUILD_ROOT%{l_prefix}/bin/
-    ( echo "#!/bin/sh"
-      echo "ORACLE_HOME=\"%{l_prefix}/libexec/oracle-barebone\""
-      echo "export ORACLE_HOME"
-      echo "LD_LIBRARY_PATH=\"%{l_prefix}/libexec/oracle-barebone/lib:/usr/lib\""
-      echo "export LD_LIBRARY_PATH"
-      echo "exec %{l_prefix}/libexec/oracle-barebone/bin/tnsping \${1+\"\$@\"}"
-    ) >tnsping
-    %{l_shtool} install -c -m 755 \
-        tnsping $RPM_BUILD_ROOT%{l_prefix}/bin/
+    for bin in sqlplus tnsping; do
+        ( echo "#!/bin/sh"
+          echo "ORACLE_HOME=\"%{l_prefix}/libexec/oracle-barebone\""
+          echo "export ORACLE_HOME"
+          echo "LD_LIBRARY_PATH=\"%{l_prefix}/libexec/oracle-barebone/lib:/usr/lib\""
+          echo "export LD_LIBRARY_PATH"
+          echo "exec %{l_prefix}/libexec/oracle-barebone/bin/$bin \${1+\"\$@\"}"
+        ) >$bin
+        %{l_shtool} install -c -m 755 \
+            $bin $RPM_BUILD_ROOT%{l_prefix}/bin/$bin
+    done
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
