@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_libwww_perl          5.73
+%define       V_libwww_perl          5.74
 %define       V_uri                  1.27
 %define       V_cgi                  3.00
 %define       V_cgi_application      3.1
@@ -38,6 +38,7 @@
 %define       V_soap_lite            0.55
 %define       V_soap_lite_smartproxy 0.11
 %define       V_soap_payload         1.02
+%define       V_www_mechanize        0.64
 
 #   package information
 Name:         perl-www
@@ -48,8 +49,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031020
-Release:      20031020
+Version:      20031024
+Release:      20031024
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -66,6 +67,7 @@ Source10:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar
 Source11:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
+Source14:     http://www.cpan.org/modules/by-authors/id/P/PE/PETDANCE/WWW-Mechanize-%{V_www_mechanize}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -91,6 +93,7 @@ AutoReqProv:  no
     - SOAP::Lite (%{V_soap_lite})
     - SOAP::Lite::SmartProxy (%{V_soap_lite_smartproxy})
     - SOAP::payload (%{V_soap_payload})
+    - WWW::Mechanize (%{V_www_mechanize})
 
 %prep
     %setup0  -q -c
@@ -107,6 +110,7 @@ AutoReqProv:  no
     %setup11 -q -T -D -a 11
     %setup12 -q -T -D -a 12
     %setup13 -q -T -D -a 13
+    %setup14 -q -T -D -a 14
 
 %build
 
@@ -129,6 +133,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE11}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE13}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE14}
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
