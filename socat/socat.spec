@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major  1.3
-%define       V_minor  2.1
+%define       V_minor  2.2
 
 #   package information
 Name:         socat
@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030715
+Release:      20031020
 
 #   list of sources
 Source0:      http://www.dest-unreach.org/socat/download/socat-%{version}.tar.bz2
