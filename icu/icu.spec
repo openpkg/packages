@@ -38,6 +38,7 @@ Release:      20050316
 
 #   list of sources
 Source0:      ftp://ftp.software.ibm.com/software/globalization/icu/%{version}/icu-%{version}.tgz
+Patch0:       icu.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n icu
+    %patch -p0
 
 %build
     ( cd source

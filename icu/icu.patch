@@ -1,0 +1,21 @@
+Index: source/config/Makefile.inc.in
+--- source/config/Makefile.inc.in.orig	2004-06-02 01:12:22 +0200
++++ source/config/Makefile.inc.in	2005-03-16 22:44:41 +0100
+@@ -38,7 +38,7 @@
+ UNICODE_VERSION = @UNICODE_VERSION@
+ 
+ # The prefix for ICU libraries, normally 'icu'
+-ICUPREFIX = icu
++ICUPREFIX = sicu
+ PACKAGE = @PACKAGE@
+ LIBICU = lib$(ICUPREFIX)
+ 
+@@ -100,7 +100,7 @@
+ ICULIBS_BASE = $(LIBS) -L$(libdir)
+ 
+ # for icu-config to test with
+-ICULIBS_COMMON_LIB_NAME = ${LIBICU}uc${ICULIBSUFFIX}${ICULIBSUFFIX_VERSION}.${SO}
++ICULIBS_COMMON_LIB_NAME = ${LIBICU}uc${ICULIBSUFFIX}${ICULIBSUFFIX_VERSION}.${A}
+ 
+ # ICULIBS is the set of libraries your application should link
+ # with usually. Many applications will want to add $(ICULIBS_I18N) as well. 
