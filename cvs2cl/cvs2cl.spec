@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        SCM
 License:      GPL
-Version:      2.57
-Release:      20040829
+Version:      2.58
+Release:      20041212
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/cvs2cl/cvs2cl-%{version}.pl
