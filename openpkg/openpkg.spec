@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20031228
+%define       V_openpkg  20040101
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1126,6 +1126,15 @@ Provides:     openpkg = 1.3.1-1.3.1
     [ ".$prefix" = . ] && prefix="%{l_prefix}"
     prefix=`echo "$prefix" | sed -e 's;//*;/;g' -e 's;/$;;'`
 
+    #   register the OpenPKG instance in /etc/openpkg
+    registry="/etc/openpkg"
+    exists=`cat $registry 2>/dev/null | egrep "^ *${prefix} *\$"`
+    if [ ".$exists" = . ]; then
+        ( umask 022
+          echo "${prefix}" >>$registry
+        ) 2>/dev/null || true
+    fi
+
     #   determine user/group ids
     for class in s m r n; do
         eval "xusr=\"\$${class}usr\""
@@ -1722,6 +1731,23 @@ Provides:     openpkg = 1.3.1-1.3.1
     s=`(uname -s) 2>/dev/null` || s='Unknown'
     r=`(uname -r) 2>/dev/null` || r='0.0'
     plid="${s}/${r}"
+
+    #   unregister the OpenPKG instance in /etc/openpkg
+    registry="/etc/openpkg"
+    exists=`cat $registry 2>/dev/null | egrep "^ *${prefix} *\$"`
+    if [ ".$exists" != . ]; then
+        if [ ".$cusr" != ".root" ]; then
+            echo "openpkg:WARNING: skipping unregistering of $prefix in $registry" 1>&2
+            echo "openpkg:WARNING: (would require root-privileges)" 1>&2
+        else
+            cp $registry $registry.bak && \
+            egrep -v "^ *${prefix} *\$" $registry.bak >$registry
+            rm -f $registry.bak >/dev/null 2>&1
+            if [ ".`cat $registry`" = . ]; then
+                rm -f $registry >/dev/null 2>&1
+            fi
+        fi
+    fi
 
     #   remove entry in /etc/shells
     shell="${prefix}/lib/openpkg/bash"
