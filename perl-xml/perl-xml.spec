@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_xml_parser           2.31
 %define       V_xml_libxml           1.52
-%define       V_xml_libxslt          1.51
+%define       V_xml_libxslt          1.52
 %define       V_xml_simple           1.08
 %define       V_xml_namespacesupport 1.08
 %define       V_xml_sax              0.11
