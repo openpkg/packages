@@ -30,7 +30,7 @@
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        08.00.0101
 %define       V_slony1          1.0.5
-%define       V_pgpool          2.5.1
+%define       V_pgpool          2.5.2
 %define       V_pgcluster       1.3.0c
 
 #   package information
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20050305
+Release:      20050312
 
 #   package options
 %option       with_server    yes
