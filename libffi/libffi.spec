@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      LGPL
-Version:      20040508
-Release:      20040508
+Version:      20040705
+Release:      20040705
 
 #   list of sources
 Source0:      libffi.tar.gz
