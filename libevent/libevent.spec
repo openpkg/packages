@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD License
-Version:      0.7
-Release:      20030415
+Version:      0.7a
+Release:      20030504
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{version}.tar.gz
