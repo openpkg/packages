@@ -26,14 +26,14 @@
 #   package information
 Name:         gcrypt
 Summary:      Cryptography Library
-URL:          ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/libgcrypt-1.1.6.tar.gz
+URL:          ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/
 Vendor:       Werner Koch et al
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Cryptography
 License:      LGPL
-Version:      1.1.6
-Release:      20020211
+Version:      1.1.7
+Release:      20020522
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/libgcrypt-%{version}.tar.gz
@@ -51,23 +51,22 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n libgcrypt-%{version}
-    %{l_shtool} subst \
-        -e 's;\(\.\./mpi/libmpi\.la\);\1 ../jnlib/libjnlib.la;' \
-        src/Makefile.in
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --prefix=%{l_prefix} \
-        --disable-shared
+        --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     PATH="%{l_prefix}/bin:$PATH"; export PATH
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libgcrypt.so*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libgcrypt.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/share/aclocal'
