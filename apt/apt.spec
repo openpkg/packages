@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_base 0.5.15
-%define       V_rev  4
+%define       V_rev  5
 
 #   package information
 Name:         apt
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20031204
+Release:      20031231
 
 #   list of sources
 Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{V_base}cnc%{V_rev}.tar.bz2

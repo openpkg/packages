@@ -1,6 +1,6 @@
 Index: apt-pkg/deb/debsystem.cc
---- apt-pkg/deb/debsystem.cc.orig	2003-12-03 15:01:15.000000000 +0100
-+++ apt-pkg/deb/debsystem.cc	2003-12-04 20:22:48.000000000 +0100
+--- apt-pkg/deb/debsystem.cc.orig	2003-12-23 21:18:33.000000000 +0100
++++ apt-pkg/deb/debsystem.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -162,7 +162,7 @@
        be the only users of these */
     Cnf.CndSet("Dir::State::userstatus","status.user"); // Defunct
@@ -20,8 +20,8 @@ Index: apt-pkg/deb/debsystem.cc
     if (FileExists("/etc/debian_version") == true)
        Score += 10;
 Index: apt-pkg/init.cc
---- apt-pkg/init.cc.orig	2003-12-03 15:01:08.000000000 +0100
-+++ apt-pkg/init.cc	2003-12-04 20:22:48.000000000 +0100
+--- apt-pkg/init.cc.orig	2003-12-23 21:18:15.000000000 +0100
++++ apt-pkg/init.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -45,10 +45,10 @@
        Cnf.Set("APT::Architecture",COMMON_OS "-" COMMON_CPU);
     // CNC:2002-09-10
@@ -54,8 +54,8 @@ Index: apt-pkg/init.cc
  	      
     bool Res = true;
 Index: apt-pkg/luaiface.cc
---- apt-pkg/luaiface.cc.orig	2003-12-03 15:01:22.000000000 +0100
-+++ apt-pkg/luaiface.cc	2003-12-04 20:22:48.000000000 +0100
+--- apt-pkg/luaiface.cc.orig	2003-12-23 21:19:11.000000000 +0100
++++ apt-pkg/luaiface.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -81,7 +81,7 @@
  Lua::Lua()
        : DepCache(0), Cache(0), CacheControl(0), Fix(0), DontFix(0)
@@ -66,8 +66,8 @@ Index: apt-pkg/luaiface.cc
     const luaL_reg lualibs[] = {
        {"base", luaopen_base},
 Index: apt-pkg/rpm/rpmhandler.h
---- apt-pkg/rpm/rpmhandler.h.orig	2003-12-03 15:01:28.000000000 +0100
-+++ apt-pkg/rpm/rpmhandler.h	2003-12-04 20:22:48.000000000 +0100
+--- apt-pkg/rpm/rpmhandler.h.orig	2003-12-23 21:19:27.000000000 +0100
++++ apt-pkg/rpm/rpmhandler.h	2003-12-31 12:40:02.000000000 +0100
 @@ -12,6 +12,7 @@
  
  #include <apt-pkg/fileutl.h>
@@ -77,8 +77,8 @@ Index: apt-pkg/rpm/rpmhandler.h
  #include <rpm/rpmmacro.h>
  
 Index: apt-pkg/rpm/rpmpackagedata.cc
---- apt-pkg/rpm/rpmpackagedata.cc.orig	2003-12-03 15:01:31.000000000 +0100
-+++ apt-pkg/rpm/rpmpackagedata.cc	2003-12-04 20:22:48.000000000 +0100
+--- apt-pkg/rpm/rpmpackagedata.cc.orig	2003-12-23 21:19:36.000000000 +0100
++++ apt-pkg/rpm/rpmpackagedata.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -12,6 +12,7 @@
  
  #include <apti18n.h>
@@ -88,30 +88,30 @@ Index: apt-pkg/rpm/rpmpackagedata.cc
  
  RPMPackageData::RPMPackageData()
 Index: apt-pkg/rpm/rpmpm.cc
---- apt-pkg/rpm/rpmpm.cc.orig	2003-12-03 15:01:27.000000000 +0100
-+++ apt-pkg/rpm/rpmpm.cc	2003-12-04 20:22:48.000000000 +0100
+--- apt-pkg/rpm/rpmpm.cc.orig	2003-12-23 21:19:20.000000000 +0100
++++ apt-pkg/rpm/rpmpm.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -34,6 +34,7 @@
  #include <stdio.h>
  #include <iostream>
  
 +#include <rpm/glob.h>
- #ifdef HAVE_RPM41
+ #if RPM_VERSION >= 0x040100
  #include <rpm/rpmdb.h>
  #define packagesTotal rpmcliPackagesTotal 
 Index: apt-pkg/rpm/rpmpm.h
---- apt-pkg/rpm/rpmpm.h.orig	2003-12-03 15:01:28.000000000 +0100
-+++ apt-pkg/rpm/rpmpm.h	2003-12-04 20:22:48.000000000 +0100
+--- apt-pkg/rpm/rpmpm.h.orig	2003-12-23 21:19:23.000000000 +0100
++++ apt-pkg/rpm/rpmpm.h	2003-12-31 12:40:02.000000000 +0100
 @@ -11,6 +11,7 @@
  #ifndef PKGLIB_rpmPM_H
  #define PKGLIB_rpmPM_H
  
 +#include <rpm/glob.h>
  #include <rpm/rpmlib.h>
- #ifdef HAVE_RPM41
+ #if RPM_VERSION >= 0x040100
  #include <rpm/rpmts.h>
 Index: apt-pkg/rpm/rpmrecords.h
---- apt-pkg/rpm/rpmrecords.h.orig	2003-12-03 15:01:33.000000000 +0100
-+++ apt-pkg/rpm/rpmrecords.h	2003-12-04 20:22:48.000000000 +0100
+--- apt-pkg/rpm/rpmrecords.h.orig	2003-12-23 21:19:51.000000000 +0100
++++ apt-pkg/rpm/rpmrecords.h	2003-12-31 12:40:02.000000000 +0100
 @@ -21,6 +21,7 @@
  
  #include <apt-pkg/pkgrecords.h>
@@ -121,8 +121,8 @@ Index: apt-pkg/rpm/rpmrecords.h
  
    
 Index: apt-pkg/rpm/rpmsrcrecords.h
---- apt-pkg/rpm/rpmsrcrecords.h.orig	2003-12-03 15:01:36.000000000 +0100
-+++ apt-pkg/rpm/rpmsrcrecords.h	2003-12-04 20:22:48.000000000 +0100
+--- apt-pkg/rpm/rpmsrcrecords.h.orig	2003-12-23 21:20:01.000000000 +0100
++++ apt-pkg/rpm/rpmsrcrecords.h	2003-12-31 12:40:02.000000000 +0100
 @@ -17,6 +17,7 @@
  
  #include <apt-pkg/srcrecords.h>
@@ -132,8 +132,8 @@ Index: apt-pkg/rpm/rpmsrcrecords.h
  
    
 Index: apt-pkg/rpm/rpmsystem.cc
---- apt-pkg/rpm/rpmsystem.cc.orig	2003-12-03 15:01:29.000000000 +0100
-+++ apt-pkg/rpm/rpmsystem.cc	2003-12-04 20:22:48.000000000 +0100
+--- apt-pkg/rpm/rpmsystem.cc.orig	2003-12-23 21:19:32.000000000 +0100
++++ apt-pkg/rpm/rpmsystem.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -126,13 +126,13 @@
  /* These are the rpm specific configuration variables.. */
  bool rpmSystem::Initialize(Configuration &Cnf)
@@ -161,8 +161,8 @@ Index: apt-pkg/rpm/rpmsystem.cc
  
     return Score;
 Index: apt-pkg/rpm/rpmversion.cc
---- apt-pkg/rpm/rpmversion.cc.orig	2003-12-03 15:01:30.000000000 +0100
-+++ apt-pkg/rpm/rpmversion.cc	2003-12-04 20:22:48.000000000 +0100
+--- apt-pkg/rpm/rpmversion.cc.orig	2003-12-23 21:19:34.000000000 +0100
++++ apt-pkg/rpm/rpmversion.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -22,6 +22,7 @@
  #include <apt-pkg/rpmversion.h>
  #include <apt-pkg/pkgcache.h>
@@ -172,8 +172,8 @@ Index: apt-pkg/rpm/rpmversion.cc
  #include <rpm/misc.h>
  
 Index: apt-pkg/sourcelist.cc
---- apt-pkg/sourcelist.cc.orig	2003-12-03 15:00:52.000000000 +0100
-+++ apt-pkg/sourcelist.cc	2003-12-04 20:22:48.000000000 +0100
+--- apt-pkg/sourcelist.cc.orig	2003-12-23 21:17:28.000000000 +0100
++++ apt-pkg/sourcelist.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -105,7 +105,7 @@
     // Check for an absolute dists specification.
     if (Dist.empty() == false && Dist[Dist.size() - 1] == '/')
@@ -184,8 +184,8 @@ Index: apt-pkg/sourcelist.cc
        Dist = SubstVar(Dist,"$(ARCH)",_config->Find("APT::Architecture"));
        return CreateItem(List,URI,Dist,Section,Vendor);
 Index: cmdline/apt-shell.cc
---- cmdline/apt-shell.cc.orig	2003-12-03 15:04:15.000000000 +0100
-+++ cmdline/apt-shell.cc	2003-12-04 20:22:48.000000000 +0100
+--- cmdline/apt-shell.cc.orig	2003-12-23 21:31:46.000000000 +0100
++++ cmdline/apt-shell.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -3672,7 +3672,7 @@
        "   remove - Remove packages\n"
        "   keep - Keep packages\n"
@@ -206,44 +206,50 @@ Index: cmdline/apt-shell.cc
  }
  
 Index: configure.in
---- configure.in.orig	2003-12-03 15:00:08.000000000 +0100
-+++ configure.in	2003-12-04 20:22:48.000000000 +0100
-@@ -48,14 +48,14 @@
- AC_CHECK_HEADER(rpm/rpmlib.h,
- [
-    AC_CHECK_LIB(rpmdb,rpmdbOpen,
--     [RPMDBLIBS="-lrpmdb"],
-+     [RPMDBLIBS="@l_rpmlibs_base@"],
-      [RPMDBLIBS="-ldb-3.1"],
--     [-lrpm -lrpmio -lz -lbz2 -lpopt])
-+     [@l_rpmlibs_base@ @l_rpmlibs_extra@])
+--- configure.in.orig	2003-12-23 21:15:40.000000000 +0100
++++ configure.in	2003-12-31 12:40:23.000000000 +0100
+@@ -47,7 +47,7 @@
  
-    AC_CHECK_LIB(rpm,rpmdbGetIteratorOffset,
-      [AC_DEFINE_UNQUOTED(HAVE_RPM, 1)
-       AC_DEFINE_UNQUOTED(HAVE_RPM4, 1)
+    dnl Check for RPM version
+    AC_MSG_CHECKING(for RPM version)
+-   RPM_VERSION_RAW=`LANG= LC_ALL= $RPM_PATH --version | sed 's/^RPM version //'`
++   RPM_VERSION_RAW=`LANG= LC_ALL= $RPM_PATH --version | sed 's/^OpenPKG RPM //'`
+    RPM_VERSION_MAJOR=`echo $RPM_VERSION_RAW | cut -d. -f1`
+    RPM_VERSION_MINOR=`echo $RPM_VERSION_RAW | cut -d. -f2`
+    RPM_VERSION_MICRO=`echo $RPM_VERSION_RAW | cut -d. -f3`
+@@ -79,13 +79,13 @@
+ 		   [AC_MSG_ERROR([Can't find rpmlib.h])])
+ 
+    if test $RPM_VERSION_MAJOR -lt 4; then
+-      RPMLIBS="-lrpm -lz -lbz2 -lpopt"
++      RPMLIBS="@l_rpmlibs_base@ @l_rpmlibs_extra@"
+    else
+       AC_CHECK_LIB(rpmdb,rpmdbOpen,
+-         [RPMDBLIBS="-lrpmdb"],
++         [RPMDBLIBS="@l_rpmlibs_base@"],
+          [RPMDBLIBS="-ldb-3.1"],
+-         [-lrpm -lrpmio -lz -lbz2 -lpopt])
 -      RPMLIBS="-lrpm $RPMDBLIBS -lrpmio -lz -lbz2 -lpopt"
++         [@l_rpmlibs_base@ @l_rpmlibs_extra@])
 +      RPMLIBS="@l_rpmlibs_base@ $RPMDBLIBS @l_rpmlibs_extra@"
-       AC_CHECK_LIB(rpm, rpmtsUpdateDSI,
-      	      [AC_DEFINE_UNQUOTED(HAVE_RPM41, 1)
-      	       rpm_version="4.1"],
-@@ -64,11 +64,11 @@
-      ],
-      [AC_CHECK_LIB(rpm,rpmdbFirstRecNum,
-               [AC_DEFINE_UNQUOTED(HAVE_RPM, 1) 
--               RPMLIBS="-lrpm -ldb1 -lz -lbz2 -lpopt"
-+               RPMLIBS="@l_rpmlibs_base@"
-                rpm_version="3"],,
--	      [-ldb1 -lz -lbz2 -lpopt])
-+	      [@l_rpmlibs_base@])
-      ],
--     [$RPMDBLIBS -lrpmio -lz -lbz2 -lpopt])
-+     [$RPMDBLIBS @l_rpmlibs_base@ @l_rpmlibs_extra@])
+    fi
+    AC_MSG_CHECKING(for RPM libraries)
+    AC_MSG_RESULT($RPMLIBS)
+Index: lua/Makefile.in
+--- lua/Makefile.in.orig	2003-12-23 21:13:37.000000000 +0100
++++ lua/Makefile.in	2003-12-31 12:40:02.000000000 +0100
+@@ -192,7 +192,7 @@
+ luac_luac_CFLAGS = -DLUA_OPNAMES
  
-    AC_SUBST(RPMLIBS)
- ])
+ liblua_la_CFLAGS = -DUSE_DLOPEN -DWITH_POSIX
+-liblua_la_LIBADD = -lm -ldl
++liblua_la_LIBADD = -lm
+ liblua_la_SOURCES = \
+ 		local/linit.c \
+ 		local/linit.h \
 Index: lua/local/lrexlib.c
---- lua/local/lrexlib.c.orig	2003-12-03 14:59:29.000000000 +0100
-+++ lua/local/lrexlib.c	2003-12-04 20:23:22.000000000 +0100
+--- lua/local/lrexlib.c.orig	2003-12-23 21:13:42.000000000 +0100
++++ lua/local/lrexlib.c	2003-12-31 12:40:02.000000000 +0100
 @@ -20,6 +20,7 @@
  
  #ifdef WITH_POSIX
@@ -253,8 +259,8 @@ Index: lua/local/lrexlib.c
  
  static int rex_comp(lua_State *L) {
 Index: methods/gpg.cc
---- methods/gpg.cc.orig	2003-12-03 15:02:26.000000000 +0100
-+++ methods/gpg.cc	2003-12-04 20:22:48.000000000 +0100
+--- methods/gpg.cc.orig	2003-12-23 21:24:04.000000000 +0100
++++ methods/gpg.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -10,6 +10,11 @@
  #include <stdio.h>
  #include <sys/wait.h>
@@ -350,8 +356,8 @@ Index: methods/gpg.cc
  char *getFileSigner(const char *file, const char *sigfile,
  		    const char *outfile, string &signerKeyID)
 Index: methods/http.cc
---- methods/http.cc.orig	2003-12-03 15:02:28.000000000 +0100
-+++ methods/http.cc	2003-12-04 20:22:48.000000000 +0100
+--- methods/http.cc.orig	2003-12-23 21:24:14.000000000 +0100
++++ methods/http.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -680,7 +680,7 @@
     // CNC:2003-01-29
     string UserAgent = _config->Find("Acquire::http::User-Agent");
@@ -362,8 +368,8 @@ Index: methods/http.cc
     
     if (Debug == true)
 Index: test/scratch.cc
---- test/scratch.cc.orig	2003-12-03 14:56:59.000000000 +0100
-+++ test/scratch.cc	2003-12-04 20:22:48.000000000 +0100
+--- test/scratch.cc.orig	2003-12-23 21:13:20.000000000 +0100
++++ test/scratch.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -51,7 +51,7 @@
     
  /*   Db.GetFLCache().BeginDiverLoad();
@@ -374,8 +380,8 @@ Index: test/scratch.cc
  
     const char *Tmp = "/usr/include/linux/kerneld.h";
 Index: tools/cached_md5.cc
---- tools/cached_md5.cc.orig	2003-12-03 15:00:42.000000000 +0100
-+++ tools/cached_md5.cc	2003-12-04 20:22:48.000000000 +0100
+--- tools/cached_md5.cc.orig	2003-12-23 21:16:37.000000000 +0100
++++ tools/cached_md5.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -1,11 +1,11 @@
  /*
   * $Id: cached_md5.cc,v 1.4 2003/01/29 13:47:31 niemeyer Exp $
@@ -390,9 +396,9 @@ Index: tools/cached_md5.cc
  #include <stdlib.h>
  #include <string.h>
 Index: tools/genbasedir
---- tools/genbasedir.orig	2003-12-03 15:00:45.000000000 +0100
-+++ tools/genbasedir	2003-12-04 20:22:48.000000000 +0100
-@@ -39,7 +39,7 @@
+--- tools/genbasedir.orig	2003-12-23 21:16:47.000000000 +0100
++++ tools/genbasedir	2003-12-31 12:40:02.000000000 +0100
+@@ -43,7 +43,7 @@
  phashstuff()
  {
      size=`getsize $1`
@@ -401,7 +407,7 @@ Index: tools/genbasedir
      echo " $md5 $size $2"
  }
  
-@@ -167,7 +167,7 @@
+@@ -171,7 +171,7 @@
  	rm -f $comps; touch $comps
  	for dir in $topdir/RPMS.* $topdir/SRPMS.* $topdir/../SRPMS.*; do
  		if [ -d $dir ]; then
@@ -410,7 +416,7 @@ Index: tools/genbasedir
  		fi
  	done
  	components=`cat $comps|sort|uniq`
-@@ -222,9 +222,9 @@
+@@ -226,9 +226,9 @@
  	fi
  
      if test x$updateinfo = x; then
@@ -422,7 +428,7 @@ Index: tools/genbasedir
      fi
  
      if [ -z "$meta" -a -f $basedir/pkglist.$comp ]; then
-@@ -314,9 +314,9 @@
+@@ -318,9 +318,9 @@
      fi
  
      if [ $mapi -ne 0 ]; then
@@ -434,7 +440,7 @@ Index: tools/genbasedir
      fi
  
      if [ -z "$meta" -a -f $basedir/srclist.$comp ]; then
-@@ -420,14 +420,14 @@
+@@ -424,14 +424,14 @@
  		if [ $partial -eq 0 ]; then
  			echo -n "Updating global release file... "
  			sed -n -e "/^MD5Sum:/q" \
@@ -451,7 +457,7 @@ Index: tools/genbasedir
  				   -e "p" $release.old > $release.pre
  			for comp in $components; do
  				sed -e "\#^ .* $pkglist_.$comp\(.bz2\)\?\$#d" \
-@@ -448,7 +448,7 @@
+@@ -452,7 +452,7 @@
  		echo "Label: Unknown"             >> $release
  		echo "Suite: Unknown"             >> $release
  		echo "Codename: Unknown"          >> $release
@@ -460,7 +466,7 @@ Index: tools/genbasedir
  		echo "Architectures: Unknown"     >> $release
  		echo "Components: $components"    >> $release
  		echo "Description: Not available" >> $release
-@@ -587,6 +587,4 @@
+@@ -591,6 +591,4 @@
  	rm -f $basedir/hashfile.gpg.old
  fi
  
@@ -468,8 +474,8 @@ Index: tools/genbasedir
 -
  # vim:ts=4:sw=4
 Index: tools/genpkglist.cc
---- tools/genpkglist.cc.orig	2003-12-03 15:00:47.000000000 +0100
-+++ tools/genpkglist.cc	2003-12-04 20:22:48.000000000 +0100
+--- tools/genpkglist.cc.orig	2003-12-23 21:16:54.000000000 +0100
++++ tools/genpkglist.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -1,11 +1,11 @@
  /*
   * $Id: genpkglist.cc,v 1.7 2003/01/30 17:18:21 niemeyer Exp $
@@ -493,8 +499,8 @@ Index: tools/genpkglist.cc
  
  {
 Index: tools/gensrclist.cc
---- tools/gensrclist.cc.orig	2003-12-03 15:00:43.000000000 +0100
-+++ tools/gensrclist.cc	2003-12-04 20:22:48.000000000 +0100
+--- tools/gensrclist.cc.orig	2003-12-23 21:16:39.000000000 +0100
++++ tools/gensrclist.cc	2003-12-31 12:40:02.000000000 +0100
 @@ -1,11 +1,11 @@
  /*
   * $Id: gensrclist.cc,v 1.8 2003/01/30 17:18:21 niemeyer Exp $
@@ -598,15 +604,3 @@ Index: tools/gensrclist.cc
  int main(int argc, char ** argv) 
  {
     char buf[300];
-Index: lua/Makefile.in
---- lua/Makefile.in.orig	2003-12-03 14:59:17.000000000 +0100
-+++ lua/Makefile.in	2003-12-04 20:31:30.000000000 +0100
-@@ -191,7 +191,7 @@
- luac_luac_CFLAGS = -DLUA_OPNAMES
- 
- liblua_la_CFLAGS = -DUSE_DLOPEN -DWITH_POSIX
--liblua_la_LIBADD = -lm -ldl
-+liblua_la_LIBADD = -lm
- liblua_la_SOURCES = \
- 		local/linit.c \
- 		local/linit.h \
