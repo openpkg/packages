@@ -34,10 +34,11 @@ Class:        PLUS
 Group:        Compiler
 License:      GPL
 Version:      1.0.6
-Release:      20040207
+Release:      20041007
 
 #   list of sources
 Source0:      ftp://ftp.is.titech.ac.jp/pub/Rie/rie-%{version}.tar.gz
+Patch0:       rie.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,6 +73,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;/share;/share/rie;' \
         src/Makefile.in
