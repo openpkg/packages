@@ -93,6 +93,12 @@ AutoReqProv:  no
             libs="-lkstat"
             ;;
     esac
+    flags=""
+    case "%{l_platform -t}" in
+        *-freebsd5* )
+            flags="--without-resource"
+            ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags} $cppflags" \
@@ -102,10 +108,12 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
 %if "%{with_ssl}" == "yes"
-        --with-ssl-dir=%{l_prefix}
+        --with-ssl \
+        --with-ssl-dir=%{l_prefix} \
 %else
-        --without-ssl
+        --without-ssl \
 %endif
+        $flags
     %{l_make} %{l_mflags -O}
 
 %install
