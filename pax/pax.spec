@@ -33,11 +33,11 @@ Summary:      X/Open Archiving Tool
 URL:          http://www.research.att.com/~gsf/
 Vendor:       AT&T Bell Labs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      AT&T
 Version:      %{V_here}
-Release:      20020816
+Release:      20020820
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
