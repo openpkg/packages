@@ -71,6 +71,8 @@ AutoReqProv:  no
           --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
           --disable-shared
       %{l_make} %{l_mflags -O}
+      %{l_shtool} mkdir -f -p -m 755 X11/extensions
+      %{l_shtool} mkln -s *.h X11/extensions/
     ) || exit $?
     ( cd xrender-%{V_xrender}
       PKG_CONFIG_PATH="`pwd`/../render-%{V_render}" \
