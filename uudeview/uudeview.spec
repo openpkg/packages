@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
-Version:      0.5.15
-Release:      20020222
+Version:      0.5.18
+Release:      20020403
 
 #   list of sources
 Source0:      http://www.fpx.de/fp/Software/UUDeview/download/uudeview-%{version}.tar.gz
