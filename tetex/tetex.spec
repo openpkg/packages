@@ -207,14 +207,31 @@ AutoReqProv:  no
         -e "s;$RPM_BUILD_ROOT%{l_prefix};%{l_prefix};g" \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/*.1
 
+    #   readlink utility conflicts with readlink from coreutils
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/readlink \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/tetex-readlink
+    mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/readlink.1 \
+       $RPM_BUILD_ROOT%{l_prefix}/man/man1/tetex-readlink.1
+    %{l_shtool} subst \
+        -e 's;readlink;tetex-readlink;g' \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/mktexlsr \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/texhash
+
     #   cleanup the installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/install-info
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/makeinfo
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/texi2dvi
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/texindex
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/info
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/infokey
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/info*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/texinfo*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/install-info.1
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/makeinfo.1
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/texi2dvi.1
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/texindex.1
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/info.1
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
