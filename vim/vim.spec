@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.1
 %define       V_vs  61
-%define       V_pl  435
+%define       V_pl  449
 
 #   package information
 Name:         vim
@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20030402
+Release:      20030406
 
 #   package options
 %option       with_x11        no
@@ -92,6 +92,20 @@ Patch432:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.432
 Patch433:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.433
 Patch434:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.434
 Patch435:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.435
+Patch436:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.436
+Patch437:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.437
+Patch438:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.438
+Patch439:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.439
+Patch440:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.440
+Patch441:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.441
+Patch442:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.442
+Patch443:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.443
+Patch444:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.444
+Patch445:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.445
+Patch446:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.446
+Patch447:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.447
+Patch448:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.448
+Patch449:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.449
 
 #   build information
 Prefix:       %{l_prefix}
