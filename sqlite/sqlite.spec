@@ -77,6 +77,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n sqlite
+    %{l_shtool} subst \
+        -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
     chmod a+x install-sh
     %patch -p0
 
