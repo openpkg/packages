@@ -52,7 +52,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20020714
 PreReq:       OpenPKG, openpkg >= 20020714
 AutoReq:      no
 AutoReqProv:  no
-Provides:     JDK
+Provides:     JRE
 
 %description
     The premier solution for rapidly developing and deploying
