@@ -30,15 +30,21 @@ URL:          http://www.amanda.org/
 Vendor:       University of Maryland at College Park
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        EVAL
 Group:        System
 License:      BSD-style
 Version:      2.4.4p4
-Release:      20041023
+Release:      20041215
 
 #   package options
 %option       with_server      no
 %option       with_port_range  yes
+%option       with_user        %{l_musr}
+%option       with_group       %{l_mgrp}
+%option       with_config      default
+%option       with_tape_srv    default
+%option       with_index_srv   default
+%option       with_tape_dev    default
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/amanda/amanda-%{version}.tar.gz
@@ -51,8 +57,8 @@ Source5:      xinetd.amidxtape
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, tar, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, tar, xinetd
+BuildPreReq:  OpenPKG, openpkg >= 20040130, tar, make, gcc, grep
+PreReq:       OpenPKG, openpkg >= 20040130, tar, xinetd, grep
 AutoReq:      no
 AutoReqProv:  no
 
@@ -84,6 +90,11 @@ AutoReqProv:  no
         -e 's;pwptr->pw_dir, "/.amandahosts";"%{l_prefix}/etc/amanda", "/.amandahosts";g' \
         common-src/security.c
 
+    #   replace grep -E
+    %{l_shtool} subst -s \
+        -e 's;\(ac_cv_prog_egrep=.*\)grep \-E\(.*\);\1egrep\2;g' \
+        configure acinclude.m4 config/libtool.m4i
+
 %build
     #   configure package
     CC="%{l_cc}" \
@@ -99,14 +110,26 @@ AutoReqProv:  no
         --localstatedir=%{l_prefix}/var/amanda \
         --includedir=%{l_prefix}/include/amanda \
         --disable-shared \
-        --with-user=%{l_musr} \
-        --with-group=%{l_mgrp} \
+        --with-user=%{with_user} \
+        --with-group=%{with_group} \
         --with-configdir=%{l_prefix}/etc/amanda \
         --with-gnutar=%{l_prefix}/bin/tar \
         --with-gnutar-listdir=%{l_prefix}/var/amanda/gnutar-lists \
 %if "%{with_port_range}" == "yes"
-        --with-portrange=50000,50040 \
-        --with-udpportrange=890,899 \
+        --with-portrange=50000,50090 \
+        --with-udpportrange=920,980 \
+%endif
+%if "%{with_config}" != "default"
+        --with-config=%{with_config} \
+%endif
+%if "%{with_tape_srv}" != "default"
+        --with-tape-server=%{with_tape_srv} \
+%endif
+%if "%{with_tape_dev}" != "default"
+        --with-tape-device=%{with_tape_dev} \
+%endif
+%if "%{with_index_srv}" != "default"
+        --with-index-server=%{with_index_srv} \
 %endif
 %if "%{with_server}" == "yes"
         --with-server
@@ -150,21 +173,21 @@ AutoReqProv:  no
 
     #   install xinetd configuration files
     %{l_shtool} install -c -m 644 \
-        -e 's;@USER@;%{l_musr};g' \
-        -e 's;@GROUP@;%{l_mgrp};g' \
+        -e 's;@USER@;%{with_user};g' \
+        -e 's;@GROUP@;%{with_group};g' \
         -e 's;@LIBDIR@;%{l_prefix}/libexec/amanda;g' \
         %{SOURCE xinetd.amanda} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/xinetd/xinetd.d/amanda
 %if "%{with_server}" == "yes"
     %{l_shtool} install -c -m 644 \
-        -e 's;@USER@;%{l_musr};g' \
-        -e 's;@GROUP@;%{l_mgrp};g' \
+        -e 's;@USER@;%{with_user};g' \
+        -e 's;@GROUP@;%{with_group};g' \
         -e 's;@LIBDIR@;%{l_prefix}/libexec/amanda;g' \
         %{SOURCE xinetd.amandaidx} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/xinetd/xinetd.d/amandaidx
     %{l_shtool} install -c -m 644 \
-        -e 's;@USER@;%{l_musr};g' \
-        -e 's;@GROUP@;%{l_mgrp};g' \
+        -e 's;@USER@;%{with_user};g' \
+        -e 's;@GROUP@;%{with_group};g' \
         -e 's;@LIBDIR@;%{l_prefix}/libexec/amanda;g' \
         %{SOURCE xinetd.amidxtape} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/xinetd/xinetd.d/amidxtape
@@ -187,16 +210,18 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/amanda/DailySet1/*' \
         '%not %dir %{l_prefix}/etc/xinetd/xinetd.d' \
         '%config(noreplace) %{l_prefix}/etc/xinetd/xinetd.d/*' \
-        '%attr(660,%{l_musr},%{l_mgrp}) %config(noreplace) %{l_prefix}/etc/amanda/.amandahosts' \
+        '%attr(660,%{with_user},%{with_group}) %config(noreplace) %{l_prefix}/etc/amanda/.amandahosts' \
 %if "%{with_server}" == "yes"
-        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/amcheck' \
-        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/dumper' \
-        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/planner' \
+        '%attr(4711,%{l_susr},%{with_group}) %{l_prefix}/sbin/amcheck' \
+        '%attr(4711,%{l_susr},%{with_group}) %{l_prefix}/libexec/amanda/dumper' \
+        '%attr(4711,%{l_susr},%{with_group}) %{l_prefix}/libexec/amanda/planner' \
 %endif
-        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/runtar' \
-        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/rundump' \
-        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/calcsize' \
-        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/killpgrp'
+        '%attr(4711,%{l_susr},%{with_group}) %{l_prefix}/libexec/amanda/runtar' \
+        '%attr(4711,%{l_susr},%{with_group}) %{l_prefix}/libexec/amanda/rundump' \
+        '%attr(4711,%{l_susr},%{with_group}) %{l_prefix}/libexec/amanda/calcsize' \
+        '%attr(4711,%{l_susr},%{with_group}) %{l_prefix}/libexec/amanda/killpgrp' \
+        '%attr(644,%{with_user},%{with_group}) %{l_prefix}/etc/amanda/amandates' \
+        '%attr(755,%{with_user},%{with_group}) %{l_prefix}/var/amanda/gnutar-lists'
 
 %files -f files
 
