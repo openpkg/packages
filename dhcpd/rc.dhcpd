@@ -19,11 +19,24 @@
     dhcpd_signal () {
         [ -f $dhcpd_pidfile ] && kill -$1 `cat $dhcpd_pidfile`
     }
+    dhcpd_start () {
+        local cmd="@l_prefix@/sbin/dhcpd"
+        cmd="$cmd $dhcpd_flags"
+        echo ".$dhcpd_flags" | grep -- -p >/dev/null 2>&1
+        if [ $? -ne 0 -a ".$dhcpd_port" != . ]; then
+            cmd="$cmd -p $dhcpd_port"
+        fi
+        if [ $# -ge 0 ]; then
+            flags="$flags $@"
+        fi
+        cmd="$cmd >/dev/null 2>&1"
+        eval $cmd
+    }
 
 %status -u @l_susr@ -o
     dhcpd_usable="unknown"
     dhcpd_active="no"
-    @l_prefix@/sbin/dhcpd -q -t || dhcpd_usable="no"
+    dhcpd_start -q -t || dhcpd_usable="no"
     [ ".$dhcpd_if" = . ] && dhcpd_usable="no"
     rcService dhcpd enable yes && \
         dhcpd_signal 0 && dhcpd_active="yes"
@@ -35,12 +48,7 @@
     rcService dhcpd enable yes || exit 0
     rcService dhcpd usable no  && exit 0
     rcService dhcpd active yes && exit 0
-    flags="$dhcpd_flags"
-    echo $flags | grep -- -p >/dev/null
-    if [ $? -ne 0 -a ".$dhcpd_port" != . ]; then
-        flags="$flags -p $dhcpd_port"
-    fi
-    @l_prefix@/sbin/dhcpd $flags $dhcpd_if >/dev/null 2>&1
+    dhcpd_start
 
 %stop -u @l_susr@
     rcService dhcpd enable yes || exit 0
@@ -60,8 +68,6 @@
 
 %daily -u @l_susr@
     rcService dhcpd enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${dhcpd_log_numfiles} -s ${dhcpd_log_minsize} -d \
         -z ${dhcpd_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
