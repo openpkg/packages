@@ -136,7 +136,7 @@ AutoReqProv:  no
       ./configure \
         --prefix=%{l_prefix}
       %{l_make} %{l_mflags -O} PLATFORM="$pf"
-    ) <| exit $?
+    ) || exit $?
 
 %install
     %{l_shtool} mkdir -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
