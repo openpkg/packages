@@ -44,12 +44,13 @@ Release:      20021206
 
 #   list of sources
 Source0:      http://xml.apache.org/dist/xerces-c/stable/xerces-c-src%{Vs_xerces}.tar.gz
+Patch0:       xerces-c.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021120, autoconf, gcc, make
-PreReq:       OpenPKG, openpkg >= 20021120
+BuildPreReq:  OpenPKG, gcc, make
+PreReq:       OpenPKG
 %if "%{with_pth}" == "yes"
 BuildPreReq:  pth
 PreReq:       pth
@@ -65,43 +66,46 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n xerces-c-src%{Vs_xerces}
+    %patch0 -p0
 
 %build
+    rm -rf $RPM_BUILD_ROOT
     ( XERCESCROOT=`pwd` ; \
       export XERCESCROOT ; \
       cd $XERCESCROOT/src/xercesc ; \
-        autoconf ; \
-        os="freebsd" ; \
-        pt="pthread" ; \
-        case "%{l_target}" in \
-            *-freebsd*)    os=freebsd ; pt=pthread ;; \
-            *-linux*)      os=linux   ; pt=pthread ;; \
-            *-solaris*)    os=solaris ; pt=pthread ;; \
-            *-irix*)       os=irix    ; pt=sproc   ;; \
-            *-hpux-10.*)   os=hp-10   ; pt=none    ;; \
-            *-hpux-11.*)   os=hp-11   ; pt=none    ;; \
-            *-aix*)        os=aix     ; pt=pthread ;; \
-        esac ; \
-        ./runConfigure \
-            -P%{l_prefix} \
-            -p$os \
-            -cgcc \
-            -xg++ \
-            -minmem \
-            -nsocket \
-            -tnative \
-            -r$pt ; \
-        %{l_make} %{l_mflags -O} \
+      %{l_shtool} subst \
+          -e 's;@l_ar@;%{l_ar};' \
+          obj/Makefile.in
+      autoconf ; \
+      os="freebsd" ; \
+      pt="pthread" ; \
+      case "%{l_target}" in \
+          *-freebsd*)    os=freebsd ; pt=pthread ;; \
+          *-linux*)      os=linux   ; pt=pthread ;; \
+          *-solaris*)    os=solaris ; pt=pthread ;; \
+          *-irix*)       os=irix    ; pt=sproc   ;; \
+          *-hpux-10.*)   os=hp-10   ; pt=none    ;; \
+          *-hpux-11.*)   os=hp-11   ; pt=none    ;; \
+          *-aix*)        os=aix     ; pt=pthread ;; \
+      esac ; \
+      ./runConfigure \
+          -P%{l_prefix} \
+          -p$os \
+          -cgcc \
+          -xg++ \
+          -minmem \
+          -nsocket \
+          -tnative \
+          -r$pt ; \
+      %{l_make} %{l_mflags -O} \
     )
 
 %install
     ( XERCESCROOT=`pwd` ; \
       export XERCESCROOT ; \
       cd $XERCESCROOT/src/xercesc ; \
-        rm -rf $RPM_BUILD_ROOT ; \
-        %{l_make} %{l_mflags} install "PREFIX=$RPM_BUILD_ROOT%{l_prefix}" ; \
+      %{l_make} %{l_mflags} install "PREFIX=$RPM_BUILD_ROOT%{l_prefix}" ; \
     )
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
