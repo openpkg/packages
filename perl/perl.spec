@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Language
 License:      GPL/Artistic
 Version:      5.8.5
-Release:      20040720
+Release:      20041108
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -103,7 +103,10 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} -f Makefile install
 
     #   install Perl versions of system header files
-    ( cd /usr/include
+    ( case "%{l_platform -t}" in
+          *-darwin* ) export DYLD_LIBRARY_PATH="`pwd`" ;;
+      esac
+      cd /usr/include
       PERL5LIB=$RPM_BUILD_ROOT%{l_prefix}/lib/perl
       export PERL5LIB
       eval `$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installarchlib`
@@ -125,13 +128,17 @@ AutoReqProv:  no
     done
 
     #   re-adjust configuration as mentioned in Perl's INSTALL document
-    $RPM_BUILD_ROOT%{l_prefix}/bin/perl -pi.orig \
-        -e "s:$RPM_BUILD_ROOT%{l_prefix}:%{l_prefix}:g" \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/perl/%{version}/*/Config.pm \
-        `find $RPM_BUILD_ROOT%{l_prefix}/lib/perl/%{version}/ \
-              -type f -name ".packlist" -print`
-    find $RPM_BUILD_ROOT%{l_prefix}/lib/perl/ \
-         -name "*.orig" -print | xargs rm -f
+    ( case "%{l_platform -t}" in
+          *-darwin* ) export DYLD_LIBRARY_PATH="`pwd`" ;;
+      esac
+      $RPM_BUILD_ROOT%{l_prefix}/bin/perl -pi.orig \
+          -e "s:$RPM_BUILD_ROOT%{l_prefix}:%{l_prefix}:g" \
+          $RPM_BUILD_ROOT%{l_prefix}/lib/perl/%{version}/*/Config.pm \
+          `find $RPM_BUILD_ROOT%{l_prefix}/lib/perl/%{version}/ \
+                -type f -name ".packlist" -print`
+      find $RPM_BUILD_ROOT%{l_prefix}/lib/perl/ \
+           -name "*.orig" -print | xargs rm -f
+    ) || exit $?
 
     #   strip binary files
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true

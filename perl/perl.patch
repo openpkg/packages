@@ -135,9 +135,9 @@ Port to [Open]Darwin 6.6.2:
    related to the non-standard "__private_extern__" attribute.
 
 Index: hints/darwin.sh
---- hints/darwin.sh.orig	2003-09-02 15:40:19.000000000 +0200
-+++ hints/darwin.sh	2003-10-28 16:40:57.000000000 +0100
-@@ -121,9 +121,6 @@
+--- hints/darwin.sh.orig	2004-05-25 22:52:21 +0200
++++ hints/darwin.sh	2004-11-08 20:52:45 +0100
+@@ -120,9 +120,6 @@
    *-2147483648) ccflags="${ccflags} -DINT32_MIN_BROKEN -DINT64_MIN_BROKEN" ;;
  esac
  
@@ -147,6 +147,16 @@ Index: hints/darwin.sh
  # This is necessary because perl's build system doesn't
  # apply cppflags to cc compile lines as it should.
  ccflags="${ccflags} ${cppflags}"
+@@ -162,8 +159,7 @@
+ esac
+ ldlibpthname='DYLD_LIBRARY_PATH';
+ 
+-# useshrplib=true results in much slower startup times.
+-# 'false' is the default value.  Use Configure -Duseshrplib to override.
++useshrplib='true'
+ 
+ cat > UU/archname.cbu <<'EOCBU'
+ # This script UU/archname.cbu will get 'called-back' by Configure 
 Index: perlio.c
 --- perlio.c.orig	2003-09-24 22:50:22.000000000 +0200
 +++ perlio.c	2003-10-28 17:03:59.000000000 +0100
