@@ -82,7 +82,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/aspell \
-        --enable-curses-include=%{l_prefix}/include \
+        --enable-curses-include=%{l_prefix}/include/ncurses \
         --enable-curses="%{l_ldflags} -lncurses" \
         --disable-shared
 
