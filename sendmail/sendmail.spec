@@ -24,7 +24,6 @@
 ##
 
 # TODO:
-# 1 Check out if old patches are still relevant or needed
 # 2 Add fakesyslog library
 # 3 Make smtpfeed an option, possibly reducing patching
 # 4 Ensure that no new programs are in $RPM_BUILD_ROOT left unaccounted in .spec
@@ -48,7 +47,7 @@ Distribution: OpenPKG [BRK]
 Group:        Mail
 License:      BSD
 Version:      8.12.5
-Release:      20020808
+Release:      20020809
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{version}.tar.gz
