@@ -1,4 +1,3 @@
-Files modowa.orig/src/.Makefile.tmpl.swp and modowa/src/.Makefile.tmpl.swp differ
 diff -Nur modowa.orig/src/Makefile.libdir modowa/src/Makefile.libdir
 --- modowa.orig/src/Makefile.libdir	1970-01-01 01:00:00.000000000 +0100
 +++ modowa/src/Makefile.libdir	2004-04-14 11:17:13.000000000 +0200
@@ -38,3 +37,14 @@ diff -Nur modowa.orig/src/Makefile.tmpl modowa/src/Makefile.tmpl
 +distclean: clean
 +	rm -f Makefile
 +
+diff -Nur modowa.orig/src/owafile.c modowa/src/owafile.c
+--- modowa.orig/src/owafile.c	2004-01-21 01:45:29.000000000 +0100
++++ modowa/src/owafile.c	2004-06-04 12:52:29.250118040 +0200
+@@ -1199,7 +1199,7 @@
+     os_objhand fd;
+     int        flags = O_WRONLY | O_CREAT;
+     if (append_flag) flags |= O_APPEND;
+-    fd = open(fpath, flags, 0600);
++    fd = open(fpath, flags, 0644);
+     return(fd);
+ }
