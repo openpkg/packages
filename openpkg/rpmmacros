@@ -220,7 +220,7 @@
 %l_fetch_backup_9        ftp://ftp.openpkg.org/sources/DST/%{name}/
 
 #   sane build environment setup
-%l_build_path            %{l_prefix}/bin:@l_build_path@
+%l_build_path            %{l_prefix}/bin:%{l_prefix}/sbin:@l_build_path@
 %l_build_ldlp            %{l_prefix}/lib:@l_build_ldlp@
 %l_build_ulim            @l_build_ulim@
 %l_build_shell_cmd       %{l_prefix}/lib/openpkg/bash
