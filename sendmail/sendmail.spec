@@ -49,8 +49,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
-Version:      8.12.5
-Release:      20020822
+Version:      8.12.6
+Release:      20020829
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{version}.tar.gz
@@ -78,6 +78,9 @@ Conflicts:    ssmtp, exim, postfix
     Sendmail is the most popular Mail Transfer Agent (MTA). This copy contains
     features specific to the OpenPKG distribution including fsl(3) logging
     rather than syslog(3) and STARTTLS support by default.
+
+    Options:
+    with_fsl=%{with_fsl}
 
 %prep
     #   unpack standard tarballs
