@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20040324
+Release:      20040325
 
 #   list of sources
 Source0:      rc.x11
@@ -152,7 +152,7 @@ Provides:     X11
     done
 
     #   make sure everything was found
-    if [ ".$x11_bindir" != . ] ||\
+    if [ ".$x11_bindir" = . ] ||\
        [ ".$x11_incdir" = . ] ||\
        [ ".$x11_libdir" = . ]; then
        set +x
