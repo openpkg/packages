@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.8.0
-Release:      20021116
+Release:      20021129
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/%{name}-%{version}.tar.gz
@@ -75,7 +75,7 @@ AutoReqProv:  no
         -Ui_malloc -Ui_iconv -Ui_db
 
     #   build the Perl package
-    %{l_make} %{l_mflags -O} -f Makefile
+    %{l_make} %{l_mflags} -f Makefile
 
 %install
     rm -rf $RPM_BUILD_ROOT
