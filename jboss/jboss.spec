@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      3.2.6
-Release:      20041207
+Version:      3.2.7
+Release:      20050129
 
 #   package options
 %option       with_compat no
