@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Network
 License:      GPL
-Version:      0.2.8
-Release:      20020731
+Version:      0.3.0
+Release:      20020805
 
 #   list of sources
 Source0:      http://maxmind.com/download/geoip/api/c/GeoIP-%{version}.tar.gz
