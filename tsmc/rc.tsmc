@@ -38,7 +38,7 @@
     rcService tsmc active yes && exit 0
     ( PATH=/bin:/sbin:/usr/bin:/usr/sbin:$PATH
       nohup @l_prefix@/bin/dsmc sched </dev/null >/dev/null 2>&1 &
-      echo "$!" >$tsmc_pidfile
+      echo $! >$tsmc_pidfile
     ) </dev/null >/dev/null 2>&1
 
 %stop -u @l_susr@

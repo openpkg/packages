@@ -36,7 +36,7 @@
     (nohup @l_prefix@/bin/pks-queue-run \
         @l_prefix@/etc/pks/pksd.conf \
         </dev/null >/dev/null 2>&1 &
-     echo "$!" >$pks_pidfile ) >/dev/null 2>&1
+     echo $! >$pks_pidfile ) >/dev/null 2>&1
 
 %stop -u @l_rusr@
     rcService pks enable yes || exit 0

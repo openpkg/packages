@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      0.9.6
-Release:      20040207
+Release:      20040427
 
 #   package options
 %option       with_fsl  yes
