@@ -1,4 +1,4 @@
-#!/bin/sh
+#!@l_prefix@/lib/openpkg/bash
 ##
 ##  msov -- Microsoft Office Viewer Frontend Utility
 ##  Copyright (c) 2003 Ralf S. Engelschall <rse@engelschall.com> 
@@ -30,6 +30,7 @@ while [ $# -gt 0 ]; do
         -h|--help    ) help="Usage"  ;;
         -q|--quiet   ) quiet=yes     ;;
         --format=*   ) format=$arg   ;;
+        -            ) break         ;;
         -*           ) help="Invalid option \`$opt'"; break ;;
         *            ) break         ;;
     esac
@@ -100,7 +101,16 @@ if [ $# -eq 0 ]; then
     exit 1
 fi
 rc=0
+tmpfile=""
 for file in $*; do
+    #   support reading from stdin
+    if [ ".$file" = ".-" ]; then
+        tmpfile="/tmp/msov.$$.tmp"
+        file="$tmpfile"
+        set -o noclobber
+        cat >$file || exit 1
+    fi
+
     #   make sure file exists
     if [ ! -f $file ]; then
         echo "msov:ERROR: file \"$file\" not found" 1>&2
@@ -155,6 +165,11 @@ for file in $*; do
 
     #   execute the viewer application
     $prefix/bin/wine "$path" "$file" >/dev/null 2>&1
+
+    #   cleanup
+    if [ ".$tmpfile" != . ]; then
+        rm -f $tmpfile
+    fi
 done
 exit $rc
 
