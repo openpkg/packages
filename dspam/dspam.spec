@@ -27,8 +27,8 @@
 #   FIXME: rse: CGI support?
 
 #   package version
-%define       V_dist 3.3.7
-%define       V_opkg 3.3.7
+%define       V_dist 3.3.8
+%define       V_opkg 3.3.8
 
 #   package information
 Name:         dspam
