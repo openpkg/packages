@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.2.3
-Release:      20040207
+Release:      20040701
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz

@@ -30,11 +30,11 @@ URL:          http://www.bogofilter.org/
 Vendor:       Eric S. Raymond et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Text
 License:      GPL
 Version:      0.92.0
-Release:      20040627
+Release:      20040701
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.gz
