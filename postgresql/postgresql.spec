@@ -40,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030330
+Release:      20030423
 
 #   package options
 %option       with_cxx      no
@@ -102,6 +102,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;$(INSTALL_SHLIB);#$(INSTALL_SHLIB);g' \
         src/backend/utils/mb/conversion_procs/proc.mk
+    %{l_shtool} subst \
+        -e 's;# Shared library stuff;enable_shared = yes;g' \
+        src/pl/plpgsql/src/Makefile
 
 %build
     #   configure package
