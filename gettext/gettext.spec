@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Converter
 License:      GPL
-Version:      0.14.2
-Release:      20050227
+Version:      0.14.3
+Release:      20050315
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
