@@ -88,6 +88,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/heartbeat \
         --libdir=%{l_prefix}/lib/heartbeat \
+        --datadir=%{l_prefix}/share/heartbeat \
+        --localstatedir=%{l_prefix}/var/heartbeat \
         --with-initdir=%{l_prefix}/etc/rc.d \
         --with-group-name=%{l_musr} \
         --with-group-id=%{l_muid} \
@@ -107,17 +109,14 @@ AutoReqProv:  no
     #   strip down installation
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/etc/heartbeat/README.config
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/heartbeat
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/*.sh
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/heartbeat/logrotate.d
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/heartbeat/conf
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/etc/heartbeat/harc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/heartbeat/heartbeat/cts
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man8/*ldirectord*.8
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/sbin/*ldirectord*
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/lib
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/run
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/heartbeat/heartbeat/plugins/*/*.a
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/heartbeat/stonith/plugins/*/*.a
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/heartbeat/pils/plugins/*/*.a
