@@ -40,7 +40,7 @@ Source0:      http://ftp.sourceforge.net/htdig/htdig-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, make
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, make, flex
 PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
 AutoReq:      no
 AutoReqProv:  no
