@@ -401,8 +401,9 @@ sub depend_list ($) {
 # compute list of package names from dependency list
 #
 sub depends2pkglist ($) {
-    my($deps) = @_;
-    return map { $_->{name} } @$deps;
+    my($t) = @_;
+    my(%d) = unique_map($t->{depends}, $t->{keeps});
+    return (keys %d);
 }
 
 #
@@ -482,8 +483,8 @@ sub get_revdep ($$) {
         foreach (@vers) {
             foreach $t (@{$r->{$pkg}->{$_}}) {
                 next unless $i->{$t->{name}};
-                next unless $t->{depends};
-                foreach (depends2pkglist($t->{depends})) {
+                next unless $t->{depends} || $t->{keeps};
+                foreach (depends2pkglist($t)) {
                     unless ($dep{$_}{$t->{name}}) {
                         $dep{$_}{$t->{name}} = 1;
                         push @{$dlist{$_}}, $t;
@@ -1521,17 +1522,62 @@ sub build_list ($$) {
 
 sub build_deps ($$) {
     my($pattern, $env) = @_;
-    my($todo);
+    my($todo,@list,$list,@out);
 
     $todo = search_pattern($pattern, $env);
 
-    $env->{revdep} = get_revdep($env, $env->{repository});
+    #
+    # unfold target names into real targets
+    #
+    @list = map {
+            map {
+                map {
+                    $_->{name}
+                } @$_
+            } values %{$env->{repository}->{$_}}
+        } @$todo;
 
-    return [ map {
-        $env->{revdep}->{$_}
-        ? ( @{$env->{revdep}->{$_}} )
-        : ( )
-    } @$todo ];
+    #
+    # also add target name
+    #
+    push @list, @$todo;
+
+    #
+    # strip duplicates
+    #
+    @list = keys %{ { map { $_ => 1 } @list } };
+
+    #
+    # cache reverse dependencies
+    #
+    unless ($env->{revdep}) {
+        $env->{revdep} = get_revdep($env, $env->{repository});
+    }
+
+    #
+    # map targets into list of dependency names
+    #
+    @list = map { $env->{revdep}->{$_}
+                ? ( @{$env->{revdep}->{$_}} )
+                : ( )
+            } @list;
+
+    @out = @list;
+
+    #
+    # recurse over dependencies
+    #
+    foreach (@list) {
+
+        # avoiding cycles
+        next if $env->{builddeps}->{$_->{name}};
+        $env->{builddeps}->{$_->{name}} = 1;
+
+        $list = build_deps($_->{name}, $env);
+        push @out, @$list;
+    }
+
+    return \@out;
 }
 
 #######################################################################
