@@ -88,12 +88,13 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Vim (Vi Improved) is a text editor that is upwards compatible with the
-    classical Unix Vi. It can be used to edit any ASCII text. It is especially
-    useful for editing programs. Vim offers a lot of enhancements not
-    available in the traditional Vi. For example, Vim has multi level undo,
-    multi windows and buffers, syntax highlighting, com- mand line editing,
-    filename completion, on-line help, and visual selection.
+    Vim (Vi Improved) is a text editor that is upwards compatible
+    with the classical Unix Vi. It can be used to edit any ASCII
+    text. It is especially useful for editing programs. Vim offers
+    a lot of enhancements not available in the traditional Vi. For
+    example, Vim has multi level undo, multi windows and buffers, syntax
+    highlighting, command line editing, filename completion, on-line
+    help, and visual selection.
 
 %prep
     #   unpack base distribution parts
@@ -114,6 +115,13 @@ AutoReqProv:  no
         i=`expr $i + 1`
     done
 
+    #   reorder the terminal library search to make sure our ncurses is
+    #   not picked up too easily (because we do not want an explicit
+    #   dependency to it because of vim:CORE vs. ncurses:BASE).
+    %{l_shtool} subst \
+        -e 's;ncurses termlib termcap curses;termlib termcap ncurses curses;' \
+        vim%{V_vs}/src/auto/configure
+
 %build
     #   configure package
     cd vim%{V_vs}/src
@@ -123,7 +131,6 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-tlib=termcap \
 %if "%{with_x11}" == "yes"
         --with-x \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
