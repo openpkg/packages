@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      2.6.5
-Release:      20040601
+Release:      20040616
 
 #   list of sources
 Source0:      http://homepage.sunrise.ch/mysunrise/bhaak/vilistextum/vilistextum-%{version}.tar.gz
@@ -62,6 +62,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e '/^SUBDIRS = /s/ tests//' \
+        Makefile.in
 
 %build
     CC="%{l_cc}" \
