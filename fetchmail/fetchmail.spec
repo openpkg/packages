@@ -33,10 +33,11 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      6.2.4
-Release:      20030814
+Release:      20031008
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
+Patch0:       fetchmail.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,6 +59,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
+
     #   don't outguess configure parameters
     %{l_shtool} subst \
         -e 's;test -r $with_ssl/include/openssl/ssl.h;false;' \
