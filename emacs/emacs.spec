@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_emacs 21.4
+%define       V_leim  21.3
+
 #   package information
 Name:         emacs
 Summary:      The GNU EMACS Text Editor
@@ -33,8 +37,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Editor
 License:      GPL
-Version:      21.3
-Release:      20040920
+Version:      %{V_emacs}
+Release:      20050207
 
 #   package options
 %option       with_x11       no
@@ -52,8 +56,8 @@ Release:      20040920
 %endif
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.gz
-Source1:      ftp://ftp.gnu.org/gnu/emacs/leim-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{V_emacs}.tar.gz
+Source1:      ftp://ftp.gnu.org/gnu/emacs/leim-%{V_leim}.tar.gz
 Patch0:       emacs.patch
 
 #   build information
@@ -93,12 +97,12 @@ AutoReqProv:  no
 
 %track
     prog emacs = {
-        version   = %{version}
+        version   = %{V_emacs}
         url       = ftp://ftp.gnu.org/gnu/emacs/
         regex     = emacs-(__VER__)\.tar\.gz
     }
     prog emacs:leim = {
-        version   = %{version}
+        version   = %{V_leim}
         url       = ftp://ftp.gnu.org/gnu/emacs/
         regex     = leim-(__VER__)\.tar\.gz
     }

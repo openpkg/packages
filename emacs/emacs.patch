@@ -133,3 +133,20 @@
   `./prefix-args -Xlinker LD_SWITCH_X_SITE_AUX` \
    `NOT_USING_MOTIF || echo ' -R/usr/dt/lib -L/usr/dt/lib'`
  #endif /* GCC */
+Index: configure
+--- configure.orig	2005-02-06 12:45:05 +0100
++++ configure	2005-02-06 12:49:12 +0100
+@@ -1651,9 +1651,12 @@
+   ia64*-*-linux* )
+     machine=ia64 opsys=gnu-linux
+   ;;
++  ia64*-*-* )
++    machine=ia64
++  ;;
+ 
+   ## Intel 386 machines where we don't care about the manufacturer
+-  i[3456]86-*-* )
++  i[3456]86-*-* | amd64-*-* | x86_64-*-* )
+     machine=intel386
+     case "${canonical}" in
+       *-lynxos* )               opsys=lynxos ;;
