@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20030818
+Release:      20030819
 
 #   package options
 %option       with_dlz_mysql      no
@@ -229,8 +229,11 @@ Conflicts:    bind8, powerdns
     #   determine the installed files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/bind/*.conf' \
-        '%config %{l_prefix}/etc/bind/named.db/*' \
+        '%config %attr(600,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/bind/*.conf' \
+        '%config %attr(600,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/bind/named.db/*' \
+        '%config %attr(700,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/bind/named.db/db.root.sh' \
+        '%dir %attr(700,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/bind' \
+        '%dir %attr(700,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/bind/named.db' \
         '%dir %attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/var/bind'
 
 %files -f files
