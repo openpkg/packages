@@ -30,11 +30,11 @@ URL:          http://www.ripe.net/ripencc/pub-services/db/
 Vendor:       RIPE NCC
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20050216
+Release:      20050218
 
 #   package options
 %option       with_extobjs  no
@@ -108,7 +108,7 @@ AutoReqProv:  no
         -e 's;sample.db.gz;ripe.db.gz;' \
         bin/load/make_db.in
     %{l_shtool} subst \
-        -e 's;-I/usr/include/openssl;-I%{l_prefix}/include/openssl;' \
+        -e 's;-I/usr/include/openssl;%{l_cppflags openssl .};' \
         configure
 
 %build
