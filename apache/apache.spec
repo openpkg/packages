@@ -78,8 +78,8 @@
 %endif
 
 #   package component versions
-%define       V_apache             1.3.23
-%define       V_mod_ssl            2.8.7
+%define       V_apache             1.3.24
+%define       V_mod_ssl            2.8.7-1.3.23
 %define       V_mod_perl           1.26
 %define       V_mod_php            4.1.2
 %define       V_mod_dav            1.0.3-1.3.6
@@ -108,7 +108,7 @@ Release:      20020320
 
 #   list of sources
 Source0:      http://httpd.apache.org/dist/httpd/apache_%{V_apache}.tar.gz
-Source1:      http://www.modssl.org/source/mod_ssl-%{V_mod_ssl}-%{V_apache}.tar.gz
+Source1:      http://www.modssl.org/source/mod_ssl-%{V_mod_ssl}.tar.gz
 Source2:      http://perl.apache.org/dist/mod_perl-%{V_mod_perl}.tar.gz
 Source3:      http://www.php.net/distributions/php-%{V_mod_php}.tar.gz
 Source4:      http://www.webdav.org/mod_dav/mod_dav-%{V_mod_dav}.tar.gz
@@ -261,10 +261,10 @@ AutoReqProv:  no
 
     #   optionally prepare mod_ssl
 %if "%{with_mod_ssl}" == "yes"
-    ( cd mod_ssl-%{V_mod_ssl}-%{V_apache}
+    ( cd mod_ssl-%{V_mod_ssl}
       ./configure \
           --with-apache=../apache_%{V_apache} \
-          --expert
+          --expert --force
     )
 %endif
 
