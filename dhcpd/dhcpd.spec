@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        DNS
 License:      ISC/BSD
-Version:      3.0.1
-Release:      20041028
+Version:      3.0.2rc1
+Release:      20041107
 
 #   package options
 %option       with_fsl  yes
