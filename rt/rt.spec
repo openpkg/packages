@@ -26,8 +26,8 @@
 #   FIXME: rse: Error: MM: mm:core: failed to open semaphore file (Permission denied): OS: No such file or directory
 
 #   package versions
-%define       V_real                       3-0-5
-%define       V_here                       3.0.5
+%define       V_real                       3-0-6
+%define       V_here                       3.0.6
 %define       V_log_dispatch               2.04
 %define       V_html_mason                 1.23
 %define       V_libapreq                   1.1
@@ -50,7 +50,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030923
+Release:      20030926
 
 #   package options
 %option       with_color_primary   336699
@@ -343,7 +343,7 @@ AutoReqProv:  no
         -e 's;#336699;#%{with_color_primary};g' \
         -e 's;#dddddd;#%{with_color_secondary};g' \
         `find $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/WebRT \
-              -type f -print | grep -v gif | grep -v jpg`
+              -type f -print | grep -v gif | grep -v jpg | grep -v .orig`
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
