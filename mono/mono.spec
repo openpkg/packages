@@ -25,12 +25,12 @@
 
 #   package information
 Name:         mono
-Summary:      Unix .NET Development Framework
+Summary:      Unix .NET Development Framework: Runtime
 URL:          http://www.go-mono.com/
 Vendor:       The Mono Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      0.91
@@ -51,12 +51,12 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-     The Mono project is an open source effort to create a free
-     implementation of the .NET Development Framework. Mono includes
-     a compiler for the C# language, a Common Language Runtime (CLR)
-     for the Common Language Infrastructure (CLI) and a set of class
-     libraries. The runtime can be embedded into your application. It
-     implements both ADO.NET and ASP.NET.
+    The Mono project is an open source effort to create a free Unix
+    implementation of the .NET Development Framework. This is the base
+    package providing a Common Language Runtime (CLR) for the Common
+    Language Infrastructure (CLI) and a set of class libraries. The
+    runtime can be embedded into your application. It implements both
+    ADO.NET and ASP.NET.
 
 %track
     prog mono = {
