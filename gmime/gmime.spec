@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
-Version:      1.0.6
-Release:      20021019
+Version:      2.0.1
+Release:      20030209
 
 #   list of sources
 Source0:      http://spruce.sourceforge.net/gmime/sources/gmime-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://spruce.sourceforge.net/gmime/sources/gmime-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, glib, libiconv, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020206, glib, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20020206, glib2, libiconv, gcc, make
+PreReq:       OpenPKG, openpkg >= 20020206, glib2, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,9 +57,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="-I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
-    LIBS="-liconv" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --datadir=%{l_prefix}/share/gmime \
@@ -75,11 +74,20 @@ AutoReqProv:  no
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
         datadir=$RPM_BUILD_ROOT%{l_prefix}/share/gmime
-    mv $RPM_BUILD_ROOT%{l_prefix}/share/gmime/gtk-doc/html/gmime/* \
-       $RPM_BUILD_ROOT%{l_prefix}/share/gmime/
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gmime/gtk-doc
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/uu*
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gmime
+    mv $RPM_BUILD_ROOT%{l_prefix}/include/gmime-*/gmime \
+       $RPM_BUILD_ROOT%{l_prefix}/include/gmime
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/gmime-*
+    %{l_shtool} subst \
+        -e 's;/include/gmime-[0-9.]*;/include;g' \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/gmime-config
+    %{l_shtool} subst \
+        -e 's;includedir}/gmime-[0-9.]*;includedir};g' \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/gmime*.pc
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
 
