@@ -44,7 +44,7 @@
 %define       V_mod_auth_pam       1.0a
 %define       V_mod_auth_ldap      2.4.1
 %define       V_mod_gzip           1.3.19.1a
-%define       V_mod_fastcgi        2.2.12
+%define       V_mod_fastcgi        2.4.0
 %define       V_mod_throttle       312
 %define       V_mod_access_referer 1.0.2
 %define       V_mod_roaming        1.0.2
@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030116
+Release:      20030119
 
 #   package options (additionally used Apache modules; can be enabled without thinking)
 %option       with_mod_ssl            no
