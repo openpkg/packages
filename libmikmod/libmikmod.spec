@@ -26,17 +26,17 @@
 #   package information
 Name:         libmikmod
 Summary:      Audio Format File Playing Library
-URL:          http://www.mikmod.org/
+URL:          ftp://ftp.ibiblio.org/pub/Linux/apps/sound/libs/
 Vendor:       Jean-Paul Mikkers
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      LGPL
 Version:      3.1.10
-Release:      20030918
+Release:      20031217
 
 #   list of sources
-Source0:      http://www.mikmod.org/files/libmikmod/libmikmod-%{version}.tar.gz
+Source0:      ftp://ftp.ibiblio.org/pub/Linux/apps/sound/libs/libmikmod-%{version}.tar.gz
 Patch0:       libmikmod.patch
 
 #   build information
