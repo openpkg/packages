@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      RIPE NCC
 Version:      3.1.1
-Release:      20041011
+Release:      20041022
 
 #   package options
 %option       with_altport yes
@@ -45,7 +45,7 @@ Source0:      ftp://ftp.ripe.net/tools/ripe-whois-%{version}v6.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
