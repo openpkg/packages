@@ -25,8 +25,8 @@
 
 #   package version
 %define       V_major   4.1
-%define       V_minor   3
-%define       V_mysql   %{V_major}.%{V_minor}-beta
+%define       V_minor   4
+%define       V_mysql   %{V_major}.%{V_minor}-gamma
 %define       V_opkg    %{V_major}.%{V_minor}
 
 #   package information
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040730
+Release:      20040902
 
 #   package options
 %option       with_bdb       yes
@@ -87,6 +87,7 @@ Provides:     mysql = %{version}-%{release}
 %prep
     %setup -q -n mysql-%{V_mysql}
     %patch -p0
+    touch cmd-line-utils/libedit/Makefile.in
 
 %build
     #   patch file search path
