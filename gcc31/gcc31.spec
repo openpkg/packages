@@ -27,7 +27,7 @@
 %define       V_major  3.1
 %define       V_snap_Y 2002
 %define       V_snap_M 04
-%define       V_snap_D 01
+%define       V_snap_D 08
 
 #   derived version shortcuts
 %define       V_here   %{V_major}s%{V_snap_Y}%{V_snap_M}%{V_snap_D}
