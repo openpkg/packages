@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Development
 License:      GPL
-Version:      20020922
-Release:      20020923
+Version:      20021106
+Release:      20021109
 
 #   list of sources
 Source0:      http://belnet.dl.sourceforge.net/sourceforge/perltidy/Perl-Tidy-%{version}.tgz
