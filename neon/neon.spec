@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      LGPL
 Version:      0.23.5
-Release:      20021009
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
@@ -73,6 +73,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install install-man DESTDIR=$RPM_BUILD_ROOT
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
