@@ -1,0 +1,43 @@
+Index: tcpip.cc
+--- tcpip.cc.orig	2005-02-05 23:37:55.000000000 +0100
++++ tcpip.cc	2005-02-06 13:13:14.706456349 +0100
+@@ -139,7 +139,7 @@
+ int if2nameindex(int ifi);
+ #endif
+ 
+-static PacketCounter PC;
++static PacketCounter PCx;
+ 
+ #ifndef WIN32 /* Already defined in wintcpip.c for now */
+ void sethdrinclude(int sd) {
+@@ -199,10 +199,10 @@
+ #else
+ 	  "Raw packets sent: %llu (%s) | Rcvd: %llu (%s)",
+ #endif
+-	   PC.sendPackets,
+-	   ll2shortascii(PC.sendBytes, sendbytesasc, sizeof(sendbytesasc)),
+-	   PC.recvPackets,
+-	   ll2shortascii(PC.recvBytes, recvbytesasc, sizeof(recvbytesasc)));
++	   PCx.sendPackets,
++	   ll2shortascii(PCx.sendBytes, sendbytesasc, sizeof(sendbytesasc)),
++	   PCx.recvPackets,
++	   ll2shortascii(PCx.recvBytes, recvbytesasc, sizeof(recvbytesasc)));
+   return buf;
+ }
+ 
+@@ -217,11 +217,11 @@
+   struct timeval tv;
+ 
+   if (pdir == SENT) {
+-    PC.sendPackets++;
+-    PC.sendBytes += len;
++    PCx.sendPackets++;
++    PCx.sendBytes += len;
+   } else {
+-    PC.recvPackets++;
+-    PC.recvBytes += len;
++    PCx.recvPackets++;
++    PCx.recvBytes += len;
+   }
+ 
+   if (!o.packetTrace()) return;
