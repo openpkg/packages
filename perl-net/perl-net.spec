@@ -37,6 +37,7 @@
 %define       V_net_telnet_cisco      1.10
 %define       V_plrpc                 0.2016
 %define       V_curl_easy             1.35
+%define       V_net_imap_simple       0.93
 
 #   package information
 Name:         perl-net
@@ -47,8 +48,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030307
-Release:      20030307
+Version:      20030404
+Release:      20030404
 
 #   package options
 %option       with_curl   no
@@ -67,6 +68,7 @@ Source9:      http://www.cpan.org/modules/by-module/Net/Net-Telnet-%{V_net_telne
 Source10:     http://www.cpan.org/modules/by-module/Net/Net-Telnet-Cisco-%{V_net_telnet_cisco}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/RPC/PlRPC-%{V_plrpc}.tar.gz
 Source12:     http://curl.haxx.se/libcurl/perl/Curl-easy-%{V_curl_easy}.tar.gz
+Source13:     http://www.cpan.org/modules/by-module/Net/Net-IMAP-Simple-%{V_net_imap_simple}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -108,6 +110,7 @@ AutoReqProv:  no
 %if "%{with_curl}" == "yes"
     - Curl::easy (%{V_curl_easy})
 %endif
+    - Net::IMAP::Simple (%{V_net_imap_simple})
 
 %prep
     %setup0  -q -c
@@ -123,6 +126,7 @@ AutoReqProv:  no
     %setup10 -q -T -D -a 10
     %setup11 -q -T -D -a 11
     %setup12 -q -T -D -a 12
+    %setup13 -q -T -D -a 13
 
 %build
 
@@ -146,6 +150,7 @@ AutoReqProv:  no
 %if "%{with_curl}" == "yes"
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
 %endif
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE13}
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
