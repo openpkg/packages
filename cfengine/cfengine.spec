@@ -41,7 +41,7 @@ Source0:      ftp://ftp.iu.hio.no/pub/cfengine/cfengine-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, db, openssl, bison, flex
+BuildPreReq:  OpenPKG, openpkg >= 20020206, db, openssl, bison, flex, autoconf, automake, libtool
 PreReq:       OpenPKG, openpkg >= 20020206, db, openssl
 AutoReq:      no
 AutoReqProv:  no
