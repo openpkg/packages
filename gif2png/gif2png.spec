@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
-Version:      2.4.6
-Release:      20030707
+Version:      2.4.7
+Release:      20030726
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz
