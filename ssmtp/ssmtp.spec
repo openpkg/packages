@@ -29,13 +29,15 @@ Summary:      Simple SMTP MTA
 URL:          ftp://metalab.unc.edu/pub/Linux/system/mail/mta/
 Vendor:       Matt Ryan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BRK]
 Group:        Mail
 License:      GPL
 Version:      2.39.1
-Release:      20020206
+Release:      20020226
 
 #   list of sources
+#   As of 26.02.2002 the URL of Source0 is broken.
+#   With no alternative URL, the ssmtp project is assumed abandoned.
 Source0:      ftp://metalab.unc.edu/pub/Linux/system/mail/mta/ssmtp-%{version}.tar.gz
 Source1:      ssmtp.conf
 
