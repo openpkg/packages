@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Database
 License:      PD
-Version:      2.5.3
-Release:      20020626
+Version:      2.5.4
+Release:      20020702
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/sqlite/sqlite-%{version}.tar.gz
