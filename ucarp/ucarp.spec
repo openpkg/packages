@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      Specific
 Version:      1.1
-Release:      20040903
+Release:      20041102
 
 #   package options
 %option       with_fsl  yes
@@ -45,6 +45,7 @@ Source1:      rc.ucarp
 Source2:      fsl.ucarp
 Source3:      vip-up.sh
 Source4:      vip-down.sh
+Patch0:       ucarp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,7 +66,7 @@ AutoReqProv:  no
     free Common Address Redundancy Protocol (CARP, OpenBSD's
     alternative to the VRRP).
 
-    Strong points of the CARP protocol are: very low overhead,
+    Strong points of the CARP protocol are very low overhead,
     cryptographically signed messages, interoperability between
     different operating systems, and no need for any dedicated
     extra network link between redundant hosts.
@@ -79,6 +80,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;u_int\([0-9]*\)_t;uint\1_t;g' \
         src/ip_carp.h \
@@ -135,7 +137,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/ucarp
 
     #   install default configuration
-    %{l_shtool} install -c -m 644 \
+    %{l_shtool} install -c -m 755 \
         %{SOURCE vip-down.sh} \
         %{SOURCE vip-up.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/ucarp/

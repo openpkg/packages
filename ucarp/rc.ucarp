@@ -5,7 +5,13 @@
 
 %config
     ucarp_enable="$openpkg_rc_def"
-    ucarp_flags=""
+    ucarp_nic="eth0"
+    ucarp_pass="fong"
+    ucarp_vhid="64"
+    ucarp_realip="127.0.0.1"
+    ucarp_fakeip="127.0.0.2"
+    ucarp_upscript="@l_prefix@/etc/ucarp/vip-up.sh"
+    ucarp_dnscript="@l_prefix@/etc/ucarp/vip-down.sh"
     ucarp_log_prolog="true"
     ucarp_log_epilog="true"
     ucarp_log_numfiles="10"
@@ -30,7 +36,11 @@
 %start -u @l_susr@
     rcService ucarp enable yes || exit 0
     rcService ucarp active yes && exit 0
-    @l_prefix@/sbin/ucarp ${ucarp_flags} >/dev/null 2>&1 &
+    @l_prefix@/sbin/ucarp --interface=${ucarp_nic} \
+        --pass=${ucarp_pass} --vhid=${ucarp_vhid} \
+        --srcip=${ucarp_realip} --addr=${ucarp_fakeip} \
+        --upscript=${ucarp_upscript} --downscript=${ucarp_dnscript} \
+        >/dev/null 2>&1 &
     echo $! >$ucarp_pidfile
 
 %stop -u @l_susr@
