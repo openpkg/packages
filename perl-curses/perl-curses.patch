@@ -3,8 +3,8 @@ Index: CHANGES.RSE
 RCS file: CHANGES.RSE
 diff -N CHANGES.RSE
 --- /dev/null	1 Jan 1970 00:00:00 -0000
-+++ CHANGES.RSE	29 Mar 2003 10:43:45 -0000	1.6
-@@ -0,0 +1,19 @@
++++ CHANGES.RSE	14 Apr 2003 10:18:10 -0000
+@@ -0,0 +1,27 @@
 +
 +  The following changes were made by Ralf S. Engelschall <rse@engelschall.com>
 +  to the excellent Curses::UI by Maurice Makaay <maurice@gitaar.net>.
@@ -24,14 +24,21 @@ diff -N CHANGES.RSE
 +
 +  o Fix reverse rendering for Label demo in demo-widgets.
 +
++  o Add -htmltext option to Curses::UI::Widget, corresponding
++    text_chop(), text_length() and text_draw() functions to
++    Curses::UI::Common and used the stuff in Curses::UI::Listbox
++    to allow in-line markup.
++
++  o Fix top-level DESTROY (destructor) function to correctly
++    shutdown Curses and allow re-initializations.
++
 Index: lib/Curses/UI.pm
 ===================================================================
 RCS file: /u/rse/wrk/cui/cvs/cui/lib/Curses/UI.pm,v
 retrieving revision 1.1.1.3
-retrieving revision 1.5
-diff -u -d -u -d -r1.1.1.3 -r1.5
+diff -u -d -u -d -r1.1.1.3 UI.pm
 --- lib/Curses/UI.pm	29 Mar 2003 10:41:56 -0000	1.1.1.3
-+++ lib/Curses/UI.pm	29 Mar 2003 10:42:44 -0000	1.5
++++ lib/Curses/UI.pm	14 Apr 2003 10:17:22 -0000
 @@ -67,6 +67,8 @@
  	-debug         => undef, # Turn on debugging mode?
  	-language      => undef, # Which language to use?
@@ -41,7 +48,18 @@ diff -u -d -u -d -r1.1.1.3 -r1.5
  
          #user data
          -userdata       => undef,    #user internal data
-@@ -126,6 +128,8 @@
+@@ -106,8 +108,10 @@
+ DESTROY 
+ { 
+     my $this = shift;
++    $this->{-canvasscr}->delwin();
+     endwin();
+     $Curses::UI::rootobject = undef;
++    $Curses::UI::initialized = 0;
+ 
+     if ($this->{-clear_on_exit})
+     {
+@@ -126,6 +130,8 @@
  sub clear_on_exit(;$) { shift()->accessor('-clear_on_exit',   shift()) }
  sub cursor_mode(;$)   { shift()->accessor('-cursor_mode',     shift()) }
  sub lang(;$)          { shift()->accessor('-language_object', shift()) }
@@ -50,7 +68,7 @@ diff -u -d -u -d -r1.1.1.3 -r1.5
  
  # TODO: document
  sub debug(;$)         
-@@ -136,6 +140,61 @@
+@@ -136,6 +142,61 @@
  }
  
  # ----------------------------------------------------------------------
@@ -112,7 +130,7 @@ diff -u -d -u -d -r1.1.1.3 -r1.5
  # Window resizing support
  # ----------------------------------------------------------------------
  
-@@ -151,6 +210,23 @@
+@@ -151,6 +212,23 @@
      initscr();
      noecho();
      raw();
@@ -136,6 +154,149 @@ diff -u -d -u -d -r1.1.1.3 -r1.5
  
      # Mouse events if possible
      my $old = 0;
+Index: lib/Curses/UI/Common.pm
+===================================================================
+RCS file: /u/rse/wrk/cui/cvs/cui/lib/Curses/UI/Common.pm,v
+retrieving revision 1.1.1.2
+diff -u -d -u -d -r1.1.1.2 Common.pm
+--- lib/Curses/UI/Common.pm	28 Mar 2003 08:22:36 -0000	1.1.1.2
++++ lib/Curses/UI/Common.pm	13 Apr 2003 11:11:53 -0000
+@@ -35,6 +35,9 @@
+ @EXPORT = qw(
+     keys_to_lowercase
+     text_wrap
++    text_draw
++    text_length
++    text_chop
+     scrlength
+     split_to_lines
+     text_dimension
+@@ -213,6 +216,125 @@
+     }
+         
+     return \@wrapped;
++}
++
++sub text_tokenize {
++    my ($text) = @_;
++
++    my @tokens = ();
++    while ($text ne '') {
++        if ($text =~ m/^<\/?[a-zA-Z0-9_]+>/s) {
++            push(@tokens, $&);
++            $text = $';
++        }
++        elsif ($text =~ m/^.+?(?=<\/?[a-zA-Z0-9_]+>)/s) {
++            push(@tokens, $&);
++            $text = $';
++        }
++        else {
++            push(@tokens, $text);
++            last;
++        }
++    }
++    return @tokens;
++}
++
++sub text_draw($$;)
++{
++    my $this = shift;
++    my ($y, $x, $text) = @_;
++
++    if ($this->{-htmltext}) {
++        my @tokens = &text_tokenize($text);
++        foreach my $token (@tokens) {
++            if ($token =~ m/^<(standout|reverse|bold|underline|blink|dim)>$/s) {
++                my $type = $1;
++                if    ($type eq 'standout')  { $this->{-canvasscr}->attron(A_STANDOUT);  }
++                elsif ($type eq 'reverse')   { $this->{-canvasscr}->attron(A_REVERSE);   }
++                elsif ($type eq 'bold')      { $this->{-canvasscr}->attron(A_BOLD);      }
++                elsif ($type eq 'underline') { $this->{-canvasscr}->attron(A_UNDERLINE); }
++                elsif ($type eq 'blink')     { $this->{-canvasscr}->attron(A_BLINK);     }
++                elsif ($type eq 'dim')       { $this->{-canvasscr}->attron(A_DIM);       }
++            }
++            elsif ($token =~ m/^<\/(standout|reverse|bold|underline|blink|dim)>$/s) {
++                my $type = $1;
++                if    ($type eq 'standout')  { $this->{-canvasscr}->attroff(A_STANDOUT);  }
++                elsif ($type eq 'reverse')   { $this->{-canvasscr}->attroff(A_REVERSE);   }
++                elsif ($type eq 'bold')      { $this->{-canvasscr}->attroff(A_BOLD);      }
++                elsif ($type eq 'underline') { $this->{-canvasscr}->attroff(A_UNDERLINE); }
++                elsif ($type eq 'blink')     { $this->{-canvasscr}->attroff(A_BLINK);     }
++                elsif ($type eq 'dim')       { $this->{-canvasscr}->attroff(A_DIM);       }
++            }
++            else {
++                $this->{-canvasscr}->addstr($y, $x, $token);
++                $x += length($token);
++            }
++        }
++    }
++    else {
++        $this->{-canvasscr}->addstr($y, $x, $text);
++    }
++}
++
++sub text_length {
++    my $this = shift;
++    my ($text) = @_;
++    
++    my $length = 0;
++    if ($this->{-htmltext}) {
++        my @tokens = &text_tokenize($text);
++        foreach my $token (@tokens) {
++            if ($token !~ m/^<\/?(reverse|bold|underline|blink|dim)>$/s) {
++                $length += length($token);
++            }
++        }
++    }
++    else {
++        $length = length($text);
++    }
++    return $length;
++}
++
++sub text_chop {
++    my $this = shift;
++    my ($text, $max_length) = @_;
++
++    if ($this->{-htmltext}) {
++        my @open = ();
++        my @tokens = &text_tokenize($text);
++        my $length = 0;
++        $text = '';
++        foreach my $token (@tokens) {
++            if ($token =~ m/^<(\/?)(reverse|bold|underline|blink|dim)>/s) {
++                my ($type, $name) = ($1, $2);
++                if (defined($type) and $type eq '/') {
++                    pop(@open);
++                }
++                else {
++                    push(@open, $name);
++                }
++                $text .= $token;
++            }
++            else {
++                $text .= $token;
++                $length += length($token);
++                if ($length > $max_length) {
++                    $text = substr($text, 0, $max_length);
++                    $text =~ s/.$/\$/;
++                    while (defined($token = pop(@open))) {
++                        $text .= "</$token>";
++                    }
++                    last;
++                }
++            }
++        }
++    }
++    else {
++        if (length($text) > $max_length) {    
++            $text = substr($text, 0, $max_length);
++        }
++    }
++    return $text;
+ }
+ 
+ sub text_dimension ($;)
 Index: lib/Curses/UI/Label.pm
 ===================================================================
 RCS file: /u/rse/wrk/cui/cvs/cui/lib/Curses/UI/Label.pm,v
@@ -172,11 +333,22 @@ Index: lib/Curses/UI/Listbox.pm
 ===================================================================
 RCS file: /u/rse/wrk/cui/cvs/cui/lib/Curses/UI/Listbox.pm,v
 retrieving revision 1.1.1.3
-retrieving revision 1.4
-diff -u -d -u -d -r1.1.1.3 -r1.4
+diff -u -d -u -d -r1.1.1.3 Listbox.pm
 --- lib/Curses/UI/Listbox.pm	29 Mar 2003 10:41:56 -0000	1.1.1.3
-+++ lib/Curses/UI/Listbox.pm	29 Mar 2003 10:42:44 -0000	1.4
-@@ -304,10 +304,12 @@
++++ lib/Curses/UI/Listbox.pm	13 Apr 2003 11:08:27 -0000
+@@ -289,10 +289,7 @@
+                 (($this->{-multi} or $this->{-radio}) ? 4 : 0);
+ 
+             # Chop length if needed.
+-            if (($prefix_len + length($label)) > $this->canvaswidth) {    
+-                $label = substr($label, 0, ($this->canvaswidth-$prefix_len));
+-                $label =~ s/.$/\$/;
+-            }
++            $label = $this->text_chop($label, ($this->canvaswidth-$prefix_len));
+ 
+             # Show current entry in reverse mode and 
+             # save cursor position.
+@@ -304,10 +301,12 @@
              }
  
              # Show selected element bold. 
@@ -193,6 +365,18 @@ diff -u -d -u -d -r1.1.1.3 -r1.4
  		    $this->{-canvasscr}->attron(A_BOLD);
              }
              
+@@ -318,10 +317,7 @@
+             );
+ 
+             # Show label
+-            $this->{-canvasscr}->addstr(
+-                $y, $prefix_len,
+-                $label
+-            );
++            $this->text_draw($y, $prefix_len, $label);
+ 
+             $this->{-canvasscr}->attroff(A_REVERSE);
+             $this->{-canvasscr}->attroff(A_BOLD);
 Index: lib/Curses/UI/TextEditor.pm
 ===================================================================
 RCS file: /u/rse/wrk/cui/cvs/cui/lib/Curses/UI/TextEditor.pm,v
@@ -248,11 +432,18 @@ Index: lib/Curses/UI/Widget.pm
 ===================================================================
 RCS file: /u/rse/wrk/cui/cvs/cui/lib/Curses/UI/Widget.pm,v
 retrieving revision 1.1.1.3
-retrieving revision 1.4
-diff -u -d -u -d -r1.1.1.3 -r1.4
+diff -u -d -u -d -r1.1.1.3 Widget.pm
 --- lib/Curses/UI/Widget.pm	29 Mar 2003 10:41:57 -0000	1.1.1.3
-+++ lib/Curses/UI/Widget.pm	29 Mar 2003 10:42:44 -0000	1.4
-@@ -472,7 +472,7 @@
++++ lib/Curses/UI/Widget.pm	13 Apr 2003 11:14:54 -0000
+@@ -85,6 +85,7 @@
+         -onblur         => undef,    # onBlur event handler
+         -intellidraw    => 1,        # Support intellidraw()?
+         -focusable      => 1,        # This widget can get focus
++        -htmltext       => 1,        # Recognize HTML tags in drawn text
+ 
+ 	#user data
+ 	-userdata	=> undef,    #user internal data
+@@ -472,7 +473,7 @@
      my $parent = $this->parent;
      $parent->focus($this) if defined $parent;
  
@@ -261,7 +452,7 @@ diff -u -d -u -d -r1.1.1.3 -r1.4
      return $this;
  }
  
-@@ -523,6 +523,7 @@
+@@ -523,6 +524,7 @@
          if ($this->{-sbborder})  # Square bracket ([,]) border
          {
          $this->{-borderscr}->attron(A_BOLD) if $this->{-focus};
@@ -269,7 +460,7 @@ diff -u -d -u -d -r1.1.1.3 -r1.4
          my $offset = 1;
          $offset++ if $this->{-vscrollbar};
          for my $y (0 .. $this->{-sh}-1)
-@@ -532,10 +533,12 @@
+@@ -532,10 +534,12 @@
              $this->{-borderscr}->addstr($rel_y, $this->{-bw}-$offset, ']');
          }
          $this->{-borderscr}->attroff(A_BOLD) if $this->{-focus};
@@ -282,7 +473,7 @@ diff -u -d -u -d -r1.1.1.3 -r1.4
          if ($this->root->compat) {
              $this->{-borderscr}->border(
                  '|','|','-','-',
-@@ -545,6 +548,7 @@
+@@ -545,6 +549,7 @@
              $this->{-borderscr}->box(ACS_VLINE, ACS_HLINE);
          }
          $this->{-borderscr}->attroff(A_BOLD) if $this->{-focus};
@@ -290,7 +481,7 @@ diff -u -d -u -d -r1.1.1.3 -r1.4
          
          # Draw a title if needed.
          if (defined $this->{-title})
-@@ -628,6 +632,7 @@
+@@ -628,6 +633,7 @@
          # Draw the base of the scrollbar, in case
          # there is no border.
          $this->{-borderscr}->attron(A_BOLD) if $this->{-focus};
@@ -298,7 +489,7 @@ diff -u -d -u -d -r1.1.1.3 -r1.4
          $this->{-borderscr}->move($ypos_min, $xpos);
          $this->{-borderscr}->vline(ACS_VLINE,$scrlen);
          if ($this->root->compat) {
-@@ -636,6 +641,7 @@
+@@ -636,6 +642,7 @@
              $this->{-borderscr}->vline(ACS_VLINE,$scrlen);
          }
          $this->{-borderscr}->attroff(A_BOLD) if $this->{-focus};
@@ -306,7 +497,7 @@ diff -u -d -u -d -r1.1.1.3 -r1.4
  
          # Should an active region be drawn?
          my $scroll_active = ($this->{-vscrolllen} > $scrlen);
-@@ -693,6 +699,7 @@
+@@ -693,6 +700,7 @@
          # Draw the base of the scrollbar, in case
          # there is no border.
          $this->{-borderscr}->attron(A_BOLD) if $this->{-focus};
@@ -314,7 +505,7 @@ diff -u -d -u -d -r1.1.1.3 -r1.4
          $this->{-borderscr}->move($ypos, $xpos_min);
          if ($this->root->compat) {
              $this->{-borderscr}->hline('-',$scrlen);
-@@ -700,6 +707,7 @@
+@@ -700,6 +708,7 @@
              $this->{-borderscr}->hline(ACS_HLINE,$scrlen);
          }
          $this->{-borderscr}->attroff(A_BOLD) if $this->{-focus};
@@ -322,7 +513,7 @@ diff -u -d -u -d -r1.1.1.3 -r1.4
  
          # Should an active region be drawn?
          my $scroll_active = ($this->{-hscrolllen} > $scrlen);
-@@ -959,6 +967,8 @@
+@@ -959,6 +968,8 @@
      my $show_cursor = $this->{-nocursor} ? 0 : 1;
      $this->root->cursor_mode($show_cursor);
  
@@ -331,7 +522,7 @@ diff -u -d -u -d -r1.1.1.3 -r1.4
      return $this;
  }
  
-@@ -967,6 +977,7 @@
+@@ -967,6 +978,7 @@
      my $this = shift;
      $this->{-focus} = 0;
      $this->run_event('-onblur');
@@ -343,10 +534,9 @@ Index: examples/demo-widgets
 ===================================================================
 RCS file: /u/rse/wrk/cui/cvs/cui/examples/demo-widgets,v
 retrieving revision 1.1.1.2
-retrieving revision 1.5
-diff -u -d -u -d -r1.1.1.2 -r1.5
+diff -u -d -u -d -r1.1.1.2 demo-widgets
 --- examples/demo-widgets	29 Mar 2003 10:41:58 -0000	1.1.1.2
-+++ examples/demo-widgets	29 Mar 2003 10:42:44 -0000	1.5
++++ examples/demo-widgets	12 Apr 2003 19:07:10 -0000
 @@ -1,6 +1,11 @@
 -#!/usr/bin/perl -w
 +#!/usr/lpkg/bin/perl -w
@@ -356,7 +546,7 @@ diff -u -d -u -d -r1.1.1.2 -r1.5
 +
 +#   make KEY_BTAB (shift-tab) working in XTerm
 +#   and also at the same time enable colors
-+$ENV{TERM} = "xterm-vt220" if ($ENV{TERM} eq 'xterm');
++#$ENV{TERM} = "xterm-vt220" if ($ENV{TERM} eq 'xterm');
  
  my $debug = 0;
  if (@ARGV and $ARGV[0] eq '-d') {
