@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 5
-%define       V_minor 4
+%define       V_minor 5
 
 #   package information
 Name:         nedit
@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040920
+Release:      20041003
 
 #   list of sources
-Source0:      ftp://ftp.nedit.org/pub/NEdit/v%{V_major}_%{V_minor}/nedit-%{version}-source.tar.bz2
+Source0:      ftp://ftp.nedit.org/pub/NEdit/v%{V_major}_%{V_minor}/nedit-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,7 +66,7 @@ AutoReqProv:  no
         url       = ftp://ftp.nedit.org/pub/NEdit/
         regex     = (v\d+_\d+(_\d+)*)
         url       = ftp://ftp.nedit.org/pub/NEdit/__NEWVER__/
-        regex     = nedit-(__VER__)-source\.tar\.bz2
+        regex     = nedit-(__VER__)\.tar\.bz2
     }
 
 %prep
