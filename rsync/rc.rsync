@@ -44,7 +44,7 @@
         shtool rotate -f \
             -n ${rsync_log_numfiles} -s ${rsync_log_minsize} \
             -d -z ${rsync_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
-            -E "kill -TERM `cat $rsync_pidfile`; sleep 2; \
+            -E "test -f $rsync_pidfile && kill -TERM `cat $rsync_pidfile`; sleep 2; \
                 nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags --daemon --config=$rsync_cfgfile" \
             $rsync_logfile
     fi
