@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Algorithm
 License:      GPL
-Version:      2.0.4
-Release:      20020702
+Version:      2.0.6
+Release:      20020804
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v2.0/glib-%{version}.tar.gz
