@@ -54,6 +54,7 @@ AutoReqProv:  no
 
 %track
     prog libxslt = {
+        comment   = "rse: 1.1.8: multiple build problems related to exslt library"
         version   = %{version}
         url       = ftp://xmlsoft.org/
         regex     = libxslt-(__VER__)\.tar\.gz

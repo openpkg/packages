@@ -65,6 +65,7 @@ AutoReqProv:  no
 
 %track
     prog geoip = {
+        comment   = "rse: 1.3.5: undefined reference to `gethostbyname_r'"
         version   = %{version}
         url       = http://maxmind.com/download/geoip/api/c/
         regex     = GeoIP-(__VER__)\.tar\.gz
