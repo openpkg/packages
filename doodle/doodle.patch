@@ -1,0 +1,39 @@
+Index: src/doodle/doodle.c
+--- src/doodle/doodle.c.orig	2004-08-13 16:24:40 +0200
++++ src/doodle/doodle.c	2004-08-14 11:07:14 +0200
+@@ -31,6 +31,7 @@
+  */
+ 
+ 
++#include "config.h"
+ #include <string.h>
+ #include <unistd.h>
+ #include <stdio.h>
+Index: src/doodle/tree.c
+--- src/doodle/tree.c.orig	2004-08-13 17:01:26 +0200
++++ src/doodle/tree.c	2004-08-14 11:06:18 +0200
+@@ -31,11 +31,11 @@
+  */
+ 
+ #include "doodle.h"
++#include <sys/types.h>
+ #include <netinet/in.h>
+ #include <stdarg.h>
+ #include <string.h>
+ #include <stdio.h>
+-#include <sys/types.h>
+ #include <sys/stat.h>
+ #include <unistd.h>
+ #include <fcntl.h>
+Index: src/doodle/Makefile.in
+--- src/doodle/Makefile.in.orig	2004-08-13 17:32:05 +0200
++++ src/doodle/Makefile.in	2004-08-14 11:38:56 +0200
+@@ -201,7 +201,7 @@
+ check_PROGRAMS = testio$(EXEEXT) testtree$(EXEEXT)
+ PROGRAMS = $(bin_PROGRAMS)
+ 
+-am_doodle_OBJECTS = doodle.$(OBJEXT) getopt1.$(OBJEXT) getopt.$(OBJEXT)
++am_doodle_OBJECTS = doodle.$(OBJEXT) 
+ doodle_OBJECTS = $(am_doodle_OBJECTS)
+ doodle_DEPENDENCIES = $(top_builddir)/src/doodle/libdoodle.la
+ am_testio_OBJECTS = testio.$(OBJEXT)
