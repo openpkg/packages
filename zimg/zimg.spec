@@ -34,10 +34,11 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      4.22.0
-Release:      20040216
+Release:      20041007
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/zimg/zimg-%{version}.tar.gz
+Patch0:       zimg.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
