@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Database
 License:      PD
-Version:      2.8.4
-Release:      20030709
+Version:      2.8.5
+Release:      20030722
 
 #   package options
 %option       with_utf8            no
