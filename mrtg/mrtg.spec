@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      2.10.13
-Release:      20040504
+Version:      2.10.14
+Release:      20040609
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/mrtg/pub/mrtg-%{version}.tar.gz
@@ -63,12 +63,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;$(bindir);$(DESTDIR)$(bindir);g' \
-        -e 's;$(libdir);$(DESTDIR)$(libdir);g' \
-        -e 's;$(mandir);$(DESTDIR)$(mandir);g' \
-        -e 's;$(datadir);$(DESTDIR)$(datadir);g' \
-        Makefile.in
 
 %build
     CC="%{l_cc}" \
