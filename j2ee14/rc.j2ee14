@@ -1,0 +1,14 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.j2ee14 -- Run-Commands
+##
+
+%config
+    j2ee14_enable="$openpkg_rc_def"
+    j2ee14_home="@l_prefix@/libexec/j2ee14"
+
+%env
+    rcService j2ee14 enable yes || exit 0
+    J2EE_HOME="$j2ee_home"
+    export J2EE_HOME
+

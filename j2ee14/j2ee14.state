@@ -1,0 +1,22 @@
+#
+# Wizard Statefile created: Thu Mar 25 17:57:32 CET 2004
+#              Wizard path: /tmp/j2eesAAA3YaG3P/appserv.class
+#
+
+#
+# Install Wizard Statefile section for J2EE 1.4 SDK
+#
+#
+[STATE_BEGIN J2EE 1.4 SDK @platformid@]
+defaultInstallDirectory = /home/user/SUNWappserver
+currentInstallDirectory = @rpmbldroot@@l_prefix@/libexec/j2ee14
+INST_ASADMIN_USERNAME = admin
+INST_ASADMIN_PASSWORD = araidcefdobofvulinhovlghabargehr2
+INST_ASADMIN_PORT = 4848
+INST_ASWEB_PORT = 8080
+INST_HTTPS_PORT = 1043
+STORE_ADMIN_AUTH = TRUE
+ADMIN_PASSWORD_ENCRYPTED = TRUE
+CREATE_SAMPLES_DOMAIN = @sampdomain@
+CREATE_DESKTOP_SHORTCUT = FALSE
+[STATE_DONE J2EE 1.4 SDK @platformid@]
