@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      4.5.4
-Release:      20021214
+Release:      20030111
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/coreutils/coreutils-%{version}.tar.bz2
@@ -68,11 +68,13 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CONFIG_SHELL="%{l_bash}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-nls
+    chmod a+rx config/install-sh
     %{l_make} %{l_mflags -O}
 
 %install
