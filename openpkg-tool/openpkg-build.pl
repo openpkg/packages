@@ -1048,8 +1048,8 @@ sub get_versions ($$) {
 #
 # there can be multiple sources for a target release
 #
-sub chose_source ($$@) {
-    my($env, $name, $vmap, @vers) = @_;
+sub chose_source ($$$$@) {
+    my($env, $name, $select, $vmap, @vers) = @_;
     my(@recs,@nrecs,$rec);
 
     return unless @vers;
@@ -1066,6 +1066,12 @@ sub chose_source ($$@) {
                 )
             } map { @{$vmap->{$_}} } @vers;
     return unless @recs;
+
+    if (defined $select) {
+        @recs = grep {
+            vsn($_) =~ /^\Q$select\E/
+        } @recs;
+    }
 
     if (scalar(@recs) > 1) {
         @nrecs = grep {
@@ -1092,12 +1098,14 @@ sub chose_source ($$@) {
         }
         return;
 
-    } else {
+    } elsif (@recs) {
         if ($env->{upgrade}) {
             $rec = $recs[-1];
         } else {
             $rec = $recs[0];
         }
+    } else {
+        return;
     }
 
     print "# source for $name is ".vsn($rec)."\n";
@@ -1312,7 +1320,7 @@ sub dep2target ($$) {
         return ($b->{$vers[0]}->[0], 1);
     }
 
-    $t = chose_source($env, $name, $r, get_versions($r, $cond));
+    $t = chose_source($env, $name, undef, $r, get_versions($r, $cond));
     if ($t) {
         if (!$tdef ||
             ($env->{upgrade} && target_newer($t, $env->{installed}))) {
@@ -1496,19 +1504,21 @@ sub search_pattern ($$) {
     # handle various patterns
     #
     if (defined $pattern) {
-        @todo = ();
-        foreach (split(/\s+/,$pattern)) {
-            next unless /\S/;
-            if (s/\*+$//) {
-                push @todo, '^'.quotemeta($_).'';
-            } else {
-                push @todo, '^'.quotemeta($_).'$';
-            }
-        }
         @todo = map {
             my($p) = $_;
-            grep(/$p/, keys %{$env->{repository}})
-        } @todo;
+            my($s);
+            $s = $1 if $p =~ s/(,[^\s,]+)$//;
+            if ($p =~ s/\*+$//) {
+                $p = '^'.quotemeta($p).'';
+            } else {
+                $p = '^'.quotemeta($p).'$';
+            }
+            map {
+                "$_$s"
+            } grep {
+                /$p/
+            } keys %{$env->{repository}}
+        } split(/\s+/,$pattern);
     } else {
         #
         # undefined pattern means -a option that selects
@@ -1532,7 +1542,7 @@ sub search_pattern ($$) {
 sub build_list ($$) {
     my($pattern, $env) = @_;
     my(@goals,@targets,@keeps,@conflicts,@bonly,$t);
-    my($name,$r,$i,@vers);
+    my($name,$select,$r,$i,@vers);
     my($todo,%keep);
 
     $todo = search_pattern($pattern, $env);
@@ -1541,6 +1551,8 @@ sub build_list ($$) {
     # chose sources for goals from repository
     #
     foreach $name (@$todo) {
+        $select = undef;
+        $select = $1 if $name =~ s/,([^\s,]+)$//;
         $t = undef;
 
         #
@@ -1554,14 +1566,14 @@ sub build_list ($$) {
         #unless ($env->{upgrade}) {
         #    $i = $env->{installed}->{$name};
         #    if (@vers = get_versions($i, sub { 1; })) {
-        #        $t = chose_source($env, $name, $i, @vers);
+        #        $t = chose_source($env, $name, $select, $i, @vers);
         #    }
         #}
 
         unless ($t) {
             $r = $env->{repository}->{$name};
             if (@vers = get_versions($r, sub { 1; })) {
-                $t = chose_source($env, $name, $r, @vers);
+                $t = chose_source($env, $name, $select, $r, @vers);
             }
         }
 
