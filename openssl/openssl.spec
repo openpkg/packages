@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Cryptography
 License:      BSD-style
-Version:      0.9.7a
-Release:      20030320
+Version:      0.9.7b
+Release:      20030411
 
 #   list of sources
 Source0:      ftp://ftp.openssl.org/source/openssl-%{version}.tar.gz
-Patch0:       openssl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,7 +57,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst -e 's;-m486;-march=i486;g' Configure
     %{l_shtool} subst -e 's;test "$OSTYPE" = msdosdjgpp;true;' util/point.sh
 
