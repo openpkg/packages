@@ -53,7 +53,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
-    %{l_shtool} subst  \
+    %{l_shtool} subst \
         -e 's;^\(#ifdef HAS_WCTYPE_H\)$;\1_DO_NOT_USE;' \
         xc/lib/Xaw3d/XawI18n.h
 
@@ -68,7 +68,7 @@ AutoReqProv:  no
         Imakefile
     xmkmf
     %{l_make} %{l_mflags -O} Makefiles
-    %{l_shtool} subst  \
+    %{l_shtool} subst \
         -e 's; -M mapfile;;g' \
         Makefile
     %{l_make} %{l_mflags -O} LD=%{l_prefix}/bin/ld MAKE=%{l_prefix}/bin/make

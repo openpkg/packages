@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.9
-Release:      20030330
+Release:      20030405
 
 #   package options
 %option       with_tls      no
@@ -94,8 +94,8 @@ Conflicts:    ssmtp, exim, postfix
           sendmail/version.c
 
       #   add linker flag defs for fsl(3)
-      LDFLAGS="`%{l_prefix}/bin/fsl-config --ldflags --all`" \
-      LIBS="`%{l_prefix}/bin/fsl-config --libs --all`" \
+      LDFLAGS="`%{l_prefix}/bin/fsl-config --ldflags --all`"
+      LIBS="`%{l_prefix}/bin/fsl-config --libs --all`"
 
       #   configure Sendmail
       (   echo "define(\`confMAPDEF', \`-DMAP_REGEX')dnl"

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.12
-Release:      20030404
+Release:      20030405
 
 #   package options
 %option       with_fsl    no
@@ -209,7 +209,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin
     %{l_shtool} install -c -m 755 \
-        saslauthd/testsaslauthd  \
+        saslauthd/testsaslauthd \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install saslauthd default configuration
