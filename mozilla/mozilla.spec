@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      MPL
-Version:      1.7.1
-Release:      20040805
+Version:      1.7.2
+Release:      20040808
 
 #   package options
 %option       with_optimize   yes
@@ -67,7 +67,6 @@ AutoReqProv:  no
 
 %track
     prog mozilla = {
-        comment   = "tho: 1.7.2 tar ball is broken. Lots of missing Makefile.in. 05.08.2004"
         version   = %{version}
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/
         regex     = mozilla(1\.\d+(\.\d+)*)\b
