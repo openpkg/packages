@@ -40,6 +40,7 @@ B<ssh-keyman>
 [B<-d>]
 [B<-a>]
 [B<-l>]
+[B<-i>]
 [I<keyfile> ...]
 
 B<ssh-keyman> 
@@ -105,6 +106,11 @@ minimum.
 
 List keys. This lists the currently available keys in the B<ssh-agent>
 process.
+
+=item B<-i>, B<--install>
+
+Install public keys into remote account. This extracts the currently available public keys in the B<ssh-agent>
+process and installs them into "C<~/.ssh/authorized_keys>" on a specified remote account.
 
 =item B<-h>, B<--help>
 
