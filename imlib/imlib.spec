@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 1.9
+%define       V_minor 14
+
 #   package information
 Name:         imlib
 Summary:      The Gtk Image Library
@@ -32,11 +36,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
-Version:      1.9.14
-Release:      20030117
+Version:      %{V_major}.%{V_minor}
+Release:      20030328
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/GNOME/stable/sources/imlib/imlib-%{version}.tar.gz
+Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/imlib/%{V_major}/imlib-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
