@@ -38,10 +38,10 @@ Vendor:       Erfrakon, Intevation, Code Fusion
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        PLUS
-Group:        KDE
+Group:        Mail
 License:      GPL
-Version:      20040207
-Release:      20040207
+Version:      20040209
+Release:      20040209
 
 #   package options
 %option       with_cf   no
