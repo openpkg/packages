@@ -53,3 +53,37 @@
        /*
         * This code is needed to defeat Solaris 2.4's (and newer) symlink
         * values cache.  It forces the last-modified time of the symlink to be
+--- configure.orig	Tue Jun 25 02:32:23 2002
++++ configure	Tue Jan 14 14:16:27 2003
+@@ -11846,6 +11846,7 @@
+ 	nfs/export.h			\
+ 	nfs/mount.h			\
+ 	nfs/nfs.h			\
++	nfsclient/nfs.h			\
+ 	nfs/nfs_clnt.h			\
+ 	nfs/nfs_gfs.h			\
+ 	nfs/nfs_mount.h			\
+--- config.h.in.orig	Tue Jun 25 02:32:24 2002
++++ config.h.in	Tue Jan 14 14:15:19 2003
+@@ -652,6 +652,9 @@
+ /* Define if you have the <nfs/nfs.h> header file. */
+ #undef HAVE_NFS_NFS_H
+ 
++/* Define if you have the <nfsclient/nfs.h> header file. */
++#undef HAVE_NFSCLIENT_NFS_H
++
+ /* Define if you have the <nfs/nfs_mount.h> header file. */
+ #undef HAVE_NFS_NFS_MOUNT_H
+ 
+--- conf/nfs_prot/nfs_prot_freebsd3.h.orig	Wed Jan 30 01:28:49 2002
++++ conf/nfs_prot/nfs_prot_freebsd3.h	Tue Jan 14 14:34:46 2003
+@@ -54,6 +54,9 @@
+ #ifdef HAVE_NFS_NFS_H
+ # include <nfs/nfs.h>
+ #endif /* HAVE_NFS_NFS_H */
++#ifdef HAVE_NFSCLIENT_NFS_H
++# include <nfsclient/nfs.h>
++#endif /* HAVE_NFSCLIENT_NFS_H */
+ #ifdef	HAVE_UFS_UFS_UFSMOUNT_H
+ # include <ufs/ufs/ufsmount.h>
+ #endif	/* HAVE_UFS_UFS_UFSMOUNT_H */

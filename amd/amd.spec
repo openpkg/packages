@@ -23,9 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-# FIXME        ps   configure is not able to find nfs depending mount table options
-# FIXME        ps   in FreeBSD 5.0-CURRENT
-
 #   package information
 Name:         amd
 Summary:      Auto-Mounting Daemon
@@ -36,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      6.0.8
-Release:      20021111
+Release:      20030114
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -89,7 +86,7 @@ AutoReqProv:  no
         --disable-shared \
         --without-ldap
     %{l_make} %{l_mflags}
-    exit 1234
+
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
