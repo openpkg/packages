@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg 20030425
+%define       V_openpkg 20030428
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -580,6 +580,8 @@ Provides:     OpenPKG
     #   add additional development files
     cp zlib-%{V_zlib}/zlib.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
     cp zlib-%{V_zlib}/libz.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmz.a
+    cp bzip2-%{V_bzip2}/bzlib.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
+    cp bzip2-%{V_bzip2}/libbz2.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmbz2.a
     cp db-%{V_db}/build_unix/db.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
     cp db-%{V_db}/build_unix/libdb.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmdb.a
 
@@ -767,6 +769,7 @@ Provides:     OpenPKG
     %{l_prefix}/include/rpm/ugid.h
     %{l_prefix}/include/rpm/db.h
     %{l_prefix}/include/rpm/zlib.h
+    %{l_prefix}/include/rpm/bzlib.h
     %dir %{l_prefix}/info
     %dir %{l_prefix}/lib
     %dir %{l_prefix}/lib/openpkg
@@ -803,6 +806,7 @@ Provides:     OpenPKG
     %{l_prefix}/lib/librpmio.a
     %{l_prefix}/lib/librpmz.a
     %{l_prefix}/lib/librpmdb.a
+    %{l_prefix}/lib/librpmbz2.a
     %dir %{l_prefix}/libexec
     %dir %{l_prefix}/man
     %dir %{l_prefix}/man/man1
