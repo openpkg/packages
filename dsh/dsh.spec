@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_dsh       0.24.2
+%define       V_dsh       0.25.0
 %define       V_dshconfig 0.20.8
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Shell
 License:      GPL
 Version:      %{V_dsh}
-Release:      20030826
+Release:      20030917
 
 #   list of sources
 Source0:      http://www.netfort.gr.jp/~dancer/software/downloads/dsh-%{V_dsh}.tar.gz
