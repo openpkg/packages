@@ -194,12 +194,16 @@ Provides:     gcc = %{version}-%{release}
         `find . -name Makefile -type f -print`
 
     #   determine build flags
+    l_ccisgcc=no
+    if [ ".`(%{l_cc} -v; %{l_cc} --version) </dev/null 2>/dev/null | grep 'gcc'`" != . ]; then
+        l_ccisgcc=yes
+    fi
     l_cflags=""
     l_boot_cflags=""
     l_libcflags="-g"
     l_libcxxflags="-g"
     case "%{l_platform -t}" in
-        alpha*-tru64* ) l_libcflags="$l_libcflags -ieee" ;;
+        alpha*-tru64* ) if [ ".$l_ccisgcc" = .no ]; then l_libcflags="$l_libcflags -ieee"; fi ;;
     esac
 %if "%{with_binutils}" == "yes"
     #   at least GNU as from GNU binutils supports -pipe always
@@ -228,7 +232,7 @@ Provides:     gcc = %{version}-%{release}
     #   requires a (bootstrapping) C compiler with 64-bit arithmetic,
     #   the whole approach is currently supported only if already
     #   building with GCC as the bootstrapping C compiler.
-    if [ ".`(%{l_cc} -v; %{l_cc} --version) </dev/null 2>/dev/null | grep 'gcc'`" != . ]; then
+    if [ ".$l_ccisgcc" = .yes ]; then
         maketarget="profiledbootstrap"
     fi
 %endif
