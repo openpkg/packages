@@ -1,0 +1,37 @@
+Index: jabberd/jabberd.h
+--- jabberd/jabberd.h.orig	2003-11-13 12:22:42.000000000 +0100
++++ jabberd/jabberd.h	2003-12-17 09:29:41.000000000 +0100
+@@ -30,7 +30,7 @@
+ #include "lib/lib.h"
+ #include <pth.h>
+ #ifdef HAVE_SSL
+-#include <ssl.h>
++#include <openssl/ssl.h>
+ #endif /* HAVE_SSL */
+ 
+ #define VERSION "1.4.3"
+Index: jabberd/mio_ssl.c
+--- jabberd/mio_ssl.c.orig	2003-11-08 01:09:50.000000000 +0100
++++ jabberd/mio_ssl.c	2003-12-17 09:29:28.000000000 +0100
+@@ -1,6 +1,6 @@
+ #include "jabberd.h"
+ #ifdef HAVE_SSL
+-#include <err.h>
++#include <openssl/err.h>
+ 
+ HASHTABLE ssl__ctxs;
+ extern int mio__errno;
+Index: jsm/modules/mod_auth_crypt.c
+--- jsm/modules/mod_auth_crypt.c.orig	2003-10-27 20:16:50.000000000 +0100
++++ jsm/modules/mod_auth_crypt.c	2003-12-17 09:28:50.000000000 +0100
+@@ -28,7 +28,9 @@
+  * 
+  * --------------------------------------------------------------------------*/
+ #include "jsm.h"
+-#include "crypt.h"
++#ifndef __FreeBSD__
++#include <crypt.h>
++#endif
+ 
+ #define HASH_CRYPT 1
+ #define HASH_SHA1  2

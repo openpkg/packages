@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 1.4
+%define       V_minor 3
+
 #   package information
 Name:         jabberd
 Summary:      Jabber Daemon
@@ -32,12 +36,13 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      JOSL/GPL
-Version:      1.4.2
-Release:      20031127
+Version:      %{V_major}.%{V_minor}
+Release:      20031217
 
 #   list of sources
-Source0:      http://jabberd.jabberstudio.org/downloads/jabber-%{version}.tar.gz
+Source0:      http://jabberd.jabberstudio.org/%{V_major}/dist/jabberd-%{version}.tar.gz
 Source1:      rc.jabberd
+Patch0:       jabberd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,17 +59,12 @@ AutoReqProv:  no
     messaging platform.
 
 %prep
-    %setup -q -n jabber-%{version}
+    %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;^\(JHOME=`pwd`\);#\1;' \
         -e 's;\(-I\$ssldir/include\)/openssl;\1;' \
         configure
-    %{l_shtool} subst \
-        -e 's;<ssl\.h>;<openssl/ssl.h>;' \
-        jabberd/jabberd.h
-    %{l_shtool} subst \
-        -e 's;<err\.h>;<openssl/err.h>;' \
-        jabberd/mio_ssl.c
 
 %build
     CC="%{l_cc}" \
