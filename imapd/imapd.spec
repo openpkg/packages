@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      2.2.3
-Release:      20040207
+Release:      20040209
 
 #   package options
 %option       with_fsl    yes
@@ -93,6 +93,11 @@ AutoReqProv:  no
         -e 's;db-4.1;db;g' \
         configure
 
+    #   ensure local com_err can be used
+    %{l_shtool} subst -s \
+        -e 's;#include <com_err.h>;#include "com_err.h";' \
+        `find . -name *.[ch] -print`
+
     #   ensure linking of Berkeley DB
     %{l_shtool} subst \
         -e 's;^\( *.LIBS..*\)\(\"\],.*\)$;\1 -ldb\2;' \
@@ -109,7 +114,6 @@ AutoReqProv:  no
         imap/lmtpd.c \
         imap/mbdump.c \
         imap/user.c \
-        man/imapd.conf.5 \
         timsieved/actions.c
 
     #   adjust default config to install environment for use in mkimap install helper script
@@ -160,9 +164,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/etc/\(.*\).conf;%{l_prefix}/etc/imapd/\1.conf;' \
         imap/*.c imap/*.h master/*.c master/*.h
-    %{l_shtool} subst \
-        -e 's;/etc/mail/cyrusmap\.db;%{l_prefix}/var/imapd/cyrusmap.db;' \
-        imap/sendmail-map.c
     %{l_make} %{l_mflags}
 
 %install
