@@ -23,35 +23,40 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 2.0
+%define       V_minor 1
+
 #   package information
 Name:         libglade
-Summary:      Glade Interface File Interface
-URL:          http://www.daa.com.au/~james/gnome/
+Summary:      GLADE Interface File Interface
+URL:          http://www.daa.com.au/~james/software/libglade/
 Vendor:       James Henstridge
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      LGPL
-Version:      2.0.1
-Release:      20031120
+Version:      %{V_major}.%{V_minor}
+Release:      20031128
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/2.0/libglade-%{version}.tar.bz2
+Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/%{V_major}/libglade-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gtk2, libxml
-PreReq:       OpenPKG, openpkg >= 20030103, gtk2, libxml
+BuildPreReq:  OpenPKG, openpkg >= 20030103, pkgconfig, gtk2, libxml
+PreReq:       OpenPKG, openpkg >= 20030103, pkgconfig, gtk2, libxml
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Libglade is a library that performs a similar job to the C source output
-    routines in the GLADE user interface builder. Whereas GLADE's output
-    routines create C source code that must be compiled, libglade builds the
-    interface from an XML file (GLADE's save format) at runtime. This can
-    allow modifying the user interface without recompiling.
+    Libglade is a library that performs a similar job to the C source
+    output routines in the GLADE user interface builder. Whereas GLADE's
+    output routines create C source code that must be compiled, libglade
+    builds the interface from an XML file (GLADE's native save format)
+    at runtime. This can allow modifying the user interface without
+    recompiling.
 
 %prep
     %setup -q
@@ -71,25 +76,25 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include/glade \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig \
-        $RPM_BUILD_ROOT%{l_prefix}/share/libglade/xml
+        $RPM_BUILD_ROOT%{l_prefix}/share/libglade
     %{l_shtool} install -c -m 644 \
-        glade/*.h \
-        $RPM_BUILD_ROOT%{l_prefix}/include/glade/
+        glade/*.h $RPM_BUILD_ROOT%{l_prefix}/include/glade/
     %{l_shtool} install -c -m 644 \
-        glade/.libs/libglade-2.0.a \
+        glade/.libs/libglade-%{V_major}.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libglade.a
     %{l_shtool} install -c -m 755 \
-        glade/.libs/libglade-2.0.la \
+        glade/.libs/libglade-%{V_major}.la \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libglade.la
     %{l_shtool} install -c -m 644 \
         -e 's;-lglade-2.0;-lglade;' \
         -e 's;libglade-2.0;libglade;' \
-        *.pc \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
+        libglade-*.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
     %{l_shtool} install -c -m 644 \
-        glade-2.0.dtd \
-        $RPM_BUILD_ROOT%{l_prefix}/share/libglade/xml/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+        glade-*.dtd \
+        $RPM_BUILD_ROOT%{l_prefix}/share/libglade/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
 
