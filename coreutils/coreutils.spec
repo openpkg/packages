@@ -33,10 +33,10 @@ Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      5.0
-Release:      20030508
+Release:      20030512
 
 #   package options
-%option       with_prefix  yes
+%option       with_legacy  no
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/coreutils/coreutils-%{version}.tar.bz2
@@ -82,9 +82,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-%if "%{with_prefix}" == "yes"
         --program-prefix=g \
-%endif
         --disable-nls
     chmod a+rx config/install-sh
     %{l_make} %{l_mflags -O}
@@ -93,14 +91,21 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+%if "%{with_legacy}" == "yes"
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
+      for i in g*; do
+          ln -s $i `echo "$i" | sed -e 's;^g;;'`
+      done
+      cd $RPM_BUILD_ROOT%{l_prefix}/man/man1
+      for i in g*; do
+          ln -s $i `echo "$i" | sed -e 's;^g;;'`
+      done
+    )
+%endif
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-%if "%{with_prefix}" == "yes"
         '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/gsu'
-%else
-        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/su'
-%endif
 
 %files -f files
 
