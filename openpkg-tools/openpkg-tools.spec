@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Bootstrapping
 License:      MIT
 Version:      0.8.37
-Release:      20050324
+Release:      20050406
 
 #   package options
 %option       with_bf        no
@@ -47,7 +47,7 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040409
 PreReq:       OpenPKG, openpkg >= 20040409, perl
 %if "%{with_bf}" == "yes"
-PreReq:       apache, grep, make, openssh, cfg, perl-dbi::with_dbd_sqlite = yes, rsync, screen
+PreReq:       apache, grep, make, openssh, cfg::with_perl = yes, perl-dbi::with_dbd_sqlite = yes, rsync, screen
 %endif
 AutoReq:      no
 AutoReqProv:  no
