@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_whole       1.66
-%define       V_xterm       166
+%define       V_whole       1.67
+%define       V_xterm       167
 %define       V_xtermset    0.5.1
 %define       V_xtermcolors 1.0
 
@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      X11
 Version:      %{V_whole}
-Release:      20020509
+Release:      20020825
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
