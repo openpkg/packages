@@ -23,9 +23,18 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       berkeleydb  yes
-%define       innobase    no
-%define       gemini      no
+#   package options
+%ifndef       with_berkeleydb
+%define       with_berkeleydb  yes
+%endif
+
+%ifndef       with_innobase
+%define       with_innobase    no
+%endif
+
+%ifndef       with_gemini
+%define       with_gemini      no
+%endif
 
 #   package information
 Name:         mysql
@@ -84,13 +93,13 @@ AutoReqProv:  no
         --with-unix-socket-path=%{l_prefix}/var/mysql/mysql.sock \
         --with-mysqld-user=%{l_musr} \
         --enable-thread-safe-client \
-%if "%{berkeleydb}" == "yes"
+%if "%{with_berkeleydb}" == "yes"
         --with-berkeley-db \
 %endif
-%if "%{innobase}" == "yes"
+%if "%{with_innobase}" == "yes"
         --with-innodb \
 %endif
-%if "%{gemini}" == "yes"
+%if "%{with_gemini}" == "yes"
         --with-gemini \
 %endif
         --with-low-memory \
