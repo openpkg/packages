@@ -43,8 +43,8 @@ Patch0:       cvstrac.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030717, cvs, rcs
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030909, cvs, rcs
 BuildPreReq:  sqlite >= 2.8.4
 PreReq:       sqlite >= 2.8.4
 AutoReq:      no
