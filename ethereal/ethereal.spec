@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      GPL
-Version:      0.9.9
-Release:      20030305
+Version:      0.9.10
+Release:      20030308
 
 #   package options
 %option       with_zlib    no
@@ -42,7 +42,6 @@ Release:      20030305
 
 #   list of sources
 Source0:      http://www.ethereal.com/distribution/ethereal-%{version}.tar.bz2
-Patch0:       ethereal.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,7 +73,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
