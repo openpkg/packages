@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      0.33
-Release:      20030115
+Release:      20030408
 
 #   list of sources
 Source0:      http://www.winfield.demon.nl/linux/antiword-%{version}.tar.gz
@@ -71,9 +71,9 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/share/antiword
-    %{l_shtool} install -c -m 755 antiword $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} install -c -m 644 Docs/antiword.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -m 644 Resources/* $RPM_BUILD_ROOT%{l_prefix}/share/antiword
+    %{l_shtool} install -c -m 755 antiword $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 Docs/antiword.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_shtool} install -c -m 644 Resources/* $RPM_BUILD_ROOT%{l_prefix}/share/antiword/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

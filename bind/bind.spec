@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20030404
+Release:      20030408
 
 #   package options
 %option       with_dlz_mysql      no
@@ -148,7 +148,7 @@ Conflicts:    bind8
 
     #   install BIND9 ARM
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/bind/
+        $RPM_BUILD_ROOT%{l_prefix}/share/bind
     %{l_shtool} install -c -m 644 \
         doc/arm/*.html $RPM_BUILD_ROOT%{l_prefix}/share/bind/
 

@@ -38,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20030114
+Release:      20030408
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/aspell/aspell-%{V_aspell}.tar.gz
@@ -110,17 +110,17 @@ AutoReqProv:  no
       echo "DESTDIR = $RPM_BUILD_ROOT"
       echo "dictdir = %{l_prefix}/lib/aspell"
       echo "datadir = %{l_prefix}/share/aspell"
-    ) > Makefile.head
+    ) >Makefile.head
 
     #   install GNU aspell English (EN) dictionary
     ( cd aspell-en-%{V_aspell_en}
-      cat ../Makefile.head Makefile.pre > Makefile
+      cat ../Makefile.head Makefile.pre >Makefile
       %{l_make} %{l_mflags} install
     )
 
     #   install GNU aspell German (DE) dictionary
     ( cd aspell-de-%{V_aspell_de}
-      cat ../Makefile.head Makefile.pre > Makefile
+      cat ../Makefile.head Makefile.pre >Makefile
       %{l_make} %{l_mflags} install
     )
 
