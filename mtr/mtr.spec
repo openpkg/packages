@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.60
+Version:      0.61
 Release:      20040811
 
 #   package options
