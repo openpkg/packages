@@ -55,6 +55,7 @@ AutoReqProv:  no
 
 %track
     prog sed = {
+        comment   = 'ms: 4.1 unsets HAVE_LOCALE_H on systems that do have it'
         version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/sed/
         regex     = sed-(__VER__)\.tar\.gz
