@@ -41,7 +41,7 @@ Source0:      ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/Xaw3d-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, binutils
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, binutils, bison, flex
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -71,9 +71,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's; -M mapfile;;g' \
         Makefile
-    %{l_make} %{l_mflags -O} LD=%{l_prefix}/bin/ld MAKE=%{l_prefix}/bin/make
+    %{l_make} %{l_mflags -O} LD=ld
     if [ ! -f libXaw3d.a ]; then
-        %{l_prefix}/bin/ar -rs libXaw3d.a *.o
+        ar -rs libXaw3d.a *.o
         ranlib libXaw3d.a
     fi
 
