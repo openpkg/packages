@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
 Version:      %{V_mozilla}
-Release:      20030601
+Release:      20030604
 
 #   package options
 %option       with_mailnews   no
@@ -99,7 +99,7 @@ AutoReqProv:  no
     CXX="%{l_cxx}"
     CFLAGS="%{l_cflags} %{l_cppflags} -I${x11_incdir}"
     CXXFLAGS="%{l_cxxflags} -Wno-deprecated %{l_cppflags}"
-    CPPFLAGS="%{l_cppflags} -I${x11_incdir}"
+    CPPFLAGS="%{l_cppflags glib} -I${x11_incdir}"
     LDFLAGS="-L`pwd`/dist/bin -L`pwd`/dist/lib -L`pwd`/dist/lib/components"
     LDFLAGS="$LDFLAGS %{l_ldflags} -L${x11_libdir}"
     GLIB_CONFIG="%{l_prefix}/bin/glib-config"
