@@ -48,15 +48,17 @@ Release:      20050122
 #   list of sources
 Source0:      http://subversion.tigris.org/tarballs/subversion-%{V_dist}.tar.gz
 Source1:      ftp://ftp.openpkg.org/sources/CPY/subversion/subversion-tools-%{V_tools}.tar.gz
-Source2:      rc.subversion
+Source2:      subversion.config
+Source3:      subversion.servers
+Source4:      rc.subversion
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, diffutils, gettext, make
-PreReq:       OpenPKG, openpkg >= 20040130, diffutils, gettext
-BuildPreReq:  libxml, db, openssl, zlib
-PreReq:       libxml, db, openssl, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  diffutils, gettext, libxml, db, openssl, zlib
+PreReq:       diffutils, gettext, libxml, db, openssl, zlib
 %if "%{with_cvs2svn}" == "yes"
 PreReq:       cvs, python
 %endif
@@ -68,10 +70,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Subversion is a new version control system that is a compelling
-    replacement for CVS. Currently this package provides the Subversion
-    client and svnserve server. The Apache+WebDAV/DeltaV based
-    mod_dav_svn server is not included.
+    Subversion is a modern Version Control System (VCS) providing most
+    current CVS features, versioned directories/renames/meta-data,
+    atomic commits, cheap branching and tagging, native client/server
+    architecture, and the choice of database or plain-file repository
+    implementations.
 
 %track
     prog subversion = {
@@ -94,6 +97,10 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;\($ac_abs_srcdir/configure\) $ac_configure_args;\1 --disable-shared;' \
         configure
+    %{l_shtool} subst \
+        -e 's;/etc/subversion;%{l_prefix}/etc/subversion;g' \
+        subversion/libsvn_subr/config_impl.h \
+        subversion/libsvn_subr/config_file.c
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags libxml2 .}" \
@@ -120,10 +127,25 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/build
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/neon*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/neon*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/*-config
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/*-config
+    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   install Subversion default global configuration files
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/subversion
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE subversion.config} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/subversion/config
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE subversion.servers} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/subversion/servers
+
+    #   install Subversion Bash command completion
+    %{l_shtool} install -c -m 644 \
+        tools/client-side/bash_completion \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/subversion/bashrc
 
     #   install Subversion book
     %{l_shtool} mkdir -f -p -m 755 \
@@ -132,13 +154,6 @@ AutoReqProv:  no
         doc/book/book/svn-book.html \
         doc/book/book/svn-book.pdf \
         $RPM_BUILD_ROOT%{l_prefix}/share/subversion/
-
-    #   install Subversion Bash command completion
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/subversion
-    %{l_shtool} install -c -m 644 \
-        tools/client-side/bash_completion \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/subversion/subversion.bashrc
 
 %if "%{with_cvs2svn}" == "yes"
     #   install cvs2svn(1) tool
@@ -190,6 +205,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/subversion/*' \
         '%doc %{l_prefix}/share/subversion/svn-book.*'
 
 %files -f files
