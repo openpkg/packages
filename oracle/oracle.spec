@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Meta
 License:      PD
-Version:      20031218
-Release:      20031218
+Version:      20031231
+Release:      20031231
 
 #   package options
 %option       with_oracle_owner   none
@@ -219,6 +219,18 @@ Provides:     ORACLE
         fi
     fi
 
+    #   determine ORACLE client build flags
+    l_oracle_cflags="-I$l_oracle_incdir"
+    l_oracle_incdir_public=`echo $l_oracle_incdir | sed -e 's;/[^/]*$;/public;'`
+    if [ -d "$l_oracle_incdir_public" ]; then
+        l_oracle_cflags="$l_oracle_cflags -I$l_oracle_incdir_public"
+    fi
+    l_oracle_ldflags="-L$l_oracle_libdir"
+    l_oracle_libs="-lclntsh"
+    if [ -f "$l_oracle_libdir/libwtc9.so" ]; then
+        l_oracle_libs="$l_oracle_libs -lwtc9"
+    fi
+
     #   install rc file
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -228,6 +240,9 @@ Provides:     ORACLE
         -e "s;@l_oracle_home@;${l_oracle_home};g" \
         -e "s;@l_oracle_incdir@;${l_oracle_incdir};g" \
         -e "s;@l_oracle_libdir@;${l_oracle_libdir};g" \
+        -e "s;@l_oracle_cflags@;${l_oracle_cflags};g" \
+        -e "s;@l_oracle_ldflags@;${l_oracle_ldflags};g" \
+        -e "s;@l_oracle_libs@;${l_oracle_libs};g" \
         %{SOURCE rc.oracle} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

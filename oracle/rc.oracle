@@ -10,6 +10,9 @@
     oracle_home="@l_oracle_home@"
     oracle_incdir="@l_oracle_incdir@"
     oracle_libdir="@l_oracle_libdir@"
+    oracle_cflags="@l_oracle_cflags@"
+    oracle_ldflags="@l_oracle_ldflags@"
+    oracle_libs="@l_oracle_libs@"
 
 %info -o
     echo "Oracle Enable:      ${oracle_enable}"
@@ -18,6 +21,9 @@
     echo "Oracle Home:        ${oracle_home}"
     echo "Oracle C Includes:  ${oracle_incdir}"
     echo "Oracle C Libraries: ${oracle_libdir}"
+    echo "Oracle C Flags:     ${oracle_cflags}"
+    echo "Oracle LD Flags:    ${oracle_ldflags}"
+    echo "Oracle Libraries:   ${oracle_libs}"
 
 %env
     rcService oracle enable yes || exit 0
