@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      5.32
-Release:      20040629
+Release:      20040630
 
 #   list of sources
 Source0:      http://www.analog.cx/analog-%{version}.tar.gz
@@ -73,7 +73,7 @@ AutoReqProv:  no
     esac
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
-        CFLAGS='%{l_cflags -O} %{l_cppflags} -DDEFAULTCONFIGFILE=\"%{l_prefix}/etc/analog/analog.cfg\"' \
+        CFLAGS='%{l_cflags -O} %{l_cppflags} %{l_ldflags} -DDEFAULTCONFIGFILE=\"%{l_prefix}/etc/analog/analog.cfg\"' \
         DEFS="-DHAVE_GD -DHAVE_ZLIB -DHAVE_PCRE" \
         LIBS="$libs"
 
