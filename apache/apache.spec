@@ -65,6 +65,7 @@
 %{!?with_mod_php_ftp:        %define  with_mod_php_ftp        no}
 %{!?with_mod_php_java:       %define  with_mod_php_java       no}
 %{!?with_mod_php_oci8:       %define  with_mod_php_oci8       no}
+%{!?with_mod_php_freetype:   %define  with_mod_php_freetype   no}
 
 #   fixing implicit inter-module dependencies and correlations
 %if "%{with_mod_php}" == "yes"
@@ -74,6 +75,9 @@
 %endif
 %if "%{with_mod_php_mysql}" == "yes"
 %define with_php_zlib    yes
+%endif
+%if "%{with_mod_php_freetype}" == "yes"
+%define with_php_gd      yes
 %endif
 %endif
 
@@ -104,7 +108,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20020327
+Release:      20020405
 
 #   list of sources
 Source0:      http://httpd.apache.org/dist/httpd/apache_%{V_apache}.tar.gz
@@ -173,6 +177,9 @@ BuildPreReq:  pcre
 %endif
 %if "%{with_mod_php_java}" == "yes"
 BuildPreReq:  jdk-sun
+%endif
+%if "%{with_mod_php_freetype}" == "yes"
+BuildPreReq:  freetype
 %endif
 %endif
 %if "%{with_mod_auth_pam}" == "yes"
@@ -346,6 +353,10 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_gd}" == "yes"
           --with-gd=%{l_prefix} \
+%endif
+%if "%{with_mod_php_freetype}" == "yes"
+          --enable-gd-native-ttf \
+          --with-freetype-dir=%{l_prefix} \
 %endif
 %if "%{with_mod_php_db}" == "yes"
           --with-db3=%{l_prefix} \
