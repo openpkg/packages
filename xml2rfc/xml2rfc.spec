@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_tool    1.28
+%define       V_library 20050117
+
 #   package information
 Name:         xml2rfc
 Summary:      Request For Comment (RFC) Authoring with XML
@@ -33,16 +37,16 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        SGML
 License:      Open Source
-Version:      1.26
-Release:      20041011
+Version:      %{V_tool}
+Release:      20050117
 
 #   list of sources
-Source0:      http://xml.resource.org/authoring/xml2rfc-%{version}.tgz
-Source1:      http://xml.resource.org/public/rfc/bibxml.tgz
-Source2:      http://xml.resource.org/public/rfc/bibxml2.tgz
-Source3:      http://xml.resource.org/public/rfc/bibxml3.tgz
-Source4:      http://xml.resource.org/public/rfc/bibxml4.tgz
-Source5:      http://xml.resource.org/public/rfc/bibxml5.tgz
+Source0:      http://xml.resource.org/authoring/xml2rfc-%{V_tool}.tgz
+Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xml2rfc/bibxml-%{V_library}.tgz
+Source2:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xml2rfc/bibxml2-%{V_library}.tgz
+Source3:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xml2rfc/bibxml3-%{V_library}.tgz
+Source4:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xml2rfc/bibxml4-%{V_library}.tgz
+Source5:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xml2rfc/bibxml5-%{V_library}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,9 +64,14 @@ AutoReqProv:  no
 
 %track
     prog xml2rfc = {
-        version   = %{version}
+        version   = %{V_tool}
         url       = http://xml.resource.org/authoring/
         regex     = xml2rfc-(\d+\.\d+)\.tgz
+    }
+    prog xml2rfc:library = {
+        version   = %{V_library}
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xml2rfc/
+        regex     = bibxml-(\d+)\.tgz
     }
 
 %prep
