@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real 1_5
-%define       V_here 1.5
+%define       V_real 1_6
+%define       V_here 1.6
 
 #   package information
 Name:         rdp
@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        Compiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20040207
+Release:      20041022
 
 #   list of sources
-Source0:      ftp://ftp.cs.rhul.ac.uk/pub/rdp/rdp%{V_real}.tar.gz
+Source0:      ftp://ftp.cs.rhul.ac.uk/pub/rdp/rdp%{V_real}.tar
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog rdp = {
         version   = %{V_real}
         url       = ftp://ftp.cs.rhul.ac.uk/pub/rdp/
-        regex     = rdp(__VER__)\.tar\.gz
+        regex     = rdp(__VER__)\.tar
     }
 
 %prep
@@ -75,12 +75,9 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/share/rdp
+        $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
         rdp $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        rdp_doc/*.ps $RPM_BUILD_ROOT%{l_prefix}/share/rdp/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
