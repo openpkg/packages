@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL
-Version:      2.3.4
-Release:      20041109
+Version:      2.4
+Release:      20041201
 
 #   list of sources
 Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tar.bz2
@@ -91,7 +91,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;\(lib/python"\) *VERSION;\1;g' \
         Modules/getpath.c
-    %{l_shtool} subst \
+    %{l_shtool} subst -q \
         -e 's;\+ *sys\.version\[:3\];;g' \
         -e 's;\+ *get_python_version();;g' \
         Lib/*.py Lib/*/*.py Lib/*/*/*.py
