@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      2.5.1a
-Release:      20041120
+Release:      20050228
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
+Patch0:       grep.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,10 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;^\(#if defined HAVE_WCTYPE_H\)\(.*\);\1 \&\& defined HAVE_WCTYPE\2;' \
-        src/dfa.c \
-        src/search.c
+    %patch -p0
 
 %build
     ( echo "ac_cv_header_libintl_h=no"
