@@ -112,7 +112,6 @@ AutoReqProv:  no
 
     #   install default configuration and configuration grammar summary
     %{l_shtool} install -c -m 644 \
-        -e 's;@l_susr@;%{l_susr};g' \
         -e 's;@l_nusr@;%{l_nusr};g' \
         -e 's;@l_ngrp@;%{l_ngrp};g' \
         %{SOURCE portfwd.cfg} $RPM_BUILD_ROOT%{l_prefix}/etc/portfwd/
@@ -122,6 +121,7 @@ AutoReqProv:  no
     #   install run-command script
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_susr@;%{l_susr};g' \
         %{SOURCE rc.portfwd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration
