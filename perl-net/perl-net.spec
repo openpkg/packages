@@ -30,7 +30,6 @@
 %define       V_libnet                1.12
 %define       V_net_netmask           1.9002
 %define       V_net_ftp_common        2.9
-%define       V_net_ping              2.18
 %define       V_net_snmp              4.0.2
 %define       V_net_services          1.3
 %define       V_net_tftp              0.15
@@ -46,8 +45,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020527
-Release:      20020527
+Version:      20020604
+Release:      20020604
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-%{V_net_daemon}.tar.gz
@@ -56,12 +55,11 @@ Source2:      http://www.cpan.org/modules/by-module/Net/Net-ext-%{V_net_ext}.tar
 Source3:      http://www.cpan.org/modules/by-module/Net/libnet-%{V_libnet}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Net/Net-Netmask-%{V_net_netmask}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/Net/Net-FTP-Common-%{V_net_ftp_common}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Net/Net-Ping-%{V_net_ping}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/Net/Net-SNMP-%{V_net_snmp}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Net/Net-Services-%{V_net_services}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Net/Net-TFTP-%{V_net_tftp}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/Net/Net-Telnet-%{V_net_telnet}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/Net/Net-Telnet-Cisco-%{V_net_telnet_cisco}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/Net/Net-SNMP-%{V_net_snmp}.tar.gz
+Source7:      http://www.cpan.org/modules/by-module/Net/Net-Services-%{V_net_services}.tar.gz
+Source8:      http://www.cpan.org/modules/by-module/Net/Net-TFTP-%{V_net_tftp}.tar.gz
+Source9:      http://www.cpan.org/modules/by-module/Net/Net-Telnet-%{V_net_telnet}.tar.gz
+Source10:     http://www.cpan.org/modules/by-module/Net/Net-Telnet-Cisco-%{V_net_telnet_cisco}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -81,7 +79,6 @@ AutoReqProv:  no
     - Net::NNTP (%{V_libnet})
     - Net::Netmask (%{V_net_netmask})
     - Net::POP3 (%{V_libnet})
-    - Net::Ping (%{V_net_ping})
     - Net::SMTP (%{V_libnet})
     - Net::SNMP (%{V_net_snmp})
     - Net::SNPP (%{V_libnet})
@@ -110,7 +107,6 @@ AutoReqProv:  no
     %setup8  -q -T -D -a 8
     %setup9  -q -T -D -a 9
     %setup10 -q -T -D -a 10
-    %setup11 -q -T -D -a 11
 
 %build
 
@@ -134,8 +130,7 @@ AutoReqProv:  no
     # uncompress and build modules
     for mod in \
         %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4} \
-        %{SOURCE5} %{SOURCE6} %{SOURCE7} %{SOURCE8} %{SOURCE9} \
-        %{SOURCE10}
+        %{SOURCE5} %{SOURCE6} %{SOURCE7} %{SOURCE8} %{SOURCE9}
     do
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
