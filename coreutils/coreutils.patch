@@ -232,33 +232,12 @@
 Index: doc/Makefile.in
 --- doc/Makefile.in.orig	2004-03-11 09:57:59.000000000 +0100
 +++ doc/Makefile.in	2004-04-21 15:11:16.000000000 +0200
-@@ -319,29 +319,6 @@
- 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
+@@ -600,7 +600,7 @@
+ 	mv t-$@ $@
  
- .texi.info:
--	restore=: && \
--	backupdir="$(am__leading_dot)am$$$$" && \
--	am__cwd=`pwd` && cd $(srcdir) && \
--	rm -rf $$backupdir && mkdir $$backupdir && \
--	for f in $@ $@-[0-9] $@-[0-9][0-9] $(@:.info=).i[0-9] $(@:.info=).i[0-9][0-9]; do \
--	  if test -f $$f; then \
--	    mv $$f $$backupdir; \
--	    restore=mv; \
--	  fi; \
--	done; \
--	cd "$$am__cwd"; \
--	if $(MAKEINFO) $(AM_MAKEINFOFLAGS) $(MAKEINFOFLAGS) -I $(srcdir) \
--	 -o $@ $<; \
--	then \
--	  rc=0; \
--	  cd $(srcdir); \
--	else \
--	  rc=$$?; \
--	  cd $(srcdir) && \
--	  $$restore $$backupdir/* `echo "./$@" | sed 's|[^/]*$$||'`; \
--	fi; \
--	rm -rf $$backupdir; \
--	exit $$rc
+ $(DVIS): $(EXTRA_DIST)
+-$(INFO_DEPS): $(EXTRA_DIST)
++###$(INFO_DEPS): $(EXTRA_DIST)
  
- .texi.dvi:
- 	TEXINPUTS="$(am__TEXINFO_TEX_DIR)$(PATH_SEPARATOR)$$TEXINPUTS" \
+ # List words/regexps here that should not appear in the texinfo documentation.
+ check-texinfo:

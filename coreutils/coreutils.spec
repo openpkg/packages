@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      %{V_release}
-Release:      20040421
+Release:      20040526
 
 #   package options
 %option       with_legacy  no
