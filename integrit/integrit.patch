@@ -1,7 +1,7 @@
-diff -Naur integrit-3.01.orig/doc/Makefile.in integrit-3.01/doc/Makefile.in
---- integrit-3.01.orig/doc/Makefile.in	Thu Aug 22 16:22:38 2002
-+++ integrit-3.01/doc/Makefile.in	Thu Aug 22 16:23:33 2002
-@@ -62,7 +62,7 @@
+diff -Naur integrit-3.02.orig/doc/Makefile.in integrit-3.02/doc/Makefile.in
+--- integrit-3.02.orig/doc/Makefile.in	Mon Sep  9 11:23:36 2002
++++ integrit-3.02/doc/Makefile.in	Mon Sep  9 11:28:51 2002
+@@ -66,7 +66,7 @@
  	  $(INSTALL) -m 644 $(srcdir)/$$f $(infodir); \
  	done
  	@:; iistatus=0; \
