@@ -107,7 +107,10 @@ Conflicts:    bind8, powerdns
     %{l_patch} -p1 <dlz.patch
     #   fix up DLZ link libraries for MySQL and PostgreSQL
     %{l_shtool} subst \
-        -e '/-lmysqlclient/s;-l\(nsl\|z\|crypt\|m\)\( \|"\);\2;g' \
+        -e '/-lmysqlclient/s;-lnsl\([ "]\);\1;g' \
+        -e '/-lmysqlclient/s;-lz\([ "]\);\1;g' \
+        -e '/-lmysqlclient/s;-lcrypt\([ "]\);\1;g' \
+        -e '/-lmysqlclient/s;-lm\([ "]\);\1;g' \
         -e 's;\(-lpq\);\1 -lssl -lcrypto -lcrypt;g' \
         -e 's;\(\$use_dlz_postgres/include\);\1/postgresql;g' \
         configure
