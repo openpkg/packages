@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      5.0.2
-Release:      20040920
+Version:      6.2.1
+Release:      20050323
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaLib-%{version}.tar.bz2
@@ -57,16 +57,14 @@ AutoReqProv:  no
 
 %track
     prog mesa:MesaDemos = {
-        comment   = "rse: 6.0.1 is still not GCC 3.3 clean, so wait"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mesa3d/
-        regex     = MesaDemos-(5\.[02468]\.[0-9]|6\.[02468]\.[2-9])\.tar\.bz2
+        regex     = MesaDemos-(6\.[02468]\.\d+)\.tar\.bz2
     }
     prog mesa:MesaLib = {
-        comment   = "rse: 6.0.1 is still not GCC 3.3 clean, so wait"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mesa3d/
-        regex     = MesaLib-(5\.[02468]\.[0-9]|6\.[02468]\.[2-9])\.tar\.bz2
+        regex     = MesaLib-(6\.[02468]\.\d+)\.tar\.bz2
     }
 
 %prep
@@ -75,32 +73,45 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    %{l_prefix}/bin/autoconf
-    %{l_shtool} subst \
-        -e 's;-malign-;-falign-;g' \
-        configure
+    plat=""
+    case "%{l_platform -t}" in
+        *-freebsd* )
+            plat="freebsd"
+            ;;
+        *-linux* )
+            plat="linux"
+            ;;
+        i?86*-sunos* )
+            plat="solaris-x86-gcc"
+            ;;
+        sun*-sunos* )
+            plat="sunos5-gcc"
+            ;;
+    esac
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --sysconfdir=%{l_prefix}/etc/mesa \
-        --with-pic \
-        --with-x \
-        --disable-x86 \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-        --disable-shared \
-        --enable-static
-    %{l_make} %{l_mflags}
+    X11LIB_DIR="`%{l_rc} --query x11_libdir`" \
+    %{l_make} %{l_mflags} $plat
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/mesa \
+        $RPM_BUILD_ROOT%{l_prefix}/include/GL
+    %{l_shtool} install -s -c -m 755 \
+        `find progs/demos/ -type f -prune -perm 755 -print` \
+        `find progs/redbook/ -type f -prune -perm 755 -print` \
+        `find progs/samples/ -type f -prune -perm 755 -print` \
+        `find progs/xdemos/ -type f -prune -perm 755 -print` \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/mesa/
+    %{l_shtool} install -c -m 644 \
+        lib/* $RPM_BUILD_ROOT%{l_prefix}/lib/
+    %{l_shtool} install -c -m 644 \
+        include/GL/*.h $RPM_BUILD_ROOT%{l_prefix}/include/GL/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
