@@ -308,7 +308,7 @@ sub parse_provides ($) {
     #
     if (($pre,$with) = $nam =~ /^(\S+?)::(\S*)$/) {
         $val =~ s/(?:\%([0-9a-fA-F][0-9a-fA-F]))/chr(hex($1))/eg;
-        ($ver,$rel,$pxy) = ($val, '', undef);
+        ($ver,$rel,$pxy) = ($val, undef, undef);
     } else {
         ($ver,$rel,$pxy) = $val =~ /^([^\s\-]+)-([^\s\+]+)(\+PROXY)?$/;
     }
@@ -436,7 +436,7 @@ sub get_installed () {
             $options{$p->{prefix}}->{$p->{with}} = $p->{version}
         }
 
-        push @{$map{$p->{name}}->{"$p->{version}-$p->{release}"}}, {
+        push @{$map{$p->{name}}->{vs($p)}}, {
             name       => $p->{name},
             version    => (defined $p->{version} ? $p->{version} : '*'),
             release    => (defined $p->{release} ? $p->{release} : '*'),
