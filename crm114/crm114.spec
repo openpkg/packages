@@ -24,9 +24,9 @@
 ##
 
 #   package version
-%define       V_dist 20031102-RC4
-%define       V_opkg 20031102rc4
-%define       V_tre  0.5.3
+%define       V_dist 20031111-RC8
+%define       V_opkg 20031111rc8
+%define       V_tre  0.6.1
 
 #   package information
 Name:         crm114
@@ -38,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031103
+Release:      20031117
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.src.tar.gz
@@ -81,8 +81,11 @@ AutoReqProv:  no
         -e 's;-ltre;-Ltre-%{V_tre}/lib/.libs -ltre;' \
         -e 's;-static;;' \
         Makefile
+    %{l_shtool} subst \
+        -e 's;<tre/regex\.h>;"tre-%{V_tre}/lib/regex.h";' \
+        crm114_sysincludes.h
     %{l_make} %{l_mflags} \
-        CC="%{l_cc}" CFLAGS="%{l_cflags -O}"
+        CC="%{l_cc}" CFLAGS="%{l_cflags -O} -I."
     cat intro.txt quickref.txt faq.txt >crm114.1
 
 %install
