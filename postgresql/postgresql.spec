@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20040930
+Release:      20041004
 
 #   package options
 %option       with_server   yes
@@ -458,9 +458,13 @@ AutoReqProv:  no
 
     #   optionally strip down to client-only installation
 %if "%{with_server}" != "yes"
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/pg_*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/pg_[a-bd-z]*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/pg_c[a-np-z]*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/pg_controldata
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/post*
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/pg_*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/pg_[a-bd-z]*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/pg_c[a-np-z]*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/pg_controldata.1
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/post*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/postgresql/server
