@@ -1,6 +1,6 @@
 Index: Kwiki-0.37/lib/Kwiki/Command.pm
 --- Kwiki-0.37/lib/Kwiki/Command.pm.orig	2005-01-11 11:16:11 +0100
-+++ Kwiki-0.37/lib/Kwiki/Command.pm	2005-01-14 18:08:08 +0100
++++ Kwiki-0.37/lib/Kwiki/Command.pm	2005-01-31 13:31:59 +0100
 @@ -114,7 +114,7 @@
          next unless $self->is_kwiki_dir($dir);
          $self->msg('Updating ', $dir->absolute->pathname, "\n");
@@ -12,7 +12,7 @@ Index: Kwiki-0.37/lib/Kwiki/Command.pm
  
 Index: Kwiki-0.37/lib/Kwiki/Config.pm
 --- Kwiki-0.37/lib/Kwiki/Config.pm.orig	2005-01-11 16:51:34 +0100
-+++ Kwiki-0.37/lib/Kwiki/Config.pm	2005-01-14 18:08:08 +0100
++++ Kwiki-0.37/lib/Kwiki/Config.pm	2005-01-31 13:31:59 +0100
 @@ -174,11 +174,11 @@
  # Put overrides in the top level config.yaml
  # See: http://www.kwiki.org/?ChangingConfigDotYaml
@@ -29,7 +29,7 @@ Index: Kwiki-0.37/lib/Kwiki/Config.pm
  # file. Do not modify any of the files under the config/ directory as
 Index: Kwiki-0.37/lib/Kwiki/Display.pm
 --- Kwiki-0.37/lib/Kwiki/Display.pm.orig	2005-01-11 11:16:46 +0100
-+++ Kwiki-0.37/lib/Kwiki/Display.pm	2005-01-14 18:08:08 +0100
++++ Kwiki-0.37/lib/Kwiki/Display.pm	2005-01-31 13:31:59 +0100
 @@ -84,7 +84,7 @@
  __template/tt2/display_changed_by.html__
  [% IF self.preferences.display_changed_by.value %]
@@ -41,7 +41,7 @@ Index: Kwiki-0.37/lib/Kwiki/Display.pm
  </em>
 Index: Kwiki-0.37/lib/Kwiki/Formatter.pm
 --- Kwiki-0.37/lib/Kwiki/Formatter.pm.orig	2005-01-11 11:16:46 +0100
-+++ Kwiki-0.37/lib/Kwiki/Formatter.pm	2005-01-14 18:08:08 +0100
++++ Kwiki-0.37/lib/Kwiki/Formatter.pm	2005-01-31 13:31:59 +0100
 @@ -322,7 +322,7 @@
  package Kwiki::Formatter::HyperLink;
  use base 'Spoon::Formatter::Unit';
@@ -62,7 +62,7 @@ Index: Kwiki-0.37/lib/Kwiki/Formatter.pm
      my $text = $self->escape_html($self->matched);
 Index: Kwiki-0.37/lib/Kwiki/Pages.pm
 --- Kwiki-0.37/lib/Kwiki/Pages.pm.orig	2004-12-28 21:54:51 +0100
-+++ Kwiki-0.37/lib/Kwiki/Pages.pm	2005-01-14 18:08:08 +0100
++++ Kwiki-0.37/lib/Kwiki/Pages.pm	2005-01-31 13:31:59 +0100
 @@ -287,17 +287,17 @@
  __!database/HomePage__
  === Welcome to Your New Kwiki!
@@ -93,7 +93,7 @@ Index: Kwiki-0.37/lib/Kwiki/Pages.pm
 ---[http://www.kwiki.org/?BrianIngerson Brian Ingerson]
 Index: Kwiki-0.37/lib/Kwiki/Theme/Basic.pm
 --- Kwiki-0.37/lib/Kwiki/Theme/Basic.pm.orig	2004-12-02 03:15:06 +0100
-+++ Kwiki-0.37/lib/Kwiki/Theme/Basic.pm	2005-01-14 18:08:08 +0100
++++ Kwiki-0.37/lib/Kwiki/Theme/Basic.pm	2005-01-31 13:31:59 +0100
 @@ -42,6 +42,8 @@
  </h1>
  </div>
@@ -134,10 +134,10 @@ Index: Kwiki-0.37/lib/Kwiki/Theme/Basic.pm
  }
  
  h1, h2, h3, h4, h5, h6 {
-Index: Kwiki-Diff-0.01/lib/Kwiki/Diff.pm
---- Kwiki-Diff-0.01/lib/Kwiki/Diff.pm.orig	2004-08-25 18:01:20 +0200
-+++ Kwiki-Diff-0.01/lib/Kwiki/Diff.pm	2005-01-14 18:08:08 +0100
-@@ -166,6 +166,11 @@
+Index: Kwiki-Diff-0.02/lib/Kwiki/Diff.pm
+--- Kwiki-Diff-0.02/lib/Kwiki/Diff.pm.orig	2005-01-30 15:44:26 +0100
++++ Kwiki-Diff-0.02/lib/Kwiki/Diff.pm	2005-01-31 13:31:59 +0100
+@@ -177,6 +177,11 @@
  <img src="icons/gnome/image/diff.png" alt="Differences" />
  <!-- END diff_button_icon.html -->
  
@@ -148,10 +148,10 @@ Index: Kwiki-Diff-0.01/lib/Kwiki/Diff.pm
 +
  __template/tt2/diff_controls.html__
  <!-- BEGIN diff_controls.html -->
- <a href="[% script_name %]?action=revisions&page_id=[% page_id %]&revision_id=[% revision_id %]" accesskey="r" title="Revision [% revision_id %]">
+ <a href="[% script_name %]?action=revisions&page_name=[% page_uri %]&revision_id=[% revision_id %]" accesskey="r" title="Revision [% revision_id %]">
 Index: Kwiki-Favorites-0.13/lib/Kwiki/Favorites.pm
 --- Kwiki-Favorites-0.13/lib/Kwiki/Favorites.pm.orig	2005-01-11 17:03:22 +0100
-+++ Kwiki-Favorites-0.13/lib/Kwiki/Favorites.pm	2005-01-14 18:08:08 +0100
++++ Kwiki-Favorites-0.13/lib/Kwiki/Favorites.pm	2005-01-31 13:31:59 +0100
 @@ -111,7 +111,7 @@
  }
  </script>
@@ -163,7 +163,7 @@ Index: Kwiki-Favorites-0.13/lib/Kwiki/Favorites.pm
  </form>
 Index: Kwiki-ForeignLinkGlyphs-0.01/lib/Kwiki/ForeignLinkGlyphs.pm
 --- Kwiki-ForeignLinkGlyphs-0.01/lib/Kwiki/ForeignLinkGlyphs.pm.orig	2004-08-26 16:59:17 +0200
-+++ Kwiki-ForeignLinkGlyphs-0.01/lib/Kwiki/ForeignLinkGlyphs.pm	2005-01-14 18:09:06 +0100
++++ Kwiki-ForeignLinkGlyphs-0.01/lib/Kwiki/ForeignLinkGlyphs.pm	2005-01-31 13:31:59 +0100
 @@ -108,6 +108,6 @@
  Allow from all
  
@@ -175,9 +175,9 @@ Index: Kwiki-ForeignLinkGlyphs-0.01/lib/Kwiki/ForeignLinkGlyphs.pm
 +TlMAQObYZgAAAAFiS0dEAIgFHUgAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfVAQ4RAjhU
 +SGrkAAAAFElEQVQI12OwYZBhsGEoYUhgSAAACQQByefTiF8AAAAASUVORK5CYII=
 Index: Kwiki-Notify-Mail-0.03/lib/Kwiki/Notify/Mail.pm
---- Kwiki-Notify-Mail-0.03/lib/Kwiki/Notify/Mail.pm.orig	2004-09-01 02:11:53 +0200
-+++ Kwiki-Notify-Mail-0.03/lib/Kwiki/Notify/Mail.pm	2005-01-14 18:08:08 +0100
-@@ -58,7 +58,7 @@
+--- Kwiki-Notify-Mail-0.03/lib/Kwiki/Notify/Mail.pm.orig	2005-01-25 21:49:23 +0100
++++ Kwiki-Notify-Mail-0.03/lib/Kwiki/Notify/Mail.pm	2005-01-31 13:31:59 +0100
+@@ -66,7 +66,7 @@
  	$msg->print(\*TEMPFILE);
  	close TEMPFILE;
      } else {
@@ -188,7 +188,7 @@ Index: Kwiki-Notify-Mail-0.03/lib/Kwiki/Notify/Mail.pm
  
 Index: Kwiki-RecentChangesRSS-0.05/lib/Kwiki/RecentChangesRSS.pm
 --- Kwiki-RecentChangesRSS-0.05/lib/Kwiki/RecentChangesRSS.pm.orig	2004-12-11 22:50:42 +0100
-+++ Kwiki-RecentChangesRSS-0.05/lib/Kwiki/RecentChangesRSS.pm	2005-01-14 18:08:08 +0100
++++ Kwiki-RecentChangesRSS-0.05/lib/Kwiki/RecentChangesRSS.pm	2005-01-31 13:31:59 +0100
 @@ -312,6 +312,7 @@
  rss_skipHours:
  rss_skipDays:
@@ -208,7 +208,7 @@ Index: Kwiki-RecentChangesRSS-0.05/lib/Kwiki/RecentChangesRSS.pm
  eNpjdDdgQAX/Gd9+QBP6w8SAAYBC/1YzcBdYr2eYvYG7ACTEAhQ98JVb9vRvBoG/DD+gqhga2Jmd
 Index: Kwiki-Search-0.12/lib/Kwiki/Search.pm
 --- Kwiki-Search-0.12/lib/Kwiki/Search.pm.orig	2004-12-16 00:38:12 +0100
-+++ Kwiki-Search-0.12/lib/Kwiki/Search.pm	2005-01-14 18:08:08 +0100
++++ Kwiki-Search-0.12/lib/Kwiki/Search.pm	2005-01-31 13:31:59 +0100
 @@ -72,7 +72,7 @@
  
  =cut

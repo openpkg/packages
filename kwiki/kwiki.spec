@@ -33,7 +33,7 @@
 %define       V_kwiki_autoformat            0.02
 %define       V_kwiki_cache                 0.11
 %define       V_kwiki_revisions             0.14
-%define       V_kwiki_diff                  0.01
+%define       V_kwiki_diff                  0.02
 %define       V_kwiki_recentchanges         0.13
 %define       V_kwiki_recentchangesrss      0.05
 %define       V_kwiki_search                0.12
@@ -92,7 +92,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050127
+Release:      20050131
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
