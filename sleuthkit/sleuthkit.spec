@@ -33,11 +33,12 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      1.68
-Release:      20040301
+Version:      1.69
+Release:      20040421
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
+Patch0:       sleuthkit.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,10 +73,17 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/local/bin/;%{l_prefix}/bin/;' \
         -e 's;read perlexe;exit 1;' \
         src/sorter/install src/timeline/config-perl
+    %{l_shtool} subst \
+        -e 's;ACLOCAL=aclocal;ACLOCAL=true;' \
+        -e 's;AUTOCONF=autoconf;AUTOCONF=true;' \
+        -e 's;AUTOMAKE=automake;AUTOMAKE=true;' \
+        -e 's;AUTOHEADER=autoheader;AUTOHEADER=true;' \
+        src/file/configure
 
 %build
     #   build programs
