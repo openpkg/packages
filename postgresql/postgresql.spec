@@ -40,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030213
+Release:      20030214
 
 #   package options
 %option       with_cxx      no
@@ -202,7 +202,6 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/pgaccess.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/pgtclsh.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/pgtksh.1
-    #rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.so*
 
     #   namespace adjustments to installation
     for prog in \
