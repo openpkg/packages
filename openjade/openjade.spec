@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      GPL
-Version:      1.3.1
-Release:      20020821
+Version:      1.3.2
+Release:      20021203
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/openjade-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source1:      mkcatalog
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc2, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gettext, opensp, gcc, perl
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -91,5 +91,5 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
+#    rm -rf $RPM_BUILD_ROOT
 
