@@ -1,0 +1,44 @@
+--- libs/src/sio/siosup.c.reconfig	2003-09-02 22:09:49.000000000 -0400
++++ libs/src/sio/siosup.c	2003-09-02 22:10:01.000000000 -0400
+@@ -861,7 +861,7 @@
+    int n_fds = 4; /* Let's bump 4 at a time for hysteresis */
+ 
+    /* If the fd is out of range of the proposed size, make n_fds big enough */
+-   if (fd > (__sio_n_descriptors+n_fds))
++   if (fd >= (__sio_n_descriptors+n_fds))
+       n_fds += fd - __sio_n_descriptors;
+ 
+ #ifdef HAVE_MMAP
+--- xinetd/Makefile.in.orig	Sun Jun  8 00:47:24 2003
++++ xinetd/Makefile.in	Sat Sep 27 21:24:00 2003
+@@ -40,7 +40,7 @@
+ 
+ INSTALL_CMD = @INSTALL@
+ 
+-LIBS        = -lsio -lmisc -lxlog -lstr -lpset -lportable @LIBS@
++LIBS        = -lsio -lmisc -lxlog -lpset -lportable -lstr @LIBS@
+ 
+ INCLUDEDIR  = -I../libs/include
+ LIBDIR      = -L../libs/lib
+--- xinetd/defs.h.orig	Thu Jun 14 11:29:09 2001
++++ xinetd/defs.h	Sat Jun 30 15:41:43 2001
+@@ -96,7 +96,7 @@
+ /*
+  * Used for listen(2)
+  */
+-#define LISTEN_BACKLOG               7
++#define LISTEN_BACKLOG               64
+ 
+ /*
+  * When explicit values are given for enum's, that is because the structures 
+--- xinetd/xconv.pl.orig	Wed Aug 16 01:32:49 2000
++++ xinetd/xconv.pl	Sat Nov 11 14:46:21 2000
+@@ -40,7 +40,7 @@
+ 	} else {
+ 		print "\twait        = yes\n";
+ 	}
+-	@user = split /\./, $command[4];
++	@user = split /[:\.]/, $command[4];
+ 	print "\tuser        = $user[0]\n";
+ 	if( defined $user[1] ) {
+ 		print "\tgroup       = $user[1]\n";
