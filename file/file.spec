@@ -33,11 +33,12 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Filesystem
 License:      BSD
-Version:      4.07
-Release:      20040207
+Version:      4.08
+Release:      20040324
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/file/file-%{version}.tar.gz
+Patch0:       file.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
