@@ -29,11 +29,11 @@ Summary:      Nessus Security Scanner (Libraries)
 URL:          http://www.nessus.org/
 Vendor:       Renaud Deraison
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Security
 License:      GPL
 Version:      2.0.9
-Release:      20031106
+Release:      20031221
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-libraries-%{version}.tar.gz

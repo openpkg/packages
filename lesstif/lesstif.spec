@@ -29,11 +29,11 @@ Summary:      Replacement for Motif
 URL:          http://www.lesstif.org/
 Vendor:       Chris Toshok
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      LGPL
 Version:      0.93.94
-Release:      20031130
+Release:      20031221
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz

@@ -33,11 +33,11 @@ Summary:      Geographic IP Resolution
 URL:          http://www.maxmind.com/geoip/
 Vendor:       MaxMind
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      %{V_api_c}
-Release:      20031115
+Release:      20031221
 
 #   package options
 %option       with_perl   no
