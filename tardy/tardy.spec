@@ -26,18 +26,18 @@
 #   package information
 Name:         tardy
 Summary:      Tar File Post-Processor
-URL:          http://www.canb.auug.org.au/~millerp/tardy.html
+URL:          http://tardy.sourceforge.net/
 Vendor:       Peter Miller
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Archiver
 License:      GPL
-Version:      1.11
-Release:      20040207
+Version:      1.12
+Release:      20040818
 
 #   list of sources
-Source0:      http://www.canb.auug.org.au/~millerp/tardy-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/tardy/tardy-%{version}.tar.gz
 Patch0:       tardy.patch
 
 #   build information
@@ -45,6 +45,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  zlib
+PreReq:       zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,7 +62,7 @@ AutoReqProv:  no
 %track
     prog tardy = {
         version   = %{version}
-        url       = http://www.canb.auug.org.au/~millerp/tardy.html
+        url       = http://prdownloads.sourceforge.net/tardy/
         regex     = tardy-(__VER__)\.tar\.gz
     }
 
@@ -69,10 +71,12 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
+    CC="%{l_cc} %{l_cppflags} %{l_ldflags}" \
+    CXX="%{l_cxx} %{l_cppflags} %{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}

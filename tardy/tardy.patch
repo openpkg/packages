@@ -1,55 +1,13 @@
---- common/error.cc	Wed Oct 16 13:53:49 2002
-+++ common/error.cc	Wed Oct 16 18:01:24 2002
-@@ -28,6 +28,7 @@
- #include <ac/stdlib.h>
- #include <ac/string.h>
- 
-+#include <sys/types.h>
- #include <grp.h>
- #include <pwd.h>
- #include <ac/unistd.h>
---- common/tar/input/filename.cc	Wed Oct 16 13:53:49 2002
-+++ common/tar/input/filename.cc	Wed Oct 16 18:01:36 2002
-@@ -27,7 +27,6 @@
- #include <ac/unistd.h>
- #include <sys/types.h>
+Index: common/tar/input/filename.cc
+--- common/tar/input/filename.cc.orig	2004-08-17 04:48:24.000000000 +0200
++++ common/tar/input/filename.cc	2004-08-18 09:55:17.567867930 +0200
+@@ -29,6 +29,9 @@
  #include <sys/stat.h>
--#include <sys/sysmacros.h>
- #include <pwd.h>
- #include <grp.h>
- 
---- common/config.h.in.orig	Sun Oct 20 04:08:24 2002
-+++ common/config.h.in	Fri Jan 17 11:32:21 2003
-@@ -130,6 +130,9 @@
- /* Define if you have the <unistd.h> header file.  */
- #undef HAVE_UNISTD_H
- 
-+/* Define if you have the <sys/mkdev.h> header file.  */
-+#undef HAVE_SYS_MKDEV_H
-+
- /* Define if you have the socket library (-lsocket).  */
- #undef HAVE_LIBSOCKET
- 
---- configure.orig	Sun Oct 20 04:08:24 2002
-+++ configure	Fri Jan 17 11:31:21 2003
-@@ -2960,7 +2960,7 @@
- 
- 
- for ac_header in sys/types.h sys/stat.h stdlib.h string.h memory.h strings.h \
--                  inttypes.h stdint.h unistd.h
-+                  inttypes.h stdint.h unistd.h sys/mkdev.h
- do
- as_ac_Header=`echo "ac_cv_header_$ac_header" | $as_tr_sh`
- echo "$as_me:$LINENO: checking for $ac_header" >&5
---- common/tar/input/filename.cc.orig	Fri Jan 17 11:29:31 2003
-+++ common/tar/input/filename.cc	Fri Jan 17 11:32:56 2003
-@@ -27,6 +27,9 @@
- #include <ac/unistd.h>
- #include <sys/types.h>
- #include <sys/stat.h>
-+#ifdef HAVE_SYS_MKDEV_H
+ #include <ac/pwd.h>
+ #include <ac/grp.h>
++#if defined(__sun)
 +#include <sys/mkdev.h>
 +#endif
- #include <pwd.h>
- #include <grp.h>
  
+ #include <file/input/normal.h>
+ #include <tar/input/filename.h>
