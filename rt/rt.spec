@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030127
+Release:      20030128
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dispatch}.tar.gz
@@ -311,4 +311,5 @@ AutoReqProv:  no
         rm -f $RPM_INSTALL_PREFIX/var/rt/mason-session/*
         rm -f -r $RPM_INSTALL_PREFIX/var/rt/mason-data/*
         rm -f $RPM_INSTALL_PREFIX/var/rt/log/*
+        rm -f $RPM_INSTALL_PREFIX/var/rt/run/apache.pid
     fi
