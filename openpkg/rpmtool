@@ -56,7 +56,7 @@ if [ ".$1" = ".-h" -o ".$1" = ".--help" ]; then
     echo '  group  [-c] [-d] <groupname> <min-gid> [<username> ...]'
     echo '  signal [-v] [-t] [-n] [-c] [-d <delay>] [-p <pid>] [-m <pattern>] <sig> [<sig> ...]'
     echo '  config [-v] [-s] [-a] [-r] [-b <ext>] [-p <tagprefix>] [-t <tagname>] [-i <tagid>] <file>'
-    echo '  msg    [-b] [-t <type>]'
+    echo '  msg    [-b] [-r] [-t <type>]'
     echo ''
     exit 0
 fi
@@ -162,12 +162,17 @@ case $tool in
         gen_tmpfile=yes
         ;;
     msg )
-        str_usage="[-b] [-t <type>]"
+        str_usage="[-b] [-r] [-t <type>]"
         arg_spec="0="
-        opt_spec="b."
-        opt_spec="b.t:"
+        opt_spec="b.r.t:"
         opt_b=no
+        opt_r=no
         opt_t=info
+        ;;
+    check-class )
+        str_usage=""
+        arg_spec="1="
+        opt_spec=""
         ;;
     -* )
         echo "$prog_name:Error: unknown option \`$tool'" 2>&1
@@ -459,7 +464,7 @@ case $tool in
             cppflags="-I${opt_p}/include$cppflags"
         fi
         if [ ".$opt_i" = .yes ]; then
-            eval `sh /cw/lib/openpkg/platform -U -S ":" -C "" -F "%<ac>:%<st>" |\
+            eval `sh @l_prefix@/lib/openpkg/platform -U -S ":" -C "" -F "%<ac>:%<st>" |\
                   sed -e 's/^\(.*\):\(.*\):\(.*\)$/arch="\1"; os_name="\2"; os_vers="\3";/'`
             V=0; R=0; L=0
             eval `echo "$os_vers" |\
@@ -1319,10 +1324,47 @@ EOT
         esac
         
         #   display message
-        echo . | awk '{ printf("\r"); }'
+        if [ ".$opt_r" != .yes ]; then
+            echo . | awk '{ printf("\r"); }'
+        fi
         echo "+----------------------------------${title}------------------------------------+"
         expand -8 | sed -e 's; *$;;' | awk '{ printf("| %-75s |\n", substr($0, 0, 75)); }'
         echo "+-----------------------------------------------------------------------------+"
+        ;;
+    check-class )
+        #   check package class from within .spec file macro expansion for %prep section
+        class="$1"; shift
+        case "$class" in
+            BASE|CORE )
+                ;;
+            PLUS )
+                echo "set +x"
+                ( echo "This OpenPKG package is of class PLUS."
+                  echo "It is in pre-release state and perhaps ready for release soon."
+                  echo "Nevertheless, use it with great care in production environments."
+                  echo "It might be unstable and perhaps break your environment."
+                ) | @l_prefix@/lib/openpkg/rpmtool msg -r -t notice | sed -e 's;^;echo ";' -e 's;$;";' 
+                echo "set -x"
+                ;;
+            EVAL )
+                echo "set +x"
+                ( echo "This OpenPKG package is of class EVAL."
+                  echo "It is in evaluation state and still not ready for release."
+                  echo "Hence do not use it in production environments at all."
+                  echo "It might be unstable and perhaps even be incompletely packaged."
+                ) | @l_prefix@/lib/openpkg/rpmtool msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";' 
+                echo "set -x"
+                ;;
+            JUNK )
+                echo "set +x"
+                ( echo "This OpenPKG package is of class JUNK."
+                  echo "It is in development state and still not even ready for evaluation."
+                  echo "Hence do not try to use it at all in any environment."
+                  echo "It is definitely unstable and incomplete."
+                ) | @l_prefix@/lib/openpkg/rpmtool msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";' 
+                echo "set -x"
+                ;;
+        esac
         ;;
 esac
 

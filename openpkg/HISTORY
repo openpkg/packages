@@ -2,6 +2,7 @@
 2003
 ====
 
+20031117 automatically check for %NoSource/%NoPatch integrity and package class in %prep
 20031113 stop processing if we cannot create the necessary user accounts
 20031107 fix usage of %pre in aux.wrapbin.sh -- was broken after recent work-offs
 20031102 upgrade to cURL 7.10.8
