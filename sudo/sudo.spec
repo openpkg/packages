@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      1.6.7p5
-Release:      20030721
+Release:      20031002
 
 #   package options
 %option       with_fsl    yes
@@ -47,8 +47,8 @@ Source2:      fsl.sudo
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, MTA
-PreReq:       OpenPKG, openpkg >= 20030718, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030718
+PreReq:       OpenPKG, openpkg >= 20030718
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -77,6 +77,7 @@ AutoReqProv:  no
     CPPFLAGS="-I`%{l_prefix}/etc/rc --query pam_incdir`" \
     LDFLAGS="-L`%{l_prefix}/etc/rc --query pam_libdir` ${LDFLAGS}" \
 %endif
+    true=`%{l_shtool} path true`
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/sudo \
@@ -89,7 +90,7 @@ AutoReqProv:  no
         --with-sudoers-mode=0400 \
         --with-sudoers-uid=0 \
         --with-sudoers-gid=%{l_muid} \
-        --with-sendmail=%{l_prefix}/sbin/sendmail \
+        --with-sendmail=$true \
         --with-ignore-dot \
 %if "%{with_pam}" == "yes"
         --with-pam \
