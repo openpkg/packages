@@ -29,11 +29,11 @@ Summary:      Simple DirectMedia Layer
 URL:          http://www.libsdl.org/
 Vendor:       Sam Lantinga
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      LGPL
 Version:      1.2.5
-Release:      20030114
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.libsdl.org/release/SDL-%{version}.tar.gz
