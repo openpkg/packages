@@ -40,8 +40,8 @@ Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33, make, gcc
-PreReq:       OpenPKG, openpkg >= 0.9-33
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0, make, gcc
+PreReq:       OpenPKG, openpkg >= 20011023.0
 AutoReq:      no
 AutoReqProv:  no
 

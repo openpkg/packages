@@ -40,8 +40,8 @@ Source0:      http://mtools.linux.lu/mtools-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33, texinfo
-PreReq:       OpenPKG, openpkg >= 0.9-33
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0, texinfo
+PreReq:       OpenPKG, openpkg >= 20011023.0
 AutoReq:      no
 AutoReqProv:  no
 

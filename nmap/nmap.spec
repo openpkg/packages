@@ -43,8 +43,8 @@ Source0:      http://www.insecure.org/nmap/dist/nmap-%{V_real}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33
-PreReq:       OpenPKG, openpkg >= 0.9-33
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0
+PreReq:       OpenPKG, openpkg >= 20011023.0
 AutoReq:      no
 AutoReqProv:  no
 

@@ -40,8 +40,8 @@ Source0:      http://www.statslab.cam.ac.uk/~sret1/analog/analog-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33, make
-PreReq:       OpenPKG, openpkg >= 0.9-33
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0, make
+PreReq:       OpenPKG, openpkg >= 20011023.0
 AutoReq:      no
 AutoReqProv:  no
 

@@ -41,8 +41,8 @@ Source1:      config.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33, sendmail, zlib
-PreReq:       OpenPKG, openpkg >= 0.9-33, sendmail, apache, petidomo, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0, sendmail, zlib
+PreReq:       OpenPKG, openpkg >= 20011023.0, sendmail, apache, petidomo, gzip
 AutoReq:      no
 AutoReqProv:  no
 

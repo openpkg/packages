@@ -40,8 +40,8 @@ Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{versio
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33, perl, gcc
-PreReq:       OpenPKG, openpkg >= 0.9-33, perl, bash
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20011023.0, perl, bash
 AutoReq:      no
 AutoReqProv:  no
 

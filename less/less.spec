@@ -43,8 +43,8 @@ Patch0:       less-%{version}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33, ncurses
-PreReq:       OpenPKG, openpkg >= 0.9-33, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0, ncurses
+PreReq:       OpenPKG, openpkg >= 20011023.0, ncurses
 AutoReq:      no
 AutoReqProv:  no
 

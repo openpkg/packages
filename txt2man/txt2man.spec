@@ -40,8 +40,8 @@ Source0:      http://mvertes.free.fr/download/txt2man-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33, bash, gawk
-PreReq:       OpenPKG, openpkg >= 0.9-33, bash, gawk
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0, bash, gawk
+PreReq:       OpenPKG, openpkg >= 20011023.0, bash, gawk
 AutoReq:      no
 AutoReqProv:  no
 

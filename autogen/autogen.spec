@@ -40,8 +40,8 @@ Source0:      http://download.sourceforge.net/AutoGen/autogen-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33, guile, texinfo
-PreReq:       OpenPKG, openpkg >= 0.9-33, guile
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0, guile, texinfo
+PreReq:       OpenPKG, openpkg >= 20011023.0, guile
 AutoReq:      no
 AutoReqProv:  no
 

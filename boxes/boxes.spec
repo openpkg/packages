@@ -40,8 +40,8 @@ Source0:      http://www6.informatik.uni-erlangen.de/~tsjensen/software/boxes/do
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33, gcc, make
-PreReq:       OpenPKG, openpkg >= 0.9-33, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0, gcc, make
+PreReq:       OpenPKG, openpkg >= 20011023.0, gcc, make
 AutoReq:      no
 AutoReqProv:  no
 

@@ -40,8 +40,8 @@ Source0:      http://mkgallery.sourceforge.net/mkgallery-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33
-PreReq:       OpenPKG, openpkg >= 0.9-33 bash imagemagick
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0
+PreReq:       OpenPKG, openpkg >= 20011023.0 bash imagemagick
 AutoReq:      no
 AutoReqProv:  no
 

@@ -41,8 +41,8 @@ Source0:      ftp://ftp.boutell.com/pub/boutell/gd/gd-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33, png, zlib, jpeg
-PreReq:       OpenPKG, openpkg >= 0.9-33, png, zlib, jpeg
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0, png, zlib, jpeg
+PreReq:       OpenPKG, openpkg >= 20011023.0, png, zlib, jpeg
 AutoReq:      no
 AutoReqProv:  no
 

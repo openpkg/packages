@@ -44,8 +44,8 @@ Patch0:       rsync-2.4.6.patch-zlib
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33
-PreReq:       OpenPKG, openpkg >= 0.9-33
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0
+PreReq:       OpenPKG, openpkg >= 20011023.0
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %package      sys
 Summary:      Remote Filesystem Synchronization Daemon
 Group:        Filesystem
-PreReq:       OpenPKG, openpkg >= 0.9-33 rsync-usr
+PreReq:       OpenPKG, openpkg >= 20011023.0 rsync-usr
 AutoReq:      no
 AutoReqProv:  no
 %description  sys

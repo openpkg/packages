@@ -40,8 +40,8 @@ Source0:      http://prdownloads.sourceforge.net/libpng/libpng-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33, zlib
-PreReq:       OpenPKG, openpkg >= 0.9-33, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20011023.0, zlib
+PreReq:       OpenPKG, openpkg >= 20011023.0, zlib
 AutoReq:      no
 AutoReqProv:  no
 
