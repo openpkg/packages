@@ -59,6 +59,8 @@ AutoReqProv:  no
     Various modules for text manipulation with perl
     - Text::Template (%{V_text_template})
     - Text::Wrapper (%{V_text_wrapper})
+    - Text::Autoformat (%{V_text_autoformat})
+    - Text::Quoted (%{V_text_quoted})
 
 %prep
     %setup0 -q -c
