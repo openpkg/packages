@@ -9,16 +9,6 @@
  		;;
  	esac
  	# Since CPU_TYPE-MANUFACTURER-KERNEL-OPERATING_SYSTEM:
---- gcc/config/t-freebsd.orig	Tue Oct  1 20:37:02 2002
-+++ gcc/config/t-freebsd	Tue Oct  1 20:36:10 2002
-@@ -2,4 +2,7 @@
- STMP_FIXPROTO =
- 
-+# We don't need GCC's own include files.
-+USER_H = $(EXTRA_HEADERS)
-+
- # Compile crtbeginS.o and crtendS.o with pic.
- CRTSTUFF_T_CFLAGS_S = -fPIC
 --- gcc/config/i386/sol2.h.dist Thu Feb 27 15:00:54 2003
 +++ gcc/config/i386/sol2.h      Thu Feb 27 14:20:50 2003
 @@ -160,3 +160,5 @@
