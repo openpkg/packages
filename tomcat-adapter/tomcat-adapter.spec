@@ -32,7 +32,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.2.4
-Release:      20020709
+Release:      20021220
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version}/src/jakarta-tomcat-%{version}-src.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
     #   determine platform dependent things
     opts=""; subdir=""
     case "%{l_target}" in
-        *-freebsd*) opts="-DFREEBSD";          subdir=linux   ;;
+        *-freebsd*) opts="-DFREEBSD";          subdir=freebsd ;;
         *-linux*)   opts="-DLINUX";            subdir=linux   ;;
         *-solaris*) opts="-DSOLARIS -lposix4"; subdir=solaris ;;
     esac
@@ -68,8 +68,8 @@ AutoReqProv:  no
         $opts \
         -S CC=%{l_prefix}/bin/gcc \
         -S LD_SHLIB=%{l_prefix}/bin/gcc \
-        -I../jk -I%{l_prefix}/libexec/jdk-sun/include \
-        -I../jk -I%{l_prefix}/libexec/jdk-sun/include/$subdir \
+        -I../jk -I%{l_prefix}/libexec/j2se/include \
+        -I../jk -I%{l_prefix}/libexec/j2se/include/$subdir \
         -o mod_jk.so \
         -c mod_jk.c ../jk/*.c
 
