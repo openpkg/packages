@@ -10,7 +10,7 @@ fi
 resolve_ip=$1
 serve_ip=$2
 
-rm -r @l_prefix@/var/djbdns/dnscache
+rm -rf @l_prefix@/var/djbdns/dnscache
 @l_prefix@/sbin/dnscache-conf @l_rusr@ @l_rusr@ \
     @l_prefix@/var/djbdns/dnscache \
     $resolve_ip

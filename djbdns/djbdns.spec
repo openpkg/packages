@@ -43,6 +43,7 @@ Source0:      http://cr.yp.to/djbdns/djbdns-%{V_djbdns}.tar.gz
 Source1:      http://smarden.org/pape/djb/manpages/djbdns-%{V_djbdns}-man-%{V_manual}.tar.gz
 Source2:      rc.djbdns
 Source3:      djbdnssetup
+Source4:      djbdnsrunsvc
 Patch0:       djbdns.patch
 
 #   build information
@@ -81,11 +82,17 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man8
     for f in \
         axfr-get cachetest dnsfilter dnsip dnsipq dnsmx dnsname \
-        dnsq dnsqr dnstrace dnstxt pickdns-data random-ip rbldns-data \
-        tinydns-data tinydns-edit tinydns-get ; do
+        dnsq dnsqr dnstrace dnstxt pickdns-data random-ip \
+        rbldns-data tinydns-data tinydns-edit tinydns-get ; do
         %{l_shtool} install -c -s -m 755 \
             $f \
             $RPM_BUILD_ROOT%{l_prefix}/bin
+    done
+    for f in \
+        dnstracesort ; do
+            %{l_shtool} install -c -m 755 \
+                $f \
+                $RPM_BUILD_ROOT%{l_prefix}/bin
     done
     for f in \
         axfrdns-conf dnscache-conf pickdns-conf rbldns-conf \
@@ -120,6 +127,12 @@ AutoReqProv:  no
         -e 's;@l_rgrp@;%{l_rgrp};g' \
         %{SOURCE djbdnssetup} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_rusr@;%{l_rusr};g' \
+        -e 's;@l_rgrp@;%{l_rgrp};g' \
+        %{SOURCE djbdnsrunsvc} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/djbdns/bin
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%attr(0700,%{l_susr},%{l_sgrp}) %{l_prefix}/sbin/djbdnssetup'
@@ -129,3 +142,7 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%preun
+    if [ $1 -eq 0 ]; then
+        $RPM_INSTALL_PREFIX/etc/rc djbdns stop
+    fi
