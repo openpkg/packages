@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Compiler
 License:      LGPL
-Version:      0.98.38
-Release:      20040702
+Version:      0.98.39
+Release:      20050120
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/nasm/nasm-%{version}.tar.bz2
