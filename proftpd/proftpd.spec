@@ -24,9 +24,7 @@
 ##
 
 #   package options
-%ifndef       with_pam
-%define       with_pam  no
-%endif
+%option       with_pam  no
 
 #   package information
 Name:         proftpd
@@ -38,7 +36,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.7
-Release:      20021219
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://ftp.proftpd.net/distrib/source/proftpd-%{version}.tar.bz2
@@ -50,8 +48,8 @@ Source4:      rc.proftpd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, ncurses, make
-PreReq:       OpenPKG, openpkg >= 20021204, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20021230, ncurses, make
+PreReq:       OpenPKG, openpkg >= 20021230, ncurses
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
@@ -75,8 +73,7 @@ AutoReqProv:  no
     list of some of the sites ProFTPD powers -- many of them handling large
     volumes of traffic on a daily basis.
 
-    Options: 
-    --define 'with_pam %{with_pam}'
+    %options
 
 %prep
     %setup -q
