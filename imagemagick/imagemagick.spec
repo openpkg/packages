@@ -24,7 +24,7 @@
 ##
 
 %define       V_major 5.4.6
-%define       V_minor 2
+%define       V_minor 3
 
 #   package information
 Name:         imagemagick
