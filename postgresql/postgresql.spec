@@ -40,13 +40,14 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030718
+Release:      20030719
 
 #   package options
 %option       with_cxx      no
 %option       with_perl     no
 %option       with_odbc     no
 %option       with_compat   no
+%option       with_tcl      no
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql}/postgresql-%{V_postgresql}.tar.gz
@@ -72,6 +73,10 @@ PreReq:       perl, perl-openpkg
 %if "%{with_odbc}" == "yes"
 BuildPreReq:  unixodbc
 PreReq:       unixodbc
+%endif
+%if "%{with_tcl}" == "yes"
+BuildPreReq:  tcl, tcl::with_x11 = yes, X11
+PreReq:       tcl, tcl::with_x11 = yes, X11
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -114,8 +119,13 @@ AutoReqProv:  no
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+%if "%{with_tcl}" == "yes"
+    CPPFLAGS="%{l_cppflags tcl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT" \
+    LDFLAGS="%{l_ldflags} -L`%{l_prefix}/etc/rc --query x11_libdir`" \
+%else
     CPPFLAGS="%{l_cppflags} -DOPENSSL_DISABLE_OLD_DES_SUPPORT" \
     LDFLAGS="%{l_ldflags}" \
+%endif
     TAR="%{l_tar}" \
     ./configure \
         --cache-file=./config.cache \
@@ -124,6 +134,11 @@ AutoReqProv:  no
         --with-openssl=%{l_prefix} \
         --with-readline \
         --with-zlib \
+%if "%{with_tcl}" == "yes"
+        --with-tcl \
+        --with-tclconfig="%{l_prefix}/lib" \
+        --with-tkconfig="%{l_prefix}/lib" \
+%endif
         --disable-syslog \
         --disable-shared
 
@@ -145,7 +160,7 @@ AutoReqProv:  no
       done
       rm -f libpq++.a
       ar rc libpq++.a $OBJS
-    )
+    ) || exit $?
     ( cd libpqxx-%{V_libpqxx}
       export CC="%{l_cc}"
       export CXX="%{l_cxx}"
@@ -159,7 +174,7 @@ AutoReqProv:  no
           --with-postgres-include=`pwd`/../src/interfaces/libpq \
           --disable-shared
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
 %endif
 
     #   build Perl bindings
@@ -176,7 +191,7 @@ AutoReqProv:  no
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install
       %{l_prefix}/bin/perl-openpkg epilog
-    )
+    ) || exit $?
 %endif
 
     #   build ODBC driver
@@ -195,7 +210,7 @@ AutoReqProv:  no
           --with-unixodbc \
           --with-odbcinst=%{l_prefix}/etc/unixodbc
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
 %endif
 
 %install
@@ -232,7 +247,7 @@ AutoReqProv:  no
       for man in *.7; do
           mv $man pg_$man
       done
-    )
+    ) || exit $?
 
     #   create additional directories
     %{l_shtool} mkdir -f -p -m 755 \
@@ -264,7 +279,7 @@ AutoReqProv:  no
       %{l_shtool} install -c -m 644 \
           libpq++.a \
           $RPM_BUILD_ROOT%{l_prefix}/lib/
-    )
+    ) || exit $?
     ( cd libpqxx-%{V_libpqxx}
       %{l_shtool} mkdir -f -p -m 755 \
           $RPM_BUILD_ROOT%{l_prefix}/include/pqxx
@@ -274,14 +289,14 @@ AutoReqProv:  no
       %{l_shtool} install -c -m 644 \
           src/.libs/libpqxx.a \
           $RPM_BUILD_ROOT%{l_prefix}/lib/
-    )
+    ) || exit $?
 %endif
 
     #   build ODBC driver
 %if "%{with_odbc}" == "yes"
     ( cd psqlodbc-%{V_psqlodbc}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    )
+    ) || exit $?
 %endif
 
     #   install run-command script
