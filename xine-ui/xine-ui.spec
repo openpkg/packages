@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      0.9.23
-Release:      20040207
+Release:      20040407
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-ui-%{version}.tar.gz

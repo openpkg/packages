@@ -9,3 +9,40 @@ Index: src/common/utils.c
  
  #ifdef HAVE_X11
  #include <X11/Xlib.h>
+--- src/xitk/Makefile.in.orig   2004-04-07 12:49:16.000000000 +0200
++++ src/xitk/Makefile.in        2004-04-07 12:49:50.000000000 +0200
+@@ -370,10 +370,10 @@
+        tvout.$(OBJEXT) tvset.$(OBJEXT) videowin.$(OBJEXT) \
+        viewlog.$(OBJEXT)
+ xine_OBJECTS = $(am_xine_OBJECTS)
+-xine_LDFLAGS =
++xine_LDFLAGS = -Wl,-E
+ am_xine_remote_OBJECTS = xine-remote.$(OBJEXT)
+ xine_remote_OBJECTS = $(am_xine_remote_OBJECTS)
+-xine_remote_LDFLAGS =
++xine_remote_LDFLAGS = -Wl,-E
+ 
+ DEFAULT_INCLUDES =  -I. -I$(srcdir) -I$(top_builddir)
+ depcomp = $(SHELL) $(top_srcdir)/depcomp
+--- src/aaui/Makefile.in.orig   2004-04-07 12:44:19.000000000 +0200
++++ src/aaui/Makefile.in        2004-04-07 12:45:56.000000000 +0200
+@@ -245,7 +245,7 @@
+ 
+ am_aaxine_OBJECTS = $(am__objects_1) main.$(OBJEXT)
+ aaxine_OBJECTS = $(am_aaxine_OBJECTS)
+-aaxine_LDFLAGS =
++aaxine_LDFLAGS = -Wl,-E
+ 
+ DEFAULT_INCLUDES =  -I. -I$(srcdir) -I$(top_builddir)
+ depcomp = $(SHELL) $(top_srcdir)/depcomp
+--- src/fb/Makefile.in.orig     2004-04-07 12:47:12.000000000 +0200
++++ src/fb/Makefile.in  2004-04-07 12:47:51.000000000 +0200
+@@ -249,7 +249,7 @@
+        stdctl.$(OBJEXT) post.$(OBJEXT) osd.$(OBJEXT) \
+        config_wrapper.$(OBJEXT)
+ fbxine_OBJECTS = $(am_fbxine_OBJECTS)
+-fbxine_LDFLAGS =
++fbxine_LDFLAGS = -Wl,-E
+ 
+ DEFAULT_INCLUDES =  -I. -I$(srcdir) -I$(top_builddir)
+ depcomp = $(SHELL) $(top_srcdir)/depcomp
