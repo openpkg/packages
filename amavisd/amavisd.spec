@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 20030616
-%define       V_minor p7
+%define       V_minor p8
 
 #   package information
 Name:         amavisd
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040207
+Release:      20040309
 
 #   package options
 %option       with_milter no
@@ -98,7 +98,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '1s;/usr/bin/perl;%{l_prefix}/bin/perl;' \
         -e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
-        -e 's;/etc/amavisd.conf;%{l_prefix}/etc/amavisd/amavisd.conf;g' \
+        -e 's;/usr/lib/spamassassin;%{l_prefix}/lib/spamassassin;g' \
         amavisd
 
 %build
