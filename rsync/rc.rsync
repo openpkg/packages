@@ -5,7 +5,7 @@
 
 %config
     rsync_enable="$openpkg_rc_def"
-    rsync_daemon="yes"
+    rsync_daemon="no"
     rsync_flags=""
     rsync_bind="127.0.0.1"
     rsync_port="873"
