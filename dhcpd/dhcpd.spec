@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        DNS
 License:      ISC/BSD
-Version:      3.0.2
-Release:      20050217
+Version:      3.0.3b1
+Release:      20050322
 
 #   package options
 %option       with_fsl  yes
@@ -44,7 +44,6 @@ Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{version}.tar.gz
 Source1:      dhcpd.conf
 Source2:      rc.dhcpd
 Source3:      fsl.dhcpd
-Patch0:       dhcpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,7 +76,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;nroff;true;g' \
         `find . -name "Makefile.dist" -print`
-    %patch -p0
 
 %build
     #   configure program
