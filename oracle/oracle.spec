@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Meta
 License:      PD
-Version:      20030902
-Release:      20030902
+Version:      20031218
+Release:      20031218
 
 #   package options
 %option       with_oracle_owner   none
@@ -88,6 +88,7 @@ Provides:     ORACLE
     fi
     if [ ".$l_oracle_base" = .none ]; then
         for dir in \
+            %{l_prefix}/share/oracle-barebone \
             $owner_dir \
             /oracle \
             /home/oracle \
@@ -102,7 +103,7 @@ Provides:     ORACLE
             /u03/app/oracle \
             /u04/app/oracle
         do
-            if [ -d "$dir/product" ]; then
+            if [ -d $dir ]; then
                 l_oracle_base="$dir"
                 break
             fi
@@ -120,18 +121,12 @@ Provides:     ORACLE
            ) | %{l_rpmtool} msg -b -t error
            exit 1
         fi
-        if [ ! -d "$l_oracle_base/product" ]; then
-           ( echo "ORACLE_BASE directory \"$l_oracle_base\" does not contain \"product\ subdirectory."
-             echo "Please provide correct path with option with_oracle_base."
-           ) | %{l_rpmtool} msg -b -t error
-           exit 1
-        fi
     fi
 
     #   determine ORACLE home directory ($ORACLE_HOME)
     l_oracle_home="%{with_oracle_home}"
     if [ ".$l_oracle_home" = .none ]; then
-        for dir in $l_oracle_base/product/[0-9]*; do
+        for dir in $l_oracle_base/product/[0-9]* $l_oracle_base/product $l_oracle_base; do
             if [ -d "$dir/rdbms" ]; then
                 l_oracle_home="$dir"
                 break
