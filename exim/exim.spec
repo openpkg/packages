@@ -23,13 +23,15 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: mlelstv -- problems with config and permissions
+
 #   package information
 Name:         exim
 Summary:      Exim Mail Transfer Agent
 URL:          http://www.exim.org/
 Vendor:       Philip Hazel
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
 Version:      4.20
