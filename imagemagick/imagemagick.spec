@@ -69,7 +69,7 @@ AutoReqProv:  no
         --without-perl \
         --without-threads \
         --without-x
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
