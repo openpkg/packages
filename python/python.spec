@@ -32,8 +32,8 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
-Version:      2.2c1
-Release:      20011218
+Version:      2.2
+Release:      20011222
 
 #   list of sources
 Source0:      http://download.sourceforge.net/python/Python-%{version}.tgz
