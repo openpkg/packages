@@ -92,8 +92,6 @@ Patch337:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.337
 Patch338:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.338
 Patch339:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.339
 
-
-
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
