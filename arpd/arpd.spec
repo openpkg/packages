@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20040920
+Release:      20041006
 
 #   package options
 %option       with_fsl  yes
