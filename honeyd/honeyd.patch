@@ -10,6 +10,15 @@ diff -Naur honeyd-0.6a.orig/honeyd_overload.c honeyd-0.6a/honeyd_overload.c
  		warn("%s: socketpair", __func__);
  		return (NULL);
  	}
+@@ -500,7 +500,7 @@
+ 	}
+ 
+ 	/* Get another socketpair */
+-	if (socketpair(AF_LOCAL, SOCK_STREAM, 0, pair) == -1) {
++	if (socketpair(AF_UNIX, SOCK_STREAM, 0, pair) == -1) {
+ 		DPRINTF((stderr, "%s: socketpair failed", __func__));
+ 		errno = ETIMEDOUT; /* XXX */
+ 		return (-1);
 @@ -607,6 +607,7 @@
  }
  #endif /* !__FreeBSD__ */

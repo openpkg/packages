@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      BSD
 Version:      0.6a
-Release:      20030925
+Release:      20030926
 
 #   package options
 %option       with_fsl  yes
