@@ -265,6 +265,9 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/inn/*' \
+%if "%{with_fsl}" == "yes"
+        '%config %{l_prefix}/etc/fsl/fsl.inn' \
+%endif
         '%attr(4550,root,%{l_mgrp}) %{l_prefix}/bin/rnews' \
         '%attr(4755,root,%{l_mgrp}) %{l_prefix}/libexec/inn/inndstart' \
         '%attr(4755,root,%{l_mgrp}) %{l_prefix}/libexec/inn/startinnfeed' \
