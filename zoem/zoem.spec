@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 03
-%define       V_minor 285
+%define       V_minor 300
 
 #   package information
 Name:         zoem
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031013
+Release:      20031027
 
 #   list of sources
 Source0:      http://micans.org/zoem/src/zoem-%{V_major}-%{V_minor}.tar.gz
