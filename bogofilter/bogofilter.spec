@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      0.93.2
-Release:      20041204
+Release:      20041207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.bz2
@@ -65,12 +65,20 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    case "%{l_platform -t}" in
+        *-sunos* )
+            %{l_shtool} subst \
+                -e 's;\(LIBDB="[^"]*\)"$;\1 -lrt";' \
+                configure
+            ;;
+    esac
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="$LIBS$extlibs" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/bogofilter \
