@@ -29,11 +29,11 @@ Summary:      X11 FreeType Library
 URL:          http://fontconfig.org/
 Vendor:       Freedesktop Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      2.1.2
-Release:      20031202
+Release:      20040127
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/xft-%{version}.tar.gz
