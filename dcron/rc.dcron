@@ -6,15 +6,27 @@
 %config
     dcron_enable="$openpkg_rc_def"
 
+%common
+    dcron_pidfile="@l_prefix@/var/dcron/dcron.pid"
+    dcron_signal () {
+        [ -f $dcron_pidfile ] && kill -$1 `cat $dcron_pidfile`
+    }
+
+%status -p 200 -u @l_susr@ -o
+    dcron_usable="unknown"
+    dcron_active="no"
+    rcService dcron enable yes && \
+        dcron_signal 0 && dcron_active="yes"
+    echo "dcron_enable=\"$dcron_enable\""
+    echo "dcron_usable=\"$dcron_usable\""
+    echo "dcron_active=\"$dcron_active\""
+
 %start -p 200 -u @l_susr@
     rcService dcron enable yes || exit 0
-    rm -f @l_prefix@/var/dcron/dcron.pid
     @l_prefix@/sbin/crond
 
 %stop -p 200 -u @l_susr@
     rcService dcron enable yes || exit 0
-    if [ -f @l_prefix@/var/dcron/dcron.pid ]; then
-        kill -TERM `cat @l_prefix@/var/dcron/dcron.pid`
-        rm -f @l_prefix@/var/dcron/dcron.pid
-    fi
+    dcron_signal TERM
+    rm -f @l_prefix@/var/dcron/dcron.pid 2>/dev/null || true
 
