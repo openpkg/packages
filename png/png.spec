@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Graphics
 License:      BSD
-Version:      1.2.2
-Release:      20020521
+Version:      1.2.3
+Release:      20020522
 
 #   list of sources
-Source0:      http://prdownloads.sourceforge.net/libpng/libpng-%{version}.tar.gz
+Source0:      http://belnet.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
