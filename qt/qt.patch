@@ -1,6 +1,6 @@
-diff -Naur qt-x11-free-3.3.1.orig/configure qt-x11-free-3.3.1/configure
---- qt-x11-free-3.3.1.orig/configure	2004-02-11 11:21:42.000000000 +0100
-+++ qt-x11-free-3.3.1/configure	2004-03-03 12:16:46.847102980 +0100
+Index: configure
+--- configure	2004-02-11 11:21:42.000000000 +0100
++++ configure	2004-03-03 12:16:46.847102980 +0100
 @@ -1754,21 +1754,6 @@
  	    CFG_FREETYPE=yes
  	fi
@@ -45,9 +45,9 @@ diff -Naur qt-x11-free-3.3.1.orig/configure qt-x11-free-3.3.1/configure
  elif [ "$PLATFORM_MAC" = "yes" ]; then
      if [ "$CFG_TABLET" = "yes" ]; then
  	QMAKE_CONFIG="$QMAKE_CONFIG tablet"
-diff -Naur qt-x11-free-3.3.1.orig/config.tests/x11/xfreetype.test qt-x11-free-3.3.1/config.tests/x11/xfreetype.test
---- qt-x11-free-3.3.1.orig/config.tests/x11/xfreetype.test	2004-03-03 10:41:51.522773000 +0100
-+++ qt-x11-free-3.3.1/config.tests/x11/xfreetype.test	2004-03-03 10:43:42.588911196 +0100
+Index: config.tests/x11/xfreetype.test
+--- config.tests/x11/xfreetype.test	2004-03-03 10:41:51.522773000 +0100
++++ config.tests/x11/xfreetype.test	2004-03-03 10:43:42.588911196 +0100
 @@ -56,7 +56,7 @@
      XFT=no
      [ "$VERBOSE" = "yes" ] && echo "  Could not find Xft lib anywhere in $LIBDIRS"

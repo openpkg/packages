@@ -34,13 +34,13 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.3.1
-Release:      20040303
+Release:      20040410
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
 %option       with_threads  yes
 
-#   package extra options (additional nonlibrary components)
+#   package extra options (additional non-library components)
 %option       with_pgsql    no
 %option       with_mysql    no
 %option       with_tools    no
@@ -81,13 +81,13 @@ AutoReqProv:  no
 %track
     prog qt = {
         version   = %{version}
-        url       = ftp://ftp.planetmirror.com.au/pub/trolltech/qt/source/
+        url       = ftp://ftp.trolltech.com/pub/qt/source/
         regex     = qt-x11-free-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
     %setup -q -n qt-x11-free-%{version}
-    %patch -p1
+    %patch -p0
 
     #   avoid dependencies external to OpenPKG instance
     cp -rp mkspecs mkspecs.fresh
