@@ -54,6 +54,8 @@ AutoReqProv:  no
     and/or accounting service for its workstations. The package includes
     an authentication and accounting server and administrator tools.
 
+    Options: none
+
 %prep
     %setup -q -n gnu-radius-%{version}
 

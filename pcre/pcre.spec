@@ -49,6 +49,8 @@ AutoReqProv:  no
 %description
     PCRE is a library implementing Perl Compatible Regular Expressions.
 
+    Options: none
+
 %prep
     %setup -q
 

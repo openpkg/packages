@@ -58,6 +58,8 @@ AutoReqProv:  no
     you are prompted for the appropriate passphrases so that they can be added
     by keychain.
 
+    Options: none
+
 %prep
     %setup -q
 

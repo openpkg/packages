@@ -49,6 +49,8 @@ AutoReqProv:  no
 %description
     LFTP is an interactive FTP and HTTP client.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -52,6 +52,8 @@ AutoReqProv:  no
     of code to handle abstract syntax trees and operations upon the
     trees.
 
+    Options: none
+
 %prep
     %setup -q
 

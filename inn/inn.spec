@@ -60,6 +60,8 @@ AutoReqProv:  no
     NNTP server, and nnrpd, a newsreading server. INN separates hosts
     that feed you news from those that have users reading news.
 
+    Options: none
+
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

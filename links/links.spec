@@ -49,6 +49,8 @@ AutoReqProv:  no
 %description
     Links is a text browser for the World Wide Web.
 
+    Options: none
+
 %prep
     %setup -q -n links-%{version}
 

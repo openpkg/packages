@@ -51,6 +51,8 @@ AutoReqProv:  no
     ORBit is a CORBA 2.2-compliant Object Request Broker (ORB) featuring
     mature C and Perl bindings.
 
+    Options: none
+
 %prep
     %setup -q -n ORBit-%{version}
     %patch -p0

@@ -51,6 +51,8 @@ AutoReqProv:  no
     family. OCaml (Objective Caml) and Caml Light are two open source
     implementations of Caml.
 
+    Options: none
+
 %prep
     %setup -q
 

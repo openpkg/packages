@@ -53,6 +53,8 @@ AutoReqProv:  no
     transparency, perfectly. The gif2png program can even recover data
     from corrupted GIFs.
 
+    Options: none
+
 %prep
     %setup -q
 

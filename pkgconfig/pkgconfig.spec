@@ -47,9 +47,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-     pkg-config is a system for managing library compile/link flags
-     that works with automake and autoconf. It replaces the ubiquitous
-     xxx-config scripts you may have seen with a single tool.
+    pkg-config is a system for managing library compile/link flags
+    that works with automake and autoconf. It replaces the ubiquitous
+    xxx-config scripts you may have seen with a single tool.
+
+    Options: none
 
 %prep
     %setup -q

@@ -53,6 +53,8 @@ AutoReqProv:  no
     etc.  Autoconf needs GNU m4 for generating `configure' scripts, but not
     for running them.
 
+    Options: none
+
 %prep
     %setup -q
 

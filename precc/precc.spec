@@ -56,6 +56,8 @@ AutoReqProv:  no
     essentially LL(oo) with optimizations. A converter for yacc scripts
     is available, too.
 
+    Options: none
+
 %prep
     %setup -q
 

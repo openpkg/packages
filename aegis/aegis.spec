@@ -53,6 +53,8 @@ AutoReqProv:  no
     these changes back into the master source of the program, with as little
     disruption as possible.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -51,6 +51,8 @@ AutoReqProv:  no
     Network) daemon which can be used to securely link two or more
     private networks using an encrypted tunnel over the internet.
 
+    Options: none
+
 %prep
     %setup -q
 

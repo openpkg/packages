@@ -54,6 +54,8 @@ AutoReqProv:  no
     brought up to date by propagating the changes in each replica to the
     other.
 
+    Options: none
+
 %prep
     %setup -q
 

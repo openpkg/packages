@@ -49,6 +49,8 @@ AutoReqProv:  no
 %description
     Converts Microsoft Word documents to plain ASCII or PostScript documents.
 
+    Options: none
+
 %prep
     %setup -q
 

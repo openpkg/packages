@@ -47,10 +47,12 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-     Accent is a modern compiler compiler that can process all grammars
-     without any restriction. No adption to a particular parsing
-     technique is required. This makes Accent much simpler to use than
-     traditional systems such as Yacc.
+    Accent is a modern compiler compiler that can process all grammars
+    without any restriction. No adption to a particular parsing
+    technique is required. This makes Accent much simpler to use than
+    traditional systems such as Yacc.
+
+    Options: none
 
 %prep
     %setup -q

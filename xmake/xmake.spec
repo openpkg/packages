@@ -52,6 +52,8 @@ AutoReqProv:  no
     getting screwed by default rulesets. xmake contains a number of features
     specifically designed to trivialize the construction of compilation rules.
 
+    Options: none
+
 %prep
     %setup -q -n xmake
 

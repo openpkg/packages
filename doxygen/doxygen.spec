@@ -49,6 +49,8 @@ AutoReqProv:  no
 %description
     Doxygen is a documentation system for C, C++, Java, and IDL.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -51,6 +51,8 @@ AutoReqProv:  no
     9 shell. rc offers much the same capabilities as a traditional
     Bourne shell, but with a much cleaner syntax.
 
+    Options: none
+
 %prep
     %setup0 -q
 

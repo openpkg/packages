@@ -52,6 +52,8 @@ AutoReqProv:  no
     ZMODEM file transfer protocols. It is a heavily rehacked version of
     the last public domain release of Omen Technologies' rzsz package,
 
+    Options: none
+
 %prep
     %setup -q
     %patch -p0

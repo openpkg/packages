@@ -82,6 +82,8 @@ AutoReqProv:  no
     - Chart::Plot (%{V_chartplot})
     - Image::Timeline (%{V_imagetimeline})
 
+    Options: none
+
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

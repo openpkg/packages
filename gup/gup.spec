@@ -51,6 +51,8 @@ AutoReqProv:  no
     GUP is a small mail robot for managing the USENET newsgroup
     subscriptions of feeds in INN.
 
+    Options: none
+
 %prep
     %setup -q -n gup-%{version}
     %patch -p0

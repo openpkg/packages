@@ -165,6 +165,8 @@ AutoReqProv:  no
     - SOAP::Lite::SmartProxy (%{V_soap_lite_smartproxy})
     - SOAP::payload (%{V_soap_payload})
 
+    Options: none
+
 %prep
     %setup0  -q -c
     %setup1  -q -T -D -a 1

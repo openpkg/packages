@@ -52,6 +52,8 @@ Conflicts:    tomcat
     supplies the functionality of both a Servlet API 2.3 and a JSP 1.2
     compliant container.
 
+    Options: none
+
 %prep
     %setup -q -n jakarta-tomcat-%{version}
 

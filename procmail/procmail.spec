@@ -56,6 +56,8 @@ AutoReqProv:  no
     different types of mail) or selectively forward certain incoming
     mail automatically to someone.
 
+    Options: none
+
 %prep
     %setup -q
 

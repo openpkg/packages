@@ -51,6 +51,8 @@ AutoReqProv:  no
     This is the ASN.1 library used in GNUTLS. It provides encoding and
     decoding of ASN.1 structures in ISO-C.
 
+    Options: none
+
 %prep
     %setup -q
     %patch -p0

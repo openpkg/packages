@@ -54,6 +54,8 @@ AutoReqProv:  no
 %description
     The OpenPKG tool is a helper utility for managing an OpenPKG instance.
 
+    Options: none
+
 %prep
 
 %build

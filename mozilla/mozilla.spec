@@ -64,6 +64,8 @@ AutoReqProv:  no
     Web, Mail, News and Chat client services and is designed for
     standards compliance, performance and portability.
 
+    Options: none
+
 %prep
     #   display a warning that this package is a beast
     ( echo "This package requires about 540 MB of free disk space and about"

@@ -49,6 +49,8 @@ AutoReqProv:  no
 %description
     ircII is the classical Unix IRC client.
 
+    Options: none
+
 %prep
     %setup -q
 

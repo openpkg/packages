@@ -60,6 +60,8 @@ AutoReqProv:  no
     for bug isolation, sanity checking and attempting to capture race
     conditions
 
+    Options: none
+
 %prep
     %setup -q -n strace-%{V_major}
     %patch -p0

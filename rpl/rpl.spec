@@ -51,6 +51,8 @@ AutoReqProv:  no
     strings in multiple text files. It can work recursively over directories
     and supports limiting the search to specific file suffixes.
 
+    Options: none
+
 %prep
     %setup -q
 

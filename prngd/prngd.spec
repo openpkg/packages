@@ -60,6 +60,8 @@ AutoReqProv:  no
     inetd-started programs. It also features a seed-save file, so that
     it is immediately usable after system start.
 
+    Options: none
+
 %prep
     %setup -q
     %patch -p0

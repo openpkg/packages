@@ -52,6 +52,8 @@ AutoReqProv:  no
     wrappers, and interfaces for such runtime functionality as an
     event loop, threads, dynamic loading, and an object system.
 
+    Options: none
+
 %prep
     %setup -q
 

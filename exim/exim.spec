@@ -60,6 +60,8 @@ Conflicts:    sendmail, postfix, ssmtp
     installed in place of sendmail, although the configuration of Exim
     is quite different to that of Sendmail.
 
+    Options: none
+
 %prep
     %setup -q
     %{l_gzip} -d -c %{SOURCE exim-man.tar.gz} | %{l_tar} xvf -

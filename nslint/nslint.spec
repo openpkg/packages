@@ -55,6 +55,8 @@ AutoReqProv:  no
     subnet, duplicate names for an address, names with cname records
     (RFC 1033), missing quotes, and unknown keywords.
 
+    Options: none
+
 %prep
     %setup -q
 

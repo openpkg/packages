@@ -68,6 +68,8 @@ AutoReqProv:  no
     processing of up to 4096 bits in length. For more information, please see
     http://www.richw.org/pgp/263i-4k-patch.
 
+    Options: none
+
 %prep
     #   extract distribution
     %setup -c -n pgp-%{V_long}

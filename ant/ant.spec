@@ -52,6 +52,8 @@ AutoReqProv:  no
     Apache Ant is a Java based build tool. In theory it is kind of like make
     without make's wrinkles.
 
+    Options: none
+
 %prep
     %setup -q -n jakarta-ant-%{version}
 

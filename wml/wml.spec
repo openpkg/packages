@@ -64,6 +64,8 @@ AutoReqProv:  no
     core languages. While not trivial and idiot proof WML provides most
     of the core features real hackers always wanted for HTML generation.
 
+    Options: none
+
 %prep
     %setup -q
     cp %{SOURCE configure.eperl} wml_backend/p3_eperl/configure

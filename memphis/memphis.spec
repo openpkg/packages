@@ -47,13 +47,15 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-     Memphis is a C/C++ extension for compiler writers and other
-     programmers having to manipulate symbolic data. It is well suited
-     for the definition of abstract syntax trees and the implementation
-     of tree walkers. A precompiler extends C/C++ by domain declarations
-     that describe data types in a grammatical style. It also supports
-     match statements that process these data using tree pattern
-     matching.
+    Memphis is a C/C++ extension for compiler writers and other
+    programmers having to manipulate symbolic data. It is well suited
+    for the definition of abstract syntax trees and the implementation
+    of tree walkers. A precompiler extends C/C++ by domain declarations
+    that describe data types in a grammatical style. It also supports
+    match statements that process these data using tree pattern
+    matching.
+
+    Options: none
 
 %prep
     %setup -q

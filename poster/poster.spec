@@ -52,6 +52,8 @@ AutoReqProv:  no
     PostScript picture it into pieces that can be printed on small paper
     sheets (e.g. A4).
 
+    Options: none
+
 %prep
     %setup -q -n poster
 

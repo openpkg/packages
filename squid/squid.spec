@@ -58,6 +58,8 @@ AutoReqProv:  no
     hierarchies; supporting ICP, HTCP, and CARP; supports Cache Digests
     transparent caching, etc.
 
+    Options: none
+
 %prep
     %setup -q -n squid-%{V_maj}.%{V_min}.STABLE%{V_rev}
 

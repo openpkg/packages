@@ -54,6 +54,8 @@ AutoReqProv:  no
     of the BRL shell. Since then a number of people have maintained and
     contributed to it.
 
+    Options: none
+
 %prep
     %setup -q
 

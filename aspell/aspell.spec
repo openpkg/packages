@@ -64,6 +64,8 @@ AutoReqProv:  no
     for dictionaries and intelligently handling personal dictionaries
     when more than one Aspell process is open at once.
 
+    Options: none
+
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

@@ -53,6 +53,8 @@ AutoReqProv:  no
     can be used as a text formatting tool which typesets HTML into plain
     text.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -56,6 +56,8 @@ AutoReqProv:  no
     PS, SVG, XML (area tree representation), Print, AWT, MIF and TXT.
     The primary output target is PDF.
 
+    Options: none
+
 %prep
     %setup -q
 

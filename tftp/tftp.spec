@@ -49,6 +49,8 @@ AutoReqProv:  no
 %description
     This is a portable client and server for the Trivial File Transfer Protocol (TFTP).
 
+    Options: none
+
 %prep
     %setup -q -n tftp-hpa-%{version}
 

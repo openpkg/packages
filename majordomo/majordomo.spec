@@ -55,6 +55,8 @@ AutoReqProv:  no
     up, virtually all operations can be performed remotely by email,
     requiring no intervention upon the postmaster of the list site.
 
+    Options: none
+
 %prep
     %setup -q
     %patch -p0

@@ -54,6 +54,8 @@ AutoReqProv:  no
     the deployment of SSH protocol servers in a company or the Internet
     as whole.
 
+    Options: none
+
 %prep
     %setup -q -n scanssh
 

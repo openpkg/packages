@@ -55,6 +55,8 @@ AutoReqProv:  no
     the System V Release 4 version of UNIX awk. Gawk also provides more
     recent Bell Labs awk extensions, and some GNU-specific extensions.
 
+    Options: none
+
 %prep
     %setup -q
 

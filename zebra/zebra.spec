@@ -61,6 +61,8 @@ AutoReqProv:  no
     functions from the CPU and utilize special ASIC chips instead, Zebra
     software offers true modularity.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -49,6 +49,8 @@ AutoReqProv:  no
 %description
     mpg123 is a real time MPEG Audio Player for Layer 1,2 and Layer3.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -59,6 +59,8 @@ AutoReqProv:  no
     operators that insert function calls into machines and operators
     that control any non-determinism in machines.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -56,6 +56,8 @@ AutoReqProv:  no
     done using the GTK+ widget toolkit as a test platform. Pango forms
     the core of text and font handling for GTK+-2.0.
 
+    Options: none
+
 %prep
     %setup -q -n pango-%{version}
 

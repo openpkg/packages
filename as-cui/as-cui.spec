@@ -51,6 +51,8 @@ AutoReqProv:  no
     Accounting system. AS CUI is the character and command-line user
     interface for Unix.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -50,6 +50,8 @@ AutoReqProv:  no
     Accounting System (AS) is the Cable & Wireless time tracking and
     accounting system. AS GUI is the graphical user interface client.
 
+    Options: none
+
 %prep
     %setup -q -n %{name}-%{version}
 

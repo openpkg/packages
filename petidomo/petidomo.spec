@@ -54,6 +54,8 @@ AutoReqProv:  no
     address expansion of list postings. The actual delivery of postings
     is performed by an MTA like Sendmail.
 
+    Options: none
+
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

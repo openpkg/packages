@@ -51,6 +51,8 @@ AutoReqProv:  no
     information from, and follows the chain of DNS servers back to the
     servers which know the data.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -75,6 +75,8 @@ AutoReqProv:  no
     Options: with_assert=%{with_assert}
     Options: with_readline=%{with_readline}
 
+    Options: none
+
 %prep
     %setup -q -n sqlite
     chmod a+x install-sh

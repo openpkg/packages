@@ -51,6 +51,8 @@ AutoReqProv:  no
     and LinuxDoc 1.1 DTDs into various output formats. This tool chain
     is derived from the FreeBSD Documentation Project.
 
+    Options: none
+
 %prep
     %setup -q
 

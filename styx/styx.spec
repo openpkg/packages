@@ -57,6 +57,8 @@ AutoReqProv:  no
     application in contemporary computing environments, it supports
     unicode, reentrancy and offers thread-safeness.
 
+    Options: none
+
 %prep
     %setup -q
     %patch -p0

@@ -59,6 +59,8 @@ AutoReqProv:  no
     can use rdiff-backup and ssh to securely back a hard drive up to a
     remote location, and only the differences will be transmitted.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -49,6 +49,8 @@ AutoReqProv:  no
 %description
     A client for querying the WHOIS databases of over 60 top-level domains.
 
+    Options: none
+
 %prep
     %setup -q -n whois-%{version}
 

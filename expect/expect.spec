@@ -66,6 +66,8 @@ AutoReqProv:  no
     this stuff trivial. Expect is also useful for testing these same
     applications.
 
+    Options: none
+
 %prep
     %setup0 -q -c -n expect-%{version}
     %setup1 -q -T -D -a 1

@@ -54,6 +54,8 @@ AutoReqProv:  no
     The HMAC support implements the basics for message authentication,
     following RFC 2104.
 
+    Options: none
+
 %prep
     %setup -q
 

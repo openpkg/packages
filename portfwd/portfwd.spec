@@ -55,6 +55,8 @@ AutoReqProv:  no
     FTP forwarding, transparent proxy, DNS on demand, simple round-robin
     load-balacing, external destination selectors and other minor features.
 
+    Options: none
+
 %prep
     %setup -q
     rm -f config/install-sh

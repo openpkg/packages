@@ -52,6 +52,8 @@ AutoReqProv:  no
     used by individuals for their personal file systems as well as by
     organizations for large data collections.
 
+    Options: none
+
 %prep
     %setup -q
     %{l_shtool} subst -e 's;^\(INDEXLIBS=\);#\1;' configure

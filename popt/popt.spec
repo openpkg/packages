@@ -53,6 +53,8 @@ AutoReqProv:  no
     users to alias command line arguments; it provides convience
     functions for parsing strings into argv[] style arrays, etc.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -51,6 +51,8 @@ AutoReqProv:  no
     Developer Todo is a program to display and manage a hierarchical
     list of outstanding work, or just reminders.
 
+    Options: none
+
 %prep
     %setup -q
 

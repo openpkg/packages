@@ -54,6 +54,8 @@ AutoReqProv:  no
     completely order independent. There are also verbose, search, and
     interactive modes of operation.
 
+    Options: none
+
 %prep
     %setup -q
 

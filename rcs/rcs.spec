@@ -53,6 +53,8 @@ AutoReqProv:  no
     that is revised frequently, e.g., programs, documentation, graphics,
     papers, and form letters.
 
+    Options: none
+
 %prep
     %setup -q
 

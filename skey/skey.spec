@@ -49,6 +49,8 @@ AutoReqProv:  no
 %description
     S/Key is a One Time Password (OTP) toolkit.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -54,6 +54,8 @@ AutoReqProv:  no
     completion, spelling correction, a history mechanism, job control
     and a C-like syntax.
 
+    Options: none
+
 %prep
     %setup -q -n tcsh-%{version}
 

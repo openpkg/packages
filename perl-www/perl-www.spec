@@ -77,6 +77,8 @@ AutoReqProv:  no
     - CGI::Safe (%{V_cgi_safe})
     - CGI::Session (%{V_cgi_session})
 
+    Options: none
+
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

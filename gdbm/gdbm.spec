@@ -50,6 +50,8 @@ AutoReqProv:  no
     GNU dbm is a set of database routines that use extensible hashing.
     It works similar to the standard UNIX dbm routines.
 
+    Options: none
+
 %prep
     %setup -q
 

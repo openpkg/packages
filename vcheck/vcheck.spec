@@ -51,6 +51,8 @@ AutoReqProv:  no
     to automate the process of checking for and downloading most recent
     versions of software packages at HTTP or FTP locations.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -51,6 +51,8 @@ AutoReqProv:  no
     cost-augmented tree grammars. iburg is useful for writing code
     generators.
 
+    Options: none
+
 %prep
     %setup -q -c
 

@@ -55,6 +55,8 @@ AutoReqProv:  no
     used with such tools as screen readers, magnifiers, and
     alternative input devices.
 
+    Options: none
+
 %prep
     %setup -q -n atk-%{version}
 

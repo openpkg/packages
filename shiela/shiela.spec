@@ -50,6 +50,8 @@ AutoReqProv:  no
     Shiela is a sophisticated access control and logging facility for
     Concurrent Versions System (CVS) repositories.
 
+    Options: none
+
 %prep
     %setup -q
 

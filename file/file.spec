@@ -50,6 +50,8 @@ AutoReqProv:  no
     The popular file(1) command which determines the type of a file by
     peeking at magic bytes of its content.
 
+    Options: none
+
 %prep
     %setup -q
 

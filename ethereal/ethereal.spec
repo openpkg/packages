@@ -78,6 +78,8 @@ AutoReqProv:  no
     powerful features, including a rich display filter language and the
     ability to view the reconstructed stream of a TCP session.
 
+    Options: none
+
 %prep
     %setup -q
     %patch -p0

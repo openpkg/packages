@@ -56,6 +56,8 @@ AutoReqProv:  no
     communicate, plan, and develop the OpenSSL tookit and its related
     documentation.
 
+    Options: none
+
 %prep
     %setup -q
     %patch0 -p0

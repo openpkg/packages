@@ -52,6 +52,8 @@ AutoReqProv:  no
     parser generator supporting LL(k>=1) grammars and arbitrary
     lookahead with backtracking.
 
+    Options: none
+
 %prep
     %setup -T -c
     %{l_prefix}/bin/unzip -q -x %{SOURCE0}

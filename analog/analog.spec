@@ -52,6 +52,8 @@ AutoReqProv:  no
     visiting from, which sites they tried to follow broken links from,
     and all sorts of other useful information.
 
+    Options: none
+
 %prep
     %setup -q
 

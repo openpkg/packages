@@ -56,6 +56,8 @@ AutoReqProv:  no
     number of powerful extensions. This version of Saxon also includes
     many of the new features defined in the XSLT 1.1 working draft.
 
+    Options: none
+
 %prep
     %setup -T -c
     %{l_prefix}/bin/unzip -x %{SOURCE0}

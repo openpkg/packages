@@ -59,6 +59,8 @@ AutoReqProv:  no
     easily updatable yet have a very professional look with some DSSSL
     work.
 
+    Options: none
+
 %prep
     %setup -q -c
 

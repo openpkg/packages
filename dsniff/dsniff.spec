@@ -57,6 +57,8 @@ AutoReqProv:  no
     active monkey-in-the-middle attacks against redirected SSH and HTTPS
     sessions by exploiting weak bindings in ad-hoc PKI.
 
+    Options: none
+
 %prep
     %setup -q
     %patch -p0

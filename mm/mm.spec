@@ -55,6 +55,8 @@ AutoReqProv:  no
     known way to work with data-structures inside those shared memory
     segments.
 
+    Options: none
+
 %prep
     %setup -q
 

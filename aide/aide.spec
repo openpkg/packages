@@ -50,6 +50,8 @@ AutoReqProv:  no
 %description
     Aide is an intrusion detection system for checking the integrity of files.
 
+    Options: none
+
 %prep
     %setup -q
     %patch -p1

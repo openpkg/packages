@@ -51,6 +51,8 @@ AutoReqProv:  no
     lynx. Itis based on curses/ncurses, and can handle info pages as well as
     man pages. It also features regexp searching and user-defined colors/keys.
 
+    Options: none
+
 %prep
     %setup -q
     %update_config_scripts

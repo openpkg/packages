@@ -57,6 +57,8 @@ AutoReqProv:  no
     many people just start up a gp session, or have gp execute their
     scripts.
 
+    Options: none
+
 %prep
     %setup -q
 

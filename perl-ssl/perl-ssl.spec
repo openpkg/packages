@@ -59,6 +59,8 @@ AutoReqProv:  no
     - Crypt::SSLeay (%{V_crypt_ssleay})
     - IO::Socket::SSL (%{V_io_socket_ssl})
 
+    Options: none
+
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

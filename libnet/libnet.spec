@@ -56,6 +56,8 @@ AutoReqProv:  no
     functionality. Using libnet, quick and simple packet assembly
     applications can be whipped up with little effort.
 
+    Options: none
+
 %prep
     %setup -q -n Libnet-latest
     %patch -p0

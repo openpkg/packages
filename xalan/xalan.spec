@@ -59,6 +59,8 @@ AutoReqProv:  no
     extensions, and we are working on data-binding extensions for SQL/JDBC and
     other data providers.
 
+    Options: none
+
 %prep
     %setup -q -n xalan-j_%{V_real}
 

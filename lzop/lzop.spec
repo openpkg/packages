@@ -50,6 +50,8 @@ AutoReqProv:  no
 %description
     lzop is a gzip-like compression tool based on the lzo library.
 
+    Options: none
+
 %prep
     %setup -q
     %patch -p0

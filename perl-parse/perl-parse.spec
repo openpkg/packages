@@ -64,6 +64,8 @@ AutoReqProv:  no
     - Parse::RecDescent (%{V_parse_recdescent})
     - Parse::Nibbler (%{V_parse_nibbler})
 
+    Options: none
+
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

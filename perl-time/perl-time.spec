@@ -68,6 +68,8 @@ AutoReqProv:  no
     - Class::Date (%{V_class_date})
     - Benchmark::Timer (%{V_benchmark_timer})
 
+    Options: none
+
 %prep
     %setup0  -q -c
     %setup1  -q -T -D -a 1

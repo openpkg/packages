@@ -51,6 +51,8 @@ AutoReqProv:  no
     script. The default formatting tries to follow the recommendations
     in perlstyle(1).
 
+    Options: none
+
 %prep
     %setup -q -n Perl-Tidy-%{version}
 

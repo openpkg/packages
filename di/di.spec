@@ -52,6 +52,8 @@ AutoReqProv:  no
      your disk usage in whatever format you desire/prefer/are used to.
      It is designed to be portable across many platforms.
 
+    Options: none
+
 %prep
     %setup -q
 

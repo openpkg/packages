@@ -49,6 +49,8 @@ AutoReqProv:  no
 %description
     Tcpdump is a real-time dumping tool for network packets.
 
+    Options: none
+
 %prep
     %setup -q
 

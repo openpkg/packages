@@ -49,6 +49,8 @@ AutoReqProv:  no
 %description
     AxY-FTP is an X Window System FTP client based on Gtk.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -54,6 +54,8 @@ AutoReqProv:  no
     throw in the -l switch and have it spawn a browser to view the RFC.
     This is 100 times faster than scouring the Web for the RFC.
 
+    Options: none
+
 %prep
     %setup -q
 

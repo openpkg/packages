@@ -49,6 +49,8 @@ AutoReqProv:  no
 %description
     A post-processor of tcpdump output to analyze sniffed DHCP packets.
 
+    Options: none
+
 %prep
     %setup -q
 

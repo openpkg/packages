@@ -51,6 +51,8 @@ AutoReqProv:  no
     mechanism. JPEG stands for Joint Photographic Experts Group, the
     original name of the committee that wrote the standard.
 
+    Options: none
+
 %prep
     %setup -q
 

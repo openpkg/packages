@@ -53,6 +53,8 @@ AutoReqProv:  no
     protocols. It works non-interactively, thus enabling work in the
     background after having logged off.
 
+    Options: none
+
 %prep
     %setup -q
     %patch -p1

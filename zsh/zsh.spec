@@ -52,6 +52,8 @@ AutoReqProv:  no
     ksh, and tcsh were incorporated into zsh; many original features
     were added.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -51,6 +51,8 @@ AutoReqProv:  no
     difference listing produced by the diff program and apply those
     differences to an original file, producing a patched version.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -53,6 +53,8 @@ AutoReqProv:  no
     FIGlet is a nifty program for rendering font-based banners with
     plain ASCII text character combinations.
 
+    Options: none
+
 %prep
     %setup0 -q -n figlet%{V_orig}
 

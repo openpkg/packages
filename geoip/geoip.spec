@@ -52,6 +52,8 @@ AutoReqProv:  no
     IP Network Blocks as keys and countries as values, covering every
     public IP address.
 
+    Options: none
+
 %prep
     %setup -q -n GeoIP-%{version}
 

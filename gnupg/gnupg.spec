@@ -55,6 +55,8 @@ Provides:     OPENPGP
      algorithm, it is not compatible with any version of PGP2 (PGP2.x
      uses only IDEA, patented worldwide).
 
+    Options: none
+
 %prep
     %setup -q
 

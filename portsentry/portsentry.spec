@@ -52,6 +52,8 @@ AutoReqProv:  no
     against a target host in real-time. It runs as a daemon and listens
     to a wide range of spare sockets in order to detect port scans.
 
+    Options: none
+
 %prep
     %setup -q
 

@@ -58,6 +58,8 @@ AutoReqProv:  no
     o http://gw.marketingden.com/planets/planets.html
     Take a look at the xplanet home page for more details.
 
+    Options: none
+
 %prep
     %setup -q
 

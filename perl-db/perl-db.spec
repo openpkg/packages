@@ -59,6 +59,8 @@ AutoReqProv:  no
     - DB_File (%{V_db_file})
     - DB_File::Lock (%{V_db_file_lock})
 
+    Options: none
+
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

@@ -54,6 +54,8 @@ AutoReqProv:  no
      in key technologies such as database design, software engineering,
      VLSI and network design and visual interfaces in other domains.
 
+    Options: none
+
 %prep
     %setup -q
 

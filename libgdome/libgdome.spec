@@ -57,6 +57,8 @@ AutoReqProv:  no
     available for processing via the DOM interfaces. A browser contains
     a host implementation, for example.
 
+    Options: none
+
 %prep
     %setup -q -n gdome2-%{version}
     %patch -p0

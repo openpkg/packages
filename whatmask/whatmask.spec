@@ -50,6 +50,8 @@ AutoReqProv:  no
     Whatmask is a small program that helps in calculating network
     address parameters.
 
+    Options: none
+
 %prep
     %setup -q
 

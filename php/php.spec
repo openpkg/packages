@@ -52,6 +52,8 @@ AutoReqProv:  no
     features thrown in. The goal of the language is to allow web
     developers to write dynamically generated pages quickly.
 
+    Options: none
+
 %prep
     %setup -q -n php-%{version}
 

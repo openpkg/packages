@@ -119,6 +119,8 @@ AutoReqProv:  no
     - Data::UUID (%{V_data_uuid})
     - String::CRC32 (%{V_string_crc32})
 
+    Options: none
+
 %prep
     %setup0  -q -c
     %setup1  -q -T -D -a 1

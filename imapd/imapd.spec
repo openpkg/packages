@@ -58,6 +58,8 @@ Provides:     IMAP
     private to the Cyrus IMAP system. All user access to mail is through
     the IMAP, POP3, or KPOP protocols.
 
+    Options: none
+
 %prep
     %setup -q -n cyrus-imapd-%{version}
     %patch0 -p0

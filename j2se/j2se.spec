@@ -73,6 +73,8 @@ Provides:     JDK, JRE
     writing, deploying, and running applets and applications in the
     Java programming language.
 
+    Options: none
+
 %prep
     %setup -q -c %{name} -T
 

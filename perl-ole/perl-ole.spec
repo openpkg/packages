@@ -62,6 +62,8 @@ AutoReqProv:  no
     - Spreadsheet::WriteExcel (%{V_spreadsheet_writeexcel})
     - Spreadsheet::ParseExcel (%{V_spreadsheet_parseexcel})
 
+    Options: none
+
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

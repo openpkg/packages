@@ -52,6 +52,8 @@ AutoReqProv:  no
     than ELL(1): there are both static and dynamic facilities to resolve
     the ambiguities.
 
+    Options: none
+
 %prep
     %setup -q -n LLgen
 

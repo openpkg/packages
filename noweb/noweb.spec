@@ -56,6 +56,8 @@ AutoReqProv:  no
     works ``out of the box'' with any programming language, and supports
     TeX, LaTeX, HTML, and troff back ends.
 
+    Options: none
+
 %prep
     %setup -q -c
 

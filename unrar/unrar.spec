@@ -54,6 +54,8 @@ AutoReqProv:  no
     contents of archives created with the RAR archiver, version 1.50 and
     above.
 
+    Options: none
+
 %prep
     (   cd $RPM_BUILD_DIR
         rm -rf %{name}-%{version}

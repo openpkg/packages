@@ -52,6 +52,8 @@ AutoReqProv:  no
      offers IP defragmentation, TCP stream assembly and TCP port scan
      detection.
 
+    Options: none
+
 %prep
     %setup -q
 

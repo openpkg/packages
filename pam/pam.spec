@@ -51,6 +51,8 @@ Provides:     PAM
 %description
     This is the information resource package for PAM.
 
+    Options: none
+
 %prep
 
 %build
