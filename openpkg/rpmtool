@@ -364,7 +364,7 @@ case $tool in
                         fi
                     fi
                     ;;
-                *:FreeBSD:4.*:* )
+                *:FreeBSD:[45].*:* )
                     n=`/sbin/sysctl hw.ncpu | awk '{ print $2; }'`
                     if [ ".$n" != . ]; then
                         if [ $n -gt 1 ]; then
@@ -376,7 +376,7 @@ case $tool in
                         fi
                     fi
                     ;;
-                *:NetBSD:1.5*:* )
+                *:NetBSD:1.[56]*:* )
                     n=`/sbin/sysctl hw.ncpu | awk '{ print $3; }'`
                     if [ ".$n" != . ]; then
                         if [ $n -gt 1 ]; then
@@ -445,7 +445,15 @@ case $tool in
         cflags=''
         if [ ".$opt_O" = .yes ]; then
             if [ ".$isgcc" = .yes ]; then
-                cflags="-O2"
+                case "$platform:`$tool -dumpversion 2>/dev/null`" in
+                    *:NetBSD:1.6*:*:2.* )
+                        #   NetBSD 1.6.x with GCC 2.95.x suffers from memory
+                        #   exhaustion problems under GCC optimizations.
+                        ;;
+                    * )
+                        cflags="-O2"
+                        ;;
+                esac
                 if [ ".`$tool -v 2>/dev/null | grep 'with-gnu-as'`" != . ] || \
                    [ ".`(as --version </dev/null) 2>/dev/null | grep 'GNU'`" != . ]; then
                     cflags="$cflags -pipe"

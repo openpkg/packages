@@ -2,6 +2,7 @@
 2004
 ====
 
+20040607 workaround NetBSD gcc 2.95 optimization problems by not using -O2 there
 20040607 upgrade to latest GNU shtool snapshot to fix platform detection under NetBSD 1.6.2-STABLE
 20040604 revise the stderr processing of run-command processor in case of -d/--debug
 20040604 add -k/--keep option to run-command processor for debug purposes
