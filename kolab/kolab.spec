@@ -55,10 +55,11 @@ Distribution: OpenPKG [EVAL]
 Group:        KDE
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031112
+Release:      20031120
 
 #   list of sources
 Source0:      http://www.erfrakon.de/projects/kolab/download/kolab-server-1.0/src/kolab-%{V_major}-%{version}.src.rpm
+Source1:      rc.kolab
 
 #   build information
 Prefix:       %{l_prefix}
@@ -126,6 +127,13 @@ AutoReqProv:  no
 
     cp -r admin/* $RPM_BUILD_ROOT%{l_prefix}/var/kolab/www/admin/
 
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.kolab} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   generate file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%config %{l_prefix}/etc/kolab/*.pem' \
         '%config %{l_prefix}/etc/kolab/*.schema' \
