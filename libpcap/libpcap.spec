@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      0.8.1
-Release:      20031230
+Release:      20040108
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/libpcap-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
     into user-space and the BPF filters are evaluated in the libpcap library.
 
 %prep
-    %setup -q -c
+    %setup -q
 
 %build
     CC="%{l_cc}" \
