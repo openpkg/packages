@@ -41,7 +41,7 @@
 %define       V_cgi_session          3.95
 %define       V_fcgi                 0.67
 %define       V_rpc_xml              0.53
-%define       V_soap_lite            0.55
+%define       V_soap_lite            0.60
 %define       V_soap_lite_smartproxy 0.11
 %define       V_soap_payload         1.02
 %define       V_www_mechanize        0.70
@@ -56,8 +56,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040207
-Release:      20040207
+Version:      20040212
+Release:      20040212
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
