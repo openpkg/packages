@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.17
-Release:      20031201
+Release:      20031210
 
 #   package options
 %option       with_fsl    yes
@@ -192,7 +192,7 @@ AutoReqProv:  no
     #   post adjustment: fix OpenLDAP support
 %if "%{with_ldap}" == "yes"
     %{l_shtool} subst \
-        -e "s;^\(saslauthd_LDADD[ 	]*=[ 	]*.*\);\1 -lcrypt -lldap -llber -lssl -lcrypto;" \
+        -e "s;^\(saslauthd_LDADD[ 	]*=[ 	]*[^\\]*\);\1 -lcrypt -lldap -llber -lssl -lcrypto ;" \
         saslauthd/Makefile
 %endif
 
