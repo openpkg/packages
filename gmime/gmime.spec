@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 2.1
+%define       V_minor 3
+
 #   package information
 Name:         gmime
 Summary:      MIME Toolkit
@@ -33,11 +37,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      2.1.2
-Release:      20040211
+Version:      %{V_major}.%{V_minor}
+Release:      20040307
 
 #   list of sources
-Source0:      http://spruce.sourceforge.net/gmime/sources/gmime-%{version}.tar.gz
+Source0:      http://spruce.sourceforge.net/gmime/sources/v%{V_major}/gmime-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
