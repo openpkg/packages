@@ -32,11 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
-Version:      1.0.9
-Release:      20021017
+Version:      1.0.10
+Release:      20021029
 
 #   list of sources
-Source0:      http://maxmind.com/download/geoip/api/c/GeoIP-%{version}.tar.gz
+Source0:      http://www.maxmind.com/download/geoip/api/c/GeoIP-%{version}.tar.gz
+Patch0:       geoip.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,6 +55,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n GeoIP-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
