@@ -5,10 +5,15 @@
 
 %config
     squid_enable="$openpkg_rc_def"
+    squid_log_prolog="true"
+    squid_log_epilog="true"
+    squid_log_numfiles="10"
+    squid_log_minsize="1M"
+    squid_log_complevel="9"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled squid || exit 0
-    @l_prefix@/sbin/squid -D
+    @l_prefix@/sbin/squid -D -s
 
 %stop -p 200 -u @l_susr@
     opServiceEnabled squid || exit 0
@@ -18,7 +23,7 @@
     opServiceEnabled squid || exit 0
     @l_prefix@/sbin/squid -k shutdown
     sleep 1
-    @l_prefix@/sbin/squid -D
+    @l_prefix@/sbin/squid -D -s
 
 %reload -u @l_susr@
     opServiceEnabled squid || exit 0
@@ -27,4 +32,10 @@
 %daily -u @l_susr@
     opServiceEnabled squid || exit 0
     @l_prefix@/sbin/squid -k rotate
+    shtool rotate -f \
+        -n${squid_log_numfiles} -s${squid_log_minsize} -d \
+        -z${squid_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${squid_log_prolog}" \
+        -E "${squid_log_epilog}" \
+        @l_prefix@/var/squid/logs/squid.log
 
