@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Terminal
 License:      GPL
 Version:      4.0.1
-Release:      20030918
+Release:      20031009
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20030717, make
 PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
