@@ -31,23 +31,6 @@
  #if defined (HAVE_DECL_MALLOC) && !HAVE_DECL_MALLOC
  extern void *malloc (size_t);
  #endif
---- gcc/version.c.orig	2003-08-04 14:50:23.000000000 +0200
-+++ gcc/version.c	2003-09-27 15:01:39.000000000 +0200
-@@ -6,7 +6,7 @@
-    please modify this string to indicate that, e.g. by putting your
-    organization's name in parentheses at the end of the string.  */
- 
--const char version_string[] = "3.4.0";
-+const char version_string[] = "3.4.0 (@l_openpkg_release@)";
- 
- /* This is the location of the online document giving instructions for
-    reporting bugs.  If you distribute a modified version of GCC,
-@@ -15,4 +15,4 @@
-    forward us bugs reported to you, if you determine that they are
-    not bugs in your modifications.)  */
- 
--const char bug_report_url[] = "<URL:http://gcc.gnu.org/bugs.html>";
-+const char bug_report_url[] = "<URL:http://www.openpkg.org/>";
 Index: gcc/config/alpha/osf.h
 --- gcc/config/alpha/osf.h.orig	2003-12-12 02:19:23.000000000 +0100
 +++ gcc/config/alpha/osf.h	2004-04-26 21:25:14.000000000 +0200
