@@ -40,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030306
+Release:      20030307
 
 #   package options
 %option       with_cxx      no
@@ -60,7 +60,7 @@ Source6:      pg_migrate
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, readline, flex, bison, zlib, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, readline, flex, bison, zlib, openssl, getopt
 PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
@@ -104,12 +104,6 @@ AutoReqProv:  no
         src/backend/utils/mb/conversion_procs/proc.mk
 
 %build
-    #   avoid nonstandard system getopt
-    ( echo ac_cv_func_getopt_long="no"
-      echo ac_cv_header_getopt_h="no"
-      echo ac_cv_search_getopt_long=""
-    ) >config.cache
-
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
