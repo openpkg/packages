@@ -939,7 +939,12 @@ if ($#ARGV < 0) {
 }
 
 if ($opt_C) {
-    require DB_File;
+    eval {
+        require DB_File;
+    };
+    if ($@) {
+        die "Sorry. The -C option requires an installed DB_File perl module.\n";
+    }
     tie %cache, 'DB_File', $opt_C, O_CREAT|O_RDWR, 0666, $DB_File::DB_HASH
         or die "FATAL: cannot tie cache '$opt_C' ($!)\n";
 }

@@ -107,7 +107,8 @@ and build environment.
 
 Cache all F<.spec> files into this Berkeley-DB file when indexing source
 RPMs. The cache is refreshed automatically when the source RPMs are more
-recent than the cache entry.
+recent than the cache entry. The B<-C> option requires an installed
+DB_File perl module.
 
 =item B<-o> I<index.rdf>
 
