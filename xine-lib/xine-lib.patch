@@ -1,6 +1,6 @@
 --- configure.orig      2004-03-17 23:01:45.000000000 +0100
 +++ configure   2004-03-23 14:08:23.000000000 +0100
-@@ -28298,6 +28298,7 @@
+@@ -28284,6 +28284,7 @@
  /* end confdefs.h.  */
  $ac_includes_default
  #include <sys/fbio.h>
@@ -8,7 +8,7 @@
  _ACEOF
  rm -f conftest.$ac_objext
  if { (eval echo "$as_me:$LINENO: \"$ac_compile\"") >&5
-@@ -28341,6 +28342,7 @@
+@@ -28327,6 +28328,7 @@
  cat >>conftest.$ac_ext <<_ACEOF
  /* end confdefs.h.  */
  #include <sys/fbio.h>
@@ -99,15 +99,18 @@
  /*
 --- src/video_out/video_out_sdl.c	2003-02-14 15:47:37.000000000 +0100
 +++ src/video_out/video_out_sdl.c	2003-05-08 14:28:24.000000000 +0200
-@@ -48,7 +48,7 @@
+@@ -48,9 +48,9 @@
  #include <inttypes.h>
  #include <math.h>
  #if defined (__FreeBSD__)
 -# include <SDL11/SDL.h>
-+# include <SDL/SDL.h>
++# include <SDL.h>
  #else
- # include <SDL/SDL.h>
+-# include <SDL/SDL.h>
++# include <SDL.h>
  #endif
+
+ #define LOG_MODULE "video_out_sdl"
 --- src/video_out/libdha/libdha.h.orig       2004-03-29 12:47:54.000000000 +0200
 +++ src/video_out/libdha/libdha.h    2004-03-29 12:52:44.000000000 +0200
 @@ -16,10 +16,14 @@
@@ -143,7 +146,7 @@
 +# include<sys/types.h>
  #endif
  
- #if defined(__FreeBSD__)
+ #include <sys/types.h>
 --- src/input/dvb/dmx.h.orig  2004-03-30 09:16:41.000000000 +0200
 +++ src/input/dvb/dmx.h       2004-03-30 09:18:41.000000000 +0200
 @@ -36,6 +36,16 @@
@@ -297,3 +300,25 @@
  /* #define VERSION "1.9dev5" */
  /* #define _DEBUG */
 
+--- src/xine-engine/Makefile.in.orig	2004-04-29 12:46:23.000000000 +0200
++++ src/xine-engine/Makefile.in	2004-04-29 12:46:29.000000000 +0200
+@@ -275,7 +275,7 @@
+ # FIXME: these are currently unused:
+ EXTRA_DIST = lrb.c lrb.h
+ 
+-libxine_la_DEPENDENCIES = @INTLLIBS@ $(XINEUTILS_LIB)
++libxine_la_DEPENDENCIES = $(XINEUTILS_LIB)
+ libxine_la_LIBADD = $(THREAD_LIBS) $(DYNAMIC_LD_LIBS) @INTLLIBS@ $(ZLIB_LIBS) \
+ 		-lm $(XINEUTILS_LIB) $(LIBICONV) $(FT2_LIBS)
+ 
+--- src/libffmpeg/libavcodec/mpegvideo.h.orig	2004-04-29 15:17:42.000000000 +0200
++++ src/libffmpeg/libavcodec/mpegvideo.h	2004-04-29 15:17:46.000000000 +0200
+@@ -901,7 +901,7 @@
+ int ff_h263_resync(MpegEncContext *s);
+ int ff_h263_get_gob_height(MpegEncContext *s);
+ int ff_mpeg4_set_direct_mv(MpegEncContext *s, int mx, int my);
+-inline int ff_h263_round_chroma(int x);
++int ff_h263_round_chroma(int x);
+ 
+ 
+ /* rv10.c */
