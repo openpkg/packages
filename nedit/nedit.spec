@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 5
-%define       V_minor 3
+%define       V_minor 4
 
 #   package information
 Name:         nedit
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031116
+Release:      20031120
 
 #   list of sources
 Source0:      ftp://ftp.nedit.org/pub/v%{V_major}_%{V_minor}/nedit-%{version}-source.tar.bz2
@@ -94,6 +94,7 @@ AutoReqProv:  no
         echo "$i=${!i}" >>$MAKEFILE
     done
     echo "include Makefile.common" >>$MAKEFILE
+    echo "verify_config:" >>$MAKEFILE
 
     #   build package
     %{l_make} %{l_mflags -O} openpkg
