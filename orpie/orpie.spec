@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      1.4.1
-Release:      20040917
+Release:      20041010
 
 #   list of sources
 Source0:      http://www.eecs.umich.edu/~pelzlpj/orpie/orpie-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       orpie.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gsl, ncurses, ocaml
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gsl, ncurses, ocaml, make
 PreReq:       OpenPKG, openpkg >= 20040130, gsl, ncurses
 AutoReq:      no
 AutoReqProv:  no
