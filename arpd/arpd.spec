@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20030924
+Release:      20030925
 
 #   package options
 %option       with_fsl  yes
@@ -47,10 +47,8 @@ Patch0:       arpd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
-BuildPreReq:  libdnet, libpcap, libevent
-PreReq:       libdnet, libpcap, libevent
+BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, libdnet, libpcap, libevent
+PreReq:       OpenPKG, openpkg >= 20030718, libdnet, libpcap, libevent
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -75,11 +73,11 @@ AutoReqProv:  no
         -e 's;LIBS=$DNETLIB;LIBS="$LIBS $DNETLIB";' \
         -e 's;CFLAGS=$DNETINC;CFLAGS="$CFLAGS $DNETINC";' \
         configure
-
-%build
     %{l_shtool} subst \
         -e 's;/var/run/arpd.pid;%{l_prefix}/var/arpd/arpd.pid;' \
         arpd.c arpd.8
+
+%build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -94,15 +92,14 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   create directories
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/var/arpd
-    %{l_shtool} install -c -s -m 755 \
-        arpd $RPM_BUILD_ROOT%{l_prefix}/sbin/
-    %{l_shtool} install -c -m 644 \
-        arpd.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+
+    #   install files
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.arpd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
@@ -112,11 +109,12 @@ AutoReqProv:  no
         %{SOURCE fsl.arpd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
+    #   determine file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
-        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/arpd' \
-        '%config %{l_prefix}/etc/fsl/fsl.arpd'
+        '%config %{l_prefix}/etc/fsl/fsl.arpd' \
+        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/arpd'
 
 %files -f files
 
@@ -142,5 +140,6 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} arpd stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/arpd/*.log* >/dev/null 2>&1 || true
     exit 0
 

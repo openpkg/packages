@@ -10,7 +10,8 @@
     arpd_log_numfiles="10"
     arpd_log_minsize="1M"
     arpd_log_complevel="9"
-    arpd_ip_network="127.0.0.0/24"
+    arpd_ip_network="192.168.1.0/24"
+    arpd_hw_iface=""
 
 %common
     arpd_pidfile="@l_prefix@/var/arpd/arpd.pid"
@@ -30,7 +31,13 @@
 %start -u @l_susr@
     rcService arpd enable yes || exit 0
     rcService arpd active yes && exit 0
-    @l_prefix@/sbin/arpd $arpd_ip_network >/dev/null 2>&1
+    if [ ".$arpd_hw_iface" != . ]; then
+        arpd_interface="-i $arpd_hw_iface"
+    fi
+    @l_prefix@/sbin/arpd \
+        $arpd_interface \
+        $arpd_ip_network \
+        >/dev/null 2>&1
 
 %stop -u @l_susr@
     rcService arpd enable yes || exit 0
@@ -55,7 +62,7 @@
     #   rotate logfile
     shtool rotate -f \
         -n ${arpd_log_numfiles} -s ${arpd_log_minsize} -d \
-        -z ${arpd_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${arpd_log_complevel} -o @l_susr@ -g @l_rgrp@ -m 644 \
         -P "${arpd_log_prolog}" \
         -E "${arpd_log_epilog} && rc arpd restart" \
         @l_prefix@/var/arpd/arpd.log
