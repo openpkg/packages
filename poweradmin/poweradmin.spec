@@ -34,8 +34,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      QPL
-Version:      1.2.4
-Release:      20030408
+Version:      1.2.5
+Release:      20030505
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
