@@ -6,6 +6,8 @@
 %config
     snmp_enable="$openpkg_rc_def"
     snmp_daemons="snmpd snmptrapd"
+    snmp_listen="127.0.0.1"
+    snmp_listentrap="127.0.0.1"
     snmp_log_prolog="true"
     snmp_log_epilog="true"
     snmp_log_numfiles="10"
@@ -40,8 +42,8 @@
     rcService snmp active yes && exit 0
     for daemon in $snmp_daemons; do
         case "$daemon" in
-            snmpd     ) @l_prefix@/sbin/snmpd     -Lsd ;;
-            snmptrapd ) @l_prefix@/sbin/snmptrapd -Lsd ;;
+            snmpd     ) @l_prefix@/sbin/snmpd     -Lsd $snmp_listen ;;
+            snmptrapd ) @l_prefix@/sbin/snmptrapd -Lsd $snmp_listentrap ;;
         esac
     done
 

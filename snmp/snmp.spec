@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      5.1.2
-Release:      20041119
+Release:      20041130
 
 #   package options
 %option       with_fsl        yes
