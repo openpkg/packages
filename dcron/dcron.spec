@@ -27,7 +27,7 @@
 Name:         dcron
 Summary:      Dillon's cron
 URL:          http://www.ibiblio.org/pub/Linux/system/daemons/cron/
-Vendor:       Free Software Foundation
+Vendor:       Matthew Dillon
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
