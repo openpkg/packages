@@ -31,7 +31,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
-Version:      0.31
+Version:      0.32
 Release:      %{l_branch}.0
 
 #   list of sources
