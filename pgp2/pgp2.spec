@@ -68,12 +68,7 @@ AutoReqProv:  no
 
 %build
     cd src
-    CC="%{l_cc}" CFLAGS="%{l_cflags -O}"
-    CFLAGS="%{l_cflags -O}"
-    case "%{l_target}" in
-        *-freebsd* ) CFLAGS="$CFLAGS -pthread" ;;
-        *-solaris* ) CFLAGS="$CFLAGS -pthreads" ;;
-    esac
+    CC="%{l_cc}"
     case "%{l_target}" in
         *-freebsd* )
             OS=freebsd
