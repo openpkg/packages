@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      2.03
-Release:      20031012
+Release:      20031107
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{version}.tar.gz
@@ -74,7 +74,7 @@ AutoReqProv:  no
         --with-Xpm-library=%{l_prefix}/lib \
         --with-t1-includes=%{l_prefix}/include \
         --with-t1-library=%{l_prefix}/lib \
-        --with-freetype2-includes=%{l_prefix}/include/freetype2 \
+        --with-freetype2-includes=%{l_prefix}/include \
         --with-freetype2-library=%{l_prefix}/lib \
         --enable-a4-paper
     %{l_make} %{l_mflags -O}
