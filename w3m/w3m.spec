@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      0.5.1
-Release:      20040429
+Release:      20040603
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
@@ -107,6 +107,8 @@ AutoReqProv:  no
         --disable-bgcolor \
         --disable-japanese \
         --disable-kanjisymbols
+    %{l_shtool} subst \
+        -e 's; [^ ]*po$;;' Makefile
     %{l_make} %{l_mflags -O}
 
 %install
