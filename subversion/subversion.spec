@@ -26,7 +26,7 @@
 #   package version
 %define       V_dist   1.1.3
 %define       V_opkg   1.1.3
-%define       V_tools  20050113
+%define       V_tools  20050305
 
 #   package information
 Name:         subversion
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20050302
+Release:      20050305
 
 #   package options
 %option       with_cvs2svn  no
