@@ -25,10 +25,10 @@
 
 #   package version
 %define       V_major   4.0
-%define       V_minor   10
+%define       V_minor   11a
 %define       V_class   gamma
 %define       V_mysql   %{V_major}.%{V_minor}-%{V_class}
-%define       V_opkg    %{V_major}.%{V_minor}%{V_class}
+%define       V_opkg    %{V_major}.%{V_minor}
 
 #   package information
 Name:         mysql4
@@ -40,7 +40,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030221
+Release:      20030227
 
 #   package options
 %option       with_berkeleydb  yes
