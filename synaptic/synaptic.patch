@@ -1,7 +1,7 @@
 Index: gtk/Makefile.in
 --- gtk/Makefile.in.orig	2003-12-02 08:20:00.000000000 +0100
 +++ gtk/Makefile.in	2004-01-04 10:03:44.000000000 +0100
-@@ -187,7 +187,7 @@
+@@ -188,7 +188,7 @@
  	${top_builddir}/common/libsynaptic.a\
  	-lapt-pkg @RPM_LIBS@ @DEB_LIBS@ \
  	@PACKAGE_LIBS@ @ZVT_LIBS@ @VTE_LIBS@ \
@@ -11,23 +11,13 @@ Index: gtk/Makefile.in
  
  glade_DATA = \
 Index: gtk/rgsummarywindow.cc
---- gtk/rgsummarywindow.cc.orig	2004-01-04 10:03:44.000000000 +0100
-+++ gtk/rgsummarywindow.cc	2004-01-04 10:06:56.000000000 +0100
-@@ -37,6 +37,7 @@
+--- gtk/rgsummarywindow.cc.orig	2004-06-12 16:47:15 +0200
++++ gtk/rgsummarywindow.cc	2004-06-23 23:58:16 +0200
+@@ -37,6 +37,8 @@
  
  #include "rgsummarywindow.h"
  #include "rguserdialog.h"
 +#include "gsynaptic.h"
- 
- 
- 
-Index: gtk/rgsummarywindow.cc
---- gtk/rgsummarywindow.cc.orig	2004-04-06 10:47:40.000000000 +0200
-+++ gtk/rgsummarywindow.cc	2004-04-06 10:49:18.000000000 +0200
-@@ -37,6 +37,7 @@
- #include "rgsummarywindow.h"
- #include "rguserdialog.h"
- #include "gsynaptic.h"
 +#include "rgmisc.h"
  
  #include "i18n.h"
