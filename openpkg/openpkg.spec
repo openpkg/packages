@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20020402
-%define       R_openpkg 20020402
+%define       V_openpkg 20020403
+%define       R_openpkg 20020403
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -441,7 +441,7 @@ Provides:     OpenPKG
     #   create installation hierarchy
     rm -rf $RPM_BUILD_ROOT
     sh $shtool mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
-    for dir in bin etc include info lib libexec man sbin share var cgi web local; do
+    for dir in bin etc include info lib libexec man sbin share var cgi pub local; do
         test -d $RPM_BUILD_ROOT%{l_prefix}/$dir || \
         mkdir $RPM_BUILD_ROOT%{l_prefix}/$dir
     done
@@ -640,6 +640,7 @@ Provides:     OpenPKG
     %dir %{l_prefix}/RPM/PKG
     %dir %{l_prefix}/RPM/DB
     %dir %{l_prefix}/RPM/TMP
+    %dir %{l_prefix}/cgi
     %dir %{l_prefix}/bin
     %{l_prefix}/bin/rpm2cpio
     %{l_prefix}/bin/rpm
@@ -722,13 +723,12 @@ Provides:     OpenPKG
     %dir %{l_prefix}/man/cat7
     %dir %{l_prefix}/man/cat8
     %dir %{l_prefix}/man/cat9
-    %dir %{l_prefix}/cgi
-    %dir %{l_prefix}/web
     %{l_prefix}/man/man8/rpm.8
     %{l_prefix}/man/man8/rpm2cpio.8
     %{l_prefix}/man/man8/rpmtool.8
     %{l_prefix}/man/man8/lsync.8
     %dir %{l_prefix}/sbin
+    %dir %{l_prefix}/pub
     %dir %{l_prefix}/share
     %dir %{l_prefix}/var
     %{l_prefix}/sbin/rpmtool
