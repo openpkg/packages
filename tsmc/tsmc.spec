@@ -33,7 +33,7 @@ Distribution: OpenPKG [PRIV]
 Group:        Converter
 License:      Commercial
 Version:      5.1.5.2
-Release:      20021122
+Release:      20021125
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/v515/TIVsm-BA.i386.rpm
@@ -82,7 +82,6 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/tsmc \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/lib \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/en_US \
         $RPM_BUILD_ROOT%{l_prefix}/var/tsmc
 
