@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Archiver
 License:      GPL
-Version:      1.10
-Release:      20021016
+Version:      1.11
+Release:      20021020
 
 #   list of sources
 Source0:      http://www.canb.auug.org.au/~millerp/tardy-%{version}.tar.gz
