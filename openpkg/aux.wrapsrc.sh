@@ -67,10 +67,10 @@ cusr=`(id -un) 2>/dev/null ||\
       (who am i | cut "-d " -f1) 2>/dev/null ||\
       echo $LOGNAME`
 cgid=`(id -g $cusr) 2>/dev/null ||\
-      ((cat /etc/passwd; ypcat passwd) 2>/dev/null |\
+      ((getent passwd; cat /etc/passwd; ypcat passwd) 2>/dev/null |\
        grep "^${cusr}:" | sed -n -e '1p' | awk -F: '{ print $4; }')`
 cgrp=`(id -gn $cusr) 2>/dev/null ||\
-      ((cat /etc/group; ypcat group) 2>/dev/null |\
+      ((getent group; cat /etc/group; ypcat group) 2>/dev/null |\
        grep ":${cgid}:" | sed -n -e '1p' | awk -F: '{ print $1; }')`
 if [ ".$cgrp" = . ]; then
     cgrp="$cusr"
