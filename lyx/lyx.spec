@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20030722
+Release:      20030813
 
 #   package options
 %option       with_xforms no
@@ -59,7 +59,7 @@ PreReq:       gettext, libiconv
 BuildPreReq:  jpeg, tiff, xpm
 PreReq:       jpeg, tiff, xpm
 %else
-BuildPreReq:  qt
+BuildPreReq:  qt, pkgconfig
 PreReq:       qt
 %endif
 PreReq:       gv, ghostscript, ghostscript::with_x11 = yes
@@ -96,61 +96,43 @@ AutoReqProv:  no
       %{l_make} includes
       %{l_make} depend
       %{l_make} %{l_mflags}
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit 1
 %endif
-
-    ( cd lyx-%{V_lyx}
+    echo "qt_cv_libname=qt" >config.cache
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
 %if "%{with_xforms}" == "yes"
+    CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
 %else
-      echo "qt_cv_libname=qt" >config.cache
-      EXTRALIBS="-lqt -lXext"
-      #   FIXME mlelstv
-      #   -- our Solaris boxes do not support OpenGL, so
-      #   qt doesn't pick up OpenGL support.
-      #   Unfortunately there is no information about
-      #   this dependency in the qt package and things
-      #   will break when freebsd/linux do not have GL
-      #   installed, or when solaris gets GL installed
-      case "%{l_target}" in
-          *-freebsd*)
-              EXTRALIBS="$EXTRALIBS -lGL"
-              ;;
-          *-linux*)
-              EXTRALIBS="$EXTRALIBS -lGL -dl"
-              ;;
-          *-solaris*)
-              EXTRALIBS="$EXTRALIBS -dl"
-              ;;
-      esac
+    CFLAGS="%{l_cflags -O} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
+    CXXFLAGS="%{l_cxxflags -O} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
+    CPPFLAGS="%{l_cppflags} `%{l_prefix}/bin/pkg-config --cflags-only-I qt`" \
+    LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/pkg-config --libs-only-L qt`" \
+    LIBS="`%{l_prefix}/bin/pkg-config --libs-only-l --libs-only-other qt`" \
 %endif
-      CC="%{l_cc}" \
-      CXX="%{l_cxx}" \
-      CFLAGS="%{l_cflags -O}" \
-      CXXFLAGS="%{l_cxxflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
-      ./configure \
-          --cache-file=./config.cache \
-          --prefix=%{l_prefix} \
-          --with-libiconv-prefix=%{l_prefix} \
-          --with-x \
-          --x-includes=$x11_inc \
-          --x-libraries=$x11_lib \
-          --disable-shared \
+    ./configure \
+        --cache-file=./config.cache \
+        --prefix=%{l_prefix} \
+        --with-libiconv-prefix=%{l_prefix} \
+        --with-x \
+        --x-includes=$x11_inc \
+        --x-libraries=$x11_lib \
+        --disable-shared \
 %if "%{with_xforms}" == "yes"
-          --with-frontend=xforms \
-          --with-extra-lib=$RPM_BUILD_ROOT%{l_prefix}/lib \
-          --with-extra-inc=$RPM_BUILD_ROOT%{l_prefix}/include/X11 \
+        --with-frontend=xforms \
+        --with-extra-lib=$RPM_BUILD_ROOT%{l_prefix}/lib \
+        --with-extra-inc=$RPM_BUILD_ROOT%{l_prefix}/include/X11 \
 %else
-          --with-frontend=qt \
-          --with-qt-dir=%{l_prefix} \
-          --with-qt-libraries="%{l_prefix}/lib" \
-          --with-qt-includes="%{l_prefix}/include/qt" \
+        --with-frontend=qt \
+        --with-qt-dir=%{l_prefix} \
+        --with-qt-libraries="%{l_prefix}/lib" \
+        --with-qt-includes="%{l_prefix}/include/qt" \
 %endif
-          --without-aiksaurus
-      %{l_make} %{l_mflags -O} LIBS="$LIBS $EXTRALIBS"
-    ) || exit 1
+        --without-aiksaurus
+    %{l_make} %{l_mflags -O}
 
 %install
     ( cd lyx-%{V_lyx}
@@ -161,6 +143,9 @@ AutoReqProv:  no
 %if "%{with_xforms}" == "yes"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
+    ( cd xforms-%{V_xforms}
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit 1
 %endif
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
 

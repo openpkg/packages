@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      0.9.2
-Release:      20030711
+Release:      20030813
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQLCC/mysqlcc-%{version}-src.tar.gz
@@ -57,18 +57,22 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^\(QMAKESPEC=\)$QTDIR\(\/.*\)$;\1%{l_prefix}/share/qt\2;' \
         configure
-    #   FIXME: find a better solution instead of hard-coding -lSM -ldl
     %{l_shtool} subst \
         -e 's;^\([ 	]*INCLUDEPATH[ 	]*+=.*\)\(\\[ 	]*\)$;\1 %{l_prefix}/include/qt \2;' \
-        -e 's;^\([ 	]*LIBS[ 	]*+=.*\)$;\1 -lSM -ldl;' \
         mysqlcc.pro.in
 
 %build
     #   translate target names into qmake system types
     case "%{l_target}" in
-        *-freebsd*) host=freebsd-g++              ;;
-        *-linux*)   host=linux-g++                ;;
-        *-solaris*) host=solaris-g++              ;;
+        *-freebsd*) host=freebsd-g++
+            LIBS="-lm"
+            ;;
+        *-linux*)   host=linux-g++
+            LIBS="-lm"
+            ;;
+        *-solaris*) host=solaris-g++
+            LIBS="-lm -lnsl -lsocket"
+            ;;
         *)          host=`uname | tr A-Z a-z`-g++ ;;
     esac
     echo "ac_cv_host=\"$host\"" >./config.cache
@@ -79,7 +83,7 @@ AutoReqProv:  no
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags qt}" \
     LDFLAGS="%{l_ldflags mysql}" \
-    LIBS="-lm" \
+    LIBS="$LIBS" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \

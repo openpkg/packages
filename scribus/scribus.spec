@@ -26,10 +26,6 @@
 #   FIXME: ms: Has JUNK status, it locks up during a fcntl(2) on FreeBSD.
 #   FIXME: ms: Missing TIFF and JPEG logic, because of faulty configure.
 
-#   package version
-%define       V_dist 1.0.1
-%define       V_opkg 1.0.1
-
 #   package information
 Name:         scribus
 Summary:      Desktop Publishing Application
@@ -39,18 +35,20 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Editor
 License:      GPL
-Version:      %{V_opkg}
-Release:      20030811
+Version:      1.0.1
+Release:      20030813
 
 #   list of sources
-Source0:      http://scribus.planetmirror.com/scribus-%{V_dist}.tar.gz
+Source0:      http://scribus.planetmirror.com/scribus-%{version}.tar.gz
 Patch0:       scribus.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, qt, freetype, ghostscript, png, jpeg, tiff, zlib
-PreReq:       OpenPKG, openpkg >= 20030103, qt, freetype, ghostscript, png, jpeg, tiff, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20030103, qt, freetype
+BuildPreReq:  ghostscript, png, jpeg, tiff, zlib, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20030103, qt, freetype
+PreReq:       ghostscript, png, jpeg, tiff, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,41 +63,31 @@ AutoReqProv:  no
     Postscript import/export and creation of color separations.
 
 %prep
-    %setup -q -n scribus-%{V_dist}
+    %setup -q -n scribus-%{version}
     %patch -p0
     %{l_shtool} subst \
         -e 's; ! -f $libstdcpp;;g' \
         configure
 
 %build
-    case "%{l_target}" in
-        *-freebsd*)
-            LIBS="$LIBS -lX11 -lXext -lGL"
-            ;;
-        *-solaris* )
-            LIBS="$LIBS -lrt"
-            ;;
-    esac
-    X11INC=`%{l_prefix}/etc/rc --query x11_incdir`
-    X11LIB=`%{l_prefix}/etc/rc --query x11_libdir`
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags tiff qt freetype2}" \
-    LDFLAGS="%{l_ldflags} -L$X11LIB" \
-    LIBS="$LIBS" \
+    CFLAGS="%{l_cflags -O} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
+    CXXFLAGS="%{l_cxxflags -O} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
+    CPPFLAGS="%{l_cppflags tiff} `%{l_prefix}/bin/pkg-config --cflags-only-I qt`" \
+    LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/pkg-config --libs-only-L qt`" \
+    LIBS="$LIBS `%{l_prefix}/bin/pkg-config --libs-only-l --libs-only-other qt`" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared \
         --enable-static \
         --with-x \
-        --x-includes=$X11INC \
-        --x-libraries=$X11LIB \
+        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`\
         --with-qt-dir=%{l_prefix} \
         --with-qt-includes=%{l_prefix}/include/qt/ \
         --with-qt-libraries=%{l_prefix}/lib/
-    %{l_make} %{l_mflags -O} LIBS="$LIBS"
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT

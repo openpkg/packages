@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.2.0
-Release:      20030806
+Release:      20030813
 
 #   package options
 %option       with_pgsql    no
@@ -45,8 +45,8 @@ Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.b
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, pkgconfig, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, X11, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20030103, X11
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql
 PreReq:       postgresql
@@ -126,6 +126,9 @@ AutoReqProv:  no
         MAKE="%{l_make} %{l_mflags -O}" \
         symlinks src-qmake src-moc sub-src sub-tools
 
+    #   generate the multithreaded library definitions also
+    mv lib/qt.pc .
+
     #   run configure a second time to get threaded libs as well
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
@@ -154,6 +157,13 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O} \
         MAKE="%{l_make} %{l_mflags -O}" \
         symlinks src-qmake src-moc sub-src sub-tools
+
+    #   patch and prepare pkg-config (.pc) files
+    mv qt.pc lib
+    %{l_shtool} subst \
+        -e 's;[ \t]*$;;g' \
+        -e 's;\(Libs.*$\);\1 -pthread;g' \
+        lib/qt-mt.pc
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -201,7 +211,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         lib/*.a lib/*.prl $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
-        lib/qt.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
+        lib/*.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
     %{l_shtool} install -c -m 644 \
         doc/man/man3/*.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
     %{l_shtool} install -c -m 644 \

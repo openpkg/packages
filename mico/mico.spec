@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.10
-Release:      20030731
+Release:      20030813
 
 #   package options
 %option       with_ssl      no
@@ -56,7 +56,7 @@ BuildPreReq:  openssl
 PreReq:       openssl
 %endif
 %if "%{with_qt}" == "yes"
-BuildPreReq:  qt
+BuildPreReq:  qt, pkgconfig
 PreReq:       qt
 %endif
 %if "%{with_gtk}" == "yes"
@@ -96,7 +96,10 @@ AutoReqProv:  no
     CPPFLAGS="$CPPFLAGS -I%{l_prefix}/include/openssl"
 %endif
 %if "%{with_qt}" == "yes"
-    CPPFLAGS="$CPPFLAGS -I%{l_prefix}/include/qt"
+    CFLAGS="$CFLAGS `%{l_prefix}/bin/pkg-config --cflags-only-other qt`"
+    CXXFLAGS="$CXXFLAGS `%{l_prefix}/bin/pkg-config --cflags-only-other qt`"
+    CPPFLAGS="$CPPFLAGS `%{l_prefix}/bin/pkg-config --cflags-only-I qt`"
+    LDFLAGS="$LDFLAGS `%{l_prefix}/bin/pkg-config --libs-only-L qt`"
 %endif
 %if "%{with_gtk}" == "yes"
     CPPFLAGS="$CPPFLAGS -I%{l_prefix}/include/gtk"
