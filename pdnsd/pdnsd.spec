@@ -30,11 +30,11 @@ URL:          http://www.phys.uu.nl/~rombouts/pdnsd/
 Vendor:       Thomas Moestl
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      1.1.9
-Release:      20040207
+Release:      20040209
 
 #   list of sources
 Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/pdnsd-%{version}-par.tar.gz
