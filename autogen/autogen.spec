@@ -30,11 +30,11 @@ URL:          http://www.gnu.org/software/autogen/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      5.6.2
-Release:      20040624
+Release:      20040629
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
