@@ -26,7 +26,7 @@
 %define       V_perl                        5.8.6
 %define       V_spoon                       0.21
 %define       V_kwiki                       0.37
-%define       V_kwiki_modperl               0.03
+%define       V_kwiki_modperl               0.06
 %define       V_kwiki_anchorlink            0.02
 %define       V_kwiki_archive_rcs           0.14
 %define       V_kwiki_archive_cvs           0.102
@@ -88,7 +88,7 @@
 %define       V_kwiki_purple                0.02
 %define       V_kwiki_test                  0.03
 %define       V_kwiki_attachments           0.12
-%define       V_kwiki_opensearch            0.01
+%define       V_kwiki_opensearch            0.02
 %define       V_kwiki_urlblock              0.05
 
 #   package information
@@ -102,7 +102,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050330
+Release:      20050331
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
