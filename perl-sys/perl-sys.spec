@@ -27,9 +27,9 @@
 %define       V_syslog            0.98
 %define       V_tar               0.22
 %define       V_expect            1.15
+%define       V_storable          1.0.14
 %define       V_share             0.60
 %define       V_tail              0.98
-%define       V_storable          1.0.14
 
 #   package information
 Name:         perl-sys
@@ -47,9 +47,9 @@ Release:      20020516
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_syslog}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Archive/Archive-Tar-%{V_tar}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Expect/Expect-%{V_expect}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/IPC/IPC-Shareable-%{V_share}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/File/File-Tail-%{V_tail}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Storable/Storable-%{V_storable}.tar.gz
+Source3:      http://www.cpan.org/modules/by-module/Storable/Storable-%{V_storable}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/IPC/IPC-Shareable-%{V_share}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/File/File-Tail-%{V_tail}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,9 +64,9 @@ AutoReqProv:  no
     - Unix::Syslog (%{V_syslog})
     - Archive::Tar (%{V_tar})
     - Expect (%{V_expect})
+    - Storable (%{V_storable})
     - IPC::Shareable (%{V_share})
     - File::Tail (%{V_tail})
-    - Storable (%{V_storable})
 
 %prep
     %setup0 -q -c -n %{name}-%{version}
