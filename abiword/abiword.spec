@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      2.1.2
-Release:      20040513
+Version:      2.1.3
+Release:      20040615
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz
@@ -135,7 +135,7 @@ AutoReqProv:  no
         abi/src/af/xap/unix/gnome/xap_UnixGnomeDlg_About.cpp \
         abi/src/af/xap/unix/xap_UnixFrameImpl.cpp
     %{l_shtool} subst \
-        -e 's;AbiWord\(/plugins\);abiword\1;' \
+        -e 's;AbiWord-2.2\(/plugins\);abiword\1;' \
         abi/src/af/xap/unix/xap_UnixDlg_PluginManager.cpp \
         abi/src/wp/ap/unix/ap_UnixApp.cpp \
         abi/src/wp/ap/unix/GNUmakefile.in \
