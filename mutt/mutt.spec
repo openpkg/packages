@@ -23,8 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: patches need to be upgraded, too.
+
 #   package version
-%define       V_mutt      1.4
+%define       V_mutt      1.4.1
 
 #   package information
 Name:         mutt
@@ -46,8 +48,8 @@ Release:      20030103
 Source0:      ftp://ftp.mutt.org/mutt/mutt-%{V_mutt}i.tar.gz
 Source1:      mailcap
 Source2:      muttrc
-Patch0:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.rr.compressed.gz
-Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.nntp.gz
+#Patch0:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.rr.compressed.gz
+#Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.nntp.gz
 
 #   build information
 Prefix:       %{l_prefix}
