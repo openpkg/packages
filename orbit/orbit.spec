@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      0.5.17
-Release:      20030115
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit/0.5/ORBit-%{version}.tar.gz
@@ -42,8 +42,10 @@ Patch0:       orbit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, glib, make, bison, flex, gettext, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, glib
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, bison, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  glib, gettext
+PreReq:       glib, gettext
 AutoReq:      no
 AutoReqProv:  no
 

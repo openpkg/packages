@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      MIT-style
 Version:      10.11.10
-Release:      20030706
+Release:      20030707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
@@ -41,8 +41,10 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, make, gcc, perl, flex, tiff, jpeg, png, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20021230, make, gcc, perl, flex
 PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  tiff, jpeg, png, zlib
+PreReq:       tiff, jpeg, png, zlib
 AutoReq:      no
 AutoReqProv:  no
 

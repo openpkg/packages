@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030420
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_major}/nano-%{version}.tar.gz
@@ -45,8 +45,10 @@ Source0:      http://www.nano-editor.org/dist/v%{V_major}/nano-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, slang, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  slang
+PreReq:       slang
 AutoReq:      no
 AutoReqProv:  no
 

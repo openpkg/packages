@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      GPL
 Version:      2.0.7
-Release:      20030704
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-core-%{version}.tar.gz
@@ -42,8 +42,10 @@ Source1:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-plugi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, nessus-libs, glib, gtk, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc, make
 PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  nessus-libs, glib, gtk
+PreReq:       nessus-libs, glib, gtk
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
 Version:      1.10.2
-Release:      20030630
+Release:      20030707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netrik/netrik-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/netrik/netrik-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, ncurses, readline, getopt
-PreReq:       OpenPKG, openpkg >= 20030103, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20030103
+PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  ncurses, readline, getopt
+PreReq:       ncurses, readline, getopt
 AutoReq:      no
 AutoReqProv:  no
 

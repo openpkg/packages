@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      LGPL
 Version:      12.17.4
-Release:      20030704
+Release:      20030707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, getopt
+BuildPreReq:  OpenPKG, openpkg >= 20030103
 PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  getopt
+PreReq:       getopt
 AutoReq:      no
 AutoReqProv:  no
 

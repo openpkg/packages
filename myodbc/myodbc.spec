@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      3.51.06
-Release:      20030704
+Release:      20030707
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/MyODBC-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/M
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, mysql, unixodbc, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  mysql, unixodbc
+PreReq:       mysql, unixodbc
 AutoReq:      no
 AutoReqProv:  no
 
