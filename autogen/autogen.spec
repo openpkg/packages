@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Development
 License:      GPL
 Version:      5.5.5
-Release:      20030603
+Release:      20030624
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
@@ -78,8 +78,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} || true
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/snprintfv.info
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/autoopts-config
