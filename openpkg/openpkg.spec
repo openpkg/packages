@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20030904
+%define       V_openpkg  20030907
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -119,6 +119,9 @@ Source49:     rc.pod
 Source50:     platform
 Source51:     beecrypt.patch
 Source52:     bash.patch
+Source53:     rpm-config.sh
+Source54:     rpm-config.pod
+Source55:     rpm-config.8
 
 #   build information
 Prefix:       %{l_prefix}
@@ -680,6 +683,8 @@ Provides:     OpenPKG
     cp zlib-%{V_zlib}/libz.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmz.a
     cp bzip2-%{V_bzip2}/bzlib.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
     cp bzip2-%{V_bzip2}/libbz2.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmbz2.a
+    cp beecrypt-%{V_beecrypt}/beecrypt.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
+    cp beecrypt-%{V_beecrypt}/libbeecrypt.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmbeecrypt.a
 
     #   display verbosity header
     VERBOSE "INSTALL: Post-Adjust Installation"
@@ -715,6 +720,27 @@ Provides:     OpenPKG
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE lsync.8` \
         >$RPM_BUILD_ROOT%{l_prefix}/man/man8/lsync.8
+
+    #   install rpm-config tool
+    ( l_prefix="%{l_prefix}"
+      l_cc="%{l_cc}"
+      l_cflags="-DOPENPKG"
+      l_cppflags="-I${l_prefix}/include/rpm -I${l_prefix}/include"
+      l_ldflags="-L${l_prefix}/lib"
+      l_libs="-lrpmbuild -lrpm -lrpmio -lrpmpopt -lrpmbeecrypt -lrpmdb -lrpmbz2 -lrpmz"
+      sed -e "s:@l_prefix@:%{l_prefix}:g" \
+          -e "s:@l_cc@:$l_cc:g" \
+          -e "s:@l_cflags@:$l_cflags:g" \
+          -e "s:@l_cppflags@:$l_cppflags:g" \
+          -e "s:@l_ldflags@:$l_ldflags:g" \
+          -e "s:@l_libs@:$l_libs:g" \
+          <`SOURCE rpm-config.sh` \
+          >$RPM_BUILD_ROOT%{l_prefix}/bin/rpm-config
+    ) || exit $?
+    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/bin/rpm-config
+    sed -e "s:RPM_VERSION:%{V_rpm}:g" \
+        <`SOURCE rpm-config.8` \
+        >$RPM_BUILD_ROOT%{l_prefix}/man/man8/rpm-config.8
 
     #   install RPM extension
     ( cd rpm-%{V_rpm}
@@ -862,8 +888,9 @@ Provides:     OpenPKG
     %dir %{l_prefix}/RPM/TMP
     %dir %{l_prefix}/cgi
     %dir %{l_prefix}/bin
-    %{l_prefix}/bin/rpm2cpio
     %{l_prefix}/bin/rpm
+    %{l_prefix}/bin/rpm-config
+    %{l_prefix}/bin/rpm2cpio
     %{l_prefix}/bin/rpmbuild
     %dir %{l_prefix}/etc
     %{l_prefix}/etc/rc
@@ -878,9 +905,12 @@ Provides:     OpenPKG
     %{l_prefix}/etc/openpkg/openpkg.pgp
     %dir %{l_prefix}/include
     %dir %{l_prefix}/include/rpm
-    %{l_prefix}/include/rpm/popt.h
+    %{l_prefix}/include/rpm/beecrypt.h
+    %{l_prefix}/include/rpm/bzlib.h
+    %{l_prefix}/include/rpm/db.h
     %{l_prefix}/include/rpm/header.h
     %{l_prefix}/include/rpm/misc.h
+    %{l_prefix}/include/rpm/popt.h
     %{l_prefix}/include/rpm/rpmbuild.h
     %{l_prefix}/include/rpm/rpmerr.h
     %{l_prefix}/include/rpm/rpmio.h
@@ -892,23 +922,27 @@ Provides:     OpenPKG
     %{l_prefix}/include/rpm/rpmurl.h
     %{l_prefix}/include/rpm/stringbuf.h
     %{l_prefix}/include/rpm/ugid.h
-    %{l_prefix}/include/rpm/db.h
     %{l_prefix}/include/rpm/zlib.h
-    %{l_prefix}/include/rpm/bzlib.h
     %dir %{l_prefix}/info
     %dir %{l_prefix}/lib
     %dir %{l_prefix}/lib/openpkg
-    %{l_prefix}/lib/openpkg/rc
     %{l_prefix}/lib/openpkg/bash
     %{l_prefix}/lib/openpkg/bzip2
+    %{l_prefix}/lib/openpkg/config.guess
+    %{l_prefix}/lib/openpkg/config.sub
     %{l_prefix}/lib/openpkg/curl
     %{l_prefix}/lib/openpkg/file
     %{l_prefix}/lib/openpkg/gzip
     %{l_prefix}/lib/openpkg/macros
     %{l_prefix}/lib/openpkg/mkproxyrpm.pl
     %{l_prefix}/lib/openpkg/patch
+    %{l_prefix}/lib/openpkg/platform
+    %{l_prefix}/lib/openpkg/rc
     %{l_prefix}/lib/openpkg/rpmb
     %{l_prefix}/lib/openpkg/rpmd
+    %{l_prefix}/lib/openpkg/rpmdb_dump
+    %{l_prefix}/lib/openpkg/rpmdb_load
+    %{l_prefix}/lib/openpkg/rpmdb_verify
     %{l_prefix}/lib/openpkg/rpme
     %{l_prefix}/lib/openpkg/rpmi
     %{l_prefix}/lib/openpkg/rpmk
@@ -918,23 +952,18 @@ Provides:     OpenPKG
     %{l_prefix}/lib/openpkg/rpmtool
     %{l_prefix}/lib/openpkg/rpmu
     %{l_prefix}/lib/openpkg/rpmv
-    %{l_prefix}/lib/openpkg/rpmdb_load
-    %{l_prefix}/lib/openpkg/rpmdb_dump
-    %{l_prefix}/lib/openpkg/rpmdb_verify
     %{l_prefix}/lib/openpkg/rpmx.pl
     %{l_prefix}/lib/openpkg/rpmx.sh
     %{l_prefix}/lib/openpkg/shtool
     %{l_prefix}/lib/openpkg/tar
-    %{l_prefix}/lib/openpkg/config.guess
-    %{l_prefix}/lib/openpkg/config.sub
-    %{l_prefix}/lib/openpkg/platform
-    %{l_prefix}/lib/librpmpopt.a
     %{l_prefix}/lib/librpm.a
+    %{l_prefix}/lib/librpmbeecrypt.a
     %{l_prefix}/lib/librpmbuild.a
-    %{l_prefix}/lib/librpmio.a
-    %{l_prefix}/lib/librpmz.a
-    %{l_prefix}/lib/librpmdb.a
     %{l_prefix}/lib/librpmbz2.a
+    %{l_prefix}/lib/librpmdb.a
+    %{l_prefix}/lib/librpmio.a
+    %{l_prefix}/lib/librpmpopt.a
+    %{l_prefix}/lib/librpmz.a
     %dir %{l_prefix}/libexec
     %dir %{l_prefix}/man
     %dir %{l_prefix}/man/man1
@@ -955,11 +984,12 @@ Provides:     OpenPKG
     %dir %{l_prefix}/man/cat7
     %dir %{l_prefix}/man/cat8
     %dir %{l_prefix}/man/cat9
-    %{l_prefix}/man/man8/rpm.8
-    %{l_prefix}/man/man8/rpmbuild.8
-    %{l_prefix}/man/man8/rpm2cpio.8
-    %{l_prefix}/man/man8/rc.8
     %{l_prefix}/man/man8/lsync.8
+    %{l_prefix}/man/man8/rc.8
+    %{l_prefix}/man/man8/rpm-config.8
+    %{l_prefix}/man/man8/rpm.8
+    %{l_prefix}/man/man8/rpm2cpio.8
+    %{l_prefix}/man/man8/rpmbuild.8
     %dir %{l_prefix}/sbin
     %dir %{l_prefix}/pub
     %dir %{l_prefix}/share

@@ -1,4 +1,5 @@
 #!/bin/sh
-pod2man --section=8 --center="OpenPKG" --release="RC(8)"      --date="OpenPKG" --quotes=none rc.pod      >rc.8
-pod2man --section=8 --center="OpenPKG" --release="RPMTOOL(8)" --date="OpenPKG" --quotes=none rpmtool.pod >rpmtool.8
-pod2man --section=8 --center="OpenPKG" --release="LSYNC(8)"   --date="OpenPKG" --quotes=none lsync.pod   >lsync.8
+pod2man --section=8 --center="OpenPKG" --release="RC(8)"         --date="OpenPKG" --quotes=none rc.pod         >rc.8
+pod2man --section=8 --center="OpenPKG" --release="RPMTOOL(8)"    --date="OpenPKG" --quotes=none rpmtool.pod    >rpmtool.8
+pod2man --section=8 --center="OpenPKG" --release="LSYNC(8)"      --date="OpenPKG" --quotes=none lsync.pod      >lsync.8
+pod2man --section=8 --center="OpenPKG" --release="RPM-CONFIG(8)" --date="OpenPKG" --quotes=none rpm-config.pod >rpm-config.8

@@ -1,0 +1,126 @@
+##
+##  rpm-config -- OpenPKG RPM Library Build Utility
+##  Copyright (c) 2003 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2003 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2003 Cable & Wireless <http://www.cw.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+##  rpm-config.pod: manual page
+##
+
+=pod
+
+=head1 NAME
+
+B<rpm-config> - OpenPKG RPM library build utility
+
+=head1 VERSION
+
+OpenPKG RPM RPM_VERSION
+
+=head1 SYNOPSIS
+
+B<rpm-config>
+[B<--help>]
+[B<--version>]
+[B<--cc>]
+[B<--cppflags>]
+[B<--cflags>]
+[B<--ldflags>]
+[B<--libs>]
+
+=head1 DESCRIPTION
+
+The B<rpm-config> program is a little helper utility for easy
+configuring and building applications based on the OpenPKG RPM library.
+It can be used to query the C compiler and linker flags which are
+required to correctly compile and link the application against the
+RPM library.
+
+=head1 OPTIONS
+
+B<rpm-config> accepts the following options:
+
+=over 4
+
+=item B<--help>
+
+Prints the short usage information.
+
+=item B<--version>
+
+Prints the version number and date of the installed RPM library.
+
+=item B<--cc>
+
+=item B<--cppflags>
+
+Prints the C pre-processor flags (C<-I>) which are needed to compile the
+RPM-based application. The output is usually added to the C<CPPFLAGS>
+variable of the applications C<Makefile>.
+
+=item B<--cflags>
+
+Prints the C compiler flags which are needed to compile the RPM-based
+application. The output is usually added to the C<CFLAGS> variable of the
+applications C<Makefile>.
+
+=item B<--ldflags>
+
+Prints the linker flags (C<-L>) which are needed to link the application with
+the RPM library. The output is usually added to the C<LDFLAGS> variable of
+the applications C<Makefile>.
+
+=item B<--libs>
+
+Prints the library flags (C<-l>) which are needed to link the application with
+the RPM library. The output is usually added to the C<LIBS> variable of the
+applications C<Makefile>.
+
+=back
+
+=head1 EXAMPLE
+
+ CC       = `rpm-config --cc`
+ CPPFLAGS = `rpm-config --cppflags`
+ CFLAGS   = `rpm-config --cflags`
+ LDFLAGS  = `rpm-config --ldflags`
+ LIBS     = `rpm-config --libs`
+
+ all: foo
+
+ foo: foo.o
+     $(CC) $(LDFLAGS) -o foo foo.o $(LIBS)
+
+ foo.o: foo.c
+     $(CC) $(CPPFLAGS) $(CFLAGS) -o foo.o -c foo.c
+
+=head1 SEE ALSO
+
+rpm(1), cc(1).
+
+=head1 AUTHOR
+
+ Ralf S. Engelschall
+ rse@engelschall.com
+ www.engelschall.com
+
+=cut
+
