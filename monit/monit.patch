@@ -1,6 +1,6 @@
 Index: configure
---- configure.orig	2004-09-23 21:00:29 +0200
-+++ configure	2004-09-24 10:48:14 +0200
+--- configure.orig	2005-03-29 21:34:56 +0200
++++ configure	2005-03-30 09:48:57 +0200
 @@ -4004,6 +4004,7 @@
  
  
@@ -9,60 +9,68 @@ Index: configure
          alloca.h \
  	arpa/inet.h \
  	asm/page.h \
-Index: files.c
---- files.c.orig	2004-06-11 20:37:25 +0200
-+++ files.c	2004-09-24 10:48:14 +0200
-@@ -160,8 +160,8 @@
- 
- /**
-  * Search the system for the monit control file. Try first ~/.monitrc,
-- * if that fails try /etc/monitrc and finally ./monitrc.  Exit the
-- * application if the control file is not found.
-+ * if that fails try @l_prefix@/etc/monit/monitrc and finally ./monitrc.
-+ * Exit the application if the control file is not found.
-  * @return The location * of monits control file (monitrc)
-  */
- char *find_rcfile() {
-@@ -177,7 +177,7 @@
+Index: file.c
+--- file.c.orig	2005-01-28 21:19:14 +0100
++++ file.c	2005-03-30 09:55:42 +0200
+@@ -93,6 +93,9 @@
    }
-   
+   /* Set the location of the programs state file */
+   if(Run.statefile == NULL) {
++    if(!getuid())
++        snprintf(statefile, STRLEN, "%s/%s", MYSTATEDIR, MYSTATEFILE);
++    else
+     snprintf(statefile, STRLEN, "%s/.%s", Run.Env.home, MYSTATEFILE);
+     Run.statefile= xstrdup(statefile);
+   }
+@@ -155,12 +158,7 @@
+     return (rcfile);
+   }
    memset(rcfile, 0, STRLEN);
 -  snprintf(rcfile, STRLEN, "/etc/%s", MONITRC);
+-  if(File_exist(rcfile)) {
+-    return (rcfile);
+-  }
+-  memset(rcfile, 0, STRLEN);
+-  snprintf(rcfile, STRLEN, "/usr/local/etc/%s", MONITRC);
 +  snprintf(rcfile, STRLEN, "@l_prefix@/etc/monit/%s", MONITRC);
-   
-   if(exist_file(rcfile)) {
-     
-@@ -194,7 +194,7 @@
-     
+   if(File_exist(rcfile)) {
+     return (rcfile);
    }
-   
--  log("%s: Cannot find the control file at ~/.%s, /etc/%s or at ./%s \n",
-+  log("%s: Cannot find the control file at ~/.%s, @l_prefix@/etc/monit/%s or at ./%s \n",
-       prog, MONITRC, MONITRC, MONITRC);
-   
+@@ -170,8 +168,8 @@
+     return (rcfile);
+   }
+   log("%s: Cannot find the control file at "
+-      "~/.%s, /etc/%s, /usr/local/etc/%s or at ./%s \n",
+-      prog, MONITRC, MONITRC, MONITRC, MONITRC);
++      "~/.%s, @l_prefix@/etc/monit/%s, or at ./%s \n",
++      prog, MONITRC, MONITRC, MONITRC);
    exit(1);
+   
+ }
 Index: monit.1
---- monit.1.orig	2004-09-23 21:00:25 +0200
-+++ monit.1	2004-09-24 10:48:14 +0200
-@@ -301,7 +301,7 @@
+--- monit.1.orig	2005-03-29 21:34:53 +0200
++++ monit.1	2005-03-30 09:56:45 +0200
+@@ -301,8 +301,8 @@
  .IX Header "HOW TO MONITOR"
  monit is configured and controlled via a control file called
  \&\fBmonitrc\fR. The default location for this file is ~/.monitrc. If
--this file does not exist, monit will try /etc/monitrc and finally
-+this file does not exist, monit will try @l_prefix@/etc/monit/monitrc and finally
- \&./monitrc.
+-this file does not exist, monit will try /etc/monitrc, then
+-/usr/local/etc/monitrc and finally ./monitrc.
++this file does not exist, monit will try @l_prefix@/etc/monit/monitrc, then
++finally ./monitrc.
  .PP
  A monit control file consists of a series of service entries and
+ global option statements in a free\-format, token-oriented syntax.
 @@ -445,7 +445,7 @@
  .PP
  .Vb 2
- \&  # Run monit in standard run-levels
--\&  mo:2345:respawn:/usr/local/bin/monit -Ic /etc/monitrc
-+\&  mo:2345:respawn:/usr/local/bin/monit -Ic @l_prefix@/etc/monit/monitrc
+ \&  # Run monit in standard run\-levels
+-\&  mo:2345:respawn:/usr/local/bin/monit \-Ic /etc/monitrc
++\&  mo:2345:respawn:@l_prefix@/bin/monit \-Ic @l_prefix@/etc/monit/monitrc
  .Ve
  .PP
  After you have modified init's configuration file, you can run
-@@ -3000,7 +3000,7 @@
+@@ -3219,7 +3219,7 @@
  .IX Item "4. monit starts the node group"
  .PD
  .PP
@@ -71,16 +79,7 @@ Index: monit.1
  .PP
  This example describes a cluster with 2 nodes. Services running
  on Node 1 are in the group \fInode1\fR and Node 2 services are in
-@@ -3091,7 +3091,7 @@
- .PP
- .Vb 2
- \& #/etc/inittab
--\& mo:2345:respawn:/usr/local/bin/monit -d 10 -c /etc/monitrc -g local
-+\& mo:2345:respawn:/usr/local/bin/monit -d 10 -c @l_prefix@/etc/monit/monitrc -g local
- .Ve
- .PP
- \&\fBheartbeat:  \f(BI/etc/ha.d/haresources\fB\fR
-@@ -3167,9 +3167,9 @@
+@@ -3386,9 +3386,9 @@
  \&\fI~/.monitrc\fR  
     Default run control file
  .PP
@@ -92,7 +91,7 @@ Index: monit.1
     file will be used instead.
  .PP
  \&\fI./monitrc\fR  
-@@ -3182,14 +3182,10 @@
+@@ -3401,14 +3401,10 @@
     Lock file to help prevent concurrent runs (non\-root
     mode).
  .PP
@@ -108,22 +107,21 @@ Index: monit.1
  \&\fI~/.monit.state\fR  
     monit save its state to this file and utilize 
     information found in this file to recover from 
-Index: sendmail.c
---- sendmail.c.orig	2004-07-15 21:08:09 +0200
-+++ sendmail.c	2004-09-24 10:48:14 +0200
-@@ -144,7 +144,7 @@
-     do_send(&S, "\r\n");
-     do_send(&S, "%s\r\n", m->message);
-     if(m->opt_message) {
--      do_send(&S, "%s\r\n", m->opt_message);
-+      do_send(&S, "\r\n%s\r\n", m->opt_message);
-     }
-     do_send(&S, ".\r\n");
-     do_status(&S);
+Index: monitor.h
+--- monitor.h.orig	2005-02-24 21:44:00 +0100
++++ monitor.h	2005-03-30 09:49:22 +0200
+@@ -76,6 +76,7 @@
+ #define MYPIDMASK          0122
+ #define MYPIDDIR           PIDDIR
+ #define MYPIDFILE          "monit.pid"
++#define MYSTATEDIR         PIDDIR
+ #define MYSTATEFILE        "monit.state"
+ 
+ #define LOCALHOST          "localhost"
 Index: process/sysdep_LINUX.c
---- process/sysdep_LINUX.c.orig	2004-09-11 21:07:35 +0200
-+++ process/sysdep_LINUX.c	2004-10-11 17:17:45 +0200
-@@ -70,6 +70,8 @@
+--- process/sysdep_LINUX.c.orig	2005-02-20 10:23:50 +0100
++++ process/sysdep_LINUX.c	2005-03-30 09:49:22 +0200
+@@ -74,6 +74,8 @@
  #include <glob.h>
  #endif
  
@@ -132,33 +130,15 @@ Index: process/sysdep_LINUX.c
  #include "monitor.h"
  #include "process.h"
  #include "process_sysdep.h"
-Index: monitor.h
---- monitor.h.orig	2004-09-10 21:13:58 +0200
-+++ monitor.h	2004-12-07 18:54:11 +0100
-@@ -71,6 +71,7 @@
- #define MYPIDMASK          0122
- #define MYPIDDIR           PIDDIR
- #define MYPIDFILE          "monit.pid"
-+#define MYSTATEDIR         PIDDIR
- #define MYSTATEFILE        "monit.state"
- 
- #define LOCALHOST          "localhost"
-Index: files.c
---- files.c.orig	2004-12-07 18:51:17 +0100
-+++ files.c	2004-12-07 18:55:04 +0100
-@@ -102,7 +102,15 @@
-   /* Set the location of the programs state file */
-   if(Run.statefile == NULL) {
- 
-+    if(! getuid()) {
-+
-+      snprintf(statefile, STRLEN, "%s/%s", MYSTATEDIR, MYSTATEFILE);
-+
-+    } else {
-+
-     snprintf(statefile, STRLEN, "%s/.%s", Run.Env.home, MYSTATEFILE);
-+
-+    }
-     
-     Run.statefile= xstrdup(statefile);
- 
+Index: sendmail.c
+--- sendmail.c.orig	2005-02-20 00:52:19 +0100
++++ sendmail.c	2005-03-30 09:49:22 +0200
+@@ -140,7 +140,7 @@
+     do_send(&S, "\r\n");
+     do_send(&S, "%s\r\n", m->message);
+     if(m->opt_message) {
+-      do_send(&S, "%s\r\n", m->opt_message);
++      do_send(&S, "\r\n%s\r\n", m->opt_message);
+     }
+     do_send(&S, ".\r\n");
+     do_status(&S);

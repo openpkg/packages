@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      4.4
-Release:      20041207
+Version:      4.5
+Release:      20050330
 
 #   package options
 %option       with_fsl   yes
@@ -79,7 +79,7 @@ AutoReqProv:  no
     %setup -q
     %patch -p0
     %{l_shtool} subst %{l_value -s -a} \
-        files.c monit.1
+        file.c monit.1
     %{l_shtool} subst \
         -e 's;piddir=;dummy=;g' \
         configure
