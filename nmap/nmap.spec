@@ -23,9 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_real 3.00
-%define       V_here 3.00
-
 #   package information
 Name:         nmap
 Summary:      Network Mapping Tool
@@ -35,17 +32,17 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
-Version:      %{V_here}
-Release:      20020801
+Version:      3.20
+Release:      20030319
 
 #   list of sources
-Source0:      http://www.insecure.org/nmap/dist/nmap-%{V_real}.tgz
+Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,15 +58,16 @@ AutoReqProv:  no
     supported, including the Sharp Zaurus and the iPAQ.
 
 %prep
-    %setup -q -n nmap-%{V_real}
+    %setup -q
 
 %build
-    %{l_shtool} subst -e "s;nmapfe;;g" configure
-    %{l_shtool} subst -e "s;nmapfe/nmapfe;;g" Makefile.in
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --without-nmapfe
     %{l_make} %{l_mflags -O}
 
 %install
