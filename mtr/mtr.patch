@@ -22,3 +22,19 @@ Index: raw.c
  #include <sys/socket.h>
  #include <netinet/in.h>
  #include <arpa/inet.h>
+Index: mtr.c
+--- mtr.c.orig	2004-04-01 15:33:27.000000000 +0200
++++ mtr.c	2004-06-25 14:58:34.682013000 +0200
+@@ -348,7 +348,11 @@
+ #endif
+    
+   if (host == NULL) {
+-    host = gethostbyname2(Hostname, af);
++#if (defined(__sun) && defined(__SVR4))
++          host = gethostbyname(Hostname);
++#else
++          host = gethostbyname2(Hostname, af);
++#endif
+   }
+   
+   if(host == NULL) {
