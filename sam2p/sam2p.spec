@@ -23,8 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: C++ code broken under GCC 3.4 -- please help out and fix!
-
 #   package information
 Name:         sam2p
 Summary:      Bitmap Image to PDF/PS Conversion
@@ -35,12 +33,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.43
-Release:      20040920
+Version:      0.44
+Release:      20050115
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sam2p/sam2p-%{version}.tar.gz
-Source1:      Makedep
 Patch0:       sam2p.patch
 
 #   build information
@@ -88,12 +85,7 @@ AutoReqProv:  no
         --enable-zip \
         --enable-fax \
         --enable-gif
-
-    #   the ccdep script run by configure relies on specific behaviour
-    #   of gcc2, as a workaround we provide a static file
-    cp %{SOURCE Makedep} .
-
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
