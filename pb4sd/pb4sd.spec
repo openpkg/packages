@@ -42,8 +42,8 @@ Source1:      rc.pb4sd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-db
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-db, POP
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-db, perl-sys
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-db, perl-sys, POP
 AutoReq:      no
 AutoReqProv:  no
 
