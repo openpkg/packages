@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      0.38
-Release:      20030108
+Release:      20030117
 
 #   list of sources
 Source0:      ftp://ftp.pangeia.com.br/pub/seg/pac/chkrootkit-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       chkrootkit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021218, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20021218, make, gcc
 PreReq:       OpenPKG, openpkg >= 20021218
 AutoReq:      no
 AutoReqProv:  no
