@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
-Version:      3.1.6
-Release:      20030828
+Version:      3.1.7
+Release:      20040108
 
 #   list of sources
 Source0:      ftp://ftp.ncftp.com/ncftp/ncftp-%{version}-src.tar.gz
