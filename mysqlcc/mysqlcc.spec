@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      0.9.4
-Release:      20031216
+Release:      20040124
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQLCC/mysqlcc-%{version}-src.tar.gz
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, make, gcc
 PreReq:       OpenPKG, openpkg >= 20030909, X11
-BuildPreReq:  mysql, qt, zlib
-PreReq:       mysql, qt, zlib
+BuildPreReq:  mysql >= 4.0.0, qt, zlib
+PreReq:       mysql >= 4.0.0, qt, zlib
 AutoReq:      no
 AutoReqProv:  no
 
