@@ -123,7 +123,7 @@ AutoReqProv:  no
     #   create still missing directories
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/apt/scripts \
-        $RPM_BUILD_ROOT%{l_prefix}/var/apt/lib/lists/partial
+        $RPM_BUILD_ROOT%{l_prefix}/var/apt/lib/lists/partial \
         $RPM_BUILD_ROOT%{l_prefix}/var/apt/cache/archives/partial
 
     #   install pre-generated manual pages
