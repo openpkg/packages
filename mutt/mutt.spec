@@ -40,7 +40,7 @@ Distribution: OpenPKG [REL]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20020104
+Release:      20020118
 
 #   list of sources
 Source0:      ftp://ftp.mutt.org/pub/mutt/mutt-%{V_mutt}i.tar.gz
