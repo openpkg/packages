@@ -55,7 +55,7 @@ AutoReqProv:  no
 %description
      FlexeLint is a flexible C/C++ source code checker. It thoroughly
      checks C/C++ source code for bugs, glitches, inconsistencies,
-     nonportable constructs, and much more.
+     unportable constructs, and much more.
 
 %track
     prog flexelint = {
