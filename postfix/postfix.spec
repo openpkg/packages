@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20041023
+Release:      20041206
 
 #   package options
 %option       with_fsl       yes
@@ -258,6 +258,9 @@ Conflicts:    exim, sendmail, ssmtp
     CCARGS="$CCARGS -DFD_SETSIZE=%{with_fdsetsize}"
 %endif
 %endif
+    case "%{l_platform -t}" in
+        *-sunos* ) AUXLIBS="$AUXLIBS -lrt" ;;
+    esac
     %{l_make} %{l_mflags} makefiles \
         CC="%{l_cc}" CCARGS="$CCARGS" AUXLIBS="$AUXLIBS"
 
