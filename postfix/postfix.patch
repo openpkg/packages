@@ -1,35 +1,9 @@
-This patch drops the deprecated OpenLDAP API. 
-
---- src/util/dict_ldap.c.dist	Wed Apr  2 17:31:29 2003
-+++ src/util/dict_ldap.c	Wed Apr  2 17:37:22 2003
-@@ -400,20 +400,6 @@
- 			     myname, dict_ldap->ldapsource);
- 	    }
- 	}
--#else
--
--	rc = ldap_enable_cache(dict_ldap->ld, dict_ldap->cache_expiry,
--			       dict_ldap->cache_size);
--	if (rc != LDAP_SUCCESS) {
--	    msg_warn
--		("%s: Unable to configure cache for %s: %d (%s) -- continuing",
--		 myname, dict_ldap->ldapsource, rc, ldap_err2string(rc));
--	} else {
--	    if (msg_verbose)
--		msg_info("%s: Caching enabled for %s",
--			 myname, dict_ldap->ldapsource);
--	}
--
- #endif
-     }
-     if (msg_verbose)
-
 https://rt.openpkg.org/Ticket/Display.html?id=285
     USE_SOFTLIMITONLY kludge
 
 Index: src/util/file_limit.c
---- src/util/file_limit.c.orig	2000-08-22 23:44:44.000000000 +0200
-+++ src/util/file_limit.c	2003-10-28 11:11:47.000000000 +0100
+--- src/util/file_limit.c.orig	2003-10-22 20:48:36.000000000 +0200
++++ src/util/file_limit.c	2004-04-23 08:52:51.000000000 +0200
 @@ -80,12 +80,21 @@
  void    set_file_limit(off_t limit)
  {
@@ -52,10 +26,9 @@ Index: src/util/file_limit.c
      if (setrlimit(RLIMIT_FSIZE, &rlim) < 0)
  	msg_fatal("setrlimit: %m");
  #ifdef SIGXFSZ
-
 Index: src/util/msg_syslog.c
---- src/util/msg_syslog.c.orig	2003-09-14 03:34:33.000000000 +0200
-+++ src/util/msg_syslog.c	2003-10-28 11:14:00.000000000 +0100
+--- src/util/msg_syslog.c.orig	2004-01-04 17:14:58.000000000 +0100
++++ src/util/msg_syslog.c	2004-04-23 08:52:51.000000000 +0200
 @@ -50,6 +50,11 @@
  #include <syslog.h>
  #include <string.h>
@@ -104,4 +77,3 @@ Index: src/util/msg_syslog.c
  }
  
  /* msg_syslog_init - initialize */
-

@@ -23,8 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: SSL/TLS support broken until updated patch for 2.1.0 is released
+
 #   package versions
-%define       V_postfix      2.0.19
+%define       V_postfix      2.1.0
 %define       V_tls          0.8.16-2.0.18-0.9.7c
 %define       V_pflogsumm    1.1.0
 %define       V_whoson       2.0.0.2
@@ -40,7 +42,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20040313
+Release:      20040423
 
 #   package options
 %option       with_fsl       yes
@@ -151,18 +153,16 @@ Conflicts:    exim, sendmail, ssmtp
     %setup -q -T -D -a 2
     %setup -q -T -D -a 4
 
-    #   apply SSL/TLS patch
+    #   apply vendor SSL/TLS patch
 %if "%{with_ssl}" == "yes"
     %{l_patch} -p1 <pfixtls-%{V_tls}/pfixtls.diff
 %endif
 
-    #   apply OpenLDAP API patch
+    #   apply OpenPKG patches
     %patch -p0
-
-    #   apply pflogsumm patch
     ( cd pflogsumm-%{V_pflogsumm} && %{l_patch} -p0 <%{PATCH1} ) || exit $?
 
-    #   apply WHOSON patch
+    #   apply vendor WHOSON patch
 %if "%{with_whoson}" == "yes"
     %patch -p0 -P 2
 %endif
@@ -278,8 +278,8 @@ Conflicts:    exim, sendmail, ssmtp
        $RPM_BUILD_ROOT%{l_prefix}/sbin/postfix-install
     ( cd $RPM_BUILD_ROOT%{l_prefix}/etc/postfix
       %{l_shtool} mkdir -f -p -m 755 sample
-      for cfg in access aliases canonical pcre_table regexp_table \
-                 relocated sample-* transport virtual \
+      for cfg in access aliases canonical header_checks \
+                 relocated transport virtual \
                  main.cf master.cf main.cf.default; do
           mv $cfg sample/
       done
@@ -307,7 +307,7 @@ Conflicts:    exim, sendmail, ssmtp
       %{l_shtool} install -c -m 644 \
           pflogsumm.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     ) || exit $?
-    %{l_shtool} install -c -m 750 \
+    %{l_shtool} install -c -m 755 \
         -e 's;^#!/usr/bin/perl;#!%{l_prefix}/bin/perl;' \
         -e 's;/usr/sbin/postconf;%{l_prefix}/sbin/postconf;' \
         %{SOURCE qshape} $RPM_BUILD_ROOT%{l_prefix}/sbin/
@@ -338,7 +338,6 @@ Conflicts:    exim, sendmail, ssmtp
         '%config %attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/postfix/*' \
         '%attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/postfix/*' \
         '%attr(2755,%{l_musr},%{l_rgrp}) %{l_prefix}/sbin/{postdrop,postqueue}' \
-        '%attr(0750,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/qshape' \
         '%dir %attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/postfix' \
         '%dir %attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/var/postfix' \
         '%dir %attr(-,%{l_musr},%{l_rgrp}) %{l_prefix}/var/postfix/{maildrop,public}'
