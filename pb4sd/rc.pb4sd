@@ -32,6 +32,7 @@
 
 %start -u @l_susr@
     rcService pb4sd enable yes || exit 0
+    rcService pb4sd active no && exit 0
     pb4sd_popserver="${POP_type:-qpopper}"
     pb4sd_infile="${POP_logfile:-@l_prefix@/var/qpopper/qpopper.log}"
     @l_prefix@/sbin/pb4sd \
@@ -46,14 +47,24 @@
 
 %stop -u @l_susr@
     rcService pb4sd enable yes || exit 0
+    rcService pb4sd active no && exit 0
     pb4sd_signal TERM
+
+%restart -u @l_susr@
+    rcService pb4sd enable yes || exit 0
+    rcService pb4sd active no && exit 0
+    rc pb4sd stop
+    sleep 2
+    rc pb4sd start
 
 %daily -u @l_susr@
     rcService pb4sd enable yes || exit 0
+
+    #   rotate logfile
     shtool rotate -f \
         -n ${pb4sd_log_numfiles} -s ${pb4sd_log_minsize} -d \
-        -z ${pb4sd_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
+        -z ${pb4sd_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${pb4sd_log_prolog}" \
-        -E "${pb4sd_log_epilog}" \
+        -E "${pb4sd_log_epilog} && rc pb4sd restart" \
         ${pb4sd_logfile}
 

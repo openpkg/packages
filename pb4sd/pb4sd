@@ -16,7 +16,7 @@ use Fcntl ':flock';
 use POSIX qw(getpid setsid);
 use IO;
 
-#   logfile parsing patters
+#   logfile parsing patterns
 my $pattern = {
     #   QPopper 4.0.x (OpenPKG)
     'qpopper' => 
