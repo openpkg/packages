@@ -88,3 +88,9 @@ if [ ! -f $HOME/.wine/system.reg ]; then
     $l_prefix/bin/regedit $l_prefix/share/wine/winedefault.reg
 fi
 
+#   run an initial Windows application for enforcing the
+#   a default registry entries
+echo "++ running WINE configuration utility"
+echo "   (be patient, it enforces font scanning)"
+$l_prefix/bin/winecfg
+
