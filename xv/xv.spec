@@ -1,0 +1,107 @@
+##
+##  xv.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         xv
+Summary:      X Window System Graphics Viewer
+URL:          http://www.trilon.com/xv/
+Vendor:       John Bradley
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        XWindow
+License:      XV
+Version:      3.10a
+Release:      20020809
+
+#   list of sources
+Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.tar.gz
+Patch0:       ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.JPEG-patch
+Patch1:       xv.patch
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, jpeg
+PreReq:       OpenPKG, openpkg >= 20020206, X11, gzip, jpeg
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    XV is an interactive image manipulation program for the X Window
+    System. It can operate on images in the GIF, JPEG, TIFF, PBM, PGM,
+    PPM, XPM, X11 bitmap, Sun Rasterfile, Targa, RLE, RGB, BMP, PCX, FITS,
+    and PM formats on all known types of X displays. It can generate
+    PostScript files, and if you have ghostscript (version 2.6 or above)
+    installed on your machine, it can also display them.
+
+    This OpenPKG copy of xv is patched for use with version 6 of the
+    Independent JPEG Group's JPEG library.
+
+%prep
+    %setup0 -q
+    %patch0 -p0
+    %patch1 -p1
+    %{l_shtool} subst -e 's;#undef USE_GUNZIP;#define USE_GUNZIP;' \
+                      -e 's;#    define GUNZIP "/usr/local/bin/gunzip -q";#define GUNZIP "%{l_prefix}/bin/gunzip -q";' config.h
+
+%build
+    #   fix braindead FreeBSD
+    CCHACK="-O"
+    case "%{l_target}" in
+        *-freebsd*)CCHACK="-O -I/usr/X11R6/include/ -L/usr/X11R6/lib/";;
+    esac
+
+    #   build XV
+    %{l_make} %{l_mflags} \
+        JPEGINC=-I%{l_prefix}/include \
+        JPEGLIB=%{l_prefix}/lib/libjpeg.a \
+        CCOPTS="$CCHACK"
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+
+    #   create hierarchy
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/share \
+        $RPM_BUILD_ROOT%{l_prefix}/share/%name \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+
+    #   install XV
+    %{l_make} %{l_mflags} install \
+        BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
+        LIBDIR=$RPM_BUILD_ROOT%{l_prefix}/share/%name \
+        MANSUF=1 MANDIR=$RPM_BUILD_ROOT%{l_prefix}/man/man1
+
+    #   strip binaries
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
