@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      0.14.2
-Release:      20040918
+Release:      20041002
 
 #   list of sources
 Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz
@@ -63,12 +63,15 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    ( echo "ac_cv_func_gss_init_sec_context=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags libxml2}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lgetopt" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-ssl \
         --with-included-neon \
