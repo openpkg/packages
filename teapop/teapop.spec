@@ -48,7 +48,6 @@ PreReq:       OpenPKG, openpkg >= 20020206, fsl >= 1.0.6
 AutoReq:      no
 AutoReqProv:  no
 Provides:     POP
-Conflicts:    qpopper
 
 %description
     Teapop is an RFC1939 and RFC2449 compliant POP3-server, which is quickly

@@ -56,7 +56,6 @@ PreReq:       PAM
 AutoReq:      no
 AutoReqProv:  no
 Provides:     POP
-Conflicts:    teapop
 
 %description
     Qualcom Popper is a full-featured POP3 daemon.
