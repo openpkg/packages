@@ -24,7 +24,7 @@
 ##  
 
 #   versions of individual parts
-%define       V_info              1.09
+%define       V_info              1.10
 %define       V_size              2.99
 
 #   package information
@@ -36,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020517
-Release:      20020517
+Version:      20020528
+Release:      20020528
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_info}.tar.gz
