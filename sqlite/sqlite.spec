@@ -23,17 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%ifndef       with_utf8
-%define       with_utf8            no
-%endif
-%ifndef       with_assert
-%define       with_assert          no
-%endif
-%ifndef       with_readline
-%define       with_readline        no
-%endif
-
 #   package information
 Name:         sqlite
 Summary:      SQL Lite
@@ -44,7 +33,12 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      PD
 Version:      2.7.5
-Release:      20021228
+Release:      20030115
+
+#   package options
+%option       with_utf8            no
+%option       with_assert          no
+%option       with_readline        no
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/sqlite/sqlite-%{version}.tar.gz
@@ -52,8 +46,8 @@ Source0:      http://www.hwaci.com/sw/sqlite/sqlite-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021020
-PreReq:       OpenPKG, openpkg >= 20021020
+BuildPreReq:  OpenPKG, openpkg >= 20030114
+PreReq:       OpenPKG, openpkg >= 20030114
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline
 %endif

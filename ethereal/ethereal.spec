@@ -23,17 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%ifndef       with_zlib
-%define       with_zlib    no
-%endif
-%ifndef       with_openssl
-%define       with_openssl no
-%endif
-%ifndef       with_snmp
-%define       with_snmp    no
-%endif
-
 #   package information
 Name:         ethereal
 Summary:      Graphical Realtime Network Protocol Analyzer
@@ -46,6 +35,11 @@ License:      GPL
 Version:      0.9.8
 Release:      20030115
 
+#   package options
+%option       with_zlib    no
+%option       with_openssl no
+%option       with_snmp    no
+
 #   list of sources
 Source0:      http://www.ethereal.com/distribution/ethereal-%{version}.tar.bz2
 Patch0:       ethereal.patch
@@ -53,8 +47,8 @@ Patch0:       ethereal.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, glib, gtk, libpcap, gcc, make, perl, sed
-PreReq:       OpenPKG, openpkg >= 20020206, glib, gtk, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20030114, glib, gtk, libpcap, gcc, make, perl, sed
+PreReq:       OpenPKG, openpkg >= 20030114, glib, gtk, libpcap
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
