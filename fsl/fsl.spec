@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      MIT-style
-Version:      1.0.2
-Release:      20020814
+Version:      1.0.3
+Release:      20020907
 
 #   package options
 %ifndef       with_fsl_debug
