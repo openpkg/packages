@@ -33,10 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.1.2
-Release:      20030507
+Release:      20030508
 
 #   list of sources
-Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.gz
+Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -92,11 +92,15 @@ AutoReqProv:  no
 
     #   special trolltech configuration
     echo "yes" | ./configure \
+        -platform $oscomp \
         -prefix %{l_prefix} \
         -docdir %{l_prefix}/share/qt/doc \
         -datadir %{l_prefix}/share/qt/data \
-        -static -qt-gif -qt-zlib -platform $oscomp \
-        -stl -qt-libpng -qt-libjpeg -qt-libmng -no-xft
+        -release -static -stl -sm -qt-zlib \
+        -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
+        -no-nis -no-cups -no-nas-sound -no-xinerama \
+        -no-xrender -no-xft -no-tablet -no-xkb \
+        -no-thread
 
     #   set $HOME to a writable directory for qsettings
     HOME=$PWD
@@ -104,13 +108,17 @@ AutoReqProv:  no
         MAKE="%{l_make} %{l_mflags -O}" \
         symlinks src-qmake src-moc sub-src sub-tools
 
-    #   run configure a second time to get threaded libs, too
+    #   run configure a second time to get threaded libs as well
     echo "yes" | ./configure \
+        -platform $oscomp \
         -prefix %{l_prefix} \
         -docdir %{l_prefix}/share/qt/doc \
         -datadir %{l_prefix}/share/qt/data \
-        -static -qt-gif -qt-zlib -platform $oscomp \
-        -thread -stl -qt-libpng -qt-libjpeg -qt-libmng -no-xft
+        -release -static -stl -sm -qt-zlib \
+        -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
+        -no-nis -no-cups -no-nas-sound -no-xinerama \
+        -no-xrender -no-xft -no-tablet -no-xkb \
+        -thread
 
     #   make our targets a second time to get threaded libs, too
     %{l_make} %{l_mflags -O} \
