@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      21.3
-Release:      20040305
+Release:      20040604
 
 #   package options
 %option       with_x11       no
@@ -56,7 +56,7 @@ Patch0:       emacs.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, texinfo
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, binutils, texinfo
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
