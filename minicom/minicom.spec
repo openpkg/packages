@@ -100,14 +100,22 @@ AutoReqProv:  no
 
     #   add configuration files
     %{l_shtool} install -c -m 644 \
+        -e 's;^ALL;#ALL;' \
         doc/minicom.users $RPM_BUILD_ROOT%{l_prefix}/etc/minicom/
+    echo "root" >>$RPM_BUILD_ROOT%{l_prefix}/etc/minicom/minicom.users
     %{l_shtool} install -c -m 644 \
         doc/minirc.dfl $RPM_BUILD_ROOT%{l_prefix}/etc/minicom/
 
     #   determine installation files
+    attr="4755,uucp,%{l_mgrp}" 
+    case "%{l_target}" in
+        *-freebsd* ) attr="6755,uucp,dialer" ;;
+        *-linux*   ) attr="2755,%{l_musr},`ls -l /dev/ttyS0 | awk '{print $4;}'`" ;;
+        *-solaris* ) attr="4755,uucp,%{l_mgrp}" ;;
+    esac
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/minicom'
+        "%attr($attr) %{l_prefix}/bin/minicom"
 
 %files -f files
 
