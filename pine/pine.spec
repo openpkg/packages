@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_here    4.58L
-%define       V_real    4.58
+%define       V_here    4.60L
+%define       V_real    4.60
 
 #   package information
 Name:         pine
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Mail
 License:      Free but restricted
 Version:      %{V_here}
-Release:      20040207
+Release:      20040511
 
 #   package options
 %option       with_ssl  no
