@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      no restrictions
 Version:      1.10
-Release:      20020405
+Release:      20020815
 
 #   list of sources
 Source0:      http://www.atstake.com/research/tools/nc110.tgz
@@ -42,7 +42,7 @@ Source1:      nc.1
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
