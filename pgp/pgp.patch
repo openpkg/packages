@@ -577,3 +577,15 @@
  typedef long		PGPInt64;
  #define PGP_HAVE64	1
  
+--- libs/pgpcdk/priv/networklib/pgpsockets/common/pgpSockets.c.orig	1999-08-04 20:36:04.000000000 +0200
++++ libs/pgpcdk/priv/networklib/pgpsockets/common/pgpSockets.c	2004-02-09 09:19:17.000000000 +0100
+@@ -42,7 +42,9 @@
+ #if PGP_UNIX_LINUX || PGP_UNIX_HPUX || PGP_UNIX_AIX
+ int gethostname (char * name, size_t namelen);
+ #else
++#if !defined(__FreeBSD__)
+ int gethostname (char * name, int namelen);
++#endif
+ #endif /* PGP_UNIX_LINUX */
+ #endif
+ 
