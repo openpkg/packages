@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_openpkg 5.0.3.2
+%define       V_dist    5_0_3_2
+
 #   package information
 Name:         dss
 Summary:      Darwin Streaming Server
@@ -33,11 +37,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Video
 License:      APSL
-Version:      5.0.1.1
-Release:      20040304
+Version:      %{V_openpkg}
+Release:      20050302
 
 #   list of sources
-Source0:      http://www.opensource.apple.com/projects/streaming/release/DarwinStreamingSrc%{version}.zip
+Source0:      http://www.opensource.apple.com/projects/streaming/release/DSS-v%{V_dist}.zip
 Source1:      rc.dss
 %NoSource     0
 
@@ -57,16 +61,16 @@ AutoReqProv:  no
 
 %track
     prog dss = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://developer.apple.com/darwin/projects/streaming/
-        regex     = DarwinStreamingSrc(__VER__)\.zip
+        regex     = DSS-v(__VER__)\.zip
     }
 
 %prep
     #   bunch of crap to handle zip format
-    rm -rf DarwinStreamingSrc%{version}
+    rm -rf DSS-v%{V_dist}
     %{l_prefix}/bin/unzip -x %{SOURCE0}
-    %setup -T -D -n DarwinStreamingSrc%{version}
+    %setup -T -D -n DSS-v%{V_dist}
 
     #   just a few corrections to source files
     %{l_shtool} subst \
@@ -224,11 +228,11 @@ AutoReqProv:  no
         CommonUtilitiesLib \
         QTFileLib \
         . \
-        APIModules/QTSSRefMovieModule \
         APIModules/QTSSDemoAuthorizationModule.bproj \
         APIModules/QTSSRawFileModule.bproj \
+        APIModules/QTSSRefMovieModule \
         APIModules/QTSSSpamDefenseModule.bproj \
-        APIModules/QTSSHomeDirectoryModule \
+        HTTPUtilitiesLib \
         StreamingProxy.tproj \
         qtpasswd.tproj \
         PlaylistBroadcaster.tproj \
@@ -238,9 +242,9 @@ AutoReqProv:  no
         QTFileTools/QTFileTest.tproj \
         QTFileTools/QTRTPFileTest.tproj \
         QTFileTools/QTRTPGen.tproj \
-        QTFileTools/QTSDPGen.tproj \
         QTFileTools/QTSampleLister.tproj \
-        QTFileTools/QTTrackInfo.tproj; \
+        QTFileTools/QTSDPGen.tproj \
+        QTFileTools/QTTrackInfo.tproj
     do
         ( cd $dir && %{l_make} %{l_mflags -O} -f Makefile.POSIX ) || exit $?
     done
