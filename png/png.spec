@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      BSD
-Version:      1.2.6
-Release:      20040816
+Version:      1.2.7
+Release:      20040912
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
