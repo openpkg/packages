@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD-style
 Version:      3.17.1
-Release:      20040221
+Release:      20040508
 
 #   package options
 %option       with_perl   no
@@ -94,11 +94,14 @@ AutoReqProv:  no
         --with-mantype=man \
         --disable-shared
     %{l_make} %{l_mflags -O}
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg -d perl/Spread prepare configure build
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
 %if "%{with_perl}" == "yes"
-    %{l_prefix}/bin/perl-openpkg -d perl/Spread prepare configure build install
+    %{l_prefix}/bin/perl-openpkg -d perl/Spread install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
 %else
     >perl-openpkg-files
