@@ -2,6 +2,8 @@
 2004
 ====
 
+20040221 written manual page for "openpkg uuid"
+20040221 implemented "openpkg man" command for reading tool chain command manual pages
 20040220 fix "openpkg rpm-config --version" output
 20040220 cleanup displayed messages and do not display error message on failed commands
 20040218 upgraded to GNU shtool 2.0b1

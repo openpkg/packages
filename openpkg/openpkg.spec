@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040220
+%define       V_openpkg  20040221
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -131,6 +131,8 @@ Source59:     openpkg.pod
 Source60:     openpkg.1
 Source61:     install.sh
 Source62:     man.sh
+Source63:     uuid.pod
+Source64:     uuid.8
 
 #   build information
 Prefix:       %{l_prefix}
@@ -935,6 +937,8 @@ Provides:     openpkg = 1.3.1-1.3.1
         <`SOURCE uuid.sh` >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/uuid
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/uuid
     sed -e "s;@l_prefix@;%{l_prefix};g" \
+        <`SOURCE uuid.8` >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/uuid.8
+    sed -e "s;@l_prefix@;%{l_prefix};g" \
         -e "s;@l_musr@;%{l_musr};g" \
         -e "s;@l_mgrp@;%{l_mgrp};g" \
         <`SOURCE rpmdb` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmdb
@@ -1173,6 +1177,7 @@ Provides:     openpkg = 1.3.1-1.3.1
     %dir %{l_prefix}/libexec
     %dir %{l_prefix}/libexec/openpkg
     %{l_prefix}/libexec/openpkg/uuid
+    %{l_prefix}/libexec/openpkg/uuid.8
     %{l_prefix}/libexec/openpkg/man
     %{l_prefix}/libexec/openpkg/install
     %{l_prefix}/libexec/openpkg/lsync
