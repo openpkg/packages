@@ -15,6 +15,7 @@
     postgresql_log_numfiles="10"
     postgresql_log_minsize="1M"
     postgresql_log_complevel="9"
+    postgresql_pgpool="no"
 
 %common
     postgresql_opts="-i -h $postgresql_socket_inet -k $postgresql_socket_unix"
@@ -34,16 +35,22 @@
     rcService postgresql enable yes || exit 0
     rcService postgresql active yes && exit 0
     @l_prefix@/bin/pg_ctl start -l $postgresql_log_file -D $postgresql_datadir -o "$postgresql_opts"
+    rcVarIsYes postgresql_pgpool && @l_prefix@/bin/pgpool
 
 %stop -p 400 -u @l_rusr@
     rcService postgresql enable yes || exit 0
     rcService postgresql active no  && exit 0
     @l_prefix@/bin/pg_ctl stop -l $postgresql_log_file -D $postgresql_datadir -m $postgresql_shut_mode
+    rcVarIsYes postgresql_pgpool && @l_prefix@/bin/pgpool stop
 
 %restart -p 400 -u @l_rusr@
     rcService postgresql enable yes || exit 0
     rcService postgresql active no  && exit 0
     @l_prefix@/bin/pg_ctl restart -l $postgresql_log_file -D $postgresql_datadir -o "$postgresql_opts" -m $postgresql_shut_mode
+    if rcVarIsYes postgresql_pgpool; then
+        @l_prefix@/bin/pgpool stop
+        @l_prefix@/bin/pgpool
+    fi
 
 %reload -p 400 -u @l_rusr@
     rcService postgresql enable yes || exit 0
@@ -52,8 +59,6 @@
 
 %daily -u @l_rusr@
     rcService postgresql enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${postgresql_log_numfiles} -s ${postgresql_log_minsize} -d \
         -z ${postgresql_log_complevel} -m 600 -o @l_rusr@ -g @l_rgrp@ \
