@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
-Version:      3.03
-Release:      20030811
+Version:      3.04rc1
+Release:      20031123
 
 #   package options
 %option       with_fsl yes
@@ -78,14 +78,15 @@ AutoReqProv:  no
         -e 's;^\(#define[ 	]*DEFAULT_PIDFILE\)[ 	].*$;\1 "%{l_prefix}/var/sophie/sophie.pid";' \
         -e 's;^\(#define[ 	]*DEFAULT_SOCKETFILE\)[ 	].*$;\1 "%{l_prefix}/var/sophie/sophie.sock";' \
         sophie.h
+    case "%{l_platform -t}" in
+        *-freebsd* ) %{l_shtool} subst -e 's; -lrt;;' configure ;;
+    esac
 
 %build
     LD_LIBRARY_PATH="%{l_prefix}/lib/sav:${LD_LIBRARY_PATH-/usr/lib}"
     export LD_LIBRARY_PATH
     CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
