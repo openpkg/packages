@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Archiver
 License:      GPL
-Version:      4.3.77
-Release:      20041021
+Version:      4.3.78
+Release:      20050124
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/sharutils/%{version}/sharutils-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/sharutils/REL-%{version}/sharutils-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
