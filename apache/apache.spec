@@ -182,7 +182,7 @@ PreReq:       perl
 %if "%{with_mod_php}" == "yes"
 BuildPreReq:  gcc, sed, flex, bison
 %if "%{with_mod_php_mysql}" == "yes"
-BuildPreReq:  mysql
+BuildPreReq:  MYSQL
 %endif
 %if "%{with_mod_php_gd}" == "yes"
 BuildPreReq:  GD, jpeg, png
@@ -242,7 +242,7 @@ BuildPreReq:  GD
 BuildPreReq:  jpeg
 %endif
 %if "%{with_mod_php3_mysql}" == "yes"
-BuildPreReq:  mysql
+BuildPreReq:  MYSQL
 %endif
 %if "%{with_mod_php3_openssl}" == "yes"
 BuildPreReq:  openssl
