@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
-Version:      1.3.2
-Release:      20031012
+Version:      1.4.1
+Release:      20031208
 
 #   list of sources
 Source0:      http://mozdev.mirrors.nyphp.org/mozplugger/mozplugger-%{version}.tar.gz
@@ -58,6 +58,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n mozplugger-%{version}
     %patch -p0
+    exit 0
     %{l_shtool} subst \
         %{l_value -s l_prefix} \
         mozplugger.c
