@@ -25,10 +25,10 @@
 
 #   package versions
 %define       V_openpkg    1.3.1
-%define       V_sol_dist   1_3_1_10
-%define       V_sol_fsys   1_3_1_10
-%define       V_lnx_dist   1_3_1_10
-%define       V_lnx_fsys   1.3.1_10
+%define       V_sol_dist   1_3_1_11
+%define       V_sol_fsys   1_3_1_11
+%define       V_lnx_dist   1_3_1_11
+%define       V_lnx_fsys   1.3.1_11
 %define       V_bsd_dist   1.3.1p8_2
 %define       V_bsd_fsys   1.3.1
 %define       V_jsse_dist  1_0_3_02
@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20040219
+Release:      20040227
 
 #   package options
 %option       with_native  yes
