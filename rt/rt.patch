@@ -40,12 +40,12 @@ Index: html/Elements/Login
  $user => ""
  $pass => undef
 Index: html/Ticket/Elements/ShowMessageStanza
---- html/Ticket/Elements/ShowMessageStanza.orig	2003-11-18 01:31:12.000000000 +0100
-+++ html/Ticket/Elements/ShowMessageStanza	2003-11-25 17:19:25.000000000 +0100
-@@ -23,23 +23,44 @@
- %# END LICENSE BLOCK
+--- html/Ticket/Elements/ShowMessageStanza.orig	2004-03-16 16:19:24.000000000 +0100
++++ html/Ticket/Elements/ShowMessageStanza	2004-03-16 16:20:51.000000000 +0100
+@@ -24,12 +24,40 @@
+ % if (ref($Message)) {
+ <font color="<%$colors[$Depth]%>">
  <%perl>
- if (ref($Message)) {
 -foreach my $stanza (@$Message) {
 -    if ( ref $stanza eq "ARRAY" ) {
 -        $m->comp( 'ShowMessageStanza',
@@ -87,21 +87,8 @@ Index: html/Ticket/Elements/ShowMessageStanza
 +            $msg .= "$stanza->{raw}\n";
 +        }
      }
--    elsif ( ref $stanza eq "HASH" ) {
--        my $content = $stanza->{raw};
--        RT::Interface::Web::EscapeUTF8(\$content);
--        $m->comp('/Elements/Callback', content => \$content, %ARGS);
--                $content =~ s/\n/<br>/gi;
--
-+    $wrapfunc->($msg);
- </%perl>
--<font color="<%$colors[$Depth]%>"><%$content |n%><br></font>
--%       }
--% }
-+<font color="<%$colors[$Depth]%>"><pre><%$msg |n%></pre></font>
- % } else {
- % my $content = $Message;
- %        RT::Interface::Web::EscapeUTF8(\$content);
+     elsif ( ref $stanza eq "HASH" ) {
+         my $content = $stanza->{raw};
 Index: lib/RT/Attachment_Overlay.pm
 --- lib/RT/Attachment_Overlay.pm.orig	2003-11-18 01:31:13.000000000 +0100
 +++ lib/RT/Attachment_Overlay.pm	2003-11-25 17:08:38.000000000 +0100
