@@ -89,9 +89,9 @@
 %define       V_apache             1.3.24
 %define       V_mod_ssl            2.8.8-1.3.24
 %define       V_mod_perl           1.26
-%define       V_mod_php            4.2.0
+%define       V_mod_php            4.2.1
 %define       V_mod_dav            1.0.3-1.3.6
-%define       V_mod_layout         3.1.9
+%define       V_mod_layout         3.2
 %define       V_mod_macro          1.1.2
 %define       V_mod_auth_pam       1.0a
 %define       V_mod_gzip           1.3.19.1a
@@ -112,7 +112,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20020512
+Release:      20020514
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/apache_%{V_apache}.tar.gz
