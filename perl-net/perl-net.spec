@@ -38,6 +38,7 @@
 %define       V_plrpc                 0.2016
 %define       V_curl_easy             1.35
 %define       V_net_imap_simple       0.93
+%define       V_net_bgp               0.03
 
 #   package information
 Name:         perl-net
@@ -48,8 +49,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030506
-Release:      20030506
+Version:      20030521
+Release:      20030521
 
 #   package options
 %option       with_curl   no
@@ -69,6 +70,7 @@ Source10:     http://www.cpan.org/modules/by-module/Net/Net-Telnet-Cisco-%{V_net
 Source11:     http://www.cpan.org/modules/by-module/RPC/PlRPC-%{V_plrpc}.tar.gz
 Source12:     http://curl.haxx.se/libcurl/perl/Curl-easy-%{V_curl_easy}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/Net/Net-IMAP-Simple-%{V_net_imap_simple}.tar.gz
+Source14:     http://www.cpan.org/modules/by-module/Net/Net-BGP-%{V_net_bgp}.tar.gz
 Patch0:       perl-net.patch
 
 #   build information
@@ -112,6 +114,7 @@ AutoReqProv:  no
     - Curl::easy (%{V_curl_easy})
 %endif
     - Net::IMAP::Simple (%{V_net_imap_simple})
+    - Net::BGP (%{V_net_bgp})
 
 %prep
     %setup0  -q -c
@@ -128,6 +131,7 @@ AutoReqProv:  no
     %setup11 -q -T -D -a 11
     %setup12 -q -T -D -a 12
     %setup13 -q -T -D -a 13
+    %setup14 -q -T -D -a 14
     %patch0 -p0
 
 %build
@@ -153,6 +157,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
 %endif
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE13}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE14}
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
