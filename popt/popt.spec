@@ -26,17 +26,17 @@
 #   package information
 Name:         popt
 Summary:      Option Parsing Library
-URL:          http://www.gnu.org/software/recode/
+URL:          ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.1.x/
 Vendor:       Eric Troja
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
-Group:        Converter
-License:      GPL
-Version:      1.6.4
-Release:      20020822
+Group:        System
+License:      LGPL
+Version:      1.7
+Release:      20021230
 
 #   list of sources
-Source0:      ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.0.x/popt-%{version}.tar.gz
+Source0:      ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.1.x/popt-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
