@@ -72,13 +72,19 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/analog \
-        $RPM_BUILD_ROOT%{l_prefix}/share/analog
+        $RPM_BUILD_ROOT%{l_prefix}/share/analog/image \
+        $RPM_BUILD_ROOT%{l_prefix}/share/analog/lang
     %{l_shtool} install -c -s -m 755 \
         analog $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
+        -e 's;^# LANGFILE uk.lng;LANGFILE %{l_prefix}/share/analog/lang/uk.lng;' \
+        -e 's;^# DOMAINSFILE ukdom.tab;DOMAINSFILE %{l_prefix}/share/analog/lang/ukdom.tab;' \
+        -e 's;^# DESCFILE ukdesc.txt;DESCFILE %{l_prefix}/share/analog/lang/ukdesc.txt;' \
         examples/big.cfg $RPM_BUILD_ROOT%{l_prefix}/etc/analog/analog.cfg
     %{l_shtool} install -c -m 644 \
-        images/* $RPM_BUILD_ROOT%{l_prefix}/share/analog/
+        images/* $RPM_BUILD_ROOT%{l_prefix}/share/analog/image/
+    %{l_shtool} install -c -m 644 \
+        lang/* $RPM_BUILD_ROOT%{l_prefix}/share/analog/lang/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/analog/analog.cfg'
