@@ -402,7 +402,7 @@ $tmpdir/rpm -bb $spec
 ##
 
 echo "++ overwriting RPM installation by installing via RPM itself"
-$tmpdir/rpm -Uvh --force --noscripts --justdb --ignoresize \
+$tmpdir/rpm -Uvh --force --noscripts --notriggers --justdb --ignoresize \
     $RPM_BUILD_ROOT$prefix/RPM/PKG/openpkg-*.rpm
 
 ##  Puhhhh!!! what a tricky bootstrapping procedure. But now we are
