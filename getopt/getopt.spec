@@ -29,11 +29,11 @@ Summary:      OSSP's GNU getopt Library
 URL:          ftp://ftp.ossp.org/pkg/lib/getopt/
 Vendor:       FSF/OSSP
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [BASE]
 Group:        Library
 License:      LGPL
 Version:      20030307
-Release:      20030307
+Release:      20030609
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/getopt/getopt-%{version}.tar.gz
