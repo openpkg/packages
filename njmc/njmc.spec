@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      0.5
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      http://www.eecs.harvard.edu/~nr/toolkit/base.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog njmc = {
         disabled
-        comment   = "rse: non-versioned distribution file only"
+        comment   = "rse: non-versioned distribution file only, but has not changed for years now"
         version   = %{version}
         url       = http://www.eecs.harvard.edu/~nr/toolkit/
         regex     = base\.tar\.gz
