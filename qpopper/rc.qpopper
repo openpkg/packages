@@ -42,3 +42,4 @@
         -P "${qpopper_log_prolog}" \
         -E "${qpopper_log_epilog}" \
         $pop_logfile
+

@@ -21,3 +21,4 @@
         -P "${stunnel_log_prolog}" \
         -E "${stunnel_log_epilog}" \
         @l_prefix@/var/stunnel/stunnel.log
+

@@ -21,3 +21,4 @@
         -P "${kermit_log_prolog}" \
         -E "${kermit_log_epilog}" \
         @l_prefix@/var/kermit/kermit.log
+

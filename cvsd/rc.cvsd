@@ -42,3 +42,4 @@
         -P "${cvsd_log_prolog}" \
         -E "${cvsd_log_epilog}" \
         @l_prefix@/var/cvsd/cvsd.log
+

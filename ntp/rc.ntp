@@ -87,3 +87,4 @@
             -s @l_prefix@/var/ntp/ntpd.stat/
     fi
     opTmpDirDel ntp
+

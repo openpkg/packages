@@ -31,3 +31,4 @@
         -P "${powerdns_log_prolog}" \
         -E "${powerdns_log_epilog}" \
         @l_prefix@/var/powerdns/powerdns.log
+

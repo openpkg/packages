@@ -39,3 +39,4 @@
         -P "${ircd_log_prolog}" \
         -E "${ircd_log_epilog}" \
         @l_prefix@/var/ircd/ircd.log
+

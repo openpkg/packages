@@ -44,3 +44,4 @@
         -P "${nagios_log_prolog}" \
         -E "${nagios_log_epilog}" \
         @l_prefix@/var/nagios/nagios.log
+

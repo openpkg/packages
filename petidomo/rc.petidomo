@@ -18,3 +18,4 @@
         -P "${petidomo_log_prolog}" \
         -E "${petidomo_log_epilog}" \
         @l_prefix@/var/petidomo/petidomo.log
+

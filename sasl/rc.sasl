@@ -39,3 +39,4 @@
         -P "${sasl_log_prolog}" \
         -E "${sasl_log_epilog}" \
         @l_prefix@/var/sasl/log/saslauthd.log
+

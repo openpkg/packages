@@ -21,3 +21,4 @@
         -P "${sudo_log_prolog}" \
         -E "${sudo_log_epilog}" \
         @l_prefix@/var/sudo/sudo.log
+

@@ -29,3 +29,4 @@
         -P "${prngd_log_prolog}" \
         -E "${prngd_log_epilog}" \
         @l_prefix@/var/prngd/prngd.log
+

@@ -21,3 +21,4 @@
         -P "${nntpcache_log_prolog}" \
         -E "${nntpcache_log_epilog}" \
         @l_prefix@/var/nntpcache/nntpcache.log
+

@@ -40,3 +40,4 @@
         -P "${sysmon_log_prolog}" \
         -E "${sysmon_log_epilog}" \
         @l_prefix@/var/sysmon/sysmon.log
+

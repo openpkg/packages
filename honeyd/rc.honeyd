@@ -50,3 +50,4 @@
         -P "${honeyd_log_prolog}" \
         -E "${honeyd_log_epilog}" \
         @l_prefix@/var/honeyd/honeyd.log
+

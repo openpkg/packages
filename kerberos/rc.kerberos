@@ -21,3 +21,4 @@
         -P "${kerberos_log_prolog}" \
         -E "${kerberos_log_epilog}" \
         @l_prefix@/var/kerberos/kerberos.log
+

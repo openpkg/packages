@@ -31,3 +31,4 @@
         -P "${samhain_log_prolog}" \
         -E "${samhain_log_epilog}" \
         @l_prefix@/var/samhain/samhain.log
+

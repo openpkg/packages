@@ -50,3 +50,4 @@
         -P "${imapd_log_prolog}" \
         -E "${imapd_log_epilog}" \
         @l_prefix@/var/imapd/log/*.log
+

@@ -34,3 +34,4 @@
         -P "${nsd_log_prolog}" \
         -E "${nsd_log_epilog}" \
         @l_prefix@/var/nsd/nsd.log
+

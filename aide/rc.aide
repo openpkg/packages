@@ -21,3 +21,4 @@
         -P "${aide_log_prolog}" \
         -E "${aide_log_epilog}" \
         @l_prefix@/var/aide/aide.log
+

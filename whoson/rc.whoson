@@ -41,3 +41,4 @@
         -P "${whoson_log_prolog}" \
         -E "${whoson_log_epilog}" \
         @l_prefix@/var/whoson/log/whosond.log
+

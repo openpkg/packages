@@ -27,3 +27,4 @@
         -P "${vrrpd_log_prolog}" \
         -E "${vrrpd_log_epilog}" \
         @l_prefix@/var/vrrpd/vrrpd.log
+

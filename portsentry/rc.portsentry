@@ -37,3 +37,4 @@
         -P "${portsentry_log_prolog}" \
         -E "${portsentry_log_epilog}" \
         @l_prefix@/var/portsentry/portsentry.log
+

@@ -21,3 +21,4 @@
         -P "${ssmtp_log_prolog}" \
         -E "${ssmtp_log_epilog}" \
         @l_prefix@/var/ssmtp/ssmtp.log
+

@@ -40,3 +40,4 @@
         -P "${pureftpd_log_prolog}" \
         -E "${pureftpd_log_epilog}" \
         @l_prefix@/var/pureftpd/pureftpd.log
+
