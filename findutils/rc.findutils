@@ -9,7 +9,7 @@
     findutils_localpaths="/"
     findutils_netpaths=""
     findutils_prunepaths="/tmp /usr/tmp /var/tmp /afs"
-    findutils_prunefs="devfs proc sysfs tmpfs auto autofs hsfs iso9660 afs ncpfs nfs NFS smbfs"
+    findutils_prunefs="devfs proc sysfs devpts tmpfs usbfs supermount ocfs auto autofs hsfs iso9660 afs ncpfs nfs NFS smbfs"
     findutils_localuser="@l_susr@"
     findutils_netuser="@l_susr@"
 
