@@ -9,7 +9,7 @@
 
 %start -p 220 -u @l_susr@
     if opServiceEnabled dssadmin; then
-        @l_prefix@/sbin/streamingadminserver.pl -c @l_prefix@/etc/dss/streamingadmin.conf
+        @l_prefix@/sbin/streamingadminserver -c @l_prefix@/etc/dss/streamingadmin.conf
     fi
     if opServiceEnabled dssdaemon; then
         @l_prefix@/sbin/DarwinStreamingServer -d >/dev/null 2>&1 &
@@ -36,7 +36,7 @@
             kill -TERM `cat @l_prefix@/var/dss/dssadmin.pid`
             rm @l_prefix@/var/dss/dssadmin.pid
         fi
-        @l_prefix@/sbin/streamingadminserver.pl -c @l_prefix@/etc/dss/streamingadmin.conf
+        @l_prefix@/sbin/streamingadminserver -c @l_prefix@/etc/dss/streamingadmin.conf
     fi
     if opServiceEnabled dssdaemon; then
         if [ -f @l_prefix@/var/dss/dssdaemon.pid ]; then

@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      APSL
 Version:      %{V_opkg}
-Release:      20030704
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/source/DSS-%{V_dss}.src.tar.gz
@@ -67,6 +67,7 @@ AutoReqProv:  no
         -e 's;/etc/streaming/;%{l_prefix}/etc/dss/;g' \
         -e 's;/etc/streamingserver.xml;%{l_prefix}/etc/dss/streamingserver.xml;g' \
         -e 's;/etc/streamingadminserver.conf;%{l_prefix}/etc/dss/streamingadmin.conf;g' \
+        -e 's;streamingadminserver.pl;streamingadminserver;g' \
         APIModules/QTSSAccessModule/QTSSAccessModule.cpp \
         APIModules/QTSSDemoAuthorizationModule.bproj/QTSSDemoModule.cpp \
         APIModules/QTSSReflectorModule/QTSSRelayModule.cpp \
