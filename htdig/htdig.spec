@@ -76,6 +76,7 @@ AutoReqProv:  no
         --with-search-form=/openpkg/htdig/search.html \
         --with-zlib=%{l_prefix} \
         --with-apache=%{l_prefix}/bin/apache \
+        --disable-bigfile \
         --disable-shared 
     %{l_make} %{l_mflags}
 
