@@ -12,8 +12,8 @@ cat >$ROOTFILE <<EOT
 EOT
 dig @A.ROOT-SERVERS.NET . NS |\
 awk '
-  /IN NS/ { printf("%-20s 99999999  IN  NS  %s\n", $1, $NF); }
-  /IN A/  { printf("%-20s 99999999  IN  A   %s\n", $1, $NF); }
+  /^[^;].*IN\tNS/ { printf("%-20s 99999999  IN  NS  %s\n", $1, $NF); }
+  /^[^;].*IN\tA/  { printf("%-20s 99999999  IN  A   %s\n", $1, $NF); }
 ' |\
 sort >>$ROOTFILE
 echo "" >>$ROOTFILE
