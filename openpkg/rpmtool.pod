@@ -74,7 +74,7 @@ timestamp preserved.
 Example:
 
  %install
- rpm subst \
+ rpmtool subst \
      "s;^\\(prefix = \\).*;\\1 $RPM_BUILD_ROOT%{prefix};" \
      "s;install;shtool install;" -- \
      Makefile */Makefile
