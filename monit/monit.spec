@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      4.1.1
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_fsl   yes

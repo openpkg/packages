@@ -43,7 +43,7 @@
 
 %reload -u @l_susr@
     rcService monit enable yes || exit 0
-    @l_prefix@/bin/monit restart
+    @l_prefix@/bin/monit reload
 
 %daily -u @l_susr@
     rcService monit enable yes || exit 0
@@ -51,6 +51,6 @@
         -n ${monit_log_numfiles} -s ${monit_log_minsize} -d \
         -z ${monit_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${monit_log_prolog}" \
-        -E "${monit_log_epilog}" \
+        -E "${monit_log_epilog} && rc monit reload" \
         @l_prefix@/var/monit/monit.log
 
