@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      0.3.5
-Release:      20030328
+Release:      20030404
 
 #   list of sources
 Source0:      http://www.toontown.org/pub/teapop/teapop-%{version}.tar.gz
@@ -48,6 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20020206, fsl >= 1.0.6
 AutoReq:      no
 AutoReqProv:  no
 Provides:     POP
+Conflicts:    qpopper
 
 %description
     Teapop is an RFC1939 and RFC2449 compliant POP3-server, which is quickly
