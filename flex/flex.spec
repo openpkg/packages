@@ -72,6 +72,7 @@ AutoReqProv:  no
 %endif
 
 %build
+    #   configure and build Flex (stable version)
     ( cd flex-%{V_release_maj}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
@@ -79,6 +80,8 @@ AutoReqProv:  no
           --prefix=$RPM_BUILD_ROOT%{l_prefix}
       %{l_make} %{l_mflags}
     ) || exit $?
+
+    #   configure and build Flex (beta version)
 %if "%{with_beta}" == "yes"
     ( cd flex-%{V_beta}
       CC="%{l_cc}" \
@@ -92,6 +95,8 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   install Flex (beta version)
 %if "%{with_beta}" == "yes"
     ( cd flex-%{V_beta}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
@@ -105,12 +110,18 @@ AutoReqProv:  no
          $RPM_BUILD_ROOT%{l_prefix}/man/man1/flex-beta.1
     ) || exit $?
 %endif
+
+    #   install Flex (stable version)
     ( cd flex-%{V_release_maj}
       %{l_make} %{l_mflags} install
       rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/flex++
     ) || exit $?
+
+    #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

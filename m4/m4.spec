@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      1.4o
-Release:      20030707
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.seindal.dk/pub/rene/gnu/m4-%{version}.tar.gz
@@ -48,12 +48,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    GNU m4 is an implementation of the traditional UNIX macro processor. It is
-    mostly SVR4 compatible, although it has some extensions (for example,
-    handling more than 9 positional parameters to macros). m4 also has builtin
-    functions for including files, running shell commands, doing arithmetic,
-    etc.  Autoconf needs GNU m4 for generating `configure' scripts, but not
-    for running them.
+    GNU m4 is an implementation of the traditional UNIX macro processor.
+    It is mostly SVR4 compatible, although it has some extensions (for
+    example, handling more than 9 positional parameters to macros).
+    m4 also has builtin functions for including files, running shell
+    commands, doing arithmetic, etc.
 
 %prep
     %setup -q
@@ -62,23 +61,34 @@ AutoReqProv:  no
         doc/Makefile.in
 
 %build
+    #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-nls
+
+    #   build package
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   install package
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_shtool} install -c -m 644 \
         %{SOURCE m4.1} \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/m4 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/gm4
+    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man1/m4.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/gm4.1
+
+    #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    ln $RPM_BUILD_ROOT%{l_prefix}/bin/m4 $RPM_BUILD_ROOT%{l_prefix}/bin/gm4
-    ln $RPM_BUILD_ROOT%{l_prefix}/man/man1/m4.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/gm4.1
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

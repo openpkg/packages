@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
 Version:      1.5
-Release:      20030715
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz
@@ -55,21 +55,31 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    #   align with GNU autoconf and GNU automake
     %{l_prefix}/bin/aclocal
     %{l_prefix}/bin/automake
     %{l_prefix}/bin/autoconf
 
+    #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
+
+    #   build package
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   install package
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/share/aclocal'

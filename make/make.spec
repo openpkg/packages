@@ -48,15 +48,16 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-     This is the GNU variant of make(1). The purpose of this utility is to
-     determine automatically which pieces of a large program need to be
-     recompiled, and issue the commands to recompile them.
+     This is the GNU variant of make(1). The purpose of this utility is
+     to determine automatically which pieces of a large program need to
+     be recompiled, and issue the commands to recompile them.
 
 %prep
     %setup -q
     %patch -p0
 
 %build
+    #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
@@ -64,23 +65,31 @@ AutoReqProv:  no
         --without-libiconv-prefix \
         --without-libintl-prefix \
         --disable-nls
+
+    #   build package
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   install package
     %{l_shtool} subst -v \
         -e "s;^\\(prefix *= *\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
         Makefile */Makefile
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
-    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     ( cd $RPM_BUILD_ROOT%{l_prefix}
       ln bin/make bin/gmake
       ln man/man1/make.1 man/man1/gmake.1
     ) || exit $?
+
+    #   strip down installation
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
+    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

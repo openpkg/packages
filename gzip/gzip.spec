@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Compression
 License:      GPL
 Version:      1.3.5
-Release:      20030610
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
@@ -62,19 +62,28 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    #   configure package
     echo "ac_cv_path_shell=%{l_bash}" >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix}
+
+    #   build package
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   install package
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

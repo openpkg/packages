@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_fsl         yes
@@ -76,12 +76,6 @@ AutoReqProv:  no
     enable/log/control various operations and works well over a wide
     area network. CVS keeps a single copy of the master sources. This
     copy is called the source repository.
-
-    Additionally the following popular CVS tools are included: cvs2cl
-    (a tool for assembling a GNU ChangeLog file from "cvs log" output)
-    and cvslock (an administration tool for manually locking a CVS
-    repository area).
-
 %if "%{with_rse}" == "yes"
     This version of CVS has the large set of patches applied from
     Ralf S. Engelschall <rse@engelschall.com> (-DRSE_PATCHES). This
@@ -144,6 +138,8 @@ AutoReqProv:  no
       mv $RPM_BUILD_ROOT%{l_prefix}/share/cvs/contrib/* \
          $RPM_BUILD_ROOT%{l_prefix}/share/cvs/
       rmdir $RPM_BUILD_ROOT%{l_prefix}/share/cvs/contrib
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/cvsbug
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/cvsbug.8
     ) || exit $?
 
     #   install CVSlock package
@@ -161,7 +157,8 @@ AutoReqProv:  no
         %{SOURCE rc.cvs} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.cvs} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
