@@ -87,7 +87,7 @@ Provides:     gcc = %{version}-%{release}
     prog gcc33:spp = {
         version   = %{V_ssp}
         url       = http://www.trl.ibm.com/projects/security/ssp/
-        regex     = protector-(3\.3-\d+).tar.gz
+        regex     = protector-(3\.3\.\d+-\d+).tar.gz
     }
 
 %prep
