@@ -45,7 +45,7 @@
 %define       V_crypt_null         1.02
 %define       V_crypt_ecb          1.1
 %define       V_crypt_cbc          2.02
-%define       V_data_uuid          0.08
+%define       V_data_uuid          0.09
 %define       V_string_crc32       1.2
 
 #   package information
@@ -57,8 +57,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030123
-Release:      20030123
+Version:      20030127
+Release:      20030127
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-SHA1-%{V_digest_sha1}.tar.gz
