@@ -94,9 +94,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
-%if "%{with_fsl}" == "yes"
         LIBS="%{l_fsl_ldflags} %{l_fsl_libs}" \
-%endif
         $os
 
 %install
