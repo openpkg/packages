@@ -1,0 +1,73 @@
+##
+##  plugins -- Kwiki List of Active Plugins
+##
+##  Run "@l_prefix@/bin/kwiki -update" after making changes to
+##  this file. See also http://www.kwiki.org/?InstallingPlugins
+##
+
+#   Mandatory Standard Plugins
+#   [DO NOT REMOVE]
+Kwiki::Display
+Kwiki::Edit
+Kwiki::Theme::Basic
+Kwiki::Toolbar
+Kwiki::Status
+Kwiki::Widgets
+
+#   Recommended Additional Plugins
+Kwiki::Icons::Crystal
+Kwiki::Archive::Rcs
+Kwiki::Revisions
+Kwiki::Diff
+Kwiki::Search
+Kwiki::NewPage
+Kwiki::RecentChanges
+Kwiki::TimeZone
+Kwiki::UserName
+Kwiki::UserPreferences
+Kwiki::ParagraphBlocks
+Kwiki::PreformattedBlocks
+Kwiki::HtmlBlocks
+Kwiki::ShortcutLinks
+
+#   Additional Wiki Interface Extensions
+#Kwiki::BreadCrumbs
+#Kwiki::Favorites
+#Kwiki::GuestBook
+#Kwiki::RecentChangesRSS
+
+#   Additional WAFL Syntax Extensions
+#Kwiki::GoogleLink
+#Kwiki::AnchorLink
+#Kwiki::Image
+#Kwiki::PageInclude
+#Kwiki::PageTemplate
+#Kwiki::Comments
+
+#   Additional Text Block Formatters
+#Kwiki::ShellBlocks
+#Kwiki::PodBlocks
+#Kwiki::Formatter::Pod
+#Kwiki::Autoformat
+#Kwiki::GDGraphGenerator
+#Kwiki::MindMap
+#Kwiki::VimMode
+
+#   Optional Editing Authorization
+#Kwiki::User::Remote
+#Kwiki::Edit::RequireUsername
+#Kwiki::AuthorOnlyPageEditing
+#Kwiki::Scode
+
+#   Esoteric UI Rendering Alternatives
+#Kwiki::Theme::Klassik
+#Kwiki::Icons::Gnome
+#Kwiki::Toolbar::List
+
+#   Esoteric Extension Plugins
+#Kwiki::Email
+#Kwiki::Notify::Mail
+#Kwiki::Archive::Cvs
+#Kwiki::LifeSearch
+#Kwiki::Cache
+
