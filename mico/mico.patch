@@ -1,0 +1,12 @@
+diff -Naur mico.orig/Makefile mico/Makefile
+--- mico.orig/Makefile	Sun Mar  3 21:44:27 2002
++++ mico/Makefile	Tue Dec 24 00:58:41 2002
+@@ -62,7 +62,7 @@
+ 		$(IDIRCMD) $(SHARED_INSTDIR)/doc/mico; \
+ 		$(IMANCMD) doc/doc.ps $(SHARED_INSTDIR)/doc/mico/manual.ps; \
+ 	fi
+-	-ldconfig
++#	-ldconfig
+ 
+ install-cd:
+ 	for i in $(INSTALLDIRS); do $(MAKE) -C $$i install-cd || exit 1; done
