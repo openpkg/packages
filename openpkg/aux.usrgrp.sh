@@ -31,6 +31,10 @@ susr=''; sgrp=''
 musr=''; mgrp=''
 rusr=''; rgrp=''
 nusr=''; ngrp=''
+suid=''; sgid=''
+muid=''; mgid=''
+ruid=''; rgid=''
+nuid=''; ngid=''
 
 #   parse command line options
 for opt
@@ -51,6 +55,14 @@ do
         --rgrp=*             ) rgrp=$arg   ;;
         --nusr=*             ) nusr=$arg   ;;
         --ngrp=*             ) ngrp=$arg   ;;
+        --suid=*             ) suid=$arg   ;;
+        --sgid=*             ) sgid=$arg   ;;
+        --muid=*             ) muid=$arg   ;;
+        --mgid=*             ) mgid=$arg   ;;
+        --ruid=*             ) ruid=$arg   ;;
+        --rgid=*             ) rgid=$arg   ;;
+        --nuid=*             ) nuid=$arg   ;;
+        --ngid=*             ) ngid=$arg   ;;
         *                    ) help=1      ;;
     esac
 done
@@ -175,7 +187,11 @@ for var in \
     susr sgrp \
     musr mgrp \
     rusr rgrp \
-    nusr ngrp; do
+    nusr ngrp \
+    suid sgid \
+    muid mgid \
+    ruid rgid \
+    nuid ngid; do
     eval "val=\"\$$var\""
     if [ ".$output" = . ]; then
         output="$var=\"$val\""

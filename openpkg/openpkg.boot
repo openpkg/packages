@@ -34,6 +34,10 @@ susr=''; sgrp=''
 musr=''; mgrp=''
 rusr=''; rgrp=''
 nusr=''; ngrp=''
+suid=''; sgid=''
+muid=''; mgid=''
+ruid=''; rgid=''
+nuid=''; ngid=''
 bs=0
 
 #   parse command line options
@@ -57,6 +61,14 @@ do
         --rgrp=*             ) rgrp=$arg   ;;
         --nusr=*             ) nusr=$arg   ;;
         --ngrp=*             ) ngrp=$arg   ;;
+        --suid=*             ) suid=$arg   ;;
+        --sgid=*             ) sgid=$arg   ;;
+        --muid=*             ) muid=$arg   ;;
+        --mgid=*             ) mgid=$arg   ;;
+        --ruid=*             ) ruid=$arg   ;;
+        --rgid=*             ) rgid=$arg   ;;
+        --nuid=*             ) nuid=$arg   ;;
+        --ngid=*             ) ngid=$arg   ;;
         -bs | -s             ) bs=1        ;;
         *                    ) help=1      ;;
     esac
@@ -77,7 +89,11 @@ eval `sh aux.usrgrp.sh \
       --susr="$susr" --sgrp="$sgrp" \
       --musr="$musr" --mgrp="$mgrp" \
       --rusr="$rusr" --rgrp="$rgrp" \
-      --nusr="$nusr" --ngrp="$ngrp"`
+      --nusr="$nusr" --ngrp="$ngrp" \
+      --suid="$suid" --sgid="$sgid" \
+      --muid="$muid" --mgid="$mgid" \
+      --ruid="$ruid" --rgid="$rgid" \
+      --nuid="$nuid" --ngid="$ngid"`
 
 ##
 ##  determine package information
@@ -284,6 +300,14 @@ cp /dev/null $prolog
   echo "l_rgrp=$rgrp"
   echo "l_nusr=$nusr"
   echo "l_ngrp=$ngrp"
+  echo "l_suid=$suid"
+  echo "l_sgid=$sgid"
+  echo "l_muid=$muid"
+  echo "l_mgid=$mgid"
+  echo "l_ruid=$ruid"
+  echo "l_rgid=$rgid"
+  echo "l_nuid=$nuid"
+  echo "l_ngid=$ngid"
   echo "l_tar=$l_tar"
   echo "l_make=$l_make"
   echo "l_cc=$l_cc"
@@ -479,6 +503,10 @@ sed <`SOURCE aux.wrapbin.sh` \
     -e "s;@MUSR@;$musr;" -e "s;@MGRP@;$mgrp;" \
     -e "s;@RUSR@;$rusr;" -e "s;@RGRP@;$rgrp;" \
     -e "s;@NUSR@;$nusr;" -e "s;@NGRP@;$ngrp;" \
+    -e "s;@SUID@;$suid;" -e "s;@SGID@;$sgid;" \
+    -e "s;@MUID@;$muid;" -e "s;@MGID@;$mgid;" \
+    -e "s;@RUID@;$ruid;" -e "s;@RGID@;$rgid;" \
+    -e "s;@NUID@;$nuid;" -e "s;@NGID@;$ngid;" \
     -e "s;@l_prefix@;$prefix;" -e "s;@TGZ@;openpkg-$v.$t.tar.Z;" \
     -e "/^@PRE@/r $tmpdir/rpm.pre" |\
     sed -e '/^@PRE@/d' >$dstdir/openpkg-$v.$t.sh

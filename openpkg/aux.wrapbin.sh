@@ -38,6 +38,14 @@ rusr='@RUSR@'
 rgrp='@RGRP@'
 nusr='@NUSR@'
 ngrp='@NGRP@'
+suid='@SUID@'
+sgid='@SGID@'
+muid='@MUID@'
+mgid='@MGID@'
+ruid='@RUID@'
+rgid='@RGID@'
+nuid='@NUID@'
+ngid='@NGID@'
 
 #   parse command line options
 for opt
