@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      BSD
 Version:      0.8
-Release:      20040121
+Release:      20040124
 
 #   package options
 %option       with_fsl  yes
@@ -60,7 +60,7 @@ Patch0:       honeyd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, libdnet, libpcap, libevent
+BuildPreReq:  OpenPKG, openpkg >= 20030718, libdnet, libpcap, libevent, make
 PreReq:       OpenPKG, openpkg >= 20030718, libdnet, libpcap, libevent
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
