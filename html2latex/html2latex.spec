@@ -24,7 +24,7 @@
 ##  
 
 %define       V_html2latex  1.1
-%define       V_html_parser 3.25
+%define       V_html_parser 3.26
 %define       V_html_tagset 3.03
 %define       V_html_tree   3.11
 %define       V_xml_parser  2.30
@@ -41,7 +41,7 @@ Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      %{V_html2latex}
-Release:      20020315
+Release:      20020318
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/html2latex/html2latex-%{V_html2latex}.tar.gz
