@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major   4.0
-%define       V_minor   9
+%define       V_minor   10
 %define       V_class   gamma
 %define       V_mysql   %{V_major}.%{V_minor}-%{V_class}
 %define       V_opkg    %{V_major}.%{V_minor}%{V_class}
