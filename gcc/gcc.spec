@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_major        3.2.1
-%define       V_short        3.2.1
-%define       V_long         3.2.1
+%define       V_major        3.2.2
+%define       V_short        3.2.2
+%define       V_long         3.2.2
 
 #   package information
 Name:         gcc
@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_short}
-Release:      20030114
+Release:      20030205
 
 #   package options
 %option       with_cxx       yes
@@ -145,6 +145,7 @@ AutoReqProv:  no
         -e "s;^\\(gxx_include_dir[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/include/g++;" \
         -e "s;^\\(glibcppinstalldir[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/include/g++;" \
         -e "s;^\\(local_prefix[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/lib/gcc-lib;" \
+        -e "s;^\\(includedir[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/include/gcc;" \
         `find . -name Makefile -type f -print`
 
     #   make sure the install procedure doesn't compile anything
