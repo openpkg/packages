@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      %{V_atk}
-Release:      20030424
+Release:      20030509
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/atk-%{V_atk}.tar.gz
@@ -59,6 +59,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n atk-%{version}
+    %{l_shtool} subst \
+        -e 's;/atk-1\.0;/atk;g' \
+        -e 's;libatk-1\.0\.la;libatk.la;g' \
+        Makefile.in */Makefile.in
+    %{l_shtool} subst \
+        -e 's;/atk-1\.0;/atk;g' \
+        -e 's;-@ATK_API_VERSION@;;' \
+        atk.pc.in
 
 %build
     CC="%{l_cc}" \
@@ -83,6 +91,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/lib/pkgconfig'
