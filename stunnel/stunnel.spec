@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      GPL
-Version:      4.06
-Release:      20041226
+Version:      4.07
+Release:      20050103
 
 #   package options
 %option       with_fsl  yes
@@ -44,7 +44,6 @@ Source0:      http://www.stunnel.org/download/stunnel/src/stunnel-%{version}.tar
 Source1:      stunnel.pem
 Source2:      rc.stunnel
 Source3:      fsl.stunnel
-Patch0:       stunnel.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -78,7 +77,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   FIXME: disable Pthread usage to workaround segfaults
