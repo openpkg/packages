@@ -50,12 +50,12 @@ Index: automake.in
 Index: configure
 --- configure.orig	2004-04-18 13:29:46.000000000 +0200
 +++ configure	2004-04-20 09:13:08.000000000 +0200
-@@ -1953,7 +1953,7 @@
+@@ -1728,7 +1728,7 @@
  
  
  # A versioned directory, defined here for convenience.
--pkgvdatadir="\${datadir}/automake-${APIVERSION}"
-+pkgvdatadir="\${datadir}/automake"
+-pkgvdatadir="\${datadir}/$PACKAGE-$APIVERSION"
++pkgvdatadir="\${datadir}/$PACKAGE"
  
  
  # $AUTOMAKE and $ACLOCAL are always run after a `cd $top_srcdir',
