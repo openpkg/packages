@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      5.0.2
-Release:      20040924
+Release:      20041022
 
 #   package options
 %option       with_calendar      no
@@ -42,7 +42,6 @@ Release:      20040924
 %option       with_pgsql         no
 %option       with_gd            no
 %option       with_bdb           no
-%option       with_debug         no
 %option       with_zlib          no
 %option       with_bzip2         no
 %option       with_ssl           no
@@ -51,7 +50,6 @@ Release:      20040924
 %option       with_mm            no
 %option       with_pcre          no
 %option       with_ftp           no
-%option       with_java          no
 %option       with_oci7          no
 %option       with_oci8          no
 %option       with_freetype      no
@@ -61,7 +59,6 @@ Release:      20040924
 %option       with_xslt          no
 %option       with_dom           no
 %option       with_bc            no
-%option       with_transsid      no
 %option       with_curl          no
 %option       with_mhash         no
 %option       with_mcrypt        no
@@ -149,10 +146,6 @@ PreReq:       mm
 %if "%{with_pcre}" == "yes"
 BuildPreReq:  pcre
 PreReq:       pcre
-%endif
-%if "%{with_java}" == "yes"
-BuildPreReq:  j2se
-PreReq:       j2se
 %endif
 %if "%{with_freetype}" == "yes"
 BuildPreReq:  freetype
@@ -305,17 +298,11 @@ AutoReqProv:  no
         --with-png-dir=%{l_prefix} \
 %endif
 %if "%{with_freetype}" == "yes"
-        --enable-gd-imgstrttf \
         --enable-gd-native-ttf \
         --with-freetype-dir=%{l_prefix} \
 %endif
 %if "%{with_bdb}" == "yes"
         --with-db4=%{l_prefix} \
-%endif
-%if "%{with_debug}" == "yes"
-        --with-debug=yes \
-%else
-        --with-debug=no \
 %endif
 %if "%{with_zlib}" == "yes"
         --with-zlib=%{l_prefix} \
@@ -335,13 +322,10 @@ AutoReqProv:  no
         --enable-session \
 %endif
 %if "%{with_pcre}" == "yes"
-        --with-pcre=%{l_prefix} \
+        --with-pcre-regex=%{l_prefix} \
 %endif
 %if "%{with_ftp}" == "yes"
         --enable-ftp \
-%endif
-%if "%{with_java}" == "yes"
-        --with-java=%{l_prefix}/libexec/j2se \
 %endif
 %if "%{with_oci7}" == "yes"
         --with-oracle \
@@ -368,7 +352,7 @@ AutoReqProv:  no
         --without-xsl \
 %endif
 %if "%{with_dom}" == "yes"
-        --enable-dom=%{l_prefix} \
+        --enable-dom \
         --with-libxml-dir=%{l_prefix} \
 %else
         --disable-dom \
@@ -378,9 +362,6 @@ AutoReqProv:  no
 %endif
 %if "%{with_bc}" == "yes"
         --enable-bcmath \
-%endif
-%if "%{with_transsid}" == "yes"
-        --enable-trans-sid \
 %endif
 %if "%{with_mhash}" == "yes"
         --with-mhash=%{l_prefix} \
@@ -398,12 +379,13 @@ AutoReqProv:  no
         --enable-versioning \
 %endif
 %if "%{with_pear}" == "yes"
-        --with-pear \
+        --with-pear=%{l_prefix}/lib/php \
 %else
         --without-pear \
 %endif
 %if "%{with_snmp}" == "yes"
         --with-snmp=%{l_prefix} \
+        --with-openssl-dir=%{l_prefix} \
 %endif
 %if "%{with_odbc}" == "yes"
         --with-unixODBC=%{l_prefix} \
@@ -424,7 +406,6 @@ AutoReqProv:  no
         --enable-cgi \
         --enable-force-cgi-redirect \
         --enable-discard-path \
-        --enable-track-vars \
         --enable-memory-limit
 
     #   build package
