@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_base       3.6
+%define       V_base       3.6.1
 %define       V_portable   p1
 %define       V_chroot     3.6
 
@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20030401
+Release:      20030402
 
 #   package options
 %option       with_pam     no
