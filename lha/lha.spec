@@ -38,11 +38,12 @@ Class:        PLUS
 Group:        Archiver
 License:      PD
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20040503
 
 #   list of sources
 Source0:      http://www2m.biglobe.ne.jp/~dolphin/lha/prog/lha-%{V_major}%{V_minor}.tar.gz
 Source1:      lha.1
+Patch0:       lha.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n lha-%{V_major}%{V_minor}
+    %patch -p0
 
 %build
     CC="%{l_cc}"
