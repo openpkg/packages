@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Compiler
 License:      Open Source
-Version:      2.51g
-Release:      20041015
+Version:      2.51g1
+Release:      20041104
 
 #   list of sources
 Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
@@ -66,9 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;volatile *va_list;va_list;g' \
-        src/lib/ccx.c
+    rm src/config.cache
 
 %build
     ( cd src
