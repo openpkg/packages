@@ -59,6 +59,7 @@ AutoReqProv:  no
 
 %track
     prog nano = {
+        comment   = "ms: 1.3.2: tarball is corrupt or missing"
         version   = %{version}
         url       = http://www.nano-editor.org/download.html
         regex     = nano-(__VER__)\.tar\.gz
