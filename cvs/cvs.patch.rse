@@ -3,8 +3,8 @@ Index: src/README.RSE
 RCS file: src/README.RSE
 diff -N src/README.RSE
 --- /dev/null	1 Jan 1970 00:00:00 -0000
-+++ src/README.RSE	28 Aug 2003 13:11:23 -0000
-@@ -0,0 +1,326 @@
++++ src/README.RSE	27 Oct 2003 19:19:10 -0000
+@@ -0,0 +1,310 @@
 +
 +  CVS RSE Patches
 +  ===============
@@ -24,8 +24,6 @@ diff -N src/README.RSE
 +    - support global but command specific options in .cvsrc files
 +    - support for stand-alone external custom commands `cvs <command>'
 +    - support for prolog and epilog command line hooks
-+    - support `$LocalId$, a local keyword variant of `$Id$'
-+    - support `$CVSHeader$, a variant of `$Header$', but without root path
 +    - support for additional `%x' variables on `loginfo' hook command lines
 +    - support a `UMask=<mask>' variable in `$CVSROOT/CVSROOT/config'
 +    - speeded up `cvs update' by sending whole file if smaller than the diff
@@ -133,20 +131,6 @@ diff -N src/README.RSE
 +    working directory from which the cvs command was run and $4 is the
 +    corresponding $CVSROOT variable.
 +    [Origin: Ralf S. Engelschall]
-+
-+  RSE_PATCH_LOCALID:
-+    Support a local keyword variant of `$Id$'. By default this is
-+    `$LocalId$', but if -DRSE_PATCH_LOCALID_NAME=\"<name>\" is
-+    additionally defined, then the keyword is `$<name>$'. Alternatively
-+    one can define the name also in the `$CVSROOT/CVSROOT/config' file
-+    with `LocalIdName=<name>'.
-+    [Origin: NetBSD, OpenBSD, Ralf S. Engelschall]
-+
-+  RSE_PATCH_CVSHEADER:
-+    Support the `$CVSHeader' variant of `$Header$' which has the
-+    $CVSROOT prefix stripped of from the path. This is useful because
-+    the prefix usually useless outside the server environment.
-+    [Origin: FreeBSD]
 +
 +  RSE_PATCH_EXTRAPERCENT:
 +    This adds extra percent expansions to `loginfo' command lines:
@@ -334,11 +318,11 @@ diff -N src/README.RSE
 Index: src/add.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/add.c,v
-retrieving revision 1.1.1.7
-diff -u -d -r1.1.1.7 add.c
---- src/add.c	1 May 2003 20:41:37 -0000	1.1.1.7
-+++ src/add.c	27 May 2003 09:47:52 -0000
-@@ -800,6 +800,9 @@
+retrieving revision 1.1.1.8
+diff -u -d -r1.1.1.8 add.c
+--- src/add.c	4 Oct 2003 21:12:44 -0000	1.1.1.8
++++ src/add.c	27 Oct 2003 19:07:22 -0000
+@@ -797,6 +797,9 @@
  	li->type = T_TITLE;
  	li->tag = xstrdup (tag);
  	li->rev_old = li->rev_new = NULL;
@@ -351,11 +335,11 @@ diff -u -d -r1.1.1.7 add.c
 Index: src/admin.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/admin.c,v
-retrieving revision 1.1.1.9
-diff -u -d -r1.1.1.9 admin.c
---- src/admin.c	31 Mar 2003 17:35:31 -0000	1.1.1.9
-+++ src/admin.c	27 May 2003 09:52:55 -0000
-@@ -141,6 +141,161 @@
+retrieving revision 1.1.1.10
+diff -u -d -r1.1.1.10 admin.c
+--- src/admin.c	21 Oct 2003 21:04:04 -0000	1.1.1.10
++++ src/admin.c	27 Oct 2003 19:26:04 -0000
+@@ -137,6 +137,160 @@
      dat->av[dat->ac++] = newelt;
  }
  
@@ -364,24 +348,22 @@ diff -u -d -r1.1.1.9 admin.c
 +static List *admininfo_dlist;
 +static List *admininfo_flist;
 +
-+static void admininfo_dlist_delproc(Node *);
-+static int  admininfo_info_runproc(char *, char *);
-+static int  admininfo_flist_runproc(Node *, void *);
++static void admininfo_dlist_delproc (Node *);
++static int  admininfo_info_runproc (char *, char *, void *);
++static int  admininfo_flist_runproc (Node *, void *);
 +
-+struct admininfo_dlist_st { 
-+    List *flist; 
++struct admininfo_dlist_st {
++    List *flist;
 +};
 +
 +/* file callback function for recursive processing */
 +static int
-+admininfo_fileproc (
-+    void *callerdat,
-+    struct file_info *finfo)
++admininfo_fileproc (void *callerdat, struct file_info *finfo)
 +{
 +    char *xdir;
 +    Node *dnode;
 +    Node *fnode;
-+    
++
 +    /* determine current directory */
 +    if (finfo->update_dir[0] == '\0')
 +        xdir = ".";
@@ -392,45 +374,45 @@ diff -u -d -r1.1.1.9 admin.c
 +    if ((dnode = findnode(admininfo_dlist, xdir)) != NULL)
 +        /* take already existing file list */
 +        admininfo_flist = ((struct admininfo_dlist_st *)dnode->data)->flist;
-+    else {
++    else
++    {
 +        /* create a new file list */
 +        struct admininfo_dlist_st *dlist;
 +
-+        admininfo_flist = getlist();
++        admininfo_flist = getlist ();
 +
-+        dlist = (struct admininfo_dlist_st *)xmalloc(sizeof(struct admininfo_dlist_st));
++        dlist = (struct admininfo_dlist_st *) xmalloc (sizeof(struct admininfo_dlist_st));
 +        dlist->flist = admininfo_flist;
 +
-+        dnode = getnode();
++        dnode = getnode ();
 +        dnode->type = UPDATE;
-+        dnode->key = xstrdup(xdir);
++        dnode->key = xstrdup (xdir);
 +        dnode->data = (char *)dlist;
 +        dnode->delproc = admininfo_dlist_delproc;
 +
-+        (void)addnode(admininfo_dlist, dnode);
++        (void) addnode (admininfo_dlist, dnode);
 +    }
 +
 +    /* create new file node in file list */
-+    fnode = getnode();
++    fnode = getnode ();
 +    fnode->type = UPDATE;
-+    fnode->key = xstrdup(finfo->file);
++    fnode->key = xstrdup (finfo->file);
 +    fnode->data = NULL;
 +    fnode->delproc = NULL;
-+    (void)addnode(admininfo_flist, fnode);
++    (void) addnode (admininfo_flist, fnode);
 +
 +    return 0;
 +}
 +
 +/* delete a directory list node */
 +static void
-+admininfo_dlist_delproc(
-+    Node *p)
++admininfo_dlist_delproc(Node *p)
 +{
 +    struct admininfo_dlist_st *dlist;
 +
 +    dlist = (struct admininfo_dlist_st *)p->data;
-+    dellist(&dlist->flist);
-+    free(dlist);
++    dellist (&dlist->flist);
++    free (dlist);
 +    return;
 +}
 +
@@ -456,7 +438,7 @@ diff -u -d -r1.1.1.9 admin.c
 +        return err;
 +
 +    /* parse and execute the admininfo configuration */
-+    if ((n = Parse_Info(CVSROOTADM_ADMININFO, repos, admininfo_info_runproc, 1)) > 0) {
++    if ((n = Parse_Info(CVSROOTADM_ADMININFO, repos, admininfo_info_runproc, PIOPT_ALL, NULL)) > 0) {
 +        error(0, 0, "Pre-admin check failed");
 +        err += n;
 +    }
@@ -466,9 +448,10 @@ diff -u -d -r1.1.1.9 admin.c
 +
 +/* admininfo configuration entry callback */
 +static int
-+admininfo_info_runproc(repository, filter)
++admininfo_info_runproc(repository, filter, closure)
 +    char *repository;
 +    char *filter;
++    void *closure;
 +{
 +    char *s, *cp;
 +    int rv;
@@ -515,9 +498,9 @@ diff -u -d -r1.1.1.9 admin.c
 +#endif /* RSE_PATCH_ADMININFO */
 +
  int
- admin (argc, argv)
-     int argc;
-@@ -518,6 +673,20 @@
+ admin (int argc, char **argv)
+ {
+@@ -512,6 +666,20 @@
  #endif /* CLIENT_SUPPORT */
  
      lock_tree_for_write (argc, argv, 0, W_LOCAL, 0);
@@ -538,14 +521,30 @@ diff -u -d -r1.1.1.9 admin.c
  
      err = start_recursion
  	    ( admin_fileproc, (FILESDONEPROC) NULL, admin_dirproc,
+Index: src/buffer.c
+===================================================================
+RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/buffer.c,v
+retrieving revision 1.1.1.6
+diff -u -d -r1.1.1.6 buffer.c
+--- src/buffer.c	4 Oct 2003 15:46:32 -0000	1.1.1.6
++++ src/buffer.c	27 Oct 2003 19:07:22 -0000
+@@ -1318,7 +1318,7 @@
+     int closefp = 1;
+ 
+     /* Must be a pipe or a socket.  What could go wrong? */
+-    assert (fstat ( fileno (bc->fp), &s ) != -1);
++    assert (fstat ( fileno (bc->fp), &s ) != -1); /* RSE XXX */
+ 
+     /* Flush the buffer if we can */
+     if (buf->flush)
 Index: src/checkin.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/checkin.c,v
-retrieving revision 1.1.1.2
-diff -u -d -r1.1.1.2 checkin.c
---- src/checkin.c	18 Mar 2003 00:28:05 -0000	1.1.1.2
-+++ src/checkin.c	27 May 2003 09:00:39 -0000
-@@ -33,14 +33,27 @@
+retrieving revision 1.1.1.3
+diff -u -d -r1.1.1.3 checkin.c
+--- src/checkin.c	19 Aug 2003 12:20:47 -0000	1.1.1.3
++++ src/checkin.c	27 Oct 2003 19:07:22 -0000
+@@ -26,14 +26,27 @@
      Vers_TS *vers;
      int set_time;
      char *tocvsPath = NULL;
@@ -573,7 +572,7 @@ diff -u -d -r1.1.1.2 checkin.c
  
      tocvsPath = wrap_tocvs_process_file (finfo->file);
      if (!noexec)
-@@ -61,11 +74,22 @@
+@@ -54,11 +67,22 @@
       */
      assert ( finfo->rcs != NULL );
  
@@ -596,7 +595,7 @@ diff -u -d -r1.1.1.2 checkin.c
      {
  	case 0:			/* everything normal */
  
-@@ -127,6 +151,16 @@
+@@ -121,6 +145,16 @@
  		      vers->options, vers->tag, vers->date, (char *) 0);
  	    history_write (type, NULL, vers->vn_rcs,
  			   finfo->file, finfo->repository);
@@ -616,21 +615,21 @@ diff -u -d -r1.1.1.2 checkin.c
 Index: src/client.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/client.c,v
-retrieving revision 1.1.1.10
-diff -u -d -r1.1.1.10 client.c
---- src/client.c	19 May 2003 17:57:50 -0000	1.1.1.10
-+++ src/client.c	27 May 2003 09:57:24 -0000
-@@ -67,6 +67,9 @@
- int status PROTO((int argc, char **argv));
- int tag PROTO((int argc, char **argv));
- int update PROTO((int argc, char **argv));
+retrieving revision 1.1.1.11
+diff -u -d -r1.1.1.11 client.c
+--- src/client.c	4 Oct 2003 21:13:04 -0000	1.1.1.11
++++ src/client.c	27 Oct 2003 19:08:04 -0000
+@@ -53,6 +53,9 @@
+ int status (int argc, char **argv);
+ int tag (int argc, char **argv);
+ int update (int argc, char **argv);
 +#ifdef RSE_PATCH_RLIST
-+int list PROTO((int argc, char **argv));
++int list (int argc, char **argv);
 +#endif
  
  /* All the response handling functions.  */
- static void handle_ok PROTO((char *, int));
-@@ -213,14 +216,34 @@
+ static void handle_ok (char *, int);
+@@ -196,14 +199,34 @@
  			 : Name_Root ((char *) NULL, (char *) NULL));
  	}
  
@@ -665,7 +664,7 @@ diff -u -d -r1.1.1.10 client.c
  	free (this_root);
      }
      
-@@ -2268,6 +2291,9 @@
+@@ -2152,6 +2175,9 @@
      /* Add a directory name to the list of those sent to the
         server. */
      if (update_dir && (*update_dir != '\0')
@@ -678,11 +677,11 @@ diff -u -d -r1.1.1.10 client.c
 Index: src/commit.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/commit.c,v
-retrieving revision 1.1.1.10
-diff -u -d -r1.1.1.10 commit.c
---- src/commit.c	25 May 2003 14:24:08 -0000	1.1.1.10
-+++ src/commit.c	27 May 2003 09:47:53 -0000
-@@ -298,6 +298,9 @@
+retrieving revision 1.1.1.11
+diff -u -d -r1.1.1.11 commit.c
+--- src/commit.c	21 Oct 2003 21:04:04 -0000	1.1.1.11
++++ src/commit.c	27 Oct 2003 19:07:23 -0000
+@@ -276,6 +276,9 @@
      data->type = status;
      data->tag = xstrdup (vers->tag);
      data->rev_old = data->rev_new = NULL;
@@ -692,7 +691,7 @@ diff -u -d -r1.1.1.10 commit.c
  
      node->type = UPDATE;
      node->delproc = update_delproc;
-@@ -975,7 +978,16 @@
+@@ -941,7 +944,16 @@
  		  xmalloc (sizeof (struct logfile_info)));
  	    li->type = status;
  	    li->tag = xstrdup (vers->tag);
@@ -709,7 +708,7 @@ diff -u -d -r1.1.1.10 commit.c
  	    li->rev_new = NULL;
  	    p->data = (char *) li;
  	    (void) addnode (ulist, p);
-@@ -2265,6 +2277,10 @@
+@@ -2161,6 +2173,10 @@
  	free (li->rev_old);
      if (li->rev_new)
  	free (li->rev_new);
@@ -723,16 +722,16 @@ diff -u -d -r1.1.1.10 commit.c
 Index: src/create_adm.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/create_adm.c,v
-retrieving revision 1.1.1.6
-diff -u -d -r1.1.1.6 create_adm.c
---- src/create_adm.c	2 May 2003 02:13:15 -0000	1.1.1.6
-+++ src/create_adm.c	27 May 2003 09:53:56 -0000
+retrieving revision 1.1.1.7
+diff -u -d -r1.1.1.7 create_adm.c
+--- src/create_adm.c	23 Jul 2003 20:40:07 -0000	1.1.1.7
++++ src/create_adm.c	27 Oct 2003 19:26:55 -0000
 @@ -21,6 +21,41 @@
     or after which CVS might do something non-useful.  If WARN is zero, then
     don't print warnings; all errors are fatal then.  */
  
 +#ifdef RSE_PATCH_CVSROOT
-+static int local_template_cb(char *repository, char *template)
++static int local_template_cb(char *repository, char *template, void *closure)
 +{
 +    FILE *fpIN, *fpOUT;
 +    char buf[1024];
@@ -761,15 +760,15 @@ diff -u -d -r1.1.1.6 create_adm.c
 +    cvsroot_type *e;
 +
 +    if ((e = cvsroot_lookup(NULL, NULL, current_parsed_root->original)) != NULL)
-+        Parse_Info(CVSROOTADM_RCSINFO, repository, local_template_cb, 1);
++        Parse_Info(CVSROOTADM_RCSINFO, repository, local_template_cb, PIOPT_ALL, NULL);
 +    return;
 +}
 +#endif
 +
  int
- Create_Admin (dir, update_dir, repository, tag, date, nonbranch, warn,
- 	      dotemplate)
-@@ -159,6 +194,20 @@
+ Create_Admin (char *dir, char *update_dir, char *repository, char *tag, char *date, int nonbranch, int warn, int dotemplate)
+ {
+@@ -150,6 +185,20 @@
      /* Create a new CVS/Tag file */
      WriteTag (dir, tag, date, nonbranch, update_dir, repository);
  
@@ -793,11 +792,11 @@ diff -u -d -r1.1.1.6 create_adm.c
 Index: src/cvs.h
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/cvs.h,v
-retrieving revision 1.1.1.9
-diff -u -d -r1.1.1.9 cvs.h
---- src/cvs.h	20 May 2003 15:44:50 -0000	1.1.1.9
-+++ src/cvs.h	28 Aug 2003 13:18:02 -0000
-@@ -7,6 +7,47 @@
+retrieving revision 1.1.1.10
+diff -u -d -r1.1.1.10 cvs.h
+--- src/cvs.h	9 Oct 2003 16:26:45 -0000	1.1.1.10
++++ src/cvs.h	27 Oct 2003 19:19:42 -0000
+@@ -7,6 +7,45 @@
   */
  
  /*
@@ -810,8 +809,6 @@ diff -u -d -r1.1.1.9 cvs.h
 +#define RSE_PATCH_GLOBALOPTION_PARTLY
 +#define RSE_PATCH_CUSTOMCMD
 +#define RSE_PATCH_PROLOGEPILOG
-+#define RSE_PATCH_LOCALID
-+#define RSE_PATCH_CVSHEADER
 +#define RSE_PATCH_EXTRAPERCENT
 +#define RSE_PATCH_READDNEW
 +#define RSE_PATCH_CONFIGUMASK
@@ -845,7 +842,7 @@ diff -u -d -r1.1.1.9 cvs.h
   * basic information used in all source files
   *
   */
-@@ -211,6 +252,33 @@
+@@ -166,6 +205,33 @@
  #define CVSROOTADM_WRITERS	"writers"
  #define CVSROOTADM_PASSWD	"passwd"
  #define CVSROOTADM_CONFIG	"config"
@@ -879,24 +876,14 @@ diff -u -d -r1.1.1.9 cvs.h
  
  #define CVSNULLREPOS		"Emptydir"	/* an empty directory */
  
-@@ -392,6 +460,9 @@
- extern int use_editor;
- extern int cvswrite;
- extern mode_t cvsumask;
-+#ifdef RSE_PATCH_LOCALID
-+extern char *RCS_citag;
-+#endif
- 
- 
- 
-@@ -482,6 +553,27 @@
- void root_allow_free PROTO ((void));
- int root_allow_ok PROTO ((char *));
+@@ -440,6 +506,27 @@
+ void root_allow_free (void);
+ int root_allow_ok (char *);
  
 +#ifdef RSE_PATCH_MAPROOT
-+void root_map_add PROTO ((char *, char *));
-+void root_map_free PROTO ((void));
-+int root_map_it PROTO ((char *, char **, int));
++void root_map_add (char *, char *);
++void root_map_free (void);
++int root_map_it (char *, char **, int);
 +#endif
 +
 +#ifdef RSE_PATCH_CVSROOT
@@ -914,21 +901,21 @@ diff -u -d -r1.1.1.9 cvs.h
 +void cvsroot_synchronize(cvsroot_type *, int);
 +#endif
 +
- char *gca PROTO((const char *rev1, const char *rev2));
- extern void check_numeric PROTO ((const char *, int, char **));
- char *getcaller PROTO((void));
-@@ -597,6 +689,10 @@
- extern void expand_wild PROTO ((int argc, char **argv, 
-                                 int *pargc, char ***pargv));
+ char *gca (const char *rev1, const char *rev2);
+ void check_numeric (const char *, int, char **);
+ char *getcaller (void);
+@@ -559,6 +646,10 @@
+ char *locate_file_in_dir (const char *dir, const char *file );
+ #endif /* SERVER_SUPPORT && !FILENAMES_CASE_INSENSITIVE */
  
 +#ifdef RSE_PATCH_HANDLE
 +int handle2dates(char *, time_t *, time_t *);
 +#endif
 +
- extern char *locate_rcs PROTO (( const char *repository,
- 				 const char *file,
- 				 int *inattic ));
-@@ -844,6 +940,9 @@
+ #ifdef SERVER_SUPPORT
+ int cvs_casecmp (const char *, const char *);
+ int fopen_case (char *, char *, FILE **, char **);
+@@ -806,6 +897,9 @@
  				   NULL for add or import */
    char *rev_new;		/* rev number after a commit/modify,
  				   add, or import, NULL for remove */
@@ -938,37 +925,37 @@ diff -u -d -r1.1.1.9 cvs.h
  };
  
  /* Wrappers.  */
-@@ -883,6 +982,13 @@
- int unedit PROTO ((int argc, char **argv));
- int editors PROTO ((int argc, char **argv));
- int watchers PROTO ((int argc, char **argv));
+@@ -845,6 +939,13 @@
+ int unedit (int argc, char **argv);
+ int editors (int argc, char **argv);
+ int watchers (int argc, char **argv);
 +#ifdef RSE_PATCH_CVSROOT
-+int root PROTO ((int argc, char **argv));
++int root (int argc, char **argv);
 +#endif
 +#ifdef RSE_PATCH_PSERVERD
-+int pserverd PROTO ((int argc, char **argv));
-+int pserver_daemon PROTO ((int argc, char **argv));
++int pserverd (int argc, char **argv);
++int pserver_daemon (int argc, char **argv);
 +#endif
- extern int annotate PROTO ((int argc, char **argv));
- extern int add PROTO ((int argc, char **argv));
- extern int admin PROTO ((int argc, char **argv));
-@@ -912,6 +1018,9 @@
- extern int cvsstatus PROTO((int argc, char **argv));
- extern int cvstag PROTO((int argc, char **argv));
- extern int version PROTO((int argc, char **argv));
+ int annotate (int argc, char **argv);
+ int add (int argc, char **argv);
+ int admin (int argc, char **argv);
+@@ -874,6 +975,9 @@
+ int cvsstatus (int argc, char **argv);
+ int cvstag (int argc, char **argv);
+ int version (int argc, char **argv);
 +#ifdef RSE_PATCH_RLIST
-+extern int cvslist PROTO((int argc, char **argv));
++extern int cvslist (int argc, char **argv);
 +#endif
- 
- extern unsigned long int lookup_command_attribute PROTO((char *));
+ 
+ unsigned long int lookup_command_attribute (char *);
  
 Index: src/cvsrc.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/cvsrc.c,v
-retrieving revision 1.1.1.3
-diff -u -d -r1.1.1.3 cvsrc.c
---- src/cvsrc.c	17 Jun 2002 23:39:00 -0000	1.1.1.3
-+++ src/cvsrc.c	28 Dec 2002 10:48:13 -0000
+retrieving revision 1.1.1.4
+diff -u -d -r1.1.1.4 cvsrc.c
+--- src/cvsrc.c	23 Jul 2003 20:40:07 -0000	1.1.1.4
++++ src/cvsrc.c	27 Oct 2003 19:07:23 -0000
 @@ -12,6 +12,203 @@
  #include "cvs.h"
  #include "getline.h"
@@ -1173,9 +1160,9 @@ diff -u -d -r1.1.1.3 cvsrc.c
  /* this file is to be found in the user's home directory */
  
  #ifndef	CVSRC_FILENAME
-@@ -23,9 +220,68 @@
+@@ -23,13 +220,73 @@
  
- extern char *strtok ();
+ extern char *strtok (char *, const char *);
  
 +#ifdef RSE_PATCH_CVSRC
 +static void read_cvsrc_parentdirs ();
@@ -1240,17 +1227,14 @@ diff -u -d -r1.1.1.3 cvsrc.c
 +{
 +#else
  void
- read_cvsrc (argc, argv, cmdname)
-     int *argc;
-@@ -33,6 +289,7 @@
-     char *cmdname;
+ read_cvsrc (int *argc, char ***argv, char *cmdname)
  {
      char *homedir;
 +#endif
      char *homeinit;
      FILE *cvsrcfile;
  
-@@ -64,7 +321,9 @@
+@@ -61,7 +318,9 @@
  
      /* determine filename for ~/.cvsrc */
  
@@ -1260,7 +1244,7 @@ diff -u -d -r1.1.1.3 cvsrc.c
      /* If we can't find a home directory, ignore ~/.cvsrc.  This may
         make tracking down problems a bit of a pain, but on the other
         hand it might be obnoxious to complain when CVS will function
-@@ -120,9 +379,15 @@
+@@ -117,9 +376,15 @@
      if (found)
      {
  	/* skip over command in the options line */
@@ -1279,11 +1263,11 @@ diff -u -d -r1.1.1.3 cvsrc.c
 Index: src/diff.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/diff.c,v
-retrieving revision 1.1.1.8
-diff -u -d -r1.1.1.8 diff.c
---- src/diff.c	31 Mar 2003 17:38:54 -0000	1.1.1.8
-+++ src/diff.c	28 Aug 2003 13:18:06 -0000
-@@ -50,6 +50,10 @@
+retrieving revision 1.1.1.9
+diff -u -d -r1.1.1.9 diff.c
+--- src/diff.c	29 Sep 2003 18:43:19 -0000	1.1.1.9
++++ src/diff.c	27 Oct 2003 19:07:23 -0000
+@@ -51,6 +51,10 @@
  static char *diff_date1, *diff_date2;
  static char *use_rev1, *use_rev2;
  static int have_rev1_label, have_rev2_label;
@@ -1294,7 +1278,7 @@ diff -u -d -r1.1.1.8 diff.c
  
  /* Revision of the user file, if it is unchanged from something in the
     repository and we want to use that fact.  */
-@@ -268,10 +272,21 @@
+@@ -267,6 +271,10 @@
      diff_rev2 = NULL;
      diff_date1 = NULL;
      diff_date2 = NULL;
@@ -1304,6 +1288,10 @@ diff -u -d -r1.1.1.8 diff.c
 +#endif
  
      optind = 0;
+     /* FIXME: This should really be allocating an argv to be passed to diff
+@@ -277,7 +285,14 @@
+      * to diff.
+      */
      while ((c = getopt_long (argc, argv,
 +#if defined(RSE_PATCH_DIFFJ)
 +               "j:"
@@ -1316,7 +1304,7 @@ diff -u -d -r1.1.1.8 diff.c
  			     longopts, &option_index)) != -1)
      {
  	switch (c)
-@@ -280,7 +295,11 @@
+@@ -286,7 +301,11 @@
  		xrealloc_and_strcat (&opts, &opts_allocated, " --side-by-side");
  		break;
  	    case 'a': case 'b': case 'c': case 'd': case 'e': case 'f':
@@ -1328,7 +1316,7 @@ diff -u -d -r1.1.1.8 diff.c
  	    case 'u': case 'w':
              case '0': case '1': case '2': case '3': case '4': case '5':
              case '6': case '7': case '8': case '9':
-@@ -352,6 +371,39 @@
+@@ -358,6 +377,39 @@
  		else
  		    diff_date1 = Make_Date (optarg);
  		break;
@@ -1368,7 +1356,7 @@ diff -u -d -r1.1.1.8 diff.c
  	    case 'N':
  		empty_files = 1;
  		break;
-@@ -382,14 +434,32 @@
+@@ -388,14 +440,32 @@
  	send_option_string (opts);
  	if (options[0] != '\0')
  	    send_arg (options);
@@ -1401,7 +1389,7 @@ diff -u -d -r1.1.1.8 diff.c
  	send_arg ("--");
  
  	/* Send the current files unless diffing two revs from the archive */
-@@ -429,6 +499,12 @@
+@@ -435,6 +505,12 @@
      free (options);
      options = NULL;
  
@@ -1426,7 +1414,7 @@ diff -u -d -r1.1.1.8 diff.c
  		    exists = head != NULL && !RCS_isdead(vers->srcfile, head);
  		    if (head != NULL)
  			free (head);
-@@ -886,7 +966,11 @@
+@@ -822,7 +902,11 @@
  	if (diff_rev1 && strcmp (diff_rev1, TAG_HEAD) == 0)
  	    use_rev1 = ((vers->vn_rcs == NULL || vers->srcfile == NULL)
  			? NULL
@@ -1438,7 +1426,7 @@ diff -u -d -r1.1.1.8 diff.c
  	else
  	{
  	    xvers = Version_TS (finfo, NULL, diff_rev1, diff_date1, 1, 0);
-@@ -901,7 +985,11 @@
+@@ -837,7 +921,11 @@
  	if (diff_rev2 && strcmp (diff_rev2, TAG_HEAD) == 0)
  	    use_rev2 = ((vers->vn_rcs == NULL || vers->srcfile == NULL)
  			? NULL
@@ -1453,12 +1441,12 @@ diff -u -d -r1.1.1.8 diff.c
 Index: src/hash.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/hash.c,v
-retrieving revision 1.1.1.4
-diff -u -d -r1.1.1.4 hash.c
---- src/hash.c	19 May 2003 17:57:50 -0000	1.1.1.4
-+++ src/hash.c	27 May 2003 09:47:53 -0000
-@@ -25,17 +25,25 @@
-     const char *key;
+retrieving revision 1.1.1.5
+diff -u -d -r1.1.1.5 hash.c
+--- src/hash.c	4 Oct 2003 14:36:03 -0000	1.1.1.5
++++ src/hash.c	27 Oct 2003 19:07:23 -0000
+@@ -23,17 +23,25 @@
+ hashp (const char *key)
  {
      unsigned int h = 0;
 +#ifndef RSE_PATCH_HASHFUNC
@@ -1486,14 +1474,14 @@ diff -u -d -r1.1.1.4 hash.c
 Index: src/history.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/history.c,v
-retrieving revision 1.1.1.8
-diff -u -d -r1.1.1.8 history.c
---- src/history.c	7 Mar 2003 23:19:48 -0000	1.1.1.8
-+++ src/history.c	27 May 2003 09:58:00 -0000
-@@ -235,6 +235,9 @@
+retrieving revision 1.1.1.9
+diff -u -d -r1.1.1.9 history.c
+--- src/history.c	8 Oct 2003 21:37:21 -0000	1.1.1.9
++++ src/history.c	27 Oct 2003 19:10:23 -0000
+@@ -237,6 +237,9 @@
  static char *tz_name = "+0000";
  
- char *logHistory = ALL_REC_TYPES;
+ char *logHistory = ALL_HISTORY_REC_TYPES;
 +#ifdef RSE_PATCH_HISTORYFILE
 +char *history_file = NULL;
 +#endif
@@ -1511,7 +1499,7 @@ diff -u -d -r1.1.1.8 history.c
      else
      {
  	fname = xmalloc (strlen (current_parsed_root->directory) + sizeof (CVSROOTADM)
-@@ -716,10 +723,18 @@
+@@ -713,10 +720,18 @@
  	return;
      if ( strchr(logHistory, type) == NULL )	
  	return;
@@ -1533,11 +1521,11 @@ diff -u -d -r1.1.1.8 history.c
 Index: src/import.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/import.c,v
-retrieving revision 1.1.1.6
-diff -u -d -r1.1.1.6 import.c
---- src/import.c	24 Sep 2002 20:47:09 -0000	1.1.1.6
-+++ src/import.c	28 Dec 2002 10:48:13 -0000
-@@ -57,6 +57,140 @@
+retrieving revision 1.1.1.7
+diff -u -d -r1.1.1.7 import.c
+--- src/import.c	4 Oct 2003 21:11:55 -0000	1.1.1.7
++++ src/import.c	27 Oct 2003 19:27:36 -0000
+@@ -56,6 +56,141 @@
      NULL
  };
  
@@ -1634,9 +1622,10 @@ diff -u -d -r1.1.1.6 import.c
 +
 +/* importinfo configuration entry callback */
 +static int
-+importinfo_runproc(repository, filter)
++importinfo_runproc(repository, filter, closure)
 +    char *repository;
 +    char *filter;
++    void *closure;
 +{
 +    char *s, *cp;
 +    int rv;
@@ -1676,22 +1665,22 @@ diff -u -d -r1.1.1.6 import.c
 +#endif
 +
  int
- import (argc, argv)
-     int argc;
-@@ -290,6 +424,12 @@
+ import (int argc, char **argv)
+ {
+@@ -287,6 +422,12 @@
  	error (1, 0, "attempt to import the repository");
      }
  
 +#ifdef RSE_PATCH_IMPORTINFO
 +    importinfo_vtag = argv[1];
-+    if (Parse_Info(CVSROOTADM_IMPORTINFO, argv[0], importinfo_runproc, 1) > 0)
++    if (Parse_Info(CVSROOTADM_IMPORTINFO, argv[0], importinfo_runproc, PIOPT_ALL, NULL) > 0)
 +        error(1, 0, "Pre-import check failed");
 +#endif
 +
      /*
       * Make all newly created directories writable.  Should really use a more
       * sophisticated security mechanism here.
-@@ -329,7 +469,11 @@
+@@ -326,7 +467,11 @@
  			       "Use the following command to help the merge:");
  	    cvs_output_tagged ("newline", NULL);
  	    cvs_output_tagged ("newline", NULL);
@@ -1703,7 +1692,7 @@ diff -u -d -r1.1.1.6 import.c
  	    cvs_output_tagged ("text", program_name);
  	    if (CVSroot_cmdline != NULL)
  	    {
-@@ -356,7 +500,11 @@
+@@ -353,7 +498,11 @@
  			conflicts);
  	(void) fprintf (logfp,
  			"Use the following command to help the merge:\n\n");
@@ -1715,7 +1704,7 @@ diff -u -d -r1.1.1.6 import.c
  	(void) fprintf (logfp, "-j%s:yesterday -j%s %s\n\n",
  			argv[1], argv[1], argv[0]);
      }
-@@ -379,6 +527,9 @@
+@@ -376,6 +525,9 @@
      li->type = T_TITLE;
      li->tag = xstrdup (vbranch);
      li->rev_old = li->rev_new = NULL;
@@ -1725,7 +1714,7 @@ diff -u -d -r1.1.1.6 import.c
      p->data = (char *) li;
      (void) addnode (ulist, p);
      Update_Logfile (repository, message, logfp, ulist);
-@@ -669,7 +820,11 @@
+@@ -652,7 +804,11 @@
  	     */
  	    if (add_tags (vers->srcfile, vfile, vtag, targc, targv))
  		retval = 1;
@@ -1742,7 +1731,7 @@ Index: src/list.c
 RCS file: src/list.c
 diff -N src/list.c
 --- /dev/null	1 Jan 1970 00:00:00 -0000
-+++ src/list.c	27 May 2003 10:10:22 -0000
++++ src/list.c	27 Oct 2003 19:28:25 -0000
 @@ -0,0 +1,282 @@
 +/* 
 + * Copyright (c) 1998, Dan Rich <drich@employees.com>
@@ -1763,11 +1752,11 @@ diff -N src/list.c
 +#include "cvs.h"
 +#endif
 +
-+static int   cvslist_fileproc PROTO((void *callerdat, struct file_info * finfo));
-+static Dtype cvslist_dirproc PROTO((void *callerdat, char *dir, char *repos, char *update_dir, List * entries));
-+static int   cvslist_output_dir PROTO((Node * node, void *closure));
-+static int   cvslist_output_file PROTO((char *name));
-+static int   cvslist_tag_proc PROTO((Node * p, void *closure));
++static int   cvslist_fileproc (void *callerdat, struct file_info * finfo);
++static Dtype cvslist_dirproc (void *callerdat, char *dir, char *repos, char *update_dir, List * entries);
++static int   cvslist_output_dir (Node * node, void *closure);
++static int   cvslist_output_file (char *name);
++static int   cvslist_tag_proc (Node * p, void *closure);
 +
 +static char *numtag;
 +static char *date = NULL;
@@ -2029,11 +2018,11 @@ diff -N src/list.c
 Index: src/logmsg.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/logmsg.c,v
-retrieving revision 1.1.1.7
-diff -u -d -r1.1.1.7 logmsg.c
---- src/logmsg.c	20 May 2003 18:12:23 -0000	1.1.1.7
-+++ src/logmsg.c	27 May 2003 08:25:21 -0000
-@@ -673,6 +673,42 @@
+retrieving revision 1.1.1.8
+diff -u -d -r1.1.1.8 logmsg.c
+--- src/logmsg.c	29 Aug 2003 17:02:18 -0000	1.1.1.8
++++ src/logmsg.c	27 Oct 2003 19:07:24 -0000
+@@ -646,6 +646,42 @@
  	    {
  		switch (*c)
  		{
@@ -2079,18 +2068,14 @@ diff -u -d -r1.1.1.7 logmsg.c
 Index: src/main.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/main.c,v
-retrieving revision 1.1.1.9
-diff -u -d -r1.1.1.9 main.c
---- src/main.c	19 May 2003 22:52:58 -0000	1.1.1.9
-+++ src/main.c	27 May 2003 10:02:28 -0000
-@@ -51,6 +51,15 @@
+retrieving revision 1.1.1.10
+diff -u -d -r1.1.1.10 main.c
+--- src/main.c	8 Oct 2003 15:47:32 -0000	1.1.1.10
++++ src/main.c	27 Oct 2003 19:51:02 -0000
+@@ -51,6 +51,11 @@
  
  mode_t cvsumask = UMASK_DFLT;
  
-+#ifdef RSE_PATCH_LOCALID
-+char *RCS_citag = NULL;
-+#endif
-+
 +#ifdef RSE_PATCH_PROLOGEPILOG
 +char *cvs_prolog = NULL;
 +char *cvs_epilog = NULL;
@@ -2099,7 +2084,7 @@ diff -u -d -r1.1.1.9 main.c
  char *CurDir;
  
  /*
-@@ -125,11 +134,17 @@
+@@ -125,11 +130,17 @@
      { "login",    "logon",    "lgn",       login,     0 },
      { "logout",   NULL,       NULL,        logout,    0 },
  #endif /* AUTH_CLIENT_SUPPORT */
@@ -2117,7 +2102,7 @@ diff -u -d -r1.1.1.9 main.c
      { "release",  "re",       "rel",       release,   0 },
      { "remove",   "rm",       "delete",    cvsremove, CVS_CMD_MODIFIES_REPOSITORY | CVS_CMD_USES_WORK_DIR },
      { "rlog",     "rl",       NULL,        cvslog,    0 },
-@@ -144,9 +159,53 @@
+@@ -144,9 +155,53 @@
      { "version",  "ve",       "ver",       version,   0 },
      { "watch",    NULL,       NULL,        watch,     CVS_CMD_MODIFIES_REPOSITORY | CVS_CMD_USES_WORK_DIR },
      { "watchers", NULL,       NULL,        watchers,  CVS_CMD_USES_WORK_DIR },
@@ -2151,7 +2136,7 @@ diff -u -d -r1.1.1.9 main.c
 +    if (argc == -1) {
 +        (void)fprintf(stderr, "Usage: %s %s [command arguments]\n", 
 +                      program_name, command_name);
-+        error_exit();
++        exit (EXIT_FAILURE);
 +    }
 +
 +    /* execute the command */
@@ -2171,7 +2156,7 @@ diff -u -d -r1.1.1.9 main.c
  static const char *const usg[] =
  {
      /* CVS usage messages never have followed the GNU convention of
-@@ -187,9 +246,13 @@
+@@ -187,9 +242,13 @@
         paragraph in ../cvs.spec without assuming the reader knows what
         version control means.  */
  
@@ -2185,7 +2170,7 @@ diff -u -d -r1.1.1.9 main.c
      NULL,
  };
  
-@@ -216,11 +279,17 @@
+@@ -216,11 +275,17 @@
      "        login        Prompt for password for authenticating server\n",
      "        logout       Removes entry in .cvspass for remote repository\n",
  #endif /* AUTH_CLIENT_SUPPORT */
@@ -2203,7 +2188,7 @@ diff -u -d -r1.1.1.9 main.c
      "        release      Indicate that a Module is no longer in use\n",
      "        remove       Remove an entry from the repository\n",
      "        rlog         Print out history information for a module\n",
-@@ -235,6 +304,9 @@
+@@ -235,6 +300,9 @@
      "        version      Show current CVS version(s)\n",
      "        watch        Set watches\n",
      "        watchers     See who is watching a file\n",
@@ -2213,7 +2198,7 @@ diff -u -d -r1.1.1.9 main.c
      "(Specify the --help option for a list of other help options)\n",
      NULL,
  };
-@@ -265,6 +337,10 @@
+@@ -264,6 +332,10 @@
  #endif
      "    -a           Authenticate all net traffic.\n",
  #endif
@@ -2224,7 +2209,7 @@ diff -u -d -r1.1.1.9 main.c
      "    -s VAR=VAL   Set CVS user variable.\n",
      "(Specify the --help option for a list of other help options)\n",
      NULL
-@@ -335,6 +411,20 @@
+@@ -331,6 +403,20 @@
  	if (strcmp (cmd_name, cm->fullname) == 0)
  	    break;
      }
@@ -2245,7 +2230,7 @@ diff -u -d -r1.1.1.9 main.c
      if (!cm->fullname)
  	error (1, 0, "unknown command: %s", cmd_name);
      return cm->attr;
-@@ -406,11 +496,30 @@
+@@ -419,11 +505,30 @@
      int free_CVSroot = 0;
      int free_Editor = 0;
      int free_Tmpdir = 0;
@@ -2262,7 +2247,7 @@ diff -u -d -r1.1.1.9 main.c
  				   convention to give help for cmd. */
 +#if defined(RSE_PATCH_PROLOGEPILOG) ||\
 +    defined(RSE_PATCH_CUSTOMCMD)
-+    static const char short_options[] = "+QqrwtnRlvb:T:e:d:Hfz:s:xa"
++    static const char short_options[] = "+QqrwtnRvb:T:e:d:Hfz:s:xa"
 +#ifdef RSE_PATCH_PROLOGEPILOG
 +    "P:E:"
 +#endif
@@ -2271,12 +2256,12 @@ diff -u -d -r1.1.1.9 main.c
 +#endif
 +    ;
 +#else
-     static const char short_options[] = "+QqrwtnRlvb:T:e:d:Hfz:s:xa";
+     static const char short_options[] = "+QqrwtnRvb:T:e:d:Hfz:s:xa";
 +#endif
      static struct option long_options[] =
      {
          {"help", 0, NULL, 'H'},
-@@ -419,6 +528,9 @@
+@@ -432,6 +537,9 @@
  	{"help-synonyms", 0, NULL, 2},
  	{"help-options", 0, NULL, 4},
  	{"allow-root", required_argument, NULL, 3},
@@ -2286,7 +2271,7 @@ diff -u -d -r1.1.1.9 main.c
          {0, 0, 0, 0}
      };
      /* `getopt_long' stores the option index here, but right now we
-@@ -477,6 +589,10 @@
+@@ -496,6 +604,10 @@
  	readonlyfs = 1;
  	logoff = 1;
      }
@@ -2297,7 +2282,7 @@ diff -u -d -r1.1.1.9 main.c
  
      /* Set this to 0 to force getopt initialization.  getopt() sets
         this to 1 internally.  */
-@@ -496,12 +612,63 @@
+@@ -515,12 +627,63 @@
  	    use_cvsrc = 0;
      }
  
@@ -2361,7 +2346,7 @@ diff -u -d -r1.1.1.9 main.c
      optind = 0;
      opterr = 1;
  
-@@ -527,6 +694,17 @@
+@@ -546,6 +709,17 @@
  		/* --allow-root */
  		root_allow_add (optarg);
  		break;
@@ -2379,7 +2364,7 @@ diff -u -d -r1.1.1.9 main.c
  	    case 'Q':
  		really_quiet = 1;
  		/* FALL THROUGH */
-@@ -586,10 +764,34 @@
+@@ -606,10 +780,34 @@
  	    case 'd':
  		if (CVSroot_cmdline != NULL)
  		    free (CVSroot_cmdline);
@@ -2414,7 +2399,7 @@ diff -u -d -r1.1.1.9 main.c
  		    free_CVSroot = 0;
  		}
  		CVSroot = CVSroot_cmdline;
-@@ -638,6 +840,28 @@
+@@ -658,6 +856,28 @@
                     We will issue an error later if stream
                     authentication is not supported.  */
  		break;
@@ -2443,7 +2428,7 @@ diff -u -d -r1.1.1.9 main.c
  	    case '?':
  	    default:
                  usage (usg);
-@@ -655,6 +879,28 @@
+@@ -675,6 +895,28 @@
  Using this option to access a repository which some users write to may\n\
  cause intermittent sandbox corruption.");
      }
@@ -2472,7 +2457,7 @@ diff -u -d -r1.1.1.9 main.c
  
      /* Look up the command name. */
  
-@@ -677,6 +923,10 @@
+@@ -697,6 +939,10 @@
      else
  	command_name = cm->fullname;	/* Global pointer for later use */
  
@@ -2483,7 +2468,7 @@ diff -u -d -r1.1.1.9 main.c
      if (help)
      {
  	argc = -1;		/* some functions only check for this */
-@@ -702,6 +952,71 @@
+@@ -724,6 +970,71 @@
  		       CVSUMASK_ENV, cp);
  	}
  
@@ -2555,7 +2540,7 @@ diff -u -d -r1.1.1.9 main.c
  #ifdef SERVER_SUPPORT
  
  # ifdef HAVE_KERBEROS
-@@ -718,6 +1033,21 @@
+@@ -740,6 +1051,21 @@
  	}
  # endif /* HAVE_KERBEROS */
  
@@ -2577,7 +2562,7 @@ diff -u -d -r1.1.1.9 main.c
  
  # if defined (AUTH_SERVER_SUPPORT) || defined (HAVE_GSSAPI)
  	if (strcmp (command_name, "pserver") == 0)
-@@ -742,6 +1072,11 @@
+@@ -764,6 +1090,10 @@
  
  #endif /* SERVER_SUPPORT */
  
@@ -2585,11 +2570,10 @@ diff -u -d -r1.1.1.9 main.c
 +    if (strcmp(command_name, "root") == 0)
 +        standalone_command = 1;
 +#endif
-+
- 	/* This is only used for writing into the history file.  For
- 	   remote connections, it might be nice to have hostname
- 	   and/or remote path, on the other hand I'm not sure whether
-@@ -820,8 +1155,12 @@
+ 
+ #ifdef SERVER_SUPPORT
+ 	if (server_active)
+@@ -826,8 +1156,12 @@
  	       in server mode, since the client will send the repository
  	       directory after the connection is made. */
  
@@ -2602,7 +2586,7 @@ diff -u -d -r1.1.1.9 main.c
  	{
  	    char *CVSADM_Root;
  	    
-@@ -877,6 +1216,54 @@
+@@ -883,6 +1217,54 @@
  		error (1, 0,
  		       "CVS/Root file (if any).");
  	    }
@@ -2657,7 +2641,7 @@ diff -u -d -r1.1.1.9 main.c
  	}
  
  	/* Here begins the big loop over unique cvsroot values.  We
-@@ -909,6 +1296,9 @@
+@@ -915,6 +1297,9 @@
  	   end of things.  */
  
  	while (
@@ -2667,7 +2651,7 @@ diff -u -d -r1.1.1.9 main.c
  #ifdef SERVER_SUPPORT
  	       server_active ||
  #endif
-@@ -920,8 +1310,12 @@
+@@ -926,8 +1311,12 @@
  	       in server mode, since the client will send the repository
  	       directory after the connection is made. */
  
@@ -2680,7 +2664,7 @@ diff -u -d -r1.1.1.9 main.c
  	    {
  		/* Now we're 100% sure that we have a valid CVSROOT
  		   variable.  Parse it to see if we're supposed to do
-@@ -952,7 +1346,12 @@
+@@ -959,7 +1348,12 @@
  		    {
  			save_errno = errno;
  			/* If this is "cvs init", the root need not exist yet.  */
@@ -2693,7 +2677,7 @@ diff -u -d -r1.1.1.9 main.c
  			{
  			    error (1, save_errno, "%s", path);
  			}
-@@ -988,6 +1387,9 @@
+@@ -995,6 +1389,9 @@
  	       read_cvsrc and other such places or vice versa.  That sort
  	       of thing probably needs more thought.  */
  	    if (1
@@ -2703,7 +2687,7 @@ diff -u -d -r1.1.1.9 main.c
  #ifdef SERVER_SUPPORT
  		&& !server_active
  #endif
-@@ -1018,7 +1420,49 @@
+@@ -1025,7 +1422,31 @@
  	    }
  #endif
  
@@ -2728,6 +2712,26 @@ diff -u -d -r1.1.1.9 main.c
 +        }
 +#endif
 +
+ 	    if (
++#if defined(RSE_PATCH_CVSROOT) || defined(RSE_PATCH_CUSTOMCMD)
++		!standalone_command && (
++#endif
+ #ifdef SERVER_SUPPORT
+ 		/* Don't worry about lock_cleanup_setup when the server is
+ 		 * active since we can only go through this loop once in that
+@@ -1034,6 +1455,9 @@
+ 		server_active ||
+ #endif
+ 		!current_parsed_root->isremote && !lock_cleanup_setup)
++#if defined(RSE_PATCH_CVSROOT) || defined(RSE_PATCH_CUSTOMCMD)
++            )
++#endif
+ 	    {
+ 		/* Set up to clean up any locks we might create on exit.  */
+ 		cleanup_register (Lock_Cleanup);
+@@ -1042,6 +1466,27 @@
+ 
+ 	    /* Call our worker function.  */
  	    err = (*(cm->func)) (argc, argv);
 +
 +#ifdef RSE_PATCH_PROLOGEPILOG
@@ -2753,7 +2757,7 @@ diff -u -d -r1.1.1.9 main.c
  	
  	    /* Mark this root directory as done.  When the server is
                 active, current_root will be NULL -- don't try and
-@@ -1037,6 +1481,10 @@
+@@ -1060,11 +1505,20 @@
  	    dellist (&root_directories);
  #endif
  
@@ -2763,9 +2767,7 @@ diff -u -d -r1.1.1.9 main.c
 +#endif
  #ifdef SERVER_SUPPORT
  	    if (server_active)
- 	    {
-@@ -1045,6 +1493,11 @@
- 	    }
+ 		break;
  #endif
  	} /* end of loop for cvsroot values */
 +
@@ -2779,11 +2781,11 @@ diff -u -d -r1.1.1.9 main.c
 Index: src/mkmodules.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/mkmodules.c,v
-retrieving revision 1.1.1.6
-diff -u -d -r1.1.1.6 mkmodules.c
---- src/mkmodules.c	20 May 2003 18:13:06 -0000	1.1.1.6
-+++ src/mkmodules.c	27 May 2003 10:02:45 -0000
-@@ -186,6 +186,48 @@
+retrieving revision 1.1.1.7
+diff -u -d -r1.1.1.7 mkmodules.c
+--- src/mkmodules.c	8 Oct 2003 21:37:21 -0000	1.1.1.7
++++ src/mkmodules.c	27 Oct 2003 19:20:05 -0000
+@@ -164,6 +164,48 @@
      NULL
  };
  
@@ -2832,7 +2834,7 @@ diff -u -d -r1.1.1.6 mkmodules.c
  static const char *const checkoutlist_contents[] = {
      "# The \"checkoutlist\" file is used to support additional version controlled\n",
      "# administrative files in $CVSROOT/CVSROOT, such as template files.\n",
-@@ -307,6 +349,26 @@
+@@ -285,6 +327,17 @@
      "# repositories.  Set it to `never' (the previous CVS behavior) to prevent\n",
      "# verifymsg scripts from changing the log message.\n",
      "#RereadLogAfterVerify=always\n",
@@ -2842,15 +2844,6 @@ diff -u -d -r1.1.1.6 mkmodules.c
 +    "# if you do not want to store it not under CVSROOT/history\n",
 +    "#HistoryFile=CVSROOT/history\n",
 +#endif
-+#ifdef RSE_PATCH_LOCALID
-+    "\n",
-+    "# Set `LocalIdName' to the name of a local tag to use in addition to Id\n",
-+#ifdef RSE_PATCH_LOCALID_NAME
-+    "#LocalIdName=" RSE_PATCH_LOCALID_NAME "\n",
-+#else
-+    "#LocalIdName=LocalId\n",
-+#endif
-+#endif
 +#ifdef RSE_PATCH_CONFIGUMASK
 +    "\n",
 +    "# Set `UMask' to the octal value of the umask.\n",
@@ -2859,7 +2852,7 @@ diff -u -d -r1.1.1.6 mkmodules.c
      "\n",
      "# Set `UserAdminOptions' to the list of `cvs admin' commands (options)\n",
      "# that users not in the `cvsadmin' group are allowed to run.  This\n",
-@@ -339,6 +401,16 @@
+@@ -314,6 +367,16 @@
      {CVSROOTADM_TAGINFO,
  	"a %s file can be used to configure 'cvs tag' checking",
  	taginfo_contents},
@@ -2879,12 +2872,12 @@ diff -u -d -r1.1.1.6 mkmodules.c
 Index: src/parseinfo.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/parseinfo.c,v
-retrieving revision 1.1.1.8
-diff -u -d -r1.1.1.8 parseinfo.c
---- src/parseinfo.c	22 May 2003 20:47:17 -0000	1.1.1.8
-+++ src/parseinfo.c	27 May 2003 10:08:32 -0000
-@@ -11,6 +11,9 @@
- #include <assert.h>
+retrieving revision 1.1.1.9
+diff -u -d -r1.1.1.9 parseinfo.c
+--- src/parseinfo.c	19 Aug 2003 12:20:48 -0000	1.1.1.9
++++ src/parseinfo.c	27 Oct 2003 19:19:25 -0000
+@@ -10,6 +10,9 @@
+ #include "getline.h"
  
  extern char *logHistory;
 +#ifdef RSE_PATCH_HISTORYFILE
@@ -2893,7 +2886,7 @@ diff -u -d -r1.1.1.8 parseinfo.c
  
  /*
   * Parse the INFOFILE file for the specified REPOSITORY.  Invoke CALLPROC for
-@@ -376,7 +379,24 @@
+@@ -380,7 +383,24 @@
  	{
  	    if (lock_dir != NULL)
  		free (lock_dir);
@@ -2918,7 +2911,7 @@ diff -u -d -r1.1.1.8 parseinfo.c
  	    /* Could try some validity checking, like whether we can
  	       opendir it or something, but I don't see any particular
  	       reason to do that now rather than waiting until lock.c.  */
-@@ -398,6 +418,28 @@
+@@ -402,6 +422,19 @@
  	    else if (strcmp (p, "stat") == 0)
  	      RereadLogAfterVerify = LOGMSG_REREAD_STAT;
  	}
@@ -2930,15 +2923,6 @@ diff -u -d -r1.1.1.8 parseinfo.c
 +	    history_file = xstrdup (p);
 +	}
 +#endif
-+#ifdef RSE_PATCH_LOCALID
-+	else if (strcmp (line, "LocalIdName") == 0) {
-+	    RCS_citag = strdup(p);
-+	    if (RCS_citag == NULL) {
-+		error (0, 0, "%s: no memory for local tag '%s'", infopath, p);
-+		goto error_return;
-+	    }
-+	}
-+#endif
 +#ifdef RSE_PATCH_CONFIGUMASK
 +	else if (strcmp (line, "UMask") == 0) {
 +	    cvsumask = (mode_t)(strtol(p, NULL, 8) & 0777);
@@ -2947,7 +2931,7 @@ diff -u -d -r1.1.1.8 parseinfo.c
  	else if (strcmp (line, "UserAdminOptions") == 0)
  	{
  	    UserAdminOptions = xmalloc(strlen(p) + 1);
-@@ -416,9 +458,11 @@
+@@ -420,9 +453,11 @@
  	       adding new keywords to your CVSROOT/config file is not
  	       particularly recommended unless you are planning on using
  	       the new features.  */
@@ -2959,181 +2943,14 @@ diff -u -d -r1.1.1.8 parseinfo.c
  	}
      }
      if (ferror (fp_info))
-Index: src/rcs.c
-===================================================================
-RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/rcs.c,v
-retrieving revision 1.1.1.9
-diff -u -d -r1.1.1.9 rcs.c
---- src/rcs.c	19 May 2003 19:40:59 -0000	1.1.1.9
-+++ src/rcs.c	27 May 2003 09:47:54 -0000
-@@ -127,6 +127,10 @@
- static void rcs_internal_unlockfile PROTO ((FILE *, char *));
- static char *rcs_lockfilename PROTO ((char *));
- 
-+#ifdef RSE_PATCH_CVSHEADER
-+static char *getfullCVSname PROTO((char *, char **));
-+#endif
-+
- /* The RCS file reading functions are called a lot, and they do some
-    string comparisons.  This macro speeds things up a bit by skipping
-    the function call when the first characters are different.  It
-@@ -3406,10 +3410,17 @@
-     size_t len;
- };
- #define KEYWORD_INIT(s) (s), sizeof (s) - 1
-+#ifdef RSE_PATCH_LOCALID
-+static struct rcs_keyword keywords[] =
-+#else
- static const struct rcs_keyword keywords[] =
-+#endif
- {
-     { KEYWORD_INIT ("Author") },
-     { KEYWORD_INIT ("Date") },
-+#ifdef RSE_PATCH_CVSHEADER
-+    { KEYWORD_INIT ("CVSHeader") },
-+#endif
-     { KEYWORD_INIT ("Header") },
-     { KEYWORD_INIT ("Id") },
-     { KEYWORD_INIT ("Locker") },
-@@ -3419,12 +3430,22 @@
-     { KEYWORD_INIT ("Revision") },
-     { KEYWORD_INIT ("Source") },
-     { KEYWORD_INIT ("State") },
-+#ifdef RSE_PATCH_LOCALID
-+#ifdef RSE_PATCH_LOCALID_NAME
-+    { KEYWORD_INIT (RSE_PATCH_LOCALID_NAME) },
-+#else
-+    { KEYWORD_INIT ("LocalId") },
-+#endif
-+#endif
-     { NULL, 0 }
- };
- enum keyword
- {
-     KEYWORD_AUTHOR = 0,
-     KEYWORD_DATE,
-+#ifdef RSE_PATCH_CVSHEADER
-+    KEYWORD_CVSHEADER,
-+#endif
-     KEYWORD_HEADER,
-     KEYWORD_ID,
-     KEYWORD_LOCKER,
-@@ -3433,7 +3454,12 @@
-     KEYWORD_RCSFILE,
-     KEYWORD_REVISION,
-     KEYWORD_SOURCE,
-+#ifdef RSE_PATCH_LOCALID
-+    KEYWORD_STATE,
-+    KEYWORD_LOCALID
-+#else 
-     KEYWORD_STATE
-+#endif
- };
- 
- /* Convert an RCS date string into a readable string.  This is like
-@@ -3570,6 +3596,13 @@
- 	return;
-     }
- 
-+#ifdef RSE_PATCH_LOCALID
-+    if (RCS_citag != NULL && keywords[KEYWORD_LOCALID].string == NULL) {
-+	keywords[KEYWORD_LOCALID].string = RCS_citag;
-+	keywords[KEYWORD_LOCALID].len = strlen(RCS_citag);
-+    }
-+#endif
-+
-     /* If we are using -kkvl, dig out the locker information if any.  */
-     locker = NULL;
-     if (expand == KFLAG_KVL)
-@@ -3659,15 +3692,28 @@
- 		free_value = 1;
- 		break;
- 
-+#ifdef RSE_PATCH_CVSHEADER
-+	    case KEYWORD_CVSHEADER:
-+#endif
- 	    case KEYWORD_HEADER:
- 	    case KEYWORD_ID:
-+#ifdef RSE_PATCH_LOCALID
-+	    case KEYWORD_LOCALID:
-+#endif
- 		{
- 		    char *path;
- 		    int free_path;
- 		    char *date;
-+#ifdef RSE_PATCH_CVSHEADER
-+		    char *old_path = NULL;
-+#endif
- 
- 		    if (kw == KEYWORD_HEADER)
- 			path = rcs->path;
-+#ifdef RSE_PATCH_CVSHEADER
-+		    else if (kw == KEYWORD_CVSHEADER)
-+			path = getfullCVSname(rcs->path, &old_path);
-+#endif
- 		    else
- 			path = last_component (rcs->path);
- 		    path = escape_keyword_value (path, &free_path);
-@@ -3687,6 +3733,10 @@
- 			     locker != NULL ? locker : "");
- 		    if (free_path)
- 			free (path);
-+#ifdef RSE_PATCH_CVSHEADER
-+		    if (old_path)
-+			free (old_path);
-+#endif
- 		    free (date);
- 		    free_value = 1;
- 		}
-@@ -8496,6 +8546,40 @@
-     }
-     return label;
- }
-+
-+#ifdef RSE_PATCH_CVSHEADER
-+static char *
-+getfullCVSname(CVSname, pathstore)
-+    char *CVSname, **pathstore;
-+{
-+    int rootlen;
-+    char *c;
-+    int alen;
-+
-+    if (current_parsed_root->directory != NULL) {
-+	alen = sizeof("/" CVSATTIC) - 1;
-+	*pathstore = xstrdup(CVSname);
-+	if ((c = strrchr(*pathstore, '/')) != NULL) {
-+	    if (c - *pathstore >= alen) {
-+		if (!strncmp(c - alen, "/" CVSATTIC, alen)) {
-+		    while (*c != '\0') {
-+			*(c - alen) = *c;
-+			c++;
-+		    }
-+		    *(c - alen) = '\0';
-+		}
-+	    }
-+	}
-+	rootlen = strlen(current_parsed_root->directory);
-+	if (!strncmp(*pathstore, current_parsed_root->directory, rootlen) &&
-+	    (*pathstore)[rootlen] == '/')
-+	    CVSname = (*pathstore + rootlen + 1);
-+	else
-+	    CVSname = (*pathstore);
-+    }
-+    return CVSname;
-+}
-+#endif
- 
- 
- 
 Index: src/repos.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/repos.c,v
-retrieving revision 1.1.1.5
-diff -u -d -r1.1.1.5 repos.c
---- src/repos.c	1 May 2003 20:41:37 -0000	1.1.1.5
-+++ src/repos.c	27 May 2003 09:47:55 -0000
-@@ -199,3 +199,11 @@
+retrieving revision 1.1.1.6
+diff -u -d -r1.1.1.6 repos.c
+--- src/repos.c	24 Oct 2003 20:34:26 -0000	1.1.1.6
++++ src/repos.c	27 Oct 2003 19:07:25 -0000
+@@ -193,3 +193,11 @@
  	repository[len - 2] = '\0';
      }
  }
@@ -3148,11 +2965,11 @@ diff -u -d -r1.1.1.5 repos.c
 Index: src/root.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/root.c,v
-retrieving revision 1.1.1.8
-diff -u -d -r1.1.1.8 root.c
---- src/root.c	31 Mar 2003 18:05:52 -0000	1.1.1.8
-+++ src/root.c	27 May 2003 09:47:55 -0000
-@@ -127,6 +127,9 @@
+retrieving revision 1.1.1.9
+diff -u -d -r1.1.1.9 root.c
+--- src/root.c	4 Oct 2003 21:09:59 -0000	1.1.1.9
++++ src/root.c	27 Oct 2003 19:07:25 -0000
+@@ -125,6 +125,9 @@
      /* allocate space to return and fill it in */
      strip_trailing_slashes (root);
      ret = xstrdup (root);
@@ -3162,7 +2979,7 @@ diff -u -d -r1.1.1.8 root.c
   out:
      free (cvsadm);
      free (tmp);
-@@ -259,7 +262,86 @@
+@@ -253,7 +256,86 @@
      return 0;
  }
  
@@ -3249,7 +3066,7 @@ diff -u -d -r1.1.1.8 root.c
  
  /* This global variable holds the global -d option.  It is NULL if -d
     was not used, which means that we must get the CVSroot information
-@@ -829,5 +911,473 @@
+@@ -812,5 +894,473 @@
     /* NOTREACHED */
  }
  #endif
@@ -3726,11 +3543,11 @@ diff -u -d -r1.1.1.8 root.c
 Index: src/sanity.sh
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/sanity.sh,v
-retrieving revision 1.1.1.8
-diff -u -d -r1.1.1.8 sanity.sh
---- src/sanity.sh	25 May 2003 14:24:09 -0000	1.1.1.8
-+++ src/sanity.sh	27 May 2003 09:47:56 -0000
-@@ -264,6 +264,7 @@
+retrieving revision 1.1.1.9
+diff -u -d -r1.1.1.9 sanity.sh
+--- src/sanity.sh	26 Oct 2003 22:25:19 -0000	1.1.1.9
++++ src/sanity.sh	27 Oct 2003 19:21:04 -0000
+@@ -322,6 +322,7 @@
  # "debugger"
  #set -x
  
@@ -3738,7 +3555,7 @@ diff -u -d -r1.1.1.8 sanity.sh
  echo 'This test should produce no other output than this message, and a final "OK".'
  echo '(Note that the test can take an hour or more to run and periodically stops'
  echo 'for as long as one minute.  Do not assume there is a problem just because'
-@@ -9571,11 +9572,13 @@
+@@ -10529,10 +10530,12 @@
  	  ############################################################
  	  # Check out the whole repository
  	  mkdir 1; cd 1
@@ -3748,12 +3565,11 @@ diff -u -d -r1.1.1.8 sanity.sh
  U CVSROOT/commitinfo
  U CVSROOT/config
  U CVSROOT/cvswrappers
- U CVSROOT/editinfo
 +U CVSROOT/importinfo
  U CVSROOT/loginfo
  U CVSROOT/modules
  U CVSROOT/notify
-@@ -9595,11 +9598,13 @@
+@@ -10552,10 +10555,12 @@
  	  ############################################################
  	  # Check out CVSROOT
  	  mkdir 1; cd 1
@@ -3763,12 +3579,11 @@ diff -u -d -r1.1.1.8 sanity.sh
  U CVSROOT/commitinfo
  U CVSROOT/config
  U CVSROOT/cvswrappers
- U CVSROOT/editinfo
 +U CVSROOT/importinfo
  U CVSROOT/loginfo
  U CVSROOT/modules
  U CVSROOT/notify
-@@ -9622,11 +9627,13 @@
+@@ -10578,10 +10583,12 @@
  	  mkdir 1; cd 1
  	  dotest modules-3 "${testcvs} -q co somedir" ''
  	  cd somedir
@@ -3778,12 +3593,11 @@ diff -u -d -r1.1.1.8 sanity.sh
  U CVSROOT/commitinfo
  U CVSROOT/config
  U CVSROOT/cvswrappers
- U CVSROOT/editinfo
 +U CVSROOT/importinfo
  U CVSROOT/loginfo
  U CVSROOT/modules
  U CVSROOT/notify
-@@ -20412,7 +20419,7 @@
+@@ -21430,7 +21437,7 @@
  add a line on trunk after trunktag"
  	  # But diff thinks that HEAD is "br1".  Case (b) from cvs.texinfo.
  	  # Probably people are relying on it.
@@ -3795,11 +3609,11 @@ diff -u -d -r1.1.1.8 sanity.sh
 Index: src/server.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/server.c,v
-retrieving revision 1.1.1.9
-diff -u -d -r1.1.1.9 server.c
---- src/server.c	19 May 2003 17:57:50 -0000	1.1.1.9
-+++ src/server.c	27 May 2003 10:00:14 -0000
-@@ -113,6 +113,16 @@
+retrieving revision 1.1.1.10
+diff -u -d -r1.1.1.10 server.c
+--- src/server.c	14 Oct 2003 16:55:56 -0000	1.1.1.10
++++ src/server.c	27 Oct 2003 19:33:24 -0000
+@@ -112,6 +112,16 @@
  
  # endif /* AUTH_SERVER_SUPPORT */
  
@@ -3816,7 +3630,7 @@ diff -u -d -r1.1.1.9 server.c
  
  /* While processing requests, this buffer accumulates data to be sent to
     the client, and then once we are in do_cvs_command, we use it
-@@ -719,6 +729,13 @@
+@@ -694,6 +704,13 @@
  
      if (error_pending()) return;
  
@@ -3830,8 +3644,8 @@ diff -u -d -r1.1.1.9 server.c
      if (!isabsolute (arg))
      {
  	if (alloc_pending (80 + strlen (arg)))
-@@ -1141,6 +1158,9 @@
-     char *repos;
+@@ -1114,6 +1131,9 @@
+     TRACE( TRACE_FUNCTION, "serve_directory (%s)", arg );
  
      status = buf_read_line (buf_from_net, &repos, (int *) NULL);
 +#ifdef RSE_PATCH_MAPROOT
@@ -3840,12 +3654,12 @@ diff -u -d -r1.1.1.9 server.c
      if (status == 0)
      {
  	if (!outside_root (repos))
-@@ -3918,6 +3938,17 @@
+@@ -3803,6 +3823,17 @@
  }
  
  /* See server.h for description.  */
 +#ifdef RSE_PATCH_RLIST
-+static void serve_list PROTO ((char *));
++static void serve_list (char *);
 +static void
 +serve_list (arg)
 +    char *arg;
@@ -3857,8 +3671,8 @@ diff -u -d -r1.1.1.9 server.c
 +#endif
  
  void
- server_modtime (finfo, vers_ts)
-@@ -4698,6 +4729,9 @@
+ server_modtime (struct file_info *finfo, Vers_TS *vers_ts)
+@@ -4536,6 +4567,9 @@
    REQ_LINE("expand-modules", serve_expand_modules, 0),
    REQ_LINE("ci", serve_ci, RQ_ESSENTIAL),
    REQ_LINE("co", serve_co, RQ_ESSENTIAL),
@@ -3868,7 +3682,7 @@ diff -u -d -r1.1.1.9 server.c
    REQ_LINE("update", serve_update, RQ_ESSENTIAL),
    REQ_LINE("diff", serve_diff, 0),
    REQ_LINE("log", serve_log, 0),
-@@ -5250,8 +5284,13 @@
+@@ -5174,8 +5208,13 @@
      {
  	char *env;
  
@@ -3882,9 +3696,9 @@ diff -u -d -r1.1.1.9 server.c
  	(void) putenv (env);
  
  	env = xmalloc (sizeof "USER=" + strlen (username));
-@@ -5687,6 +5726,10 @@
-     strip_trailing_newlines (username);
-     strip_trailing_newlines (password);
+@@ -5707,6 +5746,10 @@
+ 	|| !strip_trailing_newlines (password))
+ 	error (1, 0, "Maximum line length exceeded during authentication.");
  
 +#ifdef RSE_PATCH_MAPROOT
 +    root_map_it(repository, &repository, 0);
@@ -3892,8 +3706,8 @@ diff -u -d -r1.1.1.9 server.c
 +
      /* ... and make sure the protocol ends on the right foot. */
      /* See above comment about error handling.  */
-     getline_safe (&tmp, &tmp_allocated, stdin, PATH_MAX);
-@@ -6381,3 +6424,517 @@
+     getnline( &tmp, &tmp_allocated, PATH_MAX, stdin );
+@@ -6417,3 +6460,517 @@
  	    cvs_output (text, 0);
      }
  }
@@ -4356,7 +4170,7 @@ diff -u -d -r1.1.1.9 server.c
 +        if (pserverd_verbose)
 +            fprintf(stderr, "cvs pserverd[%ld]: status=FAILED user=%s root=%s\n",
 +                    (long)getpid(), username, repository);
-+        error_exit();
++        exit (EXIT_FAILURE);
 +    }
 +
 +    /* Don't go any farther if we're just responding to "cvs login". */
@@ -4414,11 +4228,11 @@ diff -u -d -r1.1.1.9 server.c
 Index: src/subr.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/subr.c,v
-retrieving revision 1.1.1.8
-diff -u -d -r1.1.1.8 subr.c
---- src/subr.c	20 May 2003 15:44:50 -0000	1.1.1.8
-+++ src/subr.c	27 May 2003 09:47:57 -0000
-@@ -337,6 +337,22 @@
+retrieving revision 1.1.1.9
+diff -u -d -r1.1.1.9 subr.c
+--- src/subr.c	8 Oct 2003 13:44:02 -0000	1.1.1.9
++++ src/subr.c	27 Oct 2003 19:07:28 -0000
+@@ -321,6 +321,22 @@
      uid_t uid;
  #endif
  
@@ -4441,7 +4255,7 @@ diff -u -d -r1.1.1.8 subr.c
      /* If there is a CVS username, return it.  */
  #ifdef AUTH_SERVER_SUPPORT
      if (CVS_Username != NULL)
-@@ -819,6 +835,73 @@
+@@ -783,6 +799,73 @@
  
      return backup_name;
  }
@@ -4518,11 +4332,11 @@ diff -u -d -r1.1.1.8 subr.c
 Index: src/update.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/update.c,v
-retrieving revision 1.1.1.9
-diff -u -d -r1.1.1.9 update.c
---- src/update.c	19 May 2003 19:42:27 -0000	1.1.1.9
-+++ src/update.c	27 May 2003 10:00:33 -0000
-@@ -1781,6 +1781,17 @@
+retrieving revision 1.1.1.10
+diff -u -d -r1.1.1.10 update.c
+--- src/update.c	24 Oct 2003 21:02:35 -0000	1.1.1.10
++++ src/update.c	27 Oct 2003 19:07:29 -0000
+@@ -1725,6 +1725,17 @@
  	       patch can't handle that.  */
  	    fail = 1;
  	}
@@ -4540,7 +4354,7 @@ diff -u -d -r1.1.1.9 update.c
  	fclose (e);
      }
  
-@@ -2562,8 +2573,16 @@
+@@ -2527,8 +2538,16 @@
  	write_letter (finfo, 'C');
      }
      else
@@ -4555,16 +4369,16 @@ diff -u -d -r1.1.1.9 update.c
 +    }
 +#endif
  
-     if (status != 0 && status != 1)
+     if (status != 0)
      {
 Index: src/version.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/version.c,v
-retrieving revision 1.1.1.7
-diff -u -d -r1.1.1.7 version.c
---- src/version.c	29 Apr 2002 04:25:58 -0000	1.1.1.7
-+++ src/version.c	28 Dec 2002 11:09:23 -0000
-@@ -62,6 +62,9 @@
+retrieving revision 1.1.1.8
+diff -u -d -r1.1.1.8 version.c
+--- src/version.c	23 Jul 2003 20:40:09 -0000	1.1.1.8
++++ src/version.c	27 Oct 2003 19:07:29 -0000
+@@ -60,6 +60,9 @@
         some idea of how long ago their version of CVS was
         released.  */
      (void) fputs (PACKAGE_STRING, stdout);
