@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Development
 License:      GPL
 Version:      6.3
-Release:      20041110
+Release:      20041207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
@@ -63,6 +63,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;\(\$(CC) -c \$(INTERNAL_CFLAGS) \)\(\$(srcdir)\);\1$(CPPFLAGS) \2;g' \
+        gdb/Makefile.in
 
 %build
     CC="%{l_cc} %{l_ldflags}" \
@@ -74,8 +77,14 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --disable-nls
     cd gdb
+    CC="%{l_cc} %{l_ldflags}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags ncurses}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="%{l_ldflags} -liconv" \
     ./configure \
         --prefix=%{l_prefix} \
+        --cache-file=./config.cache \
         --with-libiconv-prefix=%{l_prefix} \
         --disable-nls
     cd ..
