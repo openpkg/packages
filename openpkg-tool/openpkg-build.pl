@@ -275,7 +275,7 @@ sub get_config ()
         template => $q[1],
         platform => '',
         prefix   => $q[4],
-        optreg   => '(?:'.join('|', map { "\Qwith_$_\E" } @g).')'
+        optreg   => '(?:'.join('|', map { "\Quse_$_\E" } @g).')'
         };
 }
 
