@@ -39,7 +39,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20050306
+Release:      20050308
 
 #   package options
 %option       with_cvs2svn  no
@@ -58,7 +58,7 @@ Patch0:       subversion.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, libtool
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  diffutils, libxml, db, openssl, zlib, neon
 PreReq:       diffutils, libxml, db, openssl, zlib, neon
@@ -152,6 +152,8 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} swig-pl
 %endif
 %if "%{with_python}" == "yes"
+    mv libtool libtool.orig
+    ln -s %{l_prefix}/bin/libtool .
     %{l_make} %{l_mflags} swig-py
 %endif
 
@@ -174,6 +176,13 @@ AutoReqProv:  no
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -F- fixate >/dev/null
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libsvn_swig_perl*
+%endif
+%if "%{with_python}" == "yes"
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libsvn_swig_py*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/svn-python/libsvn/_*.a
+    mv $RPM_BUILD_ROOT%{l_prefix}/lib/svn-python \
+       $RPM_BUILD_ROOT%{l_prefix}/lib/python
 %endif
 
     #   install svn_load_dirs(1) tool
@@ -264,9 +273,21 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
+    #   create default repository
     if [ ! -d $RPM_INSTALL_PREFIX/var/subversion/default ]; then
-        #   create default repository
         $RPM_INSTALL_PREFIX/bin/svnadmin create \
             $RPM_INSTALL_PREFIX/var/subversion/default
     fi
+
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} subversion status 2>/dev/null`
+    [ ".$subversion_active" = .yes ] && %{l_rc} subversion restart
+    exit 0
+
+%preun
+    #   before erase, stop service
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} subversion stop 2>/dev/null
+    exit 0
 
