@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      GPL
-Version:      0.92.6
+Version:      0.92.7
 Release:      20041002
 
 #   list of sources
