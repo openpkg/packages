@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Print
 License:      GPL/LGPL with exceptions
-Version:      1.1.22
-Release:      20041102
+Version:      1.1.23
+Release:      20050106
 
 #   package options
 %option       with_ssl   no
