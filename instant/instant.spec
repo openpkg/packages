@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      BSD
 Version:      1.0
-Release:      20020315
+Release:      20030605
 
 #   list of sources
 Source0:      instant-%{version}.tar.gz
@@ -87,11 +87,15 @@ AutoReqProv:  no
 
 %post
     if [ $1 -eq 1 ]; then
-        $RPM_INSTALL_PREFIX/bin/mkcatalog -q install transpec
+        $RPM_INSTALL_PREFIX/bin/sgmlcatalog \
+            -p "-//OSF//DTD transpec" \
+            -x \
+            -i transpec
     fi
 
 %preun
     if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/bin/mkcatalog -q deinstall transpec
+        $RPM_INSTALL_PREFIX/bin/sgmlcatalog \
+            -d transpec
     fi
 
