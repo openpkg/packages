@@ -345,8 +345,10 @@ runscript () {
     sed -e '/^%/d' | \
     sed -e 's;%{SOURCE \([^ ]*\.tar[^ ]*\)};${RPM_DIST_DIR}/\1;g' \
         -e 's;%{SOURCE \([^ ]*\)};${RPM_SOURCE_DIR}/\1;g' | \
-    sed -e 's;%{[?]\([^:]*\):\([^}]*\)};${\1+\2};g' \
-        -e 's;%{![?]\([^:]*\):\([^}]*\)};${\1-\2};g' \
+    sed -e 's;%{[?]\([^:}]*\):\([^}]*\)};${\1+\2};g' \
+        -e 's;%{![?]\([^:}]*\):\([^}]*\)};${\1-\2};g' \
+        -e 's;%{[?]\([^:}]*\)};${\1+""};g' \
+        -e 's;%{![?]\([^:}]*\)};${\1-""};g' \
         -e 's;%{\([^}]*\)};${\1};g' >>$script
     echo "++ executing(%$step): sh $script"
     sh $script
@@ -498,7 +500,15 @@ rm -f $RPM_BUILD_ROOT$prefix/RPM/PKG/openpkg-$v.$t.rpm
 
 #   create Binary-Bootstrap file
 echo "++ creating bootstrap binary shell script"
-cat $spec | sed -e "/^%pre$/,/^%/ p" -e 'd' | sed -e '/^%/d' -e 's/^ 	//' >$tmpdir/rpm.pre
+cat $spec |\
+    sed -e "/^%pre$/,/^%/ p" -e 'd' |\
+    sed -e '/^%/d' -e 's/^ 	//' |\
+    sed -e 's;%{[?]l_\([^:}]*\):\([^}]*\)};${\1+\2};g' \
+        -e 's;%{![?]l_\([^:}]*\):\([^}]*\)};${\1-\2};g' \
+        -e 's;%{[?]l_\([^:}]*\)};${\1+""};g' \
+        -e 's;%{![?]l_\([^:}]*\)};${\1-""};g' \
+        -e 's;%{l_\([^}]*\)};${\1};g' >>$script \
+    >$tmpdir/rpm.pre
 sed <`SOURCE aux.wrapbin.sh` \
     -e "s;@SUSR@;$susr;" -e "s;@SGRP@;$sgrp;" \
     -e "s;@MUSR@;$musr;" -e "s;@MGRP@;$mgrp;" \
