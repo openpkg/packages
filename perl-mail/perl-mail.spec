@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_mail_box                2.054
 %define       V_mail_imapclient         2.2.9
-%define       V_mail_mbox_messageparser 1.13
+%define       V_mail_mbox_messageparser 1.14
 %define       V_mail_mboxparser         0.45
 %define       V_mail_sender             0.8.10
 %define       V_mail_sendmail           0.79
@@ -48,8 +48,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040207
-Release:      20040207
+Version:      20040209
+Release:      20040209
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
