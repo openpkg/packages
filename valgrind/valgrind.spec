@@ -23,6 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: currently Linux platform only :-(
+
 #   package information
 Name:         valgrind
 Summary:      A memory debugger
@@ -33,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Debugger
 License:      Development
 Version:      1.9.3
-Release:      20030214
+Release:      20030223
 
 #   list of sources
 Source0:      http://developer.kde.org/~sewardj/valgrind-%{version}.tar.bz2
