@@ -47,8 +47,8 @@ Source1:      rc.dss
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030103, perl
 AutoReq:      no
 AutoReqProv:  no
 
