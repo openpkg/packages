@@ -41,7 +41,7 @@
 %define       V_net_bgp               0.08
 %define       V_net_pcap              0.05
 %define       V_net_radius            1.44
-%define       V_net_ip                1.20
+%define       V_net_ip                1.21
 %define       V_net_packet            1.27
 %define       V_net_xmpp              1.0
 %define       V_net_jabber            2.0
@@ -57,7 +57,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041129
+Release:      20041202
 
 #   package options
 %option       with_curl   no
