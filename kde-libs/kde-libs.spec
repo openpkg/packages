@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_kde      3.1.4
-%define       V_libs     3.1.4
+%define       V_kde      3.2.1
+%define       V_libs     3.2.1
 
 #   package information
 Name:         kde-libs
@@ -38,18 +38,19 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_libs}
-Release:      20040207
+Release:      20040406
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.tar.bz2
+Patch0:       kde-libs.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  X11, kde-qt, kde-arts, pcre, openssl, libxml, libxslt, gettext
-PreReq:       X11, kde-qt, kde-arts, pcre, openssl, libxml, libxslt, gettext
+BuildPreReq:  X11, kde-qt >= 3.2.3-20040406, kde-arts >= 1.2.1, pcre, openssl, libxml, libxslt, gettext
+PreReq:       X11, kde-qt >= 3.2.3-20040406, kde-arts >= 1.2.1, pcre, openssl, libxml, libxslt, gettext
 AutoReq:      no
 AutoReqProv:  no
 
@@ -72,6 +73,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n kdelibs-%{V_libs}
+    %patch -p0
 
     #   GCC 3.3 with -pedantic is too restrictive for most vendor system headers.
     %{l_shtool} subst \
@@ -96,7 +98,7 @@ AutoReqProv:  no
     export CXXFLAGS="`%{l_prefix}/bin/pkg-config --cflags-only-other kde-qt` %{l_cxxflags -O}"
     export CPPFLAGS="`%{l_prefix}/bin/pkg-config --cflags-only-I kde-qt` %{l_cppflags}"
     export LDFLAGS="`%{l_prefix}/bin/pkg-config --libs-only-L kde-qt` %{l_ldflags}"
-    export LIBS="`%{l_prefix}/bin/pkg-config --libs-only-l --libs-only-other kde-qt`"
+    #   export LIBS="`%{l_prefix}/bin/pkg-config --libs-only-l --libs-only-other kde-qt`"
     export PATH="%{l_prefix}/libexec/kde:`%{l_prefix}/etc/rc --query x11_bindir`:$PATH"
     export LD_LIBRARY_PATH="%{l_prefix}/lib/kde:${LD_LIBRARY_PATH-/usr/lib}"
     export MOC="%{l_prefix}/libexec/kde/moc"
@@ -141,7 +143,7 @@ AutoReqProv:  no
         --with-extra-includes=%{l_prefix}/include \
         --with-extra-libs=%{l_prefix}/lib \
         --with-ssl-dir=%{l_prefix} \
-        --disable-pcre \
+        --enable-pcre \
         --disable-cups \
         --disable-libfam \
         --disable-debug \

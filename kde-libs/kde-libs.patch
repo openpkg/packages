@@ -1,0 +1,66 @@
+--- kdecore/kcharsets.cpp	2003/09/06 19:06:29	1.144
++++ kdecore/kcharsets.cpp	2004/03/12 09:18:03	1.144.2.1
+@@ -497,19 +497,19 @@ QString KCharsets::languageForEncoding( 
+ 
+ QString KCharsets::encodingForName( const QString &descriptiveName )
+ {
+-    const int left = descriptiveName.find( '(' );
++    const int left = descriptiveName.findRev( '(' );
+     
+     if (left<0) // No parenthesis, so assume it is a normal encoding name
+-	return descriptiveName;
++	return descriptiveName.stripWhiteSpace();
+     
+-    QString name(descriptiveName.mid(left+2));
++    QString name(descriptiveName.mid(left+1));
+     
+-    const int right = name.find( ')' );
++    const int right = name.findRev( ')' );
+     
+     if (right<0) 
+         return name;
+-	
+-    return name.left(right-1);
++
++    return name.left(right).stripWhiteSpace();
+ }
+ 
+ QStringList KCharsets::descriptiveEncodingNames()
+--- kdecore/kextsock.cpp	11 Dec 2003 22:54:36 -0000	1.67
++++ kdecore/kextsock.cpp	22 Jan 2004 19:59:13 -0000
+@@ -1892,7 +1892,11 @@ int KExtendedSocket::doLookup(const QStr
+   err = kde_getaddrinfo(_host, _serv, &hint, res);
+ 
+ #ifdef HAVE_RES_INIT
+-  if (err == EAI_NONAME || err == EAI_NODATA || err == EAI_AGAIN)
++  if (err == EAI_NONAME || 
++#ifdef EAI_NODATA
++	err == EAI_NODATA || 
++#endif
++	err == EAI_AGAIN)
+     {
+       // A loookup error occurred and nothing was resolved
+       // However, since the user could have just dialed up to the ISP
+@@ -2274,7 +2278,11 @@ void KExtendedSocket::dnsResultsReady()
+   else
+     {
+       d->status = nothing;
++#ifdef EAI_NODATA
+       setError(IO_LookupError, EAI_NODATA);
++#else
++      setError(IO_LookupError, EAI_NONAME);
++#endif
+     }
+ 
+   emit lookupFinished(n);
+--- khtml/khtml_part.cpp.orig	Mon Mar  1 09:25:09 2004
++++ khtml/khtml_part.cpp	Sat Mar 13 20:48:58 2004
+@@ -5395,7 +5395,7 @@
+       pix = KMimeType::pixmapForURL(u, 0, KIcon::Desktop, KIcon::SizeMedium);
+     }
+ 
+-    KURLDrag* urlDrag = new KURLDrag( u, 0 );
++    KURLDrag* urlDrag = new KURLDrag( u, img ? 0 : d->m_view->viewport() );
+     if ( !d->m_referrer.isEmpty() )
+       urlDrag->metaData()["referrer"] = d->m_referrer;
+ 
