@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Development
 License:      GPL
-Version:      1.6.3
-Release:      20020821
+Version:      1.7
+Release:      20020926
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/automake/automake-%{version}.tar.gz
