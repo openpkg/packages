@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.8a
-Release:      20030728
+Release:      20030729
 
 #   package options
 %option       with_pam  no
@@ -69,15 +69,16 @@ AutoReqProv:  no
     cd source
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O}"
-    CPPFLAGS="%{l_cppflags openssl}"
+    CPPFLAGS="%{l_cppflags openssl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT"
     LDFLAGS="%{l_ldflags}"
 %if "%{with_pam}" == "yes"
-    CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`" \
-    LDFLAGS="$LDFLAGS -L`%{l_prefix}/etc/rc --query pam_libdir`" \
+    CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`"
+    LDFLAGS="$LDFLAGS -L`%{l_prefix}/etc/rc --query pam_libdir`"
 %endif
     export CC
     export CFLAGS
     export LDFLAGS
+    export CPPFLAGS
     ./configure \
         --prefix=%{l_prefix} \
         --localstatedir=%{l_prefix}/var/samba/run \
@@ -87,7 +88,8 @@ AutoReqProv:  no
         --with-lockdir=%{l_prefix}/var/samba/run \
         --with-swatdir=%{l_prefix}/share/samba \
         --with-codepagedir=%{l_prefix}/share/samba \
-        --with-ssl --with-sslinc=%{l_prefix}/include \
+        --with-ssl \
+        --with-sslinc=%{l_prefix}/include \
         --with-included-popt \
 %if "%{with_pam}" == "yes"
         --with-pam \
