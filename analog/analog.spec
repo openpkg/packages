@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Web
 License:      GPL
-Version:      5.03
+Version:      5.1
 Release:      20011201.0
 
 #   list of sources
