@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      3.0
-Release:      20040630
+Release:      20040705
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
@@ -67,6 +67,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    touch aclocal.m4
     mkdir libsetenv libunsetenv
     cp -f %{SOURCE setenv.c} libsetenv/
     cp -f %{SOURCE setenv.h} libsetenv/
