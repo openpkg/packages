@@ -120,3 +120,15 @@ diff -Naur DSS-4_1_3.src.orig/qtaccess DSS-4_1_3.src/qtaccess
 +# require group broadcaster
 +#</Limit>
  
+diff -Naur DSS-4_1_3.src.orig/WebAdmin/WebAdminHtml/cgi-lib.pl DSS-4_1_3.src/WebAdmin/WebAdminHtml/cgi-lib.pl
+--- DSS-4_1_3.src.orig/WebAdmin/WebAdminHtml/cgi-lib.pl	Sat Feb 22 00:42:24 2003
++++ DSS-4_1_3.src/WebAdmin/WebAdminHtml/cgi-lib.pl	Thu Jun  5 18:13:26 2003
+@@ -51,7 +51,7 @@
+ 		$charsetstr = ';charset=Shift_JIS';
+ 	}
+ 	
+-	my $headerstr = "HTTP/1.0 200 OK\r\nDate: $datestr\r\nServer: $_[0]\r\nContent-Type: text/html$charsetstr\r\nConnection:close\r\n";
++	my $headerstr = "HTTP/1.0 200 OK\r\nDate: $datestr\r\nServer: $_[0]\r\nContent-Type: text/html$charsetstr\r\n\r\nConnection:close\r\n";
+ 	if ($_[1] eq "") {
+ 		$headerstr .= "\r\n"
+ 	}
