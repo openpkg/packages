@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        SCM
 License:      GPL
 Version:      5.7
-Release:      20020807
+Release:      20030530
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, diffutils, make
-PreReq:       OpenPKG, openpkg >= 20020206, diffutils
+BuildPreReq:  OpenPKG, openpkg >= 20030516, diffutils, make
+PreReq:       OpenPKG, openpkg >= 20030516, diffutils
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,8 +57,9 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    chmod u+w src/conf.sh
-    %{l_shtool} subst -e 's/\(.*superuser permissions.*\)/\1; : \\/' src/conf.sh
+    %{l_shtool} subst \
+        -e 's/\(.*superuser permissions.*\)/\1; : \\/' \
+        src/conf.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \

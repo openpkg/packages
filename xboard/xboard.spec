@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
 Version:      4.2.6
-Release:      20030408
+Release:      20030530
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/xboard/xboard-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gnu.org/gnu/xboard/xboard-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, xaw3d
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20030516, X11, xaw3d
+PreReq:       OpenPKG, openpkg >= 20030516, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,11 +57,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    chmod u+w xboard.h
     %{l_shtool} subst \
         -e 's;gnuchessx;gnuchess xboard;1' \
         xboard.h
-    chmod u+w Makefile.in
     %{l_shtool} subst \
         -e 's;\(infodir\ =\ \$(prefix)\/\)share\/\(info\);\1\2;1' \
         Makefile.in

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.9
-Release:      20030509
+Release:      20030530
 
 #   package options
 %option       with_tls      no
@@ -53,8 +53,8 @@ Patch0:       sendmail-8.12.0-mysqlmap.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, m4, fsl, gcc, make, db >= 4.1.25
-PreReq:       OpenPKG, openpkg >= 20030103, m4, fsl, make, perl, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20030516, m4, fsl, gcc, make, db >= 4.1.25
+PreReq:       OpenPKG, openpkg >= 20030516, m4, fsl, make, perl, procmail
 %if "%{with_tls}" == "yes"
 BuildPreReq:  openssl
 %endif
@@ -110,7 +110,6 @@ Conflicts:    ssmtp, exim, postfix
     ( cd sendmail-%{version}
 
       #   indicate with a plus sign that we use a patched version
-      chmod u+w sendmail/version.c
       %{l_shtool} subst \
           -e 's;\(Version\[\][^"]*\)"[^"]*";\1"%{version}+";' \
           sendmail/version.c

@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
 %define       V_short 2.x
 %define       V_long  2.6.3i
 %define       V_strip 263
@@ -37,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20021122
+Release:      20030530
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/src/pgp%{V_strip}is.tar.gz
@@ -48,8 +49,8 @@ Patch1:       system.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021120, gcc
-PreReq:       OpenPKG, openpkg >= 20021120
+BuildPreReq:  OpenPKG, openpkg >= 20030516, gcc
+PreReq:       OpenPKG, openpkg >= 20030516
 AutoReq:      no
 AutoReqProv:  no
 
@@ -76,7 +77,6 @@ AutoReqProv:  no
     %patch1 -p0
 
     #   patch distribution
-    chmod u+w src/fileio.h
     %{l_shtool} subst \
         -e 's;\/usr\/local\/lib\/pgp;%{l_prefix}\/etc\/pgp2;' \
         src/fileio.h

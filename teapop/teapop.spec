@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      0.3.5
-Release:      20030404
+Release:      20030530
 
 #   list of sources
 Source0:      http://www.toontown.org/pub/teapop/teapop-%{version}.tar.gz
@@ -43,8 +43,8 @@ Source2:      fsl.teapop
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, fsl >= 1.0.6, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020206, fsl >= 1.0.6
+BuildPreReq:  OpenPKG, openpkg >= 20030516, fsl >= 1.0.6, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030516, fsl >= 1.0.6
 AutoReq:      no
 AutoReqProv:  no
 Provides:     POP
@@ -58,7 +58,6 @@ Provides:     POP
     %setup -q
     #   Disabling check for PID file directory since it will be created later
     #   during %install
-    chmod u+w config/configure
     %{l_shtool} subst \
         -e 's;^elif test -d \$pop_piddir\; then$;elif true\; then;' \
         config/configure
@@ -66,7 +65,6 @@ Provides:     POP
     #   Removing LOG_NDELAY in openlog(3) call which prevents fsl from logging.
     #   Since we don't operate teapop in a chroot environment this shouldn't be
     #   an issue.
-    chmod u+w teapop/teapop.c
     %{l_shtool} subst \
         -e 's; | LOG_NDELAY;;' \
         teapop/teapop.c

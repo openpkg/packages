@@ -77,7 +77,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d Inline-%{V_inline}
 
     #   build and install Inline::CPP module
-    chmod u+w Inline-CPP-%{V_inline_cpp}/Makefile.PL
     %{l_shtool} subst \
         -e 's:$cc_guess);:"%{l_prefix}/bin/g++");:' \
         -e 's:$libs_guess);:"-lstdc++");:' \

@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030202
+Release:      20030530
 
 #   list of sources
 Source0:      ftp://ftp.cs.uni-sb.de/pub/graphics/vcg/vcg.%{V_vendor}.tgz
@@ -46,8 +46,8 @@ Source0:      ftp://ftp.cs.uni-sb.de/pub/graphics/vcg/vcg.%{V_vendor}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20030516, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030516, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -91,7 +91,6 @@ AutoReqProv:  no
         -e 's;RMNAME;rm -f;' \
         -e 's;parsegen;false parsegen-dummy;' \
         tMakefile
-    chmod u+w src/*.[ch] src/preconf/*.[ch]
     %{l_shtool} subst \
         -e 's;<malloc\.h>;<stdlib.h>;g' \
         src/*.[ch] src/preconf/*.[ch]

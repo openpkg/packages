@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20030428
+Release:      20030530
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/xfig.%{version}.code_only.tar.gz
@@ -43,8 +43,8 @@ Patch0:       xfig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, X11, make, gcc, zlib, jpeg, png, xpm, xaw3d
-PreReq:       OpenPKG, openpkg >= 20021204, X11, transfig
+BuildPreReq:  OpenPKG, openpkg >= 20030516, X11, make, gcc, zlib, jpeg, png, xpm, xaw3d
+PreReq:       OpenPKG, openpkg >= 20030516, X11, transfig
 AutoReq:      no
 AutoReqProv:  no
 
@@ -107,7 +107,6 @@ AutoReqProv:  no
 
     #   rearrange X11 application defaults
     ( cd $RPM_BUILD_ROOT%{l_prefix}/etc/X11/app-defaults
-      chmod u+rw Fig Fig-color
       %{l_shtool} install -m 644 \
           Fig Fig-classic
       %{l_shtool} install -m 644 \

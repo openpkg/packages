@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      GPL
 Version:      1.0.6
-Release:      20020821
+Release:      20030530
 
 #   list of sources
 Source0:      ftp://ftp.is.titech.ac.jp/pub/Rie/rie-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.is.titech.ac.jp/pub/Rie/rie-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030516
+PreReq:       OpenPKG, openpkg >= 20030516
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,8 +64,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    chmod u+w src/Makefile.in
-    %{l_shtool} subst -e 's;/share;/share/rie;' src/Makefile.in
+    %{l_shtool} subst \
+        -e 's;/share;/share/rie;' \
+        src/Makefile.in
 
 %build
     cd src

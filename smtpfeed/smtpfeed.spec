@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      1.18
-Release:      20030120
+Release:      20030530
 
 #   list of sources
 Source0:      ftp://ftp.kyoto.wide.ad.jp/pub/mail/smtpfeed/smtpfeed-%{version}.tar.gz
@@ -44,8 +44,8 @@ Source3:      fsl.smtpfeed
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, fsl
-PreReq:       OpenPKG, openpkg >= 20020206, fsl
+BuildPreReq:  OpenPKG, openpkg >= 20030516, fsl
+PreReq:       OpenPKG, openpkg >= 20030516, fsl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,7 +62,6 @@ AutoReqProv:  no
 %build
     #   build SMTPfeed
     ( cd smtpfeed-%{version}
-      chmod u+w version.c
       %{l_shtool} subst \
           -e 's;smtpfeed 1.[0-9]*;smtpfeed %{version};' \
           version.c

@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      Commercial/Free-Trail
 Version:      %{V_full}
-Release:      20030108
+Release:      20030530
 
 #   list of sources
 Source0:      http://www.sophos.com/downloads/ide/%{V_short}_ides.zip
@@ -54,8 +54,8 @@ Source5:      freebsd.libc.so.3
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030108, infozip
-PreReq:       OpenPKG, openpkg >= 20030108
+BuildPreReq:  OpenPKG, openpkg >= 20030516, infozip
+PreReq:       OpenPKG, openpkg >= 20030516
 AutoReq:      no
 AutoReqProv:  no
 
@@ -88,7 +88,6 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/sav \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     ( cd sav-install
-      chmod u+w install.sh
       %{l_shtool} subst -e 's;chown;true;g' -e 's;chgrp;true;g' install.sh
       %{l_bash} install.sh -readytogo -v \
           -d $RPM_BUILD_ROOT%{l_prefix} \
