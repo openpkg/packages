@@ -40,7 +40,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_xerces}
-Release:      20021206
+Release:      20021207
 
 #   list of sources
 Source0:      http://xml.apache.org/dist/xerces-c/stable/xerces-c-src%{Vs_xerces}.tar.gz
@@ -49,7 +49,7 @@ Patch0:       xerces-c.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, gcc, make
+BuildPreReq:  OpenPKG, gcc, make, libtool
 PreReq:       OpenPKG
 %if "%{with_pth}" == "yes"
 BuildPreReq:  pth
@@ -72,10 +72,10 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     ( XERCESCROOT=`pwd` ; \
       export XERCESCROOT ; \
-      cd $XERCESCROOT/src/xercesc ; \
       %{l_shtool} subst \
-          -e 's;@l_ar@;%{l_ar};' \
+          -e 's;@l_ar@;%{l_libtool} --mode=link c++ -static -o;' \
           obj/Makefile.in
+      cd $XERCESCROOT/src/xercesc ; \
       autoconf ; \
       os="freebsd" ; \
       pt="pthread" ; \
@@ -88,6 +88,10 @@ AutoReqProv:  no
           *-hpux-11.*)   os=hp-11   ; pt=none    ;; \
           *-aix*)        os=aix     ; pt=pthread ;; \
       esac ; \
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CXXFLAGS="%{l_cxxflags -O}" \
+      LDFLAGS="%{l_ldflags}" \
       ./runConfigure \
           -P%{l_prefix} \
           -p$os \
