@@ -140,6 +140,7 @@ AutoReqProv:  no
         regex     = Tree-Trie-(__VER__)\.tar\.gz
     }
     prog perl-ds:Tree-BPTree = {
+        comment   = "ms: 1.07 tarball lacking a Makefile.PL"
         version   = %{V_tree_bptree}
         url       = http://www.cpan.org/modules/by-module/Tree/
         regex     = Tree-BPTree-(__VER__)\.tar\.gz
