@@ -339,11 +339,10 @@ Index: build/build.c
 Index: build/build.c
 --- build/build.c	4 Mar 2003 15:27:33 -0000	1.1.1.20
 +++ build/build.c	15 Sep 2003 19:02:34 -0000
-@@ -337,6 +355,21 @@
- 
+@@ -338,6 +356,21 @@
      if (what & RPMBUILD_RMSPEC)
  	(void) Unlink(spec->specFile);
-+
+ 
 +#ifdef OPENPKG
 +    if (what & RPMBUILD_RMSOURCE) {
 +        const char *pn;
@@ -358,9 +357,10 @@ Index: build/build.c
 +        pn = _free(pn);
 +    }
 +#endif
- 
++
  exit:
      if (rc && rpmlogGetNrecs() > 0) {
+ 	rpmMessage(RPMMESS_NORMAL, _("\n\nRPM build errors:\n"));
 
 +---------------------------------------------------------------------------
 | Make sure the "Provides" headers are available for querying from the

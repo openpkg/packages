@@ -193,16 +193,16 @@ Index: lib/fs.c
  #   endif
  
      filesystems = xcalloc((numAlloced + 1), sizeof(*filesystems));	/* XXX memory leak */
-@@ -191,6 +197,9 @@
- 	    if (getmntent(mtab, &item)) break;
- 	    mntdir = item.our_mntdir;
+@@ -193,6 +199,9 @@
  #	elif HAVE_GETMNTINFO_R
-+	    if (nextMount == mntCount) break;
-+	    mntdir = mounts[nextMount++].f_mntonname;
-+#	elif HAVE_GETMNTINFO
  	    if (nextMount == mntCount) break;
  	    mntdir = mounts[nextMount++].f_mntonname;
++#	elif HAVE_GETMNTINFO
++	    if (nextMount == mntCount) break;
++	    mntdir = mounts[nextMount++].f_mntonname;
  #	endif
+ 
+ 	if (stat(mntdir, &sb)) {
 
 +---------------------------------------------------------------------------
 | Add support for Compaq/HP OSF1/Tru64.
@@ -594,7 +594,7 @@ Index: rpmio/fts.h
 +---------------------------------------------------------------------------
 Index: rpmio/fts.c
 --- rpmio/fts.c	18 Jan 2003 16:13:17 -0000	1.1.1.3
-+++ rpmio/fts.c	19 Oct 2003 19:02:24 -0000
++++ rpmio/fts.c	27 Oct 2003 20:11:34 -0000
 @@ -34,6 +34,8 @@
  static char sccsid[] = "@(#)fts.c	8.6 (Berkeley) 8/14/94";
  #endif /* LIBC_SCCS and not lint */
@@ -615,7 +615,7 @@ Index: rpmio/fts.c
  #   define _STAT_VER		0
  #   define __fxstat64(_stat_ver, _fd, _sbp)	fstat((_fd), (_sbp))
  #endif
-+#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)
++#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) || defined(OPENPKG_DARWIN)
 +#   define __errno_location()	(&errno)
 +#   define stat64 stat
 +#   define _STAT_VER		0
@@ -679,12 +679,12 @@ Index: rpmio/rpmio.h
 +---------------------------------------------------------------------------
 Index: rpmio/rpmrpc.c
 --- rpmio/rpmrpc.c	29 May 2003 22:14:04 -0000	1.1.1.8
-+++ rpmio/rpmrpc.c	19 Oct 2003 19:04:21 -0000
++++ rpmio/rpmrpc.c	27 Oct 2003 20:11:51 -0000
 @@ -1079,6 +1079,8 @@
      return rc;
  }
  
-+#if !defined(__FreeBSD__) && !defined(__NetBSD__) && !defined(__OpenBSD__) && !defined(sun)
++#if !defined(__FreeBSD__) && !defined(__NetBSD__) && !defined(__OpenBSD__) && !defined(sun) && !defined(OPENPKG_DARWIN)
 +
  struct __dirstream {
      int fd;			/* File descriptor.  */
@@ -723,7 +723,7 @@ Index: rpmio/rpmrpc.c
  /*@unchecked@*/
  static int ftpmagicdir = 0x8440291;
 -#define	ISFTPMAGIC(_dir) (!memcmp((_dir), &ftpmagicdir, sizeof(ftpmagicdir)))
-+#if !defined(__FreeBSD__) && !defined(__NetBSD__) && !defined(__OpenBSD__) && !defined(sun) && !defined(OPENPKG_UNIXWARE)
++#if !defined(__FreeBSD__) && !defined(__NetBSD__) && !defined(__OpenBSD__) && !defined(sun) && !defined(OPENPKG_UNIXWARE) && !defined(OPENPKG_DARWIN)
 +#define SETFTPMAGIC(_dir) ((_dir)->fd) = ftpmagicdir
 +#define ISFTPMAGIC(_dir) ((_dir)->fd == ftpmagicdir)
 +#else
@@ -869,7 +869,7 @@ Index: rpmio/rpmrpc.c
  
      mydir->offset = i;
  
-+#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)
++#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) || defined(OPENPKG_DARWIN)
 +    dp->d_ino = i + 1;
 +    dp->d_reclen = 0;
 +    dp->d_type = av[i].type;
@@ -951,7 +951,7 @@ Index: system.h
 Index: system.h
 --- system.h	1 Mar 2003 19:53:08 -0000	1.1.1.10
 +++ system.h	27 Aug 2003 13:07:49 -0000
-@@ -603,9 +599,14 @@
+@@ -603,11 +599,16 @@
  
  #if defined(__LCLINT__)
  #define FILE_RCSID(id)
@@ -959,14 +959,16 @@ Index: system.h
 +#elif defined(__GNUC__)
  #define FILE_RCSID(id) \
  static inline const char *rcsid(const char *p) { \
-+        return rcsid(p = id); \
-+}
+         return rcsid(p = id); \
+ }
 +#else
 +#define FILE_RCSID(id) \
 +static const char *rcsid(const char *p) { \
-         return rcsid(p = id); \
- }
++        return rcsid(p = id); \
++}
  #endif
+ 
+ #endif	/* H_SYSTEM */
 
 +---------------------------------------------------------------------------
 | Remove GCC'ism.
@@ -1029,11 +1031,11 @@ Index: lib/fsm.c
  	    /*@-noeffect@*/ xx = munmap(mapped, nmapped) /*@=noeffect@*/;
 
 +---------------------------------------------------------------------------
-| Support UnixWare 7.1.3, too.
+| Support UnixWare 7.1.3 and OpenDarwin 6.6.2, too.
 +---------------------------------------------------------------------------
 Index: aclocal.m4
 --- aclocal.m4	16 Jul 2003 17:05:28 -0000	1.1.1.10
-+++ aclocal.m4	20 Oct 2003 12:43:23 -0000
++++ aclocal.m4	27 Oct 2003 20:13:35 -0000
 @@ -2838,7 +2838,7 @@
      runpath_var=LD_RUN_PATH
      ;;
@@ -1043,7 +1045,15 @@ Index: aclocal.m4
      no_undefined_flag='${wl}-z ${wl}text'
      if test "$GCC" = yes; then
        archive_cmds='$CC -shared ${wl}-h ${wl}$soname -o $lib $libobjs $deplibs $compiler_flags'
-@@ -4414,7 +4414,7 @@
+@@ -4311,6 +4311,7 @@
+     ;;
+   *) # Darwin 1.3 on
+     lt_cv_file_magic_test_file='/usr/lib/libSystem.dylib'
++    lt_cv_deplibs_check_method=pass_all
+     ;;
+   esac
+   ;;
+@@ -4414,7 +4415,7 @@
    lt_cv_file_magic_test_file=/lib/libc.so
    ;;
  
