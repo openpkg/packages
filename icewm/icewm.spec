@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      1.2.13
-Release:      20040207
+Version:      1.2.14
+Release:      20040614
 
 #   package options
 %option       with_iconv   no
@@ -80,6 +80,7 @@ AutoReqProv:  no
         *-freebsd* ) libs="-lkvm" ;;
         * )          libs=""      ;;
     esac
+    echo "ice_prog_gxx=no" >config.cache
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -88,6 +89,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     LIBS="$libs" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-cfgdir=%{l_prefix}/etc/icewm \
         --with-libdir=%{l_prefix}/share/icewm \
