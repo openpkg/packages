@@ -46,6 +46,16 @@
 %define       V_soap_lite_smartproxy 0.11
 %define       V_soap_payload         1.02
 %define       V_www_mechanize        1.00
+%define       V_www_mechanize_cached 1.32
+%define       V_www_mechanize_formfi 0.05
+%define       V_www_mechanize_shell  0.34
+%define       V_www_mechanize_sleepy 0.5
+%define       V_www_mechanize_timed  0.42
+%define       V_www_search           2.46
+%define       V_www_search_google    0.21
+%define       V_www_search_yahoo     2.393
+%define       V_www_search_lycos     2.22
+%define       V_www_search_alltheweb 1.5
 
 #   package information
 Name:         perl-www
@@ -81,7 +91,17 @@ Source16:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar
 Source17:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
 Source18:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
 Source19:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
-Source20:     http://www.cpan.org/modules/by-authors/id/P/PE/PETDANCE/WWW-Mechanize-%{V_www_mechanize}.tar.gz
+Source20:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-%{V_www_mechanize}.tar.gz
+Source21:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Cached-%{V_www_mechanize_cached}.tar.gz
+Source22:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-FormFiller-%{V_www_mechanize_formfi}.tar.gz
+Source23:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Shell-%{V_www_mechanize_shell}.tar.gz
+Source24:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Sleepy-%{V_www_mechanize_sleepy}.tar.gz
+Source25:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Timed-%{V_www_mechanize_timed}.tar.gz
+Source26:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-%{V_www_search}.tar.gz
+Source27:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Google-%{V_www_search_google}.tar.gz
+Source28:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Yahoo-%{V_www_search_yahoo}.tar.gz
+Source29:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Lycos-%{V_www_search_lycos}.tar.gz
+Source30:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-AlltheWeb-%{V_www_search_alltheweb}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -116,6 +136,16 @@ AutoReqProv:  no
     - SOAP::Lite::SmartProxy (%{V_soap_lite_smartproxy})
     - SOAP::payload (%{V_soap_payload})
     - WWW::Mechanize (%{V_www_mechanize})
+    - WWW-Mechanize-Cached (%{V_www_mechanize_cached})
+    - WWW-Mechanize-FormFiller (%{V_www_mechanize_formfi})
+    - WWW-Mechanize-Shell (%{V_www_mechanize_shell})
+    - WWW-Mechanize-Sleepy (%{V_www_mechanize_sleepy})
+    - WWW-Mechanize-Timed (%{V_www_mechanize_timed})
+    - WWW-Search (%{V_www_search})
+    - WWW-Search-Google (%{V_www_search_google})
+    - WWW-Search-Yahoo (%{V_www_search_yahoo})
+    - WWW-Search-Lycos (%{V_www_search_lycos})
+    - WWW-Search-AlltheWeb (%{V_www_search_alltheweb})
 
 %track
     prog perl-www:CGI-Application = {
@@ -223,6 +253,56 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/WWW/
         regex     = WWW-Mechanize-(__VER__)\.tar\.gz
     }
+    prog perl-www:WWW-Mechanize-Cached = {
+        version   = %{V_www_mechanize_cached}
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = WWW-Mechanize-Cached-(__VER__)\.tar\.gz
+    }
+    prog perl-www:WWW-Mechanize-FormFiller = {
+        version   = %{V_www_mechanize_formfi}
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = WWW-Mechanize-FormFiller-(__VER__)\.tar\.gz
+    }
+    prog perl-www:WWW-Mechanize-Shell = {
+        version   = %{V_www_mechanize_shell}
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = WWW-Mechanize-Shell-(__VER__)\.tar\.gz
+    }
+    prog perl-www:WWW-Mechanize-Sleepy = {
+        version   = %{V_www_mechanize_sleepy}
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = WWW-Mechanize-Sleepy-(__VER__)\.tar\.gz
+    }
+    prog perl-www:WWW-Mechanize-Timed = {
+        version   = %{V_www_mechanize_timed}
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = WWW-Mechanize-Timed-(__VER__)\.tar\.gz
+    }
+    prog perl-www:WWW-Search = {
+        version   = %{V_www_search}
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = WWW-Search-(__VER__)\.tar\.gz
+    }
+    prog perl-www:WWW-Search-Google = {
+        version   = %{V_www_search_google}
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = WWW-Search-Google-(__VER__)\.tar\.gz
+    }
+    prog perl-www:WWW-Search-Yahoo = {
+        version   = %{V_www_search_yahoo}
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = WWW-Search-Yahoo-(__VER__)\.tar\.gz
+    }
+    prog perl-www:WWW-Search-Lycos = {
+        version   = %{V_www_search_lycos}
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = WWW-Search-Lycos-(__VER__)\.tar\.gz
+    }
+    prog perl-www:WWW-Search-AlltheWeb = {
+        version   = %{V_www_search_alltheweb}
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = WWW-Search-AlltheWeb-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -246,6 +326,16 @@ AutoReqProv:  no
     %setup -q -T -D -a 18
     %setup -q -T -D -a 19
     %setup -q -T -D -a 20
+    %setup -q -T -D -a 21
+    %setup -q -T -D -a 22
+    %setup -q -T -D -a 23
+    %setup -q -T -D -a 24
+    %setup -q -T -D -a 25
+    %setup -q -T -D -a 26
+    %setup -q -T -D -a 27
+    %setup -q -T -D -a 28
+    %setup -q -T -D -a 29
+    %setup -q -T -D -a 30
 
 %build
 
@@ -272,6 +362,16 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE18} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE19} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE20} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE21} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE22} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE23} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE24} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE25} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE26} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE27} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE28} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE29} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE30} configure build install
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
