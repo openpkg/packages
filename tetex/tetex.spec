@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_base    1.0
-%define       V_src     1.0.7
-%define       V_texmf   1.0.2
+%define       V_base    2.0
+%define       V_src     2.0
+%define       V_texmf   2.0
 
 #   package information
 Name:         tetex
@@ -38,17 +38,16 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20030116
+Release:      20030203
 
 #   package options
 %option       with_x11  no
 
 #   list of sources
-Source0:      ftp://sunsite.informatik.rwth-aachen.de/pub/comp/tex/teTeX/1.0/distrib/sources/teTeX-src-%{V_src}.tar.gz
-Source1:      ftp://sunsite.informatik.rwth-aachen.de/pub/comp/tex/teTeX/1.0/distrib/sources/teTeX-texmf-%{V_texmf}.tar.gz
+Source0:      ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-src-%{V_src}.tar.gz
+Source1:      ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-texmf-%{V_texmf}.tar.gz
 Source2:      http://www.tei-c.org.uk/Software/passivetex/passivetex.zip
 Source3:      ftp://ftp.tex.ac.uk/tex-archive/macros/xmltex/base.zip
-Patch0:       tetex.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,15 +71,14 @@ AutoReqProv:  no
     Rahtz' PassiveTeX (XML-FO rendering engine).
 
 %prep
-    %setup -q -n teTeX-%{V_base}
-    %patch -p0
+    %setup -q -n tetex-src-%{V_src}
 
     #   teTeX requires the texmf stuff to be already in place
     #   for building and installing the source parts.
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/texmf
-    %{l_gzip} -d -c %{SOURCE teTeX-texmf-%{V_texmf}.tar.gz} |\
+    %{l_gzip} -d -c %{SOURCE tetex-texmf-%{V_texmf}.tar.gz} |\
         (umask 0 && cd $RPM_BUILD_ROOT%{l_prefix}/share/texmf && %{l_tar} xf -)
 
     #   add XMLTeX (XML parsing via TeX)
