@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      0.94.14rc20
-Release:      20050217
+Version:      0.94.14rc21
+Release:      20050224
 
 #   list of sources
 Source0:      http://www.boa.org/boa-%{version}.tar.gz

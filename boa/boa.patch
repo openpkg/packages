@@ -1,22 +1,7 @@
-Index: src/boa.c
---- src/boa.c.orig	2004-06-04 04:36:33 +0200
-+++ src/boa.c	2005-02-17 17:37:18 +0100
-@@ -55,10 +55,7 @@
-     pid_t pid;
- 
-     /* set umask to u+rw, u-x, go-rwx */
--    if (umask(077) < 0) {
--        perror("umask");
--        exit(EXIT_FAILURE);
--    }
-+    umask(077);
- 
-     /* but first, update timestamp, because log_error_time uses it */
-     (void) time(&current_time);
 Index: src/config.c
---- src/config.c.orig	2004-06-04 04:49:13 +0200
-+++ src/config.c	2005-02-17 17:34:28 +0100
-@@ -428,8 +428,11 @@
+--- src/config.c.orig	2005-02-22 15:11:29 +0100
++++ src/config.c	2005-02-24 09:10:21 +0100
+@@ -429,8 +429,11 @@
  
  static void trim(char *s)
  {
@@ -29,7 +14,7 @@ Index: src/config.c
      while (isspace(*c) && c > s) {
          *c = '\0';
          --c;
-@@ -463,8 +466,9 @@
+@@ -464,8 +467,9 @@
              c = NULL;
          } else {
              /* one or more args */
@@ -42,8 +27,8 @@ Index: src/config.c
  
          p = lookup_keyword(buf);
 Index: src/get.c
---- src/get.c.orig	2004-06-10 03:55:39 +0200
-+++ src/get.c	2005-02-17 17:40:25 +0100
+--- src/get.c.orig	2005-02-22 15:11:29 +0100
++++ src/get.c	2005-02-24 09:10:21 +0100
 @@ -625,7 +625,7 @@
       */
      snprintf(pathname_with_index, sizeof(pathname_with_index),
@@ -54,8 +39,8 @@ Index: src/get.c
  
      if (data_fd != -1) {        /* index cache */
 Index: src/globals.h
---- src/globals.h.orig	2004-03-05 04:41:33 +0100
-+++ src/globals.h	2005-02-17 17:40:03 +0100
+--- src/globals.h.orig	2005-02-22 15:11:29 +0100
++++ src/globals.h	2005-02-24 09:10:21 +0100
 @@ -279,7 +279,7 @@
  extern unsigned total_connections;
  extern unsigned int system_bufsize;      /* Default size of SNDBUF given by system */
@@ -66,8 +51,8 @@ Index: src/globals.h
  extern unsigned int cgi_umask;
  
 Index: src/signals.c
---- src/signals.c.orig	2004-06-04 04:49:13 +0200
-+++ src/signals.c	2005-02-17 17:40:48 +0100
+--- src/signals.c.orig	2005-02-22 15:11:29 +0100
++++ src/signals.c	2005-02-24 09:10:21 +0100
 @@ -29,7 +29,7 @@
  #endif
  #include <signal.h>             /* signal */
