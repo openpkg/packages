@@ -64,7 +64,7 @@ AutoReqProv:  no
         url       = ftp://ftp.python.org/pub/python/
         regex     = (\d+\.\d+(\.\d+)*)
         url       = ftp://ftp.python.org/pub/python/__NEWVER__/
-        regex     = Python-(__VER__)\.tgz
+        regex     = Python-(\d+\.\d+(\.\d+)*)\.tgz
     }
 
 %prep
