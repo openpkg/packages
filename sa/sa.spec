@@ -25,17 +25,17 @@
 #   package information
 Name:         sa
 Summary:      Socket Abstraction Library
-URL:          http://www.ossp.org/pkg/sa/
+URL:          http://www.ossp.org/pkg/lib/sa/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.0
-Release:      20020206
+Release:      20020308
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/sa/sa-%{version}.tar.gz
+Source0:      ftp://ftp.ossp.org/pkg/lib/sa/sa-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
