@@ -90,6 +90,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/sudo \
         --with-logpath=%{l_prefix}/var/sudo/sudo.log \
+        --with-timedir=%{l_prefix}/var/sudo \
 %if "%{with_fsl}" == "yes"
         --with-logging=syslog \
 %else
