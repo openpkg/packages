@@ -74,6 +74,7 @@ Provides:     GD
         -e 's;$installCommands.*;;' \
         -e 's;$installPrefix;%{l_prefix};' \
         -e 's;sh \./install-item ;%{l_shtool} install -c -m ;' \
+        -e 's;--verbose; ;' \
         -e 's;\\\(.\);\1;g' \
         Makefile
 
