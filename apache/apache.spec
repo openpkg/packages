@@ -291,6 +291,7 @@ AutoReqProv:  no
     --define 'with_mod_php_db           %{with_mod_php_db}' \
     --define 'with_mod_php_debug        %{with_mod_php_debug}' \
     --define 'with_mod_php_ftp          %{with_mod_php_ftp}' \
+    --define 'with_mod_php_freetype     %{with_mod_php_freetype}' \
     --define 'with_mod_php_gd           %{with_mod_php_gd}' \
     --define 'with_mod_php_gettext      %{with_mod_php_gettext}' \
     --define 'with_mod_php_imap         %{with_mod_php_imap}' \
