@@ -42,7 +42,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030926
+Release:      20031117
 
 #   package options
 %option       with_native  yes
@@ -60,8 +60,8 @@ Source4:      j2se.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20031117
+PreReq:       OpenPKG, openpkg >= 20031117
 AutoReq:      no
 AutoReqProv:  no
 Provides:     JDK, JRE
@@ -77,7 +77,6 @@ Conflicts:    j2se14
     Java programming language.
 
 %prep
-    %integrity
     %setup -q -c j2se -T
 
 %build

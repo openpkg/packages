@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      AiCrypto
 Version:      0.81
-Release:      20030717
+Release:      20031117
 
 #   list of sources
 Source0:      http://mars.elcom.nitech.ac.jp/security/AiCA-%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       aica.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, gcc
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20031117, gcc
+PreReq:       OpenPKG, openpkg >= 20031117
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,7 +56,6 @@ AutoReqProv:  no
     Nagoya Institute of Technology in Japan (http://mars.elcom.nitech.ac.jp/)
 
 %prep
-    %integrity
     %setup -q -n AiCA
     %patch -p0
 

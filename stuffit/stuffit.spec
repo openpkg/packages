@@ -36,7 +36,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Archiver
 License:      Commercial/Free-Trial
 Version:      520.611
-Release:      20030919
+Release:      20031117
 
 #   list of sources
 Source0:      http://www.aladdinsys.com/downloads/files/stuffit520.611solaris-i386.tar.gz
@@ -49,8 +49,8 @@ Source2:      http://www.aladdinsys.com/downloads/files/stuffit520.611linux-i386
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20031117
+PreReq:       OpenPKG, openpkg >= 20031117
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,9 +63,6 @@ AutoReqProv:  no
     compressed and encoded formats.
 
 %prep
-    #   ensure that sources are available
-    %integrity
-
     #   conditionally unpack platform-specific sources
     %{l_shtool} mkdir -f -m 755 stuffit-%{version}
     case "%{l_platform -t}" in

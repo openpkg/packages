@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      APSL
 Version:      %{V_opkg}
-Release:      20031021
+Release:      20031117
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/source/DSS-%{V_dss}.src.tar.gz
@@ -48,8 +48,8 @@ Patch0:       dss.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030909, perl, perl-ssl
+BuildPreReq:  OpenPKG, openpkg >= 20031117, perl, make, gcc
+PreReq:       OpenPKG, openpkg >= 20031117, perl, perl-ssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,7 +60,6 @@ AutoReqProv:  no
     the same code as Apple's QuickTime Streaming Server.
 
 %prep
-    %integrity
     %setup -q -n DSS-%{V_dss}g.src
     %patch -p1
 

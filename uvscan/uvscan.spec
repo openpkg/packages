@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      Commercial/Free-Trial
 Version:      %{V_engine}+%{V_datfiles}
-Release:      20031115
+Release:      20031117
 
 #   list of sources
 Source0:      ftp://ftp.nai.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
@@ -55,8 +55,8 @@ Source5:      rc.uvscan
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909, curl, tar
+BuildPreReq:  OpenPKG, openpkg >= 20031117
+PreReq:       OpenPKG, openpkg >= 20031117, curl, tar
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,7 +65,6 @@ AutoReqProv:  no
     command line virus scanner for Unix.
 
 %prep
-    %integrity
     %setup -q -c -T
 
     #   unpack platform-specific Engine

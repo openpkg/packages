@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      Commercial/Free-Trail
 Version:      %{V_engine}+%{V_ides}
-Release:      20031025
+Release:      20031117
 
 #   list of sources
 Source0:      http://downloads.sophos.com/dp/full/freebsd.elf.tar.Z
@@ -55,8 +55,8 @@ Source7:      sweep.mk
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909, curl, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20031117, gcc
+PreReq:       OpenPKG, openpkg >= 20031117, curl, infozip
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,7 +65,6 @@ AutoReqProv:  no
     scanner for Unix.
 
 %prep
-    %integrity
     %setup -q -T -c
 
     #   select and decompress platform specific anti-virus engine
