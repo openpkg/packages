@@ -174,7 +174,7 @@ Conflicts:    j2se
       done
     ) || exit $?
     ( cd $RPM_BUILD_ROOT%{l_prefix}/cgi
-      ln -s ../libexec/j2se14/java-rmi.cgi java-rmi.cgi
+      ln -s ../libexec/j2se14/bin/java-rmi.cgi java-rmi.cgi
     ) || exit $?
 
     #   install run-command script
