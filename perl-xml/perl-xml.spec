@@ -45,7 +45,7 @@
 %define       V_html_tagset          3.03
 %define       V_html_parser          3.27
 %define       V_html_tree            3.17
-%define       V_rpc_xml              0.52
+%define       V_rpc_xml              0.53
 %define       V_soap_lite            0.55
 %define       V_soap_lite_smartproxy 0.11
 %define       V_soap_payload         1.02
@@ -62,8 +62,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030221
-Release:      20030221
+Version:      20030225
+Release:      20030225
 
 #   package options
 %option       with_libxml            no
