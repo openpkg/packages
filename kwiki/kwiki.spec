@@ -94,7 +94,7 @@
 %define       V_kwiki_footnote              0.01
 %define       V_kwiki_raw                   0.01
 %define       V_kwiki_trackback             0.01
-%define       V_kwiki_typekey               0.04
+%define       V_kwiki_typekey               0.05
 
 #   package information
 Name:         kwiki
@@ -107,7 +107,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050405
+Release:      20050406
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
