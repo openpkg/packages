@@ -26,17 +26,17 @@
 #   package information
 Name:         rdiff-backup
 Summary:      Remote Incremental Backup
-URL:          http://www.stanford.edu/~bescoto/rdiff-backup
+URL:          http://rdiff-backup.stanford.edu/
 Vendor:       Ben Escoto
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Network
 License:      GPL
-Version:      0.7.6
-Release:      20020531
+Version:      0.8.0
+Release:      20020616
 
 #   list of sources
-Source0:      http://www.stanford.edu/~bescoto/rdiff-backup/rdiff-backup-%{version}.tar.gz
+Source0:      http://rdiff-backup.stanford.edu/rdiff-backup-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
