@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      2.9.15
-Release:      20040207
+Version:      2.9.16
+Release:      20040229
 
 #   package options
 %option       with_fsl   yes
