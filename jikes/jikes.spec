@@ -33,10 +33,11 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      IBMPL
 Version:      1.18
-Release:      20030211
+Release:      20030702
 
 #   list of sources
 Source0:      http://oss.software.ibm.com/pub/jikes/%{version}/jikes-%{version}.tar.bz2
+Patch0:       jikes.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,6 +55,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
