@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      Freely distributable
-Version:      8.11.0
-Release:      20050223
+Version:      8.11.1
+Release:      20050316
 
 #   list of sources
 Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.gz
