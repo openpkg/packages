@@ -29,3 +29,23 @@
  "nextstep",	"cc:-O -Wall:<libc.h>:(unknown)::BN_LLONG ${x86_gcc_des} ${x86_gcc_opts}:::",
  "nextstep3.3",	"cc:-O3 -Wall:<libc.h>:(unknown)::BN_LLONG ${x86_gcc_des} ${x86_gcc_opts}:::",
  # NCR MP-RAS UNIX ver 02.03.01
+--- Makefile.org.orig	2002-08-08 23:12:47.000000000 +0200
++++ Makefile.org	2002-08-09 10:24:18.000000000 +0200
+@@ -686,7 +686,7 @@
+ 		$(INSTALL_PREFIX)$(MANDIR)/man3 \
+ 		$(INSTALL_PREFIX)$(MANDIR)/man5 \
+ 		$(INSTALL_PREFIX)$(MANDIR)/man7
+-	@pod2man=`cd ../../util; ./pod2mantest ignore`; \
++	@pod2man=`cd util; ./pod2mantest ignore`; \
+ 	for i in doc/apps/*.pod; do \
+ 		fn=`basename $$i .pod`; \
+ 		if [ "$$fn" = "config" ]; then sec=5; else sec=1; fi; \
+@@ -697,7 +697,7 @@
+ 			--release=$(VERSION) `basename $$i`") \
+ 			>  $(INSTALL_PREFIX)$(MANDIR)/man$$sec/`basename $$i .pod`.$$sec; \
+ 	done; \
+-	@for i in doc/crypto/*.pod doc/ssl/*.pod; do \
++	for i in doc/crypto/*.pod doc/ssl/*.pod; do \
+ 		fn=`basename $$i .pod`; \
+ 		if [ "$$fn" = "des_modes" ]; then sec=7; else sec=3; fi; \
+ 		echo "installing man$$sec/`basename $$i .pod`.$$sec"; \
