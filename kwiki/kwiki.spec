@@ -428,7 +428,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 43
     %setup -q -T -D -a 44
     %setup -q -T -D -a 45
-    %patch -p0
+    sed <%{PATCH0} -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0
 
 %build
 

@@ -69,3 +69,15 @@ Index: Kwiki-Favorites-0.12/lib/Kwiki/Favorites.pm
  Favorite?
  <iframe height="0" width="0" frameborder="0"></iframe>
  </form>
+Index: Kwiki-Notify-Mail-0.02/lib/Kwiki/Notify/Mail.pm
+--- Kwiki-Notify-Mail-0.02/lib/Kwiki/Notify/Mail.pm.orig	2004-09-01 02:11:53 +0200
++++ Kwiki-Notify-Mail-0.02/lib/Kwiki/Notify/Mail.pm	2005-01-11 21:52:44 +0100
+@@ -58,7 +58,7 @@
+ 	$msg->print(\*TEMPFILE);
+ 	close TEMPFILE;
+     } else {
+-	$msg->send;
++	$msg->send("sendmail", "@l_prefix@/sbin/sendmail -t -oi -oem");
+     }
+ }
+ 
