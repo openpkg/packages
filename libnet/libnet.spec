@@ -23,6 +23,15 @@
 ##  SUCH DAMAGE.
 ##
 
+# FIXME: Package libnet will fail on all SVR4 platforms!
+# FIXME: File src/libnet_resolve.c is broken, because it uses the function
+# FIXME: gethostbyname2(3). As defined in RFC 2133 and RFC 2553,
+# FIXME: gethostbyname2(3) is a function which was never standardized and
+# FIXME: is since long obsolete. The new (and standard) replacement is
+# FIXME: getaddrinfo(3), included in Solaris, FreeBSD, and Linux.
+# FIXME: Unfortuanately, libnet doesn't use getaddrinfo(3), and is thus
+# FIXME: doomed to fail increasingly with time.
+
 #   package information
 Name:         libnet
 Summary:      Network Packet Assembly Library
@@ -33,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD-style
 Version:      1.1.0
-Release:      20020819
+Release:      20020820
 
 #   list of sources
 Source0:      http://www.packetfactory.net/libnet/dist/libnet-%{version}.tar.gz
