@@ -51,7 +51,7 @@
 %define       V_html_tagreader       1.06
 %define       V_html_simpleparse     0.12
 %define       V_xml_xsh              1.8.2
-%define       V_xml_gdome            0.83
+%define       V_xml_gdome            0.84
 %define       V_xml_libxml_perl      0.07
 %define       V_xml_writer           0.4
 %define       V_xml_writer_string    0.1
@@ -65,8 +65,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031028
-Release:      20031028
+Version:      20031128
+Release:      20031128
 
 #   package options
 %option       with_libxml            no
