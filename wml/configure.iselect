@@ -2364,25 +2364,6 @@ ac_link='$CC -o conftest$ac_exeext $CFLAGS $CPPFLAGS $LDFLAGS conftest.$ac_ext $
 ac_compiler_gnu=$ac_cv_c_compiler_gnu
 
 
-echo "$as_me:$LINENO: checking for compilation debug mode" >&5
-echo $ECHO_N "checking for compilation debug mode... $ECHO_C" >&6
-# Check whether --enable-debug or --disable-debug was given.
-if test "${enable_debug+set}" = set; then
-  enableval="$enable_debug"
-  x="enabled"
-CFLAGS="-Wall -g -ggdb3"
-LDFLAGS="-g -ggdb3"
-debug=on
-
-else
-  x=disabled
-CFLAGS="-O2"
-LDFLAGS=""
-debug=off
-
-fi;
-echo "$as_me:$LINENO: result: $x" >&5
-echo "${ECHO_T}$x" >&6
 
 echo "$as_me:$LINENO: checking whether ${MAKE-make} sets \$(MAKE)" >&5
 echo $ECHO_N "checking whether ${MAKE-make} sets \$(MAKE)... $ECHO_C" >&6
