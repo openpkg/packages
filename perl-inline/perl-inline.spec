@@ -25,7 +25,7 @@
 
 #   versions of individual parts
 %define       V_inline        0.44
-%define       V_inline_cpp    0.24
+%define       V_inline_cpp    0.25
 %define       V_inline_struct 0.06
 
 #   package information
@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030530
-Release:      20030530
+Version:      20030813
+Release:      20030813
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Inline/Inline-%{V_inline}.tar.gz
