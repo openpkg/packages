@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
-Version:      2.4.0
-Release:      20031111
+Version:      2.4.1
+Release:      20040108
 
 #   package options
 %option       with_fsl  yes
