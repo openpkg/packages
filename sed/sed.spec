@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      4.1.4
-Release:      20050129
+Release:      20050216
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
@@ -72,6 +72,10 @@ AutoReqProv:  no
       echo "ac_cv_header_locale_h=no"
       echo "ac_cv_func_setlocale=no"
     ) >config.cache
+    %{l_shtool} subst \
+        -e "s;^\(all:*\) .*$;\1 sed.1;" \
+        -e "s;^\(install:*\) .*$;\1 install-man1;" \
+        doc/Makefile.in
 
 %build
     CC="%{l_cc}" \
