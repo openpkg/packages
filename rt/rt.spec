@@ -47,7 +47,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030404
+Release:      20030407
 
 #   package options
 %option       with_color_primary  336699
