@@ -33,4 +33,34 @@ Index: servers/slapd/Makefile.in
 -		$(LN_S) $(libexecdir)/slapd$(EXEEXT) $$i$(EXEEXT); \
 +		$(LN_S) $(DESTDIR)$(libexecdir)/slapd$(EXEEXT) $$i$(EXEEXT); \
  	done
+
+Index: servers/slapd/main.c
+--- servers/slapd/main.c.orig	2004-06-16 20:19:56 +0200
++++ servers/slapd/main.c	2004-09-23 13:43:19 +0200
+@@ -404,6 +404,11 @@
+ 		}
+ 	}
+ 
++    /* initialize thread environment  -> otherwise first ldap_ segfaults
++     * return code broken for GNU pth -> ignore
++     */
++    (void)ldap_pvt_thread_initialize();
++
+ #ifdef NEW_LOGGING
+ 	lutil_log_initialize( argc, argv );
+ #else
+Index: /ltmp/thl/openpkg/openldap-2.2.17/servers/slapd/daemon.c
+--- servers/slapd/daemon.c.orig	2004-08-30 17:44:19 +0200
++++ servers/slapd/daemon.c	2004-09-23 15:53:38 +0200
+@@ -34,10 +34,10 @@
+ #include <ac/time.h>
+ #include <ac/unistd.h>
+ 
++#include "slap.h"
+ #include "ldap_pvt.h"
+ #include "ldap_pvt_thread.h"
+ #include "lutil.h"
+-#include "slap.h"
+ 
+ #include "ldap_rq.h"
  

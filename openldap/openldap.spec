@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.17
-Release:      20040914
+Release:      20040923
 
 #   package options
 %option       with_fsl   yes
@@ -157,6 +157,7 @@ AutoReqProv:  no
         --enable-slurpd
 
     #   build toolkit
+    %{l_make} %{l_mflags} depend
     %{l_make} %{l_mflags}
 
 %install
