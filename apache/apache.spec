@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040327
+Release:      20040401
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -586,13 +586,13 @@ AutoReqProv:  no
     ( cd php-%{V_mod_php}
       CC="%{l_cc}"; export CC
 %if "%{with_debug}" == "yes"
-      CFLAGS="%{l_cflags -O} %{l_cppflags}"; export CFLAGS
-      CPPFLAGS="%{l_cflags -O} %{l_cppflags}"; export CPPFLAGS
-      LDFLAGS="%{l_cflags -O} %{l_ldflags}"; export LDFLAGS
-%else
       CFLAGS="%{l_cflags} -g %{l_cppflags}"; export CFLAGS
       CPPFLAGS="%{l_cflags} -g %{l_cppflags}"; export CPPFLAGS
       LDFLAGS="%{l_cflags} -g %{l_ldflags}"; export LDFLAGS
+%else
+      CFLAGS="%{l_cflags -O} %{l_cppflags}"; export CFLAGS
+      CPPFLAGS="%{l_cflags -O} %{l_cppflags}"; export CPPFLAGS
+      LDFLAGS="%{l_cflags -O} %{l_ldflags}"; export LDFLAGS
 %endif
       LIBS=""; export LIBS
 %if "%{with_mod_ssl}" == "yes"
