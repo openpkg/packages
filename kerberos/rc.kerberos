@@ -11,6 +11,48 @@
     kerberos_log_minsize="1M"
     kerberos_log_complevel="9"
 
+%common
+    krb5kdc_pidfile="@l_prefix@/var/kerberos/krb5kdc.pid"
+    kadmind_pidfile="@l_prefix@/var/kerberos/kadmind.pid"
+    krb5kdc_signal () {
+        [ -f $krb5kdc_pidfile ] && kill -$1 `cat $krb5kdc_pidfile`
+    }
+    kadmind_signal () {
+        [ -f $kadmind_pidfile ] && kill -$1 `cat $kadmind_pidfile`
+    }
+
+%status -u @l_susr@ -o
+    kerberos_usable="no"
+    kerberos_active="no"
+    rcService kerberos enable yes && \
+        krb5kdc_signal 0 && kadmind_signal 0 && kerberos_active="yes"
+    echo "kerberos_enable=\"$kerberos_enable\""
+    echo "kerberos_usable=\"$kerberos_usable\""
+    echo "kerberos_active=\"$kerberos_active\""
+
+%start -u @l_susr@
+    rcService kerberos enable yes || exit 0
+    rcService kerberos active yes && exit 0
+    @l_prefix@/libexec/kerberos/krb5kdc
+    echo $! >$krb5kdc_pidfile
+    @l_prefix@/libexec/kerberos/kadmind
+    echo $! >$kadmind_pidfile
+
+%stop -u @l_susr@
+    rcService kerberos enable yes || exit 0
+    rcService kerberos active no && exit 0
+    krb5kdc_signal TERM
+    kadmind_signal TERM
+    rm -f $krb5kdc_pidfile
+    rm -f $kadmind_pidfile
+
+%restart -u @l_susr@
+    rcService kerberos enable yes || exit 0
+    rcService kerberos active no && exit 0
+    rc kerberos stop
+    sleep 2
+    rc kerberos start
+
 %daily -u @l_susr@
     rcService kerberos enable yes || exit 0
 
@@ -19,6 +61,6 @@
         -n ${kerberos_log_numfiles} -s ${kerberos_log_minsize} -d \
         -z ${kerberos_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${kerberos_log_prolog}" \
-        -E "${kerberos_log_epilog}" \
+        -E "${kerberos_log_epilog} && rc kerberos restart" \
         @l_prefix@/var/kerberos/kerberos.log
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      MIT
 Version:      1.2.8
-Release:      20030728
+Release:      20030822
 
 #   package options
 %option       with_fsl  yes
@@ -42,6 +42,8 @@ Release:      20030728
 Source0:      http://www.mirrors.wiretapped.net/security/cryptography/apps/kerberos/krb5-mit/unix/krb5-%{version}.tar.gz
 Source1:      rc.kerberos
 Source2:      fsl.kerberos
+Source3:      krb5.conf
+Source4:      kdc.conf
 Patch0:       kerberos.patch
 
 #   build information
@@ -67,6 +69,11 @@ AutoReqProv:  no
 %prep
     %setup -q -n krb5-%{version}
     %patch -p1
+    %{l_shtool} subst \
+        -e 's;/etc/krb5.conf:;;g' \
+        -e 's;@LOCALSTATEDIR/krb5kdc;@LOCALSTATEDIR/kerberos;g' \
+        -e 's;DEFAULT_KDC_PROFILE\t"@LOCALSTATEDIR/kerberos;DEFAULT_KDC_PROFILE "@SYSCONFDIR;g' \
+        src/include/krb5/stock/osconf.h
 
 %build
     cd src
@@ -92,7 +99,11 @@ AutoReqProv:  no
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include/kerberos \
         $RPM_BUILD_ROOT%{l_prefix}/lib/kerberos \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/kerberos
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/kerberos \
+        $RPM_BUILD_ROOT%{l_prefix}/var/kerberos/log \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/kerberos \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
 
     #   include catalog compiler for libcomm
     ( cd src/util/et
@@ -142,14 +153,14 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnats
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
-    #   install run-command script
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    #   install run-command script, config files, and fsl configuration
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE rc.kerberos} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-
-    #   install OSSP fsl configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+        %{SOURCE rc.kerberos} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE krb5.conf} \
+        %{SOURCE kdc.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/kerberos/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.kerberos} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
@@ -164,4 +175,26 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%pre
+    #   before upgrade, save status and stop service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} kerberos status 2>/dev/null | tee %{l_tmpfile}`
+    %{l_rc} kerberos stop 2>/dev/null
+    exit 0
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restore status
+        eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
+        [ ".$kerberos_active" = .yes ] && %{l_rc} kerberos start
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} kerberos stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/kerberos/*.log* >/dev/null 2>&1 || true
+    exit 0
 
