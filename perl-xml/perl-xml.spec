@@ -47,6 +47,7 @@
 %define       V_soap_lite_smartproxy 0.11
 %define       V_soap_payload         1.02
 %define       V_xml_xsh              1.6
+%define       V_xml_gdome            0.82
 
 #   package options
 %ifndef       with_libxml
@@ -55,7 +56,15 @@
 %ifndef       with_libxslt
 %define       with_libxslt           %{l_test -p libxslt}
 %endif
-%if "%{with_libxslt}" == "yes" && "%{with_libxml}" == "no" 
+%ifndef       with_libgdome
+%define       with_libgdome          %{l_test -p libgdome}
+%endif
+
+#   package inter-dependencies
+%if "%{with_libxslt}" == "yes" && "%{with_libxml}" == "no"
+%define       with_libxml            yes
+%endif
+%if "%{with_libgdome}" == "yes" && "%{with_libxml}" == "no"
 %define       with_libxml            yes
 %endif
 
@@ -95,6 +104,7 @@ Source19:     http://www.cpan.org/authors/id/P/PH/PHISH/XML-LibXML-Common-%{V_xm
 Source20:     http://www.cpan.org/authors/id/P/PH/PHISH/XML-LibXML-%{V_xml_libxml}.tar.gz
 Source21:     http://telia.dl.sourceforge.net/sourceforge/xsh/XML-XSH-%{V_xml_xsh}.tar.gz
 Source22:     http://www.cpan.org/authors/id/M/MS/MSERGEANT/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
+Source23:     http://www.cpan.org/modules/by-module/XML/XML-GDOME-%{V_xml_gdome}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -106,6 +116,9 @@ BuildPreReq:  libxml
 %endif
 %if "%{with_libxslt}" == "yes"
 BuildPreReq:  libxslt
+%endif
+%if "%{with_libgdome}" == "yes"
+BuildPreReq:  libgdome
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -121,6 +134,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_libxslt}" == "yes"
     - XML::LibXSLT (%{V_xml_libxslt})
+%endif
+%if "%{with_libgdome}" == "yes"
+    - XML::GDOME (%{V_xml_gdome})
 %endif
     - XML::Simple (%{V_xml_simple})
     - XML::NamespaceSupport (%{V_xml_namespacesupport})
@@ -164,6 +180,7 @@ AutoReqProv:  no
     %setup20 -q -T -D -a 20
     %setup21 -q -T -D -a 21
     %setup22 -q -T -D -a 22
+    %setup23 -q -T -D -a 23
 
 %build
 
@@ -199,6 +216,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_libxslt}" == "yes"
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE22} XMLPREFIX=%{l_prefix}
+%endif
+%if "%{with_libgdome}" == "yes"
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE23}
 %endif
 
     #   perform common epilog operations
