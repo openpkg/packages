@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 1.14
-%define       V_minor beta2
+%define       V_minor beta3
 
 #   package information
 Name:         lcms
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      MIT
 Version:      %{V_major}%{V_minor}
-Release:      20041110
+Release:      20041130
 
 #   list of sources
 Source0:      http://www.littlecms.com/lcms-%{version}.tar.gz
