@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
-Version:      5.0.90
-Release:      20030801
+Version:      5.0.91
+Release:      20030912
 
 #   package options
 %option       with_legacy  no
@@ -73,13 +73,17 @@ AutoReqProv:  no
         -e 's;^\(install-exec-local:\).*;\1;' \
         -e 's;^\(bin_PROGRAMS =\);\1 su;' \
         src/Makefile.in
+    touch man/nice.1
+    touch man/stat.1
+    touch man/test.1
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CONFIG_SHELL="%{l_bash}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    CONFIG_SHELL="%{l_bash}" \
+    HELP2MAN="true" \
     ./configure \
         --prefix=%{l_prefix} \
         --program-prefix=g \
