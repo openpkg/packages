@@ -94,9 +94,9 @@
 %daily -u @l_rusr@
     rcService postgresql enable yes || exit 0
     shtool rotate -f \
-        -n ${postgresql_log_numfiles} -s ${postgresql_log_minsize} -d \
+        -n ${postgresql_log_numfiles} -s ${postgresql_log_minsize} -d -c \
         -z ${postgresql_log_complevel} -m 600 -o @l_rusr@ -g @l_rgrp@ \
         -P "$postgresql_log_prolog" \
-        -E "$postgresql_log_epilog && rc postgresql reload" \
+        -E "$postgresql_log_epilog" \
         $postgresql_log_file
 
