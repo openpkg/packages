@@ -31,7 +31,7 @@ Vendor:       D. Richard Hipp
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Database
-License:      GPL
+License:      PD
 Version:      2.4.11
 Release:      20020510
 
