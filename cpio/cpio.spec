@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      2.6
-Release:      20041220
+Release:      20050206
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/cpio/cpio-%{version}.tar.gz
