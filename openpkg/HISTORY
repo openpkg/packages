@@ -3,6 +3,7 @@
 ====
 
 20040923 fix building of cURL under at least FreeBSD 5.3.
+20040922 correct usage text of openpkg.boot (matching aux.wrapsrc.sh exactly)
 20040920 use the older "test -h" instead of the modern "test -L" in "rpm --setperms" for portability reasons
 20040920 remove <prefix>/lib/openpkg/override directory and its files on deinstallation
 20040912 upgrade to OSSP uuid 1.0.2
