@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_postfix      2.0.4
-%define       V_tls          0.8.13-2.0.3-0.9.7
+%define       V_tls          0.8.13-2.0.4-0.9.7a
 %define       V_pflogsumm    1.0.10
 
 #   package information
@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030221
+Release:      20030303
 
 #   package options
 %option       with_tls       no
