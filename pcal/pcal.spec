@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      Open Source
 Version:      4.7.1
-Release:      20030704
+Release:      20030710
 
 #   list of sources
 Source0:      http://fronzek.akshor.com/pcal/pcal-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       pcal.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
