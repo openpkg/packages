@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20041015
+Release:      20041105
 
 #   package options
 %option       with_fsl  yes
@@ -99,6 +99,9 @@ AutoReqProv:  no
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --includedir=%{l_prefix}/include/kerberos \
+        --libdir=%{l_prefix}/lib/kerberos \
+        --sbindir=%{l_prefix}/libexec/kerberos \
         --without-tcl \
         --without-krb4 \
         --disable-shared
@@ -114,9 +117,6 @@ AutoReqProv:  no
 
     #   polish installation
     %{l_shtool} mkdir -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/include/kerberos \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/kerberos \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/kerberos \
         $RPM_BUILD_ROOT%{l_prefix}/var/kerberos/log \
         $RPM_BUILD_ROOT%{l_prefix}/share/kerberos/doc \
         $RPM_BUILD_ROOT%{l_prefix}/etc/kerberos \
@@ -143,29 +143,12 @@ AutoReqProv:  no
     done
 
     for i in ftpd telnetd uuserver ; do
-        mv \
-            $RPM_BUILD_ROOT%{l_prefix}/sbin/$i \
-            $RPM_BUILD_ROOT%{l_prefix}/libexec/kerberos/k$i
         if test -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.8 ; then
             mv \
                 $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.8 \
                 $RPM_BUILD_ROOT%{l_prefix}/man/man8/k$i.8
         fi
     done
-
-    mv \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/* \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/kerberos/
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/sbin
-
-    mv \
-        $RPM_BUILD_ROOT%{l_prefix}/include/*.h \
-        $RPM_BUILD_ROOT%{l_prefix}/include/gssapi \
-        $RPM_BUILD_ROOT%{l_prefix}/include/kerberosIV \
-        $RPM_BUILD_ROOT%{l_prefix}/include/kerberos/
-    mv \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/*.a \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/kerberos/
 
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnats
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
