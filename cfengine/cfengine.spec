@@ -35,7 +35,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      2.1.0
-Release:      20031109
+Release:      20031116
 
 #   package options
 %option       with_fsl  yes
