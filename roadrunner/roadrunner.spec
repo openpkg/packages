@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      OSI
-Version:      0.9
-Release:      20020821
+Version:      0.9.1
+Release:      20030114
 
 #   list of sources
 Source0:      ftp://ftp.codefactory.se/pub/RoadRunner/source/roadrunner/roadrunner-%{version}.tar.gz
