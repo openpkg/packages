@@ -32,7 +32,7 @@
 %define       V_cgi_formmagick    0.86
 %define       V_cgi_minimal       1.09
 %define       V_cgi_safe          1.24
-%define       V_cgi_session       2.94
+%define       V_cgi_session       3.6
 
 #   package information
 Name:         perl-www
@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021116
-Release:      20021116
+Version:      20021129
+Release:      20021129
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
