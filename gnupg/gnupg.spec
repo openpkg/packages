@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Cryptography
 License:      GPL
-Version:      1.2.2
-Release:      20030723
+Version:      1.2.3
+Release:      20030822
 
 #   package options
 %option       with_idea  no
