@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      BSD-style
-Version:      1.1.1
-Release:      20040207
+Version:      1.1.2
+Release:      20040326
 
 #   list of sources
 Source0:      http://www.packetfactory.net/libnet/dist/libnet-%{version}.tar.gz
