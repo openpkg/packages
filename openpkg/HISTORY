@@ -2,6 +2,7 @@
 2004
 ====
 
+20040107 downgrade to GNU tar 1.13.25 again because --no-recursion is broken in <= 1.13.92
 20040105 exclude %doc flagged files by default.
 20040102 make sure rpmtool exists (important on bootstrapping with openpkg.boot)
 20040101 start using the global file /etc/openpkg to register all OpenPKG instances on a system
