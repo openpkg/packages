@@ -42,7 +42,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20040505
+Release:      20040506
 
 #   package options
 %option       with_fsl          yes
@@ -154,13 +154,12 @@ AutoReqProv:  no
 %if "%{with_sftplogging}" == "yes"
     %patch -p1 -P 5
 %endif
-    %patch -p0 -P 6
+    sed -e 's;@l_prefix@;%{l_prefix};g' %{SOURCE openssh.patch.scpbindir} | %{l_patch} -p0
 
 %build
     #   configure package
     cflags=""
     ldflags=""
-    cflags="$cflags -DOPENPKG_SCP_BINDIR=\\\"%{l_prefix}/bin\\\""
 %if "%{with_chroot}" == "yes"
     cflags="$cflags -DUSE_CHROOT"
 %endif
