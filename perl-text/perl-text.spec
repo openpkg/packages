@@ -33,7 +33,7 @@
 %define       V_text_shellwords              1.07
 %define       V_text_vimcolor                0.08
 %define       V_locale_maketext              1.09
-%define       V_string_approx                3.23
+%define       V_string_approx                3.24
 %define       V_string_format                1.13
 %define       V_string_shellquote            1.00
 
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041215
+Release:      20050103
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Text/Text-Template-%{V_text_template}.tar.gz
