@@ -24,7 +24,7 @@
 
 %define       V_build    stable
 %define       V_release  2.3.2
-%define       V_stable   20011019
+%define       V_stable   20011107
 
 #   package information
 Name:         inn
