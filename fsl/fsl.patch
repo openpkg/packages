@@ -1,0 +1,13 @@
+Index: fsl.c
+--- fsl.c.orig	2004-04-22 12:25:55.000000000 +0200
++++ fsl.c	2004-06-04 17:54:20.000000000 +0200
+@@ -43,6 +43,9 @@
+ #include <dirent.h>
+ 
+ /* standard include we re-implement */
++#ifdef __hpux
++#define _XOPEN_SOURCE_EXTENDED
++#endif
+ #include <syslog.h>
+ 
+ /* third party (linked in) */
