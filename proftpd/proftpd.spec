@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.8
-Release:      20030722
+Release:      20030729
 
 #   package options
 %option       with_mysql  no
@@ -81,20 +81,21 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    ProFTPD grew out of the desire to have a secure and configurable FTP
-    server, and out of a significant admiration of the Apache web server.
-    There are currently a very limited number of FTP servers running on unix
-    (or unix-like) hosts. The most commonly used server is probably wu-ftpd.
-    While wu-ftpd provides excellent performance and is generally a good
-    product, it lacks numerous features found in newer Win32 FTP servers, and
-    has a poor security history. Many people, including the developers who
-    work on ProFTPD have spent a great deal of time fixing bugs and hacking
-    features into wu-ftpd.  Unfortunately, it quickly became clear that a
-    complete redesign was necessary in order to implement the configurability
-    and features desired. ProFTPD is not a hack based on any other server,
-    it's an independent source tree from the ground up. Click here for a small
-    list of some of the sites ProFTPD powers -- many of them handling large
-    volumes of traffic on a daily basis.
+    ProFTPD grew out of the desire to have a secure and configurable
+    FTP server, and out of a significant admiration of the Apache web
+    server. There are currently a very limited number of FTP servers
+    running on unix (or unix-like) hosts. The most commonly used server
+    is probably wu-ftpd. While wu-ftpd provides excellent performance
+    and is generally a good product, it lacks numerous features found
+    in newer Win32 FTP servers, and has a poor security history. Many
+    people, including the developers who work on ProFTPD have spent a
+    great deal of time fixing bugs and hacking features into wu-ftpd.
+    Unfortunately, it quickly became clear that a complete redesign was
+    necessary in order to implement the configurability and features
+    desired. ProFTPD is not a hack based on any other server, it's an
+    independent source tree from the ground up. Click here for a small
+    list of some of the sites ProFTPD powers -- many of them handling
+    large volumes of traffic on a daily basis.
 
 %prep
     %setup -q
@@ -114,7 +115,7 @@ AutoReqProv:  no
         contrib/mod_sql_mysql.c
 %endif
     #   libpq also requires openssl
-    #   postgresql also doesn't provide its own inlude subdirectory
+    #   postgresql also doesn't provide its own include subdirectory
     %{l_shtool} subst \
         -e 's;\(-lpq\);\1 -lssl -lcrypto;g' \
         -e 's;^\(#include <\)pgsql/\(libpq-fe.h>.*\)$;\1postgresql/\2;' \
@@ -143,9 +144,11 @@ AutoReqProv:  no
     MOD="$MOD:mod_sql"
 %if "%{with_mysql}" == "yes"
     MOD="$MOD:mod_sql_mysql"
+    MOD_INC=":%{l_prefix}/include/mysql"
 %endif
 %if "%{with_pgsql}" == "yes"
     MOD="$MOD:mod_sql_postgres"
+    MOD_INC=":%{l_prefix}/include/postgresql"
 %endif
 %endif
 %if "%{with_ldap}" == "yes"
@@ -193,6 +196,8 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} \
         install-proftpd install-utils install-man \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        bindir=$RPM_BUILD_ROOT%{l_prefix}/bin \
+        sbindir=$RPM_BUILD_ROOT%{l_prefix}/sbin \
         sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/proftpd \
         localstatedir=$RPM_BUILD_ROOT%{l_prefix}/var/proftpd \
         rundir=$RPM_BUILD_ROOT%{l_prefix}/var/proftpd
@@ -232,7 +237,7 @@ AutoReqProv:  no
     #   determine the package ingredients
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/proftpd/proftpd.conf'
+        '%config %attr(0600,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/proftpd/proftpd.conf'
 
 %files -f files
 
