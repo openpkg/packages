@@ -11,7 +11,7 @@
     jboss_bindir="@l_prefix@/libexec/jboss/bin"
     jboss_console="@l_prefix@/var/jboss/tmp/console.log"
     jboss_signal () {
-        %{l_rpmtool} signal \
+        rpmtool signal \
             -m "-classpath @l_prefix@/libexec/jboss/bin/run.jar.* org.jboss.Main " $1
     }
     jboss_start () {

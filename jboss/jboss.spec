@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      3.2.6
-Release:      20041119
+Release:      20041125
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/jboss/jboss-%{version}-src.tar.bz2
