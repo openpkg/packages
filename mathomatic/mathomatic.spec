@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Algorithm
 License:      Open Source
-Version:      11.2e
-Release:      20040705
+Version:      11.3
+Release:      20040715
 
 #   list of sources
 Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tgz
@@ -56,8 +56,8 @@ AutoReqProv:  no
 %track
     prog mathomatic = {
         version   = %{version}
-        url       = http://www.lightlink.com/computer/math/
-        regex     = mathomatic-(__VER__)\.tar\.gz
+        url       = http://mathomatic.orgserve.de/
+        regex     = changes\.txt">"(__VER__)"</a>
     }
 
 %prep
