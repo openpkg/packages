@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      PD
 Version:      %{V_cflow}
-Release:      20030302
+Release:      20030427
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/devel/lang/c/cflow-%{V_cflow}.tar.gz
@@ -94,7 +94,7 @@ AutoReqProv:  no
       %{l_shtool} install -c -m 644 \
           cflow.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/ )
     ( cd cflow2vcg-%{V_cflow2vcg}
-      %{l_shtool} install -c -m 755 \
+      %{l_shtool} install -c -s -m 755 \
           src/cflow2vcg $RPM_BUILD_ROOT%{l_prefix}/bin/ )
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
