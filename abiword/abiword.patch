@@ -11,6 +11,7 @@ Index: abi/src/af/util/xp/ut_iconv.cpp
  
  #define ICONV_CONST const
 
+Index: libpng/pngrtran.c
 --- libpng/pngrtran.c.orig	Wed Oct  2 20:20:24 2002
 +++ libpng/pngrtran.c	Wed Jan 15 11:30:23 2003
 @@ -1965,8 +1965,8 @@
