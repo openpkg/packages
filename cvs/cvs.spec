@@ -24,7 +24,7 @@
 ##
 
 #   the involved versions
-%define       V_cvs       1.12.8
+%define       V_cvs       1.12.9
 %define       V_cvslock   0.2
 
 #   package information
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20040607
+Release:      20040609
 
 #   package options
 %option       with_fsl         yes
@@ -46,7 +46,7 @@ Release:      20040607
 %option       with_rse_cvsuser cvs
 
 #   list of sources
-Source0:      http://www.cvshome.org/files/19/10/cvs-%{V_cvs}.tar.bz2
+Source0:      https://ccvs.cvshome.org/files/documents/19/201/cvs-%{V_cvs}.tar.gz
 Source1:      ftp://riemann.iam.uni-bonn.de/pub/users/roessler/cvslock/cvslock-%{V_cvslock}.tar.gz
 Source2:      rc.cvs
 Source3:      fsl.cvs
@@ -85,6 +85,7 @@ AutoReqProv:  no
 
 %track
     prog cvs = {
+        comment   = "uses https:// URL now which is not supported by vcheck"
         version   = %{version}
         url       = http://ccvs.cvshome.org/servlets/ProjectDownloadList
         regex     = cvs-(__VER__)\.tar\.bz2
