@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL
-Version:      1.2a8
+Version:      1.2b1
 Release:      20030206
 
 #   list of sources
