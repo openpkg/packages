@@ -72,11 +72,11 @@
  # Adding "configure" to the dependencies serializes this with running
  # autoconf, because there are apparently race conditions between
  # autoconf and autoheader.
--acconfig.h.in: configure.in configure aclocal.m4
--	rm -f acconfig.h.in acconfig.h
+-aconfig.h.in: configure.in configure aclocal.m4
+-	rm -f aconfig.h.in aconfig.h
 -	autoheader
-+#acconfig.h.in: configure.in configure aclocal.m4
-+#	rm -f acconfig.h.in acconfig.h
++#aconfig.h.in: configure.in configure aclocal.m4
++#	rm -f aconfig.h.in aconfig.h
 +#	autoheader
  
  configure: configure.in aclocal.m4
