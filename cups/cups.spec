@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL/LGPL with exceptions
 Version:      1.1.19
-Release:      20030719
+Release:      20030721
 
 #   package options
 %option       with_openssl   no
