@@ -62,8 +62,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030910
-Release:      20030910
+Version:      20030912
+Release:      20030912
 
 #   package options
 %option       with_libxml            no
