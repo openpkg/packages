@@ -146,9 +146,7 @@ echo "++ user/group pairs: $susr/$sgrp $musr/$mgrp $rusr/$rgrp $nusr/$ngrp"
 
 if [ ".$bs" = .1 ]; then
     srcdir=.
-    if [ -d ../../DST ]; then
-       dstdir=../../DST/openpkg
-    elif [ -d ../../dst ]; then
+    if [ -d ../../dst ]; then
        dstdir=../../dst/openpkg
     else
        dstdir=.
@@ -219,8 +217,8 @@ fi
 ##
 
 V_rpm=`grep V_rpm $spec | head -1 | awk '{ printf("%s", $3); }'`
-if [ -f "../../DST/openpkg/rpm-${V_rpm}.tar.gz" ]; then
-    distdir="`cd ../../DST/openpkg; pwd`" # developer only
+if [ -f "../../dst/openpkg/rpm-${V_rpm}.tar.gz" ]; then
+    distdir="`cd ../../dst/openpkg; pwd`" # developer only
 else
     distdir="`pwd`"
 fi
@@ -442,7 +440,7 @@ sed <`SOURCE rpmmacros` >$tmpdir/rpm.3 \
     -e "s;\\(%{l_prefix}/lib/openpkg/rpmtool\\);%{l_bash} \\1;g" \
     -e "s;@l_prefix_static@;$prefix;g" \
     -e "s;@l_prefix@;$RPM_BUILD_ROOT$prefix;g" \
-    -e "s;%l_prefix;%l_prefix_INTERNAL;g" \
+    -e "s;%l_prefix\\([^_]\\);%l_prefix_INTERNAL\\1;g" \
     -e "s;%{l_prefix};%{l_prefix_INTERNAL};g" \
     -e "s;^\\(%_specdir *\\).*;\\1 `pwd`;" \
     -e "s;^\\(%_sourcedir *\\).*;\\1 $distdir;" \
