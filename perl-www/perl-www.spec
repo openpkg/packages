@@ -32,7 +32,7 @@
 %define       V_cgi_formmagick    0.86
 %define       V_cgi_minimal       1.09
 %define       V_cgi_safe          1.24
-%define       V_cgi_session       3.8
+%define       V_cgi_session       3.9
 
 #   package information
 Name:         perl-www
