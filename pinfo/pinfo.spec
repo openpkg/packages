@@ -47,7 +47,9 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Recode converts  files  between various character sets and surfaces.
+    Pinfo is a hypertext info file viewer with a user interface similar to
+    lynx. Itis based on curses/ncurses, and can handle info pages as well as
+    man pages. It also features regexp searching and user-defined colors/keys.
 
 %prep
     %setup -q 
