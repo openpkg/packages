@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT-style
 Version:      2.25b
-Release:      20041007
+Release:      20041207
 
 #   package options
 %option       with_fsl  yes

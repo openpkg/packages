@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.0.9
-Release:      20041006
+Release:      20041207
 
 #   list of sources
 Source0:      ftp://bird.network.cz/pub/bird/bird-%{version}.tar.gz

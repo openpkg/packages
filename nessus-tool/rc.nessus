@@ -29,7 +29,7 @@
     echo "nessus_usable=\"$nessus_usable\""
     echo "nessus_active=\"$nessus_active\""
 
-%start -p 100 -u @l_susr@
+%start -p 900 -u @l_susr@
     rcService nessus enable yes || exit 0
     rcService nessus active yes && exit 0
     @l_prefix@/sbin/nessusd \
@@ -44,7 +44,7 @@
     nessus_signal TERM
     sleep 2
 
-%restart -p 100 -u @l_susr@
+%restart -p 900 -u @l_susr@
     rcService nessus enable yes || exit 0
     rcService nessus active no  && exit 0
     rc nessus stop start

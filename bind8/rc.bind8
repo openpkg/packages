@@ -24,7 +24,7 @@
     rcService bind8 active yes && exit 0
     @l_prefix@/sbin/ndc start
 
-%stop -p 100 -u @l_susr@
+%stop -p 900 -u @l_susr@
     rcService bind8 enable yes || exit 0
     rcService bind8 active no && exit 0
     @l_prefix@/sbin/ndc stop

@@ -56,7 +56,7 @@
         @l_prefix@/bin/ntpd
     fi
 
-%stop -p 200 -u @l_susr@
+%stop -p 800 -u @l_susr@
     rcService ntp enable yes || exit 0
     rcService ntp active no  && exit 0
     ntp_signal TERM

@@ -24,7 +24,7 @@
     rcService nsd active yes && exit 0
     @l_prefix@/sbin/nsdc start
 
-%stop -p 100 -u @l_susr@
+%stop -p 900 -u @l_susr@
     rcService nsd enable yes || exit 0
     rcService nsd active no && exit 0
     @l_prefix@/sbin/nsdc stop

@@ -43,7 +43,7 @@
         ${oidentd_flags} \
         >/dev/null 2>>${oidentd_logfile}
 
-%stop -p 100 -u @l_susr@
+%stop -p 900 -u @l_susr@
     rcService oidentd enable yes || exit 0
     rcService oidentd active no  && exit 0
     oidentd_signal TERM

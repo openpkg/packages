@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Web
 License:      Zope Public License
 Version:      %{V_major}.%{V_minor}
-Release:      20041025
+Release:      20041207
 
 #   list of sources
 Source0:      http://zope.org/Products/Zope/%{V_major}/Zope-%{V_major}-%{V_minor}.tgz

@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      20040503
-Release:      20040712
+Release:      20041207
 
 #   package options
 %option       with_genuine   no

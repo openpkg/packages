@@ -26,7 +26,7 @@
     echo "cvsync_usable=\"${cvsync_usable}\""
     echo "cvsync_active=\"${cvsync_active}\""
 
-%start -p 100 -u @l_susr@
+%start -u @l_susr@
     rcService cvsync enable yes || exit 0
     rcService cvsync active yes && exit 0
     @l_prefix@/bin/cvsyncd \
@@ -36,11 +36,11 @@
         -l ${cvsync_logfile} \
         ${cvsync_flags}
 
-%stop -p 100 -u @l_susr@
+%stop -u @l_susr@
     rcService cvsync enable yes || exit 0
     rcService cvsync active no  && exit 0
 
-%restart -p 100 -u @l_susr@
+%restart -u @l_susr@
     rcService cvsync enable yes || exit 0
     rcService cvsync active no  && exit 0
     rc cvsync stop start

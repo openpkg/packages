@@ -26,19 +26,19 @@
     echo "tacacs_usable=\"$tacacs_usable\""
     echo "tacacs_active=\"$tacacs_active\""
 
-%start -p 100 -u @l_susr@
+%start -p 300 -u @l_susr@
     rcService tacacs enable yes || exit 0
     rcService tacacs active yes && exit 0
     @l_prefix@/sbin/tac_plus
 
-%stop -p 100 -u @l_susr@
+%stop -p 700 -u @l_susr@
     rcService tacacs enable yes || exit 0
     rcService tacacs active no  && exit 0
     tacacs_signal TERM
     sleep 2
     rm -f $tacacs_pidfile >/dev/null 2>&1 || true
 
-%restart -p 100 -u @l_susr@
+%restart -p 300 -u @l_susr@
     rcService tacacs enable yes || exit 0
     rcService tacacs active no  && exit 0
     rc tacacs stop start

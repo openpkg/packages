@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20041109
+Release:      20041207
 
 #   package options
 %option       with_bdb         yes

@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20041023
+Release:      20041207
 
 #   package options
 %option       with_fsl  yes

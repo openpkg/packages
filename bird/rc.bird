@@ -24,7 +24,7 @@
     rcService bird active yes && exit 0
     @l_prefix@/sbin/bird
 
-%stop -p 100 -u @l_susr@
+%stop -p 900 -u @l_susr@
     rcService bird enable yes || exit 0
     rcService bird active no  && exit 0
     @l_prefix@/sbin/birdc down

@@ -27,19 +27,19 @@
     echo "boa_usable=\"$boa_usable\""
     echo "boa_active=\"$boa_active\""
 
-%start -p 100 -u @l_susr@
+%start -u @l_susr@
     rcService boa enable yes || exit 0
     rcService boa active yes && exit 0
     @l_prefix@/sbin/boa ${boa_flags}
 
-%stop -p 100 -u @l_susr@
+%stop -u @l_susr@
     rcService boa enable yes || exit 0
     rcService boa active no  && exit 0
     boa_signal TERM
     sleep 2
     rm -f $boa_pidfile >/dev/null 2>&1 || true
 
-%restart -p 100 -u @l_susr@
+%restart -u @l_susr@
     rcService boa enable yes || exit 0
     rcService boa active no  && exit 0
     rc boa stop start

@@ -28,12 +28,12 @@
     echo "rwhoisd_usable=\"$rwhoisd_usable\""
     echo "rwhoisd_active=\"$rwhoisd_active\""
 
-%start -p 200 -u @l_rusr@
+%start -p 300 -u @l_rusr@
     rcService rwhoisd enable yes || exit 0
     rcService rwhoisd active yes && exit 0
     @l_prefix@/sbin/rwhoisd -c $rwhoisd_cfgfile -d
 
-%stop -p 200 -u @l_rusr@
+%stop -p 700 -u @l_rusr@
     rcService rwhoisd enable yes || exit 0
     rcService rwhoisd active yes || exit 0
     rwhoisd_signal TERM

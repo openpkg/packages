@@ -33,7 +33,7 @@
     rcService sasl active yes && exit 0
     @l_prefix@/sbin/saslauthd -a ${sasl_authmech} -n ${sasl_threads}
 
-%stop -p 400 -u @l_susr@
+%stop -p 600 -u @l_susr@
     rcService sasl enable yes || exit 0
     rcService sasl active no && exit 0
     sasl_signal TERM

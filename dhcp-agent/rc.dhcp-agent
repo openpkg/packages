@@ -30,26 +30,26 @@
     echo "dhcp_agent_usable=\"$dhcp_agent_usable\""
     echo "dhcp_agent_active=\"$dhcp_agent_active\""
 
-%start -p 90 -u @l_susr@
+%start -p 50 -u @l_susr@
     rcService dhcp-agent enable yes || exit 0
     rcService dhcp-agent active yes && exit 0
     rcService dhcp-agent usable && \
     @l_prefix@/sbin/dhcp-client 2>/dev/null -i $dhcp_agent_interface
 
-%stop -p 90 -u @l_susr@
+%stop -p 950 -u @l_susr@
     rcService dhcp-agent enable yes || exit 0
     rcService dhcp-agent active no && exit 0
     rcService dhcp-agent usable && \
     @l_prefix@/sbin/dhcp-client 2>/dev/null -k -i $dhcp_agent_interface
 
-%restart -p 90 -u @l_susr@
+%restart -u @l_susr@
     rcService dhcp-agent enable yes || exit 0
     rcService dhcp-agent active no && exit 0
     rc dhcp-agent stop
     sleep 2
     rc dhcp-agent start
 
-%reload -p 90 -u @l_susr@
+%reload -u @l_susr@
     rcService dhcp-agent enable yes || exit 0
     rcVarIsYes dhcp-agent_usable && \
     @l_prefix@/sbin/dhcp-client 2>/dev/null -c -i $dhcp_agent_interface

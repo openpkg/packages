@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      0.94.14rc20
-Release:      20041011
+Release:      20041207
 
 #   list of sources
 Source0:      http://www.boa.org/boa-%{version}.tar.gz

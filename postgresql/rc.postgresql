@@ -62,7 +62,7 @@
         @l_prefix@/bin/pgpool
     fi
 
-%stop -p 400 -u @l_rusr@
+%stop -p 600 -u @l_rusr@
     rcService postgresql enable yes || exit 0
     rcService postgresql active no  && exit 0
     @l_prefix@/bin/pg_ctl stop -l $postgresql_log_file -D $postgresql_datadir -m $postgresql_shut_mode

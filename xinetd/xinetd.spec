@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      2.3.13
-Release:      20040702
+Release:      20041207
 
 #   list of sources
 Source0:      http://www.xinetd.org/xinetd-%{version}.tar.gz

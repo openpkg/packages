@@ -52,7 +52,7 @@
         --pid-file="$mysql_pid_file" \
         --err-log="$mysql_log_err" &
 
-%stop -p 400 -u @l_susr@
+%stop -p 600 -u @l_susr@
     rcService mysql enable yes || exit 0
     rcService mysql active no  && exit 0
     @l_prefix@/bin/mysqladmin \

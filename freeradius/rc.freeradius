@@ -28,19 +28,19 @@
     echo "freeradius_usable=\"$freeradius_usable\""
     echo "freeradius_active=\"$freeradius_active\""
 
-%start -p 100 -u @l_susr@
+%start -u @l_susr@
     rcService freeradius enable yes || exit 0
     rcService freeradius active yes && exit 0
     @l_prefix@/sbin/radiusd ${freeradius_flags}
 
-%stop -p 100 -u @l_susr@
+%stop -u @l_susr@
     rcService freeradius enable yes || exit 0
     rcService freeradius active no  && exit 0
     freeradius_signal TERM
     sleep 2
     rm -f ${freeradius_pidfile} >/dev/null 2>&1 || true
 
-%restart -p 100 -u @l_susr@
+%restart -u @l_susr@
     rcService freeradius enable yes || exit 0
     rcService freeradius active no  && exit 0
     rc freeradius stop start

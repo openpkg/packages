@@ -32,7 +32,7 @@
     rcService zope active yes && exit 0
     @l_prefix@/bin/zopectl start
 
-%stop -p 400 -u @l_rusr@
+%stop -p 600 -u @l_rusr@
     rcService zope enable yes || exit 0
     rcService zope active no  && exit 0
     @l_prefix@/bin/zopectl stop

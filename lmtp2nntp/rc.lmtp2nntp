@@ -55,7 +55,7 @@
     eval $cmd_start
     sleep 2
 
-%stop -p 400 -u @l_susr@
+%stop -p 600 -u @l_susr@
     rcService lmtp2nntp enable yes || exit 0
     rcService lmtp2nntp active no  && exit 0
     eval $cmd_stop

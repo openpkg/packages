@@ -43,7 +43,7 @@
     rcService spamassassin active no && exit 0
     spamassassin_signal TERM
 
-%restart -p 400 -u @l_susr@
+%restart -p 600 -u @l_susr@
     rcService spamassassin enable yes || exit 0
     rcService spamassassin active no && exit 0
     rc spamassassin stop

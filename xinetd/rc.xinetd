@@ -39,7 +39,7 @@
         -limit $xinetd_proclimit_prog \
         -stayalive
 
-%stop -p 100 -u @l_susr@
+%stop -p 900 -u @l_susr@
     rcService xinetd enable yes || exit 0
     rcService xinetd active no  && exit 0
     xinetd_signal TERM

@@ -28,7 +28,7 @@
     echo "bittorrent_usable=\"$bittorrent_usable\""
     echo "bittorrent_active=\"$bittorrent_active\""
 
-%start -p 100 -u @l_rusr@
+%start -u @l_rusr@
     rcService bittorrent enable yes || exit 0
     rcService bittorrent active yes && exit 0
     ( nohup @l_prefix@/bin/bttrack \
@@ -39,7 +39,7 @@
       echo $! >$bittorrent_pidfile
     ) >/dev/null 2>&1
 
-%stop -p 100 -u @l_rusr@
+%stop -u @l_rusr@
     rcService bittorrent enable yes || exit 0
     rcService bittorrent active no  && exit 0
     bittorrent_signal TERM

@@ -27,7 +27,7 @@
     @l_prefix@@kolab_daemon@ &
     sleep 5
 
-%stop -p 600 -u @l_susr@
+%stop -p 400 -u @l_susr@
     rcService kolab enable yes || exit 0
     rcService kolab active no  && exit 0
     kolab_signal TERM

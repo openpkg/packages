@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      1.2.3
-Release:      20041007
+Release:      20041207
 
 #   list of sources
 Source0:      http://www.linux-ha.org/download/heartbeat-%{version}.tar.gz

@@ -26,7 +26,7 @@
     rcService bind active yes && exit 0
     @l_prefix@/sbin/named -u @l_rusr@ ${bind_flags}
 
-%stop -p 100 -u @l_susr@
+%stop -p 900 -u @l_susr@
     rcService bind enable yes || exit 0
     rcService bind active no  && exit 0
     @l_prefix@/sbin/rndc stop

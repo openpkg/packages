@@ -56,7 +56,7 @@
         @l_prefix@/libexec/openldap/slurpd
     fi
 
-%stop -p 300 -u @l_susr@
+%stop -p 700 -u @l_susr@
     rcService openldap enable yes || exit 0
     rcService openldap active no  && exit 0
     openldap_slapd_signal INT

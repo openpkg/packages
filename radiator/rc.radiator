@@ -29,7 +29,7 @@
     echo "radiator_usable=\"$radiator_usable\""
     echo "radiator_active=\"$radiator_active\""
 
-%start -p 100 -u @l_susr@
+%start -p 300 -u @l_susr@
     rcService radiator enable yes || exit 0
     rcService radiator active yes && exit 0
     touch ${radiator_logfile}
@@ -39,14 +39,14 @@
         -config_file ${radiator_cfgfile} \
         ${radiator_args}
 
-%stop -p 100 -u @l_susr@
+%stop -p 700 -u @l_susr@
     rcService radiator enable yes || exit 0
     rcService radiator active no  && exit 0
     radiator_signal TERM
     sleep 2
     rm -f $radiator_pidfile >/dev/null 2>&1 || true
 
-%restart -p 100 -u @l_susr@
+%restart -p 300 -u @l_susr@
     rcService radiator enable yes || exit 0
     rcService radiator active no  && exit 0
     rc radiator stop start

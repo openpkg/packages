@@ -28,24 +28,24 @@
     echo "thttpd_usable=\"$thttpd_usable\""
     echo "thttpd_active=\"$thttpd_active\""
 
-%start -p 100 -u @l_susr@
+%start -u @l_susr@
     rcService thttpd enable yes || exit 0
     rcService thttpd active yes && exit 0
     @l_prefix@/sbin/thttpd -C ${thttpd_cfgfile} ${thttpd_flags}
 
-%stop -p 100 -u @l_susr@
+%stop -u @l_susr@
     rcService thttpd enable yes || exit 0
     rcService thttpd active no  && exit 0
     thttpd_signal TERM
     sleep 2
     rm -f $thttpd_pidfile >/dev/null 2>&1 || true
 
-%restart -p 100 -u @l_susr@
+%restart -u @l_susr@
     rcService thttpd enable yes || exit 0
     rcService thttpd active no  && exit 0
     rc thttpd stop start
 
-%reload -p 100 -u @l_susr@
+%reload -u @l_susr@
     rcService thttpd enable yes || exit 0
     rcService thttpd active no  && exit 0
     thttpd_signal HUP

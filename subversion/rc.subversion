@@ -27,7 +27,7 @@
     echo "subversion_usable=\"$subversion_usable\""
     echo "subversion_active=\"$subversion_active\""
 
-%start -p 100 -u @l_susr@
+%start -u @l_susr@
     rcService subversion enable yes || exit 0
     rcService subversion active yes && exit 0
     if rcVarIsYes subversion_daemon; then
@@ -42,7 +42,7 @@
         fi
     fi
 
-%stop -p 100 -u @l_susr@
+%stop -u @l_susr@
     rcService subversion enable yes || exit 0
     rcService subversion active no  && exit 0
     subversion_signal TERM

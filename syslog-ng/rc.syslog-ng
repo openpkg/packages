@@ -37,7 +37,7 @@
         -p ${syslog_ng_pidfile} \
         ${syslog_ng_flags}
 
-%stop -p 100 -u @l_susr@
+%stop -p 900 -u @l_susr@
     rcService syslog-ng enable yes || exit 0
     rcService syslog-ng active no  && exit 0
     syslog_ng_signal TERM
