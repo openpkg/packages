@@ -33,7 +33,7 @@
 %define       V_dbd_mysql      2.9004
 %define       V_dbd_pgsql      1.32
 %define       V_dbd_oracle     1.16
-%define       V_dbd_odbc       1.12
+%define       V_dbd_odbc       1.13
 
 #   package information
 Name:         perl-dbi
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041027
+Release:      20041109
 
 #   package options
 %option       with_dbd_sqlite  no
