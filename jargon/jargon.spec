@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Misc
 License:      PD
-Version:      4.4.6
-Release:      20031025
+Version:      4.4.7
+Release:      20031230
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/jargon/jargon-%{version}.tar.gz
