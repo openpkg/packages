@@ -85,25 +85,19 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/squid
 
-    %{l_shtool} subst \
-        -e "s;^\\(prefix[^=]*=\\).*\$;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
-        -e "s;^\\(exec_prefix[^=]*=\\).*\$;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
-        -e "s;^\\(sysconfdir[^=]*=\\).*\$;\\1 $RPM_BUILD_ROOT%{l_prefix}/etc/squid;" \
-        -e "s;^\\(localstatedir[^=]*=\\).*\$;\\1 $RPM_BUILD_ROOT%{l_prefix}/var/squid;" \
-        -e "s;^\\(datadir[^=]*=\\).*\$;\\1 $RPM_BUILD_ROOT%{l_prefix}/share/squid;" \
-        `find . -name Makefile -print`
-    %{l_shtool} subst \
-        -e 's;install: all install-mkdirs;install: install-mkdirs;' \
-        src/Makefile
-    %{l_make} %{l_mflags} install
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/Run*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/RunCache
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/squid/*.default
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/squid/*.orig
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/squid/errors/[A-D]*
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/squid/errors/Es*
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/squid/errors/[F-Z]*
 
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/squid/logs
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/squid/cache
+
     %{l_shtool} subst \
         -e 's;^# \(cache_mgr\).*;\1 %{l_musr};' \
         -e 's;^# \(cache_effective_user\).*;\1 %{l_musr};' \
