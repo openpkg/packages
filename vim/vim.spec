@@ -24,7 +24,7 @@
 
 %define       V_vl  6.0
 %define       V_vs  60
-%define       V_pl  80
+%define       V_pl  92
 
 #   package information
 Name:         vim
@@ -124,6 +124,19 @@ Patch76:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.077
 Patch77:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.078
 Patch78:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.079
 Patch79:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.080
+Patch80:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.081
+Patch81:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.082
+Patch82:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.083
+Patch83:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.084
+Patch84:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.085
+Patch85:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.086
+Patch86:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.087
+Patch87:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.088
+Patch88:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.089
+Patch89:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.090
+Patch90:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.091
+Patch91:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.092
+Patch92:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.093
 
 #   build information
 Prefix:       %{l_prefix}
@@ -227,6 +240,19 @@ AutoReqProv:  no
     %patch77 -p0
     %patch78 -p0
     %patch79 -p0
+    %patch80 -p0
+    %patch81 -p0
+    %patch82 -p0
+    %patch83 -p0
+    %patch84 -p0
+    %patch85 -p0
+    #%patch86 -p0
+    %patch87 -p0
+    %patch88 -p0
+    %patch89 -p0
+    %patch90 -p0
+    %patch91 -p0
+    #%patch92 -p0
 
 %build
     ( cd vim%{V_vs}/src
