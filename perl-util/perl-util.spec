@@ -83,6 +83,8 @@
 %define       V_ootools                  1.79
 %define       V_clone                    0.15
 %define       V_clone_pp                 1.02
+%define       V_data_page                2.00
+%define       V_data_page_pageset        1.02
 
 #   package information
 Name:         perl-util
@@ -95,7 +97,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050327
+Release:      20050330
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
@@ -157,6 +159,8 @@ Source55:     http://www.cpan.org/authors/id/D/DO/DOMIZIO/OOTools-%{V_ootools}.t
 Source56:     http://www.cpan.org/modules/by-module/Data/Data-Hierarchy-%{V_data_hierarchy}.tar.gz
 Source57:     http://www.cpan.org/modules/by-module/Clone/Clone-%{V_clone}.tar.gz
 Source58:     http://www.cpan.org/modules/by-module/Clone/Clone-PP-%{V_clone_pp}.tar.gz
+Source59:     http://www.cpan.org/modules/by-module/Data/Data-Page-%{V_data_page}.tar.gz
+Source60:     http://www.cpan.org/modules/by-module/Data/Data-Page-Pageset-%{V_data_page_pageset}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -227,6 +231,8 @@ AutoReqProv:  no
     - OOTools (%{V_ootools})
     - Clone (%{V_clone})
     - Clone::PP (%{V_clone_pp})
+    - Data::Page (%{V_data_page})
+    - Data::Page::Pageset (%{V_data_page_pageset})
 
 %track
     prog perl-util:Alias = {
@@ -524,6 +530,16 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Clone/
         regex     = Clone-PP-(__VER__)\.tar\.gz
     }
+    prog perl-util:Data-Page = {
+        version   = %{V_data_page}
+        url       = http://www.cpan.org/modules/by-module/Data/
+        regex     = Data-Page-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Data-Page-Pageset = {
+        version   = %{V_data_page_pageset}
+        url       = http://www.cpan.org/modules/by-module/Data/
+        regex     = Data-Page-Pageset-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -585,6 +601,8 @@ AutoReqProv:  no
     %setup -q -T -D -a 56
     %setup -q -T -D -a 57
     %setup -q -T -D -a 58
+    %setup -q -T -D -a 59
+    %setup -q -T -D -a 60
 
 %build
 
@@ -650,6 +668,8 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE56} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE57} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE58} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE59} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE60} configure build install
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/replace
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/prove
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
