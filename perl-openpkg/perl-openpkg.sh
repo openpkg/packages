@@ -35,7 +35,8 @@ case $cmd in
         #   prepare Perl executable wrapper
         log "prepare Perl executable wrapper"
         eval `${l_prefix}/bin/perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-        perl="${RPM_BUILD_DIR}/perl"
+        tag="${RPM_PACKAGE_NAME}-${RPM_PACKAGE_VERSION}-${RPM_PACKAGE_RELEASE}"
+        perl="${RPM_BUILD_DIR}/perl-$tag"
         echo "#!/bin/sh" >$perl
         echo "exec ${l_prefix}/bin/perl \\" >>$perl
         echo " -I${RPM_BUILD_ROOT}${installarchlib}  \\" >>$perl
@@ -49,7 +50,8 @@ case $cmd in
     install )
         #   determine build parameters
         log "determine build parameters"
-        perl="${RPM_BUILD_DIR}/perl"
+        tag="${RPM_PACKAGE_NAME}-${RPM_PACKAGE_VERSION}-${RPM_PACKAGE_RELEASE}"
+        perl="${RPM_BUILD_DIR}/perl-$tag"
         perl_args="PREFIX=${RPM_BUILD_ROOT}${l_prefix} INSTALLDIRS=site"
         perl_args="${perl_args} PERL=${perl} FULLPERL=${perl}"
         make=`${l_prefix}/bin/rpm --eval '%{l_make} %{l_mflags}'`
@@ -101,6 +103,8 @@ case $cmd in
 
         #   determining installation files
         log "determining installation files"
+        tag="${RPM_PACKAGE_NAME}-${RPM_PACKAGE_VERSION}-${RPM_PACKAGE_RELEASE}"
+        perl="${RPM_BUILD_DIR}/perl-$tag"
         eval `${l_prefix}/bin/perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
         l_rpmtool=`${l_prefix}/bin/rpm --eval '%{l_rpmtool}'`
         eval ${l_rpmtool} files -v -ofiles -r${RPM_BUILD_ROOT} \
@@ -118,7 +122,7 @@ case $cmd in
             "\"%not ${l_prefix}/man\""
 
         #   cleanup
-        rm -f ${RPM_BUILD_DIR}/perl
+        rm -f $perl
         ;;
 esac
 
