@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      8.12.11
-Release:      20040405
+Release:      20040510
 
 #   package options
 %option       with_fsl      yes
@@ -51,6 +51,7 @@ Source2:      cf.tar
 Source3:      fsl.sendmail
 Source4:      rc.sendmail
 Patch0:       sendmail.patch
+Patch1:       sendmail.patch.pidfile
 
 #   build information
 Prefix:       %{l_prefix}
@@ -101,7 +102,7 @@ Conflicts:    exim, postfix, ssmtp
     #   unpack standard tarballs
     %setup -q
     %setup -q -T -D -a 1
-    %patch -p0
+    %patch -p0 -P 0 1
 
     #   make install process unprivileged
     %{l_shtool} subst \
