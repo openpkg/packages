@@ -31,9 +31,9 @@
 #   optional support for applying the RSE patches
 %if "%{?rse_patches:set}" != "set"
 %define       rse_patches no
+%endif
 %if "%{?rse_patch_cvsuser_caller:set}" != "set"
 %define       rse_patch_cvsuser_caller cvs
-%endif
 %endif
 
 #   package information
@@ -89,16 +89,19 @@ AutoReqProv:  no
     %setup0 -q -c
     %setup1 -q -T -D -a 1
 %if "%{rse_patches}" == "yes"
-    ( cd cvs-%{V_cvs} && %{l_prefix}/bin/patch -p0 <%{SOURCE cvs.patches.rse} )
+    ( cd cvs-%{V_cvs} 
+      cat %{SOURCE cvs.patches.rse} |\
+      sed -e 's;\(#define RSE_PATCH_CVSUSER_CALLER "\)cvs\("\);\1%{rse_patch_cvsuser_caller}\2;' |\
+      %{l_prefix}/bin/patch -p0 
+    )
 %endif
 
 %build
     ( cd cvs-%{V_cvs}
       CC="%{l_cc}" \
-%if "%{rse_patches}" == "yes"
-      CFLAGS="%{l_cflags -O} -DRSE_PATCHES -DRSE_PATCH_CVSUSER_CALLER=\"%{rse_patch_cvsuser_caller}\"" \
-%else
       CFLAGS="%{l_cflags -O}" \
+%if "%{rse_patches}" == "yes"
+      CPPFLAGS="-DRSE_PATCHES"
 %endif
       ./configure \
           --prefix=%{l_prefix} \
