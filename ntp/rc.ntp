@@ -19,7 +19,7 @@
         fi
     }
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     opServiceEnabled ntp || exit 0
     #   synchronize local machine once at startup
     #   because ntpd does not skip large time offsets
@@ -34,11 +34,11 @@
         -l @l_prefix@/var/ntp/ntpd.log \
         -s @l_prefix@/var/ntp/ntpd.stat/
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     opServiceEnabled ntp && opVarIsYes ntp_daemon || exit 0
     ntp_signal TERM
 
-%restart -u root
+%restart -u @l_susr@
     opServiceEnabled ntp && opVarIsYes ntp_daemon || exit 0
     ntp_signal TERM
     sleep 2
@@ -49,7 +49,7 @@
         -l @l_prefix@/var/ntp/ntpd.log \
         -s @l_prefix@/var/ntp/ntpd.stat/
 
-%hourly -u root
+%hourly -u @l_susr@
     opServiceEnabled ntp || exit 0
     opVarIsYes ntp_daemon && exit 0
     (
@@ -60,7 +60,7 @@
     ) >/dev/null &
         
 
-%daily -u root
+%daily -u @l_susr@
     opServiceEnabled ntp && opVarIsYes ntp_daemon || exit 0
     opTmpDirGen ntp
     opTmpDirFile ntp hint hintfile
