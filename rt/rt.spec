@@ -42,8 +42,8 @@
 #   package information
 Name:         rt
 Summary:      Request Tracker
-URL:          http://www.fsck.com/projects/rt/
-Vendor:       Fsck
+URL:          http://bestpractical.com/rt/
+Vendor:       Best Practical
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Database
@@ -79,7 +79,7 @@ Source6:      http://www.cpan.org/modules/by-authors/id/M/MS/MSCHWERN/Test-Inlin
 Source7:      http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/Locale-Maketext-Lexicon-%{V_locale_maketext_lexicon}.tar.gz
 Source8:      http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/Locale-Maketext-Fuzzy-%{V_locale_maketext_fuzzy}.tar.gz
 Source9:      http://www.cpan.org/modules/by-authors/id/A/AB/ABIGAIL/Regexp-Common-%{V_regexp_common}.tar.gz
-Source10:     http://www.fsck.com/pub/rt/release/rt-%{V_real}.tar.gz
+Source10:     http://bestpractical.com/pub/rt/release/rt-%{V_real}.tar.gz
 Source11:     rc.rt
 Source12:     rtsetup
 Source13:     rtcleanup
