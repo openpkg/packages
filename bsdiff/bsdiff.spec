@@ -29,11 +29,11 @@ Summary:      Binary Difference and Patching Tools
 URL:          http://www.daemonology.net/bsdiff/
 Vendor:       Colin Percival
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Utility
 License:      BSD Protection License
 Version:      4.1
-Release:      20031023
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.daemonology.net/bsdiff/bsdiff-%{version}.tar.gz

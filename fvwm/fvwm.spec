@@ -29,11 +29,11 @@ Summary:      Classic Virtual Desktop Window Manager
 URL:          http://www.fvwm.org/
 Vendor:       Dan Espen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      2.4.17
-Release:      20031011
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.fvwm.org/pub/fvwm/version-2/fvwm-%{version}.tar.bz2

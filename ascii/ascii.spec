@@ -29,11 +29,11 @@ Summary:      ASCII Utility
 URL:          http://www.catb.org/~esr/ascii/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      3.6
-Release:      20040124
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/ascii/ascii-%{version}.tar.gz

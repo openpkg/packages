@@ -29,11 +29,11 @@ Summary:      A domain name server zone verification utility
 URL:          http://www.domtools.com/dns/dlint.shtml
 Vendor:       Paul A. Balyoz
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      1.4.0
-Release:      20030905
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.domtools.com/pub/dlint%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      A program to create home-burned CDs
 URL:          http://www.fokus.fhg.de/research/cc/glone/employees/joerg.schilling/private/cdrecord.html
 Vendor:       Joerg Schilling
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Filesystem
 License:      GPL
 Version:      2.00.3
-Release:      20030731
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Roff/MAN to XML/DocBook Converter
 URL:          http://www.catb.org/~esr/doclifter/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      1.6
-Release:      20040104
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/doclifter/doclifter-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Network Monitoring and Graphing Frontend
 URL:          http://www.raxnet.net/products/cacti/
 Vendor:       raXnet
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      0.8.4
-Release:      20031208
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.raxnet.net/downloads/cacti-%{version}.tar.gz

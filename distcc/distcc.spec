@@ -29,11 +29,11 @@ Summary:      Distributing C Compiler Framework
 URL:          http://distcc.samba.org/
 Vendor:       Martin Pool
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      2.12.1
-Release:      20040109
+Release:      20040126
 
 #   package option
 %option       with_x11 no
