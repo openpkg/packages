@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
-Version:      5.30
-Release:      20021130
+Version:      5.31
+Release:      20030111
 
 #   list of sources
 Source0:      http://www.analog.cx/analog-%{version}.tar.gz
