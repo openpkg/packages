@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.91.14
-Release:      20021219
+Release:      20030212
 
 #   list of sources
 Source0:      ftp://puck.nether.net/pub/jared/sysmon-%{version}.tar.gz
@@ -57,12 +57,18 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    # force use of ncurses
+    echo "ac_cv_lib_curses_refresh=no" >config.cache
+
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="-I%{l_prefix}/include" \
+    CPPFLAGS="-I%{l_prefix}/include -I%{l_prefix}/include/ncurses" \
     LDFLAGS="-L%{l_prefix}/lib" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix}
+    CPPFLAGS="-I%{l_prefix}/include -I%{l_prefix}/include/ncurses" \
+    LDFLAGS="-L%{l_prefix}/lib" \
     %{l_make} %{l_mflags -O}
 
 %install
