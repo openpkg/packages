@@ -70,14 +70,19 @@ AutoReqProv:  no
         * ) echo "Platform \"%{l_platform -t}\" not supported" 1>&2; exit 1 ;;
     esac
     %{l_make} %{l_mflags} $platform
+    %{l_bzip2} -d mozplugger.7.bz2
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mozilla-plugger \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla/plugins
+        $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla/plugins \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man7
     %{l_shtool} install -c -m 755 \
         mozplugger.so $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla/plugins/
+    %{l_shtool} install -c -m 644 \
+        mozplugger.7 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man7/
     %{l_shtool} install -c -m 644 \
         mozpluggerrc \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mozilla-plugger/mozpluggerrc.sample
