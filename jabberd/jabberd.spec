@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}%{V_minor}
-Release:      20050217
+Release:      20050218
 
 #   package options
 %option       with_mysql  no
