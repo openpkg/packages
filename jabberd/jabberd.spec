@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031217
+Release:      20040124
 
 #   list of sources
 Source0:      http://jabberd.jabberstudio.org/%{V_major}/dist/jabberd-%{version}.tar.gz
@@ -47,7 +47,7 @@ Patch0:       jabberd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030718, make
 PreReq:       OpenPKG, openpkg >= 20030718
 BuildPreReq:  pth, openssl
 PreReq:       pth, openssl
