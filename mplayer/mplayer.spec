@@ -25,8 +25,8 @@
 
 #   package versions
 %define       V_mplayer     1.0pre3
-%define       V_blue        1.0
-%define       V_live        2004.01.28
+%define       V_blue        1.1
+%define       V_live        2004.02.04
 
 #   package information
 Name:         mplayer
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20040203
+Release:      20040204
 
 #   build options
 %option       with_gui    no
@@ -77,17 +77,17 @@ AutoReqProv:  no
 
 %track
     prog mplayer = {
-        version   = 1.0pre3
+        version   = %{V_mplayer}
         url       = ftp://ftp.mplayerhq.hu/MPlayer/releases/
         regex     = MPlayer-(__VER__)\.tar\.bz2
     }
     prog mplayer:blue = {
-        version   = 1.0
+        version   = %{V_blue}
         url       = ftp://ftp.mplayerhq.hu/MPlayer/Skin/
         regex     = Blue-(__VER__).tar.bz2
     }
     prog mplayer:live = {
-        version   = 2004.01.28
+        version   = %{V_live}
         url       = http://www.live.com/liveMedia/public/
         regex     = live.(__VER__).tar.gz
     }
