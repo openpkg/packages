@@ -56,8 +56,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020514
-Release:      20020514
+Version:      20020515
+Release:      20020515
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-SHA1-%{V_digest_sha1}.tar.gz
@@ -118,6 +118,26 @@ AutoReqProv:  no
 
 %prep
     %setup0 -q -c -n %{name}-%{version}
+    %setup1  -q -T -D -a 1
+    %setup2  -q -T -D -a 2
+    %setup3  -q -T -D -a 3
+    %setup4  -q -T -D -a 4
+    %setup5  -q -T -D -a 5
+    %setup6  -q -T -D -a 6
+    %setup7  -q -T -D -a 7
+    %setup8  -q -T -D -a 8
+    %setup9  -q -T -D -a 9
+    %setup10 -q -T -D -a 10
+    %setup11 -q -T -D -a 11
+    %setup12 -q -T -D -a 12
+    %setup13 -q -T -D -a 13
+    %setup14 -q -T -D -a 14
+    %setup15 -q -T -D -a 15
+    %setup16 -q -T -D -a 16
+    %setup17 -q -T -D -a 17
+    %setup18 -q -T -D -a 18
+    %setup19 -q -T -D -a 19
+    %setup20 -q -T -D -a 20
 
 %build
 
@@ -145,7 +165,6 @@ AutoReqProv:  no
         %{SOURCE12} %{SOURCE13} %{SOURCE14} %{SOURCE15} %{SOURCE16} %{SOURCE17} \
         %{SOURCE18} %{SOURCE19} %{SOURCE20}
     do
-        %{l_gzip} -dc $mod | %{l_tar} xf -
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
         chmod -R u+rw .
