@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
 License:      MIT-style
-Version:      0.9.1
+Version:      0.9.2
 Release:      20031110
 
 #   list of sources
