@@ -4,15 +4,15 @@ Index: equation/eqntest.c
 @@ -12,7 +12,7 @@
  	
  	d = equation_evaluate (eqn);
- 	printf ("%s = %Lf", eqn, d);
+ 	printf ("%s = %f", eqn, d);
 -	if (lrintl (d) != answer)
 +	if ((long int)(d) != answer)
  		{
  		printf (" INCORRECT\n");
  		return -1;
 Index: equation/lexer.l
---- equation/lexer.l.orig	2002-05-07 07:38:45 +0200
-+++ equation/lexer.l	2004-06-08 20:32:13 +0200
+--- equation/lexer.l.orig	2005-02-09 14:41:23 +0100
++++ equation/lexer.l	2005-03-01 13:20:03 +0100
 @@ -3,21 +3,18 @@
  #include <stdio.h>
  #include <stdlib.h>
@@ -21,29 +21,30 @@ Index: equation/lexer.l
  
  #include "parser.h"
  
--long double strtold(const char *nptr, char **endptr);
+-double strtod(const char *nptr, char **endptr);
 -
  %}
  
  %option noyywrap
  %option yylineno
  %%
--[0-9]*		{ eqnlval.d = strtold (eqntext, NULL); return NUMBER; }
--[0-9]*\.[0-9]+	{ eqnlval.d = strtold (eqntext, NULL); return NUMBER; }
--[0-9]+\.[0-9]*	{ eqnlval.d = strtold (eqntext, NULL); return NUMBER; }
+-[0-9]*		{ eqnlval.d = strtod (eqntext, NULL); return NUMBER; }
+-[0-9]*\.[0-9]+	{ eqnlval.d = strtod (eqntext, NULL); return NUMBER; }
+-[0-9]+\.[0-9]*	{ eqnlval.d = strtod (eqntext, NULL); return NUMBER; }
 -"NaN"		{ eqnlval.d = NAN; return NUMBER;}
-+[0-9]*		{ eqnlval.d = (long double)strtod (eqntext, NULL); return NUMBER; }
-+[0-9]*\.[0-9]+	{ eqnlval.d = (long double)strtod (eqntext, NULL); return NUMBER; }
-+[0-9]+\.[0-9]*	{ eqnlval.d = (long double)strtod (eqntext, NULL); return NUMBER; }
-+"NaN"		{ eqnlval.d = __builtin_nan(""); return NUMBER;}
++[0-9]*		{ eqnlval.d = (double)strtod (eqntext, NULL); return NUMBER; }
++[0-9]*\.[0-9]+	{ eqnlval.d = (double)strtod (eqntext, NULL); return NUMBER; }
++[0-9]+\.[0-9]*	{ eqnlval.d = (double)strtod (eqntext, NULL); return NUMBER; }
++"NaN"      { eqnlval.d = __builtin_nan(""); return NUMBER;}
  "lt"		{ return '<';}
  "gt"		{ return '>';}
  [a-zA-Z_]+	{ eqnlval.string = strdup (eqntext); return STRING; }
 Index: backend/Makefile.in
 --- backend/Makefile.in.orig	2004-06-08 20:40:27 +0200
 +++ backend/Makefile.in	2004-06-08 20:44:47 +0200
-@@ -242,7 +242,7 @@
+@@ -176,7 +176,7 @@
  libpapyrus_backend_la_LIBADD = 
+
  papyrus_backend_SOURCES = backend.c $(libpapyrus_backend_la_SOURCES)
  papyrus_backend_LDFLAGS = -rdynamic @LDFLAGS@ @GLIB_CFLAGS@
 -papyrus_backend_LDADD = -ldl \
@@ -61,7 +62,7 @@ Index: backend/convert.c
 +#ifndef INFINITY
 +#define INFINITY 99999999
 +#endif
- 	long double retval = INFINITY;
+ 	double retval = INFINITY;
  
  	for (child = equation->children; child != NULL; child = child->next)
 Index: html/xml2html.c

@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1.4.3
-Release:      20050209
+Version:      1.4.4
+Release:      20050301
 
 #   list of sources
 Source0:      http://papyrus.treshna.com/papyrus-%{version}.tar.gz
