@@ -29,7 +29,8 @@ my $pattern = {
     #   UW ipop3d/imapd
     'ipop3d' =>
         '^(... .. ..:..:..) \S+ (?:ipop3d|imapd)\[\d+\]: ' .
-        '(?:Login|Authenticated|Auth) user=\S+ host=(?:\S+)?\[(\d+\.\d+\.\d+\.\d+)\](?: nmsgs=\d+/\d+)?$',
+        '(?:Login|Authenticated|Auth) user=\S+ host=(?:\S+)?' .
+        '\[(\d+\.\d+\.\d+\.\d+)\](?: nmsgs=\d+/\d+)?$',
     #   GNU pop3d
     'popd3d' => 
         '^(... .. ..:..:..) \S+ gnu-pop3d\[\d+\]: ' .
@@ -52,7 +53,12 @@ my $pattern = {
         '(\d+\.\d+\.\d+\.\d+) \d+, \d+ \(\d+\), \d+ \(\d+\)',
     #   popa3d 
     'popa3d' => 
-        '^(... .. ..:..:..) \S+ popa3d\[\d+\]: Authentication passed for \S+ -- \[(\d+.\d+.\d+.\d+)\]$',
+        '^(... .. ..:..:..) \S+ popa3d\[\d+\]: Authentication passed for ' .
+        '\S+ -- \[(\d+.\d+.\d+.\d+)\]$',
+    #   Teapop with logging via OSSP fsl (OpenPKG)
+    'teapop' =>
+        '^(... .. ..:..:..) \S+ <\S+> teapop\[\d+\]: Successful login for ' .
+        '\S+ \[\d+.\d+.\d+.\d+\] from \S+ \[(\d+.\d+.\d+.\d+)\]$',
 };
 
 #   parameters and their defaults
