@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Development
 License:      GPL
-Version:      6.2
-Release:      20040803
+Version:      6.2.1
+Release:      20040908
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz

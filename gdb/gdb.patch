@@ -1,6 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2004-07-30 00:49:41 +0200
-+++ Makefile.in	2004-07-31 09:39:35 +0200
+diff -Nau Makefile.in.orig Makefile.in
+--- Makefile.in.orig	2004-09-05 21:10:28 +0200
++++ Makefile.in	2004-09-08 18:57:11 +0200
 @@ -319,6 +319,7 @@
  
  CC = @CC@
@@ -45,8 +46,9 @@ Index: Makefile.in
  	'CXXFLAGS=$$(CXXFLAGS_FOR_TARGET)' \
  	'DLLTOOL=$$(DLLTOOL_FOR_TARGET)' \
 Index: gdb/Makefile.in
+diff -Nau gdb/Makefile.in.orig gdb/Makefile.in
 --- gdb/Makefile.in.orig	2004-07-03 17:14:47 +0200
-+++ gdb/Makefile.in	2004-07-31 09:37:09 +0200
++++ gdb/Makefile.in	2004-09-08 18:57:11 +0200
 @@ -329,6 +329,7 @@
  # CFLAGS is specifically reserved for setting from the command line
  # when running make.  I.E.  "make CFLAGS=-Wmissing-prototypes".
@@ -357,21 +359,10 @@ Index: gdb/Makefile.in
 +	$(CC) -c $(INTERNAL_CFLAGS) $(CPPFLAGS) $(srcdir)/vx-share/xdr_rdb.c
  
  ### end of the gdb Makefile.in.
-Index: gdb/configure.in
---- gdb/configure.in.orig	2004-07-17 13:29:08 +0200
-+++ gdb/configure.in	2004-07-31 09:37:09 +0200
-@@ -380,7 +380,7 @@
-    Solaris 2.[789] when using GCC. ]])
-     fi ;;
- esac
--AC_CHECK_HEADERS(curses.h ncurses.h term.h)
-+AC_CHECK_HEADERS(ncurses.h term.h curses.h)
- 
- # FIXME: kettenis/20030102: In most cases we include these
- # unconditionally, so what's the point in checking these?
 Index: gdb/configure
+diff -Nau gdb/configure.orig gdb/configure
 --- gdb/configure.orig	2004-07-17 13:29:05 +0200
-+++ gdb/configure	2004-07-31 09:37:09 +0200
++++ gdb/configure	2004-09-08 18:57:11 +0200
 @@ -5575,7 +5575,7 @@
  
      fi ;;
@@ -381,3 +372,16 @@ Index: gdb/configure
  do
  ac_safe=`echo "$ac_hdr" | sed 'y%./+-%__p_%'`
  echo $ac_n "checking for $ac_hdr""... $ac_c" 1>&6
+Index: gdb/configure.in
+diff -Nau gdb/configure.in.orig gdb/configure.in
+--- gdb/configure.in.orig	2004-07-17 13:29:08 +0200
++++ gdb/configure.in	2004-09-08 18:57:11 +0200
+@@ -380,7 +380,7 @@
+    Solaris 2.[789] when using GCC. ]])
+     fi ;;
+ esac
+-AC_CHECK_HEADERS(curses.h ncurses.h term.h)
++AC_CHECK_HEADERS(ncurses.h term.h curses.h)
+ 
+ # FIXME: kettenis/20030102: In most cases we include these
+ # unconditionally, so what's the point in checking these?
