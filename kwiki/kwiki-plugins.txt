@@ -66,6 +66,7 @@ Kwiki::Cache
 #Kwiki::Scode
 
 #   Esoteric UI Rendering Extensions
+#Kwiki::Theme::OpenPKG
 #Kwiki::Theme::Klassik
 #Kwiki::Theme::ColumnLayout
 #Kwiki::Theme::TabNav

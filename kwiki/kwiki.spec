@@ -151,6 +151,7 @@ Source100:    kwiki-apache.conf
 Source101:    kwiki-plugins.txt
 Source102:    kwiki-rules.wiki
 Source103:    kwiki-sandbox.wiki
+Source104:    kwiki-openpkg.pm
 Patch0:       kwiki.patch
 
 #   build information
@@ -500,10 +501,11 @@ AutoReqProv:  no
 %build
 
 %install
+    #   prepare installation
     rm -rf $RPM_BUILD_ROOT
-
-    #   install program components
     %{l_prefix}/bin/perl-openpkg prepare
+
+    #   install Kwiki components
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
@@ -558,6 +560,20 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE51} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE52} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE53} configure build install
+
+    #   manually install OpenPKG Kwiki theme
+    mkdir Kwiki-Theme-OpenPKG
+    ( echo "use ExtUtils::MakeMaker;"
+      echo "WriteMakefile("
+      echo "    NAME         => 'Kwiki::Theme::OpenPKG',"
+      echo "    VERSION_FROM => 'OpenPKG.pm',"
+      echo "    NO_META      => 1,"
+      echo ");"
+    ) >Kwiki-Theme-OpenPKG/Makefile.PL
+    cp %{SOURCE kwiki-openpkg.pm} Kwiki-Theme-OpenPKG/OpenPKG.pm
+    %{l_prefix}/bin/perl-openpkg -d Kwiki-Theme-OpenPKG configure build install
+
+    #   finalize Perl module installation
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
 
     #   install Apache configuration
