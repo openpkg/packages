@@ -29,18 +29,19 @@
 
 #   package information
 Name:         pine
-Summary:      Pine - a Programm for Internet News & Email
+Summary:      Programm for Internet News & Email (PINE)
 URL:          http://www.washington.edu/pine/
 Vendor:       University of Washington
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      Free but restricted
 Version:      %{V_here}
-Release:      20030919
+Release:      20031003
 
 #   package options
 %option       with_ssl  no
+%option       with_ldap no
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/pine/pine%{V_real}.tar.bz2
@@ -55,6 +56,10 @@ PreReq:       OpenPKG, openpkg >= 20030909, MTA
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
+%endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap
+PreReq:       openldap
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -98,12 +103,28 @@ AutoReqProv:  no
     #   clean up before building Pine
     sh ./build clean
 
+    #   set up LDAP build environment
+%if "%{with_ldap}" == "yes"
+    mkdir ldap
+    ln -s %{l_prefix}/include ldap/include
+    ln -s %{l_prefix}/lib     ldap/libraries
+%endif
+
     #   build Pine
+    cflags="%{l_cflags -O}"
+    ldflags="%{l_ldflags}"
+%if "%{with_ldap}" == "yes"
+    case "%{l_platform -t}" in
+        *-sunos5.* ) ldflags="$ldflags -lresolv" ;;
+    esac
+%endif
     sh ./build \
         CC="%{l_cc}" \
-        EXTRACFLAGS="%{l_cflags -O}" \
-        EXTRALDFLAGS="%{l_ldflags}" \
+        EXTRACFLAGS="$cflags" \
+        EXTRALDFLAGS="$ldflags" \
+%if "%{with_ldap}" != "yes"
         NOLDAP \
+%endif
 %if "%{with_ssl}" == "yes"
         SSLDIR="%{l_prefix}" \
         SSLTYPE="unix" \
