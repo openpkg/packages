@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Meta
 License:      PD
-Version:      20040203
-Release:      20040203
+Version:      0
+Release:      20040218
 
 #   list of sources
 Source0:      pamtool
