@@ -28,17 +28,17 @@
 #   package information
 Name:         mixmaster
 Summary:      Anonymous Remailer
-URL:          http://www.mixmaster.org/
+URL:          http://mixmaster.sourceforge.net/
 Vendor:       Lance Cottrell & Ulf Möller
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
 Version:      2.9.0
-Release:      20030202
+Release:      20030328
 
 #   list of sources
-Source0:      ftp://mixmaster.anonymizer.com/pub/source/mixmaster-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
