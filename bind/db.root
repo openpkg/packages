@@ -1,6 +1,6 @@
 ;
 ;   db.root -- BIND "hint" file
-;   [automatically created on Wed Jan 17 10:27:26 CET 2001 by db.root.sh]
+;   [automatically created on Wed Feb  6 13:52:40 CET 2002 by db.root.sh]
 ;
 ;   Notice: Although this file officially is only used to initially load
 ;   the cache of the BIND nameserver, it is actually used to specify the
