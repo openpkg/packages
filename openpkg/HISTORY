@@ -2,6 +2,7 @@
 2003
 ====
 
+20030901 port RPM 4.2.1 to OpenBSD/NetBSD, too.
 20030830 replace Bash variable exporting constructs with compatible Bourne-Shell constructs
 20030828 fix unpacking of non-compressed tarballs
 20030827 enhance and fix %post script to correctly rebuild RPM DB and import OpenPGP public key
