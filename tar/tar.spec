@@ -58,6 +58,7 @@ AutoReqProv:  no
 
 %track
     prog tar = {
+        comment   = "rse: 1.13.93: build failures related to iconv"
         version   = %{version}
         url       = ftp://alpha.gnu.org/gnu/tar/
         regex     = tar-(\d+\.\d+\d.(2\d|9[1-9]))\.tar\.gz
