@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.1.2
-Release:      20050224
+Version:      1.2.1
+Release:      20050324
 
 #   list of sources
 Source0:      http://smbc.airm.net/%{version}/smbc-%{version}.tgz
@@ -73,6 +73,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-liconv" \
     ./configure \
         --prefix=%{l_prefix} \
         --datadir=%{l_prefix}/share \
