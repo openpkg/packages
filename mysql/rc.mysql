@@ -24,14 +24,12 @@
     cd @l_prefix@
     @l_prefix@/bin/safe_mysqld >/dev/null 2>&1 \
         --mysqld=@mysqld@ \
-        --defaults-file=${mysql_cnf_file} \
         --pid-file="$mysql_pid_file" \
         --err-log="$mysql_log_err" &
 
 %stop -p 200 -u @l_rusr@
     opServiceEnabled mysql || exit 0
     @l_prefix@/bin/mysqladmin \
-        --defaults-file=${mysql_cnf_file} \
         --defaults-extra-file=${mysql_pwd_file} \
         shutdown
 
@@ -39,7 +37,6 @@
     opServiceEnabled mysql || exit 0
     cd @l_prefix@
     @l_prefix@/bin/mysqladmin \
-        --defaults-file=${mysql_cnf_file} \
         --defaults-extra-file=${mysql_pwd_file} \
         shutdown
     @l_prefix@/bin/safe_mysqld >/dev/null 2>&1 \
@@ -54,7 +51,6 @@
         -z${mysql_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${mysql_log_prolog}" \
         -E "@l_prefix@/bin/mysqladmin \
-            --defaults-file=${mysql_cnf_file} \
             --defaults-extra-file=${mysql_pwd_file} \
             flush-logs ; ${mysql_log_epilog}" \
         ${mysql_log_common} \

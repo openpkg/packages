@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030109
+Release:      20030110
 
 #   package options
 %option       with_berkeleydb  yes
@@ -66,6 +66,7 @@ Source1:      my.cnf
 Source2:      my.pwd
 Source3:      rc.mysql
 Patch0:       mysql.patch
+Patch1:       mysql-defaults.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -85,15 +86,20 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
+    %patch0 -p0
+    %patch1 -p0
 
 %build
+    #   patch file search path
+    %{l_shtool} subst \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        mysys/default.c
+
     #   determine additional configure options
     case "%{l_target}" in
         *-freebsd* ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
         *-linux*   ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
         *-solaris* ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
-        #*-solaris* ) opt="" ;; # static compiling doesn't work under Solaris because of missing libdl.a
     esac
 
     #   configure source tree

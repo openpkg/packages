@@ -1,0 +1,11 @@
+--- mysys/default.c.dist	Fri Jan 10 11:42:15 2003
++++ mysys/default.c	Fri Jan 10 11:42:31 2003
+@@ -48,7 +48,7 @@
+ #ifdef __WIN__
+ "C:/",
+ #else
+-"/etc/",
++"@l_prefix@/etc/mysql/",
+ #endif
+ #ifdef DATADIR
+ DATADIR,
