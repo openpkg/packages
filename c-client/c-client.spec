@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real 2002.RC1
-%define       V_here 2002rc1
+%define       V_real 2002.RC2
+%define       V_here 2002rc2
 
 #   package information
 Name:         c-client
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20020713
+Release:      20020717
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
