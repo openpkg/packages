@@ -38,10 +38,10 @@ Distribution: OpenPKG [REL]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.5
-Release:      20020621
+Release:      20020810
 
 #   list of sources
-Source0:      ftp://ftp.samba.org/pub/samba/samba-%{version}.tar.bz2
+Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.bz2
 Source1:      smb.conf
 Source2:      smb.hosts
 Source3:      rc.samba
