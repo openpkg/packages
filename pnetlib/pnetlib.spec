@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
-Version:      0.6.0.1
-Release:      20031019
+Version:      0.6.2
+Release:      20040103
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/pnetlib-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.southern-storm.com.au/download/pnetlib-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, treecc
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, treecc, pnet >= 0.6.2
 PreReq:       OpenPKG, openpkg >= 20030103
 BuildPreReq:  pnet
 PreReq:       pnet
@@ -68,13 +68,6 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/libexec/pnetlib
-    for prog in csunit jsrun; do
-        mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog.exe \
-            $RPM_BUILD_ROOT%{l_prefix}/libexec/pnetlib/
-        %{l_shtool} subst \
-            -e "s;^$prog\.exe;%{l_prefix}/libexec/pnetlib/$prog.exe;" \
-            $RPM_BUILD_ROOT%{l_prefix}/bin/$prog
-    done
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
