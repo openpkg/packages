@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.2
 %define       V_vs  62
-%define       V_pl  456
+%define       V_pl  458
 
 #   package information
 Name:         vim
@@ -511,6 +511,8 @@ Patch453:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.453
 Patch454:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.454
 Patch455:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.455
 Patch456:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.456
+Patch457:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.457
+Patch458:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.458
 
 #   build information
 Prefix:       %{l_prefix}
