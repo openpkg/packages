@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      0.93b
-Release:      20030717
+Release:      20030719
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz
@@ -48,8 +48,8 @@ Patch0:       zebra.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20030718
 BuildPreReq:  readline
 PreReq:       readline
 AutoReq:      no
@@ -140,7 +140,7 @@ AutoReqProv:  no
 
 %preun
     if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/etc/rc zebra stop
+        $RPM_INSTALL_PREFIX/etc/rc zebra stop >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/zebra/*.log
         rm -f $RPM_INSTALL_PREFIX/var/zebra/*.pid
     fi
