@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE. 
 ##  
 
+#   version variables
+%define       V_vl  2.1.9
+%define       V_vs  219
+
 #   package information
 Name:         heise
 Summary:      Heise Register
@@ -32,11 +36,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Misc
 License:      GPL
-Version:      2.1.8
-Release:      20020406
+Version:      %{V_vl}
+Release:      20020510
 
 #   list of sources
-Source0:      ftp://ftp.heise.de/pub/ct/register/regpl218.zip
+Source0:      ftp://ftp.heise.de/pub/ct/register/regpl%{V_vs}.zip
 Source1:      ftp://ftp.heise.de/pub/ct/register/register.zip
 Source2:      heise.conf
 
@@ -53,7 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -T -c
-    %{l_prefix}/bin/unzip -x %{SOURCE regpl217.zip}
+    %{l_prefix}/bin/unzip -x %{SOURCE regpl%{V_vs}.zip}
     %{l_prefix}/bin/unzip -x %{SOURCE register.zip}
 
 %build
