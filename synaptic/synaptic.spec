@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Bootstrapping
 License:      GPL
-Version:      0.46
-Release:      20031128
+Version:      0.47
+Release:      20040104
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/synaptic/synaptic.pkg/%{version}/synaptic-%{version}.tar.gz
@@ -54,6 +54,10 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;SizeToStr;synaptic_SizeToStr;' \
+        */*.cc */*.h
+    touch help/C/html_timestamp
 
 %build
     libs="`%{l_prefix}/bin/rpm-config --libs`"
