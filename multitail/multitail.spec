@@ -23,19 +23,17 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME mlelstv - junk because usage of BSD-only openpty() function
-
 #   package information
 Name:         multitail
 Summary:      Multi-Logfile Tail Watcher
 URL:          http://www.vanheusden.com/multitail/
 Vendor:       Folkert van Heusden
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
-Version:      2.0
-Release:      20030422
+Version:      1.9
+Release:      20030423
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -60,16 +58,10 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    libs="-lncurses"
-    case "%{l_target}" in
-    *-*bsd*) libs="$libs -lutil"
-	     ;;
-    esac
-
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
-        LDFLAGS="%{l_ldflags} $libs"
+        LDFLAGS="%{l_ldflags} -lncurses"
 
 %install
     rm -rf $RPM_BUILD_ROOT
