@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
-Version:      4.60
-Release:      20011201
+Version:      4.70
+Release:      20020104
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/grepmail/grepmail-%{version}.tar.gz
