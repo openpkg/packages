@@ -2,6 +2,7 @@
 2004
 ====
 
+20040224 **** RELEASE AS PART OF OPENPKG 2.0.0 ***
 20040224 use ~/.openpkg/warning instead of ~/.openpkg/timestamp for warning timestamp file
 20040223 change BeeCrypt building to use no assembly code at all
 20040223 use a more smart rpm/rpm2cpio execution wrapper warning
