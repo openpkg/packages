@@ -1,16 +1,3 @@
 http://www.securityfocus.com/archive/1/359639
 GNU Sharutils buffer overflow vulnerability
 
-Index: src/shar.c
---- src/shar.c.orig	2004-04-07 14:27:20.000000000 +0200
-+++ src/shar.c	2004-04-07 14:30:27.000000000 +0200
-@@ -1905,7 +1905,7 @@
- 	break;
- 
-       case 'o':
--	strcpy (output_base_name, optarg);
-+	strncpy (output_base_name, optarg, sizeof(output_base_name));
- 	if (!strchr (output_base_name, '%'))
- 	  strcat (output_base_name, ".%02d");
- 	part_number = 0;
-
