@@ -33,17 +33,18 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.33mr33
-Release:      20020821
+Release:      20030718
 
 #   list of sources
 Source0:      http://www.polhode.com/pccts133mr.zip
 Source1:      http://www.antlr.org/papers/pcctsbk.pdf
+Patch0:       pccts.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, infozip
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030717, infozip
+PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,7 @@ AutoReqProv:  no
 %prep
     %setup -T -c
     %{l_prefix}/bin/unzip -q -x %{SOURCE0}
+    %patch -p0
 
 %build
     cd pccts
