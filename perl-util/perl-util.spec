@@ -54,7 +54,7 @@
 %define       V_data_table               1.43
 %define       V_data_compare             0.13
 %define       V_data_dumper_simple       0.06
-%define       V_exception_class          1.19
+%define       V_exception_class          1.20
 %define       V_geography_countries      1.4
 %define       V_object_realize_later     0.15
 %define       V_object_multitype         0.05
@@ -70,7 +70,7 @@
 %define       V_universal_moniker        0.08
 %define       V_fields_aliased           1.04
 %define       V_regexp_bind              0.05
-%define       V_regexp_common            2.118
+%define       V_regexp_common            2.119
 %define       V_regexp_copy              0.06
 %define       V_regexp_extended          0.01
 %define       V_regexp_keep              0.02
@@ -92,7 +92,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041230
+Release:      20050102
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
