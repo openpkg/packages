@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      0.92.6
-Release:      20040823
+Release:      20041002
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.bz2
@@ -42,7 +42,7 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, flex
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  db, gsl
 PreReq:       db, gsl
