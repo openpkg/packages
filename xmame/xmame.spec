@@ -38,7 +38,7 @@ Release:      20031026
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
 Source1:      http://www.mame.net/zips/hsdat7.zip
-Source2:      http://fandemame.emu-france.com/files/history071a.zip
+Source2:      http://fandemame.emu-france.com/files/history076b.zip
 Source3:      http://cheat.retrogames.com/cheat.zip
 Source4:      http://www.mame.net/roms/gridlee.zip
 Source5:      http://www.mame.net/roms/polyplay.zip
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %{l_prefix}/bin/unzip -x %{SOURCE hsdat7.zip}
-    %{l_prefix}/bin/unzip -x %{SOURCE history071a.zip}
+    %{l_prefix}/bin/unzip -x %{SOURCE history076b.zip}
     %{l_prefix}/bin/unzip -x %{SOURCE cheat.zip}
 
 %build

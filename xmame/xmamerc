@@ -2,17 +2,17 @@
 ##  xmamerc
 ##
 
-rompath       @l_prefix@/share/xmame
-spooldir      @l_prefix@/var/xmame
+rompath           @l_prefix@/share/xmame
+hiscore_directory @l_prefix@/var/xmame
 
-defaultgame   gridlee
+defaultgame       gridlee
 
-mitshm        1
-xsync         1
-widthscale    1
-heightscale   1
+mitshm            1
+xsync             1
+widthscale        1
+heightscale       1
 
-sound         1
-audiodevice   /dev/dsp
-volume        0
+sound             1
+audiodevice       /dev/dsp
+volume            0
 
