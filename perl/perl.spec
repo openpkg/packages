@@ -92,10 +92,8 @@ AutoReqProv:  no
             esac
             ;;
         *-irix* )
-            cc=gcc
             #   fix problem in <netinet/tcp.h>
-            ccflags="-DBYTE_ORDER=4321
-            -DBIG_ENDIAN=4321"
+            ccflags="-DBYTE_ORDER=4321 -DBIG_ENDIAN=4321"
             ;;
     esac
 
