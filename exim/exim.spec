@@ -35,8 +35,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Mail
 License:      GPL
-Version:      4.32
-Release:      20040415
+Version:      4.33
+Release:      20040505
 
 #   package options
 %option       with_fsl  yes
