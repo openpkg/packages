@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040317
+Release:      20040318
 
 #   package options
 %option       with_dbd_mysql   no
@@ -68,8 +68,10 @@ Source8:      http://www.cpan.org/modules/by-module/DBD/DBD-ODBC-%{V_dbd_odbc}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-net
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-net
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  perl-net
+PreReq:       perl-net
 %if "%{with_dbd_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql

@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040310
+Release:      20040318
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
@@ -70,8 +70,10 @@ Source12:     http://www.cpan.org/modules/by-module/Mail/Mail-Sender-%{V_mail_se
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-ds, perl-util >= %{V_perl}-20031204
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-ds, perl-util >= %{V_perl}-20031204
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  perl-ds, perl-util >= %{V_perl}-20031204
+PreReq:       perl-ds, perl-util >= %{V_perl}-20031204
 AutoReq:      no
 AutoReqProv:  no
 
