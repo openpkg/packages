@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        System
 License:      BSD
-Version:      1.6.8p3
+Version:      1.6.8p4
 Release:      20041117
 
 #   package options
