@@ -86,6 +86,7 @@ AutoReqProv:  no
         regex     = ncurses-(__VER__)\.tar\.gz
     }
     prog ncurses:patchset = {
+        comment   = "rse: 20040501 broken: undefined reference to wcwidth (wait for next patch)"
         version   = %{V_patchL}
         url       = ftp://invisible-island.net/ncurses/
         regex     = (\d+\.\d+)
