@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.6.1
-Release:      20020826
+Release:      20020929
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/%{name}-%{version}.tar.gz
@@ -116,6 +116,8 @@ AutoReqProv:  no
 
     #   install Perl versions of system header files
     ( cd /usr/include
+      PERL5LIB=$RPM_BUILD_ROOT%{l_prefix}/lib/perl5
+      export PERL5LIB
       eval `$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installsitearch`
       echo *.h sys/*.h |\
       xargs $RPM_BUILD_ROOT%{l_prefix}/bin/h2ph \
@@ -142,8 +144,4 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
-
-# FIXME: /re/bin/cc -L/re/lib  -L/re/lib -L/re/lib/perl5/5.6.1/sun4-solaris/CORE -o eperl eperl_main.o  eperl_perl5.o  eperl_parse.o  eperl_pp.o  eperl_sys.o  eperl_http.o  eperl_getopt.o  eperl_debug.o  eperl_config.o  eperl_version.o  eperl_readme.o  eperl_license.o  eperl_logo.o  eperl_powered.o /re/lib/perl5/5.6.1/sun4-solaris/auto/DynaLoader/DynaLoader.a -lperl -lsocket -lnsl -ldb -ldl -lm -lc
-# FIXME:  ld: fatal: library -ldb: not found
-# FIXME: and that although we use -Ui_db
 
