@@ -34,10 +34,11 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.0.1
-Release:      20040207
+Release:      20050124
 
 #   list of sources
 Source0:      http://boxes.thomasjensen.com/download/boxes-%{version}.src.tar.gz
+Patch0:       boxes.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;^\(YACC =\).*$;\1 %{l_prefix}/bin/bison;' \
         -e 's;^\(LEX =\).*$;\1 %{l_prefix}/bin/flex;' \

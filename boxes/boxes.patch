@@ -1,0 +1,28 @@
+Index: src/lexer.l
+--- src/lexer.l.orig	2000-03-18 00:53:59 +0100
++++ src/lexer.l	2005-01-24 14:57:00 +0100
+@@ -116,7 +116,6 @@
+     "boxes.patch,v 1.1 2005/01/24 13:58:40 rse Exp";
+ 
+ 
+-int yylineno = 1;
+ static int yyerrcnt = 0;
+ 
+ static char sdel = '\"';
+@@ -136,6 +135,7 @@
+ 
+ %option nounput
+ %option noyywrap
++%option yylineno
+ %option never-interactive
+ %option caseless
+ 
+@@ -468,7 +468,7 @@
+         exit (EXIT_FAILURE);
+     }
+     yy_delete_buffer (YY_CURRENT_BUFFER);
+-    YY_CURRENT_BUFFER = yy_create_buffer (yyin, sinf.st_size+10);
++    YY_CURRENT_BUFFER_LVALUE = yy_create_buffer (yyin, sinf.st_size+10);
+ }
+ 
+ 
