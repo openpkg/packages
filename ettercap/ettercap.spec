@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      0.7.0
-Release:      20040706
+Version:      0.7.1
+Release:      20040922
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/ettercap/ettercap-NG-%{version}.tar.gz
@@ -57,7 +57,6 @@ AutoReqProv:  no
 
 %track
     prog ettercap = {
-        comment   = "rse: notice: 0.6.11 is written 0.6.b by the vendor!"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/ettercap/
         regex     = ettercap-NG-(\d+\.\d+\.[\da-z]+)\.tar\.gz
