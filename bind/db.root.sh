@@ -15,9 +15,10 @@ for i in A B C D E F G H I J K L M; do
 done
 [ -f $ROOTFILE.raw ] || exit 1
 awk <$ROOTFILE.raw '
-  /IN NS/ { printf("%-20s 99999999  IN  NS  %s\n", $1, $NF); }
-  /IN A/  { printf("%-20s 99999999  IN  A   %s\n", $1, $NF); }
+  /IN[ 	]NS/ { printf("%-20s 99999999  IN  NS  %s\n", $1, $NF); }
+  /IN[ 	]A/  { printf("%-20s 99999999  IN  A   %s\n", $1, $NF); }
 ' |\
+egrep -v '^;' |\
 sort >>$ROOTFILE
 echo "" >>$ROOTFILE
 rm $ROOTFILE.raw
