@@ -40,16 +40,16 @@ Class:        EVAL
 Group:        X11
 License:      X11
 Version:      6.8.0
-Release:      20040910
+Release:      20040917
 
 #   package options
 %option       with_static  yes
 %option       with_shared  no
 
 #   list of sources
-Source0:      ftp://www.x.org/pub/X11R%{version}/X11R%{version}-src1.tar.gz
-Source1:      ftp://www.x.org/pub/X11R%{version}/X11R%{version}-src2.tar.gz
-Source2:      ftp://www.x.org/pub/X11R%{version}/X11R%{version}-src3.tar.gz
+Source0:      ftp://www.x.org/pub/X11R%{version}/tars/X11R%{version}-src1.tar.gz
+Source1:      ftp://www.x.org/pub/X11R%{version}/tars/X11R%{version}-src2.tar.gz
+Source2:      ftp://www.x.org/pub/X11R%{version}/tars/X11R%{version}-src3.tar.gz
 Patch0:       xorg.patch
 
 #   build information
@@ -79,6 +79,7 @@ AutoReqProv:  no
 
 %track
     prog xorg = {
+        comment   = "tho: 17.09.04: There are still no tar files for 6.8.1"
         version   = %{version}
         url       = http://freedesktop.org/~xorg/
         regex     = Release.(__VER__)
