@@ -25,14 +25,14 @@
 
 #   package information
 Name:         lighttpd
-Summary:      Fast but flexible high-performance web server
+Summary:      Flexible High-Performance Web Server
 URL:          http://www.lighttpd.net/
 Vendor:       Jan Kneschke
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
-License:      Freely distributable
+License:      MIT-style
 Version:      1.3.13
 Release:      20050323
 
@@ -93,6 +93,7 @@ AutoReqProv:  no
         doc/lighttpd.1
 
 %build
+    #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
@@ -118,6 +119,8 @@ AutoReqProv:  no
 %else
         --without-openssl
 %endif
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
@@ -144,7 +147,8 @@ AutoReqProv:  no
         %{SOURCE rc.lighttpd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.lighttpd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
@@ -176,6 +180,6 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} lighttpd stop 2>/dev/null
-    rm -rf $RPM_INSTALL_PREFIX/var/lighttpd/log/ >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/lighttpd/log/* >/dev/null 2>&1 || true
     exit 0
 

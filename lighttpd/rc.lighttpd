@@ -63,7 +63,7 @@
             -n ${lighttpd_log_numfiles} -s ${lighttpd_log_minsize} -d \
             -z ${lighttpd_log_complevel} -m 644 -o @l_nusr@ -g @l_ngrp@ \
             -P "${lighttpd_log_prolog}" \
-            -E "${lighttpd_log_epilog} && rc lighttpd reload" \
+            -E "${lighttpd_log_epilog}; rc lighttpd reload" \
             $lighttpd_log_files
     fi
     if [ ".$lighttpd_err_files" != . ]; then
@@ -71,7 +71,7 @@
             -n ${lighttpd_err_numfiles} -s ${lighttpd_err_minsize} -d \
             -z ${lighttpd_err_complevel} -m 644 -o @l_nusr@ -g @l_ngrp@ \
             -P "${lighttpd_err_prolog}" \
-            -E "${lighttpd_err_epilog} && rc lighttpd reload" \
+            -E "${lighttpd_err_epilog}; rc lighttpd reload" \
             $lighttpd_err_files
     fi
 
