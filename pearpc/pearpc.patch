@@ -10,16 +10,3 @@ Index: src/io/prom/fs/hfsplus/unicode.c
  #else
  #define WIN32_LEAN_AND_MEAN
  #include <windows.h>
-Index: src/system/osapi/posix/types.h
---- src/system/osapi/posix/types.h.orig	2004-08-04 16:22:45 +0200
-+++ src/system/osapi/posix/types.h	2004-08-13 20:12:56 +0200
-@@ -22,7 +22,9 @@
- #ifndef __POSIX_TYPES_H__
- #define __POSIX_TYPES_H__
- 
-+#ifdef HAVE_STDINT_H
- #include <stdint.h>
-+#endif
- #include <sys/types.h>
- 
- typedef uint8_t uint8;

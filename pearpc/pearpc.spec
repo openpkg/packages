@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Misc
 License:      GPL
-Version:      0.3.0
-Release:      20040813
+Version:      0.3.1
+Release:      20040906
 
 #   package options
 %option       with_x11  yes
