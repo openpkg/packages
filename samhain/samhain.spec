@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      1.8.8
-Release:      20040527
+Version:      1.8.9
+Release:      20040618
 
 #   package options
 %option       with_fsl  yes
@@ -74,7 +74,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c samhain-%{version}
     %{l_gzip} -d -c samhain-%{version}.tar.gz | %{l_tar} xf -
-    %patch -p0
+    %patch -p0 -d samhain-%{version}
 
 %build
     cd samhain-%{version}
