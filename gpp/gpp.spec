@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      LGPL
-Version:      2.23
-Release:      20040712
+Version:      2.24
+Release:      20040920
 
 #   list of sources
 Source0:      http://www.nothingisreal.com/gpp/gpp-%{version}.tar.bz2
