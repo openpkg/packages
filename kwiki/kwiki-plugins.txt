@@ -76,6 +76,6 @@ Kwiki::ForeignLinkGlyphs
 #Kwiki::Email
 #Kwiki::Notify::Mail
 #Kwiki::Archive::Cvs
-#Kwiki::LifeSearch
+#Kwiki::LiveSearch
 #Kwiki::Cache
 
