@@ -46,11 +46,12 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_expect}
-Release:      20030723
+Release:      20030730
 
 #   list of sources
 Source0:      http://expect.nist.gov/expect.tar.gz
 Source1:      ftp://ftp.scriptics.com/pub/tcl/tcl8_4/tcl%{V_tcl}-src.tar.gz
+Patch0:       expect.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,6 +70,7 @@ AutoReqProv:  no
 %prep
     %setup0 -q -c -n expect-%{version}
     %setup1 -q -T -D -a 1
+    %patch0 -p0
 
 %build
     ( cd tcl%{V_tcl}/unix
