@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      20040503
-Release:      20041207
+Release:      20041214
 
 #   package options
 %option       with_genuine   no
@@ -140,6 +140,10 @@ AutoReqProv:  no
         -e 's;var/openldap/\(sl[aur]*pd.pid\);var/openldap/run/\1;' \
         -e 's;^lastmod.*on$;;' \
         slapd.conf.template
+    %{l_shtool} subst \
+        -e 's;openssl passwd kolab;openssl rand -base64 12;' \
+        -e 's;openssl passwd nobody;openssl rand -base64 30;' \
+        kolab_bootstrap
 
 %build
 
