@@ -34,15 +34,16 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.14.1
-Release:      20040209
+Release:      20040526
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
+Patch0:       gettext.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libiconv, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libiconv, make, automake
 PreReq:       OpenPKG, openpkg >= 20040130, libiconv
 AutoReq:      no
 AutoReqProv:  no
@@ -59,6 +60,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
+    #   strip Automake version numbers from binaries
+    %{l_shtool} subst \
+        -e 's;-${am__api_version};;g' \
+        `find . -name configure`
     #   remove part that conflicts with libiconv
     %{l_shtool} subst \
         -e '/localcharset.\$lo/d' \
