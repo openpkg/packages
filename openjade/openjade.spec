@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      GPL
 Version:      1.3.2
-Release:      20021204
+Release:      20030112
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/openjade-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://download.sourceforge.net/openjade/openjade-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, gettext, opensp, gcc, perl
+BuildPreReq:  OpenPKG, openpkg >= 20021204, gettext, opensp, gcc, perl, make
 PreReq:       OpenPKG, openpkg >= 20021204, sgml
 AutoReq:      no
 AutoReqProv:  no
