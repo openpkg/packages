@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        System
 License:      GPL
-Version:      1.4.0
-Release:      20011201
+Version:      1.4.1
+Release:      20020127
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/pth/pth-%{version}.tar.gz
