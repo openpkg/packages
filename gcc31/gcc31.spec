@@ -44,7 +44,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL
 Version:      %{V_here}
-Release:      20020404
+Release:      20020408
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_dir}/gcc-%{V_file}.tar.bz2
