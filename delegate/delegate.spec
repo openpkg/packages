@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      Freely distributable
-Version:      8.9.1
-Release:      20040225
+Version:      8.9.2
+Release:      20040304
 
 #   list of sources
 Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.gz
@@ -61,7 +61,6 @@ AutoReqProv:  no
 
 %track
     prog delegate = {
-        comment   = "rse: just FYI: server hates fw & requires valid email"
         version   = %{version}
         url       = ftp://ftp.delegate.org/pub/DeleGate/
         regex     = delegate(\d+\.\d+\.\d+)\.tar\.(gz|bz2)
