@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      8.13.1
-Release:      20040801
+Release:      20041208
 
 #   package options
 %option       with_fsl      yes
@@ -137,6 +137,12 @@ Conflicts:    exim, postfix, ssmtp
         -e 's;\(Version\[\][^"]*\)"[^"]*";\1"%{version}+";' \
         sendmail/version.c
 
+    #   correctly specify missing realtime functions library
+    extlibs="%{l_fsl_libs} -ldb"
+    case "%{l_platform -t}" in
+        *-sunos* ) extlibs="$extlibs -lrt" ;;
+    esac
+
     #   configure Sendmail
     (   echo "define(\`confMAPDEF', \`-DMAP_REGEX')dnl"
         echo "define(\`confSBINOWN', \`%{l_musr}')dnl"
@@ -168,7 +174,7 @@ Conflicts:    exim, postfix, ssmtp
         echo "APPENDDEF(\`confENVDEF', \`-DNEWDB')dnl"
         echo "APPENDDEF(\`confINCDIRS', \`%{l_cppflags}')dnl"
         echo "APPENDDEF(\`confLIBDIRS', \`%{l_ldflags}')dnl"
-        echo "APPENDDEF(\`confLIBS', \`%{l_fsl_libs} -ldb')dnl"
+        echo "APPENDDEF(\`confLIBS', \`$extlibs')dnl"
         echo "define(\`confSTDIO_TYPE', \`portable')dnl"
         echo "APPENDDEF(\`confENVDEF', \`-DDNSMAP')dnl"
 %if "%{with_ssl}" == "yes"
