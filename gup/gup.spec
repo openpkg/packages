@@ -41,7 +41,7 @@ Source0:      ftp://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 0.9-37
-PreReq:       OpenPKG, openpkg >= 0.9-37, MTA
+PreReq:       OpenPKG, openpkg >= 0.9-37, MTA, inn
 AutoReq:      no
 AutoReqProv:  no
 
