@@ -232,28 +232,115 @@ Index: plugins/BPF-Filter/Makefile.in
  
  pkg_LTLIBRARIES = libnd_bpf.la
  pkginclude_HEADERS = libnd_bpf.h
-Index: libnetdude-config.in
---- libnetdude-config.in.orig	2003-09-17 15:22:19.000000000 +0200
-+++ libnetdude-config.in	2003-09-20 21:04:22.000000000 +0200
-@@ -35,7 +35,7 @@
-       if test @includedir@ != /usr/include ; then
-         includes=-I@includedir@
-       fi
--      echo $includes -I$prefix/include/libnetdude/@version_major@.@version_minor@ @glib_cflags@ @pcapnav_cflags@
-+      echo $includes -I$prefix/include/libnetdude @glib_cflags@ @pcapnav_cflags@
+Index: tools/lndtool.c.in
+--- tools/lndtool.c.in.orig	2004-02-02 16:13:55.000000000 +0100
++++ tools/lndtool.c.in	2004-02-10 17:35:08.000000000 +0100
+@@ -125,7 +125,7 @@
  
-       ;;
-     --libs)
-@@ -43,10 +43,10 @@
-       echo $libdirs @glib_libs@ @pcapnav_libs@ -lnetdude
-       ;;
-     --plugin-dir)
--      echo @PACKAGE_DATA_DIR@/@version_major@.@version_minor@/plugins
-+      echo @PACKAGE_DATA_DIR@/plugins
-       ;;
-     --proto-dir)
--      echo @PACKAGE_DATA_DIR@/@version_major@.@version_minor@/protocols
-+      echo @PACKAGE_DATA_DIR@/protocols
-       ;;
-     *)
-       echo "${usage}" 1>&2
+ 	  if (strcmp("@PACKAGE_INCLUDE_DIR@", "/usr/include"))
+ 	    includes = "-I@PACKAGE_INCLUDE_DIR@ ";
+-	  printf("%s-I@prefix@/include/libnetdude/@version_major@.@version_minor@ @glib_cflags@ @pcapnav_cflags@\n",
++	  printf("%s-I@prefix@/include/libnetdude @glib_cflags@ @pcapnav_cflags@\n",
+ 		 includes);
+ 	}
+       else if (! strcmp(argv[i], "--libs"))
+@@ -134,15 +134,15 @@
+ 	}
+       else if (! strcmp(argv[i], "--include-dir"))
+ 	{
+-	  printf("@prefix@/include/libnetdude/@version_major@.@version_minor@\n");
++	  printf("@prefix@/include/libnetdude\n");
+ 	}
+       else if (! strcmp(argv[i], "--plugin-dir"))
+ 	{
+-	  printf("@PACKAGE_DATA_DIR@/@version_major@.@version_minor@/plugins\n");
++	  printf("@PACKAGE_DATA_DIR@/plugins\n");
+ 	}
+       else if (! strcmp(argv[i], "--proto-dir"))
+ 	{
+-	  printf("@PACKAGE_DATA_DIR@/@version_major@.@version_minor@/protocols\n");
++	  printf("@PACKAGE_DATA_DIR@/protocols\n");
+ 	}
+       else if (! strcmp(argv[i], "--plugins"))
+ 	{
+Index: src/libnd_prefs.c
+--- src/libnd_prefs.c.orig	2003-11-05 17:21:47.000000000 +0100
++++ src/libnd_prefs.c	2004-02-10 17:41:13.000000000 +0100
+@@ -129,8 +129,8 @@
+   if (dir[0] != 0)
+     return dir;
+ 
+-  g_snprintf(dir, MAXPATHLEN, "%s/%s.%s/plugins",
+-	     PACKAGE_DATA_DIR, VERSION_MAJOR, VERSION_MINOR);
++  g_snprintf(dir, MAXPATHLEN, "%s/plugins",
++	     PACKAGE_DATA_DIR);
+ 
+   return dir;
+ }
+@@ -144,8 +144,8 @@
+   if (dir[0] != 0)
+     return dir;
+ 
+-  g_snprintf(dir, MAXPATHLEN, "%s/%s.%s/plugins",
+-	     libnd_prefs_get_netdude_dir(), VERSION_MAJOR, VERSION_MINOR);
++  g_snprintf(dir, MAXPATHLEN, "%s/plugins",
++	     libnd_prefs_get_netdude_dir());
+ 
+   return dir;
+ }
+@@ -159,8 +159,8 @@
+   if (dir[0] != 0)
+     return dir;
+ 
+-  g_snprintf(dir, MAXPATHLEN, "%s/%s.%s/protocols",
+-	     PACKAGE_DATA_DIR, VERSION_MAJOR, VERSION_MINOR);
++  g_snprintf(dir, MAXPATHLEN, "%s/protocols",
++	     PACKAGE_DATA_DIR);
+ 
+   return dir;
+ }
+@@ -174,8 +174,8 @@
+   if (dir[0] != 0)
+     return dir;
+ 
+-  g_snprintf(dir, MAXPATHLEN, "%s/%s.%s/protocols",
+-	     libnd_prefs_get_netdude_dir(), VERSION_MAJOR, VERSION_MINOR);
++  g_snprintf(dir, MAXPATHLEN, "%s/protocols",
++	     libnd_prefs_get_netdude_dir());
+ 
+   return dir;
+ }
+@@ -491,8 +491,8 @@
+ 	    return FALSE;
+ 	}
+ 
+-      g_snprintf(dir, MAXPATHLEN, "%s/%s.%s/plugins",
+-		 libnd_prefs_get_netdude_dir(), VERSION_MAJOR, VERSION_MINOR);
++      g_snprintf(dir, MAXPATHLEN, "%s/plugins",
++		 libnd_prefs_get_netdude_dir());
+ 
+       if (mkdir(dir, mode_755) < 0)
+ 	{
+@@ -500,8 +500,8 @@
+ 	    return FALSE;
+ 	}
+ 
+-      g_snprintf(dir, MAXPATHLEN, "%s/%s.%s/protocols",
+-		 libnd_prefs_get_netdude_dir(), VERSION_MAJOR, VERSION_MINOR);
++      g_snprintf(dir, MAXPATHLEN, "%s/protocols",
++		 libnd_prefs_get_netdude_dir());
+       
+       if (mkdir(dir, mode_755) < 0)
+ 	{
+Index: tools/Makefile.in
+--- tools/Makefile.in.orig	2003-12-14 18:01:00.000000000 +0100
++++ tools/Makefile.in	2004-02-10 17:34:39.000000000 +0100
+@@ -116,7 +116,7 @@
+ am_lndtool_OBJECTS = lndtool.$(OBJEXT)
+ lndtool_OBJECTS = $(am_lndtool_OBJECTS)
+ lndtool_DEPENDENCIES =
+-lndtool_LDFLAGS =
++lndtool_LDFLAGS = -static -export-dynamic -export-symbols-regex='.*'
+ 
+ DEFS = @DEFS@
+ DEFAULT_INCLUDES =  -I. -I$(srcdir) -I$(top_builddir)
