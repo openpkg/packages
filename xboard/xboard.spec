@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
 Version:      4.2.6
-Release:      20030315
+Release:      20030405
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/xboard/xboard-%{version}.tar.gz
@@ -73,7 +73,7 @@ AutoReqProv:  no
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
         --with-x \
         --enable-xpm \
-        --enable-sigint
+        --disable-sigint
     %{l_make} %{l_mflags -O}
 
 %install
