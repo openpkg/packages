@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_base 2.4
-%define       V_me   116
+%define       V_me   117
 
 #   package information
 Name:         elm
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}
-Release:      20040520
+Release:      20040630
 
 #   list of sources
 Source0:      http://www.ozone.fmi.fi/KEH/elm-%{V_base}ME+%{V_me}.tar.gz
