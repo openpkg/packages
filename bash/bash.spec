@@ -40,7 +40,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20040728
+Release:      20040729
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
@@ -70,9 +70,7 @@ AutoReqProv:  no
     }
     prog bash:patches = {
         version   = %{V_base_comp}-%{V_plvl_pad}
-        url       = ftp://ftp.cwru.edu/pub/bash/
-        regex     = (bash-\d+\.\d+[a-z]+-patches)
-        url       = ftp://ftp.cwru.edu/pub/bash/__NEWVER__/
+        url       = ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/
         regex     = bash(\S+-\d+)
     }
 
