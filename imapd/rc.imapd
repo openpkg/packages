@@ -16,7 +16,7 @@
 %start -p 200 -u @l_susr@
     opServiceEnabled imapd || exit 0
     @l_prefix@/bin/cyrmaster &
-    echo $! > @l_prefix@/var/imapd/imapd.pid
+    echo $! >@l_prefix@/var/imapd/imapd.pid
 
 %stop -p 200 -u @l_susr@
     opServiceEnabled imapd || exit 0
@@ -32,7 +32,7 @@
         sleep 2
     fi
     @l_prefix@/bin/cyrmaster &
-    echo $! > @l_prefix@/var/imapd/imapd.pid
+    echo $! >@l_prefix@/var/imapd/imapd.pid
 
 %reload -u @l_susr@
     opServiceEnabled imapd || exit 0

@@ -17,7 +17,7 @@
             $djbdns_runsvc \
                 $djbdns_bin/$s \
                 $djbdns_var/$s \
-                > $djbdns_var/$s.pid
+                >$djbdns_var/$s.pid
         fi
     done
 
