@@ -180,7 +180,7 @@ foreach my $cf (keys(%{$CF})) {
 }
 
 #   determine operation steps
-my @steps_exist = qw(prolog prepare configure build install fixate cleanup epilog);
+my @steps_exist = qw(prepare configure build install fixate cleanup);
 my @steps_run = ();
 if (@ARGV > 0) {
     foreach my $step (@ARGV) {
