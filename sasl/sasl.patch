@@ -83,3 +83,26 @@
  	
  	sparams->utils->prop_set(sparams->propctx, cur->name,
  				 value, value_len);
+--- lib/server.c.dist	Mon Apr  7 16:48:41 2003
++++ lib/server.c	Mon Apr  7 16:52:27 2003
+@@ -379,18 +379,9 @@
+   char *c;
+   char *config_filename=NULL;
+   int len;
+-  const sasl_callback_t *getpath_cb=NULL;
+ 
+-  /* get the path to the plugins; for now the config file will reside there */
+-  getpath_cb=_sasl_find_getpath_callback( global_callbacks.callbacks );
+-  if (getpath_cb==NULL) return SASL_BADPARAM;
+-
+-  /* getpath_cb->proc MUST be a sasl_getpath_t; if only c had a type
+-     system */
+-  result = ((sasl_getpath_t *)(getpath_cb->proc))(getpath_cb->context,
+-						  &path_to_config);
+-  if (result!=SASL_OK) goto done;
+-  if (path_to_config == NULL) path_to_config = "";
++  result = SASL_OK;
++  path_to_config = "@l_sysconfdir@";
+ 
+   if ((c = strchr(path_to_config, PATHS_DELIMITER))) {
+       *c = '\0';

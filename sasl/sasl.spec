@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.12
-Release:      20030405
+Release:      20030407
 
 #   package options
 %option       with_fsl    no
@@ -100,6 +100,11 @@ AutoReqProv:  no
         -e "s;\(\$LDAP_LIBS\) *\(-lcrypto\);\1 -lssl \2;" \
         saslauthd/configure
 %endif
+
+    #   configure path to sasl-server config files
+    %{l_shtool} subst \
+        -e 's;@l_sysconfdir@;%{l_prefix}/etc/sasl/apps;g' \
+        lib/server.c
 
     #   determine build flags
     cflags="%{l_cflags -O} %{l_cppflags}"
@@ -228,10 +233,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man8/
 
     #   create necessary additional directories
-    %{l_shtool} mkdir -f -p -m 700 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/sasl/log/
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/sasl/saslauthd/
+        $RPM_BUILD_ROOT%{l_prefix}/var/sasl/log/ \
+        $RPM_BUILD_ROOT%{l_prefix}/var/sasl/saslauthd/ \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/sasl/apps
 
     #   install run-command script
 %if "%{with_pam}" == "yes"
@@ -270,7 +275,8 @@ AutoReqProv:  no
 %endif
         '%config %{l_prefix}/etc/sasl/saslauthd.conf' \
         '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl' \
-        '%dir %attr(-,%{l_susr},%{l_sgrp}) %{l_prefix}/var/sasl/log'
+        '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl/saslauthd' \
+        '%dir %attr(0700,%{l_susr},%{l_sgrp}) %{l_prefix}/var/sasl/log'
 
 %files -f files
 
