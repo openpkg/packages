@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
 Version:      %{V_djbdns}
-Release:      20030912
+Release:      20031021
 
 #   list of sources
 Source0:      http://cr.yp.to/djbdns/djbdns-%{V_djbdns}.tar.gz
@@ -135,8 +135,18 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} djbdns status 2>/dev/null`
+    [ ".$djbdns_active" = .yes ] && %{l_rc} djbdns restart
+    exit 0
+
 %preun
-    if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/etc/rc djbdns stop
-    fi
+    [ $1 -eq 0 ] && $RPM_INSTALL_PREFIX/etc/rc djbdns stop
+
+    #   before erase, stop service
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} djbdns stop 2>/dev/null
+    exit 0
 

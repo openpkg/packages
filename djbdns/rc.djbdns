@@ -8,53 +8,49 @@
     djbdns_runsvc="@l_prefix@/libexec/djbdns/bin/djbdnsrunsvc"
     djbdns_bin="@l_prefix@/libexec/djbdns/bin"
     djbdns_var="@l_prefix@/var/djbdns"
-    djbdns_progs="dnscache tinydns"
 
 %common
     djbdns_signal () {
         local s
         local rc=0
-        for s in $djbdns_progs ; do
+        for s in dnscache tinydns; do
             if [ -f $djbdns_var/$s.pid ]; then
                 kill -$1 `cat $djbdns_var/$s.pid` || rc=1
             fi
         done
         [ $rc -eq 0 ]
     }
-    djbdns_start () {
-        local s
-        for s in $djbdns_progs ; do
-            if [ -d $djbdns_var/$s ]; then
-                $djbdns_runsvc \
-                    $djbdns_bin/$s \
-                    $djbdns_var/$s \
-                    >$djbdns_var/$s.pid
-            fi
-        done
-    }
-    djbdns_stop () {
-        local s
-        djbdns_signal TERM
-        for s in $djbdns_progs ; do
-            rm -f $djbdns_var/$s.pid 2>/dev/null || true
-        done
-    }
 
 %status -u @l_susr@ -o
-    ntp_usable="unknown"
-    ntp_active="no"
-    rcService ntp enable yes && \
-    rcVarIsYes ntp_daemon && \
-        ntp_signal 0 && ntp_active="yes"
-    echo "ntp_enable=\"$ntp_enable\""
-    echo "ntp_usable=\"$ntp_usable\""
-    echo "ntp_active=\"$ntp_active\""
+    djbdns_usable="unknown"
+    djbdns_active="no"
+    rcService djbdns enable yes && \
+        rcVarIsYes djbdns_daemon && \
+        [ -d $djbdns_var/dnscache ] || \
+        [ -d $djbdns_var/tinydns ] && \
+        djbdns_usable="yes"
+    rcService djbdns enable yes && \
+        rcVarIsYes djbdns_daemon && \
+        djbdns_signal 0 && djbdns_active="yes"
+    echo "djbdns_enable=\"$djbdns_enable\""
+    echo "djbdns_usable=\"$djbdns_usable\""
+    echo "djbdns_active=\"$djbdns_active\""
 
 %start -u @l_susr@
     rcService djbdns enable yes || exit 0
-    djbdns_start
+    rcService djbdns usable yes || exit 0
+    rcService djbdns active yes && exit 0
+    [ -d $djbdns_var/dnscache ] && $djbdns_runsvc \
+        $djbdns_bin/dnscache $djbdns_var/dnscache \
+        >$djbdns_var/dnscache.pid
+    [ -d $djbdns_var/tinydns ] && $djbdns_runsvc \
+        $djbdns_bin/tinydns $djbdns_var/tinydns \
+        >$djbdns_var/tinydns.pid
 
 %stop -u @l_susr@
     rcService djbdns enable yes || exit 0
-    djbdns_stop
+    rcService djbdns active no && exit 0
+    djbdns_signal TERM
+    rm -f $djbdns_var/dnscache.pid 2>/dev/null || true
+    rm -f $djbdns_var/tinydns.pid 2>/dev/null || true
 
