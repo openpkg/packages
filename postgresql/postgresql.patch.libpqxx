@@ -1,0 +1,78 @@
+Index: configure
+diff -Nau configure.orig configure
+--- configure.orig	2005-03-19 14:31:37.000000000 +0100
++++ configure	2005-03-22 14:17:46.925800594 +0100
+@@ -21337,6 +21337,7 @@
+ ac_ext=c
+ ac_cpp='$CPP $CPPFLAGS'
+ ac_compile='$CC -c $CFLAGS $CPPFLAGS conftest.$ac_ext >&5'
++ac_compile_hardcore='$CXX -pedantic-errors -c $CFLAGS $CPPFLAGS conftest.$ac_ext >&5'
+ ac_link='$CC -o conftest$ac_exeext $CFLAGS $CPPFLAGS $LDFLAGS conftest.$ac_ext $LIBS >&5'
+ ac_compiler_gnu=$ac_cv_c_compiler_gnu
+ 
+@@ -21415,18 +21416,16 @@
+ cat >>conftest.$ac_ext <<_ACEOF
+ /* end confdefs.h.  */
+ #include <string.h>
+-	extern int strerror_r(int errnum, char *buf, size_t n);
+ int
+ main ()
+ {
+-
+-  ;
++  int dico = strerror_r((int)0, (char *)0, (size_t)0);
+   return 0;
+ }
+ _ACEOF
+ rm -f conftest.$ac_objext
+-if { (eval echo "$as_me:$LINENO: \"$ac_compile\"") >&5
+-  (eval $ac_compile) 2>conftest.er1
++if { (eval echo "$as_me:$LINENO: \"$ac_compile_hardcore\"") >&5
++  (eval $ac_compile_hardcore) 2>conftest.er1
+   ac_status=$?
+   grep -v '^ *+' conftest.er1 >conftest.err
+   rm -f conftest.er1
+@@ -21465,18 +21464,16 @@
+ cat >>conftest.$ac_ext <<_ACEOF
+ /* end confdefs.h.  */
+ #include <string.h>
+-	extern char *strerror_r(int errnum, char *buf, size_t n);
+ int
+ main ()
+ {
+-
+-  ;
++  char *dico = strerror_r((int)0, (char *)0, (size_t)0);
+   return 0;
+ }
+ _ACEOF
+ rm -f conftest.$ac_objext
+-if { (eval echo "$as_me:$LINENO: \"$ac_compile\"") >&5
+-  (eval $ac_compile) 2>conftest.er1
++if { (eval echo "$as_me:$LINENO: \"$ac_compile_hardcore\"") >&5
++  (eval $ac_compile_hardcore) 2>conftest.er1
+   ac_status=$?
+   grep -v '^ *+' conftest.er1 >conftest.err
+   rm -f conftest.er1
+@@ -21516,18 +21513,16 @@
+ cat >>conftest.$ac_ext <<_ACEOF
+ /* end confdefs.h.  */
+ #include <string.h>
+-	extern int strerror_r(int errnum, char *buf, int n);
+ int
+ main ()
+ {
+-
+-  ;
++  int strerror_r((int)0, (char *)0, (int)0);
+   return 0;
+ }
+ _ACEOF
+ rm -f conftest.$ac_objext
+-if { (eval echo "$as_me:$LINENO: \"$ac_compile\"") >&5
+-  (eval $ac_compile) 2>conftest.er1
++if { (eval echo "$as_me:$LINENO: \"$ac_compile_hardcore\"") >&5
++  (eval $ac_compile_hardcore) 2>conftest.er1
+   ac_status=$?
+   grep -v '^ *+' conftest.er1 >conftest.err
+   rm -f conftest.er1

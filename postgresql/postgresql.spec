@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20050321
+Release:      20050322
 
 #   package options
 %option       with_server    yes
@@ -69,7 +69,8 @@ Source7:      http://pgfoundry.org/frs/download.php/180/pgcluster-%{V_pgcluster}
 Source8:      rc.postgresql
 Source9:      pg_migrate
 Patch0:       postgresql.patch
-Patch1:       postgresql.patch.slony1
+Patch1:       postgresql.patch.libpqxx
+Patch2:       postgresql.patch.slony1
 
 #   build information
 Prefix:       %{l_prefix}
@@ -149,6 +150,19 @@ AutoReqProv:  no
 %if "%{with_cxx}" == "yes"
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %patch -p0 -d libpqxx-%{V_libpqxx} -P 1
+    case "%{l_platform -t}" in
+        *-sunos* )
+            %{l_shtool} subst \
+                -e 's;strerror_r(0,0,0);strerror((int)0);g' \
+                -e 's;strerror_r((int)0, (char \*)0, (size_t)0);strerror((int)0);g' \
+                libpqxx-%{V_libpqxx}/configure
+            %{l_shtool} subst \
+                -e 's;strerror_r(err, buf, sizeof(buf));strerror(err);g' \
+                libpqxx-%{V_libpqxx}/src/largeobject.cxx \
+                libpqxx-%{V_libpqxx}/configure
+            ;;
+    esac
 %endif
 %if "%{with_perl}" == "yes"
     %setup -q -T -D -a 3
@@ -158,7 +172,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_slony1}" == "yes"
     %setup -q -T -D -a 5
-    %patch -p0 -d slony1-%{V_slony1} -P 1
+    %patch -p0 -d slony1-%{V_slony1} -P 2
 %endif
 %if "%{with_pgpool}" == "yes"
     %setup -q -T -D -a 6
