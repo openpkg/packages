@@ -26,8 +26,8 @@
 #   versions of individual parts
 %define       V_curses          1.06
 %define       V_curses_ui       0.71
-%define       V_curses_widgets  1.996
-%define       V_curses_forms    1.996
+%define       V_curses_widgets  1.997
+%define       V_curses_forms    1.997
 %define       V_cdk_perl        20020728
 
 #   package information
@@ -39,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021104
-Release:      20021104
+Version:      20021115
+Release:      20021115
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
