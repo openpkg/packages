@@ -35,10 +35,11 @@ Distribution: OpenPKG [EXP]
 Group:        Development
 License:      GPL
 Version:      %{V_major}
-Release:      20011121.0
+Release:      20011124.0
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/strace/strace_%{V_major}-%{V_minor}.tar.gz
+Patch0:       strace-%{V_major}.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,6 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n strace-%{V_major}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \

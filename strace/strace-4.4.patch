@@ -1,0 +1,13 @@
+--- process.c.orig	Fri Aug  3 13:51:28 2001
++++ process.c	Sat Nov 24 19:40:05 2001
+@@ -1771,7 +1771,9 @@
+ 	{ PT_READ_D,		"PT_READ_D"		},
+ 	{ PT_WRITE_I,		"PT_WRITE_I"		},
+ 	{ PT_WRITE_D,		"PT_WRITE_D"		},
+-	{ PT_READ_U,		"PT_WRITE_U"		},
++#ifdef PT_READ_U
++	{ PT_READ_U,		"PT_READ_U"		},
++#endif
+ 	{ PT_CONTINUE,		"PT_CONTINUE"		},
+ 	{ PT_KILL,		"PT_KILL"		},
+ 	{ PT_STEP,		"PT_STEP"		},
