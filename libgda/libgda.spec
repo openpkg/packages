@@ -37,10 +37,10 @@ Version:      1.0.4
 Release:      20040608
 
 #   package options
-%define       with_sqlite  no
-%define       with_pgsql   yes
-%define       with_mysql   yes
-%define       with_ldap    yes
+%define       with_sqlite  yes
+%define       with_pgsql   no
+%define       with_mysql   no
+%define       with_ldap    no
 
 #   list of sources
 Source0:      ftp://ftp.gnome-db.org/pub/gnome-db/sources/v%{version}/libgda-%{version}.tar.gz

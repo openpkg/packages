@@ -144,3 +144,26 @@ Index: providers/ldap/gda-ldap-provider.c
  	}
  
  	return NULL;
+Index: libgda/gda-config.h
+--- libgda/gda-config.h.orig	2003-11-03 10:48:05 +0100
++++ libgda/gda-config.h	2004-06-08 20:35:29 +0200
+@@ -74,7 +74,7 @@
+ 
+ GType            gda_provider_info_get_type (void);
+ GdaProviderInfo* gda_provider_info_copy (GdaProviderInfo *src);
+-void             gda_config_free_provider_info (GdaProviderInfo *provider_info); //TODO: Rename to gda_provider_info_free
++void             gda_config_free_provider_info (GdaProviderInfo *provider_info);
+ 
+ GList           *gda_config_get_provider_list (void);
+ void             gda_config_free_provider_list (GList *list);
+@@ -97,8 +97,8 @@
+ #define GDA_TYPE_DATA_SOURCE_INFO (gda_data_source_info_get_type ())
+ 
+ GType              gda_data_source_info_get_type (void);
+-GdaDataSourceInfo *gda_config_copy_data_source_info (GdaDataSourceInfo *src);  //TODO: Rename to gda_data_source_info_copy
+-void               gda_config_free_data_source_info (GdaDataSourceInfo *info); //TODO: Rename to gda_data_source_info_free
++GdaDataSourceInfo *gda_config_copy_data_source_info (GdaDataSourceInfo *src);
++void               gda_config_free_data_source_info (GdaDataSourceInfo *info);
+ 
+ GList             *gda_config_get_data_source_list (void);
+ GdaDataSourceInfo *gda_config_find_data_source (const gchar *name);
