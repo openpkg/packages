@@ -1,22 +1,22 @@
 Index: mozplugger-controller.c
---- mozplugger-controller.c.orig	2003-10-21 23:41:41.000000000 +0200
-+++ mozplugger-controller.c	2003-12-08 20:23:58.000000000 +0100
+--- mozplugger-controller.c.orig	2004-07-10 03:52:50 +0200
++++ mozplugger-controller.c	2004-07-12 19:39:41 +0200
 @@ -147,7 +147,11 @@
-   if(!pid)
-   {
-     char *cmd[4];
+      if(!pid)
+      {
+ 	  char *cmd[4];
 +#ifdef __FreeBSD__
-+    setpgrp(0, 0);
++	  setpgrp(0, 0);
 +#else
-     setpgrp();
+ 	  setpgrp();
 +#endif
-     cmd[0]="/bin/sh";
-     cmd[1]="-c";
-     cmd[2]=argv[1];
+ 	  cmd[0]="/bin/sh";
+ 	  cmd[1]="-c";
+ 	  cmd[2]=argv[1];
 Index: mozplugger.c
---- mozplugger.c.orig	2003-12-06 18:31:02.000000000 +0100
-+++ mozplugger.c	2003-12-08 20:21:11.000000000 +0100
-@@ -559,13 +559,7 @@
+--- mozplugger.c.orig	2004-07-10 12:20:50 +0200
++++ mozplugger.c	2004-07-12 19:38:52 +0200
+@@ -557,13 +557,7 @@
  	  if (cb(fname, data)) return 1;
       }
  
