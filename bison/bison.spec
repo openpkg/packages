@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Language
 License:      GPL
 Version:      %{V_new}
-Release:      20041031
+Release:      20041109
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
@@ -67,7 +67,7 @@ AutoReqProv:  no
     prog bison:new = {
         version   = %{V_new}
         url       = ftp://alpha.gnu.org/gnu/bison/
-        regex     = bison-(1\.[5-9]\d+)\.tar\.gz
+        regex     = bison-(1\.[5-9]\d+[a-z])\.tar\.gz
     }
     prog bison:old = {
         version   = %{V_old}
