@@ -103,9 +103,6 @@ Provides:     JDK
         echo "yes" | sh $RPM_SOURCE_DIR/$pkgfile \
             >$RPM_BUILD_ROOT%{l_prefix}/share/j2se/doc/COPYING.32
         case "%{l_target}" in
-            ix86-linux2.[2-5]* | ix86-freebsd4* )
-                : # FIXME
-                ;;
             sparc64-solaris2.[6-9]*)
                 echo "yes" | sh $RPM_SOURCE_DIR/$suppfile \
                     >$RPM_BUILD_ROOT%{l_prefix}/share/j2se/doc/COPYING.64
