@@ -79,7 +79,7 @@ Provides:     JDK, JRE
     suppfile=""
     pkgdir=%{V_filesys}
     case "%{l_target}" in
-        ix86-linux2.[2-5]* | ix86-freebsd4* | ix86-freebsd5* )
+        ix86-linux2.[2-5]* | ix86-freebsd[45]* )
             pkgfile="j2sdk-%{V_sunjava}-linux-i586.bin"
             pkgdir="j2sdk%{V_filesys}"
             ;;

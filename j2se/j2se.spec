@@ -96,7 +96,7 @@ Provides:     JDK, JRE
     ( umask 022
       cd $RPM_BUILD_ROOT%{l_prefix}/libexec
       case "%{l_target}" in
-          ix86-freebsd4* | ix86-freebsd5* )
+          ix86-freebsd[45]* )
 %if "%{with_native}" == "yes"
               %{l_bzip2} -d -c %{SOURCE j2sdk-%{V_bsd_dist}-freebsd-ix86.tar.bz2} |\
                   %{l_tar} xf -
