@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL
 Version:      0.5.0
-Release:      20030409
+Release:      20030721
 
 #   list of sources
 Source0:      ftp://ftp.obsidian.co.za/pub/mailgrep/mailgrep-%{version}.tar.gz
@@ -57,6 +57,10 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    #   inlines break gcc on some platforms
+    %{l_shtool} subst \
+        -e 's; inline ; ;' \
+        src/parse.c
 
 %build
     CC="%{l_cc}" \
