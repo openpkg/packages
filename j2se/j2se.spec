@@ -26,7 +26,7 @@
 #   package versions
 %define       V_openpkg    1.3.1
 %define       V_sol_dist   1_3_1_06
-%define       V_sol_fsys   1.3.1_06
+%define       V_sol_fsys   1_3_1_06
 %define       V_lnx_dist   1_3_1_06
 %define       V_lnx_fsys   1.3.1_06
 %define       V_bsd_dist   1.3.1p7_1
@@ -42,7 +42,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030108
+Release:      20030115
 
 #   package options
 %option       with_native  yes
@@ -120,7 +120,8 @@ Provides:     JDK, JRE
               mv j2sdk%{V_sol_fsys} %{name}
               ;;
           * )
-              echo "Sorry, unsupported architecture '%{l_target}'" 1>&2
+              echo "Sorry, unsupported architecture '%{l_target}'" |\
+                  %{l_rpmtool} msg -b -t error 1>&2
               exit 1
               ;;
       esac
