@@ -42,13 +42,14 @@ Release:      20030509
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/source/DSS-%{V_dss}.src.tar.gz
 Source1:      rc.dss
+Patch0:       dss.patch
 %NoSource     0
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, perl
+PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-ssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,9 +61,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n DSS-%{V_dss}.src
+    %patch -p1
     %{l_shtool} subst \
         -e 's;/etc/streaming/;%{l_prefix}/etc/dss/;' \
-        -e 's;/etc/\(streamingserver.conf\);%{l_prefix}/etc/dss/\1;' \
+        -e 's;/etc/\(streaming.*server.conf\);%{l_prefix}/etc/dss/\1;' \
         APIModules/QTSSAccessModule/QTSSAccessModule.cpp \
         APIModules/QTSSDemoAuthorizationModule.bproj/QTSSDemoModule.cpp \
         APIModules/QTSSReflectorModule/QTSSRelayModule.cpp \
@@ -71,6 +73,12 @@ AutoReqProv:  no
         StreamingProxy.tproj/proxy_unix.c \
         WebAdmin/src/streamingadminserver.pl \
         WebAdmin/streamingadminserver_Darwin.conf
+    %{l_shtool} subst \
+        -e 's;/var/streaming/AdminHtml;%{l_prefix}/var/dss/webadmin;' \
+        WebAdmin/src/streamingadminserver.pl
+    %{l_shtool} subst \
+        -e 's;/etc/streaming/qtusers;%{l_prefix}/etc/dss/qtusers;' \
+        qtpasswd.tproj/QTSSPasswd.cpp
 
 %build
     #   standard OpenPKG build variables
@@ -167,6 +175,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         -e 's;#!/usr/bin/perl;#!%{l_prefix}/bin/perl;' \
         WebAdmin/src/streamingadminserver.pl $RPM_BUILD_ROOT%{l_prefix}/sbin/
+    cp -rp WebAdmin/WebAdminHtml $RPM_BUILD_ROOT%{l_prefix}/var/dss/webadmin
 
     #   install miscellaneous binaries
     %{l_shtool} install -s -c -m 755 \
@@ -220,5 +229,5 @@ AutoReqProv:  no
         $RPM_INSTALL_PREFIX/bin/qtpasswd -p $password $username
 
     #   add the new admin username to {l_prefix}/etc/dss/qtgroupsusers
-        echo admin: $username >$RPM_INSTALL_PREFIX/etc/dss/qtgroups
+        echo 'admin: $username' >$RPM_INSTALL_PREFIX/etc/dss/qtgroups
 

@@ -1,0 +1,30 @@
+diff -Naur DSS-4_1_3.src.orig/WebAdmin/WebAdminHtml/playlist-lib.pl DSS-4_1_3.src/WebAdmin/WebAdminHtml/playlist-lib.pl
+--- DSS-4_1_3.src.orig/WebAdmin/WebAdminHtml/playlist-lib.pl	Sat Feb 22 00:42:27 2003
++++ DSS-4_1_3.src/WebAdmin/WebAdminHtml/playlist-lib.pl	Fri May  9 17:50:28 2003
+@@ -384,7 +384,7 @@
+         $item =~ /(.+)[:]([0-9]+)$/;
+         $movie = $1;
+         $wt = $2;
+-        if ($wt == "") {
++        if ($wt eq "") {
+             $wt = 10;
+         }
+         $movie =~ s/\"/\"\"/g;
+@@ -669,7 +669,7 @@
+         $item =~ /(.+)[:]([0-9]+)$/;
+         $movie = $1;
+         $wt = $2;
+-        if ($wt == "") {
++        if ($wt eq "") {
+             $wt = 10;
+         }
+         $htmlstr .= &playlistlib::EmitPLRemoveMovieTableRowHTML($movie, $wt, $label);
+@@ -769,7 +769,7 @@
+         $item =~ /(.+)[:]([0-9]+)$/;
+         $movie = $1;
+         $wt = $2;
+-        if ($wt == "") {
++        if ($wt eq "") {
+             $wt = 10;
+         }
+         $htmlstr .= &playlistlib::EmitPLDetailTableRowHTML($movie, $wt, $i, $label);
