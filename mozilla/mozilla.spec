@@ -176,6 +176,9 @@ AutoReqProv:  no
         --disable-cpp-rtti \
         --disable-xterm-updates \
         --disable-elf-dynstr-gc \
+        --disable-installer \
+        --disable-profilesharing \
+        --enable-single-profile \
         --with-pthreads
 
     #   build program
