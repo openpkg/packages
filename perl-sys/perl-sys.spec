@@ -62,7 +62,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050303
+Release:      20050323
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
@@ -251,7 +251,7 @@ AutoReqProv:  no
         regex     = Boulder-(__VER__)\.tar\.gz
     }
     prog perl-sys:Error = {
-        version   = %{V_boulder}
+        version   = %{V_error}
         url       = http://www.cpan.org/modules/by-module/Error/
         regex     = Error-(__VER__)\.tar\.gz
     }
