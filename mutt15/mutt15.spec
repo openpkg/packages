@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_mutt         1.5.4
+%define       V_mutt         1.5.5
 
 #   package information
 Name:         mutt15
@@ -36,7 +36,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20030918
+Release:      20031106
 
 #   build options
 %option       with_comp      no
