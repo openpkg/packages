@@ -1,6 +1,7 @@
+Index: main.c
 --- main.c	Sat Jul  8 20:26:46 2000
 +++ main.c	Mon Nov 27 08:28:03 2000
-@@ -141,7 +141,7 @@
+@@ -151,7 +151,7 @@
  	}
  	editproto = lgetenv("LESSEDIT");
  	if (editproto == NULL || *editproto == '\0')
