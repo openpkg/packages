@@ -28,6 +28,7 @@
 %define       V_class_loader      2.02
 %define       V_class_makemethods 1.005
 %define       V_class_methodmaker 1.08
+%define       V_class_returnvalue 0.40
 
 #   package information
 Name:         perl-util
@@ -38,14 +39,15 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021116
-Release:      20021116
+Version:      20021210
+Release:      20021210
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Class/Class-Loader-%{V_class_loader}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Class/Class-MakeMethods-%{V_class_makemethods}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Class/Class-MethodMaker-%{V_class_methodmaker}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/Class/Class-ReturnValue-%{V_class_returnvalue}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +69,7 @@ AutoReqProv:  no
     %setup1 -q -T -D -a 1
     %setup2 -q -T -D -a 2
     %setup3 -q -T -D -a 3
+    %setup4 -q -T -D -a 4
 
 %build
 
@@ -79,6 +82,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
