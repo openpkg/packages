@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_here  2.4b2.to
+%define       V_here  2.4b2to
 %define       V_real  2.4b2_to
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      Open Source
 Version:      %{V_here}
-Release:      20030820
+Release:      20030830
 
 #   list of sources
 Source0:      http://www.fping.com/download/fping-%{V_real}.tar.gz
