@@ -40,7 +40,7 @@ Release:      20030827
 %option       with_mysql    no
 
 #   list of sources
-Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
+Source0:      ftp://ftp.planetmirror.com.au/pub/trolltech/qt/source/qt-x11-free-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
