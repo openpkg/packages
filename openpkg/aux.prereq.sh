@@ -53,6 +53,9 @@ case $platform in
                7.[123] ) 
                    support=maybe
                    ;;
+               8.0 )
+                   support=yes
+                   ;;
            esac
        elif [ -f /etc/debian_version ]; then
            debian=`cat /etc/debian_version`

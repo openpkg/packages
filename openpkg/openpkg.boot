@@ -161,6 +161,7 @@ if [ ".$bs" = .1 ]; then
     (cd $tmpdir && tar cf - *) |\
     uuencode $name-$version-$release.src.tar.Z |\
         dd bs=64000 2>/dev/null >>$pkgdir/$name-$version-$release.src.sh
+    rm -rf $tmpdir
     exit 0
 fi
 

@@ -404,6 +404,7 @@ Provides:     OpenPKG
       echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
       echo 'am_cv_lib_iconv=${am_cv_lib_iconv=no}' >config.cache
       echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
+      sh $shtool subst -e 's;^rm conftest.sed;rm -f conftest.sed;' configure
       CC="${l_cc}"
       ../bash-%{V_bash}/bash \
       ./configure \
