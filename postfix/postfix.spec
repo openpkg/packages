@@ -150,6 +150,9 @@ Provides:     MTA
 %if "%{with_sasl}" == "yes"
     CCARGS="$CCARGS -DUSE_SASL_AUTH -I%{l_prefix}/include/sasl"
     AUXLIBS="$AUXLIBS -lsasl2"
+    case "%{l_target}" in
+        *-solaris* ) AUXLIBS="$AUXLIBS -ldl" ;;
+    esac
 %endif
     AUXLIBS="$AUXLIBS -L$fakesyslogdir -lfakesyslog"
     %{l_make} %{l_mflags} makefiles \
