@@ -26,7 +26,7 @@
 #   package information
 Name:         gentle
 Summary:      Compiler Construction System
-URL:          http://www.first.gmd.de/gentle/
+URL:          http://wwwold.first.fraunhofer.de/gentle/
 Vendor:       FIRST
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,10 +34,10 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      97
-Release:      20040207
+Release:      20040812
 
 #   list of sources
-Source0:      http://www.first.gmd.de/gentle/gentle-%{version}.tar.gz
+Source0:      http://wwwold.first.fraunhofer.de/gentle/gentle-%{version}.tar.gz
 Patch0:       gentle.patch
 
 #   build information
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog gentle = {
         version   = %{version}
-        url       = http://www.first.gmd.de/gentle/distribution.html
+        url       = http://wwwold.first.fraunhofer.de/gentle/distribution.html
         regex     = gentle-(__VER__)\.tar\.gz
     }
 

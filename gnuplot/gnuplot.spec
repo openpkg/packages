@@ -34,13 +34,13 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      4.0.0
-Release:      20040705
+Release:      20040812
 
 #   package options
 %option       with_x11 no
 
 #   list of sources
-Source0:      ftp://ftp.gnuplot.info/pub/gnuplot/gnuplot-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/gnuplot/gnuplot-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog gnuplot = {
         version   = %{version}
-        url       = ftp://ftp.gnuplot.info/pub/gnuplot/
+        url       = http://prdownloads.sourceforge.net/gnuplot/
         regex     = gnuplot-(__VER__)\.tar\.gz
     }
 
