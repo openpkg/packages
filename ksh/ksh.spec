@@ -37,7 +37,7 @@ Distribution: OpenPKG [EXP]
 Group:        Shell
 License:      AT&T
 Version:      %{V_pkg}
-Release:      20020327
+Release:      20020416
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
@@ -46,8 +46,8 @@ Source1:      http://www.research.att.com/~gsf/download/tgz/INIT.%{V_init}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020416
+PreReq:       OpenPKG, openpkg >= 20020416
 AutoReq:      no
 AutoReqProv:  no
 
@@ -85,17 +85,13 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post 
-    if [ ".$1" = .1 -a -w /etc/shells ]; then
-        cp -p /etc/shells /tmp/shells
-        grep -v "$RPM_INSTALL_PREFIX/bin/ksh" </tmp/shells >/etc/shells
-        echo "$RPM_INSTALL_PREFIX/bin/ksh" >>/etc/shells 
-        rm -f /tmp/shells
+    if [ ".$1" = .1 ]; then
+        if [ -f /etc/shells ]; then
+            if [ ".`grep $RPM_INSTALL_PREFIX/bin/ksh /etc/shells`" = . ]; then
+                ( echo "Hint: If you want to use $RPM_INSTALL_PREFIX/bin/ksh as the login"
+                  echo "shell for users you have to add this path to /etc/shells, please."
+                ) | %{l_rpmtool} msg -b -t notice
+            fi
+        fi
     fi  
-
-%postun 
-    if [ ".$1" = .0 -a -w /etc/shells ]; then
-        cp -p /etc/shells /tmp/shells
-        grep -v "$RPM_INSTALL_PREFIX/bin/ksh" </tmp/shells >/etc/shells
-        rm -f /tmp/shells
-    fi
 
