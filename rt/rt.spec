@@ -23,6 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: Error: MM: mm:core: failed to open semaphore file (Permission denied): OS: No such file or directory
+
 #   package versions
 %define       V_real                       3-0-2
 %define       V_here                       3.0.2
