@@ -129,7 +129,7 @@ PATH="$prefix/lib/openpkg:$PATH"
 #   establish secure temporary directory
 i=0
 while [ $i -lt 10 ]; do
-   tmpdir="${TMPDIR:-/tmp}/rc-`date '+%Y%m%d%H%M%S'`-$$"
+   tmpdir="/tmp/rc-`date '+%Y%m%d%H%M%S'`-$$"
    (umask 022; mkdir $tmpdir >/dev/null 2>&1) && break
    i=$(($i + 1))
    sleep 1
