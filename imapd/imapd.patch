@@ -1,5 +1,18 @@
---- lib/cyrusdb_skiplist.c.orig	Tue Apr 23 20:25:48 2002
-+++ lib/cyrusdb_skiplist.c	Wed May  8 13:49:23 2002
+Index: et/com_err.c
+--- et/com_err.c.orig	2003-06-04 05:27:50.000000000 +0200
++++ et/com_err.c	2004-02-02 19:56:00.000000000 +0100
+@@ -50,7 +50,7 @@
+ #include <string.h>
+ #include "mit-sipb-copyright.h"
+ 
+-#if defined(HAVE_STDARG_H) || defined(_WINDOWS)
++#if defined(HAVE_STDARG_H) || defined(__STDC__) || defined(_WINDOWS)
+ #include <stdarg.h>
+ #else
+ #include <varargs.h>
+Index: lib/cyrusdb_skiplist.c
+--- lib/cyrusdb_skiplist.c.orig	2003-12-15 17:04:35.000000000 +0100
++++ lib/cyrusdb_skiplist.c	2004-02-02 19:56:00.000000000 +0100
 @@ -71,6 +71,11 @@
  
  #define PROB (0.5)
@@ -12,14 +25,54 @@
  /* 
   *
   * disk format; all numbers in network byte order
---- et/com_err.c.dist	Tue Jun 17 08:38:32 2003
-+++ et/com_err.c	Tue Jun 17 08:38:46 2003
-@@ -50,7 +50,7 @@
- #include <string.h>
- #include "mit-sipb-copyright.h"
+Index: lib/prot.h
+--- lib/prot.h.orig	2003-10-22 20:50:12.000000000 +0200
++++ lib/prot.h	2004-02-02 19:58:47.000000000 +0100
+@@ -49,6 +49,7 @@
+ #include <time.h>
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <sys/time.h>
  
--#if defined(HAVE_STDARG_H) || defined(_WINDOWS)
-+#if defined(HAVE_STDARG_H) || defined(__STDC__) || defined(_WINDOWS)
- #include <stdarg.h>
- #else
- #include <varargs.h>
+ #include <sasl/sasl.h>
+ 
+Index: perl/sieve/lib/isieve.c
+--- perl/sieve/lib/isieve.c.orig	2003-10-22 20:50:25.000000000 +0200
++++ perl/sieve/lib/isieve.c	2004-02-02 20:01:21.000000000 +0100
+@@ -41,9 +41,7 @@
+ 
+ /* $Id: isieve.c,v 1.27 2003/10/22 18:50:25 rjs3 Exp $ */
+ 
+-#ifdef HAVE_CONFIG_H
+-#include <config.h>
+-#endif
++#include "../../../config.h"
+ 
+ #ifdef HAVE_UNISTD_H
+ #include <unistd.h>
+Index: perl/Makefile.in
+--- perl/Makefile.in.orig	2003-10-22 20:50:17.000000000 +0200
++++ perl/Makefile.in	2004-02-02 21:23:32.000000000 +0100
+@@ -82,7 +82,8 @@
+ 			   BDB_LIB="$(BDB_LIB)" BDB_INC="$(BDB_INC)" \
+ 			   OPENSSL_LIB="$(OPENSSL_LIB)" OPENSSL_INC="$(OPENSSL_INC)" \
+ 			   SASL_LIB="$(SASL_LIB)" SASL_INC="$(SASL_INC)" CC="$(CC)" \
+-			     $(PERL) Makefile.PL PREFIX=$(prefix); \
++			     $(PERL) Makefile.PL PREFIX=$(prefix) \
++			         INSTALLDIRS="vendor" INSTALLMAN3DIR="none" INSTALLSITEMAN3DIR="none" INSTALLVENDORMAN3DIR="none"; \
+ 			fi; \
+ 			$(MAKE) $(MFLAGS) DESTDIR=$(DESTDIR) all) || exit 1; \
+ 	done
+Index: perl/sieve/Makefile.in
+--- perl/sieve/Makefile.in.orig	2003-10-22 20:50:24.000000000 +0200
++++ perl/sieve/Makefile.in	2004-02-02 21:41:22.000000000 +0100
+@@ -84,7 +84,8 @@
+ 			   BDB_LIB="$(BDB_LIB)" BDB_INC="$(BDB_INC)" \
+ 			   OPENSSL_LIB="$(OPENSSL_LIB)" OPENSSL_INC="$(OPENSSL_INC)" \
+ 			   SASL_LIB="$(SASL_LIB)" SASL_INC="$(SASL_INC)" CC="$(CC)" \
+-			     $(PERL) Makefile.PL PREFIX=$(prefix); \
++			     $(PERL) Makefile.PL PREFIX=$(prefix) \
++			         INSTALLDIRS="vendor" INSTALLMAN3DIR="none" INSTALLSITEMAN3DIR="none" INSTALLVENDORMAN3DIR="none"; \
+ 			fi; \
+ 			$(MAKE) $(MFLAGS) DESTDIR=$(DESTDIR) all) || exit 1; \
+ 	done

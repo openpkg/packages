@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      2.2.3
-Release:      20040129
+Release:      20040202
 
 #   package options
 %option       with_fsl    yes
@@ -142,7 +142,7 @@ AutoReqProv:  no
         --with-statedir=%{l_prefix}/var/imapd \
         --with-auth=unix \
         --without-libwrap \
-        --without-perl \
+        --with-perl \
         --without-ucdsnmp \
         --with-cyrus-prefix=%{l_prefix} \
         --with-cyrus-user=%{l_rusr} \
@@ -158,28 +158,11 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    #   build (and install) Perl-based administration stuff
-    %{l_prefix}/bin/perl-openpkg prepare
-    export SASL_INC="%{l_cppflags}"
-    export SASL_LIB="%{l_ldflags} -lsasl2"
-    export OPENSSL_INC="%{l_cppflags}"
-    export OPENSSL_LIB="%{l_ldflags} -lssl -lcrypto"
-    %{l_prefix}/bin/perl-openpkg install -d perl/imap
-    ( cd perl/sieve
-      #   FIXME: private information from perl-openpkg
-      tag="${RPM_PACKAGE_NAME}-${RPM_PACKAGE_VERSION}-${RPM_PACKAGE_RELEASE}"
-      perl="${RPM_BUILD_DIR}/perl-$tag"
-      %{l_make} PERL="$perl"
-    ) || exit $?
-    %{l_prefix}/bin/perl-openpkg -d perl/sieve/managesieve configure build install
-    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    rm -rf $RPM_BUILD_ROOT
 
     #   install package
     %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        cyrus_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        service_path=$RPM_BUILD_ROOT%{l_prefix}/bin
+        DESTDIR=$RPM_BUILD_ROOT
 
     #   create additional directories
     %{l_shtool} mkdir -f -p -m 755 \
@@ -233,6 +216,7 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   determine files
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
@@ -242,7 +226,8 @@ AutoReqProv:  no
         '%dir %attr(0750,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/imapd' \
         '%dir %attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/imapd/*' \
         '%dir %attr(0770,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/imapd/*/*' \
-        '%dir %attr(0770,%{l_musr},%{l_rgrp}) %{l_prefix}/var/imapd/socket'
+        '%dir %attr(0770,%{l_musr},%{l_rgrp}) %{l_prefix}/var/imapd/socket' \
+        `cat perl-openpkg-files`
 
 %files -f files
 
