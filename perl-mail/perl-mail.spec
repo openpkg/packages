@@ -24,11 +24,15 @@
 ##
 
 #   versions of individual parts
-%define       V_mime_base64       2.12
-%define       V_mail_sendmail     0.78
-%define       V_mailtools         1.53
 %define       V_mime_tools        5.411
 %define       V_mime_lite         2.117
+%define       V_mime_base64       2.12
+%define       V_mime_explode      0.13
+%define       V_mime_types        1.004
+%define       V_mailtools         1.53
+%define       V_mail_box          2.033
+%define       V_mail_mboxparser   0.37
+%define       V_mail_sendmail     0.78
 
 #   package information
 Name:         perl-mail
@@ -39,21 +43,25 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021210
-Release:      20021210
+Version:      20021213
+Release:      20021213
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-Base64-%{V_mime_base64}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-%{V_mail_sendmail}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mime_tools}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/MIME/MIME-Lite-%{V_mime_lite}.tar.gz
+Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mime_tools}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/MIME/MIME-Lite-%{V_mime_lite}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/MIME/MIME-Base64-%{V_mime_base64}.tar.gz
+Source3:      http://www.cpan.org/modules/by-module/MIME/MIME-Explode-%{V_mime_explode}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/MIME/MIME-Types-%{V_mime_types}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/Mail/Mail-Box-%{V_mail_box}.tar.gz
+Source7:      http://www.cpan.org/modules/by-module/Mail/Mail-MboxParser-%{V_mail_mboxparser}.tar.gz
+Source8:      http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-%{V_mail_sendmail}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-ds
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-ds
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-ds, perl-util
+PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-ds, perl-util
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,6 +72,9 @@ AutoReqProv:  no
     - Mail::XXX (%{V_mailtools})
     - MIME::XXX (%{V_mime_tools})
     - MIME::Lite (%{V_mime_lite})
+    - MIME::Types (%{V_mime_types})
+    - MIME::Explode (%{V_mime_explode})
+    - Mail::Box (%{V_mail_box})
 
 %prep
     %setup0 -q -c
@@ -71,6 +82,10 @@ AutoReqProv:  no
     %setup2 -q -T -D -a 2
     %setup3 -q -T -D -a 3
     %setup4 -q -T -D -a 4
+    %setup5 -q -T -D -a 5
+    %setup6 -q -T -D -a 6
+    %setup7 -q -T -D -a 7
+    %setup8 -q -T -D -a 8
 
 %build
 
@@ -84,6 +99,10 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE5}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE6}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE7}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
