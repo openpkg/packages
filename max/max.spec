@@ -33,15 +33,16 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      TUM Open-Source
 Version:      7.4.2
-Release:      20020716
+Release:      20030618
 
 #   list of sources
 Source0:      http://www2.informatik.tu-muenchen.de/pub/sw/max-%{version}.tar.gz
+Patch0:       max.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, flex, bison, X11
+BuildPreReq:  OpenPKG, openpkg >= 20020206, flex, bison, gcc, X11
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -54,6 +55,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \

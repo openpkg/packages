@@ -1,0 +1,23 @@
+--- src/cmax/main.c.dist	2003-06-18 10:21:57.000000000 +0200
++++ src/cmax/main.c	2003-06-18 10:30:36.000000000 +0200
+@@ -331,6 +331,9 @@
+     int printflag = 0;
+     FILE *fileptr;
+ 
++    extern FILE *errfile;
++    errfile = stderr;
++
+ #ifdef DEBUG
+         fprintf(stderr, "Start of main program\n");
+ #endif
+--- src/max/max_sgen.c.dist	2003-06-18 10:21:51.000000000 +0200
++++ src/max/max_sgen.c	2003-06-18 10:21:42.000000000 +0200
+@@ -62,7 +62,7 @@
+ 
+ 	fprintf(out,"extern mxi_ELEMENT mxi_string_conc( char*, int, long,...);\n");
+ 	fprintf(out,"static mxi_ELEMENT mxv_errstr;\n");
+-	fprintf(out,"FILE *errfile = stderr;\n");
++	fprintf(out,"FILE *errfile;\n");
+ 	fprintf(out,"extern void mxi_prterrm(char*,int,char*,char*);\n");
+ 	fprintf(out,"static char mxi_errmstr[] = \"0th parameter is of wrong sort\";\n");
+ 	fprintf(out,"void comp_errm(char *filenm, int ln, char *fctnm, int parno){\n");
