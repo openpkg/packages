@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Shell
 License:      BSD
 Version:      6.12.00
-Release:      20020724
+Release:      20020913
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/tcsh/tcsh-%{version}.tar.gz
@@ -81,8 +81,8 @@ AutoReqProv:  no
     if [ ".$1" = .1 ]; then
         if [ -f /etc/shells ]; then
             if [ ".`grep $RPM_INSTALL_PREFIX/bin/tcsh /etc/shells`" = . ]; then
-                ( echo "Hint: If you want to use $RPM_INSTALL_PREFIX/bin/tcsh as the login"
-                  echo "shell for users you have to add this path to /etc/shells, please."
+                ( echo "Hint: To use $RPM_INSTALL_PREFIX/bin/tcsh as the login"
+                  echo "shell for users, please add this path to /etc/shells."
                 ) | %{l_rpmtool} msg -b -t notice
             fi
         fi
