@@ -31,7 +31,6 @@
 %define       V_log_dispatch               2.04
 %define       V_html_mason                 1.23
 %define       V_libapreq                   1.1
-%define       V_www_mechanize              0.63
 %define       V_mldbm                      2.01
 %define       V_html_format                2.03
 %define       V_test_inline                0.15
@@ -50,7 +49,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20031015
+Release:      20031024
 
 #   package options
 %option       with_color_primary   336699
@@ -73,23 +72,22 @@ Release:      20031015
 Source0:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dispatch}.tar.gz
 Source1:      http://www.cpan.org/modules/by-authors/id/J/JI/JIMW/libapreq-%{V_libapreq}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/HTML/HTML-Mason-%{V_html_mason}.tar.gz
-Source3:      http://www.cpan.org/modules/by-authors/id/P/PE/PETDANCE/WWW-Mechanize-%{V_www_mechanize}.tar.gz
-Source4:      http://www.cpan.org/modules/by-authors/id/C/CH/CHAMAS/MLDBM-%{V_mldbm}.tar.gz
-Source5:      http://www.cpan.org/modules/by-authors/id/S/SB/SBURKE/HTML-Format-%{V_html_format}.tar.gz
-Source6:      http://www.cpan.org/modules/by-authors/id/M/MS/MSCHWERN/Test-Inline-%{V_test_inline}.tar.gz
-Source7:      http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/Locale-Maketext-Lexicon-%{V_locale_maketext_lexicon}.tar.gz
-Source8:      http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/Locale-Maketext-Fuzzy-%{V_locale_maketext_fuzzy}.tar.gz
-Source9:      http://www.cpan.org/modules/by-authors/id/A/AB/ABIGAIL/Regexp-Common-%{V_regexp_common}.tar.gz
-Source10:     http://www.cpan.org/modules/by-authors/id/D/DC/DCLINTON/Cache-Cache-%{V_cache_cache}.tar.gz
-Source11:     http://bestpractical.com/pub/rt/release/rt-%{V_real}.tar.gz
-Source12:     rc.rt
-Source13:     rtsetup
-Source14:     rtcleanup
-Source15:     rtupgrade
-Source16:     rtapachectl
-Source17:     rtapache.conf
-Source18:     config.layout
-Source19:     rt-mailgate.sh
+Source3:      http://www.cpan.org/modules/by-authors/id/C/CH/CHAMAS/MLDBM-%{V_mldbm}.tar.gz
+Source4:      http://www.cpan.org/modules/by-authors/id/S/SB/SBURKE/HTML-Format-%{V_html_format}.tar.gz
+Source5:      http://www.cpan.org/modules/by-authors/id/M/MS/MSCHWERN/Test-Inline-%{V_test_inline}.tar.gz
+Source6:      http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/Locale-Maketext-Lexicon-%{V_locale_maketext_lexicon}.tar.gz
+Source7:      http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/Locale-Maketext-Fuzzy-%{V_locale_maketext_fuzzy}.tar.gz
+Source8:      http://www.cpan.org/modules/by-authors/id/A/AB/ABIGAIL/Regexp-Common-%{V_regexp_common}.tar.gz
+Source9:      http://www.cpan.org/modules/by-authors/id/D/DC/DCLINTON/Cache-Cache-%{V_cache_cache}.tar.gz
+Source10:     http://bestpractical.com/pub/rt/release/rt-%{V_real}.tar.gz
+Source11:     rc.rt
+Source12:     rtsetup
+Source13:     rtcleanup
+Source14:     rtupgrade
+Source15:     rtapachectl
+Source16:     rtapache.conf
+Source17:     config.layout
+Source18:     rt-mailgate.sh
 Patch0:       rt.patch
 
 #   build information
@@ -136,7 +134,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
-    %setup -q -T -D -a 11
 
     #   patch RT distribution
     cd rt-%{V_real}
@@ -214,9 +211,6 @@ AutoReqProv:  no
         -p ${RPM_BUILD_ROOT}$rt
     %{l_prefix}/bin/perl-openpkg install \
         -d HTML-Mason-%{V_html_mason} \
-        -p ${RPM_BUILD_ROOT}$rt
-    %{l_prefix}/bin/perl-openpkg install \
-        -d WWW-Mechanize-%{V_www_mechanize} \
         -p ${RPM_BUILD_ROOT}$rt
     %{l_prefix}/bin/perl-openpkg install \
         -d MLDBM-%{V_mldbm} \
