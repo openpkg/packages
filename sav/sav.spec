@@ -173,3 +173,6 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%preun
+    rm -f $RPM_INSTALL_PREFIX/var/sav/data/*.ide >/dev/null 2>&1 || true
+
