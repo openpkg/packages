@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
-Version:      1.03
-Release:      20031019
+Version:      1.04
+Release:      20031101
 
 #   list of sources
-Source0:      http://www.tiem.utk.edu/~peek/software/moc/bar/bar-%{version}.tar.gz
+Source0:      http://www.tiem.utk.edu/~peek/software/moc/bar/%{version}/bar-%{version}.tar.gz
 Patch0:       bar.patch
 
 #   build information
