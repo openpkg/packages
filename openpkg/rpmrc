@@ -36,6 +36,7 @@ macrofiles: @l_prefix@/lib/openpkg/macros:@l_prefix@/etc/openpkg/rpmmacros:~/.rp
 
 #
 #   CPU Architecture Mappings
+#   (most important architectures only)
 #
 
 #   Intel IA32/IA64
@@ -66,46 +67,6 @@ buildarch_compat:   hppa:       hppa noarch
 
 #
 #   Operating System Mappings
+#   (currently intentionally left out to avoid any magic)
 #
-
-#   FreeBSD
-os_compat:          freebsd4.0: freebsd4.0 anyos
-os_compat:          freebsd4.1: freebsd4.1 freebsd4.0 anyos
-os_compat:          freebsd4.2: freebsd4.2 freebsd4.1 freebsd4.0 anyos
-os_compat:          freebsd4.3: freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 anyos
-os_compat:          freebsd4.4: freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 anyos
-os_compat:          freebsd4.5: freebsd4.5 freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 anyos
-os_compat:          freebsd4.6: freebsd4.6 freebsd4.5 freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 anyos
-os_compat:          freebsd4.7: freebsd4.7 freebsd4.6 freebsd4.5 freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 anyos
-os_compat:          freebsd4.8: freebsd4.8 freebsd4.7 freebsd4.6 freebsd4.5 freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 anyos
-os_compat:          freebsd4.9: freebsd4.9 freebsd4.8 freebsd4.7 freebsd4.6 freebsd4.5 freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 anyos
-os_compat:          freebsd5.0: freebsd5.0 anyos
-os_compat:          freebsd5.1: freebsd5.1 freebsd5.0 anyos
-os_compat:          freebsd5.2: freebsd5.2 freebsd5.1 freebsd5.0 anyos
-os_compat:          freebsd5.3: freebsd5.3 freebsd5.2 freebsd5.1 freebsd5.0 anyos
-
-#   GNU/Linux
-os_compat:          redhat7.0:  redhat7.0 anyos
-os_compat:          redhat7.1:  redhat7.1 redhat7.0 anyos
-os_compat:          redhat7.2:  redhat7.2 redhat7.1 redhat7.0 anyos
-os_compat:          redhat7.3:  redhat7.3 redhat7.2 redhat7.1 redhat7.0 anyos
-os_compat:          redhat8.0:  redhat8.0 redhat7.3 redhat7.2 redhat7.1 redhat7.0 anyos
-os_compat:          redhat8.1:  redhat8.1 redhat8.0 redhat7.3 redhat7.2 redhat7.1 redhat7.0 anyos
-os_compat:          redhat8.2:  redhat8.2 redhat8.1 redhat8.0 redhat7.3 redhat7.2 redhat7.1 redhat7.0 anyos
-os_compat:          redhat9:    redhat9   redhat8.2 redhat8.1 redhat8.0 redhat7.3 redhat7.2 redhat7.1 redhat7.0 anyos
-os_compat:          suse8.0:    suse8.0 anyos
-os_compat:          suse8.1:    suse8.1 suse8.0 anyos
-os_compat:          suse8.2:    suse8.2 suse8.1 suse8.0 anyos
-
-#   Sun Solaris
-os_compat:          solaris2.0: solaris2.0 anyos
-os_compat:          solaris2.1: solaris2.1 solaris2.0 anyos
-os_compat:          solaris2.2: solaris2.2 solaris2.1 solaris2.0 anyos
-os_compat:          solaris2.3: solaris2.3 solaris2.2 solaris2.1 solaris2.0 anyos
-os_compat:          solaris2.4: solaris2.4 solaris2.3 solaris2.2 solaris2.1 solaris2.0 anyos
-os_compat:          solaris2.5: solaris2.5 solaris2.4 solaris2.3 solaris2.2 solaris2.1 solaris2.0 anyos
-os_compat:          solaris2.6: solaris2.6 solaris2.5 solaris2.4 solaris2.3 solaris2.2 solaris2.1 solaris2.0 anyos
-os_compat:          solaris7:   solaris7   solaris2.6 solaris2.5 solaris2.4 solaris2.3 solaris2.2 solaris2.1 solaris2.0 anyos
-os_compat:          solaris8:   solaris8   solaris7   solaris2.6 solaris2.5 solaris2.4 solaris2.3 solaris2.2 solaris2.1 solaris2.0 anyos
-os_compat:          solaris9:   solaris9   solaris8   solaris7   solaris2.6 solaris2.5 solaris2.4 solaris2.3 solaris2.2 solaris2.1 solaris2.0 anyos
 

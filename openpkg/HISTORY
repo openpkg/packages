@@ -2,10 +2,14 @@
 2004
 ====
 
-20040415 initial port to Tru64/OSF1 4.0F and IRIX 6.5.21m
-20040412 remove RPM's "lib64" hack to port to NetBSD/sparc64
-20040410 fix GNU tar patch
-20040408 upgraded to GNU shtool 2.0b3
+20040601 enable pure-C builds by patching out useless C++ checks from cURL configure
+20040601 finally disable ulimits for FreeBSD, Solaris and Linux
+20040601 add path defaults for HP/UX, Tru64/OSF1 and UnixWare
+20040601 removed OS compatibility mapping list in rpmrc to avoid any magic
+20040515 initial port to Tru64/OSF1 4.0F and IRIX 6.5.21m
+20040512 remove RPM's "lib64" hack to port to NetBSD/sparc64
+20040510 fix GNU tar patch
+20040508 upgraded to GNU shtool 2.0b3
 
 20040507 **** RELEASE AS PART OF OPENPKG 2.0.3 ***
 20040507 synchronize aux.prereq.sh platform checks with official list as of OpenPKG 2.0

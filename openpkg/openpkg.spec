@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040515
+%define       V_openpkg  20040601
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -385,24 +385,28 @@ Provides:     openpkg = 2.0.3-2.0.3
     #   determine platform-specific build environment
     case $plid in
         FreeBSD/* ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
+        NetBSD/*  ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
         Linux/*   ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
         SunOS/*   ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin:/usr/ccs/bin" ;;
+        UnixWare/*) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin:/usr/ccs/bin" ;;
         Darwin/*  ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
+        OSF1/V5.* ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
+        HP-UX/*   ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
         *         ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
     esac
     case $plid in
         FreeBSD/* ) l_build_ldlp="/usr/lib" ;;
+        NetBSD/*  ) l_build_ldlp="/usr/lib" ;;
         Linux/*   ) l_build_ldlp="/lib:/usr/lib" ;;
         SunOS/*   ) l_build_ldlp="/usr/lib:/usr/ccs/lib" ;;
+        UnixWare/*) l_build_ldlp="/usr/lib:/usr/ccs/lib" ;;
         Darwin/*  ) l_build_ldlp="/usr/lib" ;;
+        OSF1/V5.* ) l_build_ldlp="/usr/lib" ;;
+        HP-UX/*   ) l_build_ldlp="/usr/lib" ;;
         *         ) l_build_ldlp="/usr/lib" ;;
     esac
     case $plid in
-        FreeBSD/4* ) l_build_ulim="ulimit -H -S -f 262144 -d 262144 -m 262144 -s 65536 -u 128" ;;
-        Linux/2*   ) l_build_ulim="ulimit -H -S -f 262144 -d 262144 -m 262144 -v 262144 -s 65536 -u 128" ;;
-        SunOS/5.8* ) l_build_ulim="ulimit -H -S -f 262144 -d 262144 -s 65536" ;;
-        Darwin/*   ) l_build_ulim=":" ;;
-        *          ) l_build_ulim=":" ;;
+        *         ) l_build_ulim=":" ;;
     esac
     echo "l_build_path=\"$l_build_path\"; export l_build_path" >>.buildenv
     echo "l_build_ldlp=\"$l_build_ldlp\"; export l_build_ldlp" >>.buildenv
@@ -608,6 +612,9 @@ Provides:     openpkg = 2.0.3-2.0.3
 
     #   build cURL tool
     ( cd curl-%{V_curl}
+      %{l_prefix}/lib/openpkg/shtool subst \
+          -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+          configure
       ( echo 'ac_cv_header_openssl_engine_h=no'
         echo 'lt_cv_prog_compiler_c_o_F77=no'
         echo 'lt_cv_sys_max_cmd_len=100'
