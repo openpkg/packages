@@ -24,7 +24,7 @@
 ##
 
 #   the involved versions
-%define       V_cvs       1.11.6
+%define       V_cvs       1.12.1
 %define       V_cvslock   0.2
 
 #   package information
