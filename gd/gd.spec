@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
-Version:      2.0.21
-Release:      20040116
+Version:      2.0.22
+Release:      20040202
 
 #   package options
 %option       with_xpm  no
