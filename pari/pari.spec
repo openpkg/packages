@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030708
+Release:      20030731
 
 #   list of sources
 Source0:      ftp://www.gn-50uma.de/gn/gn-50uma.de/pari-%{V_major}/pari-%{version}.tar.gz
@@ -64,6 +64,9 @@ AutoReqProv:  no
         -e 's;-O3;-O2;g' \
         -e 's;-D__GNUC__;;g' \
         Configure
+    %{l_shtool} subst \
+        -e 's;^\(install:.*\) install-doc \(.*\);\1 \2;' \
+        config/Makefile.SH
 
 %build
     #   FIXME: mlelstv: doesn't take advantage of asm kernel (broken on Solaris)
