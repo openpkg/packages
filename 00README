@@ -20,27 +20,23 @@
       http://packages.qa.debian.org/
       http://packages.debian.org/unstable/
 
-   o  Mandrake Linux
-      http://cvs.mandrakesoft.com/cgi-bin/cvsweb.cgi/SPECS/
+   o  Fedora Linux
+      http://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/
 
    o  Gentoo Linux
       http://www.gentoo.org/cgi-bin/viewcvs.cgi/
 
+   o  Mandrake Linux
+      http://cvs.mandrakesoft.com/cgi-bin/cvsweb.cgi/SPECS/
+
    o  SuSE Linux
       ftp://ftp.suse.com/pub/suse/i386/current/suse/src/
-
-   o  RedHat Linux (Fedora)
-      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/
-      http://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/
 
    o  Connectiva Linux
       ftp://ftp.conectiva.com/pub/conectiva/snapshot/SRPMS/
 
    o  TurboLinux
       ftp://ftp.turbolinux.com/pub/TurboLinux/TurboLinux/ia32/Server/8/source/SRPMS/
-
-   o  SCO OpenLinux
-      ftp://ftp.sco.com/pub/OpenLinux3.1.1/Server/SRPMS/
 
    o  Apple Darwin
       http://www.opensource.apple.com/darwinsource/10.3/
