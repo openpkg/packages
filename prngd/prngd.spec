@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Security
 License:      PD
 Version:      0.9.27
-Release:      20030717
+Release:      20030718
 
 #   package options
 %option       with_fsl  yes
