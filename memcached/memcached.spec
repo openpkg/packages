@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      1.1.11
-Release:      20050124
+Release:      20050131
 
 #   list of sources
 Source0:      http://www.danga.com/memcached/dist/memcached-%{V_memcached}.tar.gz
@@ -50,7 +50,7 @@ Source3:      rc.memcached
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pmk
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pmk >= 0.9.2
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libevent
 PreReq:       libevent
@@ -106,10 +106,6 @@ AutoReqProv:  no
 
     #   build C client API
     ( cd libmemcache-%{V_libmemcache}
-      %{l_shtool} subst \
-          -e 's;^#.*$;;' \
-          -e 's;CHECK_INCLUDE;CHECK_HEADER;' \
-          pmkfile
       %{l_prefix}/bin/pmk >/dev/null
       %{l_make} %{l_mflags -O}
     ) || exit $?
