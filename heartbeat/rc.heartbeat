@@ -15,7 +15,7 @@
 %status -u @l_susr@ -o
     heartbeat_usable="no"
     heartbeat_active="no"
-    @l_prefix@/sbin/hearbeat -s >/dev/null 2>&1 && heartbeat_active="yes"
+    @l_prefix@/sbin/heartbeat -s >/dev/null 2>&1 && heartbeat_active="yes"
     echo "heartbeat_enable=\"$heartbeat_enable\""
     echo "heartbeat_usable=\"$heartbeat_usable\""
     echo "heartbeat_active=\"$heartbeat_active\""
