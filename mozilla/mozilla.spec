@@ -34,12 +34,13 @@ Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.7.2
-Release:      20040808
+Release:      20040829
 
 #   package options
 %option       with_optimize   yes
 %option       with_mailnews   no
 %option       with_composer   no
+%option       with_sdk        no
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
@@ -220,6 +221,30 @@ AutoReqProv:  no
     #   move files into temporary installation tree
     ( cd dist/bin && %{l_tar} -chf - . ) |\
         ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla && %{l_tar} -xf - ) || exit $?
+
+    #   install SDK files
+%if "%{with_sdk}" == "yes"
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/include/mozilla \
+        $RPM_BUILD_ROOT%{l_prefix}/share/mozilla/idl \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
+    %{l_shtool} install -c -m 755 \
+        -e "s;-L$RPM_BUILD_ROOT%{l_prefix}[^ ]*;;g" \
+        build/unix/mozilla-config $RPM_BUILD_ROOT%{l_prefix}/bin/
+    for name in mozilla-gtkmozembed mozilla-js mozilla-xpcom mozilla-nspr mozilla-nss mozilla-plugin; do
+        %{l_shtool} install -c -m 644 \
+            -e 's;include/mozilla/mozilla-%{version};include/mozilla;g' \
+            -e 's;lib/mozilla/mozilla-%{version};lib/mozilla;g' \
+            -e "s;-L$RPM_BUILD_ROOT%{l_prefix}[^ ]*;;g" \
+            build/unix/$name.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/$name.pc
+    done
+    ( cd dist/include && %{l_tar} -chf - . ) |\
+        ( cd $RPM_BUILD_ROOT%{l_prefix}/include/mozilla && %{l_tar} -xf - ) || exit $?
+    ( cd dist/sdk/lib && %{l_tar} -chf - . ) |\
+        ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla && %{l_tar} -xf - ) || exit $?
+    ( cd dist/sdk/idl && %{l_tar} -chf - . ) |\
+        ( cd $RPM_BUILD_ROOT%{l_prefix}/share/mozilla/idl && %{l_tar} -xf - ) || exit $?
+%endif
 
     #   add startup convenience wrapper
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
