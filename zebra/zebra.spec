@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      0.94
-Release:      20041002
+Release:      20050206
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz
@@ -49,7 +49,7 @@ Patch0:       zebra.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl, pkgconfig, config
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  readline >= 5.0.0-20041002
 PreReq:       readline >= 5.0.0-20041002
@@ -77,6 +77,7 @@ Conflicts:    quagga
 %prep
     %setup -q
     %patch -p0
+    %{l_prefix}/bin/config install
 
 %build
     #   patch configure script for correct pid directory
