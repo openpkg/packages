@@ -75,13 +75,13 @@ AutoReqProv:  no
          "s;CC=gcc;CC=%{l_cc};" \
          "s;GCFLAGS=.*(-f.*)\$;GCFLAGS=\$1;" \
      -- src/unix-gcc.mak
-    %{l_make} %{l_mflags} -f src/unix-gcc.mak
+    %{l_make} %{l_mflags} -f src/unix-gcc.mak DEVICE_DEVS=""
 
 %install
     rm -rf $RPM_BUILD_ROOT
     ( cd gs%{version}
       %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
-      %{l_make} %{l_mflags} -f src/unix-gcc.mak install \
+      %{l_make} %{l_mflags} -f src/unix-gcc.mak install DEVICE_DEVS="" \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
     )
     %{l_shtool} mkdir -f -p -m 755 \
