@@ -40,7 +40,7 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      %{V_ei_eng}.%{V_ei_adm}
+Version:      20040426
 Release:      20040426
 
 #   package options
