@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Meta
 License:      -
-Version:      20031103
-Release:      20031103
+Version:      20040104
+Release:      20040104
 
 #   package options
 %option       with_x11  no
@@ -60,9 +60,9 @@ AutoReqProv:  no
 %description
     This is the OpenPKG Meta Package for Development Tools. Installing
     this and its referenced packages ensures that all essential packages
-    for developing in C/C++ are available on a particular platform. It
-    references the following particular packages:
+    for developing in C/C++ are available on a particular platform.
 
+    It references the following packages:
     automake, autoconf, libtool, shtool, make, flex, bison, gcc, gdb, ddd*
 
 %prep
