@@ -24,8 +24,8 @@
 ##
 
 #   package versions
-%define       V_here 2.5.1
-%define       V_real 2_5_1
+%define       V_here 2.6.0
+%define       V_real 2_6_0
 
 #   package information
 Name:         xalan
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_here}
-Release:      20041021
+Release:      20041025
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xml/xalan-j/binaries/xalan-j_%{V_real}-bin.tar.gz
