@@ -25,7 +25,6 @@
 
 #   FIXME: ms: Junk because a modern X11 server with Xft is required,
 #   FIXME:     and is generally bad mannered with build configuration
-#   FIXME: ms: update freetype2 paths!!!
 
 #   package version
 %define       V_opkg 2.0.1.2
@@ -220,7 +219,7 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags atk pango gtk2 freetype2} -I%{l_prefix}/lib/gtk2/include -I$l_x11_incdir" \
+    CPPFLAGS="%{l_cppflags atk pango gtk2} -I%{l_prefix}/lib/gtk2/include -I$l_x11_incdir" \
     LDFLAGS="%{l_ldflags}" \
     ABI_XML_CONFIG="%{l_prefix}/bin/xml2-config" \
     PKG_CONFIG_PATH=%{l_prefix}/lib/pkgconfig:$l_x11_pkgdir \
