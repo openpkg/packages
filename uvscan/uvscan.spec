@@ -27,7 +27,7 @@
 %define       V_engine       4.1.6
 %define       V_engine_dist1 4.16
 %define       V_engine_dist2 416
-%define       V_datfiles     4219
+%define       V_datfiles     4220
 
 #   package information
 Name:         uvscan
@@ -39,7 +39,7 @@ Distribution: OpenPKG [PRIV]
 Group:        Filesystem
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_datfiles}
-Release:      20020822
+Release:      20020829
 
 #   list of sources
 Source0:      ftp://ftp.nai.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
@@ -51,8 +51,8 @@ Source4:      uvscan.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gzip, tar
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020826
+PreReq:       OpenPKG, openpkg >= 20020826
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,10 +71,10 @@ AutoReqProv:  no
         * ) echo "Sorry, platform %{l_target} not supported" 1>&2; exit 1 ;;
     esac
     ( mkdir engine; cd engine
-      %{l_prefix}/bin/gzip -d -c $engine | %{l_prefix}/bin/tar xf -
+      %{l_gzip} -d -c $engine | %{l_tar} xf -
     )
     ( mkdir datfiles; cd datfiles;
-      %{l_prefix}/bin/tar xf %{SOURCE0}
+      %{l_tar} xf %{SOURCE0}
     )
 
 %build
