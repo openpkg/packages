@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20030114
+Release:      20030115
 
 #   list of sources
 Source0:      ftp://cs.ru.ac.za/pub/coco/cocorc%{V_real}.tgz
@@ -48,7 +48,7 @@ Source3:      cocor.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
