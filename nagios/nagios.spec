@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      %{V_nagios}
-Release:      20040801
+Release:      20041001
 
 #   package options
 %option       with_eperl  yes
@@ -160,7 +160,7 @@ AutoReqProv:  no
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        etc/* etc/.htaccess $RPM_BUILD_ROOT%{l_prefix}/etc/nagios/
+        etc/* $RPM_BUILD_ROOT%{l_prefix}/etc/nagios/
 
     #   install start script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
