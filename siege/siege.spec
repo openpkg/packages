@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Benchmark
 License:      GPL
-Version:      2.50
-Release:      20020206
+Version:      2.51
+Release:      20020312
 
 #   list of sources
 Source0:      ftp://ftp.armstrong.com/pub/siege/siege-%{version}.tar.gz
