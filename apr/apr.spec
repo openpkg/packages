@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      Apache
 Version:      0.9.3
-Release:      20030419
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.apache.org/dist/apr/testing/apr-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://www.apache.org/dist/apr/testing/apr-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, db
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
+BuildPreReq:  db
 PreReq:       OpenPKG, openpkg >= 20020206
+PreReq:       db
 AutoReq:      no
 AutoReqProv:  no
 

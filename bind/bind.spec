@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20030704
+Release:      20030707
 
 #   package options
 %option       with_dlz_mysql      no
@@ -69,8 +69,10 @@ Source10:     http://osdn.dl.sourceforge.net/bind-dlz/DLZ-%{V_dlz}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021002, make, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20021002, make
+BuildPreReq:  openssl
 PreReq:       OpenPKG, openpkg >= 20021002
+PreReq:       openssl
 %if "%{with_dlz_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql

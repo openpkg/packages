@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030704
+Release:      20030707
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -195,6 +195,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20030103
 PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_mod_ssl}" == "yes"
 BuildPreReq:  openssl, mm
+PreReq:       openssl, mm
 %endif
 %if "%{with_mod_perl}" == "yes"
 BuildPreReq:  perl
@@ -204,65 +205,86 @@ PreReq:       perl
 BuildPreReq:  gcc, sed, flex, bison
 %if "%{with_mod_php_mysql}" == "yes"
 BuildPreReq:  mysql
+PreReq:       mysql
 %endif
 %if "%{with_mod_php_gd}" == "yes"
 BuildPreReq:  gd, jpeg, png
+PreReq:       gd, jpeg, png
 %endif
 %if "%{with_mod_php_db}" == "yes"
 BuildPreReq:  db
+PreReq:       db
 %endif
 %if "%{with_mod_php_pdflib}" == "yes"
 BuildPreReq:  pdflib, jpeg, png
+PreReq:       pdflib, jpeg, png
 %endif
 %if "%{with_mod_php_zlib}" == "yes"
 BuildPreReq:  zlib
+PreReq:       zlib
 %endif
 %if "%{with_mod_php_bzip2}" == "yes"
 BuildPreReq:  bzip2
+PreReq:       bzip2
 %endif
 %if "%{with_mod_php_openssl}" == "yes"
 BuildPreReq:  openssl
+PreReq:       openssl
 %endif
 %if "%{with_mod_php_openldap}" == "yes"
 BuildPreReq:  openldap, openssl
+PreReq:       openldap, openssl
 %if "%{with_mod_php_openldapsasl}" == "yes"
 BuildPreReq:  openldap::with_sasl = yes
+PreReq:       openldap::with_sasl = yes
 %else
 BuildPreReq:  openldap::with_sasl = no
+PreReq:       openldap::with_sasl = no
 %endif
 %endif
 %if "%{with_mod_php_mm}" == "yes"
 BuildPreReq:  mm
+PreReq:       mm
 %endif
 %if "%{with_mod_php_pcre}" == "yes"
 BuildPreReq:  pcre
+PreReq:       pcre
 %endif
 %if "%{with_mod_php_java}" == "yes"
 BuildPreReq:  j2se
+PreReq:       j2se
 %endif
 %if "%{with_mod_php_freetype}" == "yes"
 BuildPreReq:  freetype
+PreReq:       freetype
 %endif
 %if "%{with_mod_php_gettext}" == "yes"
 BuildPreReq:  gettext, libiconv
+PreReq:       gettext, libiconv
 %endif
 %if "%{with_mod_php_imap}" == "yes"
 BuildPreReq:  imap, openssl
+PreReq:       imap, openssl
 %endif
 %if "%{with_mod_php_xml}" == "yes"
 BuildPreReq:  expat
+PreReq:       expat
 %endif
 %if "%{with_mod_php_dom}" == "yes"
 BuildPreReq:  libxml, libxslt
+PreReq:       libxml, libxslt
 %endif
 %if "%{with_mod_php_curl}" == "yes"
 BuildPreReq:  curl
+PreReq:       curl
 %endif
 %if "%{with_mod_php_mhash}" == "yes"
 BuildPreReq:  mhash
+PreReq:       mhash
 %endif
 %if "%{with_mod_php_gdbm}" == "yes"
 BuildPreReq:  gdbm
+PreReq:       gdbm
 %endif
 %if "%{with_mod_php_oci7}" == "yes" || "%{with_mod_php_oci8}" == "yes"
 BuildPreReq:  ORACLE
@@ -272,22 +294,28 @@ BuildPreReq:  ORACLE
 BuildPreReq:  make, bison, flex
 %if "%{with_mod_php3_gd}" == "yes"
 BuildPreReq:  gd
+PreReq:       gd
 %endif
 %if "%{with_mod_php3_jpeg}" == "yes"
 BuildPreReq:  jpeg
+PreReq:       jpeg
 %endif
 %if "%{with_mod_php3_mysql}" == "yes"
 BuildPreReq:  mysql
+PreReq:       mysql
 %endif
 %if "%{with_mod_php3_openssl}" == "yes"
 BuildPreReq:  openssl
+PreReq:       openssl
 %endif
 %if "%{with_mod_php3_zlib}" == "yes"
 BuildPreReq:  zlib
+PreReq:       zlib
 %endif
 %endif
 %if "%{with_mod_auth_ldap}" == "yes"
 BuildPreReq:  openldap, openssl
+PreReq:       openldap, openssl
 %endif
 %if "%{with_mod_auth_pam}" == "yes"
 BuildPreReq:  PAM
@@ -295,6 +323,7 @@ PreReq:       PAM
 %endif
 %if "%{with_gdbm_ndbm}" == "yes"
 BuildPreReq:  gdbm, gdbm::with_ndbm = yes
+PreReq:       gdbm, gdbm::with_ndbm = yes
 %endif
 AutoReq:      no
 AutoReqProv:  no
