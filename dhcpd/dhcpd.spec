@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        DNS
 License:      ISC/BSD
-Version:      3.0.1rc8
-Release:      20020318
+Version:      3.0.1rc9
+Release:      20020508
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{version}.tar.gz
