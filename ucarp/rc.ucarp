@@ -43,9 +43,7 @@
 %restart -u @l_susr@
     rcService ucarp enable yes || exit 0
     rcService ucarp active no && exit 0
-    rc ucarp stop
-    sleep 2
-    rc ucarp start
+    rc ucarp stop start
 
 %daily -u @l_susr@
     rcService ucarp enable yes || exit 0
@@ -54,6 +52,6 @@
         -n ${ucarp_log_numfiles} -s ${ucarp_log_minsize} -d \
         -z ${ucarp_log_complevel} -m 644 -o @l_musr@ -g @l_mgrp@ \
         -P "${ucarp_log_prolog}" \
-        -E "${ucarp_log_epilog}; rc ucarp restart" \
+        -E "${ucarp_log_epilog}" \
         @l_prefix@/var/ucarp/ucarp.log
 

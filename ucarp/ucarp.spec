@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      Specific
 Version:      1.0
-Release:      20040727
+Release:      20040804
 
 #   package options
 %option       with_fsl  yes
@@ -153,7 +153,9 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/ucarp/*'
+        '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/ucarp/*' \
+        '%config %{l_prefix}/etc/fsl/fsl.ucarp'
 
 %files -f files
 
