@@ -37,7 +37,7 @@ Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20020711
+Release:      20020713
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/cvstrac/cvstrac-%{V_real}.tar.gz
@@ -79,7 +79,9 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE cvstrac.cgi} $RPM_BUILD_ROOT%{l_prefix}/cgi/cvstrac
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/cvstrac'
 
 %files -f files
 
