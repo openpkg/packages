@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.12
-Release:      20030307
+Release:      20030311
 
 #   package options
 %option       with_fsl    no
@@ -114,6 +114,7 @@ AutoReqProv:  no
     LIBS="$libs" \
     ./configure \
         --prefix=%{l_prefix} \
+        --exec-prefix=%{l_prefix} \
         --with-plugindir=%{l_prefix}/lib/sasl \
         --with-saslauthd=%{l_prefix}/var/sasl/saslauthd \
         --with-dbpath=%{l_prefix}/var/sasl/sasldb \
