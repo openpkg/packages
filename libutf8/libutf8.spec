@@ -30,11 +30,11 @@ URL:          http://www.haible.de/bruno/packages-libutf8.html
 Vendor:       Bruno Haible
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Text
 License:      LGPL
 Version:      0.8
-Release:      20040510
+Release:      20040525
 
 #   list of sources
 Source0:      ftp://ftp.ilog.fr/pub/Users/haible/utf8/libutf8-%{version}.tar.gz
