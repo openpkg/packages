@@ -28,7 +28,7 @@
 %define       V_sql_statement  1.005
 %define       V_dbd_anydata    0.05
 %define       V_dbd_sprite     0.40
-%define       V_dbd_sqlite     0.23
+%define       V_dbd_sqlite     0.24
 %define       V_dbd_mysql      2.1024
 %define       V_dbd_pg         1.21
 %define       V_dbd_oracle     1.12
@@ -42,8 +42,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030123
-Release:      20030123
+Version:      20030130
+Release:      20030130
 
 #   package options
 %option       with_dbd_mysql   no
