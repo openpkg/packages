@@ -1,0 +1,22 @@
+#   OpenPKG RT3 path layout.
+<Layout OPKG>
+  prefix:		@l_prefix@
+  exec_prefix:		${prefix}
+  bindir:		${exec_prefix}/bin
+  sbindir:		${exec_prefix}/libexec/rt/tools
+  sysconfdir:		${prefix}/libexec/rt/etc
+  mandir:		${prefix}/man
+  libdir:		${prefix}/libexec/rt
+  datadir:		${prefix}/share/rt
+  htmldir:		${libdir}/WebRT/html
+  manualdir:		${datadir}
+  localstatedir:	${prefix}/var/rt
+  logfiledir:		${localstatedir}/log
+  masonstatedir:	${localstatedir}/mason-data
+  sessionstatedir:	${localstatedir}/mason-session
+  customdir:		${prefix}/libexec/rt/local
+  customhtmldir:	${customdir}/html
+  customlexdir:		${customdir}/po
+  customlibdir:		${customdir}/lib
+</Layout>
+
