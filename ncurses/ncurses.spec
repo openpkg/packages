@@ -55,8 +55,9 @@
 %define       V_patch27 20030712
 %define       V_patch28 20030719
 %define       V_patch29 20030726
-%define       V_patchL  %{V_patch29}
-%define       V_patches 29
+%define       V_patch30 20030802
+%define       V_patchL  %{V_patch30}
+%define       V_patches 30
 
 #   package information
 Name:         ncurses
@@ -68,7 +69,7 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20030730
+Release:      20030803
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -102,7 +103,8 @@ Patch26:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V
 Patch27:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch27}.patch.gz
 Patch28:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch28}.patch.gz
 Patch29:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch29}.patch.gz
-Patch30:      ncurses.patch
+Patch30:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch30}.patch.gz
+Patch31:      ncurses.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -130,7 +132,7 @@ AutoReqProv:  no
     do
         %{l_gzip} -d -c $patchfile | %{l_patch} -p1 || true
     done
-    %patch30 -p0
+    %patch31 -p0
 
 %build
     CC="%{l_cc}" \
