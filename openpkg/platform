@@ -344,6 +344,41 @@ case "${UNAME}" in
         esac
         ;;
 
+    #   NetBSD
+    *:NetBSD:* )
+        #   determine architecture
+        AT="${UNAME_MACHINE}"
+        AP="${AT}"
+        case "${AP}" in
+            i[3-6]86 ) AP="iX86" ;;
+        esac
+        AC="${AP}"
+        #   determine system
+        r=`echo "${UNAME_RELEASE}" | sed -e 's/\(-.*\)$/[\1]/'`
+        ST="NetBSD ${r}"
+        SP="${ST}"
+        case "${r}" in
+            0.* ) SC="4.3BSD" ;;
+            *   ) SC="4.4BSD" ;;
+        esac
+        ;;
+
+    #   OpenBSD
+    *:OpenBSD:* )
+        #   determine architecture
+        AT="${UNAME_MACHINE}"
+        AP="${AT}"
+        case "${AP}" in
+            i[3-6]86 ) AP="iX86" ;;
+        esac
+        AC="${AP}"
+        #   determine system
+        r=`echo "${UNAME_RELEASE}" | sed -e 's/\(-.*\)$/[\1]/'`
+        ST="OpenBSD ${r}"
+        SP="${ST}"
+        SC="4.4BSD"
+        ;;
+
     #   GNU/Linux
     *:Linux:* )
         #   determine architecture
@@ -424,7 +459,7 @@ case "${UNAME}" in
                -e 's;^5\.\([0-9][0-9]*\).*;\1;'`
         SP="[Sun ]Solaris $v"
         case "${UNAME_RELEASE}" in
-            4.* ) SC="4.2BSD" ;;
+            4.* ) SC="4.3BSD" ;;
             5.* ) SC="SVR4"   ;;
         esac
         ;;
@@ -475,7 +510,75 @@ case "${UNAME}" in
         ST="[SGI ]IRIX ${v}"
         v="${UNAME_RELEASE}"
         SP="[SGI ]IRIX ${v}"
-        SC="BSD"
+        SC="4.2BSD${opt_C}SVR3"
+        ;;
+
+    #   HP HP-UX
+    *:HP-UX:* )
+        #   determine architecture
+        AT="${UNAME_MACHINE}"
+        case "${AT}" in
+            ia64 ) AT="IA64" ;;
+            9000/[34]?? ) AT=M68K ;;
+            9000/[678][0-9][0-9]) 
+                sc_cpu_version=`/usr/bin/getconf SC_CPU_VERSION 2>/dev/null`
+                sc_kernel_bits=`/usr/bin/getconf SC_KERNEL_BITS 2>/dev/null`
+                case "${sc_cpu_version}" in
+                    523 ) AT="HPPA1.0" ;;
+                    528 ) AT="HPPA1.1" ;;
+                    532 ) AT="HPPA2.0"
+                        case "${sc_kernel_bits}" in
+                            32 ) AT="${AT}n" ;;
+                            64 ) AT="${AT}w" ;;
+                        esac
+                        ;;
+                esac
+                ;;
+        esac
+        AP="${AT}"
+        case "${AP}" in
+            HPPA* ) AP="HPPA" ;;
+        esac
+        AC="${AP}"
+        #   determine system
+        v=`echo "${UNAME_RELEASE}" | sed -e 's;^[^0-9]*;;'`
+        ST="[HP ]HP-UX ${v}"
+        SP="${ST}"
+        case "${v}" in
+            10.*   ) SC="SVR4.2" ;;
+            [7-9]* ) SC="SVR4"   ;;
+        esac
+        ;;
+
+    #   HP Tru64 (OSF1)
+    *:OSF1:* )
+        #   determine architecture
+        AP="${UNAME_MACHINE}"
+        case "${AP}" in
+            alpha ) AP="Alpha" ;;
+        esac
+        alpha_type=`(/usr/sbin/psrinfo -v) 2>/dev/null |\
+            sed -n -e 's/^.*The alpha \([^ ][^ ]*\).*processor.*$/\1/p' | head -n 1`
+        AT="${AP}${alpha_type}"
+        AC="${AP}"
+        #   determine system
+        v=`echo "${UNAME_RELEASE}" | sed -e 's;^[VTX];;'`
+        ST="[HP ]Tru64 ${v}"
+        SP="${ST}"
+        SC="OSF1"
+        ;;
+
+    #   IBM AIX
+    *:AIX:* )
+        AT="${UNAME_MACHINE}"
+        AP="${AT}"
+        AC="${AP}"
+        ST="[IBM ]AIX ${UNAME_RELEASE}"
+        SP="${ST}"
+        case "${UNAME_RELEASE}" in
+            [12]* ) SC="SVR2" ;;
+            *     ) SC="SVR4" ;;
+        esac
         ;;
 
     #   TODO ...ADD YOUR NEW PLATFORM CHECK HERE... TODO
