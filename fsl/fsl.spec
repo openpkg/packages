@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        System
 License:      MIT-style
-Version:      1.5a1
+Version:      1.5a2
 Release:      20040422
 
 #   package options
