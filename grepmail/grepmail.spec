@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
 Version:      4.70
-Release:      20020104
+Release:      20020206
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/grepmail/grepmail-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://prdownloads.sourceforge.net/grepmail/grepmail-%{version}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, perl
-PreReq:       OpenPKG, openpkg >= 20011227, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
+PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no
 

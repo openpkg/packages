@@ -38,7 +38,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
 Version:      20011227
-Release:      20011227
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/BerkeleyDB/BerkeleyDB-%{V_berkeleydb}.tar.gz
@@ -48,8 +48,8 @@ Source2:      http://www.cpan.org/modules/by-module/DB_File/DB_File-Lock-%{V_db_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, perl, db, gcc
-PreReq:       OpenPKG, openpkg >= 20011227, perl, db
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, db, gcc
+PreReq:       OpenPKG, openpkg >= 20020206, perl, db
 AutoReq:      no
 AutoReqProv:  no
 

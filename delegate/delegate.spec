@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Net
 License:      GPL
 Version:      7.7.0
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.bz2
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
 Version:      1.17.2
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, bison
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, bison
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
 Version:      1.2
-Release:      20020130
+Release:      20020206
 
 #   list of sources
 Source0:      http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/download/ccrypt-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/download/ccrypt
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

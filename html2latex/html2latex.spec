@@ -41,7 +41,7 @@ Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      %{V_html2latex}
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/html2latex/html2latex-%{V_html2latex}.tar.gz
@@ -55,8 +55,8 @@ Source6:      http://prdownloads.sourceforge.net/expat/expat-%{V_expat}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, perl
-PreReq:       OpenPKG, openpkg >= 20011227, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
+PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      4.13
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.enst.fr/pub/unix/a2ps/a2ps-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.enst.fr/pub/unix/a2ps/a2ps-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, psutils, flex, bison
-PreReq:       OpenPKG, openpkg >= 20011227, psutils
+BuildPreReq:  OpenPKG, openpkg >= 20020206, psutils, flex, bison
+PreReq:       OpenPKG, openpkg >= 20020206, psutils
 AutoReq:      no
 AutoReqProv:  no
 

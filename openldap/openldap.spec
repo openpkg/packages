@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Database
 License:      GPL
 Version:      2.0.22
-Release:      20020201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.openldap.org/pub/openldap/openldap-release/openldap-%{version}.tgz
@@ -42,8 +42,8 @@ Source1:      rc.openldap
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, openssl, db, make
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl, db, make
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

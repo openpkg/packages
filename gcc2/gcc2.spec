@@ -32,7 +32,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG [EXP]
 License:      GPL
 Version:      2.95.3
-Release:      20020123
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/%{version}/gcc-%{version}.tar.bz2
@@ -42,8 +42,8 @@ Patch1:       gcc-2.95.3.patch-freebsd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 1.0.0, make
-PreReq:       OpenPKG, openpkg >= 1.0.0
+BuildPreReq:  OpenPKG, openpkg >= 20020206.0.0, make
+PreReq:       OpenPKG, openpkg >= 20020206.0.0
 AutoReq:      no
 AutoReqProv:  no
 

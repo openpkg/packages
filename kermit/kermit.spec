@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Communication
 License:      GPL
 Version:      8.0.200
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://kermit.columbia.edu/kermit/archive/cku197.tar.gz
@@ -42,8 +42,8 @@ Source1:      ftp://kermit.columbia.edu/kermit/test/tar/cku200b04.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, gcc
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Net
 License:      GPL
 Version:      1.1
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://downloads.laffeycomputer.com/current_builds/whatmask/whatmask-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://downloads.laffeycomputer.com/current_builds/whatmask/whatma
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, gcc, make
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

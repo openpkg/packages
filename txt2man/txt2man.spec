@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      1.4.3
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://mvertes.free.fr/download/txt2man-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://mvertes.free.fr/download/txt2man-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, bash, gawk
-PreReq:       OpenPKG, openpkg >= 20011227, bash, gawk
+BuildPreReq:  OpenPKG, openpkg >= 20020206, bash, gawk
+PreReq:       OpenPKG, openpkg >= 20020206, bash, gawk
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
 Version:      0.2.5
-Release:      20020202
+Release:      20020206
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/w3m/w3m-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://prdownloads.sourceforge.net/w3m/w3m-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, ncurses, openssl, make
-PreReq:       OpenPKG, openpkg >= 20011227, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20020206, ncurses, openssl, make
+PreReq:       OpenPKG, openpkg >= 20020206, ncurses
 AutoReq:      no
 AutoReqProv:  no
 

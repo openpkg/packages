@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
 Version:      7.2
-Release:      20020205
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.de.postgresql.org/mirror/postgresql/source/v7.2/postgresql-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      rc.postgresql
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020204, make, gcc, readline, openssl
-PreReq:       OpenPKG, openpkg >= 20020204
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, readline, openssl
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

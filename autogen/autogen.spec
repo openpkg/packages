@@ -32,7 +32,7 @@ Distribution: OpenPKG [REL]
 Group:        Development
 License:      GPL
 Version:      5.3.1
-Release:      20020205
+Release:      20020206
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/autogen/autogen-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       autogen.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, guile, texinfo, make
-PreReq:       OpenPKG, openpkg >= 20011227, guile
+BuildPreReq:  OpenPKG, openpkg >= 20020206, guile, texinfo, make
+PreReq:       OpenPKG, openpkg >= 20020206, guile
 AutoReq:      no
 AutoReqProv:  no
 

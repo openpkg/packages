@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      GPL
 Version:      4.0.2
-Release:      20020203
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.pdflib.com/pdflib/download/pdflib-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.pdflib.com/pdflib/download/pdflib-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126
-PreReq:       OpenPKG, openpkg >= 20011126
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

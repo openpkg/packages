@@ -39,7 +39,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
 Version:      20020117
-Release:      20020117
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
@@ -50,8 +50,8 @@ Source3:      ftp://invisible-island.net/cdk/cdk-perl-%{V_cdk_perl}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, perl, ncurses, cdk, perl-term
-PreReq:       OpenPKG, openpkg >= 20011227, perl, ncurses, cdk
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, ncurses, cdk, perl-term
+PreReq:       OpenPKG, openpkg >= 20020206, perl, ncurses, cdk
 AutoReq:      no
 AutoReqProv:  no
 

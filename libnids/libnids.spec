@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Network
 License:      GPL
 Version:      1.16
-Release:      20020105
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.packetfactory.net/Projects/Libnids/dist/libnids-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.packetfactory.net/Projects/Libnids/dist/libnids-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, libnet, libpcap, make
-PreReq:       OpenPKG, openpkg >= 20011227, libnet, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20020206, libnet, libpcap, make
+PreReq:       OpenPKG, openpkg >= 20020206, libnet, libpcap
 AutoReq:      no
 AutoReqProv:  no
 

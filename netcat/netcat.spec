@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Net
 License:      no restrictions
 Version:      1.10
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://avian.org/src/hacks/nc110.tgz
@@ -42,8 +42,8 @@ Source1:      nc.1
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

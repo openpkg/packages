@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      GPL
 Version:      5.1
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.statslab.cam.ac.uk/~sret1/analog/analog-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.statslab.cam.ac.uk/~sret1/analog/analog-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, make
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

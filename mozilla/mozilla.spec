@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      MPL
 Version:      0.9.8
-Release:      20020205
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
@@ -42,8 +42,8 @@ Source1:      mozilla.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, X11, make, gcc, glib, gtk, orbit
-PreReq:       OpenPKG, openpkg >= 20011227, X11, make, gcc, glib, gtk, orbit
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, make, gcc, glib, gtk, orbit
+PreReq:       OpenPKG, openpkg >= 20020206, X11, make, gcc, glib, gtk, orbit
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Development
 License:      GPL
 Version:      3.36
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.concerto.demon.co.uk/UPS/src/ups-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.concerto.demon.co.uk/UPS/src/ups-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, flex
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, flex
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

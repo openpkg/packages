@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        CVS
 License:      GPL
 Version:      0.9.1
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/shiela/shiela-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.ossp.org/pkg/shiela/shiela-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, perl
-PreReq:       OpenPKG, openpkg >= 20011227, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
+PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no
 

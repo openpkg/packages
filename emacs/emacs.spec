@@ -41,7 +41,7 @@ Distribution: OpenPKG [REL]
 Group:        Editor
 License:      GPL
 Version:      21.1
-Release:      20020125
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.gz
@@ -49,8 +49,8 @@ Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, make, texinfo
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, texinfo
+PreReq:       OpenPKG, openpkg >= 20020206
 %if "%{with_x}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11

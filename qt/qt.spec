@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        X11
 License:      GPL
 Version:      2.3.1
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/qt/source/qt-x11-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.trolltech.com/qt/source/qt-x11-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, jpeg, png, zlib
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, jpeg, png, zlib
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

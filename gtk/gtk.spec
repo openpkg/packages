@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        X11
 License:      GPL
 Version:      1.2.10
-Release:      20011228
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/gtk+-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/gtk+-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, glib, X11
-PreReq:       OpenPKG, openpkg >= 20011227, glib, X11
+BuildPreReq:  OpenPKG, openpkg >= 20020206, glib, X11
+PreReq:       OpenPKG, openpkg >= 20020206, glib, X11
 AutoReq:      no
 AutoReqProv:  no
 

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.0
-Release:      20020131
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/ex/ex-%{version}.tar.gz
@@ -40,8 +40,8 @@ Source0:      ftp://ftp.ossp.org/pkg/ex/ex-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

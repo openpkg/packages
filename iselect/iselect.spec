@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Terminal
 License:      BSD
 Version:      1.2.0
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.engelschall.com/sw/iselect/distrib/iselect-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.engelschall.com/sw/iselect/distrib/iselect-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, slang
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, slang
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

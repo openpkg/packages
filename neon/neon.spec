@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      LGPL
 Version:      0.18.5
-Release:      20020201
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, libxml, openssl, zlib, libiconv
-PreReq:       OpenPKG, openpkg >= 20011227, libxml, openssl, zlib, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20020206, libxml, openssl, zlib, libiconv
+PreReq:       OpenPKG, openpkg >= 20020206, libxml, openssl, zlib, libiconv
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Development
 License:      no restrictions
 Version:      1.05
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://apollo.backplane.com/xmake/xmake-%{version}.tgz
@@ -41,8 +41,8 @@ Source0:      http://apollo.backplane.com/xmake/xmake-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, make
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

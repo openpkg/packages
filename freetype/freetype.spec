@@ -36,7 +36,7 @@ Distribution: OpenPKG [REL]
 Group:        Graphics
 License:      GPL
 Version:      %{V_two}
-Release:      20020121
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/freetype/freetype1/freetype-%{V_one}.tar.gz
@@ -45,8 +45,8 @@ Source1:      ftp://ftp.freetype.org/freetype/freetype2/freetype-%{V_two}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, make
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

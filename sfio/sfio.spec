@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
 Version:      2000
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.research.att.com/tmp/reuse/pkg?????????/sfio_%{version}.src.unix_tar.tar
@@ -41,8 +41,8 @@ Source0:      http://www.research.att.com/tmp/reuse/pkg?????????/sfio_%{version}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Editor
 License:      GPL
 Version:      1.0.7
-Release:      20011219
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v1.0/nano-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.nano-editor.org/dist/v1.0/nano-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, slang, make
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, slang, make
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

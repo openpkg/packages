@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        System
 License:      GPL
 Version:      2.0.0
-Release:      20011220
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}final.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}final.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        CVS
 License:      GPL
 Version:      5.7
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, diffutils, make
-PreReq:       OpenPKG, openpkg >= 20011227, diffutils
+BuildPreReq:  OpenPKG, openpkg >= 20020206, diffutils, make
+PreReq:       OpenPKG, openpkg >= 20020206, diffutils
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Text
 License:      MIT/BSD-style
 Version:      0.9.6
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.engelschall.com/sw/str/str-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.engelschall.com/sw/str/str-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

@@ -40,7 +40,7 @@ Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      BSD
 Version:      4.1
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml_l}/docbkx%{V_dtd_xml_s}.zip
@@ -54,8 +54,8 @@ Source6:      docbk41.catalog
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, infozip, sgml
-PreReq:       OpenPKG, openpkg >= 20011227, sgml
+BuildPreReq:  OpenPKG, openpkg >= 20020206, infozip, sgml
+PreReq:       OpenPKG, openpkg >= 20020206, sgml
 AutoReq:      no
 AutoReqProv:  no
 

@@ -41,7 +41,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
 Version:      20020117
-Release:      20020117
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
@@ -54,8 +54,8 @@ Source5:      http://www.cpan.org/modules/by-module/Term/Term-ReadLine-Perl-%{V_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, perl, readline
-PreReq:       OpenPKG, openpkg >= 20011227, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, readline
+PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no
 

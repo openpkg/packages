@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Editor
 License:      BSD
 Version:      0.1.4c
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://vieta.math.uni-sb.de/pub/misc/hexer-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       hexer-%{version}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

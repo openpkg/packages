@@ -40,7 +40,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20020119
+Release:      20020206
 
 #   list of sources
 Source0:      j2sdk-%{V_sunjava}-linux-i386.bin
@@ -51,8 +51,8 @@ Source3:      jdk-sun.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, patch
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, patch
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 Provides:     JDK

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Misc
 License:      PD
 Version:      3.2.2
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.dewn.com/rfc/rfc-%{version}.tar.gz
@@ -43,8 +43,8 @@ Source2:      http://ftp.isi.edu/in-notes/rfc-index.txt
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no
 

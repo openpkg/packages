@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Games
 License:      GPL
 Version:      0.57.1
-Release:      20020110
+Release:      20020206
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
@@ -42,8 +42,8 @@ Source1:      http://www.mame.net/zips/hsdat7.zip
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, gcc, make, zlib
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make, zlib
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

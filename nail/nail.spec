@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      BSD
 Version:      9.29
-Release:      20011210
+Release:      20020206
 
 #   list of sources
 Source0:      http://omnibus.ruf.uni-freiburg.de/~gritter/archive/nail/nail-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://omnibus.ruf.uni-freiburg.de/~gritter/archive/nail/nail-%{ve
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, MTA
-PreReq:       OpenPKG, openpkg >= 20011227, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20020206, MTA
+PreReq:       OpenPKG, openpkg >= 20020206, MTA
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Graphics
 License:      BSD
 Version:      1.2.1
-Release:      20011214
+Release:      20020206
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/libpng/libpng-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://prdownloads.sourceforge.net/libpng/libpng-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, zlib
-PreReq:       OpenPKG, openpkg >= 20011227, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20020206, zlib
+PreReq:       OpenPKG, openpkg >= 20020206, zlib
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      BSD
 Version:      1.0
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/DST/instant/instant-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.openpkg.org/DST/instant/instant-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227, openjade
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206, openjade
 AutoReq:      no
 AutoReqProv:  no
 

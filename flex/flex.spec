@@ -47,7 +47,7 @@ Version:      %{V_release}
 %else
 Version:      %{V_devel}
 %endif
-Release:      20011213
+Release:      20020206
 
 #   list of sources
 %if "%{V_branch}" == "release"
@@ -59,11 +59,11 @@ Source0:      http://astro.temple.edu/~john43/flex/flex-%{V_devel_maj}-developer
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, bison, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, bison, make
 %if "%{V_branch}" == "devel"
 BuildPreReq:  autoconf, automake
 %endif
-PreReq:       OpenPKG, openpkg >= 20011227
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

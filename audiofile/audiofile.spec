@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Audio
 License:      LGPL
 Version:      0.2.3
-Release:      20020123
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://oss.sgi.com/projects/audiofile/download/%{name}-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://oss.sgi.com/projects/audiofile/download/%{name}-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 1.0.0
-PreReq:       OpenPKG, openpkg >= 1.0.0
+BuildPreReq:  OpenPKG, openpkg >= 20020206.0.0
+PreReq:       OpenPKG, openpkg >= 20020206.0.0
 AutoReq:      no
 AutoReqProv:  no
 

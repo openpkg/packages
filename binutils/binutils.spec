@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        GNU
 License:      GPL
 Version:      2.11.2
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://sourceware.cygnus.com/pub/binutils/releases/binutils-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://sourceware.cygnus.com/pub/binutils/releases/binutils-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, make
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
 Version:      1.2.4.1
-Release:      20020120
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.ntrnet.net/~jmknoble/software/x11-ssh-askpass/x11-ssh-askpass-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.ntrnet.net/~jmknoble/software/x11-ssh-askpass/x11-ssh-a
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, X11
-PreReq:       OpenPKG, openpkg >= 20011227, X11
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11
+PreReq:       OpenPKG, openpkg >= 20020206, X11
 AutoReq:      no
 AutoReqProv:  no
 

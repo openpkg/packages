@@ -36,7 +36,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
 Version:      %{V_real}
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://lynx.isc.org/release/lynx%{V_real}.tar.bz2
@@ -44,8 +44,8 @@ Source0:      http://lynx.isc.org/release/lynx%{V_real}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, slang, zlib, openssl
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, slang, zlib, openssl
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
 Version:      373
-Release:      20020115
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       less.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, ncurses
-PreReq:       OpenPKG, openpkg >= 20011227, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20020206, ncurses
+PreReq:       OpenPKG, openpkg >= 20020206, ncurses
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Graphics
 License:      GPL
 Version:      2.0.1
-Release:      20020129
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.boutell.com/pub/boutell/gd/gd-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.boutell.com/pub/boutell/gd/gd-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, png, zlib, jpeg, freetype
-PreReq:       OpenPKG, openpkg >= 20011227, png, zlib, jpeg, freetype
+BuildPreReq:  OpenPKG, openpkg >= 20020206, png, zlib, jpeg, freetype
+PreReq:       OpenPKG, openpkg >= 20020206, png, zlib, jpeg, freetype
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Development
 License:      BSD-style
 Version:      1.3.10
-Release:      20020103
+Release:      20020206
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/swig/swig-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://prdownloads.sourceforge.net/swig/swig-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 
