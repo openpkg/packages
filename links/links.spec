@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      BSD
 Version:      2.0
-Release:      20030708
+Release:      20031019
 
 #   list of sources
 Source0:      http://atrey.karlin.mff.cuni.cz/~clock/twibright/links/download/links-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://atrey.karlin.mff.cuni.cz/~clock/twibright/links/download/li
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20030708, openssl
+PreReq:       OpenPKG, openpkg >= 20030708, openssl
 PreReq:       openssl
 AutoReq:      no
 AutoReqProv:  no
@@ -51,7 +51,7 @@ AutoReqProv:  no
     Links is a text browser for the World Wide Web.
 
 %prep
-    %setup -q -n links-%{version}
+    %setup -q
 
 %build
     %{l_shtool} subst \
@@ -64,7 +64,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/links \
-        --with-ssl
+        --with-ssl=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
 %install
