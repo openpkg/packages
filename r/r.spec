@@ -34,7 +34,10 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      2.0.0
-Release:      20041008
+Release:      20041009
+
+#   package options
+%option       with_x11  yes
 
 #   list of sources
 Source0:      http://cran.r-project.org/src/base/R-2/R-%{version}.tar.gz
@@ -46,6 +49,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  readline, png, jpeg, zlib, bzip2, pcre
 PreReq:       readline, png, jpeg, zlib, bzip2, pcre
+%if "%{with_x11}" == "yes"
+BuildPreReq:  X11
+PreReq:       X11
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -88,7 +95,14 @@ AutoReqProv:  no
         --with-jpeglib \
         --with-zlib \
         --with-bzlib \
-        --with-pcre
+        --with-pcre \
+%if "%{with_x11}" == "yes"
+        --with-x \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir`
+%else
+        --without-x
+%endif
     %{l_make} %{l_mflags -O}
 
 %install
