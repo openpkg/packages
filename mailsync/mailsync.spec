@@ -77,7 +77,9 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-openssl=%{l_prefix} \
-        --with-c-client=%{l_prefix}
+        --with-c-client=%{l_prefix} \
+        --with-krb5=no \
+        --with-pam=no
     %{l_make} %{l_mflags -O}
 
 %install
