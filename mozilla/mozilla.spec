@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
-Version:      1.5
-Release:      20031107
+Version:      1.5.1
+Release:      20031217
 
 #   package options
 %option       with_optimize   yes
@@ -41,7 +41,7 @@ Release:      20031107
 %option       with_composer   no
 
 #   list of sources
-Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
+Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
 Source1:      ftp://ftp.openpkg.org/sources/CPY/mozilla/mozilla-1.4-libart.tar.bz2
 Source2:      mozilla.sh
 Source3:      mozilla.pod
