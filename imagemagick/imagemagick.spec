@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040227
+Release:      20040331
 
 #   package options
 %option       with_perl   no
@@ -95,6 +95,9 @@ AutoReqProv:  no
         -e 's/\/magick -lMagick/\/magick\/.libs -lMagick/' \
         -e 's/^\(MagickLibSubdir="\)[^"]*\("\)/\1imagemagick\2/' \
         configure
+    %{l_shtool} subst \
+        -e 's;\(-L@MAGICKLIBDIR@\);-L../magick/.libs \1;g' \
+        PerlMagick/Makefile.PL.in
 
 %build
     CC="%{l_cc}" \
