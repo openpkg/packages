@@ -58,8 +58,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-
 %build
+    case "%{l_target}" in
+          *-solaris2.6* ) rm -f doc/*.es.* ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
