@@ -33,10 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      4.3.1
-Release:      20030113
+Release:      20030114
 
 #   list of sources
 Source0:      http://www.sucknews.org/suck-%{version}.tar.gz
+Patch0:       suck.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,7 +56,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst -e 's;strnstr;disable_strnstr;g' killfile.c
+    %patch -p0
 
 %build
     echo "ac_cv_lib_ndbm_main=no" >config.cache
