@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Terminal
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20040210
 
 #   list of sources
 Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/newt-%{V_major}-%{V_minor}.src.rpm
@@ -48,7 +48,7 @@ Patch0:       newt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, slang, popt
+BuildPreReq:  OpenPKG, openpkg >= 20040130, slang, popt, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, slang
 AutoReq:      no
 AutoReqProv:  no
