@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_stable  2.8.14
-%define       V_beta    3.0.2
+%define       V_v3  3.0.2
+%define       V_v2  2.8.14
 
 #   package information
 Name:         sqlite
@@ -37,7 +37,7 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Database
 License:      PD
-Version:      %{V_stable}
+Version:      %{V_v3}
 Release:      20040701
 
 #   package options
@@ -46,8 +46,8 @@ Release:      20040701
 %option       with_readline        no
 
 #   list of sources
-Source0:      http://www.hwaci.com/sw/sqlite/sqlite-%{V_stable}.tar.gz
-Source1:      http://www.hwaci.com/sw/sqlite/sqlite-%{V_beta}.tar.gz
+Source0:      http://www.hwaci.com/sw/sqlite/sqlite-%{V_v3}.tar.gz
+Source1:      http://www.hwaci.com/sw/sqlite/sqlite-%{V_v2}.tar.gz
 Patch0:       sqlite.patch
 
 #   build information
@@ -73,25 +73,29 @@ AutoReqProv:  no
     the server. The SQLite library reads and writes directly to and from
     the database files on disk.
 
+    This package contains both the more elaborate SQLite 3 (%{V_v3})
+    and the legacy SQLite 2 (%{V_v2}). Notice that the two are API and
+    database format incompatible but can be used at the same time.
+
 %track
-    prog sqlite = {
-        version   = %{V_stable}
-        url       = http://www.hwaci.com/sw/sqlite/download.html
-        regex     = sqlite-(2\.\d+\.\d+)\.tar\.gz
-    }
-    prog sqlite:beta = {
-        version   = %{V_beta}
+    prog sqlite:v3 = {
+        version   = %{V_v3}
         url       = http://www.hwaci.com/sw/sqlite/download.html
         regex     = sqlite-(__VER__)\.tar\.gz
+    }
+    prog sqlite:v2 = {
+        version   = %{V_v2}
+        url       = http://www.hwaci.com/sw/sqlite/download.html
+        regex     = sqlite-(2\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
     %setup -q -c
-    mv sqlite sqlite-%{V_stable}
+    mv sqlite sqlite-%{V_v3}
     %setup -q -D -T -a 1
-    mv sqlite sqlite-%{V_beta}
-    for dir in sqlite-%{V_stable} sqlite-%{V_beta}; do
-        ( cd $dir
+    mv sqlite sqlite-%{V_v2}
+    for v in %{V_v3} %{V_v2}; do
+        ( cd sqlite-$v
           %{l_shtool} subst \
               -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
               configure
@@ -101,8 +105,8 @@ AutoReqProv:  no
     done
 
 %build
-    for dir in sqlite-%{V_stable} sqlite-%{V_beta}; do
-        ( cd $dir
+    for v in %{V_v3} %{V_v2}; do
+        ( cd sqlite-$v
           CC="%{l_cc}"
           export CC
           CPPFLAGS="%{l_cppflags}"
@@ -139,7 +143,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    ( cd sqlite-%{V_beta}
+    ( cd sqlite-%{V_v3}
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
       %{l_shtool} install -c -m 644 \
@@ -147,7 +151,7 @@ AutoReqProv:  no
       mv $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/sqlite.pc \
          $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/sqlite3.pc
     ) || exit $?
-    ( cd sqlite-%{V_stable}
+    ( cd sqlite-%{V_v2}
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
       %{l_shtool} install -c -m 644 \
