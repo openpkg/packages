@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20041129
+Release:      20041204
 
 #   list of sources
 Source0:      http://www.nuclearelephant.com/projects/dspam/sources/dspam-%{V_dist}.tar.gz
@@ -71,7 +71,7 @@ AutoReqProv:  no
     prog dspam = {
         version   = %{V_dist}
         url       = http://www.nuclearelephant.com/projects/dspam/sources/
-        regex     = dspam-(__VER__)\.tar\.gz
+        regex     = dspam-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
