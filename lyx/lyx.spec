@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_lyx    1.3.2
+%define       V_lyx    1.3.3
 %define       V_xforms 1.0
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20030813
+Release:      20030929
 
 #   package options
 %option       with_xforms no
@@ -45,8 +45,7 @@ Release:      20030813
 #   list of sources
 Source0:      ftp://ftp.lyx.org/pub/lyx/stable/lyx-%{V_lyx}.tar.gz
 Source1:      http://savannah.nongnu.org/download/xforms/stable.pkg/%{V_xforms}/xforms-%{V_xforms}.tar.gz
-Patch0:       lyx.patch
-Patch1:       lyx.patch.xforms
+Patch0:       lyx.patch.xforms
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,13 +73,23 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch0 -p1
 %if "%{with_xforms}" == "yes"
     %setup -q -T -D -a 1
     ( cd xforms-%{V_xforms}
-      %patch1 -p0
+      %patch0 -p0
     ) || exit 1
 %endif
+    %{l_shtool} subst \
+        -e 's;\(LyXLength::\)\(PC[^_a-zA-Z0-9]\);\1LYX_\2;g' \
+        -e 's;\(LyXLength::\)\(SP[^_a-zA-Z0-9]\);\1LYX_\2;g' \
+        src/lyxlength.C
+    %{l_shtool} subst \
+        -e 's;\([ \t]*\)PC[ \t]*,;\1LYX_PC,;g' \
+        -e 's;\([ \t]*\)SP[ \t]*,;\1LYX_SP,;g' \
+        src/lyxlength.h
+    %{l_shtool} subst \
+        -e 's;\(test -f xfonts/PSres.upr.*\);\1 || true;g' \
+        lib/Makefile.in
 
 %build
     x11_bin=`%{l_prefix}/etc/rc --query x11_bindir`
@@ -136,7 +145,7 @@ AutoReqProv:  no
 
 %install
     ( cd lyx-%{V_lyx}
-      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
       strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     ) || exit 1
 
