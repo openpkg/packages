@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      LGPL
 Version:      0.6.1
-Release:      20030120
+Release:      20030123
 
 #   list of sources
 Source0:      http://download.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz
@@ -66,7 +66,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
