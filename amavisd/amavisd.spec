@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20030508
+Release:      20030613
 
 #   package options
 %option       with_milter no
@@ -56,8 +56,8 @@ PreReq:       OpenPKG, openpkg >= 20030103, perl
 PreReq:       perl-net, perl-util, perl-mail, perl-time
 PreReq:       perl-sys, perl-comp, perl-conv, spamassassin
 %if "%{with_milter}" == "yes"
-BuildPreReq:  sendmail, sendmail::with_milter
-PreReq:       sendmail, sendmail::with_milter
+BuildPreReq:  sendmail, sendmail::with_milter = yes
+PreReq:       sendmail, sendmail::with_milter = yes
 %endif
 AutoReq:      no
 AutoReqProv:  no
