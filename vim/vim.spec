@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.1
 %define       V_vs  61
-%define       V_pl  200
+%define       V_pl  206
 
 #   package options
 %ifndef       with_x11
@@ -43,7 +43,7 @@ Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20020928
+Release:      20021001
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src1.tar.gz
@@ -53,7 +53,12 @@ Source3:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-rt2.tar.gz
 Source6:      rc.vim
 Patch1:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.1-100.gz
 Patch2:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.101-200.gz
-#Patch201:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.201
+Patch201:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.201
+Patch202:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.202
+Patch203:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.203
+Patch204:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.204
+Patch205:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.205
+Patch206:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.206
 
 #   build information
 Prefix:       %{l_prefix}
@@ -87,12 +92,12 @@ AutoReqProv:  no
     %{l_patch} -p0 -E -t -s >/dev/null 2>&1 || true
     %{l_gzip} -d -c $RPM_SOURCE_DIR/%{V_vl}.101-200.gz |\
     %{l_patch} -p0 -E -t -s >/dev/null 2>&1 || true
-    #i=201
-    #while [ $i -le %{V_pl} ]; do
-    #    cat $RPM_SOURCE_DIR/%{V_vl}.`echo $i | awk '{ printf("%03d", $0); }'` |\
-    #    %{l_patch} -p0 -E -t -s >/dev/null 2>&1 || true
-    #    i=`expr $i + 1`
-    #done
+    i=201
+    while [ $i -le %{V_pl} ]; do
+        cat $RPM_SOURCE_DIR/%{V_vl}.`echo $i | awk '{ printf("%03d", $0); }'` |\
+        %{l_patch} -p0 -E -t -s >/dev/null 2>&1 || true
+        i=`expr $i + 1`
+    done
 
 %build
     ( cd vim%{V_vs}/src
