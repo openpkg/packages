@@ -1,0 +1,16 @@
+Index: Include/pyport.h
+--- Include/pyport.h.orig	2004-06-05 18:34:53.146935009 +0200
++++ Include/pyport.h	2004-06-05 18:34:58.681503403 +0200
+@@ -238,8 +238,12 @@
+  * config to #define Py_HUGE_VAL to something that works on your platform.
+  */
+ #ifndef Py_HUGE_VAL
++#if defined (__SVR4) && defined (__sun)
++#define Py_HUGE_VAL HUGE
++#else
+ #define Py_HUGE_VAL HUGE_VAL
+ #endif
++#endif
+ 
+ /* Py_OVERFLOWED(X)
+  * Return 1 iff a libm function overflowed.  Set errno to 0 before calling

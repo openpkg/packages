@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.3.4
-Release:      20040527
+Release:      20040605
 
 #   list of sources
 Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tgz
+Patch0:       python.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,6 +69,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n Python-%{version}
+    %patch -p0
     %{l_shtool} subst \
         -e 's;-O3;-O2;g' \
         -e 's;\(SunOS.*case \)\$CC\( in\);\1gcc\2;' \
