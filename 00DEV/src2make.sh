@@ -1,8 +1,9 @@
 #!/bin/sh
 ./src2make \
     --prefix=/cw \
-    --srcdir=/e/openpkg/REL/SRC \
-    --dstdir=/e/openpkg/REL/BIN \
+    --srcdir=$HOME/work/openpkg/PKG/SRC \
+    --dstdir=$HOME/work/openpkg/PKG/BIN \
     --tmpdir=/tmp/openpkg.$USER \
     --outdir=. \
     --verbose
+
