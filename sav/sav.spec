@@ -24,8 +24,9 @@
 ##
 
 #   package version
-%define       V_engine 2.18
-%define       V_ides   3.79
+%define       V_engine   2.18
+%define       V_ides_maj 3
+%define       V_ides_min 79
 
 #   package information
 Name:         sav
@@ -37,7 +38,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      Commercial/Free-Trial
-Version:      %{V_engine}.%{V_ides}
+Version:      %{V_engine}.%{V_ides_maj}%{V_ides_min}
 Release:      20040302
 
 #   list of sources
@@ -68,7 +69,7 @@ AutoReqProv:  no
 %track
     prog sav:ides = {
         comment   = "thl: vcheck url for tracking only; download url see spec, look for vdl-...dat in tarball"
-        version   = 378
+        version   = %{V_ides_maj}%{V_ides_min}
         url       = http://www.sophos.com/downloads/ide/
         regex     = (__VER__)_ides.zip
     }
@@ -151,7 +152,7 @@ AutoReqProv:  no
 
     #   install virus description and identity files
     %{l_shtool} install -c -m 644 \
-        sav-install/vdl-%{V_ides}.dat \
+        sav-install/vdl-%{V_ides_maj}.%{V_ides_min}.dat \
         $RPM_BUILD_ROOT%{l_prefix}/var/sav/data/vdl.dat
     %{l_shtool} install -c -m 644 \
         sav-install/vdl*.vdb \
