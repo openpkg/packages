@@ -36,7 +36,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      Commercial
 Version:      %{V_real}
-Release:      20021003
+Release:      20030114
 
 #   list of sources
 Source0:      ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/linux-%{V_comp}.tar.gz
@@ -73,6 +73,12 @@ AutoReqProv:  no
         *-freebsd* )
             tarball="%{SOURCE linux-%{V_comp}.tar.gz}"
             shell="/compat/linux/bin/sh"
+            if [ ! -f $shell ]; then
+                ( echo "The Linux ABI base system is not installed under /compat/linux/."
+                  echo "Please install the FreeBSD port/package linux_base, first."
+                ) | %{l_rpmtool} msg -b -t error
+                exit 1
+            fi
             ;;
         *-linux* )
             tarball="%{SOURCE linux-%{V_comp}.tar.gz}"
@@ -89,6 +95,7 @@ AutoReqProv:  no
     %{l_gzip} -c -d $tarball | %{l_tar} xf -
 
     #   perform the standard installation procedure
+    chmod u+w INSTALL
     %{l_shtool} subst -e 's;Linux);Linux|FreeBSD);' INSTALL
     PAGER="cat"
     export PAGER
