@@ -74,7 +74,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n freevrrpd-%{version}
-    exit 0
     %patch -p0
 
 %build
