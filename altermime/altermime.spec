@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      0.3.5
-Release:      20041011
+Version:      0.3.6
+Release:      20050327
 
 #   list of sources
 Source0:      http://www.pldaniels.com/altermime/altermime-%{version}.tar.gz
