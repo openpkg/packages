@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      LGPL+QPL
-Version:      3.05
-Release:      20020731
+Version:      3.06
+Release:      20020821
 
 #   list of sources
-Source0:      ftp://ftp.inria.fr/lang/caml-light/ocaml-%{version}.tar.gz
+Source0:      ftp://ftp.inria.fr/lang/caml-light/ocaml-%{version}/ocaml-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
