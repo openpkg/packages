@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl_ldap    0.30
+%define       V_perl_ldap    0.31
 
 #   package information
 Name:         perl-ldap
@@ -35,8 +35,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031018
-Release:      20031018
+Version:      20040101
+Release:      20040101
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/perl-ldap-%{V_perl_ldap}.tar.gz
