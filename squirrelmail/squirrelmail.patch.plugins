@@ -2,45 +2,25 @@ Index: etc/squirrelmail/config.php
 diff -Nau etc/squirrelmail/config.php.orig etc/squirrelmail/config.php
 --- etc/squirrelmail/config.php.orig	2005-03-16 13:02:25 +0100
 +++ etc/squirrelmail/config.php	2005-03-16 12:31:51 +0100
-@@ -88,6 +88,17 @@
+@@ -89,6 +89,18 @@
  $plugins[13] = 'squirrel_logger';
  $plugins[14] = 'translate';
  
 +$plugins[15] = 'addgraphics';
-+$plugins[16] = 'check_quota';
-+$plugins[17] = 'chg_sasl_passwd';
-+$plugins[18] = 'folder_sizes';
-+$plugins[19] = 'gpg';
-+$plugins[20] = 'ldifimport';
-+$plugins[21] = 'pupdate';
-+$plugins[22] = 'show_user_and_ip';
-+$plugins[23] = 'smallcal';
-+$plugins[24] = 'vkeyboard';
++$plugins[16] = 'avelsieve';
++$plugins[17] = 'check_quota';
++$plugins[18] = 'chg_sasl_passwd';
++$plugins[19] = 'folder_sizes';
++$plugins[20] = 'gpg';
++$plugins[21] = 'ldifimport';
++$plugins[22] = 'pupdate';
++$plugins[23] = 'show_user_and_ip';
++$plugins[24] = 'smallcal';
++$plugins[25] = 'vkeyboard';
 +
  /* NOP, for patch line placeholder (avoids fuzz) */
  $theme_css = '';
  $theme_default = 0;
-Index: share/squirrelmail/plugins/gpg/gpg_local_prefs.txt
-diff -Nau share/squirrelmail/plugins/gpg/gpg_local_prefs.txt.orig share/squirrelmail/plugins/gpg/gpg_local_prefs.txt.php
---- share/squirrelmail/plugins/gpg/gpg_local_prefs.txt.orig	2005-03-17 13:05:32.171844020 +0100
-+++ share/squirrelmail/plugins/gpg/gpg_local_prefs.txt	2005-03-17 13:06:31.730254296 +0100
-@@ -4,7 +4,7 @@
- #
- # $Id: squirrelmail.patch.plugins,v 1.3 2005/03/20 16:06:38 ms Exp $
- #
--path_to_gpg=/usr/bin/gpg 
-+path_to_gpg=@l_prefix@/bin/gpg 
- allowprivatekeys=true 
- allowkeygeneration=true
- systemkeyring=false
-@@ -14,6 +14,6 @@
- maxfilesize=100000
- allowpassphrasecaching=false
- insecure_mem_warning=1
--default_keystrength=1024
-+default_keystrength=2048
- default_keyexpires=2y
- debug=0
 Index: share/squirrelmail/plugins/gpg/setup.php
 diff -Nau share/squirrelmail/plugins/gpg/setup.php.orig share/squirrelmail/plugins/gpg/setup.php
 --- share/squirrelmail/plugins/gpg/setup.php.orig	2005-03-18 12:01:39.398171000 +0100

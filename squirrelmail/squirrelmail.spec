@@ -27,13 +27,14 @@
 %define       V_sqmail              1.4.4
 %define       V_locale              20050308
 %define       V_plugin_compat       1.3
+%define       V_plugin_logger       1.4.0-1.0.6
 %define       V_plugin_addgraphics  2.3-1.0.3
+%define       V_plugin_avelsieve    1.0.1
 %define       V_plugin_saslpwd      1.4.1-1.4
 %define       V_plugin_checkquota   1.4-1.2.7
 %define       V_plugin_foldersize   1.4-1.4
 %define       V_plugin_gnupg        2.0.1-1.4.2
 %define       V_plugin_ldif         1.4-1.2.x
-%define       V_plugin_logger       1.4.0-1.0.6
 %define       V_plugin_update       0.7-1.4.2
 %define       V_plugin_userip       3.2-1.2.2
 %define       V_plugin_smallcal     0.8-1.2.3
@@ -50,7 +51,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_sqmail}
-Release:      20050320
+Release:      20050322
 
 #   package options
 %option       with_plugins  no
@@ -61,20 +62,21 @@ Source1:      http://osdn.dl.sourceforge.net/squirrelmail/all_locales-%{V_sqmail
 Source2:      http://www.squirrelmail.org/plugins/compatibility-%{V_plugin_compat}.tar.gz
 Source3:      http://www.squeaksoft.com/products/SquirrelLogger/squirrel_logger.%{V_plugin_logger}.tar.gz
 Source4:      http://www.squirrelmail.org/plugins/addgraphics-%{V_plugin_addgraphics}.tar.gz
-Source5:      http://www.squirrelmail.org/plugins/chg_sasl_passwd-%{V_plugin_saslpwd}.tar.gz
-Source6:      http://www.squirrelmail.org/plugins/check_quota-%{V_plugin_checkquota}.tar.gz
-Source7:      http://www.squirrelmail.org/plugins/folder_sizes.%{V_plugin_foldersize}.tar.gz
-Source8:      http://www.squirrelmail.org/plugins/gpg.%{V_plugin_gnupg}.tar.gz
-Source9:      http://www.squirrelmail.org/plugins/ldifimport-%{V_plugin_ldif}.tar.gz
-Source10:     http://www.squirrelmail.org/plugins/pupdate.%{V_plugin_update}.tar.gz
-Source11:     http://www.squirrelmail.org/plugins/show_user_and_ip-%{V_plugin_userip}.tar.gz
-Source12:     http://www.squirrelmail.org/plugins/smallcal-%{V_plugin_smallcal}.tar.gz
-Source13:     http://www.squirrelmail.org/plugins/vkeyboard-%{V_plugin_vkeyboard}.tar.gz
-Source14:     config.php
-Source15:     defprefs.txt
-Source16:     opkg_large.png
-Source17:     opkg_small.png
-Source18:     rc.squirrelmail
+Source5:      http://email.uoa.gr/download/squirrelmail/avelsieve/avelsieve-%{V_plugin_avelsieve}.tar.gz
+Source6:      http://www.squirrelmail.org/plugins/chg_sasl_passwd-%{V_plugin_saslpwd}.tar.gz
+Source7:      http://www.squirrelmail.org/plugins/check_quota-%{V_plugin_checkquota}.tar.gz
+Source8:      http://www.squirrelmail.org/plugins/folder_sizes.%{V_plugin_foldersize}.tar.gz
+Source9:      http://www.squirrelmail.org/plugins/gpg.%{V_plugin_gnupg}.tar.gz
+Source10:     http://www.squirrelmail.org/plugins/ldifimport-%{V_plugin_ldif}.tar.gz
+Source11:     http://www.squirrelmail.org/plugins/pupdate.%{V_plugin_update}.tar.gz
+Source12:     http://www.squirrelmail.org/plugins/show_user_and_ip-%{V_plugin_userip}.tar.gz
+Source13:     http://www.squirrelmail.org/plugins/smallcal-%{V_plugin_smallcal}.tar.gz
+Source14:     http://www.squirrelmail.org/plugins/vkeyboard-%{V_plugin_vkeyboard}.tar.gz
+Source15:     config.php
+Source16:     defprefs.txt
+Source17:     opkg_large.png
+Source18:     opkg_small.png
+Source19:     rc.squirrelmail
 Patch0:       squirrelmail.patch
 Patch1:       squirrelmail.patch.plugins
 
@@ -124,6 +126,11 @@ AutoReqProv:  no
         version   = %{V_plugin_addgraphics}
         url       = http://www.squirrelmail.org/plugins/
         regex     = addgraphics-(__VER__)\.tar\.gz
+    }
+    prog squirrelmail:avelsieve = {
+        version   = %{V_plugin_avelsieve}
+        url       = http://email.uoa.gr/download/squirrelmail/avelsieve/
+        regex     = avelsieve-(__VER__)\.tar\.gz
     }
     prog squirrelmail:saslpwd = {
         version   = %{V_plugin_saslpwd}
@@ -189,11 +196,12 @@ AutoReqProv:  no
     %setup -q -D -T -a 11 -n squirrelmail
     %setup -q -D -T -a 12 -n squirrelmail
     %setup -q -D -T -a 13 -n squirrelmail
+    %setup -q -D -T -a 14 -n squirrelmail
 
     #   move additional plugins where other are already placed
-    for plug in addgraphics check_quota chg_sasl_passwd \
-                folder_sizes gpg ldifimport pupdate \
-                show_user_and_ip smallcal vkeyboard; do
+    for plug in addgraphics avelsieve check_quota chg_sasl_passwd \
+                folder_sizes gpg ldifimport pupdate show_user_and_ip \
+                smallcal vkeyboard; do
         mv $plug squirrelmail-%{V_sqmail}/plugins
     done
 %endif
@@ -304,12 +312,6 @@ AutoReqProv:  no
         cp -pf chg_sasl_passwd/config.php.sample chg_sasl_passwd/config.php
         cp -pf show_user_and_ip/config.php.sample show_user_and_ip/config.php
         %{l_shtool} install -c -m 644 \
-            -e "s;\(\$vkeyboard_msgsize.*\)'medium';\1'x-small';" \
-            -e "s;\(\$vkeyboard_layout.*\)'us_english';\1'portuguese_abnt2';" \
-            -e "s;\(\$vkeyboard_height.*\)'250';\1'270';" \
-            vkeyboard/config.php.sample \
-            vkeyboard/config.php
-        %{l_shtool} install -c -m 644 \
             -e "s;sm_logo\.png;opkg_small.png;" \
             -e "s;SquirrelMail Logo;OpenPKG Logo;" \
             -e "s;www\.squirrelmail\.org;www.openpkg.org;" \
@@ -318,10 +320,24 @@ AutoReqProv:  no
             addgraphics/config.php.typical.one.domain \
             addgraphics/config.php
         %{l_shtool} install -c -m 644 \
+            -e 's/^\(\$preferred_mech =\).*/\1 "PLAIN LOGIN CRAM-MD5 DIGEST-MD5";/' \
+            -e 's/^\(\$startitems =\).*/\1 4;/' \
+            avelsieve/config_sample.php \
+            avelsieve/config.php
+        %{l_shtool} subst \
+            -e 's;\(path_to_gpg=\)/usr/bin/gpg.*;\1%{l_prefix}/bin/gpg;' \
+            gpg/gpg_local_prefs.txt
+        %{l_shtool} install -c -m 644 \
             -e 's;\(adminusername = "\)[^"]*;\1%{l_musr};' \
             -e 's;corehide = 1;corehide = 0;' \
             pupdate/config.php.sample \
             pupdate/config.php
+        %{l_shtool} install -c -m 644 \
+            -e "s;\(\$vkeyboard_msgsize.*\)'medium';\1'x-small';" \
+            -e "s;\(\$vkeyboard_layout.*\)'us_english';\1'portuguese_abnt2';" \
+            -e "s;\(\$vkeyboard_height.*\)'250';\1'270';" \
+            vkeyboard/config.php.sample \
+            vkeyboard/config.php
         %{l_shtool} install -c -m 644 \
             %{SOURCE opkg_small.png} \
             $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/images/
@@ -369,6 +385,7 @@ AutoReqProv:  no
         '%config %{l_prefix}/share/squirrelmail/plugins/squirrelspell/sqspell_config.php' \
 %if "%{with_plugins}" == "yes"
         '%config %{l_prefix}/share/squirrelmail/plugins/addgraphics/config.php' \
+        '%config %{l_prefix}/share/squirrelmail/plugins/avelsieve/config.php' \
         '%config %{l_prefix}/share/squirrelmail/plugins/check_quota/config.php' \
         '%config %{l_prefix}/share/squirrelmail/plugins/chg_sasl_passwd/config.php' \
         '%config %{l_prefix}/share/squirrelmail/plugins/folder_sizes/folder_sizes_config.php' \
