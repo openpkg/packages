@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      2.2.1
-Release:      20050221
+Release:      20050223
 
 #   package option
 %option       with_fsl  yes

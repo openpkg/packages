@@ -25,3 +25,26 @@ Index: axfr.c
  				log_msg(LOG_ERR, "checking %s", axfr_daemon);
  				if (!hosts_access(&request)) {
  #endif /* AXFR_DAEMON_PREFIX */
+Index: tsig.c
+--- tsig.c.orig	2005-01-17 16:35:54.000000000 +0100
++++ tsig.c	2005-02-23 16:19:36.487025139 +0100
+@@ -249,11 +249,19 @@
+ 		time_t clock;
+ 
+ 		clock = (time_t) current_time;
++#ifdef __sun__
++		ctime_r(&clock, current_time_text, sizeof(current_time_text));
++#else
+ 		ctime_r(&clock, current_time_text);
++#endif
+ 		current_time_text[24] = '\0';
+ 
+ 		clock = (time_t) signed_time;
++#ifdef __sun__
++		ctime_r(&clock, signed_time_text, sizeof(signed_time_text));
++#else
+ 		ctime_r(&clock, signed_time_text);
++#endif
+ 		signed_time_text[24] = '\0';
+ 
+ #if 0				/* XXX */
