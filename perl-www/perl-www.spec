@@ -42,7 +42,7 @@
 %define       V_cgi_session          3.95
 %define       V_cgi_session_sqlite   1.0
 %define       V_cgi_paramcomposite   0.02
-%define       V_cgi_gurumeditation   0.04
+%define       V_cgi_gurumeditation   0.05
 %define       V_fcgi                 0.67
 %define       V_rpc_xml              0.57
 %define       V_soap_lite            0.60a
