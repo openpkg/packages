@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Shell
 License:      AT&T
 Version:      %{V_pkg}
-Release:      20040314
+Release:      20040615
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
@@ -94,6 +94,12 @@ Conflicts:    pdksh
             %{l_shtool} subst \
                 -e '/^exec.*-o ksh/s/\(\${mam_libm}\)/\1 -ldll/' \
                 src/cmd/ksh93/Mamfile
+            ;;
+        sparc64-netbsd* )
+            %{l_shtool} subst \
+                -e '/^probe_pic=/s/-fpic/-fPIC -fpic/' \
+                -e '/^probe_PIC=/s/-fpic -fPIC/-fPIC -fpic/' \
+                src/cmd/INIT/make.probe
             ;;
     esac
     ./bin/package "read" || true
