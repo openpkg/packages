@@ -33,10 +33,11 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.8a
-Release:      20030801
+Release:      20030822
 
 #   package options
 %option       with_pam  no
+%option       with_swat no
 
 #   list of sources
 Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.gz
@@ -137,9 +138,12 @@ AutoReqProv:  no
            $RPM_BUILD_ROOT%{l_prefix}/libexec/samba/$file
     done
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/samba/using_samba
+%if "%{with_swat}" != "yes"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/samba/help
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/samba/images
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/samba/include
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/sbin/swat
+%endif
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/samba/* >/dev/null 2>&1 || true
