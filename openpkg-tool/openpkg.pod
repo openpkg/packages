@@ -252,12 +252,12 @@ The package exists in the repository but isn't required yet.
 =item B<-P> I<priv-cmd>
 
 Command prefix to use for install commands that require elevated
-privileges. The most common tool for this is sudo(1).
+privileges. The most common tool for this is sudo(8).
 
 =item B<-N> I<non-priv-cmd>
 
 Command prefix to use for install commands that do not require elevated
-privileges. The most common tool for this is sudo(1).
+privileges. The most common tool for this is sudo(8).
 
 =item B<-p> I<platform>
 
@@ -305,14 +305,14 @@ Parallel execution of B<openpkg build> causes undefined effects.
 
 =head1 SEE ALSO
 
-rpm(1), sudo(1)
+rpm(8), sudo(8)
 
 =head1 HISTORY
 
 The B<openpkg index> and B<openpkg build> command
 was invented in November 2002 by I<Michael van Elst>
 E<lt>mlelstv@dev.de.cw.netE<gt> under contract with I<Cable & Wireless
-Germany> E<lt>http://www.cw.com/deE<gt> for use inside the B<OpenPKG>
+Germany> E<lt>http://www.cw.com/de/E<gt> for use inside the B<OpenPKG>
 project E<lt>http://www.openpkg.org/E<gt>.
 
 =head1 AUTHORS
