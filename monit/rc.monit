@@ -32,7 +32,7 @@
     rcService monit enable yes || exit 0
     @l_prefix@/bin/monit >/dev/null
 
-%stop -p 900 -u @l_susr@
+%stop -p 100 -u @l_susr@
     rcService monit enable yes || exit 0
     @l_prefix@/bin/monit quit
 

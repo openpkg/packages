@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      4.4
-Release:      20041011
+Release:      20041207
 
 #   package options
 %option       with_fsl   yes

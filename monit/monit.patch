@@ -132,3 +132,33 @@ Index: process/sysdep_LINUX.c
  #include "monitor.h"
  #include "process.h"
  #include "process_sysdep.h"
+Index: monitor.h
+--- monitor.h.orig	2004-09-10 21:13:58 +0200
++++ monitor.h	2004-12-07 18:54:11 +0100
+@@ -71,6 +71,7 @@
+ #define MYPIDMASK          0122
+ #define MYPIDDIR           PIDDIR
+ #define MYPIDFILE          "monit.pid"
++#define MYSTATEDIR         PIDDIR
+ #define MYSTATEFILE        "monit.state"
+ 
+ #define LOCALHOST          "localhost"
+Index: files.c
+--- files.c.orig	2004-12-07 18:51:17 +0100
++++ files.c	2004-12-07 18:55:04 +0100
+@@ -102,7 +102,15 @@
+   /* Set the location of the programs state file */
+   if(Run.statefile == NULL) {
+ 
++    if(! getuid()) {
++
++      snprintf(statefile, STRLEN, "%s/%s", MYSTATEDIR, MYSTATEFILE);
++
++    } else {
++
+     snprintf(statefile, STRLEN, "%s/.%s", Run.Env.home, MYSTATEFILE);
++
++    }
+     
+     Run.statefile= xstrdup(statefile);
+ 
