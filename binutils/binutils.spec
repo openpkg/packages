@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Utility
 License:      GPL
 Version:      2.13
-Release:      20020806
+Release:      20020807
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -78,6 +78,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/standards.info
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
