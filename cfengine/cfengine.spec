@@ -35,8 +35,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      2.1.1
-Release:      20040207
+Version:      2.1.3
+Release:      20040213
 
 #   package options
 %option       with_fsl  yes
@@ -81,6 +81,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPLAGS="%{l_cppflags}" \
@@ -91,16 +92,22 @@ AutoReqProv:  no
         --with-berkeleydb=%{l_prefix} \
         --with-openssl=%{l_prefix} \
         --with-workdir=%{l_prefix}/var/cfengine
+
+    #   build package
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install package
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/cfengine
+        $RPM_BUILD_ROOT%{l_prefix}/var/cfengine \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
+        $RPM_BUILD_ROOT%{l_prefix}/info
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/share/cfengine/doc
+    %{l_shtool} install -c -m 644 \
+        doc/*.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+    %{l_shtool} install -c -m 644 \
+        doc/*.info* $RPM_BUILD_ROOT%{l_prefix}/info/
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
 
     #   install run-command script
