@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_major 3.1.1
-%define       V_short 3.1.1
-%define       V_long  3.1.1
+%define       V_major        3.1.1
+%define       V_short        3.1.1
+%define       V_long         3.1.1
 
 #   package options
 %ifndef       with_cxx
@@ -36,7 +36,7 @@
 %define       with_optimize  yes
 %endif
 %ifndef       with_binutils
-%define       with_binutils  yes
+%define       with_binutils  %(sh %{SOURCE gcc.sh} require-binutils %{l_target})
 %endif
 
 #   package information
@@ -53,6 +53,7 @@ Release:      20020808
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_long}/gcc-%{V_long}.tar.bz2
+Source1:      gcc.sh
 Patch0:       gcc.patch
 
 #   build information
