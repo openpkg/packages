@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      GPL
 Version:      5.5.6
-Release:      20030824
+Release:      20030904
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       autogen.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, guile, libtool, texinfo, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, guile, libtool, texinfo, make, gzip
 PreReq:       OpenPKG, openpkg >= 20020206, guile
 AutoReq:      no
 AutoReqProv:  no
