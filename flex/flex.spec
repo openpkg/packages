@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20040212
+Release:      20040319
 
 #   package options
 %option       with_beta  yes
@@ -88,10 +88,14 @@ AutoReqProv:  no
 %endif
 
 %build
+    CFLAGS="%{l_cflags -O}"
+    case "%{l_platform -t}" in
+       *-sunos*    ) CFLAGS="$CFLAGS -DNOTOUCHSTDIO" ;;
+    esac
     #   configure and build Flex (stable version)
     ( cd flex-%{V_release_maj}
       CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
+      CFLAGS="$CFLAGS" \
       ./configure \
           --prefix=$RPM_BUILD_ROOT%{l_prefix}
       %{l_make} %{l_mflags}
@@ -101,7 +105,7 @@ AutoReqProv:  no
 %if "%{with_beta}" == "yes"
     ( cd flex-%{V_beta}
       CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
+      CFLAGS="$CFLAGS" \
       HELP2MAN=`type -P true` \
       ./configure \
           --prefix=%{l_prefix} \
