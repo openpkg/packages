@@ -1,0 +1,10 @@
+--- src/keyserver.c.orig	Tue Jan 21 23:32:35 2003
++++ src/keyserver.c	Sun Feb  2 11:07:54 2003
+@@ -24,6 +24,7 @@
+ #endif
+ #include <stdio.h>
+ #ifdef HAVE_NETDB_H
++# include <sys/types.h>
+ # include <sys/socket.h>
+ # include <netinet/in.h>
+ # include <arpa/inet.h>
