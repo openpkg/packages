@@ -1,0 +1,10 @@
+--- src/server.c.orig	Wed Oct  2 15:37:29 2002
++++ src/server.c	Wed Oct  2 15:37:21 2002
+@@ -124,6 +124,7 @@
+ #include <sys/ioctl.h>
+ #include <netinet/in.h>
+ #include <arpa/inet.h>
++#include <termio.h>
+ #include <netdb.h>
+ #endif
+ 
