@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      RIPE NCC
 Version:      3.72
-Release:      20031128
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/tools/asused-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source1:      asused.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-openpkg
+BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-openpkg >= 20040126
 PreReq:       OpenPKG, openpkg >= 20030103, perl
 AutoReq:      no
 AutoReqProv:  no
@@ -60,13 +60,13 @@ AutoReqProv:  no
 %install
     #   install program
     rm -rf $RPM_BUILD_ROOT
-    %{l_prefix}/bin/perl-openpkg prolog
-    %{l_prefix}/bin/perl-openpkg install
+    %{l_prefix}/bin/perl-openpkg prepare
 
     #   install manual page
-    eval `%{l_prefix}/bin/perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-    %{l_prefix}/bin/pod2man $RPM_BUILD_ROOT$installsitelib/asused.pod >asused.1
-    rm -f $RPM_BUILD_ROOT$installsitelib/asused.pod
+    %{l_prefix}/bin/perl-openpkg configure build install
+    eval `%{l_prefix}/bin/perl -V:installarchlib -V:installprivlib -V:installvendorarch -V:installvendorlib`
+    %{l_prefix}/bin/pod2man $RPM_BUILD_ROOT$installvendorlib/asused.pod >asused.1
+    rm -f $RPM_BUILD_ROOT$installvendorlib/asused.pod
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 644 \
@@ -85,23 +85,13 @@ AutoReqProv:  no
         %{SOURCE asused.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/ripe-asused/
 
     #   post-processing of installation tree
-    %{l_prefix}/bin/perl-openpkg epilog
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%config %{l_prefix}/etc/ripe-asused/*' \
-        '%not %dir %{l_prefix}/lib/perl' \
-        '%not %dir %{l_prefix}/lib/perl/*' \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto"
+        %{l_files_std} `cat perl-openpkg-files` \
+        '%config %{l_prefix}/etc/ripe-asused/*'
 
 %files -f files
 

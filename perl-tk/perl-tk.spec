@@ -64,8 +64,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20040114
-Release:      20040114
+Version:      20040126
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
@@ -102,8 +102,8 @@ Source29:     http://www.cpan.org/modules/by-module/Tk/Tk-WorldCanvas-%{V_tk_wor
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030709, perl, perl-openpkg, X11, tiff, jpeg, png, zlib
-PreReq:       OpenPKG, openpkg >= 20030709, perl, perl-openpkg, X11, tiff, jpeg, png, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20030709, perl, perl-openpkg >= 20040126, X11, tiff, jpeg, png, zlib
+PreReq:       OpenPKG, openpkg >= 20030709, perl, perl-openpkg >= 20040126, X11, tiff, jpeg, png, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -175,15 +175,7 @@ AutoReqProv:  no
 %build
 
 %install
-    #   perform common prolog operations
-    %{l_prefix}/bin/perl-openpkg prolog
-
-    #   build Tk
-    ( cd Tk-%{V_tk}
-      %{l_prefix}/bin/perl-openpkg install \
-          X11INC=`%{l_prefix}/etc/rc --query x11_incdir` \
-          X11LIB=`%{l_prefix}/etc/rc --query x11_libdir`
-    ) || exit $?
+    %{l_prefix}/bin/perl-openpkg prepare
 
     #   build Tk::TIFF
     ( cd Tk-TIFF-%{V_tk_tiff}
@@ -191,53 +183,40 @@ AutoReqProv:  no
           -e 's;-I/usr/local/include;%{l_cppflags tiff .};' \
           -e 's;-L/usr/local/lib;%{l_ldflags};' \
           Makefile.PL
-      %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
 
-    #   build Tk::JPEG
-    ( cd Tk-JPEG-%{V_tk_jpeg}
-      %{l_prefix}/bin/perl-openpkg install
-    ) || exit $?
-
-    #   build Tk::PNG
-    ( cd Tk-PNG-%{V_tk_png}
-      %{l_shtool} subst \
-          -e 's;-I/usr/local/include;%{l_cppflags};' \
-          -e 's;-lpng -lz;%{l_ldflags} -lpng -lz;' \
-          Makefile.PL
-      %{l_prefix}/bin/perl-openpkg install
-    ) || exit $?
-
-    #   build remaining modules
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE5}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE6}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE7}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE9}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE10}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE11}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE13}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE14}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE15}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE16}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE17}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE18}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE19}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE20}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE21}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE22}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE23}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE24}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE25}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE26}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE27}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE28}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE29}
-
-    #   perform common epilog operations
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE3}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE4}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE5}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE6}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE7}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE8}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE12} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE13} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE14} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE15} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE16} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE17} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE18} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE19} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE20} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE21} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE22} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE23} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE24} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE25} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE26} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE27} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE28} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE29} configure build install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

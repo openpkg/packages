@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031216
+Release:      20040126
 
 #   package options
 %option       with_perl   no
@@ -120,20 +120,11 @@ AutoReqProv:  no
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
 %if "%{with_perl}" == "yes"
-    ( cd PerlMagick
-      %{l_shtool} mkdir -f -p -m 755 \
-          $RPM_BUILD_ROOT%{l_prefix}/lib/perl
-      %{l_shtool} subst \
-          -e "s;\\(-L\\%{l_prefix}/lib\\);-L$RPM_BUILD_ROOT%{l_prefix}/lib \\1;g" \
-          -e "s;\\(-I\\%{l_prefix}/include\\);-I$RPM_BUILD_ROOT%{l_prefix}/include \\1;g" \
-          Makefile.PL
-      %{l_prefix}/bin/perl Makefile.PL \
-          PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
-          PERL=%{l_prefix}/bin/perl \
-          FULLPERL=%{l_prefix}/bin/perl
-      %{l_make} %{l_mflags}
-      %{l_make} %{l_mflags} install
-    ) || exit $?
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d PerlMagick configure build install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
 %endif
 
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
@@ -149,26 +140,9 @@ AutoReqProv:  no
       rm -f lib/libMagick.la
     ) || exit $?
 
-%if "%{with_perl}" != "yes"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
+        %{l_files_std} `cat perl-openpkg-files` \
         "%not %dir %{l_prefix}/lib/pkgconfig"
-%else
-    eval `%{l_prefix}/bin/perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/perl' \
-        '%not %dir %{l_prefix}/lib/perl/*' \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto" \
-        "%not %dir %{l_prefix}/lib/pkgconfig"
-%endif
 
 %files -f files
 

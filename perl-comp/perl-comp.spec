@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20040119
-Release:      20040119
+Version:      20040126
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Zlib-%{V_compress_zlib}.tar.gz
@@ -50,8 +50,8 @@ Source3:      http://www.cpan.org/modules/by-module/IO/IO-Zlib-%{V_io_zlib}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20030708, perl, perl-openpkg
+BuildPreReq:  OpenPKG, openpkg >= 20030708, perl, perl-openpkg >= 20040126
+PreReq:       OpenPKG, openpkg >= 20030708, perl, perl-openpkg >= 20040126
 BuildPreReq:  bzip2, zlib, lzo
 PreReq:       bzip2, zlib, lzo
 AutoReq:      no
@@ -73,41 +73,19 @@ AutoReqProv:  no
 %build
 
 %install
-    #   perform common prolog operations
-    %{l_prefix}/bin/perl-openpkg prolog
-
-    #   build and install individual modules
-    ( cd Compress-Zlib-%{V_compress_zlib}
-      %{l_shtool} subst \
-          -e 's;ZLIB_LIB/zlib\.h;ZLIB_INCLUDE/zlib.h;g' \
-          Makefile.PL
-      %{l_shtool} subst \
-          -e 's;^\(BUILD_ZLIB[^=]*\)=.*;\1= False;' \
-          -e 's;^\(LIB[^=]*\)=.*;\1= %{l_prefix}/lib;' \
-          -e 's;^\(INCLUDE[^=]*\)=.*;\1= %{l_prefix}/include;' \
-          config.in
-      %{l_prefix}/bin/perl-openpkg install
-    ) || exit $?
+    %{l_prefix}/bin/perl-openpkg prepare
     ( cd Compress-LZO-%{V_compress_lzo}
       %{l_shtool} subst \
           -e 's:^#\($LZO_INCLUDE[^=]*\)=.*:\1= "%{l_cppflags lzo}";:' \
           -e 's:^#\($LZO_LIB[^=]*\)=.*:\1= "%{l_ldflags}";:' \
           Makefile.PL
-      %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
-    ( cd Compress-Bzip2-%{V_compress_bzip2}
-      %{l_shtool} subst \
-          -e 's:^#\($Bzip2_INCLUDE[^=]*\)=.*:\1= "%{l_cppflags}";:' \
-          -e 's:^#\($Bzip2_LIB[^=]*\)=.*:\1= "%{l_ldflags}";:' \
-          Makefile.PL
-      %{l_prefix}/bin/perl-openpkg install
-    ) || exit $?
-    ( cd IO-Zlib-%{V_io_zlib}
-      %{l_prefix}/bin/perl-openpkg install
-    ) || exit $?
-
-    #   perform common epilog operations
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE3}  configure build install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

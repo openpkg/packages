@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD-style
 Version:      3.17.1
-Release:      20031127
+Release:      20040126
 
 #   package options
 %option       with_perl   no
@@ -48,8 +48,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, flex, bison, sed, perl
 PreReq:       OpenPKG, openpkg >= 20020206
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl, perl-openpkg
-PreReq:       perl, perl-openpkg
+BuildPreReq:  perl, perl-openpkg >= 20040126
+PreReq:       perl, perl-openpkg >= 20040126
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -97,11 +97,10 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
 %if "%{with_perl}" == "yes"
-    ( cd perl/Spread
-      %{l_prefix}/bin/perl-openpkg prolog
-      %{l_prefix}/bin/perl-openpkg install
-      %{l_prefix}/bin/perl-openpkg epilog
-    ) || exit $?
+    %{l_prefix}/bin/perl-openpkg -d perl/Spread prepare configure build install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
 %endif
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/spread
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
@@ -121,28 +120,10 @@ AutoReqProv:  no
     #   install bogus log file, to avoid first time run failure
     touch -f $RPM_BUILD_ROOT%{l_prefix}/var/spread/spread.log
 
-%if "%{with_perl}" == "yes"
-    eval `%{l_prefix}/bin/perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        "%config %{l_prefix}/etc/spread/*" \
-        "%attr(0644,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/spread/spread.log" \
-        "%not %dir %{l_prefix}/lib/perl" \
-        "%not %dir %{l_prefix}/lib/perl/*" \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto"
-%else
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
+        %{l_files_std} `cat perl-openpkg-files` \
         "%config %{l_prefix}/etc/spread/*" \
         "%attr(0644,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/spread/spread.log"
-%endif
 
 %files -f files
 

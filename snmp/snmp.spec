@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD
 Version:      5.0.9
-Release:      20030907
+Release:      20040126
 
 #   package options
 %option       with_fsl      yes
@@ -100,7 +100,7 @@ AutoReqProv:  no
 
     #   adjust package to install Perl packages into RPM_BUILD_ROOT
     %{l_shtool} subst \
-        -e "s;perl Makefile.PL;perl Makefile.PL PERL=$perl FULLPERL=$perl PREFIX=${RPM_BUILD_ROOT}%{l_prefix} INSTALLDIRS=site;g" \
+        -e "s;perl Makefile.PL;perl Makefile.PL PERL=$perl FULLPERL=$perl PREFIX=${RPM_BUILD_ROOT}%{l_prefix} INSTALLDIRS=vendor;g" \
         -e 's/cd perl ; $(MAKE))/cd perl ; $(MAKE) pure_all)/g' \
         -e 's/cd perl ; $(MAKE) install/cd perl ; $(MAKE) pure_install/g' \
         Makefile.in
@@ -177,6 +177,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin/snmpinform
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/*  >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+%if "%{with_perl}" == "yes"
+    find ${RPM_BUILD_ROOT}${l_prefix} -name .packlist -print | xargs rm -f
+%endif
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \

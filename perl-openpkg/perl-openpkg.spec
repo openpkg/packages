@@ -25,24 +25,24 @@
 
 #   package information
 Name:         perl-openpkg
-Summary:      Perl Packaging Utility for OpenPKG
+Summary:      OpenPKG Perl Module Build Utility
 URL:          -
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PD
-Version:      20030718
-Release:      20030718
+Version:      20040126
+Release:      20040126
 
 #   list of sources
-Source0:      perl-openpkg.sh
+Source0:      perl-openpkg.pl
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, perl
-PreReq:       OpenPKG, openpkg >= 20030717, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030927, perl
+PreReq:       OpenPKG, openpkg >= 20030927, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,16 +53,26 @@ AutoReqProv:  no
 
 %prep
     %setup -T -c
+    cp %{SOURCE perl-openpkg.pl} .
 
 %build
+    %{l_prefix}/bin/pod2man \
+        --quotes=none \
+        --section=1 --center='OpenPKG Perl Module Build Utility' \
+        --release="`date '+%Y-%m-%d'`" --date='%{l_openpkg_release}' \
+        perl-openpkg.pl >perl-openpkg.1
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE perl-openpkg.sh} \
+        perl-openpkg.pl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/perl-openpkg
+    %{l_shtool} install -c -m 644 \
+        perl-openpkg.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

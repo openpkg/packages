@@ -1,8 +1,8 @@
 ##
 ##  rt.spec -- OpenPKG RPM Specification
-##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
-##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
-##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
+##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -47,7 +47,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20040121
+Release:      20040126
 
 #   package options
 %option       with_color_primary   336699
@@ -89,7 +89,7 @@ Patch0:       rt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, perl-openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, perl-openpkg >= 20040126
 BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text, perl-apache
 BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www
 BuildPreReq:  apache, apache::with_mod_perl = yes
@@ -185,39 +185,20 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
     #   perform common Perl prolog operations
-    rt=%{l_prefix}/libexec/rt
-    %{l_shtool} mkdir -f -p -m 755 ${RPM_BUILD_ROOT}$rt
-    %{l_prefix}/bin/perl-openpkg prolog
+    %{l_shtool} mkdir -f -p -m 755 ${RPM_BUILD_ROOT}%{l_prefix}/libexec/rt
+    %{l_prefix}/bin/perl-openpkg prepare
 
     #   install remaining prerequisite Perl modules which
     #   are not part of the OpenPKG perl-xxx packages.
-    %{l_prefix}/bin/perl-openpkg install \
-        -d Regexp-Common-%{V_regexp_common} \
-        -p ${RPM_BUILD_ROOT}$rt
-    %{l_prefix}/bin/perl-openpkg install \
-        -d Log-Dispatch-%{V_log_dispatch} \
-        -p ${RPM_BUILD_ROOT}$rt
-    %{l_prefix}/bin/perl-openpkg install \
-        -d Cache-Cache-%{V_cache_cache} \
-        -p ${RPM_BUILD_ROOT}$rt
-    %{l_prefix}/bin/perl-openpkg install \
-        -d HTML-Mason-%{V_html_mason} \
-        -p ${RPM_BUILD_ROOT}$rt
-    %{l_prefix}/bin/perl-openpkg install \
-        -d MLDBM-%{V_mldbm} \
-        -p ${RPM_BUILD_ROOT}$rt
-    %{l_prefix}/bin/perl-openpkg install \
-        -d HTML-Format-%{V_html_format} \
-        -p ${RPM_BUILD_ROOT}$rt
-    %{l_prefix}/bin/perl-openpkg install \
-        -d Locale-Maketext-Lexicon-%{V_locale_maketext_lexicon} \
-        -p ${RPM_BUILD_ROOT}$rt
-    %{l_prefix}/bin/perl-openpkg install \
-        -d Locale-Maketext-Fuzzy-%{V_locale_maketext_fuzzy} \
-        -p ${RPM_BUILD_ROOT}$rt
-
-    #   perform common Perl epilog operations
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg -d Regexp-Common-%{V_regexp_common}                     -l %{l_prefix}/libexec/rt configure build install
+    %{l_prefix}/bin/perl-openpkg -d Log-Dispatch-%{V_log_dispatch}                       -l %{l_prefix}/libexec/rt configure build install
+    %{l_prefix}/bin/perl-openpkg -d Cache-Cache-%{V_cache_cache}                         -l %{l_prefix}/libexec/rt configure build install
+    %{l_prefix}/bin/perl-openpkg -d HTML-Mason-%{V_html_mason}                           -l %{l_prefix}/libexec/rt configure build install
+    %{l_prefix}/bin/perl-openpkg -d MLDBM-%{V_mldbm}                                     -l %{l_prefix}/libexec/rt configure build install
+    %{l_prefix}/bin/perl-openpkg -d HTML-Format-%{V_html_format}                         -l %{l_prefix}/libexec/rt configure build install
+    %{l_prefix}/bin/perl-openpkg -d Locale-Maketext-Lexicon-%{V_locale_maketext_lexicon} -l %{l_prefix}/libexec/rt configure build install
+    %{l_prefix}/bin/perl-openpkg -d Locale-Maketext-Fuzzy-%{V_locale_maketext_fuzzy}     -l %{l_prefix}/libexec/rt configure build install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
 
     #   create installation file hierarchy
     %{l_shtool} mkdir -f -p -m 0755 \
@@ -334,10 +315,11 @@ AutoReqProv:  no
           -type f -print | xargs chmod a+r
     find $RPM_BUILD_ROOT%{l_prefix}/libexec/rt \
           -type d -print | xargs chmod 755
+    find ${RPM_BUILD_ROOT}${l_prefix} -name .packlist -print | xargs rm -f
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
+        %{l_files_std} `cat perl-openpkg-files` \
         '%{l_prefix}/libexec/rt' \
         '%attr(755,%{l_musr},%{l_mgrp}) %{l_prefix}/libexec/rt/tools/rt-setup-database' \
         '%attr(755,%{l_musr},%{l_mgrp}) %{l_prefix}/libexec/rt/tools/rt-crontool' \

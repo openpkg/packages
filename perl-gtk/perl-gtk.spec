@@ -39,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20040118
-Release:      20040118
+Version:      20040126
+Release:      20040126
 
 #   package options
 %option       with_gtk1          yes
@@ -56,8 +56,8 @@ Source4:      http://osdn.dl.sourceforge.net/gtk2-perl/Gtk2-%{V_gtk2}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
 %if "%{with_gtk1}" == "yes"
 BuildPreReq:  gtk, perl-xml
 PreReq:       gtk, perl-xml
@@ -91,22 +91,20 @@ AutoReqProv:  no
 %build
 
 %install
-    #   perform common prolog operations
-    %{l_prefix}/bin/perl-openpkg prolog
-
-    #   build and install individual modules
+    %{l_prefix}/bin/perl-openpkg prepare
 %if "%{with_gtk1}" == "yes"
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0} --without-guessing
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} \
+        --args '--without-guessing' \
+        configure build install
 %endif
 %if "%{with_gtk2}" == "yes"
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE3}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE4}  configure build install
 %endif
-
-    #   perform common epilog operations
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

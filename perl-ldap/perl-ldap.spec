@@ -35,8 +35,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20040101
-Release:      20040101
+Version:      20040126
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/perl-ldap-%{V_perl_ldap}.tar.gz
@@ -44,8 +44,8 @@ Source0:      http://www.cpan.org/modules/by-module/Net/perl-ldap-%{V_perl_ldap}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-conv, perl-crypto, perl-ssl, perl-sys, perl-www, perl-xml
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-conv, perl-crypto, perl-ssl, perl-sys, perl-www, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, perl-conv, perl-crypto, perl-ssl, perl-sys, perl-www, perl-xml
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, perl-conv, perl-crypto, perl-ssl, perl-sys, perl-www, perl-xml
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,14 +59,10 @@ AutoReqProv:  no
 %build
 
 %install
-    #   perform common prolog operations
-    %{l_prefix}/bin/perl-openpkg prolog
-
-    #   build and install individual modules
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0}
-
-    #   perform common epilog operations
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030819
-Release:      20030819
+Version:      20040126
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net_ssleay}.tar.gz
@@ -48,8 +48,8 @@ Source2:      http://www.cpan.org/modules/by-module/IO/IO-Socket-SSL-%{V_io_sock
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, perl-openpkg, openssl
-PreReq:       OpenPKG, openpkg >= 20021230, perl, perl-openpkg, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, perl-openpkg >= 20040126, openssl
+PreReq:       OpenPKG, openpkg >= 20021230, perl, perl-openpkg >= 20040126, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,23 +67,23 @@ AutoReqProv:  no
 %build
 
 %install
-    #   perform common prolog operations
-    %{l_prefix}/bin/perl-openpkg prolog
+    %{l_prefix}/bin/perl-openpkg prepare
 
-    #   special module preparations
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} \
+        --args "%{l_prefix} -- #" \
+        configure build install
+
     ( cd Crypt-SSLeay-%{V_crypt_ssleay}
       %{l_shtool} subst \
           -e 's;^\(my @POSSIBLE_SSL_DIRS = qw(\)[^)]*\().*\)$;\1%{l_prefix}\2;' \
           Makefile.PL
     ) || exit $?
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
 
-    #   build and install individual modules
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0} %{l_prefix}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1} %{l_prefix}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
 
-    #   perform common epilog operations
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

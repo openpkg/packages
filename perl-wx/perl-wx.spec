@@ -36,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031124
-Release:      20031124
+Version:      20040126
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Wx/Wx-%{V_wx}.tar.gz
@@ -47,8 +47,8 @@ Patch0:       perl-wx.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, wx
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, wx
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, wx
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, wx
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,15 +67,11 @@ AutoReqProv:  no
 %build
 
 %install
-    #   perform common prolog operations
-    %{l_prefix}/bin/perl-openpkg prolog
-
-    #   build and install individual modules
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
-
-    #   perform common epilog operations
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

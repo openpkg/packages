@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20040121
-Release:      20040121
+Version:      20040126
+Release:      20040126
 
 #   package options
 %option       with_dbd_mysql   no
@@ -67,8 +67,8 @@ Patch0:       perl-dbi.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-openpkg, perl-net
-PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-openpkg, perl-net
+BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-openpkg >= 20040126, perl-net
+PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-openpkg >= 20040126, perl-net
 %if "%{with_dbd_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -115,22 +115,21 @@ AutoReqProv:  no
 %build
 
 %install
-    #   perform common prolog operations
-    %{l_prefix}/bin/perl-openpkg prolog
+    %{l_prefix}/bin/perl-openpkg prepare
 
     #   build and install individual modules
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE3}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE4}  configure build install
 
 %if "%{with_dbd_mysql}" == "yes"
     #   build DBD::mysql
     ( cd DBD-mysql-%{V_dbd_mysql}
       #   (determines MySQL header/lib paths via mysql_config in $PATH)
-      %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
+    %{l_prefix}/bin/perl-openpkg -d DBD-mysql-%{V_dbd_mysql} configure build install
 %endif
 
 %if "%{with_dbd_pgsql}" == "yes"
@@ -139,8 +138,8 @@ AutoReqProv:  no
       %{l_shtool} subst -e 's;-lpq;-lpq -lssl -lcrypto -lcrypt;' Makefile.PL
       POSTGRES_HOME=%{l_prefix}
       export POSTGRES_HOME
-      %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
+    %{l_prefix}/bin/perl-openpkg -d DBD-Pg-%{V_dbd_pgsql} configure build install
 %endif
 
 %if "%{with_dbd_oracle}" == "yes"
@@ -162,8 +161,8 @@ AutoReqProv:  no
               exit 1
               ;;
       esac
-      %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
+    %{l_prefix}/bin/perl-openpkg -d DBD-Oracle-%{V_dbd_oracle} configure build install
 %endif
 
 %if "%{with_dbd_odbc}" == "yes"
@@ -172,12 +171,12 @@ AutoReqProv:  no
       ODBCHOME="%{l_prefix}"
       DBROOT=
       export ODBCHOME DBROOT
-      %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
+    %{l_prefix}/bin/perl-openpkg -d DBD-ODBC-%{V_dbd_odbc} configure build install
 %endif
 
-    #   perform common epilog operations
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

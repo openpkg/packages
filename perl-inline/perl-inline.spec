@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030813
-Release:      20030813
+Version:      20040126
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Inline/Inline-%{V_inline}.tar.gz
@@ -48,8 +48,8 @@ Source2:      http://www.cpan.org/modules/by-module/Inline/Inline-Struct-%{V_inl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030516, perl, perl-openpkg, perl-crypto, perl-parse
-PreReq:       OpenPKG, openpkg >= 20030516, perl, perl-openpkg, perl-crypto, perl-parse
+BuildPreReq:  OpenPKG, openpkg >= 20030516, perl, perl-openpkg >= 20040126, perl-crypto, perl-parse
+PreReq:       OpenPKG, openpkg >= 20030516, perl, perl-openpkg >= 20040126, perl-crypto, perl-parse
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,27 +67,26 @@ AutoReqProv:  no
 %build
 
 %install
-    #   perform common prolog operations
-    %{l_prefix}/bin/perl-openpkg prolog
+    %{l_prefix}/bin/perl-openpkg prepare
 
     #   build and install Inline module
     %{l_shtool} subst \
         -e 's/my $default[^;]*;/my $default = "y";/' \
         Inline-%{V_inline}/C/Makefile.PL
-    %{l_prefix}/bin/perl-openpkg install -d Inline-%{V_inline}
+    %{l_prefix}/bin/perl-openpkg -d Inline-%{V_inline} configure build install
 
     #   build and install Inline::CPP module
     %{l_shtool} subst \
         -e 's:$cc_guess);:"%{l_prefix}/bin/g++");:' \
         -e 's:$libs_guess);:"-lstdc++");:' \
         Inline-CPP-%{V_inline_cpp}/Makefile.PL
-    %{l_prefix}/bin/perl-openpkg install -d Inline-CPP-%{V_inline_cpp}
+    %{l_prefix}/bin/perl-openpkg -d Inline-CPP-%{V_inline_cpp} configure build install
 
     #   build and install Inline::Struct module
-    %{l_prefix}/bin/perl-openpkg install -d Inline-Struct-%{V_inline_struct}
+    %{l_prefix}/bin/perl-openpkg -d Inline-Struct-%{V_inline_struct} configure build install
 
-    #   perform common epilog operations
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

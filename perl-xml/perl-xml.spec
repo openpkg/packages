@@ -65,8 +65,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031212
-Release:      20031212
+Version:      20040126
+Release:      20040126
 
 #   package options
 %option       with_libxml            no
@@ -119,8 +119,8 @@ Source30:     http://www.cpan.org/modules/by-module/XML/XML-GDOME-%{V_xml_gdome}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-openpkg, perl-util >= 20031202
-PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-openpkg, perl-util >= 20031202
+BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-openpkg >= 20040126, perl-util >= 20031202
+PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-openpkg >= 20040126, perl-util >= 20031202
 BuildPreReq:  expat
 PreReq:       expat
 %if "%{with_libxml}" == "yes"
@@ -217,51 +217,50 @@ AutoReqProv:  no
 %build
 
 %install
-    #   perform common prolog operations
-    %{l_prefix}/bin/perl-openpkg prolog
-
-    #   build and install individual modules
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0} \
-          EXPATLIBPATH=%{l_prefix}/lib EXPATINCPATH=%{l_prefix}/include
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE5}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE6}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE7}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE9}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE10}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE11}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE13}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE14}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE15}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE16}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE17}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE18}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE19}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE20}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE21}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE22}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE23}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE24}
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} \
+          --args EXPATLIBPATH=%{l_prefix}/lib \
+          --args EXPATINCPATH=%{l_prefix}/include \
+          configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE3}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE4}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE5}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE6}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE7}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE8}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE12} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE13} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE14} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE15} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE16} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE17} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE18} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE19} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE20} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE21} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE22} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE23} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE24} configure build install
 %if "%{with_libxml}" == "yes"
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE25} XMLPREFIX=%{l_prefix}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE26} XMLPREFIX=%{l_prefix}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE27} XMLPREFIX=%{l_prefix}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE28}
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE25} --args XMLPREFIX=%{l_prefix} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE26} --args XMLPREFIX=%{l_prefix} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE27} --args XMLPREFIX=%{l_prefix} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE28} configure build install
 %endif
 %if "%{with_libxslt}" == "yes"
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE29} XMLPREFIX=%{l_prefix}
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE29} --args XMLPREFIX=%{l_prefix} configure build install
 %endif
 %if "%{with_libgdome}" == "yes"
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE30}
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE30} configure build install
 %endif
 
     #   pre-activate the XML::SAX parsers
-    eval `%{l_prefix}/bin/perl -V:installsitelib`
+    eval `%{l_prefix}/bin/perl -V:installvendorlib`
     ( echo "[XML::SAX::PurePerl]"
       echo "http://xml.org/sax/features/namespaces = 1"
       echo "http://xml.org/sax/features/validation = 0"
@@ -269,10 +268,10 @@ AutoReqProv:  no
       echo "[XML::SAX::Expat]"
       echo "http://xml.org/sax/features/namespaces = 1"
       echo "http://xml.org/sax/features/validation = 0"
-    ) >$RPM_BUILD_ROOT$installsitelib/XML/SAX/ParserDetails.ini
+    ) >$RPM_BUILD_ROOT$installvendorlib/XML/SAX/ParserDetails.ini
 
-    #   perform common epilog operations
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

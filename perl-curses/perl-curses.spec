@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031211
-Release:      20031211
+Version:      20040126
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
@@ -55,8 +55,8 @@ Patch0:       perl-curses.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, perl-openpkg, ncurses, cdk >= 4.9.11.20031210, perl-term
-PreReq:       OpenPKG, openpkg >= 20030909, perl, perl-openpkg, ncurses, cdk >= 4.9.11.20031210, perl-term
+BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, perl-openpkg >= 20040126, ncurses, cdk >= 4.9.11.20031210, perl-term
+PreReq:       OpenPKG, openpkg >= 20030909, perl, perl-openpkg >= 20040126, ncurses, cdk >= 4.9.11.20031210, perl-term
 AutoReq:      no
 AutoReqProv:  no
 
@@ -84,8 +84,7 @@ AutoReqProv:  no
 %build
 
 %install
-    #   perform common prolog operations
-    %{l_prefix}/bin/perl-openpkg prolog
+    %{l_prefix}/bin/perl-openpkg prepare
 
     #   build Curses
     ( cd Curses-%{V_curses}
@@ -102,20 +101,19 @@ AutoReqProv:  no
           -e 's:my $inc;:my $inc = "%{l_cppflags ncurses}";:' \
           -e 's:my $libs;:my $libs = "%{l_ldflags} -lpanel -lmenu -lform -lncurses";:' \
           Makefile.PL
-      %{l_prefix}/bin/perl-openpkg install PANELS MENUS FORMS
     ) || exit $?
+    %{l_prefix}/bin/perl-openpkg -d Curses-%{V_curses} \
+        --args "PANELS MENUS FORMS" \
+        configure build install
 
-    #   build Curses::UI
-    %{l_prefix}/bin/perl-openpkg install -d Curses-UI-%{V_curses_ui}
-
-    #   build Curses::UI
-    %{l_prefix}/bin/perl-openpkg install -d Curses-UI-DelimitedTextViewer-%{V_curses_ui_dtv}
-
-    #   build Curses::Widgets
-    %{l_prefix}/bin/perl-openpkg install -d CursesWidgets-%{V_curses_widgets}
-
-    #   build Curses::Forms
-    %{l_prefix}/bin/perl-openpkg install -d CursesForms-%{V_curses_forms}
+    %{l_prefix}/bin/perl-openpkg -d Curses-UI-%{V_curses_ui} \
+        configure build install
+    %{l_prefix}/bin/perl-openpkg -d Curses-UI-DelimitedTextViewer-%{V_curses_ui_dtv} \
+        configure build install
+    %{l_prefix}/bin/perl-openpkg -d CursesWidgets-%{V_curses_widgets} \
+        configure build install
+    %{l_prefix}/bin/perl-openpkg -d CursesForms-%{V_curses_forms} \
+        configure build install
 
     #   build Cdk
     ( cd cdk-perl-%{V_cdk_perl}
@@ -124,11 +122,11 @@ AutoReqProv:  no
           -e 's;-I/usr/include/ncurses;%{l_cppflags ncurses};' \
           -e 's;-I/usr/local/include/cdk;%{l_cppflags cdk};' \
           Makefile.PL
-      %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
+    %{l_prefix}/bin/perl-openpkg -d cdk-perl-%{V_cdk_perl} configure build install
 
-    #   perform common epilog operations
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

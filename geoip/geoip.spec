@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      %{V_api_c}
-Release:      20031221
+Release:      20040126
 
 #   package options
 %option       with_perl   no
@@ -85,15 +85,11 @@ AutoReqProv:  no
         --disable-shared
     %{l_make} %{l_mflags}
 %if "%{with_perl}" == "yes"
-    ( cd Geo-IP-%{V_api_pl}
-      %{l_prefix}/bin/perl Makefile.PL \
-          PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
-          PERL=%{l_prefix}/bin/perl \
-          FULLPERL=%{l_prefix}/bin/perl \
-          LIBS="-L../libGeoIP/.libs" \
-          INC="-I../libGeoIP"
-      %{l_make} %{l_mflags}
-    ) || exit $?
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d Geo-IP-%{V_api_pl} --verbose \
+        --args LIBS="-LlibGeoIP/.libs" \
+        --args INC="-IlibGeoIP" \
+        configure build
 %endif
 
 %install
@@ -103,36 +99,16 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 %if "%{with_perl}" == "yes"
-    ( cd Geo-IP-%{V_api_pl}
-      %{l_make} %{l_mflags} install
-    ) || exit $?
+    %{l_prefix}/bin/perl-openpkg -d Geo-IP-%{V_api_pl} install
+    find ${RPM_BUILD_ROOT}${l_prefix} -name perllocal.pod -print | xargs rm -f
+    find ${RPM_BUILD_ROOT}${l_prefix} -name .packlist -print | xargs rm -f
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files install fixate cleanup
+%else
+    >perl-openpkg-files
 %endif
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/geoip/GeoIP.conf.default
-%if "%{with_perl}" != "yes"
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
-%else
-    find ${RPM_BUILD_ROOT}${l_prefix} \
-        -name perllocal.pod -print | xargs rm -f
-    find ${RPM_BUILD_ROOT}${l_prefix} \
-        -name .packlist -print | xargs rm -f
-    find ${RPM_BUILD_ROOT}${l_prefix} \
-        -type d -depth -print | (xargs rmdir >/dev/null 2>&1 || true) || true
-    eval `%{l_prefix}/bin/perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/perl' \
-        '%not %dir %{l_prefix}/lib/perl/*' \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto" \
-        "%not %dir %{l_prefix}/lib/pkgconfig"
-%endif
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

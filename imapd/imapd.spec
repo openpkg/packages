@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      2.1.16
-Release:      20040117
+Release:      20040126
 
 #   package options
 %option       with_fsl    yes
@@ -53,7 +53,7 @@ Patch2:       imapd.patch.group
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, perl-openpkg >= 20030514, make
+BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, perl-openpkg >= 20040126, make
 PreReq:       OpenPKG, openpkg >= 20030909, perl, MTA
 BuildPreReq:  sasl, db >= 4.1.24, openssl
 PreReq:       sasl, db >= 4.1.24, openssl
@@ -163,7 +163,7 @@ AutoReqProv:  no
 
 %install
     #   build (and install) Perl-based administration stuff
-    %{l_prefix}/bin/perl-openpkg prolog
+    %{l_prefix}/bin/perl-openpkg prepare
     export SASL_INC="%{l_cppflags}"
     export SASL_LIB="%{l_ldflags} -lsasl2"
     export OPENSSL_INC="%{l_cppflags}"
@@ -175,9 +175,9 @@ AutoReqProv:  no
       perl="${RPM_BUILD_DIR}/perl-$tag"
       %{l_make} PERL="$perl"
     ) || exit $?
-    %{l_prefix}/bin/perl-openpkg install -d perl/sieve/managesieve
-    %{l_prefix}/bin/perl-openpkg install -d perl/sieve/acap
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg -d perl/sieve/managesieve configure build install
+    %{l_prefix}/bin/perl-openpkg -d perl/sieve/acap        configure build install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
 
     #   install package
     %{l_make} %{l_mflags} install \
@@ -238,7 +238,7 @@ AutoReqProv:  no
 
     #   determine files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
+        %{l_files_std} `cat perl-openpkg-files` \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.imapd' \
         '%config %{l_prefix}/etc/imapd/imapd.conf' \

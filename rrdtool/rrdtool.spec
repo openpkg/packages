@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      LGPL
 Version:      1.0.46
-Release:      20040105
+Release:      20040126
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{v
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, gcc
 PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no
@@ -73,17 +73,13 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
 
-    #   prepare for Perl module
-    %{l_prefix}/bin/perl-openpkg prolog
-
-    #   adjust installation procedure for Perl module
-    eval `%{l_prefix}/bin/perl -V:installarchlib`
-    installarchlib=`echo $installarchlib | sed -e "s;^%{l_prefix};;"`
-    %{l_shtool} subst -e "s;/lib/perl;$installarchlib;g" Makefile
-
     #   perform installation procedure
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d perl-piped  configure build install
+    %{l_prefix}/bin/perl-openpkg -d perl-shared configure build install
 
     #   strip down installation hierarchy
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/contrib
@@ -92,12 +88,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/examples
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
 
-    #   finalize Perl module installation
-    #   (but keep the manual pages)
-    %{l_prefix}/bin/perl-openpkg epilog
-    ( grep -v /man files
-      echo "%{l_prefix}/man/man1/*.1"
-    ) >files.new && mv files.new files
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

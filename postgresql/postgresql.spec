@@ -40,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20040102
+Release:      20040126
 
 #   package options
 %option       with_cxx      no
@@ -67,8 +67,8 @@ PreReq:       OpenPKG, openpkg >= 20030718
 BuildPreReq:  readline, zlib, openssl, getopt
 PreReq:       readline, zlib, openssl, getopt
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl, perl-openpkg
-PreReq:       perl, perl-openpkg
+BuildPreReq:  perl, perl-openpkg >= 20040126
+PreReq:       perl, perl-openpkg >= 20040126
 %endif
 %if "%{with_odbc}" == "yes"
 BuildPreReq:  unixodbc
@@ -116,6 +116,8 @@ AutoReqProv:  no
         src/pl/plpgsql/src/Makefile
 
 %build
+    rm -rf $RPM_BUILD_ROOT
+
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -180,9 +182,8 @@ AutoReqProv:  no
 
     #   build Perl bindings
 %if "%{with_perl}" == "yes"
-    rm -rf $RPM_BUILD_ROOT
+    %{l_prefix}/bin/perl-openpkg prepare
     ( cd Pg-%{V_pgperl}
-      %{l_prefix}/bin/perl-openpkg prolog
       export POSTGRES_INCLUDE=dummy
       export POSTGRES_LIB=dummy
       %{l_shtool} subst \
@@ -190,9 +191,15 @@ AutoReqProv:  no
           -e 's;-L$POSTGRES_LIB;-L../src/interfaces/libpq;' \
           -e 's;-lpq;-lpq %{l_ldflags} -lssl -lcrypto -lcrypt;' \
           Makefile.PL
-      %{l_prefix}/bin/perl-openpkg install
-      %{l_prefix}/bin/perl-openpkg epilog
     ) || exit $?
+    (
+      export POSTGRES_INCLUDE=dummy
+      export POSTGRES_LIB=dummy
+      %{l_prefix}/bin/perl-openpkg -d Pg-%{V_pgperl} configure build install
+    ) || exit $?
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
 %endif
 
     #   build ODBC driver
@@ -215,10 +222,6 @@ AutoReqProv:  no
 %endif
 
 %install
-%if "%{with_perl}" != "yes"
-    rm -rf $RPM_BUILD_ROOT
-%endif
-
     #   perform standard installation procedure
     cp /dev/null register.txt
     %{l_make} %{l_mflags} install install-all-headers DESTDIR=$RPM_BUILD_ROOT
@@ -309,7 +312,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
+        %{l_files_std} `cat perl-openpkg-files` \
         '%attr(700,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/postgresql/db' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/postgresql/run' \
         '%config %{l_prefix}/var/postgresql/db/*.conf'

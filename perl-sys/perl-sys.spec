@@ -46,8 +46,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20040106
-Release:      20040106
+Version:      20040126
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
@@ -66,8 +66,8 @@ Source11:     http://www.cpan.org/modules/by-module/FileHandle/FileHandle-Unget-
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-time, perl-term
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-time, perl-term
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, perl-time, perl-term
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, perl-time, perl-term
 AutoReq:      no
 AutoReqProv:  no
 
@@ -103,26 +103,21 @@ AutoReqProv:  no
 %build
 
 %install
-    #   perform common prolog operations
-    %{l_prefix}/bin/perl-openpkg prolog
-
-    #   build and install individual modules
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE5}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE6}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE7}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE9}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE10}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE11}
-
-    #   perform common epilog operations
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE3}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE4}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE5}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE6}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE7}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE8}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

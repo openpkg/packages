@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL
 Version:      2.03
-Release:      20031127
+Release:      20040126
 
 #   package options
 %option       with_fsl  yes
@@ -55,8 +55,8 @@ BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
 %endif
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl, perl-openpkg
-PreReq:       perl, perl-openpkg
+BuildPreReq:  perl, perl-openpkg >= 20040126
+PreReq:       perl, perl-openpkg >= 20040126
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -91,11 +91,11 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %if "%{with_perl}" == "yes"
-    ( cd WHOSON
-      %{l_prefix}/bin/perl-openpkg prolog
-      %{l_prefix}/bin/perl-openpkg install
-      %{l_prefix}/bin/perl-openpkg epilog
-    ) || exit $?
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d WHOSON configure build install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
 %endif
 
     %{l_shtool} mkdir -f -p -m 755 \
@@ -124,7 +124,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
+        %{l_files_std} `cat perl-openpkg-files` \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.whoson' \
         '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/whoson' \

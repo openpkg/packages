@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20031102
+Release:      20040126
 
 #   package options
 %option       with_perl  no
@@ -57,8 +57,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc, ncurses
 PreReq:       OpenPKG, openpkg >= 20030708, ncurses, perl
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl, perl-openpkg
-PreReq:       perl, perl-openpkg
+BuildPreReq:  perl, perl-openpkg >= 20040126
+PreReq:       perl, perl-openpkg >= 20040126
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -105,16 +105,11 @@ AutoReqProv:  no
 
     #   optionally build Perl API
 %if "%{with_perl}" == "yes"
-    ( cd Text-Aspell-%{V_aspell_perl}
-      %{l_prefix}/bin/perl Makefile.PL \
-          PERL="%{l_prefix}/bin/perl" \
-          FULLPERL="%{l_prefix}/bin/perl" \
-          PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
-          INSTALLDIRS=site \
-          CCFLAGS="-I`pwd`/../aspell-%{V_aspell}/interfaces/cc" \
-          LIBS="-L`pwd`/../aspell-%{V_aspell}/lib/.libs -laspell"
-      %{l_make} %{l_mflags -O} pure_all
-    ) || exit $?
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d Text-Aspell-%{V_aspell_perl} \
+        --args CCFLAGS="-I`pwd`/aspell-%{V_aspell}/interfaces/cc" \
+        --args LIBS="-L`pwd`/aspell-%{V_aspell}/lib/.libs -laspell" \
+        configure build
 %endif
 
 %install
@@ -158,32 +153,13 @@ AutoReqProv:  no
 
     #   optionally install Perl API
 %if "%{with_perl}" == "yes"
-    ( cd Text-Aspell-%{V_aspell_perl}
-      %{l_make} %{l_mflags -O} pure_install \
-          PERL="%{l_prefix}/bin/perl" \
-          FULLPERL="%{l_prefix}/bin/perl" \
-          PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
-          INSTALLDIRS=site \
-    ) || exit $?
+    %{l_prefix}/bin/perl-openpkg -d Text-Aspell-%{V_aspell_perl} install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
 %endif
 
-%if "%{with_perl}" != "yes"
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
-%else
-    eval `%{l_prefix}/bin/perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        "%not %dir %{l_prefix}/lib/perl" \
-        "%not %dir %{l_prefix}/lib/perl/*" \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto"
-%endif
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

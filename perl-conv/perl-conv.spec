@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031202
-Release:      20031202
+Version:      20040126
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
@@ -57,8 +57,8 @@ Source5:      http://www.cpan.org/modules/by-module/Convert/Convert-UUlib-%{V_co
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
 AutoReq:      no
 AutoReqProv:  no
 
@@ -82,27 +82,23 @@ AutoReqProv:  no
 %build
 
 %install
-    #   perform common prolog operations
-    %{l_prefix}/bin/perl-openpkg prolog
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{V_src_3_FIXME}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE4}  configure build install
 
-    #   build and install individual modules
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
-    %{l_prefix}/bin/perl-openpkg install -d %{V_src_3_FIXME}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
-
-    #   build Convert::UUlib
     ( cd Convert-UUlib-%{V_convert_uulib}
       echo "ac_cv_header_malloc_h=no" >uulib/config.cache
       %{l_shtool} subst \
           -e 's;\./configure;./configure --cache-file=./config.cache;' \
           Makefile.PL
-      %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE5}  configure build install
 
-    #   perform common epilog operations
-    %{l_prefix}/bin/perl-openpkg epilog
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 
