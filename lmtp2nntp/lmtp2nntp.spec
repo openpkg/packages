@@ -33,10 +33,10 @@ Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
 Version:      1.1.1
-Release:      20020206
+Release:      20020315
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lmtp2nntp/lmtp2nntp-%{version}.tar.gz
+Source0:      ftp://ftp.ossp.org/pkg/tool/lmtp2nntp/lmtp2nntp-%{version}.tar.gz
 Source1:      rc.lmtp2nntp
 
 #   build information
