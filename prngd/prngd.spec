@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Security
 License:      PD
-Version:      0.9.26
-Release:      20020713
+Version:      0.9.27
+Release:      20021220
 
 #   list of sources
 Source0:      ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/related/prngd/prngd-%{version}.tar.gz
