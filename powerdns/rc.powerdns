@@ -71,25 +71,25 @@
 
     #   rotate logfiles
     shtool rotate -f \
-        -n ${powerdns_pdns_numfiles} -s {$powerdns_pdns_minsize} -d \
+        -n ${powerdns_pdns_numfiles} -s ${powerdns_pdns_minsize} -d \
         -z ${powerdns_pdns_complevel} -o @l_susr@ -g @l_mgrp@ -m 660 \
         -P "${powerdns_pdns_prolog}" \
         -E "${powerdns_pdns_epilog}" \
         ${powerdns_pdns_file}
     shtool rotate -f \
-        -n ${powerdns_bindbe_numfiles} -s {$powerdns_bindbe_minsize} -d \
+        -n ${powerdns_bindbe_numfiles} -s ${powerdns_bindbe_minsize} -d \
         -z ${powerdns_bindbe_complevel} -o @l_susr@ -g @l_mgrp@ -m 660 \
         -P "${powerdns_bindbe_prolog}" \
         -E "${powerdns_bindbe_epilog}" \
         ${powerdns_bindbe_file}
     shtool rotate -f \
-        -n ${powerdns_bind2be_numfiles} -s {$powerdns_bind2be_minsize} -d \
+        -n ${powerdns_bind2be_numfiles} -s ${powerdns_bind2be_minsize} -d \
         -z ${powerdns_bind2be_complevel} -o @l_susr@ -g @l_mgrp@ -m 660 \
         -P "${powerdns_bind2be_prolog}" \
         -E "${powerdns_bind2be_epilog}" \
         ${powerdns_bind2be_file}
     shtool rotate -f \
-        -n ${powerdns_gsqlbe_numfiles} -s {$powerdns_gsqlbe_minsize} -d \
+        -n ${powerdns_gsqlbe_numfiles} -s ${powerdns_gsqlbe_minsize} -d \
         -z ${powerdns_gsqlbe_complevel} -o @l_susr@ -g @l_mgrp@ -m 660 \
         -P "${powerdns_gsqlbe_prolog}" \
         -E "${powerdns_gsqlbe_epilog}" \
