@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20041130
+Release:      20041208
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -1191,7 +1191,7 @@ AutoReqProv:  no
     ) || exit $?
 
     #   install shell environment script
-    %{l_shtool} install -c -m 644 \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
          -e 's;@l_path@;%{l_build_path};' \
          -e 's;@l_ld_library_path@;%{l_build_ldlp};' \
          %{SOURCE apache.sh} \
