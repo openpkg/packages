@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      BSD-style
-Version:      3.17.2
-Release:      20041008
+Version:      3.17.3
+Release:      20041019
 
 #   package options
 %option       with_perl   no
@@ -63,7 +63,7 @@ AutoReqProv:  no
     news services, and many other networked enabled tools.
 
 %prep
-    %setup -q -n spread_src-%{version}
+    %setup -q -n spread-src-%{version}
     %{l_shtool} subst \
         -e "s;^[# \t]*\(DaemonUser\).*;\1 = %{l_rusr};" \
         -e "s;^[# \t]*\(DaemonGroup\).*;\1 = %{l_mgrp};" \
