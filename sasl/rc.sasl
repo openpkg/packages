@@ -13,21 +13,32 @@
     sasl_log_minsize="1M"
     sasl_log_complevel="9"
 
+%common
+    sasl_pidfile="@l_prefix@/var/sasl/saslauthd/saslauthd.pid"
+    sasl_signal () {
+        [ -f $sasl_pidfile ] && kill -$1 `cat $sasl_pidfile`
+    }
+
+%status -u @l_susr@ -o
+    sasl_usable="unknown"
+    sasl_active="no"
+    rcService sasl enable yes && \
+        sasl_signal 0 && sasl_active="yes"
+    echo "sasl_enable=\"$sasl_enable\""
+    echo "sasl_usable=\"$sasl_usable\""
+    echo "sasl_active=\"$sasl_active\""
+
 %start -u @l_susr@
     rcService sasl enable yes || exit 0
     @l_prefix@/sbin/saslauthd -a ${sasl_authmech} -n ${sasl_threads}
 
 %stop -u @l_susr@
     rcService sasl enable yes || exit 0
-    if [ -f @l_prefix@/var/sasl/saslauthd/saslauthd.pid ]; then
-        kill -TERM `cat @l_prefix@/var/sasl/saslauthd/saslauthd.pid`
-    fi
+    sasl_signal TERM
 
 %restart -u @l_susr@
     rcService sasl enable yes || exit 0
-    if [ -f @l_prefix@/var/sasl/saslauthd/saslauthd.pid ]; then
-        kill -TERM `cat @l_prefix@/var/sasl/saslauthd/saslauthd.pid`
-    fi
+    sasl_signal TERM
     sleep 2
     @l_prefix@/sbin/saslauthd -a ${sasl_authmech} -n ${sasl_threads}
 
