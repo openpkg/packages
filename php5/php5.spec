@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      PHP
 Version:      5.0.0b3
-Release:      20040121
+Release:      20040124
 
 #   package options
 %option       with_calendar      no
@@ -69,6 +69,7 @@ Release:      20040121
 %option       with_versioning    no
 %option       with_pear          no
 %option       with_snmp          no
+%option       with_iconv         no
 
 #   fixing implicit extension dependencies and correlations
 %if "%{with_pear}" == "yes"
@@ -158,6 +159,10 @@ PreReq:       freetype
 %if "%{with_gettext}" == "yes"
 BuildPreReq:  gettext, libiconv
 PreReq:       gettext, libiconv
+%endif
+%if "%{with_iconv}" == "yes"
+BuildPreReq:  libiconv
+PreReq:       libiconv
 %endif
 %if "%{with_imap}" == "yes"
 BuildPreReq:  imap, openssl
@@ -372,6 +377,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_snmp}" == "yes"
         --with-snmp=%{l_prefix} \
+%endif
+%if "%{with_iconv}" == "yes"
+        --with-iconv=%{l_prefix} \
 %endif
         --enable-cli \
         --enable-cgi \
