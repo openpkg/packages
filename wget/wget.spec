@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
-Version:      1.8.2
-Release:      20030715
+Version:      1.9
+Release:      20031022
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
-Patch0:       wget.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +56,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/local/etc;%{l_prefix}/etc/wget;g' \
         doc/sample.wgetrc \
