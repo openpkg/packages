@@ -2,6 +2,7 @@
 2003
 ====
 
+20031127 only allow exact section command matches in rc
 20031124 upgrade to zlib 1.2.1
 20031121 rc manual page additions
 20031117 automatically check for %NoSource/%NoPatch integrity and package class in %prep

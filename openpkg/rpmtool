@@ -1343,6 +1343,7 @@ EOT
                   echo "It is in prerelease state and might be ready for release soon."
                   echo "Nevertheless, use it with great care in production environments."
                   echo "It might be unstable and break your environment."
+                  echo "Only CORE and BASE class packages are production grade."
                 ) | @l_prefix@/lib/openpkg/rpmtool msg -r -t notice | sed -e 's;^;echo ";' -e 's;$;";' 
                 echo "set -x"
                 ;;
@@ -1352,6 +1353,7 @@ EOT
                   echo "It is in evaluation state and still not ready for release."
                   echo "Hence, do not use it in production environments."
                   echo "It might be unstable or incompletely packaged."
+                  echo "Only CORE and BASE class packages are production grade."
                 ) | @l_prefix@/lib/openpkg/rpmtool msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";' 
                 echo "set -x"
                 ;;
@@ -1360,6 +1362,7 @@ EOT
                 ( echo "This OpenPKG package is of class JUNK."
                   echo "It is in development state and still not even ready for evaluation."
                   echo "Do not use it at all, as it is definitely unstable and incomplete."
+                  echo "Only CORE and BASE class packages are production grade."
                 ) | @l_prefix@/lib/openpkg/rpmtool msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";' 
                 echo "set -x"
                 ;;
