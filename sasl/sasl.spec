@@ -157,6 +157,12 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8
+    %{l_shtool} install -c -m 644 \
+        utils/saslpasswd2.8 \
+        utils/sasldblistusers2.8 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+    %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_shtool} install -c -m 755 \
         saslauthd/testsaslauthd  \
