@@ -39,10 +39,13 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20040327
+Release:      20040421
 
 #   package options
 %option       with_cxx       yes
+%option       with_objc      no
+%option       with_java      no
+%option       with_f77       no
 %option       with_optimize  yes
 %option       with_binutils  yes
 %option       with_threads   yes
@@ -84,8 +87,11 @@ Provides:     gcc = %{version}-%{release}
     %setup -q -n gcc-%{V_full}-%{V_snap}
     %patch -p0
     %{l_shtool} subst -v -s \
-        -e "s;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g" \
+        -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
         gcc/configure
+    %{l_shtool} subst -v -s \
+        -e 's;@l_openpkg_release@;%{l_openpkg_release -F "OpenPKG-%s"};' \
+        gcc/version.c
 
 %build
     #   create build sub-directory
@@ -116,6 +122,15 @@ Provides:     gcc = %{version}-%{release}
     l_enable_languages="c"
 %if "%{with_cxx}" == "yes"
     l_enable_languages="${l_enable_languages},c++"
+%endif
+%if "%{with_objc}" == "yes"
+    l_enable_languages="${l_enable_languages},objc"
+%endif
+%if "%{with_java}" == "yes"
+    l_enable_languages="${l_enable_languages},java"
+%endif
+%if "%{with_f77}" == "yes"
+    l_enable_languages="${l_enable_languages},f77"
 %endif
 
     #   disable GNU iconv usage
@@ -206,6 +221,10 @@ Provides:     gcc = %{version}-%{release}
     mv $RPM_BUILD_ROOT%{l_prefix}/${triple}/include/* \
        $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/include/ \
            >/dev/null 2>&1 || true
+%if "%{with_java}" == "yes"
+    mv $RPM_BUILD_ROOT%{l_prefix}/share/java \
+       $RPM_BUILD_ROOT%{l_prefix}/share/gcc
+%endif
 
     #   strip installation tree
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/${triple}
