@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      2.6.1
-Release:      20040427
+Release:      20040428
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
