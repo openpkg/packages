@@ -23,10 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
-#   pakckage version
-
-%define       V_version 0.97
-%define       V_patch   p2
+#   package version
+%define       V_major 0.97
+%define       V_patch p2
 
 #   package information
 Name:         bs
@@ -34,14 +33,14 @@ Summary:      Big Sister
 URL:          http://bigsister.graeff.com/
 Vendor:       Thomas Aeby
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Network
-License:      GNU 
-Version:      %{V_version}%{V_patch}
-Release:      20030226
+License:      GNU
+Version:      %{V_major}%{V_patch}
+Release:      20030328
 
 #   list of sources
-Source0:      http://easynews.dl.sorceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
+Source0:      http://osdn.dl.sorceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
 Source1:      rc.bs
 Source2:      bsapache.conf
 Source3:      bsapachectl
@@ -50,117 +49,75 @@ Source3:      bsapachectl
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+PreReq:       OpenPKG, openpkg >= 20020206, perl, apache
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Big Sister is a clone of Sean MacGuire's Big Brother. Its primary functions are:
-    * monitor networked systems
-    * provide a simple view of the current network status
-    * generate alarms on status changes
-    * generate a history of status changes
-    * interoperate with other Big Sister or Big Brother instances or 
-      foreign network monitors (such as HP Openview)
+    Big Sister is a clone of Sean MacGuire's Big Brother. Its primary
+    functions are: monitor networked systems; provide a simple view
+    of the current network status; generate alarms on status changes;
+    generate a history of status changes; interoperate with other Big
+    Sister instances or foreign network monitors.
 
 %prep
-    %setup -q -n bs-%{V_version}
-
-	%{l_shtool} subst \
-			-e '33s# *-I\([^ |]*\)#\\nuse lib q{\1};#g' \
-		Makefile
-
-    %{l_shtool} subst \
-       -e 's;chmod;true;' \
-       -e 's;chown;true;' \
-    install.sh
-
-	%{l_shtool} subst \
-		-e 's;main::root/adm/;main::root/var/;' \
-		common.pm
+    %setup -q -n bs-%{V_major}
 
 %build
 
 %install
     rm -rf $RPM_BUILD_ROOT
 
+    #   patch sources
+    %{l_shtool} subst \
+        -e '33s# *-I\([^ |]*\)#\\nuse lib q{\1};#g' \
+        Makefile
+    %{l_shtool} subst \
+        -e 's;chmod;true;' \
+        -e 's;chown;true;' \
+        install.sh
+    %{l_shtool} subst \
+        -e 's;main::root/adm/;main::root/var/;' \
+        common.pm
+
+    #   create installation hierarchie
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/bs/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/var/bs \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/alt_contentsicons \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/bigbro13 \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/bsdoc \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/default \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/frames \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/static_lamps \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/structured_bg \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/title_in_table \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/twocolumn \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/webadmin \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/white_bg
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins
 
-     %{l_shtool} install -c -m 755 \
-        skins/alt_contentsicons/* $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/alt_contentsicons
+    #   install skins manually
+    (cd skins && tar cf - *) |\
+    (cd $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins && tar xf -)
+    find $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins -type d -exec chmod 755 {} \;
+    find $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins -type f -exec chmod 644 {} \;
 
-     %{l_shtool} install -c -m 755 \
-        skins/bigbro13/* $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/bigbro13
-
-     %{l_shtool} install -c -m 755 \
-        skins/bsdoc/* $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/bsdoc
-
-     %{l_shtool} install -c -m 755 \
-        skins/default/* $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/default
-
-     %{l_shtool} install -c -m 755 \
-        skins/frames/* $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/frames
-
-     %{l_shtool} install -c -m 755 \
-        skins/static_lamps/* $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/static_lamps
-
-     %{l_shtool} install -c -m 755 \
-        skins/structured_bg/* $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/structured_bg
-
-     %{l_shtool} install -c -m 755 \
-        skins/title_in_table/* $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/title_in_table
-
-     %{l_shtool} install -c -m 755 \
-        skins/twocolumn/* $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/twocolumn
-
-     %{l_shtool} install -c -m 755 \
-        skins/webadmin/* $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/webadmin
-
-     %{l_shtool} install -c -m 755 \
-        skins/white_bg/* $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/www/skins/white_bg
-
-    make install \
+    #   perform standard installation procedure
+    %{l_make} %{l_mflags} install \
         DEST=$RPM_BUILD_ROOT%{l_prefix}/libexec/bs \
-		PERL=%{l_prefix}/bin/perl \
-		CGIPATH=/bs-cgi \
+        PERL=%{l_prefix}/bin/perl \
+        CGIPATH=/bs-cgi \
         WEBROOT=%{prefix}/share/bs \
-		EXEC=%{l_prefix}/libexec/bs
+        EXEC=%{l_prefix}/libexec/bs \
+        USER=%{l_rusr}
 
-	#    move var to var
-	rmdir $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/var
-	ln -s  \
-		 %{l_prefix}/var/bs \
-		 $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/var
+    #   move var to var
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/var
+    ln -s %{l_prefix}/var/bs $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/var
 
-    #    we are not on win 32. remove eventlog 
-    rm $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/uxmon/Config/eventlog
-    rm $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/uxmon/Config/logfile
+    #   we are not on win32, so remove eventlog
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/uxmon/Config/eventlog
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/uxmon/Config/logfile
 
-    #    install rc file
+    #   install rc file
     %{l_shtool} install -c -m 755 \
-         -e 's;@l_prefix@;%{l_prefix};g' \
-         -e 's;@l_rusr@;%{l_rusr};g' \
-         -e 's;@l_bsdir@;%{l_prefix}/libexec/bs;g' \
-          %{SOURCE rc.bs} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_rusr@;%{l_rusr};g' \
+        -e 's;@l_bsdir@;%{l_prefix}/libexec/bs;g' \
+         %{SOURCE rc.bs} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #    install apache environment
-
-    #   apachectl wrapper
+    #   install apachectl wrapper
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/tools
     %{l_shtool} install -c -m 755 \
@@ -168,7 +125,7 @@ AutoReqProv:  no
         %{SOURCE bsapachectl} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/tools/
 
-    #   apache config
+    #   install apache config
     l_hostname=`%{l_shtool} echo -e %h`
     l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
     %{l_shtool} install -c -m 755 \
@@ -180,17 +137,17 @@ AutoReqProv:  no
         %{SOURCE bsapache.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/etc
 
-    #   apache data
+    #   install apache data
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/bs/run
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/bs/log
 
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-        '%attr(0755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bs' 
-   
-%files -f files
+        '%attr(0755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bs'
 
+%files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
