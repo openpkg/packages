@@ -23,28 +23,28 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: MSvB: Completely untested, and therefore JUNK
-
 #   package version
 %define       V_openpkg    1.32.0
 %define       V_dist       1_32_0
 
 #   package information
 Name:         boost
-Summary:      Collection of Useful C++ Libraries
+Summary:      Peer Reviewed Portable C++ Libraries
 URL:          http://www.boost.org/
 Vendor:       Boost community
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20050302
+Release:      20050303
 
 #   package options
-%option       with_debug   no
-%option       with_python  no
+%option       with_debug     yes
+%option       with_optimize  yes
+%option       with_threads   yes
+%option       with_python    no
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
@@ -79,11 +79,20 @@ AutoReqProv:  no
 %prep
     %setup -q -n boost_%{V_dist}
 
+    #   acommodate platforms missing wide character support
+    case "%{l_platform -t}" in
+        *-freebsd* )
+            %{l_shtool} subst \
+                -e 's;.*<lib>boost_wserialization.*;;' \
+                libs/serialization/build/Jamfile
+            ;;
+    esac
+
     #   acommodate python conditional stupid logic
 %if "%{with_python}" == "yes"
 %else
     %patch -p0
-    rm -rf libs/python tools/build/v1/python.jam
+    rm -rf libs/python boost/python* tools/build/v1/python.jam
 %endif
 
 %build
@@ -98,22 +107,60 @@ AutoReqProv:  no
 
     #   build all libraries, maybe with python bindings
 %if "%{with_debug}" == "yes"
-    libtypes="debug release"
+    debugopts="debug release"
 %else
-    libtypes="release"
+    debugopts="release"
+%endif
+%if "%{with_optimize}" == "yes"
+    optimizeopts="<optimization>speed <inlining>full"
+%else
+    optimizeopts="<optimization>off"
+%endif
+%if "%{with_threads}" == "yes"
+    threadopts="<threading>single/multi"
+%else
+    threadopts="<threading>single"
 %endif
 %if "%{with_python}" == "yes"
     PYTHON_ROOT=%{l_prefix} PYTHON_VERSION= \
-        ./bjam --builddir=obj -sBUILD="$libtypes <runtime-link>static <threading>single/multi"
+        ./bjam --builddir=obj -sBUILD="$debugopts $optimizeopts $threadopts -d2 <runtime-link>static" stage
 %else
-    ./bjam --builddir=obj -sBUILD="$libtypes <runtime-link>static <threading>single/multi"
+    ./bjam --builddir=obj -sBUILD="$debugopts $optimizeopts $threadopts -d2 <runtime-link>static" stage
 %endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ./bjam --prefix=$RPM_BUILD_ROOT%{l_prefix} install InstallMan
-    mv RPM_BUILD_ROOT%{l_prefix}/include/boost-*/boost RPM_BUILD_ROOT%{l_prefix}/include
+
+    #   install headers and libs the bjam way
+%if "%{with_debug}" == "yes"
+    debugopts="debug release"
+%else
+    debugopts="release"
+%endif
+%if "%{with_optimize}" == "yes"
+    optimizeopts="<optimization>speed <inlining>full"
+%else
+    optimizeopts="<optimization>off"
+%endif
+%if "%{with_threads}" == "yes"
+    threadopts="<threading>single/multi"
+%else
+    threadopts="<threading>single"
+%endif
+%if "%{with_python}" == "yes"
+    PYTHON_ROOT=%{l_prefix} PYTHON_VERSION= \
+        ./bjam --prefix=$RPM_BUILD_ROOT%{l_prefix} -sBUILD="$debugopts $optimizeopts $threadopts -d2 <runtime-link>static" install
+%else
+    ./bjam --prefix=$RPM_BUILD_ROOT%{l_prefix} -sBUILD="$debugopts $optimizeopts $threadopts -d2 <runtime-link>static" install
+%endif
+
+    #   clean up stray version numbers, dynamic libs, and install bjam
+    mv $RPM_BUILD_ROOT%{l_prefix}/include/boost-*/boost $RPM_BUILD_ROOT%{l_prefix}/include
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/boost-*
+    find $RPM_BUILD_ROOT%{l_prefix}/lib/ \
+        -name "*.so" -print -o \
+        -name "libboost_*.so.%{V_openpkg}" \
+        -print | xargs rm -f
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -m 755 \
