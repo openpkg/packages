@@ -31,7 +31,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Net
 License:      GPL
-Version:      3.20
+Version:      3.21b
 Release:      %{l_branch}.0
 
 #   list of sources
