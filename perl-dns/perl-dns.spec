@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_net_dns               0.44
+%define       V_net_dns               0.45
 
 #   package information
 Name:         perl-dns
@@ -35,8 +35,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031213
-Release:      20031213
+Version:      20040108
+Release:      20040108
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-DNS-%{V_net_dns}.tar.gz
