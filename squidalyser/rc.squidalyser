@@ -1,0 +1,40 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.squidalyser -- Run-Commands
+##
+
+%config
+    squidalyser_enable="$openpkg_rc_def"
+
+%common
+
+%status -u @l_susr@ -o
+    squidalyser_usable="no"
+    squidalyser_active="no"
+    rcService squidalyser enable yes && \
+        squidalyser_usable="yes" && squidalyser_active="yes"
+    echo "squidalyser_enable=\"$squidalyser_enable\""
+    echo "squidalyser_usable=\"$squidalyser_usable\""
+    echo "squidalyser_active=\"$squidalyser_active\""
+
+%start -u @l_susr@
+    rcService squidalyser enable yes || exit 0
+    exit 0
+
+%stop -u @l_susr@
+    rcService squidalyser enable yes || exit 0
+    exit 0
+
+%restart -u @l_susr@
+    rcService squidalyser enable yes || exit 0
+    exit 0
+
+%reload -u @l_susr@
+    rcService squidalyser enable yes || exit 0
+    exit 0
+
+%hourly -u @l_susr@
+    rcService squidalyser enable yes || exit 0
+    @l_prefix@/sbin/squidparse.pl
+    exit $?
+
