@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20040207
+Release:      20050124
 
 #   list of sources
 Source0:      ftp://ftp.research.canon.com.au/pub/misc/c2man/c2man-%{V_real}.tar.gz
@@ -76,7 +76,9 @@ AutoReqProv:  no
     ./Configure -d -e -s \
         -Dcc="%{l_cc}" \
         -Doptimize="%{l_cflags -O}" \
-        -Dprefix=%{l_prefix}
+        -Dprefix=%{l_prefix} \
+        -Dlex="%{l_prefix}/bin/flex-old" \
+        -Dyacc="%{l_prefix}/bin/bison -y"
     %{l_make} %{l_mflags -O}
 
 %install
