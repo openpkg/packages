@@ -25,8 +25,8 @@
 
 #   package version
 %define       V_real  7.54
-%define       V_comp  754
-%define       V_date  20040803.1
+%define       V_comp  754u2
+%define       V_date  20050131.1
 
 #   package information
 Name:         opera
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_real}
-Release:      20050107
+Release:      20050205
 
 #   list of sources
 Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_comp}/final/en/static/opera-%{V_real}-%{V_date}-static-qt.i386.freebsd-en.tar.bz2
@@ -66,17 +66,17 @@ AutoReqProv:  no
     prog opera:freebsd = {
         version   = %{V_comp}
         url       = ftp://ftp.opera.com/pub/opera/unix/freebsd/
-        regex     = (\d\d\d)[^b]
+        regex     = (\d\d\d(u\d+)?)[^b]
     }
     prog opera:linux = {
         version   = %{V_comp}
         url       = ftp://ftp.opera.com/pub/opera/linux/
-        regex     = (\d\d\d)[^b]
+        regex     = (\d\d\d(u\d+)?)[^b]
     }
     prog opera:solaris = {
         version   = %{V_comp}
         url       = ftp://ftp.opera.com/pub/opera/unix/solaris/
-        regex     = (\d\d\d)[^b]
+        regex     = (\d\d\d(u\d+)?)[^b]
     }
 
 %prep
