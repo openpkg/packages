@@ -33,11 +33,12 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      0.1.17
-Release:      20021227
+Release:      20030612
 
 #   list of sources
 Source0:      http://devtodo.sourceforge.net/?%{version}/devtodo-%{version}.tar.gz
 Source1:      todo.bashrc
+Patch0:       devtodo.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,6 +54,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
