@@ -41,7 +41,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20030103
+Release:      20030112
 
 #   package options
 %option       with_x11     %{l_test -p x11}
@@ -57,7 +57,7 @@ Source5:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/fonts/ghostscript-
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
 PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
