@@ -1,5 +1,5 @@
 ##
-##  cvstraq.spec -- OpenPKG RPM Specification
+##  cvstrac.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
@@ -41,6 +41,7 @@ Release:      20020707
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/cvstrac/cvstrac-%{V_real}.tar.gz
+Source1:      cvstrac.cgi
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,7 +73,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/cgi \
-        $RPM_BUILD_ROOT%{l_prefix}/var/cvstraq
+        $RPM_BUILD_ROOT%{l_prefix}/var/cvstrac
     %{l_shtool} install -c -s -m 755 \
         cvstrac $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 755 \
@@ -89,7 +90,7 @@ AutoReqProv:  no
     if [ ".$1" = .1 ]; then
         ( echo "Hint: To use CVSTrac you first have to create databases for your"
           echo "projects. Run the following command for each project <name>:"
-          echo "\$ $RPM_INSTALL_PREFIX/bin/cvstrac init $RPM_INSTALL_PREFIX/var/cvstraq <name>"
+          echo "\$ $RPM_INSTALL_PREFIX/bin/cvstrac init $RPM_INSTALL_PREFIX/var/cvstrac <name>"
           echo "After this login to http://localhost/openpkg-cgi/cvstrac/<name>/"
           echo "with user \"setup\" and password \"setup\" and configure your"
           echo "CVS repository path, add users and change the \"setup\" password."
