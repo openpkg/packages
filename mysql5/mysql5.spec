@@ -80,7 +80,7 @@ Provides:     mysql = %{version}-%{release}
     speed than what any database vendor could offer.
 
 %track
-    prog mysql = {
+    prog mysql5 = {
         version   = %{V_mysql}
         url       = http://dev.mysql.com/downloads/mysql/%{V_major}.html
         regex     = mysql-(5\.__VER__)\.tar\.gz
