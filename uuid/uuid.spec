@@ -25,7 +25,7 @@
 
 #   package information
 Name:         uuid
-Summary:      Universally Unique Identifiers (UUID) Library
+Summary:      Universally Unique Identifier (UUID)
 URL:          http://www.ossp.org/pkg/lib/uuid/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
@@ -49,7 +49,7 @@ AutoReqProv:  no
 %description
     OSSP uuid is a ISO-C application programming interface (API) and
     corresponding command line interface (CLI) for the generation of DCE
-    1.1 and ISO/IEC 11578:1996 compliant Universally Unique Identifiers
+    1.1 and ISO/IEC 11578:1996 compliant Universally Unique Identifier
     (UUID). It supports DCE 1.1 variant UUIDs of version 1 (time and
     node based), version 3 (name based) and version 4 (random number
     based).
