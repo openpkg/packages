@@ -1053,7 +1053,7 @@ AutoReqProv:  no
         '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/suexec' \
 %endif
 %if "%{with_suphp}" == "yes"
-        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/suphp' \
+        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/suphp' \
 %endif
         '%config %{l_prefix}/etc/apache/*' \
 %if "%{with_mod_ssl}" == "yes"
