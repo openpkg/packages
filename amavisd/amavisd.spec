@@ -23,8 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: mlelstv: junk because untested, especially milter option
-
 #   package version
 %define       V_major 20030616
 %define       V_minor p2
@@ -35,7 +33,7 @@ Summary:      Interface Daemon between MTA and Content Checker
 URL:          http://www.ijs.si/software/amavisd/
 Vendor:       Mark Martinec
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
