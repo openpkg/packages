@@ -18,20 +18,20 @@
     apache_err_rotprolog="true"
     apache_err_rotepilog="true"
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     opServiceEnabled apache || exit 0
     @l_prefix@/sbin/apachectl start
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     opServiceEnabled apache || exit 0
     @l_prefix@/sbin/apachectl stop
     sleep 2
 
-%restart -u root
+%restart -u @l_susr@
     opServiceEnabled apache || exit 0
     @l_prefix@/sbin/apachectl restart
 
-%daily -u root
+%daily -u @l_susr@
     opServiceEnabled apache || exit 0
     if [ ".$apache_log_files" != . ]; then
         shtool rotate -f \
