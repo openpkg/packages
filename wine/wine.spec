@@ -30,10 +30,10 @@ URL:          http://www.winehq.org/
 Vendor:       Bob Amstadt, Alexandre Julliard et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        X11
+Group:        XWindow
 License:      LGPL
 Version:      20031118
-Release:      20031119
+Release:      20031128
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/ALPHA/wine/development/Wine-%{version}.tar.gz

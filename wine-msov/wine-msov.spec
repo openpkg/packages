@@ -30,10 +30,10 @@ URL:          http://www.microsoft.com/
 Vendor:       Microsoft
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        X11
+Group:        XWindow
 License:      Freeware
 Version:      20030814
-Release:      20030814
+Release:      20031128
 
 #   list of sources
 Source0:      http://download.microsoft.com/download/excel2000/Xlviewer/2000/WIN98/EN-US/xlViewer.exe
