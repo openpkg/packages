@@ -44,7 +44,7 @@
 %define       V_string_divert            0.93
 %define       V_test                     1.24
 %define       V_test_inline              0.15
-%define       V_test_harness             2.34
+%define       V_test_harness             2.36
 %define       V_test_simple              0.47
 
 #   package information
@@ -56,8 +56,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031114
-Release:      20031114
+Version:      20031115
+Release:      20031115
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
