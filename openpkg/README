@@ -140,22 +140,22 @@
   Supported Platforms
   -------------------
 
-  Currently the following platforms are supported:
+  Currently the following platforms are fully supported:
 
-                    _______ Supported ________
-  Operating System  Still    Official Already 
-  ----------------- -------- -------- --------
-  FreeBSD           4.[0-6]  4.7      5.0
-  Debian GNU/Linux  2.2      3.0      -
-  RedHat Linux      7.[01]   7.2      8.0
-  Solaris           2.[678]  2.9      -
-  ----------------- -------- -------- --------
-  NetBSD            1.5.[01] 1.5.2    -
-  OpenBSD           -        2.9      -
-  Tru64             -        5.0A     5.1A
-  HP/UX             -        10.20    -
-  ----------------- -------- -------- --------
-  UnixWare          -        -        -
-  IRIX              -        -        -
-  AIX               -        -        -
+  Operating System        Official Unofficial
+  ----------------------- -------- ----------
+  FreeBSD (ix86)          4.7      4.[0-6], 5.0
+  Debian GNU/Linux (ix86) 3.0      2.2
+  RedHat Linux (ix86)     7.2      7.[01], 8.0
+  Solaris (SPARC)         2.9      2.[678]
+  Solaris (ix86)          -        2.8
+  ----------------------- -------- ----------
+  NetBSD (ix86)           1.5.2    1.5.[01]
+  OpenBSD (ix86)          2.9      -
+  Tru64 (ix86)            5.0A     5.1A
+  HP-UX (PA/IPF)          10.20    -
+  ----------------------- -------- ----------
+  UnixWare                -        -
+  IRIX                    -        -
+  AIX                     -        -
 
