@@ -26,7 +26,7 @@
 #   package information
 Name:         wv
 Summary:      Microsoft Word document conversion library
-URL:          http://www.wvware.com/
+URL:          http://wvware.sourceforge.net/
 Vendor:       The wvWare Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Converter
 License:      GPL
 Version:      1.0.2
-Release:      20040920
+Release:      20041215
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
@@ -57,6 +57,7 @@ AutoReqProv:  no
 
 %track
     prog wv = {
+        comment   = "tho:15.12.04: subtree oledecod missing from distribution"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/wvware/
         regex     = wv-(__VER__)\.tar\.gz
