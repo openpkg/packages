@@ -27,7 +27,7 @@
 #   program information
 progname="openpkg"
 progvers="@version@"
-l_prefix="@l_prefix@"
+l_prefix="@openpkg_tool_prefix@"
 
 #   try to determine Perl interpreter
 perl=""
