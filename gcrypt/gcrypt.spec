@@ -26,18 +26,18 @@
 #   package information
 Name:         gcrypt
 Summary:      Cryptography Library
-URL:          ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/
+URL:          ftp://ftp.gnupg.org/gcrypt/libgcrypt/
 Vendor:       Werner Koch et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      1.1.94
-Release:      20040330
+Version:      1.2.0
+Release:      20040501
 
 #   list of sources
-Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/libgcrypt-%{version}.tar.gz
+Source0:      ftp://ftp.gnupg.org/gcrypt/libgcrypt/libgcrypt-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog gcrypt = {
         version   = %{version}
-        url       = ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/
+        url       = ftp://ftp.gnupg.org/gcrypt/libgcrypt/
         regex     = libgcrypt-(__VER__)\.tar\.gz
     }
 
