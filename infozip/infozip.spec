@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Archiver
 License:      BSD
-Version:      20030723
-Release:      20030723
+Version:      20030731
+Release:      20030731
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip%{V_zip_real}.tar.gz
@@ -71,9 +71,10 @@ AutoReqProv:  no
     ( cd unzip-%{V_unzip_here}
       os=generic
       case "%{l_target}" in
-          *-linux*   ) os=linux_noasm ;;
-          *-solaris* ) os=solaris     ;;
-          *-freebsd* ) os=freebsd     ;;
+          *-linux*      ) os=linux_noasm ;;
+          *-solaris*    ) os=solaris     ;;
+          ix86-freebsd* ) os=freebsd     ;;
+          *-freebsd*    ) os=bsd         ;;
       esac
       %{l_make} %{l_mflags} -f unix/Makefile $os
     ) || exit $?
