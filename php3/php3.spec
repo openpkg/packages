@@ -33,15 +33,15 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      PHP
 Version:      3.0.18
-Release:      20031127
+Release:      20040121
 
 #   package options
 %option       with_mysql         no
 %option       with_pgsql         no
 %option       with_gd            no
-%option       with_db            no
+%option       with_bdb           no
 %option       with_zlib          no
-%option       with_openssl       no
+%option       with_ssl           no
 %option       with_ftp           no
 
 #   fixing implicit inter-module dependencies and correlations
@@ -50,8 +50,8 @@ Release:      20031127
 %define       with_zlib          yes
 %endif
 %if "%{with_pgsql}" == "yes"
-%undefine     with_openssl
-%define       with_openssl       yes
+%undefine     with_ssl
+%define       with_ssl           yes
 %endif
 
 #   list of sources
@@ -77,7 +77,7 @@ PreReq:       postgresql
 BuildPreReq:  gd, jpeg, png
 PreReq:       gd, jpeg, png
 %endif
-%if "%{with_db}" == "yes"
+%if "%{with_bdb}" == "yes"
 BuildPreReq:  db
 PreReq:       db
 %endif
@@ -85,7 +85,7 @@ PreReq:       db
 BuildPreReq:  zlib
 PreReq:       zlib
 %endif
-%if "%{with_openssl}" == "yes"
+%if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
@@ -119,7 +119,7 @@ AutoReqProv:  no
 %if "%{with_gd}" == "yes"
     libs="$libs -lpng -lz"
 %endif
-%if "%{with_db}" == "yes"
+%if "%{with_bdb}" == "yes"
     libs="$libs -ldb"
 %endif
     CC="%{l_cc}" \
@@ -147,14 +147,14 @@ AutoReqProv:  no
         --with-jpeg-dir=%{l_prefix} \
         --with-png-dir=%{l_prefix} \
 %endif
-%if "%{with_db}" == "yes"
+%if "%{with_bdb}" == "yes"
         --with-db4=%{l_prefix} \
 %endif
 %if "%{with_zlib}" == "yes"
         --with-zlib=%{l_prefix} \
         --with-zlib-dir=%{l_prefix} \
 %endif
-%if "%{with_openssl}" == "yes"
+%if "%{with_ssl}" == "yes"
         --with-openssl=%{l_prefix} \
 %endif
 %if "%{with_ftp}" == "yes"

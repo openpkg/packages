@@ -39,11 +39,11 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20040120
+Release:      20040121
 
 #   package options
 %option       with_fsl       yes
-%option       with_tls       no
+%option       with_ssl       no
 %option       with_sasl      no
 %option       with_mysql     no
 %option       with_ldap      no
@@ -73,7 +73,7 @@ PreReq:       pcre, db
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
 %endif
-%if "%{with_tls}" == "yes"
+%if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
@@ -116,14 +116,14 @@ Conflicts:    exim, sendmail, ssmtp
 %prep
     #   unpack distribution files
     %setup0 -q
-%if "%{with_tls}" == "yes"
+%if "%{with_ssl}" == "yes"
     %setup1 -q -T -D -a 1
 %endif
     %setup2 -q -T -D -a 2
     %setup4 -q -T -D -a 4
 
     #   apply SSL/TLS patch
-%if "%{with_tls}" == "yes"
+%if "%{with_ssl}" == "yes"
     %{l_patch} -p1 <pfixtls-%{V_tls}/pfixtls.diff
 %endif
 
@@ -174,7 +174,7 @@ Conflicts:    exim, sendmail, ssmtp
         AUXLIBS="$AUXLIBS -ldl"
     fi
 %endif
-%if "%{with_tls}" == "yes"
+%if "%{with_ssl}" == "yes"
     CCARGS="$CCARGS -DHAS_SSL"
     AUXLIBS="$AUXLIBS -lssl -lcrypto"
 %endif

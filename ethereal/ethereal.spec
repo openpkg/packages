@@ -33,14 +33,14 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.10.0a
-Release:      20031214
+Release:      20040121
 
 #   package options
 %option       with_zlib    yes
 %option       with_adns    yes
 %option       with_pcre    yes
 %option       with_snmp    yes
-%option       with_openssl yes
+%option       with_ssl     yes
 
 #   list of sources
 Source0:      http://www.ethereal.com/distribution/ethereal-%{version}.tar.bz2
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20030114, glib2, gtk2, libpcap
 BuildPreReq:  zlib
 PreReq:       zlib
 %endif
-%if "%{with_openssl}" == "yes"
+%if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
@@ -105,7 +105,7 @@ AutoReqProv:  no
 %else
         --without-zlib \
 %endif
-%if "%{with_openssl}" == "yes"
+%if "%{with_ssl}" == "yes"
         --with-ssl=%{l_prefix} \
 %else
         --without-ssl \

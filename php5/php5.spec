@@ -33,19 +33,19 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      PHP
 Version:      5.0.0b3
-Release:      20031222
+Release:      20040121
 
 #   package options
 %option       with_calendar      no
 %option       with_mysql         no
 %option       with_pgsql         no
 %option       with_gd            no
-%option       with_db            no
+%option       with_bdb           no
 %option       with_debug         no
 %option       with_pdflib        no
 %option       with_zlib          no
 %option       with_bzip2         no
-%option       with_openssl       no
+%option       with_ssl           no
 %option       with_openldap      no
 %option       with_openldapsasl  no
 %option       with_mm            no
@@ -84,8 +84,8 @@ Release:      20031222
 %define       with_zlib          yes
 %endif
 %if "%{with_pgsql}" == "yes"
-%undefine     with_openssl
-%define       with_openssl       yes
+%undefine     with_ssl
+%define       with_ssl           yes
 %endif
 
 #   list of sources
@@ -108,7 +108,7 @@ PreReq:       postgresql
 BuildPreReq:  gd, jpeg, png
 PreReq:       gd, jpeg, png
 %endif
-%if "%{with_db}" == "yes"
+%if "%{with_bdb}" == "yes"
 BuildPreReq:  db
 PreReq:       db
 %endif
@@ -124,7 +124,7 @@ PreReq:       zlib
 BuildPreReq:  bzip2
 PreReq:       bzip2
 %endif
-%if "%{with_openssl}" == "yes"
+%if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
@@ -233,7 +233,7 @@ AutoReqProv:  no
 %if "%{with_imap}" == "yes"
     libs="$libs -lssl -lcrypto"
 %endif
-%if "%{with_db}" == "yes"
+%if "%{with_bdb}" == "yes"
     libs="$libs -ldb"
 %endif
 %if "%{with_oci7}" == "yes" || "%{with_oci8}" == "yes"
@@ -275,7 +275,7 @@ AutoReqProv:  no
         --enable-gd-native-ttf \
         --with-freetype-dir=%{l_prefix} \
 %endif
-%if "%{with_db}" == "yes"
+%if "%{with_bdb}" == "yes"
         --with-db4=%{l_prefix} \
 %endif
 %if "%{with_debug}" == "yes"
@@ -295,7 +295,7 @@ AutoReqProv:  no
         --with-jpeg-dir=%{l_prefix} \
         --with-png-dir=%{l_prefix} \
 %endif
-%if "%{with_openssl}" == "yes" || "%{with_openldap}" == "yes"
+%if "%{with_ssl}" == "yes" || "%{with_openldap}" == "yes"
         --with-openssl=%{l_prefix} \
 %endif
 %if "%{with_openldap}" == "yes"

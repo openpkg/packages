@@ -47,23 +47,23 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20040103
+Release:      20040121
 
 #   package options
 %option       with_color_primary   336699
 %option       with_color_secondary dddddd
 %option       with_db_mysql        yes
-%option       with_db_postgresql   no
+%option       with_db_pgsql        no
 %option       with_db_oracle       no
 
 #   fixing conflicting options
 %if "%{with_db_oracle}" == "yes"
-%undefine     with_db_postgresql
-%define       with_db_postgresql  no
+%undefine     with_db_pgsql
+%define       with_db_pgsql        no
 %endif
-%if "%{with_db_oracle}" == "yes" || "%{with_db_postgresql}" == "yes"
+%if "%{with_db_oracle}" == "yes" || "%{with_db_pgsql}" == "yes"
 %undefine     with_db_mysql
-%define       with_db_mysql       no
+%define       with_db_mysql        no
 %endif
 
 #   list of sources
@@ -100,8 +100,8 @@ PreReq:       apache, apache::with_mod_perl = yes
 %if "%{with_db_mysql}" == "yes"
 PreReq:       mysql, perl-dbi::with_dbd_mysql = yes
 %endif
-%if "%{with_db_postgresql}" == "yes"
-PreReq:       postgresql, perl-dbi::with_dbd_pg = yes
+%if "%{with_db_pgsql}" == "yes"
+PreReq:       postgresql, perl-dbi::with_dbd_pgsql = yes
 %endif
 %if "%{with_db_oracle}" == "yes"
 PreReq:       oracle, perl-dbi::with_dbd_oracle = yes
@@ -162,7 +162,7 @@ AutoReqProv:  no
         --with-db-user=rt \
         --with-db-pass=XXX \
 %endif
-%if "%{with_db_postgresql}" == "yes"
+%if "%{with_db_pgsql}" == "yes"
         --with-db-dba=postgresql \
         --with-db-database=rt \
         --with-db-user=rt \
@@ -290,7 +290,7 @@ AutoReqProv:  no
 %if "%{with_db_mysql}" == "yes"
     rt_db_dba=root
 %endif
-%if "%{with_db_postgresql}" == "yes"
+%if "%{with_db_pgsql}" == "yes"
     rt_db_dba=postgresql
 %endif
 %if "%{with_db_oracle}" == "yes"

@@ -30,7 +30,7 @@
 %define       V_dbd_sprite     0.47
 %define       V_dbd_sqlite     0.29
 %define       V_dbd_mysql      2.9003
-%define       V_dbd_pg         1.31
+%define       V_dbd_pgsql      1.31
 %define       V_dbd_oracle     1.14
 %define       V_dbd_odbc       1.06
 
@@ -43,12 +43,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20040108
-Release:      20040108
+Version:      20040121
+Release:      20040121
 
 #   package options
 %option       with_dbd_mysql   no
-%option       with_dbd_pg      no
+%option       with_dbd_pgsql   no
 %option       with_dbd_oracle  no
 %option       with_dbd_odbc    no
 
@@ -59,7 +59,7 @@ Source2:      http://www.cpan.org/modules/by-module/DBD/DBD-AnyData-%{V_dbd_anyd
 Source3:      http://www.cpan.org/modules/by-module/DBD/DBD-Sprite-%{V_dbd_sprite}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/DBD/DBD-SQLite-%{V_dbd_sqlite}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/DBD/DBD-mysql-%{V_dbd_mysql}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/DBD/DBD-Pg-%{V_dbd_pg}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/DBD/DBD-Pg-%{V_dbd_pgsql}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracle}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/DBD/DBD-ODBC-%{V_dbd_odbc}.tar.gz
 Patch0:       perl-dbi.patch
@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-openpkg, perl-net
 BuildPreReq:  mysql
 PreReq:       mysql
 %endif
-%if "%{with_dbd_pg}" == "yes"
+%if "%{with_dbd_pgsql}" == "yes"
 BuildPreReq:  postgresql
 PreReq:       postgresql
 %endif
@@ -96,7 +96,7 @@ AutoReqProv:  no
     - DBD::Sprite (%{V_dbd_sprite})
     - DBD::SQLite (%{V_dbd_sqlite})
     - DBD::mysql (%{V_dbd_mysql}) [%{with_dbd_mysql}]
-    - DBD::Pg (%{V_dbd_pg}) [%{with_dbd_pg}]
+    - DBD::Pg (%{V_dbd_pgsql}) [%{with_dbd_pgsql}]
     - DBD::Oracle (%{V_dbd_oracle}) [%{with_dbd_oracle}]
     - DBD::ODBC (%{V_dbd_odbc}) [%{with_dbd_odbc}]
 
@@ -133,9 +133,9 @@ AutoReqProv:  no
     ) || exit $?
 %endif
 
-%if "%{with_dbd_pg}" == "yes"
+%if "%{with_dbd_pgsql}" == "yes"
     #   build DBD::Pg
-    ( cd DBD-Pg-%{V_dbd_pg}
+    ( cd DBD-Pg-%{V_dbd_pgsql}
       %{l_shtool} subst -e 's;-lpq;-lpq -lssl -lcrypto -lcrypt;' Makefile.PL
       POSTGRES_HOME=%{l_prefix}
       export POSTGRES_HOME

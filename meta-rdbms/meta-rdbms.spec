@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Meta
 License:      -
-Version:      20040104
-Release:      20040104
+Version:      20040121
+Release:      20040121
 
 #   package options
 %option       with_rdbms_sqlite yes
@@ -68,7 +68,7 @@ PreReq:       mysqlcc
 %if "%{with_perl}" == "yes"
 PreReq:       perl, perl-dbi
 %if "%{with_rdbms_pgsql}" == "yes"
-PreReq:       perl-dbi::with_dbd_pg = yes
+PreReq:       perl-dbi::with_dbd_pgsql = yes
 %endif
 %if "%{with_rdbms_mysql}" == "yes"
 PreReq:       perl-dbi::with_dbd_mysql = yes

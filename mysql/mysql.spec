@@ -39,11 +39,11 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040105
+Release:      20040121
 
 #   package options
-%option       with_berkeleydb  yes
-%option       with_innobase    no
+%option       with_bdb       yes
+%option       with_innodb    no
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
@@ -99,10 +99,10 @@ AutoReqProv:  no
         --with-unix-socket-path=%{l_prefix}/var/mysql/mysql.sock \
         --with-mysqld-user=%{l_musr} \
         --enable-thread-safe-client \
-%if "%{with_berkeleydb}" == "yes"
+%if "%{with_bdb}" == "yes"
         --with-berkeley-db \
 %endif
-%if "%{with_innobase}" == "no"
+%if "%{with_innodb}" == "no"
         --without-innodb \
 %endif
         --with-named-z-libs=no \
@@ -139,7 +139,7 @@ AutoReqProv:  no
     strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/* 2>/dev/null || true
 
     #   determine default parameters
-%if "%{with_berkeleydb}" == "yes"
+%if "%{with_bdb}" == "yes"
     l_mysql_bdb_cache_size=8M
     l_mysql_bdb_log_buffer_size=32k
     l_mysql_bdb_max_lock=10000
@@ -148,7 +148,7 @@ AutoReqProv:  no
     l_mysql_bdb_log_buffer_size=0
     l_mysql_bdb_max_lock=0
 %endif
-%if "%{with_berkeleydb}" == "yes" || "%{with_innobase}" == "yes"
+%if "%{with_bdb}" == "yes" || "%{with_innodb}" == "yes"
     l_mysqld=mysqld
 %else
     l_mysqld=mysqld-max

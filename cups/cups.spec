@@ -33,10 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL/LGPL with exceptions
 Version:      1.1.20
-Release:      20031208
+Release:      20040121
 
 #   package options
-%option       with_openssl   no
+%option       with_ssl   no
 
 #   list of sources
 Source0:      ftp://ftp.easysw.com/pub/cups/%{version}/cups-%{version}-source.tar.bz2
@@ -51,7 +51,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc
 PreReq:       OpenPKG, openpkg >= 20030718
 BuildPreReq:  zlib, jpeg, png, tiff
 PreReq:       zlib, jpeg, png, tiff
-%if "%{with_openssl}" == "yes"
+%if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
@@ -98,7 +98,7 @@ AutoReqProv:  no
         --with-cups-user=%{l_musr} \
         --with-cups-group=%{l_mgrp} \
         --disable-slp \
-%if "%{with_openssl}" == "yes"
+%if "%{with_ssl}" == "yes"
         --enable-ssl \
         --with-openssl-includes=%{l_prefix}/include/openssl \
         --with-openssl-libs=%{l_prefix}/lib \

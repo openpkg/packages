@@ -62,7 +62,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040112
+Release:      20040121
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -99,12 +99,12 @@ Release:      20040112
 %option       with_mod_php_mysql        no
 %option       with_mod_php_pgsql        no
 %option       with_mod_php_gd           no
-%option       with_mod_php_db           no
+%option       with_mod_php_bdb          no
 %option       with_mod_php_debug        no
 %option       with_mod_php_pdflib       no
 %option       with_mod_php_zlib         no
 %option       with_mod_php_bzip2        no
-%option       with_mod_php_openssl      no
+%option       with_mod_php_ssl          no
 %option       with_mod_php_openldap     no
 %option       with_mod_php_openldapsasl no
 %option       with_mod_php_mm           no
@@ -126,7 +126,7 @@ Release:      20040112
 %option       with_mod_php_gdbm         no
 %option       with_mod_php_versioning   no
 %option       with_mod_php_snmp         no
-%option       with_mod_php_unixodbc     no
+%option       with_mod_php_odbc         no
 %option       with_mod_php_mbregex      no
 %option       with_mod_php_mbstring     no
 %option       with_mod_php_pear         no
@@ -136,7 +136,7 @@ Release:      20040112
 %option       with_mod_php3_gd          no
 %option       with_mod_php3_jpeg        no
 %option       with_mod_php3_mysql       no
-%option       with_mod_php3_openssl     no
+%option       with_mod_php3_ssl         no
 %option       with_mod_php3_zlib        no
 
 #   package options (braindead ones only)
@@ -153,9 +153,9 @@ Release:      20040112
     %{error:build-time options 'with_mod_php' and 'with_mod_php3' conflict}
 %endif
 %if "%{with_mod_ssl}" == "yes"
-%undefine     with_mod_php_openssl
+%undefine     with_mod_php_ssl
 %undefine     with_mod_php_mm
-%define       with_mod_php_openssl      yes
+%define       with_mod_php_ssl          yes
 %define       with_mod_php_mm           yes
 %endif
 %if "%{with_mod_php_freetype}" == "yes"
@@ -167,14 +167,14 @@ Release:      20040112
 %define       with_mod_php_zlib         yes
 %endif
 %if "%{with_mod_php_pgsql}" == "yes"
-%undefine     with_mod_php_openssl
-%define       with_mod_php_openssl      yes
+%undefine     with_mod_php_ssl
+%define       with_mod_php_ssl          yes
 %endif
 %endif
 %if "%{with_mod_php3}" == "yes"
 %if "%{with_mod_ssl}" == "yes"
-%undefine     with_mod_php3_openssl
-%define       with_mod_php3_openssl     yes
+%undefine     with_mod_php3_ssl
+%define       with_mod_php3_ssl         yes
 %endif
 %if "%{with_mod_php3_mysql}" == "yes"
 %undefine     with_mod_php3_zlib
@@ -241,7 +241,7 @@ PreReq:       postgresql, openssl
 BuildPreReq:  gd >= 2.0.20, jpeg, png
 PreReq:       gd >= 2.0.20, jpeg, png
 %endif
-%if "%{with_mod_php_db}" == "yes"
+%if "%{with_mod_php_bdb}" == "yes"
 BuildPreReq:  db
 PreReq:       db
 %endif
@@ -257,7 +257,7 @@ PreReq:       zlib
 BuildPreReq:  bzip2
 PreReq:       bzip2
 %endif
-%if "%{with_mod_php_openssl}" == "yes"
+%if "%{with_mod_php_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
@@ -323,7 +323,7 @@ BuildPreReq:  ORACLE
 BuildPreReq:  snmp
 PreReq:       snmp
 %endif
-%if "%{with_mod_php_unixodbc}" == "yes"
+%if "%{with_mod_php_odbc}" == "yes"
 BuildPreReq:  unixodbc
 PreReq:       unixodbc
 %endif
@@ -342,7 +342,7 @@ PreReq:       jpeg
 BuildPreReq:  mysql
 PreReq:       mysql
 %endif
-%if "%{with_mod_php3_openssl}" == "yes"
+%if "%{with_mod_php3_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
@@ -555,7 +555,7 @@ AutoReqProv:  no
 %if "%{with_mod_php_imap}" == "yes"
       LIBS="$LIBS -lssl -lcrypto"
 %endif
-%if "%{with_mod_php_db}" == "yes"
+%if "%{with_mod_php_bdb}" == "yes"
       LIBS="$LIBS -ldb"
 %endif
 %if "%{with_mod_php_oci7}" == "yes" || "%{with_mod_php_oci8}" == "yes"
@@ -597,7 +597,7 @@ AutoReqProv:  no
           --enable-gd-native-ttf \
           --with-freetype-dir=%{l_prefix} \
 %endif
-%if "%{with_mod_php_db}" == "yes"
+%if "%{with_mod_php_bdb}" == "yes"
           --with-db4=%{l_prefix} \
 %endif
 %if "%{with_mod_php_debug}" == "yes"
@@ -617,7 +617,7 @@ AutoReqProv:  no
           --with-jpeg-dir=%{l_prefix} \
           --with-png-dir=%{l_prefix} \
 %endif
-%if "%{with_mod_php_openssl}" == "yes" || "%{with_mod_php_openldap}" == "yes"
+%if "%{with_mod_php_ssl}" == "yes" || "%{with_mod_php_openldap}" == "yes"
           --with-openssl=%{l_prefix} \
 %endif
 %if "%{with_mod_php_openldap}" == "yes"
@@ -681,7 +681,7 @@ AutoReqProv:  no
 %if "%{with_mod_php_versioning}" == "yes"
           --enable-versioning \
 %endif
-%if "%{with_mod_php_unixodbc}" == "yes"
+%if "%{with_mod_php_odbc}" == "yes"
           --with-unixODBC=%{l_prefix} \
 %endif
 %if "%{with_mod_php_snmp}" == "yes"
@@ -739,7 +739,7 @@ AutoReqProv:  no
 %if "%{with_mod_php3_gd}" == "yes"
           --with-gd=%{l_prefix} \
 %endif
-%if "%{with_mod_php3_openssl}" == "yes"
+%if "%{with_mod_php3_ssl}" == "yes"
           --with-openssl=%{l_prefix} \
 %endif
           --disable-shared \

@@ -33,11 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.11
-Release:      20040119
+Release:      20040121
 
 #   package options
 %option       with_fsl      yes
-%option       with_tls      no
+%option       with_ssl      no
 %option       with_sasl     no
 %option       with_milter   no
 %option       with_ldap     no
@@ -62,7 +62,7 @@ PreReq:       db >= 4.1.25
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
 %endif
-%if "%{with_tls}" == "yes"
+%if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
@@ -163,7 +163,7 @@ Conflicts:    exim, postfix, ssmtp
         echo "APPENDDEF(\`confLIBS', \`%{l_fsl_libs} -ldb')dnl"
         echo "define(\`confSTDIO_TYPE', \`portable')dnl"
         echo "APPENDDEF(\`confENVDEF', \`-DDNSMAP')dnl"
-%if "%{with_tls}" == "yes"
+%if "%{with_ssl}" == "yes"
         echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DSTARTTLS')dnl"
         echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DHASURANDOMDEV')dnl"
         echo "APPENDDEF(\`conf_sendmail_LIBS', \`-lssl -lcrypto')dnl"
