@@ -4191,3 +4191,15 @@ diff -Nau modules/ud/ud_rx.c.orig modules/ud/ud_rx.c
     case A_IN:
     case A_RT:
     case A_I6:    
+Index: modules/rp/rp_convert.c
+diff -Nau modules/rp/rp_convert.c.orig modules/rp/rp_convert.c
+--- modules/rp/rp_convert.c.orig	2004-05-28 16:12:55.000000000 +0200
++++ modules/rp/rp_convert.c	2004-05-28 16:09:53.000000000 +0200
+@@ -70,6 +70,7 @@
+   int   conv;
+   rx_fam_t   fam_id = RP_attr2fam( attr );
+   switch( attr ) {
++  case A_RA:
+   case A_IN:
+     conv = IP_rang_e2b(&(uni->u.in), astr);
+     break;
