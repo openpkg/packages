@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      2.2.3
-Release:      20040312
+Release:      20040317
 
 #   package options
 %option       with_fsl    yes

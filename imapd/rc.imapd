@@ -35,6 +35,12 @@
     imapd_popd_numfiles="10"
     imapd_popd_minsize="1M"
     imapd_popd_complevel="9"
+    imapd_misc_file="@l_prefix@/var/imapd/misc.log"
+    imapd_misc_prolog="true"
+    imapd_misc_epilog="true"
+    imapd_misc_numfiles="10"
+    imapd_misc_minsize="1M"
+    imapd_misc_complevel="9"
     POP_type="cyrus"
     POP_logfile="@l_prefix@/var/imapd/log/pop3d.log"
 
@@ -114,6 +120,12 @@
         -P "${imapd_popd_prolog}" \
         -E "${imapd_popd_epilog} && echo 1 >$hintfile" \
         ${imapd_popd_file}
+    shtool rotate -f \
+        -n ${imapd_misc_numfiles} -s ${imapd_misc_minsize} -d \
+        -z ${imapd_misc_complevel} -o @l_rusr@ -g @l_rgrp@ -m 666 \
+        -P "${imapd_misc_prolog}" \
+        -E "${imapd_misc_epilog} && echo 1 >$hintfile" \
+        ${imapd_misc_file}
     if [ -s $hintfile ]; then
         rc imapd restart
     fi

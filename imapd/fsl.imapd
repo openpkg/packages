@@ -98,3 +98,15 @@ ident (master)/.+ q{
     }
 };
 
+ident (imap|lmtpunix|cyr_expire|ctl_cyrusdb|tls_prune)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/imapd/log/misc.log",
+            perm=0666
+        )
+    }
+};
+
