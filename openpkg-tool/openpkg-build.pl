@@ -361,15 +361,18 @@ sub parse_depends ($) {
 
 sub depends2provides ($) {
     my($dep) = @_;
-    my($ver,$rel,$pxy);
+    my($ver,$rel,$pxy,$pre,$with);
 
     ($ver,$rel,$pxy) = $dep->{val} =~ /^([^\s\-]+)-([^\s\+]+)(\+PROXY)?$/;
+    ($pre,$with) = $dep->{name} =~ /^(\S+?)::(\S*)$/;
 
     return {
         name    => $dep->{name},
         version => (defined $ver ? $ver : $dep->{val}),
         release => $rel,
-        proxy   => $pxy
+        proxy   => $pxy,
+        prefix  => $pre,
+        with    => $with
     }
 }
 
