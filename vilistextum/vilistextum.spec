@@ -26,7 +26,7 @@
 #   package information
 Name:         vilistextum
 Summary:      HTML to Text Conversion Tool
-URL:          http://homepage.sunrise.ch/mysunrise/bhaak/vilistextum/
+URL:          http://bhaak.dyndns.org/vilistextum/
 Vendor:       Patric Müller
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,10 +34,10 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      2.6.6
-Release:      20040824
+Release:      20041003
 
 #   list of sources
-Source0:      http://homepage.sunrise.ch/mysunrise/bhaak/vilistextum/vilistextum-%{version}.tar.gz
+Source0:      http://bhaak.dyndns.org/vilistextum/vilistextum-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog vilistextum = {
         version   = %{version}
-        url       = http://homepage.sunrise.ch/mysunrise/bhaak/vilistextum/download.html
+        url       = http://bhaak.dyndns.org/vilistextum/download.html
         regex     = vilistextum-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
