@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      JOSL/GPL
 Version:      1.4.2
-Release:      20030722
+Release:      20030724
 
 #   list of sources
 Source0:      http://jabberd.jabberstudio.org/downloads/jabber-%{version}.tar.gz
@@ -62,8 +62,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags pth}" \
+    LDFLAGS="%{l_ldflags pth}" \
     prefix=%{l_prefix} \
     JHOME=%{l_prefix}/var/jabberd \
     ./configure \
