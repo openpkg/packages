@@ -29,10 +29,9 @@
 %define       V_text_wrapper                 1.000
 %define       V_text_reform                  1.11
 %define       V_text_autoformat              1.12
-%define       V_text_quoted                  1.5
-%define       V_text_quoted                  1.5
+%define       V_text_quoted                  1.7
 %define       V_text_shellwords              1.07
-%define       V_i18n_langtags                0.30
+%define       V_i18n_langtags                0.31
 %define       V_locale_maketext              1.09
 
 #   package information
@@ -46,7 +45,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040508
+Release:      20040618
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Text/Text-Template-%{V_text_template}.tar.gz
