@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      1.1.2
-Release:      20040207
+Version:      1.1.3
+Release:      20040505
 
 #   list of sources
-Source0:      http://www.hwaci.com/sw/cvstrac/cvstrac-%{version}.tar.gz
+Source0:      http://www.cvstrac.org/cvstrac-src.tar.gz
 Source1:      cvstrac.cgi
 Patch0:       cvstrac.patch
 
@@ -60,16 +60,16 @@ AutoReqProv:  no
 %track
     prog cvstrac = {
         version   = %{version}
-        url       = ftp://ftp.cvstrac.org/cvstrac/
-        regex     = cvstrac-(__VER__)\.tar\.gz
+        url       = http://www.cvstrac.org/
+        regex     = version:.(__VER__)
     }
 
 %prep
-    %setup -q
+    %setup -q -n cvstrac
     %patch -p0
 
 %build
-    libs="-lsqlite -lcrypt"
+    libs="-lsqlite -lcrypt -lm"
     case "%{l_platform -t}" in
         *-sunos* ) libs="$libs -lsocket -lnsl" ;;
     esac
