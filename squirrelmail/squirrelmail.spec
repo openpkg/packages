@@ -49,7 +49,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_sqmail}
-Release:      20050316
+Release:      20050317
 
 #   package options
 %option       with_plugins  no
@@ -68,9 +68,10 @@ Source9:      http://www.squirrelmail.org/plugins/pupdate.%{V_plugin_update}.tar
 Source10:     http://www.squirrelmail.org/plugins/show_user_and_ip-%{V_plugin_userip}.tar.gz
 Source11:     http://www.squirrelmail.org/plugins/smallcal-%{V_plugin_smallcal}.tar.gz
 Source12:     http://www.squirrelmail.org/plugins/vkeyboard-%{V_plugin_vkeyboard}.tar.gz
-Source13:     opkg_large.png
-Source14:     opkg_small.png
-Source15:     config.php
+Source13:     defprefs.txt
+Source14:     opkg_large.png
+Source15:     opkg_small.png
+Source16:     config.php
 Patch0:       squirrelmail.patch
 Patch1:       squirrelmail.patch.plugins
 
@@ -197,7 +198,7 @@ AutoReqProv:  no
       mv ReleaseNotes doc/ReleaseNotes.txt
       mv themes/README.themes doc/
       for fil in `find plugins/ -name "README*" -o -name "Readme*" \
-                 -o -name INSTALL -o -name CHANGES -o -name HISTORY`; do
+                 -o -name "INSTALL*" -o -name CHANGES -o -name HISTORY`; do
           %{l_shtool} mkdir -f -p -m 755 doc/`dirname $fil`
           mv -f $fil $_
       done
@@ -212,9 +213,7 @@ AutoReqProv:  no
 %endif
 
       #   set default prefs
-      echo "left_refresh=300"                 >>data/default_pref
-      echo "hour_format=1"                    >>data/default_pref
-      echo "reply_citation_style=author_said" >>data/default_pref
+      cat %{SOURCE defprefs.txt} >>data/default_pref
     ) || exit $?
 
 %build
@@ -251,7 +250,7 @@ AutoReqProv:  no
           $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/
 
       #   copy over most functional directories, a lot of stuff
-      for dir in class functions include plugins src themes; do
+      for dir in class doc functions include plugins src themes; do
           cp -rpf $dir $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/
       done
       cp -rpf images/* $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/images/
@@ -266,9 +265,10 @@ AutoReqProv:  no
           config/config_default.php \
           $RPM_BUILD_ROOT%{l_prefix}/etc/squirrelmail/
 %if "%{with_plugins}" == "yes"
-      ( cd $RPM_BUILD_ROOT%{l_prefix}/etc/squirrelmail
+      ( cd $RPM_BUILD_ROOT%{l_prefix}
         %{l_patch} -p0 <%{PATCH squirrelmail.patch.plugins}
-        rm -f *.orig
+        rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/squirrelmail/*.orig
+        rm -f $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/plugins/gpg/*.orig
       ) || exit $?
 %endif
       %{l_shtool} install -c -m 644 \
@@ -282,7 +282,7 @@ AutoReqProv:  no
         cp -pf chg_sasl_passwd/config.php.sample chg_sasl_passwd/config.php
         cp -pf show_user_and_ip/config.php.sample show_user_and_ip/config.php
         %{l_shtool} install -c -m 644 \
-            -e "s;\(\$vkeyboard_msgsize.*\)'medium';\1'xx-small';" \
+            -e "s;\(\$vkeyboard_msgsize.*\)'medium';\1'x-small';" \
             -e "s;\(\$vkeyboard_layout.*\)'us_english';\1'portuguese_abnt2';" \
             -e "s;\(\$vkeyboard_height.*\)'250';\1'270';" \
             vkeyboard/config.php.sample \
@@ -295,6 +295,11 @@ AutoReqProv:  no
             -e "s;\($image_height.*\) = 111;\1 = 66;" \
             addgraphics/config.php.typical.one.domain \
             addgraphics/config.php
+        %{l_shtool} install -c -m 644 \
+            -e 's;\(adminusername = "\)[^"]*;\1%{l_musr};' \
+            -e 's;corehide = 1;corehide = 0;' \
+            pupdate/config.php.sample \
+            pupdate/config.php
         %{l_shtool} install -c -m 644 \
             %{SOURCE opkg_small.png} \
             $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/images/
@@ -332,9 +337,15 @@ AutoReqProv:  no
         %{l_files_std} \
         '%config %{l_prefix}/etc/squirrelmail/*' \
         '%config %{l_prefix}/share/squirrelmail/prefs/*' \
+        '%config %{l_prefix}/share/squirrelmail/plugins/squirrelspell/sqspell_config.php' \
 %if "%{with_plugins}" == "yes"
+        '%config %{l_prefix}/share/squirrelmail/plugins/addgraphics/config.php' \
         '%config %{l_prefix}/share/squirrelmail/plugins/check_quota/config.php' \
+        '%config %{l_prefix}/share/squirrelmail/plugins/chg_sasl_passwd/config.php' \
+        '%config %{l_prefix}/share/squirrelmail/plugins/folder_sizes/folder_sizes_config.php' \
+        '%config %{l_prefix}/share/squirrelmail/plugins/gpg/gpg_local_prefs.txt' \
         '%config %{l_prefix}/share/squirrelmail/plugins/ldifimport/config.php' \
+        '%config %{l_prefix}/share/squirrelmail/plugins/pupdate/config.php' \
         '%config %{l_prefix}/share/squirrelmail/plugins/show_user_and_ip/config.php' \
         '%config %{l_prefix}/share/squirrelmail/plugins/vkeyboard/config.php' \
 %endif

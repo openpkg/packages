@@ -1,7 +1,7 @@
-Index: config.php
-diff -Nau config.php.orig config.php
---- config.php.orig	2005-03-16 13:02:25 +0100
-+++ config.php	2005-03-16 12:31:51 +0100
+Index: etc/squirrelmail/config.php
+diff -Nau etc/squirrelmail/config.php.orig etc/squirrelmail/config.php
+--- etc/squirrelmail/config.php.orig	2005-03-16 13:02:25 +0100
++++ etc/squirrelmail/config.php	2005-03-16 12:31:51 +0100
 @@ -88,6 +88,18 @@
  $plugins[12] = 'translate';
  $plugins[13] = 'compat';
@@ -21,3 +21,24 @@ diff -Nau config.php.orig config.php
  /* NOP, for patch line placeholder (avoids fuzz) */
  $theme_css = '';
  $theme_default = 0;
+Index: share/squirrelmail/plugins/gpg/gpg_local_prefs.txt
+diff -Nau share/squirrelmail/plugins/gpg/gpg_local_prefs.txt.orig share/squirrelmail/plugins/gpg/gpg_local_prefs.txt.php
+--- share/squirrelmail/plugins/gpg/gpg_local_prefs.txt.orig	2005-03-17 13:05:32.171844020 +0100
++++ share/squirrelmail/plugins/gpg/gpg_local_prefs.txt	2005-03-17 13:06:31.730254296 +0100
+@@ -4,7 +4,7 @@
+ #
+ # $Id: squirrelmail.patch.plugins,v 1.2 2005/03/17 21:06:08 ms Exp $
+ #
+-path_to_gpg=/usr/bin/gpg 
++path_to_gpg=@l_prefix@/bin/gpg 
+ allowprivatekeys=true 
+ allowkeygeneration=true
+ systemkeyring=false
+@@ -14,6 +14,6 @@
+ maxfilesize=100000
+ allowpassphrasecaching=false
+ insecure_mem_warning=1
+-default_keystrength=1024
++default_keystrength=2048
+ default_keyexpires=2y
+ debug=0
