@@ -31,8 +31,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Development
 License:      GPL
-Version:      5.3.3
-Release:      20020324
+Version:      5.3.4
+Release:      20020327
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/autogen/autogen-%{version}.tar.gz
