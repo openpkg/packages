@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Shell
 License:      BSD
 Version:      6.12.00
-Release:      20020913
+Release:      20030716
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/tcsh/tcsh-%{version}.tar.gz
@@ -58,6 +58,9 @@ AutoReqProv:  no
     %setup -q -n tcsh-%{version}
 
 %build
+    %{l_shtool} subst \
+        -e 's;termlib curses termcap;termcap termlib curses ncurses;' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
