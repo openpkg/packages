@@ -32,18 +32,17 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Cryptography
 License:      BSD-style
-Version:      0.9.6h
-Release:      20021209
+Version:      0.9.7
+Release:      20021231
 
 #   list of sources
 Source0:      ftp://ftp.openssl.org/source/openssl-%{version}.tar.gz
-Patch0:       openssl.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, make, gcc
+PreReq:       OpenPKG, openpkg >= 20021230
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,8 +59,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch0 -p0
     %{l_shtool} subst -e 's;-m486;-march=i486;g' Configure
+    %{l_shtool} subst -e 's;test "$OSTYPE" = msdosdjgpp;true;' util/point.sh
 
 %build
     %{l_prefix}/bin/perl util/perlpath.pl %{l_prefix}/bin/perl
@@ -91,7 +90,8 @@ AutoReqProv:  no
       done )
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/openssl/openssl.cnf'
+        '%config %{l_prefix}/etc/openssl/openssl.cnf' \
+        '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
 
