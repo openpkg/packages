@@ -45,3 +45,15 @@ Index: ssmtp.c
  	bool_t in_header = True;
  	char l = (char)NULL;
  	int c;
+Index: Makefile.in
+--- Makefile.in.orig	2003-01-28 23:30:51.000000000 +0100
++++ Makefile.in	2004-05-07 21:26:11.000000000 +0200
+@@ -15,7 +15,7 @@
+ 
+ # Configuration files
+ CONFIGURATION_FILE=$(SSMTPCONFDIR)/ssmtp.conf
+-REVALIASES_FILE=$(SSMTPCONFDIR)/revaliases
++REVALIASES_FILE=$(SSMTPCONFDIR)/ssmtp.revaliases
+ 
+ INSTALLED_CONFIGURATION_FILE=$(CONFIGURATION_FILE)
+ INSTALLED_REVALIASES_FILE=$(REVALIASES_FILE)

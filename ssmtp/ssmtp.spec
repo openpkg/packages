@@ -42,6 +42,7 @@ Release:      20040507
 
 #   package options
 %option       with_fsl  yes
+%option       with_ssl  no
 
 #   list of sources
 Source0:      ftp://ftp.debian.org/debian/pool/main/s/ssmtp/ssmtp_%{version}.tar.gz
@@ -58,6 +59,10 @@ PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
+%endif
+%if "%{with_ssl}" == "yes"
+BuildPreReq:  openssl
+PreReq:       openssl
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -85,15 +90,19 @@ Conflicts:    exim, postfix, sendmail
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     LDFLAGS="%{l_fsl_ldflags}" \
-    LIBS="%{l_fsl_libs}" \
+%if "%{with_ssl}" == "yes"
+    LIBS="%{l_fsl_ldflags} %{l_fsl_libs} %{l_ldflags} -lssl -lcrypto" \
+%else
+    LIBS="%{l_fsl_ldflags} %{l_fsl_libs}" \
+%endif
     ./configure \
+%if "%{with_ssl}" == "yes"
+        --enable-ssl \
+%endif
         --prefix=%{l_prefix}
-    %{l_make} %{l_mflags} \
-        SSMTPCONFDIR="%{l_prefix}/etc/ssmtp" \
-        CONFIGURATION_FILE="%{l_prefix}/etc/ssmtp/ssmtp.conf" \
-        REVALIASES_FILE="%{l_prefix}/etc/ssmtp/ssmtp.revaliases"
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
