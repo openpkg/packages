@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040403
+Release:      20040406
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v%{V_major}/gimp-%{version}.tar.bz2
@@ -76,7 +76,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O} %{l_cppflags tiff gtk2 glib2}" \
     CPPFLAGS="%{l_cppflags tiff gtk2 glib2}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lpangoft2 -lm -ljpeg" \
+    LIBS="-lm -ljpeg" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
