@@ -73,7 +73,6 @@ AutoReqProv:  no
     echo "yes" | ./configure \
         -prefix %{l_prefix} -release \
         -docdir %{l_prefix}/share/qt/doc \
-        -plugindir %{l_prefix}/share/qt/plugins \
         -datadir %{l_prefix}/share/qt/data \
         -release -static -qt-gif -qt-zlib \
         -static -qt-gif -qt-zlib \
@@ -100,7 +99,6 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man3 \
         $RPM_BUILD_ROOT%{l_prefix}/share/qt/doc/html \
         $RPM_BUILD_ROOT%{l_prefix}/share/qt/templates \
-        $RPM_BUILD_ROOT%{l_prefix}/share/qt/plugins \
         $RPM_BUILD_ROOT%{l_prefix}/share/qt/data
 
     #   copy binaries, headers, and then libraries to their target.
