@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE. 
 ##  
 
-%define       V_real 2.54BETA30
-%define       V_ours 2.54b30
+%define       V_real 2.54BETA31
+%define       V_here 2.54b31
 
 #   package information
 Name:         nmap
@@ -35,8 +35,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Net
 License:      GPL
-Version:      %{V_ours}
-Release:      20020206
+Version:      %{V_here}
+Release:      20020320
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{V_real}.tgz
