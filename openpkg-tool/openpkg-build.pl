@@ -537,6 +537,24 @@ sub parse_options ($) {
 }
 
 #
+# parse option from rpm provides list
+#
+sub parse_provideslist ($$) {
+    my($l,$name) = @_;
+    my($p);
+    my($nam,$val,%opts);
+
+    foreach (@$l) {
+        $p = parse_provides($_);
+	next unless defined $p->{with};
+	next if defined $p->{prefix} && $p->{prefix} ne $name;
+        $opts{$p->{with}} = $p->{version}
+    }
+
+    return \%opts;
+}
+
+#
 # copy options from new to old
 # where option already exists in old or option key
 # matches regular expression
@@ -557,22 +575,18 @@ sub override_options ($$$) {
 sub get_with ($;$) {
     my($t,$fn) = @_;
     my(@l,%with);
-    my($opt);
+    my($optmap,$opt);
 
     if ($t->{OPTIONS}) {
         $opt = $t->{OPTIONS};
     } else {
         if (defined $fn) {
-            @l = run("$RPM -qi -p $fn");
-            $opt = parse_options(\@l);
-            # don't write back result, this is just
-            # for testing compatibility of a binary
-            # package
+            @l = run("$RPM -q --provides -p $fn");
         } else {
-            @l = run("$RPM -qi $t->{name}");
-            $opt = parse_options(\@l);
-            $t->{OPTIONS} = $opt;
-        }
+            @l = run("$RPM -q --provides $t->{name}");
+	}
+        $opt = parse_provideslist(\@l,$t->{name});
+        $t->{OPTIONS} = $opt;
     }
     return $opt;
 }
@@ -1914,6 +1928,7 @@ sub binary_target ($$) {
     my(%target) = %$t;
 
     # pull in options from binary RPM file
+    delete $target{'OPTIONS'};
     get_with(\%target, $fn);
 
     return \%target;
@@ -1996,6 +2011,8 @@ sub print_list1 ($$$$$$$) {
         $spkg = $_->{href};
         $bpkg = target2rpm($_, $c);
 
+	$mywith = 
+
         #
         # rebuild binary package IF
         #
@@ -2007,9 +2024,9 @@ sub print_list1 ($$$$$$$) {
         #
         $cmd1 = undef;
         if ($uncond || $_->{REBUILD} || !-f $bpkg ||
-            !target_suitable(binary_target($_, $bpkg), $mywith)) {
+            !target_suitable(binary_target($_, $bpkg), $with)) {
 
-            $opt = make_defines($_->{OPTIONS}, $mywith,
+            $opt = make_defines($_->{OPTIONS}, $with,
                                 $_->{DEFOPTS}, $c);
 
             #
