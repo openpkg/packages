@@ -75,7 +75,7 @@ RPM packages (B<openpkg build>).
 
 =head2 OPENPKG INDEX
 
-B<openpkg-index> creates an XML/RDF based resource index for RPM
+B<openpkg index> creates an XML/RDF based resource index for RPM
 F<.spec> files in a source tree or from an RPM package repository. The
 index holds enough information to support an automated build process by
 B<openpkg build>.
