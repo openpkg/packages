@@ -68,6 +68,7 @@
                 urc=`eval echo ~$user`/.fetchmailrc
                 if [ -s $urc ] ; then
                     cat $urc | shtool subst \
+                        -e '/^[[:space:]]*set[[:space:]].*/s;^;X##FORBIDDEN##;' \
                         -e '/.*[[:space:]]preconnect[[:space:]].*/s;^;X##FORBIDDEN##;' \
                         -e '/.*[[:space:]]postconnect[[:space:]].*/s;^;X##FORBIDDEN##;' \
                         -e '/.*[[:space:]]idle[[:space:]].*/s;^;X##FORBIDDEN##;' \
