@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      Commercial
-Version:      0.6.16
-Release:      20040623
+Version:      0.6.19
+Release:      20040628
 
 #   list of sources
 Source0:      ftp://ipadm0.eu.cw.net/ipadmin/ipadmin-%{version}.tar.gz
@@ -80,7 +80,7 @@ AutoReqProv:  no
         localstatedir=%{l_prefix}/var/ripe-ipadm
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/ripe-ipadm/*'
+        '%config %{l_prefix}/etc/ripe-ipadm/*.conf'
 
 %files -f files
 
