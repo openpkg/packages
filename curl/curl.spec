@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      7.12.1
+Version:      7.12.2
 Release:      20041018
 
 #   package options
