@@ -59,7 +59,7 @@
     if rcVarIsYes subversion_env; then
         if [ ".$BASH" != . ]; then
             shopt -s extglob progcomp
-            . @l_prefix@/etc/subversion/subversion.bash
+            . @l_prefix@/etc/subversion/subversion.bashrc
         fi
     fi
 

@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20040428
+Release:      20040518
 
 #   package options
 %option       with_cvs2svn  no
