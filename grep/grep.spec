@@ -41,7 +41,7 @@ Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libiconv, pcre, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, libiconv, pcre, gcc, make, bison, gettext
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
