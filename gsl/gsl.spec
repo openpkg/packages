@@ -30,11 +30,11 @@ URL:          http://sources.redhat.com/gsl/
 Vendor:       Mark Galassi et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      1.5
-Release:      20040630
+Release:      20041001
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/gsl/gsl-%{version}.tar.gz
