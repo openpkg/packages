@@ -8,7 +8,7 @@ ident (vrrpd)/.+ q{
     ) 
     -> {
         debug: file(
-            path="@l_prefix@/var/vrrpd/log/vrrpd.log",
+            path="@l_prefix@/var/vrrpd/vrrpd.log",
             append=1, perm=0644
         )
     }
