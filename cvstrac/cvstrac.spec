@@ -33,13 +33,12 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      1.1.3
+Version:      1.1.4
 Release:      20040806
 
 #   list of sources
-Source0:      http://www.cvstrac.org/cvstrac-src.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/cvstrac/cvstrac-%{version}.tar.gz
 Source1:      cvstrac.cgi
-Patch0:       cvstrac.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,7 +65,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n cvstrac
-    %patch -p0
 
 %build
     libs="-lsqlite -lcrypt -lm"
