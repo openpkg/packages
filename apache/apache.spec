@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030119
+Release:      20030123
 
 #   package options (additionally used Apache modules; can be enabled without thinking)
 %option       with_mod_ssl            no
@@ -703,6 +703,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_dav}" == "yes"
           --activate-module=src/modules/dav/libdav.a \
+          --enable-rule=EXPAT \
+%else
+          --disable-rule=EXPAT \
 %endif
 %if "%{with_mod_layout}" == "yes"
           --activate-module=src/modules/layout/liblayout.a \
