@@ -24,17 +24,17 @@
 ##
 
 #   package versions
-%define       V_spoon                       0.20
-%define       V_kwiki                       0.36
+%define       V_spoon                       0.21
+%define       V_kwiki                       0.37
 %define       V_kwiki_modperl               0.03
 %define       V_kwiki_anchorlink            0.02
-%define       V_kwiki_archive_rcs           0.13
+%define       V_kwiki_archive_rcs           0.14
 %define       V_kwiki_archive_cvs           0.102
 %define       V_kwiki_autoformat            0.02
 %define       V_kwiki_cache                 0.11
-%define       V_kwiki_revisions             0.13
+%define       V_kwiki_revisions             0.14
 %define       V_kwiki_diff                  0.01
-%define       V_kwiki_recentchanges         0.12
+%define       V_kwiki_recentchanges         0.13
 %define       V_kwiki_recentchangesrss      0.05
 %define       V_kwiki_search                0.12
 %define       V_kwiki_gdgraphgenerator      0.03
@@ -51,15 +51,15 @@
 %define       V_kwiki_shellblocks           0.02
 %define       V_kwiki_shortcutlinks         0.02
 %define       V_kwiki_toolbar_list          0.01
-%define       V_kwiki_username              0.13
+%define       V_kwiki_username              0.14
 %define       V_kwiki_userpreferences       0.12
 %define       V_kwiki_vimmode               0.04
 %define       V_kwiki_authoronlypageediting 0.01
-%define       V_kwiki_breadcrumbs           0.11
+%define       V_kwiki_breadcrumbs           0.12
 %define       V_kwiki_comments              0.06
 %define       V_kwiki_edit_requireusername  0.01
-%define       V_kwiki_favorites             0.12
-%define       V_kwiki_guestbook             0.12
+%define       V_kwiki_favorites             0.13
+%define       V_kwiki_guestbook             0.13
 %define       V_kwiki_htmlblocks            0.11
 %define       V_kwiki_livesearch            0.05
 %define       V_kwiki_pagetemplate          0.03
@@ -82,7 +82,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050111
+Release:      20050112
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
@@ -428,7 +428,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 43
     %setup -q -T -D -a 44
     %setup -q -T -D -a 45
-    sed <%{PATCH0} -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0
+    sed <%{PATCH0} -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0 -b
 
 %build
 
