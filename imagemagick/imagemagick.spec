@@ -128,11 +128,8 @@ AutoReqProv:  no
 
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
     ( cd $RPM_BUILD_ROOT%{l_prefix} || exit 1
-      rm -rf lib/ImageMagick
-      rm -f bin/Magick-config
       rm -f bin/cgimagick
       rm -f bin/iptcutil
-      rm -f man/man1/Magick-config.1
       rm -f man/man4/miff.4
       rm -rf share/ImageMagick/www
       rm -f share/ImageMagick/*.txt
