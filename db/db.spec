@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_version  4.2.50
+%define       V_version  4.2.52
 %define       V_revision 0
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20031127
+Release:      20031205
 
 #   package options
 %option       with_compat no
