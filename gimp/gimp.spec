@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040414
+Release:      20040415
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v%{V_major}/gimp-%{version}.tar.bz2
@@ -48,8 +48,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libiconv, gtk2, glib2, tiff, jpeg, png, mng, xpm, zlib, libwmf, gettext, libiconv, fontconfig, pango, freetype, aalib
-PreReq:       libiconv, gtk2, glib2, tiff, jpeg, png, mng, xpm, zlib, libwmf, gettext, libiconv, fontconfig, pango, freetype, aalib
+BuildPreReq:  glib2, gtk2, pango, fontconfig, freetype, gettext, libiconv
+PreReq:       glib2, gtk2, pango, fontconfig, freetype, gettext, libiconv
+BuildPreReq:  tiff, jpeg, png, mng, zlib, xpm, aalib, libwmf
+PreReq:       tiff, jpeg, png, mng, zlib, xpm, aalib, libwmf
 AutoReq:      no
 AutoReqProv:  no
 
