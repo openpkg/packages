@@ -1,0 +1,29 @@
+--- build/gmake/Makefile.orig	Thu Mar 20 08:57:03 2003
++++ build/gmake/Makefile	Fri Apr 11 09:19:53 2003
+@@ -119,7 +119,7 @@
+         $(OBJDIR)/attrask.o    $(OBJDIR)/attrget.o    $(OBJDIR)/buffio.o\
+         $(OBJDIR)/fileio.o     $(OBJDIR)/streamio.o   $(OBJDIR)/tagask.o\
+         $(OBJDIR)/tmbstr.o     $(OBJDIR)/utf8.o\
+-        $(OBJDIR)/tidylib.o
++        $(OBJDIR)/tidylib.o    $(OBJDIR)/attrdict.o
+ 
+ CFILES= \
+         $(SRCDIR)/access.c       $(SRCDIR)/attrs.c        $(SRCDIR)/istack.c \
+@@ -129,7 +129,7 @@
+         $(SRCDIR)/attrask.c      $(SRCDIR)/attrget.c      $(SRCDIR)/buffio.c \
+         $(SRCDIR)/fileio.c       $(SRCDIR)/streamio.c     $(SRCDIR)/tagask.c \
+         $(SRCDIR)/tagget.c       $(SRCDIR)/tmbstr.c       $(SRCDIR)/utf8.c \
+-        $(SRCDIR)/tidylib.c
++        $(SRCDIR)/tidylib.c      $(OBJDIR)/attrdict.c
+ 
+ HFILES= $(INCDIR)/platform.h     $(INCDIR)/tidy.h         $(INCDIR)/tidyenum.h \
+         $(INCDIR)/fileio.h       $(INCDIR)/buffio.h       
+--- src/attrdict.h.orig	Fri Apr 11 09:15:56 2003
++++ src/attrdict.h	Fri Apr 11 09:22:02 2003
+@@ -119,4 +119,4 @@
+ extern AttrVersion W3CAttrsFor_VAR[];
+ extern AttrVersion W3CAttrsFor_XMP[];
+ 
+-#endif /* __ATTRDICT_H__ */
+\ No newline at end of file
++#endif /* __ATTRDICT_H__ */
