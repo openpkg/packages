@@ -1,0 +1,12 @@
+Index: src/Makefile.in
+--- src/Makefile.in.orig	2004-02-13 10:49:08.000000000 +0100
++++ src/Makefile.in	2004-02-14 08:30:20.000000000 +0100
+@@ -53,7 +53,7 @@
+ all: $(PROGRAM) $(LIBPGMASCLIB)
+ 
+ $(PROGRAM): $(LIBPGMASCLIB) gocr.o
+-	$(CC) -o $@ gocr.o $(LDFLAGS) -l$(PGMASCLIB)
++	$(CC) -o $@ gocr.o -L. -l$(PGMASCLIB) $(LDFLAGS)
+ 	if test -r $(PROGRAM); then cp $@ ../bin; fi
+ 
+ 

@@ -34,10 +34,11 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      0.39
-Release:      20040213
+Release:      20040214
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/jocr/gocr-%{version}.tar.gz
+Patch0:       gocr.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
