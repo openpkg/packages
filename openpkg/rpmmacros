@@ -189,3 +189,7 @@
 #   package signature type is OpenPGP via GnuPG
 %_signature              gpg
 
+#   two macro-processor add-ons (should be part of forthcoming RPM releases)
+%ifdef()                 %if %{expand:%%{?%{1}:1}%%{!?%{1}:0}}
+%ifndef()                %if %{expand:%%{?%{1}:0}%%{!?%{1}:1}}
+
