@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      LGPL
 Version:      1.0.9
-Release:      20050131
+Release:      20050207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libmng/libmng-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/libmng/libmng-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib, jpeg, lcms
 PreReq:       zlib, jpeg, lcms
