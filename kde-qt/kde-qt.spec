@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        KDE
 License:      GPL
-Version:      3.3.3
-Release:      20041109
+Version:      3.3.4
+Release:      20050306
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
