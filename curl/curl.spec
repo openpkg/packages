@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      7.12.1
-Release:      20040917
+Release:      20041002
 
 #   package options
 %option       with_ssl   yes
@@ -82,9 +82,9 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    %{l_prefix}/lib/openpkg/shtool subst \
-      -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
-      configure
+    %{l_shtool} subst \
+        -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
     ( echo 'ac_cv_header_openssl_engine_h=no'
       echo 'lt_cv_prog_compiler_c_o_F77=no'
       echo 'lt_cv_sys_max_cmd_len=100'
