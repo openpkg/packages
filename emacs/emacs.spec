@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      21.3
-Release:      20040916
+Release:      20040920
 
 #   package options
 %option       with_x11       no
@@ -43,6 +43,7 @@ Release:      20040916
 %option       with_png       no
 %option       with_tiff      no
 %option       with_gif       no
+%option       with_leim      no
 
 #   package option dependencies
 %if "%{with_jpeg}" == "yes" || "%{with_png}" == "yes" || "%{with_tiff}" == "yes" || "%{with_gif}" == "yes"
@@ -52,6 +53,7 @@ Release:      20040916
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.gz
+Source1:      ftp://ftp.gnu.org/gnu/emacs/leim-%{version}.tar.gz
 Patch0:       emacs.patch
 
 #   build information
@@ -95,9 +97,17 @@ AutoReqProv:  no
         url       = ftp://ftp.gnu.org/gnu/emacs/
         regex     = emacs-(__VER__)\.tar\.gz
     }
+    prog emacs:leim = {
+        version   = %{version}
+        url       = ftp://ftp.gnu.org/gnu/emacs/
+        regex     = leim-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
+%if "%{with_leim}" == "yes"
+    %setup -q -T -D -b 1
+%endif
     %patch -p0
 
 %build
@@ -111,6 +121,11 @@ AutoReqProv:  no
         -e 's;/${version};;g' \
         -e 's;/${configuration};;g' \
         configure
+%if "%{with_leim}" == "yes"
+    %{l_shtool} subst \
+        -e 's;/${version}/;/;g' \
+        leim/Makefile.in
+%endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
 %if "%{with_tiff}" == "yes"
