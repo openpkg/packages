@@ -70,7 +70,7 @@ AutoReqProv:  no
 
 %track
     prog perforce = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = ftp://ftp.perforce.com/perforce/
         regex     = (r0[2-9].\d)
     }
