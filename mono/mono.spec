@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      0.91
-Release:      20040507
+Version:      0.95
+Release:      20040602
 
 #   list of sources
-Source0:      http://www.go-mono.com/archive/beta1/mono-%{version}.tar.gz
+Source0:      http://www.go-mono.com/archive/beta2/mono-%{version}.tar.gz
 Patch0:       mono.patch
 
 #   build information
@@ -74,12 +74,12 @@ AutoReqProv:  no
     #   because this is not available everywhere,
     #   although sometimes defined in <math.h>
     ( echo "ac_cv_header_aio_h=no"
-      echo "ac_cv_func_truncl=no"
-      echo "ac_cv_truncl=no"
+      echo "ac_cv_func_trunc=no"
+      echo "ac_cv_trunc=no"
       echo "ac_cv_lib_sunmath_aintl=no"
     ) >config.cache
     %{l_shtool} subst \
-        -e 's;truncl(0\.0);notexisting();' \
+        -e 's;trunc(0\.0);notexisting();' \
         configure
 
     #   configure program
