@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      LGPL
-Version:      1.0.4
-Release:      20030202
+Version:      1.0.5
+Release:      20030503
 
 #   list of sources
 Source0:      http://www.zip.com.au/~erikd/libsndfile/libsndfile-%{version}.tar.gz
