@@ -26,7 +26,7 @@
 #   package versions
 %define       V_main              4.1
 %define       V_giflib            4.1.0
-%define       V_libungif          4.1.2
+%define       V_libungif          4.1.3
 
 #   package information
 Name:         giflib
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_main}
-Release:      20040305
+Release:      20040530
 
 #   list of sources
 Source0:      ftp://prtr-13.ucsc.edu/pub/libungif/giflib-%{V_giflib}.tar.gz
