@@ -161,7 +161,7 @@ AutoReqProv:  no
     developers to write dynamically generated pages quickly.
 
     This is the Command Line Interface (CLI) version, intended for
-    use in the "shebang" line ("#!@l_prefix@/bin/php") of stand-alone
+    use in the "shebang" line ("#!%{l_prefix}/bin/php") of stand-alone
     webserver-independent CGI scripts.
 
 %prep
