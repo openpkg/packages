@@ -160,8 +160,6 @@ int open(const char *path, int flags, ...)
     int mode;
     va_list ap;
 
-    fprintf(stderr, "FUCK\n");
-
     /* initially resolve original open(2) function */
     if (func == NULL)
         func = dlsym(RTLD_NEXT, "open");
