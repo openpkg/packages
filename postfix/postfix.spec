@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_postfix      2.0.0.1
+%define       V_postfix      2.0.0.2
 %define       V_tls          0.8.12-2.0.0.1-0.9.6h
 %define       V_pflogsumm    1.0.7
 
@@ -43,7 +43,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20021231
+Release:      20030102
 
 #   list of sources
 Source0:      ftp://ftp.porcupine.org/mirrors/postfix-release/official/postfix-%{V_postfix}.tar.gz
