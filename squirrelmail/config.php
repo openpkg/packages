@@ -9,21 +9,23 @@ global $version;
 $config_version = '1.4.0';
 $config_use_color = 1;
 
-$org_name      = "OpenPKG";
-$org_logo      =  SM_PATH . 'images/sm_logo.png';
-$org_logo_width  = '308';
-$org_logo_height = '111';
+$org_name      = "Email";
+$org_logo      = SM_PATH . 'images/opkg_large.png';
+$org_logo_width  = '277';
+$org_logo_height = '88';
 $org_title     = "SquirrelMail $version";
 $signout_page  = '';
 $frame_top     = '_top';
 
-$provider_uri      = 'http://www.squirrelmail.org/';
+$provider_uri     = 'http://www.openpkg.org/';
 
-$provider_name     = 'SquirrelMail';
+$provider_name     = 'OpenPKG';
 
 $motd = "";
 
-$squirrelmail_default_language = 'en_US';
+$squirrelmail_default_language = 'de_DE';
+$default_charset       = 'iso-8859-1';
+$lossy_encoding        = false;
 
 $domain                 = '@l_fqdm@';
 $imapServerAddress      = '@l_fqdm@';
@@ -35,12 +37,12 @@ $sendmail_path          = '@l_prefix@/sbin/sendmail';
 $pop_before_smtp        = false;
 $imap_server_type       = 'cyrus';
 $invert_time            = false;
-$optional_delimiter     = '/';
+$optional_delimiter     = '.';
 
 $default_folder_prefix          = '';
-$trash_folder                   = 'INBOX/Trash';
-$sent_folder                    = 'INBOX/Sent';
-$draft_folder                   = 'INBOX/Drafts';
+$trash_folder                   = 'INBOX.Trash';
+$sent_folder                    = 'INBOX.Sent';
+$draft_folder                   = 'INBOX.Drafts';
 $default_move_to_trash          = true;
 $default_move_to_sent           = true;
 $default_save_as_draft          = true;
@@ -53,14 +55,13 @@ $show_contain_subfolders_option = false;
 $default_unseen_notify          = 2;
 $default_unseen_type            = 1;
 $auto_create_special            = false;
-$delete_folder                  = false;
+$delete_folder                  = true;
 $noselect_fix_enable            = false;
 
-$default_charset          = 'iso-8859-1';
 $data_dir                 = '@l_prefix@/share/squirrelmail/prefs/';
 $attachment_dir           = '@l_prefix@/var/squirrelmail/spool/attach/';
-$dir_hash_level           = 0;
-$default_left_size        = '150';
+$dir_hash_level           = 1;
+$default_left_size        = '224';
 $force_username_lowercase = false;
 $default_use_priority     = true;
 $hide_sm_attributions     = false;
@@ -72,10 +73,22 @@ $allow_server_sort        = true;
 $allow_charset_search     = true;
 $uid_support              = true;
 
-$plugins[0] = 'delete_move_next';
-$plugins[1] = 'squirrelspell';
-$plugins[2] = 'newmail';
+$plugins[0]  = 'abook_take';
+$plugins[1]  = 'administrator';
+$plugins[2]  = 'calendar';
+$plugins[3]  = 'delete_move_next';
+$plugins[4]  = 'filters';
+$plugins[5]  = 'info';
+$plugins[6]  = 'listcommands';
+$plugins[7]  = 'mail_fetch';
+$plugins[8]  = 'message_details';
+$plugins[9]  = 'newmail';
+$plugins[10] = 'spamcop';
+$plugins[11] = 'squirrelspell';
+$plugins[12] = 'translate';
+$plugins[13] = 'compat';
 
+/* NOP, for patch line placeholder (avoids fuzz) */
 $theme_css = '';
 $theme_default = 0;
 $theme[0]['PATH'] = '@l_prefix@/share/squirrelmail/themes/default_theme.php';
@@ -150,6 +163,9 @@ $theme[34]['PATH'] = '@l_prefix@/share/squirrelmail/themes/penguin.php';
 $theme[34]['NAME'] = 'Penguin';
 
 $default_use_javascript_addr_book = false;
+$abook_global_file = '';
+$abook_global_file_writeable = false;
+
 $addrbook_dsn = '';
 $addrbook_table = 'address';
 
@@ -158,14 +174,19 @@ $prefs_table = 'userprefs';
 $prefs_user_field = 'user';
 $prefs_key_field = 'prefkey';
 $prefs_val_field = 'prefval';
+$addrbook_global_dsn = '';
+$addrbook_global_table = 'global_abook';
+$addrbook_global_writeable = false;
+$addrbook_global_listing = false;
+
 $no_list_for_subscribe = false;
-$smtp_auth_mech = 'login';
-$imap_auth_mech = 'login';
+$smtp_auth_mech = 'digest-md5';
+$imap_auth_mech = 'digest-md5';
 $use_imap_tls = false;
 $use_smtp_tls = false;
 $session_name = 'SQMSESSID';
 
-@include '@l_prefix@/share/squirrelmail/config_local.php';
+@include SM_PATH . 'config_local.php';
 
 /**
  * Make sure there are no characters after the PHP closing
