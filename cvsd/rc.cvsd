@@ -62,8 +62,6 @@
 
 %daily -u @l_susr@
     rcService cvsd enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${cvsd_log_numfiles} -s ${cvsd_log_minsize} -d \
         -z ${cvsd_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \

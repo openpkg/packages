@@ -52,8 +52,6 @@
 
 %daily -u @l_rusr@
     rcService tomcat4 enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${tomcat4_log_numfiles} -s ${tomcat4_log_minsize} -d \
         -z ${tomcat4_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \

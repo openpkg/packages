@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      1.0.3
-Release:      20040808
+Release:      20040920
 
 #   package options
 %option       with_fsl  yes

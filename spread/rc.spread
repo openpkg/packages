@@ -47,8 +47,6 @@
 
 %daily -u @l_susr@
     rcService spread enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${spread_log_numfiles} -s ${spread_log_minsize} -d \
         -z ${spread_log_complevel} -o @l_rusr@ -g @l_mgrp@ -m 644 \

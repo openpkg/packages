@@ -52,8 +52,6 @@
 
 %daily -u @l_susr@
     rcService portsentry enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${portsentry_log_numfiles} -s ${portsentry_log_minsize} -d \
         -z ${portsentry_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \

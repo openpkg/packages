@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.42
-Release:      20040827
+Release:      20040920
 
 #   package options
 %option       with_auth_cram_md5  no

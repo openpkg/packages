@@ -54,8 +54,6 @@
 
 %daily -u @l_susr@
     rcService delegate enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${delegate_log_numfiles} -s ${delegate_log_minsize} -d \
         -z ${delegate_log_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \

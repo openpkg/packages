@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Security
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20040715
+Release:      20040920
 
 #   package options
 %option       with_fsl  yes

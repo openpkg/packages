@@ -36,8 +36,6 @@
 
 %daily -u @l_rusr@
     rcService nsd enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${nsd_log_numfiles} -s ${nsd_log_minsize} -d \
         -z ${nsd_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \

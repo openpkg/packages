@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      1.07
-Release:      20040706
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz

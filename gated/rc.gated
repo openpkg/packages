@@ -43,8 +43,6 @@
 
 %daily -u @l_susr@
     rcService gated enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${gated_log_numfiles} -s ${gated_log_minsize} -d \
         -z ${gated_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.91.20
-Release:      20040617
+Release:      20040920
 
 #   package options
 %option       with_snmp no

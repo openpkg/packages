@@ -60,8 +60,6 @@
 
 %daily -u @l_susr@
     rcService pureftpd enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${pureftpd_log_numfiles} -s ${pureftpd_log_minsize} -d \
         -z ${pureftpd_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \

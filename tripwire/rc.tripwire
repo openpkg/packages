@@ -13,8 +13,6 @@
 
 %daily -u @l_susr@
     rcService tripwire enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${tripwire_log_numfiles} -s ${tripwire_log_minsize} -d \
         -z ${tripwire_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \

@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}
-Release:      20040706
+Release:      20040920
 
 #   package options
 %option       with_fsl  yes

@@ -56,8 +56,6 @@
 
 %daily -u @l_susr@
     rcService tftp enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${tftp_log_numfiles} -s ${tftp_log_minsize} -d \
         -z ${tftp_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \

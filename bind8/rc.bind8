@@ -41,8 +41,6 @@
 
 %daily -u @l_susr@
     rcService bind8 enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${bind8_log_numfiles} -s ${bind8_log_minsize} -d \
         -z ${bind8_log_complevel} -o @l_susr@ -o @l_mgrp@ -m 644 \

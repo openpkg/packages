@@ -37,7 +37,7 @@ Class:        JUNK
 Group:        Network
 License:      GPL
 Version:      1.6.0
-Release:      20040510
+Release:      20040920
 
 #   package options
 %option       with_fsl  yes

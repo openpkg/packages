@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL/LGPL with exceptions
 Version:      1.1.20
-Release:      20040730
+Release:      20040920
 
 #   package options
 %option       with_ssl   no

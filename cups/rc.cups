@@ -59,8 +59,6 @@
 
 %daily -u @l_susr@
     rcService cups enable yes || exit 0
-
-    #   rotate logfiles
     shtool rotate -f \
         -n ${cups_access_numfiles} -s ${cups_access_minsize} -d \
         -z ${cups_access_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \

@@ -51,8 +51,6 @@
 
 %daily -u @l_susr@
     rcService cvs enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${cvs_log_numfiles} -s ${cvs_log_minsize} -d \
         -z ${cvs_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \

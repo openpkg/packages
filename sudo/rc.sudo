@@ -13,8 +13,6 @@
 
 %daily -u @l_susr@
     rcService sudo enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${sudo_log_numfiles} -s ${sudo_log_minsize} -d \
         -z ${sudo_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \

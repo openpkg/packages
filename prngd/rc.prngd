@@ -45,8 +45,6 @@
 
 %daily -u @l_susr@
     rcService prngd enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${prngd_log_numfiles} -s ${prngd_log_minsize} -d \
         -z ${prngd_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \

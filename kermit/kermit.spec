@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040602
+Release:      20040920
 
 #   package options
 %option       with_fsl  yes

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      3.11
-Release:      20040322
+Release:      20040920
 
 #   package options
 %option       with_fsl  yes

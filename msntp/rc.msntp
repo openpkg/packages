@@ -47,8 +47,6 @@
 
 %daily -u @l_susr@
     rcService msntp enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${msntp_log_numfiles} -s ${msntp_log_minsize} -d \
         -z ${msntp_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \

@@ -76,8 +76,6 @@
 
 %daily -u @l_susr@
     rcService smtpfeed enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${smtpfeed_log_numfiles} -s ${smtpfeed_log_minsize} -d \
         -z ${smtpfeed_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Security
 License:      BSD
 Version:      0.8b
-Release:      20040706
+Release:      20040920
 
 #   package options
 %option       with_fsl  yes

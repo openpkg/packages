@@ -34,7 +34,7 @@ Class:        CORE
 Group:        System
 License:      MIT-style
 Version:      1.5.0
-Release:      20040703
+Release:      20040920
 
 #   package options
 %option       with_fsl_debuglogcode   no

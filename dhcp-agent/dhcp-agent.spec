@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: mlelstv -- fails to configure interfaces on FreeBSD
+#   FIXME: mlelstv: fails to configure interfaces on FreeBSD
 
 #   package information
 Name:         dhcp-agent
@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Converter
 License:      MIT-style
 Version:      0.41
-Release:      20040402
+Release:      20040920
 
 #   package options
 %option       with_fsl  yes

@@ -13,8 +13,6 @@
 
 %daily -u @l_susr@
     rcService fsl enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${fsl_log_numfiles} -s ${fsl_log_minsize} -d \
         -z ${fsl_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \

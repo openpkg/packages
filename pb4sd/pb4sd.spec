@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      PD
 Version:      1.2
-Release:      20040706
+Release:      20040920
 
 #   list of sources
 Source0:      pb4sd

@@ -47,8 +47,6 @@
 
 %daily -u @l_susr@
     rcService sasl enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${sasl_log_numfiles} -s ${sasl_log_minsize} -d \
         -z ${sasl_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \

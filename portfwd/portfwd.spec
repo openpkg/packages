@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.26
-Release:      20040706
+Release:      20040920
 
 #   package options
 %option       with_fsl yes

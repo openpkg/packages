@@ -13,8 +13,6 @@
 
 %daily -u @l_susr@
     rcService scponly enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${scponly_log_numfiles} -s ${scponly_log_minsize} -d \
         -z ${scponly_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
