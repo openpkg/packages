@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        SGML
 License:      LGPL
 Version:      2.5.4
-Release:      20030225
+Release:      20030323
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
@@ -56,6 +56,10 @@ AutoReqProv:  no
     %setup -q -n libxml2-%{version}
 
 %build
+    %{l_shtool} subst \
+        -e 's;/etc/sgml/catalog;%{l_prefix}/share/sgml/catalog;g' \
+        -e 's;/etc/xml/catalog;%{l_prefix}/share/sgml/catalog;g' \
+        catalog.c xmlcatalog.c
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
     CPPFLAGS="-I%{l_prefix}/include" \
