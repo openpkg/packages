@@ -42,8 +42,8 @@ Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20021230, bison, groff
-BuildPreReq:  zlib, gettext, libiconv
 PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  zlib, gettext, libiconv
 PreReq:       zlib, gettext, libiconv
 AutoReq:      no
 AutoReqProv:  no

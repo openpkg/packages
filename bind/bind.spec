@@ -70,8 +70,8 @@ Source10:     http://osdn.dl.sourceforge.net/bind-dlz/DLZ-%{V_dlz}.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20021002, make
-BuildPreReq:  openssl
 PreReq:       OpenPKG, openpkg >= 20021002
+BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_dlz_mysql}" == "yes"
 BuildPreReq:  mysql

@@ -42,8 +42,8 @@ Source0:      http://www.apache.org/dist/apr/testing/apr-%{version}.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-BuildPreReq:  db
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  db
 PreReq:       db
 AutoReq:      no
 AutoReqProv:  no
