@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
-Version:      0.2.4
-Release:      20020109
+Version:      0.2.5
+Release:      20020202
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/w3m/w3m-%{version}.tar.gz
