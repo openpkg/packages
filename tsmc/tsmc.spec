@@ -42,6 +42,7 @@ Source2:      redhat-7.1-libs.tar
 Source3:      dsmexec
 Source4:      dsm.sys
 Source5:      dsm.opt
+Source6:      rc.tsmc
 
 #   build information
 Prefix:       %{l_prefix}
