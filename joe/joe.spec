@@ -29,11 +29,11 @@ Summary:      Joe's Own Editor
 URL:          http://sourceforge.net/projects/joe-editor/
 Vendor:       Joseph H. Allen & Marek 'Marx' Grac
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Editor
 License:      GPL
 Version:      2.9.8
-Release:      20030702
+Release:      20030704
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/joe-editor/joe-%{version}.tar.gz

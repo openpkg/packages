@@ -29,11 +29,11 @@ Summary:      C Source Code Browser
 URL:          http://cscope.sourceforge.net/
 Vendor:       AT&T et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      BSD
 Version:      15.4
-Release:      20030630
+Release:      20030704
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cscope/cscope-%{version}.tar.gz

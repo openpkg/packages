@@ -33,11 +33,11 @@ Summary:      CRM114 Discriminator
 URL:          http://crm114.sourceforge.net/
 Vendor:       William S. Yerazunis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030701
+Release:      20030704
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.tar.gz

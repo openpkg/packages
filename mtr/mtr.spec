@@ -29,11 +29,11 @@ Summary:      Network Diagnostic Tool
 URL:          http://www.bitwizard.nl/mtr/
 Vendor:       BitWizard B.V.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.54
-Release:      20030503
+Release:      20030704
 
 #   package options
 %option       with_x11   no

@@ -29,11 +29,11 @@ Summary:      OpenPGP Key Server
 URL:          http://pks.sourceforge.net/
 Vendor:       Marc Horowitz et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      0.9.6
-Release:      20030628
+Release:      20030704
 
 #   package options
 %option       with_fsl  yes

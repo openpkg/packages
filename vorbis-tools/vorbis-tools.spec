@@ -33,11 +33,11 @@ Summary:      Ogg Vorbis Tools
 URL:          http://www.vorbis.com/
 Vendor:       The Ogg Vorbis Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      GPL
 Version:      %{V_tools}
-Release:      20030321
+Release:      20030704
 
 #   list of sources
 Source0:      http://www.vorbis.com/files/%{V_whole}/unix/vorbis-tools-%{V_tools}.tar.gz

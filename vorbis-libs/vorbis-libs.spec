@@ -35,11 +35,11 @@ Summary:      Ogg Vorbis Libraries
 URL:          http://www.vorbis.com/
 Vendor:       The Ogg Vorbis Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      LGPL
 Version:      %{V_whole}
-Release:      20030321
+Release:      20030704
 
 #   list of sources
 Source0:      http://www.vorbis.com/files/%{V_whole}/unix/libao-%{V_libao}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Network Intrusion Detection System
 URL:          http://www.snort.org/
 Vendor:       B. Caswell, M. Roesch
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      2.0.0
-Release:      20030416
+Release:      20030704
 
 #   list of sources
 Source0:      http://www.snort.org/dl/snort-%{version}.tar.gz

@@ -33,11 +33,11 @@ Summary:      Archiver using LZW Compression
 URL:          http://www2m.biglobe.ne.jp/~dolphin/lha/prog/
 Vendor:       Nobutaka Watazaki
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Archiver
 License:      PD
 Version:      %{V_major}.%{V_minor}
-Release:      20030423
+Release:      20030704
 
 #   list of sources
 Source0:      http://www2m.biglobe.ne.jp/~dolphin/lha/prog/lha-%{V_major}%{V_minor}.tar.gz

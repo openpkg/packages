@@ -29,11 +29,11 @@ Summary:      GNU Chess Engine
 URL:          http://www.gnu.org/software/chess
 Vendor:       Chua Kong-Sian
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Games
 License:      GPL
 Version:      5.06
-Release:      20030630
+Release:      20030704
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/chess/gnuchess-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Bitmap to Vector Graphics Conversion
 URL:          http://autotrace.sf.net/
 Vendor:       Martin Weber
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      0.31.1
-Release:      20021109
+Release:      20030704
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autotrace/autotrace-%{version}.tar.gz

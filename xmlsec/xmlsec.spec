@@ -29,11 +29,11 @@ Summary:      XML Security Library
 URL:          http://www.aleksey.com/xmlsec/
 Vendor:       Aleksey Sanin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      MIT
 Version:      1.0.3
-Release:      20030617
+Release:      20030704
 
 #   list of sources
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz

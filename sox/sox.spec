@@ -29,11 +29,11 @@ Summary:      Audio Format Conversion Tool
 URL:          http://sox.sourceforge.net/
 Vendor:       Lance Norskog
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      LGPL
 Version:      12.17.4
-Release:      20030324
+Release:      20030704
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz

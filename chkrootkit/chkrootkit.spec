@@ -29,11 +29,11 @@ Summary:      Check for Rootkits
 URL:          http://www.chkrootkit.org/
 Vendor:       Nelson Murilo
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      0.41
-Release:      20030622
+Release:      20030704
 
 #   list of sources
 Source0:      ftp://ftp.pangeia.com.br/pub/seg/pac/chkrootkit-%{version}.tar.gz

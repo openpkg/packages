@@ -29,11 +29,11 @@ Summary:      HTML to PostScript converter
 URL:          http://www.tdb.uu.se/~jan/html2ps.html
 Vendor:       Jan Kärrman
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.0b3
-Release:      20030212
+Release:      20030704
 
 #   list of sources
 Source0:      http://www.tdb.uu.se/~jan/html2ps-%{version}.tar.gz

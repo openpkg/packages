@@ -23,23 +23,17 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: build step is to be moved to the build section when
-#   FIXME: rse: perl-openpkg offers adequate support for this
-#   FIXME: cs:  provide better default configuration
-#   FIXME: cs:  spamc/spamd configuration not tested
-#   FIXME: cs:  spamd lacks SSL support
-
 #   package information
 Name:         spamassassin
 Summary:      Mail Filter Identifying Spam
 URL:          http://www.spamassassin.org/
 Vendor:       Justin Mason
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL/Artistic
 Version:      2.55
-Release:      20030520
+Release:      20030704
 
 #   list of sources
 Source0:      http://www.spamassassin.org/released/Mail-SpamAssassin-%{version}.tar.gz

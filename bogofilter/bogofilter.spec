@@ -29,11 +29,11 @@ Summary:      Bayesian Mail Filter
 URL:          http://www.bogofilter.org/
 Vendor:       Eric S. Raymond et al
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      0.13.7.2
-Release:      20030703
+Release:      20030704
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.gz

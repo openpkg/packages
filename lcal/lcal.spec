@@ -29,11 +29,11 @@ Summary:      Lunar Phase Calendar
 URL:          http://fronzek.akshor.com/pcal/
 Vendor:       Andrew Rogers et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      Open Source
 Version:      1.2
-Release:      20030221
+Release:      20030704
 
 #   list of sources
 Source0:      http://fronzek.akshor.com/pcal/lcal-%{version}.tar.gz

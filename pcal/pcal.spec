@@ -29,11 +29,11 @@ Summary:      Postscript Calendar
 URL:          http://fronzek.akshor.com/pcal/
 Vendor:       Andrew Rogers et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      Open Source
 Version:      4.7.1
-Release:      20030702
+Release:      20030704
 
 #   list of sources
 Source0:      http://fronzek.akshor.com/pcal/pcal-%{version}.tar.gz
