@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      1.37
-Release:      20040925
+Version:      1.38
+Release:      20040927
 
 #   list of sources
 Source0:      http://ne.dsi.unimi.it/ne-%{version}.tar.gz
