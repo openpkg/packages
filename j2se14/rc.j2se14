@@ -6,13 +6,12 @@
 %config
     j2se14_enable="yes"
     j2se14_home="@l_prefix@/libexec/j2se14"
-    jre_home=$j2se14_home
-    jdk_home=$j2se14_home
-    java_home=$j2se14_home
+    JRE_home=$j2se14_home
+    JDK_home=$j2se14_home
 
 %env
     if opServiceEnabled j2se14; then
-        JAVA_HOME="$java_home"
+        JAVA_HOME="$JDK_home"
         export JAVA_HOME
     fi
 
