@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      1.3
-Release:      20041227
+Release:      20050207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gnu-arch/tla-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       tla.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, diffutils, patch, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, diffutils, patch, make, gcc, grep
 PreReq:       OpenPKG, openpkg >= 20040130, diffutils, patch
 AutoReq:      no
 AutoReqProv:  no
