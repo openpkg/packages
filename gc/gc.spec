@@ -29,11 +29,11 @@ Summary:      Conservative Garbage Collector Library for C/C++
 URL:          http://www.hpl.hp.com/personal/Hans_Boehm/gc/
 Vendor:       Hans Boehm et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        System
 License:      MIT-style
 Version:      6.2
-Release:      20030622
+Release:      20030731
 
 #   list of sources
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc%{version}.tar.gz
