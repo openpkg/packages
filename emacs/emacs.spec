@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
 Version:      21.3
-Release:      20030708
+Release:      20030729
 
 #   package options
 %option       with_x11       no
@@ -121,7 +121,12 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/info
     mv $RPM_BUILD_ROOT%{l_prefix}/info.old/emacs* $RPM_BUILD_ROOT%{l_prefix}/info/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/info.old
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/emacs/etc
+    rm -rf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/emacs/etc/[A-C]* \
+        $RPM_BUILD_ROOT%{l_prefix}/share/emacs/etc/D[A-N]* \
+        $RPM_BUILD_ROOT%{l_prefix}/share/emacs/etc/D[P-Z]* \
+        $RPM_BUILD_ROOT%{l_prefix}/share/emacs/etc/[E-Z]* \
+        $RPM_BUILD_ROOT%{l_prefix}/share/emacs/etc/[a-z]*
     rmdir $RPM_BUILD_ROOT%{l_prefix}/share/emacs/leim
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
