@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      GPL
-Version:      2.56
-Release:      20030120
+Version:      2.57
+Release:      20030209
 
 #   list of sources
 Source0:      http://cord.de/tools/squid/calamaris/calamaris-%{version}.tar.gz
