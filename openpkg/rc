@@ -168,7 +168,7 @@ shift
 if [ ".$scripts" = ".all" ]; then
     . $rcconf
     case "$openpkg_ignall" in
-	    [Nn][Oo] | [Ff][Aa][Ll][Ss][Ee] | [Oo][Ff][Ff] | 0 ) exit 0 ;;
+        [Nn][Oo] | [Ff][Aa][Ll][Ss][Ee] | [Oo][Ff][Ff] | 0 ) exit 0 ;;
     esac
     scripts=`ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;"`
 else

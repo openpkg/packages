@@ -116,15 +116,15 @@ opVarIsYes () {
             unset _var _val
             return 0
             ;;
-	    [Nn][Oo] | [Ff][Aa][Ll][Ss][Ee] | [Oo][Ff][Ff] | 0 )
+        [Nn][Oo] | [Ff][Aa][Ll][Ss][Ee] | [Oo][Ff][Ff] | 0 )
             unset _var _val
             return 1
             ;;
-	    *)
-		    opWarn "variable \$${_var} is not set properly."
+        *)
+            opWarn "variable \$${_var} is not set properly."
             unset _var _val
             return 1
-		;;
+            ;;
     esac
 }
 
