@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Bootstrapping
 License:      MIT
-Version:      0.8.11
-Release:      20040608
+Version:      0.8.12
+Release:      20040617
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/openpkg-tools/openpkg-tools-%{version}.tar.gz
