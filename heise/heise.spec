@@ -43,8 +43,8 @@ Source2:      inhalt.frm.fmt
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, infozip
-PreReq:       OpenPKG, openpkg >= 20011126.0, perl
+BuildPreReq:  OpenPKG, openpkg >= 20011227, infozip
+PreReq:       OpenPKG, openpkg >= 20011227, perl
 AutoReq:      no
 AutoReqProv:  no
 

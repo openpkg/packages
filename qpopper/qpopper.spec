@@ -42,8 +42,8 @@ Source1:      rc.qpopper
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, MTA, openssl
-PreReq:       OpenPKG, openpkg >= 20011126.0, MTA, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20011227, MTA, openssl
+PreReq:       OpenPKG, openpkg >= 20011227, MTA, openssl
 AutoReq:      no
 AutoReqProv:  no
 

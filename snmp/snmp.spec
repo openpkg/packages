@@ -41,8 +41,8 @@ Source0:      http://download.sourceforge.net/net-snmp/ucd-snmp-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, openssl, zlib, db
-PreReq:       OpenPKG, openpkg >= 20011126.0
+BuildPreReq:  OpenPKG, openpkg >= 20011227, openssl, zlib, db
+PreReq:       OpenPKG, openpkg >= 20011227
 AutoReq:      no
 AutoReqProv:  no
 

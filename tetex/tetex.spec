@@ -49,8 +49,8 @@ Source3:      ftp://ftp.tex.ac.uk/tex-archive/macros/xmltex/base.zip
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, make, gzip, infozip, flex, bison
-PreReq:       OpenPKG, openpkg >= 20011126.0
+BuildPreReq:  OpenPKG, openpkg >= 20011227, make, gzip, infozip, flex, bison
+PreReq:       OpenPKG, openpkg >= 20011227
 AutoReq:      no
 AutoReqProv:  no
 

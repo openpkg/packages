@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/stable/sources/ORBit/ORBit-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, glib, make, bison, flex, gettext
-PreReq:       OpenPKG, openpkg >= 20011126.0, glib
+BuildPreReq:  OpenPKG, openpkg >= 20011227, glib, make, bison, flex, gettext
+PreReq:       OpenPKG, openpkg >= 20011227, glib
 AutoReq:      no
 AutoReqProv:  no
 

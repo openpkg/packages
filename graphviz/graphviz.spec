@@ -41,8 +41,8 @@ Source0:      http://www.research.att.com/sw/tools/graphviz/dist/graphviz-%{vers
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, freetype, png, jpeg
-PreReq:       OpenPKG, openpkg >= 20011126.0, freetype, png, jpeg
+BuildPreReq:  OpenPKG, openpkg >= 20011227, freetype, png, jpeg
+PreReq:       OpenPKG, openpkg >= 20011227, freetype, png, jpeg
 AutoReq:      no
 AutoReqProv:  no
 

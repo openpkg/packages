@@ -44,8 +44,8 @@ Source0:      http://lynx.isc.org/release/lynx%{V_real}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, slang, zlib, openssl
-PreReq:       OpenPKG, openpkg >= 20011126.0
+BuildPreReq:  OpenPKG, openpkg >= 20011227, slang, zlib, openssl
+PreReq:       OpenPKG, openpkg >= 20011227
 AutoReq:      no
 AutoReqProv:  no
 

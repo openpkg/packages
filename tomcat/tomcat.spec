@@ -42,8 +42,8 @@ Source2:      tomcat.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011201, tar, patch
-PreReq:       OpenPKG, openpkg >= 20011201, JDK
+BuildPreReq:  OpenPKG, openpkg >= 20011227, tar, patch
+PreReq:       OpenPKG, openpkg >= 20011227, JDK
 AutoReq:      no
 AutoReqProv:  no
 

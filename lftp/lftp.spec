@@ -41,8 +41,8 @@ Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lft
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, make, gcc
-PreReq:       OpenPKG, openpkg >= 20011126.0
+BuildPreReq:  OpenPKG, openpkg >= 20011227, make, gcc
+PreReq:       OpenPKG, openpkg >= 20011227
 AutoReq:      no
 AutoReqProv:  no
 

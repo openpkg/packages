@@ -41,8 +41,8 @@ Source0:      ftp://ftp.ossp.org/pkg/shiela/shiela-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, perl
-PreReq:       OpenPKG, openpkg >= 20011126.0, perl
+BuildPreReq:  OpenPKG, openpkg >= 20011227, perl
+PreReq:       OpenPKG, openpkg >= 20011227, perl
 AutoReq:      no
 AutoReqProv:  no
 

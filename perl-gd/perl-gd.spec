@@ -64,8 +64,8 @@ Source10:     http://www.cpan.org/modules/by-module/Image/Image-Timeline-%{V_ima
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, perl, gd, gcc
-PreReq:       OpenPKG, openpkg >= 20011126.0, perl, gd
+BuildPreReq:  OpenPKG, openpkg >= 20011227, perl, gd, gcc
+PreReq:       OpenPKG, openpkg >= 20011227, perl, gd
 AutoReq:      no
 AutoReqProv:  no
 

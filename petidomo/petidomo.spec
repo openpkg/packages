@@ -43,8 +43,8 @@ Source2:      ftp://ftp.openpkg.org/DST/petidomo/fakesyslog.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, bison, flex
-PreReq:       OpenPKG, openpkg >= 20011126.0, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20011227, bison, flex
+PreReq:       OpenPKG, openpkg >= 20011227, MTA
 AutoReq:      no
 AutoReqProv:  no
 

@@ -71,8 +71,8 @@ Source6:      ftp://ftp.porcupine.org/mirrors/postfix-release/experimental/snaps
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, perl
-PreReq:       OpenPKG, openpkg >= 20011126.0, perl
+BuildPreReq:  OpenPKG, openpkg >= 20011227, perl
+PreReq:       OpenPKG, openpkg >= 20011227, perl
 %if "%{with_db}" == "yes"
 BuildPreReq:  db
 %endif

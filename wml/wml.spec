@@ -41,8 +41,8 @@ Source0:      ftp://ftp.engelschall.com/sw/wml/wml-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20011126.0, perl
+BuildPreReq:  OpenPKG, openpkg >= 20011227, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20011227, perl
 AutoReq:      no
 AutoReqProv:  no
 

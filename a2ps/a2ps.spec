@@ -41,8 +41,8 @@ Source0:      ftp://ftp.enst.fr/pub/unix/a2ps/a2ps-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, psutils, flex, bison
-PreReq:       OpenPKG, openpkg >= 20011126.0, psutils
+BuildPreReq:  OpenPKG, openpkg >= 20011227, psutils, flex, bison
+PreReq:       OpenPKG, openpkg >= 20011227, psutils
 AutoReq:      no
 AutoReqProv:  no
 

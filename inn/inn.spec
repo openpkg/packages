@@ -52,8 +52,8 @@ Source3:      rc.inn
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, make, perl, db, openssl, bison, flex
-PreReq:       OpenPKG, openpkg >= 20011126.0, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20011227, make, perl, db, openssl, bison, flex
+PreReq:       OpenPKG, openpkg >= 20011227, perl, MTA
 AutoReq:      no
 AutoReqProv:  no
 

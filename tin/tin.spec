@@ -41,8 +41,8 @@ Source0:      ftp://ftp.tin.org/pub/news/clients/tin/unstable/tin-%{version}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, ncurses, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20011126.0, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20011227, ncurses, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20011227, ncurses
 AutoReq:      no
 AutoReqProv:  no
 

@@ -48,14 +48,14 @@ Source4:      ssh_config
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, perl, openssl, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20011227, perl, openssl, zlib
 %if "%{with_pcre}" == "yes"
 BuildPreReq:  pcre
 %endif
 %if "%{with_skey}" == "yes"
 BuildPreReq:  skey
 %endif
-PreReq:       OpenPKG, openpkg >= 20011126.0
+PreReq:       OpenPKG, openpkg >= 20011227
 AutoReq:      no
 AutoReqProv:  no
 

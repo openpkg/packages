@@ -44,8 +44,8 @@ Source0:      http://prdownloads.sourceforge.net/w3m/w3m-%{V_real}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, ncurses, openssl, make
-PreReq:       OpenPKG, openpkg >= 20011126.0, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20011227, ncurses, openssl, make
+PreReq:       OpenPKG, openpkg >= 20011227, ncurses
 AutoReq:      no
 AutoReqProv:  no
 

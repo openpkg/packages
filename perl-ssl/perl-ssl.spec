@@ -42,8 +42,8 @@ Source1:      http://www.cpan.org/modules/by-module/Crypt/Crypt-SSLeay-0.29.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, perl, openssl, gcc
-PreReq:       OpenPKG, openpkg >= 20011126.0, perl, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20011227, perl, openssl, gcc
+PreReq:       OpenPKG, openpkg >= 20011227, perl, openssl
 AutoReq:      no
 AutoReqProv:  no
 

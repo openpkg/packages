@@ -41,8 +41,8 @@ Source0:      ftp://ftp.openpkg.org/DST/instant/instant-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0
-PreReq:       OpenPKG, openpkg >= 20011126.0, openjade
+BuildPreReq:  OpenPKG, openpkg >= 20011227
+PreReq:       OpenPKG, openpkg >= 20011227, openjade
 AutoReq:      no
 AutoReqProv:  no
 

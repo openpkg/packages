@@ -42,8 +42,8 @@ Source1:      config.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, zlib
-PreReq:       OpenPKG, openpkg >= 20011126.0, MTA, apache, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20011227, zlib
+PreReq:       OpenPKG, openpkg >= 20011227, MTA, apache, gzip
 AutoReq:      no
 AutoReqProv:  no
 

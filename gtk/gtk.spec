@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/gtk+-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, glib
-PreReq:       OpenPKG, openpkg >= 20011126.0, glib
+BuildPreReq:  OpenPKG, openpkg >= 20011227, glib
+PreReq:       OpenPKG, openpkg >= 20011227, glib
 AutoReq:      no
 AutoReqProv:  no
 
