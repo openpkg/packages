@@ -1184,7 +1184,7 @@ sub find_proxy ($$) {
     my($prefix) = readlink($link);
     return unless defined $prefix;
     $bpkg =~ s/.*\///;
-    $bpkg =~ s/(\.[^-]+-[^-]+-)[^-]+\.rpm$/$1*.rpm/;
+    $bpkg =~ s/(\.[^-]+-[^-]+)+PROXY-[^-]+\.rpm$/$1-*.rpm/;
     return (glob("$prefix/RPM/PKG/$bpkg"))[0];
 }
 
