@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
-Version:      0.5.2
-Release:      20030208
+Version:      0.5.4
+Release:      20030330
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/pnet-%{version}.tar.gz
