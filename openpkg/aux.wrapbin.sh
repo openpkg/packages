@@ -93,7 +93,7 @@ if [ ".$prefix" = . ]; then
     help=1
 fi
 if [ ".$help" = .1 ]; then
-    echo "Usage: sh $0 [-h|--help] [-v|--verbose] [--prefix=<prefix>]" 2>&1
+    echo "Usage: sh $me [-h|--help] [-v|--verbose] [--prefix=<prefix>]" 2>&1
     exit 1
 fi
 
@@ -104,10 +104,8 @@ cusr=`(id -un) 2>/dev/null ||\
       (who am i | cut "-d " -f1) 2>/dev/null ||\
       echo $LOGNAME`
 
-#   perform the installation
-echo "$0: installing into $prefix..."
-
 #   the reason of the following magic you certainly don't want to understand ;)
+echo "++ hooking into system environment"
 set -- 1
 @PRE@
 
@@ -115,6 +113,7 @@ set -- 1
 #   and has correct permissions and owner/group
 if [ ! -d $prefix ]; then
     #   create prefix/root directory from scratch
+    echo "++ creating OpenPKG instance root $prefix"
     d=''
     for c in `IFS=/; echo $prefix`; do
         d="$d/$c"
@@ -129,6 +128,7 @@ if [ ! -d $prefix ]; then
     done
 else
     #   adjust already existing prefix/root directory
+    echo "++ fixating OpenPKG instance root $prefix"
     chmod 755 $prefix || exit 1
     if [ ".$cusr" = .root ]; then
         chown $musr $prefix >/dev/null 2>&1 || true
@@ -136,18 +136,30 @@ else
     fi
 fi
 
-#   extract installation files
-dd if=$me bs=8192 skip=8 2>/dev/null | (cd $prefix; tar x${v}f - 2>/dev/null)
-if [ ".$cusr" = .root ]; then
-    ( cd $prefix || exit 1
-      chown -R -h $musr . >/dev/null 2>&1 || true
-      chgrp -R -h $mgrp . >/dev/null 2>&1 || true
-    ) || exit 1
-fi
-echo "$0: installation done."
+#   extract and install binary distribution files
+echo "++ extracting binary distribution"
+dd if=$me bs=8192 skip=8 2>/dev/null |\
+    (cd $prefix; tar x${v}f - 2>/dev/null)
+echo "++ installing binary distribution"
+( cd $prefix || exit 1
+  ./openpkg.bzip2 -d -c openpkg.tar.bz2 | ./openpkg.tar x${v}f - 2>/dev/null
+  rm -f openpkg.tar openpkg.bzip2 openpkg.tar.bz2 >/dev/null 2>&1 || true
+) || exit 1
+
+#   fixate installation files
+echo "++ fixating OpenPKG installation files"
+( echo 'fixate () {'
+  echo '    chmod "$1" "$4"'
+  echo '    chown "$2" "$4"'
+  echo '    chgrp "$3" "$4"'
+  echo '}'
+  $prefix/bin/rpm -qa \
+      --qf '[fixate %7.7{FILEMODES:octal} %{FILEUSERNAME:shescape} %{FILEGROUPNAME:shescape} ::%{FILENAMES:shescape}\n]' |\
+      grep -v '(none)' | sed 's/^fixate .../fixate /' | sed -e "s; ::\\(.\\)@l_prefix@; \\1$prefix;"
+) | sh 2>/dev/null || true
 
 #   die explicitly just before the shell would discover
-#   that we carry mega-bytes of data with us...
+#   that we carry mega-bytes of data with us... ;-)
 exit 0
 
 #   the distribution tarball is appended in raw format directly to the

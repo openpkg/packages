@@ -535,6 +535,30 @@ rm -f $RPM_BUILD_ROOT$prefix/RPM/PKG/openpkg-$v.$t.rpm
 
 #   create Binary-Bootstrap file
 echo "++ creating bootstrap binary shell script"
+files=`cat $spec |\
+       sed -e '1,/%files/d' -e '/%clean/,$d' |\
+       grep -v '^ *$' | grep -v '%defattr' |\
+       sed -e 's;%config(noreplace) *;;' -e 's;%config *;;' \
+           -e 's;%dir *;;' -e 's;%{l_prefix}/;;' -e 's;^ *;;' -e "s;%{V_rpm};${V_rpm};"`
+db_files=""
+for db_file in \
+    `$RPM_BUILD_ROOT$prefix/lib/openpkg/bash \
+     $RPM_BUILD_ROOT$prefix/lib/openpkg/rpmdb \
+         --prefix=$RPM_BUILD_ROOT$prefix \
+         --dbpath=$RPM_BUILD_ROOT$prefix/RPM/DB \
+         --list --quiet`; do
+    db_files="$db_files RPM/DB/$db_file"
+done
+chmod 644 $RPM_BUILD_ROOT$prefix/RPM/DB/*
+files="$files $db_files"
+( cd $RPM_BUILD_ROOT$prefix
+  $RPM_BUILD_ROOT$prefix/lib/openpkg/tar --no-recursion -cf - $files
+) | $RPM_BUILD_ROOT$prefix/lib/openpkg/bzip2 -9 \
+    >$RPM_BUILD_ROOT$prefix/openpkg.tar.bz2
+cp -p $RPM_BUILD_ROOT$prefix/lib/openpkg/tar \
+    $RPM_BUILD_ROOT$prefix/openpkg.tar
+cp -p $RPM_BUILD_ROOT$prefix/lib/openpkg/bzip2 \
+    $RPM_BUILD_ROOT$prefix/openpkg.bzip2
 cat $spec |\
     sed -e "/^%pre$/,/^%/ p" -e 'd' |\
     sed -e '/^%/d' -e 's/^ 	//' |\
@@ -565,24 +589,9 @@ rm -f $dstdir/openpkg-$v.$t.sh
 dd if=$tmpdir/openpkg.boot.tmp bs=8192 count=8 \
    of=$dstdir/openpkg-$v.$t.sh 2>/dev/null
 rm -f $tmpdir/openpkg.boot.tmp
-files=`cat $spec |\
-       sed -e '1,/%files/d' -e '/%clean/,$d' |\
-       grep -v '^ *$' | grep -v '%defattr' |\
-       sed -e 's;%config(noreplace) *;;' -e 's;%config *;;' \
-           -e 's;%dir *;;' -e 's;%{l_prefix}/;;' -e 's;^ *;;' -e "s;%{V_rpm};${V_rpm};"`
-db_files=""
-for db_file in \
-    `$RPM_BUILD_ROOT$prefix/lib/openpkg/bash \
-     $RPM_BUILD_ROOT$prefix/lib/openpkg/rpmdb \
-         --prefix=$RPM_BUILD_ROOT$prefix \
-         --dbpath=$RPM_BUILD_ROOT$prefix/RPM/DB \
-         --list --quiet`; do
-    db_files="$db_files RPM/DB/$db_file"
-done
-chmod 644 $RPM_BUILD_ROOT$prefix/RPM/DB/*
-files="$files $db_files"
 ( cd $RPM_BUILD_ROOT$prefix
-  $RPM_BUILD_ROOT$prefix/lib/openpkg/tar --no-recursion -cf - $files
+  $RPM_BUILD_ROOT$prefix/lib/openpkg/tar --no-recursion -cf - \
+      openpkg.tar openpkg.bzip2 openpkg.tar.bz2
 ) >>$dstdir/openpkg-$v.$t.sh
 
 #   cleanup
