@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Networking
 License:      GPL
-Version:      0.96
-Release:      20020206
+Version:      0.96.2
+Release:      20020324
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/gnu-radius-%{version}.tar.gz
@@ -68,7 +68,6 @@ AutoReqProv:  no
         --enable-add-includes="-I%{l_prefix}/include" \
         --enable-add-libs="-L%{l_prefix}/lib" \
         --disable-maintainer-mode \
-        --enable-notify \
         --enable-snmp \
         --disable-pam \
         --disable-nls
