@@ -43,7 +43,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20030508
+Release:      20030509
 
 #   build options
 %option       with_gui    yes
@@ -109,18 +109,26 @@ AutoReqProv:  no
         --enable-png \
         --enable-sdl \
         --enable-x11 \
-        --enable-vesa \
         --enable-liblzo \
-        --enable-runtime-cpudetection \
         --with-x11incdir=`%{l_prefix}/etc/rc --query x11_incdir` \
         --with-x11libdir=`%{l_prefix}/etc/rc --query x11_libdir` \
         --with-extraincdir=%{l_prefix}/include/:%{l_prefix}/include/lzo \
         --with-extralibdir=%{l_prefix}/lib/ \
         --with-sdl-config=%{l_prefix}/bin/sdl-config \
         --with-freetype-config=%{l_prefix}/bin/freetype-config \
-        --enable-static \
         --disable-i18n
-    %{l_make} %{l_mflags -O}
+
+    #   fix sloppy library defs for selected platforms
+    ARCH_LIB=`grep '^ARCH_LIB' config.mak | sed -e 's;^ARCH_LIB[ \t]*=[ \t]*\(.*\);\1;'`
+    case "%{l_target}" in
+        *-solaris*)
+            if echo $ARCH_LIB | grep '\-pthread[^s]'; then
+                ARCH_LIB=`grep '^ARCH_LIB' config.mak | sed -e 's;^ARCH_LIB[ \t]*=[ \t]*\(.*\)-pthread[^s]\(.*\);\1 -pthreads \2 -ldl -lrt;'`
+            fi
+        ;;
+    esac
+
+    %{l_make} %{l_mflags -O} ARCH_LIB="$ARCH_LIB"
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -148,8 +156,9 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         DOCS/mplayer.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    %{l_shtool} mkln -sf \
-        mplayer.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/mencoder.1
+    (  cd $RPM_BUILD_ROOT%{l_prefix}/man/man1
+       ln -sf mplayer.1 mencoder.1
+    )
 
     #   install codecs configuration
     %{l_shtool} install -c -m 644 \
