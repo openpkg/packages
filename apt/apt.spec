@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20040217
+Release:      20040312
 
 #   list of sources
 Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{V_base}cnc%{V_rev}.tar.bz2
@@ -104,6 +104,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags} `%{l_rpm_config} --cppflags` $defines" \
     CFLAGS="%{l_cflags} `%{l_rpm_config} --cflags`" \
     LDFLAGS="%{l_ldflags} `%{l_rpm_config} --ldflags`" \
+    RPM_PATH="%{l_rpm}" \
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib \
