@@ -27,7 +27,7 @@
 %define       V_arsperl         1.74
 %define       V_array_refelem   0.02
 %define       V_data_dumpxml    1.03
-%define       V_remedy_arstools 0.6
+%define       V_remedy_arstools 0.7
 
 #   package information
 Name:         perl-ars
@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
-Version:      20030123
-Release:      20030123
+Version:      20030513
+Release:      20030513
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ARS/ARSperl-%{V_arsperl}.tgz
