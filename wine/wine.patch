@@ -1,3 +1,4 @@
+Index: Makefile.in
 --- Makefile.in.orig	Wed Apr  9 08:10:49 2003
 +++ Makefile.in	Wed Apr  9 08:14:06 2003
 @@ -82,8 +82,7 @@
@@ -10,10 +11,10 @@
  	then								\
  		echo "*************************************************" ; \
  		echo "*************************************************" ; \
-Index: programs/Makefile
---- programs/Makefile.in.orig	2004-06-18 14:38:14 +0200
-+++ programs/Makefile.in	2004-06-18 16:27:52 +0200
-@@ -31,7 +31,6 @@
+Index: programs/Makefile.in
+--- programs/Makefile.in.orig	2004-08-11 22:59:09 +0200
++++ programs/Makefile.in	2004-08-14 08:41:56 +0200
+@@ -32,7 +32,6 @@
  	winemenubuilder \
  	winemine \
  	winepath \
@@ -21,7 +22,7 @@ Index: programs/Makefile
  	winevdm \
  	winhelp \
  	winver
-@@ -61,7 +60,6 @@
+@@ -63,7 +62,6 @@
  	winemenubuilder \
  	winemine \
  	winepath \
@@ -29,11 +30,11 @@ Index: programs/Makefile
  	winevdm \
  	winhelp \
  	winver
-@@ -113,7 +111,6 @@
- 	winemenubuilder.exe \
- 	winemine.exe \
- 	winepath.exe \
--	winetest.exe \
- 	winevdm.exe \
- 	winhelp.exe \
- 	winver.exe
+@@ -116,7 +114,6 @@
+ 	winemenubuilder.exe$(DLLEXT) \
+ 	winemine.exe$(DLLEXT) \
+ 	winepath.exe$(DLLEXT) \
+-	winetest.exe$(DLLEXT) \
+ 	winevdm.exe$(DLLEXT) \
+ 	winhelp.exe$(DLLEXT) \
+ 	winver.exe$(DLLEXT)
