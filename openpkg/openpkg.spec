@@ -598,7 +598,7 @@ Provides:     OpenPKG
        $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/openpkg.pgp
   
 %files
-    %defattr(-,%{l_musr},%{l_mgrp})
+    %defattr(-,%{?l_musr}%{!?l_musr:%{l_fsusr}},%{?l_mgrp}%{!?l_mgrp:%{l_fsgrp}})
     %{l_prefix}/README
     %{l_prefix}/.bashrc
     %{l_prefix}/.bash_login
