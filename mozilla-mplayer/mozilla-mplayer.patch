@@ -1,0 +1,43 @@
+Index: Source/mplayerplug-in.c
+--- Source/mplayerplug-in.c.orig	2003-10-03 16:54:52.000000000 +0200
++++ Source/mplayerplug-in.c	2003-10-05 20:01:29.000000000 +0200
+@@ -28,6 +28,9 @@
+  */
+ 
+ #include "mplayerplug-in.h"
++#ifndef PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP
++#define PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP PTHREAD_MUTEX_INITIALIZER
++#endif
+ pthread_mutex_t playlist_mutex = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;
+ 
+ // This routine is only called when the plugin library is newer than the pluginrc file
+@@ -71,7 +74,7 @@
+     }
+ 
+     if (config == NULL) {
+-	config = fopen("/etc/mplayerplug-in.conf", "r");
++	config = fopen("@l_prefix@/etc/mozilla-mplayer/mplayerplug-in.conf", "r");
+     }
+ 
+     if (config == NULL) {
+@@ -148,7 +151,7 @@
+ 	}
+ 
+ 	if (customtypes == NULL) {
+-	    customtypes = fopen("/etc/mplayerplug-in.types", "r");
++	    customtypes = fopen("@l_prefix@/etc/mozilla-mplayer/mplayerplug-in.types", "r");
+ 	}
+ 
+ 	if (customtypes != NULL) {
+Index: Source/support.c
+--- Source/support.c.orig	2003-10-03 16:51:20.000000000 +0200
++++ Source/support.c	2003-10-05 20:02:40.000000000 +0200
+@@ -114,7 +114,7 @@
+     }
+ 
+     if (config == NULL) {
+-	config = fopen("/etc/mplayerplug-in.conf", "r");
++	config = fopen("@l_prefix@/etc/mozilla-mplayer/mplayerplug-in.conf", "r");
+     }
+ 
+     if (config == NULL) {
