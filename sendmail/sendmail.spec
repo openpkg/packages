@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.10
-Release:      20030920
+Release:      20031020
 
 #   package options
 %option       with_fsl      yes
@@ -165,6 +165,7 @@ Conflicts:    exim, postfix, ssmtp
         echo "APPENDDEF(\`confENVDEF', \`-DDNSMAP')dnl"
 %if "%{with_tls}" == "yes"
         echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DSTARTTLS')dnl"
+        echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DHASURANDOMDEV')dnl"
         echo "APPENDDEF(\`conf_sendmail_LIBS', \`-lssl -lcrypto')dnl"
 %endif
 %if "%{with_sasl}" == "yes"
