@@ -24,10 +24,10 @@
 #
 # "#" begins a comment, unless \-escaped
 #
-ri	^[a-z]:					# Remove "drive letters"
-rg	\\		/			# Convert backslashes to slashes
-rg	\#		@			# Convert hash marks to @ signs
-rg	/../		/..no../		# Convert /../ to /..no../
+ri	^[a-z]:					# Remove drive letters
+rg	\\		/				# Convert backslashes to slashes
+rg	\#		@				# Convert hash marks to @ signs
+rg	/../		/..no../	# Convert /../ to /..no../
 e	^incoming/				# These are always ok
-r	^[^/]		@l_prefix@/pub/\0	# Convert non-absolute files
-a	^\.					# Reject requests for hidden files
+r	^[^/]		/\0			# Convert nonabsolute files
+a	^\.						# Reject requests for hidden files
