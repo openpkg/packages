@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_dbix_dbschema                0.22
 %define       V_dbix_datasource              0.02
-%define       V_dbix_searchbuilder           0.96
+%define       V_dbix_searchbuilder           0.97
 
 #   package information
 Name:         perl-dbix
@@ -38,8 +38,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040207
-Release:      20040207
+Version:      20040213
+Release:      20040213
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
