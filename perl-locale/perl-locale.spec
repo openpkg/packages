@@ -30,7 +30,7 @@
 %define       V_gettext                      1.03
 %define       V_locale_maketext              1.09
 %define       V_locale_maketext_fuzzy        0.02
-%define       V_locale_maketext_lexicon      0.42
+%define       V_locale_maketext_lexicon      0.43
 
 #   package information
 Name:         perl-locale
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040826
+Release:      20040925
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/I18N/I18N-LangTags-%{V_i18n_langtags}.tar.gz
