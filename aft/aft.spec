@@ -36,7 +36,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
 Version:      %{V_here}
-Release:      20020318
+Release:      20020814
 
 #   list of sources
 Source0:      http://www.maplefish.com/todd/aft%{V_real}.tar.gz
@@ -44,7 +44,7 @@ Source0:      http://www.maplefish.com/todd/aft%{V_real}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
 PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no
