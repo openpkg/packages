@@ -48,7 +48,7 @@ Patch0:       tripwire.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030114, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20030114, make, gcc, perl
 PreReq:       OpenPKG, openpkg >= 20030114
 AutoReq:      no
 AutoReqProv:  no
@@ -74,12 +74,20 @@ AutoReqProv:  no
         -e '/^targets/s/STLport_r//' \
         Makefile
     touch STLport_r
-    for f in cryptlib/*.mak; do
+    for f in cryptlib/*.mak make_include/*.inc; do
         %{l_shtool} subst \
             -e 's;-[IL]../STLPort[^[:blank:]]*;;' \
             -e 's;stlport_gcc;stdc++;' \
             $f
     done
+    for f in src/*.pl; do
+        %{l_shtool} subst \
+            -e '1s;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+            $f
+    done
+    %{l_shtool} subst \
+        -e 's;!(IS_SOLARIS && IS_IX86);0;' \
+        src/smtpmailmessage.cpp
     %{l_make} %{l_mflags -O} release \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
@@ -93,7 +101,12 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    %{l_shtool} mkdir -p -m 755 \
+        $f $RPM_BUILD_ROOT%{l_prefix}/bin
+    for f in bin/*_r/*; do
+        %{l_shtool} install -c -m 755 \
+            $f $RPM_BUILD_ROOT%{l_prefix}/bin/
+    done
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
@@ -101,4 +114,3 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
-
