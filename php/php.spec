@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PHP
 Version:      4.3.2
-Release:      20030529
+Release:      20030603
 
 #   package options (analog to apache.spec)
 %option       with_calendar   no
@@ -88,7 +88,7 @@ PreReq:       OpenPKG, openpkg >= 20020206
 BuildPreReq:  MYSQL
 %endif
 %if "%{with_gd}" == "yes"
-BuildPreReq:  GD, jpeg, png
+BuildPreReq:  gd, jpeg, png
 %endif
 %if "%{with_db}" == "yes"
 BuildPreReq:  db
