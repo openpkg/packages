@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20040218
+Release:      20040401
 
 #   package options
 %option       with_oracle_owner   none
@@ -235,9 +235,9 @@ Provides:     ORACLE
     if [ -d "$l_oracle_incdir_public" ]; then
         l_oracle_cflags="$l_oracle_cflags -I$l_oracle_incdir_public"
     fi
-    l_oracle_ldflags="-L$l_oracle_libdir"
+    l_oracle_ldflags="-L$l_oracle_libdir -Wl,-R$l_oracle_libdir"
     if [ -d "${l_oracle_libdir}32" ]; then
-        l_oracle_ldflags="-L${l_oracle_libdir}32 $l_oracle_ldflags"
+        l_oracle_ldflags="-L${l_oracle_libdir}32 -Wl,-R${l_oracle_libdir}32 $l_oracle_ldflags"
     fi
     l_oracle_libs="-lclntsh"
     if [ -f "$l_oracle_libdir/libwtc9.so" ]; then
