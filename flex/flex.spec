@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20030723
+Release:      20030724
 
 #   package options
 %option       with_beta  yes
@@ -46,6 +46,7 @@ Release:      20030723
 #   list of sources
 Source0:      ftp://ftp.gnu.org/non-gnu/flex/flex-%{V_release}.tar.gz
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/lex/flex-%{V_beta}.tar.gz
+Patch0:       flex.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,6 +70,9 @@ AutoReqProv:  no
     %setup0 -q -c -n flex-%{version}
 %if "%{with_beta}" == "yes"
     %setup1 -q -T -D -a 1
+    ( cd flex-%{V_beta}
+      %patch0 -p0
+    ) || exit $?
 %endif
 
 %build
