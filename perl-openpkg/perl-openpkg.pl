@@ -33,8 +33,8 @@ use IO qw(Handle Seekable File Pipe Socket Dir);
 my $ME = {
     prog_path => $0,
     prog_name => "perl-openpkg",
-    prog_vers => "2.0.0",
-    prog_date => "26-Jan-2004"
+    prog_vers => "2.0.1",
+    prog_date => "03-Dec-2004"
 };
 
 #   program configuration
@@ -417,7 +417,7 @@ if (grep { $_ eq "fixate" } @steps_run) {
     }
     &runcmd("find $libdir -name perllocal.pod -print | xargs rm -f");
     &runcmd("find $libdir -name .packlist -print | xargs rm -f");
-    &runcmd("find $libdir -type d -depth -print | (xargs rmdir >/dev/null 2>&1 || true)");
+    &runcmd("find $libdir -depth -type d -print | (xargs rmdir >/dev/null 2>&1 || true)");
 
     #   determine RPM installation file list
     my @files = ();
