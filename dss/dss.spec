@@ -37,12 +37,11 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      APSL
 Version:      %{V_opkg}
-Release:      20030530
+Release:      20030602
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/source/DSS-%{V_dss}.src.tar.gz
 Source1:      rc.dss
-Source2:      qtaccess
 Patch0:       dss.patch
 %NoSource     0
 
@@ -81,13 +80,23 @@ AutoReqProv:  no
         -e 's;/etc/streaming/qtusers;%{l_prefix}/etc/dss/qtusers;' \
         qtpasswd.tproj/QTSSPasswd.cpp
     %{l_shtool} subst \
-        -e 's;/Library/QuickTimeStreaming/Logs;%{l_prefix}/var/dss/logs;' \
-        -e 's;/Library/QuickTimeStreaming/Modules;%{l_prefix}/share/dss/modules;' \
-        -e 's;/Library/QuickTimeStreaming/Movies;%{l_prefix}/share/dss/movies;' \
-        -e 's;/Library/QuickTimeStreaming/Config/relayconfig.xml;%{l_prefix}/etc/dss/relayconfig.xml;' \
-        -e 's;/Library/QuickTimeStreaming/Config/qtgroups;%{l_prefix}/etc/dss/qtgroups.xml;' \
-        -e 's;<PREF NAME="bind_ip_addr" >0;<PREF NAME="bind_ip_addr" >127.0.0.1;' \
-       streamingserver.xml
+        -e 's;[ \t]$;;g' \
+        -e 's;\t;    ;g' \
+        qtusers \
+        qtgroups \
+        streamingserver.xml \
+        relayconfig.xml-Sample
+    %{l_shtool} subst \
+        -e 's;/Library/QuickTimeStreaming/Logs;%{l_prefix}/var/dss/logs;g' \
+        -e 's;/Library/QuickTimeStreaming/Modules;%{l_prefix}/share/dss/modules;g' \
+        -e 's;/Library/QuickTimeStreaming/Movies;%{l_prefix}/share/dss/movies;g' \
+        -e 's;/Library/QuickTimeStreaming/Config/relayconfig.xml;%{l_prefix}/etc/dss/relayconfig.xml;g' \
+        -e 's;/Library/QuickTimeStreaming/Config/qtgroups;%{l_prefix}/etc/dss/qtgroups;g' \
+        -e 's;/Library/QuickTimeStreaming/Config/qtusers;%{l_prefix}/etc/dss/qtusers;g' \
+        streamingserver.xml
+    %{l_shtool} subst \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        qtaccess
 
 %build
     #   standard OpenPKG build variables
@@ -176,6 +185,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/dss \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/share/dss/movies \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dss/modules \
         $RPM_BUILD_ROOT%{l_prefix}/var/dss/logs
 
     #   install the server and administrative binaries
@@ -200,8 +210,10 @@ AutoReqProv:  no
         streamingserver.xml \
         relayconfig.xml-Sample \
         $RPM_BUILD_ROOT%{l_prefix}/etc/dss/
-    cp -fp $RPM_BUILD_ROOT%{l_prefix}/etc/dss/streamingserver.xml \
-           $RPM_BUILD_ROOT%{l_prefix}/etc/dss/streamingserver.xml-sample
+    (
+        cd $RPM_BUILD_ROOT%{l_prefix}/etc/dss/
+        mv -f relayconfig.xml-Sample relayconfig.xml
+    )
 
     #   install run commands
     %{l_shtool} install -c -m 755 \
@@ -212,32 +224,20 @@ AutoReqProv:  no
 
     #   install sample movies, audio files, and access file
     %{l_shtool} install -c -m 644 \
+        qtaccess \
         sample.mp3 \
         sample_100kbit.mov \
         sample_300kbit.mov \
         sample_100kbit.mp4 \
         sample_300kbit.mp4 \
-        %{SOURCE qtaccess} \
         $RPM_BUILD_ROOT%{l_prefix}/share/dss/movies/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/dss/*' \
-        '%config %attr(600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/dss/qtusers' \
-        '%config %attr(600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/dss/qtgroups' \
-        '%config %attr(600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/dss/streamingserver.xml' \
-        '%config %attr(600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/dss/relayconfig.xml-Sample'
+        '%config %{l_prefix}/etc/dss/*'
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
-
-%post
-    #   write a default admin username and password to qtusers
-        username='ghandi'; password='guessit'
-        $RPM_INSTALL_PREFIX/bin/qtpasswd -p $password $username
-
-    #   add the new admin username to {l_prefix}/etc/dss/qtgroupsusers
-        echo 'admin: $username' >$RPM_INSTALL_PREFIX/etc/dss/qtgroups
 
