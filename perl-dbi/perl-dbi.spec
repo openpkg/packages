@@ -53,8 +53,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021027
-Release:      20021027
+Version:      20021112
+Release:      20021112
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBI/DBI-%{V_dbi}.tar.gz
@@ -91,7 +91,7 @@ AutoReqProv:  no
     - DBD::SQLite (%{V_dbd_sqlite})
     - DBD::mysql (%{V_dbd_mysql}) [%{with_dbd_mysql}]
     - DBD::Pg (%{V_dbd_pg}) [%{with_dbd_pg}]
-    - DBD::Oracle (%{V_dbd_oracle}) [%{V_with_dbd_oracle}]
+    - DBD::Oracle (%{V_dbd_oracle}) [%{with_dbd_oracle}]
 
     Options:
     --define 'with_dbd_mysql %{with_dbd_mysql}'
