@@ -1,0 +1,102 @@
+##
+##  stlport.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2005 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2005 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2005 Cable & Wireless <http://www.cw.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         stlport
+Summary:      C++ Standard Template Library
+URL:          http://www.stlport.org/
+Vendor:       Boris Fomitchev
+Packager:     The OpenPKG Project
+Distribution: OpenPKG
+Class:        EVAL
+Group:        Language
+License:      STLport
+Version:      5.0RC2
+Release:      20050303
+
+#   list of sources
+Source0:      http://www.stlport.org/archive/STLport-%{version}.tar.gz
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, gcc
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    STLport reimplements the classic SGI Standard Template Library,
+    introducing features like Debug mode and Safe STL. Importantly,
+    STLport is highly portable while adhering to standards and
+    retaining full functionality.
+
+    The Standard Template Library itself is a C++ library of
+    container classes, algorithms, and iterators providing many of
+    the basic algorithms and data structures of computer science.
+
+%track
+    prog stlport = {
+        version   = %{version}
+        url       = http://www.stlport.org/archive/
+        regex     = STLport-(__VER__)\.tar\.gz
+    }
+
+%prep
+    %setup -q -n STLport
+    %{l_shtool} subst \
+        -e 's;\(define _STLP_NATIVE_INCLUDE_PATH\).*;\1 %{l_prefix}/include/g++;' \
+        stlport/config/stl_gcc.h
+    %{l_shtool} subst \
+        -e 's;^\(# if defined (__QNXNTO__) || ( defined(__GNUC__)\) && defined(__APPLE__);\1;' \
+        src/num_put_float.cpp
+
+%build
+    cd build/lib && %{l_make} %{l_mflags} -f gcc.mak \
+        INSTALLDIR="%{l_prefix}" \
+        clean depend all-static
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/include
+    ( cd build/lib
+      %{l_make} %{l_mflags} -f gcc.mak \
+          INSTALL="%{l_shtool} install -c" \
+          INSTALL_LIB_DIR="$RPM_BUILD_ROOT%{l_prefix}/lib" \
+          INSTALL_LIB_DIR_DBG="$RPM_BUILD_ROOT%{l_prefix}/lib" \
+          INSTALL_LIB_DIR_STLDBG="$RPM_BUILD_ROOT%{l_prefix}/lib" \
+          install-release-static install-dbg-static install-stldbg-static
+    ) || exit $?
+    rm -rf stlport/BC50 stlport/config/new_compiler
+    %{l_tar} cf - stlport | (cd $RPM_BUILD_ROOT%{l_prefix}/include && %{l_tar} xf -) || exit $?
+    chmod -R a+r $RPM_BUILD_ROOT%{l_prefix}/include/stlport
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
