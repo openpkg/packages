@@ -1,0 +1,16 @@
+##
+##  fsl.openssh -- OSSP fsl configuration for openssh
+##
+
+ident (openssh)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/openssh/sshd.log",
+            append=1, perm=0644
+        )
+    }
+}
+
