@@ -40,7 +40,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20020103
+Release:      20020119
 
 #   list of sources
 Source0:      j2sdk-%{V_sunjava}-linux-i386.bin
