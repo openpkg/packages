@@ -7,12 +7,12 @@
 #   news.crit    @l_prefix@/var/inn/log/news.crit
 #   news.err     @l_prefix@/var/inn/log/news.err
 #   news.notice  @l_prefix@/var/inn/log/news.notice
-ident inn/news q{
+ident (.+)/news q{
     prefix(
-      prefix="%%b %%d %%H:%%M:%%S <%%L> [%%P]: ", 
+      prefix="%b %d %H:%M:%S %N $1[%P]: ", 
       timezone=local
-    ) -> 
-    {
+    ) 
+    -> {
         critical: file(path="@l_prefix@/var/inn/log/news.crit",   append=1, perm=432);
         error:    file(path="@l_prefix@/var/inn/log/news.err",    append=1, perm=432);
         notice:   file(path="@l_prefix@/var/inn/log/news.notice", append=1, perm=432);
