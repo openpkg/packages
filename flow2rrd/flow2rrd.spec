@@ -44,7 +44,7 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
 PreReq:       OpenPKG, openpkg >= 20040130
-PreReq:       perl, perl-time, perl-text, perl-net, perl-www
+PreReq:       perl, perl-time, perl-text, perl-net >= 5.8.6-20041217, perl-www
 PreReq:       cfg, cfg::with_perl = yes
 PreReq:       flowtools, flowtools::with_perl = yes
 PreReq:       rrdtool, apache
