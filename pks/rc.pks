@@ -14,8 +14,8 @@
     sleep 2
     (nohup @l_prefix@/bin/pks-queue-run \
         @l_prefix@/etc/pks/pksd.conf \
-        </dev/null >/dev/null 2>&1 &) >/dev/null 2>&1
-    echo "$!" >@l_prefix@/var/pks/pks-queue-run.pid
+        </dev/null >/dev/null 2>&1 &
+     echo "$!" >@l_prefix@/var/pks/pks-queue-run.pid ) >/dev/null 2>&1
 
 %stop -p 200 -u @l_rusr@
     opServiceEnabled pks || exit 0

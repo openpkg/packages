@@ -41,6 +41,8 @@ Source1:      fsl.pks
 Source2:      rc.pks
 Source3:      pksd.conf
 Source4:      pks-mail.c
+Source5:      pks.html
+Source6:      pks-apache.conf
 
 #   build information
 Prefix:       %{l_prefix}
@@ -87,24 +89,18 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/db2
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/db2
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/db_*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/var/%{name}/index.html
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/pks-queue-run.sh \
         $RPM_BUILD_ROOT%{l_prefix}/bin/pks-queue-run
     mv  $RPM_BUILD_ROOT%{l_prefix}/var/%{name}/incoming \
         $RPM_BUILD_ROOT%{l_prefix}/var/%{name}/queue
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
-    #   remove non-English language files
-    mv $RPM_BUILD_ROOT%{l_prefix}/share/pks/pks_help.en \
-       $RPM_BUILD_ROOT%{l_prefix}/share/pks/pks_help.EN
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/pks/pks_help.[a-z]*
-    mv $RPM_BUILD_ROOT%{l_prefix}/share/pks/pks_help.EN \
-       $RPM_BUILD_ROOT%{l_prefix}/share/pks/pks_help.en
-
     #   install HTML top-level page
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/pub/%{name}
-    mv  $RPM_BUILD_ROOT%{l_prefix}/var/%{name}/index.html \
-        $RPM_BUILD_ROOT%{l_prefix}/pub/%{name}/index.html
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE pks.html} $RPM_BUILD_ROOT%{l_prefix}/pub/%{name}/index.html
 
     #   install suid wrapper for pks-mail
     %{l_shtool} mkdir -f -p -m 755 \
@@ -133,6 +129,9 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE pksd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/%{name}/
+    %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE pks-apache.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/%{name}/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -151,13 +150,17 @@ AutoReqProv:  no
 %post
     if [ $1 -eq 1 ]; then
         #   create initial database
-        su - %{l_rusr} "%{l_prefix}/bin/pksclient %{l_prefix}/var/%{name}/db create" # >/dev/null 2>&1
+        su - %{l_rusr} -c "%{l_prefix}/bin/pksclient \
+            %{l_prefix}/var/%{name}/db create" >/dev/null 2>&1
+        su - %{l_rusr} -c "%{l_prefix}/bin/pksclient \
+            %{l_prefix}/var/%{name}/db add %{l_prefix}/etc/openpkg/openpkg.pgp" >/dev/null 2>&1
 
         #   activate in MTA configuration
         mta_aliases_file=`%{l_prefix}/etc/rc --query mta_aliases_file`
         mta_aliases_update=`%{l_prefix}/etc/rc --query mta_aliases_update`
         if [ ".$mta_aliases_file" != . ]; then
-            ( echo "pks-request:     \"|%{l_prefix}/bin/pks-mail %{l_prefix}/etc/%{name}/pksd.conf\""
+            ( echo "pks:             pks-request"
+              echo "pks-request:     \"|%{l_prefix}/bin/pks-mail %{l_prefix}/etc/%{name}/pksd.conf\""
               echo "pks-daemon:      MAILER-DAEMON"
               echo "pks-admin:       postmaster"
               echo "pgp-public-keys: pks-request"
