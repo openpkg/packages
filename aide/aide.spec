@@ -33,13 +33,13 @@ Distribution: OpenPKG [PLUS]
 Group:        Security
 License:      GPL
 Version:      0.9
-Release:      20030721
+Release:      20030724
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://www.cs.tut.fi/~rammer/aide-0.9.tar.gz
+Source0:      http://www.cs.tut.fi/~rammer/aide-%{version}.tar.gz
 Source1:      rc.aide
 Source2:      fsl.aide
 Patch0:       aide.patch
