@@ -33,12 +33,15 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      Commercial
 Version:      4.2.1
-Release:      20020117
+Release:      20020121
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/maintenance/client/v4r2/Linux86/v421/IP22369.tar
 Source1:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/maintenance/client/v4r2/Solaris/v421/IP22372.tar.Z
 Source2:      redhat-7.1-libs.tar
+Source3:      dsmexec
+Source4:      dsm.sys
+Source5:      dsm.opt
 
 #   build information
 Prefix:       %{l_prefix}
