@@ -34,8 +34,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
-Version:      4.22
-Release:      20030918
+Version:      4.24
+Release:      20030923
 
 #   package options
 %option       with_fsl  yes
