@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20021023
-%define       R_openpkg 20021023
+%define       V_openpkg 20021028
+%define       R_openpkg 20021028
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -352,14 +352,19 @@ Provides:     OpenPKG
 
     #   build GNU bash tool
     ( cd bash-%{V_bash}
+      ( echo "ac_cv_header_wchar_h=no"
+        echo "ac_cv_header_wctype_h=no"
+        echo "ac_cv_func_mbsrtowcs=no"
+      ) >config.cache
       CC="${l_cc}"
       ./configure \
+          --cache-file=./config.cache \
           --prefix=%{l_prefix} \
           --without-curses \
           --without-gnu-malloc \
           --disable-nls
       ${l_make} || exit $?
-      (mv bash ..; ${l_make} clean || true; mv ../bash .)
+      ( mv bash ..; ${l_make} clean || true; mv ../bash . )
     )
 
     #   build GNU tar tool
