@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg 20030530
+%define       V_openpkg 20030603
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -899,6 +899,14 @@ Provides:     OpenPKG
     [ ".$rgrp" = . ] && rgrp="%{?l_rgrp}%{!?l_rgrp:%{l_fsgrp}-r}"
     [ ".$nusr" = . ] && nusr="%{?l_nusr}%{!?l_nusr:%{l_fsusr}-n}"
     [ ".$ngrp" = . ] && ngrp="%{?l_ngrp}%{!?l_ngrp:%{l_fsgrp}-n}"
+    [ ".$suid" = . ] && suid="%{?l_suid}"
+    [ ".$sgid" = . ] && sgid="%{?l_sgid}"
+    [ ".$muid" = . ] && muid="%{?l_muid}"
+    [ ".$mgid" = . ] && mgid="%{?l_mgid}"
+    [ ".$ruid" = . ] && ruid="%{?l_ruid}"
+    [ ".$rgid" = . ] && rgid="%{?l_rgid}"
+    [ ".$nuid" = . ] && nuid="%{?l_nuid}"
+    [ ".$ngid" = . ] && ngid="%{?l_ngid}"
 
     #   if any of these optional params are not used we won't have a
     #   corresponding macro either, so make use of one conditionally

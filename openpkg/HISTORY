@@ -2,6 +2,7 @@
 2003
 ====
 
+20030603 make sure 'shtool install -e ...' does not fail if file is not writeable due to permissions
 20030530 add HISTORY file to package
 20030519 upgrade to cURL 7.10.5
 20030516 make sure 'shtool subst' does not fail if file is not writeable due to permissions

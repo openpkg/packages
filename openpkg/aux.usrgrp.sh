@@ -181,6 +181,18 @@ if [ ".$ngrp" = . ]; then
     fi
 fi
 
+#   determine OpenPKG suid/sgid
+#   FIXME?! (currently not necessary)
+
+#   determine OpenPKG muid/mgid
+#   FIXME?! (currently not necessary)
+
+#   determine OpenPKG ruid/rgid
+#   FIXME?! (currently not necessary)
+
+#   determine OpenPKG nuid/ngid
+#   FIXME?! (currently not necessary)
+
 #   print results
 output=""
 for var in \
