@@ -58,7 +58,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags} -I`%{l_prefix}/etc/rc --query x11_incdir`" \
-    LDFLAGS="%{l_ldflags} -I`%{l_prefix}/etc/rc --query x11_libdir`" \
+    LDFLAGS="%{l_ldflags} -L`%{l_prefix}/etc/rc --query x11_libdir`" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
