@@ -25,15 +25,15 @@
 
 #   package information
 Name:         jikes
-Summary:      Java source to byte-code compiler
+Summary:      Java Source to Bytecode Compiler
 URL:          http://www10.software.ibm.com/developerworks/opensource/jikes/
 Vendor:       IBM
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      IBMPL
-Version:      1.18
-Release:      20031221
+Version:      1.19
+Release:      20040201
 
 #   list of sources
 Source0:      http://oss.software.ibm.com/pub/jikes/%{version}/jikes-%{version}.tar.bz2
