@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        SCM
 License:      GPL
-Version:      2.52
-Release:      20040209
+Version:      2.53
+Release:      20040508
 
 #   list of sources
 Source0:      http://www.red-bean.com/cvs2cl/cvs2cl.pl
