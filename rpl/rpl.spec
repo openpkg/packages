@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Text
 License:      copyrighted freeware
-Version:      1.3.0b3
-Release:      20020531
+Version:      1.4.0
+Release:      20020726
 
 #   list of sources
 Source0:      http://downloads.laffeycomputer.com/current_builds/rpl-%{version}.tar.gz
@@ -55,17 +55,15 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    %{l_cc} %{l_cflags -O} src/replace.c -o bin/rpl
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix}
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/ \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    %{l_shtool} install -c -s -m 755 \
-        bin/rpl $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        man/man1/rpl.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
