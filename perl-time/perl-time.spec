@@ -31,7 +31,7 @@
 %define       V_class_date         1.1.7
 %define       V_benchmark_timer    0.5
 %define       V_benchmark_timer    0.5
-%define       V_time_modules       2003.0211
+%define       V_time_modules       2003.1126
 
 #   package information
 Name:         perl-time
@@ -42,8 +42,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030821
-Release:      20030821
+Version:      20031126
+Release:      20031126
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
