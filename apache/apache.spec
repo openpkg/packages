@@ -191,7 +191,7 @@ Source22:     apache.vhost
 Source23:     apache.pl
 Source24:     rc.apache
 Patch0:       apache.patch
-Patch1:       php.patch
+Patch1:       apache.patch.php
 
 #   build information
 Prefix:       %{l_prefix}
