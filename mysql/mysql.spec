@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major   3.23
-%define       V_minor   54a
+%define       V_minor   55
 
 #   package information
 Name:         mysql
@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030116
+Release:      20030124
 
 #   package options
 %option       with_berkeleydb  yes
