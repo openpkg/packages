@@ -24,28 +24,30 @@
 ##
 
 #   package versions
-%define       V_full       3.56
-%define       V_short      356
+%define       V_sav        2.14
+%define       V_ide        372
 
 #   package information
 Name:         sav
-Summary:      SOPHOS Anti-Virus
-URL:          http://www.sophos.com/
-Vendor:       SOPHOS
+Summary:      Sophos Anti-Virus
+URL:          http://www.sophos.com/products/sav/
+Vendor:       Sophos Plc.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        Filesystem
+Group:        System
 License:      Commercial/Free-Trail
-Version:      %{V_full}
-Release:      20030723
+Version:      %{V_sav}
+Release:      20030805
 
 #   list of sources
-Source0:      http://www.sophos.com/downloads/ide/%{V_short}_ides.zip
+Source0:      http://www.sophos.com/downloads/ide/%{V_ide}_ides.zip
 Source1:      http://downloads.sophos.com/dp/full/freebsd.elf.tar.Z
 Source2:      http://downloads.sophos.com/dp/full/linux.intel.libc6.tar.Z
 Source3:      http://downloads.sophos.com/dp/full/solaris.sparc.tar.Z
-Source4:      sweep.sh
-Source5:      ftp://ftp.openpkg.org/sources/DST/sav/freebsd.libc.so.3
+Source4:      rc.sav
+Source5:      sav.conf
+Source6:      sweep.sh
+Source7:      wrap_open.c
 %NoSource     0
 %NoSource     1
 %NoSource     2
@@ -54,63 +56,106 @@ Source5:      ftp://ftp.openpkg.org/sources/DST/sav/freebsd.libc.so.3
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20030717, gcc, infozip
 PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    This is the free-trail version of the SOPHOS Anti-Virus
-    command line virus scanner for Unix.
+    This is the free-trail version of the Sophos Anti-Virus virus
+    scanner for Unix.
 
 %prep
     %integrity
     %setup -q -T -c
+
+    #   select and decompress platform specific anti-virus engine
     case "%{l_target}" in
-        *-freebsd* ) engine="%{SOURCE1}" ;;
-        *-linux*   ) engine="%{SOURCE2}" ;;
-        *-solaris* ) engine="%{SOURCE3}" ;;
+        *-freebsd* ) engine="%{SOURCE freebsd.elf.tar.Z}" ;;
+        *-linux*   ) engine="%{SOURCE linux.intel.libc6.tar.Z}" ;;
+        *-solaris* ) engine="%{SOURCE solaris.sparc.tar.Z}" ;;
         * ) echo "Sorry, platform %{l_target} not supported" 1>&2; exit 1 ;;
     esac
     %{l_gzip} -d -c $engine | %{l_tar} xf -
+
+    #   decompress identity files (IDEs)
     ( mkdir ides; cd ides;
-      %{l_prefix}/bin/unzip -x %{SOURCE0}
+      %{l_prefix}/bin/unzip -x %{SOURCE %{V_ide}_ides.zip}
     ) || exit $?
 
+    #   prepare open() wrapper (/etc/sav.conf -> %{l_prefix}/etc/sav/sav.conf)
+    %{l_shtool} install -c -m 644 %{l_value -s -a} %{SOURCE wrap_open.c} ./
+
 %build
-    #   no-op
+    %{l_cc} -ldl -shared -s -o wrap_open.so wrap_open.c
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   create directory structure
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/sav \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/sav \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/sav \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    ( cd sav-install
-      %{l_shtool} subst -e 's;chown;true;g' -e 's;chgrp;true;g' install.sh
-      %{l_bash} install.sh -readytogo -v \
-          -d $RPM_BUILD_ROOT%{l_prefix} \
-          -b $RPM_BUILD_ROOT%{l_prefix}/libexec/sav \
-          -l $RPM_BUILD_ROOT%{l_prefix}/libexec/sav \
-          -m $RPM_BUILD_ROOT%{l_prefix}/man \
-          -s $RPM_BUILD_ROOT%{l_prefix}/share/sav \
-          -ni -nssi -nrm
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/sav/data
+
+    #   install open() wrapper library
+    %{l_shtool} install -c -m 755 \
+        wrap_open.so \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/sav/
+
+    #   install binary wrapper script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE sweep.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/sweep
+
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.sav} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install default configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE sav.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/sav/
+
+    #   install SAVI library and add compatibility links
+    %{l_shtool} install -c -m 755 \
+        sav-install/libsavi.so.3.* \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/sav/
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/sav
+      %{l_shtool} mkln -s -f libsavi.so.3* libsavi.so.3
+      %{l_shtool} mkln -s -f libsavi.so.3* libsavi.so.2
+      %{l_shtool} mkln -s -f libsavi.so.3* libsavi.so
     ) || exit $?
+
+    #   install original binary
+    %{l_shtool} install -c -m 755 \
+        sav-install/sweep \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/sav/sweep.bin
+
+    #   install man page
+    %{l_shtool} install -c -m 644 \
+        sav-install/sweep.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+
+    #   install virus description and identity files
+    %{l_shtool} install -c -m 644 \
+        sav-install/vdl-*.dat \
+        $RPM_BUILD_ROOT%{l_prefix}/var/sav/data/vdl.dat
+    %{l_shtool} install -c -m 644 \
+        sav-install/vdl*.vdb \
+        $RPM_BUILD_ROOT%{l_prefix}/var/sav/data/
     for ide in ides/*.ide; do
         %{l_shtool} install -c -m 644 \
-           $ide $RPM_BUILD_ROOT%{l_prefix}/share/sav/
+           $ide $RPM_BUILD_ROOT%{l_prefix}/var/sav/data/
     done
-    case "%{l_target}" in
-        *-freebsd* )
-            %{l_shtool} install -c -m 755 \
-                %{SOURCE freebsd.libc.so.3} \
-                $RPM_BUILD_ROOT%{l_prefix}/libexec/sav/libc.so.3
-            ;;
-    esac
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE sweep.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/sweep
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   generate file list
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+        '%config %{l_prefix}/etc/sav/*'
 
 %files -f files
 

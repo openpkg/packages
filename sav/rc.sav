@@ -1,0 +1,12 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.sav -- Run-Commands
+##
+
+%config
+    sav_enable="$openpkg_rc_def"
+
+%daily -u @l_susr@
+    rcService sav enable yes || exit 0
+    #   FIXME: cs: periodic virus pattern fetching
+
