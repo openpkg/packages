@@ -178,7 +178,7 @@ sub cmd ($$) {
     if (!defined $w) {
         return $s;
     } elsif ($w =~ /^-(.*)/) {
-        return "$1 '$s'";
+        return "$1 \"$s\"";
     } else {
         return "$w $s";
     }
