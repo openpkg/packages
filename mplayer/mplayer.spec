@@ -26,7 +26,7 @@
 #   package versions
 %define       V_mplayer     1.0pre5
 %define       V_blue        1.4
-%define       V_live        2004.11.26
+%define       V_live        2004.11.30
 
 #   package information
 Name:         mplayer
