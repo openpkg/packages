@@ -38,7 +38,7 @@
 %define       V_apache_session_sqlite    0.21
 %define       V_apache_session_sharedmem 0.41
 %define       V_apache_tempfile          0.05
-%define       V_apache_db                0.08
+%define       V_apache_db                0.09
 %define       V_apache_libapreq          1.1
 
 #   package information
@@ -52,7 +52,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040508
+Release:      20040519
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Apache/Apache-AuthCookie-%{V_apache_authcookie}.tar.gz
