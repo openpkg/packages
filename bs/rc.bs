@@ -37,36 +37,36 @@
     rcService bs enable yes || exit 0
     if [ -f @l_prefix@/var/bs/bs.pid ]; then
         kill -TERM `cat @l_prefix@/var/bs/bs.pid`
-        rm @l_prefix@/var/bs/bs.pid
+        rm -f @l_prefix@/var/bs/bs.pid 2>/dev/null || true
     fi
     if [ -f @l_prefix@/var/bs/bbd.pid ]; then
         kill -TERM `cat @l_prefix@/var/bs/bbd.pid`
-        rm @l_prefix@/var/bs/bbd.pid
+        rm -f @l_prefix@/var/bs/bbd.pid 2>/dev/null || true
     fi
     if [ -f @l_prefix@/var/bs/uxmon.pid ]; then
         kill -TERM `cat @l_prefix@/var/bs/uxmon.pid`
-        rm @l_prefix@/var/bs/uxmon.pid
+        rm -f @l_prefix@/var/bs/uxmon.pid 2>/dev/null || true
     fi
     if [ -f @l_prefix@/var/bs/run/apache.pid ]; then
         ${bs_apachectl} stop
-        rm @l_prefix@/var/bs/run/apache.pid
+        rm -f @l_prefix@/var/bs/run/apache.pid 2>/dev/null || true
     fi
 
 %restart -u @l_rusr@
     rcService bs enable yes || exit 0
     if [ -f @l_prefix@/var/bs/bs.pid ]; then
         kill -TERM `cat @l_prefix@/var/bs/bs.pid`
-        rm @l_prefix@/var/bs/bs.pid
+        rm -f @l_prefix@/var/bs/bs.pid 2>/dev/null || true
         sleep 2
     fi
     if [ -f @l_prefix@/var/bs/bbd.pid ]; then
         kill -TERM `cat @l_prefix@/var/bs/bbd.pid`
-        rm @l_prefix@/var/bs/bbd.pid
+        rm -f @l_prefix@/var/bs/bbd.pid 2>/dev/null || true
         sleep 2
     fi
     if [ -f @l_prefix@/var/bs/uxmon.pid ]; then
         kill -TERM `cat @l_prefix@/var/bs/uxmon.pid`
-        rm @l_prefix@/var/bs/uxmon.pid
+        rm -f @l_prefix@/var/bs/uxmon.pid 2>/dev/null || true
         sleep 2
     fi
     if [ -f @l_bsdir@/bin/bsmon -a -f @l_bsdir@/etc/bsmon.cfg ]; then

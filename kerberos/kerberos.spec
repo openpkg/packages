@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      MIT
 Version:      1.3.1
-Release:      20031030
+Release:      20031127
 
 #   package options
 %option       with_fsl  yes

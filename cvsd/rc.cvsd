@@ -51,7 +51,7 @@
     rcService cvsd enable yes || exit 0
     rcService cvsd active no && exit 0
     cvsd_signal TERM
-    rm -f $cvsd_pidfile
+    rm -f $cvsd_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService cvsd enable yes || exit 0

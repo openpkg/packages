@@ -36,7 +36,7 @@
     rcService msntp enable yes || exit 0
     rcService msntp active no && exit 0
     msntp_signal TERM
-    rm -f $msntp_pidfile
+    rm -f $msntp_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService msntp enable yes || exit 0

@@ -46,7 +46,7 @@
     rcService jabberd enable yes || exit 0
     rcService jabberd active no && exit 0
     jabberd_signal TERM
-    rm -f $jabberd_pidfile
+    rm -f $jabberd_pidfile 2>/dev/null || true
 
 %restart -u @l_nusr@
     rcService jabberd enable yes || exit 0

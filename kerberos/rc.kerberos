@@ -56,8 +56,8 @@
     rcService kerberos active no && exit 0
     krb5kdc_signal TERM
     kadmind_signal TERM
-    rm -f $krb5kdc_pidfile
-    rm -f $kadmind_pidfile
+    rm -f $krb5kdc_pidfile 2>/dev/null || true
+    rm -f $kadmind_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService kerberos enable yes || exit 0
