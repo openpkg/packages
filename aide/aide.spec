@@ -73,19 +73,22 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1
+    %patch -p0
     case "%{l_platform -t}" in
         *-freebsd* )
             %{l_shtool} subst -e 's;^\(#define AIDE_BLKCNT_TYPE\) blkcnt_t.*$;\1 int64_t;' config.h.in
             echo "#define HAVE_STRNSTR 1" >>config.h.in
             ;;
+        *-sunos* )
+            %{l_shtool} subst -e 's;LD_STATIC_FLAG=.-static.;LD_STATIC_FLAG="";' configure
+            ;;
     esac
 
 %build
     #   marvelling about its beauty
-    for i in src/*.c; do
-        %{l_shtool} subst -e 's;//\(.*\);/*\1*/;g' $i
-    done
+    %{l_shtool} subst \
+        -e 's;//\(.*\);/*\1*/;g' \
+        src/*.c
 
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
