@@ -37,7 +37,7 @@
 %define       V_class_returnvalue        0.52
 %define       V_class_xpath              1.4
 %define       V_data_locations           5.2-fixed
-%define       V_devel_stacktrace         1.10
+%define       V_devel_stacktrace         1.11
 %define       V_exception_class          1.19
 %define       V_geography_countries      1.4
 %define       V_object_realize_later     0.15
@@ -61,7 +61,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040409
+Release:      20040413
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
