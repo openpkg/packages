@@ -56,8 +56,8 @@
    from_len = strlen ((const char *) from) + 1;
    to_len = BUFSIZ;
  
--  if ((int) (iconv (cd, (char **) &from, &from_len, (char **) &to, &to_len))
-+  if ((int) (my_iconv (cd, (char **) &from, &from_len, (char **) &to, &to_len))
+-  if ((int) (iconv (cd, (char **)from_p, &from_len, (char **)to_p, &to_len))
++  if ((int) (my_iconv (cd, (char **)from_p, &from_len, (char **)to_p, &to_len))
        == -1)
      {
  #ifdef HAVE_ERRNO_H
