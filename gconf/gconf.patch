@@ -1,0 +1,24 @@
+Index: backends/Makefile.in
+--- backends/Makefile.in.orig	2004-04-19 14:11:07.000000000 +0200
++++ backends/Makefile.in	2004-05-20 11:29:07.000000000 +0200
+@@ -189,7 +189,7 @@
+ gconf_merge_tree_OBJECTS =  gconf-merge-tree.$(OBJEXT)
+ gconf_merge_tree_DEPENDENCIES =  \
+ $(top_builddir)/gconf/libgconf-$(MAJOR_VERSION).la
+-gconf_merge_tree_LDFLAGS = 
++gconf_merge_tree_LDFLAGS = -static
+ xml_test_OBJECTS =  xml-cache.$(OBJEXT) xml-dir.$(OBJEXT) \
+ xml-entry.$(OBJEXT) xml-backend.$(OBJEXT) xml-test.$(OBJEXT)
+ xml_test_DEPENDENCIES =  \
+Index: gconf/Makefile.in
+--- gconf/Makefile.in.orig	2004-04-19 14:11:03.000000000 +0200
++++ gconf/Makefile.in	2004-05-20 11:28:48.000000000 +0200
+@@ -221,7 +221,7 @@
+ 
+ gconftool_2_OBJECTS =  gconftool.$(OBJEXT)
+ gconftool_2_DEPENDENCIES =  libgconf-$(MAJOR_VERSION).la
+-gconftool_2_LDFLAGS = 
++gconftool_2_LDFLAGS = -static
+ gconfd_2_OBJECTS =  gconf-database.$(OBJEXT) gconfd.$(OBJEXT)
+ gconfd_2_DEPENDENCIES =  libgconf-$(MAJOR_VERSION).la
+ gconfd_2_LDFLAGS = 
