@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        GNU
 License:      GPL
-Version:      2.12
-Release:      20020310
+Version:      2.12.1
+Release:      20020515
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
