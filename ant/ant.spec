@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Development
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20040716
+Release:      20041027
 
 #   list of sources
 Source0:      http://www.apache.org/dist/ant/binaries/apache-ant-%{V_real}-bin.tar.bz2
@@ -85,7 +85,6 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         -e 's;/etc/ant.conf;%{l_prefix}/etc/ant/ant.conf;' \
         -e 's;^\(ANT_LIB="\)[^"]*\("\);\1%{l_prefix}/libexec/ant\2;' \
-        -e 's;\r$;;' \
         bin/ant $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/
