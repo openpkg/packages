@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: requires docbook catalogs to be fixed for building
-#   FIXME: rse: requires external "getopt" or has to be converted to Bash internal "getopts"
-#   FIXME: rse: requires "tetex" package under runtime for DVI,PS,PDF
-
 #   package information
 Name:         xmlto
 Summary:      XML/DocBook and XML/XSL-FO Converter
@@ -37,7 +33,7 @@ Distribution: OpenPKG [JUNK]
 Group:        SGML
 License:      GPL
 Version:      0.0.14
-Release:      20030524
+Release:      20030602
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/xmlto/stable/xmlto-%{version}.tar.bz2
@@ -45,8 +41,8 @@ Source0:      http://cyberelk.net/tim/data/xmlto/stable/xmlto-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libxml, libxslt, docbook
-PreReq:       OpenPKG, openpkg >= 20030103, libxml, libxslt, docbook
+BuildPreReq:  OpenPKG, openpkg >= 20030103, libxml, libxslt, docbook, getopt
+PreReq:       OpenPKG, openpkg >= 20030103, libxml, libxslt, docbook, getopt
 AutoReq:      no
 AutoReqProv:  no
 
