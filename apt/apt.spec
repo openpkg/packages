@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Bootstrapping
 License:      GPL
-Version:      0.5.5cnc6
-Release:      20030916
+Version:      0.5.15cnc3
+Release:      20031128
 
 #   list of sources
 Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{version}.tar.bz2
@@ -59,13 +59,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch0 -p0
+    %patch -p0 -P 0
 
     #   platform specific patching
     l_rpmlibs=""
     case "%{l_platform -t}" in
         *sunos* )
-            %patch1 -p0
+            %patch -p0 -P 1
             l_rpmlibs="${l_rpmlibs} -lsocket"
             ;;
     esac
@@ -76,7 +76,6 @@ AutoReqProv:  no
         %{l_value -s l_prefix} \
         -e 's;@l_bindir@;%{l_prefix}/bin;g' \
         -e 's;@name@;apt;g' \
-        -e "s;@dbpath@;%{_dbpath};g" \
         -e "s;@rpmlibs@;`%{l_prefix}/bin/rpm-config --libs`;g" \
         -e "s;@l_rpmlibs@;${l_rpmlibs};g"
 
@@ -86,11 +85,12 @@ AutoReqProv:  no
 %build
     #   configure package
     CC="%{l_cc}" \
-    CPPFLAGS="%{l_cppflags} `%{l_prefix}/bin/rpm-config --cppflags`" \
+    CPPFLAGS="%{l_cppflags} `%{l_prefix}/bin/rpm-config --cppflags` -DOLD_FLATSCHEME" \
     CFLAGS="%{l_cflags} `%{l_prefix}/bin/rpm-config --cflags`" \
     LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/rpm-config --ldflags`" \
     ./configure \
         --prefix=%{l_prefix} \
+        --libdir=%{l_prefix}/lib/apt \
         --localstatedir=%{l_prefix}/var/apt \
         --disable-shared \
         --enable-static \
