@@ -46,7 +46,7 @@ Patch1:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33, patch
 PreReq:       OpenPKG, openpkg >= 0.9-33
 AutoReq:      no
 AutoReqProv:  no
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q 
-    ( PATH="%{l_prefix}/lib/rpm:$PATH"; export PATH; sh %{PATCH0} )
+    ( PATH="%{l_prefix}/bin:$PATH"; export PATH; sh %{PATCH0} )
     for patch in %{PATCH1}; do
         %{l_gzip} -d -c $patch | %{l_patch} -p1
     done
