@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_lyx    1.3.1
+%define       V_lyx    1.3.2
 %define       V_xforms 1.0
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20030429
+Release:      20030506
 
 #   package options
 %option       with_qt no
