@@ -24,93 +24,54 @@
 ##
 
 #   versions of individual parts
-%define       V_info              1.11
-%define       V_size              2.99
+%define       V_image_info    1.11
+%define       V_image_size    2.99
 
 #   package information
 Name:         perl-gfx
-Summary:      Perl Modules for use with graphics
+Summary:      Perl Modules for use with Graphics
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020705
-Release:      20020705
+Version:      20021116
+Release:      20021116
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_info}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Image/Image-Size-%{V_size}.tar.gz
+Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/Image/Image-Size-%{V_image_size}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-ds
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-ds
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-ds
+PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-ds
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Perl modules for use with graphics:
-    - Image::Info (%{V_info})
-    - Image::Size (%{V_size})
+    Perl modules for use with Graphics:
+    - Image::Info (%{V_image_info})
+    - Image::Size (%{V_image_size})
 
 %prep
-    %setup0 -q -c -n %{name}-%{version}
-    %setup1  -q -T -D -a 1
+    %setup0 -q -c
+    %setup1 -q -T -D -a 1
 
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/lib/perl5
+    #   perform common prolog operations
+    %{l_prefix}/bin/perl-openpkg prolog
 
-    #   create a wrapper script which finds the includes
-    eval `%{l_prefix}/bin/perl -V:version -V:archname`
-    perl=$RPM_BUILD_ROOT/perl
-    echo "#!/bin/sh" >$perl
-    echo "exec %{l_prefix}/bin/perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version}/${archname} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version}/${archname} \\" >>$perl
-    echo " \"\$@\"" >>$perl
-    chmod a+x $perl
+    #   build and install individual modules
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
 
-    # uncompress and build modules
-    for mod in %{SOURCE0} %{SOURCE1}; do
-        dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
-        cd $dir
-        chmod -R u+rw .
-        cp Makefile.PL Makefile.PL.orig
-        sed -e "s:\$^X:'$perl':g" <Makefile.PL.orig >Makefile.PL
-        $perl Makefile.PL PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl </dev/null
-        %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
-        %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
-        cd ..
-    done
-
-    # clean up
-    find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -name .packlist -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -type d -depth -print | (xargs rmdir >/dev/null 2>&1 || true)
-
-    # avoid conflicts
-    eval `$perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/perl5' \
-        '%not %dir %{l_prefix}/lib/perl5/*' \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto"
+    #   perform common epilog operations
+    %{l_prefix}/bin/perl-openpkg epilog
 
 %files -f files
 

@@ -25,6 +25,7 @@
 
 #   versions of individual parts
 %define       V_time_date          1.1301
+%define       V_time_hires         1.38
 %define       V_date_manip         5.40
 %define       V_date_calc          5.3
 %define       V_class_date         1.1.1
@@ -44,118 +45,56 @@ Release:      20021116
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Date/DateManip-%{V_date_manip}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Date/Date-Calc-%{V_date_calc}.tar.gz
-Source3:      http://hacks.dlux.hu/Class-Date/download/Class-Date-%{V_class_date}.tar.gz
-Source4:      http://www.cpan.org/authors/id/A/AN/ANDREWHO/Benchmark-Timer-%{V_benchmark_timer}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/Time/Time-HiRes-%{V_time_hires}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/Date/DateManip-%{V_date_manip}.tar.gz
+Source3:      http://www.cpan.org/modules/by-module/Date/Date-Calc-%{V_date_calc}.tar.gz
+Source4:      http://hacks.dlux.hu/Class-Date/download/Class-Date-%{V_class_date}.tar.gz
+Source5:      http://www.cpan.org/authors/id/A/AN/ANDREWHO/Benchmark-Timer-%{V_benchmark_timer}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-ds
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-ds
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-ds
+PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-ds
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Various Perl modules for Date and Time handling:
     - Time::Date (%{V_time_date})
+    - Time::HiRes (%{V_time_hires})
     - Date::Manip (%{V_date_manip})
     - Date::Calc (%{V_date_calc})
     - Class::Date (%{V_class_date})
     - Benchmark::Timer (%{V_benchmark_timer})
 
 %prep
-    %setup0  -q -c -n %{name}-%{version}
+    %setup0  -q -c
     %setup1  -q -T -D -a 1
     %setup2  -q -T -D -a 2
     %setup3  -q -T -D -a 3
     %setup4  -q -T -D -a 4
+    %setup5  -q -T -D -a 5
 
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/perl5 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man3
+    #   perform common prolog operations
+    %{l_prefix}/bin/perl-openpkg prolog
 
-    #   create a wrapper script which finds the includes
-    eval `%{l_prefix}/bin/perl -V:version -V:archname`
-    perl=$RPM_BUILD_ROOT/perl
-    echo "#!/bin/sh" >$perl
-    echo "exec %{l_prefix}/bin/perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version}/${archname} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version}/${archname} \\" >>$perl
-    echo " \"\$@\"" >>$perl
-    chmod a+x $perl
+    #   build and install individual modules
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE5}
 
-    #   determine general tools and arguments
-    perlargs="PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl"
-    make="%{l_make} %{l_mflags}"
-    makeargs="PERL=$perl FULLPERL=$perl"
+    #   FIXME: remove the Date::Calc conflict files
+    rm -rf $RPM_BUILD_ROOT$installsitearch/Carp
 
-    #   build Time::Date
-    ( cd TimeDate-%{V_time_date}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   build Date::Manip
-    ( cd DateManip-%{V_date_manip}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   build Date::Calc
-    ( cd Date-Calc-%{V_date_calc}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   build Class::Date
-    ( cd Class-Date-%{V_class_date}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   build Benchmark::Timer
-    ( cd Benchmark-Timer-%{V_benchmark_timer}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   hack out the Date::Calc doc conflicts
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man3/Carp::Clan.3
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/5.6.1/*/Carp
-
-    #   strip down installation tree
-    find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -name .packlist -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -type d -depth -print | (xargs rmdir >/dev/null 2>&1 || true)
-
-    #   determine installed files
-    eval `$perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/perl5' \
-        '%not %dir %{l_prefix}/lib/perl5/*' \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto"
+    #   perform common epilog operations
+    %{l_prefix}/bin/perl-openpkg epilog
 
 %files -f files
 

@@ -41,23 +41,23 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020728
-Release:      20020728
+Version:      20021116
+Release:      20021116
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Term/Term-InKey-%{V_term_inkey}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Term/Term-Size-%{V_term_size}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Term/Term-Query-%{V_term_query}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Term/Term-ReadLine-Gnu-%{V_term_readline_gnu}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/IO/IO-Tty-%{V_io_tty}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/Term/Term-ReadLine-Perl-%{V_term_readline_perl}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/IO/IO-Tty-%{V_io_tty}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/Term/Term-ReadLine-Gnu-%{V_term_readline_gnu}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, readline
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, readline
+PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0
 AutoReq:      no
 AutoReqProv:  no
 
@@ -73,114 +73,37 @@ AutoReqProv:  no
     - IO::Pty (%{V_io_tty})
 
 %prep
-    %setup0  -q -c -n %{name}-%{version}
-    %setup1  -q -T -D -a 1
-    %setup2  -q -T -D -a 2
-    %setup3  -q -T -D -a 3
-    %setup4  -q -T -D -a 4
-    %setup5  -q -T -D -a 5
-    %setup6  -q -T -D -a 6
+    %setup0 -q -c
+    %setup1 -q -T -D -a 1
+    %setup2 -q -T -D -a 2
+    %setup3 -q -T -D -a 3
+    %setup4 -q -T -D -a 4
+    %setup5 -q -T -D -a 5
+    %setup6 -q -T -D -a 6
 
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/perl5 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man3
+    #   perform common prolog operations
+    %{l_prefix}/bin/perl-openpkg prolog
 
-    #   create a wrapper script which finds the includes
-    eval `%{l_prefix}/bin/perl -V:version -V:archname`
-    perl=$RPM_BUILD_ROOT/perl
-    echo "#!/bin/sh" >$perl
-    echo "exec %{l_prefix}/bin/perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version}/${archname} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version}/${archname} \\" >>$perl
-    echo " \"\$@\"" >>$perl
-    chmod a+x $perl
-
-    #   determine general tools and arguments
-    perlargs="PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl"
-    make="%{l_make} %{l_mflags}"
-    makeargs="PERL=$perl FULLPERL=$perl"
-
-    #   make sure our Perl is used
-    chmod -R u+w .
-    %{l_shtool} subst \
-        -e "s:\$^X:'$perl':g" \
-        `find . -name Makefile.PL -print`
-
-    #   build Term::ReadKey
-    ( cd TermReadKey-%{V_term_readkey}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   build Term::InKey
-    ( cd Term-InKey-%{V_term_inkey}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   build Term::Size
-    ( cd Term-Size-%{V_term_size}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   build Term::Query
-    ( cd Term-Query-%{V_term_query}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
+    #   build and install individual modules
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE5}
 
     #   build Term::ReadLine::Gnu
     ( cd Term-ReadLine-Gnu-%{V_term_readline_gnu}
-      $perl Makefile.PL $perlargs --includedir=%{l_prefix}/include/readline --libdir=%{l_prefix}/lib
-      $make $makeargs all
-      $make $makeargs install
+      %{l_prefix}/bin/perl-openpkg install \
+          --includedir=%{l_prefix}/include/readline \
+          --libdir=%{l_prefix}/lib
     )
 
-    #   build Term::ReadLine::Perl
-    ( cd Term-ReadLine-Perl-%{V_term_readline_perl}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   build IO::Tty and IO::Pty
-    ( cd IO-Tty-%{V_io_tty}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   strip down installation tree
-    find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -name .packlist -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -type d -depth -print | (xargs rmdir >/dev/null 2>&1 || true)
-
-    #   determine installed files
-    eval `$perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/perl5' \
-        '%not %dir %{l_prefix}/lib/perl5/*' \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto"
+    #   perform common epilog operations
+    %{l_prefix}/bin/perl-openpkg epilog
 
 %files -f files
 

@@ -25,7 +25,7 @@
 
 #   versions of individual parts
 %define       V_xml_parser           2.31
-%define       V_xml_libxml           1.53
+%define       V_xml_libxml           1.52
 %define       V_xml_libxslt          1.52
 %define       V_xml_simple           1.08
 %define       V_xml_namespacesupport 1.08
@@ -66,8 +66,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021111
-Release:      20021111
+Version:      20021116
+Release:      20021116
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/XML/XML-Parser-%{V_xml_parser}.tar.gz
@@ -95,8 +95,8 @@ Source20:     http://www.cpan.org/modules/by-module/XML/XML-LibXSLT-%{V_xml_libx
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021002, perl, expat
-PreReq:       OpenPKG, openpkg >= 20021002, perl
+BuildPreReq:  OpenPKG, openpkg >= 20021002, perl >= 5.8.0, expat
+PreReq:       OpenPKG, openpkg >= 20021002, perl >= 5.8.0
 %if "%{with_libxml}" == "yes"
 BuildPreReq:  libxml
 %endif
@@ -135,7 +135,7 @@ AutoReqProv:  no
     - SOAP::payload (%{V_soap_payload})
 
 %prep
-    %setup0  -q -c -n %{name}-%{version}
+    %setup0  -q -c
     %setup1  -q -T -D -a 1
     %setup2  -q -T -D -a 2
     %setup3  -q -T -D -a 3
@@ -160,89 +160,40 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/lib/perl5
+    #   perform common prolog operations
+    %{l_prefix}/bin/perl-openpkg prolog
 
-    #   create a wrapper script which finds the includes
-    eval `%{l_prefix}/bin/perl -V:version -V:archname`
-    perl=$RPM_BUILD_ROOT/perl
-    echo "#!/bin/sh" >$perl
-    echo "exec %{l_prefix}/bin/perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version}/${archname} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version}/${archname} \\" >>$perl
-    echo " \"\$@\"" >>$perl
-    chmod a+x $perl
-
-    #   build XML::Parser
-    ( cd XML-Parser-%{V_xml_parser}
-      $perl Makefile.PL \
-          EXPATLIBPATH=%{l_prefix}/lib EXPATINCPATH=%{l_prefix}/include \
-          PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl </dev/null
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
-    )
-
-    #   build standard modules
-    for mod in \
-        %{SOURCE1}  %{SOURCE2}  %{SOURCE3}  %{SOURCE4}  %{SOURCE5}  %{SOURCE6} \
-        %{SOURCE7}  %{SOURCE8}  %{SOURCE9}  %{SOURCE10} %{SOURCE11} %{SOURCE12} \
-        %{SOURCE13} %{SOURCE14} %{SOURCE15} %{SOURCE16} %{SOURCE17} %{SOURCE18} \
-    ; do
-        dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
-        cd $dir
-        chmod -R u+rw .
-        cp Makefile.PL Makefile.PL.orig
-        sed -e "s:\$^X:'$perl':g" <Makefile.PL.orig >Makefile.PL
-        $perl Makefile.PL PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl </dev/null
-        %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
-        %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
-        cd ..
-    done
-
+    #   build and install individual modules
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0} \
+          EXPATLIBPATH=%{l_prefix}/lib EXPATINCPATH=%{l_prefix}/include
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE5}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE6}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE7}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE9}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE10}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE11}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE13}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE14}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE15}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE16}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE17}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE18}
 %if "%{with_libxml}" == "yes"
-    #   build XML::LibXML
-    ( cd XML-LibXML-%{V_xml_libxml}
-      $perl Makefile.PL \
-          XMLPREFIX=%{l_prefix} \
-          PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl </dev/null
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
-    )
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE19} XMLPREFIX=%{l_prefix}
 %endif
-
 %if "%{with_libxslt}" == "yes"
-    #   build XML::LibXSLT
-    ( cd XML-LibXSLT-%{V_xml_libxslt}
-      $perl Makefile.PL \
-          XMLPREFIX=%{l_prefix} \
-          PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl </dev/null
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
-    )
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE20} XMLPREFIX=%{l_prefix}
 %endif
 
-    #   clean up
-    find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -name .packlist -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -type d -depth -print | (xargs rmdir >/dev/null 2>&1 || true)
+    #   perform common epilog operations
+    %{l_prefix}/bin/perl-openpkg epilog
 
-    #   avoid conflicts
-    eval `$perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/perl5' \
-        '%not %dir %{l_prefix}/lib/perl5/*' \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto"
 
 %files -f files
 

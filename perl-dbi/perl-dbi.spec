@@ -53,8 +53,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021112
-Release:      20021112
+Version:      20021116
+Release:      20021116
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBI/DBI-%{V_dbi}.tar.gz
@@ -69,8 +69,8 @@ Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0
+PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0
 %if "%{with_dbd_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -87,7 +87,7 @@ AutoReqProv:  no
     - DBI (%{V_dbi})
     - SQL::Statement (%{V_sql_statement})
     - DBD::AnyData (%{V_dbd_anydata})
-    - DBD::Sprite (%{V_dbd_csv})
+    - DBD::Sprite (%{V_dbd_sprite})
     - DBD::SQLite (%{V_dbd_sqlite})
     - DBD::mysql (%{V_dbd_mysql}) [%{with_dbd_mysql}]
     - DBD::Pg (%{V_dbd_pg}) [%{with_dbd_pg}]
@@ -99,97 +99,36 @@ AutoReqProv:  no
     --define 'with_dbd_oracle %{with_dbd_oracle}'
 
 %prep
-    %setup0  -q -c -n %{name}-%{version}
-    %setup1  -q -T -D -a 1
-    %setup2  -q -T -D -a 2
-    %setup3  -q -T -D -a 3
-    %setup4  -q -T -D -a 4
-%if "%{with_dbd_mysql}" == "yes"
-    %setup5  -q -T -D -a 5
-%endif
-%if "%{with_dbd_pg}" == "yes"
-    %setup6  -q -T -D -a 6
-%endif
-%if "%{with_dbd_oracle}" == "yes"
-    %setup7  -q -T -D -a 7
-%endif
+    %setup0 -q -c
+    %setup1 -q -T -D -a 1
+    %setup2 -q -T -D -a 2
+    %setup3 -q -T -D -a 3
+    %setup4 -q -T -D -a 4
+    %setup5 -q -T -D -a 5
+    %setup6 -q -T -D -a 6
+    %setup7 -q -T -D -a 7
 
 %build
-    #   no-op
+    #   FIXME: remove in later version of DBD::Sprite
+    ( cd DBD-Sprite-%{V_dbd_sprite}
+      %{l_shtool} subst -e '/realclean/d' Makefile.PL ) 
 
 %install
-    rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/lib/perl5
+    #   perform common prolog operations
+    %{l_prefix}/bin/perl-openpkg prolog
 
-    #   create a wrapper script which finds the includes
-    eval `%{l_prefix}/bin/perl -V:version -V:archname`
-    perl=$RPM_BUILD_ROOT/perl
-    echo "#!/bin/sh" >$perl
-    echo "exec %{l_prefix}/bin/perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version}/${archname} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version}/${archname} \\" >>$perl
-    echo " \"\$@\"" >>$perl
-    chmod a+x $perl
-
-    #   determine general tools and arguments
-    perlargs="PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl"
-    make="%{l_make} %{l_mflags}"
-    makeargs="PERL=$perl FULLPERL=$perl"
-
-    #   ensure we can write where we want to
-    find . -exec chmod ug+w {} \;
-
-    #   make sure our Perl is used
-    %{l_shtool} subst \
-        -e "s:\$^X:'$perl':g" \
-        `find . -name Makefile.PL -print`
-
-    #   build DBI modules
-    ( cd DBI-%{V_dbi}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   build SQL::Statement
-    ( cd SQL-Statement-%{V_sql_statement}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   build DBD::AnyData
-    ( cd DBD-AnyData-%{V_dbd_anydata}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   build DBD::Sprite
-    ( cd DBD-Sprite-%{V_dbd_sprite}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
-
-    #   build DBD::SQLite
-    ( cd DBD-SQLite-%{V_dbd_sqlite}
-      #   (contains a copy of SQLite, so does not depend on "sqlite" package)
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
+    #   build and install individual modules
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
 
 %if "%{with_dbd_mysql}" == "yes"
     #   build DBD::mysql
     ( cd DBD-mysql-%{V_dbd_mysql}
       #   (determines MySQL header/lib paths via mysql_config in $PATH)
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
+      %{l_prefix}/bin/perl-openpkg install
     )
 %endif
 
@@ -198,9 +137,7 @@ AutoReqProv:  no
     ( cd DBD-Pg-%{V_dbd_pg}
       POSTGRES_HOME=%{l_prefix}
       export POSTGRES_HOME
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
+      %{l_prefix}/bin/perl-openpkg install
     )
 %endif
 
@@ -209,31 +146,12 @@ AutoReqProv:  no
     ( cd DBD-Oracle-%{V_dbd_oracle}
       ORACLE_HOME=${ORACLE_HOME-%{l_prefix}}
       export ORACLE_HOME
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
+      %{l_prefix}/bin/perl-openpkg install
     )
 %endif
 
-    # clean up
-    find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -name .packlist -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -type d -depth -print | (xargs rmdir >/dev/null 2>&1 || true)
-
-    # avoid conflicts
-    eval `$perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/perl5' \
-        '%not %dir %{l_prefix}/lib/perl5/*' \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto"
+    #   perform common epilog operations
+    %{l_prefix}/bin/perl-openpkg epilog
 
 %files -f files
 

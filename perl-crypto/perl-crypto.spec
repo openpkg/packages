@@ -57,8 +57,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021106
-Release:      20021106
+Version:      20021116
+Release:      20021116
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-SHA1-%{V_digest_sha1}.tar.gz
@@ -88,8 +88,8 @@ Source22:     http://www.cpan.org/modules/by-module/String/String-CRC32-%{V_stri
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0
+PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0
 AutoReq:      no
 AutoReqProv:  no
 
@@ -120,7 +120,7 @@ AutoReqProv:  no
     - String::CRC32 (%{V_string_crc32})
 
 %prep
-    %setup0  -q -c -n %{name}-%{version}
+    %setup0  -q -c
     %setup1  -q -T -D -a 1
     %setup2  -q -T -D -a 2
     %setup3  -q -T -D -a 3
@@ -147,59 +147,36 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/lib/perl5
+    #   perform common prolog operations
+    %{l_prefix}/bin/perl-openpkg prolog
 
-    #   create a wrapper script which finds the includes
-    eval `%{l_prefix}/bin/perl -V:version -V:archname`
-    perl=$RPM_BUILD_ROOT/perl
-    echo "#!/bin/sh" >$perl
-    echo "exec %{l_prefix}/bin/perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version}/${archname} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version}/${archname} \\" >>$perl
-    echo " \"\$@\"" >>$perl
-    chmod a+x $perl
+    #   build and install individual modules
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE5}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE6}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE7}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE9}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE10}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE11}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE13}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE14}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE15}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE16}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE17}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE18}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE19}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE20}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE21}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE22}
 
-    # uncompress and build modules
-    for mod in \
-        %{SOURCE0}  %{SOURCE1}  %{SOURCE2}  %{SOURCE3}  %{SOURCE4}  %{SOURCE5}  \
-        %{SOURCE6}  %{SOURCE7}  %{SOURCE8}  %{SOURCE9}  %{SOURCE10} %{SOURCE11} \
-        %{SOURCE12} %{SOURCE13} %{SOURCE14} %{SOURCE15} %{SOURCE16} %{SOURCE17} \
-        %{SOURCE18} %{SOURCE19} %{SOURCE20} %{SOURCE21} %{SOURCE22}
-    do
-        dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
-        cd $dir
-        chmod -R u+rw .
-        cp Makefile.PL Makefile.PL.orig
-        sed -e "s:\$^X:'$perl':g" <Makefile.PL.orig >Makefile.PL
-        $perl Makefile.PL PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl </dev/null
-        %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
-        %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
-        cd ..
-    done
-
-    # clean up
-    find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -name .packlist -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -type d -depth -print | (xargs rmdir >/dev/null 2>&1 || true)
-
-    # avoid conflicts
-    eval `$perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/perl5' \
-        '%not %dir %{l_prefix}/lib/perl5/*' \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto"
+    #   perform common epilog operations
+    %{l_prefix}/bin/perl-openpkg epilog
 
 %files -f files
 

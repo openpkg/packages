@@ -39,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021115
-Release:      20021115
+Version:      20021116
+Release:      20021116
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
@@ -52,8 +52,8 @@ Source4:      ftp://invisible-island.net/cdk/cdk-perl-%{V_cdk_perl}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, ncurses, cdk, perl-term
-PreReq:       OpenPKG, openpkg >= 20020206, perl, ncurses, cdk, perl-term
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, ncurses, cdk, perl-term
+PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, ncurses, cdk, perl-term
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,43 +67,17 @@ AutoReqProv:  no
     - Cdk (%{V_cdk_perl})
 
 %prep
-    %setup0  -q -c -n %{name}-%{version}
-    %setup1  -q -T -D -a 1
-    %setup2  -q -T -D -a 2
-    %setup3  -q -T -D -a 3
-    %setup4  -q -T -D -a 4
+    %setup0 -q -c
+    %setup1 -q -T -D -a 1
+    %setup2 -q -T -D -a 2
+    %setup3 -q -T -D -a 3
+    %setup4 -q -T -D -a 4
 
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/perl5 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man3
-
-    #   create a wrapper script which finds the includes
-    eval `%{l_prefix}/bin/perl -V:version -V:archname`
-    perl=$RPM_BUILD_ROOT/perl
-    echo "#!/bin/sh" >$perl
-    echo "exec %{l_prefix}/bin/perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version}/${archname} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version}/${archname} \\" >>$perl
-    echo " \"\$@\"" >>$perl
-    chmod a+x $perl
-
-    #   determine general tools and arguments
-    perlargs="PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl"
-    make="%{l_make} %{l_mflags}"
-    makeargs="PERL=$perl FULLPERL=$perl"
-
-    #   make sure our Perl is used
-    chmod -R u+w .
-    %{l_shtool} subst \
-        -e "s:\$^X:'$perl':g" \
-        `find . -name Makefile.PL -print`
+    #   perform common prolog operations
+    %{l_prefix}/bin/perl-openpkg prolog
 
     #   build Curses
     ( cd Curses-%{V_curses}
@@ -120,31 +94,17 @@ AutoReqProv:  no
           -e 's:my $inc;:my $inc = "-I%{l_prefix}/include -I%{l_prefix}/include/ncurses";:' \
           -e 's:my $libs;:my $libs = "-L%{l_prefix}/lib -lpanel -lmenu -lform -lncurses";:' \
           Makefile.PL
-      $perl Makefile.PL $perlargs PANELS MENUS FORMS
-      $make $makeargs all
-      $make $makeargs install
+      %{l_prefix}/bin/perl-openpkg install PANELS MENUS FORMS
     )
 
     #   build Curses::UI
-    ( cd Curses-UI-%{V_curses_ui}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
+    %{l_prefix}/bin/perl-openpkg install -d Curses-UI-%{V_curses_ui}
 
     #   build Curses::Widgets
-    ( cd CursesWidgets-%{V_curses_widgets}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
+    %{l_prefix}/bin/perl-openpkg install -d CursesWidgets-%{V_curses_widgets}
 
     #   build Curses::Forms
-    ( cd CursesForms-%{V_curses_forms}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-    )
+    %{l_prefix}/bin/perl-openpkg install -d CursesForms-%{V_curses_forms}
 
     #   build Cdk
     ( cd cdk-perl-%{V_cdk_perl}
@@ -153,30 +113,11 @@ AutoReqProv:  no
           -e 's;-I/usr/include/ncurses;-I%{l_prefix}/include/ncurses;' \
           -e 's;-I/usr/local/include/cdk;-I%{l_prefix}/include/cdk;' \
           Makefile.PL
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
+      %{l_prefix}/bin/perl-openpkg install
     )
 
-    #   strip down installation tree
-    find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -name .packlist -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -type d -depth -print | (xargs rmdir >/dev/null 2>&1 || true)
-
-    #   determine installed files
-    eval `$perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/perl5' \
-        '%not %dir %{l_prefix}/lib/perl5/*' \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto"
+    #   perform common epilog operations
+    %{l_prefix}/bin/perl-openpkg epilog
 
 %files -f files
 

@@ -102,8 +102,8 @@ Source29:     http://www.cpan.org/modules/by-module/Tk/Tk-WorldCanvas-%{V_tk_wor
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, X11, tiff, jpeg, png, zlib
-PreReq:       OpenPKG, openpkg >= 20020206, perl, X11, tiff, jpeg, png, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, X11, tiff, jpeg, png, zlib
+PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, X11, tiff, jpeg, png, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -141,7 +141,7 @@ AutoReqProv:  no
     - Tk::WorldCanvas (%{V_tk_worldcanvas})
 
 %prep
-    %setup0  -q -c -n %{name}-%{version}
+    %setup0  -q -c
     %setup1  -q -T -D -a 1
     %setup2  -q -T -D -a 2
     %setup3  -q -T -D -a 3
@@ -175,50 +175,28 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/lib/perl5
-
-    #   create a wrapper script which finds the includes
-    eval `%{l_prefix}/bin/perl -V:version -V:archname`
-    perl=$RPM_BUILD_ROOT/perl
-    echo "#!/bin/sh" >$perl
-    echo "exec %{l_prefix}/bin/perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version}/${archname} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version}/${archname} \\" >>$perl
-    echo " \"\$@\"" >>$perl
-    chmod a+x $perl
+    #   perform common prolog operations
+    %{l_prefix}/bin/perl-openpkg prolog
 
     #   build Tk
     ( cd Tk%{V_tk}
-      $perl Makefile.PL \
+      %{l_prefix}/bin/perl-openpkg install \
           X11INC=`%{l_prefix}/etc/rc --query x11_incdir` \
-          X11LIB=`%{l_prefix}/etc/rc --query x11_libdir` \
-          PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl </dev/null
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
+          X11LIB=`%{l_prefix}/etc/rc --query x11_libdir`
     )
 
     #   build Tk::TIFF
     ( cd Tk-TIFF-%{V_tk_tiff}
-	  %{l_shtool} subst \
-	      -e 's;-I/usr/local/include;-I%{l_prefix}/include/tiff -I%{l_prefix}/include;' \
-	      -e 's;-L/usr/local/lib;-L%{l_prefix}/lib;' \
-		  Makefile.PL
-      $perl Makefile.PL \
-          PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl </dev/null
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
+      %{l_shtool} subst \
+          -e 's;-I/usr/local/include;-I%{l_prefix}/include/tiff -I%{l_prefix}/include;' \
+          -e 's;-L/usr/local/lib;-L%{l_prefix}/lib;' \
+          Makefile.PL
+      %{l_prefix}/bin/perl-openpkg install
     )
 
     #   build Tk::JPEG
     ( cd Tk-JPEG-%{V_tk_jpeg}
-      $perl Makefile.PL \
-          PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl </dev/null
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
+      %{l_prefix}/bin/perl-openpkg install
     )
 
     #   build Tk::PNG
@@ -227,50 +205,39 @@ AutoReqProv:  no
           -e 's;-I/usr/local/include;-I%{l_prefix}/include;' \
           -e 's;-lpng -lz;-L%{l_prefix}/lib -lpng -lz;' \
           Makefile.PL
-      $perl Makefile.PL \
-          PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl </dev/null
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
-      %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
+      %{l_prefix}/bin/perl-openpkg install
     )
 
-    #   build addon modules
-    for mod in \
-        %{SOURCE4}  %{SOURCE5}  %{SOURCE6}  %{SOURCE7}  %{SOURCE8}  %{SOURCE9} \
-        %{SOURCE10} %{SOURCE11} %{SOURCE12} %{SOURCE13} %{SOURCE14} %{SOURCE15} \
-        %{SOURCE16} %{SOURCE17} %{SOURCE18} %{SOURCE19} %{SOURCE20} %{SOURCE21} \
-        %{SOURCE22} %{SOURCE23} %{SOURCE24} %{SOURCE25} %{SOURCE26} %{SOURCE27} \
-        %{SOURCE28} %{SOURCE29} \
-    ; do
-        dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;' -e 's;^.*/\([^/]*\)\.tgz$;\1;'`
-        cd $dir
-        chmod -R u+rw .
-        cp Makefile.PL Makefile.PL.orig
-        sed -e "s:\$^X:'$perl':g" <Makefile.PL.orig >Makefile.PL
-        $perl Makefile.PL PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl </dev/null
-        %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
-        %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
-        cd ..
-    done
+    #   build remaining modules
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE5}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE6}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE7}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE9}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE10}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE11}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE13}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE14}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE15}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE16}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE17}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE18}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE19}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE20}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE21}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE22}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE23}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE24}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE25}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE26}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE27}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE28}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE29}
 
-    #   clean up
-    find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -name .packlist -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -type d -depth -print | (xargs rmdir >/dev/null 2>&1 || true)
-
-    #   avoid conflicts
-    eval `$perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/perl5' \
-        '%not %dir %{l_prefix}/lib/perl5/*' \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto"
+    #   perform common epilog operations
+    %{l_prefix}/bin/perl-openpkg epilog
 
 %files -f files
 

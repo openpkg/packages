@@ -37,6 +37,7 @@ Release:      20021116
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/%{name}-%{version}.tar.gz
+Source1:      perl-openpkg.sh
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
     %{l_shtool} subst -e 's;\(.*for thislib in $libswanted.*\);libswanted=`echo " $libswanted " | sed -e "s/ bind / /g" -e "s/ db / /g" -e "s/ gdbm / /g" -e "s/ iconv / /g"`\; \1;' Configure 
 
     #   configure the Perl package
+    %{l_shtool} subst -e 's;package=perl5;package=perl;' Configure
     ./Configure \
         -d -e -s \
         -Dprefix=%{l_prefix} \
@@ -83,7 +85,7 @@ AutoReqProv:  no
 
     #   install Perl versions of system header files
     ( cd /usr/include
-      PERL5LIB=$RPM_BUILD_ROOT%{l_prefix}/lib/perl5
+      PERL5LIB=$RPM_BUILD_ROOT%{l_prefix}/lib/perl
       export PERL5LIB
       eval `$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installsitearch`
       echo *.h sys/*.h |\
@@ -91,15 +93,20 @@ AutoReqProv:  no
           -d "$RPM_BUILD_ROOT$installsitearch"
     )
 
+    #   install OpenPKG utility for Perl module packages
+    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE perl-openpkg.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/perl-openpkg
+
     #   post-adjustments to installation tree
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/perl%{version}
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
 
     #   re-adjust configuration as mentioned in Perl's INSTALL document
     $RPM_BUILD_ROOT%{l_prefix}/bin/perl -pi.orig \
         -e "s:$RPM_BUILD_ROOT%{l_prefix}:%{l_prefix}:g" \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/perl5/%{version}/*/Config.pm \
-        `find $RPM_BUILD_ROOT%{l_prefix}/lib/perl5/%{version}/ -type f -name ".packlist" -print`
-    find $RPM_BUILD_ROOT%{l_prefix}/lib/perl5/ -name "*.orig" -print | xargs rm -f
+        $RPM_BUILD_ROOT%{l_prefix}/lib/perl/%{version}/*/Config.pm \
+        `find $RPM_BUILD_ROOT%{l_prefix}/lib/perl/%{version}/ -type f -name ".packlist" -print`
+    find $RPM_BUILD_ROOT%{l_prefix}/lib/perl/ -name "*.orig" -print | xargs rm -f
 
     #   strip binary files
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true

@@ -25,7 +25,7 @@
 
 #   versions of individual parts
 %define       V_berkeleydb     0.20
-%define       V_db_file        1.805
+%define       V_db_file        1.806
 %define       V_db_file_lock   0.05
 
 #   package information
@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021022
-Release:      20021022
+Version:      20021116
+Release:      20021116
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/BerkeleyDB/BerkeleyDB-%{V_berkeleydb}.tar.gz
@@ -48,8 +48,8 @@ Source2:      http://www.cpan.org/modules/by-module/DB_File/DB_File-Lock-%{V_db_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, db >= 4.1.24
-PreReq:       OpenPKG, openpkg >= 20020206, perl, db >= 4.1.24
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, db >= 4.1.24
+PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, db >= 4.1.24
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,51 +60,22 @@ AutoReqProv:  no
     - DB_File::Lock (%{V_db_file_lock})
 
 %prep
-    %setup0  -q -c -n %{name}-%{version}
-    %setup1  -q -T -D -a 1
-    %setup2  -q -T -D -a 2
+    %setup0 -q -c
+    %setup1 -q -T -D -a 1
+    %setup2 -q -T -D -a 2
 
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/perl5 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man3
-
-    #   create a wrapper script which finds the includes
-    eval `%{l_prefix}/bin/perl -V:version -V:archname`
-    perl=$RPM_BUILD_ROOT/perl
-    echo "#!/bin/sh" >$perl
-    echo "exec %{l_prefix}/bin/perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/${version}/${archname} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version} \\" >>$perl
-    echo " -I$RPM_BUILD_ROOT%{l_prefix}/lib/perl5/site_perl/${version}/${archname} \\" >>$perl
-    echo " \"\$@\"" >>$perl
-    chmod a+x $perl
-
-    #   determine general tools and arguments
-    perlargs="PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl"
-    make="%{l_make} %{l_mflags}"
-    makeargs="PERL=$perl FULLPERL=$perl"
-
-    #   make sure our Perl is used
-    %{l_shtool} subst \
-        -e "s:\$^X:'$perl':g" \
-        `find . -name Makefile.PL -print`
+    #   perform common prolog operations
+    %{l_prefix}/bin/perl-openpkg prolog
 
     #   build BerkeleyDB
     ( cd BerkeleyDB-%{V_berkeleydb}
       ( echo "INCLUDE = %{l_prefix}/include"
         echo "LIB = %{l_prefix}/lib"
       ) >config.in
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-      %{l_prefix}/bin/pod2man BerkeleyDB.pod \
-          >$RPM_BUILD_ROOT%{l_prefix}/man/man3/BerkeleyDB.3
+      %{l_prefix}/bin/perl-openpkg install
     )
 
     #   build DB_File
@@ -114,39 +85,17 @@ AutoReqProv:  no
         echo "INCLUDE = %{l_prefix}/include"
         echo "LIB = %{l_prefix}/lib"
       ) >config.in
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
-      %{l_prefix}/bin/pod2man DB_File.pod \
-          >$RPM_BUILD_ROOT%{l_prefix}/man/man3/DB_File.3
+      %{l_shtool} subst -e "s;INSTALLDIRS => .perl.,;;" Makefile.PL
+      %{l_prefix}/bin/perl-openpkg install
     )
 
     #   build DB_File::Lock
     ( cd DB_File-Lock-%{V_db_file_lock}
-      $perl Makefile.PL $perlargs
-      $make $makeargs all
-      $make $makeargs install
+      %{l_prefix}/bin/perl-openpkg install
     )
 
-    #   strip down installation tree
-    find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -name .packlist -print | xargs rm -f
-    find $RPM_BUILD_ROOT%{l_prefix} -type d -depth -print | (xargs rmdir >/dev/null 2>&1 || true)
-
-    #   determine installed files
-    eval `$perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/perl5' \
-        '%not %dir %{l_prefix}/lib/perl5/*' \
-        "%not %dir $installarchlib" \
-        "%not %dir $installprivlib" \
-        "%not %dir $installsitearch" \
-        "%not %dir $installsitelib" \
-        "%not %dir $installarchlib/auto" \
-        "%not %dir $installprivlib/auto" \
-        "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto"
+    #   perform common epilog operations
+    %{l_prefix}/bin/perl-openpkg epilog
 
 %files -f files
 
