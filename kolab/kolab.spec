@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      20040503
-Release:      20040503
+Release:      20040504
 
 #   package options
 %option       with_genuine   no
@@ -82,7 +82,7 @@ AutoReqProv:  no
     prog kolab-ei = {
         version   = %{V_ei_maj}-%{V_ei}
         url       = http://www.erfrakon.de/projects/kolab/download/kolab-server-%{V_ei_maj}/src/
-        regex     = kolab-%{V_ei_maj}-(\d+\.\d+\.\d{1,7})\.src\.rpm
+        regex     = kolab-(%{V_ei_maj}-\d+\.\d+\.\d{1,7})\.src\.rpm
     }
     prog kolab-cf = {
         version   = %{V_cf}
