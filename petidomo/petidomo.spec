@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      4.0b6
-Release:      20040319
+Release:      20040729
 
 #   package options
 %option       with_fsl  yes
@@ -112,7 +112,7 @@ AutoReqProv:  no
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m - %{l_value -s -a} \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.petidomo} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
