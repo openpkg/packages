@@ -146,7 +146,7 @@ AutoReqProv:  no
       ( echo "#!/bin/sh"
         echo "PYTHONPATH=\"%{l_prefix}/libexec/subversion/cvs2svn\""
         echo "export PYTHONPATH"
-        echo "%{l_prefix}/bin/python %{l_prefix}/libexec/subversion/cvs2svn/cvs2svn.py \${1+\"\$@\"}"
+        echo "%{l_prefix}/bin/python %{l_prefix}/libexec/subversion/cvs2svn/cvs2svn \${1+\"\$@\"}"
       ) >cvs2svn.sh
       %{l_shtool} install -c -m 755 \
           cvs2svn.sh $RPM_BUILD_ROOT%{l_prefix}/bin/cvs2svn
@@ -154,7 +154,7 @@ AutoReqProv:  no
           cvs2svn.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
       %{l_bzip2} -d -c cvs2svn.tar.bz2 | %{l_tar} xf -
       %{l_shtool} install -c -m 644 \
-          cvs2svn/cvs2svn.py \
+          cvs2svn/cvs2svn \
           $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/
       %{l_shtool} install -c -m 644 \
           cvs2svn/cvs2svn_rcsparse/*.py \
