@@ -2186,7 +2186,7 @@ sub print_list1 ($$$$$$$) {
         # OR existing binary package doesn't satisfy wanted options
         #
         $cmd1 = undef;
-        if ($uncond || $_->{REBUILD} || !-f $bpkg ||
+        if ($uncond || !-f $bpkg ||
             !target_suitable(binary_target($_, $bpkg), $with, 1)) {
 
             $opt = make_defines($_->{OPTIONS}, $with,
