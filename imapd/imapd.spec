@@ -31,15 +31,14 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
-Version:      2.1.9
-Release:      20021022
+Version:      2.1.10
+Release:      20021114
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
 Source1:      imapd.conf
 Source2:      rc.imapd
 Patch0:       imapd.patch
-Patch1:       imapd-db4.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,9 +61,9 @@ Provides:     IMAP
 %prep
     %setup -q -n cyrus-imapd-%{version}
     %patch0 -p0
-    %patch1 -p1
 
 %build
+    %{l_shtool} subst -e 's;db-4.1;db;g' configure
     cflags="-I%{l_prefix}/include"
     ldflags="-L%{l_prefix}/lib"
     case "%{l_target}" in
