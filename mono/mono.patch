@@ -1,8 +1,65 @@
---- mono/mini/mini-x86.c	Mon Sep 29 05:28:49 2003
-+++ mono/mini/mini-x86.c	Sat Aug 30 04:01:27 2003
-@@ -40,6 +40,32 @@
- 	guint8  pad;
- } MonoJitArgumentInfo;
+Index: configure
+diff -Nau configure.orig configure
+--- configure.orig	2004-06-14 19:28:19 +0200
++++ configure	2004-06-16 20:17:58 +0200
+@@ -13897,6 +13897,11 @@
+ 
+ JIT_SUPPORTED=no
+ LIBC="libc.so.6"
++case "$host" in
++    *-*-freebsd* )
++        LIBC="libc.so"
++        ;;
++esac
+ 
+ jit_wanted=false
+ case "$host" in
+Index: libc/include/private/gcconfig.h
+diff -Nau libgc/include/private/gcconfig.h.orig libgc/include/private/gcconfig.h
+--- libgc/include/private/gcconfig.h.orig	2004-05-18 20:43:11 +0200
++++ libgc/include/private/gcconfig.h	2004-06-16 20:17:58 +0200
+@@ -1186,8 +1186,8 @@
+ #	ifndef GC_FREEBSD_THREADS
+ #	    define MPROTECT_VDB
+ #	endif
+-#	define SIG_SUSPEND SIGUSR1
+-#	define SIG_THR_RESTART SIGUSR2
++#	define SIG_SUSPEND SIGTSTP
++#	define SIG_THR_RESTART SIGCONT
+ #	define FREEBSD_STACKBOTTOM
+ #	ifdef __ELF__
+ #	    define DYNAMIC_LOADING
+@@ -1501,8 +1501,8 @@
+ #   ifdef FREEBSD
+ #	define OS_TYPE "FREEBSD"
+ /* MPROTECT_VDB is not yet supported at all on FreeBSD/alpha. */
+-#	define SIG_SUSPEND SIGUSR1
+-#	define SIG_THR_RESTART SIGUSR2
++#	define SIG_SUSPEND SIGTSTP
++#	define SIG_THR_RESTART SIGCONT
+ #	define FREEBSD_STACKBOTTOM
+ #	ifdef __ELF__
+ #	    define DYNAMIC_LOADING
+Index: mono/Makefile.in
+diff -Nau mono/Makefile.in.orig mono/Makefile.in
+--- mono/Makefile.in.orig	2004-06-14 19:28:59 +0200
++++ mono/Makefile.in	2004-06-16 20:17:58 +0200
+@@ -126,7 +126,7 @@
+ @PLATFORM_WIN32_TRUE@	arch monograph interpreter mini tests benchmark profiler
+ 
+ @PLATFORM_WIN32_FALSE@SUBDIRS = utils io-layer monoburg os metadata cil dis \
+-@PLATFORM_WIN32_FALSE@	arch monograph interpreter mini tests benchmark handles profiler
++@PLATFORM_WIN32_FALSE@	arch monograph interpreter mini benchmark handles profiler
+ 
+ subdir = mono
+ mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
+Index: mono/mini/mini-x86.c
+diff -Nau mono/mini/mini-x86.c.orig mono/mini/mini-x86.c
+--- mono/mini/mini-x86.c.orig	2004-05-27 05:06:43 +0200
++++ mono/mini/mini-x86.c	2004-06-16 20:17:58 +0200
+@@ -47,6 +47,32 @@
+ 	return "unknown";
+ }
  
 +union IEEEd2bits {
 +    double d;
@@ -31,55 +88,5 @@
 +}
 +
  /*
-  * arch_get_argument_info:
+  * mono_arch_get_argument_info:
   * @csig:  a method signature
---- libgc/include/private/gcconfig.h.orig	Mon Oct  6 22:38:35 2003
-+++ libgc/include/private/gcconfig.h	Mon Oct  6 22:38:56 2003
-@@ -1151,8 +1151,8 @@
- #	ifndef GC_FREEBSD_THREADS
- #	    define MPROTECT_VDB
- #	endif
--#	define SIG_SUSPEND SIGUSR1
--#	define SIG_THR_RESTART SIGUSR2
-+#	define SIG_SUSPEND SIGTSTP
-+#	define SIG_THR_RESTART SIGCONT
- #	define FREEBSD_STACKBOTTOM
- #	ifdef __ELF__
- #	    define DYNAMIC_LOADING
-@@ -1466,8 +1466,8 @@
- #   ifdef FREEBSD
- #	define OS_TYPE "FREEBSD"
- /* MPROTECT_VDB is not yet supported at all on FreeBSD/alpha. */
--#	define SIG_SUSPEND SIGUSR1
--#	define SIG_THR_RESTART SIGUSR2
-+#	define SIG_SUSPEND SIGTSTP
-+#	define SIG_THR_RESTART SIGCONT
- #	define FREEBSD_STACKBOTTOM
- #	ifdef __ELF__
- #	    define DYNAMIC_LOADING
---- mono/Makefile.in.bak	Mon Feb  2 17:02:39 2004
-+++ mono/Makefile.in	Tue Mar  2 01:48:16 2004
-@@ -123,7 +123,7 @@
- @PLATFORM_WIN32_TRUE@	arch monograph interpreter mini tests benchmark profiler
- 
- @PLATFORM_WIN32_FALSE@SUBDIRS = utils io-layer monoburg os metadata cil dis \
--@PLATFORM_WIN32_FALSE@	arch monograph interpreter mini tests benchmark handles profiler
-+@PLATFORM_WIN32_FALSE@	arch monograph interpreter mini benchmark handles profiler
- 
- subdir = mono
- mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
-Index: configure
---- configure.orig	2004-05-07 17:57:42.000000000 +0200
-+++ configure	2004-05-07 17:58:32.000000000 +0200
-@@ -13971,6 +13971,11 @@
- 
- JIT_SUPPORTED=no
- LIBC="libc.so.6"
-+case "$host" in
-+    *-*-freebsd* )
-+        LIBC="libc.so"
-+        ;;
-+esac
- 
- jit_wanted=false
- case "$host" in
