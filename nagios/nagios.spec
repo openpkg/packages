@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GNU
 Version:      1.1
-Release:      20030625
+Release:      20030628
 
 #   package options
 %option       with_fsl  yes
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch
+    %patch -p0
 
 %build
     %{l_shtool} subst \

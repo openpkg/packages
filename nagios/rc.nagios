@@ -38,8 +38,6 @@
 
 %daily -u @l_susr@
     opServiceEnabled nagios || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n${nagios_log_numfiles} -s${nagios_log_minsize} -d \
         -z${nagios_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
