@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      LGPL
-Version:      2.20
+Version:      2.21
 Release:      20040207
 
 #   list of sources
