@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      2.5.1
-Release:      20040207
+Release:      20040607
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
@@ -42,10 +42,10 @@ Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libiconv, pcre, gettext
-PreReq:       libiconv, pcre, gettext
+BuildPreReq:  pcre
+PreReq:       pcre
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,13 +65,19 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    ( echo "ac_cv_header_libintl_h=no"
+      echo "gt_cv_func_gnugettext1_libintl=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    INTLBISON="true" \
     %{l_bash} ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --with-included-gettext
+        --with-included-gettext \
+        --disable-nls
     %{l_make} %{l_mflags -O}
 
 %install
