@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.0b1
-Release:      20030723
+Release:      20030918
 
 #   package options
 %option       with_fsl  yes
@@ -43,6 +43,7 @@ Source0:      ftp://ftp.ossp.org/pkg/tool/petidomo/petidomo-%{version}.tar.gz
 Source1:      etc.petidomo.tar
 Source2:      fsl.petidomo
 Source3:      rc.petidomo
+Patch0:       petidomo.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1
+    %patch -p0
 
 %build
     #   build petidomo

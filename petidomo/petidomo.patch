@@ -1,0 +1,10 @@
+--- petidomo-4.0b1/hermes.c.orig	2001-01-20 15:29:28.000000000 +0100
++++ petidomo-4.0b1/hermes.c	2003-08-19 13:08:33.000000000 +0200
+@@ -312,6 +312,7 @@
+ 	    !strncasecmp(currLine, "In-Reply-To:", 12) ||
+ 	    !strncasecmp(currLine, "References:", 11) ||
+ 	    !strncasecmp(currLine, "Message-Id:", 11) ||
++	    !strncasecmp(currLine, "X-Spam-Flag:", 12) ||
+ 	    !strncasecmp(currLine, "Received:", 9))
+ 	    {
+ 	    len = nextLine - currLine;
