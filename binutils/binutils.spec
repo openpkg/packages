@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Utility
 License:      GPL
 Version:      2.13.2.1
-Release:      20030102
+Release:      20030317
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -75,8 +75,16 @@ AutoReqProv:  no
         *-linux*   ) CFLAGS="$CFLAGS -DOPENPKG_OS_LINUX"   ;;
         *-solaris* ) CFLAGS="$CFLAGS -DOPENPKG_OS_SOLARIS" ;;
     esac
+
+    #   override host type for specific platforms
+    case "%{l_target}" in
+        *-darwin*  ) host="--host=powerpc-apple-macos" ;;
+        *          ) ;;
+    esac
+
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        $host
     %{l_make} %{l_mflags}
 
 %install
