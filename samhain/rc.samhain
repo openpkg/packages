@@ -1,0 +1,14 @@
+#!@l_prefix@/lib/rpm/bash @l_prefix@/etc/rc
+##
+##  rc.samhain -- Run-Commands for SAMHAIN
+##
+
+%config
+    samhain_enable="yes"
+
+%start -p 200 -u root
+    opServiceEnabled samhain || exit 0
+
+%stop -p 200 -u root
+    opServiceEnabled samhain || exit 0
+
