@@ -1,6 +1,7 @@
 ##
 ##  majordomo.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -32,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
-Release:      20011121.0
+Release:      20011122.0
 
 #   list of sources
 Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{version}.tar.gz

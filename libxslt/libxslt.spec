@@ -1,6 +1,7 @@
 ##
 ##  libxslt.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -32,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      LGPL
 Version:      1.0.8
-Release:      20011126.0
+Release:      20011127.0
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz

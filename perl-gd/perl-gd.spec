@@ -1,6 +1,7 @@
 ##
 ##  perl-gd.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -45,7 +46,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
 Version:      1.0
-Release:      20011121.0
+Release:      20011122.0
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz

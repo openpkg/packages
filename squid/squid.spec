@@ -1,6 +1,7 @@
 ##
 ##  squid.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -35,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      GPL
 Version:      %{V_short}
-Release:      20011121.0
+Release:      20011122.0
 
 #   list of sources
 Source0:      http://www.squid-cache.org/Versions/v2/2.4/squid-%{V_long}-src.tar.gz

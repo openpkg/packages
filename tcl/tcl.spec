@@ -1,6 +1,7 @@
 ##
 ##  tcl.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -32,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL
 Version:      8.3.4
-Release:      20011121.0
+Release:      20011122.0
 
 #   list of sources
 Source0:      ftp://ftp.scriptics.com/pub/tcl/tcl8_3/tcl%{version}.tar.gz

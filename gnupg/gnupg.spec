@@ -1,6 +1,7 @@
 ##
 ##  gnupg.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -32,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Cryptography
 License:      GPL
 Version:      1.0.6
-Release:      20011121.0
+Release:      20011122.0
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/pub/gcrypt/gnupg/gnupg-%{version}.tar.gz

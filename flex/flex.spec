@@ -1,6 +1,7 @@
 ##
 ##  flex.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -46,7 +47,7 @@ Version:      %{V_release}
 %else
 Version:      %{V_devel}
 %endif
-Release:      20011121.0
+Release:      20011122.0
 
 #   list of sources
 %if "%{V_branch}" == "release"
