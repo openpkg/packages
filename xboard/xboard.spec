@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
 Version:      4.2.6
-Release:      20030406
+Release:      20030408
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/xboard/xboard-%{version}.tar.gz
@@ -89,9 +89,9 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/ \
-        $RPM_BUILD_ROOT%{l_prefix}/info/ \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man6/ \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/info \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man6 \
         $RPM_BUILD_ROOT%{l_prefix}/var/%{name}
     %{l_shtool} install -c -s -m 755 \
         xboard zic2xpm $RPM_BUILD_ROOT%{l_prefix}/bin/

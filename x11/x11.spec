@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Meta
 License:      PD
-Version:      20030305
-Release:      20030305
+Version:      20030408
+Release:      20030408
 
 #   list of sources
 Source0:      rc.x11
@@ -172,7 +172,7 @@ Provides:     X11
 
     #   install rc file
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e "s;@x11_bindir@;${x11_bindir};g" \

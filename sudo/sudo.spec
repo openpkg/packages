@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      1.6.7p3
-Release:      20030407
+Release:      20030408
 
 #   package options
 %option       with_pam    no
@@ -91,7 +91,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/sudo/log/
+        $RPM_BUILD_ROOT%{l_prefix}/var/sudo/log
     %{l_shtool} subst \
         -e "s;-m 4111;-m 4511;" \
         -e "s;-m 0111;-m 0511;" \
