@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      4.14
-Release:      20040207
+Version:      4.15
+Release:      20040227
 
 #   package options
 %option       with_pam  no
