@@ -29,11 +29,11 @@ Summary:      Common Unix Printing System
 URL:          http://www.cups.org/
 Vendor:       Easy Software Products
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL/LGPL with exceptions
 Version:      1.1.19
-Release:      20030606
+Release:      20030609
 
 #   package options
 %option       with_openssl   no

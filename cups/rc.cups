@@ -1,0 +1,19 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.teapop -- Run-Commands for CUPS
+##
+
+%config
+    cups_enable="yes"
+
+%start -p 200 -u @l_susr@
+    opServiceEnabled cups || exit 0
+    @l_prefix@/libexec/cups/cupsd
+
+%stop -p 200 -u @l_susr@
+    opServiceEnabled cups || exit 0
+    if [ -f @l_prefix@/var/cups/cupsd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/cups/cupsd.pid`
+        rm -f @l_prefix@/var/cups/cupsd.pid >/dev/null 2>&1 || true
+    fi
+
