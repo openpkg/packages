@@ -33,10 +33,11 @@ Distribution: OpenPKG [EVAL]
 Group:        Utility
 License:      BSD Protection License
 Version:      4.1
-Release:      20031020
+Release:      20031023
 
 #   list of sources
 Source0:      http://www.daemonology.net/bsdiff/bsdiff-%{version}.tar.gz
+Patch0:       bsdiff.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,13 +57,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-
-%build
+    %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/bin/bzip2;%{l_prefix}/bin/bzip2;g' \
         bsdiff.c bspatch.c
-    %{l_cc} %{l_cflags -O} -o bsdiff bsdiff.c
-    %{l_cc} %{l_cflags -O} -o bspatch bspatch.c
+
+%build
+    %{l_cc} %{l_cflags -O} -I. -o bsdiff bsdiff.c
+    %{l_cc} %{l_cflags -O} -I. -o bspatch bspatch.c
 
 %install
     rm -rf $RPM_BUILD_ROOT
