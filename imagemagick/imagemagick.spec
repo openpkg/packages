@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20020813
+Release:      20020819
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.tar.gz
@@ -69,8 +69,8 @@ AutoReqProv:  no
 %prep
     %setup -q -n ImageMagick-%{V_major}
     %{l_shtool} subst \
-        -e 's/\([ ]*tagnames=.*echo.*tagnames,CXX.*\)/ if [ ".$tagnames" = . ]; then \1; fi/' \
-        configure ltdl/configure
+        -e 's/\([ ]*tagnames=.*echo.*tagnames,[FC][7X][7X].*\)/ if [ ".$tagnames" = . ]; then \1; fi/' \
+        configure
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
