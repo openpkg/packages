@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      1.3.2
-Release:      20030616
+Release:      20030626
 
 #   list of sources
 Source0:      ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%{version}.src.tar.gz
@@ -71,6 +71,13 @@ AutoReqProv:  no
         --release \
         --english-only \
         $opt
+
+    #   avoid optimization on some sources, it tends to eat all
+    #   available memory
+    %{l_shtool} subst \
+        -e '/config.cpp/s/\$(CXXFLAGS)/-DENGLISH_ONLY -Wall -W/' \
+        src/Makefile.libdoxycfg
+
     %{l_make} %{l_mflags -O}
 
 %install
