@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      2.1.0
-Release:      20040212
+Version:      2.1.1
+Release:      20040226
 
 #   package options
 %option       with_mysql  no
@@ -42,7 +42,6 @@ Release:      20040212
 
 #   list of sources
 Source0:      http://www.snort.org/dl/snort-%{version}.tar.gz
-Patch0:       snort.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -84,7 +83,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     LIBS=""
