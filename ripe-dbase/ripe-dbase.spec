@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: whois database data periodic updating from RIPE NCC
+#   FIXME: rse: whois database data periodic updating from RIPE NCC (NRTM)
 
 #   package information
 Name:         ripe-dbase
@@ -36,22 +36,26 @@ Class:        JUNK
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20040207
+Release:      20040310
+
+#   package options
+%option       with_extobjs  no
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/ripe/dbase/software/ripe-dbase-%{version}.tar.gz
 Source1:      ripe-dbase-setup.sh
 Source2:      rc.ripe-dbase
 Patch0:       ripe-dbase.patch
+Patch1:       ripe-dbase.patch.extobjs
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gnupg, glib, glib::with_threads = yes, mysql
+BuildPreReq:  gnupg, glib, glib::with_threads = yes, mysql3
+PreReq:       gnupg, glib, glib::with_threads = yes, mysql3
 BuildPreReq:  libxml, libxslt, imap, zlib, openssl
-PreReq:       gnupg, glib, glib::with_threads = yes, mysql
 PreReq:       libxml, libxslt, imap, zlib, openssl
 AutoReq:      no
 AutoReqProv:  no
@@ -72,6 +76,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+%if "%{with_extobjs}" == "yes"
+    %patch -p0 -P 1
+%endif
     %{l_shtool} subst \
         -e 's;@topdir@/conf;@confdir@;g' \
         -e 's;sendmail -fmy-dbm -t;sendmail -t;g' \

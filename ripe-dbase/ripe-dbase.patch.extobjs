@@ -1,0 +1,1195 @@
+Index: defs/attributes.dtd
+diff -Nau defs/attributes.dtd.orig defs/attributes.dtd
+--- defs/attributes.dtd.orig	2001-11-15 16:31:09.000000000 +0100
++++ defs/attributes.dtd	2004-03-10 16:52:58.000000000 +0100
+@@ -47,7 +47,12 @@
+   wk_asrange    |
+   wk_filterset  |
+   wk_peeringset |
+-  wk_rtrset
++  wk_rtrset	|
++  wk_regid      |
++  wk_pop        |
++  wk_ticket     |
++  wk_range      |
++  wk_purpose
+ )'>
+ 
+ <!ENTITY % Radix_Keytype_t '(
+@@ -76,6 +81,8 @@
+   ud_ax_mo  |
+   ud_ax_mr  |
+   ud_ax_mu  |
++  ud_ax_pp  |
++  ud_ax_pu  |
+   ud_leaf_  |
+   ud_lf_if  |
+   ud_lf_rf  |
+Index: defs/attributes.xml
+diff -Nau defs/attributes.xml.orig defs/attributes.xml
+--- defs/attributes.xml.orig	2003-08-05 16:24:11.000000000 +0200
++++ defs/attributes.xml	2004-03-10 16:52:58.000000000 +0100
+@@ -2118,4 +2118,515 @@
+     <syntax>non-core</syntax>
+   </ripe_attribute>
+ 
++
++<!--  =============================== -->
++<!--   Start of ECRC/CW EU Attributes -->
++<!--  =============================== -->
++
++  <ripe_attribute name="reg-id" code="ri">
++   
++    <description>
++       GSOC EU INTERNAL
++       RIPE Registry ID 
++    </description>
++
++    <syntax>free-form</syntax>
++
++    <representation> 
++    <sqltable name="reg_id">
++      <insert qtype="ud_main_">
++        INSERT reg_id
++        SET thread_id=%d, object_id=%ld, reg_id='%s', reg_window=0
++      </insert>
++      <update qtype="ud_main_"></update>
++      <select qtype="ud_main_">
++        reg_id='%s' AND
++      </select>
++    </sqltable>
++    </representation>
++
++    <keys searchable="lookup">
++      <primary/>
++      <queries>
++        <sqlquery keytype="wk_regid" >
++          SELECT object_id
++          FROM   reg_id
++          WHERE  reg_id = '%s'
++	  AND	 thread_id = 0
++        </sqlquery>
++      </queries>
++    </keys>
++  </ripe_attribute>
++
++
++  <ripe_attribute name="window" code="ww">
++
++    <description>
++      GSOC EU INTERNAL
++      Assignement Window size of a particular LIR
++    </description>
++
++    <syntax>window</syntax>
++
++    <representation> 
++      <sqltable name="reg_id">
++	<insert qtype="ud_ma_u2">
++	  UPDATE %s SET thread_id=%d, reg_window='%s'
++	  WHERE object_id=%ld
++	</insert>
++	<update qtype="ud_ma_u2">
++	  UPDATE %s SET thread_id=%d, reg_window='%s'
++	  WHERE object_id=%ld
++	</update>
++      </sqltable>
++    </representation> 
++
++  </ripe_attribute>
++
++
++ <ripe_attribute name="as-num" code="ax">
++
++    <description>
++      GSOC EU INTERNAL
++      ASN which is used by a registry or a pop
++    </description>
++
++    <syntax>as-number</syntax>
++
++    <representation> 
++    <sqltable name="as_ref">
++      <insert qtype="ud_aux__">
++        INSERT as_ref
++        SELECT %d, %ld, aut_num.object_id, %d
++        FROM aut_num
++        WHERE aut_num.aut_num='%s'
++      </insert>
++      <update qtype="ud_ax_ax">
++        UPDATE as_ref
++        SET thread_id=%d
++        WHERE object_id=%ld
++        AND   as_id=%ld
++      </update>
++    </sqltable>
++    </representation>
++
++    <keys searchable="inverse">
++      <foreign value="an"/>
++
++      <queries>
++        <sqlquery keytype="wk_autnum" class="ANY">
++          SELECT i.object_id
++          FROM   aut_num, as_ref i
++          WHERE  aut_num.object_id = i.as_id
++          AND    aut_num.aut_num  = '%s'
++          AND    i.thread_id = 0
++        </sqlquery>
++      </queries>
++    </keys>
++
++  </ripe_attribute>
++
++
++  <ripe_attribute name="facility" code="pp">
++    <description>
++      GSOC EU INTERNAL
++      
++      Contains Details for which location, facility or region a certain
++      ip-range has been reserved for.
++      
++      See also "purpose" Object.
++    </description>
++
++    <syntax>free-form</syntax>
++
++    <representation> 
++    <sqltable name="pop">
++      <insert qtype="ud_main_">
++        INSERT pop
++        SET thread_id=%d, object_id=%ld, pop='%s', remedyref='fresh_insert'
++      </insert>
++      <update qtype="ud_main_"></update>
++      <select qtype="ud_main_">
++        pop='%s' AND
++      </select>
++    </sqltable>
++    </representation>
++
++    <keys searchable="lookup">
++      <primary/>
++      <queries>
++        <sqlquery keytype="wk_pop" >
++          SELECT object_id
++          FROM   pop
++          WHERE  pop = '%s'
++	  AND	 thread_id = 0
++        </sqlquery>
++      </queries>
++    </keys>
++  </ripe_attribute>
++
++
++  <ripe_attribute name="remedyref" code="rr">
++    <description>
++      GSOC EU INTERNAL
++
++      Remedey Reference Field. May contain references to the local
++      ticket-management system in the future.
++    </description>
++
++    <syntax>free-form</syntax>
++
++   <representation> 
++      <sqltable name="pop">
++        <insert qtype="ud_ma_u2">
++          UPDATE %s SET thread_id=%d, remedyref='%s'
++          WHERE object_id=%ld
++        </insert>
++        <update qtype="ud_ma_u2">
++          UPDATE %s SET thread_id=%d, remedyref='%s'
++          WHERE object_id=%ld
++        </update>
++      </sqltable>
++    </representation> 
++
++  </ripe_attribute>
++
++
++  <ripe_attribute name="ticket" code="tk">
++    <description>
++      GSOC EU INTERNAL
++
++      Registry Ticket-Number of the allocation/assignment confirmation.
++    </description>
++   
++    <syntax>free-form</syntax>
++
++    <representation> 
++    <sqltable name="ticket">
++      <insert qtype="ud_main_">
++        INSERT ticket
++        SET thread_id=%d, object_id=%ld, ticket='%s', netname='-'
++      </insert>
++      <update qtype="ud_main_"></update>
++      <select qtype="ud_main_">
++        ticket='%s' AND
++      </select>
++    </sqltable>
++    </representation>
++    <keys searchable="lookup">
++      <primary/>
++      <queries>
++        <sqlquery keytype="wk_ticket" >
++          SELECT object_id
++          FROM   ticket
++          WHERE  ticket = '%s'
++	  AND	 thread_id = 0
++        </sqlquery>
++      </queries>
++    </keys>
++
++  </ripe_attribute>
++
++
++  <ripe_attribute name="registry" code="rg">
++    <description>
++      GSOC EU INTERNAL
++      
++      Reference to the registry (reg-id) to which this object belongs
++      See also "reg-id" object. Must be a valid registry-id.
++
++      In the case of inetnum objects please only use registry fields
++      for objects of the type "ALLOCATED".
++    </description>
++
++    <syntax>free-form</syntax>
++
++    <representation> 
++    <sqltable name="reg_ref">
++      <insert qtype="ud_aux__">
++        INSERT reg_ref
++        SELECT %d, %ld, reg_id.object_id, %d
++        FROM reg_id
++        WHERE reg_id.reg_id='%s'
++      </insert>
++      <update qtype="ud_ax_rg">
++        UPDATE reg_ref
++        SET thread_id=%d
++        WHERE object_id=%ld
++        AND   reg_id=%ld
++      </update>
++    </sqltable>
++    </representation>
++
++    <keys searchable="inverse">
++      <foreign value="ri"/>
++
++      <queries>
++        <sqlquery keytype="wk_regid" class="ANY">
++          SELECT i.object_id
++          FROM   reg_id, reg_ref i
++          WHERE  reg_id.object_id = i.reg_id
++          AND    reg_id.reg_id  = '%s'
++          AND    i.thread_id = 0
++        </sqlquery>
++      </queries>
++    </keys>
++
++  </ripe_attribute>
++
++
++  <ripe_attribute name="location" code="pf">
++    <description>
++      GSOC EU INTERNAL
++      
++      Reference to the facility to which this range is allocated.
++      See also "facility" object.
++    </description>
++  
++    <syntax>free-form</syntax>
++
++    <representation> 
++    <sqltable name="pop_ref">
++      <insert qtype="ud_aux__">
++        INSERT pop_ref
++        SELECT %d, %ld, pop.object_id, %d
++        FROM pop
++        WHERE pop.pop='%s'
++      </insert>
++      <update qtype="ud_ax_pp">
++        UPDATE pop_ref
++        SET thread_id=%d
++        WHERE object_id=%ld
++        AND   pop_id=%ld
++      </update>
++    </sqltable>
++    </representation>
++
++    <keys searchable="inverse">
++      <foreign value="pp"/>
++
++      <queries>
++        <sqlquery keytype="wk_pop" class="ANY">
++          SELECT i.object_id
++          FROM   pop, pop_ref i
++          WHERE  pop.object_id = i.pop_id
++          AND    pop.pop  = '%s'
++          AND    i.thread_id = 0
++        </sqlquery>
++      </queries>
++    </keys>
++
++  </ripe_attribute>
++
++
++  <ripe_attribute name="formurl" code="fu">
++    <description>
++      GSOC EU INTERNAL
++
++      Location of an completed RIPE-141 or RIPE-209 formular
++    </description>
++  
++    <syntax>free-form</syntax>
++
++  </ripe_attribute>
++
++
++  <ripe_attribute name="created" code="cr">
++    <description>
++      GSOC EU INTERNAL
++
++      The date when the assignment was approved
++    </description>
++  
++    <syntax>free-form</syntax>
++
++  </ripe_attribute>
++
++
++  <ripe_attribute name="size" code="sz">
++
++    <description>
++      GSOC EU INTERNAL
++
++      Size of an registry allocation/assignemt approval.
++    </description>
++  
++    <syntax>free-form</syntax>
++
++  </ripe_attribute>
++
++
++  <ripe_attribute name="preference" code="pr">
++    <description>
++      GSOC EU INTERNAL
++      
++      Sets an preference for automatic or manual assignment into
++      a particular allocation. Example: a preference of 0 would
++      mean that no automatic-assignment is possible.
++    </description>
++
++    <syntax>free-form</syntax>
++
++  </ripe_attribute>
++
++  <ripe_attribute name="purpose" code="pu">
++    <description>
++      GSOC EU INTERNAL
++      
++      Details of the purpose the block has been allocated for
++
++      See also "facility" object.
++    </description>
++
++    <syntax>free-form</syntax>
++
++    <representation>
++    <sqltable name="purpose"> 
++      <insert qtype="ud_main_"> 
++        INSERT purpose
++        SET thread_id=%d, object_id=%ld, purpose='%s'
++      </insert> 
++      <update qtype="ud_main_"></update>
++      <select qtype="ud_main_"> 
++        purpose='%s' AND 
++      </select> 
++    </sqltable> 
++    </representation>
++ 
++    <keys searchable="lookup">
++      <primary/>
++      <queries>
++        <sqlquery keytype="wk_purpose" > 
++          SELECT object_id
++          FROM   purpose
++          WHERE  purpose = '%s'
++          AND    thread_id = 0 
++        </sqlquery>
++      </queries>
++    </keys>
++  </ripe_attribute>
++
++
++  <ripe_attribute name="range" code="ra">
++    <description>
++   EU GSOC Internal
++
++   Specifies a range of IPv4 that inetnum object presents. The
++   ending address should be greater than the starting one.
++    </description>
++    <syntax>inetnum</syntax>
++
++    <representation>
++    <sqltable name="">
++      <insert qtype="ud_ma_in">
++        INSERT range
++        SET thread_id=%d, object_id=%ld, begin_in=%u, end_in=%u
++      </insert>
++      <update qtype="ud_main_"></update>
++      <select qtype="ud_ma_in">
++        begin_in=%u AND end_in=%u AND
++      </select>
++    </sqltable>
++       <radixtrees family="RX_FAM_IN">
++             <IP_V4>
++                SELECT  object_id,begin_in,end_in
++                FROM    range
++                WHERE   thread_id = 0
++             </IP_V4>
++        </radixtrees>
++    </representation>
++
++    <keys searchable="lookup">
++      <primary/>
++      <queries>
++        <radixquery keytype="wk_iprange"   space="IP_V4" />
++        <radixquery keytype="wk_ipprefix"  space="IP_V4" />
++        <radixquery keytype="wk_ipaddress" space="IP_V4" />
++      </queries>
++    </keys>
++  </ripe_attribute>
++
++
++  <ripe_attribute name="usedfor" code="uf">
++    <description>
++      GSOC EU INTERNAL
++    
++      Reference to a "purpose" (object). 
++      See also "purpose" object
++    </description>
++ 
++    <syntax>free-form</syntax>
++
++    <representation>
++    <sqltable name="purp_ref">
++      <insert qtype="ud_aux__">
++        INSERT purp_ref
++        SELECT %d, %ld, purpose.object_id, %d
++        FROM purpose
++        WHERE purpose.purpose='%s'
++      </insert>
++      <update qtype="ud_ax_pu">
++        UPDATE purp_ref
++        SET thread_id=%d
++        WHERE object_id=%ld
++        AND   purp_id=%ld
++      </update>
++    </sqltable>
++    </representation>
++ 
++    <keys searchable="inverse">
++      <foreign value="pu"/>
++ 
++      <queries>
++        <sqlquery keytype="wk_purpose" class="pu">
++          SELECT i.object_id
++          FROM   purpose, purp_ref i
++          WHERE  purpose.object_id = i.purp_id
++          AND    purpose.purpose  = '%s'
++          AND    i.thread_id = 0
++        </sqlquery>
++      </queries>
++    </keys>
++
++  </ripe_attribute>
++
++
++  <ripe_attribute name="region" code="rn">
++    <description>
++      GSOC EU INTERNAL
++      
++      Region Identifier. Not fully defined yet.
++      Inserted by request of the US Team.
++    </description>
++
++    <syntax>free-form</syntax>
++
++  </ripe_attribute>
++
++
++  <ripe_attribute name="comment" code="lc">
++    <description>
++      GSOC EU INTERNAL
++
++      Private Comment
++      This comment lines will not get exported into the RIPE
++      database and are therefore of privat nature.
++    </description>
++
++    <syntax>free-form</syntax>
++
++  </ripe_attribute>
++
++  
++  <ripe_attribute name="assigned" code="ae">
++    <description>
++      GSOC EU INTERNAL
++
++      Assign Date
++      The Date the assignemnt had been made.
++    </description>
++
++    <syntax>adate</syntax>
++  </ripe_attribute>
++
+ </ripe_attributes>
+Index: defs/classes.dtd
+diff -Nau defs/classes.dtd.orig defs/classes.dtd
+--- defs/classes.dtd.orig	2001-05-16 09:44:00.000000000 +0200
++++ defs/classes.dtd	2004-03-10 16:52:58.000000000 +0100
+@@ -31,6 +31,7 @@
+   ad? |
+   ae? |
+   ag? |
++  af? |
+   ab? |
+   ah? |
+   ai? |
+@@ -43,6 +44,7 @@
+   at? |
+   au? |
+   av? |
++  ax? |
+   ay? |
+   az? |
+   bi? |
+@@ -51,6 +53,7 @@
+   cm? |
+   cn? |
+   co? |
++  cr? |
+   ct? |
+   cy? |
+   da? |
+@@ -70,6 +73,7 @@
+   fi? |
+   fp? |
+   fs? |
++  fu? |
+   fx? |
+   gd? |
+   ho? |
+@@ -106,23 +110,32 @@
+   ph? |
+   pl? |
+   pn? |
++  pp? |
++  pr? |
+   ps? |
++  pu? |
+   rb? |
+   rf? |
++  ri? |
+   rm? |
+   ro? |
+   rp? |
++  rr? |
+   rs? |
+   rt? |
+   rz? |
+   sd? |
+   so? |
+   st? |
++  sz? |
+   tb? |
+   td? |
+   tc? |
++  tk? |
+   tx? |
++  uf? |
+   wd? |
++  ww? |
+   zc?
+ ' >
+ 
+@@ -160,6 +173,7 @@
+ <!ELEMENT ae EMPTY><!ATTLIST ae %Code; "ae" %Settings;>
+ <!ELEMENT ag EMPTY><!ATTLIST ag %Code; "ag" %Settings;>
+ <!ELEMENT ab EMPTY><!ATTLIST ab %Code; "ab" %Settings;>
++<!ELEMENT af EMPTY><!ATTLIST af %Code; "af" %Settings;>
+ <!ELEMENT ah EMPTY><!ATTLIST ah %Code; "ah" %Settings;>
+ <!ELEMENT ai EMPTY><!ATTLIST ai %Code; "ai" %Settings;>
+ <!ELEMENT ak EMPTY><!ATTLIST ak %Code; "ak" %Settings;>
+@@ -171,6 +185,7 @@
+ <!ELEMENT at EMPTY><!ATTLIST at %Code; "at" %Settings;>
+ <!ELEMENT au EMPTY><!ATTLIST au %Code; "au" %Settings;>
+ <!ELEMENT av EMPTY><!ATTLIST av %Code; "av" %Settings;>
++<!ELEMENT ax EMPTY><!ATTLIST ax %Code; "ax" %Settings;>
+ <!ELEMENT ay EMPTY><!ATTLIST ay %Code; "ay" %Settings;>
+ <!ELEMENT az EMPTY><!ATTLIST az %Code; "az" %Settings;>
+ <!ELEMENT bi EMPTY><!ATTLIST bi %Code; "bi" %Settings;>
+@@ -179,6 +194,7 @@
+ <!ELEMENT cm EMPTY><!ATTLIST cm %Code; "cm" %Settings;>
+ <!ELEMENT cn EMPTY><!ATTLIST cn %Code; "cn" %Settings;>
+ <!ELEMENT co EMPTY><!ATTLIST co %Code; "co" %Settings;>
++<!ELEMENT cr EMPTY><!ATTLIST cr %Code; "cr" %Settings;>
+ <!ELEMENT ct EMPTY><!ATTLIST ct %Code; "ct" %Settings;>
+ <!ELEMENT cy EMPTY><!ATTLIST cy %Code; "cy" %Settings;>
+ <!ELEMENT da EMPTY><!ATTLIST da %Code; "da" %Settings;>
+@@ -198,6 +214,7 @@
+ <!ELEMENT fi EMPTY><!ATTLIST fi %Code; "fi" %Settings;>
+ <!ELEMENT fp EMPTY><!ATTLIST fp %Code; "fp" %FixedGen;>
+ <!ELEMENT fs EMPTY><!ATTLIST fs %Code; "fs" %Settings;>
++<!ELEMENT fu EMPTY><!ATTLIST fu %Code; "fu" %Settings;>
+ <!ELEMENT fx EMPTY><!ATTLIST fx %Code; "fx" %Settings;>
+ <!ELEMENT gd EMPTY><!ATTLIST gd %Code; "gd" %Settings;>
+ <!ELEMENT ho EMPTY><!ATTLIST ho %Code; "ho" %Settings;>
+@@ -233,22 +250,31 @@
+ <!ELEMENT ph EMPTY><!ATTLIST ph %Code; "ph" %Settings;>
+ <!ELEMENT pl EMPTY><!ATTLIST pl %Code; "pl" %Settings;>
+ <!ELEMENT pn EMPTY><!ATTLIST pn %Code; "pn" %Settings;>
++<!ELEMENT pp EMPTY><!ATTLIST pp %Code; "pp" %Settings;>
++<!ELEMENT pr EMPTY><!ATTLIST pr %Code; "pr" %Settings;>
+ <!ELEMENT ps EMPTY><!ATTLIST ps %Code; "ps" %Settings;>
++<!ELEMENT pu EMPTY><!ATTLIST pu %Code; "pu" %Settings;>
+ <!ELEMENT rb EMPTY><!ATTLIST rb %Code; "rb" %Settings;>
+ <!ELEMENT rf EMPTY><!ATTLIST rf %Code; "rf" %Settings;>
++<!ELEMENT ri EMPTY><!ATTLIST ri %Code; "ri" %Settings;>
+ <!ELEMENT rm EMPTY><!ATTLIST rm %Code; "rm" %Settings;>
+ <!ELEMENT ro EMPTY><!ATTLIST ro %Code; "ro" %Settings;>
+ <!ELEMENT rp EMPTY><!ATTLIST rp %Code; "rp" %Settings;>
++<!ELEMENT rr EMPTY><!ATTLIST rr %Code; "rr" %Settings;>
+ <!ELEMENT rs EMPTY><!ATTLIST rs %Code; "rs" %Settings;>
+ <!ELEMENT rt EMPTY><!ATTLIST rt %Code; "rt" %Settings;>
+ <!ELEMENT rz EMPTY><!ATTLIST rz %Code; "rz" %Settings;>
+ <!ELEMENT sd EMPTY><!ATTLIST sd %Code; "sd" %Settings;>
+-<!ELEMENT st EMPTY><!ATTLIST st %Code; "st" %Settings;>
++<!ELEMENT st EMPTY><!ATTLIST st %Code; "st" %FixedGen;>
++<!ELEMENT sz EMPTY><!ATTLIST sz %Code; "sz" %Settings;>
+ <!ELEMENT tb EMPTY><!ATTLIST tb %Code; "tb" %Settings;>
+ <!ELEMENT td EMPTY><!ATTLIST td %Code; "td" %Settings;>
+ <!ELEMENT tc EMPTY><!ATTLIST tc %Code; "tc" %Settings;>
++<!ELEMENT tk EMPTY><!ATTLIST tk %Code; "tk" %Settings;>
+ <!ELEMENT tx EMPTY><!ATTLIST tx %Code; "tx" %Settings;>
++<!ELEMENT uf EMPTY><!ATTLIST uf %Code; "uf" %Settings;>
+ <!ELEMENT wd EMPTY><!ATTLIST wd %Code; "wd" %Settings;>
++<!ELEMENT ww EMPTY><!ATTLIST ww %Code; "ww" %Settings;>
+ <!ELEMENT zc EMPTY><!ATTLIST zc %Code; "zc" %Settings;>
+ 
+ <!-- common attributes -->
+Index: defs/classes.xml
+diff -Nau defs/classes.xml.orig defs/classes.xml
+--- defs/classes.xml.orig	2003-08-05 16:24:11.000000000 +0200
++++ defs/classes.xml	2004-03-10 16:52:58.000000000 +0100
+@@ -3,7 +3,7 @@
+ <!-- XXX: will want to add core template in the future, to 
+           document which fields are mandatory for core (e.g. nic-hdl) -->
+ 
+-<ripe_classes version="$Revision: 1.1 $" author="$Author: ms $">
++<ripe_classes version="$Revision: 1.1 $" author="$Author: ms $">
+ 
+   <ripe_class name="domain" code="dn">
+     <description>
+@@ -25,6 +25,7 @@
+       <mnt-by      choice="optional"  number="multiple" />
+       <mnt-lower   choice="optional"  number="multiple" />
+       <refer       choice="optional"  number="single"   />
++      <comment     choice="optional"  number="multiple" />
+       <changed     choice="mandatory" number="multiple" />
+       <source      choice="mandatory" number="single"   />
+       <delete      choice="optional"  number="single"   pseudo="yes"/>
+@@ -41,7 +42,9 @@
+     <attributes>
+       <inetnum     choice="mandatory" number="single"   />
+       <netname     choice="mandatory" number="single"   />
++      <registry    choice="optional"  number="single"   />
+       <descr       choice="mandatory" number="multiple" />
++      <assigned    choice="optional"  number="single"   />
+       <country     choice="mandatory" number="multiple" />
+       <admin-c     choice="mandatory" number="multiple" />
+       <tech-c      choice="mandatory" number="multiple" />
+@@ -53,6 +56,7 @@
+       <mnt-lower   choice="optional"  number="multiple" />
+       <mnt-routes  choice="optional"  number="multiple" />
+       <mnt-irt     choice="optional"  number="multiple" />
++      <comment     choice="optional"  number="multiple" />
+       <changed     choice="mandatory" number="multiple" />
+       <source      choice="mandatory" number="single"   />
+       <delete      choice="optional"  number="single"   pseudo="yes"/>
+@@ -132,6 +136,7 @@
+       <notify       choice="optional"  number="multiple" />
+       <mnt-by       choice="mandatory" number="multiple" />
+       <referral-by  choice="mandatory" number="single"   />
++      <comment      choice="optional"  number="multiple" />
+       <changed      choice="mandatory" number="multiple" />
+       <source       choice="mandatory" number="single"   />
+       <delete       choice="optional"  number="single"   pseudo="yes"/>
+@@ -157,6 +162,7 @@
+       <remarks      choice="optional"  number="multiple" />
+       <notify       choice="optional"  number="multiple" />
+       <mnt-by       choice="optional"  number="multiple" />
++      <comment      choice="optional"  number="multiple" />
+       <changed      choice="mandatory" number="multiple" />
+       <source       choice="mandatory" number="single"   />
+       <delete       choice="optional"  number="single"   pseudo="yes"/>
+@@ -190,6 +196,7 @@
+       <remarks      choice="optional"  number="multiple" />
+       <notify       choice="optional"  number="multiple" />
+       <mnt-by       choice="optional"  number="multiple" />
++      <comment      choice="optional"  number="multiple" />
+       <changed      choice="mandatory" number="multiple" />
+       <source       choice="mandatory" number="single"   />
+       <delete       choice="optional"  number="single"   pseudo="yes"/>
+@@ -267,7 +274,7 @@
+       <admin-c      choice="mandatory" number="multiple" />
+       <tech-c       choice="mandatory" number="multiple" />
+       <rev-srv      choice="optional"  number="multiple" />
+-      <status-i6    choice="mandatory" number="single"   />
++      <status-i6    choice="generated" number="single"   />
+       <remarks      choice="optional"  number="multiple" />
+       <notify       choice="optional"  number="multiple" />
+       <mnt-by       choice="mandatory" number="multiple" />
+@@ -499,5 +506,122 @@
+     <dbase_code value="17"/>
+   </ripe_class>
+ 
+-</ripe_classes>
+ 
++<!-- EU CW specific class/object definitions  -->
++
++  <ripe_class name="reg-id" code="ri">
++    <description>
++      GSOC EU INTERNAL
++      Defines an local registry (LIR)
++    </description>
++    <attributes>
++      <reg-id       choice="mandatory" number="single"   />
++      <window       choice="mandatory" number="single"   />
++      <as-num       choice="mandatory" number="multiple" />
++      <descr        choice="mandatory" number="multiple" />
++      <mnt-by       choice="mandatory" number="multiple" />
++      <changed      choice="mandatory" number="multiple" />
++      <source       choice="mandatory" number="single"   />
++      <delete       choice="optional"  number="single"   pseudo="yes"/>
++      <override     choice="optional"  number="single"   pseudo="yes"/>
++    </attributes>
++    <dbase_code value="18"/>
++  </ripe_class>
++
++
++  <ripe_class name="facility" code="pp">
++    <description>
++      GSOC EU INTERNAL
++      Definition of an CW Point of Presence
++    </description>
++    <attributes>
++      <facility     choice="mandatory" number="single"   />
++      <address      choice="mandatory" number="multiple" />
++      <registry     choice="mandatory" number="single"   />
++      <remedyref    choice="optional"  number="single"   />
++      <as-num       choice="mandatory" number="single"   />
++      <remarks      choice="optional"  number="multiple" />
++      <mnt-by       choice="mandatory" number="multiple" />
++      <changed      choice="mandatory" number="multiple" />
++      <source       choice="mandatory" number="single"   />
++      <delete       choice="optional"  number="single"   pseudo="yes"/>
++      <override     choice="optional"  number="single"   pseudo="yes"/>
++    </attributes>
++    <dbase_code value="19"/>
++  </ripe_class>
++
++
++  <ripe_class name="ticket" code="tk">
++    <description>
++      GSOC EU INTERNAL
++      Approval/Ticket Object.
++      Details of the Registry approval of an assignment/allocation
++    </description>
++    <attributes>
++      <ticket       choice="mandatory" number="single"   />
++      <netname      choice="mandatory" number="single"   />
++      <registry     choice="mandatory" number="single"   />
++      <size         choice="mandatory" number="single"   />
++      <descr        choice="optional"  number="multiple" />
++      <created      choice="mandatory" number="single"   />
++      <formurl      choice="optional"  number="single"   />
++      <mnt-by       choice="mandatory" number="multiple" />
++      <changed      choice="mandatory" number="multiple" />
++      <source       choice="mandatory" number="single"   />
++      <delete       choice="optional"  number="single"   pseudo="yes"/>
++      <override     choice="optional"  number="single"   pseudo="yes"/>
++    </attributes>
++    <dbase_code value="20"/>
++  </ripe_class>
++
++
++  <ripe_class name="range" code="ra">
++    <description> 
++      EU GSOC INTERNAL
++       
++      Range Object. High-Level internal allocation of
++      IPV4-Space for a dedicated purpose.  
++    </description> 
++    <attributes> 
++      <range       choice="mandatory" number="single"   />
++      <netname     choice="mandatory" number="single"   />
++      <registry    choice="optional"  number="single"   />
++      <descr       choice="mandatory" number="multiple" />
++      <country     choice="mandatory" number="multiple" />
++      <status-in   choice="mandatory" number="single"   />
++      <remarks     choice="optional"  number="multiple" />
++      <location    choice="optional"  number="single" />
++      <usedfor     choice="optional"  number="single"   />
++      <preference  choice="optional"  number="single"   />
++      <mnt-by      choice="mandatory" number="multiple" />
++      <mnt-lower   choice="optional"  number="multiple" />
++      <notify      choice="optional"  number="multiple" />
++      <changed     choice="mandatory" number="multiple" />
++      <source      choice="mandatory" number="single"   />
++      <delete      choice="optional"  number="single"   pseudo="yes"/>
++      <override    choice="optional"  number="single"   pseudo="yes"/>
++    </attributes>
++    <dbase_code value="21"/>
++  </ripe_class>
++
++<ripe_class name="purpose" code="pu">
++    <description>
++      GSOC EU INTERNAL
++      Purpose Definition.
++    </description>
++    <attributes>
++      <purpose      choice="mandatory" number="single"   />
++      <descr        choice="mandatory" number="multiple" />
++      <address      choice="optional"  number="multiple" />
++      <remedyref    choice="optional"  number="single"   />
++      <remarks      choice="optional"  number="multiple" />
++      <mnt-by       choice="mandatory" number="multiple" />
++      <changed      choice="mandatory" number="multiple" />
++      <source       choice="mandatory" number="single"   />
++      <delete       choice="optional"  number="single"   pseudo="yes"/>
++      <override     choice="optional"  number="single"   pseudo="yes"/>
++    </attributes>
++    <dbase_code value="22"/>
++  </ripe_class>
++
++</ripe_classes>
+Index: defs/syntax.xml
+diff -Nau defs/syntax.xml.orig defs/syntax.xml
+--- defs/syntax.xml.orig	2003-08-05 16:24:11.000000000 +0200
++++ defs/syntax.xml	2004-03-10 16:52:58.000000000 +0100
+@@ -875,5 +875,55 @@
+        </description>
+    </attribute_syntax>
+ 
++   <attribute_syntax name="regid">
++       <core>
++         <regex>
++	 ^.{6,50}$
++	 </regex>
++       </core>
++       <front_end>
++         <regex>
++	 ^[A-Z]{2}\.[A-Z0-9]{2,30}$
++	 </regex>
++       </front_end>
++       <description>
++        GSOC EU INTERNAL
++        A valid RIPE registry identifier like de.ecrc
++       </description>
++   </attribute_syntax>
++
++   <attribute_syntax name="window">
++       <core>
++         <regex>
++	 ^.{1,3}$
++	 </regex>
++       </core>
++       <front_end>
++         <regex>
++	 ^[0-9]{1,3}$
++	 </regex>
++       </front_end>
++       <description>
++         GSOC EU INTERNAL
++	 Assignement Window size of a particular LIR
++       </description>
++   </attribute_syntax>
++
++   <attribute_syntax name="adate">
++       <core>
++         <regex>
++	 ^.{8,8}$
++	 </regex>
++       </core>
++       <front_end>
++         <regex>
++	 ^[0-9][0-9]\.[0-9][0-9]\.[0-9][0-9]$
++	 </regex>
++       </front_end>
++       <description>
++	 Date in DD.MM.YY
++       </description>
++   </attribute_syntax>
++
+ </rpsl_syntax>
+ 
+Index: include/DF_class_mask.def
+diff -Nau include/DF_class_mask.def.orig include/DF_class_mask.def
+--- include/DF_class_mask.def.orig	2004-03-10 17:56:48.000000000 +0100
++++ include/DF_class_mask.def	2004-03-10 17:57:07.000000000 +0100
+@@ -1 +1 @@
+-#define CLASS_MASK C_AK, C_AS, C_AN, C_DN, C_IR, C_I6, C_IN, C_KC, C_LI, C_MT, C_PN, C_RO, C_RT, C_RS, C_FS, C_PS, C_IS, C_IT, MA_END
++#define CLASS_MASK C_AK, C_AS, C_AN, C_DN, C_IR, C_I6, C_IN, C_KC, C_LI, C_MT, C_PN, C_RO, C_RT, C_RS, C_FS, C_PS, C_IS, C_IT, C_RI, C_PP, C_TK, C_RA, C_PU, MA_END
+Index: include/DF_class_enum.def
+diff -Nau include/DF_class_enum.def.orig include/DF_class_enum.def
+--- include/DF_class_enum.def.orig	2004-03-10 18:29:24.000000000 +0100
++++ include/DF_class_enum.def	2004-03-10 18:19:54.000000000 +0100
+@@ -18,6 +18,11 @@
+   C_PS,
+   C_IS,
+   C_IT,
++  C_RI,
++  C_PP,
++  C_TK,
++  C_RA,
++  C_PU,
+   C_END
+ } C_Type_t;
+ 
+Index: include/DF_attribute_enum.def
+diff -Nau include/DF_attribute_enum.def.orig include/DF_attribute_enum.def
+--- include/DF_attribute_enum.def.orig	2004-03-10 18:37:00.000000000 +0100
++++ include/DF_attribute_enum.def	2004-03-10 18:36:35.000000000 +0100
+@@ -80,6 +80,24 @@
+   A_IY,
+   A_UD,
+   A_UO,
++  A_RI,
++  A_WW,
++  A_AX,
++  A_PP,
++  A_RR,
++  A_TK,
++  A_RG,
++  A_PF,
++  A_FU,
++  A_CR,
++  A_SZ,
++  A_PR,
++  A_PU,
++  A_RA,
++  A_UF,
++  A_RN,
++  A_LC,
++  A_AE,
+   A_END
+ } A_Type_t;
+ 
+Index: modules/df/defs.c
+diff -Nau modules/df/defs.c.orig modules/df/defs.c
+--- modules/df/defs.c.orig	2003-07-03 09:55:21.000000000 +0200
++++ modules/df/defs.c	2004-03-10 16:52:58.000000000 +0100
+@@ -78,6 +78,11 @@
+   "peering-set",
+   "rtr-set",
+   "irt",
++  "reg-id",
++  "facility",
++  "ticket",
++  "range",
++  "purpose",
+   NULL
+ }; /* Filter_names */
+ 
+@@ -131,6 +136,11 @@
+ "peering_set",
+ "rtr_set",
+ "irt",
++"reg_id",
++"pop",
++"ticket",
++"range",
++"purpose",
+ NULL
+ };
+ 
+Index: modules/ud/ud_comrol.c
+diff -Nau modules/ud/ud_comrol.c.orig modules/ud/ud_comrol.c
+--- modules/ud/ud_comrol.c.orig	2003-07-03 09:55:49.000000000 +0200
++++ modules/ud/ud_comrol.c	2004-03-10 16:52:58.000000000 +0100
+@@ -285,6 +285,10 @@
+    case C_IN:
+    case C_I6:
+    case C_FS:
++   case C_RA:                                      /* Range Object    AV */
++   case C_RI:                                      /* Registry Object AV */
++   case C_PP:                                      /* pop      Object AV */
++   case C_TK:                                      /* ticket   Object AV */
+ /*    if((tr->save)){ */
+     /* Some special processing for tables with the second attribute */
+      /* Update the second field of the table with query like one below */
+@@ -298,11 +302,18 @@
+                  break;
+       /* netname for inetnum and inet6num */           
+       case C_IN: 
++      case C_RA:
+       case C_I6: attr_type=A_NA;
+                  break;
+       /* filter for filter-set */           
+       case C_FS: attr_type=A_FI;
+                  break;
++      case C_RI: attr_type=A_WW;        /* Save reg-window size (AV) */
++                 break;
++      case C_PP: attr_type=A_RR;        /* Save remedyref       (AV) */
++                 break;
++      case C_TK: attr_type=A_NA;        /* Save ticket/netname  (AV) */
++                 break;
+       default:
+                  LG_log(ud_context, LG_SEVERE, "not valid class type\n");
+                  attr_type=A_END;
+@@ -600,6 +611,78 @@
+        }   
+        break;
+         
++    case C_RI:
++    
++        /* Check that this reg-id bject is not referenced -AV- */
++        
++       for (i=0; t_iri[i] != NULL; i++) { 
++       /* Calculate number of references */
++        sql_str= get_field_str(tr->sql_connection, "COUNT(*)", t_iri[i], "reg_id", sobject_id, NULL);
++        if(sql_str) {
++         num_rec = atol(sql_str);  UT_free(sql_str);
++         ref_id=tr->object_id;
++         /* Check if it is a self reference  */
++         /* reg-id Object cannot have self references */
++         
++         /* If there are references (and not the only self reference) we cannot delete */ 
++         if(num_rec>0) {
++           g_string_sprintfa(tr->error_script,"E[%d][%ld]:ref integrity: %s\n" ,ERROR_U_OBJ, num_rec, t_iit[i]);
++           tr->succeeded=0; tr->error |= ERROR_U_OBJ;
++         }
++        } else {
++         tr->succeeded=0; tr->error |= ERROR_U_DBS;
++        }
++       }   
++       break;
++        
++    case C_PP:
++    
++        /* Check that this purpose object is not referenced -AV- */
++        
++       for (i=0; t_ipp[i] != NULL; i++) { 
++       /* Calculate number of references */
++        sql_str= get_field_str(tr->sql_connection, "COUNT(*)", t_ipp[i], "pop_id", sobject_id, NULL);
++        if(sql_str) {
++         num_rec = atol(sql_str);  UT_free(sql_str);
++         ref_id=tr->object_id;
++         /* Check if it is a self reference  */
++         /* IRT object cannot have self references */
++         
++         /* If there are references (and not the only self reference) we cannot delete */ 
++         if(num_rec>0) {
++           g_string_sprintfa(tr->error_script,"E[%d][%ld]:ref integrity: %s\n" ,ERROR_U_OBJ, num_rec, t_iit[i]);
++           tr->succeeded=0; tr->error |= ERROR_U_OBJ;
++         }
++        } else {
++         tr->succeeded=0; tr->error |= ERROR_U_DBS;
++        }
++       }   
++       break;
++        
++    case C_PU:
++    
++        /* Check that this purpose object is not referenced -AV- */
++        
++       for (i=0; t_ipu[i] != NULL; i++) { 
++       /* Calculate number of references */
++        sql_str= get_field_str(tr->sql_connection, "COUNT(*)", t_ipu[i], "purp_id", sobject_id, NULL);
++        if(sql_str) {
++         num_rec = atol(sql_str);  UT_free(sql_str);
++         ref_id=tr->object_id;
++         /* Check if it is a self reference  */
++         /* IRT object cannot have self references */
++         
++         /* If there are references (and not the only self reference) we cannot delete */ 
++         if(num_rec>0) {
++           g_string_sprintfa(tr->error_script,"E[%d][%ld]:ref integrity: %s\n" ,ERROR_U_OBJ, num_rec, t_iit[i]);
++           tr->succeeded=0; tr->error |= ERROR_U_OBJ;
++         }
++        } else {
++         tr->succeeded=0; tr->error |= ERROR_U_DBS;
++        }
++       }   
++       break;
++        
+     case C_RS:
+     case C_AS:
+         /* Check that this set object is not referenced */
+@@ -820,6 +903,7 @@
+     /* Only for these types of objects and only if we have collected data (tr->save != NULL) */
+     if( (   (tr->class_type==C_RT) 
+ 	 || (tr->class_type==C_IN) 
++	 || (tr->class_type==C_RA)  /* AV Range Object */
+ 	 || (tr->class_type==C_I6)
+ 	 || (tr->class_type==C_DN))) {
+       /* Collect some data for radix tree and NH repository update for deletes*/
+Index: modules/ud/ud_comrol.h
+diff -Nau modules/ud/ud_comrol.h.orig modules/ud/ud_comrol.h
+--- modules/ud/ud_comrol.h.orig	2003-07-03 09:55:49.000000000 +0200
++++ modules/ud/ud_comrol.h	2004-03-10 16:52:58.000000000 +0100
+@@ -73,7 +73,7 @@
+ 		"admin_c","tech_c","rev_srv","notify","mnt_by","mnt_lower","mnt_routes","mnt_irt",NULL}; /*C_I6,*/
+ 
+ char *t_in[]={	"mntner","person_role","names","irt",NULL,NULL,
+-		"admin_c","tech_c","rev_srv","notify","mnt_by","mnt_lower","mnt_routes","mnt_irt",NULL}; /*C_IN,*/
++		"admin_c","tech_c","rev_srv","notify","mnt_by","mnt_lower","mnt_routes","mnt_irt","reg_ref",NULL}; /*C_IN,*/
+ 		
+ char *t_ir[]={	"mntner","person_role","names",NULL,NULL,NULL,
+ 		"ifaddr","admin_c","tech_c","notify","mnt_by",NULL}; /*C_IR,*/
+@@ -113,7 +113,22 @@
+                 
+ char *t_it[]={  "mntner","person_role","names",NULL,NULL,NULL,
+                 "admin_c","tech_c","notify","mnt_by","auth","irt_nfy",NULL}; /*C_IS,*/
+- 
++
++char *t_ri[]={  "mntner","person_role","names",NULL,NULL,NULL,
++                "mnt_by","as_ref", NULL}; /*C_RI AV */
++
++char *t_pp[]={  "mntner","person_role","names",NULL,NULL,NULL,
++                "mnt_by","as_ref", "reg_ref", "pop_ref", NULL}; /*C_PP AV */
++
++char *t_tk[]={  "mntner","person_role","names",NULL,NULL,NULL,
++                "mnt_by","reg_ref", NULL}; /*C_TK AV */
++
++char *t_ra[]={	"mntner","person_role","names","irt",NULL,NULL,
++		"admin_c","tech_c","rev_srv","notify","mnt_by","mnt_lower","mnt_routes","mnt_irt","reg_ref","pop_ref","purp_ref",NULL}; /*C_RA AV*/
++
++char *t_pu[]={  "mntner","person_role","names",NULL,NULL,NULL,
++                "mnt_by","purp_ref", NULL}; /*C_PU AV */
++
+ /* IMPORTANT !!! */
+ /* This stuff should be consistent with DF_classnames.def */
+ 
+@@ -136,6 +151,11 @@
+ t_ps,
+ t_is,
+ t_it,
++t_ri,
++t_pp,
++t_tk,
++t_ra,
++t_pu,
+ NULL
+ };
+ 
+@@ -144,3 +164,7 @@
+ char *t_ipn[]={  "admin_c","tech_c","zone_c","cross_nfy","author",NULL}; /*C_PN, C_RO*/
+ char *t_imt[]={  "mnt_by","mnt_lower","mnt_routes","cross_mnt","mbrs_by_ref","referral_by",NULL}; /* C_MT */
+ char *t_iit[]={  "mnt_irt", NULL}; /* C_IT */
++/* C&W Additions */
++char *t_iri[]={  "reg_ref",NULL};  /* C_PP Registry ID    Object -AV- */
++char *t_ipp[]={  "pop_ref",NULL};  /* C_PP Pop / Location Object -AV- */
++char *t_ipu[]={  "purp_ref",NULL}; /* C_PU Purpose        Object -AV- */
