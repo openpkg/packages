@@ -56,8 +56,8 @@ Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, openssl, slang, libiconv
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020222, make, openssl, slang, libiconv
+PreReq:       OpenPKG, openpkg >= 20020222
 AutoReq:      no
 AutoReqProv:  no
 
