@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_lyx    1.3.3
+%define       V_lyx    1.3.4
 %define       V_xforms 1.0
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20040212
+Release:      20040220
 
 #   package options
 %option       with_xforms no
@@ -125,13 +125,13 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
 %if "%{with_xforms}" == "yes"
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CFLAGS="%{l_cflags}" \
+    CXXFLAGS="%{l_cxxflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
 %else
-    CFLAGS="%{l_cflags -O} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
-    CXXFLAGS="%{l_cxxflags -O} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
+    CFLAGS="%{l_cflags} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
+    CXXFLAGS="%{l_cxxflags} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
     CPPFLAGS="%{l_cppflags} `%{l_prefix}/bin/pkg-config --cflags-only-I qt`" \
     LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/pkg-config --libs-only-L qt`" \
     LIBS="`%{l_prefix}/bin/pkg-config --libs-only-l --libs-only-other qt`" \
