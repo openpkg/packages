@@ -1008,6 +1008,8 @@ Provides:     openpkg = 2.0.2-2.0.2
 
     #   install Run-Command files
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
+        -e "s:@l_susr@:%{l_susr}:g" \
+        -e "s:@l_musr@:%{l_musr}:g" \
         <`SOURCE rc` \
         >$RPM_BUILD_ROOT%{l_prefix}/etc/rc
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc
