@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
-Version:      4.0
-Release:      20030923
+Version:      4.1
+Release:      20031027
 
 #   package options
 %option       with_fsl   yes
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1
+    %patch -p0
     %{l_shtool} subst %{l_value -s -a} \
         files.c monit.1
     %{l_shtool} subst \
