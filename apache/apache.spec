@@ -62,7 +62,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040121
+Release:      20040124
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -131,6 +131,7 @@ Release:      20040121
 %option       with_mod_php_mbstring     no
 %option       with_mod_php_pear         no
 %option       with_mod_php_exif         no
+%option       with_mod_php_iconv        no
 
 #   package options (optional PHP3 specific settings; requires "with_mod_php3")
 %option       with_mod_php3_ftp         no
@@ -327,6 +328,10 @@ PreReq:       snmp
 %if "%{with_mod_php_odbc}" == "yes"
 BuildPreReq:  unixodbc
 PreReq:       unixodbc
+%endif
+%if "%{with_mod_php_iconv}" == "yes"
+BuildPreReq:  libiconv
+PreReq:       libiconv
 %endif
 %endif
 %if "%{with_mod_php3}" == "yes"
@@ -690,6 +695,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_exif}" == "yes"
           --with-exif \
+%endif
+%if "%{with_mod_php_iconv}" == "yes"
+          --with-iconv=%{l_prefix} \
 %endif
 %if "%{with_mod_php_pear}" == "yes"
           --enable-cli \
