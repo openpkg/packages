@@ -31,7 +31,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        FTP
 License:      GPL
-Version:      2.4.6
+Version:      2.4.7
 Release:      20011121.0
 
 #   list of sources
