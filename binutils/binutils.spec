@@ -75,16 +75,11 @@ AutoReqProv:  no
         *-linux*   ) CFLAGS="$CFLAGS -DOPENPKG_OS_LINUX"   ;;
         *-solaris* ) CFLAGS="$CFLAGS -DOPENPKG_OS_SOLARIS" ;;
     esac
-
-    #   override host type for specific platforms
+    opts="--prefix=%{l_prefix}"
     case "%{l_target}" in
-        *-darwin*  ) host="--host=powerpc-apple-macos" ;;
-        *          ) ;;
+        *-darwin* ) opts="$opts --host=powerpc-apple-macos" ;;
     esac
-
-    ./configure \
-        --prefix=%{l_prefix} \
-        $host
+    ./configure $opts
     %{l_make} %{l_mflags}
 
 %install
