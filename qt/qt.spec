@@ -104,7 +104,7 @@ AutoReqProv:  no
     esac
 
     #   put in proper search paths for dynamic libraries
-    rflags=`echo $LDFLAGS | %{l_shtool} subst \
+    rflags=`echo '%{l_ldflags}' | %{l_shtool} subst \
         -e 's;%{l_prefix}/lib;%{l_prefix}/lib/qtdyn;g' \
         -e 's;-L;-R;g'`
 
