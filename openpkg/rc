@@ -139,9 +139,6 @@ if [ $i -eq 10 ]; then
     exit 1
 fi
 declare -r tmpdir
-TMPDIR_ORIG="$TMPDIR"
-TMPDIR="$tmpdir"
-export TMPDIR
 trap "trap - EXIT INT ABRT QUIT TERM; rm -rf $tmpdir >/dev/null 2>&1 || true" EXIT INT ABRT QUIT TERM
 
 #   determine reasonable temporary files
@@ -587,7 +584,6 @@ for cmd in $cmds; do
             MANPATH="$MANPATH" \
             INFOPATH="$INFOPATH" \
             LD_LIBRARY_PATH="$LD_LIBRARY_PATH" \
-            TMPDIR="$TMPDIR_ORIG" \
             $bash --norc --noprofile --posix \
             $tmpfile >$outfile 2>/dev/null
         cp $outfile $tmpfile

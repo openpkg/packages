@@ -2,6 +2,7 @@
 2003
 ====
 
+20030727 rc: do not export TMPDIR at all, it causes problems for applications once the directory is gone
 20030721 rc: do not use TMPDIR -- instead use hard-coded /tmp
 20030719 openpkg.boot: try to make build environment more sane by setting umask and unsetting some strange aliases
 20030718 rc.func: opXXX replaced by rcXXX; add rc(8) manual page; add pod2man.sh; fix perl/ warnings under building
