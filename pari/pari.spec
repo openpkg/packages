@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20040621
 
 #   list of sources
 Source0:      http://pari.math.u-bordeaux.fr/download/pari-%{version}.tgz
@@ -75,6 +75,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^\(install:.*\) install-doc \(.*\);\1 \2;' \
         config/Makefile.SH
+    %{l_shtool} subst \
+        -e 's;}; double y=log2(10)};' \
+        config/has_exp2.c
 
 %build
     #   FIXME: mlelstv: doesn't take advantage of asm kernel (broken on Solaris)
