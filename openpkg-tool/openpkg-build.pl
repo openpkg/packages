@@ -1670,8 +1670,8 @@ sub build_list ($$) {
 
     %keep = map { $_ => 1 } @keeps;
     @bonly = reverse grep {
-               !$keep{$_} && !$env->{installed}->{$_->{name}}->{vs($_)};
-             } @targets;
+        !$keep{$_} && !$env->{installed}->{$_->{name}}
+    } @targets;
 
     return (\@targets, \@bonly, \@conflicts);
 }
