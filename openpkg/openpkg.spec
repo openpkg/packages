@@ -577,7 +577,7 @@ Provides:     openpkg = 1.3.1-1.3.1
     ) || exit $?
 
     #   display verbosity header
-    set +x; VERBOSE "BUILD: Build cURL (URL Fetching Tool)"
+    set +x; VERBOSE "BUILD: Build OSSP uuid (UUID Generation Tool)"
 
     #   build OSSP uuid tool
     ( cd uuid-%{V_uuid}
@@ -589,6 +589,9 @@ Provides:     openpkg = 1.3.1-1.3.1
       ${l_make} || exit $?
       ( mv uuid ..; ${l_make} clean || true; mv ../uuid . ) || exit $?
     ) || exit $?
+
+    #   display verbosity header
+    set +x; VERBOSE "BUILD: Build cURL (URL Fetching Tool)"
 
     #   build cURL tool
     ( cd curl-%{V_curl}
