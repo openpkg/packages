@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_net_daemon            0.36
+%define       V_net_daemon            0.37
 %define       V_net_server            0.84
 %define       V_net_ext               1.011
 %define       V_libnet                1.12
@@ -45,8 +45,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020717
-Release:      20020717
+Version:      20020821
+Release:      20020821
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-%{V_net_daemon}.tar.gz
