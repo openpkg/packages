@@ -30,7 +30,7 @@
 %define       V_libnet                1.16
 %define       V_net_netmask           1.9002
 %define       V_net_ftp_common        2.9
-%define       V_net_snmp              4.1.0
+%define       V_net_snmp              4.1.1
 %define       V_net_tftp              0.16
 %define       V_net_telnet            3.03
 %define       V_net_telnet_cisco      1.10
@@ -48,8 +48,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030704
-Release:      20030704
+Version:      20030910
+Release:      20030910
 
 #   package options
 %option       with_curl   no
