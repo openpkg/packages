@@ -61,6 +61,20 @@ AutoReqProv:  no
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/include/Dt \
+        $RPM_BUILD_ROOT%{l_prefix}/include/Mrm \
+        $RPM_BUILD_ROOT%{l_prefix}/include/Xm \
+        $RPM_BUILD_ROOT%{l_prefix}/include/uil \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/X11/app-defaults \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/X11/config \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/X11/mwm \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man3 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man5
+
     ./configure \
         --prefix=%{l_prefix} \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
@@ -74,6 +88,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/LessTif
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
