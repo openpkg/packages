@@ -61,7 +61,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040127
+Release:      20040130
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -132,7 +132,7 @@ Release:      20040127
 %option       with_mod_php_iconv        no
 
 #   package options (braindead ones only)
-%option       with_gdbm_ndbm            no
+%option       with_gdbm_ndbm            yes
 %option       with_shared_core          no
 %option       with_shared_chain         no
 

@@ -33,10 +33,10 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      LGPL
 Version:      1.8.3
-Release:      20040126
+Release:      20040130
 
 #   package options
-%option       with_ndbm    no
+%option       with_ndbm    yes
 %option       with_nofsync no
 
 #   list of sources
