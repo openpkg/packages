@@ -33,41 +33,10 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      Artistic or GPL
 Version:      5.6.1
-Release:      20020502
+Release:      20020510
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/%{name}-%{version}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/CGI/CGI.pm-2.81.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-6.1.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Date/TimeDate-1.10.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Date/DateManip-5.40.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-2.27.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Parse/Parse-RecDescent-1.80.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/HTML/HTML-Parser-3.26.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-0.36.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Net/Net-Server-0.82.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/Net/Net-ext-1.011.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/Net/libnet-1.11.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/URI/URI-1.18.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-0.98.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/Time/Time-HiRes-01.20.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/MIME/MIME-tools-5.411.tar.gz 
-Source16:     http://www.cpan.org/modules/by-module/MIME/MIME-Base64-2.12.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/Digest/Digest-MD5-2.19.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/WWW/libwww-perl-5.64.tar.gz
-Source19:     http://www.cpan.org/modules/by-module/Image/Image-Info-1.09.tar.gz
-Source20:     http://www.cpan.org/modules/by-module/Alias/Alias-2.32.tar.gz
-Source21:     http://www.cpan.org/modules/by-module/Archive/Archive-Tar-0.22.tar.gz
-Source22:     http://www.cpan.org/modules/by-module/Expect/Expect-1.12.tar.gz
-Source23:     http://www.cpan.org/modules/by-module/IPC/IPC-Shareable-0.60.tar.gz
-Source24:     http://www.cpan.org/modules/by-module/Image/Image-Size-2.96.tar.gz
-Source25:     http://www.cpan.org/modules/by-module/Inline/Inline-0.43.tar.gz
-Source26:     http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-0.78.tar.gz
-Source27:     http://www.cpan.org/modules/by-module/Set/Set-Scalar-1.16.tar.gz
-Source28:     http://www.cpan.org/modules/by-module/Mail/MailTools-1.44.tar.gz
-Source29:     http://www.cpan.org/modules/by-module/Date/Date-Calc-5.0.tar.gz
-Source30:     http://www.cpan.org/modules/by-module/File/File-Tail-0.98.tar.gz
-Source31:     http://www.cpan.org/modules/by-module/Net/Net-Netmask-1.9002.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -107,10 +76,8 @@ AutoReqProv:  no
                 v=`/usr/bin/dpkg -l binutils | grep binutils | awk '{ print $3; }'`
             elif [ -f /etc/redhat-release ]; then
                 v=`/bin/rpm -q --qf '%{VERSION}' binutils`
-            elif [ -f /etc/SuSE-release ]; then
-                v=`/bin/rpm -q --qf '%{VERSION}' binutils`
             else
-                v=`(ld --version | grep "^GNU ld " | sed -e 's;^GNU ld ;;') 2>/dev/null`
+                v=`(rpm -q --qf '%{VERSION}' binutils) 2>/dev/null`
             fi
             case "$v" in
                 2.1[1-9].* ) ;;
@@ -143,6 +110,7 @@ AutoReqProv:  no
     #   post-adjustments to installation tree
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/perl%{version}
 
+# FIXME Remove the following lines maybe, due to modules relocation
     #   re-adjust configuration for installation of modules
     $RPM_BUILD_ROOT%{l_prefix}/bin/perl \
         -pi.orig \
@@ -150,6 +118,7 @@ AutoReqProv:  no
         -e "s:([\"'])%{l_prefix}([\"']):\$1$RPM_BUILD_ROOT%{l_prefix}\$2:g;" \
         $RPM_BUILD_ROOT%{l_prefix}/lib/perl5/%{version}/*/Config.pm
 
+# FIXME Remove the following lines maybe, due to modules relocation
     #   create a wrapper script which finds the includes
     eval `grep "^archname=" $RPM_BUILD_ROOT%{l_prefix}/lib/perl5/%{version}/*/Config.pm`
     perl=$RPM_BUILD_ROOT/perl
@@ -163,56 +132,8 @@ AutoReqProv:  no
     echo " \"\$@\"" >>$perl
     chmod a+x $perl
 
-    #   add additional third-party modules
-    rm -rf $RPM_BUILD_DIR/%{name}-%{version}-modules
-    mkdir $RPM_BUILD_DIR/%{name}-%{version}-modules
-    cd $RPM_BUILD_DIR/%{name}-%{version}-modules
-    for mod in \
-        CGI.pm-2.81.tar.gz \
-        Bit-Vector-6.1.tar.gz \
-        Set-Scalar-1.16.tar.gz \
-        TimeDate-1.10.tar.gz \
-        DateManip-5.40.tar.gz \
-        Config-IniFiles-2.27.tar.gz \
-        Parse-RecDescent-1.80.tar.gz \
-        Net-Daemon-0.36.tar.gz \
-        Net-Server-0.82.tar.gz \
-        Net-ext-1.011.tar.gz \
-        libnet-1.11.tar.gz \
-        Unix-Syslog-0.98.tar.gz \
-        Time-HiRes-01.20.tar.gz \
-        Digest-MD5-2.19.tar.gz \
-        HTML-Parser-3.26.tar.gz \
-        URI-1.18.tar.gz \
-        MIME-tools-5.411.tar.gz \
-        MIME-Base64-2.12.tar.gz \
-        libwww-perl-5.64.tar.gz \
-        Image-Info-1.09.tar.gz \
-        Image-Size-2.96.tar.gz \
-        Alias-2.32.tar.gz \
-        Archive-Tar-0.22.tar.gz \
-        Expect-1.12.tar.gz \
-        IPC-Shareable-0.60.tar.gz \
-        Inline-0.43.tar.gz \
-        Mail-Sendmail-0.78.tar.gz \
-        MailTools-1.44.tar.gz \
-        Date-Calc-5.0.tar.gz \
-        File-Tail-0.98.tar.gz \
-        Net-Netmask-1.9002.tar.gz; \
-    do
-        %{l_gzip} -dc $RPM_SOURCE_DIR/$mod | %{l_tar} xf -
-        dir=`echo "$mod" | sed -e 's;\.tar\.gz$;;'`
-        cd $dir
-        chmod -R u+rw .
-        cp Makefile.PL Makefile.PL.orig
-        sed -e "s:\$^X:'$perl':g" <Makefile.PL.orig >Makefile.PL
-        $perl Makefile.PL PREFIX="$RPM_BUILD_ROOT%{l_prefix}" PERL=$perl FULLPERL=$perl </dev/null
-        %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
-        %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
-        cd ..
-    done
-    cd $RPM_BUILD_DIR
 
+# FIXME Remove the following lines maybe, due to modules relocation
     #   re-adjust configuration as mentioned in Perl's INSTALL document
     $perl -pi.orig -e "s:$RPM_BUILD_ROOT%{l_prefix}:%{l_prefix}:g" \
         $RPM_BUILD_ROOT%{l_prefix}/lib/perl5/%{version}/*/Config.pm \
@@ -229,5 +150,6 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+# FIXME Remove the following line maybe, due to modules relocation
     rm -rf $RPM_BUILD_DIR/%{name}-%{version}-modules
 
