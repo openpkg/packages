@@ -34,13 +34,13 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      0.3.8
-Release:      20040207
+Release:      20040608
 
 #   package options
 %option       with_fsl yes
 
 #   list of sources
-Source0:      http://www.toontown.org/pub/teapop/teapop-%{version}.tar.gz
+Source0:      ftp://ftp.toontown.org/pub/teapop/teapop-%{version}.tar.gz
 Source1:      rc.teapop
 Source2:      fsl.teapop
 
@@ -59,14 +59,14 @@ Provides:     POP
 Conflicts:    qpopper
 
 %description
-    Teapop is an RFC1939 and RFC2449 compliant POP3-server, which is quickly
-    gaining world-wide recognition. With its flexible virtual domain support,
-    Teapop distinguishes itself from other POP3-servers.
+    Teapop is an RFC1939 and RFC2449 compliant POP3-server, which is
+    quickly gaining world-wide recognition. With its flexible virtual
+    domain support, Teapop distinguishes itself from other POP3-servers.
 
 %track
     prog teapop = {
         version   = %{version}
-        url       = ftp://www.toontown.org/pub/teapop/
+        url       = ftp://ftp.toontown.org/pub/teapop/
         regex     = teapop-(__VER__)\.tar\.gz
     }
 
