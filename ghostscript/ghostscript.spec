@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20030528
+Release:      20030708
 
 #   package options
 %option       with_x11     yes
@@ -68,11 +68,12 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Ghostscript is an interpreter for the PostScript language, with the ability to
-    convert PostScript language files to many raster formats, view them on
-    displays, and print them on printers that don't have PostScript
-    language capability built in. It also works with Portable Document Format
-    files (PDF), providing the same set of functionality as with PostScript.
+    Ghostscript is an interpreter for the PostScript language, with the
+    ability to convert PostScript language files to many raster formats,
+    view them on displays, and print them on printers that don't have
+    PostScript language capability built in. It also works with Portable
+    Document Format files (PDF), providing the same set of functionality
+    as with PostScript.
 
 %prep
     %setup0 -q -c
