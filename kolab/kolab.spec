@@ -63,7 +63,7 @@ PreReq:       postfix >= 2.0.16-20031028, postfix::with_ldap = yes, postfix::wit
 PreReq:       imapd >= 2.2.3-20040202, imapd::with_group = yes
 PreReq:       apache >= 1.3.29-20031124, apache::with_gdbm_ndbm = yes, apache::with_mod_auth_ldap = yes, apache::with_mod_dav = yes, apache::with_mod_php = yes, apache::with_mod_php_gdbm = yes, apache::with_mod_php_gettext = yes, apache::with_mod_php_imap = yes, apache::with_mod_php_openldap = yes, apache::with_mod_php_xml = yes, apache::with_mod_php_pear = yes, apache::with_mod_ssl = yes
 %if "%{with_cf}" == "yes"
-PreReq:       perl-kolab
+PreReq:       perl-kolab, perl-db
 %endif
 AutoReq:      no
 AutoReqProv:  no
