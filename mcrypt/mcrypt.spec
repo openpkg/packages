@@ -26,17 +26,17 @@
 #   package information
 Name:         mcrypt
 Summary:      Cryptography Algorithm Utility
-URL:          http://mcrypt.hellug.gr/
+URL:          http://mcrypt.sourceforge.net/
 Vendor:       Nikos Mavroyanopoulos
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      2.6.4
-Release:      20030707
+Release:      20030917
 
 #   list of sources
-Source0:      ftp://mcrypt.hellug.gr/pub/crypto/mcrypt/mcrypt-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
