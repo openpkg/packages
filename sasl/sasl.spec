@@ -42,6 +42,8 @@ Release:      20040714
 %option       with_login  no
 %option       with_ldap   no
 %option       with_mysql  no
+%option       with_pgsql  no
+%option       with_sqlite no
 %option       with_ntlm   no
 
 #   list of sources
@@ -73,6 +75,14 @@ PreReq:       openldap
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
+%endif
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
+%endif
+%if "%{with_sqlite}" == "yes"
+BuildPreReq:  sqlite
+PreReq:       sqlite
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -165,11 +175,23 @@ AutoReqProv:  no
 %else
         --without-ldap \
 %endif
-%if "%{with_mysql}" == "yes"
+%if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes" || "%{with_pgsql}" == "yes"
         --enable-sql \
+%if "%{with_mysql}" == "yes"
         --with-mysql=%{l_prefix} \
 %else
         --without-mysql \
+%endif
+%if "%{with_pgsql}" == "yes"
+        --with-pgsql=%{l_prefix} \
+%else
+        --without-pgsql \
+%endif
+%if "%{with_sqlite}" == "yes"
+        --with-sqlite=%{l_prefix} \
+%else
+        --without-sqlite \
+%endif
 %endif
 %if "%{with_ntlm}" == "yes"
         --enable-ntlm \
