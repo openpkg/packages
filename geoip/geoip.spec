@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_api_c   1.2.2
+%define       V_api_c   1.3.0
 %define       V_api_pl  1.21
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      %{V_api_c}
-Release:      20030912
+Release:      20030929
 
 #   package options
 %option       with_perl   no
@@ -45,6 +45,7 @@ Release:      20030912
 #   list of sources
 Source0:      http://www.maxmind.com/download/geoip/api/c/GeoIP-%{V_api_c}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Geo/Geo-IP-%{V_api_pl}.tar.gz
+Patch0:       geoip.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n GeoIP-%{V_api_c}
+    %patch -p0
 %if "%{with_perl}" == "yes"
     %setup -q -D -T -a 1 -n GeoIP-%{V_api_c}
 %endif
