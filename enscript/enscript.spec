@@ -33,11 +33,12 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      1.6.1
-Release:      20041011
+Version:      1.6.3
+Release:      20050205
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/pub/gnu/enscript/enscript-%{version}.tar.gz
+Source0:      http://people.ssh.fi/mtr/genscript/enscript-%{version}.tar.gz
+Patch0:       enscript.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,20 +58,15 @@ AutoReqProv:  no
 
 %track
     prog enscript = {
+        comment   = "rse: 1.6.4 slightly broken"
         version   = %{version}
-        url       = ftp://ftp.gnu.org/pub/gnu/enscript/
-        regex     = enscript-(__VER__)\.tar\.gz
+        url       = http://www.iki.fi/mtr/genscript/
+        regex     = enscript-(\d+\.6\.[5-9]|\d+\.[7-9]\.\d+)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;$(sysconfdir);$(DESTDIR)$(sysconfdir);g' \
-        lib/Makefile.in
-    %{l_shtool} subst \
-        -e 's;mkinstalldirs $(datadir);mkinstalldirs $(DESTDIR)$(datadir);g' \
-        -e 's;enscript.st $(datadir);enscript.st $(DESTDIR)$(datadir);g' \
-        states/Makefile.in
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -89,6 +85,7 @@ AutoReqProv:  no
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
         DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/enscript/*'
