@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      3.7.0
-Release:      20041022
+Version:      3.7.1
+Release:      20041222
 
 #   list of sources
 Source0:      ftp://ftp.remotesensing.org/pub/libtiff/tiff-%{version}.tar.gz
@@ -85,9 +85,9 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags -O} install DESTDIR=$RPM_BUILD_ROOT
     ( cd $RPM_BUILD_ROOT%{l_prefix}/man/man3
-      for manpage in *.3t; do
-          base=`echo $manpage | sed -e 's;\.3t$;;'`
-          mv $base.3t $base.3
+      for manpage in *.3tiff; do
+          base=`echo $manpage | sed -e 's;\.3tiff$;;'`
+          mv $base.3tiff $base.3
       done
     ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
