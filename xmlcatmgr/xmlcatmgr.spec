@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist 2.1
-%define       V_opkg 2.1
+%define       V_dist 2.2
+%define       V_opkg 2.2
 
 #   package information
 Name:         xmlcatmgr
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SGML
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040503
+Release:      20040902
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/xmlcatmgr/xmlcatmgr-%{V_dist}.tar.gz
@@ -69,20 +69,15 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    sh ./configure.sh \
-        -p %{l_prefix} \
-        -c %{l_prefix}/share/sgml/catalog.xml
-    sh ./make.sh
+    ./configure \
+        --prefix=%{l_prefix} \
+        --exec-prefix=%{l_prefix}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -s -m 755 \
-        work/xmlcatmgr $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        work/xmlcatmgr.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_make} %{l_mflags} DESTDIR=$RPM_BUILD_ROOT install
+    rm -rf $RPM_BUILD_ROOT/%{l_prefix}/share
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
