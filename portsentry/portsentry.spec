@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Security
 License:      Open Source
 Version:      1.1
-Release:      20040203
+Release:      20040206
 
 #   package options
 %option       with_fsl  yes
@@ -94,8 +94,9 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
-        LDFLAGS="%{l_fsl_ldflags}" \
-        LIBS="%{l_fsl_libs}" \
+%if "%{with_fsl}" == "yes"
+        LIBS="%{l_fsl_ldflags} %{l_fsl_libs}" \
+%endif
         $os
 
 %install
