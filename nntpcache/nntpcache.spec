@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        News
 License:      BSD
-Version:      3.0.0b1
-Release:      20020330
+Version:      3.0.0b2
+Release:      20020404
 
 #   list of sources
 Source0:      ftp://ftp.nntpcache.org/pub/nntpcache/nntpcache-%{version}.tar.gz
