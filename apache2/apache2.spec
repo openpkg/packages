@@ -72,10 +72,10 @@ Conflicts:    apache, apr
     %setup -q -n httpd-%{version}
     %patch -p0
     %{l_shtool} subst \
-        -e 's;^\(PROGRAM_LDADD.*$\);\1 -liconv;' \
+        -e 's;^\(PROGRAM_LDADD.*\)$;\1 -liconv;' \
         Makefile.in support/Makefile.in
     %{l_shtool} subst \
-        -e 's;^\(APRUTIL_LIBS.*$\);\1 -liconv;' \
+        -e 's;^\(APRUTIL_LIBS.*\)$;\1 -liconv;' \
         srclib/apr-util/Makefile
 
 %build
