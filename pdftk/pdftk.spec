@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      1.12
-Release:      20041109
+Release:      20041207
 
 #   list of sources
 Source0:      http://www.pdfhacks.com/pdftk/pdftk-%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog pdftk = {
         version   = %{version}
         url       = http://www.accesspdf.com/pdftk/
-        regex     = pdftk-(__VER__)\.tar\.gz
+        regex     = Latest\s+Version:\s+(__VER__)
     }
 
 %prep

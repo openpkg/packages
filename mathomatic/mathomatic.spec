@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      Open Source
 Version:      11.5c
-Release:      20041129
+Release:      20041207
 
 #   list of sources
 Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tgz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog mathomatic = {
         version   = %{version}
-        url       = http://www.lightlink.com/computer/math/
+        url       = http://mathomatic.orgserve.de/math/
         regex     = changes\.txt">"(__VER__)"</a>
     }
 

@@ -53,7 +53,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041203
+Release:      20041207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
@@ -179,7 +179,7 @@ AutoReqProv:  no
     prog perl-parse:OGDL = {
         version   = %{V_ogdl}
         url       = http://prdownloads.sourceforge.net/ogdl/
-        regex     = ogdltools-(__VER__)\.tgz
+        regex     = ogdlutils-(__VER__)\.tgz
     }
 
 %prep
