@@ -27,6 +27,7 @@
 #   FIXME: rse: mysql database initialization must be debugged
 #   FIXME: rse: whois database data initial loading from RIPE NCC ftp service snapshots?
 #   FIXME: rse: whois database data periodic updating from RIPE NCC
+#   FIXME: ms:  on ripe.config.sample line 579, depends on GnuPG?
 
 #   package information
 Name:         ripe-dbase
@@ -38,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20031215
+Release:      20031216
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/ripe/dbase/software/ripe-dbase-%{version}.tar.gz
@@ -67,6 +68,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;^RIPADMIN sqlhost,3306,dbuser,dbpsw,RIPADMIN;RIPADMIN localhost,3306,root,pwd,RIPADMIN;' \
+        conf/rip.conf.sample
 
 %build
     CC="%{l_cc}" \
