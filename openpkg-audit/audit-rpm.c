@@ -23,10 +23,9 @@
 **  SUCH DAMAGE.
 */
 
-/*  This is a small OpenPKG RPM command wrapper which provides minimal
-    auditing/logging possibilities to an OpenPKG instance by writing
-    a <prefix>/RPM/DB/Audit logfile containing the RPM commands which
-    actually led to a RPM database change. */
+/*  This OpenPKG RPM command wrapper provides minimal auditing/logging
+    capabilities to an OpenPKG instance by writing a logfile containing
+    all the RPM commands which actually led to a RPM database change.   */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -198,7 +197,7 @@ int main(int argc, char *argv[])
     argv2[j++] = NULL;
 
     /* determine whether access to the RPM database is possible
-       and it not, short-circuit processing */
+       and if not, short-circuit processing */
     cp = mkstr(NULL, cpPrefix, "/", RPMDB_DIR, "/", RPMDB_files[0], NULL);
     if (access(cp, R_OK|W_OK) != 0) {
         /* pass-through execution to real OpenPKG RPM command */
@@ -246,8 +245,9 @@ int main(int argc, char *argv[])
     /* determine command */
     cpCmd = mkstra(" ", &argv2[1]);
 
-    /* optionally give up any root privileges to make sure
-       the file is written with the OpenPKG RPM database user/group */
+    /* drop excessive root privileges making sure the logfile is owned
+       by musr/mgrp and receives exactly the permissions of the RPM DB.
+       In case we are already musr/mgrp the setuid(2) calls are noops.  */
     cp = mkstr(NULL, cpPrefix, "/", RPMDB_DIR, "/", RPMDB_files[0], NULL);
     if (stat(cp, &sb) < 0)
         die("unable to stat the RPM database file %s", cp);
@@ -274,6 +274,6 @@ int main(int argc, char *argv[])
     free(argv2);
     free(cpCmd);
 
-    exit(0);
+    exit(rv);
 }
 
