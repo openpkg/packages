@@ -29,18 +29,10 @@
 %define       V_long         3.2.1
 
 #   package options
-%ifndef       with_cxx
-%define       with_cxx       yes
-%endif
-%ifndef       with_optimize
-%define       with_optimize  yes
-%endif
-%ifndef       with_binutils
-%define       with_binutils  %(if [ -f %{SOURCE gcc.sh} ]; then sh %{SOURCE gcc.sh} require-binutils %{l_target}; else echo "no"; fi)
-%endif
-%ifndef       with_threads
-%define       with_threads   yes
-%endif
+%option       with_cxx       yes
+%option       with_optimize  yes
+%option       with_binutils  yes
+%option       with_threads   yes
 
 #   package information
 Name:         gcc
@@ -52,18 +44,17 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_short}
-Release:      20021125
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_long}/gcc-%{V_long}.tar.bz2
-Source1:      gcc.sh
 Patch0:       gcc.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021230, make
+PreReq:       OpenPKG, openpkg >= 20021230
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.13
 PreReq:       binutils >= 2.13
@@ -75,11 +66,7 @@ AutoReqProv:  no
     The GNU Compiler Collection (GCC) provides a standard conforming and
     highly portable ISO C and ISO C++ compiler.
 
-    Options:
-    --define 'with_cxx %{with_cxx}'
-    --define 'with_optimize %{with_optimize}'
-    --define 'with_binutils %{with_binutils}'
-    --define 'with_threads %{with_threads}'
+    %options -p13
 
 %prep
     %setup -q -n gcc-%{V_long}
