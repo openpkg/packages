@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_v2  2.8.15
-%define       V_v3  3.0.4
+%define       V_v3  3.0.5
 
 #   package information
 Name:         sqlite
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v2}
-Release:      20040809
+Release:      20040830
 
 #   package options
 %option       with_utf8            no
