@@ -26,7 +26,7 @@
 #   package information
 Name:         pcre
 Summary:      Perl Compatible Regular Expressions
-URL:          ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/
+URL:          http://www.pcre.org/
 Vendor:       Philip Hazel
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
