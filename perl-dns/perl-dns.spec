@@ -25,7 +25,7 @@
 
 #   versions of individual parts
 %define       V_perl                  5.8.3
-%define       V_net_dns               0.45
+%define       V_net_dns               0.46
 
 #   package information
 Name:         perl-dns
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040218
+Release:      20040221
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-DNS-%{V_net_dns}.tar.gz
