@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Games
 License:      GPL
-Version:      0.88
-Release:      20041111
+Version:      0.89
+Release:      20041207
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog xmame = {
         version   = %{version}
-        url       = http://x.mame.net/xmame-doc-7.html
+        url       = http://x.mame.net/xmame-doc-6.html
         regex     = xmame-(__VER__)\.tar\.bz2
     }
 
