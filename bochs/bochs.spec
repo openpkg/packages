@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Misc
 License:      LGPL
 Version:      2.1.1
-Release:      20040920
+Release:      20041011
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
@@ -73,11 +73,6 @@ AutoReqProv:  no
     #   remove CVS sub-directories because they would be
     #   picked up by "make install" later.
     find . -type d -name CVS -print | xargs rm -rf
-
-    #   fix non-standard initializers
-    %{l_shtool} subst \
-        -e 's;{ *0, *{ *\(&[^ ]*\) *} *};{ 0, \1 };' \
-        cpu/fetchdecode.cc
 
 %build
     #   make sure Bochs find the global configuration
@@ -128,8 +123,6 @@ AutoReqProv:  no
     ( cd $RPM_BUILD_ROOT%{l_prefix}/share/bochs
       rm -f install-x11-fonts test-x11-fonts
       mkdir fonts
-      mv vga.pcf fonts/
-      %{l_gzip} -9 fonts/vga.pcf
       x11_bindir=`%{l_rc} --query x11_bindir`
       $x11_bindir/mkfontdir fonts
     ) || exit $?
