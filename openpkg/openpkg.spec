@@ -914,12 +914,6 @@ Provides:     openpkg = 1.3.1-1.3.1
     cp $shtool $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/shtool
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/shtool
 
-    #   install GNU config scripts
-    cp `SOURCE config.guess` $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/
-    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/config.guess
-    cp `SOURCE config.sub` $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/
-    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/config.sub
-
     #   display verbosity header
     set +x; VERBOSE "INSTALL: Install Configuration Files"
 
@@ -1077,8 +1071,6 @@ Provides:     openpkg = 1.3.1-1.3.1
     %dir %{l_prefix}/lib/openpkg
     %{l_prefix}/lib/openpkg/bash
     %{l_prefix}/lib/openpkg/bzip2
-    %{l_prefix}/lib/openpkg/config.guess
-    %{l_prefix}/lib/openpkg/config.sub
     %{l_prefix}/lib/openpkg/uuid
     %{l_prefix}/lib/openpkg/uuid.sh
     %{l_prefix}/lib/openpkg/curl

@@ -2,6 +2,7 @@
 2004
 ====
 
+20040216 config.{guess,sub} scripts are no longer installed
 20040216 fixed --tag processing in bootstrapping situation
 20040216 upgraded to OSSP uuid 1.0.0
 20040214 use sane build environment already in pre-expanded sanity checking macros
