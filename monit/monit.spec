@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      4.3
-Release:      20040821
+Version:      4.4
+Release:      20040924
 
 #   package options
 %option       with_fsl   yes
@@ -95,12 +95,6 @@ AutoReqProv:  no
             libs="-lkstat"
             ;;
     esac
-    flags=""
-    case "%{l_platform -t}" in
-        *-freebsd5* )
-            flags="--without-resource"
-            ;;
-    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags} $cppflags" \
@@ -111,11 +105,10 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
 %if "%{with_ssl}" == "yes"
         --with-ssl \
-        --with-ssl-dir=%{l_prefix} \
+        --with-ssl-dir=%{l_prefix}
 %else
-        --without-ssl \
+        --without-ssl
 %endif
-        $flags
 
     #   build program
     %{l_make} %{l_mflags -O}
