@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Shell
 License:      BSD-style
-Version:      4.0.4
-Release:      20020416
+Version:      4.0.5
+Release:      20020809
 
 #   list of sources
 Source0:      ftp://ftp.zsh.org/pub/zsh/zsh-%{version}.tar.bz2
