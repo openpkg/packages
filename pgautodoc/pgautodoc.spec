@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      BSD
-Version:      1.12
-Release:      20030813
+Version:      1.20
+Release:      20031103
 
 #   list of sources
 Source0:      http://www.rbt.ca/autodoc/binaries/postgresql_autodoc-%{version}.tar.gz
