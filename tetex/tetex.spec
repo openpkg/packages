@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20040920
+Release:      20041230
 
 #   package options
 %option       with_x11  no
@@ -251,6 +251,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/share/texmf/dvipdfm/config/config' \
         '%config %{l_prefix}/share/texmf/dvips/config/config.ps' \
         '%config %{l_prefix}/share/texmf/metafont/misc/modes.mf' \
         '%config %{l_prefix}/share/texmf/pdftex/config/pdftex.cfg' \
