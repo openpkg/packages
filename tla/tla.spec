@@ -34,10 +34,11 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      1.2
-Release:      20040227
+Release:      20040416
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gnu-arch/tla-%{version}.tar.gz
+Patch0:       tla.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     ( cd src/
