@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_text_template                1.43
+%define       V_text_template                1.44
 %define       V_text_wrapper                 1.000
 %define       V_text_autoformat              1.10
 %define       V_text_quoted                  1.2
@@ -39,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030417
-Release:      20030417
+Version:      20030430
+Release:      20030430
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Text/Text-Template-%{V_text_template}.tar.gz
