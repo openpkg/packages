@@ -25,7 +25,7 @@
 
 #   package information
 Name:         editline
-Summary:      Line Editiong Library
+Summary:      Line Editing Library
 URL:          http://www.editline.org/
 Vendor:       Rich Salz
 Packager:     The OpenPKG Project
