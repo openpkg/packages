@@ -33,30 +33,40 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Apache/BSD
 Version:      0.37.0
-Release:      20040125
+Release:      20040201
+
+#   package options
+%option       with_cvs2svn  yes
 
 #   list of sources
 Source0:      http://subversion.tigris.org/tarballs/subversion-%{version}.tar.gz
+Source1:      http://svnbook.red-bean.com/book.pdf
+Source2:      rc.subversion
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030709, diffutils, make
 PreReq:       OpenPKG, openpkg >= 20030709, diffutils
-BuildPreReq:  libxml, db, openssl, zlib, apr
-PreReq:       libxml, db, openssl, zlib, apr
+BuildPreReq:  libxml, db, openssl, zlib
+PreReq:       libxml, db, openssl, zlib
+%if "%{with_cvs2svn}" == "yes"
+PreReq:       python
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Subversion is a new version control system that is a compelling
-    replacement for CVS. Currently this package only provides the
-    Subversion client.
+    replacement for CVS. Currently this package provides the Subversion
+    client and svnserve server. The Apache+WebDAV/DeltaV based
+    mod_dav_svn server is not included.
 
 %prep
     %setup -q
 
 %build
+    #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags libxml2 .}" \
@@ -67,11 +77,16 @@ AutoReqProv:  no
         --with-ssl \
         --with-zlib \
         --disable-shared
+
+    #   build package
     %{l_make} %{l_mflags}
 
 %install
+    #   install package
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
@@ -80,7 +95,53 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/*-config
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   install Subversion book
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/subversion
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE book.pdf} $RPM_BUILD_ROOT%{l_prefix}/share/subversion/
+
+    #   install Subversion Bash command completion
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/subversion
+    %{l_shtool} install -c -m 644 \
+        tools/client-side/bash_completion \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/subversion/subversion.bashrc
+
+%if "%{with_cvs2svn}" == "yes"
+    #   install cvs2svn(1) tool
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/rcsparse
+    ( echo "#!/bin/sh"
+      echo "PYTHONPATH=\"%{l_prefix}/libexec/subversion/cvs2svn\""
+      echo "export PYTHONPATH"
+      echo "%{l_prefix}/bin/python %{l_prefix}/libexec/subversion/cvs2svn/cvs2svn.py \${1+\"\$@\"}"
+    ) >cvs2svn
+    %{l_shtool} install -c -m 755 \
+        cvs2svn $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        tools/cvs2svn/cvs2svn.py \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/
+    %{l_shtool} install -c -m 644 \
+        tools/cvs2svn/rcsparse/*.py \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/rcsparse/
+    %{l_shtool} install -c -m 644 \
+        tools/cvs2svn/cvs2svn.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+%endif
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.subversion} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%doc %{l_prefix}/share/subversion/book.pdf'
 
 %files -f files
 
