@@ -42,7 +42,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030115
+Release:      20030117
 
 #   package options
 %option       with_native  yes
@@ -96,7 +96,7 @@ Provides:     JDK, JRE
     ( umask 022
       cd $RPM_BUILD_ROOT%{l_prefix}/libexec
       case "%{l_target}" in
-          ix86-freebsd4* )
+          ix86-freebsd4* | ix86-freebsd5* )
 %if "%{with_native}" == "yes"
               %{l_bzip2} -d -c %{SOURCE j2sdk-%{V_bsd_dist}-freebsd-ix86.tar.bz2} |\
                   %{l_tar} xf -

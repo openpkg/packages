@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030108
+Release:      20030117
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-linux-i586.bin
@@ -79,7 +79,7 @@ Provides:     JDK, JRE
     suppfile=""
     pkgdir=%{V_filesys}
     case "%{l_target}" in
-        ix86-linux2.[2-5]* | ix86-freebsd4* )
+        ix86-linux2.[2-5]* | ix86-freebsd4* | ix86-freebsd5* )
             pkgfile="j2sdk-%{V_sunjava}-linux-i586.bin"
             pkgdir="j2sdk%{V_filesys}"
             ;;
