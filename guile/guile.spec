@@ -33,10 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
 Version:      1.6.4
-Release:      20030422
+Release:      20030801
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
+Patch0:       guile.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,6 +53,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch
 
 %build
     opt="%{l_cflags -O}"
