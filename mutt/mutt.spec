@@ -24,7 +24,7 @@
 ##  
 
 #   version
-%define       V_mutt      1.3.24
+%define       V_mutt      1.3.25
 
 #   build options
 %define       with_comp   yes
@@ -40,7 +40,7 @@ Distribution: OpenPKG [REL]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20011201
+Release:      20020104
 
 #   list of sources
 Source0:      ftp://ftp.mutt.org/pub/mutt/mutt-%{V_mutt}i.tar.gz
