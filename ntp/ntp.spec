@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Network
 License:      BSD-style
 Version:      4.1.2
-Release:      20030723
+Release:      20030807
 
 #   package options
 %option       with_fsl  yes
