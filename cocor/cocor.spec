@@ -30,7 +30,7 @@
 #   package information
 Name:         cocor
 Summary:      LL(1) Recursive-Descent Compiler-Compiler
-URL:          http://cs.ru.ac.za/homes/cspt/cocor.htm
+URL:          http://www.scifac.ru.ac.za/coco/
 Vendor:       Hanspeter Mössenböck, Frankie Arzu
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -38,12 +38,12 @@ Class:        PLUS
 Group:        Compiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20040207
+Release:      20040409
 
 #   list of sources
-Source0:      ftp://cs.ru.ac.za/pub/coco/cocorc%{V_real}.tgz
-Source1:      ftp://cs.ru.ac.za/pub/coco/Coco.Paper.ps.Z
-Source2:      ftp://cs.ru.ac.za/pub/coco/Coco.Report.ps.Z
+Source0:      http://www.scifac.ru.ac.za/coco/cocorc%{V_real}.tgz
+Source1:      http://www.scifac.ru.ac.za/coco/Coco.Paper.ps.Z
+Source2:      http://www.scifac.ru.ac.za/coco/Coco.Report.ps.Z
 Source3:      cocor.sh
 
 #   build information
@@ -70,7 +70,7 @@ AutoReqProv:  no
 %track
     prog cocor = {
         version   = %{V_real}
-        url       = ftp://cs.ru.ac.za/pub/coco/
+        url       = http://www.scifac.ru.ac.za/coco/
         regex     = cocorc(__VER__)\.tgz
     }
 
