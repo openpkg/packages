@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.10.6
-Release:      20040813
+Release:      20041007
 
 #   package options
 %option       with_zlib    yes
@@ -133,6 +133,7 @@ AutoReqProv:  no
 %else
         --without-pcre \
 %endif
+        --without-krb5 \
         --disable-shared \
         --disable-static \
         --disable-ipv6
