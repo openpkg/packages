@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
-Version:      0.47
-Release:      20040217
+Version:      0.48.1
+Release:      20040406
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/synaptic/synaptic.pkg/%{version}/synaptic-%{version}.tar.gz
@@ -54,7 +54,6 @@ AutoReqProv:  no
 
 %track
     prog synaptic = {
-        comment   = "rse. savannah.nongnu.org partly down"
         version   = %{version}
         url       = http://savannah.nongnu.org/files/?group=synaptic
         regex     = synaptic-(__VER__)\.tar\.gz
@@ -69,7 +68,7 @@ AutoReqProv:  no
     touch help/C/html_timestamp
 
 %build
-    libs="`%{l_rpm_config} --libs`"
+    libs="`%{l_rpm_config} --ldflags --libs`"
     case "%{l_platform -t}" in
         *-freebsd4* ) libs="$libs -lc_r"     ;;
         *-freebsd5* ) libs="$libs -lpthread" ;;
