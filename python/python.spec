@@ -34,10 +34,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.3.4
-Release:      20041022
+Release:      20041109
 
 #   list of sources
-Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tgz
+Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tar.bz2
 Patch0:       python.patch
 
 #   build information
@@ -62,9 +62,9 @@ AutoReqProv:  no
     prog python = {
         version   = %{version}
         url       = ftp://ftp.python.org/pub/python/
-        regex     = (\d+\.\d+(\.\d+)*)
+        regex     = (\d+(\.\d+)*)
         url       = ftp://ftp.python.org/pub/python/__NEWVER__/
-        regex     = Python-(\d+\.\d+(\.\d+)*)\.tgz
+        regex     = Python-(\d+(\.\d+)*)\.tar\.bz2
     }
 
 %prep
