@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        System
 License:      MIT-style
 Version:      1.2.0
-Release:      20030710
+Release:      20030714
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -41,7 +41,7 @@ Release:      20030710
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/fsl/fsl-%{version}.tar.gz
 Source1:      rc.fsl
-Source2:      fsl.default
+Source2:      fsl.fsl
 
 #   build information
 Prefix:       %{l_prefix}
@@ -87,7 +87,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.default} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/fsl.fsl
+        %{SOURCE fsl.fsl} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/fsl
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la

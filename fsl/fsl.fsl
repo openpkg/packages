@@ -16,14 +16,14 @@ map debug   debug;
 
 #   default logging specification
 default (.+)/.+ q{
-    debug: 
+    debug:
     prefix(
-        prefix="%b %d %H:%M:%S <%L> $1[%P]: ", 
+        prefix="%b %d %H:%M:%S <%L> $1[%P]: ",
         timezone=local
-    ) -> 
+    ) ->
     file(
-        path="@l_prefix@/var/fsl/fsl.log", 
-        append=1, 
+        path="@l_prefix@/var/fsl/fsl.log",
+        append=1,
         perm=0644
     )
 };
