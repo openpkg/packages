@@ -37,6 +37,9 @@ Kwiki::Cache
 #Kwiki::Favorites
 #Kwiki::GuestBook
 #Kwiki::RecentChangesRSS
+#Kwiki::HomePagePreference
+#Kwiki::PageStats
+#Kwiki::Purple
 
 #   Additional WAFL Syntax Extensions
 #Kwiki::GoogleLink
@@ -48,6 +51,7 @@ Kwiki::Cache
 #Kwiki::Infobox
 #Kwiki::Backlinks
 #Kwiki::FetchRSS
+#Kwiki::CoolURI
 
 #   Additional Text Block Formatters
 #   (Kwiki::MindMap requires Kwiki::ConfigBlocks and GraphViz)
@@ -59,6 +63,7 @@ Kwiki::Cache
 #Kwiki::GDGraphGenerator
 #Kwiki::MindMap
 #Kwiki::VimMode
+#Kwiki::DatedAnnounce
 
 #   Optional Authorization Extensions
 #Kwiki::SpamWhitelist

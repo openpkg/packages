@@ -82,6 +82,12 @@
 %define       V_kwiki_foreignlinkglyphs     0.01
 %define       V_kwiki_backlinks             0.06
 %define       V_kwiki_fetchrss              0.06
+%define       V_kwiki_cooluri               0.04
+%define       V_kwiki_datedannounce         0.01
+%define       V_kwiki_homepagepreference    0.10
+%define       V_kwiki_pagestats             0.01
+%define       V_kwiki_purple                0.02
+%define       V_kwiki_test                  0.02
 
 #   package information
 Name:         kwiki
@@ -154,6 +160,12 @@ Source53:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-ForeignLinkGlyph
 Source54:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Backlinks-%{V_kwiki_backlinks}.tar.gz
 Source55:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-FetchRSS-%{V_kwiki_fetchrss}.tar.gz
 Source56:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Theme-Bluepole-%{V_kwiki_theme_bluepole}.tar.gz
+Source57:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-CoolURI-%{V_kwiki_cooluri}.tar.gz
+Source58:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-DatedAnnounce-%{V_kwiki_datedannounce}.tar.gz
+Source59:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-HomePagePreference-%{V_kwiki_homepagepreference}.tar.gz
+Source60:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-PageStats-%{V_kwiki_pagestats}.tar.gz
+Source61:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Purple-%{V_kwiki_purple}.tar.gz
+Source62:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Test-%{V_kwiki_test}.tar.gz
 Source100:    kwiki-apache.conf
 Source101:    kwiki-plugins.txt
 Source102:    kwiki-rules.wiki
@@ -458,10 +470,40 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Kwiki/
         regex     = Kwiki-FetchRSS-(__VER__)\.tar\.gz
     }
-    prog kwiki:Kwiki-Bluepole = {
+    prog kwiki:Kwiki-Theme-Bluepole = {
         version   = %{V_kwiki_theme_bluepole}
         url       = http://www.cpan.org/modules/by-module/Kwiki/
         regex     = Kwiki-Theme-Bluepole-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-CoolURI = {
+        version   = %{V_kwiki_cooluri}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-CoolURI-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-DatedAnnounce = {
+        version   = %{V_kwiki_datedannounce}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-DatedAnnounce-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-HomePagePreference = {
+        version   = %{V_kwiki_homepagepreference}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-HomePagePreference-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-PageStats = {
+        version   = %{V_kwiki_pagestats}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-PageStats-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-Purple = {
+        version   = %{V_kwiki_purple}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Purple-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-Test = {
+        version   = %{V_kwiki_test}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Test-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -522,6 +564,12 @@ AutoReqProv:  no
     %setup -q -T -D -a 54
     %setup -q -T -D -a 55
     %setup -q -T -D -a 56
+    %setup -q -T -D -a 57
+    %setup -q -T -D -a 58
+    %setup -q -T -D -a 59
+    %setup -q -T -D -a 60
+    %setup -q -T -D -a 61
+    %setup -q -T -D -a 62
     sed <%{PATCH0} -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0 -b
 
 %build
@@ -589,6 +637,12 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE54} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE55} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE56} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE57} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE58} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE59} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE60} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE61} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE62} configure build install
 
     #   manually install OpenPKG Kwiki theme
     mkdir Kwiki-Theme-OpenPKG
