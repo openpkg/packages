@@ -16,7 +16,7 @@ Index: mozplugger-controller.c
 Index: mozplugger.c
 --- mozplugger.c.orig	2003-12-06 18:31:02.000000000 +0100
 +++ mozplugger.c	2003-12-08 20:21:11.000000000 +0100
-@@ -554,13 +554,7 @@
+@@ -559,13 +559,7 @@
  	  if (cb(fname, data)) return 1;
       }
  
