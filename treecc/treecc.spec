@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
 Version:      0.1.8
-Release:      20021123
+Release:      20021204
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/treecc-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.southern-storm.com.au/download/treecc-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021204, make, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20021204
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,7 +59,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cflags -O} -Wno-deprecated" \
+    CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}

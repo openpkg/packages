@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      GPL
 Version:      1.4.1
-Release:      20021120
+Release:      20021204
 
 #   list of sources
 Source0:      http://www.essemage.com/ragel/ragel-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.essemage.com/ragel/ragel-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021204, gcc, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20021204
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,7 +66,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}

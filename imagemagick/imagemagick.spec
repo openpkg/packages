@@ -50,7 +50,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20021201
+Release:      20021204
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.tar.gz
@@ -58,8 +58,8 @@ Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, tiff, jpeg, bzip2, zlib, png, freetype
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021204, make, gcc, tiff, jpeg, bzip2, zlib, png, freetype
+PreReq:       OpenPKG, openpkg >= 20021204
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl
 PreReq:       perl
@@ -99,7 +99,7 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} -I%{l_prefix}/include -I%{l_prefix}/include/tiff" \
     CPPFLAGS="-I%{l_prefix}/include -I%{l_prefix}/include/tiff" \
-    CXXFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     LDFLAGS="-L%{l_prefix}/lib" \
     ./configure \
         --prefix=%{l_prefix} \

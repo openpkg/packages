@@ -44,8 +44,8 @@ Patch0:       mozilla.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib, gtk, orbit, infozip, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20020206, X11, glib, gtk, orbit, infozip, xsel
+BuildPreReq:  OpenPKG, openpkg >= 20021204, X11, glib, gtk, orbit, infozip, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20021204, X11, glib, gtk, orbit, infozip, xsel
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,7 +62,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags} %{l_cppflags}" \
-    CXXFLAGS="%{l_cflags} -Wno-deprecated %{l_cppflags}" \
+    CXXFLAGS="%{l_cxxflags} -Wno-deprecated %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     GLIB_CONFIG="%{l_prefix}/bin/glib-config" \

@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20021125
+Release:      20021204
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/aspell/aspell-%{V_aspell}.tar.gz
@@ -48,8 +48,8 @@ Source2:      ftp://ftp.gnu.org/gnu/aspell/aspell-de-%{V_aspell_de}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, ncurses
-PreReq:       OpenPKG, openpkg >= 20020206, ncurses, perl
+BuildPreReq:  OpenPKG, openpkg >= 20021204, gcc, ncurses
+PreReq:       OpenPKG, openpkg >= 20021204, ncurses, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,7 +75,7 @@ AutoReqProv:  no
       CC="%{l_cc}" \
       CXX="%{l_cxx}" \
       CFLAGS="%{l_cflags -O}" \
-      CXXFLAGS="%{l_cflags -O}" \
+      CXXFLAGS="%{l_cxxflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
       ./configure \
           --prefix=%{l_prefix} \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      0.1.14
-Release:      20020821
+Release:      20021204
 
 #   list of sources
 Source0:      http://devtodo.sourceforge.net/?%{version}/devtodo-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      todo.bashrc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, readline, ncurses
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021204, make, gcc, readline, ncurses
+PreReq:       OpenPKG, openpkg >= 20021204
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,7 +58,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
-    CXXFLAGS="%{l_cflags -O} -I%{l_prefix}/include -Wno-deprecated" \
+    CXXFLAGS="%{l_cxxflags -O} -I%{l_prefix}/include -Wno-deprecated" \
     LDFLAGS="-L%{l_prefix}/include" \
     ./configure \
         --prefix=%{l_prefix} \

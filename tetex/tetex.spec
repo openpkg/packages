@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20021017
+Release:      20021204
 
 #   list of sources
 Source0:      ftp://sunsite.informatik.rwth-aachen.de/pub/comp/tex/teTeX/1.0/distrib/sources/teTeX-src-%{V_src}.tar.gz
@@ -53,8 +53,8 @@ Source3:      ftp://ftp.tex.ac.uk/tex-archive/macros/xmltex/base.zip
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021002, make, infozip, flex, bison
-PreReq:       OpenPKG, openpkg >= 20021002
+BuildPreReq:  OpenPKG, openpkg >= 20021204, make, infozip, flex, bison
+PreReq:       OpenPKG, openpkg >= 20021204
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -148,7 +148,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
         --datadir=$RPM_BUILD_ROOT%{l_prefix}/share \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Archiver
 License:      GPL
 Version:      1.11
-Release:      20021020
+Release:      20021204
 
 #   list of sources
 Source0:      http://www.canb.auug.org.au/~millerp/tardy-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       tardy.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021204, make, gcc
+PreReq:       OpenPKG, openpkg >= 20021204
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,7 +64,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}

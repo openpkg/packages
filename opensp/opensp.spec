@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      GPL
 Version:      1.5
-Release:      20021203
+Release:      20021204
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/OpenSP-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://download.sourceforge.net/openjade/OpenSP-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021122, gcc
-PreReq:       OpenPKG, openpkg >= 20021122, sgml
+BuildPreReq:  OpenPKG, openpkg >= 20021204, gcc
+PreReq:       OpenPKG, openpkg >= 20021204, sgml
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,7 +58,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     ./configure \
         --prefix=%{l_prefix} \
