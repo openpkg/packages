@@ -2,6 +2,7 @@
 2003
 ====
 
+20031020 include "trigger argument passing patch" from RPM BugDB 
 20031020 make "rpm --setperms" and "rpm --setugids" more portable by using Bash
 20031020 finish porting to SCO UnixWare 7.1.3
 20031019 port mostly to SCO UnixWare 7.1.3 (only some libtool issues remaining)
