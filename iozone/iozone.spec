@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_logic  3.185
-%define       V_real   3_185
+%define       V_logic  3.190
+%define       V_real   3_190
 
 #   package information
 Name:         iozone
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Benchmark
 License:      Open Source
 Version:      %{V_logic}
-Release:      20030622
+Release:      20030718
 
 #   list of sources
 Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar
