@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20040830
+Release:      20040831
 
 #   package options
 %option       with_bc                   no
@@ -271,10 +271,8 @@ AutoReqProv:  no
 %if "%{with_gdbm}" == "yes"
     libs="$libs -lndbm -lgdbm"
 %endif
-%if "%{with_gd}" == "yes"
-%if "%{with_pdflib}" != "yes"
+%if "%{with_gd}" == "yes" && "%{with_pdflib}" != "yes"
     libs="$libs -lpng -lz"
-%endif
 %endif
 %if "%{with_gettext}" == "yes"
     libs="$libs -liconv"
