@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20040420
+Release:      20040428
 
 #   package options
 %option       with_cvs2svn  no
@@ -85,7 +85,7 @@ AutoReqProv:  no
 %build
     #   configure package
     %{l_shtool} subst \
-        -e 's;\($ac_abs_srcdir/configure\) $ac_configure_args;\1;' \
+        -e 's;\($ac_abs_srcdir/configure\) $ac_configure_args;\1 --disable-shared;' \
         configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -96,6 +96,7 @@ AutoReqProv:  no
         --with-berkeley-db=%{l_prefix} \
         --with-ssl \
         --with-zlib \
+        --enable-static \
         --disable-shared
 
     #   build package
@@ -166,6 +167,10 @@ AutoReqProv:  no
         %{SOURCE rc.subversion} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
+    #   create directory for default repository and svnserve pidfile
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/subversion
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
@@ -175,4 +180,11 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    if [ ! -d $RPM_INSTALL_PREFIX/var/subversion/default ]; then
+        #   create default repository
+        $RPM_INSTALL_PREFIX/bin/svnadmin create \
+            $RPM_INSTALL_PREFIX/var/subversion/default
+    fi
 
