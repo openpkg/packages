@@ -845,6 +845,7 @@ Provides:     OpenPKG
     for dir in man/ja man/pl man/ru man/sk src; do
         rm -rf $RPM_BUILD_ROOT%{l_prefix}/$dir >/dev/null 2>&1 || true
     done
+    rm -rf $RPM_BUILD_ROOT/var >/dev/null 2>&1 || true
     for file in rpme rpmi rpmsign rpmu rpmverify rpmquery gendiff; do
         rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$file >/dev/null 2>&1 || true
     done

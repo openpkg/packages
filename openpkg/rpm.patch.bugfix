@@ -46,6 +46,31 @@ Index: build/parsePrep.c
  	}
 
 +---------------------------------------------------------------------------
+| Repair for BSD/ia64: Remove a seemingly unnecessary (and incorrect?) cast.
+| The basename(3) already returns (char *) as required by the format string.
++---------------------------------------------------------------------------
+Index: build/parsePrep.c
+--- build/parsePrep.c.orig	2002-08-07 16:20:20 +0200
++++ build/parsePrep.c	2005-02-01 19:12:14 +0100
+@@ -136,14 +136,14 @@
+ 		"if [ $STATUS -ne 0 ]; then\n"
+ 		"  exit $STATUS\n"
+ 		"fi",
+-		c, /*@-unrecog@*/ (const char *) basename(fn), /*@=unrecog@*/
++		c, /*@-unrecog@*/ basename(fn), /*@=unrecog@*/
+ 		zipper,
+ 		fn, strip, args);
+ 	zipper = _free(zipper);
+     } else {
+ 	sprintf(buf,
+ 		"echo \"Patch #%d (%s):\"\n"
+-		"patch -p%d %s -s < %s", c, (const char *) basename(fn),
++		"patch -p%d %s -s < %s", c, basename(fn),
+ 		strip, args, fn);
+     }
+ 
+
++---------------------------------------------------------------------------
 | Do not pick of the vendor BeeCrypt package on RedHat Linux.
 +---------------------------------------------------------------------------
 Index: configure.ac
