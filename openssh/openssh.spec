@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20030429
+Release:      20030530
 
 #   package options
 %option       with_pam     no
@@ -115,7 +115,7 @@ AutoReqProv:  no
     lib="$lib -L`%{l_prefix}/etc/rc --query pam_libdir`"
 %endif
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} `%{l_prefix}/bin/fsl-config --all --cflags` $inc" \
+    CFLAGS="%{l_cflags -O} $inc" \
     LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/fsl-config --all --ldflags` $lib" \
     LIBS="`%{l_prefix}/bin/fsl-config --all --libs`" \
     ./configure \
