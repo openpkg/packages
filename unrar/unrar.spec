@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Archiver
 License:      freely distributable
-Version:      3.4.2
-Release:      20040803
+Version:      3.4.3
+Release:      20040916
 
 #   list of sources
 Source0:      http://files10.rarlab.com/rar/unrarsrc-%{version}.tar.gz
