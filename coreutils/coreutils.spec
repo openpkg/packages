@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
-Version:      5.1.1
-Release:      20040117
+Version:      5.1.2
+Release:      20040125
 
 #   package options
 %option       with_legacy  no
