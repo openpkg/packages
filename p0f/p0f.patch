@@ -1,0 +1,11 @@
+Index: p0f.c
+--- p0f.c.orig	2003-09-04 09:56:04.000000000 +0200
++++ p0f.c	2004-01-24 21:43:24.000000000 +0100
+@@ -33,7 +33,6 @@
+ #include <pcap.h>
+ #include <signal.h>
+ 
+-#include <net/bpf.h>
+ #include <time.h>
+ #include <ctype.h>
+ 

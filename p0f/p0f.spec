@@ -33,10 +33,11 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      LGPL
 Version:      2.0.3
-Release:      20031102
+Release:      20040124
 
 #   list of sources
 Source0:      http://lcamtuf.coredump.cx/p0f.tgz
+Patch0:       p0f.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n p0f
+    %patch -p0
 
 %build
     %{l_shtool} subst \
@@ -64,7 +66,7 @@ AutoReqProv:  no
     platform=`uname -s`
     %{l_make} %{l_mflags -O} -f mk/$platform \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}" \
+        CFLAGS="%{l_cflags -O} %{l_cppflags}" \
         LIBS="%{l_ldflags} -lpcap"
 
 %install
