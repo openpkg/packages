@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_full         3.3.1
+%define       V_full         3.3.2
 %define       V_comp         %nil
 %define       V_bounds       3.3.1-1.01
 %define       V_spp          3.3-4
@@ -39,7 +39,7 @@ Distribution: OpenPKG [CORE]
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20031002
+Release:      20031017
 
 #   package options
 %option       with_cxx       yes
