@@ -29,7 +29,7 @@
 %define       V_here      20010228.6
 %define       V_real      20010228-pl06
 %define       V_ipv6      20010228pl04-v6-20010913a
-%define       V_tls       0.7.11-20010228-pl05-0.9.6b
+%define       V_tls       0.7.12-20010228-pl06-0.9.6b
 %define       V_pflogsumm 1.0.3
 %define       V_unstable  20011105
 
