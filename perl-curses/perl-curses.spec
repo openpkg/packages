@@ -29,7 +29,7 @@
 %define       V_curses_ui_dtv   0.10
 %define       V_curses_widgets  1.997
 %define       V_curses_forms    1.997
-%define       V_cdk_perl        20020728
+%define       V_cdk_perl        20031210
 
 #   package information
 Name:         perl-curses
@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031016
-Release:      20031016
+Version:      20031211
+Release:      20031211
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
@@ -55,8 +55,8 @@ Patch0:       perl-curses.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, perl-openpkg, ncurses, cdk, perl-term
-PreReq:       OpenPKG, openpkg >= 20030909, perl, perl-openpkg, ncurses, cdk, perl-term
+BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, perl-openpkg, ncurses, cdk >= 4.9.11.20031210, perl-term
+PreReq:       OpenPKG, openpkg >= 20030909, perl, perl-openpkg, ncurses, cdk >= 4.9.11.20031210, perl-term
 AutoReq:      no
 AutoReqProv:  no
 
