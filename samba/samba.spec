@@ -69,7 +69,7 @@ AutoReqProv:  no
     cd source
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O}"
-    CPPFLAGS="%{l_cppflags openssl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT"
+    CPPFLAGS="%{l_cppflags openssl}"
     LDFLAGS="%{l_ldflags}"
 %if "%{with_pam}" == "yes"
     CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`" \
