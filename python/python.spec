@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.4
-Release:      20050305
+Release:      2.3.0
 
 #   list of sources
 Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tar.bz2
@@ -43,10 +43,8 @@ Patch0:       python.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, gcc
-BuildPreReq:  zlib
-PreReq:       zlib
+BuildPreReq:  OpenPKG, openpkg >= 2.3.0, gcc, zlib
+PreReq:       OpenPKG, openpkg >= 2.3.0, gcc
 AutoReq:      no
 AutoReqProv:  no
 
@@ -106,7 +104,6 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}

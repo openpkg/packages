@@ -24,7 +24,7 @@ Index: Modules/_bsddb.c
 -#define PY_BSDDB_VERSION "4.2.9"
 -static char *rcs_id = "$Id: _bsddb.c,v 1.38 2004/09/04 01:36:59 greg Exp $";
 +#define PY_BSDDB_VERSION "4.3.0"
-+static char *rcs_id = "$Id: _bsddb.c,v 1.40 2004/12/16 09:47:28 greg Exp $";
++static char *rcs_id = "$Id: _bsddb.c,v 1.38 2004/09/04 01:36:59 greg Exp $";
  
  
  #ifdef WITH_THREAD
