@@ -206,7 +206,7 @@ Provides:     openpkg = 1.3.1-1.3.1
     prog openpkg:tar = {
         version   = %{V_tar}
         url       = ftp://alpha.gnu.org/gnu/tar/
-        regex     = tar-(\d+\.\d+\d.(2\d|9[3-9]))\.tar\.gz
+        regex     = tar-(\d+\.\d+\d.(2\d|9[4-9]))\.tar\.gz
     }
     prog openpkg:zlib = {
         version   = %{V_zlib}
