@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Shell
 License:      BSD-style
-Version:      4.2.4
-Release:      20050316
+Version:      4.2.5
+Release:      20050406
 
 #   list of sources
 Source0:      ftp://ftp.zsh.org/pub/zsh-%{version}.tar.bz2
