@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      BSD-style
-Version:      1.160
-Release:      20041110
+Version:      1.170
+Release:      20041116
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/webadmin/webmin-%{version}.tar.gz
@@ -122,7 +122,6 @@ AutoReqProv:  no
         %{l_files_std} \
         '%config %{l_prefix}/etc/webmin/*/config' \
         '%config %{l_prefix}/etc/webmin/*/admin.acl' \
-        '%config %{l_prefix}/etc/webmin/admin.acl' \
         '%config %{l_prefix}/etc/webmin/config' \
         '%config %{l_prefix}/etc/webmin/miniserv.conf' \
         '%config %{l_prefix}/etc/webmin/miniserv.pem' \
