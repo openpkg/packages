@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real 941
-%define       V_here 9.4.1
+%define       V_real 942
+%define       V_here 9.4.2
 
 #   package information
 Name:         icon
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
 Version:      %{V_here}
-Release:      20020821
+Release:      20030417
 
 #   list of sources
 Source0:      ftp://ftp.cs.arizona.edu/icon/packages/unix/icon.v%{V_real}src.tgz
@@ -73,10 +73,12 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/icon
+        $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} Install dest=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/icon
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/libcfunc.so \
        $RPM_BUILD_ROOT%{l_prefix}/share/icon/
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/* \
