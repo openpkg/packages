@@ -85,6 +85,9 @@ Conflicts:    apache, apr
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    %{l_shtool} subst \
+        -e 's;^\(Listen\).*;\1 127.0.0.1:80;' \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache2/httpd.conf
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
