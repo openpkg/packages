@@ -66,11 +66,13 @@ Provides:     GD
     %{l_shtool} subst \
         -e 's;^\(#define DEFAULT_FONTPATH\).*$;\1 "%{l_prefix}/share/fonts/truetype";' \
         gd.h
-    %{l_shtool} subst \
-        -e "s;<malloc.h>;<stdlib.h>;" \
-        *.[ch]
-
+    case "%{l_target}" in
+        *-freebsd5*) %{l_shtool} subst \
+             -e 's;^#include <malloc.h>*$;#include <stdlib.h>;' \
+              gdcache.h;;
+    esac
 %build
+
     %{l_make} %{l_mflags} \
         COMPILER="%{l_cc}" \
         CFLAGS="%{l_cflags -O} -DHAVE_LIBPNG -DHAVE_LIBJPEG -DHAVE_LIBFREETYPE" \
