@@ -34,11 +34,11 @@ URL:          http://web.mit.edu/kerberos/www/
 Vendor:       MIT
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Cryptography
-License:      MIT
+License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20040613
+Release:      20040702
 
 #   package options
 %option       with_fsl  yes
