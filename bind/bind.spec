@@ -222,7 +222,7 @@ Conflicts:    bind8
         %{l_files_std} \
         '%config %{l_prefix}/etc/bind/*.conf' \
         '%config %{l_prefix}/etc/bind/named.db/*' \
-        '%dir %attr(-,root,%{l_mgrp}) %{l_prefix}/var/bind'
+        '%dir %attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/var/bind'
 
 %files -f files
 
