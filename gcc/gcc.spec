@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_short}
-Release:      20030109
+Release:      20030114
 
 #   package options
 %option       with_cxx       yes
