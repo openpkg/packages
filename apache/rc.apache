@@ -40,7 +40,7 @@
     ( [ -e @l_prefix@/etc/apache/apache.sh ] && \
           . @l_prefix@/etc/apache/apache.sh
       @l_prefix@/sbin/apache
-    ) || return $?
+    ) || exit $?
 
 %stop -u @l_susr@
     rcService apache enable yes || exit 0
