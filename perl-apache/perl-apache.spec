@@ -48,8 +48,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030813
-Release:      20030813
+Version:      20031008
+Release:      20031008
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Apache/Apache-AuthCookie-%{V_apache_authcookie}.tar.gz
@@ -71,8 +71,8 @@ Patch0:       perl-apache.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, apache::with_mod_perl == yes
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, apache::with_mod_perl == yes
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, apache::with_mod_perl == yes, perl-dbi
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, apache::with_mod_perl == yes, perl-dbi
 AutoReq:      no
 AutoReqProv:  no
 
