@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PHP
 Version:      4.3.1
-Release:      20030324
+Release:      20030408
 
 #   package options (analog to apache.spec)
 %option       with_calendar   no
@@ -311,15 +311,15 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 /dev/null \
         $RPM_BUILD_ROOT%{l_prefix}/etc/php/php.ini
     %{l_shtool} install -c -m 644 \
-        *.h include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php
+        *.h include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/
     %{l_shtool} install -c -m 644 \
-        main/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/main
+        main/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/main/
     %{l_shtool} install -c -m 644 \
-        Zend/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/Zend
+        Zend/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/Zend/
     %{l_shtool} install -c -m 644 \
-        TSRM/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/TSRM
+        TSRM/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/TSRM/
     %{l_shtool} install -c -m 644 \
-        regex/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/regex
+        regex/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/regex/
 %if "%{with_pear}" == "yes"
     ( cd $RPM_BUILD_DIR/%{name}-%{version}/pear
       export INSTALL_ROOT=$RPM_BUILD_ROOT
