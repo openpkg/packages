@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        GNU
 License:      GPL
-Version:      2.11.2
-Release:      20020206
+Version:      2.12
+Release:      20020310
 
 #   list of sources
-Source0:      ftp://sourceware.cygnus.com/pub/binutils/releases/binutils-%{version}.tar.gz
+Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
