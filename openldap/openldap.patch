@@ -1,11 +1,50 @@
+Index: servers/slapd/Makefile.in
+--- servers/slapd/Makefile.in.orig	2004-07-26 00:31:04 +0200
++++ servers/slapd/Makefile.in	2004-11-29 07:31:35 +0100
+@@ -421,6 +421,6 @@
+ 	cd $(DESTDIR)$(sbindir); \
+ 	rm -f $(SLAPTOOLS); \
+ 	for i in $(SLAPTOOLS); do \
+-		$(LN_S) $(libexecdir)/slapd$(EXEEXT) $$i$(EXEEXT); \
++		$(LN_S) $(DESTDIR)$(libexecdir)/slapd$(EXEEXT) $$i$(EXEEXT); \
+ 	done
+ 
+Index: servers/slapd/daemon.c
+--- servers/slapd/daemon.c.orig	2004-11-24 05:29:21 +0100
++++ servers/slapd/daemon.c	2004-11-29 07:31:35 +0100
+@@ -34,10 +34,10 @@
+ #include <ac/time.h>
+ #include <ac/unistd.h>
+ 
++#include "slap.h"
+ #include "ldap_pvt.h"
+ #include "ldap_pvt_thread.h"
+ #include "lutil.h"
+-#include "slap.h"
+ 
+ #include "ldap_rq.h"
+ 
+Index: servers/slapd/main.c
+--- servers/slapd/main.c.orig	2004-10-09 06:26:50 +0200
++++ servers/slapd/main.c	2004-11-29 07:31:35 +0100
+@@ -404,6 +404,11 @@
+ 		}
+ 	}
+ 
++    /* initialize thread environment  -> otherwise first ldap_ segfaults
++     * return code broken for GNU pth -> ignore
++     */
++    (void)ldap_pvt_thread_initialize();
++
+ #ifdef NEW_LOGGING
+ 	lutil_log_initialize( argc, argv );
+ #else
 Index: servers/slapd/slapd.conf
---- servers/slapd/slapd.conf.orig	2003-05-25 01:19:14.000000000 +0200
-+++ servers/slapd/slapd.conf	2003-12-05 10:43:58.000000000 +0100
-@@ -64,4 +64,21 @@
- # Mode 700 recommended.
+--- servers/slapd/slapd.conf.orig	2004-06-29 23:45:50 +0200
++++ servers/slapd/slapd.conf	2004-11-29 07:32:51 +0100
+@@ -65,3 +65,19 @@
  directory	%LOCALSTATEDIR%/openldap-data
  # Indices to maintain
-+
  index	objectClass	eq
 +
 +#######################################################################
@@ -23,68 +62,3 @@ Index: servers/slapd/slapd.conf
 +#updatedn        "cn=admin,dc=example,dc=org"
 +#updateref       ldap://master.example.org
 +
-Index: servers/slapd/Makefile.in
---- servers/slapd/Makefile.in.orig	2004-07-26 00:31:04 +0200
-+++ servers/slapd/Makefile.in	2004-07-28 08:38:37 +0200
-@@ -421,6 +421,6 @@
- 	cd $(DESTDIR)$(sbindir); \
- 	rm -f $(SLAPTOOLS); \
- 	for i in $(SLAPTOOLS); do \
--		$(LN_S) $(libexecdir)/slapd$(EXEEXT) $$i$(EXEEXT); \
-+		$(LN_S) $(DESTDIR)$(libexecdir)/slapd$(EXEEXT) $$i$(EXEEXT); \
- 	done
-
-Index: servers/slapd/main.c
---- servers/slapd/main.c.orig	2004-06-16 20:19:56 +0200
-+++ servers/slapd/main.c	2004-09-23 13:43:19 +0200
-@@ -404,6 +404,11 @@
- 		}
- 	}
- 
-+    /* initialize thread environment  -> otherwise first ldap_ segfaults
-+     * return code broken for GNU pth -> ignore
-+     */
-+    (void)ldap_pvt_thread_initialize();
-+
- #ifdef NEW_LOGGING
- 	lutil_log_initialize( argc, argv );
- #else
-Index: /ltmp/thl/openpkg/openldap-2.2.17/servers/slapd/daemon.c
---- servers/slapd/daemon.c.orig	2004-08-30 17:44:19 +0200
-+++ servers/slapd/daemon.c	2004-09-23 15:53:38 +0200
-@@ -34,10 +34,10 @@
- #include <ac/time.h>
- #include <ac/unistd.h>
- 
-+#include "slap.h"
- #include "ldap_pvt.h"
- #include "ldap_pvt_thread.h"
- #include "lutil.h"
--#include "slap.h"
- 
- #include "ldap_rq.h"
- 
-Index: servers/slapd/back-bdb/error.c
---- servers/slapd/back-bdb/error.c.orig	2004-01-01 19:16:36 +0100
-+++ servers/slapd/back-bdb/error.c	2004-11-13 14:03:28 +0100
-@@ -22,7 +22,7 @@
- #include "slap.h"
- #include "back-bdb.h"
- 
--void bdb_errcall( const char *pfx, char * msg )
-+void bdb_errcall( const DB_ENV *dbenv, const char *pfx, const char * msg )
- {
- #ifdef HAVE_EBCDIC
- 	if ( msg[0] > 0x7f )
-Index: servers/slapd/back-bdb/proto-bdb.h
---- servers/slapd/back-bdb/proto-bdb.h.orig	2004-07-16 21:51:43 +0200
-+++ servers/slapd/back-bdb/proto-bdb.h	2004-11-13 14:03:46 +0100
-@@ -139,7 +139,7 @@
-  */
- #define bdb_errcall					BDB_SYMBOL(errcall)
- 
--void bdb_errcall( const char *pfx, char * msg );
-+void bdb_errcall( const DB_ENV *dbenv, const char *pfx, const char * msg );
- 
- #ifdef HAVE_EBCDIC
- #define ebcdic_dberror				BDB_SYMBOL(ebcdic_dberror)
