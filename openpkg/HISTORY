@@ -2,6 +2,7 @@
 2004
 ====
 
+20040205 activate only the %env of "openpkg" in the "musr" run-time environment
 20040205 add --tack-dump and make sure --track/-bt do not require dependencies and sources
 20040205 make sure -bs no longer requires dependencies
 20040204 fix class checking macro l_check_class.
@@ -220,4 +221,77 @@
 
 20030826 **** RELEASE AS PART OF OPENPKG 1.1.0 ***
 ...
-
+ctivate only the %env of "openpkg" in the "musr" run-time environment
+20040205 add --tack-dump and make sure --track/-bt do not require dependencies and sources
+20040205 make sure -bs no longer requires dependencies
+20040204 fix class checking macro l_check_class.
+20040203 actually use new Class: header and %track section
+20040130 add support to RPM for new "%track" section which will become the new vcheck(1) source
+20040130 add support to RPM for new "%test" section which will allow run-time testing
+20040130 add support to RPM for new "Class" header which will become the new package class source
+20040127 fix typos and remove trailing whitespaces from source files
+20040124 add parallel build support in %{l_mflags} for HP/UX
+20040123 adjust copyright year in all messages to cover new year 2004
+20040123 upgrade to cURL 7.11.0
+20040122 add "rpm --tag <string>" support for tagging binary RPMs with arbitrary strings
+20040122 upgrade to latest GNU shtool snapshot for better RHL/RHEL detection and naming
+20040121 cleanup openpkg.spec by sorting SourceX headers
+20040120 add OSSP uuid and companion uuid.sh frontend to provide new <prefix>/etc/openpkg/uuid
+20040120 embed %post section from openpkg.spec into bootstrap script *.src.sh
+20040120 adjust widths in "rpm -qplv" output to allow longer owner/group
+20040120 regenerate rpm.patch.* files with latest CVS 1.12.x
+20040205 activate only the %env of "openpkg" in the "musr" run-time environment
+20040205 add --tack-dump and make sure --track/-bt do not require dependencies and sources
+20040205 make sure -bs no longer requires dependencies
+20040204 fix class checking macro l_check_class.
+20040203 actually use new Class: header and %track section
+20040130 add support to RPM for new "%track" section which will become the new vcheck(1) source
+20040130 add support to RPM for new "%test" section which will allow run-time testing
+20040130 add support to RPM for new "Class" header which will become the new package class source
+20040127 fix typos and remove trailing whitespaces from source files
+20040124 add parallel build support in %{l_mflags} for HP/UX
+20040123 adjust copyright year in all messages to cover new year 2004
+20040123 upgrade to cURL 7.11.0
+20040122 add "rpm --tag <string>" support for tagging binary RPMs with arbitrary strings
+20040122 upgrade to latest GNU shtool snapshot for better RHL/RHEL detection and naming
+20040121 cleanup openpkg.spec by sorting SourceX headers
+20040120 add OSSP uuid and companion uuid.sh frontend to provide new <prefix>/etc/openpkg/uuid
+20040120 embed %post section from openpkg.spec into bootstrap script *.src.sh
+20040120 adjust widths in "rpm -qplv" output to allow longer owner/group
+20040120 regenerate rpm.patch.* files with latest CVS 1.12.x
+20040205 activate only the %env of "openpkg" in the "musr" run-time environment
+20040205 add --tack-dump and make sure --track/-bt do not require dependencies and sources
+20040205 make sure -bs no longer requires dependencies
+20040204 fix class checking macro l_check_class.
+20040203 actually use new Class: header and %track section
+20040130 add support to RPM for new "%track" section which will become the new vcheck(1) source
+20040130 add support to RPM for new "%test" section which will allow run-time testing
+20040130 add support to RPM for new "Class" header which will become the new package class source
+20040127 fix typos and remove trailing whitespaces from source files
+20040124 add parallel build support in %{l_mflags} for HP/UX
+20040123 adjust copyright year in all messages to cover new year 2004
+20040123 upgrade to cURL 7.11.0
+20040122 add "rpm --tag <string>" support for tagging binary RPMs with arbitrary strings
+20040122 upgrade to latest GNU shtool snapshot for better RHL/RHEL detection and naming
+20040121 cleanup openpkg.spec by sorting SourceX headers
+20040120 add OSSP uuid and companion uuid.sh frontend to provide new <prefix>/etc/openpkg/uuid
+20040120 embed %post section from openpkg.spec into bootstrap script *.src.sh
+20040120 adjust widths in "rpm -qplv" output to allow longer owner/group
+20040120 regenerate rpm.patch.* files with latest CVS 1.12.x
+tttstring>" support for tagging binary RPMs with arbitrary strings
+20040122 upgrade to latest GNU shtool snapshot for better RHL/RHEL detection and naming
+20040121 cleanup openpkg.spec by sorting SourceX headers
+20040120 add OSSP uuid and companion uuid.sh frontend to provide new <prefix>/etc/openpkg/uuid
+20040120 embed %post sectiontstring>" support for tagging binary RPMs with arbitrary strings
+20040122 upgrade to latest GNU shtool snapshot for better RHL/RHEL detection and naming
+20040121 cleanup openpkg.spec by sorting SourceX headers
+20040120 add OSSP uuid and companion uuid.sh frontend to provide new <prefix>/etc/openpkg/uuid
+20040120 embed %post section from openpkg.spec into bootstrap script *.src.sh
+20040120 adjust widths in "rpm -qplv" output to allow longer owner/group
+20040120 regenerate rpm.patch.* files with latest CVS 1.12.x
+tttstring>" support for tagging binary RPMs with arbitrary strings
+20040122 upgrade to latest "rpm"rpm20040120 regenerate rpm.patch.* files with latest CVS 1.12.x
+20040205 activate only the %env of "openpkg" in the "musr" run-time environment
+20040205 add --tack-dump and make sure --track/-bt do not require dependencies and sources
+20040205 make sure -bs no longer requires dependencies
+n
