@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      4.04
-Release:      20030114
+Release:      20030116
 
 #   list of sources
 Source0:      http://www.stunnel.org/download/stunnel/src/stunnel-%{version}.tar.gz
@@ -64,14 +64,18 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-ssl=%{l_prefix}
+        --with-ssl=%{l_prefix} \
+        --disable-shared
     cp %{SOURCE stunnel.pem} tools/
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    mv $RPM_BUILD_ROOT%{l_prefix}/etc/stunnel/stunnel.conf-sample \
+       $RPM_BUILD_ROOT%{l_prefix}/etc/stunnel/stunnel.conf
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
