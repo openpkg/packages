@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
-Version:      2.0pre5
-Release:      20020528
+Version:      2.0pre6
+Release:      20020531
 
 #   list of sources
 Source0:      http://atrey.karlin.mff.cuni.cz/~clock/twibright/links/download/links-%{version}.tar.gz
