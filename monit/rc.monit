@@ -45,5 +45,5 @@
         -z${monit_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${monit_log_prolog}" \
         -E "${monit_log_epilog}" \
-        @l_prefix@/var/monit/log/monit.log
+        @l_prefix@/var/monit/monit.log
 

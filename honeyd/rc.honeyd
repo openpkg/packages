@@ -49,4 +49,4 @@
         -z${honeyd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${honeyd_log_prolog}" \
         -E "${honeyd_log_epilog}" \
-        @l_prefix@/var/honeyd/log/honeyd.log
+        @l_prefix@/var/honeyd/honeyd.log

@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20030624
+Release:      20030628
 
 #   package options
 %option       with_fsl  yes

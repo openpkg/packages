@@ -44,4 +44,4 @@
         -z${arpd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${arpd_log_prolog}" \
         -E "${arpd_log_epilog}" \
-        @l_prefix@/var/arpd/log/arpd.log
+        @l_prefix@/var/arpd/arpd.log
