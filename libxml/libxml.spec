@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        SGML
 License:      LGPL
-Version:      2.4.21
-Release:      20020429
+Version:      2.4.22
+Release:      20020527
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, zlib, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20020206, zlib, libiconv, make
 PreReq:       OpenPKG, openpkg >= 20020206, zlib, libiconv
 AutoReq:      no
 AutoReqProv:  no
@@ -65,7 +65,9 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared \
-        --disable-corba
+        --disable-corba \
+        --without-threads \
+        --without-python
     %{l_make} %{l_mflags -O}
 
 %install
