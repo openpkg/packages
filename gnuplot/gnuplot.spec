@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      4.0.0
-Release:      20040527
+Release:      20040705
 
 #   package options
 %option       with_x11 no
@@ -45,8 +45,8 @@ Source0:      ftp://ftp.gnuplot.info/pub/gnuplot/gnuplot-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, png, zlib, readline, ncurses, pdflib, texinfo
-PreReq:       OpenPKG, openpkg >= 20040130, png, zlib, readline, ncurses, pdflib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, png, zlib, readline, ncurses, texinfo
+PreReq:       OpenPKG, openpkg >= 20040130, png, zlib, readline, ncurses
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -82,7 +82,7 @@ AutoReqProv:  no
         --with-readline=%{l_prefix} \
         --with-png=%{l_prefix} \
         --with-gd=%{l_prefix} \
-        --with-pdf=%{l_prefix} \
+        --without-pdf \
 %if "%{with_x11}" == "yes"
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
