@@ -92,8 +92,11 @@ if [ ".$man_type" != . ]; then
             echo "openpkg:man:ERROR: unable to find POD to Roff converter (pod2man)" 1>&2
             exit 1
         fi
-        pod2roff="$pod2roff --section=${man_sect-1}"
-        pod2roff="$pod2roff --release=\"$man_page(${man_sect-1})\""
+        if [ ".$man_sect" = . ]; then
+            man_sect=1
+        fi
+        pod2roff="$pod2roff --section=${man_sect}"
+        pod2roff="$pod2roff --release=\"$man_page(${man_sect})\""
         pod2roff="$pod2roff --center=OpenPKG --date=OpenPKG"
         pod2roff="$pod2roff --quotes=none"
     fi

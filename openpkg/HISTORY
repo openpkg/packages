@@ -2,6 +2,7 @@
 2004
 ====
 
+20040405 fix "openpkg man" command for embedded POD manual page rendering
 20040403 fix tracking of GNU tar
 20040401 fix "openpkg install openpkg-tool" bootstrapping command
 20040324 fix %l_check_nosource: the output went directly into the shell scripts
