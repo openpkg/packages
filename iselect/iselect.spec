@@ -26,18 +26,18 @@
 #   package information
 Name:         iselect
 Summary:      Interactive Selection Tool
-URL:          http://www.engelschall.com/sw/iselect/
+URL:          http://www.ossp.org/pkg/tool/iselect/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        BASE
 Group:        Terminal
 License:      BSD
-Version:      1.2.0
-Release:      20040207
+Version:      1.3.0
+Release:      20040911
 
 #   list of sources
-Source0:      ftp://ftp.engelschall.com/sw/iselect/iselect-%{version}.tar.gz
+Source0:      ftp://ftp.ossp.org/pkg/tool/iselect/iselect-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog iselect = {
         version   = %{version}
-        url       = ftp://ftp.engelschall.com/sw/iselect/
+        url       = ftp://ftp.ossp.org/pkg/tool/iselect/
         regex     = iselect-(__VER__)\.tar\.gz
     }
 
