@@ -22,7 +22,7 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_latest 2.53
+%define       V_latest 2.54
 %define       V_old    2.13
 
 #   package information
@@ -35,7 +35,7 @@ Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
 Version:      %{V_latest}
-Release:      20020309
+Release:      20020914
 
 #   list of sources
 Source1:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz
