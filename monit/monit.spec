@@ -46,7 +46,6 @@ Source1:      rc.monit
 Source2:      fsl.monit
 Source3:      monitrc
 Patch0:       monit.patch
-Patch1:       monit.patch.1
 
 #   build information
 Prefix:       %{l_prefix}
@@ -78,8 +77,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0 -P 0
-    %patch -p0 -P 1
+    %patch -p0
     %{l_shtool} subst %{l_value -s -a} \
         files.c monit.1
     %{l_shtool} subst \
