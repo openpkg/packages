@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      PD
-Version:      20030721
-Release:      20030721
+Version:      20030808
+Release:      20030808
 
 #   list of sources
 Source0:      mkcatalog
@@ -43,7 +43,7 @@ Source2:      catalog2xml
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20030717, bash
 PreReq:       OpenPKG, openpkg >= 20030717, bash, sed
 AutoReq:      no
 AutoReqProv:  no
