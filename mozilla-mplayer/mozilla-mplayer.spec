@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist  1.1
-%define       V_opkg  1.1
+%define       V_dist  1.2
+%define       V_opkg  1.2
 
 #   package information
 Name:         mozilla-mplayer
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040120
+Release:      20040121
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{V_dist}.tar.gz
@@ -70,6 +70,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CPPFLAGS="%{l_cppflags} -I`%{l_prefix}/etc/rc --query x11_incdir`" \
     CFLAGS="%{l_cflags -O} %{l_cppflags} -I`%{l_prefix}/etc/rc --query x11_incdir`" \
+    CPPFLAGS="%{l_cppflags} -I`%{l_prefix}/etc/rc --query x11_incdir`" \
     LIBS="%{l_ldflags} -L`%{l_prefix}/etc/rc --query x11_libdir`" \
     ./configure \
         --prefix=%{l_prefix} \
