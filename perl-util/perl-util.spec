@@ -71,7 +71,7 @@
 %define       V_universal_moniker        0.08
 %define       V_fields_aliased           1.04
 %define       V_regexp_bind              0.05
-%define       V_regexp_common            2.119
+%define       V_regexp_common            2.120
 %define       V_regexp_copy              0.06
 %define       V_regexp_extended          0.01
 %define       V_regexp_keep              0.02
@@ -96,7 +96,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050314
+Release:      20050316
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
