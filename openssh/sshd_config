@@ -34,7 +34,7 @@ Compression              yes
 UsePrivilegeSeparation   no
 LoginGraceTime           600
 MaxStartups              10:30:60
-PermitRootLogin          yes
+PermitRootLogin          no
 PermitEmptyPasswords     no
 UseLogin                 no
 PrintMotd                yes
