@@ -591,10 +591,10 @@ AutoReqProv:  no
           --with-zlib=%{l_prefix} \
 %endif
 %if "%{with_mod_php3_jpeg}" == "yes"
-          --with-jpeg=${prefix} \
+          --with-jpeg=%{l_prefix} \
 %endif
 %if "%{with_mod_php3_gd}" == "yes"
-          --with-gd=${prefix} \
+          --with-gd=%{l_prefix} \
 %endif
 %if "%{with_mod_php3_openssl}" == "yes"
           --with-openssl=%{l_prefix} \
