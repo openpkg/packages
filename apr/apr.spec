@@ -34,10 +34,11 @@ Class:        PLUS
 Group:        System
 License:      Apache
 Version:      1.0.0
-Release:      20040902
+Release:      20040908
 
 #   list of sources
 Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
+Patch0:       apr.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,6 +65,7 @@ Conflicts:    apache2
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
