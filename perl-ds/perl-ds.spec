@@ -53,7 +53,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050207
+Release:      20050210
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
@@ -149,7 +149,7 @@ AutoReqProv:  no
         regex     = Tree-Trie-(__VER__)\.tar\.gz
     }
     prog perl-ds:Tree-BPTree = {
-        comment   = "ms: 1.07 tarball lacking a Makefile.PL"
+        comment   = "rse: 1.07: requires Module::Build, no Makefile.PL provided"
         version   = %{V_tree_bptree}
         url       = http://www.cpan.org/modules/by-module/Tree/
         regex     = Tree-BPTree-(__VER__)\.tar\.gz
