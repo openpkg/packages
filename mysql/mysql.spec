@@ -36,7 +36,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Database
 License:      GPL
-Version:      3.23.45
+Version:      3.23.46
 Release:      20011201
 
 #   list of sources
