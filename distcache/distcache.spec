@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      1.5.0
-Release:      20040324
+Version:      1.5.1
+Release:      20041020
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/distcache/distcache-%{version}.tar.bz2
