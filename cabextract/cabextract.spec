@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Archiver
 License:      GPL
-Version:      0.6
-Release:      20040207
+Version:      1.0
+Release:      20040315
 
 #   list of sources
 Source0:      http://www.kyz.uklinux.net/downloads/cabextract-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source0:      http://www.kyz.uklinux.net/downloads/cabextract-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, getopt
+PreReq:       OpenPKG, openpkg >= 20040130, getopt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,6 +63,9 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lgetopt" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
