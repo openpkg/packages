@@ -33,10 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        DNS
 License:      GPL
 Version:      3.0.10
-Release:      20030804
+Release:      20030924
 
 #   list of sources
-Source0:      http://www.gusnet.cx/proj/ez-ipupdate/dist/ez-ipupdate-%{version}.tar.gz
+Source0:      http://ez-ipupdate.com/dist/ez-ipupdate-%{version}.tar.gz
 Source1:      ez-ipupdate.conf
 
 #   build information
