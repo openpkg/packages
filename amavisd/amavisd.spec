@@ -25,13 +25,11 @@
 
 #   FIXME mlelstv - junk because untested, especially milter option
 
-#   version numbers
-
 #   package information
 Name:         amavisd
-Summary:      Badly Packaged Program
-URL:          http://www.amavisd.org/
-Vendor:       John Doe
+Summary:      Interface Daemon between MTA and Content Checker
+URL:          http://www.ijs.si/software/amavisd/
+Vendor:       Mark Martinec
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Mail
@@ -82,70 +80,67 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure
-	--prefix="%{l_prefix}" \
+        --prefix="%{l_prefix}" \
         --with-sendmail="%{l_prefix}/sbin/sendmail" \
         --with-runtime-dir="%{l_prefix}/var/amavisd" \
         --with-sockname="%{l_prefix}/var/amavisd/amavisd.sock" \
         --with-user="@l_rusr@" \
-	--with-milterinc="%{l_prefix}/include/libmilter" \
-	--with-milterlib="%{l_prefix}/lib"
+        --with-milterinc="%{l_prefix}/include/libmilter" \
+	    --with-milterlib="%{l_prefix}/lib"
 %endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
 
     %{l_shtool} mkdir -f -p -m 755 \
-	$RPM_BUILD_ROOT%{l_prefix}/sbin \
-	$RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-	$RPM_BUILD_ROOT%{l_prefix}/etc/amavisd \
-	$RPM_BUILD_ROOT%{l_prefix}/etc/amavisd/test-messages \
-	$RPM_BUILD_ROOT%{l_prefix}/share/amavisd/README_FILES \
-	$RPM_BUILD_ROOT%{l_prefix}/var/amavisd \
-	$RPM_BUILD_ROOT%{l_prefix}/var/amavisd/virusmails
+	    $RPM_BUILD_ROOT%{l_prefix}/sbin \
+	    $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+	    $RPM_BUILD_ROOT%{l_prefix}/etc/amavisd \
+	    $RPM_BUILD_ROOT%{l_prefix}/etc/amavisd/test-messages \
+	    $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/README_FILES \
+	    $RPM_BUILD_ROOT%{l_prefix}/var/amavisd \
+	    $RPM_BUILD_ROOT%{l_prefix}/var/amavisd/virusmails
 
     %{l_shtool} install -c -m 755 \
-	-e '1s;/usr/bin/perl;%{l_prefix}/bin/perl;' \
-	-e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
-	-e 's;/etc/amavisd.conf;%{l_prefix}/etc/amavisd/amavisd.conf;g' \
-	amavisd \
-	$RPM_BUILD_ROOT%{l_prefix}/sbin/
+	    -e '1s;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+	    -e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
+	    -e 's;/etc/amavisd.conf;%{l_prefix}/etc/amavisd/amavisd.conf;g' \
+	    amavisd \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     %{l_shtool} install -c -m 644 \
-	-e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
-	-e 's;/var/virusmails;%{l_prefix}/var/amavisd/virusmails;g' \
-	-e 's;/usr/bin/sendmail;%{l_prefix}/bin/sendmail;g' \
-	-e 's; -C/etc/sendmail.orig.cf ;;g' \
-	-e 's;/usr/bin/exim;%{l_prefix}/bin/exim;g' \
-	-e 's;/usr/local/sbin;%{l_prefix}/sbin;g' \
-	-e 's;/usr/local/bin;%{l_prefix}/bin;g' \
-	-e 's;\(daemon_user *= \)[^;]*;\1q{%{l_rusr}};' \
-	-e 's;\(daemon_group *= \)[^;]*;\1q{%{l_rgrp}};' \
-	amavisd.conf \
-	$RPM_BUILD_ROOT%{l_prefix}/etc/amavisd/
+	    -e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
+	    -e 's;/var/virusmails;%{l_prefix}/var/amavisd/virusmails;g' \
+	    -e 's;/usr/bin/sendmail;%{l_prefix}/bin/sendmail;g' \
+	    -e 's; -C/etc/sendmail.orig.cf ;;g' \
+	    -e 's;/usr/bin/exim;%{l_prefix}/bin/exim;g' \
+	    -e 's;/usr/local/sbin;%{l_prefix}/sbin;g' \
+	    -e 's;/usr/local/bin;%{l_prefix}/bin;g' \
+	    -e 's;\(daemon_user *= \)[^;]*;\1q{%{l_rusr}};' \
+	    -e 's;\(daemon_group *= \)[^;]*;\1q{%{l_rgrp}};' \
+	    amavisd.conf \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/amavisd/
 
     %{l_shtool} install -c -m 644 \
-	test-messages/* \
-	$RPM_BUILD_ROOT%{l_prefix}/etc/amavisd/test-messages/
-
+	    test-messages/* \
+	    $RPM_BUILD_ROOT%{l_prefix}/etc/amavisd/test-messages/
     %{l_shtool} install -c -m 644 \
-	README_FILES/* \
-	$RPM_BUILD_ROOT%{l_prefix}/share/amavisd/README_FILES/
-
+	    README_FILES/* \
+	    $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/README_FILES/
     %{l_shtool} install -c -m 644 \
-	RELEASE_NOTES \
-	$RPM_BUILD_ROOT%{l_prefix}/share/amavisd/
+	    RELEASE_NOTES \
+	    $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/
 
     %{l_shtool} install -c -m 755 \
-	-e 's;@l_prefix@;%{l_prefix};g' \
-	-e 's;@l_rusr@;%{l_rusr};g' \
-	%{SOURCE rc.amavisd} \
-	$RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+	    -e 's;@l_prefix@;%{l_prefix};g' \
+	    -e 's;@l_rusr@;%{l_rusr};g' \
+	    %{SOURCE rc.amavisd} \
+	    $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-	'%config %{l_prefix}/etc/amavisd/amavisd.conf' \
-	'%config %{l_prefix}/etc/amavisd/test-message/*' \
-	'%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/amavisd' \
-	'%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/amavisd/virusmails'
+	    '%config %{l_prefix}/etc/amavisd/amavisd.conf' \
+	    '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/amavisd' \
+	    '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/amavisd/virusmails'
 
 %files -f files
 
