@@ -26,18 +26,18 @@
 #   package information
 Name:         snownews
 Summary:      Text-Mode RDF/RSS News Reader
-URL:          http://home.kcore.de/~kiza/software/snownews/
+URL:          http://kiza.kcore.de/software/snownews/
 Vendor:       Oliver Feiler
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.5.4
-Release:      20041011
+Version:      1.5.5
+Release:      20041030
 
 #   list of sources
-Source0:      http://home.kcore.de/~kiza/software/snownews/download/snownews-%{version}.tar.gz
+Source0:      http://kiza.kcore.de/software/snownews/download/snownews-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog snownews = {
         version   = %{version}
-        url       = http://home.kcore.de/~kiza/software/snownews/downloading
+        url       = http://kiza.kcore.de/software/snownews/download/
         regex     = snownews-(__VER__)\.tar\.gz
     }
 
