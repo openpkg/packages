@@ -37,6 +37,7 @@ Release:      20030128
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
+Source1:      rrdtool.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,10 +59,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-%build
     case "%{l_target}" in
-          *-solaris2.6* ) rm -f doc/*.es.* ;;
+          *-solaris2.6* ) 
+               rm -f doc/*.es.*; 
+               %{l_patch} -p0 < %{SOURCE rrdtool.patch}
+               ;;
     esac
+%build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
