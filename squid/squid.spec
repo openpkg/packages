@@ -147,6 +147,8 @@ AutoReqProv:  no
 %else
         --enable-auth="basic digest" \
 %endif
+        --enable-basic-auth-helpers="NCSA" \
+        --enable-digest-auth-helpers="password" \
         --enable-default-err-language=English \
         --enable-err-languages=English \
         --enable-storeio="ufs diskd null" \
