@@ -33,7 +33,7 @@
 ##  go with the macro mechanism. But do not try to repeat this!
 
 #   package component versions
-%define       V_apache             1.3.31
+%define       V_apache             1.3.32
 %define       V_mod_ssl            2.8.20-1.3.31
 %define       V_mod_perl           1.29
 %define       V_mod_php            4.3.9
@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20041015
+Release:      20041022
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -487,7 +487,9 @@ AutoReqProv:  no
 %prep
     #   unpack Apache distribution
     %setup -q -c
-    %patch -p0
+    cd apache_%{V_apache}
+    %patch -p1
+    cd ..
     %{l_shtool} subst \
         -e 's;"Unix";"%{l_openpkg_release -F "OpenPKG/%%s"}";g' \
         apache_%{V_apache}/src/os/unix/os.h
