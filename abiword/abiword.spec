@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      2.1.91
-Release:      20041022
+Version:      2.1.96
+Release:      20041026
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz
@@ -210,9 +210,6 @@ AutoReqProv:  no
     %{l_shtool} install -c -s -m 755 \
         build/src/wp/main/unix/AbiWord-2.2 \
         $RPM_BUILD_ROOT%{l_prefix}/bin/abiword
-    %{l_shtool} install -c -m 644 \
-        abiword-docs/man/abiword.8 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     %{l_shtool} install -c -m 644 \
         abiword-docs/Manual/en/Abiword_Manual.abw \
         $RPM_BUILD_ROOT%{l_prefix}/share/abiword/docs/
