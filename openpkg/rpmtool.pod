@@ -169,9 +169,8 @@ This adds (B<-a>) or removes (B<-r>) the group I<groupname> in the system databa
 
 =head1 HISTORY
 
-This tool was created in November 2000 for use with the Portable
-RPM-based Unix Software Packages at Cable & Wireless Deutschland GmbH,
-Munich.
+This tool was created in November 2000 for use in OpenPKG, the
+cross-platform RPM-based Unix software packaging facility.
 
 =head1 AUTHOR
 
