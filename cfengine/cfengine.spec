@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      2.0.8
-Release:      20030829
+Release:      20030915
 
 #   package options
 %option       with_fsl  yes
@@ -42,6 +42,7 @@ Release:      20030829
 Source0:      ftp://ftp.iu.hio.no/pub/cfengine/cfengine-%{version}.tar.gz
 Source1:      rc.cfengine
 Source2:      fsl.cfengine
+Patch0:       cfengine.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
