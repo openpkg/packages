@@ -24,8 +24,10 @@
 ##
 
 #   package version
-%define       V_major   3.23
-%define       V_minor   56
+%define       V_major   4.0
+%define       V_minor   13
+%define       V_mysql   %{V_major}.%{V_minor}
+%define       V_opkg    %{V_major}.%{V_minor}
 
 #   package information
 Name:         mysql
@@ -33,23 +35,22 @@ Summary:      Fast Relational Database Management System
 URL:          http://www.mysql.com/
 Vendor:       MySQL AB
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20030505
+Version:      %{V_opkg}
+Release:      20030609
 
 #   package options
 %option       with_berkeleydb  yes
 %option       with_innobase    no
-%option       with_gemini      no
 
 #   list of sources
-Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{version}.tar.gz
+Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
 Source1:      my.cnf
 Source2:      my.pwd
-Source3:      rc.mysql
-Patch0:       mysql.patch
+Source3:      rc.%{name}
+Patch0:       %{name}.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20030103, zlib
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MYSQL
-Conflicts:    mysql4
+Conflicts:    mysql3
 
 %description
     MySQL is a multi-user Relational Database Management System (RDBMS),
@@ -79,33 +80,12 @@ Conflicts:    mysql4
         -e 's;@l_prefix@;%{l_prefix};g' \
         mysys/default.c
 
-    #   patch socklen_t for Sol6
-    case "%{l_target}" in
-        *-solaris2.6* )
-            %{l_shtool} subst \
-                -e 's;socklen_t;size_t;g' \
-                acinclude.m4 \
-                aclocal.m4 \
-                configure \
-                include/global.h \
-                include/my_global.h \
-                libmysql/acinclude.m4
-            %{l_shtool} subst \
-                -e 's;socklen_t;size_socket;g' \
-                sql/mini_client.cc \
-                sql/mysqld.cc
-        ;;
-    esac
-
     #   determine additional configure options
     case "%{l_target}" in
         *-freebsd* ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
         *-linux*   ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
         *-solaris* ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
     esac
-
-    #   only use system default path
-    unset LD_LIBRARY_PATH || true
 
     #   configure source tree
     CC="%{l_cc}" \
@@ -114,26 +94,24 @@ Conflicts:    mysql4
     CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --sysconfdir=%{l_prefix}/etc/mysql \
-        --localstatedir=%{l_prefix}/var/mysql \
-        --with-unix-socket-path=%{l_prefix}/var/mysql/mysql.sock \
+        --sysconfdir=%{l_prefix}/etc/%{name} \
+        --localstatedir=%{l_prefix}/var/%{name} \
+        --libexecdir=%{l_prefix}/libexec/%{name} \
+        --with-unix-socket-path=%{l_prefix}/var/%{name}/mysql.sock \
         --with-mysqld-user=%{l_musr} \
         --enable-thread-safe-client \
 %if "%{with_berkeleydb}" == "yes"
         --with-berkeley-db \
 %endif
-%if "%{with_innobase}" == "yes"
-        --with-innodb \
-%endif
-%if "%{with_gemini}" == "yes"
-        --with-gemini \
+%if "%{with_innobase}" == "no"
+        --without-innodb \
 %endif
         --with-low-memory \
         --disable-shared \
         $opt
 
     #   build source tree
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -148,18 +126,18 @@ Conflicts:    mysql4
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
         DESTDIR=$RPM_BUILD_ROOT
 
-    #   KLUDGE: my_dir.h is not installed!
-    %{l_shtool} install -c -m 644 \
-        include/my_dir.h $RPM_BUILD_ROOT%{l_prefix}/include/mysql/
+    #   move utility 'replace', msql2mysql is patched for new path
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/replace \
+       $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}
 
     #   strip installation area
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/mysql-test
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/sql-bench
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/mysql-%{version}.spec
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/binary-configure
-    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/*     2>/dev/null || true
-    strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/* 2>/dev/null || true
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/%{name}/mysql-%{V_mysql}.spec
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/%{name}/binary-configure
+    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+    strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}/* 2>/dev/null || true
 
     #   determine default parameters
 %if "%{with_berkeleydb}" == "yes"
@@ -178,7 +156,7 @@ Conflicts:    mysql4
 %endif
 
     #   install global configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/%{name}
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_rusr@;%{l_rusr};g' \
@@ -186,10 +164,10 @@ Conflicts:    mysql4
         -e "s;@l_mysql_bdb_log_buffer_size@;${l_mysql_bdb_log_buffer_size};g" \
         -e "s;@l_mysql_bdb_max_lock@;${l_mysql_bdb_max_lock};g" \
         %{SOURCE my.cnf} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/mysql/
+        $RPM_BUILD_ROOT%{l_prefix}/etc/%{name}/
     %{l_shtool} install -c -m 600 \
         %{SOURCE my.pwd} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/mysql/
+        $RPM_BUILD_ROOT%{l_prefix}/etc/%{name}/
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -198,16 +176,16 @@ Conflicts:    mysql4
         -e 's;@l_rusr@;%{l_rusr};g' \
         -e 's;@l_rgrp@;%{l_rgrp};g' \
         -e "s;@l_mysqld@;${l_mysqld};g" \
-        %{SOURCE rc.mysql} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.%{name}} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   make sure the database directory exists
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/mysql
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/%{name}
 
     #   determine the package files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/mysql/my.cnf' \
-        '%config %{l_prefix}/etc/mysql/my.pwd'
+        '%config %{l_prefix}/etc/%{name}/my.cnf' \
+        '%config %{l_prefix}/etc/%{name}/my.pwd'
 
 %files -f files
 
@@ -217,14 +195,14 @@ Conflicts:    mysql4
 %post
     #   create initial database
     $RPM_INSTALL_PREFIX/bin/mysql_install_db \
-        --defaults-file=$RPM_INSTALL_PREFIX/etc/mysql/my.cnf
+        --defaults-file=$RPM_INSTALL_PREFIX/etc/%{name}/my.cnf
     chown %{l_rusr}:%{l_rgrp} \
-        $RPM_INSTALL_PREFIX/etc/mysql/my.cnf \
-        $RPM_INSTALL_PREFIX/etc/mysql/my.pwd
-    chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mysql/
+        $RPM_INSTALL_PREFIX/etc/%{name}/my.cnf \
+        $RPM_INSTALL_PREFIX/etc/%{name}/my.pwd
+    chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/%{name}/
     ( echo "The MySQL package includes automated maintenance procedures"
       echo "that require administrator access to the database. For this"
       echo "to work you must keep a copy (plain text) of the administrator"
-      echo "account in '$RPM_INSTALL_PREFIX/etc/mysql/my.pwd'."
+      echo "account in '$RPM_INSTALL_PREFIX/etc/%{name}/my.pwd'."
     ) | %{l_rpmtool} msg -b -t notice
 
