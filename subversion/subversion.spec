@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_release 0.30.0
-%define       V_subdir  15/6494
-
 #   package information
 Name:         subversion
 Summary:      Source Revision Control System
@@ -36,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Apache/BSD
-Version:      %{V_release}
-Release:      20030924
+Version:      0.31.0
+Release:      20031009
 
 #   list of sources
-Source0:      http://www.tigris.org/files/documents/%{V_subdir}/subversion-%{V_release}.tar.gz
+Source0:      http://svn.collab.net/tarballs/subversion-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,7 +54,7 @@ AutoReqProv:  no
     Subversion client.
 
 %prep
-    %setup -q -n subversion-%{V_release}
+    %setup -q
 
 %build
     CC="%{l_cc}" \
