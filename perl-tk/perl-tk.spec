@@ -143,7 +143,7 @@ AutoReqProv:  no
 
 %prep
     %setup0  -q -c
-    %patch0 -p0
+    %patch0  -p0
     %setup1  -q -T -D -a 1
     %setup2  -q -T -D -a 2
     %setup3  -q -T -D -a 3
