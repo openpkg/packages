@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
-Version:      1.3.1
-Release:      20020711
+Version:      1.3.2
+Release:      20021024
 
 #   list of sources
 Source0:      http://belnet.dl.sourceforge.net/sourceforge/openvpn/openvpn-%{version}.tar.gz
