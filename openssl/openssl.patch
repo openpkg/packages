@@ -22,3 +22,15 @@ Index: doc/crypto/des_modes.pod
  
  =head1 DESCRIPTION
  
+Index: config
+--- config.orig	2004-01-21 10:58:17.000000000 +0100
++++ config	2004-04-22 12:20:05.000000000 +0200
+@@ -662,7 +662,7 @@
+   *-*-openbsd) OUT="OpenBSD" ;;
+   *86*-*-bsdi4) OUT="bsdi-elf-gcc" ;;
+   *-*-osf) OUT="alphaold-cc" ;;
+-  *-*-tru64) OUT="alpha-cc" ;;
++  *-*-tru64) OUT="alpha-gcc" ;;
+   *-*-OpenUNIX*)
+ 	if [ "$CC" = "gcc" ]; then
+ 	  OUT="OpenUNIX-8-gcc" 
