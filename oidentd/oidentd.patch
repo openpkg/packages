@@ -36,3 +36,15 @@ Index: src/oidentd.c
  	if (!opt_enabled(STDIO)) {
  		listen_fds = setup_listen(addr, htons(listen_port));
  		if (listen_fds == NULL || listen_fds[0] == -1) {
+Index: configure
+--- configure.orig	2003-07-11 17:50:57.000000000 +0200
++++ configure	2004-01-24 21:31:19.000000000 +0100
+@@ -5982,7 +5982,7 @@
+ 		LIBS="$LIBS -lelf"
+ 	;;
+ 
+-	*solaris2.9* )
++	*solaris2.9* | *solaris2.10* )
+ 
+ cat >>confdefs.h <<\_ACEOF
+ #define SOLARIS 8
