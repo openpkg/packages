@@ -2,6 +2,7 @@
 2003
 ====
 
+20030912 unconditionally remove temporary files of generated/executed scripts
 20030912 do not remove the builded sources in %clean to be consistent with other OpenPKG packages
 20030912 include all essential RPM C API headers in <prefix>/include/rpm/
 20030912 add file(1) magic* files to <prefix>/lib/openpkg/
