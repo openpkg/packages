@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_postgresql      7.4.1
+%define       V_postgresql      7.4.2
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.2.0
 %define       V_pgperl          2.0.2
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20040221
+Release:      20040309
 
 #   package options
 %option       with_cxx      no
@@ -51,7 +51,7 @@ Release:      20040221
 %option       with_tcl      no
 
 #   list of sources
-Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql}/postgresql-%{V_postgresql}.tar.gz
+Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql}/postgresql-%{V_postgresql}.tar.bz2
 Source1:      ftp://gborg.postgresql.org/pub/libpqpp/stable/libpq++-%{V_libpqpp}.tar.gz
 Source2:      ftp://gborg.postgresql.org/pub/libpqxx/stable/libpqxx-%{V_libpqxx}.tar.gz
 Source3:      ftp://gborg.postgresql.org/pub/pgperl/stable/pgperl-%{V_pgperl}.tar.gz
@@ -94,7 +94,7 @@ AutoReqProv:  no
         url       = ftp://ftp.postgresql.org/pub/source/
         regex     = v(\d+\.\d+(\.\d+)*)(?!beta)
         url       = ftp://ftp.postgresql.org/pub/source/v__NEWVER__/
-        regex     = postgresql-(\d+\.\d+(\.\d+)*)\.tar\.gz
+        regex     = postgresql-(\d+\.\d+(\.\d+)*)\.tar\.(?:gz|bz2)
     }
     prog postgresql:libpq++ = {
         version   = %{V_libpqpp}
