@@ -39,15 +39,15 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20030113
-%define       R_openpkg 20030113
+%define       V_openpkg 20030114
+%define       R_openpkg 20030114
 
 #   the used software versions
 %define       V_rpm     4.0.2
 %define       V_zlib    1.1.4
 %define       V_bzip2   1.0.2
 %define       V_db      3.2.9
-%define       V_curl    7.10.2
+%define       V_curl    7.10.3
 %define       V_make    3.80
 %define       V_gzip    1.3.5
 %define       V_patch   2.5.4
