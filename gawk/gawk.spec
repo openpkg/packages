@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      3.1.2
-Release:      20030321
+Release:      20030706
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gawk/gawk-%{version}.tar.gz
@@ -72,6 +72,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/gawk-%{version}
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/pgawk-%{version}
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/awk
     ln $RPM_BUILD_ROOT%{l_prefix}/bin/gawk $RPM_BUILD_ROOT%{l_prefix}/bin/awk
