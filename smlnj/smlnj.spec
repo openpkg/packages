@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD-like
 Version:      110.49
-Release:      20040915
+Release:      20041006
 
 #   package options
 %option       with_x11  no
@@ -63,7 +63,7 @@ Patch0:       smlnj.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg, gcc
+BuildPreReq:  OpenPKG, openpkg, gcc, make
 PreReq:       OpenPKG, openpkg
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11

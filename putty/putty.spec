@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Security
 License:      MIT-style
 Version:      0.55
-Release:      20040804
+Release:      20041006
 
 #   list of sources
 Source0:      http://the.earth.li/~sgtatham/putty/%{version}/putty-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       putty.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gtk, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gtk, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, X11, gtk
 AutoReq:      no
 AutoReqProv:  no

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20041006
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{version}.tar.gz
@@ -46,7 +46,7 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2 >= 2.2.0, openssl, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2 >= 2.2.0, openssl, pkgconfig, make
 PreReq:       OpenPKG, openpkg >= 20040130, glib2 >= 2.2.0, openssl
 AutoReq:      no
 AutoReqProv:  no

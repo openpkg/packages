@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      MLdonkey/GPL
 Version:      2.5.22
-Release:      20040729
+Release:      20041006
 
 #   package options
 %option       with_gui  yes
@@ -47,7 +47,7 @@ Source2:      mldonkeyrc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  ocaml
 PreReq:       ocaml
