@@ -43,7 +43,7 @@ Patch0:       libextractor.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -70,7 +70,9 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
@@ -85,7 +87,8 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor_*.a
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.so*
-    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.* \
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.la
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
