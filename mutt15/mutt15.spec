@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_mutt         1.5.5.1
+%define       V_mutt         1.5.6
 
 #   package information
 Name:         mutt15
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20040203
+Release:      20040204
 
 #   build options
 %option       with_comp      no
@@ -74,33 +74,33 @@ Provides:     mutt
 
 %track
     prog mutt15 = {
-        version   = 1.5.5.1i
+        version   = %{V_mutt}i
         url       = ftp://ftp.mutt.org/mutt/devel/
         regex     = mutt-(__VER__i)\.tar\.gz
     }
     prog mutt15:patch_rr_compressed = {
-        version   = 1.5.5.1
+        version   = %{V_mutt}
         url       = ftp://ftp.mutt.org.ua/pub/mutt/
         regex     = mutt-(1\.5(\.\d+)+)
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.rr\.compressed\.gz
     }
     prog mutt15:patch_vvv_initials = {
-        version   = 1.5.5.1
+        version   = %{V_mutt}
         url       = ftp://ftp.mutt.org.ua/pub/mutt/
         regex     = mutt-(1\.5(\.\d+)+)
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.vvv\.initials\.gz
     }
     prog mutt15:patch_vvv_nntp = {
-        version   = 1.5.5.1
+        version   = %{V_mutt}
         url       = ftp://ftp.mutt.org.ua/pub/mutt/
         regex     = mutt-(1\.5(\.\d+)+)
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.vvv\.nntp\.gz
     }
     prog mutt15:patch_vvv_quote = {
-        version   = 1.5.5.1
+        version   = %{V_mutt}
         url       = ftp://ftp.mutt.org.ua/pub/mutt/
         regex     = mutt-(1\.5(\.\d+)+)
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
