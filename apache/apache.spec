@@ -61,7 +61,7 @@
 %define       V_mod_perl           1.26
 %define       V_mod_php            4.1.1
 %define       V_mod_dav            1.0.2-1.3.6
-%define       V_mod_layout         3.0.3
+%define       V_mod_layout         3.0.4
 %define       V_mod_macro          1.1.1
 %define       V_mod_auth_pam       1.0a
 %define       V_mod_gzip           1.3.19.1a
@@ -82,7 +82,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD-style
 Version:      %{V_apache}
-Release:      20020110
+Release:      20020116
 
 #   list of sources
 Source0:      http://httpd.apache.org/dist/httpd/apache_%{V_apache}.tar.gz
