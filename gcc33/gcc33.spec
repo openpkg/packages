@@ -36,11 +36,11 @@ URL:          http://gcc.gnu.org/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        CORE
+Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20040426
+Release:      20040511
 
 #   package options
 %option       with_cxx       yes
