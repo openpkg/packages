@@ -61,7 +61,7 @@ AutoReqProv:  no
 %package      sys
 Summary:      Remote Filesystem Synchronization Daemon
 Group:        Filesystem
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0 rsync-usr
+#PreReq:       OpenPKG, openpkg >= 0.9-20011025.0 rsync-usr
 AutoReq:      no
 AutoReqProv:  no
 %description  sys
