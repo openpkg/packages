@@ -26,15 +26,15 @@
 #   package information
 Name:         clamav
 Summary:      Clam Antivirus
-URL:          http://www.clamav.org/
+URL:          http://clamav.sourceforge.net/
 Vendor:       Tomasz Kojm
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      0.65
-Release:      20040207
+Version:      0.66
+Release:      20040211
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog clamav = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/clamav/
+        url       = http://clamav.sourceforge.net/stable.html
         regex     = clamav-(__VER__)\.tar\.gz
     }
 
