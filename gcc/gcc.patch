@@ -9,6 +9,17 @@
  		;;
  	esac
  	# Since CPU_TYPE-MANUFACTURER-KERNEL-OPERATING_SYSTEM:
+Index: gcc/config/i386/sol2.h
+--- gcc/config/i386/sol2.h.orig	2004-06-14 19:34:11 +0200
++++ gcc/config/i386/sol2.h	2004-07-03 09:33:44 +0200
+@@ -79,3 +79,7 @@
+ 	fprintf ((FILE), "\n");				\
+       }							\
+   } while (0)
++
++#undef DEFAULT_PCC_STRUCT_RETURN
++#define DEFAULT_PCC_STRUCT_RETURN 1
++
 --- gcc/system.h.orig	2003-08-23 20:03:05.000000000 +0200
 +++ gcc/system.h	2003-09-03 20:02:11.000000000 +0200
 @@ -314,10 +314,6 @@
