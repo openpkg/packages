@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
-Version:      2.1.16
-Release:      20030328
+Version:      2.1.17
+Release:      20030405
 
 #   package options
 %option       with_sasl no
