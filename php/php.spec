@@ -165,6 +165,10 @@ AutoReqProv:  no
     ldflags="$ldflags -L%{l_prefix}/lib"
     libs="$libs -lndbm -lgdbm"
 %endif
+%if "%{with_oci7}" == "yes" || "%{with_oci8}" == "yes"
+      ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
+      export ORACLE_HOME
+%endif
     CC="%{l_cc}" \
     CFLAGS="$cflags" \
     LDFLAGS="$ldflags" \
