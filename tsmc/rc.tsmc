@@ -5,12 +5,37 @@
 
 %config
     tsmc_enable="$openpkg_rc_def"
+    tsmc_sched_file="@l_prefix@/var/tsmc/dsm.sched.log"
+    tsmc_sched_prolog="true"
+    tsmc_sched_epilog="true"
+    tsmc_sched_numfiles="10"
+    tsmc_sched_minsize="1M"
+    tsmc_sched_complevel="9"
+    tsmc_error_file="@l_prefix@/var/tsmc/dsm.error.log"
+    tsmc_error_prolog="true"
+    tsmc_error_epilog="true"
+    tsmc_error_numfiles="10"
+    tsmc_error_minsize="1M"
+    tsmc_error_complevel="9"
 
 %common
     tsmc_pidfile="@l_prefix@/var/tsmc/dsmc.sched.pid"
+    tsmc_signal () {
+        [ -f $tsmc_pidfile ] && kill -$1 `cat $tsmc_pidfile`
+    }
+
+%status -u @l_susr@ -o
+    tsmc_usable="unknown"
+    tsmc_active="no"
+    rcService tsmc enable yes && \
+        tsmc_signal 0 && tsmc_active="yes"
+    echo "tsmc_enable=\"$tsmc_enable\""
+    echo "tsmc_usable=\"$tsmc_usable\""
+    echo "tsmc_active=\"$tsmc_active\""
 
 %start -u @l_susr@
     rcService tsmc enable yes || exit 0
+    rcService tsmc active yes && exit 0
     ( PATH=/bin:/sbin:/usr/bin:/usr/sbin:$PATH
       nohup @l_prefix@/bin/dsmc sched </dev/null >/dev/null 2>&1 &
       echo "$!" >$tsmc_pidfile
@@ -18,9 +43,37 @@
 
 %stop -u @l_susr@
     rcService tsmc enable yes || exit 0
-    if [ -f $tsmc_pidfile ]; then
-        kill -TERM `cat $tsmc_pidfile` >/dev/null 2>&1 || true
-        sleep 2
-        kill -KILL `cat $tsmc_pidfile` >/dev/null 2>&1 || true
+    rcService tsmc active no && exit 0
+    tsmc_signal TERM
+    sleep 2
+    tsmc_signal KILL
+    rm -f $tsmc_pidfile
+
+%restart -u @l_susr@
+    rcService tsmc enable yes || exit 0
+    rcService tsmc active no && exit 0
+    rc tsmc stop start
+
+%daily -u @l_susr@
+    rcService tsmc enable yes || exit 0
+
+    #   rotate logfiles
+    rcTmp -i
+    hintfile=`rcTmp -f -n hint`
+    shtool rotate -f \
+        -n ${tsmc_sched_numfiles} -s ${tsmc_sched_minsize} -d \
+        -z ${tsmc_sched_complevel} -o @l_susr@ -g @l_sgrp@ -m 644 \
+        -P "${tsmc_sched_prolog}" \
+        -E "${tsmc_sched_epilog} && echo 1 >$hintfile" \
+        ${tsmc_sched_file}
+    shtool rotate -f \
+        -n ${tsmc_error_numfiles} -s ${tsmc_error_minsize} -d \
+        -z ${tsmc_error_complevel} -o @l_susr@ -g @l_sgrp@ -m 644 \
+        -P "${tsmc_error_prolog}" \
+        -E "${tsmc_error_epilog} && echo 1 >$hintfile" \
+        ${tsmc_error_file}
+    if [ -s $hintfile ]; then
+        rc tsmc restart
     fi
+    rcTmp -k
 

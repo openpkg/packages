@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      Commercial
 Version:      5.1.6.2
-Release:      20030918
+Release:      20031114
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/v516/TIVsm-BA.i386.rpm
@@ -148,6 +148,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
+    #   after initial install, check requirements and make recommendations
     if [ $1 -eq 1 ]; then
         case "%{l_platform -t}" in
             *-freebsd*)
@@ -194,4 +195,19 @@ AutoReqProv:  no
                 ;;
         esac
     fi
+
+    #   after upgrade, restart service
+    if [ $1 -eq 2 ]; then
+        eval `%{l_rc} tsmc status 2>/dev/null`
+        [ ".$tsmc_active" = .yes ] && %{l_rc} tsmc restart
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    if [ $1 -eq 0 ]; then
+        %{l_rc} tsmc stop 2>/dev/null
+        rm -f $RPM_INSTALL_PREFIX/var/tsmc/*.log* >/dev/null 2>&1 || true
+    fi
+    exit 0
 
