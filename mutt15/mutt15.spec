@@ -25,8 +25,8 @@
 
 #   package version
 %define       V_mutt                  1.5.8
-%define       V_mutt_patches          1.5.7
-%define       V_mutt_patches_sidebar  20050203
+%define       V_mutt_patches          1.5.8
+%define       V_mutt_patches_sidebar  1.5.7i.sidebar.20050203
 
 #   package information
 Name:         mutt15
@@ -56,7 +56,7 @@ Patch0:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mu
 Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.nntp.gz
 Patch2:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.initials.gz
 Patch3:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.quote.gz
-Patch4:       http://thomer.com/mutt/patch-%{V_mutt_patches}i.sidebar.%{V_mutt_patches_sidebar}.txt
+Patch4:       http://thomer.com/mutt/patch-%{V_mutt_patches_sidebar}.txt
 
 #   build information
 Prefix:       %{l_prefix}
