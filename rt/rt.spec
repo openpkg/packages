@@ -32,7 +32,7 @@
 %define       V_mldbm                      2.01
 %define       V_html_format                2.04
 %define       V_regexp_common              2.117
-%define       V_cache_cache                1.02
+%define       V_cache_cache                1.03
 %define       V_html_scrubber              0.08
 %define       V_module_version             1.02
 
@@ -47,7 +47,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_rt}
-Release:      20040929
+Release:      20041005
 
 #   package options
 %option       with_color_primary   336699
