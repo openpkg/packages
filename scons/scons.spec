@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Development
 License:      MIT-style
-Version:      0.96.1
-Release:      20050108
+Version:      0.96.90
+Release:      20050216
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/scons/scons-%{version}.tar.gz
