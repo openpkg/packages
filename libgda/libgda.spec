@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_major 1.1
-%define       V_minor 99
+%define       V_major 1.3
+%define       V_minor 1
 
 #   package information
 Name:         libgda
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050106
+Release:      20050323
 
 #   package options
 %option       with_sqlite  yes
@@ -103,24 +103,33 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export CPPFLAGS="%{l_cppflags}"
+    export LDFLAGS="%{l_ldflags}"
     ./configure \
         --prefix=%{l_prefix} \
 %if "%{with_sqlite}" == "yes"
         --with-sqlite=%{l_prefix} \
+%else
+        --without-sqlite \
 %endif
 %if "%{with_pgsql}" == "yes"
         --with-postgres=%{l_prefix} \
+%else
+        --without-postgres \
 %endif
 %if "%{with_mysql}" == "yes"
         --with-mysql=%{l_prefix} \
+%else
+        --without-mysql \
 %endif
 %if "%{with_ldap}" == "yes"
         --with-ldap=%{l_prefix} \
+%else
+        --without-ldap \
 %endif
+        --without-bdb \
         --disable-rebuilds \
         --enable-shared \
         --enable-static
