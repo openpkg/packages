@@ -22,8 +22,8 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_mkisofs  1.14
-%define       V_cdrtools 1.10
+%define       V_mkisofs  1.15
+%define       V_cdrtools 2.0
 
 #   package information
 Name:         mkisofs
@@ -35,7 +35,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      %{V_mkisofs}
-Release:      20021219
+Release:      20021225
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{V_cdrtools}.tar.gz
