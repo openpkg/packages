@@ -23,13 +23,15 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME mlelstv: JUNK because not building on Solaris/Linux2.2
+
 #   package information
 Name:         honeyd
 Summary:      Creates a Virtual Host on Network
 URL:          http://www.citi.umich.edu/u/provos/honeyd/
 Vendor:       Niels Provos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Language
 License:      BSD License
 Version:      0.6
