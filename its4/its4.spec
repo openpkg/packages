@@ -29,11 +29,11 @@ Summary:      Finds Programming Flaws in C Code
 URL:          http://www.cigital.com/its4/
 Vendor:       Cigital
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      OSS-style
 Version:      1.1.1
-Release:      20020206
+Release:      20020821
 
 #   list of sources
 Source0:      http://www.cigital.com/its4/-NO-DIRECT-URL-/its4-%{version}.tgz
