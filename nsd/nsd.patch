@@ -1,16 +1,16 @@
 Index: axfr.c
 --- axfr.c.orig	2004-02-04 13:16:47.000000000 +0100
 +++ axfr.c	2004-02-13 20:41:00.000000000 +0100
-@@ -44,7 +44,7 @@
- #include "query.h"
- 
+@@ -14,7 +14,7 @@
+ #include "packet.h"
+
  #ifdef LIBWRAP
 -#include <tcpd.h>
 +#include "tcpd.h"
  
  int allow_severity = LOG_INFO;
  int deny_severity = LOG_NOTICE;
-@@ -190,12 +190,10 @@
+@@ -166,12 +166,10 @@
  			*t = 0;
  			
  #endif /* AXFR_DAEMON_PREFIX */
