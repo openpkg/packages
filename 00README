@@ -6,3 +6,34 @@
    o  Web: http://cvs.openpkg.org/openpkg-src/
    o  CVS: openpkg-cvs@cvs.openpkg.org:/e/openpkg/cvs [module openpkg-src]
 
+   Although OpenPKG packages always have to be created from scratch
+   (for licensing, cleanness, etc reasons), you nevertheless can get
+   impressions and hints from the packages of other vendors:
+
+   o  FreeBSD Ports
+      http://www.freebsd.org/cgi/cvsweb.cgi/ports/ 
+
+   o  NetBSD Packages
+      http://cvsweb.netbsd.org/bsdweb.cgi/pkgsrc/
+
+   o  Debian GNU/Linux
+      http://packages.debian.org/unstable/
+
+   o  SuSE Linux
+      ftp://ftp.suse.com/pub/suse/i386/8.1/suse/src/
+
+   o  RedHat Linux
+      ftp://ftp.redhat.com/pub/redhat/linux/rawhide/SRPMS/SRPMS/
+
+   o  Connectiva Linux
+      ftp://ftp.conectiva.com/pub/conectiva/snapshot/SRPMS/
+
+   o  Mandrake Linux
+      http://cvs.mandrakesoft.com/cgi-bin/cvsweb.cgi/SPECS/
+
+   o  TurboLinux
+      ftp://ftp.turbolinux.com/pub/TurboLinux/TurboLinux/ia32/Server/8/source/SRPMS/
+
+   o  SCO OpenLinux
+      ftp://ftp.sco.com/pub/OpenLinux3.1.1/Server/SRPMS/
+
