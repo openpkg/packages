@@ -42,8 +42,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030516
-Release:      20030516
+Version:      20030517
+Release:      20030517
 
 #   package options
 %option       with_dbd_mysql   no
@@ -59,6 +59,7 @@ Source4:      http://www.cpan.org/modules/by-module/DBD/DBD-SQLite-%{V_dbd_sqlit
 Source5:      http://www.cpan.org/modules/by-module/DBD/DBD-mysql-%{V_dbd_mysql}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/DBD/DBD-Pg-%{V_dbd_pg}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracle}.tar.gz
+Patch0:       perl-dbi.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -100,11 +101,9 @@ AutoReqProv:  no
     %setup5 -q -T -D -a 5
     %setup6 -q -T -D -a 6
     %setup7 -q -T -D -a 7
+    %patch0 -p0
 
 %build
-    #   FIXME: can be removed in a later version than DBD::Sprite 0.43
-    ( cd DBD-Sprite-%{V_dbd_sprite}
-      %{l_shtool} subst -e '/realclean/d' Makefile.PL )
 
 %install
     #   perform common prolog operations
