@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20030428
+Release:      20030429
 
 #   package options
 %option       with_qt no
@@ -46,6 +46,7 @@ Release:      20030428
 Source0:      ftp://ftp.lyx.org/pub/lyx/stable/lyx-%{V_lyx}.tar.gz
 Source1:      http://savannah.nongnu.org/download/xforms/stable.pkg/%{V_xforms}/xforms-%{V_xforms}.tar.gz
 Patch0:       lyx.patch
+Patch1:       xforms.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,11 +70,12 @@ AutoReqProv:  no
     details of visual layout to the software.
 
 %prep
-    %setup -q -c
+    %setup -q
+    %patch0 -p1
 %if "%{with_qt}" != "yes"
     %setup -q -T -D -a 1
     ( cd xforms-%{V_xforms}
-      %patch0 -p0
+      %patch1 -p0
     ) || exit 1
 %endif
 
