@@ -1145,15 +1145,11 @@ sub chose_source ($$$$@) {
         }
     }
     
-    if (@recs) {
-        if ($env->{upgrade}) {
-            $rec = $recs[-1];
-        } else {
-            $rec = $recs[0];
-        }
-    } else {
+    if (scalar(@recs) == 0) {
         return;
     }
+
+    $rec = $recs[-1];
 
     print "# source for $name is ".vsn($rec)."\n";
 
