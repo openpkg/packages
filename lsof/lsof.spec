@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      4.71
-Release:      20040313
+Release:      20040524
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
@@ -68,6 +68,7 @@ AutoReqProv:  no
         *-freebsd* ) platform="freebsd" ;;
         *-linux* )   platform="linux"   ;;
         *-sunos*   ) platform="solaris" ;;
+        *-netbsd*   ) platform="netbsd" ;;
         * ) echo "Platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     PATH=/bin:/usr/bin:$PATH ./Configure -n $platform
@@ -86,6 +87,7 @@ AutoReqProv:  no
         *-freebsd* ) setgid="kmem" ;;
         *-linux* )   setgid="kmem" ;;
         *-sunos*   ) setgid="sys"  ;;
+        *-netbsd*   ) setgid="kmem"  ;;
     esac
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
