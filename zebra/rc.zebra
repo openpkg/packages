@@ -7,7 +7,7 @@
     zebra_enable="yes"
     zebra_protocols="rip ospf bgp"
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     opServiceEnabled zebra || exit 0
     ( cd @l_prefix@/etc/zebra
       @l_prefix@/sbin/zebra -d
@@ -19,7 +19,7 @@
       @l_prefix@/bin/vtysh -b
     )
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     opServiceEnabled zebra || exit 0
     if [ -f @l_prefix@/var/zebra/zebra.pid ]; then
         kill -TERM `cat @l_prefix@/var/zebra/zebra.pid` >/dev/null 2>&1 || true

@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Networking
 License:      BSD
 Version:      0.8.6
-Release:      20030310
+Release:      20030328
 
 #   list of sources
 Source0:      http://www.bsdshell.net/download/freevrrpd-%{version}.tar.gz
@@ -94,6 +94,7 @@ AutoReqProv:  no
         %{SOURCE vrrpd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/vrrpd/
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};' \
+        -e 's;@l_susr@;%{l_susr};g' \
         %{SOURCE rc.vrrpd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};' \
