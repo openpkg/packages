@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        News
 License:      GPL
-Version:      1.5.15
-Release:      20030113
+Version:      1.5.16
+Release:      20030125
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/v1.5/tin-%{version}.tar.bz2
