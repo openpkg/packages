@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      4.3.77
-Release:      20040930
+Release:      20041002
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sharutils/%{version}/sharutils-%{version}.tar.gz
@@ -71,6 +71,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    chmod a+rx install-sh
 
 %build
     CC="%{l_cc}" \
