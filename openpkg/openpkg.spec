@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040922
+%define       V_openpkg  20040923
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -649,6 +649,7 @@ Provides:     OpenPKG
       ./configure \
           --cache-file=./config.cache \
           --without-ssl \
+          --without-libidn \
           --disable-shared \
           --disable-thread \
           --disable-ipv6 \
