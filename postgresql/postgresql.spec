@@ -46,11 +46,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
-Version:      7.2.2
-Release:      20020914
+Version:      7.2.3
+Release:      20021003
 
 #   list of sources
-Source0:      ftp://ftp.postgresql.org/pub/source/v7.2/postgresql-%{version}.tar.gz
+Source0:      ftp://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.gz
 Source1:      rc.postgresql
 
 #   build information
