@@ -33,7 +33,10 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      3.7.3
-Release:      20030117
+Release:      20030708
+
+#   package options
+%option       with_x11 no
 
 #   list of sources
 Source0:      ftp://ftp.gnuplot.info/pub/gnuplot/gnuplot-%{version}.tar.gz
@@ -43,6 +46,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, png, zlib, readline, ncurses
 PreReq:       OpenPKG, openpkg >= 20020206, png, zlib, readline, ncurses
+%if "%{with_x11}" == "yes"
+BuildPreReq:  X11
+PreReq:       X11
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,7 +74,13 @@ AutoReqProv:  no
         --with-readline=%{l_prefix} \
         --with-png=%{l_prefix} \
         --without-gd \
+%if "%{with_x11}" == "yes"
+        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --with-x
+%else
         --without-x
+%endif
     %{l_make} %{l_mflags -O}
 
 %install
@@ -77,6 +90,7 @@ AutoReqProv:  no
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
         datadir=$RPM_BUILD_ROOT%{l_prefix}/share/gnuplot
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
