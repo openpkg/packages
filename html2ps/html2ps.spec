@@ -37,12 +37,13 @@ Release:      20030212
 
 #   list of sources
 Source0:      http://www.tdb.uu.se/~jan/html2ps-%{version}.tar.gz
+Source1:      html2psrc
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl
-PreReq:       OpenPKG, openpkg >= 20030103, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-www, netpbm
+PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-www, netpbm
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,7 +58,26 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ./install
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/html2ps \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/html2ps \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man5
+    %{l_shtool} install -c -m 755 -e 's;/usr/local/lib/html2ps/;%{l_prefix}/lib/html2ps/;g'\
+        html2ps $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        sample $RPM_BUILD_ROOT%{l_prefix}/etc/html2ps/html2ps.rc
+    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE html2psrc} $RPM_BUILD_ROOT%{l_prefix}/lib/html2ps/
+    %{l_shtool} install -c -m 644 \
+        html2ps.html $RPM_BUILD_ROOT%{l_prefix}/lib/html2ps/
+    %{l_shtool} install -c -m 644 \
+         hyphen.tex $RPM_BUILD_ROOT%{l_prefix}/lib/html2ps/
+    %{l_shtool} install -c -m 644 \
+        html2ps.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_shtool} install -c -m 644 \
+        html2psrc.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
