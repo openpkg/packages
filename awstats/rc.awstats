@@ -1,0 +1,26 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.awstats -- Run-Commands
+##
+
+%config
+    awstats_enable="$openpkg_rc_def"
+    awstats_log_prolog="true"
+    awstats_log_epilog="true"
+    awstats_log_numfiles="10"
+    awstats_log_minsize="1M"
+    awstats_log_complevel="9"
+    awstats_html_dir="@l_prefix@/web/awstats"
+    awstats_config="postfix"
+
+%daily -u @l_susr@
+    rcService awstats enable yes || exit 0
+    @l_prefix@/sbin/awstats_updateall now \
+        -awstatsprog=@l_prefix@/sbin/awstats \
+        -configdir=@l_prefix@/etc/awstats
+    for i in $awstats_config; do
+        @l_prefix@/sbin/awstats \
+            -config=$i -output -staticlinks \
+            >$awstats_html_dir/$i.html
+    done
+
