@@ -33,16 +33,17 @@ Distribution: OpenPKG [BASE]
 Group:        Development
 License:      GPL
 Version:      1.7.8
-Release:      20031009
+Release:      20031108
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/automake/automake-%{version}.tar.gz
+Patch0:       automake.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, autoconf
-PreReq:       OpenPKG, openpkg >= 20020206, perl, autoconf
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
+PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,13 +53,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --prefix=%{l_prefix} \
-        --datadir=%{l_prefix}/share/automake
+        --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
 
 %install
