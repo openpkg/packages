@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                  5.8.5
+%define       V_perl                  5.8.6
 %define       V_net_daemon            0.38
 %define       V_net_server            0.87
 %define       V_net_ext               1.011
@@ -57,7 +57,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041109
+Release:      20041129
 
 #   package options
 %option       with_curl   no

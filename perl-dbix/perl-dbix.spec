@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                            5.8.5
+%define       V_perl                            5.8.6
 %define       V_dbix_dbschema                   0.23
 %define       V_dbix_datasource                 0.02
 %define       V_dbix_searchbuilder              1.15

@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                    5.8.5
+%define       V_perl                    5.8.6
 %define       V_html_parser             3.40
 %define       V_html_simpleparse        0.12
 %define       V_html_table              2.02

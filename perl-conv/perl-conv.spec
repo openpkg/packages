@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                     5.8.5
+%define       V_perl                     5.8.6
 %define       V_convert_asn1             0.18
 %define       V_convert_ber              1.3101
 %define       V_convert_ebcdic           0.06
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041127
+Release:      20041129
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz

@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                     5.8.5
+%define       V_perl                     5.8.6
 %define       V_alias                    2.32
 %define       V_attribute_handlers       0.78
 %define       V_class_container          0.11
