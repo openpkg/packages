@@ -84,12 +84,12 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         inc/*.php $dir/htdocs/inc/
     %{l_shtool} install -c -m 644 \
-        images/* $dir/htdocs/images
+        images/* $dir/htdocs/images/
     %{l_shtool} install -c -m 644 \
-        style/*.php $dir/htdocs/style
+        style/*.php $dir/htdocs/style/
     %{l_shtool} install -c -m 644 \
         docs/* \
-        $RPM_BUILD_ROOT%{l_prefix}/share/poweradmin
+        $RPM_BUILD_ROOT%{l_prefix}/share/poweradmin/
     %{l_shtool} install -c -m 644 \
         migrator.php-pa $dir/bin/migrator.php
     %{l_shtool} install -c -m 644 \
