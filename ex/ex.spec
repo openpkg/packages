@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      MIT/X11-style
-Version:      1.0.3
-Release:      20040403
+Version:      1.0.4
+Release:      20040405
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/ex/ex-%{version}.tar.gz
