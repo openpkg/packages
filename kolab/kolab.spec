@@ -25,9 +25,7 @@
 
 #   package version
 %define       V_ei_maj 1.0
-%define       V_ei_min 8
-%define       V_ei_eng %{V_ei_maj}
-%define       V_ei_adm 20040426
+%define       V_ei     1.0.20
 %define       V_cf     1.0.4
 
 #   package information
@@ -40,14 +38,14 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      20040426
-Release:      20040426
+Version:      20040503
+Release:      20040503
 
 #   package options
 %option       with_genuine   no
 
 #   list of sources
-Source0:      http://www.erfrakon.de/projects/kolab/download/kolab-server-%{V_ei_maj}/src/kolab-%{V_ei_eng}-%{V_ei_adm}.src.rpm
+Source0:      http://www.erfrakon.de/projects/kolab/download/kolab-server-%{V_ei_maj}/src/kolab-%{V_ei_maj}-%{V_ei}.src.rpm
 Source1:      ftp://ftp.zfos.org/brew/kolab/DST/cfkolab-%{V_cf}.tar.bz2
 Source2:      rc.kolab
 
@@ -73,23 +71,23 @@ AutoReqProv:  no
     features to either KDE kolab clients or Microsoft Outlook[tm]
     clients using third party plugins. In addition it is a robust
     and flexible general IMAP mail server with LDAP addressbooks.
-    Kolab %{V_ei_maj}.%{V_ei_min}, Engine %{V_ei_eng}, Admin %{V_ei_adm}
+    Kolab %{V_ei_maj}, genuine Engine and Admin Interface %{V_ei}
 
     The Code Fusion fork adds functionality such as integration with
     Active Directory, a more modularised backend, separation of the
     daemon and the configuration generator and more.
-    Code Fusion Engine %{V_cf}, shares Admin (see above)
+    Code Fusion Engine %{V_cf}, shares Admin Interface (see above)
 
 %track
+    prog kolab-ei = {
+        version   = %{V_ei_maj}-%{V_ei}
+        url       = http://www.erfrakon.de/projects/kolab/download/kolab-server-%{V_ei_maj}/src/
+        regex     = kolab-%{V_ei_maj}-(\d+\.\d+\.\d{1,7})\.src\.rpm
+    }
     prog kolab-cf = {
         version   = %{V_cf}
         url       = ftp://ftp.zfos.org/brew/kolab/DST/
         regex     = cfkolab-(__VER__)\.tar\.bz2
-    }
-    prog kolab-ei = {
-        version   = %{V_ei_eng}-%{V_ei_adm}
-        url       = http://www.erfrakon.de/projects/kolab/download/kolab-server-%{V_ei_maj}/src/
-        regex     = kolab-(__VER__)\.src\.rpm
     }
 
 %prep
@@ -100,18 +98,18 @@ AutoReqProv:  no
     %{l_gzip} -c -d kolab-%{V_ei_maj}.tar.gz | %{l_tar} xf - admin/
     mv cfkolab-%{V_cf}/* .
     %{l_shtool} subst \
-        -e "s;^\(# kolab_bootstrap Version .*\);\1, OpenPKG kolab-%{version}-%{release}, kolab-cf=%{V_cf};" \
+        -e "s;^\(# kolab_bootstrap Version .*\);\1, openpkg=kolab-%{version}-%{release}, kolab=%{V_ei_maj}, admin=%{V_ei}, cf-engine=%{V_cf};" \
         kolab_bootstrap
     %{l_shtool} subst \
-        -e "s;\(>Version \).[^<]*<;\1cf-%{V_cf}<;" \
+        -e "s;\(>Version \).[^<]*<;\1%{V_ei_maj}-%{V_ei}-cf%{V_cf}<;" \
         admin/kolab/index.php
 %else
     %{l_gzip} -c -d kolab-%{V_ei_maj}.tar.gz | %{l_tar} xf -
     %{l_shtool} subst \
-        -e "s;^\(# kolab_bootstrap Version .*\);\1, OpenPKG kolab-%{version}-%{release}, kolab-ei=%{V_ei_maj}.%{V_ei_min}, engine=%{V_ei_eng}, admin=%{V_ei_adm};" \
+        -e "s;^\(# kolab_bootstrap Version .*\);\1, openpkg=kolab-%{version}-%{release}, kolab=%{V_ei_maj}, admin=%{V_ei} using ei-engine;" \
         kolab_bootstrap
     %{l_shtool} subst \
-        -e "s;\(>Version \).[^<]*<;\1ei-%{V_ei_maj}.%{V_ei_min}<;" \
+        -e "s;\(>Version \).[^<]*<;\1%{V_ei_maj}-%{V_ei}-ei<;" \
         admin/kolab/index.php
     awk <slapd.conf.template \
         '// { if ($1 == "pidfile") { print $0"\nreplica-pidfile @@@kolab_prefix@@@/var/openldap/run/slurpd.pid" } else print }' \
