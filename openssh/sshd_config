@@ -33,6 +33,6 @@ LoginGraceTime           600
 MaxStartups              10:30:60
 PermitRootLogin          yes
 PermitEmptyPasswords     no
-UseLogin                 @uselogin@
-PrintMotd                @printmotd@
+UseLogin                 no
+PrintMotd                yes
 
