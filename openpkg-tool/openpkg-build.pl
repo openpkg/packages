@@ -1587,10 +1587,6 @@ sub make_dep ($$$$$$$) {
 
     $d = target_depends(target_lookup($target, $env->{repository}), $env);
     $k = target_keeps(target_lookup($target, $env->{repository}), $env);
-    join(';',map { $_->{name} } @$d),
-    ", ",
-    join(';',map { $_->{name} } @$k),
-    "\n";
 
     #
     # recurse over dependencies
