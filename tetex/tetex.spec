@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20040429
+Release:      20040702
 
 #   package options
 %option       with_x11  no
@@ -49,13 +49,12 @@ Source0:      ftp://cam.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distri
 Source1:      ftp://cam.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-texmf-%{V_texmf}.tar.gz
 Source2:      http://www.tei-c.org.uk/Software/passivetex/passivetex.zip
 Source3:      ftp://ftp.tex.ac.uk/tex-archive/macros/xmltex/base.zip
-Patch0:       tetex.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, infozip, flex, bison
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, infozip, flex, bison, png, zlib
+PreReq:       OpenPKG, openpkg >= 20040130, perl, png, zlib
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -90,7 +89,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n tetex-src-%{V_src}
-    %patch
 
     #   teTeX requires the texmf stuff to be already in place
     #   for building and installing the source parts.
@@ -187,7 +185,13 @@ AutoReqProv:  no
         --without-x11win \
 %endif
         --disable-multiplatform \
-        --enable-gf
+        --enable-gf \
+        --with-system-pnglib \
+        --with-pnglib-libdir=%{l_prefix}/lib \
+        --with-pnglib-include=%{l_prefix}/include \
+        --with-system-zlib \
+        --with-zlib-libdir=%{l_prefix}/lib \
+        --with-zlib-include=%{l_prefix}/include
     ( cd texk/kpathsea
       %{l_shtool} subst -v \
           -e "s;$RPM_BUILD_ROOT%{l_prefix};%{l_prefix};" \
