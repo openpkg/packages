@@ -24,14 +24,14 @@
 ##
 
 #   package versions
-%define       V_base    2.0
-%define       V_src     2.0.2
-%define       V_texmf   2.0.2
+%define       V_base    3.0
+%define       V_src     3.0
+%define       V_texmf   3.0
 
 #   package information
 Name:         tetex
 Summary:      The TeX Typesetting System
-URL:          http://www.tug.org/teTeX/
+URL:          http://tug.org/teTeX/
 Vendor:       Thomas Esser et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -39,17 +39,16 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20041231
+Release:      20050207
 
 #   package options
 %option       with_x11  no
 
 #   list of sources
-Source0:      ftp://cam.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-src-%{V_src}.tar.gz
-Source1:      ftp://cam.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-texmf-%{V_texmf}.tar.gz
+Source0:      ftp://tug.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-src-%{V_src}.tar.gz
+Source1:      ftp://tug.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-texmf-%{V_texmf}.tar.gz
 Source2:      http://www.tei-c.org.uk/Software/passivetex/passivetex.zip
-Source3:      ftp://ftp.tex.ac.uk/tex-archive/macros/xmltex/base.zip
-Patch0:       tetex.patch
+Source3:      ftp://tug.ctan.org/tex-archive/macros/xmltex/base.zip
 
 #   build information
 Prefix:       %{l_prefix}
@@ -75,22 +74,21 @@ AutoReqProv:  no
 %track
     prog tetex:tetex-src = {
         version   = %{V_src}
-        url       = ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/
+        url       = ftp://tug.ctan.org/tex-archive/systems/unix/teTeX/
         regex     = ((\d+\.)+\d+)
-        url       = ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/__NEWVER__/distrib/
+        url       = ftp://tug.ctan.org/tex-archive/systems/unix/teTeX/__NEWVER__/distrib/
         regex     = tetex-src-(__VER__)\.tar\.gz
     }
     prog tetex:tetex-texmf = {
         version   = %{V_texmf}
-        url       = ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/
+        url       = ftp://tug.ctan.org/tex-archive/systems/unix/teTeX/
         regex     = ((\d+\.)+\d+)
-        url       = ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/__NEWVER__/distrib/
+        url       = ftp://tug.ctan.org/tex-archive/systems/unix/teTeX/__NEWVER__/distrib/
         regex     = tetex-texmf-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q -n tetex-src-%{V_src}
-    %patch -p0
 
     #   teTeX requires the texmf stuff to be already in place
     #   for building and installing the source parts.
@@ -200,7 +198,6 @@ AutoReqProv:  no
           -e "s;$RPM_BUILD_ROOT%{l_prefix};%{l_prefix};" \
           `find . -type f -print`
       eval "make all"
-      %{l_shtool} subst -e 's;readlink;tetex-readlink;g' mktexlsr
     ) || exit $?
 
     #   build the sources
@@ -215,12 +212,6 @@ AutoReqProv:  no
     #   for make. Instead we work-around via $PATH. The redundant
     #   "eval" around the call is just to shut-up speclint)
     eval "make install"
-
-    #   readlink utility conflicts with readlink from coreutils
-    mv $RPM_BUILD_ROOT%{l_prefix}/bin/readlink \
-       $RPM_BUILD_ROOT%{l_prefix}/bin/tetex-readlink
-    mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/readlink.1 \
-       $RPM_BUILD_ROOT%{l_prefix}/man/man1/tetex-readlink.1
 
     #   perform manual steps for installing XMLTeX
     ( TEXMFMAIN="$RPM_BUILD_ROOT%{l_prefix}/share/texmf"
@@ -256,10 +247,7 @@ AutoReqProv:  no
         '%config %{l_prefix}/share/texmf/dvipdfm/config/config' \
         '%config %{l_prefix}/share/texmf/dvips/config/config.ps' \
         '%config %{l_prefix}/share/texmf/metafont/misc/modes.mf' \
-        '%config %{l_prefix}/share/texmf/pdftex/config/pdftex.cfg' \
-        '%config %{l_prefix}/share/texmf/web2c/mf.base' \
-        '%config %{l_prefix}/share/texmf/web2c/mktex.cnf' \
-        '%config %{l_prefix}/share/texmf/xdvi/XDvi'
+        '%config %{l_prefix}/share/texmf/web2c/mktex.cnf'
 
 %files -f files
 
