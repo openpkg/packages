@@ -277,3 +277,18 @@ Index: lib/fs.c
  	    if (nextMount == mntCount) break;
  	    mntdir = mounts[nextMount++].f_mntonname;
  #	endif
++---------------------------------------------------------------------------
+| Fix inconsistency in declaration.
++---------------------------------------------------------------------------
+Index: rpmio/rpmio_internal.h
+--- rpmio/rpmio_internal.h.orig	Fri Aug  9 22:21:42 2002
++++ rpmio/rpmio_internal.h	Fri Aug  9 22:21:42 2002
+@@ -5,7 +5,7 @@
+  * \file rpmio/rpmio_internal.h
+  */
+ 
+-static inline int fdFileno(void * cookie);
++inline int fdFileno(void * cookie);
+ 
+ #include <rpmio.h>
+ #include <rpmurl.h>
