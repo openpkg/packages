@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD-style
 Version:      3.17.2
-Release:      20040920
+Release:      20041008
 
 #   package options
 %option       with_perl   no
@@ -121,9 +121,6 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.spread} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   install bogus log file, to avoid first time run failure
-    touch -f $RPM_BUILD_ROOT%{l_prefix}/var/spread/spread.log
-
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} `cat perl-openpkg-files` \
         "%config %{l_prefix}/etc/spread/*" \
@@ -142,6 +139,10 @@ AutoReqProv:  no
     exit 0
 
 %post
+    if [ $1 -eq 1 ]; then
+        #   install bogus log file, to avoid first time run failure
+        cp /dev/null $RPM_INSTALL_PREFIX/var/spread/spread.log
+    fi
     if [ $1 -eq 2 ]; then
         #   after upgrade, restore status
         eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
