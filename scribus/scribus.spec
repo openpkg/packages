@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      1.2
-Release:      20040920
+Release:      20041001
 
 #   list of sources
 Source0:      http://web2.altmuehlnet.de/fschmid/scribus-%{version}.tar.gz
@@ -45,8 +45,8 @@ Patch0:       scribus.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, qt, freetype, libart
-BuildPreReq:  ghostscript, png, jpeg, tiff, zlib, lcms, pkgconfig, make
 PreReq:       OpenPKG, openpkg >= 20040130, qt, freetype, libart
+BuildPreReq:  ghostscript, png, jpeg, tiff, zlib, lcms, pkgconfig, make
 PreReq:       ghostscript, png, jpeg, tiff, zlib, lcms, gimp
 AutoReq:      no
 AutoReqProv:  no
@@ -70,7 +70,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %setup -a1
+    %setup -q -T -D -a 1
     %patch -p0
     %{l_shtool} subst \
         -e 's;$(prefix);$(DESTDIR)$(prefix);' \
