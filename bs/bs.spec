@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 0.99
-%define       V_patch b1
+%define       V_patch b2
 
 #   package information
 Name:         bs
@@ -38,7 +38,7 @@ Class:        JUNK
 Group:        Network
 License:      GNU
 Version:      %{V_major}%{V_patch}
-Release:      20040301
+Release:      20040302
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
