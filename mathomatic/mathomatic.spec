@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Algorithm
 License:      Open Source
-Version:      11.6d
-Release:      20050114
+Version:      11.6e
+Release:      20050123
 
 #   list of sources
 Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tgz
@@ -79,11 +79,12 @@ AutoReqProv:  no
     %{l_shtool} install -c -s -m 755 \
         mathomatic $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        mathomatic.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        doc/mathomatic.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 644 \
-        manual.htm $RPM_BUILD_ROOT%{l_prefix}/share/mathomatic/manual.html
+        doc/manual.htm \
+        $RPM_BUILD_ROOT%{l_prefix}/share/mathomatic/manual.html
     %{l_shtool} install -c -m 644 \
-        am.htm $RPM_BUILD_ROOT%{l_prefix}/share/mathomatic/am.html
+        doc/am.htm $RPM_BUILD_ROOT%{l_prefix}/share/mathomatic/am.html
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
