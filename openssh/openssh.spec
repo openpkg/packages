@@ -26,7 +26,6 @@
 #   package versions
 %define       V_base       3.7.1
 %define       V_portable   p2
-%define       V_chroot     3.7.1p2
 
 #   package information
 Name:         openssh
@@ -58,13 +57,13 @@ Source5:      ssh-askpass
 Source6:      ssh-keyman
 Source7:      ssh-keyman.1
 Source8:      ssh-keyman.pod
-Source9:      http://chrootssh.sourceforge.net/download/osshChroot-%{V_chroot}.diff
+Patch0:       openssh.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, perl
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030927, perl
+PreReq:       OpenPKG, openpkg >= 20030927
 BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
 %if "%{with_pam}" == "yes"
@@ -102,37 +101,27 @@ AutoReqProv:  no
     algorithms to separate libraries (OpenSSL).
 
 %prep
-    #   unpack distribution
+    #   unpack and patch distribution
     %setup -q
-
-    #   optionally apply chroot(2) patch
-%if "%{with_chroot}" == "yes"
-    %{l_patch} -p1 <%{SOURCE osshChroot-%{V_chroot}.diff}
-%endif
-
-    #   enforce "openssh" and the PAM identification string
-%if "%{with_pam}" == "yes"
+    %patch -p0
     %{l_shtool} subst \
-        -e 's;\(define *SSHD_PAM_SERVICE\).*;\1 "openssh";' \
-        auth-pam.h
-%endif
-
-    #   prevent in advance "make install" from running sshd
-    %{l_shtool} subst \
-        -e 's;^\(install:.*\)check-config\(.*\)$;\1 \2;' \
-        Makefile.in
+        -e 's;@l_openpkg_release@;%{l_openpkg_release -F "OpenPKG-%s"};' \
+        version.h
 
 %build
     #   configure package
-    inc="%{l_cppflags}"
-    lib="%{l_ldflags}"
+    cflags=""
+    ldflags=""
+%if "%{with_chroot}" == "yes"
+    cflags="$cflags -DUSE_CHROOT"
+%endif
 %if "%{with_pam}" == "yes"
-    inc="$inc -I`%{l_prefix}/etc/rc --query pam_incdir`"
-    lib="$lib -L`%{l_prefix}/etc/rc --query pam_libdir`"
+    cflags="$cflags -I`%{l_prefix}/etc/rc --query pam_incdir`"
+    ldflags="$ldflags -L`%{l_prefix}/etc/rc --query pam_libdir`"
 %endif
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} $inc" \
-    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags} $lib" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags} $cflags" \
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags} $ldflags" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
