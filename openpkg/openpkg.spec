@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20031211
+%define       V_openpkg  20031213
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -116,13 +116,12 @@ Source46:     HISTORY
 Source47:     pod2man.sh
 Source48:     rc.8
 Source49:     rc.pod
-Source50:     platform
-Source51:     beecrypt.patch
-Source52:     bash.patch
-Source53:     rpm-config.sh
-Source54:     rpm-config.pod
-Source55:     rpm-config.8
-Source56:     rpmdb
+Source50:     beecrypt.patch
+Source51:     bash.patch
+Source52:     rpm-config.sh
+Source53:     rpm-config.pod
+Source54:     rpm-config.8
+Source55:     rpmdb
 
 #   build information
 Prefix:       %{l_prefix}
@@ -529,8 +528,8 @@ Provides:     openpkg = 1.3.1-1.3.1
     #   build BeeCrypt library
     ( cd beecrypt-%{V_beecrypt}
       opts=""
-      platform="`SOURCE platform`"
-      platform="`sh $platform -n -L -S '' -C '+' -F '%<ap>-%<sp>'`"
+      shtool="`SOURCE shtool`"
+      platform="`sh $shtool platform -n -L -S '' -C '+' -F '%<ap>-%<sp>'`"
       case "$platform" in
           ix86-freebsd[45]* ) ;;
           ix86-debian3.0 | ix86-redhat9 | ix86-suse8* ) ;;
@@ -869,12 +868,9 @@ Provides:     openpkg = 1.3.1-1.3.1
     test -d $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg || \
         mkdir $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg
 
-    #   install platform identification program and output
-    cp `SOURCE platform` \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/platform
-    sh `SOURCE platform` -n -L -S "" -C "+" -F "%<ap>-any-%<sp>" \
+    #   install platform identification file
+    sh `SOURCE shtool` platform -n -L -S "" -C "+" -F "%<ap>-any-%<sp>" \
         >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/platform
-    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/platform
     chmod 644 $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/platform
 
     #   install overriding RPM configuration files
@@ -986,7 +982,6 @@ Provides:     openpkg = 1.3.1-1.3.1
     %{l_prefix}/lib/openpkg/magic.mime.mgc
     %{l_prefix}/lib/openpkg/mkproxyrpm.pl
     %{l_prefix}/lib/openpkg/patch
-    %{l_prefix}/lib/openpkg/platform
     %{l_prefix}/lib/openpkg/rc
     %{l_prefix}/lib/openpkg/rpmb
     %{l_prefix}/lib/openpkg/rpmd

@@ -29,8 +29,8 @@
 mode="$1"
 
 #   determine platform ids
-platform_prod=`sh ./platform -n -L -S "" -C "+" -F "%<ap>-%<sp>"`
-platform_tech=`sh ./platform -n -L -S "" -C "+" -F "%<at>-%<st>"`
+platform_prod=`sh ./shtool platform -n -L -S "" -C "+" -F "%<ap>-%<sp>"`
+platform_tech=`sh ./shtool platform -n -L -S "" -C "+" -F "%<at>-%<st>"`
 
 #
 #   CHECK: amount of platform support
