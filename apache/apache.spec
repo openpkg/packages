@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040519
+Release:      20040524
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -181,13 +181,13 @@ Source1:      http://www.modssl.org/source/mod_ssl-%{V_mod_ssl}.tar.gz
 Source2:      http://perl.apache.org/dist/mod_perl-%{V_mod_perl}.tar.gz
 Source3:      http://www.php.net/distributions/php-%{V_mod_php}.tar.gz
 Source4:      http://www.webdav.org/mod_dav/mod_dav-%{V_mod_dav}.tar.gz
-Source5:      http://software.tangent.org/download/mod_layout-%{V_mod_layout}.tar.gz
+Source5:      http://download.tangent.org/mod_layout-%{V_mod_layout}.tar.gz
 Source6:      http://www.cri.ensmp.fr/~coelho/mod_macro/mod_macro-%{V_mod_macro}.tar.gz
 Source7:      http://pam.sourceforge.net/mod_auth_pam/dist/mod_auth_pam.tar.gz
 Source8:      http://www.remotecommunications.com/apache/mod_gzip/src/%{V_mod_gzip}/mod_gzip.c
 Source9:      http://www.fastcgi.com/dist/mod_fastcgi-%{V_mod_fastcgi}.tar.gz
 Source10:     http://www.snert.com/Software/mod_throttle/mod_throttle%{V_mod_throttle}.tgz
-Source11:     http://download.sourceforge.net/accessreferer/mod_access_referer-%{V_mod_access_referer}.tar.gz
+Source11:     http://osdn.dl.sourceforge.net/accessreferer/mod_access_referer-%{V_mod_access_referer}.tar.gz
 Source12:     http://www.klomp.org/mod_roaming/mod_roaming-%{V_mod_roaming}.tar.gz
 Source13:     http://software.tangent.org/download/mod_relocate-%{V_mod_relocate}.tar.gz
 Source14:     http://www.muquit.com/muquit/software/mod_auth_ldap/mod_auth_ldap.tar.gz
@@ -403,7 +403,7 @@ AutoReqProv:  no
     }
     prog apache:mod_layout = {
         version   = %{V_mod_layout}
-        url       = http://software.tangent.org/download/
+        url       = http://download.tangent.org/
         regex     = mod_layout-(3\.[\d.]+)\.tar\.gz
     }
     prog apache:mod_macro = {

@@ -34,10 +34,10 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      1.1.3
-Release:      20040207
+Release:      20040524
 
 #   list of sources
-Source0:      http://download.sourceforge.net/xdelta/xdelta-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/xdelta/xdelta-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

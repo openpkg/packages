@@ -34,10 +34,10 @@ Class:        EVAL
 Group:        System
 License:      LGPL
 Version:      0.7
-Release:      20040207
+Release:      20040524
 
 #   list of sources
-Source0:      http://download.sourceforge.net/xmlrpcpp/xmlrpc++%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/xmlrpcpp/xmlrpc++%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog xmlrpcpp = {
         version   = %{version}
-        url       = http://download.sourceforge.net/xmlrpcpp/
+        url       = http://prdownloads.sourceforge.net/xmlrpcpp/
         regex     = xmlrpc\+\+(__VER__)\.tar\.gz
     }
 
