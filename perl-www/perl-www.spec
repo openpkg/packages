@@ -32,7 +32,7 @@
 %define       V_cgi_formmagick       0.89
 %define       V_cgi_minimal          1.10
 %define       V_cgi_safe             1.24
-%define       V_cgi_session          3.94
+%define       V_cgi_session          3.95
 %define       V_fcgi                 0.67
 %define       V_rpc_xml              0.53
 %define       V_soap_lite            0.55
@@ -48,8 +48,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030725
-Release:      20030725
+Version:      20030726
+Release:      20030726
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
