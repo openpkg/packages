@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040523
+Release:      20040530
 
 #   package options
 %option       with_perl   no
@@ -155,6 +155,7 @@ AutoReqProv:  no
       rm -f bin/iptcutil
       rm -f man/man4/miff.4
       rm -rf share/ImageMagick-%{V_major}/www
+      rm -f share/ImageMagick-%{V_major}/[A-Z]*
       rm -f share/ImageMagick-%{V_major}/*.txt
       rm -f share/ImageMagick-%{V_major}/*.html
       rm -rf share/ImageMagick-%{V_major}/images
