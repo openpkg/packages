@@ -33,7 +33,7 @@
 %define       V_attribute_handlers       0.78
 %define       V_params_validate          0.51
 %define       V_class_data_inheritable   0.02
-%define       V_exception_class          1.09
+%define       V_exception_class          1.10
 %define       V_object_realize_later     0.10
 %define       V_class_container          0.08
 %define       V_cache_cache              1.01
@@ -47,8 +47,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030127
-Release:      20030127
+Version:      20030129
+Release:      20030129
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
