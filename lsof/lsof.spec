@@ -33,10 +33,11 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      BSD
 Version:      4.69
-Release:      20031030
+Release:      20031031
 
 #   list of sources
 Source0:      ftp://vic.cc.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
+Patch0:       lsof.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,9 +54,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n lsof_%{version}
     %{l_tar} xf lsof_%{version}_src.tar
-    %{l_shtool} subst \
-        -e 's;^\(#.*\)inet_pto$;\1inet_pton;' \
-        lsof_%{version}_src/dialects/sun/dlsof.h
+    %patch -p1
 
 %build
     cd lsof_%{version}_src
