@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        System
 License:      MIT-style
 Version:      0.9.8
-Release:      20050124
+Release:      20050126
 
 #   package options
 %option       with_perl no
@@ -48,7 +48,7 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl
+BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
 AutoReq:      no
