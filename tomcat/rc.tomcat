@@ -1,0 +1,15 @@
+#!@l_prefix@/lib/rpm/bash @l_prefix@/etc/rc
+##
+##  rc.tomcat3.2 -- Run-Commands for Tomcat 3.2
+##
+
+%env
+    TOMCAT_HOME="@l_prefix@/libexec/tomcat3.2"
+    export TOMCAT_HOME
+
+%start -u root
+    @l_prefix@/libexec/tomcat3.2/bin/tomcat.sh start
+
+%stop -u root
+    @l_prefix@/libexec/tomcat3.2/bin/tomcat.sh stop
+
