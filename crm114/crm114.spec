@@ -26,7 +26,6 @@
 #   package version
 %define       V_dist 20031111-RC8
 %define       V_opkg 20031111rc8
-%define       V_tre  0.6.1
 
 #   package information
 Name:         crm114
@@ -38,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031117
+Release:      20031127
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.src.tar.gz
@@ -46,8 +45,8 @@ Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.src.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, tre, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030103, tre
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,27 +64,12 @@ AutoReqProv:  no
     %setup -q -n crm114-%{V_dist}.src
 
 %build
-    ( cd tre-%{V_tre}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      ./configure \
-          --disable-shared \
-          --disable-agrep \
-          --disable-wchar \
-          --disable-nls
-          --without-libiconv-prefix \
-          --without-libintl-prefix
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
     %{l_shtool} subst \
-        -e 's;-ltre;-Ltre-%{V_tre}/lib/.libs -ltre;' \
+        -e 's;-ltre;%{l_ldflags} -ltre;' \
         -e 's;-static;;' \
         Makefile
-    %{l_shtool} subst \
-        -e 's;<tre/regex\.h>;"tre-%{V_tre}/lib/regex.h";' \
-        crm114_sysincludes.h
     %{l_make} %{l_mflags} \
-        CC="%{l_cc}" CFLAGS="%{l_cflags -O} -I."
+        CC="%{l_cc}" CFLAGS="%{l_cflags -O} -I. %{l_cppflags}"
     cat intro.txt quickref.txt faq.txt >crm114.1
 
 %install
