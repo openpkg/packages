@@ -1,8 +1,8 @@
 ##
 ##  pax.spec -- OpenPKG RPM Specification
-##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
-##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
-##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
+##  Copyright (c) 2000-2005 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2005 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2005 Cable & Wireless <http://www.cw.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      AT&T
 Version:      %{V_here}
-Release:      20050105
+Release:      20050107
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog pax = {
-        comment   = "tho: 5.1.05: Version 2004-12-25 config looks quiet broken. Build fails differently on all platforms."
+        comment   = "tho: 5.1.05: Version 2004-12-25 config looks quite broken. Build fails differently on all platforms."
         version   = %{V_base}
         url       = http://www.research.att.com/~gsf/cgi-bin/download.cgi?action=list&name=ast-base
         regex     = ast-base.([\d-]+)\..+?\.tgz
