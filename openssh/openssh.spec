@@ -42,18 +42,19 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20040324
+Release:      20040329
 
 #   package options
-%option       with_fsl      yes
-%option       with_pam      no
-%option       with_skey     no
-%option       with_x11      no
-%option       with_chroot   no
-%option       with_alias    no
-%option       with_watchdog no
-%option       with_ldap     no
-%option       with_wrap     no
+%option       with_fsl          yes
+%option       with_alias        no
+%option       with_chroot       no
+%option       with_ldap         no
+%option       with_pam          no
+%option       with_sftplogging  no
+%option       with_skey         no
+%option       with_watchdog     no
+%option       with_wrap         no
+%option       with_x11          no
 
 #   list of sources
 Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -70,6 +71,7 @@ Patch1:       openssh.patch.chroot
 Patch2:       openssh.patch.alias
 Patch3:       http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-%{V_watchdog}-watchdog.patch.tgz
 Patch4:       http://ldappubkey.gcu-squad.org/%{V_ldap_vers1}/ldappubkey-ossh%{V_ldap_base}-%{V_ldap_vers2}.patch
+Patch5:       openssh.patch.sftplogging
 
 #   build information
 Prefix:       %{l_prefix}
@@ -147,6 +149,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_ldap}" == "yes"
     %{l_gzip} -d -c %{SOURCE ldappubkey-ossh%{V_ldap_base}-%{V_ldap_vers2}.patch} | %{l_patch} -p0
+%endif
+%if "%{with_sftplogging}" == "yes"
+    %patch -p1 -P 5
 %endif
 
 %build
