@@ -64,7 +64,7 @@ AutoReqProv:  no
     prog gimp = {
         version   = %{version}
         url       = ftp://ftp.gimp.org/pub/gimp/
-        regex     = v(%{V_major})
+        regex     = v(2\.[024])
         url       = ftp://ftp.gimp.org/pub/gimp/v__NEWVER__/
         regex     = gimp-(__VER__)\.tar\.bz2
     }
