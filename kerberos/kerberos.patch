@@ -345,3 +345,48 @@
  char *
  onoff(bool)
  	int bool;
+--- krb5-1.2.8/src/util/ss/pager.c.dist	2003-07-28 22:14:13.000000000 +0200
++++ krb5-1.2.8/src/util/ss/pager.c	2003-07-28 22:14:44.000000000 +0200
+@@ -10,6 +10,7 @@
+ #include "ss_internal.h"
+ #include "copyright.h"
+ #include <stdio.h>
++#include <errno.h>
+ #include <sys/types.h>
+ #include <sys/file.h>
+ #include <signal.h>
+@@ -17,7 +18,6 @@
+ static char MORE[] = "more";
+ extern char *_ss_pager_name;
+ extern char *getenv();
+-extern int errno;
+ 
+ /*
+  * this needs a *lot* of work....
+--- krb5-1.2.8/src/util/ss/help.c.dist	2003-07-28 22:14:19.000000000 +0200
++++ krb5-1.2.8/src/util/ss/help.c	2003-07-28 22:14:33.000000000 +0200
+@@ -8,12 +8,11 @@
+ #include <sys/types.h>
+ #include <sys/file.h>
+ #include <fcntl.h>	/* just for O_* */
++#include <errno.h>
+ #include <sys/wait.h>
+ #include "ss_internal.h"
+ #include "copyright.h"
+ 
+-extern int errno;
+-
+ void ss_help (argc, argv, sci_idx, info_ptr)
+     int argc;
+     char const * const *argv;
+--- krb5-1.2.8/src/util/ss/parse.c.dist	2003-07-28 22:30:57.000000000 +0200
++++ krb5-1.2.8/src/util/ss/parse.c	2003-07-28 22:31:49.000000000 +0200
+@@ -7,6 +7,8 @@
+ #include "ss_internal.h"
+ #include "copyright.h"
+ 
++#include <errno.h>
++
+ 
+ enum parse_mode { WHITESPACE, TOKEN, QUOTED_STRING };
+ 
