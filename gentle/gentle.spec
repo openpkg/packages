@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      97
-Release:      20040812
+Release:      20041003
 
 #   list of sources
 Source0:      http://wwwold.first.fraunhofer.de/gentle/gentle-%{version}.tar.gz
@@ -87,7 +87,7 @@ AutoReqProv:  no
         gentle/gentle $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -s -m 755 \
         reflex/reflex $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -s -m 755 \
+    %{l_shtool} install -c -m 755 \
         libgentle.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
         BOOK.html BOOK.ps $RPM_BUILD_ROOT%{l_prefix}/share/gentle/
