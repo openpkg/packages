@@ -21,25 +21,6 @@ Index: src/modules/rlm_x99_token/x99_rlm.c
  	    /* State is good! */
  
  	} else {
-Index: src/main/radiusd.c
---- src/main/radiusd.c.orig	2004-05-28 16:42:27 +0200
-+++ src/main/radiusd.c	2004-07-22 21:57:29 +0200
-@@ -1443,6 +1443,7 @@
- 			 *	doing something with it.
- 			 */
- 			if (spawn_flag) {
-+#ifdef HAVE_PTHREAD_H
- 				if (!thread_pool_addrequest(request, fun)) {
- 					/*
- 					 *	FIXME: Maybe just drop
-@@ -1451,6 +1452,7 @@
- 					request_reject(request);
- 					request->finished = TRUE;
- 				}
-+#endif
- 			} else {
- 				rad_respond(request, fun);
- 			}
 Index: src/modules/rlm_ldap/rlm_ldap.c
 --- src/modules/rlm_ldap/rlm_ldap.c.orig	2004-04-30 09:54:56 +0200
 +++ src/modules/rlm_ldap/rlm_ldap.c	2004-07-22 23:12:09 +0200
