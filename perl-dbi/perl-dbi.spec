@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031205
-Release:      20031205
+Version:      20031230
+Release:      20031230
 
 #   package options
 %option       with_dbd_mysql   no
@@ -148,6 +148,20 @@ AutoReqProv:  no
     ( cd DBD-Oracle-%{V_dbd_oracle}
       ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
       export ORACLE_HOME
+      case "%{l_platform -t}" in
+          i?86-linux* )
+              ;;
+          sun*-sunos* )
+              #   OpenPKG builds with gcc in 32-bit mode by default
+              %{l_shtool} subst \
+                   -e 's;demo_rdbms\.mk;demo_rdbms32.mk;g' \
+                   Makefile.PL
+              ;;
+          * )
+              echo "Platform \"%{l_platform -t}\" not supported" 1>&2
+              exit 1
+              ;;
+      esac
       %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
 %endif
