@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      4.2.0
-Release:      20040207
+Release:      20040413
 
 #   package options
 %option       with_fsl     yes
@@ -105,6 +105,10 @@ AutoReqProv:  no
         --with-crypto \
         --with-openssl-libdir=%{l_prefix}/lib \
         --with-openssl-incdir=%{l_prefix}/include \
+%else
+        --without-crypto \
+        --without-openssl-libdir \
+        --without-openssl-incdir \
 %endif
         --enable-ntpdate-step
     %{l_shtool} subst \
