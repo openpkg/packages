@@ -33,13 +33,14 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.9
-Release:      20030405
+Release:      20030408
 
 #   package options
 %option       with_tls      no
 %option       with_sasl     no
 %option       with_milter   no
 %option       with_ldap     no
+%option       with_mysql    no
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{version}.tar.gz
@@ -47,6 +48,7 @@ Source1:      etc.sendmail.tar
 Source2:      cf.tar
 Source3:      fsl.sendmail
 Source4:      rc.sendmail
+Patch0:       sendmail-8.12.0-mysqlmap.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +63,9 @@ BuildPreReq:  sasl, openssl
 %endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl
+%endif
+%if "%{with_mysql}" == "yes"
+BuildPreReq:  MYSQL
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -77,6 +82,11 @@ Conflicts:    ssmtp, exim, postfix
     #   unpack standard tarballs
     %setup0 -q -c
     %setup1 -q -T -D -a 1
+%if "%{with_mysql}" == "yes"
+    ( cd sendmail-%{version}
+      %{l_patch} -p1 <%{SOURCE sendmail-8.12.0-mysqlmap.patch}
+    )
+%endif
 
     #   add own M4 stuff to Sendmail configuration set
     ( cd sendmail-%{version}
@@ -143,6 +153,11 @@ Conflicts:    ssmtp, exim, postfix
           echo "APPENDDEF(\`confMAPDEF', \`-DLDAPMAP')dnl"
           echo "APPENDDEF(\`confENVDEF', \`-DSM_CONF_LDAP_MEMFREE=1')dnl"
           echo "APPENDDEF(\`confLIBS', \`-lldap -llber -lssl -lcrypto')dnl"
+%endif
+%if "%{with_mysql}" == "yes"
+          echo "APPENDDEF(\`confMAPDEF',\`-DMYSQLMAP')dnl"
+          echo "APPENDDEF(\`confINCDIRS',\`-I%{l_prefix}/include/mysql')dnl"
+          echo "APPENDDEF(\`confLIBS',\`-L%{l_prefix}/lib/mysql -lmysqlclient -lz -lm')dnl"
 %endif
       ) >devtools/Site/site.config.m4
 
@@ -273,9 +288,9 @@ Conflicts:    ssmtp, exim, postfix
     #   adjust installation tree
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/cat*
     chmod -R u+w $RPM_BUILD_ROOT%{l_prefix}/
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*              2> /dev/null || true
-    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/*             2> /dev/null || true
-    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/sendmail/* 2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*              2>/dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/*             2>/dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/sendmail/* 2>/dev/null || true
 
     #   determine file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
