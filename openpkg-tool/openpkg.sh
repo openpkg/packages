@@ -1,4 +1,4 @@
-#!@l_prefix@/lib/openpkg/bash
+#!@openpkg_tool_prefix@/lib/openpkg/bash
 ##
 ##  openpkg.sh -- OpenPKG maintainance utility (frontend)
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
