@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major  2.7.2
+%define       V_minor  0
+
 #   package information
 Name:         zope
 Summary:      Content Management System and Application Server
@@ -33,11 +37,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      Zope Public License
-Version:      2.7.1
-Release:      20040622
+Version:      %{V_major}.%{V_minor}
+Release:      20040722
 
 #   list of sources
-Source0:      http://zope.org/Products/Zope/%{version}/Zope-%{version}.tgz
+Source0:      http://zope.org/Products/Zope/%{V_major}/Zope-%{V_major}-%{V_minor}.tgz
 Source1:      rc.zope
 Source2:      zoperun
 Source3:      zopectl
@@ -63,13 +67,13 @@ AutoReqProv:  no
 
 %track
     prog zope = {
-        version   = %{version}
+        version   = %{V_major}-%{V_minor}
         url       = http://zope.org/Products/Zope/
-        regex     = Zope-(\d+\.\d+\.\d+)\.tgz
+        regex     = Zope-(\d+\.\d+\.\d+(-\d+)?)\.tgz
     }
 
 %prep
-    %setup -q -n Zope-%{version}-0
+    %setup -q -n Zope-%{V_major}-%{V_minor}
 
 %build
     #   build package
