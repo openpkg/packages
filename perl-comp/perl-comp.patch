@@ -1,0 +1,34 @@
+Port to BZip2 1.0.x API
+
+Index: Bzip2.xs
+--- Bzip2.xs.orig	1999-02-16 15:18:01 +0100
++++ Bzip2.xs	2004-11-09 17:37:41 +0100
+@@ -41,8 +41,8 @@
+ PROTOTYPES:	ENABLE
+ 
+ BOOT:
+-	if (bzlibVersion() == NULL)
+-		croak("Compress::Bzip2 cannot load bzip-libraray %s\n",bzlibVersion()) ;
++	if (BZ2_bzlibVersion() == NULL)
++		croak("Compress::Bzip2 cannot load bzip-library\n");
+ 
+ double
+ constant(name, arg)
+@@ -76,7 +76,7 @@
+ 		new_len = out_len;
+ 
+ 		out[0] = 0xf0;
+-		err = bzBuffToBuffCompress(out+5,&new_len,in,in_len,6,0,240);
++		err = BZ2_bzBuffToBuffCompress(out+5,&new_len,in,in_len,6,0,240);
+ 
+ 		if (err != BZ_OK || new_len > out_len)
+ 		{
+@@ -113,7 +113,7 @@
+ 		SvPOK_only(RETVAL);
+ 		out = SvPVX(RETVAL);
+ 		new_len = out_len;
+-		err = bzBuffToBuffDecompress(out,&new_len,in+5,in_len,0,0);
++		err = BZ2_bzBuffToBuffDecompress(out,&new_len,in+5,in_len,0,0);
+ 		if (err != BZ_OK || new_len != out_len)
+ 		{
+ 			SvREFCNT_dec(RETVAL);

@@ -48,6 +48,7 @@ Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Zlib-%{V_c
 Source1:      http://www.cpan.org/modules/by-module/Compress/Compress-LZO-%{V_compress_lzo}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Compress/Compress-Bzip2-%{V_compress_bzip2}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/IO/IO-Zlib-%{V_io_zlib}.tar.gz
+Patch0:       perl-comp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -93,6 +94,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %patch -p0 -d Compress-Bzip2-%{V_compress_bzip2}
 
 %build
 
