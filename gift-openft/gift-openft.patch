@@ -19,3 +19,15 @@ Index: configure
      done
    use_libdb=$found_libdb
  else
+Index: src/ft_openft.h
+--- src/ft_openft.h.orig	2004-08-06 04:01:54.000000000 +0200
++++ src/ft_openft.h	2005-02-18 13:35:13.048745268 +0100
+@@ -157,4 +157,8 @@
+ 
+ /*****************************************************************************/
+ 
++#ifndef INADDR_NONE
++#define INADDR_NONE 0xffffffffUL
++#endif
++
+ #endif /* __FT_OPENFT_H */

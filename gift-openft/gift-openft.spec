@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.2.1.5
-Release:      20041206
+Release:      20050218
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gift/gift-openft-%{version}.tar.bz2

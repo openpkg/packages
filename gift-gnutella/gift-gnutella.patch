@@ -1,0 +1,12 @@
+Index: src/gt_gnutella.h
+--- src/gt_gnutella.h.orig	2005-01-05 21:20:43.000000000 +0100
++++ src/gt_gnutella.h	2005-02-18 13:32:35.476448938 +0100
+@@ -111,4 +111,8 @@
+ 
+ /*****************************************************************************/
+ 
++#ifndef INADDR_NONE
++#define INADDR_NONE 0xffffffffUL
++#endif
++
+ #endif /* GIFT_GT_GNUTELLA_H_ */
