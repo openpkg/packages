@@ -79,7 +79,7 @@
 %define       V_regexp_shellish          0.93
 %define       V_contize                  0.3
 %define       V_memoize                  1.01
-%define       V_path_class               0.07
+%define       V_path_class               0.08
 
 #   package information
 Name:         perl-util
@@ -92,7 +92,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041223
+Release:      20041229
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
