@@ -38,7 +38,9 @@
 %define       V_patch11 k
 %define       V_patch12 l
 %define       V_patch13 m
-%define       V_patchL  %{V_patch13}
+%define       V_patch14 n
+%define       V_patch15 o
+%define       V_patchL  %{V_patch15}
 
 #   package information
 Name:         vile
@@ -51,7 +53,7 @@ Class:        EVAL
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
-Release:      20041216
+Release:      20050126
 
 #   package options
 %option       with_x11   no
@@ -72,6 +74,8 @@ Patch10:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch10}
 Patch11:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch11}.patch.gz
 Patch12:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch12}.patch.gz
 Patch13:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch13}.patch.gz
+Patch14:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch14}.patch.gz
+Patch15:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch15}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -104,7 +108,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n vile-%{V_base}
-    %patch -p1 -P 1 2 3 4 5 6 7 8 9 10 11 12 13
+    %patch -p1 -P 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
     %patch -p0 -P 0
 
 %build
