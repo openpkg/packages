@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Converter
 License:      GPL
-Version:      0.2.27
-Release:      20040226
+Version:      0.2.28
+Release:      20040310
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.bz2
