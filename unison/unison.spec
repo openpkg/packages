@@ -33,12 +33,13 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      2.10.2
-Release:      20050129
+Version:      2.12.0
+Release:      20050312
 
 #   list of sources
 Source0:      http://www.cis.upenn.edu/~bcpierce/unison/download/beta-test/unison-%{version}/unison-%{version}.tar.gz
 Source1:      http://www.cis.upenn.edu/~bcpierce/unison/download/beta-test/unison-%{version}/unison-%{version}-manual.html
+Patch0:       unison.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,9 +65,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
-    %{l_make} %{l_mflags -O} \
+    %{l_make} %{l_mflags} \
         UISTYLE=text NATIVE=true THREADS=false DEBUGGING=false
 
 %install

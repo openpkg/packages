@@ -1,0 +1,11 @@
+Index: Makefile
+--- Makefile.orig	2005-03-12 17:17:58 +0100
++++ Makefile	2005-03-12 22:30:33 +0100
+@@ -350,7 +350,6 @@
+ .PHONY: tags
+ 
+ tags:
+-	-$(ETAGS) *.mli */*.mli *.ml */*.ml *.m */*.m *.c */*.c *.txt
+ 
+ all:: TAGS
+ 
