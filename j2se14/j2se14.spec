@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030117
+Release:      20030218
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-linux-i586.bin

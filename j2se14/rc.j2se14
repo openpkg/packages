@@ -6,6 +6,7 @@
 %config
     j2se14_enable="yes"
     j2se14_home="@l_prefix@/libexec/j2se14"
+    j2se_home="@l_prefix@/libexec/j2se14"
 
 %env
     if opServiceEnabled j2se14; then
