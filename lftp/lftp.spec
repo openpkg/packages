@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        FTP
 License:      GPL
-Version:      2.6.0
-Release:      20020802
+Version:      2.6.1a
+Release:      20020810
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lftp-%{version}.tar.bz2
