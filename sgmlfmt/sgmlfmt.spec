@@ -36,7 +36,7 @@ Version:      1.7
 Release:      20020206
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/DST/sgmlfmt/sgmlfmt-%{version}.tar.gz
+Source0:      sgmlfmt-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

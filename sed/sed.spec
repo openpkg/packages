@@ -36,7 +36,7 @@ Version:      3.02.80
 Release:      20020206
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
+Source0:      ftp://alpha.gnu.org/gnu/sed/sed-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

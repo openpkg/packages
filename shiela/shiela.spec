@@ -36,7 +36,7 @@ Version:      0.9.1
 Release:      20020206
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/shiela/shiela-%{version}.tar.gz
+Source0:      ftp://ftp.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
