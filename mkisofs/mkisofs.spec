@@ -35,10 +35,10 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      %{V_mkisofs}
-Release:      20020315
+Release:      20021219
 
 #   list of sources
-Source0:      ftp://ftp.fokus.gmd.de/pub/unix/cdrecord/cdrtools-%{V_cdrtools}.tar.gz
+Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{V_cdrtools}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
