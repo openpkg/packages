@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      AiCrypto
 Version:      0.81
-Release:      20030701
+Release:      20030709
 
 #   list of sources
 Source0:      http://mars.elcom.nitech.ac.jp/security/AiCA-%{version}.tar.gz
@@ -123,7 +123,7 @@ AutoReqProv:  no
         bin/certreq bin/certvfy bin/certview \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 755 \
-        bin/newca.sh $RPM_BUILD_ROOT%{l_prefix}/bin/
+        bin/newca.sh $RPM_BUILD_ROOT%{l_prefix}/bin/newca
     %{l_shtool} install -c -m 644 \
         lib/lib*.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
