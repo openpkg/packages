@@ -37,13 +37,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        BASE
 Group:        Shell
-License:      AT&T
+License:      CPL
 Version:      %{V_pkg}
-Release:      20041230
+Release:      20050101
 
 #   list of sources
-#   you can't download this automatically anymore, as you will have to sign with
-#   user/password a license agreement (tho, 30.12.2004)
+#   (downloadable via username "I accept www.opensource.org/licenses/cpl" and password "." only)
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
 Source1:      http://www.research.att.com/~gsf/download/tgz/INIT.%{V_init}.tgz
 
