@@ -29,6 +29,7 @@ Kwiki::ParagraphBlocks
 Kwiki::PreformattedBlocks
 Kwiki::HtmlBlocks
 Kwiki::ShortcutLinks
+Kwiki::ForeignLinkGlyphs
 
 #   Additional Wiki Interface Extensions
 #Kwiki::BreadCrumbs
@@ -43,6 +44,7 @@ Kwiki::ShortcutLinks
 #Kwiki::PageInclude
 #Kwiki::PageTemplate
 #Kwiki::Comments
+#Kwiki::Infobox
 
 #   Additional Text Block Formatters
 #Kwiki::ShellBlocks
@@ -70,6 +72,7 @@ Kwiki::ShortcutLinks
 #Kwiki::NavigationToolbar
 
 #   Esoteric Extension
+#Kwiki::ConfigBlocks
 #Kwiki::Email
 #Kwiki::Notify::Mail
 #Kwiki::Archive::Cvs
