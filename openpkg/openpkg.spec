@@ -1081,55 +1081,56 @@ Provides:     OpenPKG
                         mkdir /etc/rc.d
                     fi
                     #   make sure /etc/rc.d is activated
-                    (   . /etc/defaults/rc.conf
-                        . /etc/rc.conf
-                        found=0
-                        for p in ${local_startup-x}; do
-                            if [ ".$p" = "./etc/rc.d" ]; then
-                                found=1
-                                break
-                            fi
-                        done
-                        if [ ".$found" = .0 ]; then
-                          cp -p /etc/rc.conf /etc/rc.conf.bak
-                          (
-                            grep -v local_startup /etc/rc.conf.bak
-                            echo "local_startup=\"/etc/rc.d $local_startup\""
-                          ) >/etc/rc.conf
-                        fi
+                    ( . /etc/defaults/rc.conf
+                      . /etc/rc.conf
+                      found=0
+                      for p in ${local_startup-x}; do
+                          if [ ".$p" = "./etc/rc.d" ]; then
+                              found=1
+                              break
+                          fi
+                      done
+                      if [ ".$found" = .0 ]; then
+                        cp -p /etc/rc.conf /etc/rc.conf.bak
+                        (
+                          grep -v local_startup /etc/rc.conf.bak
+                          echo "local_startup=\"/etc/rc.d $local_startup\""
+                        ) >/etc/rc.conf
+                      fi
                     )
                     #   install transfer script
                     rm -f /etc/rc.d/${name}.sh >/dev/null 2>&1
-                    (   echo "#!/bin/sh"
-                        echo "#"
-                        echo "# ${name}.sh -- startup/shutdown transfer script for ${prefix} OpenPKG hierarchy"
-                        echo "#"
-                        echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
-                        echo "case \$1 in"
-                        echo "    start ) exec ${prefix}/etc/rc all start ;;"
-                        echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
-                        echo "esac"
+                    ( echo "#!/bin/sh"
+                      echo "##"
+                      echo "##  ${name}.sh -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
+                      echo "##"
+                      echo ""
+                      echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
+                      echo "case \$1 in"
+                      echo "    start ) exec ${prefix}/etc/rc all start ;;"
+                      echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
+                      echo "esac"
                     ) >/etc/rc.d/${name}.sh
                     chmod 755 /etc/rc.d/${name}.sh
                 fi
                 ;;
             NetBSD/* )
                 if [ ! -f /etc/rc.d/${name} ]; then
-                    (   echo "#!/bin/sh"
-                        echo "#"
-                        echo "# ${name} -- startup/shutdown transfer script for ${prefix} OpenPKG hierarchy"
-                        echo "#"
-                        echo "# PROVIDE: ${name}"
-                        echo "# REQUIRE: DAEMON LOGIN NETWORK SERVERS"
-                        echo "#"
-                        echo ""
-                        echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
-                        echo "case \$1 in"
-                        echo "    start   ) exec ${prefix}/etc/rc all start ;;"
-                        echo "    stop    ) exec ${prefix}/etc/rc all stop  ;;"
-                        echo "    restart ) exec ${prefix}/etc/rc all stop start ;;"
-                        echo "    status  ) ;;"
-                        echo "esac"
+                    ( echo "#!/bin/sh"
+                      echo "##"
+                      echo "##  ${name} -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
+                      echo "##"
+                      echo "##  PROVIDE: ${name}"
+                      echo "##  REQUIRE: DAEMON LOGIN NETWORK SERVERS"
+                      echo "##"
+                      echo ""
+                      echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
+                      echo "case \$1 in"
+                      echo "    start   ) exec ${prefix}/etc/rc all start ;;"
+                      echo "    stop    ) exec ${prefix}/etc/rc all stop  ;;"
+                      echo "    restart ) exec ${prefix}/etc/rc all stop start ;;"
+                      echo "    status  ) ;;"
+                      echo "esac"
                     ) >/etc/rc.d/${name}
                     chmod 755 /etc/rc.d/${name}
                 fi
@@ -1145,7 +1146,7 @@ Provides:     OpenPKG
                     lroot=/etc/rc.d/rc%d.d
                 else
                     echo "WARNING: you are not running one of the supported standard" 1>&2
-                    echo "WARNING: Linux platforms (Debian, RedHat). We are trying"  1>&2
+                    echo "WARNING: Linux platforms (Debian, RedHat). We are trying"   1>&2
                     echo "WARNING: to guess the location of the system init scripts!" 1>&2
                     sroot=""
                     lroot=""
@@ -1168,15 +1169,16 @@ Provides:     OpenPKG
                 fi
                 if [ ! -f $sroot/${name} ]; then
                     #   install transfer script
-                    (   echo "#!/bin/sh"
-                        echo "#"
-                        echo "# ${name} -- startup/shutdown transfer script for ${prefix} OpenPKG hierarchy"
-                        echo "#"
-                        echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
-                        echo "case \$1 in"
-                        echo "    start ) exec ${prefix}/etc/rc all start ;;"
-                        echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
-                        echo "esac"
+                    ( echo "#!/bin/sh"
+                      echo "##"
+                      echo "##  ${name} -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
+                      echo "##"
+                      echo ""
+                      echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
+                      echo "case \$1 in"
+                      echo "    start ) exec ${prefix}/etc/rc all start ;;"
+                      echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
+                      echo "esac"
                     ) >$sroot/${name}
                     chmod 755 $sroot/${name}
                     #   create corresponding symbolic links
@@ -1191,15 +1193,16 @@ Provides:     OpenPKG
             SunOS/5.* )
                 if [ ! -f /etc/init.d/${name} ]; then
                     #   install transfer script
-                    (   echo "#!/bin/sh"
-                        echo "#"
-                        echo "# ${name} -- startup/shutdown transfer script for ${prefix} OpenPKG hierarchy"
-                        echo "#"
-                        echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
-                        echo "case \$1 in"
-                        echo "    start ) exec ${prefix}/etc/rc all start ;;"
-                        echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
-                        echo "esac"
+                    ( echo "#!/bin/sh"
+                      echo "##"
+                      echo "##  ${name} -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
+                      echo "##"
+                      echo ""
+                      echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
+                      echo "case \$1 in"
+                      echo "    start ) exec ${prefix}/etc/rc all start ;;"
+                      echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
+                      echo "esac"
                     ) >/etc/init.d/${name}
                     chmod 755 /etc/init.d/${name}
                     #   create corresponding symbolic links
@@ -1213,15 +1216,16 @@ Provides:     OpenPKG
             OSF1/V5.* )
                 if [ ! -f /sbin/init.d/${name} ]; then
                     #   install transfer script
-                    (   echo "#!/bin/sh"
-                        echo "#"
-                        echo "# ${name} -- startup/shutdown transfer script for ${prefix} OpenPKG hierarchy"
-                        echo "#"
-                        echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
-                        echo "case \$1 in"
-                        echo "    start ) exec ${prefix}/etc/rc all start ;;"
-                        echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
-                        echo "esac"
+                    ( echo "#!/bin/sh"
+                      echo "##"
+                      echo "##  ${name} -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
+                      echo "##"
+                      echo ""
+                      echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
+                      echo "case \$1 in"
+                      echo "    start ) exec ${prefix}/etc/rc all start ;;"
+                      echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
+                      echo "esac"
                     ) >/sbin/init.d/${name}
                     chmod 755 /sbin/init.d/${name}
                     #   create corresponding symbolic links
@@ -1234,15 +1238,16 @@ Provides:     OpenPKG
             HP-UX/* )
                 if [ ! -f /sbin/init.d/${name} ]; then
                     #   install transfer script
-                    (   echo "#!/bin/sh"
-                        echo "#"
-                        echo "# ${name} -- startup/shutdown transfer script for ${prefix} OpenPKG hierarchy"
-                        echo "#"
-                        echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
-                        echo "case \$1 in"
-                        echo "    start ) exec ${prefix}/etc/rc all start ;;"
-                        echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
-                        echo "esac"
+                    ( echo "#!/bin/sh"
+                      echo "##"
+                      echo "##  ${name} -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
+                      echo "##"
+                      echo ""
+                      echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
+                      echo "case \$1 in"
+                      echo "    start ) exec ${prefix}/etc/rc all start ;;"
+                      echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
+                      echo "esac"
                     ) >/sbin/init.d/${name}
                     chmod 755 /sbin/init.d/${name}
                     #   create corresponding symbolic links
@@ -1266,10 +1271,10 @@ Provides:     OpenPKG
                 if [ ! -f ${darwin_rc_dir}/${name} ]; then
                     rm -f ${darwin_rc_dir}/${name} >/dev/null 2>&1
                     ( echo "#!/bin/sh"
-                      echo "#"
-                      echo "#   /System/Library/StartupItems/${name}/${name}"
-                      echo "#       -- startup transfer script for OpenPKG ${prefix} hierarchy"
-                      echo "#"
+                      echo "##"
+                      echo "##  /System/Library/StartupItems/${name}/${name}"
+                      echo "##      -- startup transfer script for OpenPKG ${prefix} hierarchy"
+                      echo "##"
                       echo ""
                       echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
                       echo ""
@@ -1285,8 +1290,7 @@ Provides:     OpenPKG
                 #   install startup parameter list
                 if [ ! -f ${darwin_rc_dir}/StartupParameters.plist ]; then
                     rm -f ${darwin_rc_dir}/StartupParameters.plist >/dev/null 2>&1
-                    (
-                      echo "{"
+                    ( echo "{"
                       echo "  Description     = \"OpenPKG ${prefix} hierarchy\";"
                       echo "  Provides        = (\"OpenPKG ${prefix}\");"
                       echo "  Requires        = (\"Disks\", \"Network Configuration\", \"Resolver\");"
@@ -1314,14 +1318,14 @@ Provides:     OpenPKG
             FreeBSD/* | Linux/* | Darwin/* )
                 exists=`grep "$prefix/etc/rc" /etc/crontab`
                 if [ ".$exists" = . ]; then
-                    (   echo "# <OpenPKG prefix=$prefix pkg=openpkg>"
-                        echo "# chronological tasks of ${prefix} OpenPKG hierarchy"
-                        echo "0    0  1  *  *  root  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all monthly"
-                        echo "0    0  *  *  0  root  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all weekly"
-                        echo "0    0  *  *  *  root  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all daily"
-                        echo "0    *  *  *  *  root  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all hourly"
-                        echo "*/15 *  *  *  *  root  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all quarterly"
-                        echo "# </OpenPKG>"
+                    ( echo "# <OpenPKG prefix=$prefix pkg=openpkg>"
+                      echo "# chronological tasks of ${prefix} OpenPKG hierarchy"
+                      echo "0    0  1  *  *  root  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all monthly"
+                      echo "0    0  *  *  0  root  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all weekly"
+                      echo "0    0  *  *  *  root  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all daily"
+                      echo "0    *  *  *  *  root  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all hourly"
+                      echo "*/15 *  *  *  *  root  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all quarterly"
+                      echo "# </OpenPKG>"
                     ) >>/etc/crontab
                 fi
                 ;;
@@ -1507,7 +1511,7 @@ Provides:     OpenPKG
                     lroot=/etc/rc.d/rc%d.d
                 else
                     echo "WARNING: you are not running one of the supported standard" 1>&2
-                    echo "WARNING: Linux platforms (Debian, RedHat). We are trying"  1>&2
+                    echo "WARNING: Linux platforms (Debian, RedHat). We are trying"   1>&2
                     echo "WARNING: to guess the location of the system init scripts!" 1>&2
                     sroot=""
                     lroot=""

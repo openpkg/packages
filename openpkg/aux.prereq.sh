@@ -51,7 +51,7 @@ case $platform in
            redhat=`cat /etc/redhat-release | sed -e 's;^.*\([0-9]\.[0-9]*\).*$;\1;'`
            case "$redhat" in
                7.[123] ) 
-                   support=maybe 
+                   support=maybe
                    ;;
            esac
        elif [ -f /etc/debian_version ]; then
