@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      2.1.4
-Release:      20020909
+Release:      20020913
 
 #   list of sources
 Source0:      ftp://ftp.openldap.org/pub/openldap/openldap-release/openldap-%{version}.tgz
@@ -43,8 +43,8 @@ Patch0:       openldap.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl, db >= 4, make, sasl, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, sasl, openssl, db >= 4, make, gcc
+PreReq:       OpenPKG, openpkg >= 20020206, sasl
 AutoReq:      no
 AutoReqProv:  no
 
