@@ -28,8 +28,8 @@ set logfile syslog
 
 #   MySQL
 #check process mysql with pidfile @l_prefix@/var/mysql/mysqld.pid
-#   start program = "@l_prefix@/etc/rc.d/rc.mysql start"
-#   stop  program = "@l_prefix@/etc/rc.d/rc.mysql stop"
+#   start program = "@l_prefix@/etc/rc mysql start"
+#   stop  program = "@l_prefix@/etc/rc mysql stop"
 #   if failed host 127.0.0.1 port 3306 type TCP then restart
 #   if 5 restarts within 5 cycles then timeout
 #   alert root@localhost
