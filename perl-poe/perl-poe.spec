@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_poe                             0.28
+%define       V_poe                             0.2802
 %define       V_poe_component_child             1.31
 %define       V_poe_component_server_http       0.04
 %define       V_poe_component_server_preforktcp 0.11
@@ -41,8 +41,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040206
+Release:      20040206
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/POE/POE-%{V_poe}.tar.gz
@@ -71,32 +71,32 @@ AutoReqProv:  no
 
 %track
     prog perl-poe:POE = {
-        version   = 0.28
+        version   = %{V_poe}
         url       = http://www.cpan.org/modules/by-module/POE/
         regex     = POE-(__VER__)\.tar\.gz
     }
     prog perl-poe:POE-Component-Child = {
-        version   = 1.31
+        version   = %{V_poe_component_child}
         url       = http://www.cpan.org/modules/by-module/POE/
         regex     = POE-Component-Child-(__VER__)\.tar\.gz
     }
     prog perl-poe:POE-Component-Server-HTTP = {
-        version   = 0.04
+        version   = %{V_poe_component_server_http}
         url       = http://www.cpan.org/modules/by-module/POE/
         regex     = POE-Component-Server-HTTP-(__VER__)\.tar\.gz
     }
     prog perl-poe:POE-Component-Server-PreforkTCP = {
-        version   = 0.11
+        version   = %{V_poe_component_server_preforktcp}
         url       = http://www.cpan.org/modules/by-module/POE/
         regex     = POE-Component-Server-PreforkTCP-(__VER__)\.tar\.gz
     }
     prog perl-poe:POE-Component-Server-SOAP = {
-        version   = 0.03
+        version   = %{V_poe_component_server_soap}
         url       = http://www.cpan.org/modules/by-module/POE/
         regex     = POE-Component-Server-SOAP-(__VER__)\.tar\.gz
     }
     prog perl-poe:POE-Session-MultiDispatch = {
-        version   = 1.3
+        version   = %{V_poe_session_multidispatch}
         url       = http://www.cpan.org/modules/by-module/POE/
         regex     = POE-Session-MultiDispatch-(__VER__)\.tar\.gz
     }
