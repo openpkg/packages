@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Development
 License:      BSD
-Version:      0.8.1
-Release:      20040506
+Version:      0.8.2
+Release:      20041210
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pmk/pmk-%{version}.tar.gz
