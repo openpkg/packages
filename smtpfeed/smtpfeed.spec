@@ -40,7 +40,6 @@ Source0:      ftp://ftp.kyoto.wide.ad.jp/pub/mail/smtpfeed/smtpfeed-%{version}.t
 Source1:      smtpfeedd.tar.gz
 Source2:      fakesyslog.tar.gz
 Source3:      rc.smtpfeed
-Source4:      smtpfeed.8
 
 #   build information
 Prefix:       %{l_prefix}
@@ -106,7 +105,7 @@ AutoReqProv:  no
       %{l_shtool} install -c -s -m 755 \
           smtpfeed $RPM_BUILD_ROOT%{l_prefix}/sbin/
       %{l_shtool} install -c -m 644 \
-          %{SOURCE smtpfeed.8} $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+          smtpfeed.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
       %{l_shtool} install -c -m 644 \
           /dev/null $RPM_BUILD_ROOT%{l_prefix}/var/smtpfeed/smtpfeed.log
     )
