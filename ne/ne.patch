@@ -1,0 +1,14 @@
+Index: src/makefile
+--- src/makefile.orig	2004-04-17 22:23:16.000000000 +0200
++++ src/makefile	2004-05-01 19:02:22.000000000 +0200
+@@ -56,8 +56,8 @@
+ CFLAGS=$(OPTS) $(if $(NE_NOPOSIX),,-D_POSIX_C_SOURCE=199506L) $(if $(NE_NOWCHAR),-DNOWCHAR,) $(if $(NE_TEST),-DTEST,) $(if $(NE_DEBUG),-g,-O3 -DNODEBUG) $(if $(NE_TERMCAP),-DTERMCAP,) $(if $(NE_ANSI),-DTERMCAP -DANSI,)
+ LIBS=$(if $(NE_TERMCAP)$(NE_ANSI),,-lcurses)
+ 
+-ne:	$(OBJS) $(if $(NE_TERMCAP)$(NE_ANSI),$(TERMCAPOBJS),)
+-	$(CC) $(LDFLAGS) $^ $(LIBS) -o $(PROGRAM)
++ne:	$(OBJS)
++	$(CC) $(LDFLAGS) $^ -o $(PROGRAM) $(LIBS)
+ 
+ clean:
+ 	rm -f *.o core
