@@ -34,14 +34,14 @@ Class:        EVAL
 Group:        Mail
 License:      GNU
 Version:      6.41
-Release:      20050222
+Release:      20050323
 
 #   package options
 %option       with_ical   no
 %option       with_ldap   no
 
 #   list of sources
-Source0:      http://uncensored.citadel.org/pub/citadel/citadel-%{version}.tar.gz
+Source0:      http://easyinstall.citadel.org/citadel-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,7 +67,7 @@ AutoReqProv:  no
 %track
     prog citadel = {
         version   = %{version}
-        url       = http://uncensored.citadel.org/pub/citadel/
+        url       = http://www.citadel.org/index.php?option=com_content&task=view&id=20&Itemid=27
         regex     = citadel-(__VER__)\.tar\.gz
     }
 
