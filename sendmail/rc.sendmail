@@ -30,7 +30,11 @@
     sendmail_enable="yes"
     sendmail_flags_in="-bd"
     sendmail_flags_out="-q60s"
+    sendmail_flags_msp="-Ac -q60s"
     sendmail_flags=""
+    sendmail_pidfile_in="@l_prefix@/var/sendmail/sendmail.in.pid"
+    sendmail_pidfile_out="@l_prefix@/var/sendmail/sendmail.out.pid"
+    sendmail_pidfile_msp="@l_prefix@/var/sendmail/clientmqueue/sendmail.msp.pid"
     sendmail_rotate_prolog=""
     sendmail_rotate_epilog=""
     sendmail_rotate_numfiles="10"
@@ -41,20 +45,29 @@
     sendmail_start () {
         if opServiceEnabled sendmail; then
             @l_prefix@/sbin/sendmail $sendmail_flags_in $sendmail_flags \
-                -OPidFile=@l_prefix@/var/sendmail/sendmail.in.pid
+                -OPidFile=$sendmail_pidfile_in
             @l_prefix@/sbin/sendmail $sendmail_flags_out $sendmail_flags \
-                -OPidFile=@l_prefix@/var/sendmail/sendmail.out.pid
+                -OPidFile=$sendmail_pidfile_out
+            @l_prefix@/sbin/sendmail $sendmail_flags_msp $sendmail_flags \
+                -OPidFile=$sendmail_pidfile_msp
         fi
     }
     sendmail_signal () {
         if opServiceEnabled sendmail; then
-            if [ -f @l_prefix@/var/sendmail/sendmail.in.pid ]; then
+            if [ -f $sendmail_pidfile_in ]; then
                 rpmtool signal -c -d2 \
-                    -p `head -1 @l_prefix@/var/sendmail/sendmail.in.pid` "$@"
+                    -p `head -1 $sendmail_pidfile_in` "$@"
+                rm -f $sendmail_pidfile_in
             fi
-            if [ -f @l_prefix@/var/sendmail/sendmail.out.pid ]; then
+            if [ -f $sendmail_pidfile_out ]; then
                 rpmtool signal -c -d2 \
-                    -p `head -1 @l_prefix@/var/sendmail/sendmail.out.pid` "$@"
+                    -p `head -1 $sendmail_pidfile_out` "$@"
+                rm -f $sendmail_pidfile_out
+            fi
+            if [ -f $sendmail_pidfile_msp ]; then
+                rpmtool signal -c -d2 \
+                    -p `head -1 $sendmail_pidfile_msp` "$@"
+                rm -f $sendmail_pidfile_msp
             fi
         fi
     }

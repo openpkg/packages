@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.9
-Release:      20030508
+Release:      20030509
 
 #   package options
 %option       with_tls      no
@@ -288,12 +288,11 @@ Conflicts:    ssmtp, exim, postfix
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/clientmqueue \
         $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/clientmqueue/.hoststat
-    touch $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/sendmail.in.pid
-    touch $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/sendmail.out.pid
     touch $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/sendmail.log
 
     #   adjust installation tree
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/cat*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/submit.cf
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/*              2>/dev/null || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/*             2>/dev/null || true
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/sendmail/* 2>/dev/null || true
@@ -319,8 +318,7 @@ Conflicts:    ssmtp, exim, postfix
         '%attr(700,%{l_susr},%{l_mgrp})         %{l_prefix}/var/sendmail/mqueue/.hoststat' \
         '%attr(770,%{l_rusr},%{l_rgrp})         %{l_prefix}/var/sendmail/clientmqueue' \
         '%attr(750,%{l_rusr},%{l_rgrp})         %{l_prefix}/var/sendmail/clientmqueue/.hoststat' \
-        '%attr(644,%{l_susr},%{l_mgrp})         %{l_prefix}/var/sendmail/sendmail.log' \
-        '%attr(644,%{l_susr},%{l_mgrp})         %{l_prefix}/var/sendmail/sendmail.*.pid'
+        '%attr(644,%{l_susr},%{l_mgrp})         %{l_prefix}/var/sendmail/sendmail.log'
 
 %files -f files
 
@@ -338,6 +336,16 @@ Conflicts:    ssmtp, exim, postfix
 %preun
     if [ $1 -eq 0 ]; then
         $RPM_INSTALL_PREFIX/etc/rc sendmail stop >/dev/null 2>&1 || true
-        (cd $RPM_INSTALL_PREFIX/etc/sendmail/; %{l_make} clean >/dev/null 2>&1 || true)
+        ( cd $RPM_INSTALL_PREFIX/etc/sendmail/;
+          %{l_make} distclean >/dev/null 2>&1 || true
+        )
+        d=$RPM_INSTALL_PREFIX/var/sendmail/mqueue/.hoststat/*
+        if [ ."$d" != . ]; then
+            rm -rf $d
+        fi
+        d=$RPM_INSTALL_PREFIX/var/sendmail/clientmqueue/.hoststat/*
+        if [ ."$d" != . ]; then
+            rm -rf $d
+        fi
     fi
 
