@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE. 
 ##  
 
-%define       V_real 2.0-beta-4
-%define       V_here 2.0b4
+%define       V_real 2.0-beta-5
+%define       V_here 2.0b5
 
 #   package information
 Name:         mapson
@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
 Version:      %{V_here}
-Release:      20020412
+Release:      20020417
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/mapson/mapson-%{V_real}.tar.gz
