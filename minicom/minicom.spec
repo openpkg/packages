@@ -32,13 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Communication
 License:      BSD
-Version:      2.00.0
-Release:      20030412
+Version:      2.1
+Release:      20030518
 
 #   list of sources
-Source0:      http://alioth.debian.org/download.php/6/minicom-%{version}.src.tar.gz
-Source1:      getopt.c
-Source2:      getopt.h
+Source0:      http://alioth.debian.org/download.php/123/minicom-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,15 +51,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-
-    #   patch sources to use a stand-alone glibc getopt_long
-    #   and make sure the commands are really linked against it.
-    cp %{SOURCE getopt.c} lib/getopt_long.c
-    cp %{SOURCE getopt.h} lib/
-    %{l_shtool} subst \
-        -e 's;^\(minicom_LDADD = @INTLLIBS@\);\1 $(LDADD);' \
-        -e 's;^\(runscript_LDADD = @INTLLIBS@\);\1 $(LDADD);' \
-        src/Makefile.in
 
 %build
     #   determine default serial device
