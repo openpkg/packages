@@ -46,8 +46,8 @@ Source1:      cvstrac.cgi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, sqlite
-PreReq:       OpenPKG, openpkg >= 20020206, cvs
+BuildPreReq:  OpenPKG, openpkg >= 20020416, make, gcc, sqlite
+PreReq:       OpenPKG, openpkg >= 20020416, cvs
 AutoReq:      no
 AutoReqProv:  no
 

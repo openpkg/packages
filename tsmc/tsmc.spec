@@ -46,8 +46,8 @@ Source5:      rc.tsmc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020412, tar, gzip
-PreReq:       OpenPKG, openpkg >= 20020412
+BuildPreReq:  OpenPKG, openpkg >= 20020416, tar, gzip
+PreReq:       OpenPKG, openpkg >= 20020416
 AutoReq:      no
 AutoReqProv:  no
 
