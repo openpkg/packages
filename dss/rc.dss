@@ -6,15 +6,24 @@
 %config
     dss_enable="yes"
 
-%start -p 100 -u @l_susr@
-    if opServiceEnabled dss; then
-        #   FIXME
-        @l_prefix@/bin/foo
-    fi
+%start -p 220 -u @l_susr@
+    opServiceEnabled dss || exit 0
+    @l_prefix@/sbin/DarwinStreamingServer -d >/dev/null 2>&1 &
+    echo $! >@l_prefix@/var/dss/dss.pid
 
 %stop -p 200 -u @l_susr@
-    if opServiceEnabled dss; then
-        #   FIXME
-        @l_prefix@/bin/foo
+    opServiceEnabled dss || exit 0
+    if [ -f @l_prefix@/var/dss/dss.pid ]; then
+        kill -TERM `cat @l_prefix@/var/dss/dss.pid`
+        rm @l_prefix@/var/dss/dss.pid
     fi
+
+%restart -p 200 -u @l_susr@
+    opServiceEnabled dss || exit 0
+    if [ -f @l_prefix@/var/dss/dss.pid ]; then
+        kill -TERM `cat @l_prefix@/var/dss/dss.pid`
+        rm @l_prefix@/var/dss/dss.pid
+    fi
+    @l_prefix@/sbin/DarwinStreamingServer -d >/dev/null 2>&1 &
+    echo $! >@l_prefix@/var/dss/dss.pid
 
