@@ -446,12 +446,12 @@ AutoReqProv:  no
           --activate-module=src/modules/extra/mod_relocate.o \
 %endif
           --enable-module=so
-      %{l_make} %{l_mflags -O} build-quiet
+      %{l_make} %{l_mflags -O} build-quiet SRC=src
     )
 
 %install
     ( cd apache_%{V_apache}
-      %{l_make} %{l_mflags} install root=$RPM_BUILD_ROOT
+      %{l_make} %{l_mflags} install root=$RPM_BUILD_ROOT SRC=src
       mv $RPM_BUILD_ROOT%{l_prefix}/share/apache/icons/small/* \
          $RPM_BUILD_ROOT%{l_prefix}/share/apache/icons/
       rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/apache/icons/small
