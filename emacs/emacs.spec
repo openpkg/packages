@@ -41,7 +41,7 @@ Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
 Version:      21.2
-Release:      20020317
+Release:      20020819
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.gz
@@ -66,6 +66,12 @@ AutoReqProv:  no
 
 %description
     The popular GNU EMACS text editor.
+
+    Options:
+    --define 'with_fsl    %{with_fsl}'  \
+    --define 'with_x11    %{with_x11}'  \
+    --define 'with_jpeg   %{with_jpeg}' \
+    --define 'with_png    %{with_png}'
 
 %prep
     %setup -q
