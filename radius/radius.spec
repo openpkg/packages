@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      1.2
-Release:      20041008
+Version:      1.3
+Release:      20041123
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
@@ -83,6 +83,8 @@ AutoReqProv:  no
         --localstatedir=%{l_prefix}/var/radius \
         --enable-add-includes="%{l_cppflags}" \
         --enable-add-libs="%{l_ldflags}" \
+        --with-include-path=%{l_prefix}/include \
+        --with-lib-path=%{l_prefix}/lib \
         --disable-maintainer-mode \
         --without-guile \
         --without-server-guile \
