@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.10.2
-Release:      20040329
+Version:      0.10.3
+Release:      20040330
 
 #   package options
 %option       with_zlib    yes
@@ -133,6 +133,8 @@ AutoReqProv:  no
 %else
         --without-pcre \
 %endif
+        --disable-shared \
+        --disable-static \
         --disable-ipv6
     %{l_make} %{l_mflags}
 

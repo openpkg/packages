@@ -1,6 +1,6 @@
 --- gtk/Makefile.in.orig	2004-03-29 10:48:43.000000000 +0200
 +++ gtk/Makefile.in	2004-03-29 10:50:09.000000000 +0200
-@@ -511,11 +511,6 @@
+@@ -515,11 +515,6 @@
  
  .SUFFIXES:
  .SUFFIXES: .c .lo .o .obj
@@ -12,7 +12,7 @@
  
  AR = ar
  
-@@ -712,7 +707,7 @@
+@@ -717,7 +717,7 @@
  	done
  check-am: all-am
  check: check-am
@@ -21,13 +21,50 @@
  
  installdirs:
  
---- gtk/main.c.orig	2004-03-29 10:49:21.000000000 +0200
-+++ gtk/main.c	2004-03-29 10:49:24.000000000 +0200
-@@ -47,6 +47,7 @@
+--- gtk/main.c.orig	2004-03-30 10:49:43.000000000 +0200
++++ gtk/main.c	2004-03-30 10:49:49.000000000 +0200
+@@ -47,10 +47,7 @@
  
  #include <string.h>
  #include <ctype.h>
-+#include <unistd.h>
- 
- #ifdef HAVE_UNISTD_H
+-
+-#ifdef HAVE_UNISTD_H
  #include <unistd.h>
+-#endif
+ 
+ #ifdef HAVE_IO_H
+ #include <io.h> /* open/close on win32 */
+--- epan/inet_pton.c.orig	2004-03-30 14:52:39.000000000 +0200
++++ epan/inet_pton.c	2004-03-30 14:53:29.000000000 +0200
+@@ -15,6 +15,8 @@
+  * SOFTWARE.
+  */
+ 
++#if !defined(__FreeBSD__)
++
+ #ifdef HAVE_CONFIG_H
+ #include "config.h"
+ #endif
+@@ -267,3 +269,4 @@
+ 	return (1);
+ }
+ #endif
++#endif /* #if !defined(__FreeBSD__) */
+--- Makefile.in.orig	2004-03-30 14:58:08.000000000 +0200
++++ Makefile.in	2004-03-30 14:58:21.000000000 +0200
+@@ -772,7 +772,6 @@
+ 	$(ethereal_optional_objects)	\
+ 	$(ethereal_additional_libs)	\
+ 	@SNMP_LIBS@ @SSL_LIBS@ 		\
+-	$(plugin_ldadd)			\
+ 	@PCRE_LIBS@			\
+ 	@PCAP_LIBS@ @GTK_LIBS@ @ADNS_LIBS@
+ 
+@@ -796,7 +795,6 @@
+ 	$(ethereal_optional_objects)	\
+ 	$(tethereal_additional_libs)	\
+ 	@SNMP_LIBS@ @SSL_LIBS@		\
+-	$(plugin_ldadd)			\
+ 	@PCRE_LIBS@			\
+ 	@GLIB_LIBS@ -lm			\
+ 	@PCAP_LIBS@ @SOCKET_LIBS@ @NSL_LIBS@ @ADNS_LIBS@
