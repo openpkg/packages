@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      1.2.1
-Release:      20030713
+Release:      20030808
 
 #   list of sources
 Source0:      http://www.maxmind.com/download/geoip/api/c/GeoIP-%{version}.tar.gz
@@ -54,6 +54,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n GeoIP-%{version}
+    %{l_shtool} subst \
+        -e 's;-Wall;;g' \
+        -e 's;-ansi;;g' \
+        Makefile.in */Makefile.in
 
 %build
     CC="%{l_cc}" \
