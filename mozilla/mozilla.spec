@@ -129,13 +129,14 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla
+        $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
 	(cd dist/bin && %{l_tar} -chf - . ) |\
 	    (cd $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla && %{l_tar} -xf -)
     %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE mozilla.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/mozilla
     %{l_shtool} install -c -m 644 \
-        %{SOURCE mozilla.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        mozilla.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
