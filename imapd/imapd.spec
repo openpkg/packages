@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      2.1.12
-Release:      20030414
+Release:      20030415
 
 #   package options
 %option       with_vhost_hack  no
@@ -101,6 +101,11 @@ Provides:     IMAP
         -e "s;/etc/imapd.conf;$RPM_BUILD_DIR/cyrus-imapd-%{version}/imapd.conf-mkimap;" \
         -e "s;^\(\$sievedir = \"\).*$;\1$RPM_BUILD_ROOT%{l_prefix}/var/imapd/sieve\"\;;" \
         tools/mkimap
+
+    #   ajdust syslog ident of deliver program
+    %{l_shtool} subst \
+        -e '/config_init/s;"deliver";"cyrdeliver";' \
+        imap/deliver.c
 
 %if "%{with_vhost_hack}" == "yes"
     #   allow @ in LMTP mailbox names
