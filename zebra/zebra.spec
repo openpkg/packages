@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      0.93b
-Release:      20030725
+Release:      20031001
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz
@@ -54,6 +54,7 @@ BuildPreReq:  readline
 PreReq:       readline
 AutoReq:      no
 AutoReqProv:  no
+Conflicts:    quagga
 
 %description
     GNU Zebra is free software (distributed under GNU Generic Public
