@@ -34,10 +34,11 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      1.1
-Release:      20040207
+Release:      20040514
 
 #   list of sources
 Source0:      ftp://ftp.chiark.greenend.org.uk/users/ian/adns/adns-%{version}.tar.gz
+Patch0:       adns.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;/etc/resolv-adns\.conf;%{l_prefix}/etc/adns/resolv.conf;g' \
         src/setup.c
