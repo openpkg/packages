@@ -1,0 +1,14 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.gated -- Run-Commands for GateD Daemon
+##
+
+%start -p 200 -u root
+    @l_prefix@/sbin/gdc start
+
+%stop -p 200 -u root
+    @l_prefix@/sbin/gdc stop
+
+%restart -u root
+    @l_prefix@/sbin/gdc restart
+

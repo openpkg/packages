@@ -1,5 +1,5 @@
 ##
-##  @l_prefix@/etc/rpm/rpmmacros -- RPM macros for @l_prefix@ hierarchy
+##  @l_prefix@/etc/openpkg/rpmmacros -- RPM macros for @l_prefix@ hierarchy
 ##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
 ##
@@ -84,7 +84,7 @@
 %__ln_s                  ln -s
 %__make                  make
 %__mkdir                 mkdir
-%__mkdir_p               %{l_prefix}/lib/rpm/shtool mkdir -p
+%__mkdir_p               %{l_prefix}/lib/openpkg/shtool mkdir -p
 %__mv                    mv
 %__patch                 %{_patchbin}
 %__perl                  perl
@@ -96,17 +96,17 @@
 %__tar                   %{_tarbin}
 
 #   provide fixed paths to tools (standard)
-%_gzipbin                %{l_prefix}/lib/rpm/gzip
-%_bzip2bin               %{l_prefix}/lib/rpm/bzip2
-%_patchbin               %{l_prefix}/lib/rpm/patch
-%_tarbin                 %{l_prefix}/lib/rpm/tar
-%_buildshell             %{l_prefix}/lib/rpm/bash
+%_gzipbin                %{l_prefix}/lib/openpkg/gzip
+%_bzip2bin               %{l_prefix}/lib/openpkg/bzip2
+%_patchbin               %{l_prefix}/lib/openpkg/patch
+%_tarbin                 %{l_prefix}/lib/openpkg/tar
+%_buildshell             %{l_prefix}/lib/openpkg/bash
 
 #   provide fixed paths to tools (additional)
 %l_rpmtool               %{l_prefix}/sbin/rpmtool
-%l_shtool                %{l_prefix}/lib/rpm/shtool
-%l_curl                  %{l_prefix}/lib/rpm/curl
-%l_bash                  %{l_prefix}/lib/rpm/bash
+%l_shtool                %{l_prefix}/lib/openpkg/shtool
+%l_curl                  %{l_prefix}/lib/openpkg/curl
+%l_bash                  %{l_prefix}/lib/openpkg/bash
 
 #   provide smart paths to tools
 %l_tool_check            test -f %{l_bindir}/$tool && tool="%{l_bindir}/$tool"; echo $tool
@@ -157,7 +157,7 @@
 
 #   override package signature verification details
 %_signature              gpg
-%_gpg_path               %{l_prefix}/etc/rpm
+%_gpg_path               %{l_prefix}/etc/openpkg
 %_gpg_name               The OpenPKG Project <openpkg@openpkg.org>
 
 #   the default repository list

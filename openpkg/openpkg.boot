@@ -69,7 +69,7 @@ if [ ".$root" = ".-s" ]; then
         -e "s;@DIR@;$name-$version-$release.src;" -e "s;@TGZ@;$name-$version-$release.src.tar.Z;"
     (cd $tmpdir && tar cf - *) | compress |\
     uuencode $name-$version-$release.src.tar.Z \
-        >>$pkgdir/$name-$version-$release.src.sh
+        | dd bs=64000 >>$pkgdir/$name-$version-$release.src.sh
     exit 0
 fi
 
@@ -325,7 +325,7 @@ if [ -f "$tmpdir/rpm" ]; then
     exit 1
 fi
 echo "#!/bin/sh" >$tmpdir/rpm
-echo "exec $RPM_BUILD_ROOT$prefix/lib/rpm/rpm --rcfile $tmpdir/rpm.1 \"\$@\"" >>$tmpdir/rpm
+echo "exec $RPM_BUILD_ROOT$prefix/lib/openpkg/rpm --rcfile $tmpdir/rpm.1 \"\$@\"" >>$tmpdir/rpm
 chmod a+x $tmpdir/rpm
 
 #   direct our own "rpm" tool to adjusted macro sets
@@ -333,7 +333,7 @@ sed <`SOURCE rpmrc` >$tmpdir/rpm.1 \
     -e "s;^\\(macrofiles:\\) .*;\\1 $tmpdir/rpm.2:$tmpdir/rpm.3;"
 
 #   use an adjusted vendor macro set
-sed <$RPM_BUILD_ROOT$prefix/lib/rpm/macros >$tmpdir/rpm.2 \
+sed <$RPM_BUILD_ROOT$prefix/lib/openpkg/macros >$tmpdir/rpm.2 \
     -e "s;$prefix;$RPM_BUILD_ROOT$prefix;g"
 
 #   override the vendor macro set
@@ -352,8 +352,8 @@ sed <`SOURCE rpmmacros` >$tmpdir/rpm.3 \
 #   use an own $HOME/.popt in order to make sure the "rpm"
 #   tool is able to execute its sub-tools "rpm<x>".
 V_rpm=`grep V_rpm $spec | head -1 | awk '{ printf("%s", $3); }'`
-sed <$RPM_BUILD_ROOT$prefix/lib/rpm/rpmpopt-${V_rpm} >$tmpdir/.popt \
-    -e "s;^\\(rpm.*exec.*\\)\\(rpm[bdeukv]*\\);\\1$RPM_BUILD_ROOT$prefix/lib/rpm/\\2;"
+sed <$RPM_BUILD_ROOT$prefix/lib/openpkg/rpmpopt-${V_rpm} >$tmpdir/.popt \
+    -e "s;^\\(rpm.*exec.*\\)\\(rpm[bdeukv]*\\);\\1$RPM_BUILD_ROOT$prefix/lib/openpkg/\\2;"
 
 #   activate the .popt file
 HOME=$tmpdir

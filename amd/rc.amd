@@ -1,4 +1,4 @@
-#!@l_prefix@/lib/rpm/bash @l_prefix@/etc/rc
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
 ##  rc.amd -- Run-Commands for AMD
 ##

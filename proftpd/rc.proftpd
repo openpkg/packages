@@ -1,0 +1,25 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.proftpd -- Run-Commands for ProFTPD
+##
+
+%start -p 200 -u root
+    @l_prefix@/sbin/proftpd
+
+%stop -p 200 -u root
+    if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
+    fi
+
+%restart -u root
+    if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
+        sleep 2
+    fi
+    @l_prefix@/sbin/proftpd
+
+%reload -u root
+    if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
+        kill -HUP `cat @l_prefix@/var/proftpd/proftpd.pid`
+    fi
+

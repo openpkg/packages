@@ -1,0 +1,13 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.dcron -- Run-Commands for DCRON Daemon
+##
+
+%start -p 200 -u root
+    @l_prefix@/sbin/crond
+
+%stop -p 200 -u root
+    if [ -f @l_prefix@/var/dcron/dcron.pid ]; then
+        kill -TERM `cat @l_prefix@/var/dcron/dcron.pid`
+    fi
+

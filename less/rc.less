@@ -1,0 +1,11 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.less -- Run-Commands for less(1)
+##
+
+%env
+    PAGER="@l_prefix@/bin/less -E -r"
+    export PAGER
+    LESSOPEN="|@l_prefix@/bin/lesspipe %s"
+    export LESSOPEN
+

@@ -1,0 +1,8 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.findutils -- Run-Commands for GNU find utilities
+##
+
+%daily -u root
+    @l_prefix@/bin/updatedb
+

@@ -1,0 +1,19 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.mysql -- Run-Command for MySQL Database
+##
+
+%start -p 200 -u root
+    @l_prefix@/bin/safe_mysqld >/dev/null 2>&1 &
+
+%stop -p 200 -u root
+    #   standard (but would require admin password!)
+    #@l_prefix@/bin/mysqladmin shutdown
+    #   alternative (does not require admin password)
+    kill -TERM `cat @l_prefix@/var/mysql/\`hostname\`.pid`
+
+%restart -u root
+    kill -TERM `cat @l_prefix@/var/mysql/\`hostname\`.pid`
+    sleep 2
+    @l_prefix@/bin/safe_mysqld >/dev/null 2>&1 &
+

@@ -1,5 +1,5 @@
 ##
-##  @l_prefix@/etc/rpm/rpmrc -- RPM configuration for @l_prefix@ hierarchy
+##  @l_prefix@/etc/openpkg/rpmrc -- RPM configuration for @l_prefix@ hierarchy
 ##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
 ##
@@ -13,7 +13,7 @@
 #   Macro Sets
 #
 
-macrofiles: @l_prefix@/lib/rpm/macros:@l_prefix@/etc/rpm/rpmmacros:~/.rpmmacros
+macrofiles: @l_prefix@/lib/openpkg/macros:@l_prefix@/etc/openpkg/rpmmacros:~/.rpmmacros
 
 #
 #   CPU Architectures

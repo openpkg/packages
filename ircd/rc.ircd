@@ -1,0 +1,19 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.ircd -- Run-Commands for IRC Daemon
+##
+
+%start -p 200 -u root
+    @l_prefix@/sbin/ircd
+
+%stop -p 200 -u root
+    kill -TERM `cat @l_prefix@/var/ircd/ircd.pid`
+
+%restart -u root
+    kill -TERM `cat @l_prefix@/var/ircd/ircd.pid`
+    sleep 2
+    @l_prefix@/sbin/ircd
+
+%reload -u root
+    kill -HUP `cat @l_prefix@/var/ircd/ircd.pid`
+

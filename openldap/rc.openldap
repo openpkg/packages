@@ -1,0 +1,16 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.openldap -- Run-Commands for OpenLDAP Daemon
+##
+
+%start -p 200 -u root
+    @l_prefix@/libexec/slapd
+
+%stop -p 200 -u root
+    kill -INT `cat @l_prefix@/var/openldap/slapd.pid`
+
+%restart -u root
+    kill -INT `cat @l_prefix@/var/openldap/slapd.pid`
+    sleep 2
+    @l_prefix@/libexec/slapd
+

@@ -1,4 +1,4 @@
-#!@l_prefix@/lib/rpm/bash
+#!@l_prefix@/lib/openpkg/bash
 ##
 ##  @l_prefix@/etc/rc -- Run-Command Handling for OpenPKG Hierarchy
 ##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
@@ -81,7 +81,7 @@ fi
 #   extend run-time environment with our local tools (shtool, rpmtool, etc)
 PATH="@l_prefix@/bin:$PATH"
 PATH="@l_prefix@/sbin:$PATH"
-PATH="@l_prefix@/lib/rpm:$PATH"
+PATH="@l_prefix@/lib/openpkg:$PATH"
 
 #   find a reasonable temporary location
 if [ ".$TMPDIR" != . ]; then
@@ -126,8 +126,8 @@ if [ ".$config" = .1 ]; then
     done
     . $rcconf
     if [ ".$raw" = ".0" ]; then
-        begin_bold=`@l_prefix@/lib/rpm/shtool echo -e '%B'`
-        end_bold=`@l_prefix@/lib/rpm/shtool echo -e '%b'`
+        begin_bold=`@l_prefix@/lib/openpkg/shtool echo -e '%B'`
+        end_bold=`@l_prefix@/lib/openpkg/shtool echo -e '%b'`
     else
         begin_bold=""
         end_bold=""
