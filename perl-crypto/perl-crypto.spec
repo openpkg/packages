@@ -34,7 +34,7 @@
 %define       V_crypt_ripemd160    0.04
 %define       V_crypt_enigma       1.3
 %define       V_crypt_unixcrypt    1.0
-%define       V_crypt_passwdmd5    1.2
+%define       V_crypt_passwdmd5    1.3
 %define       V_crypt_des          2.03
 %define       V_crypt_des_ede3     0.01
 %define       V_crypt_rc4          2.02
@@ -60,8 +60,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040207
-Release:      20040207
+Version:      20040217
+Release:      20040217
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-%{V_digest}.tar.gz
