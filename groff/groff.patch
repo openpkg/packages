@@ -1,0 +1,46 @@
+
+Index: contrib/mom/Makefile.sub
+===================================================================
+RCS file: /var/cvs/groff/contrib/mom/Makefile.sub,v
+retrieving revision 1.8
+retrieving revision 1.9
+diff -r1.8 -r1.9
+24c24
+< groff_bin_path=`echo $(groff_bin_dirs) | sed -e 's| \+|:|g'`
+---
+> groff_bin_path=`echo $(groff_bin_dirs) | sed -e 's|  *|:|g'`
+29c29,31
+< GROFF=GROFF_BIN_PATH=$(groff_bin_path); \
+---
+> GROFF=GROFF_COMMAND_PREFIX=''; \
+>       export GROFF_COMMAND_PREFIX; \
+>       GROFF_BIN_PATH=$(groff_bin_path); \
+Index: doc/Makefile.in
+===================================================================
+RCS file: /var/cvs/groff/doc/Makefile.in,v
+retrieving revision 1.3
+retrieving revision 1.4
+diff -r1.3 -r1.4
+61c61
+< groff_bin_path=`echo $(groff_bin_dirs) | sed -e 's| \+|:|g'`
+---
+> groff_bin_path=`echo $(groff_bin_dirs) | sed -e 's|  *|:|g'`
+71c71,73
+< GROFF=GROFF_BIN_PATH=$(groff_bin_path); \
+---
+> GROFF=GROFF_COMMAND_PREFIX=''; \
+>       export GROFF_COMMAND_PREFIX; \
+>       GROFF_BIN_PATH=$(groff_bin_path); \
+Index: doc/Makefile.sub
+===================================================================
+RCS file: /var/cvs/groff/doc/Makefile.sub,v
+retrieving revision 1.4
+retrieving revision 1.5
+diff -r1.4 -r1.5
+36c36
+< groff_bin_path=`echo $(groff_bin_dirs) | sed -e 's| \+|:|g'`
+---
+> groff_bin_path=`echo $(groff_bin_dirs) | sed -e 's|  *|:|g'`
+41a42,43
+>   GROFF_COMMAND_PREFIX=''; \
+>   export GROFF_COMMAND_PREFIX; \

@@ -32,11 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
-Version:      1.17.2
-Release:      20020206
+Version:      1.18
+Release:      20020726
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
+Patch0:       groff.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,15 +53,27 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CXX="%{l_cxx}" \
     CXXFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
+    PATH="`pwd`/src/roff/troff:$PATH"
+    PATH="`pwd`/src/roff/groff:$PATH"
+    PATH="`pwd`/src/devices/grops:$PATH"
+    PATH="`pwd`/workaround:$PATH"
+    mkdir workaround
+    for tool in xpmtoppm pnmdepth pnmtopng pnmtops; do
+        ( echo "#!/bin/sh"
+          echo "echo \"use of (non-existing) tool \\\"$tool\\\" disabled by OpenPKG\""
+          echo "exit 0"
+        ) >workaround/$tool
+        chmod a+x workaround/$tool
+    done
     %{l_make} %{l_mflags} \
         datasubdir='$(dataprogramdir)'
 
@@ -73,6 +86,7 @@ AutoReqProv:  no
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
