@@ -59,25 +59,25 @@
         fi
     }
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     sendmail_start
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     sendmail_signal TERM KILL
 
-%restart -u root
+%restart -u @l_susr@
     sendmail_signal TERM KILL
     sleep 2
     sendmail_start
 
-%reload -u root
+%reload -u @l_susr@
     #   sendmail does not like SIGHUP on queue-only processes,
     #   so we have to perform actually a restart...
     sendmail_signal TERM KILL
     sleep 2
     sendmail_start
 
-%daily -u root
+%daily -u @l_susr@
     if opServiceEnabled sendmail; then
         opTmpDirGen sendmail
         opTmpDirFile sendmail hint hintfile
