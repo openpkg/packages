@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      Artistic or GPL
 Version:      5.6.1
-Release:      14
+Release:      15
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/CPAN/src/%{name}-%{version}.tar.gz
@@ -64,7 +64,7 @@ Source25:     http://www.cpan.org/modules/by-module/Inline/Inline-0.43.tar.gz
 Source26:     http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-0.78.tar.gz
 Source27:     http://www.cpan.org/modules/by-module/Set/Set-Scalar-1.10.tar.gz
 Source28:     http://www.cpan.org/modules/by-module/Mail/MailTools-1.40.tar.gz
-Source29:     http://www.cpan.org/modules/by-module/Date/Date-Calc-4.3.tar.gz
+Source29:     http://www.cpan.org/modules/by-module/Date/Date-Calc-5.0.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -183,7 +183,7 @@ AutoReqProv:  no
         Inline-0.43.tar.gz \
         Mail-Sendmail-0.78.tar.gz \
         MailTools-1.40.tar.gz \
-        Date-Calc-4.3.tar.gz; \
+        Date-Calc-5.0.tar.gz; \
     do
         %{l_gzip} -dc $RPM_SOURCE_DIR/$mod | %{l_tar} xf -
         dir=`echo "$mod" | sed -e 's;\.tar\.gz$;;'`
