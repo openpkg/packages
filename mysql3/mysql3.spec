@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040730
+Release:      20040912
 
 #   package options
 %option       with_bdb         yes
@@ -79,7 +79,7 @@ Provides:     mysql = %{version}-%{release}
     prog mysql3:mysql = {
         version   = %{version}
         url       = http://www.mysql.com/downloads/mysql-3.23.html
-        regex     = mysql-(3\.23\.\d+)\.tar\.gz
+        regex     = (3\.23\.\d+)
     }
 
 %prep
