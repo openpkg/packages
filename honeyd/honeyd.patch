@@ -1,0 +1,44 @@
+--- configure.org	Tue Feb 18 15:31:11 2003
++++ configure	Tue Feb 18 15:32:56 2003
+@@ -3435,11 +3435,11 @@
+   *)
+      echo "$as_me:3436: result: $withval" >&5
+ echo "${ECHO_T}$withval" >&6
+-     if test -f $withval/pcap.h -a -f $withval/libpcap.a; then
++     if test -f $withval/include/pcap.h -a -f $withval/lib/libpcap.a; then
+         owd=`pwd`
+         if cd $withval; then withval=`pwd`; cd $owd; fi
+-	PCAPINC="-I$withval -I$withval/bpf"
+-	PCAPLIB="-L$withval -lpcap"
++	PCAPINC="-I$withval/include -I$withval/bpf"
++	PCAPLIB="-L$withval/lib -lpcap"
+      else
+         { { echo "$as_me:3444: error: pcap.h or libpcap.a not found in $withval" >&5
+ echo "$as_me: error: pcap.h or libpcap.a not found in $withval" >&2;}
+@@ -3482,9 +3482,9 @@
+   *)
+      echo "$as_me:3483: result: $withval" >&5
+ echo "${ECHO_T}$withval" >&6
+-     if test -f $withval/src/libdnet.a; then
++     if test -f $withval/lib/libdnet.a; then
+ 	DNETINC="-I$withval/include"
+-	DNETLIB="-L$withval/src -ldnet `$withval/dnet-config --libs`"
++	DNETLIB="-L$withval/lib -ldnet `$withval/dnet-config --libs`"
+      elif test -x $withval/bin/dnet-config; then
+ 	DNETINC="`$withval/bin/dnet-config --cflags`"
+ 	DNETLIB="`$withval/bin/dnet-config --libs`"
+@@ -3525,11 +3525,11 @@
+   *)
+      echo "$as_me:3526: result: $withval" >&5
+ echo "${ECHO_T}$withval" >&6
+-     if test -f $withval/event.h -a -f $withval/libevent.a; then
++     if test -f $withval/include/event.h -a -f $withval/lib/libevent.a; then
+         owd=`pwd`
+         if cd $withval; then withval=`pwd`; cd $owd; fi
+-        EVENTINC="-I$withval"
+-        EVENTLIB="-L$withval -levent"
++        EVENTINC="-I$withval/include"
++        EVENTLIB="-L$withval/lib -levent"
+      else
+         { { echo "$as_me:3534: error: event.h or libevent.a not found in $withval" >&5
+ echo "$as_me: error: event.h or libevent.a not found in $withval" >&2;}
