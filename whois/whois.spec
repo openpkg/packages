@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        DNS
 License:      GPL
-Version:      4.6.16
-Release:      20040613
+Version:      4.6.18
+Release:      20040715
 
 #   list of sources
-Source0:      http://www.linux.it/~md/software/whois_%{version}.tar.gz
+Source0:      http://ftp.debian.org/debian/pool/main/w/whois/whois_%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog whois = {
         version   = %{version}
-        url       = http://www.linux.it/~md/software/
+        url       = http://ftp.debian.org/debian/pool/main/w/whois/
         regex     = whois_(__VER__)\.tar\.gz
     }
 
