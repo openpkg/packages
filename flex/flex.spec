@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Language
 License:      BSD
 Version:      %{V_new}
-Release:      20041201
+Release:      20050105
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lex/flex-%{V_new}.tar.gz
@@ -81,6 +81,11 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
     %patch -p0 -d flex-%{V_new}
     sleep 1; touch flex-%{V_new}/scan.c
+    %{l_shtool} subst \
+        -e '1,/^@copying/!{ /^@end copying/,/^@copying/!H }' \
+        -e '/^@insertcopying/g' \
+        -e '/^@copying/,/^@end copying/d' \
+        flex-%{V_new}/doc/flex.texi
 
 %build
     #   configure and build Flex (new version)
