@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Communication
 License:      GPL
-Version:      1.06.1
-Release:      20030409
+Version:      1.07
+Release:      20030604
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
@@ -57,22 +57,26 @@ AutoReqProv:  no
 
 %prep
     %setup0 -q -c -n uucp-%{version}
-    %patch0 -p0
     %setup1 -q -T -D -a 1
     %setup2 -q -T -D -a 2
+    ( cd uucp-%{version}
+      %patch0 -p0
+      %{l_shtool} subst \
+          -e 's;chown;true;g' \
+          -e 's;chgrp;true;g' \
+          `find . -name Makefile.in -print`
+    )
 
 %build
     ( cd uucp-%{version}
-      %{l_shtool} subst \
-          -e 's;chown;true;g' \
-          -e 's;owner = uucp;owner = %{l_musr};' \
-          -e 's;\(sbindir = $(exec_prefix)\)/lib/uucp;\1/sbin;' \
-          -e 's;/conf/uucp;/etc/uucp;' \
-          Makefile.in
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
+      LDFLAGS="%{l_ldflags}" \
       ./configure \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --with-newconfigdir=%{l_prefix}/etc/uucp \
+          --with-oldconfigdir=%{l_prefix}/etc/uucp \
+          --with-user=%{l_musr}
       %{l_make} %{l_mflags}
     )
     ( cd uucpd
@@ -96,9 +100,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/uucp/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/uucp/log
     ( cd uucp-%{version}
-      %{l_make} %{l_mflags} install install-info \
-          prefix=$RPM_BUILD_ROOT%{l_prefix} \
-          exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+      %{l_make} %{l_mflags} install install-info AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     )
     %{l_shtool} install -c -s -m 755 \
         uucpd/uucpd $RPM_BUILD_ROOT%{l_prefix}/sbin/
