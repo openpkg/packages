@@ -1,5 +1,5 @@
 ##
-##  asgui.spec -- OpenPKG RPM Specification
+##  as-gui.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
@@ -24,19 +24,19 @@
 ##
 
 #   package information
-Name:         asgui
-Summary:      Graphical user interface for work time and task accounting
-URL:          http://www.ossp.org/pkg/tool/asgui/
+Name:         as-gui
+Summary:      Accounting System (AS) Graphical User Interface (GUI)
+URL:          http://as.is.eu.cw.com/
 Vendor:       Michael Schloh von Bennewitz
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      0.5.7
-Release:      20021217
+Release:      20021218
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/tool/asgui/asgui-%{version}.tar.gz
+Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -47,9 +47,9 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Intended to serve as both a virtual punch card and time tracker,
-    OSSP asgui is the graphical user interface for the family of OSSP
-    accounting system tools.
+    Accounting System (AS) is the Cable & Wireless time tracking and
+    Accounting system. AS GUI is the graphical user interface for
+    Unix/X11/Qt and Windows/Qt.
 
 %prep
     %setup -q
