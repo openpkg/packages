@@ -22,6 +22,7 @@
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
 ##  SUCH DAMAGE.
 ##
+# FIXME thl problem building XML::XSH on dv9 on Mon Jan 13 18:50:36 2003 looks like a filesystem space or filer permission issue
 
 #   versions of individual parts
 %define       V_xml_parser           2.31
