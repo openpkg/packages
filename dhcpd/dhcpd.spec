@@ -34,7 +34,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.1
-Release:      20040830
+Release:      20041028
 
 #   package options
 %option       with_fsl  yes
@@ -62,6 +62,7 @@ AutoReqProv:  no
 
 %track
     prog dhcpd = {
+        comment   = "tho:28.10.04: wait for final 3.02"
         version   = %{version}
         url       = ftp://ftp.isc.org/isc/dhcp/
         regex     = dhcp-(__VER__)\.tar\.gz
