@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
-Version:      6.2.3
-Release:      20030718
+Version:      6.2.4
+Release:      20030814
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
