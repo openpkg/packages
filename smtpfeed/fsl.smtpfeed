@@ -2,7 +2,7 @@
 ##  fsl.smtpfeed -- OSSP fsl configuration for SMTPFeed
 ##
 
-ident (smtpfeed/.+)/.+ q{
+ident (smtpfeed)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     ) 
