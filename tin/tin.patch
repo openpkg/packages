@@ -1,0 +1,12 @@
+--- src/misc.c.orig	Thu Jul  4 10:18:27 2002
++++ src/misc.c	Thu Jul  4 10:14:21 2002
+@@ -55,6 +55,9 @@
+ #	include <CoreFoundation/CoreFoundation.h>
+ #endif /* MAC_OS_X */
+ 
++/* OpenPKG makes sure libiconv is present */
++#include "iconv.h"
++
+ /*
+  * defines to control GNKSA-checks behaviour:
+  * - ENFORCE_RFC1034
