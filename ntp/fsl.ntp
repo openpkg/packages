@@ -2,7 +2,7 @@
 ##  fsl.ntp -- OSSP fsl configuration
 ##
 
-ident ((ntp.*|dcfd|adjtimed)/.+)/.+ q{
+ident (ntp.*|dcfd|adjtimed)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     ) 

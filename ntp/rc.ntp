@@ -31,7 +31,6 @@
     @l_prefix@/bin/ntpd \
         -p @l_prefix@/var/ntp/ntpd.pid \
         -f @l_prefix@/var/ntp/ntpd.drift \
-        -l @l_prefix@/var/ntp/ntpd.log \
         -s @l_prefix@/var/ntp/ntpd.stat/
 
 %stop -p 200 -u @l_susr@
@@ -46,7 +45,6 @@
     @l_prefix@/bin/ntpd \
         -p @l_prefix@/var/ntp/ntpd.pid \
         -f @l_prefix@/var/ntp/ntpd.drift \
-        -l @l_prefix@/var/ntp/ntpd.log \
         -s @l_prefix@/var/ntp/ntpd.stat/
 
 %hourly -u @l_susr@
@@ -78,7 +76,7 @@
         -o@l_musr@ -g@l_mgrp@ -m644 \
         -P "$prolog" \
         -E "$epilog" \
-        @l_prefix@/var/ntp/ntpd.log
+        @l_prefix@/var/ntp/ntp.log
     if [ ".`cat $hintfile`" = ".epilog" ]; then
         ntp_signal TERM
         sleep 2
@@ -86,7 +84,6 @@
         @l_prefix@/bin/ntpd \
             -p @l_prefix@/var/ntp/ntpd.pid \
             -f @l_prefix@/var/ntp/ntpd.drift \
-            -l @l_prefix@/var/ntp/ntpd.log \
             -s @l_prefix@/var/ntp/ntpd.stat/
     fi
     opTmpDirDel ntp
