@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      MIT-style
-Version:      0.1.3
-Release:      20050204
+Version:      0.1.4
+Release:      20050308
 
 #   list of sources
 Source0:      http://cairographics.org/snapshots/libpixman-%{version}.tar.gz
