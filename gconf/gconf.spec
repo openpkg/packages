@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_major 2.8
-%define       V_minor 1
+%define       V_major 2.9
+%define       V_minor 2
 
 #   package information
 Name:         gconf
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20041109
+Release:      20041207
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/GConf/%{V_major}/GConf-%{version}.tar.bz2
