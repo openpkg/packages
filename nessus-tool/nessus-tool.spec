@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Security
 License:      GPL
-Version:      2.2.2a
-Release:      20041211
+Version:      2.3.0
+Release:      20041228
 
 #   package options
 %option       with_fsl  yes
@@ -54,8 +54,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, X11
-BuildPreReq:  nessus-libs, glib, gtk, openssl
-PreReq:       nessus-libs, glib, gtk, openssl
+BuildPreReq:  nessus-libs, glib2, gtk2, openssl
+PreReq:       nessus-libs, glib2, gtk2, openssl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
@@ -87,7 +87,6 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
-    cd nessus-core
     %patch -p0
 
 %build

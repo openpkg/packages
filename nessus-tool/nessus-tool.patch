@@ -1,7 +1,7 @@
-Index: doc/nessusd.8.in
---- doc/nessusd.8.in.orig	2003-08-14 20:22:46.000000000 +0200
-+++ doc/nessusd.8.in	2003-10-03 18:57:30.000000000 +0200
-@@ -169,7 +169,7 @@
+Index: nessus-core/doc/nessusd.8.in
+--- nessus-core/doc/nessusd.8.in.orig	2004-10-19 17:21:05 +0200
++++ nessus-core/doc/nessusd.8.in	2004-12-28 10:43:29 +0100
+@@ -183,7 +183,7 @@
  .SH USERS MANAGEMENT
  
  The utility nessus-adduser(8) creates new nessusd users. Each nessusd user
@@ -10,7 +10,7 @@ Index: doc/nessusd.8.in
  .IP auth/
  This directory contains the authentification information for this user. It might contain the file 'dname' if the user is authenticating using a certificate, or 'hash' (or 'passwd') if the user is authenticating using a password. The file 'hash' contains a MD5 hash of the user password, as well as a random seed. The file 'password' should contain the password in clear text.
  
-@@ -192,7 +192,7 @@
+@@ -206,7 +206,7 @@
  
  
  When a user attempts to log in, nessusd first checks that the directory
@@ -19,10 +19,10 @@ Index: doc/nessusd.8.in
  
  
  To remove a given user, use the command nessus-rmuser(8).
-Index: nessus-mkcert.in
---- nessus-mkcert.in.orig	2003-04-07 12:48:46.000000000 +0200
-+++ nessus-mkcert.in	2003-10-03 18:57:53.000000000 +0200
-@@ -395,35 +395,13 @@
+Index: nessus-core/nessus-mkcert.in
+--- nessus-core/nessus-mkcert.in.orig	2004-12-10 20:41:46 +0100
++++ nessus-core/nessus-mkcert.in	2004-12-28 10:46:00 +0100
+@@ -424,31 +424,12 @@
  
  chmod a+r $CACERT $SRVCERT #cln $CLNCERT
  
@@ -48,13 +48,9 @@ Index: nessus-mkcert.in
  
  if [ -s "$CACERT" -a -s "$CAKEY" -a -s "$SRVCERT" -a -s "$SRVKEY" ];
   then
-  test -z "$QUIET" && echo "Congratulations. Your server certificate was properly created."
+  test -z "$QUIET" && gettext "Congratulations. Your server certificate was properly created."; echo
   
 - mv -f "$CF.tmp" "$CF"
   test -z "$QUIET" && { 
-- echo
-- echo "$CF updated
-- "
- 
-  #cln echo "Your client certificates are in $BASEDIR
-  #cln You will have to copy them by hand
+  echo
+  eval_gettext "\$CF updated"; echo

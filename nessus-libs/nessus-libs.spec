@@ -33,12 +33,13 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Security
 License:      GPL
-Version:      2.2.2a
-Release:      20041211
+Version:      2.3.0
+Release:      20041228
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-libraries-%{version}.tar.gz
 Source1:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/libnasl-%{version}.tar.gz
+Patch0:       nessus-libs.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,6 +74,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %patch -p0
 
 %build
     tmproot=`pwd`/tmp
