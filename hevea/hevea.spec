@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE. 
 ##  
 
-%define       V_dist 2002.04.30
-%define       V_opkg 20020430
+%define       V_dist 2002.05.21
+%define       V_opkg 20020521
 
 #   package information
 Name:         hevea
@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      QPL
 Version:      %{V_opkg}
-Release:      20020504
+Release:      20020523
 
 #   list of sources
 Source0:      ftp://ftp.inria.fr/INRIA/Projects/para/hevea/unstable/hevea-%{V_dist}.tar.gz
