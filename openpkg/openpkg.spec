@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg 20030729
+%define       V_openpkg 20030730
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -994,13 +994,15 @@ Provides:     OpenPKG
 
     #   add entry to /etc/shells
     shell="${prefix}/lib/openpkg/bash"
-    exists=`cat /etc/shells 2>/dev/null | grep "^$shell"`
-    if [ ".$exists" = . ]; then
-        if [ ".$cusr" != ".root" ]; then
-            echo "openpkg:WARNING: skipping addition of $shell to /etc/shells" 1>&2
-            echo "openpkg:WARNING: (would require root-privileges)" 1>&2
-        else
-            echo "${shell}" >>/etc/shells
+    if [ -f /etc/shells ]; then
+        exists=`cat /etc/shells 2>/dev/null | grep "^$shell"`
+        if [ ".$exists" = . ]; then
+            if [ ".$cusr" != ".root" ]; then
+                echo "openpkg:WARNING: skipping addition of $shell to /etc/shells" 1>&2
+                echo "openpkg:WARNING: (would require root-privileges)" 1>&2
+            else
+                echo "${shell}" >>/etc/shells
+            fi
         fi
     fi
 
