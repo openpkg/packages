@@ -23,9 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
-# FIXME: | on "make install": cannot load module
-# FIXME: | /tmp/rse/openpkg/gtk+-2.2.1/modules/input/im-am-et.la:
-# FIXME: | /tmp/rse/openpkg/gtk+-2.2.1/modules/input/.libs/: inva
+#   FIXME: rse: | on "make install": cannot load module
+#   FIXME: rse: | /tmp/rse/openpkg/gtk+-2.2.1/modules/input/im-am-et.la:
+#   FIXME: rse: | /tmp/rse/openpkg/gtk+-2.2.1/modules/input/.libs/: inva
 
 #   package version
 %define       V_gtk         2.2.1
@@ -44,7 +44,7 @@ Distribution: OpenPKG [JUNK]
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20030223
+Release:      20030305
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz

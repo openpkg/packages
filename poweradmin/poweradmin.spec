@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-# FIXME mlelstv - JUNK because no apache config
+#   FIXME: mlelstv: JUNK because no apache config
 
 #   package information
 Name:         poweradmin
@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      QPL
 Version:      1.2.4
-Release:      20030227
+Release:      20030305
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2

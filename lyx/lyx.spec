@@ -23,8 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
-# FIXME mlelstv - JUNK because Qt does not yet build
+#   FIXME: mlelstv: JUNK because Qt does not yet build
 
+#   package versions
 %define       V_lyx    1.3.0
 %define       V_xforms 1.0
 
@@ -38,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Print
 License:      GPL2
 Version:      %{V_lyx}
-Release:      20030226
+Release:      20030305
 
 #   list of sources
 Source0:      ftp://ftp.lyx.org/pub/lyx/stable/lyx-%{V_lyx}.tar.gz
@@ -153,7 +154,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
 %endif
 
-    # preset known helper applications
+    #   preset known helper applications
     %{l_shtool} subst \
         -e 's;^\(\\converter latex lyx \).*;\1 "reLyx -f $$i" "";' \
         -e 's;^\(\\converter literate lyx \).*;\1 "noweb2lyx $$i $$o" "";' \

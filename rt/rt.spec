@@ -40,7 +40,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030304
+Release:      20030305
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dispatch}.tar.gz
@@ -216,7 +216,7 @@ AutoReqProv:  no
       done
     ) || exit $?
 
-    # setup/cleanup/upgrade script
+    #   setup/cleanup/upgrade script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin
     %{l_shtool} install -c -m 755 \
@@ -235,7 +235,7 @@ AutoReqProv:  no
         %{SOURCE rtupgrade} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
-    # startup script
+    #   startup script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
@@ -245,7 +245,7 @@ AutoReqProv:  no
         %{SOURCE rc.rt} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    # apachectl wrapper
+    #   apachectl wrapper
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/tools
     %{l_shtool} install -c -m 755 \
@@ -253,7 +253,7 @@ AutoReqProv:  no
         %{SOURCE rtapachectl} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/tools/
 
-    # apache config
+    #   apache config
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_rusr@;%{l_rusr};g' \
@@ -261,13 +261,13 @@ AutoReqProv:  no
         %{SOURCE rtapache.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/
 
-    # apache data
+    #   apache data
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/rt/run
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/rt/log
 
-    # better places
+    #   better places
     mv $RPM_BUILD_ROOT%{l_prefix}/etc/rt/insertdata \
        $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/tools/
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/rt-mailgate \

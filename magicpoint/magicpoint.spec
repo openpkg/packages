@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      1.09a
-Release:      20030115
+Release:      20030305
 
 #   list of sources
 Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz
@@ -54,12 +54,12 @@ AutoReqProv:  no
     slides from a markup language based description.
 
 %prep
-    %setup -q
+    %setup0 -q
     %setup1 -q -T -D -a 1
     %patch0 -p0
 
 %build
-    # patch paths to data directory
+    #   patch paths to data directory
     %{l_shtool} subst \
         -e 's;/usr/X11R6/lib/X11/mgp;%{l_prefix}/share/mgp;g' \
         USAGE
@@ -121,9 +121,8 @@ AutoReqProv:  no
         contrib/xwintoppm/xwintoppm.man $RPM_BUILD_ROOT%{l_prefix}/man/man1/xwintoppm.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
-
 %files -f files
 
 %clean
-    # rm -rf $RPM_BUILD_ROOT
+    rm -rf $RPM_BUILD_ROOT
 

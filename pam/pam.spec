@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Meta
 License:      PD
-Version:      20030108
-Release:      20030108
+Version:      20030305
+Release:      20030305
 
 #   list of sources
 Source0:      pamtool
@@ -63,7 +63,7 @@ Provides:     PAM
     pam_incdir=""
     pam_libdir=""
 
-    #    search for configuration location
+    #   search for configuration location
     for cfgloc in \
         /etc/pam.d \
         /etc/pam.conf \

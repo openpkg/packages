@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      BSD
 Version:      3.2.06
-Release:      20030222
+Release:      20030305
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{version}.tar.gz
@@ -80,7 +80,7 @@ AutoReqProv:  no
       case "%{l_target}" in
           *-linux* | *-solaris* ) echo "#define USG" ;;
       esac
-      #echo "#define LANGUAGES \"{american,MASTERDICTS=american.med+,HASHFILES=americanmed+.hash,EXTRADICT=$RPM_BUILD_DIR/words}\""
+      #   echo "#define LANGUAGES \"{american,MASTERDICTS=american.med+,HASHFILES=americanmed+.hash,EXTRADICT=$RPM_BUILD_DIR/words}\""
     ) >local.h
     %{l_make} %{l_mflags}
     ( cd hk-deutsch
@@ -114,7 +114,7 @@ AutoReqProv:  no
       echo "#define MAN1DIR    \"$RPM_BUILD_ROOT%{l_prefix}/man/man1\""
       echo "#define MAN4DIR    \"$RPM_BUILD_ROOT%{l_prefix}/man/man4\""
       echo "#define WORDS      \"$RPM_BUILD_DIR/words\""
-      #echo "#define LANGUAGES \"{american,MASTERDICTS=american.med+,HASHFILES=americanmed+.hash,EXTRADICT=$RPM_BUILD_DIR/words}\""
+      #   echo "#define LANGUAGES \"{american,MASTERDICTS=american.med+,HASHFILES=americanmed+.hash,EXTRADICT=$RPM_BUILD_DIR/words}\""
     ) >local.h
     %{l_make} %{l_mflags} config.sh install-basic install-deformatters install-dictbuild install-languages
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/ispell/american*

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Archiver
 License:      GPL
 Version:      0.25.0
-Release:      20021109
+Release:      20030305
 
 #   list of sources
 Source0:      http://www.student.lu.se/~nbi98oli/src/atool-%{version}.tar.gz
@@ -58,7 +58,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    # nop
 
 %install
     rm -rf $RPM_BUILD_ROOT

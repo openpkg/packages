@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      AiCrypto
 Version:      0.81
-Release:      20030205
+Release:      20030305
 
 #   list of sources
 Source0:      http://mars.elcom.nitech.ac.jp/security/AiCA-%{version}.tar.gz
@@ -64,23 +64,24 @@ AutoReqProv:  no
         -e 's;strncpy(buf,PREFIX;strncpy(buf,"%{l_prefix}/lib/aica";' \
         aica/aica_conf.c
 
-    # change path to config file
+    #   change path to config file
     for f in */Makefile.in; do
         %{l_shtool} subst \
             -e 's;/lib/aica.cnf;/etc/aica/aica.cnf;g' \
             $f
     done
 
-    # change default path to certificates
+    #   change default path to certificates
     %{l_shtool} subst \
         -e 's;"%s/certs",PREFIX;"%s/certs","%{l_prefix}/lib/aica";' \
         aicrypto/ssl/ssl_vfy.c
 
-    # mangle dangerous filenames that contain whitespace
+    #   mangle dangerous filenames that contain whitespace
     for f in templates/*; do
         mv "$f" `echo "$f" | sed -e 's/ /_/g'`
     done
-    # patch source to reference mangled filenames
+
+    #   patch source to reference mangled filenames
     %{l_shtool} subst \
         -e 's;"ARL Profile template";"ARL_Profile_template";g' \
         -e 's;"CRL Profile template";"CRL_Profile_template";g' \
@@ -91,16 +92,21 @@ AutoReqProv:  no
         aica/aica_new.c \
         ca/ca_asn1.c
 
+    #   configure the sources
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix}
+
+    #   build the program
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   manually install components
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
@@ -111,38 +117,26 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/aica \
         $RPM_BUILD_ROOT%{l_prefix}/share/aica
     %{l_shtool} install -c -s -m 755 \
-        aica/aica \
-        bin/aistore \
-        bin/asn1view \
-        bin/certconv \
-        bin/certreq \
-        bin/certvfy \
-        bin/certview \
+        aica/aica bin/aistore bin/asn1view bin/certconv \
+        bin/certreq bin/certvfy bin/certview \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 755 \
-        bin/newca.sh \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        bin/newca.sh $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        lib/lib*.a \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/
+        lib/lib*.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE aica.cnf} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/aica/
+        %{SOURCE aica.cnf} $RPM_BUILD_ROOT%{l_prefix}/etc/aica/
     %{l_shtool} install -c -m 644 \
-        aicrypto/include/* \
-        aicrypto/aiconfig.h \
+        aicrypto/include/* aicrypto/aiconfig.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/aica/
     %{l_shtool} install -c -m 644 \
-        certs/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/aica/certs/
+        certs/* $RPM_BUILD_ROOT%{l_prefix}/lib/aica/certs/
     %{l_shtool} install -c -m 644 \
-        templates/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/aica/templates/
+        templates/* $RPM_BUILD_ROOT%{l_prefix}/lib/aica/templates/
     %{l_shtool} install -c -m 644 \
-        COPYRIGHT \
-        README \
-        $RPM_BUILD_ROOT%{l_prefix}/share/aica/
+        COPYRIGHT README $RPM_BUILD_ROOT%{l_prefix}/share/aica/
+
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/aica/aica.cnf'

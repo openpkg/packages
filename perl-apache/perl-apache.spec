@@ -47,12 +47,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030226
-Release:      20030226
+Version:      20030305
+Release:      20030305
 
 #   package options
-#   FIMXE: alternative *brain-dead* behavior in Apache-AuthCookie's login
-#          sub-routine. This options is only provided as a temporary fix!
+#   FIMXE: rse: alternative *brain-dead* behavior in Apache-AuthCookie's login
+#   FIXME: rse: sub-routine. This options is only provided as a temporary fix!
 %option       with_authcookie_alt   no
 
 #   list of sources

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      LGPL
 Version:      3.1.10
-Release:      20030131
+Release:      20030305
 
 #   list of sources
 Source0:      http://www.mikmod.org/files/libmikmod/libmikmod-%{version}.tar.gz

@@ -1,5 +1,5 @@
 ##
-##  mirror.spec -- Portable RPM Specification
+##  mirror.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2003 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      BSD
 Version:      2.9
-Release:      20020529
+Release:      20030305
 
 #   list of sources
 Source0:      ftp://sunsite.org.uk/packages/mirror/mirror-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %build
     for prog in mirror.pl mm.pl do_unlinks.pl; do
-        ( echo '#!%{l_prefix}/bin/perl -s' 
+        ( echo '#!%{l_prefix}/bin/perl -s'
           echo 'BEGIN {'
           echo 'unshift(@INC, "%{l_prefix}/libexec/mirror");'
           echo 'unshift(@INC, "%{l_prefix}/etc/mirror");'

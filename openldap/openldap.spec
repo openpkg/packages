@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      2.1.14
-Release:      20030301
+Release:      20030305
 
 #   list of sources
 Source0:      ftp://ftp.openldap.org/pub/openldap/openldap-release/openldap-%{version}.tgz
@@ -58,7 +58,7 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    # hardware configure to use sasl2 library
+    #   hard-code configure to use SASL2 library
     %{l_shtool} subst \
         -e '4s/.*/ac_cv_lib_sasl2_sasl_client_init=yes/' \
         configure

@@ -1,5 +1,5 @@
 ##
-##  tetex.spec -- Portable RPM Specification
+##  tetex.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2003 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20030301
+Release:      20030305
 
 #   package options
 %option       with_x11  no
@@ -175,13 +175,13 @@ AutoReqProv:  no
 
     #   build the sources
     #   (we cannot use %{l_make}, because teTeX dislikes absolute
-    #    paths for make. Instead we work-around via $PATH)
+    #   paths for make. Instead we work-around via $PATH)
     make %{l_mflags} all
 
 %install
     #   perform the standard installation procdure of teTeX
     #   (we cannot use %{l_make}, because teTeX dislikes absolute
-    #    paths for make. Instead we work-around via $PATH)
+    #   paths for make. Instead we work-around via $PATH)
     make %{l_mflags} install
 
     #   perform manual steps for installing XMLTeX

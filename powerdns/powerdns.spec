@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-# FIXME mlelstv - JUNK because not well tested and no config
+#   FIXME: mlelstv: JUNK because not well tested and no config
 
 #   package information
 Name:         powerdns
@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        unknown
 License:      GPL
 Version:      2.9.6
-Release:      20030304
+Release:      20030305
 
 #   list of sources
 Source0:      http://downloads.powerdns.com/releases/pdns-%{version}.tar.gz
@@ -70,15 +70,15 @@ AutoReqProv:  no
 
 %description
     The PowerDNS name server is a modern, advanced and high performance
-    authoritative-only nameserver. It is written from scratch and conforms
-    to all the relevant DNS standards documents.
-    The PowerDNS name server utilizes a flexible backend architecture which
-    can access DNS information from any data source. This includes file
+    authoritative-only nameserver. It is written from scratch and
+    conforms to all the relevant DNS standards documents. The PowerDNS
+    name server utilizes a flexible backend architecture which can
+    access DNS information from any data source. This includes file
     formats, Bind zone files, relational databases or LDAP directories.
-    By connecting directly to a database, no 'reloading' is needed. Changes 
-    committed to the database are effective immediately.
-    If you have specific needs for your DNS infrastructure then you can use
-    the Backend Developers Kit to write the 'glue' between PowerDNS and your
+    By connecting directly to a database, no 'reloading' is needed.
+    Changes committed to the database are effective immediately. If you
+    have specific needs for your DNS infrastructure then you can use the
+    Backend Developers Kit to write the 'glue' between PowerDNS and your
     data or logic.
 
 %prep

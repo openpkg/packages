@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      0.12.1
-Release:      20030220
+Release:      20030305
 
 #   list of sources
 Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz
@@ -53,29 +53,28 @@ AutoReqProv:  no
     %setup -q
 
 %build
-	# fix broken archive
+    #   fix broken archive
     %{l_shtool} subst \
-		-e 's;@PACKAGE@;@PACKAGE_NAME@;' \
-		-e 's;@VERSION@;@PACKAGE_VERSION@;' \
-		-e 's; FAQ ; ;' \
-		Makefile.in
-	# avoid picking up installed library
+        -e 's;@PACKAGE@;@PACKAGE_NAME@;' \
+        -e 's;@VERSION@;@PACKAGE_VERSION@;' \
+        -e 's; FAQ ; ;' \
+        Makefile.in
+    #   avoid picking up installed library
     %{l_shtool} subst -e 's;-lneon;\$neon_bundled_builddir/libneon.a;' configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-	CPPFLAGS="%{l_cppflags} -I%{l_prefix}/include/libxml2" \
+    CPPFLAGS="%{l_cppflags} -I%{l_prefix}/include/libxml2" \
     LDFLAGS="%{l_ldflags} -L%{l_prefix}/lib" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-ssl=%{l_prefix} \
-		--with-included-neon \
+        --with-included-neon \
         --with-libxml2 \
         --without-gnome \
         --disable-rsh \
         --disable-nls
     %{l_shtool} subst -e 's;lib/getopt1;lib/getopt1.o lib/getopt;' Makefile
     %{l_make} %{l_mflags -O}
-
 
 %install
     rm -rf $RPM_BUILD_ROOT

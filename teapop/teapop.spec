@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      0.3.5
-Release:      20030114
+Release:      20030305
 
 #   list of sources
 Source0:      http://www.toontown.org/pub/teapop/teapop-%{version}.tar.gz
@@ -72,7 +72,7 @@ Provides:     POP
         teapop/teapop.c
 
 %build
-    #    Building Teapop with OSSP fsl
+    #   Building Teapop with OSSP fsl
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags} `%{l_prefix}/bin/fsl-config --all --cflags`" \
     CPPFLAGS="%{l_cppflags} `%{l_prefix}/bin/fsl-config --all --cflags`" \

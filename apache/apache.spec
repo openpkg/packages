@@ -1,5 +1,5 @@
 ##
-##  apache.spec -- RPM Specification for Apache
+##  apache.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2003 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030228
+Release:      20030305
 
 #   package options (suexec related)
 %option       with_suexec             yes
@@ -130,7 +130,7 @@ Release:      20030228
 #   fixing implicit inter-module dependencies and correlations
 %if "%{with_mod_php}" == "yes"
 %if "%{with_mod_php3}" == "yes"
-ERROR: with_mod_php conflicts with with_mod_php3
+RPM ERROR: with_mod_php conflicts with with_mod_php3
 %endif
 %if "%{with_mod_ssl}" == "yes"
 %undefine     with_mod_php_openssl

@@ -23,9 +23,12 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: does not compile under FreeBSD 4!
+
 #   package versions
 %define       V_base  7.0.0
 %define       V_pl    alpha10
+%define       V_opkg  7.0.0a10
 
 #   package information
 Name:         rdist
@@ -36,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      BSD
-Version:      %{V_base}
-Release:      20030224
+Version:      %{V_opkg}
+Release:      20030305
 
 #   list of sources
 Source0:      http://www.magnicomp.com/download/rdist/rdist-%{V_base}-%{V_pl}.tar.gz
@@ -51,13 +54,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    RDist is an open source  program to maintain identical copies of files
-    over multiple hosts. It preserves the owner, group, mode, and mtime of
-    files if possible and can update programs that are executing.
-
-    Almost all versions of UNIX include RDist. However, most that do include a
-    very old version sometimes referred to as "4.2BSD rdist", "rdist classic",
-    or "rdist version 3". 
+    RDist is an open source program to maintain identical copies of
+    files over multiple hosts. It preserves the owner, group, mode,
+    and mtime of files if possible and can update programs that are
+    executing.
 
 %prep
     %setup -q -n %{name}-%{V_base}-%{V_pl}
@@ -67,7 +67,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT

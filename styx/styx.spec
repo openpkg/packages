@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      GPL
 Version:      1.5
-Release:      20020717
+Release:      20030305
 
 #   list of sources
 Source0:      http://www.speculate.de/styx/styx-%{version}.tgz
@@ -61,7 +61,7 @@ AutoReqProv:  no
     %setup -q
     %patch -p0
     find . -name "*.[ch]" -print |\
-    xargs %{l_shtool} subst -e 's;<malloc.h>;<stdlib.h>;' 
+    xargs %{l_shtool} subst -e 's;<malloc.h>;<stdlib.h>;'
     rm -f config.cache
 
 %build
