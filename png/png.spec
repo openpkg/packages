@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      BSD
 Version:      1.2.8
-Release:      20041203
+Release:      20050204
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
@@ -76,12 +76,23 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix} \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     %{l_make} %{l_mflags} \
         -f scripts/makefile.std \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         install
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_shtool} install -c -m 644 \
+        -e 's;@PREFIX@;%{l_prefix};g' \
+        -e 's;libpng12;libpng;g' \
+        -e 's;-lpng12;-lpng;g' \
+        -e 's;/libpng12;;g' \
+        scripts/libpng.pc.in \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/libpng.pc
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
 
