@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.2
-Release:      20040730
+Release:      20041008
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
@@ -45,6 +45,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, m4, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  readline
+PreReq:       readline
 AutoReq:      no
 AutoReqProv:  no
 
