@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      8.00q
-Release:      20050329
+Release:      20050330
 
 #   list of sources
 Source0:      http://www.gimpel.com/::/flexelint-%{version}.tar.gz
@@ -53,10 +53,9 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-     FlexeLint is a flexible C/C++ source code checker. It thoroughlys
-     check the C/C++ source code for bugs, glitches, inconsistencies,
-     non-portable constructs, and much more. FlexeLint is a commercial
-     software product.
+     FlexeLint is a flexible C/C++ source code checker. It thoroughly
+     checks C/C++ source code for bugs, glitches, inconsistencies,
+     nonportable constructs, and much more.
 
 %track
     prog flexelint = {
