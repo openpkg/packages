@@ -906,6 +906,9 @@ Provides:     OpenPKG
     %{l_prefix}/lib/openpkg/rpmtool
     %{l_prefix}/lib/openpkg/rpmu
     %{l_prefix}/lib/openpkg/rpmv
+    %{l_prefix}/lib/openpkg/rpmdb_load
+    %{l_prefix}/lib/openpkg/rpmdb_dump
+    %{l_prefix}/lib/openpkg/rpmdb_verify
     %{l_prefix}/lib/openpkg/rpmx.pl
     %{l_prefix}/lib/openpkg/rpmx.sh
     %{l_prefix}/lib/openpkg/shtool
@@ -1545,8 +1548,35 @@ Provides:     OpenPKG
           %{l_prefix}/bin/rpm -q gpg-pubkey-63c4cb9f-3c591eda >/dev/null 2>&1 || \
               %{l_prefix}/bin/rpm --import %{l_prefix}/etc/openpkg/openpkg.pgp || true
 
-          #   fix ownership of (especially newly created) RPM database files
+          #   make sure all RPM 4.2.x database files are present
+          for db in \
+              hash:Basenames hash:Conflictname hash:Depends btree:Dirnames hash:Filemd5s \
+              hash:Group btree:Installtid hash:Name hash:Packages hash:Providename \
+              btree:Provideversion hash:Pubkeys hash:Requirename btree:Requireversion \
+              hash:Sha1header hash:Sigmd5 hash:Triggername index:__db.001 index:__db.002 \
+              index:__db.003 index:__db.004 index:__db.005 index:__db.006 index:__db.007 \
+              index:__db.008 index:__db.009; do
+              eval `echo $db | sed -e 's/^\(.*\):\(.*\)$/db_type="\1"; db_file="\2";/'`
+              if [ ! -f %{l_prefix}/RPM/DB/$db_file ]; then
+                  if [ ".$db_type" = .hash -o ".$db_type" = .btree ]; then
+                      ( echo "VERSION=3"
+                        echo "format=bytevalue"
+                        echo "type=${db_type}"
+                        echo "db_pagesize=16384"
+                        echo "HEADER=END"
+                        echo "DATA=END"
+                      ) | %{l_prefix}/lib/openpkg/rpmdb_load \
+                          %{l_prefix}/RPM/DB/$db_file
+                  else
+                      touch %{l_prefix}/RPM/DB/$db_file
+                  fi
+              fi
+          done
+
+          #   fix ownership and permissions of (especially newly created)
+          #   RPM database files to make sure they are consistent
           chown %{l_musr}:%{l_mgrp} %{l_prefix}/RPM/DB/* || true
+          chmod 644 %{l_prefix}/RPM/DB/* || true
         ) </dev/null >/dev/null 2>/dev/null &
     fi
 
@@ -1789,7 +1819,7 @@ Provides:     OpenPKG
     fi
 
     #   delayed removal of top-level directory.
-    ( sleep 10
+    ( sleep 2
       rm -rf %{l_prefix}/RPM/DB/* %{l_prefix}/RPM/DB/.[a-z]* >/dev/null 2>&1 || true
       rmdir %{l_prefix}/RPM/DB >/dev/null 2>&1 || true
       rmdir %{l_prefix}/RPM >/dev/null 2>&1 || true
