@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real  4.2.1
-%define       V_dist  421
+%define       V_real  4.2.2
+%define       V_dist  422
 
 #   package information
 Name:         spin
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Language
 License:      Freeware
 Version:      %{V_real}
-Release:      20041010
+Release:      20041214
 
 #   package options
 %option       with_x11  no
@@ -88,7 +88,7 @@ AutoReqProv:  no
       case "%{l_platform -t}" in
           *-sunos* ) cflags="$cflags -DSOLARIS" ;;
       esac
-      %{l_make} %{l_mflags} -f make_unix \
+      %{l_make} %{l_mflags} -f makefile \
           CC="%{l_cc}" CFLAGS="%{l_cflags -O} $cflags" \
           YACC="%{l_prefix}/bin/bison -y"
     ) || exit $?
