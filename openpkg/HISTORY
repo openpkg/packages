@@ -2,6 +2,7 @@
 2004
 ====
 
+20040121 cleanup openpkg.spec by sorting SourceX headers
 20040120 add OSSP uuid and companion uuid.sh frontend to provide new <prefix>/etc/openpkg/uuid
 20040120 embed %post section from openpkg.spec into bootstrap script *.src.sh
 20040120 adjust widths in "rpm -qplv" output to allow longer owner/group

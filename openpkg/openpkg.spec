@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040120
+%define       V_openpkg  20040121
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -67,63 +67,63 @@ Version:      %{V_openpkg}
 Release:      %{V_openpkg}
 
 #   list of sources
-Source0:      README
-Source1:      openpkg.boot
-Source2:      ftp://ftp.openpkg.org/sources/CPY/openpkg/rpm-%{V_rpm}.tar.gz
-Source3:      rpm.patch.bugfix
-Source4:      rpm.patch.feature
-Source5:      rpm.patch.porting
-Source6:      rpm.patch.regen
-Source7:      http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{V_beecrypt}.tar.gz
-Source8:      ftp://sources.redhat.com/pub/bzip2/v102/bzip2-%{V_bzip2}.tar.gz
-Source9:      http://www.gzip.org/zlib/zlib-%{V_zlib}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/openpkg/rpm-%{V_rpm}.tar.gz
+Source1:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{V_uuid}.tar.gz
+Source2:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{V_gzip}.tar
+Source3:      ftp://alpha.gnu.org/gnu/patch/patch-%{V_patch}.tar.gz
+Source4:      ftp://alpha.gnu.org/gnu/tar/tar-%{V_tar}.tar.gz
+Source5:      ftp://ftp.gnu.org/gnu/bash/bash-%{V_bash}.tar.gz
+Source6:      ftp://ftp.gnu.org/gnu/config/config.guess
+Source7:      ftp://ftp.gnu.org/gnu/config/config.sub
+Source8:      ftp://ftp.gnu.org/gnu/make/make-%{V_make}.tar.gz
+Source9:      ftp://sources.redhat.com/pub/bzip2/v102/bzip2-%{V_bzip2}.tar.gz
 Source10:     http://curl.haxx.se/download/curl-%{V_curl}.tar.gz
-Source11:     rpmpopt
-Source12:     rpmrc
-Source13:     rpmmacros
-Source14:     root.README
-Source15:     local.README
-Source16:     rc
-Source17:     rc.func
-Source18:     rpmtool
-Source19:     rpmtool.8
-Source20:     rpmtool.pod
-Source21:     lsync
-Source22:     lsync.8
-Source23:     lsync.pod
-Source24:     aux.wrapsrc.sh
-Source25:     aux.wrapbin.sh
-Source26:     openpkg.pgp
-Source27:     shtool
-Source28:     rpmx.sh
-Source29:     rpmx.pl
-Source30:     ftp://ftp.gnu.org/gnu/make/make-%{V_make}.tar.gz
-Source31:     ftp://alpha.gnu.org/gnu/gzip/gzip-%{V_gzip}.tar
-Source32:     ftp://alpha.gnu.org/gnu/patch/patch-%{V_patch}.tar.gz
-Source33:     rc.openpkg
-Source34:     ftp://alpha.gnu.org/gnu/tar/tar-%{V_tar}.tar.gz
-Source35:     ftp://ftp.gnu.org/gnu/bash/bash-%{V_bash}.tar.gz
-Source36:     dot.bashrc
-Source37:     dot.bash_login
-Source38:     dot.lsyncrc
-Source39:     rc.conf
-Source40:     aux.prereq.sh
-Source41:     aux.usrgrp.sh
-Source42:     mkproxyrpm.pl
-Source43:     ftp://ftp.gnu.org/gnu/config/config.guess
-Source44:     ftp://ftp.gnu.org/gnu/config/config.sub
-Source45:     make.patch
-Source46:     HISTORY
-Source47:     pod2man.sh
-Source48:     rc.8
-Source49:     rc.pod
-Source50:     beecrypt.patch
-Source51:     bash.patch
-Source52:     rpm-config.sh
-Source53:     rpm-config.pod
-Source54:     rpm-config.8
-Source55:     rpmdb
-Source56:     ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{V_uuid}.tar.gz
+Source11:     http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{V_beecrypt}.tar.gz
+Source12:     http://www.gzip.org/zlib/zlib-%{V_zlib}.tar.gz
+Source13:     HISTORY
+Source14:     README
+Source15:     aux.prereq.sh
+Source16:     aux.usrgrp.sh
+Source17:     aux.wrapbin.sh
+Source18:     aux.wrapsrc.sh
+Source19:     bash.patch
+Source20:     beecrypt.patch
+Source21:     dot.bash_login
+Source22:     dot.bashrc
+Source23:     dot.lsyncrc
+Source24:     local.README
+Source25:     lsync
+Source26:     lsync.8
+Source27:     lsync.pod
+Source28:     make.patch
+Source29:     mkproxyrpm.pl
+Source30:     openpkg.boot
+Source31:     openpkg.pgp
+Source32:     pod2man.sh
+Source33:     rc
+Source34:     rc.8
+Source35:     rc.conf
+Source36:     rc.func
+Source37:     rc.openpkg
+Source38:     rc.pod
+Source39:     root.README
+Source40:     rpm-config.8
+Source41:     rpm-config.pod
+Source42:     rpm-config.sh
+Source43:     rpm.patch.bugfix
+Source44:     rpm.patch.feature
+Source45:     rpm.patch.porting
+Source46:     rpm.patch.regen
+Source47:     rpmdb
+Source48:     rpmmacros
+Source49:     rpmpopt
+Source50:     rpmrc
+Source51:     rpmtool
+Source52:     rpmtool.8
+Source53:     rpmtool.pod
+Source54:     rpmx.pl
+Source55:     rpmx.sh
+Source56:     shtool
 Source57:     uuid.sh
 
 #   build information
@@ -1131,7 +1131,6 @@ Provides:     openpkg = 1.3.1-1.3.1
 %pre
     #   always performed for upgrades and because it doesn't harm!
     #   [ ".$1" != .1 ] && exit 0
-    set -x
 
     #   this procedure is only usable with root privileges
     #   (for non-root installations it is not required at all)
