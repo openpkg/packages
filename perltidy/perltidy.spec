@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Development
 License:      GPL
-Version:      20030726
-Release:      20030729
+Version:      20031021
+Release:      20031023
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/perltidy/Perl-Tidy-%{version}.tar.gz
