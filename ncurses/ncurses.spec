@@ -24,19 +24,10 @@
 ##
 
 %define       V_base    5.3
-%define       V_patch1  20021019
-%define       V_patch2  20021026
-%define       V_patch3  20021102
-%define       V_patch4  20021109
-%define       V_patch5  20021116
-%define       V_patch6  20021123
-%define       V_patch7  20021206
-%define       V_patch8  20021214
-%define       V_patch9  20021221
-%define       V_patch10 20021228
-%define       V_patch11 20021231
-%define       V_patchL  %{V_patch11}
-%define       V_patches 11
+%define       V_patch0  20021231
+%define       V_patch1  20030105
+%define       V_patchL  %{V_patch1}
+%define       V_patches 1
 
 #   package information
 Name:         ncurses
@@ -48,21 +39,12 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20030103
+Release:      20030106
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
+Patch0:       ftp://invisible-island.net/ncurses/%{V_base}/patch-%{V_base}-%{V_patch0}.sh.gz
 Patch1:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
-Patch2:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
-Patch3:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
-Patch4:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch4}.patch.gz
-Patch5:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch5}.patch.gz
-Patch6:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch6}.patch.gz
-Patch7:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch7}.patch.gz
-Patch8:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch8}.patch.gz
-Patch9:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch9}.patch.gz
-Patch10:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch10}.patch.gz
-Patch11:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch11}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -78,6 +60,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n ncurses-%{V_base}
+    ( %{l_gzip} -d -c %{PATCH0} >patchbase.sh
+      %{l_shtool} subst \
+          -e 's;gzip -dc;%{l_gzip} -dc;' \
+          -e 's;patch -p1;%{l_patch} -p1;' \
+          patchbase.sh
+      sh patchbase.sh )
     for patch in \
         %{expand:%(i=1; while [ $i -le %{V_patches} ]; do shtool echo -n " %%{PATCH$i}"; i=`expr $i + 1`; done)}
     do
