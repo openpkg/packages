@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      4.2.0
-Release:      20040528
+Release:      20040530
 
 #   package options
 %option       with_fsl     yes
@@ -59,7 +59,7 @@ BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
 %endif
 %if "%{with_crypto}" == "yes"
-BuildPreReq:  openssl
+BuildPreReq:  openssl, gcc
 PreReq:       openssl
 %endif
 AutoReq:      no
