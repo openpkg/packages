@@ -39,10 +39,10 @@ Class:        CORE
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20040205
+Release:      20040207
 
 #   package options
-%option       with_beta  no
+%option       with_beta  yes
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/non-gnu/flex/flex-%{V_release}.tar.gz
@@ -69,13 +69,12 @@ AutoReqProv:  no
 
 %track
     prog flex:release = {
-        version   = 2.5.4a
+        version   = %{V_release}
         url       = ftp://ftp.gnu.org/non-gnu/flex/
         regex     = flex-(__VER__)\.tar\.gz
     }
     prog flex:beta = {
-        comment   = "see also http://astro.temple.edu/~john43/flex/"
-        version   = 2.5.31
+        version   = %{V_beta}
         url       = http://prdownloads.sourceforge.net/lex/
         regex     = flex-(__VER__)\.tar\.gz
     }
