@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      MIT-style
 Version:      0.4.0
-Release:      20030920
+Release:      20030921
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/netdude-%{version}.tar.gz
