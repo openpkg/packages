@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      BSD-like
-Version:      110.44
-Release:      20040209
+Version:      110.45
+Release:      20040217
 
 #   package options
 %option       with_x11  no
