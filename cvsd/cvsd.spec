@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SCM
 License:      GPL
 Version:      0.9.20
-Release:      20030828
+Release:      20030918
 
 #   package options
 %option       with_fsl  yes
@@ -136,11 +136,10 @@ AutoReqProv:  no
     exit 0
 
 %post
-    if [ $1 -eq 2 ]; then
-        #   after upgrade, restore status
-        eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
-        [ ".$cvsd_active" = .yes ] && %{l_rc} cvsd start
-    fi
+    [ $1 -eq 2 ] || exit 0
+    #   after upgrade, restore status
+    eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
+    [ ".$cvsd_active" = .yes ] && %{l_rc} cvsd start
     exit 0
 
 %preun
