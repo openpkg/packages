@@ -59,8 +59,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20040103
-Release:      20040103
+Version:      20040110
+Release:      20040110
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-%{V_digest}.tar.gz
@@ -88,6 +88,7 @@ Source21:     http://www.cpan.org/modules/by-module/Crypt/Crypt-ECB-%{V_crypt_ec
 Source22:     http://www.cpan.org/modules/by-module/Crypt/Crypt-CBC-%{V_crypt_cbc}.tar.gz
 Source23:     http://www.cpan.org/modules/by-module/Data/Data-UUID-%{V_data_uuid}.tar.gz
 Source24:     http://www.cpan.org/modules/by-module/String/String-CRC32-%{V_string_crc32}.tar.gz
+Patch0:       perl-crypto.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -151,6 +152,7 @@ AutoReqProv:  no
     %setup22 -q -T -D -a 22
     %setup23 -q -T -D -a 23
     %setup24 -q -T -D -a 24
+    %patch -p0
 
 %build
 
