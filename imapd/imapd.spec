@@ -32,7 +32,7 @@ Distribution: OpenPKG [REL]
 Group:        Mail
 License:      BSD
 Version:      2.1.5
-Release:      20020626
+Release:      20020812
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
@@ -45,6 +45,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20020206, sasl, db3, openssl, make
 PreReq:       OpenPKG, openpkg >= 20020206, sasl, db3, MTA, openssl
 AutoReq:      no
 AutoReqProv:  no
+Provides:     IMAP
 
 %description
     Cyrus IMAP Server is an IMAP4 and POP3 daemon.
