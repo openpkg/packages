@@ -6,13 +6,13 @@
 %config
     imapd_enable="yes"
 
-%start -p 200 -u @l_musr@
+%start -p 200 -u @l_susr@
     if opServiceEnabled imapd; then
         @l_prefix@/bin/master &
         echo $! > @l_prefix@/var/imapd/imapd.pid
     fi
 
-%stop -p 200 -u @l_musr@
+%stop -p 200 -u @l_susr@
     if opServiceEnabled imapd; then
         if [ -f @l_prefix@/var/imapd/imapd.pid ]; then
             kill -TERM `cat @l_prefix@/var/imapd/imapd.pid`
@@ -20,7 +20,7 @@
         fi
     fi
 
-%restart -u @l_musr@
+%restart -u @l_susr@
     if opServiceEnabled imapd; then
         if [ -f @l_prefix@/var/imapd/imapd.pid ]; then
             kill -TERM `cat @l_prefix@/var/imapd/imapd.pid`
@@ -30,7 +30,7 @@
         echo $! > @l_prefix@/var/imapd/imapd.pid
     fi
 
-%reload -u @l_musr@
+%reload -u @l_susr@
     if opServiceEnabled imapd; then
         if [ -f @l_prefix@/var/imapd/imapd.pid ]; then
             kill -HUP `cat @l_prefix@/var/imapd/imapd.pid`
