@@ -53,6 +53,7 @@ AutoReqProv:  no
     %setup0 -q
 
 %build
+    PATH="%{l_prefix}/bin:$PATH"; export PATH
     ./configure \
         --prefix=%{l_prefix} \
         --with-perl=%{l_prefix}/bin/perl \
