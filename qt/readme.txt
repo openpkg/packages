@@ -18,6 +18,8 @@ standard, making it even harder to troubleshoot.
 
 Fragen:
 Is there a way to tell Qt where to find the freetype includes and libraries during configuration buildtime?
+Freetype is an option, but only comprehensive testing will tell if the OpenPKG
+    freetype package is used during building and then later at runtime also.
 
 Fragen:
   Why doesn't DESTDIR work?
