@@ -119,3 +119,17 @@ Index: configure
  			ac_cv_nfs_prot_headers=sunos5_3 ;;
  	sunos5.4* | solaris2.4* )
  			ac_cv_nfs_prot_headers=sunos5_4 ;;
+Index: conf/nfs_prot/nfs_prot_freebsd3.h
+--- conf/nfs_prot/nfs_prot_freebsd3.h.orig	Tue Jan 13 15:49:30 2004
++++ conf/nfs_prot/nfs_prot_freebsd3.h	Tue Jan 13 15:49:02 2004
+@@ -54,6 +54,10 @@
+ #ifdef HAVE_NFS_NFS_H
+ # include <nfs/nfs.h>
+ #endif /* HAVE_NFS_NFS_H */
++#ifndef NFSX_V4STATEID
++/* specific to NFS Version 4 */
++#define NFSX_V4STATEID 16
++#endif
+ #ifdef HAVE_NFSCLIENT_NFS_H
+ # include <nfsclient/nfs.h>
+ #endif /* HAVE_NFSCLIENT_NFS_H */
