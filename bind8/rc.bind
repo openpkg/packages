@@ -34,7 +34,7 @@
         shtool rotate -f \
             -n${bind_log_numfiles} -s${bind_log_minsize} \
             -d -z${bind_log_complevel} -o@l_musr@ -o@l_mgrp@ -m644 \
-            -E '@l_prefix@/sbin/ndc restart' \
+            -E '@l_prefix@/sbin/ndc restart | grep -v "new pid is"' \
             @l_prefix@/var/bind/named.log 
     fi
 
