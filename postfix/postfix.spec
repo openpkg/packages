@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030724
+Release:      20030811
 
 #   package options
 %option       with_fsl       yes
@@ -326,7 +326,7 @@ Conflicts:    exim, sendmail, ssmtp
         #   after upgrade, regenerate configuration
         ( cd $RPM_INSTALL_PREFIX/etc/postfix && %{l_make} clean all; true ) >/dev/null 2>&1
         #   after upgrade, restore status
-        { eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}; true; } >/dev/null 2>&1
+        { eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}; true; }
         [ ".$postfix_active" = .yes ] && %{l_rc} postfix start
     fi
     exit 0
