@@ -59,7 +59,7 @@ AutoReqProv:  no
     %setup -q -n AiCA
 
 %build
-    # change path to templates and vendor certs
+    #   change path to templates and vendor certs
     %{l_shtool} subst \
         -e 's;strncpy(buf,PREFIX;strncpy(buf,"%{l_prefix}/lib/aica";' \
         aica/aica_conf.c
