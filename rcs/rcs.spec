@@ -41,7 +41,7 @@ Source0:      ftp://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011126.0, diffutils
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, diffutils, make
 PreReq:       OpenPKG, openpkg >= 20011126.0, diffutils
 AutoReq:      no
 AutoReqProv:  no
