@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040604
+Release:      20040608
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -1021,6 +1021,9 @@ AutoReqProv:  no
       #   linking in all libraries
       ldflags="$ldflags `%{l_prefix}/etc/rc --query oracle_ldflags`"
       libs="$libs `%{l_prefix}/etc/rc --query oracle_libs`"
+%endif
+%if "%{with_mod_php}" == "yes" && "%{with_mod_php_imap}" == "yes"
+      libs="$libs -limap -lmodphp4 -limap"
 %endif
 %if "%{with_suphp}" == "yes"
       cflags="$cflags -DPATH_TO_SUPHP='\"%{l_prefix}/sbin/suphp\"'"
