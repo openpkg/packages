@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_orig 22
-%define       V_here 2.2
+%define       V_orig 221
+%define       V_here 2.2.1
 
 #   package information
 Name:         figlet
@@ -36,7 +36,7 @@ Distribution: OpenPKG [REL]
 Group:        Text
 License:      BSD
 Version:      %{V_here}
-Release:      20020206
+Release:      20020713
 
 #   list of sources
 Source0:      ftp://ftp.plig.org/pub/figlet/program/unix/figlet%{V_orig}.tar.gz
