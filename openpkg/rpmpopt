@@ -67,6 +67,10 @@ rpm exec --db-cleanup rpmdb --cleanup \
 rpm exec --db-fixate  rpmdb --fixate \
     --POPTdesc=$"RPM database administration: fixate existing database (harmless operation; for fixating files only)"
 
+#   RPM extension: "rpm --db-private ..."
+rpm alias --db-private --define "_rpmdb_private yes" \
+    --POPTdesc=$"operate RPM database in in Berkeley-DB DB_PRIVATE mode"
+
 #   RPM adjustment: improved and cleaned up "rpm -i/--info"
 rpmq alias --info --qf '\
 Name:     %-25{NAME} Source RPM:   %{SOURCERPM}\n\
