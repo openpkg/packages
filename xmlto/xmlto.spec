@@ -29,11 +29,11 @@ Summary:      XML/DocBook and XML/XSL-FO Converter
 URL:          http://cyberelk.net/tim/xmlto/
 Vendor:       Tim Waugh
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      GPL
 Version:      0.0.14
-Release:      20030602
+Release:      20030605
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/xmlto/stable/xmlto-%{version}.tar.bz2
