@@ -1,0 +1,22 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.oracle -- Run-Commands for ORACLE
+##
+
+%config
+    oracle_enable="no"
+    oracle_base="@l_oracle_base@"
+    oracle_home="@l_oracle_home@"
+
+%info
+    echo "Oracle Enable: ${oracle_enable}"
+    echo "Oracle Base:   ${oracle_base}"
+    echo "Oracle Home:   ${oracle_home}"
+
+%env
+    if opServiceEnabled oracle; then 
+        ORACLE_BASE="${l_oracle_base}"
+        export ORACLE_BASE
+        ORACLE_HOME="${l_oracle_home}"
+        export ORACLE_HOME
+    fi
