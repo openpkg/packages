@@ -13,13 +13,21 @@
 
 %stop -p 200 -u @l_susr@
     opServiceEnabled samba || exit 0
-    kill -TERM `cat @l_prefix@/var/samba/run/smbd.pid`
-    kill -TERM `cat @l_prefix@/var/samba/run/nmbd.pid`
+    if [ -f @l_prefix@/var/samba/run/smbd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/samba/run/smbd.pid`
+    fi
+    if [ -f @l_prefix@/var/samba/run/nmbd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/samba/run/nmbd.pid`
+    fi
 
 %restart -u @l_susr@
     opServiceEnabled samba || exit 0
-    kill -TERM `cat @l_prefix@/var/samba/run/smbd.pid`
-    kill -TERM `cat @l_prefix@/var/samba/run/nmbd.pid`
+    if [ -f @l_prefix@/var/samba/run/smbd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/samba/run/smbd.pid`
+    fi
+    if [ -f @l_prefix@/var/samba/run/nmbd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/samba/run/nmbd.pid`
+    fi
     sleep 2
     @l_prefix@/sbin/smbd -D
     @l_prefix@/sbin/nmbd -D
