@@ -12,7 +12,6 @@ xsync             1
 widthscale        1
 heightscale       1
 
-sound             1
 audiodevice       /dev/dsp
 volume            0
 

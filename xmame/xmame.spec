@@ -34,12 +34,12 @@ Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      0.87
-Release:      20041006
+Release:      20041106
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
-Source1:      http://www.mameworld.net/highscore/uhsdat084.zip
-Source2:      http://www.arcade-history.com/download/history0_84b.zip
+Source1:      http://www.mameworld.net/highscore/uhsdat088.zip
+Source2:      http://www.arcade-history.com/download/history0_88b.zip
 Source3:      http://cheat.retrogames.com/cheat.zip
 Source4:      http://www.mame.net/roms/gridlee.zip
 Source5:      http://www.mame.net/roms/polyplay.zip
@@ -70,8 +70,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_prefix}/bin/unzip -x %{SOURCE uhsdat084.zip}
-    %{l_prefix}/bin/unzip -x %{SOURCE history0_84b.zip}
+    %{l_prefix}/bin/unzip -x %{SOURCE uhsdat088.zip}
+    %{l_prefix}/bin/unzip -x %{SOURCE history0_88b.zip}
     %{l_prefix}/bin/unzip -x %{SOURCE cheat.zip}
 
 %build
