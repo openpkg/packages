@@ -33,10 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        Benchmark
 License:      GPL
 Version:      2.55
-Release:      20020717
+Release:      20030111
 
 #   list of sources
 Source0:      ftp://ftp.armstrong.com/pub/siege/siege-%{version}.tar.gz
+Patch0:       siege.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst -s \

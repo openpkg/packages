@@ -1,0 +1,10 @@
+--- src/ssl.h.orig	Wed Jun 26 17:44:58 2002
++++ src/ssl.h	Sat Jan 11 16:09:42 2003
+@@ -30,7 +30,6 @@
+ #include <pthread.h>
+ 
+ #ifdef HAVE_SSL
+-# include <openssl/e_os.h>
+ # include <openssl/lhash.h>
+ # include <openssl/crypto.h>
+ # include <openssl/buffer.h>
