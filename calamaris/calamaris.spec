@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      2.58
-Release:      20040207
+Version:      2.59
+Release:      20040607
 
 #   list of sources
 Source0:      http://cord.de/tools/squid/calamaris/calamaris-%{version}.tar.gz
