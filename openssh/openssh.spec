@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20030128
+Release:      20030219
 
 #   package options
 %option       with_pam     no
@@ -98,7 +98,6 @@ AutoReqProv:  no
 
     #   optionally apply chroot(2) patch
 %if "%{with_chroot}" == "yes"
-    cd openssh-%{version}
     %{l_patch} -p1 <%{SOURCE osshChroot-%{V_chroot}.diff}
 %endif
 
