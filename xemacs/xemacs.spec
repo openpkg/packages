@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20030723
+Release:      20030814
 
 #   package options
 %option       with_gtk      yes
@@ -71,6 +71,7 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    #   configure package
     PACKAGE_PATH=""
     for i in xemacs mule site; do
         [ ".$PACKAGE_PATH" != . ] && PACKAGE_PATH="${PACKAGE_PATH}::"
@@ -95,18 +96,24 @@ AutoReqProv:  no
         --site-libraries=%{l_prefix}/lib \
         --with-site-lisp \
         --with-database=berkdb \
+        --with-sound=none \
         --with-ncurses \
         --with-jpeg \
         --with-tiff \
         --with-png \
         --with-xpm
+
+    #   build package
     %{l_make} %{l_mflags}
 
 %install
+    #   install package
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+
+    #   post-adjust installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/xemacs
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/xemacs-%{version} \
        $RPM_BUILD_ROOT%{l_prefix}/bin/xemacs
@@ -119,15 +126,22 @@ AutoReqProv:  no
             $RPM_BUILD_ROOT/%{l_prefix}/lib/xemacs/${i}-packages
     done
 
-%if "%{with_sumo}" == "yes"
     #   install optional sumo package cluster
+%if "%{with_sumo}" == "yes"
     ( cd $RPM_BUILD_ROOT/%{l_prefix}/lib/xemacs
       %{l_gzip} -dc %{SOURCE xemacs-sumo-%{V_sumo}.tar.gz} | %{l_tar} -xvf -
     ) || exit $?
 %endif
 
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    #   strip down installation
+    rm -f \
+        $RPM_BUILD_ROOT%{l_prefix}/info/dir \
+        $RPM_BUILD_ROOT%{l_prefix}/info/info.info* \
+        $RPM_BUILD_ROOT%{l_prefix}/info/standards.info* \
+        $RPM_BUILD_ROOT%{l_prefix}/info/texinfo.info*
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
