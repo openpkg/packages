@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.6
-Release:      20040613
+Version:      1.8
+Release:      20040625
 
 #   list of sources
 Source0:      http://isg.ee.ethz.ch/tools/postgrey/pub/postgrey-%{version}.tar.gz
@@ -95,7 +95,7 @@ AutoReqProv:  no
 
     #   install configuration files
     %{l_shtool} install -c -m 644 \
-        postgrey_client_access \
+        postgrey_whitelist_clients postgrey_whitelist_recipients \
         $RPM_BUILD_ROOT%{l_prefix}/etc/postgrey/
     %{l_shtool} install -c -m 644 \
         postgrey_recipient_access \
