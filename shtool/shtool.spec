@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
-Version:      1.6.1
-Release:      20020713
+Version:      1.6.2
+Release:      20021102
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/shtool/shtool-%{version}.tar.gz
