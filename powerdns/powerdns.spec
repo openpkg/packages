@@ -34,8 +34,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        DNS
 License:      GPL
-Version:      2.9.10
-Release:      20030723
+Version:      2.9.11
+Release:      20030822
 
 #   package options
 %option       with_fsl   yes
