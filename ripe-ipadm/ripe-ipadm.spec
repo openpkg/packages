@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      Commercial
-Version:      0.6.12
-Release:      20040622
+Version:      0.6.13
+Release:      20040623
 
 #   list of sources
 Source0:      ftp://ipadm0.eu.cw.net/ipadmin/ipadmin-%{version}.tar.gz
