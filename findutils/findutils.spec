@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Utility
 License:      GPL
-Version:      4.2.10
-Release:      20041206
+Version:      4.2.11
+Release:      20050104
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
