@@ -43,6 +43,7 @@ Release:      20040414
 Source0:      ftp://ftp.cc.umanitoba.ca/src/drac.tar.Z
 Source1:      rc.drac
 Source2:      fsl.drac
+Source3:      drac.h
 
 #   build information
 Prefix:       %{l_prefix}
@@ -133,6 +134,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/drac \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
+        $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man3
 
@@ -143,7 +145,9 @@ AutoReqProv:  no
         rpc.dracd.1m $RPM_BUILD_ROOT%{l_prefix}/man/man8/dracd.8
 
     #   install library
-    %{l_shtool} install -c -m 755 \
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE drac.h} $RPM_BUILD_ROOT%{l_prefix}/include/
+    %{l_shtool} install -c -m 644 \
         libdrac.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
         dracauth.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
