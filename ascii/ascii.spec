@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
-Version:      3.2
-Release:      20031216
+Version:      3.4
+Release:      20031225
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/ascii/ascii-%{version}.tar.gz
