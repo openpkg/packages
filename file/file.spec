@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      BSD
-Version:      4.03
-Release:      20030708
+Version:      4.04
+Release:      20030915
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/file/file-%{version}.tar.gz
