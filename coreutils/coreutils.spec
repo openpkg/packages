@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      4.5.11
-Release:      20030320
+Release:      20030326
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/coreutils/coreutils-%{version}.tar.bz2
@@ -66,6 +66,10 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch0 -p0
+    %{l_shtool} subst \
+        -e 's;^\(install-exec-local:\).*;\1;' \
+        -e 's;^\(bin_PROGRAMS =\);\1 su;' \
+        src/Makefile.in
 
 %build
     CC="%{l_cc}" \
@@ -85,7 +89,8 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/su'
 
 %files -f files
 
