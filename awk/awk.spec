@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      BSD
-Version:      20030314
-Release:      20030731
+Version:      20030731
+Release:      20030903
 
 #   list of sources
 Source0:      http://cm.bell-labs.com/who/bwk/awk.tar.gz

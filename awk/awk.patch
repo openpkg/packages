@@ -4,8 +4,8 @@
  
  #ifndef HAS_ISBLANK
  
--int isblank(int c)
-+static int awk_isblank(int c)
+-int (isblank)(int c)
++static int (awk_isblank)(int c)
  {
  	return c==' ' || c=='\t';
  }
