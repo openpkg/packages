@@ -177,7 +177,7 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} samba stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/samba/samba.log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/samba/run/log.[sn]mbd* >/dev/null 2>&1 || true
 %if "%{with_pam}" == "yes"
     #   remove PAM configuration entry
     $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=smbd

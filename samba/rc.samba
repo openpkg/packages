@@ -44,20 +44,26 @@
     rcService samba active no  && exit 0
     samba_signal TERM
     sleep 2
+    rm -f $samba_smbd_pidfile $samba_nmbd_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService samba enable yes || exit 0
     rcService samba active no  && exit 0
     rc samba stop start
 
+%reload -u @l_susr@
+    rcService samba enable yes || exit 0
+    rcService samba active no  && exit 0
+    samba_signal HUP
+
 %daily -u @l_susr@
     rcService samba enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \
-        -n ${samba_log_numfiles} -s ${FOO_log_minsize} -d \
+        -n ${samba_log_numfiles} -s ${samba_log_minsize} -d \
         -z ${samba_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${samba_log_prolog}" \
-        -E "${samba_log_epilog} && rc FOO restart" \
-        @l_prefix@/var/samba/FOO.log
+        -E "${samba_log_epilog} && rc samba restart" \
+        @l_prefix@/var/samba/run/log.[sn]mbd
 
