@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Audio
 License:      GPL
-Version:      1.2.9
-Release:      20040207
+Version:      1.2.10
+Release:      20040224
 
 #   list of sources
 Source0:      http://xmms.org/files/1.2.x/xmms-%{version}.tar.bz2
