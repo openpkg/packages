@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      4.2.5
-Release:      20041122
+Release:      20041205
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %track
     prog findutils = {
-        comment   = "tho:22.11.04: Version 4.2.7 requires getmntent() which seems not to be available in FreeBSD"
+        comment   = "rse: 4.2.6-4.2.9 requires getmntent(2) which is not available under FreeBSD"
         version   = %{version}
         url       = ftp://alpha.gnu.org/gnu/findutils/
         regex     = findutils-(__VER__)\.tar\.gz
