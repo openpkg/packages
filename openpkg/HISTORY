@@ -2,6 +2,7 @@
 2003
 ====
 
+20031102 upgrade to cURL 7.10.8
 20031031 upgrade to latest OSSP platform script version
 20031031 work-off aux.wrap{src,bin}.sh scripts and internal documentation in README
 20031029 switch from uncompressed binary tarball to compressed tarball in tarball encapsulation
