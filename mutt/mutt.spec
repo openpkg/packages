@@ -36,7 +36,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20030325
+Release:      20030610
 
 #   build options
 %option       with_comp   no
@@ -119,6 +119,7 @@ AutoReqProv:  no
 
     #   strip down installation tree
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mutt/[A-Za-d]*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mutt/patch-notes.txt
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/mutt/html
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/mutt/samples
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/flea
