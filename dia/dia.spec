@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 0.93
-%define       V_minor pre2
+%define       V_minor pre3
 
 #   package information
 Name:         dia
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040409
+Release:      20040414
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{V_major}-%{V_minor}.tar.bz2
