@@ -6,7 +6,11 @@
 %config
     sasl_enable="yes"
     sasl_authmech="@authmech@"
-    sasl_threads="5"
+    #sasl_authmech="sasldb"
+    #sasl_authmech="rimap -O remote.imap.server"
+    #sasl_authmech="pam"
+    #sasl_authmech="ldap"
+    sasl_threads="2"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled sasl || exit 0
