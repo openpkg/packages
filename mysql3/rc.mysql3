@@ -20,6 +20,19 @@
     mysql3_log_common=@l_prefix@/var/mysql/common.log
     mysql3_log_update=@l_prefix@/var/mysql/update.log
 
+%status -p 200 -u @l_susr@ -o
+    mysql3_usable="unknown"
+    mysql3_active="no"
+    @l_prefix@/bin/mysql3admin \
+        --defaults-extra-file=${mysql3_pwd_file} \
+        ping 2>/dev/null && mysql3_active="yes"
+    if [ $mysql3_active = "no" -a -f $mysql3_pid_file ] ; then
+        kill -0 `cat $mysql3_pid_file` && mysql3_active="unknown"
+    fi
+    echo "mysql3_enable=\"$mysql3_enable\""
+    echo "mysql3_usable=\"$mysql3_usable\""
+    echo "mysql3_active=\"$mysql3_active\""
+
 %start -p 200 -u @l_rusr@
     opServiceEnabled mysql3 || exit 0
     cd @l_prefix@

@@ -20,6 +20,19 @@
     mysql_log_common=@l_prefix@/var/mysql/common.log
     mysql_log_update=@l_prefix@/var/mysql/update.log
 
+%status -p 200 -u @l_susr@ -o
+    mysql_usable="unknown"
+    mysql_active="no"
+    @l_prefix@/bin/mysqladmin \
+        --defaults-extra-file=${mysql_pwd_file} \
+        ping 2>/dev/null && mysql_active="yes"
+    if [ $mysql_active = "no" -a -f $mysql_pid_file ] ; then
+        kill -0 `cat $mysql_pid_file` && mysql_active="unknown"
+    fi
+    echo "mysql_enable=\"$mysql_enable\""
+    echo "mysql_usable=\"$mysql_usable\""
+    echo "mysql_active=\"$mysql_active\""
+
 %start -p 200 -u @l_rusr@
     opServiceEnabled mysql || exit 0
     cd @l_prefix@
