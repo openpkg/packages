@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.28
-Release:      20040920
+Release:      20041001
 
 #   package options
 %option       with_xpm  no
@@ -46,7 +46,7 @@ Patch0:       gd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  png, zlib, jpeg, freetype
 PreReq:       png, zlib, jpeg, freetype
