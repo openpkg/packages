@@ -1,6 +1,6 @@
 --- scheduler/main.c.orig	2003-05-01 19:58:28.000000000 +0200
 +++ scheduler/main.c	2003-05-03 18:54:34.000000000 +0200
-@@ -222,6 +222,25 @@
+@@ -249,6 +249,25 @@
  
      chdir("/");
  
@@ -26,13 +26,24 @@
  #ifndef DEBUG
     /*
      * Disable core dumps...
---- backend/usb.c.dist	2003-08-11 15:10:48.000000000 +0200
-+++ backend/usb.c	2003-08-11 16:36:10.000000000 +0200
-@@ -63,6 +63,7 @@
+--- backend/usb-unix.c.orig	2004-09-20 20:40:47 +0200
++++ backend/usb-unix.c	2004-09-20 20:40:49 +0200
+@@ -50,6 +50,7 @@
  #  ifdef __sparc
  #    include <sys/ecppio.h>
  #  else
 +#    include <sys/ioctl.h>
+ #    include <sys/ioccom.h>
  #    include <sys/ecppsys.h>
  #  endif /* __sparc */
- #endif /* __sun */
+--- systemv/Makefile.orig	2004-09-20 20:45:52 +0200
++++ systemv/Makefile	2004-09-20 20:47:30 +0200
+@@ -78,7 +78,7 @@
+ 	$(INSTALL_BIN) lpoptions $(BINDIR)
+ 	$(INSTALL_BIN) lpstat $(BINDIR)
+ 	-$(INSTALL_BIN) -m 4755 -o $(CUPS_USER) -g $(CUPS_GROUP) lppasswd $(BINDIR)
+-	if test ! -x $(BINDIR)/lppasswd; then \
++	if -e $(BINDIR)/lppasswd -a test ! -x $(BINDIR)/lppasswd; then \
+ 		chmod 755 $(BINDIR)/lppasswd; \
+ 	fi
+ 

@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Print
 License:      GPL/LGPL with exceptions
-Version:      1.1.20
+Version:      1.1.21
 Release:      20040920
 
 #   package options
