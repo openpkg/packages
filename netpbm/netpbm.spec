@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      MIT-style
 Version:      10.11.10
-Release:      20030707
+Release:      20030715
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
@@ -69,6 +69,7 @@ AutoReqProv:  no
       echo "LDFLAGS = %{l_ldflags}"
       echo "TIFFHDR_DIR = %{l_prefix}/include/tiff"
       echo "TIFFLIB = libtiff.a"
+      echo "TIFFLIB_LDFLAGS = -lz"
       echo "JPEGHDR_DIR = %{l_prefix}/include"
       echo "JPEGLIB = libjpeg.a"
       echo "PNGHDR_DIR = %{l_prefix}/include"
