@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      BSD
-Version:      0.7
-Release:      20031125
+Version:      0.7a
+Release:      20031130
 
 #   package options
 %option       with_fsl  yes
