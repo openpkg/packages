@@ -22,17 +22,20 @@
 
 %start -u @l_susr@
     rcService squid enable yes || exit 0
+    rcService squid active yes && exit 0
     @l_prefix@/sbin/squid -D -s
+    sleep 2
 
 %stop -u @l_susr@
     rcService squid enable yes || exit 0
+    rcService squid active no  && exit 0
     @l_prefix@/sbin/squid -k shutdown
+    sleep 2
 
 %restart -u @l_susr@
     rcService squid enable yes || exit 0
-    @l_prefix@/sbin/squid -k shutdown
-    sleep 1
-    @l_prefix@/sbin/squid -D -s
+    rcService squid active no  && exit 0
+    rc squid stop start
 
 %reload -u @l_susr@
     rcService squid enable yes || exit 0
@@ -40,10 +43,12 @@
 
 %daily -u @l_susr@
     rcService squid enable yes || exit 0
+
+    #   rotate logfile
     @l_prefix@/sbin/squid -k rotate
     shtool rotate -f \
         -n ${squid_log_numfiles} -s ${squid_log_minsize} -d \
-        -z ${squid_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${squid_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${squid_log_prolog}" \
         -E "${squid_log_epilog}" \
         @l_prefix@/var/squid/logs/squid.log
