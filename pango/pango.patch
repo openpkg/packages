@@ -46,3 +46,13 @@
  
  #include <fontconfig/fontconfig.h>
  
+--- examples/Makefile.in.orig	Sat May 31 12:33:38 2003
++++ examples/Makefile.in	Sat May 31 12:34:36 2003
+@@ -166,6 +166,7 @@
+ pangoft2topgm_SOURCES = pangoft2topgm.c
+ pangoft2topgm_LDADD = \
+ 	../pango/libpango-$(PANGO_API_VERSION).la	\
++	../pango/libpangox-$(PANGO_API_VERSION).la	\
+ 	../pango/libpangoft2-$(PANGO_API_VERSION).la	\
+ 	$(FREETYPE_LIBS)
+ 
