@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      2.2.0
-Release:      20040812
+Version:      2.3.0
+Release:      20050126
 
 #   package options
 %option       with_mysql  no
