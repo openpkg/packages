@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_real}
-Release:      20040806
+Release:      20041105
 
 #   list of sources
 Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_comp}/final/en/static/opera-%{V_real}-%{V_date}-static-qt.i386.freebsd-en.tar.bz2
@@ -55,7 +55,12 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Opera is a very fast graphical web browser.
+    Opera is a the fastest, smallest, most full featured desktop browser
+    ever released. Its rendering engine supports W3C's DOM (Document Object
+    Model) level 2, nonstandard dynamic HTML (DHTML), CSS1 and CSS2,
+    ECMAScript, and has improved HTML 4.01 support, as well as complete
+    support for WML 1.3 and 2.0. It is faster, smaller and can dynamically
+    change documents through DOM.
 
 %track
     prog opera:freebsd = {
