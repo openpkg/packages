@@ -31,9 +31,9 @@ Vendor:       Ginger Alliance
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        SGML
-License:      Mozilla Public License 1.1
-Version:      0.96
-Release:      20020905
+License:      MPL 1.1
+Version:      0.97
+Release:      20021230
 
 #   list of sources
 Source0:      http://download-2.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://download-2.gingerall.cz/download/sablot/Sablot-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, expat, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021230, expat, gcc
+PreReq:       OpenPKG, openpkg >= 20021230
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,16 +56,18 @@ AutoReqProv:  no
     public and can be used as a base for multi-platform XML applications.
     Sablotron is written in C++ and we try to keep it as portable as possible.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n Sablot-%{version}
 
 %build
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="-I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
