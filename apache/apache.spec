@@ -41,7 +41,7 @@
 %define       V_mod_dav            1.0.3-1.3.6
 %define       V_mod_layout         3.2
 %define       V_mod_macro          1.1.2
-%define       V_mod_auth_pam       1.0a
+%define       V_mod_auth_pam       1.1.1
 %define       V_mod_auth_ldap      2.4.1
 %define       V_mod_gzip           1.3.19.1a
 %define       V_mod_fastcgi        2.4.0
