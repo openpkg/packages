@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        KDE
 License:      GPL
 Version:      %{V_libs}
-Release:      20030818
+Release:      20030830
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.tar.bz2
@@ -75,8 +75,8 @@ AutoReqProv:  no
 
 %build
     #   set standard KDE/Qt build environment
-    export CC="%{l_cc}"
-    export CXX="%{l_cxx}"
+    export CC="%{l_cc} `%{l_prefix}/bin/pkg-config --libs-only-L kde-qt`"
+    export CXX="%{l_cxx} `%{l_prefix}/bin/pkg-config --libs-only-L kde-qt`"
     export CFLAGS="`%{l_prefix}/bin/pkg-config --cflags-only-other kde-qt` %{l_cflags -O}"
     export CXXFLAGS="`%{l_prefix}/bin/pkg-config --cflags-only-other kde-qt` %{l_cxxflags -O}"
     export CPPFLAGS="`%{l_prefix}/bin/pkg-config --cflags-only-I kde-qt` %{l_cppflags}"
