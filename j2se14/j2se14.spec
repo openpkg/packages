@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030918
+Release:      20030925
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-linux-i586.bin
@@ -80,11 +80,11 @@ Conflicts:    j2se
     suppfile=""
     pkgdir=%{V_filesys}
     case "%{l_platform -t}" in
-        ix86-linux2.[2-5]* | ix86-freebsd[45]* )
+        *-linux2.[2-5]* | *-freebsd[45]* )
             pkgfile="%{SOURCE j2sdk-%{V_sunjava}-linux-i586.bin}"
             pkgdir="j2sdk%{V_filesys}"
             ;;
-        sparc64-sunos5.[6-9]* )
+        *-sunos5.[6-9]* )
             pkgfile="%{SOURCE j2sdk-%{V_sunjava}-solaris-sparc.sh}"
             suppfile="%{SOURCE j2sdk-%{V_sunjava}-solaris-sparcv9.sh}"
             pkgdir="j2sdk%{V_filesys}"
@@ -108,7 +108,7 @@ Conflicts:    j2se
     (   umask 022
         cd $RPM_BUILD_ROOT%{l_prefix}/libexec
         case "%{l_platform -t}" in
-            ix86-linux2.[2-5]* | ix86-freebsd4* )
+            *-linux2.[2-5]* | *-freebsd4* )
                 echo "yes" | sh $pkgfile \
                     >$RPM_BUILD_ROOT%{l_prefix}/share/j2se14/doc/COPYING.32
                 ;;
@@ -139,7 +139,7 @@ Conflicts:    j2se
 
     #   optionally brand ELF binaries (FreeBSD only)
     case "%{l_platform -t}" in
-        ix86-freebsd4* )
+        *-freebsd4* )
             brandelf -t Linux \
                 `find $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/bin/ -type f -print` \
                 >/dev/null 2>&1 || true
