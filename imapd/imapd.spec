@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      2.2.3
-Release:      20040209
+Release:      20040217
 
 #   package options
 %option       with_fsl    yes
@@ -95,7 +95,7 @@ AutoReqProv:  no
 
     #   ensure local com_err can be used
     %{l_shtool} subst -s \
-        -e 's;#include <com_err.h>;#include "com_err.h";' \
+        -e 's;#include <com_err.h>;#include "et/com_err.h";' \
         `find . -name *.[ch] -print`
 
     #   ensure linking of Berkeley DB
