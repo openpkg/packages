@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030923
+Release:      20031017
 
 #   package options
 %option       with_fsl       yes
@@ -70,8 +70,8 @@ PreReq:       OpenPKG, openpkg >= 20030718, perl, procmail, perl-time
 BuildPreReq:  pcre, db
 PreReq:       pcre, db
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl >= 1.3.0
+PreReq:       fsl >= 1.3.0
 %endif
 %if "%{with_tls}" == "yes"
 BuildPreReq:  openssl

@@ -9,7 +9,7 @@ ident (postfix/.+)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/postfix/log/postfix.log",
-            perm=0644
+            perm=0644, monitor=3600
         )
     }
 };
