@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Development
 License:      BSD
-Version:      0.9.0
-Release:      20041230
+Version:      0.9.1
+Release:      20050127
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pmk/pmk-%{version}.tar.gz
@@ -82,14 +82,18 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/pmk
-    mv  $RPM_BUILD_ROOT%{l_prefix}/share/pmk/pmk.conf.sample \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/pmk/pmk.conf
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%config %{l_prefix}/etc/pmk/*'
+        %{l_files_std}
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    $RPM_INSTALL_PREFIX/bin/pmksetup >/dev/null 2>&1
+
+%preun
+    [ $1 -eq 0 ] || exit 0
+    rm -f $RPM_INSTALL_PREFIX/etc/pmk/pmk.conf
 
