@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_major 1.14
-%define       V_minor beta3
-
 #   package information
 Name:         lcms
 Summary:      Little Color Management System Library
@@ -37,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      MIT
-Version:      %{V_major}%{V_minor}
-Release:      20041130
+Version:      1.14
+Release:      20041214
 
 #   list of sources
 Source0:      http://www.littlecms.com/lcms-%{version}.tar.gz
@@ -65,7 +61,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n lcms-%{V_major}
+    %setup -q -n lcms-%{version}
 
 %build
     CC="%{l_cc}" \
