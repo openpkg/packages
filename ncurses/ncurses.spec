@@ -24,8 +24,8 @@
 ##
 
 %define       V_base    5.3
-#%define      V_patch1  2002xxxx
-#%define      V_patchL  %{V_patch1}
+%define       V_patch1  20021019
+%define       V_patchL  %{V_patch1}
 
 #   package information
 Name:         ncurses
@@ -36,14 +36,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
-Version:      %{V_base}
-#Version:     %{V_base}.%{V_patchL}
-Release:      20021013
+Version:      %{V_base}.%{V_patchL}
+Release:      20021020
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
-#Patch0:      ftp://invisible-island.net/ncurses/%{V_base}/patch-%{V_base}-%{V_patch0}.sh.gz
-#Patch1:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
+Patch1:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,9 +64,9 @@ AutoReqProv:  no
     #      patchbase.sh
     #  sh patchbase.sh
     #)
-    #for patch in %{PATCH1} %{PATCH2} %{PATCH3} %{PATCH4} %{PATCH5}; do
-    #    %{l_gzip} -d -c $patch | %{l_patch} -p1 || true
-    #done
+    for patch in %{PATCH1}; do
+        %{l_gzip} -d -c $patch | %{l_patch} -p1 || true
+    done
 
 %build
     CC="%{l_cc}" \
