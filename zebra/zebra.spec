@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      0.94
-Release:      20040920
+Release:      20041002
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz
@@ -49,10 +49,10 @@ Patch0:       zebra.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  readline
-PreReq:       readline
+BuildPreReq:  readline >= 5.0.0-20041002
+PreReq:       readline >= 5.0.0-20041002
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    quagga
@@ -89,6 +89,7 @@ Conflicts:    quagga
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="`pkg-config --libs-only-l readline`" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/zebra \
