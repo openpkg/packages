@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040605
+Release:      20040715
 
 #   package options
 %option       with_bdb       yes
@@ -59,8 +59,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  zlib
-PreReq:       zlib
+BuildPreReq:  zlib, ncurses
+PreReq:       zlib, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -100,6 +100,7 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags ncurses}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mysql \
