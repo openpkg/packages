@@ -157,19 +157,12 @@ AutoReqProv:  no
         %{SOURCE fsl.cvs} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
-    #   install ghost log
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/cvs
-    %{l_shtool} install -c /dev/null \
-        $RPM_BUILD_ROOT%{l_prefix}/var/cvs/cvs.log
-
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.cvs' \
-        '%ghost %attr(644,%{l_musr},%{l_mgrp}) %{l_prefix}/var/cvs/cvs.log' \
-        '%attr(1777,-,-) %{l_prefix}/var/cvs/tmp'
+        '%attr(1777,%{l_musr},%{l_mgrp}) %{l_prefix}/var/cvs/tmp'
 
 %files -f files
 
@@ -184,8 +177,9 @@ AutoReqProv:  no
     exit 0
 
 %preun
-    #   before erase, stop service
+    #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} cvs stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/cvs/cvs.log* >/dev/null 2>&1 || true
     exit 0
 
