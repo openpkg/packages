@@ -36,7 +36,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20030610
+Release:      20030707
 
 #   build options
 %option       with_comp   no
@@ -52,8 +52,10 @@ Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, openssl, slang
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make
 PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  openssl, slang
+PreReq:       openssl, slang
 AutoReq:      no
 AutoReqProv:  no
 
