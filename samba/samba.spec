@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.8a
-Release:      20030724
+Release:      20030728
 
 #   package options
 %option       with_pam  no
@@ -69,7 +69,7 @@ AutoReqProv:  no
     cd source
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O}"
-    CPPFLAGS="%{l_cppflags openssl}"
+    CPPFLAGS="%{l_cppflags openssl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT"
     LDFLAGS="%{l_ldflags}"
 %if "%{with_pam}" == "yes"
     CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`" \
