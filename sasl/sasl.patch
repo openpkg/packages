@@ -24,8 +24,16 @@ Index: lib/server.c
  
 Index: saslauthd/lak.c
 --- saslauthd/lak.c.orig	2003-10-30 18:21:47.000000000 +0100
-+++ saslauthd/lak.c	2004-01-28 21:17:16.000000000 +0100
-@@ -57,7 +57,7 @@
++++ saslauthd/lak.c	2004-02-08 11:56:59.000000000 +0100
+@@ -47,6 +47,7 @@
+ #include <crypt.h>
+ #endif
+ 
++#include "saslauthd.h" /* get strlcpy macro for non-BSD; get HAVE_OPENSSL from config.h */
+ #ifdef HAVE_OPENSSL
+ #ifndef OPENSSL_DISABLE_OLD_DES_SUPPORT
+ #define OPENSSL_DISABLE_OLD_DES_SUPPORT
+@@ -57,7 +58,7 @@
  
  #include <ldap.h>
  #include <lber.h>
