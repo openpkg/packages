@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Development
 License:      GPL
-Version:      5.4.1
-Release:      20041013
+Version:      5.4.2
+Release:      20041019
 
 #   list of sources
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz
