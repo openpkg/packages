@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      BSD-style
-Version:      2.4.4p2
-Release:      20040229
+Version:      2.4.4p3
+Release:      20040623
 
 #   package options
 %option       with_server      no
