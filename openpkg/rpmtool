@@ -24,6 +24,7 @@
 ##  SUCH DAMAGE.
 ##
 
+prog_path="$0"
 prog_name="rpmtool"
 prog_vers="1.0.2"
 prog_date="03-Aug-2001"
@@ -464,7 +465,8 @@ case $tool in
             cppflags="-I${opt_p}/include$cppflags"
         fi
         if [ ".$opt_i" = .yes ]; then
-            eval `sh @l_prefix@/lib/openpkg/platform -U -S ":" -C "" -F "%<ac>:%<st>" |\
+            arch="unknown"; os_name="unknown"; os_vers="0"
+            eval `sh $prog_path -U -S ":" -C "" -F "%<ac>:%<st>" |\
                   sed -e 's/^\(.*\):\(.*\):\(.*\)$/arch="\1"; os_name="\2"; os_vers="\3";/'`
             V=0; R=0; L=0
             eval `echo "$os_vers" |\
@@ -1344,7 +1346,7 @@ EOT
                   echo "Nevertheless, use it with great care in production environments."
                   echo "It might be unstable and break your environment."
                   echo "Only CORE and BASE class packages are production grade."
-                ) | @l_prefix@/lib/openpkg/rpmtool msg -r -t notice | sed -e 's;^;echo ";' -e 's;$;";' 
+                ) | sh $prog_path msg -r -t notice | sed -e 's;^;echo ";' -e 's;$;";' 
                 echo "set -x"
                 ;;
             EVAL )
@@ -1354,7 +1356,7 @@ EOT
                   echo "Hence, do not use it in production environments."
                   echo "It might be unstable or incompletely packaged."
                   echo "Only CORE and BASE class packages are production grade."
-                ) | @l_prefix@/lib/openpkg/rpmtool msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";' 
+                ) | sh $prog_path msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";' 
                 echo "set -x"
                 ;;
             JUNK )
@@ -1363,7 +1365,7 @@ EOT
                   echo "It is in development state and still not even ready for evaluation."
                   echo "Do not use it at all, as it is definitely unstable and incomplete."
                   echo "Only CORE and BASE class packages are production grade."
-                ) | @l_prefix@/lib/openpkg/rpmtool msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";' 
+                ) | sh $prog_path msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";' 
                 echo "set -x"
                 ;;
         esac
