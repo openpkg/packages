@@ -26,8 +26,8 @@
 #   FIXME: ms: JUNK due to video drivers/plugins failures (xine-ui instead?)
 
 #   package version
-%define       V_dist   1-rc0a
-%define       V_opkg   1rc0a
+%define       V_dist   1-rc1
+%define       V_opkg   1rc1
 
 #   package information
 Name:         xine-lib
@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Video
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030901
+Release:      20031006
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-lib-%{V_dist}.tar.gz
