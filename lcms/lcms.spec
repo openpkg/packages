@@ -30,11 +30,11 @@ URL:          http://www.littlecms.com/
 Vendor:       Marti Maria
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        BASE
 Group:        Graphics
 License:      MIT
 Version:      1.13
-Release:      20040519
+Release:      20040525
 
 #   list of sources
 Source0:      http://www.littlecms.com/lcms-%{version}.tar.gz

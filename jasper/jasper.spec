@@ -30,11 +30,11 @@ URL:          http://www.ece.uvic.ca/~mdadams/jasper/
 Vendor:       Michael D. Adams
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        BASE
 Group:        Graphics
 License:      MIT
 Version:      1.701.0
-Release:      20040411
+Release:      20040525
 
 #   list of sources
 Source0:      http://www.ece.uvic.ca/~mdadams/jasper/software/jasper-%{version}.zip
