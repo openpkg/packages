@@ -82,3 +82,30 @@ Index: gdhelpers.h
  #include <pthread.h>
  #define gdMutexDeclare(x) pthread_mutex_t x
  #define gdMutexSetup(x) pthread_mutex_init(&x, 0)
+Index: config/gdlib-config.in
+--- config/gdlib-config.in.orig	2004-10-27 16:22:07 +0200
++++ config/gdlib-config.in	2005-01-03 17:47:17 +0100
+@@ -68,10 +68,10 @@
+ 	echo @GDLIB_REVISION@
+ 	;;
+     --ldflags)
+-	echo @LDFLAGS@
++	echo -L@libdir@ @LDFLAGS@
+ 	;;
+     --libs)
+-	echo @LIBS@
++	echo -lgd @LIBS@
+ 	;;
+     --cflags|--includes)
+ 	echo -I@includedir@
+@@ -83,8 +83,8 @@
+ 	echo "GD library  @VERSION@"
+ 	echo "includedir: $includedir"
+ 	echo "cflags:     -I@includedir@"
+-	echo "ldflags:    @LDFLAGS@"
+-	echo "libs:       @LIBS@"
++	echo "ldflags:    -L@libdir@ @LDFLAGS@"
++	echo "libs:       -lgd @LIBS@"
+ 	echo "libdir:     $libdir"
+ 	echo "features:   @FEATURES@"
+ 	;;

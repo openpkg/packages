@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.33
-Release:      20041104
+Release:      20050103
 
 #   package options
 %option       with_xpm  no
