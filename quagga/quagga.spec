@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.97.4
-Release:      20041224
+Version:      0.97.5
+Release:      20050106
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
@@ -44,7 +44,6 @@ Source3:      ospfd.conf
 Source4:      ripd.conf
 Source5:      zebra.conf
 Source6:      vtysh.conf
-Patch0:       quagga.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,7 +75,6 @@ Conflicts:    zebra
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
         vtysh/extract.pl
