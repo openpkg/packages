@@ -1,25 +1,25 @@
---- kdesktop/init.cc.orig	Fri Oct 12 15:11:13 2001
-+++ kdesktop/init.cc	Thu Jul 18 06:48:59 2002
-@@ -80,6 +80,9 @@
-      QFile::encodeName(locate("data", QString("kdesktop/") + fileName)).data(),
-      QFile::encodeName(dir).data() );
-     system( cmd );
-+    cmd.sprintf( "chmod 644 %s/.directory", 
-+		 QFile::encodeName(dir).data() );
-+    system( cmd );
-   }
- }
- 
-@@ -106,6 +109,9 @@
- 	cmd += "' '";
- 	cmd += QFile::encodeName(desktopPath + desk.readName());
- 	cmd += "'";
-+	system( cmd );
-+	cmd.sprintf("chmod 644 '%s'",
-+		    QFile::encodeName(desktopPath + desk.readName()).data());
- 	system( cmd );
-     }
- }
+#--- kdesktop/init.cc.orig	Fri Oct 12 15:11:13 2001
+#+++ kdesktop/init.cc	Thu Jul 18 06:48:59 2002
+#@@ -80,6 +80,9 @@
+#      QFile::encodeName(locate("data", QString("kdesktop/") + fileName)).data(),
+#      QFile::encodeName(dir).data() );
+#     system( cmd );
+#+    cmd.sprintf( "chmod 644 %s/.directory", 
+#+		 QFile::encodeName(dir).data() );
+#+    system( cmd );
+#   }
+# }
+# 
+#@@ -106,6 +109,9 @@
+# 	cmd += "' '";
+# 	cmd += QFile::encodeName(desktopPath + desk.readName());
+# 	cmd += "'";
+#+	system( cmd );
+#+	cmd.sprintf("chmod 644 '%s'",
+#+		    QFile::encodeName(desktopPath + desk.readName()).data());
+# 	system( cmd );
+#     }
+# }
 --- kdm/backend/xdmcp.c.orig	Wed May  8 14:21:31 2002
 +++ kdm/backend/xdmcp.c	Wed Jun 26 20:14:02 2002
 @@ -1012,7 +1012,7 @@
@@ -31,3 +31,15 @@
      status.length = strlen (buf);
      status.data = (CARD8Ptr) buf;
      header.version = XDM_PROTOCOL_VERSION;
+Index: kioslave/fish/Makefile.in
+--- kioslave/fish/Makefile.in.orig	2004-06-02 09:42:15 +0200
++++ kioslave/fish/Makefile.in	2004-08-06 10:08:17 +0200
+@@ -851,7 +851,7 @@
+ fishcode.h: fish.pl
+ 	if echo | md5sum > /dev/null 2>&1 ; then \
+ 	SUM=`md5sum $(srcdir)/fish.pl | cut -d ' ' -f 1`; else \
+-	SUM=`md5 $(srcdir)/fish.pl | cut -d ' ' -f 4`; fi; \
++	SUM=`md5 $(srcdir)/fish.pl | sed -n -e 's;^.*\([a-fA-F0-9]\{32\}\).*$$;\1;p'`; fi; \
+ 	echo '#define CHECKSUM "'$$SUM'"' > $@; \
+ 	echo 'static const char *fishCode(' >> $@; \
+ 	sed -e 's/\\/\\\\/g;s/"/\\"/g;s/^[ 	]*/"/;/^"# /d;s/[ 	]*$$/\\n"/;/^"\\n"$$/d;s/{CHECKSUM}/'$$SUM'/;' $(srcdir)/fish.pl >> $@; \
