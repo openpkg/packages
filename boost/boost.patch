@@ -1,0 +1,89 @@
+Index: Jamfile
+--- Jamfile.orig	2005-03-02 20:17:46 +0100
++++ Jamfile	2005-03-02 20:26:47 +0100
+@@ -62,15 +62,6 @@
+     --without-<library>     Do not build, stage, or install the specified
+                             <library>. By default all libraries attempt to build.
+                             
+-    --with-python-root[=PYTHON_ROOT]
+-                            Build Boost.Python libraries with the Python
+-                            devel packages located at PYTHON_ROOT.
+-                            Default PYTHON_ROOT; C:\\tools\\python on Win32.
+-                            Default PYTHON_ROOT; /usr/local on Unix, Linux, etc.
+-                            Default PYTHON_ROOT; /usr on Cygwin.
+-                            
+-    --with-pydebug          Build Boost.Python libraries using the
+-                            Python debug runtime.
+ " ;
+     EXIT "" ;
+ }
+@@ -122,17 +113,6 @@
+ local include-locate = [ MATCH "^--includedir=(.*)" : $(ARGV) ] ;
+ include-locate ?= $(boost-locate)/include ;
+ 
+-# location of python
+-local python-root = [ MATCH "^--with-python-root=(.*)" : $(ARGV) ] ;
+-PYTHON_ROOT ?= $(python-root) ;
+-
+-# variant for pydebug build
+-local with-debug-python ;
+-if --with-pydebug in $(ARGV)
+-{
+-    with-debug-python = debug-python ;
+-}
+-
+ # libraries to disable building, etc.
+ local without-libraries = [ MATCH "^--without-(.*)" : $(ARGV) ] ;
+ 
+@@ -142,9 +122,6 @@
+ {
+     switch $(arg)
+     {
+-        case --with-python-root=* : local _ ;
+-        case --with-pydebug : local _ ;
+-        
+         case --with-* :
+         with-libraries += [ MATCH "^--with-(.*)" : $(arg) ] ;
+     }
+@@ -153,9 +130,6 @@
+ #
+ project-root ;
+ 
+-# bring in the rules for python
+-import python ;
+-
+ #
+ local version-tag = [ MATCH "^([^.]+).([^.]+)" : $(BOOST_VERSION) ] ;
+ version-tag = $(version-tag:J="_") ;
+@@ -174,7 +148,6 @@
+     
+     local lib-build =
+         debug release
+-        [ cond $(with-debug-python) : debug-python ]
+         [ cond $(NT) : <runtime-link>static/dynamic ]
+         <threading>single/multi
+         ;
+Index: status/Jamfile
+--- status/Jamfile.orig	2005-03-02 20:28:44 +0100
++++ status/Jamfile	2005-03-02 20:28:37 +0100
+@@ -38,7 +38,6 @@
+ subinclude libs/numeric/ublas ;            # test-suite numeric/uBLAS
+ subinclude libs/optional/test ;            # test-suite optional
+ subinclude libs/program_options/test ;     # test-suite program_options
+-subinclude libs/python/test ;              # test-suite python
+ subinclude libs/random/test ;              # test-suite random
+ subinclude libs/range/test ;               # test-suite range
+ subinclude libs/regex/test ;               # test-suite regex
+Index: Jamfile.v2
+--- Jamfile.v2.orig	2005-03-02 20:30:05 +0100
++++ Jamfile.v2	2005-03-02 20:30:32 +0100
+@@ -24,9 +24,6 @@
+ build-project libs/regex/build ;
+ build-project libs/signals/build ;
+ build-project libs/graph/build ;
+-
+-# Comment this out if you don't have Python2.2 installed
+-build-project libs/python/build ;
+ build-project libs/thread/build ;
+ build-project libs/filesystem/build ;
+ build-project libs/program_options/build ;
