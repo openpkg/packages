@@ -147,8 +147,7 @@ AutoReqProv:  no
           --with-postgres-lib=`pwd`/../src/interfaces/libpq \
           --with-postgres-include=`pwd`/../src/interfaces/libpq \
           --disable-shared
-  #    %{l_make} %{l_mflags -O}
-      /cw/bin/gmake %{l_mflags -O}
+      %{l_make} %{l_mflags -O}
     )
 %endif
 
