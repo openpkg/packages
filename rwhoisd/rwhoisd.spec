@@ -83,8 +83,18 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rwhoisd/samples \
-        $RPM_BUILD_ROOT%{l_prefix}/var/rwhoisd
+        $RPM_BUILD_ROOT%{l_prefix}/var/rwhoisd \
+        $RPM_BUILD_ROOT%{l_prefix}/share/rwhoisd \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   install documentation
+    %{l_shtool} install -c -m 644 \
+        doc/*.8 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+    %{l_shtool} install -c -m 644 \
+        doc/operations_guide.* doc/rfc2167.txt \
+        $RPM_BUILD_ROOT%{l_prefix}/share/rwhoisd/
 
     #   post-adjust package
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/*  >/dev/null 2>&1 || true
