@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 2.60
-%define       V_minor 11
+%define       V_minor 12
 
 #   package information
 Name:         ssmtp
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040727
+Release:      20040803
 
 #   package options
 %option       with_fsl  yes
