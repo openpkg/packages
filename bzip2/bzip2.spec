@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Compression
 License:      GPL
 Version:      %{V_long}
-Release:      20040207
+Release:      20050125
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/bzip2/v%{V_short}/bzip2-%{V_long}.tar.gz
@@ -77,7 +77,7 @@ AutoReqProv:  no
     #   build package
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}"
+        CFLAGS="%{l_cflags -O} -D_FILE_OFFSET_BITS=64"
 
 %install
     rm -rf $RPM_BUILD_ROOT
