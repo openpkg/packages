@@ -88,6 +88,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} configure \
           CAMLP4O="camlp4 pa_o.cmo pa_op.cmo pr_dump.cmo"
       %{l_make} %{l_mflags}
+      %{l_make} %{l_mflags} opt
     ) || exit $?
 %endif
 %if "%{with_gtk2}" == "yes"
@@ -105,6 +106,7 @@ AutoReqProv:  no
           --without-gnomeui \
           --without-panel
       %{l_make} %{l_mflags}
+      %{l_make} %{l_mflags} opt
     ) || exit $?
 %endif
 
