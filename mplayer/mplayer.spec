@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20040220
+Release:      20040331
 
 #   build options
 %option       with_gui    no
