@@ -148,3 +148,57 @@ It is derived from RedHat Linux.
      builtin_error ("no job control");
  }
 
+-----------------------------------------------------------------------------
+
+Port to HP-UX 11i and similar less smart platforms.
+
+Index: configure
+--- configure.orig	2002-07-16 15:31:47.000000000 +0200
++++ configure	2004-06-04 11:51:17.000000000 +0200
+@@ -1146,6 +1146,7 @@
+ *-beos*)	opt_bash_malloc=no ;;	# they say it's suitable
+ *-cygwin*)	opt_bash_malloc=no ;;	# Cygnus's CYGWIN environment
+ *-opennt*|*-interix*)	opt_bash_malloc=no ;;	# Interix, now owned by Microsoft
++*-hpux*)	opt_bash_malloc=no ;;	# HP HP-UX
+ esac
+ 
+ # memory scrambling on free()
+Index: mksyntax.c
+--- mksyntax.c.orig	2002-02-07 15:32:28.000000000 +0100
++++ mksyntax.c	2004-06-04 11:53:19.000000000 +0200
+@@ -128,7 +128,11 @@
+     
+   switch (i)
+     {
++#if defined(__STDC__)
+     case '\a': xbuf[1] = 'a'; break;
++#else
++    case 7:    xbuf[1] = 'a'; break;
++#endif
+     case '\v': xbuf[1] = 'v'; break;
+     case '\b': xbuf[1] = 'b'; break;
+     case '\f': xbuf[1] = 'f'; break;
+Index: syntax.h
+--- syntax.h.orig	2002-02-25 17:52:37.000000000 +0100
++++ syntax.h	2004-06-04 11:53:49.000000000 +0200
+@@ -21,6 +21,8 @@
+ #ifndef _SYNTAX_H_
+ #define _SYNTAX_H_
+ 
++#include "config.h"
++
+ /* Defines for use by mksyntax.c */
+ 
+ #define slashify_in_quotes "\\`$\"\n"
+Index: builtins/printf.def
+--- builtins/printf.def.orig	2002-05-13 20:36:04.000000000 +0200
++++ builtins/printf.def	2004-06-04 11:57:44.000000000 +0200
+@@ -114,7 +114,7 @@
+ static intmax_t getintmax __P((void));
+ static uintmax_t getuintmax __P((void));
+ 
+-#if defined (HAVE_LONG_DOUBLE) && HAVE_DECL_STRTOLD
++#if defined (HAVE_LONG_DOUBLE) && HAVE_DECL_STRTOLD && !defined(HPUX)
+ typedef long double floatmax_t;
+ #  define FLOATMAX_CONV	"L"
+ #  define strtofltmax	strtold

@@ -2817,7 +2817,7 @@ platform )
             AC="${AP}"
             #   determine system
             v=`echo "${UNAME_RELEASE}" | sed -e 's;^[^0-9]*;;'`
-            ST="[HP ]<HP>-<UX> ${v}"
+            ST="[HP ]<HP>-<UX ${v}>"
             SP="${ST}"
             case "${v}" in
                 10.*   ) SC="SVR4.2" ;;
