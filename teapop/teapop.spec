@@ -85,7 +85,7 @@ Provides:     POP
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/teapop \
-        --libexecdir=%{prefix}/sbin \
+        --libexecdir=%{l_prefix}/sbin \
         --localstatedir=%{l_prefix}/var/teapop \
         --enable-piddir=%{l_prefix}/var/teapop \
         --enable-homespool=.mail/inbox \

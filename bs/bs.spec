@@ -98,7 +98,7 @@ AutoReqProv:  no
         DEST=$RPM_BUILD_ROOT%{l_prefix}/libexec/bs \
         PERL=%{l_prefix}/bin/perl \
         CGIPATH=/bs-cgi \
-        WEBROOT=%{prefix}/share/bs \
+        WEBROOT=%{l_prefix}/share/bs \
         EXEC=%{l_prefix}/libexec/bs \
         USER=%{l_rusr}
 
