@@ -59,7 +59,7 @@ AutoReqProv:  no
 %build
     libs="-lsqlite -lcrypt"
     case "%{l_target}" in
-        *-solaris ) libs="$libs -lsocket -lnsl" ;;
+        *-solaris* ) libs="$libs -lsocket -lnsl" ;;
     esac
     %{l_make} %{l_mflags} -f main.mk \
         SRCDIR=`pwd` \
