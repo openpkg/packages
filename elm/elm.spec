@@ -30,7 +30,7 @@
 #   package information
 Name:         elm
 Summary:      Electronic Mail
-URL:          http://www.ozone.fmi.fi/KEH/
+URL:          http://www.elmme-mailer.org/
 Vendor:       Dave Taylor et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -38,10 +38,10 @@ Class:        BASE
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}
-Release:      20041011
+Release:      20041207
 
 #   list of sources
-Source0:      http://www.ozone.fmi.fi/KEH/elm-%{V_base}ME+%{V_me}.tar.gz
+Source0:      http://www.elmme-mailer.org/elm-%{V_base}ME+%{V_me}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog elm = {
         version   = %{V_base}ME+%{V_me}
-        url       = http://www.ozone.fmi.fi/KEH/
+        url       = http://www.elmme-mailer.org/elm-2.4ME+.html
         regex     = elm-(2.4ME\+1\d+S?)\.tar\.gz
     }
 
