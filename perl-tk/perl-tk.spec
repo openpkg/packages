@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_tk                   800.024
+%define       V_tk                   804.025_beta3
 %define       V_tk_tiff              0.08
 %define       V_tk_jpeg              2.014
 %define       V_tk_png               2.005
@@ -64,8 +64,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031009
-Release:      20031009
+Version:      20031024
+Release:      20031024
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
@@ -98,7 +98,6 @@ Source26:     http://www.cpan.org/modules/by-module/Tk/Tk-TextANSIColor-%{V_tk_t
 Source27:     http://www.cpan.org/modules/by-module/Tk/Tk-TreeGraph-%{V_tk_treegraph}.tar.gz
 Source28:     http://www.cpan.org/modules/by-module/Tk/Tk-Workspace-%{V_tk_workspace}.tar.gz
 Source29:     http://www.cpan.org/modules/by-module/Tk/Tk-WorldCanvas-%{V_tk_worldcanvas}.tar.gz
-Patch0:       perl-tk.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -172,7 +171,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 27
     %setup -q -T -D -a 28
     %setup -q -T -D -a 29
-    %patch -p0 -P 0
 
 %build
 
@@ -181,7 +179,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg prolog
 
     #   build Tk
-    ( cd Tk%{V_tk}
+    ( cd Tk-%{V_tk}
       %{l_prefix}/bin/perl-openpkg install \
           X11INC=`%{l_prefix}/etc/rc --query x11_incdir` \
           X11LIB=`%{l_prefix}/etc/rc --query x11_libdir`
