@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      2.1.0
-Release:      20030423
+Release:      20030611
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz
@@ -58,6 +58,10 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst -s -e 's/^#.*include.*syslog\.h.*$//' apg.c
+    %{l_shtool} subst -s -e 's/syslog.*LOG_.*;\(.*\)$/;\1/' apg.c errors.c
+    %{l_shtool} subst -s -e 's/openlog.*;\(.*\)$/;\1/' apg.c
+    %{l_shtool} subst -s -e 's/closelog.*;\(.*\)$/;\1/' apg.c
 
 %build
     libs=""
