@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      0.6.02
+Version:      0.6.3
 Release:      20030127
 
 #   package options
@@ -45,7 +45,7 @@ Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, qt, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, qt
 PreReq:       OpenPKG, openpkg >= 20020206, qt
 AutoReq:      no
 AutoReqProv:  no
