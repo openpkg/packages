@@ -45,6 +45,7 @@
 %define       V_soap_lite            0.60a
 %define       V_soap_lite_smartproxy 0.11
 %define       V_soap_payload         1.02
+%define       V_net_google           0.61
 %define       V_www_mechanize        1.02
 %define       V_www_mechanize_cached 1.32
 %define       V_www_mechanize_formfi 0.05
@@ -68,7 +69,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040502
+Release:      20040503
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -91,17 +92,18 @@ Source16:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar
 Source17:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
 Source18:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
 Source19:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
-Source20:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-%{V_www_mechanize}.tar.gz
-Source21:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Cached-%{V_www_mechanize_cached}.tar.gz
-Source22:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-FormFiller-%{V_www_mechanize_formfi}.tar.gz
-Source23:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Shell-%{V_www_mechanize_shell}.tar.gz
-Source24:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Sleepy-%{V_www_mechanize_sleepy}.tar.gz
-Source25:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Timed-%{V_www_mechanize_timed}.tar.gz
-Source26:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-%{V_www_search}.tar.gz
-Source27:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Google-%{V_www_search_google}.tar.gz
-Source28:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Yahoo-%{V_www_search_yahoo}.tar.gz
-Source29:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Lycos-%{V_www_search_lycos}.tar.gz
-Source30:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-AlltheWeb-%{V_www_search_alltheweb}.tar.gz
+Source20:     http://www.cpan.org/modules/by-module/Net/Net-Google-%{V_net_google}.tar.gz
+Source21:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-%{V_www_mechanize}.tar.gz
+Source22:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Cached-%{V_www_mechanize_cached}.tar.gz
+Source23:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-FormFiller-%{V_www_mechanize_formfi}.tar.gz
+Source24:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Shell-%{V_www_mechanize_shell}.tar.gz
+Source25:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Sleepy-%{V_www_mechanize_sleepy}.tar.gz
+Source26:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Timed-%{V_www_mechanize_timed}.tar.gz
+Source27:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-%{V_www_search}.tar.gz
+Source28:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Google-%{V_www_search_google}.tar.gz
+Source29:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Yahoo-%{V_www_search_yahoo}.tar.gz
+Source30:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Lycos-%{V_www_search_lycos}.tar.gz
+Source31:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-AlltheWeb-%{V_www_search_alltheweb}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -135,6 +137,7 @@ AutoReqProv:  no
     - SOAP::Lite (%{V_soap_lite})
     - SOAP::Lite::SmartProxy (%{V_soap_lite_smartproxy})
     - SOAP::payload (%{V_soap_payload})
+    - Net::Google (%{V_net_google})
     - WWW::Mechanize (%{V_www_mechanize})
     - WWW-Mechanize-Cached (%{V_www_mechanize_cached})
     - WWW-Mechanize-FormFiller (%{V_www_mechanize_formfi})
@@ -248,6 +251,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/URI/
         regex     = URI-(__VER__)\.tar\.gz
     }
+    prog perl-www:Net-Google = {
+        version   = %{V_net_google}
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-Google-(__VER__)\.tar\.gz
+    }
     prog perl-www:WWW-Mechanize = {
         version   = %{V_www_mechanize}
         url       = http://www.cpan.org/modules/by-module/WWW/
@@ -336,6 +344,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 28
     %setup -q -T -D -a 29
     %setup -q -T -D -a 30
+    %setup -q -T -D -a 31
 
 %build
 
@@ -372,6 +381,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE28} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE29} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE30} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE31} configure build install
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
