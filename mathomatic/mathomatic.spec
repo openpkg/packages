@@ -26,7 +26,7 @@
 #   package information
 Name:         mathomatic
 Summary:      Computer Algebra System
-URL:          http://www.lightlink.com/computer/math/
+URL:          http://www.mathomatic.com/
 Vendor:       George Gesslein
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
