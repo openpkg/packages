@@ -38,10 +38,11 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040229
+Release:      20040405
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mapson/mapson-%{V_dist}.tar.gz
+Patch0:       mapson.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n mapson-%{V_dist}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
