@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        SGML
 License:      LGPL
-Version:      2.5.11
-Release:      20030910
+Version:      2.6.0
+Release:      20031022
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
@@ -56,10 +56,6 @@ AutoReqProv:  no
 %prep
     %setup -q -n libxml2-%{version}
     %patch -p0
-    #   fix syntax error
-    %{l_shtool} subst \
-        -e 's;\(test  *\$[a-z0-9_]*\)=;\1 = ;g' \
-        configure.in configure
 
 %build
     %{l_shtool} subst \
