@@ -44,25 +44,26 @@ case "$platform_prod:$product_tech" in
         support=forecasted
         ;;
     #   official "tentative" platforms
-    alpha-freebsd5.2:*    |\
     hppa-hpux11.11:*      |\
     ix86-debian3.1:*      |\
-    ix86-gentoo1.4.16:*   |\
-    ix86-mandrake10.0:*   |\
-    ix86-netbsd1.6.2:*    |\
+    ix86-gentoo1.5.3:*    |\
     ix86-solaris10:*      |\
-    sparc64-netbsd1.6.2:* |\
-    sparc64-solaris10:*   )
+    sparc64-solaris10:*   |\
+    amd64-freebsd5.3:*    |\
+    ia64-freebsd5.3:*     |\
+    sparc64-freebsd5.3:*  |\
+    ix86-freebsd6.0:*     )
         support=tentative
         ;;
     #   official "supported" platforms
     ix86-debian3.0:*      |\
-    ix86-fedora2:*        |\
+    ix86-fedora3:*        |\
     ix86-freebsd4.10:*    |\
-    ix86-freebsd5.2:*     |\
-    ix86-rhel3:*          |\
+    ix86-freebsd5.3:*     |\
     ix86-solaris9:*       |\
-    ix86-suse9.1:*        |\
+    ix86-rhel3:*          |\
+    ix86-sles9:*          |\
+    ix86-suse9.2:*        |\
     sparc64-solaris8:*    |\
     sparc64-solaris9:*    )
         support=supported
@@ -77,7 +78,7 @@ case "$platform_prod:$product_tech" in
     *-unixware*:*         )
         support=deprecated
         ;;
-    #   auspicious platforms
+    #   probable platforms
     *-debian[23].*:*      |\
     *-fedora*:*           |\
     *-freebsd[45].*:*     |\
@@ -89,7 +90,7 @@ case "$platform_prod:$product_tech" in
     *-rhl9:*              |\
     *-solaris*:*          |\
     *-suse[789].*:*       )
-        support=auspicious
+        support=probable
         ;;
     #   unknown platforms
     *:* )
@@ -97,13 +98,13 @@ case "$platform_prod:$product_tech" in
         ;;
 esac
 case "$support" in
-    forecasted ) support="forecasted (still not known to work)" ;;
-    tentative  ) support="tentative (should already work)"      ;;
-    supported  ) support="supported"                            ;;
-    obsolete   ) support="obsolete (should still work)"         ;;
-    deprecated ) support="deprecated (no longer known to work)" ;;
-    auspicious ) support="auspicious (expect to work)"          ;;
-    unknown    ) support="unknown (expect not to work)"         ;;
+    forecasted ) support="forecasted (still not known to work)"     ;;
+    tentative  ) support="tentative (should already work)"          ;;
+    supported  ) support="supported"                                ;;
+    obsolete   ) support="obsolete (should still work)"             ;;
+    deprecated ) support="deprecated (no longer known to work)"     ;;
+    probable   ) support="probable (untested but expected to work)" ;;
+    unknown    ) support="unknown (expect not to work)"             ;;
 esac
 echo "++ platform product:    $platform_prod"
 echo "++ platform technology: $platform_tech"
