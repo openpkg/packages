@@ -23,9 +23,9 @@
 ##
 
 #   package versions
-%define       V_sunjava 1_4_1
-%define       V_filesys 1.4.1
-%define       V_openpkg 1.4.1.00
+%define       V_sunjava 1_4_1_01
+%define       V_filesys 1.4.1_01
+%define       V_openpkg 1.4.1.01
 
 #   package information
 Name:         j2se
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PRIV]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20020926
+Release:      20021105
 
 #   list of sources
 Source0:      j2sdk-%{V_sunjava}-linux-i586.bin
