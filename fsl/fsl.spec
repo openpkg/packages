@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        System
 License:      MIT-style
 Version:      1.2.0
-Release:      20030721
+Release:      20030725
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -63,6 +63,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;pcre;fsl_pcre;g' \
+        -e '/#include/s;fsl_pcre;pcre;g' \
+        *.[ch] \
+        lib_pcre/*.[ch]
 
 %build
     CC="%{l_cc}" \
