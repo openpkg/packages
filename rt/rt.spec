@@ -49,13 +49,14 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030527
+Release:      20030528
 
 #   package options
-%option       with_color_primary  336699
-%option       with_db_mysql       yes
-%option       with_db_postgresql  no
-%option       with_db_oracle      no
+%option       with_color_primary   336699
+%option       with_color_secondary dddddd
+%option       with_db_mysql        yes
+%option       with_db_postgresql   no
+%option       with_db_oracle       no
 
 #   fixing conflicting options
 %if "%{with_db_oracle}" == "yes"
@@ -344,6 +345,7 @@ AutoReqProv:  no
     #   final post-adjustments to installation hierarchy
     %{l_shtool} subst \
         -e 's;#336699;#%{with_color_primary};g' \
+        -e 's;#dddddd;#%{with_color_secondary};g' \
         `find $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/WebRT \
               -type f -print | grep -v gif | grep -v jpg`
 
