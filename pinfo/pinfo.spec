@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      0.6.8
-Release:      20050124
+Release:      20050206
 
 #   list of sources
 Source0:      http://dione.ids.pl/~pborys/software/pinfo/pinfo-%{version}.tar.gz
@@ -44,6 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, config
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  ncurses
+PreReq:       ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,6 +68,9 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags ncurses .}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lncurses" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/pinfo \
@@ -77,7 +82,9 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/pinfo/*'
 
 %files -f files
 
