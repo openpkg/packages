@@ -41,7 +41,7 @@ Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQLCC/m
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, gcc, mysql4, qt
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, gcc, mysql, qt
 PreReq:       OpenPKG, openpkg >= 20030103, X11
 AutoReq:      no
 AutoReqProv:  no
@@ -66,7 +66,7 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags} -I%{l_prefix}/include/qt" \
+    CPPFLAGS="%{l_cppflags qt}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -80,8 +80,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        mysqlcc \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        mysqlcc $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
