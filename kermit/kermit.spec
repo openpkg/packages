@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major  8.0
-%define       V_minor  209
+%define       V_minor  211
 
 #   package information
 Name:         kermit
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040209
+Release:      20040412
 
 #   package options
 %option       with_fsl  yes
