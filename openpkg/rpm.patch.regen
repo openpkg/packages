@@ -19,7 +19,7 @@
 +---------------------------------------------------------------------------
 Index: configure
 --- configure.dist	2003-08-20 14:32:33.000000000 +0200
-+++ configure	2003-08-20 14:32:47.000000000 +0200
++++ configure	2003-08-22 16:09:51.000000000 +0200
 @@ -22911,6 +22911,86 @@
  
  else
@@ -134,3 +134,11 @@ Index: configure
  
  cat >>confdefs.h <<_ACEOF
  #define VENDORRPMRC_FILENAME "$VENDORRPMRC_FILENAME"
+@@ -25157,7 +25239,6 @@
+       esac
+     done ;;
+     default ) 	echo timestamp > popt/stamp-h.in
+-	echo timestamp > beecrypt/stamp-h.in
+ 	echo timestamp > stamp-h.in
+ 
+  ;;

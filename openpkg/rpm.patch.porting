@@ -98,7 +98,7 @@ Index: lib/rpmrc.c
 | patch FTP directory function for FreeBSD, better ISO C compatibility
 +---------------------------------------------------------------------------
 --- rpmio/rpmrpc.c.dist	2003-05-30 00:14:04.000000000 +0200
-+++ rpmio/rpmrpc.c	2003-08-22 12:11:34.000000000 +0200
++++ rpmio/rpmrpc.c	2003-08-22 16:03:43.000000000 +0200
 @@ -1079,6 +1079,8 @@
      return rc;
  }
@@ -108,7 +108,16 @@ Index: lib/rpmrc.c
  struct __dirstream {
      int fd;			/* File descriptor.  */
      char * data;		/* Directory block.  */
-@@ -1101,14 +1103,32 @@
+@@ -1091,6 +1093,8 @@
+ #endif
+ };
+ 
++#endif
++
+ #if !defined(DT_DIR)
+ # define DT_UNKNOWN	0
+ # define DT_FIFO	1
+@@ -1101,14 +1105,30 @@
  # define DT_LNK		10
  # define DT_SOCK	12
  # define DT_WHT		14
@@ -117,8 +126,6 @@ Index: lib/rpmrc.c
 -typedef DIR *			FTPDIR;
  #endif
  
-+#endif
-+
 +struct mydirstreament {
 +    unsigned char type;
 +    char *name;
@@ -338,10 +345,11 @@ Index: config.h.in
  
 +---------------------------------------------------------------------------
 | Add support for BSD getmntinfo(3).
+| Don't fail if optional beecrypt directory is missing
 +---------------------------------------------------------------------------
 Index: configure.ac
 --- configure.ac.dist	2003-08-14 14:28:05.000000000 +0200
-+++ configure.ac	2003-08-14 14:29:00.000000000 +0200
++++ configure.ac	2003-08-22 15:50:42.000000000 +0200
 @@ -963,12 +963,13 @@
  AC_CHECK_FUNCS(getpassphrase)
  
@@ -357,6 +365,14 @@ Index: configure.ac
  
  AC_CHECK_FUNC(lchown,
     [__CHOWN_RHF="%{__chown} -Rhf"
+@@ -1274,7 +1275,6 @@
+ 	python/rpmdb/Makefile
+ 	python/test/Makefile
+   ], [	echo timestamp > popt/stamp-h.in
+-	echo timestamp > beecrypt/stamp-h.in
+ 	echo timestamp > stamp-h.in
+   ]
+ )
 +---------------------------------------------------------------------------
 | Add support for BSD getmntinfo(3).
 +---------------------------------------------------------------------------
@@ -477,3 +493,22 @@ Index: lib/fs.c
  /* Largest alignment size needed, minus one.
     Usually long double is the worst case.  */
  #ifndef ALIGNBYTES
++---------------------------------------------------------------------------
+| Avoid literal TAB character
++---------------------------------------------------------------------------
+--- db3/configure.dist	2003-08-22 16:28:41.000000000 +0200
++++ db3/configure	2003-08-22 16:29:28.000000000 +0200
+@@ -15,11 +15,11 @@
+ cat Makefile.orig | sed -e '/^install[:-]/c\
+ .PHONY: listobjs\
+ listobjs:\
+-	@echo $(OBJS) $(C_OBJS) \
++~@echo $(OBJS) $(C_OBJS) \
+ \
+ distdir install check:\
+ \
+-db4_install: all install_setip' > Makefile
++db4_install: all install_setip' | tr '~' '\009' > Makefile
+ 
+ mv db.h db.h.orig
+ cat db.h.orig | sed \
