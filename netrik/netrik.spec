@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
-Version:      1.7.0
-Release:      20030408
+Version:      1.8.0
+Release:      20030422
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netrik/netrik-%{version}.tar.gz
