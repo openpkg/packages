@@ -2,7 +2,7 @@
 ##  fsl.openssh -- OSSP fsl configuration for openssh
 ##
 
-ident (openssh)/.+ q{
+ident (ssh(d|-.+)?|scp|sftp(-server)?)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     ) 
