@@ -25,11 +25,11 @@
 
 #   package versions
 %define       V_openpkg    1.3.1
-%define       V_sol_dist   1_3_1_12
-%define       V_sol_fsys   1_3_1_12
-%define       V_lnx_dist   1_3_1_12
-%define       V_lnx_fsys   1.3.1_12
-%define       V_bsd_dist   1.3.1p8_2
+%define       V_sol_dist   1_3_1_13
+%define       V_sol_fsys   1_3_1_13
+%define       V_lnx_dist   1_3_1_13
+%define       V_lnx_fsys   1.3.1_13
+%define       V_bsd_dist   1.3.1.0
 %define       V_bsd_fsys   1.3.1
 %define       V_jsse_dist  1_0_3_03
 %define       V_jsse_fsys  1.0.3_03
@@ -45,23 +45,25 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20040608
+Release:      20040905
 
 #   package options
-%option       with_native  yes
+%option       with_native  no
 %option       with_jsse    no
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sol_dist}-solaris-sparc.sh
-Source1:      http://java.sun.com/j2se/::/j2sdk-%{V_lnx_dist}-linux-i586.bin
-Source2:      http://java.sun.com/j2se/::/jdk-%{V_bsd_dist}.tgz
-Source3:      rc.j2se
-Source4:      j2se.patch
-Source5:      http://java.sun.com/products/jsse/::/jsse-%{V_jsse_dist}-gl.zip
+Source1:      http://java.sun.com/j2se/::/j2sdk-%{V_lnx_dist}-solaris-i586.sh
+Source2:      http://java.sun.com/j2se/::/j2sdk-%{V_lnx_dist}-linux-i586.bin
+Source3:      http://www.freebsdfoundation.org/downloads/java.shtml::/diablo-jdk-%{V_bsd_dist}.tgz
+Source4:      http://java.sun.com/products/jsse/::/jsse-%{V_jsse_dist}-gl.zip
+Source5:      rc.j2se
+Source6:      j2se.patch
 %NoSource     0
 %NoSource     1
 %NoSource     2
-%NoSource     5
+%NoSource     3
+%NoSource     4
 
 #   build information
 Prefix:       %{l_prefix}
@@ -118,8 +120,8 @@ Conflicts:    j2se14
       case "%{l_platform -t}" in
           i?86-freebsd[45]* )
 %if "%{with_native}" == "yes"
-              %{l_gzip} -d -c %{SOURCE jdk-%{V_bsd_dist}.tgz} | %{l_tar} xf -
-              mv jdk%{V_bsd_fsys} j2se
+              %{l_gzip} -d -c %{SOURCE diablo-jdk-%{V_bsd_dist}.tgz} | %{l_tar} xf -
+              mv diablo-jdk%{V_bsd_fsys} j2se
               rm -f +[A-Z]*
 %else
               echo "yes" | sh %{SOURCE j2sdk-%{V_lnx_dist}-linux-i586.bin} >/dev/null
@@ -134,6 +136,10 @@ Conflicts:    j2se14
           i?86-linux2.[2-6]* )
               echo "yes" | sh $RPM_SOURCE_DIR/j2sdk-%{V_lnx_dist}-linux-i586.bin >/dev/null
               mv jdk%{V_lnx_fsys} j2se
+              ;;
+          i?86-sunos5.[6-9]* )
+              echo "yes" | sh $RPM_SOURCE_DIR/j2sdk-%{V_sol_dist}-solaris-i586.sh >/dev/null
+              mv j2sdk%{V_sol_fsys} j2se
               ;;
           sun4u-sunos5.[6-9]* )
               echo "yes" | sh $RPM_SOURCE_DIR/j2sdk-%{V_sol_dist}-solaris-sparc.sh >/dev/null
