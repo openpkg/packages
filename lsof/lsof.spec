@@ -26,17 +26,17 @@
 #   package information
 Name:         lsof
 Summary:      List Open Files
-URL:          ftp://vic.cc.purdue.edu/pub/tools/unix/lsof/
+URL:          ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/
 Vendor:       Victor A. Abell
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      BSD
 Version:      4.69
-Release:      20031103
+Release:      20031217
 
 #   list of sources
-Source0:      ftp://vic.cc.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
+Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
 Patch0:       lsof.patch
 
 #   build information
