@@ -24,9 +24,9 @@
 ##
 
 #   package version
-%define       V_real  7.21
-%define       V_comp  721
-%define       V_date  20031013.1
+%define       V_real  7.22
+%define       V_comp  722
+%define       V_date  20031103.1
 
 #   package information
 Name:         opera
@@ -38,12 +38,12 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Commercial
 Version:      %{V_real}
-Release:      20031019
+Release:      20031105
 
 #   list of sources
-Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_comp}/final/en/static/opera-%{V_real}-%{V_date}-static-qt.i386.freebsd.tar.bz2
-Source1:      ftp://ftp.opera.com/pub/opera/unix/solaris/%{V_comp}/final/en/static/opera-%{V_real}-%{V_date}-static-qt-sol8-sparc-local.tar.bz2
-Source2:      ftp://ftp.opera.com/pub/opera/linux/%{V_comp}/final/en/i386/static/opera-%{V_real}-%{V_date}-static-qt.i386.tar.bz2
+Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_comp}/final/en/static/opera-%{V_real}-%{V_date}-static-qt.i386.freebsd-en.tar.bz2
+Source1:      ftp://ftp.opera.com/pub/opera/unix/solaris/%{V_comp}/final/en/static/opera-%{V_real}-%{V_date}-static-qt-sol8-sparc-local-en.tar.bz2
+Source2:      ftp://ftp.opera.com/pub/opera/linux/%{V_comp}/final/en/i386/static/opera-%{V_real}-%{V_date}-static-qt.i386-en.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
