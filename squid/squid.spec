@@ -30,7 +30,7 @@
 
 #   package information
 Name:         squid
-Summary:      Character Set Conversion Tool
+Summary:      World Wide Web Proxy Server
 URL:          http://www.squid-cache.org/
 Vendor:       The Squid Project
 Packager:     The OpenPKG Project
@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20030731
+Release:      20030813
 
 #   package options
 %option       with_fsl   yes
