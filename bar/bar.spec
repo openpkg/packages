@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
-Version:      1.05
-Release:      20031104
+Version:      1.06
+Release:      20031114
 
 #   list of sources
 Source0:      http://www.tiem.utk.edu/~peek/software/moc/bar/%{version}/bar-%{version}.tar.gz
