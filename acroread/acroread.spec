@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real 5.06
-%define       V_comp 506
+%define       V_real 5.07
+%define       V_comp 507
 
 #   package information
 Name:         acroread
@@ -37,11 +37,11 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      Commercial
 Version:      %{V_real}
-Release:      20030530
+Release:      20030618
 
 #   list of sources
 Source0:      ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/linux-%{V_comp}.tar.gz
-Source1:      ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/solaris-%{V_comp}.tar.gz
+Source1:      ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/sol-%{V_comp}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -85,7 +85,7 @@ AutoReqProv:  no
             shell="/bin/sh"
             ;;
         *-solaris* )
-            tarball="%{SOURCE solaris-%{V_comp}.tar.gz}"
+            tarball="%{SOURCE sol-%{V_comp}.tar.gz}"
             shell="/bin/sh"
             ;;
         * ) echo "Platform %{l_target} not supported" | %{l_rpmtool} msg -b
