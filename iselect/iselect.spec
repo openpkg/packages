@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      1.3.0
-Release:      20040911
+Release:      20041008
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/iselect/iselect-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  slang
-PreReq:       slang
+BuildPreReq:  ncurses
+PreReq:       ncurses
 AutoReq:      no
 AutoReqProv:  no
 
