@@ -40,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030305
+Release:      20030306
 
 #   package options
 %option       with_cxx      no
@@ -105,9 +105,9 @@ AutoReqProv:  no
 
 %build
     #   avoid nonstandard system getopt
-    ( echo ac_cv_func_getopt_long=no ;
-      echo ac_cv_header_getopt_h=no ;
-      echo ac_cv_search_getopt_long=
+    ( echo ac_cv_func_getopt_long="no"
+      echo ac_cv_header_getopt_h="no"
+      echo ac_cv_search_getopt_long=""
     ) >config.cache
 
     #   configure package
@@ -116,7 +116,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags} -DOPENSSL_DISABLE_OLD_DES_SUPPORT" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --cache-file=config.cache \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-openssl=%{l_prefix} \
         --with-readline \
