@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 5.0.2
+%define       V_minor a
+
 #   package information
 Name:         snmp
 Summary:      Simple Network Management Protocol (SNMP) Toolkit
@@ -32,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Net
 License:      BSD
-Version:      5.0.1
-Release:      20020527
+Version:      %{V_major}%{V_minor}
+Release:      20020726
 
 #   list of sources
 Source0:      http://telia.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
@@ -54,7 +58,7 @@ AutoReqProv:  no
     SNMP; etc.
 
 %prep
-    %setup -q -n net-snmp-%{version}
+    %setup -q -n net-snmp-%{V_major}
 
 %build
     ./configure \
@@ -68,7 +72,8 @@ AutoReqProv:  no
         --enable-silent-libtool \
         --disable-shared \
         --with-defaults
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags} touchit
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
