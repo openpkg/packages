@@ -26,7 +26,7 @@
 #   package version
 %define       V_full         3.4
 %define       V_comp         34
-%define       V_snap         20030723
+%define       V_snap         20030730
 
 #   package information
 Name:         gcc34
