@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Development
 License:      GPL
 Version:      1.6
-Release:      20020307
+Release:      20020405
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/automake/automake-%{version}.tar.gz
@@ -58,13 +58,15 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --prefix=%{l_prefix}
-    %{l_make} %{l_mflags} 
+        --prefix=%{l_prefix} \
+        --datadir=%{l_prefix}/share/automake
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/*-*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
