@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20030317
-%define       R_openpkg 20030317
+%define       V_openpkg 20030319
+%define       R_openpkg 20030319
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -1240,7 +1240,7 @@ Provides:     OpenPKG
                       echo ""
                       echo ". /etc/rc.common"
                       echo ""
-                      echo "if [ "${OPENPKG_${name}:=-NO-}" = "-YES-" ]; then"
+                      echo "if [ \"\${OPENPKG_${name}:=-NO-}\" = \"-YES-\" ]; then"
                       echo "    ConsoleMessage \"OpenPKG ${prefix} hierarchy\""
                       echo "    ${prefix}/etc/rc all start"
                       echo "fi"
