@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real 16
-%define       V_here 1.06
+%define       V_real 17
+%define       V_here 1.07
 
 #   package information
 Name:         cocor
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20020717
+Release:      20020919
 
 #   list of sources
 Source0:      ftp://cs.ru.ac.za/pub/coco/cocorc%{V_real}.tgz
