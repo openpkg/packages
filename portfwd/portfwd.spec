@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.26rc6
-Release:      20030724
+Release:      20030728
 
 #   package options
 %option       with_fsl yes
@@ -84,11 +84,15 @@ AutoReqProv:  no
 
 %build
     #   configure package
+    cppflags=""
+    case "%{l_target}" in
+        *-solaris2.6 ) cppflags="-Dsocklen_t=int" ;;
+    esac
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags} $cppflags" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
