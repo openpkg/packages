@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20050303
+Release:      20050304
 
 #   package options
 %option       with_debug     yes
@@ -49,6 +49,7 @@ Release:      20050303
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
 Patch0:       boost.patch
+Patch1:       boost.patch.nopython
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,11 +64,16 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    The boost collection provides peer reviewed portable C++ source
-    libraries. The emphasis is on libraries which work well with the C++
-    Standard Library. The libraries are intended to be widely useful, and
-    are in regular use by thousands of programmers across a broad spectrum
-    of applications.
+    Boost provides peer reviewed portable C++ source libraries, placing
+    emphasis on libraries which work well with the C++ Standard Library.
+    The libraries are intended to be widely useful, and are in regular
+    use by thousands of programmers across a broad spectrum of applications.
+
+    Aiming to provide missing functionality in current standards, Boost was
+    begun by members of the C++ Standards Committee Library Working Group.
+    Today, logic from a subset of the boost collection is under review by
+    the ISO C++ Standards Committee and considered for inclusion in its
+    future standards documents.
 
 %track
     prog boost = {
@@ -78,6 +84,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n boost_%{V_dist}
+    %patch -p0
 
     #   acommodate platforms missing wide character support
     case "%{l_platform -t}" in
@@ -90,71 +97,46 @@ AutoReqProv:  no
 
     #   acommodate python conditional stupid logic
 %if "%{with_python}" == "yes"
+    :
 %else
-    %patch -p0
-    rm -rf libs/python boost/python* tools/build/v1/python.jam
+    %patch -p0 -P 1
+    rm -rf \
+        libs/python \
+        boost/python* \
+        tools/build/v1/python.jam
 %endif
 
 %build
-    #   bootstrap bjam, the boost build system
+    #   bootstrap bjam(1), the boost build system
     ( cd tools/build/jam_src
       ./build.sh gcc
     ) || exit $?
 
     #   create build subdirectory, prepare to build
-    mkdir obj
     ln -s tools/build/jam_src/bin.*/bjam bjam
+    mkdir obj
 
-    #   build all libraries, maybe with python bindings
-%if "%{with_debug}" == "yes"
-    debugopts="debug release"
-%else
+    #   configure build options for bjam(1) -sBUILD parameter
     debugopts="release"
+    optimizeopts="<optimization>off"
+    threadopts="<threading>single"
+%if "%{with_debug}" == "yes"
+    debugopts="$debugopts debug"
 %endif
 %if "%{with_optimize}" == "yes"
     optimizeopts="<optimization>speed <inlining>full"
-%else
-    optimizeopts="<optimization>off"
 %endif
 %if "%{with_threads}" == "yes"
     threadopts="<threading>single/multi"
-%else
-    threadopts="<threading>single"
 %endif
-%if "%{with_python}" == "yes"
+
+    #   build all libraries with python bindings if so configured
     PYTHON_ROOT=%{l_prefix} PYTHON_VERSION= \
-        ./bjam --builddir=obj -sBUILD="$debugopts $optimizeopts $threadopts -d2 <runtime-link>static" stage
-%else
-    ./bjam --builddir=obj -sBUILD="$debugopts $optimizeopts $threadopts -d2 <runtime-link>static" stage
-%endif
+        ./bjam --builddir=obj -sBUILD="$debugopts $optimizeopts $threadopts" stage
 
 %install
     rm -rf $RPM_BUILD_ROOT
-
-    #   install headers and libs the bjam way
-%if "%{with_debug}" == "yes"
-    debugopts="debug release"
-%else
-    debugopts="release"
-%endif
-%if "%{with_optimize}" == "yes"
-    optimizeopts="<optimization>speed <inlining>full"
-%else
-    optimizeopts="<optimization>off"
-%endif
-%if "%{with_threads}" == "yes"
-    threadopts="<threading>single/multi"
-%else
-    threadopts="<threading>single"
-%endif
-%if "%{with_python}" == "yes"
-    PYTHON_ROOT=%{l_prefix} PYTHON_VERSION= \
-        ./bjam --prefix=$RPM_BUILD_ROOT%{l_prefix} -sBUILD="$debugopts $optimizeopts $threadopts -d2 <runtime-link>static" install
-%else
-    ./bjam --prefix=$RPM_BUILD_ROOT%{l_prefix} -sBUILD="$debugopts $optimizeopts $threadopts -d2 <runtime-link>static" install
-%endif
-
-    #   clean up stray version numbers, dynamic libs, and install bjam
+    ./bjam --prefix=$RPM_BUILD_ROOT%{l_prefix} install
     mv $RPM_BUILD_ROOT%{l_prefix}/include/boost-*/boost $RPM_BUILD_ROOT%{l_prefix}/include
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/boost-*
     find $RPM_BUILD_ROOT%{l_prefix}/lib/ \
