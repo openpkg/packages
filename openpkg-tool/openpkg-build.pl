@@ -1399,7 +1399,7 @@ sub make_dep ($$$$$$$) {
             push(@$blist, $t);
 
             print "# rebuilding revdep ".vsn($t)."\n";
-            make_dep(undef,$t,$depth+1,$env,$list,$blist,$clist);
+            make_dep($target,$t,$depth+1,$env,$list,$blist,$clist);
         }
     }
 }
