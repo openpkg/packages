@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      Apache
 Version:      0.9.4
-Release:      20030926
+Release:      20031014
 
 #   list of sources
 Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
@@ -47,6 +47,7 @@ BuildPreReq:  db
 PreReq:       db
 AutoReq:      no
 AutoReqProv:  no
+Conflicts:    apache2
 
 %description
     Apache Portable Runtime (APR) is a library of C data structures
