@@ -42,7 +42,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      1.5
-Release:      20030723
+Release:      20030804
 
 #   list of sources
 Source0:      ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/Xaw3d-%{version}.tar.gz
@@ -50,7 +50,7 @@ Source0:      ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/Xaw3d-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, binutils, bison, flex
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, binutils, bison, flex, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -69,28 +69,15 @@ AutoReqProv:  no
 %build
     cd xc/lib/Xaw3d/
     %{l_shtool} mkdir -f -p -m 755 X11/Xaw3d
-    ( cd X11/Xaw3d; ln -s ../../*.h . ) || exit $?
+    ln -s *.h X11/Xaw3d/.
+
     PATH=$PATH:`%{l_prefix}/etc/rc --query x11_bindir`
-    %{l_shtool} subst \
-        -e 's;^#[ 	]*\(EXTRA_DEFINES.*\);\1;' \
-        -e 's;^#[ 	]*\(EXTRA_INCLUDES.*\);\1;' \
-        Imakefile
-    xmkmf
-    %{l_make} %{l_mflags -O} Makefiles
-    %{l_shtool} subst \
-        -e 's; -M mapfile;;g' \
-        -e 's;\(PICFLAGS =.*\) -Kpic\(.*\)$;\1\2;g' \
-        -e 's;\(CCOPTIONS =.*\) -Xc\(.*\)$;\1\2;g' \
-        -e 's;\(CCOPTIONS =.*\) -x.*\(.*\)$;\1\2;g' \
-        -e 's;\(CCOPTIONS =.*\) -x.*\(.*\)$;\1\2;g' \
-        -e 's;\(CCOPTIONS =.*\) -x.*\(.*\)$;\1\2;g' \
-        -e 's;\(CCOPTIONS =.*\) -x.*\(.*\)$;\1\2;g' \
-        Makefile
-    %{l_make} %{l_mflags -O} LD=ld
-    if [ ! -f libXaw3d.a ]; then
-        ar cr libXaw3d.a *.o
-        ranlib libXaw3d.a
-    fi
+    #   xmkmf -a
+    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
+    %{l_make} Makefiles
+    %{l_make} includes
+    %{l_make}
 
 %install
     rm -rf $RPM_BUILD_ROOT

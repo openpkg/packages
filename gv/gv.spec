@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.5.8
-Release:      20030717
+Release:      20030804
 
 #   list of sources
 Source0:      ftp://ftpthep.physik.uni-mainz.de/pub/gv/unix/gv-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       gv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, X11, xaw3d, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20030717, X11, xaw3d, ghostscript, gcc
 PreReq:       OpenPKG, openpkg >= 20030717, X11, xaw3d, ghostscript
 AutoReq:      no
 AutoReqProv:  no
@@ -78,7 +78,11 @@ AutoReqProv:  no
 
     #   generate Makefiles and build gv
     PATH=$PATH:`%{l_prefix}/etc/rc --query x11_bindir`
-    xmkmf -a
+    #   xmkmf -a
+    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
+    %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
+    %{l_make} includes
     %{l_make}
 
 %install
