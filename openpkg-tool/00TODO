@@ -1,0 +1,7 @@
+
+o missing locking while indexing
+o file:// URL scheme not understood
+o boolean condition parser/evaluator: does not accpet/understand "!="
+o boolean condition parser/evaluator: does not accept/understand values other than "yes"/"no"
+o multiple call results in different outputs (perhaps Perl 5.8.x hash randomization issue?)
+
