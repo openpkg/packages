@@ -31,7 +31,7 @@ Vendor:       Andrew Rogers et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Misc
-License:      GPL
+License:      Open Source
 Version:      4.7.1
 Release:      20030221
 
