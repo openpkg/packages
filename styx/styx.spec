@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      GPL
 Version:      1.5
-Release:      20030305
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.speculate.de/styx/styx-%{version}.tgz
@@ -42,8 +42,10 @@ Patch0:       styx.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  libiconv
+PreReq:       libiconv
 AutoReq:      no
 AutoReqProv:  no
 

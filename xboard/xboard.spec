@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
 Version:      4.2.6
-Release:      20030530
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/xboard/xboard-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      ftp://ftp.gnu.org/gnu/xboard/xboard-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030516, X11, xaw3d
+BuildPreReq:  OpenPKG, openpkg >= 20030516, X11
 PreReq:       OpenPKG, openpkg >= 20030516, X11
+BuildPreReq:  xaw3d
+PreReq:       xaw3d
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20030530
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/xfig.%{version}.code_only.tar.gz
@@ -43,8 +43,10 @@ Patch0:       xfig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030516, X11, make, gcc, zlib, jpeg, png, xpm, xaw3d
+BuildPreReq:  OpenPKG, openpkg >= 20030516, X11, make, gcc
 PreReq:       OpenPKG, openpkg >= 20030516, X11, transfig
+BuildPreReq:  zlib, jpeg, png, xpm, xaw3d
+PreReq:       zlib, jpeg, png, xpm, xaw3d
 AutoReq:      no
 AutoReqProv:  no
 

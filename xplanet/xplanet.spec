@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      0.94
-Release:      20021204
+Release:      20030707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/xplanet/xplanet-nomap-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/xplanet/xplanet-nomap-%
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, X11, gcc, freetype, jpeg, png, tiff
+BuildPreReq:  OpenPKG, openpkg >= 20021204, X11, gcc
 PreReq:       OpenPKG, openpkg >= 20021204, X11
+BuildPreReq:  freetype, jpeg, png, tiff
+PreReq:       freetype, jpeg, png, tiff
 AutoReq:      no
 AutoReqProv:  no
 

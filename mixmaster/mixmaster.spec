@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
 Version:      2.9.0
-Release:      20030328
+Release:      20030707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
@@ -43,8 +43,10 @@ Source0:      http://osdn.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, ncurses, zlib, pcre, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make
 PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  ncurses, zlib, pcre, openssl
+PreReq:       ncurses, zlib, pcre, openssl
 AutoReq:      no
 AutoReqProv:  no
 

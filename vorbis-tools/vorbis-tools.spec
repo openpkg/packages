@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      GPL
 Version:      %{V_tools}
-Release:      20030704
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.vorbis.com/files/%{V_whole}/unix/vorbis-tools-%{V_tools}.tar.gz
@@ -45,8 +45,10 @@ Source0:      http://www.vorbis.com/files/%{V_whole}/unix/vorbis-tools-%{V_tools
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, bison, vorbis-libs, curl, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, bison
 PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  vorbis-libs, curl, libiconv
+PreReq:       vorbis-libs, curl, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
