@@ -439,9 +439,10 @@ sed <`SOURCE rpmmacros` >$tmpdir/rpm.3 \
     -e "s;@NUSR@;$nusr;" \
     -e "s;@NGRP@;$ngrp;" \
     -e "s;@TAG@;$tag;" \
-    -e "s;^\\(%l_root_install *\\)@l_prefix@;\\1 $prefix;" \
-    -e "s;^\\(%l_root_rpm *\\)@l_prefix@;\\1 $RPM_BUILD_ROOT$prefix;" \
-    -e "s;@l_prefix@;$RPM_BUILD_ROOT$prefix;" \
+    -e "s;\\(%{l_prefix}/lib/openpkg/rpmtool\\);%{l_bash} \\1;g" \
+    -e "s;@l_prefix@;$RPM_BUILD_ROOT$prefix;g" \
+    -e "s;%l_prefix;%l_prefix_INTERNAL;g" \
+    -e "s;%{l_prefix};%{l_prefix_INTERNAL};g" \
     -e "s;^\\(%_specdir *\\).*;\\1 `pwd`;" \
     -e "s;^\\(%_sourcedir *\\).*;\\1 $distdir;" \
     -e "s;^\\(%_builddir *\\).*;\\1 $tmpdir;" \
@@ -450,6 +451,7 @@ sed <`SOURCE rpmmacros` >$tmpdir/rpm.3 \
     -e "s;@l_build_path@;/bin:/sbin:/usr/bin:/usr/sbin;g" \
     -e "s;@l_build_ldlp@;/usr/lib;g" \
     -e "s;@l_build_ulim@;:;g"
+echo "%l_prefix $prefix" >>$tmpdir/rpm.3
 
 #   use an own $HOME/.popt in order to make sure the "rpm"
 #   tool is able to execute its sub-tools "rpm<x>".
