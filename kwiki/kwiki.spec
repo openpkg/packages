@@ -61,7 +61,7 @@
 %define       V_kwiki_favorites             0.13
 %define       V_kwiki_guestbook             0.13
 %define       V_kwiki_htmlblocks            0.11
-%define       V_kwiki_livesearch            0.05
+%define       V_kwiki_livesearch            0.06
 %define       V_kwiki_pagetemplate          0.03
 %define       V_kwiki_email                 0.02
 %define       V_kwiki_formatter_pod         0.11
