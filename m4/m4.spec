@@ -33,11 +33,12 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      1.4o
-Release:      20030723
+Release:      20031006
 
 #   list of sources
 Source0:      ftp://ftp.seindal.dk/pub/rene/gnu/m4-%{version}.tar.gz
 Source1:      m4.1
+Patch0:       m4.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,9 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;/\(man_MANS =\).*;\1;' \
-        doc/Makefile.in
+    %patch -p0
 
 %build
     #   configure package
