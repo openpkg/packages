@@ -626,7 +626,7 @@ sub get_index ($$$) {
 
                     $rec->{OPTIONS} =
                         %options
-                        ? \%options
+                        ? { %options }
                         : parse_options($rec->{desc});
 
                     foreach (@provides) {
