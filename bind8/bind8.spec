@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      GPL
 Version:      8.3.4
-Release:      20030404
+Release:      20030408
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
@@ -113,9 +113,9 @@ Conflicts:    bind
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/sbin/irpd
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*          > /dev/null 2>&1 || true
-    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/*         > /dev/null 2>&1 || true
-    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/bind/* > /dev/null 2>&1 || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*          >/dev/null 2>&1 || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/*         >/dev/null 2>&1 || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/bind/* >/dev/null 2>&1 || true
 
     #   install manual pages
     ( cd doc/man

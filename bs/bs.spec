@@ -37,7 +37,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      GNU
 Version:      %{V_major}%{V_patch}
-Release:      20030406
+Release:      20030408
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
@@ -135,7 +135,7 @@ AutoReqProv:  no
         -e 's;@l_hostname@;${l_hostname};g' \
         -e 's;@l_domainame@;${l_domainname};g' \
         %{SOURCE bsapache.conf} \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/etc
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/bs/etc/
 
     #   install apache data
     %{l_shtool} mkdir -f -p -m 755 \
