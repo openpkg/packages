@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Security
 License:      Open Source
 Version:      1.1
-Release:      20020722
+Release:      20020729
 
 #   list of sources
 Source0:      http://www.psionic.com/downloads/portsentry-%{version}.tar.gz
@@ -92,7 +92,10 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE rc.portsentry} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/portsentry/portsentry.conf' \
+        '%config %{l_prefix}/etc/portsentry/portsentry.ignore'
 
 %files -f files
 
