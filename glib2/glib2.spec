@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_glib2_major  2.4
-%define       V_glib2_minor  1
+%define       V_glib2_minor  2
 
 #   package information
 Name:         glib2
@@ -38,13 +38,14 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20040501
+Release:      20040604
 
 #   package options
 %option       with_threads  no
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_glib2_major}/glib-%{version}.tar.gz
+Patch0:       glib2.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,6 +74,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n glib-%{version}
+    %patch -p0
     %{l_shtool} subst \
         -e 's;\$export_dynamic_flag_spec;;g' \
         -e 's;eval echo \\\\;eval echo ;' \
