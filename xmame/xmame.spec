@@ -32,12 +32,13 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
-Version:      0.66.2
-Release:      20030320
+Version:      0.67.1
+Release:      20030411
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
 Source1:      http://www.mame.net/zips/hsdat7.zip
+Patch0:       xmame.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,6 +55,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     os=""
