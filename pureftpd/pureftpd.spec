@@ -32,15 +32,15 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
-Version:      1.1.0
-Release:      20030724
+Version:      1.0.17a
+Release:      20031217
 
 #   package options
 %option       with_fsl  yes
 %option       with_pam  no
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/pureftpd/pure-ftpd-%{version}.tar.gz
+Source0:      ftp://ftp.pureftpd.org/pub/pure-ftpd/releases/pure-ftpd-%{version}.tar.gz
 Source1:      rc.pureftpd
 Source2:      fsl.pureftpd
 
