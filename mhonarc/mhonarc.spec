@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      2.6.8
-Release:      20040207
+Version:      2.6.9
+Release:      20040508
 
 #   list of sources
 Source0:      http://www.mhonarc.org/tar/MHonArc-%{version}.tar.gz
