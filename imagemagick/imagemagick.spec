@@ -24,7 +24,7 @@
 ##
 
 %define       V_major 5.4.7
-%define       V_minor 1
+%define       V_minor 4
 
 #   package information
 Name:         imagemagick
@@ -36,7 +36,7 @@ Distribution: OpenPKG [REL]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20020707
+Release:      20020711
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_major}-%{V_minor}.tar.gz
