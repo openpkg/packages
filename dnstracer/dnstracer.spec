@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      BSD
 Version:      1.7
-Release:      20030722
+Release:      20030728
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dnstracer-%{version}.tar.gz
@@ -57,12 +57,10 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    #   enable platform-specific patch
+    opts=""
     case "%{l_target}" in
-    solaris*) defs=""                      ;;
-    *)        defs="-DHAVE_GETHOSTBYNAME2" ;;
+        *-solaris* ) opts="--disable-ipv6" ;;
     esac
-
     ACLOCAL=true \
     AUTOCONF=true \
     AUTOMAKE=true \
@@ -70,7 +68,8 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        $opts
     %{l_make} %{l_mflags -O}
 
 %install
