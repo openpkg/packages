@@ -31,8 +31,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        DNS
 License:      ISC/BSD
-Version:      3.0rc12
-Release:      2
+Version:      3.0.1rc1
+Release:      0
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{version}.tar.gz
@@ -54,6 +54,7 @@ AutoReqProv:  no
     %setup -q -n dhcp-%{version}
 
 %build
+    PATH="%{l_prefix}/bin:$PATH"; export PATH
     ( echo 'CC           = %{l_cc}'
       echo 'CFLAGS       = %{l_cflags -O}'
       echo 'USERBINDIR   = %{l_prefix}/bin'
@@ -108,5 +109,5 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
+   rm -rf $RPM_BUILD_ROOT
 
