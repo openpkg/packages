@@ -26,6 +26,8 @@
 #   package versions
 %define       V_postfix      2.1.4
 %define       V_tls          0.8.18-2.1.3-0.9.7d
+%define       V_spf          2.1.3-4
+%define       V_srs          2.1.4-1
 %define       V_pflogsumm    1.1.0
 %define       V_whoson       2.0.0.2
 
@@ -40,12 +42,14 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20040629
+Release:      20040717
 
 #   package options
 %option       with_fsl       yes
 %option       with_ssl       no
 %option       with_sasl      no
+%option       with_spf       no
+%option       with_srs       no
 %option       with_mysql     no
 %option       with_ldap      no
 %option       with_whoson    no
@@ -61,6 +65,8 @@ Source5:      rc.postfix
 Patch0:       postfix.patch
 Patch1:       postfix.patch.pfls
 Patch2:       ftp://victor.teaser.fr/pub/lwa/postfix/postfix-%{V_whoson}-whoson.patch
+Patch3:       http://www.ipnet6.org/postfix/download/postfix-libspf2-%{V_spf}.patch
+Patch4:       http://www.libsrs2.org/patch/postfix-libsrs2-%{V_srs}.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -80,6 +86,14 @@ PreReq:       openssl
 %if "%{with_sasl}" == "yes"
 BuildPreReq:  sasl
 PreReq:       sasl
+%endif
+%if "%{with_spf}" == "yes"
+BuildPreReq:  libspf2
+PreReq:       libspf2
+%endif
+%if "%{with_srs}" == "yes"
+BuildPreReq:  libsrs2
+PreReq:       libsrs2
 %endif
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
@@ -124,6 +138,16 @@ Conflicts:    exim, sendmail, ssmtp
         url       = ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/
         regex     = pfixtls-([^-]+-[^-]+-[^-]+)\.tar\.gz
     }
+    prog postfix:spf = {
+        version   = %{V_spf}
+        url       = http://www.ipnet6.org/postfix/spf/
+        regex     = postfix-libspf2-(\d+\.\d+\.\d+(-\d+)?)\.patch
+    }
+    prog postfix:srs = {
+        version   = %{V_srs}
+        url       = http://www.libsrs2.org/download.html
+        regex     = postfix-libsrs2-(\d+\.\d+\.\d+(-\d+)?)\.patch
+    }
     prog postfix:pflogsumm = {
         version   = %{V_pflogsumm}
         url       = http://jimsun.linxnet.com/postfix_contrib.html
@@ -147,6 +171,20 @@ Conflicts:    exim, sendmail, ssmtp
     #   apply vendor SSL/TLS patch
 %if "%{with_ssl}" == "yes"
     %{l_patch} -p1 <pfixtls-%{V_tls}/pfixtls.diff
+%endif
+
+    #   apply vendor SPF/SRS patches
+%if "%{with_spf}" == "yes"
+    perl -e 'my $p = ""; $p .= $_ while (<STDIN>); $p =~ s/(default:)([\s+]*\})/$1 break; $2/sg; print $p;' \
+         <%{PATCH postfix-libspf2-%{V_spf}.patch} | %{l_patch} -p1
+%endif
+%if "%{with_srs}" == "yes"
+    perl -e 'my $p = ""; $p .= $_ while (<STDIN>); $p =~ s/diff\s+-Nur\s+[^\n]+src\/local\/Makefile\.in.+?\n(diff)/$1/s; print $p;' \
+         <%{PATCH postfix-libsrs2-%{V_srs}.patch} | %{l_patch} -p1
+    %{l_shtool} subst \
+         -e 's;\(local_expand\.c\);\1 srs.c;' \
+         -e 's;\(local_expand\.o\);\1 srs.o;' \
+         src/local/Makefile.in
 %endif
 
     #   apply OpenPKG patches
@@ -197,6 +235,13 @@ Conflicts:    exim, sendmail, ssmtp
 %if "%{with_ssl}" == "yes"
     CCARGS="$CCARGS -DHAS_SSL"
     AUXLIBS="$AUXLIBS -lssl -lcrypto"
+%endif
+%if "%{with_spf}" == "yes"
+    AUXLIBS="$AUXLIBS -lspf2"
+%endif
+%if "%{with_srs}" == "yes"
+    CCARGS="$CCARGS -DHAS_SRS"
+    AUXLIBS="$AUXLIBS -lsrs2"
 %endif
 %if "%{with_ldap}" == "yes"
     CCARGS="$CCARGS -DHAS_LDAP"
