@@ -24,7 +24,7 @@
 ##  
 
 #   versions of individual parts
-%define       V_term_readkey       2.16
+%define       V_term_readkey       2.18
 %define       V_term_inkey         1.02
 %define       V_term_size          0.2
 %define       V_term_query         2.0
@@ -41,7 +41,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
 Version:      20020117
-Release:      20020206
+Release:      20020226
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
