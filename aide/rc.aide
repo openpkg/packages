@@ -1,0 +1,23 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.aide -- Run-Commands
+##
+
+%config
+    aide_enable="yes"
+    aide_log_prolog="true"
+    aide_log_epilog="true"
+    aide_log_numfiles="10"
+    aide_log_minsize="1M"
+    aide_log_complevel="9"
+
+%daily -u @l_susr@
+    opServiceEnabled aide || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${aide_log_numfiles} -s${aide_log_minsize} -d \
+        -z${aide_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${aide_log_prolog}" \
+        -E "${aide_log_epilog}" \
+        @l_prefix@/var/aide/aide.log
