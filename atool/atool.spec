@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Archiver
 License:      GPL
-Version:      0.17.0
-Release:      20020415
+Version:      0.18.0
+Release:      20020703
 
 #   list of sources
 Source0:      http://www.student.lu.se/~nbi98oli/src/atool-%{version}.tar.gz
