@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20030521
+Release:      20030708
 
 #   package options
 %option       with_x11  no
@@ -121,7 +121,7 @@ AutoReqProv:  no
       done
     )
     %{l_shtool} subst \
-        -e "s;-L$RPM_BUILD_DIR[^ ]*;-L%{l_prefix}/lib;" \
+        -e "s;-L${RPM_BUILD_DIR};-L;" \
         $RPM_BUILD_ROOT%{l_prefix}/lib/tclConfig.sh
 
     #   install Tk (optional)
