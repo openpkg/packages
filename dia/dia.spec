@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_major 0.92
-%define       V_minor 2
+%define       V_major 0.93
+%define       V_minor pre1
 
 #   package information
 Name:         dia
@@ -37,11 +37,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Version:      %{V_major}%{V_minor}
+Release:      20040331
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{version}.tar.bz2
+Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{V_major}-%{V_minor}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,7 +77,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -n dia-%{V_major}-%{V_minor}
 
 %build
     %{l_shtool} subst \
@@ -115,6 +115,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/mime-info
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pixmaps
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/oaf
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
