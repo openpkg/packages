@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1.3.7
-Release:      20040608
+Version:      1.3.8
+Release:      20040727
 
 #   list of sources
 Source0:      http://papyrus.treshna.com/papyrus-%{version}.tar.gz
@@ -45,8 +45,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, gcc, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  glib, gettext, libiconv, libxml, libxslt
-PreReq:       glib, gettext, libiconv, libxml, libxslt
+BuildPreReq:  glib, gettext, libiconv, libxml, libxslt, libgda
+PreReq:       glib, gettext, libiconv, libxml, libxslt, libgda
 AutoReq:      no
 AutoReqProv:  no
 
