@@ -267,6 +267,7 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/inn/*' \
 %if "%{with_fsl}" == "yes"
         '%config %{l_prefix}/etc/fsl/fsl.inn' \
+        '%not %dir %{l_prefix}/etc/fsl' \
 %endif
         '%attr(4550,root,%{l_mgrp}) %{l_prefix}/bin/rnews' \
         '%attr(4755,root,%{l_mgrp}) %{l_prefix}/libexec/inn/inndstart' \
