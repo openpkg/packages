@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.7
-Release:      20021208
+Release:      20021219
 
 #   list of sources
 Source0:      ftp://ftp.proftpd.net/distrib/source/proftpd-%{version}.tar.bz2
@@ -50,8 +50,8 @@ Source4:      rc.proftpd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, make, ncurses
-PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20021204, ncurses, make
+PreReq:       OpenPKG, openpkg >= 20021204, ncurses
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM

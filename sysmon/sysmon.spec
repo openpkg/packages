@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.91.14
-Release:      20021018
+Release:      20021219
 
 #   list of sources
 Source0:      ftp://puck.nether.net/pub/jared/sysmon-%{version}.tar.gz
@@ -43,8 +43,8 @@ Source2:      rc.sysmon
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020826, openssl, flex, ncurses, MTA
-PreReq:       OpenPKG, openpkg >= 20020826, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20020826, ncurses, MTA, openssl, flex
+PreReq:       OpenPKG, openpkg >= 20020826, ncurses, MTA
 AutoReq:      no
 AutoReqProv:  no
 

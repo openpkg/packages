@@ -42,8 +42,8 @@ Source1:      todo.bashrc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, make, gcc, readline, ncurses
-PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20021204, ncurses, make, gcc, readline
+PreReq:       OpenPKG, openpkg >= 20021204, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
