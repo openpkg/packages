@@ -1,6 +1,6 @@
---- lib/auth_unix.c.orig	Wed Oct 22 20:50:12 2003
-+++ lib/auth_unix.c	Fri Jan 16 15:24:05 2004
-@@ -48,6 +48,7 @@
+--- lib/auth_unix.c.orig	2003-05-13 17:33:26.000000000 +0200
++++ lib/auth_unix.c	2003-10-08 10:29:55.000000000 +0200
+@@ -48,12 +48,133 @@
  #include <stdlib.h>
  #include <pwd.h>
  #include <grp.h>
@@ -8,8 +8,7 @@
  #include <ctype.h>
  #include <string.h>
  
-@@ -55,6 +56,126 @@
- #include "libcyr_cfg.h"
+ #include "auth.h"
  #include "xmalloc.h"
  
 +#ifdef __FreeBSD__
@@ -135,7 +134,7 @@
  const char *auth_method_desc = "unix";
  
  struct auth_state {
-@@ -144,6 +265,25 @@
+@@ -143,6 +264,25 @@
      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
  };
  
@@ -161,7 +160,7 @@
  /*
   * Convert 'identifier' into canonical form.
   * Returns a pointer to a static buffer containing the canonical form
-@@ -179,7 +319,7 @@
+@@ -185,7 +325,7 @@
       */
      
      if (!strncmp(retbuf, "group:", 6)) {
@@ -170,7 +169,7 @@
  	if (!grp) return 0;
  	strcpy(retbuf+6, grp->gr_name);
  	return retbuf;
-@@ -224,6 +364,7 @@
+@@ -228,6 +368,7 @@
      struct passwd *pwd;
      struct group *grp;
      char **mem;
@@ -178,10 +177,10 @@
  
      identifier = auth_canonifyid(identifier, 0);
      if (!identifier) return 0;
-@@ -240,20 +381,23 @@
+@@ -241,20 +382,23 @@
+     newstate->ngroups = 0;
+     newstate->group = (char **) 0;
  
-     pwd = getpwnam(identifier);
- 	
 -    setgrent();
 -    while ((grp = getgrent())) {
 -	for (mem = grp->gr_mem; *mem; mem++) {
