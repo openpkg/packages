@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040323
+Release:      20040324
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-lib-%{V_dist}.tar.gz
