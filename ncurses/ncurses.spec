@@ -73,7 +73,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20041010
+Release:      20041013
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -170,6 +170,7 @@ AutoReqProv:  no
         --disable-getcap-cache \
         --without-cxx-binding \
         --without-cxx \
+        --without-gpm \
         --enable-termcap \
         --disable-overwrite
     %{l_make} %{l_mflags}
