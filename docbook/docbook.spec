@@ -38,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      BSD
 Version:      4.2
-Release:      20021009
+Release:      20021012
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml}/docbook-xml-%{V_dtd_xml}.zip
@@ -118,7 +118,7 @@ AutoReqProv:  no
 
     #   install DocBook XSL Stylesheets (for XML)
     ( cd docbook-xsl-%{V_ss_xsl}
-      rm -f [A-Z]*
+      rm -f [A-UW-Z]*
       rm -rf extensions doc docsrc
       find . -name ChangeLog -print | xargs rm -f
       find . -name "*.bak" -print | xargs rm -f
@@ -130,7 +130,7 @@ AutoReqProv:  no
 
     #   install DocBook DSSSL Stylesheets (for SGML)
     ( cd docbook-dsssl-%{V_ss_dsssl}
-      rm -f [A-Z]*
+      rm -f [A-UW-Z]*
       rm -rf bin doc docsrc debian
       find . -name ChangeLog -print | xargs rm -f
       find . -name "*.bak" -print | xargs rm -f
