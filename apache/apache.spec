@@ -62,6 +62,11 @@ License:      ASF
 Version:      %{V_apache}
 Release:      20030210
 
+#   package options (suexec related)
+%option       with_suexec             yes
+%option       with_suexec_caller      %{l_nusr}
+%option       with_suexec_userdir     public_html
+
 #   package options (additionally used Apache modules; can be enabled without thinking)
 %option       with_mod_ssl            no
 %option       with_mod_perl           no
@@ -703,9 +708,13 @@ AutoReqProv:  no
           --libexecdir=%{l_prefix}/lib/apache \
           --datadir=%{l_prefix}/share/apache \
           --localstatedir=%{l_prefix}/var/apache \
+%if "%{with_suexec}" == "yes"
           --enable-suexec \
-          --suexec-caller=%{l_nusr} \
-          --suexec-userdir=.www \
+          --suexec-caller=%{with_suexec_caller} \
+          --suexec-userdir=%{with_suexec_userdir} \
+%else
+          --disable-suexec \
+%endif
           --enable-module=most \
           --with-perl=%{l_prefix}/bin/perl \
 %if "%{with_mod_ssl}" == "yes"
