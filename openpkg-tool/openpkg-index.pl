@@ -1,5 +1,5 @@
 ##
-##  openpkg-index -- create index from spec files
+##  openpkg-index.pl -- create index from spec files
 ##
 ##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
@@ -35,9 +35,10 @@ use vars qw/$opt_r $opt_p $opt_C $opt_o $opt_c $opt_i/;
 use FileHandle;
 use DirHandle;
 
-my $RPM = 'rpm';
-my $R2C = 'rpm2cpio';
-my $BZ  = 'bzip2 -9';
+my $l_prefix = "@l_prefix@";
+my $RPM = "$l_prefix/bin/rpm";
+my $R2C = "$l_prefix/bin/rpm2cpio";
+my $BZ  = "$l_prefix/lib/openpkg/bzip2 -9";
 
 #########################################################################
 

@@ -1,5 +1,5 @@
 ##
-##  openpkg-build -- create build scripts from package index
+##  openpkg-build.pl -- create build scripts from package index
 ##
 ##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
