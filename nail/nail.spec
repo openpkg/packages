@@ -26,18 +26,18 @@
 #   package information
 Name:         nail
 Summary:      A MIME-capable Berkeley Mail
-URL:          http://omnibus.ruf.uni-freiburg.de/~gritter/
+URL:          http://nail.berlios.de/
 Vendor:       BSD, Gunnar Ritter
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      BSD
-Version:      10.6
-Release:      20040207
+Version:      10.7
+Release:      20040320
 
 #   list of sources
-Source0:      http://omnibus.ruf.uni-freiburg.de/~gritter/archive/nail/nail-%{version}.tar.gz
+Source0:      http://nail.berlios.de/archive/nail-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,8 +60,8 @@ AutoReqProv:  no
 %track
     prog nail = {
         version   = %{version}
-        url       = http://omnibus.ruf.uni-freiburg.de/~gritter/
-        regex     = nail-(__VER__)\.tar\.gz
+        url       = http://nail.berlios.de/
+        regex     = nail-(__VER__)\.tar\.bz2
     }
 
 %prep
