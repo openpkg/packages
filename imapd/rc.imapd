@@ -5,37 +5,42 @@
 
 %config
     imapd_enable="$openpkg_rc_def"
-    imapd_cyrdel_file="@l_prefix@/var/imapd/cyrdeliver.log"
+    imapd_cyrdel_file="@l_prefix@/var/imapd/log/cyrdeliver.log"
     imapd_cyrdel_prolog="true"
     imapd_cyrdel_epilog="true"
     imapd_cyrdel_numfiles="10"
     imapd_cyrdel_minsize="1M"
     imapd_cyrdel_complevel="9"
-    imapd_imapd_file="@l_prefix@/var/imapd/imapd.log"
+    imapd_imapd_file="@l_prefix@/var/imapd/log/imapd.log"
     imapd_imapd_prolog="true"
     imapd_imapd_epilog="true"
     imapd_imapd_numfiles="10"
     imapd_imapd_minsize="1M"
     imapd_imapd_complevel="9"
-    imapd_lmtpd_file="@l_prefix@/var/imapd/lmtpd.log"
+    imapd_lmtpd_file="@l_prefix@/var/imapd/log/lmtpd.log"
     imapd_lmtpd_prolog="true"
     imapd_lmtpd_epilog="true"
     imapd_lmtpd_numfiles="10"
     imapd_lmtpd_minsize="1M"
     imapd_lmtpd_complevel="9"
-    imapd_master_file="@l_prefix@/var/imapd/master.log"
+    imapd_master_file="@l_prefix@/var/imapd/log/master.log"
     imapd_master_prolog="true"
     imapd_master_epilog="true"
     imapd_master_numfiles="10"
     imapd_master_minsize="1M"
     imapd_master_complevel="9"
-    imapd_popd_file="@l_prefix@/var/imapd/pop3d.log"
+    imapd_popd_file="@l_prefix@/var/imapd/log/pop3d.log"
     imapd_popd_prolog="true"
     imapd_popd_epilog="true"
     imapd_popd_numfiles="10"
     imapd_popd_minsize="1M"
     imapd_popd_complevel="9"
-    imapd_misc_file="@l_prefix@/var/imapd/misc.log"
+    imapd_cyr_db_file="/mail/var/imapd/log/cyr_db.log"
+    imapd_cyr_db_prolog="true"
+    imapd_cyr_db_epilog="true"
+    imapd_cyr_db_numfiles="10"
+    imapd_cyr_db_minsize="1M"
+    imapd_misc_file="@l_prefix@/var/imapd/log/misc.log"
     imapd_misc_prolog="true"
     imapd_misc_epilog="true"
     imapd_misc_numfiles="10"
@@ -120,6 +125,12 @@
         -P "${imapd_popd_prolog}" \
         -E "${imapd_popd_epilog}; echo 1 >$hintfile" \
         ${imapd_popd_file}
+    shtool rotate -f \
+        -n ${imapd_cyr_db_numfiles} -s ${imapd_cyr_db_minsize} -d \
+        -z ${imapd_cyr_db_complevel} -o mail-r -g mail-r -m 666 \
+        -P "${imapd_cyr_db_prolog}" \
+        -E "${imapd_cyr_db_epilog}; echo 1 >$hintfile" \
+        ${imapd_cyr_db_file}
     shtool rotate -f \
         -n ${imapd_misc_numfiles} -s ${imapd_misc_minsize} -d \
         -z ${imapd_misc_complevel} -o @l_rusr@ -g @l_rgrp@ -m 666 \
