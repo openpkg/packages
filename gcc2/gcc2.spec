@@ -33,12 +33,11 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      2.95.3
-Release:      20030317
+Release:      20030722
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
-Patch0:       gcc-2.95.3.patch-osf
-Patch1:       gcc-2.95.3.patch-freebsd
+Patch0:       gcc2.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,11 +54,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n gcc-%{version}
-    %patch0 -p0
-    %patch1 -p0
+    %patch -p0
     #   fix --with-local-prefix in advance
     find . -type f -print |\
-    xargs %{l_shtool} subst -v -s -e "s;/gcc-lib;/gcc2-lib;g"
+        xargs %{l_shtool} subst -v -s -e "s;/gcc-lib;/gcc2-lib;g"
 
 %build
     #   configure the package
