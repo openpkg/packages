@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD
 Version:      1.1p4
-Release:      20020614
+Release:      20020619
 
 #   list of sources
 Source0:      ftp://subzero.campus.luth.se/pub/spegla/spegla-%{version}.tar.gz
@@ -58,6 +58,9 @@ AutoReqProv:  no
 
 %description
     Spegla is fast mirroring tool for the File Transfer Protocol (FTP).
+
+    Options:
+    --define 'with_ipv6  %{with_ipv6}'
 
 %prep
     %setup -q

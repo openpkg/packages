@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.1.0
-Release:      20020315
+Release:      20020819
 
 #   list of sources
 Source0:      http://belnet.dl.sourceforge.net/sourceforge/pureftpd/pure-ftpd-%{version}.tar.gz
@@ -66,6 +66,8 @@ AutoReqProv:  no
     anti-warez system, bounded ports for passive downloads, FXP
     protocol, bandwidth throttling, ratios, LDAP, XML and HTML reports,
     support for external programs to post-process uploads and more.
+
+    Options: with_pam=%{with_pam}
 
 %prep
     %setup -q -n pure-ftpd-%{version}
