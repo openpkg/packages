@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        DNS
 License:      LGPL
-Version:      0.5.12
-Release:      20041204
+Version:      0.5.13
+Release:      20050129
 
 #   list of sources
 Source0:      http://josefsson.org/libidn/releases/libidn-%{version}.tar.gz
