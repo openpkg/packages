@@ -97,6 +97,16 @@ AutoReqProv:  no
         %{SOURCE local.cf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/spamassassin/
 
+    #   install tool manual pages
+    %{l_prefix}/bin/pod2man spamassassin >spamassassin.1
+    %{l_prefix}/bin/pod2man spamd/spamc.pod >spamc.1
+    %{l_prefix}/bin/pod2man spamd/spamd >spamd.1
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -m 644 \
+        spamassassin.1 spamc.1 spamd.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
