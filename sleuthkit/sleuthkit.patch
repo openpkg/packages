@@ -81,7 +81,7 @@ Index: src/mmtools/mm_tools.h
  #endif
  
 +/*
-+ * FreeBSD
++ * NetBSD
 + *
 + */
 +#if defined(NETBSD16)
