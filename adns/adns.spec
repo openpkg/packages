@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      GPL
 Version:      1.0
-Release:      20020828
+Release:      20030801
 
 #   list of sources
 Source0:      ftp://ftp.chiark.greenend.org.uk/users/ian/adns/adns-%{version}.tar.gz
@@ -59,6 +59,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;/etc/resolv-adns\.conf;%{l_prefix}/etc/adns/resolv.conf;g' \
+        src/setup.c
 
 %build
     CC="%{l_cc}" \
