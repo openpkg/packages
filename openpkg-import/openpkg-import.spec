@@ -45,7 +45,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20030908
 PreReq:       OpenPKG, openpkg >= 20030908
 AutoReq:      no
 AutoReqProv:  no
-%if "%{with_mta}" == "yes"
+%if "%{with_mta}" != "no"
 Provides:     MTA
 Conflicts:    exim, postfix, sendmail, ssmtp
 %endif
