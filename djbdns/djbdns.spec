@@ -128,9 +128,8 @@ AutoReqProv:  no
         %{SOURCE djbdnssetup} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin
     %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+        -e 's;@l_ruid@;%{l_ruid};g' \
+        -e 's;@l_rgid@;%{l_rgid};g' \
         %{SOURCE djbdnsrunsvc} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/djbdns/bin
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
