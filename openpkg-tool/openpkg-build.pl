@@ -403,11 +403,11 @@ sub depends2provides ($) {
 # convert parser output to dependency records
 #
 sub depend_list ($) {
-    my($deps) = @_;
-    foreach (@$deps) {
-        $_ = parse_depends($_);
+    my($dl) = @_;
+    foreach (@$dl) {
+        $_->{value} = parse_depends($_->{value});
     }
-    return $deps;
+    return $dl;
 }
 
 #
@@ -642,19 +642,22 @@ sub xel($) {
 }
 
 #
-# grep XML Bag against condition
-# return as flat list
+# convert conditional XML Bag into flat list
 #
-sub xwith ($$) {
-    my($bags,$with) = @_;
+sub xwith ($) {
+    my($bags) = @_;
     my($bag,$li,$el);
     my(@out);
 
     foreach $bag (@$bags) {
-        next unless conditional($bag->{'cond'}, $with);
         foreach $li (@{$bag->{'rdf:bag'}}) {
             $el = $li->{'resource'} || $li->{'rdf:li'};
-            push @out, @$el;
+            foreach (@$el) {
+                push @out, {
+                    cond   => $bag->{'cond'},
+                    value  => $_
+                };
+            }
         }
     }
 
@@ -662,18 +665,19 @@ sub xwith ($$) {
 }
 
 #
-# grep simple parser bag against condition
-# return as flat list
+# convert simple parser Bag into flat list
 #
-sub swith ($$$) {
-    my($bags,$name,$with) = @_;
+sub swith ($$) {
+    my($bags,$name) = @_;
     my($cond);
     my(@out);
 
     foreach $cond (keys %$bags) {
-        next unless conditional($cond, $with);
-        if (exists $bags->{$cond}->{$name}) {
-            push @out, @{$bags->{$cond}->{$name}};
+        foreach (@{$bags->{$cond}->{$name}}) {
+            push @out, {
+                cond  => $cond,
+                value => $_
+            };
         }
     }
 
@@ -686,8 +690,8 @@ sub goodpf ($$) {
     return $l =~ /(?:^|\s)\Q$p\E(?:\s|$)/;
 }
 
-sub simple_text_parser ($$$$$$) {
-    my($fh,$url,$with,$map,$pfmatch,$installed) = @_;
+sub simple_text_parser ($$$$$) {
+    my($fh,$url,$map,$pfmatch,$installed) = @_;
     my(@include);
 
     my($section);
@@ -698,7 +702,7 @@ sub simple_text_parser ($$$$$$) {
     my($rec);
     my($tag,$cond,$attrname,$attrval,$body);
     my($usecond);
-    my($options, $mywith);
+    my($options);
 
     print "# using simple text parser\n";
 
@@ -730,7 +734,7 @@ sub simple_text_parser ($$$$$$) {
 
         next unless defined $href;
 
-        ($tag,$cond,$attrname,$attrval,$body) = /
+        ($tag,$cond,$attrname,$attrval,$body) = m{
             <
             (\/?[\w:]+)
             \s*
@@ -740,7 +744,7 @@ sub simple_text_parser ($$$$$$) {
             (.*?)
             (?:<\/\1>)?
             $
-            /mx;
+            }mx;
 
         if ($tag eq 'Description') {
             $usecond = $cond;
@@ -837,14 +841,8 @@ sub simple_text_parser ($$$$$$) {
                     ? { %options }
                     : parse_options($desc);
 
-		$mywith = name_with($name, $with);
                 if ($options) {
                     my(@t) = get_targets($installed->{$name},sub { 1; });
-                    $mywith = combine_options(
-                        $options,
-                        @t ? get_with($t[0]) : undef,
-                        $mywith
-                    );
                 }
 
                 eval {
@@ -853,11 +851,11 @@ sub simple_text_parser ($$$$$$) {
                         name      => $name,
                         version   => $version,
                         release   => $release,
-                        depends   => depend_list(swith($bags,'bprereq',$mywith)),
-                        keeps     => depend_list(swith($bags,'prereq',$mywith)),
-                        conflicts => swith($bags,'conflicts',$mywith),
-                        source    => swith($bags,'source',$mywith),
-                        nosource  => swith($bags,'nosource',$mywith),
+                        depends   => depend_list(swith($bags,'bprereq')),
+                        keeps     => depend_list(swith($bags,'prereq')),
+                        conflicts => swith($bags,'conflicts'),
+                        source    => swith($bags,'source'),
+                        nosource  => swith($bags,'nosource'),
                         desc      => $desc,
                         platform  => $platform,
                         prefix    => $prefix,
@@ -881,14 +879,14 @@ sub simple_text_parser ($$$$$$) {
     return \@include;
 }
 
-sub xml_parser ($$$$$$) {
-    my($fh, $url, $with, $map, $pfmatch, $installed) = @_;
+sub xml_parser ($$$$$) {
+    my($fh, $url, $map, $pfmatch, $installed) = @_;
     my(@include);
 
     my($xml,$rep,$sub);
     my($provides,@provides,%options,$rec);
     my($href,$name,$version,$release,$desc);
-    my($options, $mywith);
+    my($options);
 
     print "# using XML parser\n";
 
@@ -937,14 +935,8 @@ sub xml_parser ($$$$$$) {
             ? { %options }
             : parse_options($desc);
 
-	$mywith = name_with($name, $with);
         if ($options) {
             my(@t) = get_targets($installed->{$name},sub { 1; });
-            $mywith = combine_options(
-                $options,
-                @t ? get_with($t[0]) : undef,
-                $mywith
-            );
         }
 
         eval {
@@ -955,11 +947,11 @@ sub xml_parser ($$$$$$) {
                 release   => $release,
                 platform  => xel($_->{'Platform'}),
                 prefix    => xel($_->{'Prefixes'}),
-                depends   => depend_list(xwith($_->{'BuildPreReq'}, $mywith)),
-                keeps     => depend_list(xwith($_->{'PreReq'}, $mywith)),
-                conflicts => xwith($_->{'Conflicts'}, $mywith),
-                source    => xwith($_->{'Source'}, $mywith),
-                nosource  => xwith($_->{'NoSource'}, $mywith),
+                depends   => depend_list(xwith($_->{'BuildPreReq'})),
+                keeps     => depend_list(xwith($_->{'PreReq'})),
+                conflicts => xwith($_->{'Conflicts'}),
+                source    => xwith($_->{'Source'}),
+                nosource  => xwith($_->{'NoSource'}),
                 desc      => $desc,
                 OPTIONS   => $options,
                 DEFOPTS   => { %$options }
@@ -1023,9 +1015,10 @@ sub open_index ($$) {
 # fetch index from file or URL
 # recursively fetch sub-indexes
 #
-sub get_index ($$$$$$) {
-    my($url,$fn,$with,$noxml,$pfmatch,$installed) = @_;
+sub get_index ($$$$$) {
+    my($url,$fn,$noxml,$pfmatch,$installed) = @_;
     my(%map,$include);
+    my($parser);
 
     open_index($url,$fn);
 
@@ -1036,13 +1029,8 @@ sub get_index ($$$$$$) {
         $noxml = 1 if $@;
     }
 
-    if ($noxml) {
-        $include = simple_text_parser(\*RFH, $url, $with,
-                                      \%map, $pfmatch, $installed);
-    } else {
-        $include = xml_parser(\*RFH, $url, $with,
-                              \%map, $pfmatch, $installed);
-    }
+    $parser = $noxml ? \&simple_text_parser : \&xml_parser;
+    $include = $parser->(\*RFH, $url, \%map, $pfmatch, $installed);
 
     close(RFH)
         or die "FATAL: an I/O error occured\n";
@@ -1054,7 +1042,7 @@ sub get_index ($$$$$$) {
     foreach (@$include) {
         my($submap);
         my($suburl,$subfn) = relurl($url,$fn,$_);
-        $submap = get_index($suburl,$subfn,$with,$noxml,$pfmatch,$installed);
+        $submap = get_index($suburl,$subfn,$noxml,$pfmatch,$installed);
         while (my($name,$vmap) = each %$submap) {
             while (my($vs,$recs) = each %$vmap) {
                 push @{$map{$name}->{$vs}}, @$recs;
@@ -1089,25 +1077,32 @@ sub get_targets ($$) {
 }
 
 #
+# check if target record describes a source package
+#
+sub is_source ($) {
+    my($t) = @_;
+    return !(defined $t->{'prefix'});
+}
+
+#
 # there can be multiple sources for a target release
 #
-sub chose_source ($$$$@) {
-    my($env, $name, $select, $vmap, @vers) = @_;
-    my(@recs,@nrecs,$rec,%nam);
+sub chose_source ($$$$$) {
+    my($env, $name, $select, $vmap, $cond) = @_;
+    my(@vers,@recs,@nrecs,$rec,%nam);
 
+    @vers = get_versions($vmap, sub { 1; });
     return unless @vers;
 
-    @recs = grep {
-                $env->{sourceonly} ? (
-                    !(defined $_->{'prefix'})
-                ) : (
-                    !(defined $_->{'prefix'}) || (
-                       defined $_->{'platform'} &&
-                       $_->{'platform'} eq $env->{config}->{platform} &&
-                       $_->{'prefix'} eq $env->{config}->{prefix}
-                    )
+    @recs = map { $_->[1] } grep {
+                my($v,$t) = @$_;
+                is_source($t) ||
+                ( !$env->{sourceonly} &&
+                  $t->{'platform'} eq $env->{config}->{platform} &&
+                  $t->{'prefix'} eq $env->{config}->{prefix} &&
+                  $cond->($v)
                 )
-            } map { @{$vmap->{$_}} } @vers;
+            } map { [ $_, @{$vmap->{$_}} ] } @vers;
     return unless @recs;
 
     if (defined $select) {
@@ -1190,52 +1185,90 @@ sub find_target ($$) {
 }
 
 #
-# see wether target has conflicts in map
+# lookup target in map
+#
+sub target_lookup ($$) {
+    my($target, $map) = @_;
+    my($vmap,$vers);
+
+    $vmap = $map->{$target->{name}};
+    return unless $vmap;
+    $vers = $vmap->{vs($target)};
+    return unless $vers && @$vers;
+    return $vers->[0];
+}
+
+#
+# retrieve conditional target attributes in map
+#
+sub target_attribute ($$$) {
+    my($target, $env, $attr) = @_;
+    my($with) = $env->{with};
+    my($name) = $target->{name};
+    my(@out);
+
+    return unless $target;
+
+    foreach (@{$target->{$attr}}) {
+        next unless conditional($_->{'cond'}, name_with($name, $with));
+        push @out, $_->{'value'};
+    }
+    return \@out;
+}
+
+#
+# see wether target has conflicts
 #
 sub target_conflicts ($$) {
-    my($target, $map) = @_;
-    my($t);
-
-    foreach (@{$target->{conflicts}}) {
-        $t = find_target($_, $map);
-        return $t if $t;
-    }
-
-    return;
+    my($target, $env) = @_;
+    return target_attribute($target, $env, 'conflicts');
 }
 
 #
-# retrieve build dependencies for target in map
+# retrieve build dependencies for target
 #
 sub target_depends ($$) {
-    my($target, $map) = @_;
-    my($vmap,$vers);
-
-    die "FATAL: ",vsn($target)," not in depend map\n"
-        unless
-        ( $vmap = $map->{$target->{name}} ) &&
-        ( defined $target->{version}      ) &&
-        ( $vers = $vmap->{vs($target)}    ) &&
-        @$vers;
-
-    return $vers->[0]->{depends};
+    my($target, $env) = @_;
+    return target_attribute($target, $env, 'depends');
 }
 
 #
-# retrieve runtime dependencies for target in map
+# retrieve runtime dependencies for target
 #
 sub target_keeps ($$) {
-    my($target, $map) = @_;
-    my($vmap,$vers);
+    my($target, $env) = @_;
+    return target_attribute($target, $env, 'keeps');
+}
 
-    die "FATAL: ",vsn($target)," not in keep map\n"
-        unless
-        ( $vmap = $map->{$target->{name}} ) &&
-        ( defined $target->{version}      ) &&
-        ( $vers = $vmap->{vs($target)}    ) &&
-        @$vers;
+#
+# retrieve source list for target
+#
+sub target_source ($$) {
+    my($target, $env) = @_;
+    return target_attribute($target, $env, 'source');
+}
 
-    return $vers->[0]->{keeps};
+#
+# retrieve nosource list for target
+#
+sub target_nosource ($$) {
+    my($target, $env) = @_;
+    return target_attribute($target, $env, 'nosource');
+}
+
+#
+# check wether target conflicts against map
+#
+sub target_has_conflicts ($$$) {
+    my($target, $map, $env) = @_;
+    my($conflicts, $t);
+
+    $conflicts = target_conflicts($target, $env);
+    foreach (@$conflicts) {
+        my($t) = find_target($_, $map);
+        return $t if $t;
+    }
+    return;
 }
 
 #
@@ -1291,23 +1324,39 @@ sub target_better ($$$) {
 }
 
 #
+# filter package options
+#
+sub filter_name_with ($$$) {
+    my($name, $with, $global) = @_;
+    my(@keys);
+
+    if ($global) {
+        push(@keys, grep { !/::/ } keys %$with);
+    }
+    push(@keys, grep { /::/ } keys %$with);
+
+    return {
+        map {
+            my($k) = $_;
+            $k !~ /::/ || $k =~ s/^\Q$name\E:://
+            ? ( $k => $with->{$_} )
+            : ( )
+        } @keys
+    };
+}
+
+#
 # filter out package relevant options
 #
 sub name_with ($$) {
-	my($name, $with) = @_;
-	my(@keys);
+    filter_name_with($_[0],$_[1],1);
+}
 
-	push(@keys, grep { !/::/ } keys %$with);
-	push(@keys, grep { /::/ } keys %$with);
-
-	return {
-		map {
-			my($k) = $_;
-			$k !~ /::/ || $k =~ s/^\Q$name\E:://
-			? ( $k => $with->{$_} )
-			: ( )
-		} @keys
-	};
+#
+# filter out package specific options
+#
+sub name_only_with ($$) {
+    filter_name_with($_[0],$_[1],0);
 }
 
 #
@@ -1354,10 +1403,29 @@ sub warn_about_options ($$$) {
     return unless defined $iwith;
     $with = name_with($target->{name}, $with);
     while (($k,$v) = each %$with) {
-	unless ($k =~ /^$c->{optreg}$/ || exists $iwith->{$k}) {
-        	print "# ATTENTION: $target->{name} ignores option '$k'\n";
-	}
+        unless ($k =~ /^$c->{optreg}$/ || exists $iwith->{$k}) {
+            print "# ATTENTION: $target->{name} ignores option '$k'\n";
+        }
     }
+}
+
+#
+# add dependency as build option
+#
+sub depend_option ($$$) {
+    my($target,$dep,$with) = @_;
+    my($pro) = depends2provides($dep);
+
+    return 1 unless defined $pro->{with};
+
+    my($opt) = $pro->{prefix}.'::'.$pro->{with};
+    my($val) = defined $pro->{version} ? $pro->{version} : 'yes';
+    if (defined $with->{$opt} && $with->{$opt} ne $val) {
+        return 0;
+    }
+    print "# ",vsn($target)," adds option $opt = $val\n";
+    $with->{$opt} = $val;
+    return 1;
 }
 
 ############################################################################
@@ -1432,7 +1500,7 @@ sub dep2target ($$) {
     # avoid repository packages that would install 'new' (i.e.
     # are not an upgrade of an existing package)
     #
-    $t = chose_source($env, $name, undef, $r, get_versions($r, $cond));
+    $t = chose_source($env, $name, undef, $r, $cond);
     if ($t) {
         if (!$tdef || (
             $why = target_better($env, $t, $env->{installed}) &&
@@ -1467,14 +1535,14 @@ sub make_dep ($$$$$$$) {
         return;
     }
 
-    if ($t = target_conflicts($target, $env->{installed})) {
+    if ($t = target_has_conflicts($target, $env->{installed}, $env)) {
         target_setstatus($target,'CONFLICT',4);
         push(@$clist,$target);
         print "# $target->{name} conflicts with ",vsn($t),"\n";
         return;
     }
 
-    if ($t = target_conflicts($target, $env->{built})) {
+    if ($t = target_has_conflicts($target, $env->{built}, $env)) {
         target_setstatus($target,'CONFLICT',4);
         push(@$clist,$target);
         print "# $target->{name} conflicts with ",vsn($t),"\n";
@@ -1525,8 +1593,12 @@ sub make_dep ($$$$$$$) {
     push(@{$env->{built}->{$target->{name}}->{vs($target)}}, $target);
     $target->{LIMBO} = 1;
 
-    $d = target_depends($target, $env->{repository});
-    $k = target_keeps($target, $env->{repository});
+    $d = target_depends(target_lookup($target, $env->{repository}), $env);
+    $k = target_keeps(target_lookup($target, $env->{repository}), $env);
+    join(';',map { $_->{name} } @$d),
+    ", ",
+    join(';',map { $_->{name} } @$k),
+    "\n";
 
     #
     # recurse over dependencies
@@ -1560,6 +1632,16 @@ sub make_dep ($$$$$$$) {
                 } else {
                     print "# $target->{name} requires ".vsn($t)." for $_\n";
                 }
+
+                unless (depend_option($t, $d{$_}, $env->{with})) {
+                    print "# $target->{name} has conflicting requirement\n";
+                    push(@{$env->{fatal}},vsn($target));
+                    target_setstatus($target,'UNDEF',4);
+                    push @$clist, $target;
+                    $conflict = 1;
+                    next;
+                }
+
                 push @deps, $t;
             } else {
                 print "# $target->{name} searches a frood called '$_'\n";
@@ -1583,8 +1665,8 @@ sub make_dep ($$$$$$$) {
     push(@$list, $target);
     $target->{LIMBO} = 0;
 
-    foreach (@{$target->{nosource}}) {
-        my($p) = $target->{source}->[$_];
+    foreach (@{target_nosource($target,$env)}) {
+        my($p) = target_source($target,$env)->[$_];
         $p =~ s/.*\///;
         print "# ATTENTION: unpackaged source $_: $p\n";
     }
@@ -1666,7 +1748,7 @@ sub search_pattern ($$) {
 sub build_list ($$) {
     my($pattern, $env) = @_;
     my(@goals,@targets,@keeps,@conflicts,@bonly,$t);
-    my($name,$select,$r,$i,@vers);
+    my($name,$select,$r,$i);
     my($todo,%keep);
 
     $todo = search_pattern($pattern, $env);
@@ -1689,16 +1771,12 @@ sub build_list ($$) {
         #
         #unless ($env->{upgrade}) {
         #    $i = $env->{installed}->{$name};
-        #    if (@vers = get_versions($i, sub { 1; })) {
-        #        $t = chose_source($env, $name, $select, $i, @vers);
-        #    }
+        #    $t = chose_source($env, $name, $select, $i, sub { 1; });
         #}
 
         unless ($t) {
             $r = $env->{repository}->{$name};
-            if (@vers = get_versions($r, sub { 1; })) {
-                $t = chose_source($env, $name, $select, $r, @vers);
-            }
+            $t = chose_source($env, $name, $select, $r, sub { 1; });
         }
 
         if ($t) {
@@ -1848,13 +1926,12 @@ sub find_proxy ($$) {
 # then map the result to --define command line arguments
 # suitable for rpm
 #
-sub make_defines ($$$$$) {
-    my($old, $new, $def, $c, $isgoal) = @_;
+sub make_defines ($$$$) {
+    my($old, $new, $def, $c) = @_;
     my($with);
 
     $old = {} unless $old;
     $def = {} unless $def;
-    $new = {} unless $isgoal;
 
     #
     # override old parameters with new parameters
@@ -1899,7 +1976,12 @@ sub print_list1 ($$$@$) {
     foreach (@$list) {
         $spkg = $_->{href};
         $bpkg = target2rpm($_, $c);
-	$mywith = name_with($_->{name},$with);
+
+    if ($_->{GOAL}) {
+        $mywith = name_with($_->{name},$with);
+    } else {
+        $mywith = name_only_with($_->{name},$with);
+    }
 
         #
         # rebuild binary package IF
@@ -1915,8 +1997,7 @@ sub print_list1 ($$$@$) {
             !target_suitable(binary_target($_, $bpkg),$mywith)) {
 
             $opt = make_defines($_->{OPTIONS}, $mywith,
-                                $_->{DEFOPTS}, $c,
-                                $_->{GOAL});
+                                $_->{DEFOPTS}, $c);
 
             #
             # proxy packages are rebuilt from their maste
@@ -2115,7 +2196,6 @@ $installed      = $opt_Z ? {} : get_installed();
 $repository     = get_index(
                     $url.'00INDEX.rdf',
                     $opt_f,
-                    ($opt_W ? undef : \%with),
                     $opt_X,
                     $config->{platform},
                     $installed);
@@ -2155,12 +2235,16 @@ if ($opt_L) {
         print_status($installed,{},$list,$bonly,$clist);
     } else {
         if (@{$env->{fatal}}) {
-            die "FATAL errors occured while building:\n",
+            die "FATAL: errors occured while building:\n",
                 join (',', @{$env->{fatal}}),
                 "\n";
         }
 
-        print_list1($list,$config,$opt_a || $opt_u || $opt_U,\%with,$opt_i);
+        print_list1($list,
+                    $config,
+                    $opt_a || $opt_u || $opt_U,
+                    $env->{with},
+                    $opt_i);
         print_list2($bonly,$config) unless $opt_K;
     }
 }
