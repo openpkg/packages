@@ -34,13 +34,14 @@ Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      1.2.4
-Release:      20050129
+Release:      20050308
 
 #   package options
 %option       with_ex  no
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/sa/sa-%{version}.tar.gz
+Patch0:       sa.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,6 +72,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
