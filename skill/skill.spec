@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      4.1
-Release:      20020426
+Release:      20030423
 
 #   list of sources
 Source0:      ftp://jaguar.cs.utah.edu/pub/skill/skill-%{version}.tgz
@@ -62,7 +62,7 @@ AutoReqProv:  no
         *-freebsd* ) OSTYPE="nbsd-44"; COPTS=""; LIBS="" ;;
         *-linux*   ) OSTYPE="linux-1"; COPTS=-O3; LIBS="-s -N"; ;;
         *-solaris* ) OSTYPE="sys-5r4"; COPTS="-DSYSV_REGEX"; LIBS="" ;;
-	*          ) echo "Platform %{l_target} still not supported." 1>&2; exit 1 ;;
+        *          ) echo "Platform %{l_target} still not supported." 1>&2; exit 1 ;;
     esac
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" OSTYPE="$OSTYPE" COPTS="$COPTS" LIBS="$LIBS"

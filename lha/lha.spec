@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Archiver
 License:      PD
 Version:      %{V_major}.%{V_minor}
-Release:      20030125
+Release:      20030423
 
 #   list of sources
 Source0:      http://www2m.biglobe.ne.jp/~dolphin/lha/prog/lha-%{V_major}%{V_minor}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
     OPTIMIZE="%{l_cflags -O} -DSUPPORT_LH7 -DMKSTEMP"
     MACHINE="-DSYSTIME_HAS_NO_TM -DEUC -DSYSV_SYSTEM_DIR -DMKTIME"
     %{l_make} %{l_mflags} \
-	   CC="$CC" OPTIMIZE="$OPTIMIZE" MACHINE="$MACHINE"
+       CC="$CC" OPTIMIZE="$OPTIMIZE" MACHINE="$MACHINE"
 
 %install
     rm -rf $RPM_BUILD_ROOT

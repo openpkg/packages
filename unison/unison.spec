@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      2.9.1
-Release:      20020504
+Release:      20030423
 
 #   list of sources
 Source0:      http://www.cis.upenn.edu/~bcpierce/unison/download/stable/unison-%{version}/src.tar.gz
@@ -64,12 +64,12 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-	    $RPM_BUILD_ROOT%{l_prefix}/bin \
-	    $RPM_BUILD_ROOT%{l_prefix}/share/unison
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/share/unison
     %{l_shtool} install -c -s -m 755 \
-	    unison $RPM_BUILD_ROOT%{l_prefix}/bin/
+        unison $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-	    %{SOURCE manual-beta.html} \
+        %{SOURCE manual-beta.html} \
         $RPM_BUILD_ROOT%{l_prefix}/share/unison/unison.html
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      QPL
 Version:      1.06
-Release:      20030406
+Release:      20030423
 
 #   list of sources
 Source0:      http://para.inria.fr/~maranget/hevea/distri/hevea-%{version}.tar.gz
@@ -70,8 +70,8 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-	    $RPM_BUILD_ROOT%{l_prefix}/bin \
-	    $RPM_BUILD_ROOT%{l_prefix}/share/hevea
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/share/hevea
     %{l_make} %{l_mflags -O} install \
         TARGET=opt CPP="%{l_cc} -E -P -x c" \
         BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \

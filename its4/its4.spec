@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Development
 License:      OSS-style
 Version:      1.1.1
-Release:      20030115
+Release:      20030423
 
 #   list of sources
 Source0:      http://www.cigital.com/its4/-NO-DIRECT-URL-/its4-%{version}.tgz
@@ -77,11 +77,11 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/its4 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
-	    its4 $RPM_BUILD_ROOT%{l_prefix}/bin/
+        its4 $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-	    vulns.i4d $RPM_BUILD_ROOT%{l_prefix}/share/its4/
+        vulns.i4d $RPM_BUILD_ROOT%{l_prefix}/share/its4/
     %{l_shtool} install -c -m 644 \
-	    docs/its4.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        docs/its4.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20030415
+Release:      20030423
 
 #   package options
 %option       with_pam     no
@@ -177,8 +177,8 @@ AutoReqProv:  no
 
     #   make sure the state directory exists
     %{l_shtool} mkdir -f -p -m 755 \
-	    $RPM_BUILD_ROOT%{l_prefix}/var/openssh \
-	    $RPM_BUILD_ROOT%{l_prefix}/var/openssh/empty
+        $RPM_BUILD_ROOT%{l_prefix}/var/openssh \
+        $RPM_BUILD_ROOT%{l_prefix}/var/openssh/empty
 
     #   install addons
     %{l_shtool} mkdir -f -p -m 755 \

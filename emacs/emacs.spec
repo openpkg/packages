@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
 Version:      21.3
-Release:      20030319
+Release:      20030423
 
 #   package options
 %option       with_x11       no
@@ -73,7 +73,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-	%patch -p0
+    %patch -p0
 
 %build
     %{l_shtool} subst \
