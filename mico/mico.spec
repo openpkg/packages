@@ -72,15 +72,16 @@ AutoReqProv:  no
     %patch -p1
 
 %build
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated" \
+    CC="%{l_cc}"
+    CXX="%{l_cxx}"
+    CFLAGS="%{l_cflags -O}"
+    CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated"
 %if "%{with_qt}" == "yes"
-    CXXFLAGS+="-I%{l_prefix}/include/qt" \
+    CXXFLAGS="$CXXFLAGS -I%{l_prefix}/include/qt"
 %endif
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags}"
+    LDFLAGS="%{l_ldflags}"
+    export CC CXX CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
     ./configure \
         --prefix=%{l_prefix} \
 %if "%{with_ssl}" == "yes"
