@@ -29,11 +29,11 @@ Summary:      GNU Midnight Commander
 URL:          http://www.ibiblio.org/mc/
 Vendor:       The GNOME Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      4.6.0
-Release:      20030409
+Release:      20030704
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/mc-%{version}.tar.gz

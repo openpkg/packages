@@ -29,11 +29,11 @@ Summary:      The New Hacker's Dictionary aka Jargon File
 URL:          http://www.catb.org/~esr/jargon/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        Misc
 License:      PD
 Version:      4.4.2
-Release:      20030522
+Release:      20030704
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/jargon/jargon-%{version}.tar.gz
