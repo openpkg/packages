@@ -115,6 +115,10 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         doc/xmame.6 $RPM_BUILD_ROOT%{l_prefix}/man/man6/xmame.6
 
+    #   install helper tool
+    %{l_shtool} install -c -s -m 755 \
+        xml2info $RPM_BUILD_ROOT%{l_prefix}/bin/xmame-xml2info
+
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s l_prefix} \
         %{SOURCE xmamerc} $RPM_BUILD_ROOT%{l_prefix}/etc/xmame/

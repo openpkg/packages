@@ -2,6 +2,10 @@
 ##  xmamerc
 ##
 
+cheat_file        @l_prefix@/etc/xmame/cheat.dat
+hiscore_file      @l_prefix@/etc/xmame/hiscore.dat
+history_file      @l_prefix@/etc/xmame/history.dat
+
 rompath           @l_prefix@/share/xmame
 hiscore_directory @l_prefix@/var/xmame
 
