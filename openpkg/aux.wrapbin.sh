@@ -114,14 +114,14 @@ else
 fi
 
 #   extract installation files
-uudecode $f
+uudecode $f || exit 1
 cat $tgz | (cd $prefix; tar x${v}f -)
 rm -f $tgz >/dev/null 2>&1
 if [ ".$cusr" = .root ]; then
     ( cd $prefix || exit 1
       chown -R -h $musr . >/dev/null 2>&1 || true
       chgrp -R -h $mgrp . >/dev/null 2>&1 || true
-    )
+    ) || exit 1
 fi
 echo "$0: installation done."
 

@@ -78,7 +78,7 @@ fi
 
 #   extract the tarball
 echo "$me: extracting to $dir..."
-uudecode $me
+uudecode $me || exit 1
 rm -rf $dir >/dev/null 2>&1
 mkdir $dir || exit 1
 cat $tgz | (cd $dir; tar x${v}f - 2>/dev/null)
@@ -86,7 +86,7 @@ if [ ".$cusr" = .root ]; then
     ( cd $dir 
       chown -R -h $cusr . >/dev/null 2>&1 || true
       chgrp -R -h $cgrp . >/dev/null 2>&1 || true
-    )
+    ) || exit 1
 fi
 echo "$me: extraction done."
 
