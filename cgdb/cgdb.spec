@@ -34,10 +34,10 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      0.5.0
-Release:      20040716
+Release:      20040728
 
 #   list of sources
-Source0:      http://unc.dl.sourceforge.net/cgdb/cgdb-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/cgdb/cgdb-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

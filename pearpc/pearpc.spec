@@ -34,13 +34,13 @@ Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      0.2.0
-Release:      20040726
+Release:      20040728
 
 #   package options
 %option       with_x11  yes
 
 #   list of sources
-Source0:      http://unc.dl.sourceforge.net/pearpc/pearpc-%{version}.tar.bz2
+Source0:      http://osdn.dl.sourceforge.net/pearpc/pearpc-%{version}.tar.bz2
 Patch0:       pearpc.patch
 
 #   build information
