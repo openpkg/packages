@@ -51,3 +51,18 @@ Index: os/os_open.c
  	if (LF_ISSET(DB_OSO_DIRECT))
  		oflags |= O_DIRECT;
  #endif
++---------------------------------------------------------------------------
+| The api_java documentation is not part of the standard distribution.
++---------------------------------------------------------------------------
+Index: dist/Makefile.in
+--- dist/Makefile.in.orig	2003-10-16 21:21:02.000000000 +0200
++++ dist/Makefile.in	2003-11-27 10:10:36.000000000 +0100
+@@ -846,7 +846,7 @@
+ 	done)
+ 
+ DOCLIST=\
+-	api_c api_cxx api_java api_tcl images index.html java ref \
++	api_c api_cxx api_tcl images index.html java ref \
+ 	reftoc.html sleepycat utility
+ install_docs:
+ 	@echo "Installing documentation: $(DESTDIR)$(docdir) ..."

@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_version  4.1.25
-%define       V_revision 1
+%define       V_version  4.2.50
+%define       V_revision 0
 
 #   package information
 Name:         db
@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20030915
+Release:      20031127
 
 #   package options
 %option       with_compat no
@@ -45,8 +45,7 @@ Release:      20030915
 
 #   list of sources
 Source0:      http://www.sleepycat.com/update/snapshot/db-%{V_version}.tar.gz
-Patch0:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.1
-Patch1:       db.patch
+Patch0:       db.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,7 +67,6 @@ AutoReqProv:  no
 %prep
     %setup -q -n db-%{V_version}
     %patch0 -p0
-    %patch1 -p0
 
 %build
     mutex="no"
@@ -105,6 +103,7 @@ AutoReqProv:  no
           prefix=$RPM_BUILD_ROOT%{l_prefix} \
     ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/docs
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libdb-[0-9]*.a
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 %if "%{with_compat}" == "no"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db_185.h
