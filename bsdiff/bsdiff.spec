@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Utility
 License:      BSD Protection License
-Version:      4.1
-Release:      20040220
+Version:      4.2
+Release:      20040712
 
 #   list of sources
 Source0:      http://www.daemonology.net/bsdiff/bsdiff-%{version}.tar.gz
