@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20041014
+Release:      20041015
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/GConf/%{V_major}/GConf-%{version}.tar.bz2
@@ -47,7 +47,7 @@ Patch0:       gconf.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  glib, gtk, orbit2, libxml
 PreReq:       glib, gtk, orbit2, libxml
