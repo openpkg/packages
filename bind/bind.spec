@@ -33,17 +33,18 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      9.2.1
-Release:      20021111
+Release:      20021203
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{version}/bind-%{version}.tar.gz
 Source2:      db.root
 Source3:      db.root.sh
 Source4:      db.localhost
-Source5:      db.127.0.0
-Source6:      named.conf
-Source7:      rndc.conf
-Source8:      rc.bind
+Source5:      db.localhost.ipv4
+Source6:      db.localhost.ipv6
+Source7:      named.conf
+Source8:      rndc.conf
+Source9:      rc.bind
 
 #   build information
 Prefix:       %{l_prefix}
@@ -118,8 +119,9 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/bind/named.db
     %{l_shtool} install -c -m 644 \
-        %{SOURCE db.127.0.0} \
         %{SOURCE db.localhost} \
+        %{SOURCE db.localhost.ipv4} \
+        %{SOURCE db.localhost.ipv6} \
         %{SOURCE db.root} \
         %{SOURCE db.root.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/bind/named.db/

@@ -1,9 +1,8 @@
 ;
-;   db.127.0.0 -- zonefile for the reverse mapping of the loopback network
+;   db.localhost.ipv6 -- zonefile for the IPv6 reverse mapping of the loopback network
 ;
 
-$ORIGIN 0.0.127.in-addr.arpa.
-$TTL    86400       ; = 1D
+$TTL    86400
 
 @       IN  SOA     localhost. root.localhost. (
                         2001010101 ; SERIAL
@@ -14,5 +13,5 @@ $TTL    86400       ; = 1D
                     )
     
         IN  NS      @
-1       IN  PTR     localhost.
+        IN  PTR     localhost.
 

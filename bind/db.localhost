@@ -2,8 +2,7 @@
 ;   db.localhost -- zonefile for the forward mapping of the loopback network
 ;
 
-$ORIGIN localhost.
-$TTL    86400       ; = 1D
+$TTL    86400
 
 @       IN  SOA     localhost. root.localhost. (
                             2001010101 ; SERIAL
