@@ -37,16 +37,17 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20030510
+Release:      20030512
 
 #   build options
-%option       with_gui    yes
+%option       with_gui    no
 %option       with_win32  yes
 
 #   list of sources
 Source0:      ftp://ftp.mplayerhq.hu/MPlayer/releases/MPlayer-%{V_mplayer}.tar.bz2
 Source1:      ftp://ftp.mplayerhq.hu/MPlayer/releases/fonts/font-arial-iso-8859-1.tar.bz2
 Source2:      ftp://ftp.mplayerhq.hu/MPlayer/releases/codecs/win32codecs.tar.bz2
+Source3:      ftp://ftp.mplayerhq.hu/MPlayer/releases/codecs/qt5dlls.tar.bz2
 Source4:      ftp://ftp.mplayerhq.hu/MPlayer/Skin/Blue-%{V_blue}.tar.bz2
 Patch0:       mplayer.patch
 
@@ -93,6 +94,7 @@ AutoReqProv:  no
 %if "%{with_win32}" == "yes"
         --with-win32libdir=%{l_prefix}/libexec/mplayer/win32codecs \
         --enable-win32 \
+        --enable-qtx-codecs \
 %else
         --disable-win32 \
 %endif
@@ -184,11 +186,13 @@ AutoReqProv:  no
     cp -f font-arial-24-iso-8859-1/* $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/font/
 
 %if "%{with_win32}" == "yes"
-    #   install win32 codecs
+    #   install win32 and quicktime codecs
     ( %{l_shtool} mkdir -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/libexec/mplayer
       cd $RPM_BUILD_ROOT%{l_prefix}/libexec/mplayer
       %{l_bzip2} -dc %{SOURCE win32codecs.tar.bz2} | %{l_tar} -xvf -
     )
+    %{l_bzip2} -dc %{SOURCE qt5dlls.tar.bz2} | %{l_tar} -xvf -
+    mv -f qt5dlls/* $RPM_BUILD_ROOT%{l_prefix}/libexec/mplayer/win32codecs/
 %endif
 
     #   determine installation files
