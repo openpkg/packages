@@ -114,12 +114,18 @@ AutoReqProv:  no
         %{SOURCE rc.tomcat} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
+    #   reach config files through etc
+    ln -s \
+        %{l_prefix}/var/tomcat/conf \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/tomcat
+
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/log' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/work' \
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/webapps' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/conf' \
-        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/webapps'
+        '%config %attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/conf/*' \
 
 %files -f files
 
