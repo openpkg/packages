@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.3.13
-Release:      20030114
+Release:      20030115
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, openldap, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20021230, openldap, openssl, gcc
 PreReq:       OpenPKG, openpkg >= 20021230
 AutoReq:      no
 AutoReqProv:  no
@@ -58,11 +58,15 @@ AutoReqProv:  no
     touch * */* # fix timestamps
 
 %build
+    libs=""
+    case "%l_target}" in
+        *-solaris* ) libs="-lsocket -lnsl" ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="-I%{l_prefix}/include" \
     LDFLAGS="-L%{l_prefix}/lib" \
-    LIBS="-lldap -llber -lssl -lcrypto" \
+    LIBS="-lldap -llber -lssl -lcrypto $libs" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/cpu
