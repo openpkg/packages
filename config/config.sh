@@ -40,6 +40,7 @@ case "$cmd" in
         fi
         if [ -f $dir/config.guess ]; then
             echo "updating $dir/config.guess"
+            chmod u+w $dir/config.guess
         else
             echo "creating $dir/config.guess"
         fi
@@ -47,6 +48,7 @@ case "$cmd" in
         chmod a+x $dir/config.guess
         if [ -f $dir/config.sub ]; then
             echo "updating $dir/config.sub"
+            chmod u+w $dir/config.sub
         else
             echo "creating $dir/config.sub"
         fi
