@@ -70,7 +70,7 @@ AutoReqProv:  no
         --install %{l_prefix}/bin/install \
         --release \
         --english-only \
-        --static $opt
+        $opt
     %{l_make} %{l_mflags -O}
 
 %install
