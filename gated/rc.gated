@@ -5,6 +5,11 @@
 
 %config
     gated_enable="yes"
+    gated_log_prolog="true"
+    gated_log_epilog="true"
+    gated_log_numfiles="10"
+    gated_log_minsize="1M"
+    gated_log_complevel="9"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled gated || exit 0
@@ -17,4 +22,15 @@
 %restart -u @l_susr@
     opServiceEnabled gated || exit 0
     @l_prefix@/sbin/gdc restart
+
+%daily -u @l_susr@
+    opServiceEnabled gated || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${gated_log_numfiles} -s${gated_log_minsize} -d \
+        -z${gated_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${gated_log_prolog}" \
+        -E "${gated_log_epilog}" \
+        @l_prefix@/var/gated/gated.log
 
