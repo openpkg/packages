@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Algorithm
 License:      GPL
-Version:      4.4
-Release:      20040702
+Version:      4.5
+Release:      20040719
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/glpk/glpk-%{version}.tar.gz
