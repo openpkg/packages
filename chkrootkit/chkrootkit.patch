@@ -1,8 +1,8 @@
 Index: Makefile
---- Makefile.orig	2003-12-26 22:34:10.000000000 +0100
-+++ Makefile	2003-12-29 12:54:02.000000000 +0100
-@@ -34,31 +34,31 @@
- sense: chklastlog chkwtmp ifpromisc chkproc chkdirs check_wtmpx strings-static
+--- Makefile.orig	2005-02-22 00:13:55 +0100
++++ Makefile	2005-02-22 20:59:42 +0100
+@@ -34,36 +34,36 @@
+ sense: chklastlog chkwtmp ifpromisc chkproc chkdirs check_wtmpx strings-static chkutmp
  
  chklastlog:   chklastlog.c
 -	${CC} ${CFLAGS} -o $@ chklastlog.c
@@ -15,34 +15,40 @@ Index: Makefile
  	@strip $@
  
  ifpromisc:   ifpromisc.c
--	${CC} ${CFLAGS} ${LDFLAGS} -o $@ ifpromisc.c
-+	${CC} ${CFLAGS} ${LDFLAGS} -o $@ ifpromisc.c ${LIBS}
+-	${CC} ${CFLAGS} ${LDFLAGS}  -D_FILE_OFFSET_BITS=64 -o $@ ifpromisc.c
++	${CC} ${CFLAGS} ${LDFLAGS}  -D_FILE_OFFSET_BITS=64 -o $@ ifpromisc.c ${LIBS}
  	@strip $@
  
  chkproc:   chkproc.c
 -	${CC} ${LDFLAGS} -o $@ chkproc.c
-+	${CC} ${LDFLAGS} ${LDFLAGS} -o $@ chkproc.c ${LIBS}
++	${CC} ${CFLAGS} ${LDFLAGS} -o $@ chkproc.c ${LIBS}
  	@strip $@
  
  chkdirs:   chkdirs.c
 -	${CC} ${LDFLAGS} -o $@ chkdirs.c
-+	${CC} ${LDFLAGS} ${LDFLAGS} -o $@ chkdirs.c ${LIBS}
++	${CC} ${CFLAGS} ${LDFLAGS} -o $@ chkdirs.c ${LIBS}
  	@strip $@
  
  check_wtmpx:   check_wtmpx.c
 -	${CC} ${LDFLAGS} -o $@ check_wtmpx.c
-+	${CC} ${LDFLAGS} ${LDFLAGS} -o $@ check_wtmpx.c ${LIBS}
++	${CC} ${CFLAGS} ${LDFLAGS} -o $@ check_wtmpx.c ${LIBS}
  	@strip $@
+ 
+ chkutmp:   chkutmp.c
+-	${CC} ${LDFLAGS} -o $@ chkutmp.c
++	${CC} ${CFLAGS} ${LDFLAGS} -o $@ chkutmp.c ${LIBS}
+ 	@strip $@
+ 
  
  strings-static:   strings.c
 -	${CC} ${STATIC} ${LDFLAGS} -o $@ strings.c
-+	${CC} ${STATIC} ${LDFLAGS} -o $@ strings.c ${LIBS}
++	${CC} ${CFLAGS} ${STATIC} ${LDFLAGS} -o $@ strings.c ${LIBS}
  	@strip $@
  
  clean:
 Index: chkdirs.c
---- chkdirs.c.orig	2003-12-26 19:27:10.000000000 +0100
-+++ chkdirs.c	2003-12-29 12:52:49.000000000 +0100
+--- chkdirs.c.orig	2004-09-06 21:24:56 +0200
++++ chkdirs.c	2005-02-22 20:58:05 +0100
 @@ -41,6 +41,14 @@
  #define NAME_MAX        PATH_MAX
  #endif
