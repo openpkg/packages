@@ -5,6 +5,7 @@
 
 %config
     drac_enable="$openpkg_rc_def"
+    drac_flags=""
     drac_log_prolog="true"
     drac_log_epilog="true"
     drac_log_numfiles="10"
@@ -29,7 +30,7 @@
 %start -u @l_susr@
     rcService drac enable yes || exit 0
     rcService drac active yes && exit 0
-    ( nohup @l_prefix@/sbin/dracd </dev/null >/dev/null 2>&1 &
+    ( nohup @l_prefix@/sbin/dracd $drac_flags </dev/null >/dev/null 2>&1 &
       echo "$!" >$drac_pidfile
     ) >/dev/null 2>&1
 
