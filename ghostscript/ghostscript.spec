@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20040604
+Release:      20040630
 
 #   package options
 %option       with_x11     yes
@@ -109,10 +109,10 @@ AutoReqProv:  no
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
     %setup -q -T -D -a 5
-    %patch -p0 -d ghostscript-%{version}
     mv jpeg-%{V_jpeg}  ghostscript-%{version}/jpeg
     mv libpng-%{V_png} ghostscript-%{version}/libpng
     mv zlib-%{V_zlib}  ghostscript-%{version}/zlib
+    %patch -p0 -d ghostscript-%{version}
 
 %build
     mtcflags=""
