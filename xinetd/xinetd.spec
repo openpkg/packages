@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      2.3.12
-Release:      20040126
+Version:      2.3.13
+Release:      20040202
 
 #   list of sources
 Source0:      http://www.xinetd.org/xinetd-%{version}.tar.gz
