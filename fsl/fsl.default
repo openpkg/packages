@@ -15,7 +15,7 @@ map info    info;
 map debug   debug;
 
 #   default logging specification
-indent default q{
+ident default q{
     debug: 
     prefix(
       prefix="%%b %%d %%H:%%M:%%S <%%L> [%%P]: ", 
