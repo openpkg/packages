@@ -39,19 +39,19 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040725
+%define       V_openpkg  20040804
 
 #   the used software versions
 %define       V_rpm      4.2.1
 %define       V_zlib     1.2.1
 %define       V_bzip2    1.0.2
-%define       V_beecrypt 3.1.0
+%define       V_beecrypt 4.0.0
 %define       V_curl     7.12.0
 %define       V_make     3.80
 %define       V_gzip     1.3.5
 %define       V_patch    2.5.9
 %define       V_tar      1.14
-%define       V_bash     2.05b
+%define       V_bash     3.0
 %define       V_uuid     1.0.1
 
 #   package information
@@ -521,6 +521,11 @@ Provides:     OpenPKG
           -e 's;^[ 	][ 	]*#;#;' \
           aes.c base64.c blowfish.c entropy.c fips186.c fips186.h md5.c \
           md5.h mp.c mtprng.c mtprng.h sha1.c sha1.h sha256.c sha256.h timestamp.c
+      sh $shtool subst \
+         -e 's;cppglue\.lo;;g' \
+         -e 's;cppglue\.cxx;;g' \
+         -e '/^CXX = /s;@CXX@;@CC@;g' \
+         Makefile.in
     ) || exit $?
 
     #   display verbosity header
@@ -656,16 +661,20 @@ Provides:     OpenPKG
       ( echo 'ac_cv_have_dev_dsp=no'
         echo 'ac_cv_have_dev_audio=no'
         echo 'ac_cv_func_gettimeofday=yes'
+        echo 'bc_cv_as_noexecstack=no'
       ) >config.cache
       CC="${l_cc}" \
       CFLAGS="-O" \
       ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --disable-threads \
-        --disable-shared \
+        --without-cplusplus \
+        --without-java \
+        --without-python \
         --with-cpu=none \
-        --with-arch=none
+        --with-arch=none \
+        --disable-threads \
+        --disable-shared
       ${l_make} || exit $?
       cp .libs/libbeecrypt.a .
     ) || exit $?
@@ -727,6 +736,14 @@ Provides:     OpenPKG
       LDFLAGS="-L$br/zlib-%{V_zlib} -L$br/bzip2-%{V_bzip2} -L$br/beecrypt-%{V_beecrypt}"
       LIBS="$LDFLAGS -lz -lbz2 -lbeecrypt"
       export CC CPPFLAGS CFLAGS LDFLAGS LIBS
+
+      #   adjust for BeeCrypt 4.0
+      sh $shtool subst \
+          -e 's;beecrypt\.api\.h;beecrypt.h;g' \
+          rpmio/rpmio_internal.h
+      sh $shtool subst \
+          -e 's;\(rsavrfy(\)\(&dig->rsa_pk\);\1\2.n, \2.e;g' \
+          lib/signature.c
 
       #   configure the package
       sh ./configure \
