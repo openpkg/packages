@@ -41,7 +41,7 @@ Index: perl/sieve/lib/isieve.c
 +++ perl/sieve/lib/isieve.c	2004-02-02 20:01:21.000000000 +0100
 @@ -41,9 +41,7 @@
  
- /* $Id: imapd.patch,v 1.9 2004/03/10 21:26:17 thl Exp $ */
+ /* $Id: imapd.patch,v 1.10 2004/03/28 21:30:58 thl Exp $ */
  
 -#ifdef HAVE_CONFIG_H
 -#include <config.h>
@@ -76,3 +76,19 @@ Index: perl/sieve/Makefile.in
  			fi; \
  			$(MAKE) $(MFLAGS) DESTDIR=$(DESTDIR) all) || exit 1; \
  	done
+Index: imap/mboxname.c
+--- imap/mboxname.c.orig	2004-03-17 10:03:40.000000000 +0200
++++ imap/mboxname.c	2004-03-17 10:03:40.000000000 +0200
+@@ -129,7 +129,11 @@
+ 		domainlen = strlen(result);
+ 	    }
+ 	}
++#ifdef ATVDOM /* allow '@' being a regular character in mboxname even when using virtual domains */
++	else if ((cp = strrchr(name, '@'))) {
++#else
+ 	if ((cp = strrchr(name, '@'))) {
++#endif /* ATVDOM */
+ 	    /* mailbox specified as mbox@domain */
+ 	    namelen = cp - name;
+ 
+

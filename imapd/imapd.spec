@@ -34,12 +34,12 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      2.2.3
-Release:      20040317
+Release:      20040328
 
 #   package options
 %option       with_fsl    yes
 %option       with_group  no
-%option       with_ignmad no
+%option       with_atvdom no
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
@@ -136,8 +136,8 @@ AutoReqProv:  no
 
 %build
     cflags="%{l_cppflags}"
-%if "%{with_ignmad}" == "yes"
-    cflags="$cflags -DIGNMAD=yes"
+%if "%{with_atvdom}" == "yes"
+    cflags="$cflags -DATVDOM=yes"
 %endif
     ldflags="%{l_ldflags} %{l_fsl_ldflags}"
     case "%{l_platform -t}" in
