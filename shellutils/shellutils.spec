@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Utility
 License:      GPL
-Version:      2.0.14
-Release:      20020805
+Version:      2.0.15
+Release:      20020809
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/fetish/sh-utils-%{version}.tar.gz
