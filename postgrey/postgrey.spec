@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.8
+Version:      1.9
 Release:      20040625
 
 #   list of sources
