@@ -33,10 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      LGPL
 Version:      1.8.3
-Release:      20030211
+Release:      20030213
 
 #   package options
-%option       with_ndbm  no
+%option       with_ndbm    no
+%option       with_nofsync no
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdbm/gdbm-%{version}.tar.gz
@@ -59,6 +60,9 @@ AutoReqProv:  no
 %build
 %if "%{with_ndbm}" == "yes"
     %{l_shtool} subst -e 's;libgdbm_compat;libndbm;g' Makefile.in
+%endif
+%if "%{with_nofsync}" == "yes"
+    %{l_shtool} subst -e 's;fsync;if (!dbf->fast_write) fsync;g' gdbmclose.c
 %endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
