@@ -1,0 +1,16 @@
+Index: rsvg-paint-server.c
+--- rsvg-paint-server.c.orig	2004-11-17 06:30:14 +0100
++++ rsvg-paint-server.c	2005-02-21 16:00:24 +0100
+@@ -83,11 +83,11 @@
+ rsvg_paint_server_solid_render (RsvgPaintServer *self, ArtRender *ar,
+ 								const RsvgPSCtx *ctx)
+ {
++	ArtPixMaxDepth color[3];
+ 	RsvgPaintServerSolid *z = (RsvgPaintServerSolid *)self;
+ 	guint32 rgb = z->rgb;
+ 	if (z->currentcolour)
+ 		rgb = rsvg_state_current(ctx->ctx)->current_color;
+-	ArtPixMaxDepth color[3];
+ 	
+ 	color[0] = ART_PIX_MAX_FROM_8 (rgb >> 16);
+ 	color[1] = ART_PIX_MAX_FROM_8 ((rgb >> 8) & 0xff);
