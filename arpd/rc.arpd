@@ -10,7 +10,7 @@
     arpd_log_numfiles="10"
     arpd_log_minsize="1M"
     arpd_log_complevel="9"
-    arpd_ip_network="192.168.1.0/24"
+    arpd_ip_network="192.168.100.0/24"
     arpd_hw_iface=""
 
 %common
