@@ -26,7 +26,7 @@
 #   package information
 Name:         limo
 Summary:      Alternative List ls(1) Command
-URL:          http://users.gtn.net/fraserm/limo.html
+URL:          http://www.joat.ca/limo.html
 Vendor:       Fraser McCrossan
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
@@ -36,7 +36,7 @@ Version:      0.3.2
 Release:      20011126.0
 
 #   list of sources
-Source0:      http://users.gtn.net/fraserm/limo-%{version}.tar.gz
+Source0:      http://www.joat.ca/limo-%{version}.tar.gz
 Patch0:       limo-%{version}.patch
 
 #   build information
