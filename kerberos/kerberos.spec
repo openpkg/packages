@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      MIT
 Version:      1.2.7
-Release:      20030320
+Release:      20030324
 
 #   list of sources
 Source0:      http://www.mirrors.wiretapped.net/security/cryptography/apps/kerberos/krb5-mit/unix/krb5-%{version}.tar.gz
@@ -86,7 +86,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/lib/kerberos \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/kerberos
 
-    # include catalog compiler for libcomm
+    #   include catalog compiler for libcomm
     ( cd src/util/et
       %{l_shtool} install -c -m 755 \
         compile_et $RPM_BUILD_ROOT%{l_prefix}/libexec/
@@ -130,7 +130,6 @@ AutoReqProv:  no
     mv \
         $RPM_BUILD_ROOT%{l_prefix}/lib/*.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/kerberos/
-
 
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnats
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

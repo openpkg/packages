@@ -28,12 +28,12 @@ Name:         magicpoint
 Summary:      Slideset Presentation Tool
 URL:          http://www.mew.org/mgp/
 Vendor:       WIDE Project
-Packager:     rse@openpkg.org
+Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      1.09a
-Release:      20030305
+Release:      20030324
 
 #   list of sources
 Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz
