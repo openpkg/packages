@@ -392,7 +392,7 @@
     protected:
  
 -   virtual string MainType() const {return "srclist";}
-+   virtual string MainType() const {return "00APT.srclist";}
++   virtual string MainType() const {return "00INDEX.apt-srclist";}
  
     public:
  
@@ -422,8 +422,8 @@
        return true;
 -   new pkgAcqIndex(Owner,Repository,IndexURI("srclist"),Info("srclist"),
 -		   "srclist");
-+   new pkgAcqIndex(Owner,Repository,IndexURI("00APT.srclist"),Info("00APT.srclist"),
-+		   "00APT.srclist");
++   new pkgAcqIndex(Owner,Repository,IndexURI("00INDEX.apt-srclist"),Info("00INDEX.apt-srclist"),
++		   "00INDEX.apt-srclist");
     return true;
  }
  									/*}}}*/
@@ -435,10 +435,10 @@
 -		   "pkglist");
 -   new pkgAcqIndexRel(Owner,Repository,IndexURI("release"),Info("release"),
 -		      "release");
-+   new pkgAcqIndex(Owner,Repository,IndexURI("00APT.pkglist"),Info("00APT.pkglist"),
-+		   "00APT.pkglist");
-+   new pkgAcqIndexRel(Owner,Repository,IndexURI("00APT.release"),Info("00APT.release"),
-+		      "00APT.release");
++   new pkgAcqIndex(Owner,Repository,IndexURI("00INDEX.apt-pkglist"),Info("00INDEX.apt-pkglist"),
++		   "00INDEX.apt-pkglist");
++   new pkgAcqIndexRel(Owner,Repository,IndexURI("00INDEX.apt-release"),Info("00INDEX.apt-release"),
++		      "00INDEX.apt-release");
     return true;
  }
  									/*}}}*/
@@ -447,7 +447,7 @@
     }
     // We call SubProgress with Size(), since we won't call SelectFile() here.
 -   Prog.SubProgress(Size(),Info("pkglist"));
-+   Prog.SubProgress(Size(),Info("00APT.pkglist"));
++   Prog.SubProgress(Size(),Info("00INDEX.apt-pkglist"));
     if (Gen.MergeFileProvides(Parser) == false)
        return _error->Error(_("Problem with MergeFileProvides %s"),
  			   PackageFile.c_str());
@@ -470,10 +470,10 @@
     
     if (pkgListSuffix != NULL)
 -	   pkglist_path = pkglist_path + "/base/pkglist." + pkgListSuffix;
-+	   pkglist_path = pkglist_path + "/00APT.pkglist." + pkgListSuffix;
++	   pkglist_path = pkglist_path + "/00INDEX.apt-pkglist." + pkgListSuffix;
     else
 -	   pkglist_path = pkglist_path + "/base/pkglist." + op_suf;
-+	   pkglist_path = pkglist_path + "/00APT.pkglist." + op_suf;
++	   pkglist_path = pkglist_path + "/00INDEX.apt-pkglist." + op_suf;
     
     
     if (pkgListAppend == true && FileExists(pkglist_path)) {
@@ -497,10 +497,10 @@
     
     if (srcListSuffix != NULL)
 -      sprintf(buf, "%s/srclist.%s", cwd, srcListSuffix);
-+      sprintf(buf, "%s/00APT.srclist.%s", cwd, srcListSuffix);
++      sprintf(buf, "%s/00INDEX.apt-srclist.%s", cwd, srcListSuffix);
     else
 -      sprintf(buf, "%s/srclist.%s", cwd, arg_suffix);
-+      sprintf(buf, "%s/00APT.srclist.%s", cwd, arg_suffix);
++      sprintf(buf, "%s/00INDEX.apt-srclist.%s", cwd, arg_suffix);
     
     if (srcListAppend == true && FileExists(buf)) {
        outfd = fdOpen(buf, O_WRONLY|O_APPEND, 0644);
