@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GPL/BSD
-Version:      1.0.16
-Release:      20040717
+Version:      1.0.17
+Release:      20040729
 
 #   list of sources
 Source0:      http://www.libsrs2.org/srs/libsrs2-%{version}.tar.gz
