@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        SGML
 License:      GPL
-Version:      1.0.0
-Release:      20050208
+Version:      1.0.1
+Release:      20050316
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{version}.tar.gz
@@ -80,7 +80,7 @@ AutoReqProv:  no
         --with-libxml-prefix=%{l_prefix} \
         --with-libxslt-prefix=%{l_prefix} \
         --with-libiconv-dir=%{l_prefix}
-    %{l_shtool} subst -e 's;-lpthread;;g' src/Makefile
+    %{l_shtool} subst -e 's;-lpthread;;g' -e 's;-ldl;;g' src/Makefile
     %{l_make} %{l_mflags -O}
 
 %install
