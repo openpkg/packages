@@ -42,3 +42,16 @@
  		NON_GNU_CPP=/usr/ccs/lib/cpp
  		;;
        *			  ) opsys=bsd4-2   ;;
+--- /dev/null	Mon Jan 13 19:51:22 2003
++++ src/s/sol2-8.h	Mon Jan 13 18:15:37 2003
+@@ -0,0 +1,10 @@
++/* Handle Solaris 2.8 and 2.9 */
++
++#include "sol2-5.h"
++
++/* Avoid conflict between strings.h and iso/string_iso.h */
++
++#undef bcmp
++#undef bcopy
++#undef bzero
++
