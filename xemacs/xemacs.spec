@@ -63,7 +63,8 @@ AutoReqProv:  no
 %build
     PACKAGE_PATH=""
     for i in xemacs mule site; do
-        PACKAGE_PATH="${PACKAGE_PATH}::%{l_prefix}/lib/xemacs/${i}-packages"
+        [ ".$PACKAGE_PATH" != . ] && PACKAGE_PATH="${PACKAGE_PATH}::"
+        PACKAGE_PATH="${PACKAGE_PATH}%{l_prefix}/lib/xemacs/${i}-packages"
     done
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
