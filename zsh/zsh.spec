@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Shell
 License:      BSD-style
 Version:      4.2.4
-Release:      20050203
+Release:      20050316
 
 #   list of sources
 Source0:      ftp://ftp.zsh.org/pub/zsh-%{version}.tar.bz2
@@ -68,7 +68,7 @@ AutoReqProv:  no
     ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    ./configure \
+    %{l_bash} ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --enable-etcdir=%{l_prefix}/etc/zsh \
