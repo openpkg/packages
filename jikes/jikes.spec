@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      IBMPL
 Version:      1.22
-Release:      20050309
+Release:      20050323
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/jikes/jikes-%{version}.tar.bz2
@@ -60,9 +60,7 @@ AutoReqProv:  no
     prog jikes = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/jikes/
-        regex     = (__VER__)/
-        url       = http://prdownloads.sourceforge.net/jikes/__NEWVER__/
-        regex     = jikes-(__NEWVER__)\.tar\.bz2
+        regex     = jikes-(__VER__)\.tar\.bz2
     }
 
 %prep
