@@ -33,41 +33,90 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      GPL
 Version:      2.0.6a
-Release:      20030523
+Release:      20030609
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-libraries-%{version}.tar.gz
+Source1:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/libnasl-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, libpcap, openssl, gcc, bison
+PreReq:       OpenPKG, openpkg >= 20030103, libpcap, openssl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     This is the Library package of the Nessus Security Scanner, a
     security scanner which will audit remotely a given network and
-    determine whether attackers may break into it, or misuse it in some way.
+    determine whether attackers may break into it, or misuse it in some
+    way.
 
 %prep
-    %setup -q -n nessus-libraries
+    %setup0 -q -c
+    %setup1 -q -T -D -a 1
 
 %build
+    #   build nessus-libraries part
+    pushd nessus-libraries
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}"
+    CPPFLAGS="%{l_cppflags}"
+    LDFLAGS="%{l_ldflags}"
     ./configure \
         --prefix=%{l_prefix} \
-        --enable-nessuspcap \
+        --with-ssl=%{l_prefix} \
+        --disable-nessuspcap \
+        --enable-bpf-sharing \
         --disable-cipher \
         --disable-shared \
         --enable-static
     %{l_make} %{l_mflags -O}
+    popd
+
+    #   temporarily install nessus-libraries for libnasl building
+    pushd nessus-libraries
+    nessus_libs=`pwd`
+    %{l_make} %{l_mflags -O} \
+        install DESTDIR=${nessus_libs}/tmp
+    %{l_shtool} subst \
+        -e "s;^\\(PREFIX=\\)\\(.*\\);\\1${nessus_libs}/tmp\\2;" \
+        ${nessus_libs}/tmp%{l_prefix}/bin/nessus-config
+    popd
+
+    #   build libnasl part
+    pushd libnasl
+    PATH="${nessus_libs}/tmp%{l_prefix}/bin:$PATH"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}"
+    CPPFLAGS="%{l_cppflags}"
+    LDFLAGS="%{l_ldflags}"
+    ./configure \
+        --prefix=%{l_prefix} \
+        --disable-shared \
+        --enable-static
+    %{l_make} %{l_mflags -O}
+    popd
 
 %install
+    rm -rf $RPM_BUILD_ROOT
+
+    #   install nessus-libraries
+    pushd nessus-libraries
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    popd
+
+    #   install libnasl
+    pushd libnasl
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    popd
+
+    #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/sbin/uninstall-nessus
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
