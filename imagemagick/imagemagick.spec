@@ -24,12 +24,8 @@
 ##
 
 #   package options
-%ifndef       with_perl
-%define       with_perl   %{l_test -p perl}
-%endif
-%ifndef       with_x11
-%define       with_x11    %{l_test -p x11}
-%endif
+%option       with_perl   %{l_test -p perl}
+%option       with_x11    %{l_test -p x11}
 
 #   package version
 %define       V_major 5.5.3
@@ -50,7 +46,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20021229
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.tar.gz
@@ -58,8 +54,8 @@ Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, make, gcc, tiff, jpeg, bzip2, zlib, png, freetype
-PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20021230, make, gcc, tiff, jpeg, bzip2, zlib, png, freetype
+PreReq:       OpenPKG, openpkg >= 20021230
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl
 PreReq:       perl
@@ -82,9 +78,7 @@ AutoReqProv:  no
     Image processing operations are available from the command line, as
     well as through C, C++, and PERL-based programming interfaces.
 
-    Options:
-    --define 'with_perl %{with_perl}'
-    --define 'with_x11 %{with_x11}'
+    %options
 
 %prep
     %setup -q -n ImageMagick-%{V_major}
@@ -97,10 +91,10 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include -I%{l_prefix}/include/tiff" \
-    CPPFLAGS="-I%{l_prefix}/include -I%{l_prefix}/include/tiff" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags tiff}" \
+    CPPFLAGS="%{l_cppflags tiff}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --without-magick-plus-plus \
