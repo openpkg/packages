@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030314
+Release:      20030409
 
 #   package options
 %option       with_perl   no
@@ -134,7 +134,7 @@ AutoReqProv:  no
       )
 %endif
 
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     ( cd $RPM_BUILD_ROOT%{l_prefix} || exit 1
       rm -f bin/cgimagick
       rm -f bin/iptcutil
