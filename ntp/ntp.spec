@@ -36,7 +36,9 @@ Version:      4.2.0
 Release:      20031019
 
 #   package options
-%option       with_fsl  yes
+%option       with_fsl     yes
+%option       with_crypto  yes
+%option       with_sntp    yes
 
 #   list of sources
 Source0:      ftp://ftp.udel.edu/pub/ntp/ntp4/ntp-%{version}.tar.gz
@@ -44,6 +46,7 @@ Source1:      ntp-doc.tar.gz
 Source2:      ntp.conf
 Source3:      rc.ntp
 Source4:      fsl.ntp
+Patch0:       ntp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,6 +56,10 @@ PreReq:       OpenPKG, openpkg >= 20030718
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
+%endif
+%if "%{with_crypto}" == "yes"
+BuildPreReq:  openssl
+PreReq:       openssl
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -73,6 +80,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %setup -q -T -D -a 1
+    %patch -p0 -P 0
 
 %build
     #   configure program
@@ -81,7 +89,16 @@ AutoReqProv:  no
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+%if "%{with_sntp}" == "yes"
+        --with-sntp \
+%endif
+%if "%{with_crypto}" == "yes"
+        --with-crypto \
+        --with-openssl-libdir=%{l_prefix}/lib \
+        --with-openssl-incdir=%{l_prefix}/include \
+%endif
+        --enable-ntpdate-step
     %{l_shtool} subst \
         -e 's;\(CONFIG_FILE[^"]*"\)/etc/ntp.conf;\1%{l_prefix}/etc/ntp/ntp.conf;' \
         include/ntp_config.h ntpdate/ntptime_config.c
