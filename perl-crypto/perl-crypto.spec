@@ -62,7 +62,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040218
+Release:      20040219
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-%{V_digest}.tar.gz
@@ -160,7 +160,7 @@ AutoReqProv:  no
         regex     = Crypt-NULL-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-PasswdMD5 = {
-        version   = %{V_string_crc32}
+        version   = %{V_crypt_passwdmd5}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-PasswdMD5-(__VER__)\.tar\.gz
     }
