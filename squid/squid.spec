@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE. 
 ##  
 
-%define       V_long  2.4.STABLE4
-%define       V_short 2.4.4
+%define       V_long  2.4.STABLE5
+%define       V_short 2.4.5
 
 #   package information
 Name:         squid
@@ -36,7 +36,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      GPL
 Version:      %{V_short}
-Release:      20020222
+Release:      20020317
 
 #   list of sources
 Source0:      http://www.squid-cache.org/Versions/v2/2.4/squid-%{V_long}-src.tar.gz
