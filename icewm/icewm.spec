@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
-Version:      1.2.12
-Release:      20030918
+Version:      1.2.13
+Release:      20030930
 
 #   package options
 %option       with_iconv   no
