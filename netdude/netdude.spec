@@ -60,11 +60,15 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    ( echo "ac_cv_lib_fam_main=no"
+      echo "ac_cv_header_fam_h=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-gtk-prefix=%{l_prefix} \
         --with-libnetdude-prefix=%{l_prefix} \
