@@ -26,18 +26,18 @@
 #   package information
 Name:         bittorrent
 Summary:      BitTorrent Peer-To-Peer Networking
-URL:          http://bitconjurer.org/BitTorrent/
+URL:          http://www.bittorrent.com/
 Vendor:       Bram Cohen
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      MIT-style
-Version:      3.4.2
-Release:      20041207
+Version:      4.0.0
+Release:      20050308
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/bittorrent/BitTorrent-%{version}.tar.gz
+Source0:      http://www.bittorrent.com/dl/BitTorrent-%{version}.tar.gz
 Source1:      rc.bittorrent
 Source2:      apache.conf
 
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog bittorrent = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/bittorrent/
+        url       = http://www.bittorrent.com/dl/
         regex     = BitTorrent-(__VER__)\.tar\.gz
     }
 
