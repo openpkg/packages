@@ -112,11 +112,13 @@ AutoReqProv:  no
         *-sunos* )
             %{l_shtool} subst \
                 -e 's;^\( *.LIBS..*\)\(\"\],.*\)$;\1 -ldb -lrt\2;' \
+                perl/sieve/managesieve/Makefile.PL \
                 perl/imap/Makefile.PL
         ;;
         * )
             %{l_shtool} subst \
                 -e 's;^\( *.LIBS..*\)\(\"\],.*\)$;\1 -ldb\2;' \
+                perl/sieve/managesieve/Makefile.PL \
                 perl/imap/Makefile.PL
         ;;
     esac
