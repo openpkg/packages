@@ -32,7 +32,7 @@ Distribution: OpenPKG [REL]
 Group:        Mail
 License:      BSD
 Version:      2.1.3
-Release:      20020315
+Release:      20020405
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
     ldflags="-L%{l_prefix}/lib"
     case "%{l_target}" in
         *-freebsd* ) ldflags="$ldflags -lpam -lcrypt" ;;
-        *-solaris* ) ldflags="$ldflags -lpam"         ;;
+        *-solaris* ) ldflags="$ldflags -lpam -lsocket -lnsl" ;;
         *-linux*   ) ldflags="$ldflags -lpam -lcrypt" ;;
     esac
     CC="%{l_cc}" \
