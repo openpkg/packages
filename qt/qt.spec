@@ -24,8 +24,8 @@
 ##
 
 #   package options
-%ifndef    with_xft
-%define    with_xft    no
+%ifndef       with_xft
+%define       with_xft    no
 %endif
 
 #   package information
