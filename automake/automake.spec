@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Development
 License:      GPL
 Version:      1.7.9
-Release:      20031110
+Release:      20031121
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/automake/automake-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       automake.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, autoconf
+PreReq:       OpenPKG, openpkg >= 20020206, perl, autoconf
 AutoReq:      no
 AutoReqProv:  no
 
