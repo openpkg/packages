@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Utility
 License:      GPL
-Version:      4.2.19
-Release:      20050308
+Version:      4.2.20
+Release:      20050317
 
 #   list of sources
-Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
 Source1:      rc.findutils
 Patch0:       findutils.patch
 
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog findutils = {
         version   = %{version}
-        url       = ftp://alpha.gnu.org/gnu/findutils/
+        url       = ftp://ftp.gnu.org/gnu/findutils/
         regex     = findutils-(__VER__)\.tar\.gz
     }
 
