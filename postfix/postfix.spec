@@ -38,6 +38,9 @@
 %ifndef       with_fsl
 %define       with_fsl    no
 %endif
+%ifndef       with_mysql
+$define       with_mysql  no
+%endif
 
 #   package information
 Name:         postfix
@@ -49,7 +52,7 @@ Distribution: OpenPKG [REL]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20020718
+Release:      20020810
 
 #   list of sources
 Source0:      ftp://ftp.porcupine.org/mirrors/postfix-release/official/postfix-%{V_postfix}.tar.gz
@@ -78,6 +81,10 @@ PreReq:       sasl
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
+%if "%{with_mysql}" == "yes"
+BuildPreReq:  mysql
+PreReq:       mysql
+%endif
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
@@ -92,10 +99,15 @@ Provides:     MTA
     o Optional IPv6 support
     o Optional STARTTLS support
     o Optional Berkeley-DB lookup table support
+    o Optional MySQL support
     o Optional PCRE matching support
     o Optional SASL2 authentication support
 
-    Options: with_tls=%{with_tls} with_sasl=%{with_sasl}
+    Options:
+    --define 'with_fsl     %{with_fsl}' \
+    --define 'with_mysql   %{with_mysql}' \
+    --define 'with_sasl    %{with_sasl}' \
+    --define 'with_tls     %{with_tls}'
 
 %prep
     %setup0 -q -c -a 0
@@ -153,6 +165,10 @@ Provides:     MTA
     AUXLIBS="$AUXLIBS -ldb"
     CCARGS="$CCARGS -DHAS_PCRE"
     AUXLIBS="$AUXLIBS -lpcre"
+%if "%{with_mysql}" == "yes"
+    CCARGS="$CCARGS -DHAS_MYSQL -I%{l_prefix}/include/mysql"
+    AUXLIBS="$AUXLIBS -L%{l_prefix}/lib/mysql -lmysqlclient -lz -lm"
+%endif
 %if "%{with_tls}" == "yes"
     CCARGS="$CCARGS -DHAS_SSL"
     AUXLIBS="$AUXLIBS -lssl -lcrypto"
