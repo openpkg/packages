@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_net_ssleay        1.20
+%define       V_net_ssleay        1.21
 %define       V_crypt_ssleay      0.45
 %define       V_io_socket_ssl     0.901
 
@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020831
-Release:      20020831
+Version:      20021031
+Release:      20021031
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net_ssleay}.tar.gz
