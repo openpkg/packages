@@ -26,9 +26,38 @@ Index: replace/Makefile.in
  
  mostlyclean-compile:
  	-rm -f *.$(OBJEXT)
+Index: linux-ha/portability.h
+--- linux-ha/portability.h.orig	2004-04-29 05:12:24.000000000 +0200
++++ linux-ha/portability.h	2004-09-23 13:07:29.240260479 +0200
+@@ -116,10 +116,6 @@
+ #  include <uuid.h>
+ #endif /* HAVE_UUID_H */
+ 
+-#ifdef HAVE_UUID_UUID_H
+-#  include <uuid/uuid.h>
+-#endif /* HAVE_UUID_UUID_H */
+-
+ #ifndef HA_HAVE_NFDS_T 
+ 	typedef unsigned int nfds_t;
+ #endif
+Index: libltdl/Makefile.in
+--- libltdl/Makefile.in.orig	2004-09-18 16:28:06 +0200
++++ libltdl/Makefile.in	2004-09-23 15:54:43 +0200
+@@ -303,9 +303,9 @@
+ 	  rm -f "$${dir}/so_locations"; \
+ 	done
+ libltdl.la: $(libltdl_la_OBJECTS) $(libltdl_la_DEPENDENCIES) 
+-	$(LINK) -rpath $(libdir) $(libltdl_la_LDFLAGS) $(libltdl_la_OBJECTS) $(libltdl_la_LIBADD) $(LIBS)
++	$(LINK) -rpath $(libdir) $(libltdl_la_LDFLAGS) $(libltdl_la_OBJECTS) $(libltdl_la_LIBADD)
+ libltdlc.la: $(libltdlc_la_OBJECTS) $(libltdlc_la_DEPENDENCIES) 
+-	$(LINK)  $(libltdlc_la_LDFLAGS) $(libltdlc_la_OBJECTS) $(libltdlc_la_LIBADD) $(LIBS)
++	$(LINK)  $(libltdlc_la_LDFLAGS) $(libltdlc_la_OBJECTS) $(libltdlc_la_LIBADD)
+ 
+ mostlyclean-compile:
+ 	-rm -f *.$(OBJEXT)
 Index: configure
 --- configure.orig	2004-09-18 16:25:06 +0200
-+++ configure	2004-09-22 17:31:04 +0200
++++ configure	2004-09-23 16:05:09 +0200
 @@ -2029,13 +2029,11 @@
  USE_MODULES=0
  echo Our Host OS: $host_os
@@ -54,6 +83,32 @@ Index: configure
  
  
  cat >>confdefs.h <<_ACEOF
+@@ -22173,13 +22171,13 @@
+ 
+ fi
+ 
+-echo "$as_me:$LINENO: checking for getopt_long in -lgnugetopt" >&5
+-echo $ECHO_N "checking for getopt_long in -lgnugetopt... $ECHO_C" >&6
++echo "$as_me:$LINENO: checking for getopt_long in -lgetopt" >&5
++echo $ECHO_N "checking for getopt_long in -lgetopt... $ECHO_C" >&6
+ if test "${ac_cv_lib_gnugetopt_getopt_long+set}" = set; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+   ac_check_lib_save_LIBS=$LIBS
+-LIBS="-lgnugetopt  $LIBS"
++LIBS="-lgetopt  $LIBS"
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -22242,7 +22240,7 @@
+ #define HAVE_LIBGNUGETOPT 1
+ _ACEOF
+ 
+-  LIBS="-lgnugetopt $LIBS"
++  LIBS="-lgetopt $LIBS"
+ 
+ fi
+ 
 @@ -29823,7 +29821,6 @@
  	# We had to eliminate -Wnested-externs because of libtool changes
          WARNLIST="all missing-prototypes
@@ -71,17 +126,3 @@ Index: configure
  
  
  cat >>confdefs.h <<_ACEOF
-Index: linux-ha/portability.h
---- linux-ha/portability.h.orig	2004-04-29 05:12:24.000000000 +0200
-+++ linux-ha/portability.h	2004-09-23 13:07:29.240260479 +0200
-@@ -116,10 +116,6 @@
- #  include <uuid.h>
- #endif /* HAVE_UUID_H */
- 
--#ifdef HAVE_UUID_UUID_H
--#  include <uuid/uuid.h>
--#endif /* HAVE_UUID_UUID_H */
--
- #ifndef HA_HAVE_NFDS_T 
- 	typedef unsigned int nfds_t;
- #endif
