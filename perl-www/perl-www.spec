@@ -24,16 +24,20 @@
 ##
 
 #   versions of individual parts
-%define       V_libwww_perl       5.69
-%define       V_uri               1.23
-%define       V_cgi               2.91
-%define       V_cgi_application   3.0
-%define       V_cgi_formbuilder   2.07
-%define       V_cgi_formmagick    0.89
-%define       V_cgi_minimal       1.09
-%define       V_cgi_safe          1.24
-%define       V_cgi_session       3.93
-%define       V_fcgi              0.67
+%define       V_libwww_perl          5.69
+%define       V_uri                  1.23
+%define       V_cgi                  2.91
+%define       V_cgi_application      3.0
+%define       V_cgi_formbuilder      2.07
+%define       V_cgi_formmagick       0.89
+%define       V_cgi_minimal          1.09
+%define       V_cgi_safe             1.24
+%define       V_cgi_session          3.93
+%define       V_fcgi                 0.67
+%define       V_rpc_xml              0.53
+%define       V_soap_lite            0.55
+%define       V_soap_lite_smartproxy 0.11
+%define       V_soap_payload         1.02
 
 #   package information
 Name:         perl-www
@@ -44,8 +48,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030314
-Release:      20030314
+Version:      20030402
+Release:      20030402
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -58,6 +62,10 @@ Source6:      http://www.cpan.org/modules/by-module/CGI/CGI-Minimal-%{V_cgi_mini
 Source7:      http://www.cpan.org/modules/by-module/CGI/CGI-Safe-%{V_cgi_safe}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/CGI/CGI-Session-%{V_cgi_session}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/FCGI/FCGI-%{V_fcgi}.tar.gz
+Source10:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
+Source11:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
+Source12:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
+Source13:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,18 +87,26 @@ AutoReqProv:  no
     - CGI::Safe (%{V_cgi_safe})
     - CGI::Session (%{V_cgi_session})
     - FCGI (%{V_fcgi})
+    - RPC::XML (%{V_rpc_xml})
+    - SOAP::Lite (%{V_soap_lite})
+    - SOAP::Lite::SmartProxy (%{V_soap_lite_smartproxy})
+    - SOAP::payload (%{V_soap_payload})
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
-    %setup2 -q -T -D -a 2
-    %setup3 -q -T -D -a 3
-    %setup4 -q -T -D -a 4
-    %setup5 -q -T -D -a 5
-    %setup6 -q -T -D -a 6
-    %setup7 -q -T -D -a 7
-    %setup8 -q -T -D -a 8
-    %setup9 -q -T -D -a 9
+    %setup0  -q -c
+    %setup1  -q -T -D -a 1
+    %setup2  -q -T -D -a 2
+    %setup3  -q -T -D -a 3
+    %setup4  -q -T -D -a 4
+    %setup5  -q -T -D -a 5
+    %setup6  -q -T -D -a 6
+    %setup7  -q -T -D -a 7
+    %setup8  -q -T -D -a 8
+    %setup9  -q -T -D -a 9
+    %setup10 -q -T -D -a 10
+    %setup11 -q -T -D -a 11
+    %setup12 -q -T -D -a 12
+    %setup12 -q -T -D -a 13
 
 %build
 
@@ -109,6 +125,10 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE7}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE9}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE10}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE11}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE13}
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
