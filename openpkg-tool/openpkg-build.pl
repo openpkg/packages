@@ -1584,9 +1584,9 @@ sub make_dep ($$$$$$$) {
         } elsif (!target_suitable($t, $env->{with})) {
             target_setstatus($target,'MISMATCH',2);
             print "# rebuilding $target->{name} (parameter mismatch)\n";
-        } elsif ($target->{GOAL}) {
-            target_setstatus($target,'GOAL',3);
-            print "# rebuilding $target->{name} (goal)\n";
+        #} elsif ($target->{GOAL}) {
+        #    target_setstatus($target,'GOAL',3);
+        #    print "# rebuilding $target->{name} (goal)\n";
         } else {
             print "# $target->{name} is already installed\n";
             return;
