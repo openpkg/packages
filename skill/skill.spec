@@ -34,7 +34,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      4.1.1
-Release:      20040207
+Release:      20040603
 
 #   list of sources
 Source0:      ftp://fast.cs.utah.edu/pub/skill/skill-%{version}.tgz
@@ -68,7 +68,8 @@ AutoReqProv:  no
 %build
     case "%{l_platform -t}" in
         *-freebsd* ) OSTYPE="nbsd-44"; COPTS=""; LIBS="" ;;
-        *-linux*   ) OSTYPE="linux-1"; COPTS=-O3; LIBS="-s -N"; ;;
+        *-netbsd*  ) OSTYPE="nbsd-44"; COPTS=""; LIBS="" ;;
+        *-linux*   ) OSTYPE="linux-1"; COPTS=-O3; LIBS="-s"; ;;
         *-sunos*   ) OSTYPE="sys-5r4"; COPTS="-DSYSV_REGEX"; LIBS="" ;;
         *          ) echo "Platform %{l_platform -t} still not supported." 1>&2; exit 1 ;;
     esac
