@@ -30,11 +30,11 @@ URL:          http://people.ee.ethz.ch/~oetiker/webtools/mrtg/
 Vendor:       Tobias Oetiker
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      2.10.15
-Release:      20040808
+Release:      20041011
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/mrtg/pub/mrtg-%{version}.tar.gz
