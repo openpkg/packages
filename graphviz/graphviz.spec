@@ -74,7 +74,7 @@ AutoReqProv:  no
         --with-jpeglibdir=%{l_prefix}/lib \
         --without-tcl \
         --without-tk \
-        --with-x \
+        --without-x \
         --disable-shared \
         --enable-static
     %{l_make} %{l_mflags}
