@@ -33,15 +33,15 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GNU
-Version:      6.23
-Release:      20040707
+Version:      6.24
+Release:      20040812
 
 #   package options
 %option       with_ical   no
 %option       with_ldap   no
 
 #   list of sources
-Source0:      http://uncensored.citadel.org/pub/citadel/citadel-ux-%{version}.tar.gz
+Source0:      http://uncensored.citadel.org/pub/citadel/citadel-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,7 +68,7 @@ AutoReqProv:  no
     prog citadel = {
         version   = %{version}
         url       = http://uncensored.citadel.org/pub/citadel/
-        regex     = citadel-ux-(__VER__)\.tar\.gz
+        regex     = citadel-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -122,27 +122,14 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/citadel/network/spoolin \
         $RPM_BUILD_ROOT%{l_prefix}/var/citadel/network/spoolout \
         $RPM_BUILD_ROOT%{l_prefix}/var/citadel/network/systems
-
     %{l_shtool} install -c -m 744 %{l_value -s -a} \
-        utilsmenu \
-        $RPM_BUILD_ROOT%{l_prefix}/share/citadel/
-
+        chkpwd $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 744 %{l_value -s -a} \
-        chkpwd \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/
-
+        help/[a-z]* $RPM_BUILD_ROOT%{l_prefix}/share/citadel/help/
     %{l_shtool} install -c -m 744 %{l_value -s -a} \
-        help/[a-z]* \
-        $RPM_BUILD_ROOT%{l_prefix}/share/citadel/help/
-
+        messages/[a-z]* $RPM_BUILD_ROOT%{l_prefix}/share/citadel/messages/
     %{l_shtool} install -c -m 744 %{l_value -s -a} \
-        messages/[a-z]* \
-        $RPM_BUILD_ROOT%{l_prefix}/share/citadel/messages/
-
-    %{l_shtool} install -c -m 744 %{l_value -s -a} \
-        network/mail.aliases \
-        $RPM_BUILD_ROOT%{l_prefix}/var/citadel/network/
-
+        network/mail.aliases $RPM_BUILD_ROOT%{l_prefix}/var/citadel/network/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%attr(4755,%{l_susr},%{l_rgrp}) %{l_prefix}/sbin/chkpwd'
