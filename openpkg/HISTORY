@@ -2,6 +2,8 @@
 2004
 ====
 
+20040112 fix RPM internal handling of %_excludedocs macro
+20040107 fix config.cache file handling in building of GNU tar and GNU patch
 20040107 downgrade to GNU tar 1.13.25 again because --no-recursion is broken in <= 1.13.92
 20040105 exclude %doc flagged files by default.
 20040102 make sure rpmtool exists (important on bootstrapping with openpkg.boot)

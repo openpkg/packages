@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040107
+%define       V_openpkg  20040112
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -375,12 +375,14 @@ Provides:     openpkg = 1.3.1-1.3.1
 
     #   bootstrap GNU patch tool
     ( cd patch-%{V_patch}
-      echo 'ac_cv_func_setmode=${ac_cv_func_setmode=no}' >config.cache
-      echo "ac_cv_prog_cc_g=no" >>config.cache
-      false=`sh $shtool path false`
-      echo "ac_cv_path_ed_PROGRAM=\${ac_cv_path_ed_PROGRAM=$false}" >>config.cache
+      ( echo 'ac_cv_func_setmode=${ac_cv_func_setmode=no}'
+        echo 'ac_cv_prog_cc_g=no'
+        false=`sh $shtool path false`
+        echo "ac_cv_path_ed_PROGRAM=\${ac_cv_path_ed_PROGRAM=$false}"
+      ) >config.cache
       CC="${l_cc}" \
       ./configure \
+          --cache-file=./config.cache \
           --disable-largefile
       ${l_make}
       ( mv patch ..; ${l_make} clean || true; mv ../patch . ) || exit $?
@@ -466,11 +468,13 @@ Provides:     openpkg = 1.3.1-1.3.1
 
     #   build GNU tar tool
     ( cd tar-%{V_tar}
-      echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
-      echo 'am_cv_lib_iconv=${am_cv_lib_iconv=no}' >>config.cache
-      echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >>config.cache
-      echo 'ac_cv_prog_cc_g=no' >>config.cache
-      sh $shtool subst -e 's;^rm conftest.sed;rm -f conftest.sed;' configure
+      ( echo 'am_cv_func_iconv=${am_cv_func_iconv=no}'
+        echo 'am_cv_lib_iconv=${am_cv_lib_iconv=no}'
+        echo 'ac_cv_prog_cc_g=no'
+      ) >config.cache
+      sh $shtool subst \
+          -e 's;^rm conftest\.sed;rm -f conftest.sed;' \
+          configure
       CC="${l_cc}"
       ../bash-%{V_bash}/bash \
       ./configure \
