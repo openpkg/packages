@@ -33,10 +33,11 @@ Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      GPL
 Version:      0.59r
-Release:      20020206
+Release:      20030825
 
 #   list of sources
 Source0:      http://www.mpg123.de/mpg123/mpg123-%{version}-pl1.tar.gz
+Patch0:       mpg123.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -51,6 +52,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     case "%{l_target}" in
