@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      BSD
 Version:      1.7
-Release:      20020206
+Release:      20030605
 
 #   list of sources
 Source0:      sgmlfmt-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      sgmlfmt-%{version}.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, perl, sgml, openjade, instant, groff
+PreReq:       OpenPKG, openpkg >= 20020206, perl, openjade, instant, groff
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,14 +75,4 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
-
-%post
-    if [ $1 -eq 1 ]; then
-        $RPM_INSTALL_PREFIX/bin/mkcatalog -q install transpec
-    fi
-
-%preun
-    if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/bin/mkcatalog -q deinstall transpec
-    fi
 
