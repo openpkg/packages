@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      3.0.5
-Release:      20040531
+Release:      20040602
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lftp-%{version}.tar.bz2
@@ -42,7 +42,7 @@ Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lft
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, readline
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, readline, libiconv
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
