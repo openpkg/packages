@@ -32,16 +32,16 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Graphics
 License:      Aladdin
-Version:      6.50
+Version:      7.04
 Release:      20011201
 
 #   list of sources
-Source0:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-%{version}.tar.bz2
-Source1:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-%{version}jpeg.tar.gz
-Source2:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-%{version}libpng.tar.gz
-Source3:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-%{version}zlib.tar.gz
-Source4:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-fonts-std-6.0.tar.gz
-Source5:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-fonts-other-6.0.tar.gz
+Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs704/ghostscript-%{version}.tar.bz2
+Source1:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs704/jpegsrc.v6b.tar.gz
+Source2:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs704/libpng-1.2.1.tar.gz
+Source3:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs704/zlib-1.1.3.tar.gz
+Source4:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/fonts/ghostscript-fonts-std-6.0.tar.gz
+Source5:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/fonts/ghostscript-fonts-other-6.0.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +63,7 @@ AutoReqProv:  no
     %setup4 -q -T -D -a 4
     %setup5 -q -T -D -a 5
     mv jpeg-6b      gs%{version}/jpeg
-    mv libpng-1.0.8 gs%{version}/libpng
+    mv libpng-1.2.1 gs%{version}/libpng
     mv zlib-1.1.3   gs%{version}/zlib
 
 %build
@@ -95,6 +95,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/ghostscript/fonts
     %{l_shtool} install -c fonts/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/ghostscript/fonts/
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/de
+    for man in eps2eps.1 gsbj.1 gsdj.1 gslj.1 gsdj500.1 ps2pdf12.1 ps2pdf13.1; do
+        rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man1/$man
+    done
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} 
 
