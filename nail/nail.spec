@@ -30,11 +30,11 @@ URL:          http://nail.sourceforge.net/
 Vendor:       BSD, Gunnar Ritter
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      11.10
-Release:      20041003
+Release:      20041011
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/nail/nail-%{version}.tar.bz2

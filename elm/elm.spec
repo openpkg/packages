@@ -34,11 +34,11 @@ URL:          http://www.ozone.fmi.fi/KEH/
 Vendor:       Dave Taylor et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}
-Release:      20040926
+Release:      20041011
 
 #   list of sources
 Source0:      http://www.ozone.fmi.fi/KEH/elm-%{V_base}ME+%{V_me}.tar.gz

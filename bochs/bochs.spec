@@ -30,7 +30,7 @@ URL:          http://bochs.sourceforge.net/
 Vendor:       Kevin Lawton
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Misc
 License:      LGPL
 Version:      2.1.1
