@@ -133,6 +133,7 @@ AutoReqProv:  no
         --with-ssl-dir=%{l_prefix} \
         --disable-pcre \
         --disable-cups \
+        --disable-libfam \
         --disable-debug \
         --disable-static \
         --enable-shared
