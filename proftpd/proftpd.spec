@@ -33,7 +33,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.2.10
-Release:      20050323
+Release:      20050406
 
 #   package options
 %option       with_ifsession  no
@@ -139,6 +139,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^\(rundir=@localstatedir@\)/proftpd;\1;' \
         Make.rules.in
+    %{l_shtool} subst \
+        -e 's;^\(#define RUN_DIR "`eval echo "${localstatedir}\)/proftpd;\1;' \
+        configure
 
     #   write shutdown message file to OpenPKG instance, not outside
     %{l_shtool} subst \
