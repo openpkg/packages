@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      LGPL
 Version:      1.0.6
-Release:      20031108
+Release:      20031110
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libmng/libmng-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
     ln -s makefiles/configure.in .
     ln -s makefiles/acinclude.m4 .
     ln -s makefiles/Makefile.am .
-    chmod a+x configure
+    chmod a+x configure install-sh
 
 %build
     AUTOCONF=true \
