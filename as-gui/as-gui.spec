@@ -36,8 +36,8 @@ Version:      0.6.15
 Release:      20030213
 
 #   package options
-%option       with_mico    no
-%option       with_esoap   no
+%option       with_mico    yes
+%option       with_esoap   yes
 
 #   list of sources
 Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
