@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.2.12
-Release:      20050308
+Release:      20050309
 
 #   package options
 %option       with_fsl    yes
@@ -193,7 +193,8 @@ AutoReqProv:  no
         --without-ucdsnmp \
         --with-cyrus-prefix=%{l_prefix} \
         --with-cyrus-user=%{l_rusr} \
-        --with-cyrus-group=%{l_rgrp}
+        --with-cyrus-group=%{l_rgrp} \
+        --with-pidfile=%{l_prefix}/var/imapd/cyrus-master.pid
 
     #   redirect the hard-coded file paths
     %{l_shtool} subst \
