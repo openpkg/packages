@@ -51,7 +51,7 @@ URL:          http://www.openssh.com/
 Vendor:       The OpenBSD Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        Cryptography
+Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
 Release:      20020716
