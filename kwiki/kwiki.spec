@@ -81,7 +81,7 @@
 %define       V_kwiki_theme_bluepole        1.00
 %define       V_kwiki_foreignlinkglyphs     0.01
 %define       V_kwiki_backlinks             0.03
-%define       V_kwiki_fetchrss              0.05
+%define       V_kwiki_fetchrss              0.06
 
 #   package information
 Name:         kwiki
@@ -94,7 +94,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050201
+Release:      20050214
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
