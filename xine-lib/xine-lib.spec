@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
-# ms: JUNK because of core dumps on FreeBSD. The real problem might be the
-#     package xine-ui instead, but I'm not sure.
+#   ms: JUNK because of core dumps on FreeBSD. The real problem might be the
+#       package xine-ui instead, but I'm not sure.
 
 #   package information
 Name:         xine-lib
