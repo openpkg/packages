@@ -48,8 +48,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030707
-Release:      20030708
+Version:      20030709
+Release:      20030709
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -131,6 +131,12 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE11}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE13}
+
+    #   cleanup installation
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
+      for prog in *.pl; do
+          mv $prog `echo $prog | sed -e 's;\.pl$;;'`
+      done )
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
