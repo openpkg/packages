@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      2.6.5
-Release:      20040616
+Version:      2.6.6
+Release:      20040824
 
 #   list of sources
 Source0:      http://homepage.sunrise.ch/mysunrise/bhaak/vilistextum/vilistextum-%{version}.tar.gz
