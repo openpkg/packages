@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Utility
 License:      GPL
-Version:      2.8.6
-Release:      20040413
+Version:      2.8.7
+Release:      20040414
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz
