@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
-Version:      5.9.8
-Release:      20020216
+Version:      5.9.9
+Release:      20020310
 
 #   list of sources
 Source0:      http://www.tuxedo.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
