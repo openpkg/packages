@@ -1,0 +1,18 @@
+##
+##  xmamerc
+##
+
+rompath       @l_prefix@/share/xmame
+spooldir      @l_prefix@/var/xmame
+
+defaultgame   gridlee
+
+mitshm        1
+xsync         1
+widthscale    1
+heightscale   1
+
+sound         1
+audiodevice   /dev/dsp
+volume        0
+

@@ -23,8 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: reasonable xmamerc not installed, hsdat7.zip not installed
-
 #   package information
 Name:         xmame
 Summary:      Multi Arcade Machine Emulator (MAME)
@@ -40,11 +38,17 @@ Release:      20030720
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
 Source1:      http://www.mame.net/zips/hsdat7.zip
+Source2:      http://fandemame.emu-france.com/files/history071a.zip
+Source3:      http://cheat.retrogames.com/cheat.zip
+Source4:      http://www.mame.net/roms/gridlee.zip
+Source5:      http://www.mame.net/roms/polyplay.zip
+Source6:      http://www.mame.net/roms/robby.zip
+Source7:      xmamerc
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, gcc, make, infozip
 PreReq:       OpenPKG, openpkg >= 20030708, X11
 BuildPreReq:  zlib
 PreReq:       zlib
@@ -53,13 +57,17 @@ AutoReqProv:  no
 
 %description
     X-MAME is a port of the popular Multi Arcade Machine Emulator (MAME)
-    to the X Window System. It is able to run over 1600 original arcade
+    to the X Window System. It is able to run over 4000 original arcade
     games through their ROM sets.
 
 %prep
     %setup -q
+    %{l_prefix}/bin/unzip -x %{SOURCE hsdat7.zip}
+    %{l_prefix}/bin/unzip -x %{SOURCE history071a.zip}
+    %{l_prefix}/bin/unzip -x %{SOURCE cheat.zip}
 
 %build
+    #   configure and build package
     os=""
     cpu=""
     case "%{l_target}" in
@@ -85,15 +93,38 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man6 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/xmame
+        $RPM_BUILD_ROOT%{l_prefix}/etc/xmame \
+        $RPM_BUILD_ROOT%{l_prefix}/share/xmame \
+        $RPM_BUILD_ROOT%{l_prefix}/var/xmame
+
+    #   install program and manual page
     %{l_shtool} install -c -s -m 755 \
         xmame.x11 $RPM_BUILD_ROOT%{l_prefix}/bin/xmame
     %{l_shtool} install -c -m 644 \
         doc/xmame.6 $RPM_BUILD_ROOT%{l_prefix}/man/man6/xmame.6
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   install default configuration
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE xmamerc} $RPM_BUILD_ROOT%{l_prefix}/etc/xmame/
+
+    #   install .DAT files
+    %{l_shtool} install -c -m 644 \
+        *.dat $RPM_BUILD_ROOT%{l_prefix}/etc/xmame/
+
+    #   install freely available ROMs
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE gridlee.zip} %{SOURCE polyplay.zip} %{SOURCE robby.zip} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/xmame/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%attr(1777,%{l_musr},%{l_mgrp}) %{l_prefix}/var/xmame'
 
 %files -f files
 
