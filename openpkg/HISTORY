@@ -2,6 +2,7 @@
 2004
 ====
 
+20050131 apply three vendor bugfixes for GNU tar 1.15.1
 20050124 upgrade from old config.guess/config.sub to newer versioned ones (excluded in 2.2.3)
 20050123 upgrade to OSSP uuid 1.2.0 (excluded in 2.2.3)
 20050120 add support for Slackware 10.0 (excluded in 2.2.3)
