@@ -2,6 +2,7 @@
 2004
 ====
 
+20040601 fixate path to GnuPG, because RPM 4.2 passes argument directly to execve(2)
 20040601 enable pure-C builds by patching out useless C++ checks from cURL configure
 20040601 finally disable ulimits for FreeBSD, Solaris and Linux
 20040601 add path defaults for HP/UX, Tru64/OSF1 and UnixWare

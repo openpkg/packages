@@ -307,7 +307,7 @@
 %_binary_payload         w9.bzdio
 
 #   package signature type is OpenPGP via GnuPG
-%__gpg                   gpg
+%__gpg                   %{l_prefix}/bin/gpg
 %_signature              gpg
 %__vsflags               1
 
