@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_kde      3.1.3
-%define       V_libs     3.1.3a
+%define       V_kde      3.1.4
+%define       V_libs     3.1.4
 
 #   package information
 Name:         kde-libs
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        KDE
 License:      GPL
 Version:      %{V_libs}
-Release:      20030905
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.tar.bz2
