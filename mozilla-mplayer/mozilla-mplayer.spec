@@ -26,7 +26,7 @@
 #   FIXME: tho: segfaults during runtime
 
 #   versions of individual parts
-%define       V_gecko_sdk        1.7
+%define       V_gecko_sdk        1.7.2
 
 #   package information
 Name:         mozilla-mplayer
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      2.66
-Release:      20040802
+Release:      20040829
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{version}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
         url       = http://prdownloads.sourceforge.net/mplayerplug-in/
         regex     = mplayerplug-in-(__VER__)\.tar\.gz
     }
-    prog gecko-sdk = {
+    prog mozilla-mplaer:gecko-sdk = {
         version   = %{V_gecko_sdk}
         url       = http://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/
         regex     = mozilla\.\*/gecko-sdk-i686-pc-linux-gnu-(__VER__)\.tar\.gz
