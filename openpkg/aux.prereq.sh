@@ -39,56 +39,55 @@ case "$platform_prod:$product_tech" in
     #   official "forecasted" platforms
     *-aix*:*              |\
     *-irix*:*             |\
-    *-macosx*:*           |\
-    *-tru64*:*            )
+    amd64-freebsd5.3:*    )
         support=forecasted
         ;;
     #   official "tentative" platforms
     hppa-hpux11.11:*      |\
+    ix86-netbsd2.0:*      |\
     ix86-debian3.1:*      |\
-    ix86-gentoo1.5.3:*    |\
-    ix86-solaris10:*      |\
-    sparc64-solaris10:*   |\
-    amd64-freebsd5.3:*    |\
+    ix86-mandrake10.1:*   |\
+    ppc-darwin7.8.0*:*    |\
+    ix86-gentoo1.6.9:*    |\
     ia64-freebsd5.3:*     |\
     sparc64-freebsd5.3:*  |\
     ix86-freebsd6.0:*     )
         support=tentative
         ;;
     #   official "supported" platforms
+    ix86-freebsd4.11:*    |\
+    ix86-freebsd5.3:*     |\
     ix86-debian3.0:*      |\
     ix86-fedora3:*        |\
-    ix86-freebsd4.10:*    |\
-    ix86-freebsd5.3:*     |\
-    ix86-solaris9:*       |\
     ix86-rhel3:*          |\
-    ix86-sles9:*          |\
+    ix86-suse9:*          |\
     ix86-suse9.2:*        |\
     sparc64-solaris8:*    |\
-    sparc64-solaris9:*    )
+    ix86-solaris9:*       |\
+    sparc64-solaris9:*    |\
+    ix86-solaris10:*      |\
+    sparc64-solaris10:*   )
         support=supported
         ;;
     #   official "obsolete" platforms
-    ix86-rhl9:*           |\
-    ix86-suse9.0:*        |\
-    sparc64-solaris2.6:*  )
-        support=obsolete
-        ;;
+    #xxx-xxx:*             )
+    #    support=obsolete
+    #    ;;
     #   official "deprecated" platforms
+    *-tru64*:*            |\
     *-unixware*:*         )
         support=deprecated
         ;;
     #   probable platforms
     *-debian[23].*:*      |\
     *-fedora*:*           |\
-    *-freebsd[45].*:*     |\
-    *-gentoo1.4.*:*       |\
+    *-freebsd[456].*:*    |\
+    *-gentoo1.*:*         |\
     *-hpux11.*:*          |\
     *-mandrake*:*         |\
-    *-netbsd1.6.*:*       |\
+    *-netbsd*:*           |\
     *-rhel3:*             |\
     *-rhl9:*              |\
-    *-solaris*:*          |\
     *-suse[789].*:*       )
         support=probable
         ;;

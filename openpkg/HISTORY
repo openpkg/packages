@@ -2,6 +2,8 @@
 2005
 ====
 
+20050224 update aux.prereq.sh for OpenPKG 2.3's list of platforms
+
 20050223 **** RELEASE AS PART OF OPENPKG 2.3.0 ***
 20050223 fix %clean procedure to correctly remove build area
 20050223 apply cURL 7.13.0 security fixes
