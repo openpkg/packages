@@ -26,6 +26,7 @@
 #   versions of individual parts
 %define       V_curses          1.06
 %define       V_curses_ui       0.71
+%define       V_curses_ui_dtv   0.10
 %define       V_curses_widgets  1.997
 %define       V_curses_forms    1.997
 %define       V_cdk_perl        20020728
@@ -39,15 +40,16 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021116
-Release:      20021116
+Version:      20021119
+Release:      20021119
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Curses/Curses-UI-%{V_curses_ui}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Curses/CursesWidgets-%{V_curses_widgets}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Curses/CursesForms-%{V_curses_forms}.tar.gz
-Source4:      ftp://invisible-island.net/cdk/cdk-perl-%{V_cdk_perl}.tgz
+Source2:      http://www.cpan.org/modules/by-module/Curses/Curses-UI-DelimitedTextViewer-%{V_curses_ui_dtv}.tar.gz
+Source3:      http://www.cpan.org/modules/by-module/Curses/CursesWidgets-%{V_curses_widgets}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/Curses/CursesForms-%{V_curses_forms}.tar.gz
+Source5:      ftp://invisible-island.net/cdk/cdk-perl-%{V_cdk_perl}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +64,7 @@ AutoReqProv:  no
     language plus additional widgets:
     - Curses (%{V_curses})
     - Curses::UI (%{V_curses_ui})
+    - Curses::UI::DelimitedTextViewer (%{V_curses_ui_dtv})
     - Curses::Widgets (%{V_curses_widgets})
     - Curses::Forms (%{V_curses_forms})
     - Cdk (%{V_cdk_perl})
@@ -72,6 +75,7 @@ AutoReqProv:  no
     %setup2 -q -T -D -a 2
     %setup3 -q -T -D -a 3
     %setup4 -q -T -D -a 4
+    %setup5 -q -T -D -a 5
 
 %build
 
@@ -99,6 +103,9 @@ AutoReqProv:  no
 
     #   build Curses::UI
     %{l_prefix}/bin/perl-openpkg install -d Curses-UI-%{V_curses_ui}
+
+    #   build Curses::UI
+    %{l_prefix}/bin/perl-openpkg install -d Curses-UI-DelimitedTextViewer-%{V_curses_ui_dtv}
 
     #   build Curses::Widgets
     %{l_prefix}/bin/perl-openpkg install -d CursesWidgets-%{V_curses_widgets}
