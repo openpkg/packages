@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      MPL
-Version:      1.7
-Release:      20040629
+Version:      1.7.1
+Release:      20040710
 
 #   package options
 %option       with_optimize   yes
