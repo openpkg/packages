@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Algorithm
 License:      GPL
 Version:      2.0.6
-Release:      20020804
+Release:      20020821
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v2.0/glib-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.gtk.org/pub/gtk/v2.0/glib-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
