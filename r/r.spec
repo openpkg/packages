@@ -1,0 +1,110 @@
+##
+##  r.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         r
+Summary:      The R Statistical Computing System
+URL:          http://www.r-project.org/
+Vendor:       The R Foundation
+Packager:     The OpenPKG Project
+Distribution: OpenPKG
+Class:        EVAL
+Group:        Algorithm
+License:      GPL
+Version:      1.9.1
+Release:      20040924
+
+#   list of sources
+Source0:      http://cran.r-mirror.de/src/base/R-%{version}.tgz
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  readline, png, jpeg, zlib, bzip2, pcre
+PreReq:       readline, png, jpeg, zlib, bzip2, pcre
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+     R is a language and environment for statistical computing and
+     graphics. It is similar to the S language and environment which
+     was developed at Bell Laboratories (formerly AT&T, now Lucent
+     Technologies) by John Chambers and colleagues. R can be considered
+     as a different implementation of S. There are some important
+     differences, but much code written for S runs unaltered under R.
+
+     R provides a wide variety of statistical (linear and nonlinear
+     modelling, classical statistical tests, time-series analysis,
+     classification, clustering, ...) and graphical techniques, and is
+     highly extensible. The S language is often the vehicle of choice
+     for research in statistical methodology, and R provides an Open
+     Source route to participation in that activity.
+
+%track
+    prog r = {
+        version   = %{version}
+        url       = http://cran.r-mirror.de/
+        regex     = R-(__VER__)\.tgz
+    }
+
+%prep
+    %setup -q -n R-%{version}
+
+%build
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --with-recommended-packages \
+        --with-readline \
+        --without-gnome \
+        --with-libpng \
+        --with-jpeglib \
+        --with-zlib \
+        --with-bzlib \
+        --with-pcre
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install \
+        prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_shtool} subst \
+        -e 's;^\(R_HOME_DIR\)=.*;\1=%{l_prefix}/lib/r;' \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/R
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/R \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/r
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
