@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
-Version:      2.2.0
-Release:      20020209
+Version:      2.2.1
+Release:      20020424
 
 #   list of sources
 Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz
