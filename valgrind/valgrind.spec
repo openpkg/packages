@@ -35,8 +35,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Development
 License:      Development
-Version:      2.1.2
-Release:      20040718
+Version:      2.2.0
+Release:      20040831
 
 #   list of sources
 Source0:      http://developer.kde.org/~sewardj/valgrind-%{version}.tar.bz2
