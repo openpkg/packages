@@ -685,11 +685,11 @@ AutoReqProv:  no
       libs=""
 %if "%{with_mod_auth_pam}" == "yes"
       pam_incdir=`%{l_prefix}/etc/rc --query pam_incdir`
-      if [ ".$pam_incdir" != "./usr/include" -o ".$pam_incdir" != "./include" ]; then
+      if [ ".$pam_incdir" != "./usr/include" -a ".$pam_incdir" != "./include" ]; then
           cflags="$cflags -I$pam_incdir"
       fi
       pam_libdir=`%{l_prefix}/etc/rc --query pam_libdir`
-      if [ ".$pam_libdir" != "./usr/lib" -o ".$pam_libdir" != "./lib" ]; then
+      if [ ".$pam_libdir" != "./usr/lib" -a ".$pam_libdir" != "./lib" ]; then
           ldflags="$ldflags -L$pam_libdir"
       fi
       libs="$libs -lpam"
