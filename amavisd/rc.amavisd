@@ -47,18 +47,10 @@
 %daily -u @l_susr@
     rcService amavisd enable yes || exit 0
 
-    #   rotate logfile
-    shtool rotate -f \
-        -n ${amavisd_log_numfiles} -s ${amavisd_log_minsize} -d \
-        -z ${amavisd_log_complevel} -o @l_rusr@ -g @l_mgrp@ -m 644 \
-        -P "${amavisd_log_prolog}" \
-        -E "${amavisd_log_epilog} && rc amavisd restart" \
-        @l_prefix@/var/amavisd/amavisd.log
-
     #   rotate summary logfile
     shtool rotate -f \
         -n ${amavisd_log_numfiles} -s 0 \
-        -z ${amavisd_log_complevel} -m 644 -o @l_muser@ -g @l_mgrp@ \
+        -z ${amavisd_log_complevel} -m 640 -o @l_susr@ -g @l_rgrp@ \
         @l_prefix@/var/amavisd/log/amavisd.sum
 
     #   generate summary logfile
@@ -69,4 +61,12 @@
     cat ${logfiles} | @l_prefix@/sbin/amavislogsumm \
         -d yesterday -R -B ${amavisd_sum_flags} \
         >@l_prefix@/var/amavisd/amavisd.sum 2>/dev/null
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n ${amavisd_log_numfiles} -s ${amavisd_log_minsize} -d \
+        -z ${amavisd_log_complevel} -m 640 -o @l_susr@ -g @l_rgrp@ \
+        -P "${amavisd_log_prolog}" \
+        -E "${amavisd_log_epilog} && rc amavisd restart" \
+        @l_prefix@/var/amavisd/amavisd.log
 

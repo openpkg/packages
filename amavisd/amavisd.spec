@@ -151,7 +151,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
         %{SOURCE amavislogsumm} \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/amavislogsumm
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%config %{l_prefix}/etc/amavisd/amavisd.conf' \
@@ -179,9 +179,10 @@ AutoReqProv:  no
     exit 0
 
 %preun
-    #   before erase, stop service
+    #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} amavisd stop 2>/dev/null
     rm -f $RPM_INSTALL_PREFIX/var/amavisd/*.log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/amavisd/*.sum* >/dev/null 2>&1 || true
     exit 0
 
