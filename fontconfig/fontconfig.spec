@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        X11
 License:      GPL
-Version:      2.2.0
+Version:      2.2.1
 Release:      20030610
 
 #   list of sources
