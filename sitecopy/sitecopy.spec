@@ -55,6 +55,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    LDFLAGS="-L%{l_prefix}/lib" \
     LIBS="-lssl -lcrypto" \
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
