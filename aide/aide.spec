@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      0.10
-Release:      20040207
+Release:      20040208
 
 #   package options
 %option       with_fsl  yes
@@ -74,6 +74,12 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p1
+    case "%{l_platform -t}" in
+        *-freebsd* )
+            %{l_shtool} subst -e 's;^\(#define AIDE_BLKCNT_TYPE\) blkcnt_t.*$;\1 int64_t;' config.h.in
+            echo "#define HAVE_STRNSTR 1" >>config.h.in
+            ;;
+    esac
 
 %build
     #   marvelling about its beauty
