@@ -18,11 +18,11 @@
 
 %stop -p 200 -u @l_susr@
     opServiceEnabled portsentry || exit 0
-    @l_prefix@/sbin/rpmtool signal TERM portsentry
+    rpmtool signal TERM portsentry
 
 %restart -u @l_susr@
     opServiceEnabled portsentry || exit 0
-    @l_prefix@/sbin/rpmtool signal TERM portsentry
+    rpmtool signal TERM portsentry
     sleep 2
     @l_prefix@/sbin/portsentry -tcp
     @l_prefix@/sbin/portsentry -udp
