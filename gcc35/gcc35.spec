@@ -77,6 +77,7 @@ Provides:     gcc = %{version}-%{release}
 
 %track
     prog gcc35 = {
+        comment   = "rse: 20040627: internal compiler error: in avail_expr_eq, at tree-ssa-dom.c:3356"
         version   = %{V_full}-%{V_snap}
         url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
         regex     = (%{V_full}-\d{8})
