@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
-Version:      0.48.2
-Release:      20040409
+Version:      0.50
+Release:      20040618
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/synaptic/synaptic-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       synaptic.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040217, X11, gtk, libglade, apt, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040217, X11, gtk, libglade, apt, gcc, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040217, X11, gtk, libglade, apt
 AutoReq:      no
 AutoReqProv:  no
@@ -65,6 +65,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;SizeToStr;synaptic_SizeToStr;' \
         */*.cc */*.h
+    %{l_shtool} subst \
+        -e 's;^\(SUBDIRS *= *.*\) help\(.*\);\1\2;' \
+        Makefile.in
     touch help/C/html_timestamp
 
 %build
@@ -82,6 +85,7 @@ AutoReqProv:  no
     CXXFLAGS="%{l_cxxflags}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="$libs" \
+    XMLTO=true \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
