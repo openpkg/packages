@@ -11,7 +11,7 @@ $TTL    86400
                         1W         ; EXPIRE:  Maximum TTL of data (expiry)
                         1D         ; MINTTL:  Minimum TTL of data (expiry)
                     )
-    
+
         IN  NS      @
 1       IN  PTR     localhost.
 
