@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        SCM
 License:      GPL
 Version:      5.7
-Release:      20020206
+Release:      20020807
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz
@@ -57,6 +57,8 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    chmod u+w src/conf.sh
+    %{l_shtool} subst -e 's/\(.*superuser permissions.*\)/\1; : \\/' src/conf.sh 
     PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
