@@ -53,7 +53,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20030718, make, flex, bison, gcc
 PreReq:       OpenPKG, openpkg >= 20030718
 AutoReq:      no
 AutoReqProv:  no
-Conflicts:    bind
+Conflicts:    bind, powerdns
 
 %description
     Berkeley Internet Name Domain (BIND) is an implementation of

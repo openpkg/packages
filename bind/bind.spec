@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_dlz_mysql      no
@@ -91,7 +91,7 @@ PreReq:       unixodbc
 %endif
 AutoReq:      no
 AutoReqProv:  no
-Conflicts:    bind8
+Conflicts:    bind8, powerdns
 
 %description
     Berkeley Internet Name Domain (BIND) is an implementation of
