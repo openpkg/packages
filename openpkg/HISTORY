@@ -2,6 +2,7 @@
 2004
 ====
 
+20040429 port to NetBSD 1.6.2
 20040428 fix "openpkg man" command now that OPENPKG_TOOLS_CMDPATH is not provided
 20040428 let rc point out that it searches subdirectories for unresolved file conflicts
 20040427 fixed rpmpopt: replace hard-coded bash path and do not use reserved shell keywords
