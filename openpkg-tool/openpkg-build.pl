@@ -542,7 +542,7 @@ sub get_index ($$$) {
         my($name,$version);
         my($href,$release,$desc);
         my(@prereq,@bprereq);
-        my(@provides,@conflicts);
+        my(@provides,@conflicts,@source,@nosource);
         my(%options);
         my($platform,$prefix);
         my($rec);
@@ -566,6 +566,8 @@ sub get_index ($$$) {
                 @bprereq   = ();
                 @provides  = ();
                 @conflicts = ();
+                @source    = ();
+                @nosource  = ();
             }
 
             if (!(defined $href) && /<Repository.*?href="([^"]*)"/) {
@@ -610,6 +612,14 @@ sub get_index ($$$) {
                 $section = 'conflicts' if $useit;
             } elsif ($tag eq '/Conflicts') {
                 $section = undef;
+            } elsif ($tag eq 'NoSource') {
+                $section = 'nosource' if $useit;
+            } elsif ($tag eq '/NoSource') {
+                $section = undef;
+            } elsif ($tag eq 'Source') {
+                $section = 'nosource' if $useit;
+            } elsif ($tag eq '/Source') {
+                $section = undef;
             } elsif ($tag eq 'Name') {
                 $name = $body;
             } elsif ($tag eq 'Version') {
@@ -629,6 +639,10 @@ sub get_index ($$$) {
                     push(@provides, $body);
                 } elsif ($section eq 'conflicts') {
                     push(@conflicts, $body);
+                } elsif ($section eq 'source') {
+                    push(@source, $body);
+                } elsif ($section eq 'nosource') {
+                    push(@nosource, $body);
                 }
             } elsif ($tag eq '/rdf:Description') {
 
@@ -661,6 +675,8 @@ sub get_index ($$$) {
                         depends   => [ @bprereq ],
                         keeps     => [ @prereq ],
                         conflicts => [ @conflicts ],
+                        nosource  => [ @source ],
+                        nosource  => [ @nosource ],
                         desc      => $desc,
                         platform  => $platform,
                         prefix    => $prefix
@@ -720,16 +736,18 @@ sub get_index ($$$) {
             }
 
             $rec = {
-                href     => (relurl($url, undef, $href))[0],
-                name     => $name,
-                version  => $version,
-                release  => $release,
-                platform => xel($_->{'Platform'}),
-                prefix   => xel($_->{'Prefixes'}),
-                depends  => with_list($_->{'BuildPreReq'}, $with),
-                keeps    => with_list($_->{'PreReq'}, $with),
+                href      => (relurl($url, undef, $href))[0],
+                name      => $name,
+                version   => $version,
+                release   => $release,
+                platform  => xel($_->{'Platform'}),
+                prefix    => xel($_->{'Prefixes'}),
+                depends   => with_list($_->{'BuildPreReq'}, $with),
+                keeps     => with_list($_->{'PreReq'}, $with),
                 conflicts => with_list($_->{'Conflicts'}, $with),
-                desc     => xel($_->{'Description'})
+                source    => with_list($_->{'Source'}, $with),
+                nosource  => with_list($_->{'NoSource'}, $with),
+                desc      => xel($_->{'Description'})
             };
 
             $rec->{OPTIONS} =
@@ -1162,6 +1180,10 @@ sub make_dep ($$$$$$) {
 
     print "# adding ".vsn($target)." to list\n";
     push(@$list, $target);
+
+    foreach (@{$target->{nosource}}) {
+        print "# ATTENTION: unpackaged source '$target->{source}->[$_]'\n";
+    }
 
     return if $conflict;
 

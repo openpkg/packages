@@ -71,7 +71,7 @@ sub e ($) {
 sub commasep ($$) {
     my($k,$v) = @_;
 
-    if ($k =~ /^(PreReq|BuildPreReq|Provides|Conflicts)$/) {
+    if ($k =~ /^(PreReq|BuildPreReq|Provides|Conflicts|NoSource)$/) {
         return split(/\s*,\s*/, $v);
     }
 
@@ -295,8 +295,13 @@ sub package2data ($$) {
                 warn "ERROR: no package name set for option $1 = $2\n";
             }
 
-        } elsif ($v =~ /^\s*([^\#]\S*)\s*:\s*(.*?)\s*$/) {
+        } elsif ($v =~ /^\#NoSource\s*(.*?)\s*$/) {
+	    #
+	    # store conditional NoSource attribute
+	    #
+            push @{$attr{'NoSource'}->{$cond}}, commasep('NoSource',$1);
 
+        } elsif ($v =~ /^\s*([^\#]\S*)\s*:\s*(.*?)\s*$/) {
             #
             # store attribute=value for current condition
             #
@@ -327,7 +332,7 @@ sub spec2data ($) {
     $s =~ s/^\s*#.*?\n//mg;
 
     # map commands
-    $s =~ s/^%(ifdef|ifndef|if|option|define|else|endif|\{)/#$1/mg;
+    $s =~ s/^%(ifdef|ifndef|if|NoSource|option|define|else|endif|\{)/#$1/mg;
 
     # split sections
     foreach (split(/^(?=%\w+\s*\n)/m, $s)) {
@@ -487,7 +492,11 @@ sub xml_record ($$$) {
 
         # guess location from Information in Specfile
 
-        $href = "$about.src.rpm";
+        if (exists $a->{'NoSource'}) {
+            $href = "$about.nosrc.rpm";
+        } else {
+            $href = "$about.src.rpm";
+        }
         ($maj,$min,$rel) = n($a,'Release') =~ /^(\d+)\.(\d+)\.(\d+)/;
 
         if (defined $min) {
@@ -568,6 +577,7 @@ EOFEOF
         xml_bag(6, $a, 'Provides'),
         xml_bag(6, $a, 'Conflicts'),
         xml_bag(6, $a, 'Source'),
+        xml_bag(6, $a, 'NoSource'),
         xml_bag(6, $a, 'Filenames'),
         xml_text(6, $a, 'Description');
 
