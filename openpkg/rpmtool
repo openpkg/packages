@@ -1340,9 +1340,9 @@ EOT
             PLUS )
                 echo "set +x"
                 ( echo "This OpenPKG package is of class PLUS."
-                  echo "It is in pre-release state and perhaps ready for release soon."
+                  echo "It is in prerelease state and might be ready for release soon."
                   echo "Nevertheless, use it with great care in production environments."
-                  echo "It might be unstable and perhaps break your environment."
+                  echo "It might be unstable and break your environment."
                 ) | @l_prefix@/lib/openpkg/rpmtool msg -r -t notice | sed -e 's;^;echo ";' -e 's;$;";' 
                 echo "set -x"
                 ;;
@@ -1350,8 +1350,8 @@ EOT
                 echo "set +x"
                 ( echo "This OpenPKG package is of class EVAL."
                   echo "It is in evaluation state and still not ready for release."
-                  echo "Hence do not use it in production environments at all."
-                  echo "It might be unstable and perhaps even be incompletely packaged."
+                  echo "Hence, do not use it in production environments."
+                  echo "It might be unstable or incompletely packaged."
                 ) | @l_prefix@/lib/openpkg/rpmtool msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";' 
                 echo "set -x"
                 ;;
@@ -1359,8 +1359,7 @@ EOT
                 echo "set +x"
                 ( echo "This OpenPKG package is of class JUNK."
                   echo "It is in development state and still not even ready for evaluation."
-                  echo "Hence do not try to use it at all in any environment."
-                  echo "It is definitely unstable and incomplete."
+                  echo "Do not use it at all, as it is definitely unstable and incomplete."
                 ) | @l_prefix@/lib/openpkg/rpmtool msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";' 
                 echo "set -x"
                 ;;
