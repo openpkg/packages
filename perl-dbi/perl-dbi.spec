@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_dbi            1.27
+%define       V_dbi            1.28
 %define       V_sql_statement  1.004
 %define       V_dbd_anydata    0.05
 %define       V_dbd_sprite     0.35
