@@ -1,20 +1,22 @@
-Index: src/doodle/doodle.c
---- src/doodle/doodle.c.orig	2004-08-13 16:24:40 +0200
-+++ src/doodle/doodle.c	2004-08-14 11:07:14 +0200
-@@ -31,6 +31,7 @@
-  */
- 
- 
-+#include "config.h"
- #include <string.h>
- #include <unistd.h>
- #include <stdio.h>
+Index: src/doodle/Makefile.in
+--- src/doodle/Makefile.in.orig	2004-10-05 06:42:09 +0200
++++ src/doodle/Makefile.in	2004-10-10 09:18:47 +0200
+@@ -65,8 +65,7 @@
+ libdoodle_la_OBJECTS = $(am_libdoodle_la_OBJECTS)
+ binPROGRAMS_INSTALL = $(INSTALL_PROGRAM)
+ PROGRAMS = $(bin_PROGRAMS) $(noinst_PROGRAMS)
+-am_doodle_OBJECTS = doodle.$(OBJEXT) getopt1.$(OBJEXT) \
+-	getopt.$(OBJEXT)
++am_doodle_OBJECTS = doodle.$(OBJEXT) 
+ doodle_OBJECTS = $(am_doodle_OBJECTS)
+ doodle_DEPENDENCIES = $(top_builddir)/src/doodle/libdoodle.la
+ am_logreplay_OBJECTS = logreplay.$(OBJEXT)
 Index: src/doodle/tree.c
---- src/doodle/tree.c.orig	2004-08-13 17:01:26 +0200
-+++ src/doodle/tree.c	2004-08-14 11:06:18 +0200
-@@ -31,11 +31,11 @@
-  */
+--- src/doodle/tree.c.orig	2004-10-06 00:51:15 +0200
++++ src/doodle/tree.c	2004-10-10 09:17:34 +0200
+@@ -32,11 +32,11 @@
  
+ #include "config.h"
  #include "doodle.h"
 +#include <sys/types.h>
  #include <netinet/in.h>
@@ -25,16 +27,3 @@ Index: src/doodle/tree.c
  #include <sys/stat.h>
  #include <unistd.h>
  #include <fcntl.h>
-Index: src/doodle/Makefile.in
---- src/doodle/Makefile.in.orig	2004-09-09 19:19:46 +0200
-+++ src/doodle/Makefile.in	2004-09-09 19:19:52 +0200
-@@ -63,8 +63,7 @@
- libdoodle_la_OBJECTS = $(am_libdoodle_la_OBJECTS)
- binPROGRAMS_INSTALL = $(INSTALL_PROGRAM)
- PROGRAMS = $(bin_PROGRAMS)
--am_doodle_OBJECTS = doodle.$(OBJEXT) getopt1.$(OBJEXT) \
--	getopt.$(OBJEXT)
-+am_doodle_OBJECTS = doodle.$(OBJEXT)
- doodle_OBJECTS = $(am_doodle_OBJECTS)
- doodle_DEPENDENCIES = $(top_builddir)/src/doodle/libdoodle.la
- am_proftree_OBJECTS = proftree.$(OBJEXT)
