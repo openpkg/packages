@@ -23,7 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
-# FIXME        ps   nfs_args not found in FreeBSD 5.0-CURRENT
+# FIXME        ps   configure is not able to find nfs depending mount table options
+# FIXME        ps   in FreeBSD 5.0-CURRENT
 
 #   package information
 Name:         amd
@@ -88,7 +89,7 @@ AutoReqProv:  no
         --disable-shared \
         --without-ldap
     %{l_make} %{l_mflags}
-
+    exit 1234
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
