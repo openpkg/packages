@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Converter
 License:      MIT-style
 Version:      0.41
-Release:      20030725
+Release:      20030918
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +49,8 @@ Patch0:       dhcp-agent.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 BuildPreReq:  libdnet, libpcap, guile
 PreReq:       libdnet, libpcap, guile
 %if "%{with_fsl}" == "yes"
@@ -83,11 +83,11 @@ AutoReqProv:  no
 %build
     #   configure package
     defs=""
-    case "%{l_target}" in
-        *linux2.2 ) defs=" -DNEED_IN_ADDR_T" ;;
+    case "%{l_platform -t}" in
+        *-linux2.2 ) defs="-DNEED_IN_ADDR_T" ;;
     esac
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}$defs" \
+    CFLAGS="%{l_cflags -O} $defs" \
     LDFLAGS="-L. %{l_fsl_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \

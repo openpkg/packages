@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD
 Version:      1.2
-Release:      20020820
+Release:      20030918
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dhcping-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       dhcping.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,9 +57,9 @@ AutoReqProv:  no
 
 %build
     defs=""
-    case "%{l_target}" in
-         *-solaris2.6* ) defs="-DNEED_SOCKLEN_T" ;;
-         *-irix*       ) defs="-DNEED_SOCKLEN_T";;
+    case "%{l_platform -t}" in
+         *-sunos5.6 ) defs="-DNEED_SOCKLEN_T" ;;
+         *-irix*    ) defs="-DNEED_SOCKLEN_T" ;;
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} $defs" \

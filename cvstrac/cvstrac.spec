@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      1.1.2
-Release:      20030723
+Release:      20030918
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/cvstrac/cvstrac-%{version}.tar.gz
@@ -62,8 +62,8 @@ AutoReqProv:  no
 
 %build
     libs="-lsqlite -lcrypt"
-    case "%{l_target}" in
-        *-solaris* ) libs="$libs -lsocket -lnsl" ;;
+    case "%{l_platform -t}" in
+        *-sunos* ) libs="$libs -lsocket -lnsl" ;;
     esac
     %{l_make} %{l_mflags} -f main.mk \
         SRCDIR=`pwd` \

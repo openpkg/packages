@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      BSD
 Version:      1.7
-Release:      20030728
+Release:      20030918
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dnstracer-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       dnstracer.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %build
     opts=""
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-solaris* ) opts="--disable-ipv6" ;;
     esac
     ACLOCAL=true \
