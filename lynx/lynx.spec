@@ -24,9 +24,8 @@
 ##
 
 #   package version
-%define       V_file 2-8-4
-%define       V_real 2.8.4
-%define       V_pl   1d
+%define       V_file 2-8-5
+%define       V_real 2.8.5
 
 #   package information
 Name:         lynx
@@ -38,15 +37,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Web
 License:      BSD
-Version:      %{V_real}.%{V_pl}
-Release:      20040203
+Version:      %{V_real}
+Release:      20040205
 
 #   list of sources
 Source0:      http://lynx.isc.org/release/lynx%{V_real}.tar.bz2
-Patch0:       http://lynx.isc.org/lynx%{V_real}/patches/lynx%{V_real}rel.1a.patch
-Patch1:       http://lynx.isc.org/lynx%{V_real}/patches/lynx%{V_real}rel.1b.patch
-Patch2:       http://lynx.isc.org/lynx%{V_real}/patches/lynx%{V_real}rel.1c.patch
-Patch3:       http://lynx.isc.org/lynx%{V_real}/patches/lynx%{V_real}rel.1d.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,17 +58,13 @@ AutoReqProv:  no
 
 %track
     prog lynx = {
-        version   = 2.8.4
+        version   = %{V_real}
         url       = http://lynx.isc.org/release/
         regex     = lynx(__VER__)\.tar\.bz2
     }
 
 %prep
     %setup -q -n lynx%{V_file}
-    %patch0 -p1
-    %patch1 -p1
-    %patch2 -p1
-    %patch3 -p1
 
 %build
     CC="%{l_cc}" \
