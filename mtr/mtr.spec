@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      0.53
-Release:      20030422
+Release:      20030424
 
 #   package options
 %option       with_x11   no
@@ -63,6 +63,11 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;autoconf;true;g' \
+        -e 's;automake;true;g' \
+        -e 's;autoheader;true;g' \
+        configure
     echo 'ac_cv_lib_termcap_tgetent=no' >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -75,6 +80,12 @@ AutoReqProv:  no
 %else
         --without-gtk
 %endif
+    %{l_shtool} subst \
+        -e 's;^AUTOCONF =.*;AUTOCONF = true;' \
+        -e 's;^AUTOMAKE =.*;AUTOMAKE = true;' \
+        -e 's;^AUTOHEADER =.*;AUTOHEADER = true;' \
+        Makefile
+
     %{l_make} %{l_mflags -O}
 
 %install
