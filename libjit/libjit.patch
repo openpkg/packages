@@ -20,9 +20,9 @@ Index: jit/jit-insn.c
  #if HAVE_ALLOCA_H
  	#include <alloca.h>
  #endif
-Index: jit/jit-interp.cpp
---- jit/jit-interp.cpp.orig	2004-04-26 11:15:53.000000000 +0200
-+++ jit/jit-interp.cpp	2004-04-29 22:16:02.000000000 +0200
+Index: jit/jit-interp.c
+--- jit/jit-interp.c.orig	2004-04-26 11:15:53.000000000 +0200
++++ jit/jit-interp.c	2004-04-29 22:16:02.000000000 +0200
 @@ -30,6 +30,7 @@
  #include "jit-rules.h"
  #include "jit-memory.h"
