@@ -43,7 +43,7 @@ Patch0:       gnutls.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  gcrypt >= 1.1.44, opencdk >= 0.5.2, libtasn1, lzo, getopt
 PreReq:       gcrypt >= 1.1.44, opencdk >= 0.5.2, libtasn1, lzo, getopt
