@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        DNS
 License:      GPL
 Version:      8.3.3
-Release:      20020703
+Release:      20020704
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
@@ -65,12 +65,7 @@ Conflicts:    bind
 %prep
     %setup0 -q -c -n bind8-%{version}
     %setup1 -q -T -D -a 1
-##  FIXME: surely we need the patch for Linux only but those do not work
-##         as documented in RPM-HOWTO. Any hints how to work around the
-##         situation without requireing external patch program?
-%ifarch linux2.2
     %patch0 -p0
-%endif
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
@@ -172,15 +167,17 @@ Conflicts:    bind
     rm -rf $RPM_BUILD_ROOT
 
 %pre
-    if [ $1 -gt 1 -a -e $RPM_INSTALL_PREFIX/var/bind/ndc ]; then
+    if [ $1 -gt 1 ]; then
         #   stop daemon before any upgrade
-        $RPM_INSTALL_PREFIX/sbin/ndc stop >/dev/null 2>&1
+        ls >/dev/null 2>&1 $RPM_INSTALL_PREFIX/var/bind/ndc \
+            && $RPM_INSTALL_PREFIX/sbin/ndc stop >/dev/null 2>&1
     fi
 
 %preun
-    if [ $1 -eq 0 -a -e $RPM_INSTALL_PREFIX/var/bind/ndc ]; then
+    if [ $1 -eq 0 ]; then
         #   stop daemon before removing package
-        $RPM_INSTALL_PREFIX/sbin/ndc stop >/dev/null 2>&1
+        ls >/dev/null 2>&1 $RPM_INSTALL_PREFIX/var/bind/ndc \
+            && $RPM_INSTALL_PREFIX/sbin/ndc stop >/dev/null 2>&1
         #   remove dynamically generated files
         rm -f $RPM_INSTALL_PREFIX/var/bind/*
     fi
