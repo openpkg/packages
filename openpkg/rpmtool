@@ -433,7 +433,7 @@ case $tool in
             if [ ".$isgcc" = .yes ]; then
                 cflags="-O2"
                 if [ ".`$tool -v 2>/dev/null | grep 'with-gnu-as'`" != . ] || \
-                   [ ".`(as --version) 2>/dev/null | grep 'GNU'`" != . ]; then
+                   [ ".`(as --version </dev/null) 2>/dev/null | grep 'GNU'`" != . ]; then
                     cflags="$cflags -pipe"
                 fi
             else
