@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.31.18
-Release:      20040207
+Release:      20040615
 
 #   list of sources
 Source0:      ftp://ftp.lilypond.org/pub/yodl/development/yodl-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       yodl.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, groff, gcc, make, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, groff, gcc, make, flex, bison, gettext
 PreReq:       OpenPKG, openpkg >= 20040130, groff
 AutoReq:      no
 AutoReqProv:  no
