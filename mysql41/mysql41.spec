@@ -40,11 +40,12 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040207
+Release:      20040214
 
 #   package options
 %option       with_bdb       yes
 %option       with_innodb    no
+%option       with_ssl       no
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
@@ -117,6 +118,11 @@ Provides:     mysql = %{version}-%{release}
 %endif
 %if "%{with_innodb}" == "no"
         --without-innodb \
+%endif
+%if "%{with_ssl}" == "yes"
+        --with-openssl \
+        --with-openssl-includes=%{l_prefix}/include \
+        --with-openssl-libs=%{l_prefix}/lib \
 %endif
         --with-named-z-libs=no \
         --with-low-memory \
