@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      2.55
-Release:      20040627
+Release:      20040705
 
 #   list of sources
 Source0:      http://www.red-bean.com/cvs2cl/cvs2cl.pl
