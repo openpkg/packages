@@ -1,5 +1,5 @@
 ##
-##  perl-addon.spec -- OpenPKG RPM Specification
+##  perl-ssl.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
 ##
@@ -23,8 +23,8 @@
 ##  
 
 #   package information
-Name:         perl-addon
-Summary:      Perl Add-on Module Cluster
+Name:         perl-ssl
+Summary:      Perl Modules for use with SSL
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
@@ -47,7 +47,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Perl Add-on Module Cluster
+    Perl Modules for use with SSL.
 
 %prep
     %setup0 -q -c -n %{name}-%{version}
