@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      2.0.2
-Release:      20030115
+Version:      2.0.3
+Release:      20030418
 
 #   list of sources
-Source0:      http://www.ibiblio.org/gentoo/distfiles/keychain-%{version}.tar.bz2
+Source0:      http://distro.ibiblio.org/pub/linux/distributions/gentoo/distfiles/keychain-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
