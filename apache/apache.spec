@@ -165,7 +165,8 @@ Source15:     http://www.muquit.com/muquit/software/mod_auth_ldap/mod_auth_ldap.
 Source20:     apache.conf
 Source21:     apache.base
 Source22:     apache.vhost
-Source23:     rc.apache
+Source23:     apache.pl
+Source24:     rc.apache
 
 #   build information
 Prefix:       %{l_prefix}
@@ -755,9 +756,13 @@ AutoReqProv:  no
       rm -rf $RPM_BUILD_ROOT%{l_prefix}/cgi/test-cgi
     )
 
-    #   optionally cleanup for mod_perl
 %if "%{with_mod_perl}" == "yes"
+    #   cleanup for mod_perl
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/perl
+    #   provide mod_perl init script
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE apache.pl} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/
 %endif
 
     #   optionally make PHP happy
