@@ -186,9 +186,9 @@ Index: Kwiki-Notify-Mail-0.03/lib/Kwiki/Notify/Mail.pm
      }
  }
  
-Index: Kwiki-RecentChangesRSS-0.05/lib/Kwiki/RecentChangesRSS.pm
---- Kwiki-RecentChangesRSS-0.05/lib/Kwiki/RecentChangesRSS.pm.orig	2004-12-11 22:50:42 +0100
-+++ Kwiki-RecentChangesRSS-0.05/lib/Kwiki/RecentChangesRSS.pm	2005-01-31 13:31:59 +0100
+Index: Kwiki-RecentChangesRSS-0.06/lib/Kwiki/RecentChangesRSS.pm
+--- Kwiki-RecentChangesRSS-0.06/lib/Kwiki/RecentChangesRSS.pm.orig	2004-12-11 22:50:42 +0100
++++ Kwiki-RecentChangesRSS-0.06/lib/Kwiki/RecentChangesRSS.pm	2005-01-31 13:31:59 +0100
 @@ -312,6 +312,7 @@
  rss_skipHours:
  rss_skipDays:
