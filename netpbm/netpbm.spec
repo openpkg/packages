@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      MIT-style
 Version:      10.11.10
-Release:      20030704
+Release:      20030706
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
@@ -91,6 +91,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/include/netpbm
     %{l_make} %{l_mflags} -f GNUmakefile package pkgdir=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/doc.url
     rm -f $RPM_BUILD_ROOT%{l_prefix}/pkginfo
     rm -f $RPM_BUILD_ROOT%{l_prefix}/README
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/web
