@@ -53,7 +53,7 @@ AutoReqProv:  no
     length. Both binary data and character string can be used as a key
     and a value. There is neither concept of data tables nor data types.
     Records are organized in hash table or B+ tree. Additionally, QDBM
-    also NDBM and GDBM backward compatibility C APIs.
+    also provides NDBM and GDBM backward compatibility C APIs.
 
 %prep
     %setup -q
