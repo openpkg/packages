@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      2.11.0
-Release:      20050221
+Release:      20050323
 
 #   package options
 %option       with_fsl  yes
@@ -70,7 +70,7 @@ AutoReqProv:  no
 %track
     prog ircd = {
         version   = %{version}
-        url       = ftp://ftp.irc.org/irc/server/BETA/
+        url       = ftp://ftp.irc.org/irc/server/
         regex     = irc(__VER__)\.tgz
     }
 
