@@ -85,15 +85,15 @@ Provides:     X11
     for incdir in \
         /usr/openwin/include \
         /usr/openwin/share/include \
+        /usr/[xX]/include \
+        /usr/[xX]11*/include \
+        /usr/[xX]386/include \
+        /usr/[xX]ree86/include \
         /usr/include \
         /usr/include/[xX] \
         /usr/include/[xX]11* \
         /usr/include/[xX]386 \
         /usr/include/[xX]free86 \
-        /usr/[xX]/include \
-        /usr/[xX]11*/include \
-        /usr/[xX]386/include \
-        /usr/[xX]ree86/include \
         /usr/local/include \
         /usr/local/include/[xX] \
         /usr/local/include/[xX]11* \
@@ -116,16 +116,16 @@ Provides:     X11
     for libdir in \
         /usr/openwin/lib \
         /usr/openwin/share/lib \
+        /usr/[xX]/lib \
+        /usr/[xX]11*/lib \
+        /usr/[xX]386/lib \
+        /usr/[xX]ree86/lib \
         /lib \
         /usr/lib \
         /usr/lib/[xX] \
         /usr/lib/[xX]11* \
         /usr/lib/[xX]386 \
         /usr/lib/[xX]free86 \
-        /usr/[xX]/lib \
-        /usr/[xX]11*/lib \
-        /usr/[xX]386/lib \
-        /usr/[xX]ree86/lib \
         /usr/local/lib \
         /usr/local/lib/[xX] \
         /usr/local/lib/[xX]11* \
