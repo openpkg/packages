@@ -30,10 +30,13 @@
 %define       V_mime_explode      0.20
 %define       V_mime_types        1.005
 %define       V_mailtools         1.58
-%define       V_mail_box          2.039
+%define       V_mail_box          2.040
 %define       V_mail_mboxparser   0.38
 %define       V_mail_sendmail     0.79
 %define       V_mail_sender       0.8.06
+
+#   FIXME tarball directory structure does not match tarball name
+%define       V_src_6_FIXME       Mail-Box-2.04
 
 #   package information
 Name:         perl-mail
@@ -44,8 +47,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030411
-Release:      20030411
+Version:      20030417
+Release:      20030417
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mime_tools}.tar.gz
@@ -104,7 +107,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE5}
-    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE6}
+    %{l_prefix}/bin/perl-openpkg install -d %{V_src_6_FIXME}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE7}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE9}
