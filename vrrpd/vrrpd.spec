@@ -98,7 +98,9 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};' \
         %{SOURCE fsl.vrrpd} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/vrrpd/vrrpd.conf'
 
 %files -f files
 
