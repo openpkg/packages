@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      GPL
 Version:      1.5
-Release:      20030114
+Release:      20030307
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/OpenSP-%{version}.tar.gz
@@ -47,9 +47,9 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    This package is a collection of SGML/XML tools called OpenSP. It is a fork from
-    James Clark's SP suite. These tools are used to parse, validate, and normalize
-    SGML and XML files.
+    This package is a collection of SGML/XML tools called OpenSP. It is a fork
+    from James Clark's SP suite. These tools are used to parse, validate, and
+    normalize SGML and XML files.
 
 %prep
     %setup -q -n OpenSP-%{version}
