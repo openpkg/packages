@@ -38,6 +38,7 @@ Release:      20030105
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/bochs/fdos-10meg.tar.gz
+Patch0:       bochs.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,8 @@ AutoReqProv:  no
 %prep
     %setup0 -q
     %setup1 -q -T -D -a 1
+    %patch0 -p0
+	
 
     #   remove CVS sub-directories because they would be
     #   picked up by "make install" later.
@@ -71,7 +74,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/etc/bochsrc;%{l_prefix}/etc/bochs/bochsrc;' \
         main.cc
-
     #   configure the sources
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
@@ -149,7 +151,7 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
+#    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then
