@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20030905
+Release:      20030906
 
 #   build options
 %option       with_gui    no
@@ -80,15 +80,47 @@ AutoReqProv:  no
     %patch0 -p0
     %{l_shtool} subst \
         -e 's;u_int\([0-9]*\)_t;uint\1_t;g' \
+        drivers/radeon/radeonfb.c \
+        etc/cygwin_inttypes.h \
+        loader/module.c \
+        loader/wrapper.h \
+        libmpdvdkit2/bsdi_ioctl.c \
+        libdha/sysdep/AsmMacros_alpha.h \
+        TVout/matroxset/matroxset.c \
+        TVout/matroxset/fb.h \
+        TVout/fbset/fbset.c \
+        TVout/fbset/fb.h \
+        TVout/con2fb/con2fb.c \
+        live/groupsock/GroupEId.cpp \
+        live/groupsock/Groupsock.cpp \
+        live/groupsock/GroupsockHelper.cpp \
+        live/groupsock/NetAddress.cpp \
         live/groupsock/include/NetAddress.hh \
+        live/groupsock/include/NetCommon.h \
         live/groupsock/include/GroupEId.hh \
         live/groupsock/include/Groupsock.hh \
+        live/groupsock/include/GroupsockHelper.hh \
         live/groupsock/include/TunnelEncaps.hh \
-        live/liveMedia/include/MediaSession.hh \
-        live/liveMedia/include/RTPSource.hh \
-        live/liveMedia/include/RTSPClient.hh \
+        live/liveMedia/AC3AudioRTPSink.cpp \
+        live/liveMedia/AC3AudioStreamFramer.cpp \
+        live/liveMedia/AMRAudioRTPSink.cpp \
+        live/liveMedia/JPEGVideoRTPSink.cpp \
+        live/liveMedia/MPEG1or2VideoRTPSource.cpp \
+        live/liveMedia/MPEG4ESVideoRTPSink.cpp \
+        live/liveMedia/MPEG4GenericRTPSink.cpp \
+        live/liveMedia/MPEG4VideoStreamFramer.cpp \
+        live/liveMedia/MPEGVideoStreamParser.hh \
+        live/liveMedia/RTSPClient.cpp \
+        live/liveMedia/RTPSource.cpp \
+        live/liveMedia/StreamParser.hh \
         live/liveMedia/include/AC3AudioRTPSink.hh \
-        live/liveMedia/include/MPEG4GenericRTPSink.hh
+        live/liveMedia/include/AMRAudioFileSource.hh \
+        live/liveMedia/include/JPEGVideoSource.hh \
+        live/liveMedia/include/MediaSession.hh \
+        live/liveMedia/include/MPEG4GenericRTPSink.hh \
+        live/liveMedia/include/MPEG4VideoStreamFramer.hh \
+        live/liveMedia/include/RTPSource.hh \
+        live/liveMedia/include/RTSPClient.hh
 
 %build
     #   translate target names into qmake system types
@@ -160,6 +192,11 @@ AutoReqProv:  no
             fi
             ;;
     esac
+
+    #   temporary hack to fool faad dependencies
+    %{l_shtool} subst \
+        -e 's;#define FAADVERSION[ \t]*$;#define FAADVERSION 20;g' \
+        config.h
 
     #   build programs
     %{l_make} %{l_mflags}
