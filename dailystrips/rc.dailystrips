@@ -1,0 +1,26 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.dailystrips -- Run-Commands
+##
+
+%config
+    dailystrips_enable="$openpkg_rc_def"
+    dailystrips_names="dilbert calvinandhobbes garfield peanuts userfriendly bc foxtrot wizardofid doonesbury"
+    dailystrips_expire="7"
+    dailystrips_retries="3"
+
+%common
+    dailystrips_basedir="@l_prefix@/var/dailystrips"
+
+%daily -u @l_rusr@
+    rcService dailystrips enable yes || exit 0
+    @l_prefix@/bin/dailystrips-clean \
+        --dir "${dailystrips_basedir}" \
+        "${dailystrips_expire}"
+    @l_prefix@/bin/dailystrips \
+        --basedir "${dailystrips_basedir}" \
+        --clean "${dailystrips_expire}" \
+        --retries "${dailystrips_retries}" \
+        --nospaces --archive --quiet --local \
+        ${dailystrips_names}
+
