@@ -33,14 +33,15 @@ Distribution: OpenPKG [REL]
 Group:        Filesystem
 License:      GPL
 Version:      2.5.1
-Release:      20020103
+Release:      20020124
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
 Source1:      rsyncd.conf
 Source2:      rsyncd.motd
 Source3:      rc.rsyncd
-Patch0:       rsync-2.5.0.patch-zlib
+Patch0:       rsync-%{version}.patch-zlib
+Patch1:       rsync-%{version}.patch-sec
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,7 +62,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
+    %patch0 -p0
+    %patch1 -p0
 
 %build
     CC="%{l_cc}" \
