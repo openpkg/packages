@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      3.9.8
-Release:      20030114
+Release:      20030115
 
 #   list of sources
 Source0:      http://mtools.linux.lu/mtools-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://mtools.linux.lu/mtools-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, texinfo, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, texinfo, make, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no

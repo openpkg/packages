@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      2.4.6
-Release:      20030114
+Release:      20030115
 
 #   list of sources
 Source0:      http://www.tuxedo.org/~esr/gif2png/gif2png-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.tuxedo.org/~esr/gif2png/gif2png-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, png, zlib, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, png, zlib, make, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
