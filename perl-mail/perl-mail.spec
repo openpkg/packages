@@ -28,12 +28,12 @@
 %define       V_mail_box                2.054
 %define       V_mail_imapclient         2.2.9
 %define       V_mail_mbox_messageparser 1.14
-%define       V_mail_mboxparser         0.46
+%define       V_mail_mboxparser         0.47
 %define       V_mail_sender             0.8.10
 %define       V_mail_sendmail           0.79
 %define       V_mailtools               1.62
 %define       V_mime_base64             3.01
-%define       V_mime_explode            0.29
+%define       V_mime_explode            0.30
 %define       V_mime_lite               3.01
 %define       V_mime_tools              5.411
 %define       V_mime_types              1.13
@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040424
+Release:      20040503
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
