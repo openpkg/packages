@@ -3,7 +3,7 @@
 @@ -1,5 +1,25 @@
  #! /bin/sh
  
-+PATH="@l_prefix@/bin;@l_prefix@/sbin:$PATH"
++PATH="@l_prefix@/bin:@l_prefix@/sbin:$PATH"
 +export PATH
 +
 +prereq_fail=""
@@ -14,12 +14,12 @@
 +    fi
 +done
 +if [ ".$prereq_fail" != . ]; then
-+    { echo "OpenPKG: ERROR: please install following OpenPKG packages first"
++    ( echo "OpenPKG: ERROR: please install following OpenPKG packages first"
 +      echo "before running $0:"
 +      for prereq in $prereq_fail; do
 +          echo "o $prereq"
 +      done
-+    } | @l_rpmtool@ msg -b -t error
++    ) | @l_rpmtool@ msg -b -t error
 +    exit 1
 +fi
 +
