@@ -47,11 +47,12 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      7.3
-Release:      20021128
+Release:      20021203
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.gz
 Source1:      rc.postgresql
+Source2:      pg_migrate
 
 #   build information
 Prefix:       %{l_prefix}
@@ -169,6 +170,14 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/postgresql/db \
         $RPM_BUILD_ROOT%{l_prefix}/var/postgresql/run
 
+    #   install migration utility
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_rusr@;%{l_rusr};g' \
+        -e 's;@l_rgrp@;%{l_rgrp};g' \
+        %{SOURCE pg_migrate} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
+
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -190,8 +199,44 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%pre
+    if [ $1 -gt 1 ]; then
+        #   initial installation
+        if [ -f $RPM_INSTALL_PREFIX/var/postgresql/db/PG_VERSION -a \
+             -f $RPM_INSTALL_PREFIX/bin/pg_migrate ]; then
+            #   database migration dumping hint
+            v_old_all=`cat $RPM_INSTALL_PREFIX/var/postgresql/db/PG_VERSION`
+            v_old_maj=`echo "$v_old_all" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
+            v_new_all="%{version}"
+            v_new_maj=`echo "$v_new_maj" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
+            if [ ".$v_old_maj" != ".$v_new_maj" ]; then
+               if [ ! -f $RPM_INSTALL_PREFIX/var/postgresql/db.dump.sql.bz2 -a ".$PG_MIGRATE" != .ignore ]; then
+                    ( echo "You are upgrading from PostgreSQL $v_old_all to PostgresSQL $v_new_all,"
+                      echo "which is a major version change. We expect a database incompatibility,"
+                      echo "so we strongly recommend that you backup your existing database"
+                      echo "($RPM_INSTALL_PREFIX/var/postgresql/db/) first by running:"
+                      echo "    \$ $RPM_INSTALL_PREFIX/bin/pg_migrate dump" 
+                      echo "Alternatively, if you want force this package to be installed without"
+                      echo "performing a database dump, run the following command before upgrading:"
+                      echo "    \$ PG_MIGRATE=ignore; export PG_MIGRATE"
+                    ) | %{l_rpmtool} msg -b -t error
+                    exit 1
+                fi
+            fi
+        fi
+    elif [ $1 -gt 1 ]; then
+        #   upgrading of installation
+        rm -f $RPM_INSTALL_PREFIX/var/posgresql/RESTART >/dev/null 2>&1 || true
+        if [ ".`$l_prefix/etc/rc postgresql status 2>&1 | grep 'is running'`" != . ]; then
+            echo "Shutting down currently running database engine." | %{l_rpmtool} msg -b -t notice
+            $RPM_INSTALL_PREFIX/etc/rc postgresql stop 
+            touch $RPM_INSTALL_PREFIX/var/posgresql/RESTART
+            sleep 4
+        fi
+    fi
+
 %post
-    if [ ".$1" = .1 ]; then
+    if [ $1 -eq 1 ]; then
         #   create initial database
         su - %{l_rusr} -c \
             "LC_CTYPE=C; export LC_CTYPE; umask 022; \
@@ -233,5 +278,27 @@ AutoReqProv:  no
           echo "Threading       = 2"
         ) $RPM_INSTALL_PREFIX/bin/odbcinst -i -d -r
 %endif
+    elif [ $1 -gt 1 ]; then
+        if [ -f $RPM_INSTALL_PREFIX/var/posgresql/RESTART ]; then
+            echo "Starting database engine again." | %{l_rpmtool} msg -b -t notice
+            $RPM_INSTALL_PREFIX/etc/rc postgresql start 
+            rm -f $RPM_INSTALL_PREFIX/var/posgresql/RESTART >/dev/null 2>&1 || true
+            sleep 2
+        fi
+        if [ -f $RPM_INSTALL_PREFIX/var/postgresql/db/PG_VERSION -a ".$PG_MIGRATE" != .ignore ]; then
+            #   database migration restoring hint
+            v_old_all=`cat $RPM_INSTALL_PREFIX/var/postgresql/db/PG_VERSION`
+            v_old_maj=`echo "$v_old_all" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
+            v_new_all="%{version}"
+            v_new_maj=`echo "$v_new_maj" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
+            if [ ".$v_old_maj" != ".$v_new_maj" ]; then
+                ( echo "You upgraded from PostgreSQL $v_old_all to PostgresSQL $v_new_all,"
+                  echo "which is a major version upgrade. We expect a database incompatibility,"
+                  echo "so we strongly recommend you to recreate the existing database under"
+                  echo "$RPM_INSTALL_PREFIX/var/postgresql/db/ by running the following command:"
+                  echo "    \$ $RPM_INSTALL_PREFIX/bin/pg_dump restore"
+                ) | %{l_rpmtool} msg -b -t warn
+            fi
+        fi
     fi
 
