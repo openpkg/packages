@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20030814
+Release:      20030830
 
 #   build options
 %option       with_gui    no
@@ -52,7 +52,6 @@ Source3:      ftp://ftp.mplayerhq.hu/MPlayer/releases/codecs/qt5dlls.tar.bz2
 Source4:      ftp://ftp.mplayerhq.hu/MPlayer/Skin/Blue-%{V_blue}.tar.bz2
 Source5:      http://www.live.com/liveMedia/public/live.%{V_live}.tar.gz
 Patch0:       mplayer.patch
-Patch1:       live.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,7 +78,6 @@ AutoReqProv:  no
     %setup0 -q -n MPlayer-%{V_mplayer}
     %setup5 -q -n MPlayer-%{V_mplayer} -T -D -a 5
     %patch0 -p0
-    %patch1 -p0
     %{l_shtool} subst \
         -e 's;u_int\([0-9]*\)_t;uint\1_t;g' \
         live/groupsock/include/NetAddress.hh \
