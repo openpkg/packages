@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      0.66
-Release:      20040211
+Version:      0.70
+Release:      20040401
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}-rc.tar.gz
 Source1:      rc.clamav
 Patch0:       clamav.patch
 
@@ -63,13 +63,13 @@ AutoReqProv:  no
 
 %track
     prog clamav = {
-        version   = %{version}
-        url       = http://clamav.sourceforge.net/stable.html
-        regex     = clamav-(__VER__)\.tar\.gz
+        version   = %{version}-rc
+        url       = http://osdn.dl.sourceforge.net/clamav/
+        regex     = clamav-(__VER__(-rc)?)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n clamav-%{version}-rc
     %patch -p0
 
 %build
