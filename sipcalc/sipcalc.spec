@@ -31,8 +31,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Net
 License:      GPL
-Version:      1.0.3
-Release:      20020206
+Version:      1.1.0
+Release:      20020312
 
 #   list of sources
 Source0:      http://www.routemeister.net/projects/sipcalc/files/sipcalc-%{version}.tar.gz
