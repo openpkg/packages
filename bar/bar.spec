@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Terminal
 License:      GPL
-Version:      1.07
-Release:      20031221
+Version:      1.08
+Release:      20040109
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clpbar/bar-%{version}.tar.gz
