@@ -149,9 +149,11 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} installswat DESTDIR=$RPM_BUILD_ROOT
 %endif
     ) || exit $?
-    l_hostname=`%{l_shtool} echo -e %h%d`
+    l_hostname=`%{l_shtool} echo -e %h`
+    l_domainname=`%{l_shtool} echo -e %d`
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         -e "s;@l_hostname@;$l_hostname;g" \
+        -e "s;@l_domainname@;$l_domainname;g" \
         %{SOURCE smb.conf} \
         %{SOURCE smb.hosts} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/samba/
