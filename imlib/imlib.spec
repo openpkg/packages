@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 1.9
-%define       V_minor 14
+%define       V_minor 15
 
 #   package information
 Name:         imlib
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20040924
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/imlib/%{V_major}/imlib-%{version}.tar.gz
