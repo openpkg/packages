@@ -35,7 +35,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      X11
 Version:      3.4k
-Release:      20030104
+Release:      20030115
 
 #   list of sources
 Source0:      http://koala.ilog.fr/ftp/pub/xpm/xpm-%{version}.tar.gz
@@ -69,11 +69,19 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^XCOMM \(IMAKE_DEFINES = -DSharedLibXpm=NO\);\1;' \
         Imakefile
+    %{l_shtool} subst \
+        -e 's;^XCOMM \(#define SharedLibXpm NO\);\1;' \
+        lib/Imakefile
     PATH="$PATH:`%{l_prefix}/etc/rc --query x11_bindir`"
-    xmkmf -a
+
+    # xmkmf -a
+    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
+    %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
+    %{l_make} includes
 
     #   build package
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags} MAKE=%{l_make}
 
 %install
     rm -rf $RPM_BUILD_ROOT
