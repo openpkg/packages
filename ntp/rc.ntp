@@ -5,7 +5,9 @@
 
 %config
     ntp_enable="$openpkg_rc_def"
+    ntp_ostart="yes"
     ntp_daemon="yes"
+    ntp_hourly="no"
     ntp_log_prolog="true"
     ntp_log_epilog="true"
     ntp_log_numfiles="10"
@@ -30,77 +32,57 @@
 
 %start -p 200 -u @l_susr@
     rcService ntp enable yes || exit 0
+    rcService ntp active yes && exit 0
 
-    #   synchronize local machine once at startup
+    #   on startup, force synchronize local machine
     #   because ntpd does not skip large time offsets
-    @l_prefix@/bin/ntpdate \
-        `grep "^server" @l_prefix@/etc/ntp/ntp.conf |\
-         awk '{ printf(" %s", $2); }'`
+    #   the "active" short circuit above does not hurt
+    if rcService ntp ostart yes; then
+        @l_prefix@/bin/ntpdate \
+            `grep "^server" @l_prefix@/etc/ntp/ntp.conf |\
+             awk '{ printf(" %s", $2); }'`
+    fi
 
     #   run the NTP daemon for continued synchronization
-    if rcVarIsYes ntp_daemon; then
+    if rcService ntp daemon yes; then
         @l_prefix@/bin/ntpd \
             -p @l_prefix@/var/ntp/ntpd.pid \
             -f @l_prefix@/var/ntp/ntpd.drift \
             -s @l_prefix@/var/ntp/ntpd.stat/
     fi
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService ntp enable yes || exit 0
-    if rcVarIsYes ntp_daemon; then
-        ntp_signal TERM
-        rm -f $ntp_pidfile 2>/dev/null || true
-    fi
+    rcService ntp active no  && exit 0
+    rcService ntp daemon yes || exit 0
+    ntp_signal TERM
+    rm -f $ntp_pidfile 2>/dev/null || true
 
 %restart -p 200 -u @l_susr@
     rcService ntp enable yes || exit 0
-    if rcVarIsYes ntp_daemon; then
-        ntp_signal TERM
-        sleep 2
-        @l_prefix@/bin/ntpd \
-            -p @l_prefix@/var/ntp/ntpd.pid \
-            -f @l_prefix@/var/ntp/ntpd.drift \
-            -s @l_prefix@/var/ntp/ntpd.stat/
-    fi
+    rcService ntp active no  && exit 0
+    rcService ntp daemon yes || exit 0
+    rc ntp stop start
 
 %hourly -u @l_susr@
     rcService ntp enable yes || exit 0
-    if ! rcVarIsYes ntp_daemon; then
-        ( sleep 30
-          @l_prefix@/bin/ntpdate \
-              `grep "^server" @l_prefix@/etc/ntp/ntp.conf |\
-               awk '{ printf(" %s", $2); }'`
-        ) >/dev/null &
-    fi
+    rcService ntp hourly yes || exit 0
+
+    #   synchronize local machine every hour
+    #   because ntpd does not skip large time offsets
+    #   and to allow operation without daemon
+    @l_prefix@/bin/ntpdate \
+        `grep "^server" @l_prefix@/etc/ntp/ntp.conf |\
+        awk '{ printf(" %s", $2); }'` >/dev/null
 
 %daily -u @l_susr@
     rcService ntp enable yes || exit 0
-    if rcVarIsYes ntp_daemon; then
-        rcTmp -i -p ntp
-        hintfile=`rcTmp -f -n hint`
-        prolog="true"
-        if [ ".$ntp_log_prolog" != . ]; then
-            prolog="$prolog; $ntp_log_prolog"
-        fi
-        epilog="echo 'epilog' >$hintfile"
-        if [ ".$ntp_log_epilog" != . ]; then
-            epilog="$epilog; $ntp_log_epilog"
-        fi
-        shtool rotate -f \
-            -n ${ntp_log_numfiles} -s ${ntp_log_minsize} \
-            -d -z ${ntp_log_complevel} \
-            -o @l_musr@ -g @l_mgrp@ -m 644 \
-            -P "$prolog" \
-            -E "$epilog" \
-            @l_prefix@/var/ntp/ntp.log
-        if [ ".`cat $hintfile`" = ".epilog" ]; then
-            ntp_signal TERM
-            sleep 2
-            @l_prefix@/bin/ntpd \
-                -p @l_prefix@/var/ntp/ntpd.pid \
-                -f @l_prefix@/var/ntp/ntpd.drift \
-                -s @l_prefix@/var/ntp/ntpd.stat/
-        fi
-        rcTmp -k
-    fi
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n ${ntp_log_numfiles} -s ${ntp_log_minsize} -d \
+        -z ${ntp_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+        -P "${ntp_log_prolog}" \
+        -E "${ntp_log_epilog} && rc ntp restart" \
+        @l_prefix@/var/ntp/ntp.log
 
