@@ -12,11 +12,17 @@
 
 %stop -p 200 -u root
     opServiceEnabled qpopper || exit 0
-    kill -TERM `cat @l_prefix@/var/qpopper/qpopper.pid`
+    if [ -f @l_prefix@/var/qpopper/qpopper.pid ]; then
+        kill -TERM `cat @l_prefix@/var/qpopper/qpopper.pid`
+        rm -f @l_prefix@/var/qpopper/qpopper.pid >/dev/null 2>&1 || true
+    fi
 
 %restart -u root
     opServiceEnabled qpopper || exit 0
-    kill -TERM `cat @l_prefix@/var/qpopper/qpopper.pid`
-    sleep 2
+    if [ -f @l_prefix@/var/qpopper/qpopper.pid ]; then
+        kill -TERM `cat @l_prefix@/var/qpopper/qpopper.pid`
+        rm -f @l_prefix@/var/qpopper/qpopper.pid >/dev/null 2>&1 || true
+        sleep 2
+    fi
     @l_prefix@/sbin/qpopper -f @l_prefix@/etc/qpopper/qpopper.config
 
