@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      MIT-style
-Version:      10.18.18
-Release:      20041224
+Version:      10.26.1
+Release:      20050111
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, gcc, flex, m4
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  tiff, jpeg, png, zlib
-PreReq:       tiff, jpeg, png, zlib
+BuildPreReq:  tiff, jasper, jpeg, png, zlib
+PreReq:       tiff, jasper, jpeg, png, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -78,6 +78,8 @@ AutoReqProv:  no
       echo "TIFFHDR_DIR = %{l_prefix}/include/tiff"
       echo "TIFFLIB = libtiff.a"
       echo "TIFFLIB_LDFLAGS = -lz"
+      echo "JASPERLIB_HDR = %{l_prefix}/include"
+      echo "JASPERLIB = libjasper.a libjpeg.a"
       echo "JPEGHDR_DIR = %{l_prefix}/include"
       echo "JPEGLIB = libjpeg.a"
       echo "PNGHDR_DIR = %{l_prefix}/include"
