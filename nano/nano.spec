@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Editor
 License:      GPL
-Version:      1.0.8
-Release:      20020324
+Version:      1.0.9
+Release:      20020411
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v1.0/nano-%{version}.tar.gz
