@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      4.2.0
-Release:      20041116
+Release:      20041126
 
 #   package options
 %option       with_fsl     yes
@@ -92,6 +92,10 @@ AutoReqProv:  no
 
 %build
     #   configure program
+    ( case "%{l_platform -t}" in
+          *-netbsd* ) echo "ac_cv_header_sys_soundcard_h=no" >>config.cache ;;
+      esac
+    ) >config.cache
     %{l_shtool} subst \
         -e 's;\(CFLAGS="$CFLAGS -W.*\);#\1;g' \
         configure
@@ -104,6 +108,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
 %if "%{with_sntp}" == "yes"
         --with-sntp \
