@@ -64,7 +64,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030609
+Version:      20030709
 Release:      20030709
 
 #   list of sources
