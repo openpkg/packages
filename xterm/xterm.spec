@@ -26,7 +26,7 @@
 %define       V_whole        1.70
 %define       V_xterm        170
 %define       V_xtermset     0.5.1
-%define       V_xtermcontrol 2.0.1
+%define       V_xtermcontrol 2.0.2
 
 #   package information
 Name:         xterm
@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      X11
 Version:      %{V_whole}
-Release:      20021021
+Release:      20021026
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
