@@ -89,8 +89,14 @@ Source17:     http://www.cpan.org/modules/by-module/XML/XML-LibXSLT-%{V_xml_libx
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, expat, libxml, libxslt
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, expat
 PreReq:       OpenPKG, openpkg >= 20020206, perl
+%if "%{with_libxml}" == "yes"
+BuildPreReq:  libxml
+%endif
+%if "%{with_libxslt}" == "yes"
+BuildPreReq:  libxslt
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
