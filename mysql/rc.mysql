@@ -67,7 +67,7 @@
     rcService mysql active no  && exit 0
     rc mysql stop start
 
-%daily -u @l_rusr@
+%daily -u @l_susr@
     rcService mysql enable yes || exit 0
 
     #   rotate logfiles
