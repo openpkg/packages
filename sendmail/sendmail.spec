@@ -45,7 +45,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      8.12.6
-Release:      20021112
+Release:      20021205
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{version}.tar.gz
@@ -53,7 +53,9 @@ Source1:      etc.sendmail.tar
 Source2:      cf.tar
 Source3:      fsl.sendmail
 Source4:      rc.sendmail
-Patch0:       sendmail-db4.patch
+Patch0:       http://www.sendmail.org/patches/smrsh-20020924.patch
+Patch1:       http://www.sendmail.org/patches/proto.m4.8.649.2.13
+Patch2:       sendmail-db4.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,7 +76,13 @@ Conflicts:    ssmtp, exim, postfix
     #   unpack standard tarballs
     %setup0 -q -c
     %setup1 -q -T -D -a 1
-    %patch0 -p0
+    ( cd sendmail-%{version}/smrsh ;
+      %patch0 -p0
+    )
+    ( cd sendmail-%{version}/cf/m4
+      %patch1 -p0
+    )
+    %patch2 -p0
 
     #   add own M4 stuff to Sendmail configuration set
     ( cd sendmail-%{version}
@@ -244,7 +252,9 @@ Conflicts:    ssmtp, exim, postfix
     #   create important files which have to be present from the beginning
     %{l_shtool} mkdir -f -p -m 700 \
         $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/mqueue \
-        $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/clientmqueue
+        $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/mqueue/.hoststat \
+        $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/clientmqueue \
+        $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/clientmqueue/.hoststat
     touch $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/sendmail.in.pid
     touch $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/sendmail.out.pid
     touch $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/sendmail.log
@@ -266,6 +276,7 @@ Conflicts:    ssmtp, exim, postfix
         '%attr(4755,root,%{l_mgrp})        %{l_prefix}/bin/purgestat' \
         '%attr(4755,root,%{l_mgrp})        %{l_prefix}/bin/vacation' \
         '%attr(4755,root,%{l_mgrp})        %{l_prefix}/libexec/sendmail/smrsh' \
+        '%attr(755,root,%{l_mgrp})         %{l_prefix}/etc/sendmail' \
         '%config                           %{l_prefix}/etc/sendmail/*' \
         '%config %attr(644,root,%{l_mgrp}) %{l_prefix}/etc/sendmail/ca.crt' \
         '%config %attr(644,root,%{l_mgrp}) %{l_prefix}/etc/sendmail/sendmail.crt' \
