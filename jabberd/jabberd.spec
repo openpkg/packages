@@ -24,24 +24,29 @@
 ##
 
 #   package version
-%define       V_major 1.4
-%define       V_minor 3
+%define       V_major 2.0
+%define       V_minor s3
 
 #   package information
 Name:         jabberd
-Summary:      Jabber Daemon
-URL:          http://jabberd.jabberstudio.org/
+Summary:      Jabber Instant Messaging Daemon
+URL:          http://jabberd.jabberstudio.org/2/
 Vendor:       Jabber Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      JOSL/GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20040730
+Version:      %{V_major}%{V_minor}
+Release:      20041003
+
+#   package options
+%option       with_mysql  no
+%option       with_pgsql  no
+%option       with_pam    no
 
 #   list of sources
-Source0:      http://jabberd.jabberstudio.org/%{V_major}/dist/jabberd-%{version}.tar.gz
+Source0:      http://www.jabberstudio.org/files/jabberd2/jabberd-%{version}.tar.gz
 Source1:      rc.jabberd
 Patch0:       jabberd.patch
 
@@ -49,75 +54,118 @@ Patch0:       jabberd.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  pth, openssl
-PreReq:       pth, openssl
+PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  pth, openssl, libidn
+PreReq:       pth, openssl, libidn
+BuildPreReq:  db
+PreReq:       db
+%if "%{with_mysql}" == "yes"
+BuildPreReq:  mysql
+PreReq:       mysql
+%endif
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
+%endif
+%if "%{with_pam}" == "yes"
+BuildPreReq:  PAM
+PreReq:       PAM
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     JabberD is the original server implementation for the Jabber instant
-    messaging platform.
+    messaging platform. JabberD 2 is the next generation of the JabberD
+    server. It has been rewritten from the ground up to be scalable,
+    architecturally sound, and to support the latest protocol extensions
+    coming out of the JSF.
 
 %track
-    prog jabberd:jabber = {
+    prog jabberd = {
         version   = %{version}
-        url       = http://jabberd.jabberstudio.org/1.4/
+        url       = http://jabberd.jabberstudio.org/2/
         regex     = jabberd-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n jabberd-%{version}
     %patch -p0
     %{l_shtool} subst \
-        -e 's;^\(JHOME=`pwd`\);#\1;' \
-        -e 's;\(-I\$ssldir/include\)/openssl;\1;' \
-        configure
+        -e 's;exec perl;exec %{l_prefix}/bin/perl;' \
+        tools/jabberd.in
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags pth}" \
-    LDFLAGS="%{l_ldflags pth}" \
-    prefix=%{l_prefix} \
-    JHOME=%{l_prefix}/var/jabberd \
+    #   configure program
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export CPPFLAGS="%{l_cppflags pth libidn}"
+    export LDFLAGS="%{l_ldflags pth}"
+    export JHOME=%{l_prefix}/var/jabberd
+%if "%{with_mysql}" == "yes"
+    CPPFLAGS="$CPPFLAGS %{l_cppflags mysql}"
+    LDFLAGS="$LDFLAGS %{l_ldflags mysql}"
+%endif
+%if "%{with_pgsql}" == "yes"
+    CPPFLAGS="$CPPFLAGS %{l_cppflags postgresql}"
+%endif
     ./configure \
-        --enable-ssl
-    %{l_make} %{l_mflags -O}
+        --prefix=%{l_prefix} \
+        --enable-ssl \
+        --enable-idn \
+        --enable-fs \
+        --enable-db \
+%if "%{with_mysql}" == "yes"
+        --enable-mysql \
+%else
+        --disable-mysql \
+%endif
+%if "%{with_pgsql}" == "yes"
+        --enable-pgsql \
+%else
+        --disable-pgsql \
+%endif
+%if "%{with_pam}" == "yes"
+        --enable-pam \
+%else
+        --disable-pam \
+%endif
+        --enable-static \
+        --disable-shared
+
+    #   build program
+    %{l_make} %{l_mflags}
 
 %install
+    #   create installation filesystem structure
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/jabberd \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/jabberd \
-        $RPM_BUILD_ROOT%{l_prefix}/var/jabberd
-    %{l_shtool} install -c -s -m 755 \
-        jabberd/jabberd \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/
-    %{l_shtool} install -c -m 644 \
-        -e 's;\./jsm/jsm\.so;%{l_prefix}/lib/jabberd/jsm.so;g' \
-        -e 's;\./xdb_file/xdb_file\.so;%{l_prefix}/lib/jabberd/xdb_file.so;g' \
-        -e 's;\./pthsock/pthsock_client\.so;%{l_prefix}/lib/jabberd/pthsock_client.so;g' \
-        -e 's;\./dnsrv/dnsrv\.so;%{l_prefix}/lib/jabberd/dnsrv.so;g' \
-        -e 's;\./dialback/dialback\.so;%{l_prefix}/lib/jabberd/dialback.so;g' \
-        -e 's;\./jabber\.pid;%{l_prefix}/var/jabberd/jabberd.pid;g' \
-        jabber.xml $RPM_BUILD_ROOT%{l_prefix}/etc/jabberd/
-    %{l_shtool} install -c -m 755 \
-        jsm/jsm.so \
-        xdb_file/xdb_file.so \
-        pthsock/pthsock_client.so \
-        dnsrv/dnsrv.so \
-        dialback/dialback.so \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/jabberd/
+        $RPM_BUILD_ROOT%{l_prefix}/etc/jabberd/templates \
+        $RPM_BUILD_ROOT%{l_prefix}/var/jabberd \
+        $RPM_BUILD_ROOT%{l_prefix}/var/jabberd/db \
+        $RPM_BUILD_ROOT%{l_prefix}/var/jabberd/pid \
+        $RPM_BUILD_ROOT%{l_prefix}/var/jabberd/log
+
+    #   install components
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   remove unnecessary files
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/jabberd/*dist
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/jabberd/templates/*dist
+
+    #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.jabberd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/jabberd/*' \
-        '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jabberd'
+        '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jabberd' \
+        '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jabberd/*'
 
 %files -f files
 
