@@ -59,6 +59,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;HAVE_VSNPRINTF_DECL;HAVE_DECL_VSNPRINTF;g' \
+        include/xstring.h
 
 %build
     srcdir=`pwd`
