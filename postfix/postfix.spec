@@ -24,7 +24,7 @@
 ##  
 
 #   involved versions
-%define       V_postfix   1.1.5
+%define       V_postfix   1.1.6
 %define       V_tls       0.8.5-1.1.5-0.9.6c
 %define       V_pflogsumm 1.0.4
 
