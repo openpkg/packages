@@ -2,14 +2,62 @@
 ##  fsl.powerdns -- OSSP fsl configuration
 ##
 
-ident (powerdns)/.+ q{
+ident (pdns)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/powerdns/powerdns.log",
-            perm=0600
+            path="@l_prefix@/var/powerdns/pdns.log",
+            perm=0660, jitter=1, monitor=3600
+        )
+    }
+};
+
+ident (bindbe)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/powerdns/bindbe.log",
+            perm=0660, jitter=1, monitor=3600
+        )
+    }
+};
+
+ident (bind2be)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/powerdns/bind2be.log",
+            perm=0660, jitter=1, monitor=3600
+        )
+    }
+};
+
+ident (randbe)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/powerdns/randbe.log",
+            perm=0660, jitter=1, monitor=3600
+        )
+    }
+};
+
+ident (gsqlbe)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/powerdns/gsqlbe.log",
+            perm=0660, jitter=1, monitor=3600
         )
     }
 };
