@@ -52,3 +52,71 @@
  EOF
  
  else
+--- wlib/wlib/sanity.h.orig	Thu Aug 27 05:22:41 1998
++++ wlib/wlib/sanity.h	Sat Feb 22 13:52:34 2003
+@@ -25,6 +25,7 @@
+ #define	WLIB_SANITY_H
+ MU_HID(wlib_sanity_h, "$Mu: wlib/wlib/sanity.h 1.6 1998/08/27 03:22:41 $")
+ 
++#include <stdio.h>
+ #include <assert.h>
+ 
+ #define	ARGSANITY(a,n)	assert((size_t)(n) <= sizeof(a)/sizeof((a)[0]))
+--- doc/Makefile.in.orig	Mon Sep 28 11:54:02 1998
++++ doc/Makefile.in	Sat Feb 22 15:46:52 2003
+@@ -88,7 +88,7 @@
+ 	mgv-21.html mgv-22.html mgv-23.html mgv-24.html mgv-25.html \
+ 	mgv-26.html mgv-27.html mgv-28.html mgv-29.html mgv-30.html
+ 
+-helpdir = $(pkgdatadir)/$(VERSION)/help
++helpdir = $(pkgdatadir)/help
+ help_DATA = mgv.html $(mu_htmlchunks) *.gif
+ 
+ SUFFIXES = .gif .sgml-in .sgml .ps .eps
+--- lib/toolbar/Makefile.in.orig	Mon Sep 28 11:54:02 1998
++++ lib/toolbar/Makefile.in	Sat Feb 22 15:47:54 2003
+@@ -104,7 +104,7 @@
+ 	pageNext-i.xpm pageNext.xpm \
+ 	pagePrev-i.xpm pagePrev.xpm
+ 
+-toolbardir = $(pkgdatadir)/$(VERSION)/toolbar
++toolbardir = $(pkgdatadir)/toolbar
+ toolbar_DATA = $(mu_bitmaps) $(mu_pixmaps)
+ mkinstalldirs = $(SHELL) $(top_srcdir)/tools/mkinstalldirs
+ CONFIG_CLEAN_FILES = 
+--- lib/Makefile.in.orig	Mon Sep 28 11:54:02 1998
++++ lib/Makefile.in	Sat Feb 22 15:50:41 2003
+@@ -78,7 +78,7 @@
+ 
+ SUBDIRS = toolbar
+ 
+-mgvmiscdir = $(pkgdatadir)/$(VERSION)
++mgvmiscdir = $(pkgdatadir)
+ mgvmisc_DATA = icon.xbm icon.xpm mask.xbm splash.xbm splash.xpm
+ mkinstalldirs = $(SHELL) $(top_srcdir)/tools/mkinstalldirs
+ CONFIG_CLEAN_FILES = 
+--- Makefile.in.orig	Mon Sep 28 11:54:02 1998
++++ Makefile.in	Sat Feb 22 15:52:38 2003
+@@ -85,7 +85,7 @@
+ 	@LIBHELP_LIBS@ @XM_LIBS@ @EDITRES_LIBS@ @XT_LIBS@ @XPM_LIBS@ \
+ 	@XEXT_LIBS@ @X11_LIBS@
+ 
+-mgvresdir = $(pkgdatadir)/$(VERSION)
++mgvresdir = $(pkgdatadir)
+ mgvres_DATA = MGv
+ 
+ mgv_DEPENDENCIES = _bld.o wlib/libwlib.a
+@@ -471,11 +471,11 @@
+ 	tools/ad2c -a bld_fallbacks MGv > _ad.c
+ 
+ MGv: MGv.ad
+-	sed -e 's;__DATADIR__;$(datadir)/mgv/$(VERSION);g' -e 's;__VERSION__;$(VERSION);g' < MGv.ad > MGv || (rm -f MGv; exit 1)
++	sed -e 's;__DATADIR__;$(datadir)/mgv;g' -e 's;__VERSION__;$(VERSION);g' < MGv.ad > MGv || (rm -f MGv; exit 1)
+ 
+ mgv.1: mgv.man
+ 	sed -e 's;__VERSION__;$(VERSION);g' \
+-		-e 's;__DATADIR__;@datadir@/mgv/$(VERSION)/help;g' \
++		-e 's;__DATADIR__;@datadir@/mgv/help;g' \
+ 		< mgv.man > mgv.1 || (rm -f mgv.1; exit 1)
+ 
+ @MU_MAINTAINER_TRUE@res.m4: doc/mgv.sgml-in

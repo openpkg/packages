@@ -1,5 +1,5 @@
 ##
-##  ghostscript.spec -- OpenPKG RPM Specification
+##  mgv.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2003 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
@@ -25,36 +25,35 @@
 
 #   package information
 Name:         mgv
-Summary:      Motif based PostScript viewer
-URL:          http://www.trends.net/~mu
+Summary:      PostScript Viewer
+URL:          http://www.trends.net/~mu/
 Vendor:       Eric A. Howe, Matthew D. Francey
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GNU
 Version:      3.1.5
-Release:      20030221
-
-#   package options
+Release:      20030222
 
 #   list of sources
 Source0:      http://www.trends.net/~mu/mgv-%{version}.tar.gz
+Source1:      mgv.sh
 Patch0:       mgv.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030211, X11, lesstif
-PreReq:       OpenPKG, openpkg >= 20030211, lesstif
+BuildPreReq:  OpenPKG, openpkg >= 20030211, X11, lesstif, make
+PreReq:       OpenPKG, openpkg >= 20030211, X11, lesstif, ghostscript
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Mgv is a Motif based PostScript viewer.  Mgv started out as a Motif
+    Mgv is a Motif based PostScript viewer. Mgv started out as a Motif
     rewrite of the venerable Ghostview 1.5.
 
 %prep
-    %setup0 -q 
+    %setup -q
     %patch -p0
 
 %build
@@ -62,26 +61,22 @@ AutoReqProv:  no
     x11_lib=`%{l_prefix}/etc/rc --query x11_libdir`
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -I${x11_inc}" \
-    LDFLAGS="%{l_ldflags} -L${x11_lib} -rpath ${x11_lib}" \
+    LDFLAGS="%{l_ldflags} -L${x11_lib}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --datadir=%{l_prefix}/share/mgv
+        --bindir=%{l_prefix}/libexec/mgv \
+        --enable-optimize \
+        --disable-debug
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-
-    #   create filesystem hierachy
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-
-    #   install files
-    %{l_shtool} install -c -s -m 755 \
-        mgv $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} install -c -m 644 \
-        mgv.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1
-
+        $RPM_BUILD_ROOT%{l_prefix}/bin
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE mgv.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/mgv
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
