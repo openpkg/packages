@@ -29,7 +29,7 @@ URL:          http://grepmail.sourceforge.net/
 Vendor:       David Coppit
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        Text
+Group:        Mail
 License:      GPL
 Version:      4.60
 Release:      20011121.0

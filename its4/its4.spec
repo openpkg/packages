@@ -29,7 +29,7 @@ URL:          http://www.cigital.com/its4/
 Vendor:       Cigital
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        Devel
+Group:        Development
 License:      OSS-style
 Version:      1.1.1
 Release:      20011121.0
