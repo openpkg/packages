@@ -10,35 +10,49 @@
     honeyd_log_numfiles="10"
     honeyd_log_minsize="1M"
     honeyd_log_complevel="9"
+    honeyd_ip_network="127.0.0.0/24"
+
+%common
+    honeyd_pidfile="@l_prefix@/var/honeyd/honeyd.pid"
+    honeyd_cfgfile="@l_prefix@/etc/honeyd/honeyd.conf"
+    honeyd_prnfile="@l_prefix@/share/honeyd/nmap.prints"
+    honeyd_signal () {
+        [ -f $honeyd_pidfile ] && kill -$1 `cat $honeyd_pidfile`
+    }
+
+%status -u @l_susr@ -o
+    honeyd_usable="no"
+    honeyd_active="no"
+    rcService honeyd enable yes && \
+        honeyd_chroot && honeyd_usable="yes"
+    rcService honeyd enable yes && \
+        honeyd_signal 0 && honeyd_active="yes"
+    echo "honeyd_enable=\"$honeyd_enable\""
+    echo "honeyd_usable=\"$honeyd_usable\""
+    echo "honeyd_active=\"$honeyd_active\""
 
 %start -u @l_susr@
     rcService honeyd enable yes || exit 0
+    rcService honeyd active yes && exit 0
     cd @l_prefix@/share/honeyd
-    @l_prefix@/sbin/honeyd \
-        -f @l_prefix@/etc/honeyd/honeyd.conf \
-        >/dev/null 2>&1
+    @l_prefix@/sbin/honeyd -f $honeyd_cfgfile -p $honeyd_prnfile $honeyd_ip_network >/dev/null 2>&1
 
 %stop -u @l_susr@
     rcService honeyd enable yes || exit 0
-    if [ -f @l_prefix@/var/honeyd/honeyd.pid ]; then
-        kill -TERM `cat @l_prefix@/var/honeyd/honeyd.pid`
-    fi
+    rcService honeyd active no && exit 0
+    honeyd_signal TERM
 
 %restart -u @l_susr@
     rcService honeyd enable yes || exit 0
-    if [ -f @l_prefix@/var/honeyd/honeyd.pid ]; then
-        kill -TERM `cat @l_prefix@/var/honeyd/honeyd.pid`
-        sleep 2
-    fi
-    @l_prefix@/sbin/honeyd \
-        -f @l_prefix@/etc/honeyd/honeyd.conf \
-        >/dev/null 2>&1
+    rcService honeyd active no && exit 0
+    rc honeyd stop
+    sleep 2
+    rc honeyd start
 
 %reload -u @l_susr@
     rcService honeyd enable yes || exit 0
-    if [ -f @l_prefix@/var/honeyd/honeyd.pid ]; then
-        kill -HUP `cat @l_prefix@/var/honeyd/honeyd.pid`
-    fi
+    rcService honeyd active no && exit 0
+    honeyd_signal HUP
 
 %daily -u @l_susr@
     rcService honeyd enable yes || exit 0
@@ -48,6 +62,6 @@
         -n ${honeyd_log_numfiles} -s ${honeyd_log_minsize} -d \
         -z ${honeyd_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${honeyd_log_prolog}" \
-        -E "${honeyd_log_epilog}" \
+        -E "${honeyd_log_epilog} && rc honeyd restart" \
         @l_prefix@/var/honeyd/honeyd.log
 

@@ -23,19 +23,17 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: mlelstv: JUNK because not building on Solaris/Linux2.2
-
 #   package information
 Name:         honeyd
 Summary:      Creates a Virtual Host on Network
 URL:          http://www.citi.umich.edu/u/provos/honeyd/
 Vendor:       Niels Provos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Security
-License:      BSD License
+License:      BSD
 Version:      0.6a
-Release:      20030731
+Release:      20030924
 
 #   package options
 %option       with_fsl  yes
@@ -46,6 +44,9 @@ Source1:      rc.honeyd
 Source2:      honeyd.conf
 Source3:      honeyd.service
 Source4:      fsl.honeyd
+Source5:      cdefs.h
+Source6:      setenv.h
+Source7:      setenv.c
 Patch0:       honeyd.patch
 
 #   build information
@@ -71,18 +72,28 @@ AutoReqProv:  no
     possible to ping the virtual machines, or to traceroute them. Any
     type of service on the virtual machine can be simulated according to
     a simple configuration file. Instead of simulating a service, it is
-    also possible to proxy it to another machine.
+    also possible to proxy it to another machine. The package arpd will
+    most certainly be useful as well, although it is not a technical
+    requirement for this package.
 
 %prep
     %setup -q
-    %patch -p0
+    %patch -p1
+    cp -f %{SOURCE setenv.c} .
+    cp -f %{SOURCE setenv.h} .
+    cp -f %{SOURCE cdefs.h} .
+    %{l_shtool} subst -e \
+        's;AF_LOCAL;AF_UNIX;g' \
+        command.c \
+        honeyd_overload.c
 
 %build
     %{l_shtool} subst \
         -e 's;/var/run/honeyd.pid;%{l_prefix}/var/honeyd/honeyd.pid;' \
         honeyd.h
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}"
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags} -DREPLACE_GETOPT" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-libdnet=%{l_prefix} \
@@ -133,10 +144,33 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
-        '%config %{l_prefix}/etc/fsl/fsl.honeyd'
+        '%config %{l_prefix}/etc/fsl/fsl.honeyd' \
+        '%config %{l_prefix}/etc/honeyd/honeyd.conf' \
+        '%config %{l_prefix}/libexec/honeyd/honeyd.service'
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%pre
+    #   before upgrade, save status and stop service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} honeyd status 2>/dev/null | tee %{l_tmpfile}`
+    %{l_rc} honeyd stop 2>/dev/null
+    exit 0
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restore status
+        eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
+        [ ".$honeyd_active" = .yes ] && %{l_rc} honeyd start
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} honeyd stop 2>/dev/null
+    exit 0
 
