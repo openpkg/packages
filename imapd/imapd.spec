@@ -31,8 +31,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Mail
 License:      BSD
-Version:      2.1.3
-Release:      20020426
+Version:      2.1.4
+Release:      20020501
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
