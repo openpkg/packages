@@ -47,7 +47,7 @@
 %define       V_zlib    1.1.3
 %define       V_bzip2   1.0.1
 %define       V_db      3.2.9
-%define       V_curl    7.9.1
+%define       V_curl    7.9.2
 %define       V_make    3.79.1
 %define       V_gzip    1.3
 %define       V_patch   2.5.4
@@ -64,7 +64,7 @@ Distribution: OpenPKG [REL]
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20011201
+Release:      %{R_openpkg}
 
 #   list of sources
 Source0:      README
