@@ -35,7 +35,7 @@ Summary:      GNU Compiler Collection (3.3)
 URL:          http://gcc.gnu.org/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      %{V_major}s%{V_snap_comp}
