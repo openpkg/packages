@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.5.4
-Release:      20040929
+Release:      20041011
 
 #   list of sources
 Source0:      http://home.kcore.de/~kiza/software/snownews/download/snownews-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^\(CC=\).*$;\1%{l_cc};' \
         -e 's;^\(MAKE=\).*$;\1%{l_make};' \
-        -e 's;^\(CFLAGS=\)\(.*\)$;\1%{l_cflags} -DOS=\\"$(shell uname)\\" `%{l_prefix}/bin/xml2-config --cflags`;' \
+        -e 's;^\(CFLAGS=\)\(.*\)$;\1%{l_cflags} %{l_cppflags ncurses} -DOS=\\"$(shell uname)\\" `%{l_prefix}/bin/xml2-config --cflags`;' \
         -e 's;^\(LDFLAGS=\)\(.*\)$;\1%{l_ldflags} -lncurses `%{l_prefix}/bin/xml2-config --libs` -lintl -liconv;' \
         -e 's;^\(INSTALL=\).*$;\1%{l_shtool} install;' \
         -e 's;^\(PREFIX=\).*$;\1%{l_prefix};' \
