@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Database
 License:      PD
-Version:      2.7.4
-Release:      20021218
+Version:      2.7.5
+Release:      20021228
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/sqlite/sqlite-%{version}.tar.gz
@@ -52,8 +52,8 @@ Source0:      http://www.hwaci.com/sw/sqlite/sqlite-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021020
+PreReq:       OpenPKG, openpkg >= 20021020
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline
 %endif
@@ -71,11 +71,10 @@ AutoReqProv:  no
     the server. The SQLite library reads and writes directly to and from
     the database files on disk.
 
-    Options: with_utf8=%{with_utf8}
-    Options: with_assert=%{with_assert}
-    Options: with_readline=%{with_readline}
-
     Options: none
+    --define "with_utf8 %{with_utf8}"
+    --define "with_assert %{with_assert}"
+    --define "with_readline %{with_readline}"
 
 %prep
     %setup -q -n sqlite
@@ -84,11 +83,11 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}"
     export CC
-    CPPFLAGS=""
+    CPPFLAGS="%{l_cppflags}"
     export CPPFLAGS
     CFLAGS="%{l_cflags -O}"
     export CFLAGS
-    LDFLAGS=""
+    LDFLAGS="%{l_ldflags}"
     export LDFLAGS
     LIBS=""
     export LIBS
@@ -96,9 +95,8 @@ AutoReqProv:  no
     CFLAGS="$CFLAGS -DNDEBUG=1"
 %endif
 %if "%{with_readline}" == "yes"
-    CPPFLAGS="$CPPFLAGS -I%{l_prefix}/include -I%{l_prefix}/include/readline"
-    CFLAGS="$CFLAGS -I%{l_prefix}/include -I%{l_prefix}/include/readline"
-    LDFLAGS="$LDFLAGS -L%{l_prefix}/lib"
+    CPPFLAGS="$CPPFLAGS %{l_cppflags readline}"
+    CFLAGS="$CFLAGS %{l_cppflags readline}"
     LIBS="$LIBS -lreadline -ltermcap"
 %endif
     ./configure \
