@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Compression
 License:      GPL
 Version:      2.0
-Release:      20040213
+Release:      20040329
 
 #   list of sources
 Source0:      http://rzip.samba.org/ftp/rzip/rzip-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       rzip.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bzip
-PreReq:       OpenPKG, openpkg >= 20040130, bzip
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bzip2
+PreReq:       OpenPKG, openpkg >= 20040130, bzip2
 AutoReq:      no
 AutoReqProv:  no
 
