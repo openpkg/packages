@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.6.1
-Release:      20020929
+Release:      20021002
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/%{name}-%{version}.tar.gz
@@ -90,6 +90,12 @@ AutoReqProv:  no
                 2.1[1-9].* ) ;;
                 * ) cc=`%{l_shtool} path -p/bin:/usr/bin:$PATH cc`; cflags="-O" ;;
             esac
+            ;;
+        *-irix* )
+            cc=gcc
+            #   fix problem in <netinet/tcp.h>
+            ccflags="-DBYTE_ORDER=4321
+            -DBIG_ENDIAN=4321"
             ;;
     esac
 
