@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20040122
+Release:      20040123
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/ripe/dbase/software/ripe-dbase-%{version}.tar.gz
@@ -66,6 +66,7 @@ AutoReqProv:  no
     %patch -p0
     %{l_shtool} subst \
         -e 's;@topdir@/conf;@confdir@;g' \
+        -e 's;sendmail -fmy-dbm -t;sendmail -t;g' \
         -e 's;^RIPADMIN sqlhost,3306,dbuser,dbpsw,RIPADMIN;RIPADMIN localhost,3306,root,pwd,RIPADMIN;' \
         -e 's;^UPDSOURCE SAMPLE sqlhost,3306,dbuser,dbpsw,SAMPLEDB whois.mydb.net,43001,43004;UPDSOURCE RIPE localhost,3306,root,pwd,RIPEDB localhost,43001,43004;' \
         conf/rip.config.sample.in
