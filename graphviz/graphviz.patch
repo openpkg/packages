@@ -12,7 +12,7 @@ Index: tools/sfio/sfhdr.h
  #if vt_threaded
  
  /* initialization */
-@@ -230,7 +234,9 @@
+@@ -254,7 +258,9 @@
  #include        <limits.h>
  #else
  #if _hdr_values
@@ -46,8 +46,8 @@ Index: lefty/common.h
 Index: Makefile.in
 --- Makefile.in.orig	2004-08-31 00:31:22 +0200
 +++ Makefile.in	2004-08-31 12:32:12 +0200
-@@ -293,8 +293,7 @@
- html_DATA = $(html)
+@@ -288,8 +288,7 @@
+ txt_DATA = $(txt)
  SUBDIRS = cdt agraph agutil doc pathplan graph gd dotneato \
  	dotty graphs lefty lneato ns \
 -	tclstubs tclhandle gdtclft tcldot tclpathplan \
@@ -82,3 +82,14 @@ Index: dotneato/neatogen/Makefile.in
  
  EXTRA_DIST = Makefile.old
  all: all-am
+Index: dotneato/common/Makefile.in
+--- dotneato/common/Makefile.in.orig	2005-01-20 16:46:13 +0100
++++ dotneato/common/Makefile.in	2005-01-20 16:46:23 +0100
+@@ -294,6 +294,7 @@
+ 	-I$(top_srcdir)/pathplan \
+ 	-I$(top_srcdir)/graph \
+ 	-I$(top_srcdir)/cdt \
++	-I$(top_srcdir)/gd \
+ 	@GD_INCLUDES@ @EXPAT_INCLUDES@ @LIBSVG_CAIRO_CFLAGS@ @Z_INCLUDES@
+ 
+ pkginclude_HEADERS = const.h globals.h htmllex.h htmltable.h macros.h \
