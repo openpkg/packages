@@ -26,7 +26,7 @@
 #   package versions
 %define       V_mplayer     1.0pre1
 %define       V_blue        1.0
-%define       V_live        2003.09.03
+%define       V_live        2003.09.05
 
 #   package information
 Name:         mplayer
@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20030903
+Release:      20030905
 
 #   build options
 %option       with_gui    no
