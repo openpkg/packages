@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Web
 License:      ASF
-Version:      2.0.39
-Release:      20020726
+Version:      2.0.40
+Release:      20020810
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
@@ -74,7 +74,7 @@ AutoReqProv:  no
         --sysconfdir=%{l_prefix}/etc/apache2 \
         --with-mpm=prefork \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
