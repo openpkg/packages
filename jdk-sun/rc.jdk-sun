@@ -1,0 +1,9 @@
+#!@l_prefix@/lib/rpm/bash @l_prefix@/etc/rc
+##
+##  rc.jdk-sun -- Run-Commands for Sun Java 2 Software Development Kit
+##
+
+%env
+    JAVA_HOME="@l_prefix@/libexec/jdk-sun"
+    export JAVA_HOME
+
