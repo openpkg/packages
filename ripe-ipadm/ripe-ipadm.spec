@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      Commercial
-Version:      0.6.31
+Version:      0.6.32
 Release:      20041026
 
 #   list of sources
