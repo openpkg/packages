@@ -36,7 +36,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20030929
+Release:      20031030
 
 #   build options
 %option       with_comp      no
@@ -70,6 +70,7 @@ PreReq:       slang
 %endif
 AutoReq:      no
 AutoReqProv:  no
+Conflicts:    mutt15
 
 %description
     Mutt is a small but very powerful text based program for reading
