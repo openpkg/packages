@@ -67,9 +67,9 @@ AutoReqProv:  no
           -e 's;smtpfeed 1.[0-9]*;smtpfeed %{version};' \
           version.c
       CC="%{l_cc}" \
-      CFLAGS="`%{l_prefix}/bin/fsl-config --cflags`" \
-      LDFLAGS="`%{l_prefix}/bin/fsl-config --ldflags`" \
-      LIBS="`%{l_prefix}/bin/fsl-config --libs`" \
+      CFLAGS="`%{l_prefix}/bin/fsl-config --all --cflags`" \
+      LDFLAGS="`%{l_prefix}/bin/fsl-config --all --ldflags`" \
+      LIBS="`%{l_prefix}/bin/fsl-config --all --libs`" \
       ./configure \
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags -O}
@@ -78,9 +78,9 @@ AutoReqProv:  no
     #   build smtpfeed daemon
     ( cd smtpfeedd
       CC="%{l_cc}" \
-      CFLAGS="`%{l_prefix}/bin/fsl-config --cflags`" \
-      LDFLAGS="`%{l_prefix}/bin/fsl-config --ldflags`" \
-      LIBS="`%{l_prefix}/bin/fsl-config --libs`" \
+      CFLAGS="`%{l_prefix}/bin/fsl-config --all --cflags`" \
+      LDFLAGS="`%{l_prefix}/bin/fsl-config --all --ldflags`" \
+      LIBS="`%{l_prefix}/bin/fsl-config --all --libs`" \
       ./configure
       %{l_make} %{l_mflags}
     )
