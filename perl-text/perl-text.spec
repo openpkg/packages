@@ -32,7 +32,7 @@
 %define       V_text_quoted                  1.5
 %define       V_text_quoted                  1.5
 %define       V_text_shellwords              1.06
-%define       V_locale_maketext              1.08
+%define       V_locale_maketext              1.09
 
 #   package information
 Name:         perl-text
