@@ -37,7 +37,7 @@ Index: saslauthd/lak.c
  
  #include <ldap.h>
  #include <lber.h>
--#include <sasl/sasl.h>
+-#include <sasl.h>
 +#include "sasl.h"
  #include "lak.h"
  
