@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      2.0.3
-Release:      20031004
+Release:      20040201
 
 #   list of sources
 Source0:      http://gentoo.oregonstate.edu/distfiles/keychain-%{version}.tar.bz2
