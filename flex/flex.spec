@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Language
 License:      BSD
 Version:      %{V_new}
-Release:      20050105
+Release:      20050216
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lex/flex-%{V_new}.tar.gz
@@ -50,7 +50,7 @@ Patch0:       flex.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040212, bison, make
-PreReq:       OpenPKG, openpkg >= 20040212
+PreReq:       OpenPKG, openpkg >= 20040212, m4
 AutoReq:      no
 AutoReqProv:  no
 
@@ -97,6 +97,9 @@ AutoReqProv:  no
           --prefix=%{l_prefix} \
           --disable-nls
       cp -p doc/flex.1 doc/flex.1.saved
+      %{l_shtool} subst \
+          -e 's;"m4";"%{l_prefix}/bin/m4";' \
+          main.c
       %{l_make} %{l_mflags}
     ) || exit $?
 
