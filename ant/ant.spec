@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real  1.5.4
-%define       V_opkg  1.5.4
+%define       V_real  1.6.0
+%define       V_opkg  1.6.0
 
 #   package information
 Name:         ant
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20030813
+Release:      20031219
 
 #   list of sources
 Source0:      http://www.apache.org/dist/ant/binaries/apache-ant-%{V_real}-bin.tar.bz2
