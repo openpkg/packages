@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 3.51
-%define       V_minor 07
+%define       V_minor 09
 
 #   package information
 Name:         myodbc
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040506
+Release:      20041026
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/MyODBC-%{version}.tar.gz
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  mysql, unixodbc
-PreReq:       mysql, unixodbc
+BuildPreReq:  mysql < 4.1, unixodbc
+PreReq:       mysql < 4.1, unixodbc
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,7 +64,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n myodbc-%{V_major}
+    %setup -q -n MyODBC-%{V_major}.%{V_minor}
 
 %build
     CC="%{l_cc}" \
