@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Benchmark
 License:      GPL
 Version:      2.56
-Release:      20030708
+Release:      20030709
 
 #   list of sources
 Source0:      ftp://ftp.joedog.org/pub/siege/siege-%{version}.tar.gz
@@ -83,6 +83,9 @@ AutoReqProv:  no
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
         sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/siege
+    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/siege.config \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/siege-config
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/siege2csv.pl
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
