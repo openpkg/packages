@@ -1,0 +1,18 @@
+;
+;   db.127.0.0 -- zonefile for the reverse mapping of the loopback network
+;
+
+$ORIGIN 0.0.127.in-addr.arpa.
+$TTL    86400       ; = 1D
+
+@       IN  SOA     localhost. root.localhost. (
+                        2001010101 ; SERIAL
+                        6H         ; REFRESH: Secondaries refresh
+                        60M        ; RETRY:   Secondaries retry
+                        1W         ; EXPIRE:  Maximum TTL of data (expiry)
+                        1D         ; MINTTL:  Minimum TTL of data (expiry)
+                    )
+    
+        IN  NS      @
+1       IN  PTR     localhost.
+
