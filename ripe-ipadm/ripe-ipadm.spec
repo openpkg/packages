@@ -1,0 +1,83 @@
+##
+##  ripe-ipadm.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         ripe-ipadm
+Summary:      IP Administration Tools Collection
+URL:          http://www.cw.com/de/
+Vendor:       Cable & Wireless
+Packager:     The OpenPKG Project
+Distribution: OpenPKG
+Class:        EVAL
+Group:        Database
+License:      Commercial
+Version:      0.6.1
+Release:      20040506
+
+#   list of sources
+Source0:      ftp://ipadm0.eu.cw.net/ipadmin/ipadmin-%{version}.tar.gz
+%NoSource     0
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-net, ripe-asused
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-net, ripe-asused
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    The ripe-ipadm consists of tools and utilities developed by Cable &
+    Wireless for IP network administration.
+
+%track
+    prog ripe-ipadm = {
+        version   = %{version}
+        url       = ftp://ipadm0.eu.cw.net/ipadmin/
+        regex     = ipadmin-(__VER__)\.tar\.gz
+    }
+
+%prep
+    %setup -q -n ipadmin-%{version}
+
+%build
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install \
+        PERL=%{l_prefix}/bin/perl \
+        DESTDIR=$RPM_BUILD_ROOT \
+        prefix=%{l_prefix} \
+        confdir=%{l_prefix}/etc/ripe-ipadm
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        '%config %{l_prefix}/etc/ripe-ipadm/*' \
+        %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
