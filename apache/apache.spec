@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040420
+Release:      20040421
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -127,6 +127,7 @@ Release:      20040420
 %option       with_mod_php_transsid     no
 %option       with_mod_php_curl         no
 %option       with_mod_php_mhash        no
+%option       with_mod_php_mcrypt       no
 %option       with_mod_php_wddx         no
 %option       with_mod_php_gdbm         no
 %option       with_mod_php_versioning   no
@@ -303,6 +304,10 @@ PreReq:       curl
 %if "%{with_mod_php_mhash}" == "yes"
 BuildPreReq:  mhash
 PreReq:       mhash
+%endif
+%if "%{with_mod_php_mcrypt}" == "yes"
+BuildPreReq:  libmcrypt
+PreReq:       libmcrypt
 %endif
 %if "%{with_mod_php_gdbm}" == "yes"
 BuildPreReq:  gdbm
@@ -752,6 +757,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_mhash}" == "yes"
           --with-mhash=%{l_prefix} \
+%endif
+%if "%{with_mod_php_mcrypt}" == "yes"
+          --with-mcrypt=%{l_prefix} \
 %endif
 %if "%{with_mod_php_curl}" == "yes"
           --with-curl=%{l_prefix} \
