@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.11.8
-Release:      20041117
+Version:      0.11.8.1
+Release:      20041128
 
 #   package options
 %option       with_imagemagick  yes
