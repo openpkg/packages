@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
 Version:      4.10
-Release:      20030111
+Release:      20030114
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, bison, zlib, gettext, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20021230, bison, zlib, gettext, libiconv, groff
 PreReq:       OpenPKG, openpkg >= 20021230
 AutoReq:      no
 AutoReqProv:  no
