@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041116
+Release:      20041118
 
 #   package options
 %option       with_dbd_sqlite  no
@@ -87,8 +87,8 @@ BuildPreReq:  postgresql
 PreReq:       postgresql
 %endif
 %if "%{with_dbd_oracle}" == "yes"
-BuildPreReq:  ORACLE
-PreReq:       ORACLE
+BuildPreReq:  oracle
+PreReq:       oracle
 %endif
 %if "%{with_dbd_odbc}" == "yes"
 BuildPreReq:  unixodbc

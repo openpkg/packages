@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20041026
+Release:      20041118
 
 #   package options
 %option       with_bc                   no
@@ -207,7 +207,8 @@ BuildPreReq:  gdbm, gdbm::with_ndbm = yes
 PreReq:       gdbm, gdbm::with_ndbm = yes
 %endif
 %if "%{with_oci7}" == "yes" || "%{with_oci8}" == "yes"
-BuildPreReq:  ORACLE
+BuildPreReq:  oracle
+PreReq:       oracle
 %endif
 %if "%{with_snmp}" == "yes"
 BuildPreReq:  snmp

@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20041104
+Release:      20041118
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -333,7 +333,7 @@ BuildPreReq:  gdbm
 PreReq:       gdbm
 %endif
 %if "%{with_mod_php_oci7}" == "yes" || "%{with_mod_php_oci8}" == "yes"
-BuildPreReq:  ORACLE
+BuildPreReq:  oracle
 %endif
 %if "%{with_mod_php_snmp}" == "yes"
 BuildPreReq:  snmp

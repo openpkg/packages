@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20040911
+Release:      20041118
 
 #   package options
 %option       with_oracle_owner   none
@@ -53,10 +53,12 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
-Provides:     ORACLE
 
 %description
-    This is the information resource package for ORACLE.
+    This is the information resource package for the ORACLE RDBMS.
+    It provides the necessary glue between a full external ORACLE
+    installation or the stipped down installation provided by the
+    OpenPKG "oracle-barebone" package.
 
 %track
     prog oracle = {

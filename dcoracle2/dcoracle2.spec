@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      Open Source
 Version:      1.2
-Release:      20040920
+Release:      20041118
 
 #   list of sources
 Source0:      http://www.zope.org/Members/matt/dco2/DCOracle2-%{version}.tgz
@@ -42,8 +42,8 @@ Source0:      http://www.zope.org/Members/matt/dco2/DCOracle2-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, python, ORACLE
-PreReq:       OpenPKG, openpkg >= 20040130, python, ORACLE
+BuildPreReq:  OpenPKG, openpkg >= 20040130, python, oracle, make
+PreReq:       OpenPKG, openpkg >= 20040130, python, oracle
 AutoReq:      no
 AutoReqProv:  no
 

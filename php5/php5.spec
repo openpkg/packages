@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      5.0.2
-Release:      20041022
+Release:      20041118
 
 #   package options
 %option       with_calendar      no
@@ -192,7 +192,8 @@ BuildPreReq:  gdbm, gdbm::with_ndbm = yes
 PreReq:       gdbm, gdbm::with_ndbm = yes
 %endif
 %if "%{with_oci7}" == "yes" || "%{with_oci8}" == "yes"
-BuildPreReq:  ORACLE
+BuildPreReq:  oracle
+PreReq:       oracle
 %endif
 %if "%{with_snmp}" == "yes"
 BuildPreReq:  snmp
