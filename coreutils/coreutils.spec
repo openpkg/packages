@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_alpha   5.1.3
-%define       V_release 5.2.0
+%define       V_release 5.2.1
 
 #   package information
 Name:         coreutils
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      %{V_release}
-Release:      20040220
+Release:      20040313
 
 #   package options
 %option       with_legacy  no
