@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031022
+Release:      20031117
 
 #   package options
 %option       with_berkeleydb  yes
@@ -105,6 +105,7 @@ AutoReqProv:  no
 %if "%{with_innobase}" == "no"
         --without-innodb \
 %endif
+        --with-named-z-libs=no \
         --with-low-memory \
         --disable-shared \
         $opt
