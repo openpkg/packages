@@ -8,6 +8,7 @@ ServerName tsm.example.com
    TCPServerAddress    127.0.0.1
    TCPPort             1500
    TCPNoDelay          yes
+   PasswordDir         @l_prefix@/var/tsmc
    PasswordAccess      prompt
    NodeName            foo.example.com
 
