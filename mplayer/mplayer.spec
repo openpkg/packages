@@ -26,7 +26,7 @@
 #   package versions
 %define       V_mplayer     1.0pre3
 %define       V_blue        1.1
-%define       V_live        2004.02.19
+%define       V_live        2004.02.20a
 
 #   package information
 Name:         mplayer
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20040219
+Release:      20040220
 
 #   build options
 %option       with_gui    no
@@ -87,6 +87,8 @@ AutoReqProv:  no
         regex     = Blue-(__VER__).tar.bz2
     }
     prog mplayer:live = {
+        disabled
+        comment   = "rse: new snapshots occur every second day and there is no need to upgrade such fast"
         version   = %{V_live}
         url       = http://www.live.com/liveMedia/public/
         regex     = live.(__VER__).tar.gz

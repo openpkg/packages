@@ -9,31 +9,3 @@
  #CFLAGS=-I. -I.. -O $(WARN_FLAGS) -g #-fno-omit-frame-pointer
  
  all: libloader.a
---- live.orig/groupsock/Groupsock.cpp	Thu Aug  7 09:52:09 2003
-+++ live/groupsock/Groupsock.cpp	Wed Aug 13 14:59:36 2003
-@@ -24,9 +24,9 @@
- #include "TunnelEncaps.hh"
- 
- #if defined(__WIN32__) || defined(_WIN32)
--#include <strstrea.h>
-+#include <strstrea>
- #else
--#include <strstream.h>
-+#include <strstream>
- #endif
- #include <stdio.h>
- 
---- live.orig/groupsock/NetInterface.cpp	Thu Aug  7 09:52:09 2003
-+++ live/groupsock/NetInterface.cpp	Wed Aug 13 15:00:00 2003
-@@ -22,9 +22,9 @@
- #include "GroupsockHelper.hh"
- 
- #if defined(__WIN32__) || defined(_WIN32)
--#include <strstrea.h>
-+#include <strstrea>
- #else
--#include <strstream.h>
-+#include <strstream>
- #endif
- 
- ////////// NetInterface //////////
