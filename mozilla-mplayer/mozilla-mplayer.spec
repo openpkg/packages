@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist  1.0pre2-test2
+%define       V_opkg  1.0p2t2
+
 #   package information
 Name:         mozilla-mplayer
 Summary:      Mozilla MPlayer Plugin
@@ -32,11 +36,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
-Version:      0.95
-Release:      20031012
+Version:      %{V_opkg}
+Release:      20031020
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{V_dist}.tar.gz
 Patch0:       mozilla-mplayer.patch
 
 #   build information
@@ -58,19 +62,15 @@ AutoReqProv:  no
     %{l_shtool} subst %{l_value -s l_prefix} Source/*.c
 
 %build
-    cflags="%{l_cflags}"
-    cflags="$cflags -DXP_UNIX -fPIC -I./include"
-    cflags="$cflags -I`%{l_prefix}/etc/rc --query x11_incdir`"
-    ldflags="%{l_ldflags}"
-    ldflags="$ldflags -L`%{l_prefix}/etc/rc --query x11_libdir`"
-    case "%{l_platform -t}" in
-        *-freebsd4* ) ldflags="$ldflags -lc_r"     ;;
-        *           ) ldflags="$ldflags -lpthread" ;;
-    esac
-    %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" \
-        CFLAGS="$cflags" \
-        LDFLAGS="$ldflags"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags} -I`%{l_prefix}/etc/rc --query x11_incdir`" \
+    LIBS="%{l_ldflags} -L`%{l_prefix}/etc/rc --query x11_libdir`" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --with-x \
+        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
