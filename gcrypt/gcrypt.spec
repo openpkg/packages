@@ -23,11 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-##  FIXME: mlelstv - version 1.1.42 has API change that break other packages
-
-%define       V_gcrypt      1.1.12
-%define       V_gpg_error   0.3
-
 #   package information
 Name:         gcrypt
 Summary:      Cryptography Library
@@ -37,17 +32,17 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      LGPL
-Version:      %{V_gcrypt}
-Release:      20030807
+Version:      1.1.43
+Release:      20031027
 
 #   list of sources
-Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/libgcrypt-%{V_gcrypt}.tar.gz
+Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/libgcrypt-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gpg-error, make, gcc
+PreReq:       OpenPKG, openpkg >= 20020206, gpg-error
 AutoReq:      no
 AutoReqProv:  no
 
