@@ -45,7 +45,7 @@
 %define       V_soap_lite            0.60a
 %define       V_soap_lite_smartproxy 0.11
 %define       V_soap_payload         1.02
-%define       V_www_mechanize        0.70
+%define       V_www_mechanize        0.74
 
 #   package information
 Name:         perl-www
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040318
+Release:      20040323
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -219,7 +219,7 @@ AutoReqProv:  no
         regex     = URI-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Mechanize = {
-        version   = 0.72
+        version   = %{V_www_mechanize}
         url       = http://www.cpan.org/modules/by-module/WWW/
         regex     = WWW-Mechanize-(__VER__)\.tar\.gz
     }
