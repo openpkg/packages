@@ -51,7 +51,7 @@
 %define       V_mod_access_referer 1.0.2
 %define       V_mod_roaming        1.0.2
 %define       V_mod_relocate       1.0
-%define       V_mod_security       1.8.5
+%define       V_mod_security       1.8.6
 %define       V_mod_dosevasive     1.9
 %define       V_suphp              0.5.2
 
@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20041102
+Release:      20041104
 
 #   package options (suexec related)
 %option       with_suexec               yes
