@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: run-command script has to be added
-#   FIXME: rse: mysql database initialization has to be added via ripe-dbase-setup similar to "rt-setup" and "cacti-setup"
+#   FIXME: rse: run-command script must be debugged
+#   FIXME: rse: mysql database initialization must be debugged
 #   FIXME: rse: whois database data initial loading from RIPE NCC ftp service snapshots?
 #   FIXME: rse: whois database data periodic updating from RIPE NCC
 
@@ -42,6 +42,8 @@ Release:      20031205
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/ripe/dbase/software/ripe-dbase-%{version}.tar.gz
+Source1:      ripe-dbase-setup.sh
+Source2:      rc.ripe-dbase
 Patch0:       ripe-dbase.patch
 
 #   build information
@@ -57,7 +59,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    RIPE-dbase is the official RIPE NCC's WHOIS Database Server software.
+    RIPE-dbase is the official RIPE NCC's Whois Database Server software.
+    The RIPE Whois Database contains information about IP address space
+    allocations and assignments, routing policies, and reverse delegations
+    in the RIPE NCC Service region.
 
 %prep
     %setup -q
@@ -85,15 +90,53 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} subst \
         -e "s;^\\([^=]* *= *\\)%{l_prefix};\\1$RPM_BUILD_ROOT%{l_prefix};" \
         Makefile
+    %{l_shtool} subst \
+        -e 's;^\(err_log=.*/\)bin\(/.*\);\1var/ripe-dbase/log\2;' \
+        utils/whoisd_start
     %{l_make} %{l_mflags} install INSTALL="%{l_shtool} install -c"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.ripe-dbase} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE ripe-dbase-setup.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/ripe-dbase-setup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    if [ $1 -eq 1 ]; then
+        #   display final hints on initial installation
+        ( echo "1. To complete this installation of the RIPE Whois server,"
+          echo "    please start MySQL and initialize the database like this:"
+          echo "     \$ $RPM_INSTALL_PREFIX/etc/rc mysql start"
+          echo "     \$ $RPM_INSTALL_PREFIX/sbin/ripe-dbase-setup"
+          echo ""
+          echo "2. After initializing the database, start the server by running"
+          echo "     \$ $RPM_INSTALL_PREFIX/etc/rc ripe-dbase start"
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} ripe-dbase status 2>/dev/null`
+        [ ".$ripe-dbase_active" = .yes ] && %{l_rc} ripe-dbase restart
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} ripe-dbase stop 2>/dev/null
+        rm -f $RPM_INSTALL_PREFIX/var/ripe-dbase/log/* >/dev/null 2>&1 || true
+    fi
+    exit 0
 
