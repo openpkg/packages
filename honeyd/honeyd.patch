@@ -23,7 +23,7 @@
 +     if test -f $withval/lib/libdnet.a; then
  	DNETINC="-I$withval/include"
 -	DNETLIB="-L$withval/src -ldnet `$withval/dnet-config --libs`"
-+	DNETLIB="-L$withval/lib -ldnet `$withval/dnet-config --libs`"
++	DNETLIB="-L$withval/lib -ldnet `$withval/bin/dnet-config --libs`"
       elif test -x $withval/bin/dnet-config; then
  	DNETINC="`$withval/bin/dnet-config --cflags`"
  	DNETLIB="`$withval/bin/dnet-config --libs`"
@@ -42,3 +42,24 @@
       else
          { { echo "$as_me:3534: error: event.h or libevent.a not found in $withval" >&5
  echo "$as_me: error: event.h or libevent.a not found in $withval" >&2;}
+--- nmap.prints.org	Thu Feb 20 15:39:35 2003
++++ nmap.prints	Thu Feb 20 15:40:04 2003
+@@ -6715,18 +6715,6 @@
+ T7(DF=N%W=0%ACK=S++%Flags=AR%Ops=)
+ PU(Resp=N|Y)
+ 
+-# Contributed by Nick Hone nhone@telus.net
+-Fingerprint Windows NT 4 SP3
+-TSeq(Class=TD|RI%gcd=<18%SI=<2A00DA&>6B73)
+-T1(DF=Y%W=7FFF|2017%ACK=S++%Flags=AS%Ops=M|MNWNNT)
+-T2(Resp=Y%DF=N%W=0%ACK=S%Flags=AR%Ops=)
+-T3(Resp=Y%DF=Y%W=7FFF|2017%ACK=S++|O%Flags=AS|A%Ops=M|NNT)
+-T4(DF=N%W=0%ACK=O|S%Flags=R%Ops=)
+-T5(DF=N%W=0%ACK=S++%Flags=AR%Ops=)
+-T6(DF=N%W=0%ACK=O|S++%Flags=R%Ops=)
+-T7(DF=N%W=0%ACK=S++%Flags=AR%Ops=)
+-PU(TOS=0%IPLEN=38%RIPTL=148%RID=E%RIPCK=E%UCK=E%ULEN=134%DAT=E)
+-
+ # Contributed by grunby grunby@hades.ss.purchase.edu
+ Fingerprint Microsoft NT 4.0 SP5-SP6
+ TSeq(Class=RI%gcd=<6%SI=<DA16&>21A)

@@ -1,0 +1,33 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.honeyd -- Run-Commands for honeyd
+##
+
+%config
+    honeyd_enable="yes"
+
+%start -p 200 -u @l_susr@
+    opServiceEnabled honeyd || exit 0
+    @l_prefix@/sbin/honeyd -f @l_prefix@/etc/honeyd/honeyd.conf -p @l_prefix@/share/honeyd/nmap.prints -x  @l_prefix@/share/honeyd/xprobe2.conf -a
+@l_prefix@/share/honeyd/nmap.assoc >/dev/null 2>&1
+
+%stop -p 200 -u @l_susr@
+    opServiceEnabled honey || exit 0
+    if [ -f @l_prefix@/var/honeyd/honeyd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/honeyd/honeyd.pid`
+    fi
+
+%restart -u @l_susr@
+    opServiceEnabled honeyd || exit 0
+    if [ -f @l_prefix@/var/honeyd/honeyd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/honeyd/honeyd.pid`
+        sleep 2
+    fi
+    @l_prefix@/sbin/honeyd -F @l_prefix@/etc/honeyd/honeyd.conf >/dev/null 2>&1
+
+%reload -u @l_susr@
+    opServiceEnabled amd || exit 0
+    if [ -f @l_prefix@/var/honeyd/honeyd.pid ]; then
+        kill -HUP `cat @l_prefix@/var/honeyd/honeyd.pid`
+    fi
+
