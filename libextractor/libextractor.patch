@@ -1,0 +1,23 @@
+Index: src/plugins/wavextractor.c
+--- src/plugins/wavextractor.c.orig	2004-06-23 10:04:01 +0200
++++ src/plugins/wavextractor.c	2004-08-14 09:07:49 +0200
+@@ -32,6 +32,7 @@
+ #include <stdlib.h>
+ #include <ctype.h>
+ #ifndef MINGW
++#include <sys/types.h>
+ #include <sys/mman.h>
+ #include <netinet/in.h>
+ #endif
+Index: src/main/Makefile.in
+--- src/main/Makefile.in.orig	2004-06-23 10:09:13 +0200
++++ src/main/Makefile.in	2004-08-14 09:19:29 +0200
+@@ -155,7 +155,7 @@
+ 	getopt1.$(OBJEXT)
+ extract_OBJECTS = $(am_extract_OBJECTS)
+ extract_DEPENDENCIES = $(top_builddir)/src/main/libextractor.la
+-extract_LDFLAGS =
++extract_LDFLAGS = -static
+ 
+ DEFS = @DEFS@
+ DEFAULT_INCLUDES =  -I. -I$(srcdir) -I$(top_builddir)/src/include
