@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major  1.5
-%define       V_minor  a57
+%define       V_minor  a58
 
 #   package information
 Name:         star
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20050210
+Release:      20050224
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/star/alpha/star-%{version}.tar.bz2
@@ -87,7 +87,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
-        star/OBJ/*/star rmt/OBJ/*/rmt \
+        star/OBJ/*/star_fat \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/star
+    %{l_shtool} install -c -s -m 755 \
+        rmt/OBJ/*/rmt \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         star/star.1 rmt/rmt.1 \
