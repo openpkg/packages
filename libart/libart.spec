@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_major  2.3
-%define       V_minor  14
+%define       V_minor  16
 
 #   package information
 Name:         libart
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030815
+Release:      20030924
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/%{V_major}/libart_lgpl-%{version}.tar.bz2
