@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030717
+Release:      20030718
 
 #   package options
 %option       with_fsl       yes
@@ -253,7 +253,7 @@ Conflicts:    sendmail, ssmtp, exim
           flush incoming private saved
       %{l_shtool} mkdir -f -p -m 730 maildrop
       %{l_shtool} mkdir -f -p -m 710 public
-      %{l_shtool} mkdir -f -p -m 755 log pid )
+      %{l_shtool} mkdir -f -p -m 755 pid )
 
     #   install addons
     ( cd pflogsumm-%{V_pflogsumm}
@@ -279,11 +279,18 @@ Conflicts:    sendmail, ssmtp, exim
         %{SOURCE fsl.postfix} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
+    #   install ghost log
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/postfix/log
+    %{l_shtool} install -c /dev/null \
+        $RPM_BUILD_ROOT%{l_prefix}/var/postfix/log/postfix.log
+
     #   generate file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.postfix' \
+        '%ghost %attr(644,%{l_musr},%{l_mgrp}) %{l_prefix}/var/postfix/log/postfix.log' \
         '%attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/postfix' \
         '%config %attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/postfix/*' \
         '%attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/postfix/*' \
@@ -297,37 +304,41 @@ Conflicts:    sendmail, ssmtp, exim
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%pre
+    #   before upgrade, save status and stop service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} postfix status 2>/dev/null | tee %{l_tmpfile}`
+    %{l_rc} postfix stop 2>/dev/null
+    exit 0
+
 %post
     if [ $1 -eq 1 ]; then
-        #   generate logfile with correct owner and permissions
-        if [ ! -f $RPM_INSTALL_PREFIX/var/postfix/log/postfix.log ]; then
-            $RPM_INSTALL_PREFIX/lib/openpkg/shtool \
-                install -c -m 755 -o %{l_musr} -g %{l_mgrp} \
-                /dev/null $RPM_INSTALL_PREFIX/var/postfix/log/postfix.log
-        fi
-        #   generate initial configuration
-        (cd $RPM_INSTALL_PREFIX/etc/postfix; %{l_make} all >/dev/null 2>&1 || true)
-    elif [ $1 -gt 1 ]; then
-        #   re-generate configuration
-        (cd $RPM_INSTALL_PREFIX/etc/postfix; %{l_make} clean all >/dev/null 2>&1 || true)
-        #   re-load daemon
-        $RPM_INSTALL_PREFIX/etc/rc postfix reload >/dev/null 2>&1 || true
+        #   after install, generate configuration
+        ( cd $RPM_INSTALL_PREFIX/etc/postfix && %{l_make} all; true ) >/dev/null 2>&1
     fi
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, regenerate configuration
+        ( cd $RPM_INSTALL_PREFIX/etc/postfix && %{l_make} clean all; true ) >/dev/null 2>&1
+        #   after upgrade, restore status
+        { eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}; true; } >/dev/null 2>&1
+        [ ".$postfix_active" = .yes ] && %{l_rc} postfix start
+    fi
+    exit 0
 
 %preun
-    if [ $1 -eq 0 ]; then
-        #   stop daemon
-        $RPM_INSTALL_PREFIX/etc/rc postfix stop >/dev/null 2>&1 || true
-        #   remove generated configuration files
-        (cd $RPM_INSTALL_PREFIX/etc/postfix/; %{l_make} clean >/dev/null 2>&1 || true)
-        #   remove generated run-time files and directories
-        rm -rf $RPM_INSTALL_PREFIX/etc/postfix/prng_exch
-        rm -rf $RPM_INSTALL_PREFIX/var/postfix/pid/*
-        rm -rf $RPM_INSTALL_PREFIX/var/postfix/private/*
-        rm -rf $RPM_INSTALL_PREFIX/var/postfix/public/*
-        find $RPM_INSTALL_PREFIX/var/postfix/active/ -type d -print |\
-            xargs rmdir >/dev/null 2>&1 || true
-        find $RPM_INSTALL_PREFIX/var/postfix/incoming/ -type d -print |\
-            xargs rmdir >/dev/null 2>&1 || true
-    fi
+    #   before erase, stop service
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} postfix stop 2>/dev/null
+    #   remove generated configuration files
+    (cd $RPM_INSTALL_PREFIX/etc/postfix/; %{l_make} clean >/dev/null 2>&1 || true)
+    #   remove generated run-time files and directories
+    rm -rf $RPM_INSTALL_PREFIX/etc/postfix/prng_exch
+    rm -rf $RPM_INSTALL_PREFIX/var/postfix/pid/*
+    rm -rf $RPM_INSTALL_PREFIX/var/postfix/private/*
+    rm -rf $RPM_INSTALL_PREFIX/var/postfix/public/*
+    find $RPM_INSTALL_PREFIX/var/postfix/active/ -type d -print |\
+        xargs rmdir >/dev/null 2>&1 || true
+    find $RPM_INSTALL_PREFIX/var/postfix/incoming/ -type d -print |\
+        xargs rmdir >/dev/null 2>&1 || true
+    exit 0
 

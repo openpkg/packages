@@ -15,32 +15,47 @@
     postfix_log_complevel="9"
     postfix_sum_flags=""
 
+%status -p 200 -u @l_susr@ -o
+    postfix_usable="no"
+    postfix_active="no"
+    @l_prefix@/sbin/postfix check 2>&1 >/dev/null && postfix_usable="yes"
+    @l_prefix@/libexec/postfix/master -t 2>&1 >/dev/null || postfix_active="yes"
+    echo "postfix_enable=\"$postfix_enable\""
+    echo "postfix_usable=\"$postfix_usable\""
+    echo "postfix_active=\"$postfix_active\""
+
 %start -p 200 -u @l_susr@
     opService postfix enable yes || exit 0
+    opService postfix active yes && exit 0
     @l_prefix@/sbin/postfix start
 
 %stop -p 200 -u @l_susr@
     opService postfix enable yes || exit 0
+    opService postfix active no  && exit 0
     @l_prefix@/sbin/postfix stop
 
-%restart -u @l_susr@
+%restart -p 200 -u @l_susr@
     opService postfix enable yes || exit 0
-    @l_prefix@/sbin/postfix stop
+    opService postfix active no  && exit 0
+    rc postfix stop
     sleep 2
-    @l_prefix@/sbin/postfix start
+    rc postfix start
 
 %reload -u @l_susr@
     opService postfix enable yes || exit 0
+    opService postfix active no  && exit 0
     @l_prefix@/sbin/postfix reload
 
 %daily -u @l_susr@
     opService postfix enable yes || exit 0
 
-    #   generate logfile summary
+    #   rotate summary logfile
     shtool rotate -f \
         -n${postfix_log_numfiles} -s0 \
-        -z${postfix_log_complevel} -o@l_musr@ -g@l_mgrp@ -m644 \
+        -z${postfix_log_complevel} -m644 -o@l_musr@ -g@l_mgrp@ \
         @l_prefix@/var/postfix/log/postfix.sum
+
+    #   generate summary logfile
     logfiles="@l_prefix@/var/postfix/log/postfix.log"
     if [ -f "@l_prefix@/var/postfix/log/postfix.log.0" ]; then
         logfiles="$logfiles @l_prefix@/var/postfix/log/postfix.log.0"
@@ -53,8 +68,8 @@
     #   rotate logfile
     shtool rotate -f \
         -n${postfix_log_numfiles} -s${postfix_log_minsize} -d \
-        -z${postfix_log_complevel} -o@l_musr@ -g@l_mgrp@ -m644 \
+        -z${postfix_log_complevel} -m644 -o@l_musr@ -g@l_mgrp@ -m644 \
         -P "$postfix_log_prolog" \
-        -E "@l_prefix@/sbin/postfix reload; $postfix_log_epilog" \
+        -E "$postfix_log_epilog && rc postfix reload" \
         @l_prefix@/var/postfix/log/postfix.log
 
