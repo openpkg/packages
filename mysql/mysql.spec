@@ -134,7 +134,7 @@ AutoReqProv:  no
     #   patch init script
     %{l_shtool} subst \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        $RPM_BUILD_ROOT%{l_prefix}/scripts/mysql_install_db.sh
+        scripts/mysql_install_db.sh
 
     #   perform standard installation procedure
     %{l_make} %{l_mflags} install \
