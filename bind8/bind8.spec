@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        DNS
 License:      GPL
-Version:      8.4.5
-Release:      20041207
+Version:      8.4.6
+Release:      20050125
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
