@@ -52,6 +52,7 @@ Release:      20020819
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-3.23/mysql-%{version}.tar.gz
 Source1:      my.cnf
 Source2:      rc.mysql
+Patch0:       mysql.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,6 +77,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch0 -p1
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
