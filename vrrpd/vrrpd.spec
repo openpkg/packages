@@ -39,6 +39,9 @@ Release:      20030310
 
 #   list of sources
 Source0:      http://www.bsdshell.net/download/freevrrpd-%{version}.tar.gz
+Source1:      vrrpd.conf
+Source2:      rc.vrrpd
+Source3:      fsl.vrrpd
 
 #   build information
 Prefix:       %{l_prefix}
