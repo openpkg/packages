@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040414
+%define       V_openpkg  20040418
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -652,6 +652,10 @@ Provides:     openpkg = 2.0.1-2.0.1
     ( br=`pwd`
       cd rpm-%{V_rpm}
 
+      #   remove objects files accidently distributed with the RPM tarball
+      rm -f db/build_unix/*.o
+      rm -f db/build_unix/*.lo
+
       #   remove embedded zlib (we are linking with an external one)
       rm -rf zlib
 
@@ -682,6 +686,7 @@ Provides:     openpkg = 2.0.1-2.0.1
         echo "ac_cv_path___PYTHON=true"
         echo "ac_cv_path___DOXYGEN=true"
         echo "acl_cv_rpath=no"
+        echo "ac_cv_header_getopt_h=no"
       ) >config.cache
 
       #   provide platform identification
