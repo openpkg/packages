@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      1.18
-Release:      20021112
+Release:      20030120
 
 #   list of sources
 Source0:      ftp://ftp.kyoto.wide.ad.jp/pub/mail/smtpfeed/smtpfeed-%{version}.tar.gz
@@ -67,7 +67,7 @@ AutoReqProv:  no
           -e 's;smtpfeed 1.[0-9]*;smtpfeed %{version};' \
           version.c
       CC="%{l_cc}" \
-      CFLAGS="`%{l_prefix}/bin/fsl-config --all --cflags`" \
+      CFLAGS="`%{l_prefix}/bin/fsl-config --cflags`" \
       LDFLAGS="`%{l_prefix}/bin/fsl-config --all --ldflags`" \
       LIBS="`%{l_prefix}/bin/fsl-config --all --libs`" \
       ./configure \
