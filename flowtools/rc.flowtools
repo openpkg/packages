@@ -47,6 +47,7 @@
     rcVarIsYes flowtools_capture || exit 0
     flowtools_capture_signal TERM
     sleep 2
+    rm -f $flowtools_capture_pidfile
 
 %restart -u @l_rusr@
     rcService flowtools enable yes || exit 0

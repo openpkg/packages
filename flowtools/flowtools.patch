@@ -80,6 +80,40 @@ Index: flow-tools-0.67/src/flow-receive.c
  
      } /* if FD_ISSET */
  
+Index: flow-tools-0.67/lib/support.c
+--- flow-tools-0.67/lib/support.c.orig	2003-02-13 03:38:43 +0100
++++ flow-tools-0.67/lib/support.c	2004-12-17 23:17:21 +0100
+@@ -500,26 +500,19 @@
+ int write_pidfile(int pid, char *file, u_int16 port)
+ {
+   int fd, len;
+-  char str[16], *c;
++  char str[16];
+   
+-  if (!(c = (char*)malloc(strlen(file)+16)))
+-    return -1;
+-
+-  sprintf(c, "%s.%d", file, (int)port);
+-    
+   len = sprintf(str, "%u\n", (unsigned)pid);
+ 
+-  if ((fd = open(c, O_WRONLY|O_CREAT|O_TRUNC, 0644)) < 0 ) {
+-    fterr_warn("open(%s)", c);
+-    free (c);
++  if ((fd = open(file, O_WRONLY|O_CREAT|O_TRUNC, 0644)) < 0 ) {
++    fterr_warn("open(%s)", file);
+     return -1; 
+   }
+ 
+ 
+   if (write(fd, str, len) != len) {
+-    fterr_warn("write(%s)", c);
++    fterr_warn("write(%s)", file);
+     close (fd);
+-    free (c);
+     return -1;
+   }
+ 
 Index: flowextract-2.5/grammar.y
 --- flowextract-2.5/grammar.y.orig	2003-04-28 20:22:02 +0200
 +++ flowextract-2.5/grammar.y	2004-12-17 16:40:36 +0100
