@@ -48,7 +48,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040430
+Release:      20040503
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STEPHANB/Kolab-%{V_kolab}.tar.gz
@@ -146,8 +146,8 @@ AutoReqProv:  no
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
     %{l_shtool} subst \
-        -e 's;chown root.root;chown @l_susr@:@l_sgrp@;' \
-        Kolab-Conf-0.91/Conf.pm
+        -e 's;chown root.root;chown %{l_susr}:%{l_sgrp};' \
+        Kolab-Conf-%{V_kolab_conf}/Conf.pm
 
 %build
 
