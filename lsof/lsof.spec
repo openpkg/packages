@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      4.74
-Release:      20050117
+Release:      20050314
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
@@ -72,7 +72,7 @@ AutoReqProv:  no
         *-hpux*    ) platform="hpuxgcc" ;;
         * ) echo "Platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
-    PATH=/bin:/usr/bin:$PATH ./Configure -n $platform
+    PATH=/bin:/usr/bin:$PATH LSOF_CC="%{l_cc}" ./Configure -n $platform
     %{l_make} %{l_mflags}
 
 %install
