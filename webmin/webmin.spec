@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      BSD-style
-Version:      1.170
-Release:      20041116
+Version:      1.180
+Release:      20050323
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/webadmin/webmin-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog webmin = {
         version   = %{version}
-        url       = http://osdn.dl.sourceforge.net/sourceforge/webadmin/
+        url       = http://prdownloads.sourceforge.net/webadmin/
         regex     = webmin-(__VER__)\.tar\.gz
     }
 
