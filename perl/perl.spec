@@ -52,9 +52,9 @@ Source13:     http://www.cpan.org/modules/by-module/Unix/Syslog-0.95.tar.gz
 Source14:     http://www.cpan.org/modules/by-module/Time/Time-HiRes-01.20.tar.gz
 Source15:     http://www.cpan.org/modules/by-module/MIME/MIME-tools-5.411.tar.gz 
 Source16:     http://www.cpan.org/modules/by-module/MIME/MIME-Base64-2.12.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/Digest/Digest-MD5-2.14.tar.gz
+Source17:     http://www.cpan.org/modules/by-module/Digest/Digest-MD5-2.16.tar.gz
 Source18:     http://www.cpan.org/modules/by-module/WWW/libwww-perl-5.53.tar.gz
-Source19:     http://www.cpan.org/modules/by-module/Image/Image-Info-1.07.tar.gz
+Source19:     http://www.cpan.org/modules/by-module/Image/Image-Info-1.08.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/Alias/Alias-2.32.tar.gz
 Source21:     http://www.cpan.org/modules/by-module/Archive/Archive-Tar-0.22.tar.gz
 Source22:     http://www.cpan.org/modules/by-module/Expect/Expect-1.12.tar.gz
@@ -138,7 +138,7 @@ AutoReqProv:  no
         libnet-1.0704.tar.gz \
         Syslog-0.95.tar.gz \
         Time-HiRes-01.20.tar.gz \
-        Digest-MD5-2.14.tar.gz \
+        Digest-MD5-2.16.tar.gz \
         HTML-Parser-3.25.tar.gz \
         URI-1.17.tar.gz \
         MIME-tools-5.411.tar.gz \
