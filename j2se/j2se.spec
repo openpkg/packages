@@ -31,8 +31,8 @@
 %define       V_lnx_fsys   1.3.1_11
 %define       V_bsd_dist   1.3.1p8_2
 %define       V_bsd_fsys   1.3.1
-%define       V_jsse_dist  1_0_3_02
-%define       V_jsse_fsys  1.0.3_02
+%define       V_jsse_dist  1_0_3_03
+%define       V_jsse_fsys  1.0.3_03
 
 #   package information
 Name:         j2se
@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20040227
+Release:      20040416
 
 #   package options
 %option       with_native  yes
