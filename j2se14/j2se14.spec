@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030711
+Release:      20030714
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-linux-i586.bin
@@ -151,6 +151,8 @@ Conflicts:    j2se
 
     #   clean out installation area
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/demo 2>/dev/null || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/kinit.1
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/klist.1
 
     #   reduce man pages to essential ones and move them to final location
     if [ -d $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/man/man1 ]; then
