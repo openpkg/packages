@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist 20031111-RC8
-%define       V_opkg 20031111rc8
+%define       V_dist 20031129-RC11
+%define       V_opkg 20031129rc11
 
 #   package information
 Name:         crm114
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031127
+Release:      20031130
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.src.tar.gz
@@ -70,7 +70,7 @@ AutoReqProv:  no
         Makefile
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" CFLAGS="%{l_cflags -O} -I. %{l_cppflags}"
-    cat intro.txt quickref.txt faq.txt >crm114.1
+    cat intro.txt QUICKREF.txt FAQ.txt >crm114.1
 
 %install
     rm -rf $RPM_BUILD_ROOT
