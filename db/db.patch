@@ -31,3 +31,15 @@ Index: os/os_open.c
  	if (LF_ISSET(DB_OSO_DIRECT))
  		oflags |= O_DIRECT;
  #endif
+Index: dist/configure
+--- dist/configure.orig	2003-12-03 22:10:02.000000000 +0100
++++ dist/configure	2004-04-26 10:58:16.000000000 +0200
+@@ -3504,7 +3504,7 @@
+ 	CPPFLAGS="$CPPFLAGS -D_SGI_MP_SOURCE";;
+ mpeix*)	CPPFLAGS="$CPPFLAGS -D_POSIX_SOURCE -D_SOCKET_SOURCE"
+ 	LIBS="$LIBS -lsocket -lsvipc";;
+-osf*)	CPPFLAGS="$CPPFLAGS -pthread";;
++osf*)	CPPFLAGS="$CPPFLAGS -pthread"; LDFLAGS="$LDFLAGS -pthread";;
+ *qnx*)	cat >>confdefs.h <<\_ACEOF
+ #define HAVE_QNX 1
+ _ACEOF

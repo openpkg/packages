@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20040207
+Release:      20040426
 
 #   package options
 %option       with_compat no
