@@ -1,0 +1,118 @@
+Index: admin/ltmain.sh
+diff -Nau admin/ltmain.sh.orig admin/ltmain.sh
+--- admin/ltmain.sh.orig	Mon Jun  7 02:20:19 2004
++++ admin/ltmain.sh	Mon Jun  7 02:24:08 2004
+@@ -1123,6 +1123,7 @@
+ 	;;
+ 
+       -avoid-version)
++	build_old_libs=no
+ 	avoid_version=yes
+ 	continue
+ 	;;
+@@ -1202,7 +1203,7 @@
+       -l*)
+ 	if test "$arg" = "-lc"; then
+ 	  case $host in
+-	  *-*-cygwin* | *-*-mingw* | *-*-pw32* | *-*-os2* | *-*-beos*)
++	  *-*-cygwin* | *-*-mingw* | *-*-pw32* | *-*-os2* | *-*-beos* | *-*-freebsd*)
+ 	    # These systems don't actually have c library (as such)
+ 	    continue
+ 	    ;;
+@@ -2744,7 +2745,7 @@
+       if test "$build_libtool_libs" = yes; then
+ 	if test -n "$rpath"; then
+ 	  case $host in
+-	  *-*-cygwin* | *-*-mingw* | *-*-pw32* | *-*-os2* | *-*-beos*)
++	  *-*-cygwin* | *-*-mingw* | *-*-pw32* | *-*-os2* | *-*-beos* | *-*-freebsd*)
+ 	    # these systems don't actually have a c library (as such)!
+ 	    ;;
+ 	  *-*-rhapsody* | *-*-darwin1.[012])
+@@ -4622,10 +4623,12 @@
+ 	fi
+ 
+ 	# Install the pseudo-library for information purposes.
++	if /usr/bin/false; then
+ 	name=`$echo "X$file" | $Xsed -e 's%^.*/%%'`
+ 	instname="$dir/$name"i
+ 	$show "$install_prog $instname $destdir/$name"
+ 	$run eval "$install_prog $instname $destdir/$name" || exit $?
++	fi
+ 
+ 	# Maybe install the static library, too.
+ 	test -n "$old_library" && staticlibs="$staticlibs $dir/$old_library"
+Index: scribus/plugins/pixmapexport/export.cpp
+diff -Nau scribus/plugins/pixmapexport/export.cpp.orig scribus/plugins/pixmapexport/export.cpp
+--- scribus/plugins/pixmapexport/export.cpp.orig	Mon Jun  7 01:15:14 2004
++++ scribus/plugins/pixmapexport/export.cpp	Mon Jun  7 01:18:23 2004
+@@ -116,7 +116,7 @@
+ 				QObject::tr("No"),
+ 				QObject::tr("Yes"),
+ 				// hack for multiple overwritting (petr)
+-				(single==TRUE) ? 0 : QObject::tr("Yes all"),
++				(single==TRUE) ? QString::null : QObject::tr("Yes all"),
+ 				0, 0);
+ 		QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
+ 		if (over == 1)
+Index: scribus/scribus.cpp
+diff -Nau scribus/scribus.cpp.orig scribus/scribus.cpp
+--- scribus/scribus.cpp.orig	2004-05-31 12:38:49 +0200
++++ scribus/scribus.cpp	2004-06-16 18:00:01 +0200
+@@ -565,10 +565,10 @@
+ 			handler = SIG_DFL;
+ 		sigset_t mask;
+ 		sigemptyset(&mask);
+-#ifdef SIGSEGV
+-		signal (SIGSEGV, handler);
+-		sigaddset(&mask, SIGSEGV);
+-#endif
++//#ifdef SIGSEGV
++//		signal (SIGSEGV, handler);
++//		sigaddset(&mask, SIGSEGV);
++//#endif
+ #ifdef SIGFPE
+ 		signal (SIGFPE, handler);
+ 		sigaddset(&mask, SIGFPE);
+@@ -3259,18 +3259,18 @@
+ 				form2 = QString(QImageIO::inputFormats().at(i)).upper();
+ 				if (form1 == "jpeg")
+ 				{
+-					form1 = "jpg";
+-					form2 = "JPG";
++					formats += "JPEG (*.jpg *.jpeg *.JPG *.JPEG);;";
++					formatD += "*.jpg *.jpeg *.JPG *.JPEG ";
+ 				}
+-				if ((form1 == "jpg") || (form1 == "png") || (form1 == "xpm") || (form1 == "gif"))
++				if ((form1 == "png") || (form1 == "xpm") || (form1 == "gif"))
+ 				{
+ 					formats += form2 + " (*."+form1+" *."+form2+");;";
+ 					formatD += "*."+form1+" *."+form2+" ";
+ 				}
+ 			}
+ #ifdef HAVE_TIFF
+-			formats += "TIFF (*.tif *.TIF);;";
+-			formatD += "*.tif *.TIF";
++			formats += "TIFF (*.tif *.tiff *.TIF *.TIFF);;";
++			formatD += "*.tif *.tiff *.TIF *.TIFF";
+ #endif
+ 			formats += "EPS (*.eps *.EPS);;PDF (*.pdf *.PDF);;" + tr("All Files (*)");
+ 			formatD += " *.eps *.EPS *.pdf *.PDF";
+@@ -7308,7 +7308,7 @@
+ 	typedef void (*sdem)(QWidget *d, ScribusApp *plug);
+ 	sdem demo;
+ 	QString pfad = PREL;
+-	if (pda.Typ != 4)
++	if (pda.Typ < 4)
+ 	{
+ 		pfad += "/lib/scribus/plugins/" + pda.Datei;
+ 		mo = dlopen(pfad, RTLD_LAZY | RTLD_GLOBAL);
+@@ -7371,7 +7371,8 @@
+ 	*typ = (*demo1)();
+ 	*Zeig = mo;
+ 	if (*typ < 4)
+-		dlclose(mo);
++//		dlclose(mo);
++		0;
+ 	else
+ 	{
+ 		dlerror();
