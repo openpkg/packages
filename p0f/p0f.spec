@@ -30,11 +30,11 @@ URL:          http://lcamtuf.coredump.cx/p0f.shtml
 Vendor:       Michal Zalewski
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      2.0.5
-Release:      20041007
+Release:      20041011
 
 #   list of sources
 Source0:      http://lcamtuf.coredump.cx/p0f/p0f-%{version}.tgz

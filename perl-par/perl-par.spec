@@ -36,11 +36,11 @@ URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041004
+Release:      20041011
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Module/Module-ScanDeps-%{V_module_scandeps}.tar.gz

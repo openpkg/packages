@@ -30,11 +30,11 @@ URL:          http://www.ripe.net/ripencc/pub-services/db/
 Vendor:       RIPE NCC
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      RIPE NCC
 Version:      3.1.1
-Release:      20040429
+Release:      20041011
 
 #   package options
 %option       with_altport yes

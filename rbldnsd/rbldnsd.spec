@@ -30,11 +30,11 @@ URL:          http://www.corpit.ru/mjt/rbldnsd.html
 Vendor:       Michael Tokarev
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      0.993.1
-Release:      20040730
+Release:      20041011
 
 #   package options
 %option       with_fsl    yes
