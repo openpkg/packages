@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_mimedefang    2.47
+%define       V_mimedefang    2.48
 %define       V_mime_tools    5.415
 
 #   package information
