@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_major 5.0.2
-%define       V_minor a
-
 #   package information
 Name:         snmp
 Summary:      Simple Network Management Protocol (SNMP) Toolkit
@@ -36,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Net
 License:      BSD
-Version:      %{V_major}%{V_minor}
-Release:      20020726
+Version:      5.0.3
+Release:      20020804
 
 #   list of sources
 Source0:      http://telia.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
@@ -58,7 +54,7 @@ AutoReqProv:  no
     SNMP; etc.
 
 %prep
-    %setup -q -n net-snmp-%{V_major}
+    %setup -q -n net-snmp-%{version}
 
 %build
     ./configure \
