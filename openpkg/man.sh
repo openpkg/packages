@@ -59,6 +59,9 @@ cmdpath="${prefix}/libexec/openpkg"
 if [ -d "${prefix}/libexec/openpkg-tools" ]; then
     cmdpath="${prefix}/libexec/openpkg-tools:${cmdpath}"
 fi
+if [ -d "${prefix}/libexec/openpkg-audit" ]; then
+    cmdpath="${prefix}/libexec/openpkg-audit:${cmdpath}"
+fi
 if [ ".${openpkg_tools_cmdpath}" != . ]; then
     cmdpath=`echo "${openpkg_tools_cmdpath}" | sed -e "s;@;${cmdpath};"`
 fi

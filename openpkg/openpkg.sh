@@ -99,6 +99,10 @@ if [ -d "${openpkg_prefix}/libexec/openpkg-tools" ]; then
     #   openpkg-tools package overrides
     cmdpath="${openpkg_prefix}/libexec/openpkg-tools:${cmdpath}"
 fi
+if [ -d "${openpkg_prefix}/libexec/openpkg-audit" ]; then
+    #   openpkg-audit package overrides
+    cmdpath="${openpkg_prefix}/libexec/openpkg-audit:${cmdpath}"
+fi
 if [ ".${openpkg_tools_cmdpath}" != . ]; then
     #   user supplied path overrides
     cmdpath=`echo "${openpkg_tools_cmdpath}" | sed -e "s;@;${cmdpath};"`
