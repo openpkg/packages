@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
 Version:      %{V_latest}
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source1:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz
@@ -53,13 +53,13 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Autoconf is an extensible package of m4 macros that produce
-    shell scripts to automatically configure software source code
-    packages.  These scripts can adapt the packages to many kinds of
-    UNIX-like systems without manual user intervention.  Autoconf
-    creates a configuration script for a package from a template
-    file that lists the operating system features that the package
-    can use, in the form of m4 macro calls.
+    Autoconf is an extensible package of m4 macros that produce shell
+    scripts to automatically configure software source code packages.
+    These scripts can adapt the packages to many kinds of UNIX-like
+    systems without manual user intervention. Autoconf creates a
+    configuration script for a package from a template file that lists
+    the operating system features that the package can use, in the form
+    of m4 macro calls.
 
 %prep
     %setup0 -q -c -n autoconf-%{V_latest}
@@ -67,6 +67,7 @@ AutoReqProv:  no
     %patch0 -p0
 
 %build
+    #   configure and build Autoconf (deprecated version)
     ( cd autoconf-%{V_old}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
@@ -78,6 +79,8 @@ AutoReqProv:  no
           Makefile
       %{l_make} %{l_mflags}
     ) || exit $?
+
+    #   configure and build Autoconf (current version)
     ( cd autoconf-%{V_latest}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
@@ -88,18 +91,26 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   configure and build Autoconf (deprecated version)
     ( cd autoconf-%{V_old}
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
       mv $RPM_BUILD_ROOT%{l_prefix}/info/autoconf.info \
          $RPM_BUILD_ROOT%{l_prefix}/info/autoconf-old.info
     ) || exit $?
+
+    #   configure and build Autoconf (current version)
     ( cd autoconf-%{V_latest}
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
+
+    #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/xemacs
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

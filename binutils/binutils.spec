@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Utility
 License:      GPL
 Version:      2.14
-Release:      20030620
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -48,26 +48,24 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Binutils is a collection of binary utilities. It includes: ld -
-    the GNU linker. addr2line - Converts addresses into filenames and
-    line numbers. as - the portable GNU assembler. ar - A utility
-    for creating, modifying and extracting from archives. nm - Lists
-    symbols from object files. objcopy - Copys and translates object
-    files. objdump - Displays information from object files. ranlib
-    - Generates an index to the contents of an archive. readelf -
-    Displays information from any ELF format object file. size - Lists
-    the section sizes of an object or archive file. strings - Lists
-    printable strings from files. strip - Discards symbols. c++filt
-    - Filter to demangle encoded C++ symbols. addr2line - Convert
-    addresses to file and line. nlmconv - Converts object code into
-    an NLM. windres - A compiler for Windows resource files. gprof -
-    Displays profiling information.
+    Binutils is a collection of binary utilities. It includes: ld
+    (the GNU linker), addr2line (converts addresses into filenames
+    and line numbers), as (the portable GNU assembler), ar (a utility
+    for creating, modifying and extracting from archives), nm (lists
+    symbols from object files), objcopy (copys and translates object
+    files), objdump (displays information from object files), ranlib
+    (generates an index to the contents of an archive), readelf
+    (displays information from any ELF format object file), size (lists
+    the section sizes of an object or archive file), strings (lists
+    printable strings from files), strip (discards symbols) and gprof
+    (displays profiling information).
 
 %prep
     %setup -q
     %patch -p0
 
 %build
+    #   configure package
     CC="%{l_cc}"; export CC
     CFLAGS="%{l_cflags -O}"; export CFLAGS
     case "%{l_target}" in
@@ -77,19 +75,34 @@ AutoReqProv:  no
     esac
     ./configure \
         --prefix=%{l_prefix}
+
+    #   build package
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
+
+    #   build package
+    %{l_make} %{l_mflags} install \
+        prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+
+    #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/standards.info
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/configure.info*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/c++filt.1
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/dlltool.1
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/nlmconv.1
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/windres.1
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/*-*-*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin/c++filt
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
