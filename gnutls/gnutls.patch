@@ -21,24 +21,3 @@ Index: src/Makefile.in
  CXX = @CXX@
  CXXCPP = @CXXCPP@
  CXXDEPMODE = @CXXDEPMODE@
-Index: lib/Makefile.in
---- lib/Makefile.in.orig	2004-04-23 08:16:23.000000000 +0200
-+++ lib/Makefile.in	2004-04-26 12:41:48.000000000 +0200
-@@ -228,7 +228,7 @@
- 	x509/x509.lo x509/extensions.lo x509/compat.lo x509/verify.lo \
- 	x509/mpi.lo x509/privkey.lo x509/pkcs7.lo x509/crq.lo x509/xml.lo x509/sign.lo \
- 	x509/pkcs5.lo x509/privkey_pkcs8.lo x509/pkcs12.lo x509/pkcs12_bag.lo \
--	x509/pkcs12_encr.lo x509/rfc2818_hostname.lo x509/rc2.lo x509/x509_write.lo \
-+	x509/pkcs12_encr.lo x509/rfc2818_hostname.lo x509/x509_write.lo \
- 	x509/crl_write.lo x509/dsa.lo
- 
- 
-@@ -248,7 +248,7 @@
- 	x509/mpi.lo x509/privkey.lo x509/pkcs7.lo x509/crq.lo \
- 	x509/xml.lo x509/sign.lo x509/pkcs5.lo x509/privkey_pkcs8.lo \
- 	x509/pkcs12.lo x509/pkcs12_bag.lo x509/pkcs12_encr.lo \
--	x509/rfc2818_hostname.lo x509/rc2.lo x509/x509_write.lo \
-+	x509/rfc2818_hostname.lo x509/x509_write.lo \
- 	x509/crl_write.lo x509/dsa.lo
- am__objects_1 = gnutls_record.lo gnutls_compress.lo debug.lo \
- 	gnutls_cipher.lo gnutls_buffers.lo gnutls_handshake.lo \
