@@ -73,27 +73,6 @@ cusr=`(id -un) 2>/dev/null ||\
       (who am i | cut "-d " -f1) 2>/dev/null ||\
       echo $LOGNAME`
 
-#   determine uncompression tool
-uncompress=""
-for t in uncompress gunzip gzip; do
-    for p in `IFS=":"; echo . $PATH /bin /sbin /usr/bin /usr/sbin`; do
-        if [ -f "$p/$t" ]; then
-            uncompress="$p/$t"
-            if [ ".$t" = .gzip ]; then
-                uncompress="$uncompress -d"
-            fi
-            break
-        fi
-    done
-    if [ ".$uncompress" != . ]; then
-       break
-    fi
-done
-if [ ".$uncompress" = . ]; then
-    echo "$0:FAILED: required uncompress, gunzip or gzip tool not found"
-    exit 1
-fi
-
 #   perform the installation
 echo "$0: installing into $prefix..."
 
@@ -117,8 +96,7 @@ done
 
 #   extract installation files
 uudecode $f
-$uncompress <$tgz |\
-(cd $prefix; tar x${v}f -)
+cat $tgz | (cd $prefix; tar x${v}f -)
 rm -f $tgz >/dev/null 2>&1
 if [ ".$cusr" = .root ]; then
     ( cd $prefix || exit 1
