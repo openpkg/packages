@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Apache/BSD
-Version:      0.34.0
-Release:      20031204
+Version:      0.35.1
+Release:      20031221
 
 #   list of sources
 Source0:      http://subversion.tigris.org/tarballs/subversion-%{version}.tar.gz
