@@ -23,6 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: JUNK because unported to some newer platform versions (`PT_READ_U' undeclared, etc)
+
 #   package information
 Name:         ups
 Summary:      Debugger for C/C++
