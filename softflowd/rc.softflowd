@@ -48,6 +48,6 @@
         -n ${softflowd_log_numfiles} -s ${softflowd_log_minsize} -d \
         -z ${softflowd_log_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
         -P "${softflowd_log_prolog}" \
-        -E "${softflowd_log_epilog} && rc softflowd reload" \
+        -E "${softflowd_log_epilog} && rc softflowd restart" \
         @l_prefix@/var/softflowd/softflowd.log
 
