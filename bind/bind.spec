@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_bind 9.2.2
-%define       V_dlz  0.3.0
+%define       V_dlz  0.4.0
 
 #   package information
 Name:         bind
@@ -37,16 +37,17 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20030408
+Release:      20030413
 
 #   package options
 %option       with_dlz_mysql      no
 %option       with_dlz_postgres   no
 %option       with_dlz_filesystem no
 %option       with_dlz_stub       no
+%option       with_dlz_bdb        no
 
 #   aggregate option
-%if "%{with_dlz_mysql}" == "yes" || "%{with_dlz_postgres}" == "yes" || "%{with_dlz_filesystem}" == "yes" || "%{with_dlz_stub}" == "yes"
+%if "%{with_dlz_mysql}" == "yes" || "%{with_dlz_postgres}" == "yes" || "%{with_dlz_filesystem}" == "yes" || "%{with_dlz_stub}" == "yes" || "%{with_dlz_bdb}" == "yes"
 %define       with_dlz            yes
 %else
 %define       with_dlz            no
@@ -78,6 +79,10 @@ PreReq:       MYSQL
 BuildPreReq:  postgresql
 PreReq:       postgresql
 %endif
+%if "%{with_dlz_bdb}" == "yes"
+BuildPreReq:  db
+PreReq:       db
+%endif
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    bind8
@@ -92,9 +97,24 @@ Conflicts:    bind8
 %prep
     %setup -q
 %if "%{with_dlz}" == "yes"
+    echo "WITH DLZ"
     %setup -q -T -D -a 10
     %patch0 -p0
+    #
+    #   adjust DLZ patch for bind-9.22
     %{l_patch} -p1 <dlz.patch
+    #
+    #   fix up DLZ link libraries for MYSQL
+    %{l_shtool} subst \
+        -e '/-lmysqlclient/s;-lnsl;;' \
+        configure
+%endif
+%if "%{with_dlz_bdb}" != "yes"
+    #
+    #   dlzbdb utility breaks build if not configured
+    %{l_shtool} subst \
+        -e '/^SUBDIRS =/s;dlzbdb ;;' \
+        bin/Makefile.in
 %endif
 
 %build
@@ -120,9 +140,14 @@ Conflicts:    bind8
         --with-dlz-filesystem=no \
 %endif
 %if "%{with_dlz_stub}" == "yes"
-        --with-dlz-filesystem=yes \
+        --with-dlz-stub=yes \
 %else
-        --with-dlz-filesystem=no \
+        --with-dlz-stub=no \
+%endif
+%if "%{with_dlz_bdb}" == "yes"
+        --with-dlz-bdb=yes \
+%else
+        --with-dlz-bdb=no \
 %endif
         --with-openssl=%{l_prefix} \
         --with-libtool \
