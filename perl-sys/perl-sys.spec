@@ -31,7 +31,7 @@
 %define       V_ipc_shareable     0.60
 %define       V_file_tail         0.98
 %define       V_freezethaw        0.43
-%define       V_authen_sasl       2.02
+%define       V_authen_sasl       2.03
 
 #   package information
 Name:         perl-sys
@@ -42,8 +42,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030117
-Release:      20030117
+Version:      20030122
+Release:      20030122
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
