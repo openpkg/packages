@@ -98,6 +98,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^\(sqlmansect *=\).*$;\1 7;' \
         src/makefiles/Makefile.solaris
+    %{l_shtool} subst \
+        -e 's;$(INSTALL_SHLIB);#$(INSTALL_SHLIB);g' \
+        src/backend/utils/mb/conversion_procs/proc.mk
 
 %build
     #   configure package
@@ -110,7 +113,8 @@ AutoReqProv:  no
         --with-openssl=%{l_prefix} \
         --with-readline \
         --with-zlib \
-        --disable-syslog
+        --disable-syslog \
+        --disable-shared
 
     #   build package
     %{l_make} %{l_mflags -O}
