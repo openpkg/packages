@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_major 1.0
-%define       V_minor 1
+%define       V_major 1.1
+%define       V_minor 0
 
 #   package information
 Name:         linc
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030223
+Release:      20030328
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{version}.tar.gz
