@@ -1,7 +1,18 @@
+Index: conf/Makefile
+--- conf/Makefile.orig	2000-03-13 00:04:04 +0100
++++ conf/Makefile	2005-01-24 14:52:40 +0100
+@@ -24,6 +24,6 @@
+ 	$(M4) -P $(conf-src)/gen_commands.m4 $(srcdir)/client/cmds.m4 $(conf-fragments) | sort >commands.h
+ 
+ cf-lex.c: cf-lex.l
+-	$(FLEX) $(FLEX_DEBUG) -sB8 -ocf-lex.c -Pcf_ cf-lex.l
++	$(FLEX) $(FLEX_DEBUG) -s -B -8 -ocf-lex.c -Pcf_ cf-lex.l
+ 
+ depend: keywords.h commands.h cf-parse.tab.c cf-lex.c
 Index: sysdep/unix/krt.c
---- sysdep/unix/krt.c.orig	2004-06-07 14:54:26 +0200
-+++ sysdep/unix/krt.c	2004-06-07 20:14:47 +0200
-@@ -643,6 +643,7 @@
+--- sysdep/unix/krt.c.orig	2004-06-07 18:51:23 +0200
++++ sysdep/unix/krt.c	2005-01-24 14:51:23 +0100
+@@ -639,6 +639,7 @@
  	  return;
  	}
  #endif
