@@ -36,6 +36,7 @@ Release:      2
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.gz
+Patch0:       emacs-%{version}.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -50,6 +51,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q 
+    %patch -p0
 
 %build
     %{l_rpmtool} subst \
