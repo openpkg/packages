@@ -37,6 +37,7 @@ Release:      20020916
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz
+Patch0:       apg.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,16 +57,21 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
+	libs=""
+	defs=""
     case "%{l_target}" in
-        *-freebsd* ) libs=""               ;;
-        *-linux*   ) libs="-lnsl"          ;;
-        *-solaris* ) libs="-lnsl -lsocket" ;;
+        *-freebsd*    ) libs=""               ;;
+        *-linux*      ) libs="-lnsl"          ;;
+        *-solaris2.6* ) libs="-lnsl -lsocket" ; defs="-DNEED_SOCKLEN_T" ;;
+        *-solaris*    ) libs="-lnsl -lsocket" ;;
+        *-irix*       ) libs="-lnsl -lsocket" ; defs="-DNEED_SOCKLEN_T";;
     esac
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}" \
+        CFLAGS="%{l_cflags -O} $defs" \
         CS_LIBS="$libs"
 
 %install
