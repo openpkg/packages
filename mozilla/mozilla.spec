@@ -41,7 +41,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
 Version:      1.2.1
-Release:      20021214
+Release:      20021215
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
@@ -65,8 +65,8 @@ AutoReqProv:  no
 
 %prep
     #   display a warning that this package is a beast
-    ( echo "This package requires about FIXME MB of free disk space and about"
-      echo "FIXME minutes real-time to build on a Pentium-III 800Mhz class CPU."
+    ( echo "This package requires about 540 MB of free disk space and about"
+      echo "70 minutes real-time to build on a Pentium-III 800Mhz class CPU."
       echo "So please be prepared... ;-)"
     ) | %{l_rpmtool} msg -b -t notice
 
