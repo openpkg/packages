@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      3.0.9
-Release:      20040920
+Version:      3.0.10
+Release:      20041021
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lftp-%{version}.tar.bz2
@@ -59,10 +59,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;HAVE_STRCASECMP_DECL;HAVE_DECL_STRCASECMP;g' \
-        -e 's;HAVE_VSNPRINTF_DECL;HAVE_DECL_VSNPRINTF;g' \
-        include/xstring.h
 
 %build
     srcdir=`pwd`
