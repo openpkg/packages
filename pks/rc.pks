@@ -11,6 +11,21 @@
     pks_log_minsize="1M"
     pks_log_complevel="9"
 
+%common
+    pks_pidfile="@l_prefix@/var/pks/pks-queue-run.pid"
+    pks_signal () {
+        [ -f $pks_pidfile ] && kill -$1 `cat $pks_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    pks_usable="unknown"
+    pks_active="no"
+    rcService pks enable yes && \
+        pks_signal 0 && pks_active="yes"
+    echo "pks_enable=\"$pks_enable\""
+    echo "pks_usable=\"$pks_usable\""
+    echo "pks_active=\"$pks_active\""
+
 %start -u @l_rusr@
     rcService pks enable yes || exit 0
     (nohup @l_prefix@/sbin/pksd \
@@ -25,10 +40,14 @@
 %stop -u @l_rusr@
     rcService pks enable yes || exit 0
     @l_prefix@/bin/pksdctl @l_prefix@/var/pks/pksd.ctl shutdown
-    if [ -f @l_prefix@/var/pks/pks-queue-run.pid ]; then
-        kill `cat @l_prefix@/var/pks/pks-queue-run.pid` >/dev/null 2>&1
-        rm -f @l_prefix@/var/pks/pks-queue-run.pid
-    fi
+    pks_signal TERM
+    rm -f $pks_pidfile 2>/dev/null || true
+
+%restart -u @l_rusr@
+    rcService pks enable yes || exit 0
+    rc pks stop
+    sleep 2
+    rc pks start
 
 %daily -u @l_rusr@
     rcService pks enable yes || exit 0
