@@ -70,6 +70,6 @@
         -n ${rbldnsd_log_numfiles} -s ${rbldnsd_log_minsize} -d \
         -z ${rbldnsd_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${rbldnsd_log_prolog}" \
-        -E "${rbldnsd_log_epilog} && rc rbldnsd restart" \
+        -E "${rbldnsd_log_epilog}; rc rbldnsd restart" \
         $rbldnsd_logfile
 

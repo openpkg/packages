@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      0.993.1
-Release:      20040715
+Release:      20040730
 
 #   package options
 %option       with_fsl    yes
