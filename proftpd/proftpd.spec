@@ -25,7 +25,7 @@
 
 #   package options
 %ifndef       with_pam
-%define       with_pam  yes
+%define       with_pam  no
 %endif
 
 #   package information
@@ -75,6 +75,8 @@ AutoReqProv:  no
     it's an independent source tree from the ground up. Click here for a small
     list of some of the sites ProFTPD powers -- many of them handling large
     volumes of traffic on a daily basis.
+
+    Options: with_pam=%{with_pam}
 
 %prep
     %setup -q 
