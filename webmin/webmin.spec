@@ -34,10 +34,11 @@ Class:        EVAL
 Group:        Web
 License:      BSD-style
 Version:      1.150
-Release:      20040728
+Release:      20040729
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/webadmin/webmin-%{version}.tar.gz
+Source1:      rc.webmin
 
 #   build information
 Prefix:       %{l_prefix}
@@ -82,8 +83,9 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/webmin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/webmin \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/webmin \
         $RPM_BUILD_ROOT%{l_prefix}/var/webmin
     install_dir=$RPM_BUILD_ROOT%{l_prefix}/lib/webmin
     config_dir=$RPM_BUILD_ROOT%{l_prefix}/etc/webmin
@@ -101,14 +103,40 @@ AutoReqProv:  no
     export config_dir var_dir upgrading perl port login \
         password password2 ssl atboot nostart nochown
     ./setup.sh $install_dir 2>&1 >/dev/null
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/webmin/uninstall.sh
     %{l_shtool} subst \
-        -e 's;$RPM_BUILD_ROOT;;g' \
+        -e "s;$RPM_BUILD_ROOT;;g" \
         $RPM_BUILD_ROOT%{l_prefix}/etc/webmin/* \
         >/dev/null 2>&1
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.webmin} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config `find %{l_prefix}/etc/webmin/ -type d -exec find {} \;`' \
+        '%config %{l_prefix}/etc/webmin/admin.acl' \
+        '%config %{l_prefix}/etc/webmin/config' \
+        '%config %{l_prefix}/etc/webmin/miniserv.conf' \
+        '%config %{l_prefix}/etc/webmin/miniserv.pem' \
+        '%config %{l_prefix}/etc/webmin/miniserv.users' \
+        '%config %{l_prefix}/etc/webmin/webmin.acl'
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} webmin status 2>/dev/null`
+    [ ".$webmin_active" = .yes ] && %{l_rc} webmin restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} webmin stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/webmin/*.log >/dev/null 2>&1 || true
+    exit 0
 
