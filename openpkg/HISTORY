@@ -2,6 +2,7 @@
 2004
 ====
 
+20040123 upgrade to cURL 7.11.0
 20040122 add "rpm --tag <string>" support for tagging binary RPMs with arbitrary strings
 20040122 upgrade to latest GNU shtool snapshot for better RHL/RHEL detection and naming
 20040121 cleanup openpkg.spec by sorting SourceX headers
