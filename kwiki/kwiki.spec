@@ -24,34 +24,34 @@
 ##
 
 #   package versions
-%define       V_spoon                    0.18
-%define       V_kwiki                    0.33
+%define       V_spoon                    0.19
+%define       V_kwiki                    0.34
 %define       V_kwiki_modperl            0.03
 %define       V_kwiki_anchorlink         0.02
-%define       V_kwiki_archive_rcs        0.11
+%define       V_kwiki_archive_rcs        0.12
 %define       V_kwiki_autoformat         0.02
-%define       V_kwiki_cache              0.10
-%define       V_kwiki_revisions          0.12
+%define       V_kwiki_cache              0.11
+%define       V_kwiki_revisions          0.13
 %define       V_kwiki_diff               0.01
-%define       V_kwiki_recentchanges      0.11
+%define       V_kwiki_recentchanges      0.12
 %define       V_kwiki_recentchangesrss   0.05
-%define       V_kwiki_search             0.11
+%define       V_kwiki_search             0.12
 %define       V_kwiki_gdgraphgenerator   0.03
 %define       V_kwiki_googlelink         0.01
 %define       V_kwiki_icons_crystal      0.12
 %define       V_kwiki_icons_gnome        0.14
 %define       V_kwiki_image              0.01
 %define       V_kwiki_mindmap            0.08
-%define       V_kwiki_newpage            0.11
+%define       V_kwiki_newpage            0.12
 %define       V_kwiki_notify_mail        0.02
 %define       V_kwiki_pageinclude        0.01
-%define       V_kwiki_paragraphblocks    0.11
-%define       V_kwiki_preformattedblocks 0.10
+%define       V_kwiki_paragraphblocks    0.12
+%define       V_kwiki_preformattedblocks 0.11
 %define       V_kwiki_shellblocks        0.02
 %define       V_kwiki_shortcutlinks      0.02
 %define       V_kwiki_toolbar_list       0.01
-%define       V_kwiki_username           0.12
-%define       V_kwiki_userpreferences    0.11
+%define       V_kwiki_username           0.13
+%define       V_kwiki_userpreferences    0.12
 %define       V_kwiki_vimmode            0.04
 
 #   package information
@@ -65,7 +65,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20041215
+Release:      20041216
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
