@@ -49,6 +49,7 @@
 %define       V_mod_access_referer 1.0.2
 %define       V_mod_roaming        1.0.2
 %define       V_mod_relocate       1.0
+%define       V_suphp              0.3.1
 
 #   package information
 Name:         apache
@@ -60,12 +61,16 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20031126
+Release:      20031127
 
 #   package options (suexec related)
 %option       with_suexec               yes
 %option       with_suexec_caller        %{l_nusr}
 %option       with_suexec_userdir       public_html
+
+#   package options (suphp related)
+%option       with_suphp                no
+%option       with_suphp_caller         %{l_nusr}
 
 #   package options (additionally used Apache modules; can be enabled without thinking)
 %option       with_mod_ssl              no
@@ -195,12 +200,14 @@ Source12:     http://www.klomp.org/mod_roaming/mod_roaming-%{V_mod_roaming}.tar.
 Source13:     http://software.tangent.org/download/mod_relocate-%{V_mod_relocate}.tar.gz
 Source14:     http://www.php.net/distributions/php-%{V_mod_php3}.tar.gz
 Source15:     http://www.muquit.com/muquit/software/mod_auth_ldap/mod_auth_ldap.tar.gz
+Source16:     http://www.suphp.org/download/suphp-%{V_suphp}.tar.gz
 Source20:     apache.conf
 Source21:     apache.base
 Source22:     apache.vhost
 Source23:     apache.pl
 Source24:     rc.apache
 Patch0:       apache.patch
+Patch1:       http://www.suphp.org/download/suphp-%{V_suphp}-solaris.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -352,6 +359,10 @@ PreReq:       PAM
 BuildPreReq:  gdbm, gdbm::with_ndbm = yes
 PreReq:       gdbm, gdbm::with_ndbm = yes
 %endif
+%if "%{with_suphp}" == "yes"
+BuildPreReq:  php, gcc
+PreReq:       php
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -416,6 +427,10 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_auth_ldap}" == "yes"
     %setup15 -q -T -D -a 15
+%endif
+%if "%{with_suphp}" == "yes"
+    %setup16 -q -T -D -a 16
+    %patch1 -p0
 %endif
 
 %build
@@ -817,6 +832,23 @@ AutoReqProv:  no
     ) || exit $?
 %endif
 
+    #   optionally prepare mod_suphp
+%if "%{with_suphp}" == "yes"
+    ( cd suphp-%{V_suphp}
+      cp src/apache/mod_suphp.c ../apache_%{V_apache}/src/modules/extra/
+      chmod +rx configure
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --with-apxs="" \
+          --with-apache-user=%{with_suphp_caller} \
+          --with-php=%{l_prefix}/cgi/php \
+          --with-logfile=%{l_prefix}/var/apache/log/suphp.log
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
+%endif
+
     #   configure Apache
     ( cd apache_%{V_apache}
 %if "%{with_debug}" == "yes"
@@ -846,6 +878,9 @@ AutoReqProv:  no
       cflags="$cflags %{l_cppflags}"
       ldflags="$ldflags %{l_ldflags}"
       libs="$libs -lndbm -lgdbm"
+%endif
+%if "%{with_suphp}" == "yes"
+      cflags="$cflags -DPATH_TO_SUPHP='\"%{l_prefix}/sbin/suphp\"'"
 %endif
       CC="%{l_cc}" \
       CFLAGS="$cflags" \
@@ -931,6 +966,9 @@ AutoReqProv:  no
 %if "%{with_mod_relocate}" == "yes"
           --activate-module=src/modules/extra/mod_relocate.o \
 %endif
+%if "%{with_suphp}" == "yes"
+          --activate-module=src/modules/extra/mod_suphp.o \
+%endif
           --enable-module=so
       %{l_make} %{l_mflags -O} build-quiet
     ) || exit $?
@@ -974,6 +1012,14 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/php/build
 %endif
 
+    #   optionally install suPHP wrapper binary
+%if "%{with_suphp}" == "yes"
+    ( cd suphp-%{V_suphp}
+      %{l_shtool} install -c -s -m 711 \
+          src/suphp $RPM_BUILD_ROOT%{l_prefix}/sbin/
+    ) || exit $?
+%endif
+
     #   create default configuration
     l_hostname=`%{l_shtool} echo -e %h`
     l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
@@ -1003,6 +1049,9 @@ AutoReqProv:  no
         %{l_files_std} \
 %if "%{with_suexec}" == "yes"
         '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/suexec' \
+%endif
+%if "%{with_suphp}" == "yes"
+        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/suphp' \
 %endif
         '%config %{l_prefix}/etc/apache/*' \
 %if "%{with_mod_ssl}" == "yes"

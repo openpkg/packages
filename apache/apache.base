@@ -240,3 +240,10 @@ DefaultType text/plain
     AddType application/x-httpd-php3 .php3
 </IfModule>
 
+#   suPHP support
+<IfModule mod_suphp.c>
+    suPHP_Engine      on
+    suPHP_ConfigPath  @l_prefix@/etc/php
+    AddHandler        x-httpd-php .suphp
+</IfModule>
+
