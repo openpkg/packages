@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        Shell
 License:      GPL
 Version:      %{V_real}
-Release:      20030717
+Release:      20030721
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_real}.tar.gz
@@ -71,6 +71,9 @@ AutoReqProv:  no
     %patch1 -p0
     %patch2 -p0
     %patch3 -p0
+    %patch4 -p0
+    %patch5 -p0
+    %patch6 -p0
 
 %build
     ( #   force disabled wide-character support
