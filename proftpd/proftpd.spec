@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.9rc2
-Release:      20030911
+Release:      20030923
 
 #   package options
 %option       with_ifsession  no
@@ -48,7 +48,7 @@ RPM ERROR: with_mysql conflicts with with_pgsql
 %endif
 
 #   list of sources
-Source0:      ftp://ftp.proftpd.net/distrib/source/proftpd-%{version}.tar.bz2
+Source0:      ftp://ftp.proftpd.net/distrib/source/proftpd-%{version}p.tar.bz2
 Source1:      proftpd.conf
 Source2:      proftpd.msg.goaway
 Source3:      proftpd.msg.login
