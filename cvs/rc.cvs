@@ -31,6 +31,7 @@
 
 %start -p 200 -u @l_susr@
     opService cvs enable yes || exit 0
+    opService cvs active yes && exit 0
     @l_prefix@/bin/cvs --version | grep RSE >/dev/null || exit 0
     @l_prefix@/bin/cvs -f $cvs_gflags \
         pserverd -d -p $cvs_pserverd_pidfile \
@@ -38,11 +39,13 @@
 
 %stop -p 200 -u @l_susr@
     opService cvs enable yes || exit 0
+    opService cvs active no  && exit 0
     cvs_pserverd_signal TERM
     rm -f $cvs_pserverd_pidfile 2>/dev/null || true
 
 %restart -p 200 -u @l_susr@
     opService cvs enable yes || exit 0
+    opService cvs active no  && exit 0
     rc cvs stop start
 
 %daily -u @l_susr@
@@ -51,8 +54,8 @@
     #   rotate logfile
     shtool rotate -f \
         -n${cvs_log_numfiles} -s${cvs_log_minsize} -d \
-        -z${cvs_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -z${cvs_log_complevel} -m644 -o@l_musr@ -g@l_mgrp@ \
         -P "${cvs_log_prolog}" \
-        -E "${cvs_log_epilog}" \
+        -E "${cvs_log_epilog} && rc cvs restart" \
         @l_prefix@/var/cvs/cvs.log
 
