@@ -71,21 +71,25 @@
 
 %start -u @l_susr@
     rcService sendmail enable yes || exit 0
+    rcService sendmail active yes && exit 0
     sendmail_start
 
 %stop -u @l_susr@
     rcService sendmail enable yes || exit 0
+    rcService sendmail active no && exit 0
     sendmail_signal TERM
     sendmail_wait
 
 %restart -u @l_susr@
     rcService sendmail enable yes || exit 0
+    rcService sendmail active no && exit 0
     sendmail_signal TERM
     sendmail_wait
     sendmail_start
 
 %reload -u @l_susr@
     rcService sendmail enable yes || exit 0
+    rcService sendmail active no  && exit 0
     sendmail_signal TERM
     sendmail_wait
     sendmail_start
@@ -93,9 +97,8 @@
 %daily -u @l_susr@
     rcService sendmail enable yes || exit 0
     shtool rotate -f \
-        -n ${sendmail_log_numfiles} -s ${sendmail_log_minsize} \
-        -d -z ${sendmail_log_complevel} \
-        -o @l_musr@ -g @l_mgrp@ -m 644 \
+        -n ${sendmail_log_numfiles} -s ${sendmail_log_minsize} -d \
+        -z ${sendmail_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "$sendmail_log_prologue" \
         -E "$sendmail_log_epilogue && rc sendmail reload" \
         @l_prefix@/var/sendmail/sendmail.log

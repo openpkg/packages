@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.10
-Release:      20030917
+Release:      20030918
 
 #   package options
 %option       with_fsl      yes
@@ -341,6 +341,14 @@ Conflicts:    exim, postfix, ssmtp
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%pre
+    #   before upgrade, save status and stop service
+    if [ $1 -eq 2 ]; then
+        eval `%{l_rc} sendmail status 2>/dev/null | tee %{l_tmpfile}`
+        %{l_rc} sendmail stop 2>/dev/null
+    fi
+    exit 0
+
 %post
     if [ $1 -eq 1 ]; then
         ( cd $RPM_INSTALL_PREFIX/etc/sendmail; %{l_make} all >/dev/null 2>&1 || true ) || true
@@ -348,10 +356,18 @@ Conflicts:    exim, postfix, ssmtp
         ( cd $RPM_INSTALL_PREFIX/etc/sendmail; %{l_make} clean all >/dev/null 2>&1 || true ) || true
         $RPM_INSTALL_PREFIX/etc/rc sendmail reload >/dev/null 2>&1 || true
     fi
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restore status
+        eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
+        [ ".$sendmail_active" = .yes ] && %{l_rc} sendmail start
+    fi
+    exit 0
 
 %preun
     if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/etc/rc sendmail stop >/dev/null 2>&1 || true
+        #   before erase, stop service and remove residual files
+        %{l_rc} sendmail stop 2>/dev/null
+        rm -f $RPM_INSTALL_PREFIX/var/sendmail/*.log* >/dev/null 2>&1 || true
         ( cd $RPM_INSTALL_PREFIX/etc/sendmail/;
           %{l_make} distclean >/dev/null 2>&1 || true
         ) || true
@@ -364,4 +380,5 @@ Conflicts:    exim, postfix, ssmtp
             rm -rf $d
         fi
     fi
+    exit 0
 
