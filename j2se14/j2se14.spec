@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20050225
+Release:      20050308
 
 #   package options
 %option       with_demo     no
@@ -145,7 +145,7 @@ Conflicts:    j2se
                 echo "yes" | sh $suppfile \
                     >$RPM_BUILD_ROOT%{l_prefix}/share/j2se14/COPYING.64
                 ;;
-            i?86-sunos5.[6-9]* )
+            i?86-sunos5.[6-9]* | sun4u-sunos5.10 )
                 echo "yes" | sh $pkgfile \
                     >$RPM_BUILD_ROOT%{l_prefix}/share/j2se14/COPYING.32
                 ;;
