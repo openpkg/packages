@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      BSD
 Version:      3.2.06
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{version}.tar.gz
@@ -45,8 +45,8 @@ Patch0:       ispell.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, make, bison
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, make, bison
+PreReq:       OpenPKG, openpkg >= 20011126.0
 AutoReq:      no
 AutoReqProv:  no
 

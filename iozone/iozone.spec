@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Benchmark
 License:      Open Source
 Version:      %{V_logic}
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar
@@ -44,8 +44,8 @@ Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, gcc, make
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, gcc, make
+PreReq:       OpenPKG, openpkg >= 20011126.0
 AutoReq:      no
 AutoReqProv:  no
 

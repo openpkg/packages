@@ -64,7 +64,7 @@ Distribution: OpenPKG [EXP]
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_openpkg}
-Release:      %{R_openpkg}
+Release:      20011126.0
 
 #   list of sources
 Source0:      README

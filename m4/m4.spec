@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL
 Version:      1.4o
-Release:      20011121.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://ftp.seindal.dk/pub/rene/gnu/m4-%{version}.tar.gz
@@ -40,8 +40,8 @@ Source0:      ftp://ftp.seindal.dk/pub/rene/gnu/m4-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, make, perl
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, make, perl
+PreReq:       OpenPKG, openpkg >= 20011126.0
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      LGPL
 Version:      1.0.8
-Release:      20011127.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, make, libxml
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, libxml
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, make, libxml
+PreReq:       OpenPKG, openpkg >= 20011126.0, libxml
 AutoReq:      no
 AutoReqProv:  no
 

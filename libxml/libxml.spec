@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      LGPL
 Version:      2.4.11
-Release:      20011127.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, make, zlib, libiconv
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, zlib, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, make, zlib, libiconv
+PreReq:       OpenPKG, openpkg >= 20011126.0, zlib, libiconv
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Database
 License:      LGPL
 Version:      1.0.33
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://ee-staff.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://ee-staff.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{ve
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, perl
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, perl
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, perl
+PreReq:       OpenPKG, openpkg >= 20011126.0, perl
 AutoReq:      no
 AutoReqProv:  no
 

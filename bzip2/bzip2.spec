@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Compression
 License:      GPL
 Version:      1.0.1
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://sourceware.cygnus.com/pub/bzip2/v100/bzip2-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://sourceware.cygnus.com/pub/bzip2/v100/bzip2-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0
+PreReq:       OpenPKG, openpkg >= 20011126.0
 AutoReq:      no
 AutoReqProv:  no
 

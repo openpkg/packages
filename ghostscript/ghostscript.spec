@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      Aladdin
 Version:      6.50
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-%{version}.tar.bz2
@@ -46,8 +46,8 @@ Source5:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-fonts-other-6.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, gcc
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, gcc
+PreReq:       OpenPKG, openpkg >= 20011126.0
 AutoReq:      no
 AutoReqProv:  no
 

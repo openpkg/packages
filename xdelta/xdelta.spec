@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        CVS
 License:      GPL
 Version:      1.1.3
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xdelta/xdelta-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://download.sourceforge.net/xdelta/xdelta-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, glib, zlib
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, glib, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, glib, zlib
+PreReq:       OpenPKG, openpkg >= 20011126.0, glib, zlib
 AutoReq:      no
 AutoReqProv:  no
 

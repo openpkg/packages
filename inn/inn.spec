@@ -41,7 +41,7 @@ Version:      %{V_release}
 %else
 Version:      %{V_release}.%{V_stable}
 %endif
-Release:      20011125.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/DST/inn/fakesyslog.tar.gz
@@ -52,8 +52,8 @@ Source3:      rc.inn
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, make, perl, db, openssl
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, make, perl, db, openssl
+PreReq:       OpenPKG, openpkg >= 20011126.0, perl, MTA
 AutoReq:      no
 AutoReqProv:  no
 

@@ -37,7 +37,7 @@ Distribution: OpenPKG [EXP]
 Group:        CVS
 License:      GPL
 Version:      %{V_cvs}
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/ossp-cvs/ossp-cvs-%{V_cvs}.tar.gz
@@ -47,8 +47,8 @@ Source2:      http://www.red-bean.com/cvs2cl/cvs2cl.pl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, perl, patch
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, perl, patch
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, perl, patch
+PreReq:       OpenPKG, openpkg >= 20011126.0, perl, patch
 AutoReq:      no
 AutoReqProv:  no
 

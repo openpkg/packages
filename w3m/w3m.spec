@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      BSD
 Version:      %{V_here}
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/w3m/w3m-%{V_real}.tar.gz
@@ -44,8 +44,8 @@ Source0:      http://prdownloads.sourceforge.net/w3m/w3m-%{V_real}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, ncurses, openssl, make
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, ncurses, openssl, make
+PreReq:       OpenPKG, openpkg >= 20011126.0, ncurses
 AutoReq:      no
 AutoReqProv:  no
 

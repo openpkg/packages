@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Net
 License:      BSD-style
 Version:      4.1.0
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://www.eecis.udel.edu/~ntp/ntp_spool/ntp4/ntp-%{version}.tar.gz
@@ -44,8 +44,8 @@ Source3:      rc.ntp
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0
+PreReq:       OpenPKG, openpkg >= 20011126.0
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
 Version:      1.6c4
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://www.star.le.ac.uk/~tjg/rc/beta/rc-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      http://www.star.le.ac.uk/~tjg/rc/misc/vrl-1.3.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0
+PreReq:       OpenPKG, openpkg >= 20011126.0
 AutoReq:      no
 AutoReqProv:  no
 

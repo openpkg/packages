@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      LGPL
 Version:      1.0.3
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/libmng/libmng-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://prdownloads.sourceforge.net/libmng/libmng-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, zlib, jpeg
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, zlib, jpeg
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, zlib, jpeg
+PreReq:       OpenPKG, openpkg >= 20011126.0, zlib, jpeg
 AutoReq:      no
 AutoReqProv:  no
 

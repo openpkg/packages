@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Net
 License:      GPL
 Version:      %{V_ours}
-Release:      20011125.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{V_real}.tgz
@@ -44,8 +44,8 @@ Source0:      http://www.insecure.org/nmap/dist/nmap-%{V_real}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0
+PreReq:       OpenPKG, openpkg >= 20011126.0
 AutoReq:      no
 AutoReqProv:  no
 

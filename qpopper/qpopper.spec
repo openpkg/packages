@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
 Version:      4.0.3
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://ftp.qualcomm.com/eudora/servers/unix/popper/qpopper%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      rc.qpopper
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, MTA, openssl
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, MTA, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, MTA, openssl
+PreReq:       OpenPKG, openpkg >= 20011126.0, MTA, openssl
 AutoReq:      no
 AutoReqProv:  no
 

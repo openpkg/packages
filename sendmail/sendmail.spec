@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      BSD
 Version:      %{V_sendmail}
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{V_sendmail}.tar.gz
@@ -50,8 +50,8 @@ Patch1:       sendmail.%{V_sendmail}.patch.autonomous
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  openpkg >= 0.9-24, m4, make, db, openssl, sfio, patch
-PreReq:       openpkg >= 0.9-24, m4, make, perl, procmail
+BuildPreReq:  openpkg >= 20011126.0, m4, make, db, openssl, sfio, patch
+PreReq:       openpkg >= 20011126.0, m4, make, perl, procmail
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA

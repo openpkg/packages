@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      GPL
 Version:      1.2.2
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v1.2/testing/gimp-%{version}.tar.bz2
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gimp.org/pub/gimp/v1.2/testing/gimp-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, make, libiconv, gtk, tiff, jpeg
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, libiconv, gtk, tiff, jpeg
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, make, libiconv, gtk, tiff, jpeg
+PreReq:       OpenPKG, openpkg >= 20011126.0, libiconv, gtk, tiff, jpeg
 AutoReq:      no
 AutoReqProv:  no
 

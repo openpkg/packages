@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      GPL
 Version:      1.7.7
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://www.research.att.com/sw/tools/graphviz/dist/graphviz-%{version}.tgz
@@ -41,8 +41,8 @@ Source0:      http://www.research.att.com/sw/tools/graphviz/dist/graphviz-%{vers
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, freetype, png, jpeg
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, freetype, png, jpeg
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, freetype, png, jpeg
+PreReq:       OpenPKG, openpkg >= 20011126.0, freetype, png, jpeg
 AutoReq:      no
 AutoReqProv:  no
 

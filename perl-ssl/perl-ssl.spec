@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
 Version:      1.0
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-1.07.tar.gz
@@ -42,8 +42,8 @@ Source1:      http://www.cpan.org/modules/by-module/Crypt/Crypt-SSLeay-0.29.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, perl, openssl
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, perl, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, perl, openssl
+PreReq:       OpenPKG, openpkg >= 20011126.0, perl, openssl
 AutoReq:      no
 AutoReqProv:  no
 

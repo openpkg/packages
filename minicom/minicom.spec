@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Communication
 License:      BSD
 Version:      1.83.1
-Release:      20011121.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://www.clinet.fi/~walker/minicom-%{version}.src.tar.gz
@@ -41,8 +41,8 @@ Patch0:       minicom-%{version}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, gettext, lrzsz, make
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, lrzsz
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, gettext, lrzsz, make
+PreReq:       OpenPKG, openpkg >= 20011126.0, lrzsz
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Misc
 License:      GPL
 Version:      2.1.7
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://ftp.heise.de/pub/ct/register/regpl217.zip
@@ -43,8 +43,8 @@ Source2:      inhalt.frm.fmt
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, infozip
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, perl
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, infozip
+PreReq:       OpenPKG, openpkg >= 20011126.0, perl
 AutoReq:      no
 AutoReqProv:  no
 

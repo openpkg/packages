@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      Artistic or GPL
 Version:      5.6.1
-Release:      20011124.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/CPAN/src/%{name}-%{version}.tar.gz
@@ -70,8 +70,8 @@ Source29:     http://www.cpan.org/modules/by-module/Date/Date-Calc-5.0.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, gcc, gzip
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, gcc, gzip
+PreReq:       OpenPKG, openpkg >= 20011126.0
 AutoReq:      no
 AutoReqProv:  no
 

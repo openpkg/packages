@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Development
 License:      OSS-style
 Version:      1.1.1
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://www.cigital.com/its4/-NO-DIRECT-URL-/its4-%{version}.tgz
@@ -41,8 +41,8 @@ Source0:      http://www.cigital.com/its4/-NO-DIRECT-URL-/its4-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, gcc
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, gcc
+PreReq:       OpenPKG, openpkg >= 20011126.0
 AutoReq:      no
 AutoReqProv:  no
 

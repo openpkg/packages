@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Net
 License:      GPL
 Version:      0.5.12
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/stable/sources/ORBit/ORBit-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/stable/sources/ORBit/ORBit-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, glib, make, bison, flex, gettext
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, glib
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, glib, make, bison, flex, gettext
+PreReq:       OpenPKG, openpkg >= 20011126.0, glib
 AutoReq:      no
 AutoReqProv:  no
 

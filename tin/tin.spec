@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        News
 License:      GPL
 Version:      1.5.10
-Release:      20011125.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/unstable/tin-%{version}.tar.bz2
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.tin.org/pub/news/clients/tin/unstable/tin-%{version}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, ncurses, make
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0, ncurses, make
+PreReq:       OpenPKG, openpkg >= 20011126.0, ncurses
 AutoReq:      no
 AutoReqProv:  no
 

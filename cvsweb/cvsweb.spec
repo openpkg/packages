@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      BSD
 Version:      2.0.0
-Release:      20011125.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://www.idaemons.org/distfiles/cvsweb-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.idaemons.org/distfiles/cvsweb-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, rcs, perl, cvs, gzip, tar, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0
+PreReq:       OpenPKG, openpkg >= 20011126.0, rcs, perl, cvs, gzip, tar, infozip
 AutoReq:      no
 AutoReqProv:  no
 

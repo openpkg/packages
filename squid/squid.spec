@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      GPL
 Version:      %{V_short}
-Release:      20011122.0
+Release:      20011126.0
 
 #   list of sources
 Source0:      http://www.squid-cache.org/Versions/v2/2.4/squid-%{V_long}-src.tar.gz
@@ -46,8 +46,8 @@ Patch0:       squid-%{V_long}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
+BuildPreReq:  OpenPKG, openpkg >= 20011126.0
+PreReq:       OpenPKG, openpkg >= 20011126.0
 AutoReq:      no
 AutoReqProv:  no
 
