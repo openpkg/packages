@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      2.1.3
-Release:      20040615
+Release:      20040630
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz
@@ -54,7 +54,7 @@ Patch0:       abiword.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, fontconfig, pkgconfig, fribidi, xft
-BuildPreReq:  glib2, glib2::with_threads = yes, libiconv, libglade, zlib, popt
+BuildPreReq:  glib2, glib2::with_threads = yes, libiconv, libglade, zlib, popt, png
 PreReq:       OpenPKG, openpkg >= 20040130, fontconfig
 AutoReq:      no
 AutoReqProv:  no
@@ -80,8 +80,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    echo "%{l_platform -t}"
     case "%{l_platform -t}" in
-        sparc*-* )
+        sun4*-* )
             %setup -q -T -D -a 2
             %setup -q -T -D -a 4
             %setup -q -T -D -a 6
