@@ -32,8 +32,6 @@ Host *
     RhostsRSAAuthentication         no
     StrictHostKeyChecking           no
     UsePrivilegedPort               no
-    UseRsh                          no
-    FallBackToRsh                   no
     EscapeChar                      ~
     ForwardAgent                    yes
     ForwardX11                      no
