@@ -27,7 +27,7 @@
 %define       V_mail_box                2.053
 %define       V_mail_imapclient         2.2.9
 %define       V_mail_mbox_messageparser 1.13
-%define       V_mail_mboxparser         0.44
+%define       V_mail_mboxparser         0.45
 %define       V_mail_sender             0.8.10
 %define       V_mail_sendmail           0.79
 %define       V_mailtools               1.60
@@ -48,8 +48,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040206
+Release:      20040206
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
@@ -106,7 +106,7 @@ AutoReqProv:  no
         regex     = Mail-Mbox-MessageParser-(__VER__)\.tar\.gz
     }
     prog perl-mail:Mail-MboxParser = {
-        version   = 0.44
+        version   = 0.45
         url       = http://www.cpan.org/modules/by-module/Mail/
         regex     = Mail-MboxParser-(__VER__)\.tar\.gz
     }
