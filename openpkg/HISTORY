@@ -4,6 +4,8 @@
 
 20050203 fix the basename(3) issues the correct way by including <libgen.h>
 20050202 fix DESTDIR not being passed to subdir make
+20050202 update platform support to match current state of buildfarm
+20050201 remove cast in RPM source to workaround FreeBSD/ia64 segfault
 20050201 upgrade to cURL 7.13.0 (excluded in 2.2.3)
 20050131 apply three vendor bugfixes for GNU tar 1.15.1 (excluded in 2.2.3)
 20050124 upgrade from old config.guess/config.sub to newer versioned ones (excluded in 2.2.3)
