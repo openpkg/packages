@@ -33,10 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      MIT
 Version:      1.2.6
-Release:      20020923
+Release:      20030305
 
 #   list of sources
 Source0:      http://www.crypto-publish.org/dist/mit-kerberos5/krb5-%{version}.tar.gz
+Patch0:       kerberos.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n krb5-%{version}
+    %patch -p1
 
 %build
     cd src
