@@ -74,7 +74,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040606
+Release:      20040623
 
 #   package options
 %option       with_libxml            no
@@ -159,6 +159,7 @@ AutoReqProv:  no
     - XML::Parser (%{V_xml_parser})
     - XML::NodeFilter (%{V_xml_nodefilter})
 %if "%{with_libxml}" == "yes"
+    - libxml (%{V_xml_libxml_perl})
     - XML::LibXML::Common (%{V_xml_libxml_common})
     - XML::LibXML (%{V_xml_libxml})
     - XML::LibXML::Iterator (%{V_xml_libxml_iterator})

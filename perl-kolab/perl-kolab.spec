@@ -48,7 +48,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040525
+Release:      20040623
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STEPHANB/Kolab-%{V_kolab}.tar.gz
@@ -75,6 +75,17 @@ AutoReqProv:  no
 
 %description
     Perl modules for use with the Kolab server
+    - Kolab = (%{V_kolab})
+    - Kolab::Conf = (%{V_kolab_conf})
+    - Kolab::Cyrus = (%{V_kolab_cyrus})
+    - Kolab::DirServ = (%{V_kolab_dirserv})
+    - Kolab::LDAP = (%{V_kolab_ldap})
+    - Kolab::LDAP-Backend = (%{V_kolab_ldap_backend})
+    - Kolab::LDAP-Backend-ad = (%{V_kolab_ldap_backend_ad})
+    - Kolab::LDAP-Backend-dirservd = (%{V_kolab_ldap_backend_dirservd})
+    - Kolab::LDAP-Backend-slurpd = (%{V_kolab_ldap_backend_slurpd})
+    - Kolab::Mailer = (%{V_kolab_mailer})
+    - Kolab::Util = (%{V_kolab_util})
 
 %track
     prog perl-kolab:Kolab = {
