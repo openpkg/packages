@@ -30,11 +30,11 @@ URL:          http://www.openpkg.org/
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        BASE
 Group:        Bootstrapping
 License:      MIT
 Version:      0.8.12
-Release:      20040617
+Release:      20040629
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/openpkg-tools/openpkg-tools-%{version}.tar.gz
