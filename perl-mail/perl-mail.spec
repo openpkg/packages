@@ -24,12 +24,12 @@
 ##
 
 #   versions of individual parts
+%define       V_mailtools               1.60
 %define       V_mime_tools              5.411
 %define       V_mime_lite               3.01
 %define       V_mime_base64             2.21
 %define       V_mime_explode            0.28
 %define       V_mime_types              1.09
-%define       V_mailtools               1.60
 %define       V_mail_box                2.051
 %define       V_mail_mboxparser         0.43
 %define       V_mail_mbox_messageparser 1.12
@@ -45,16 +45,16 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031124
-Release:      20031124
+Version:      20031202
+Release:      20031202
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mime_tools}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/MIME/MIME-Lite-%{V_mime_lite}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/MIME/MIME-Base64-%{V_mime_base64}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/MIME/MIME-Explode-%{V_mime_explode}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/MIME/MIME-Types-%{V_mime_types}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
+Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mime_tools}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/MIME/MIME-Lite-%{V_mime_lite}.tar.gz
+Source3:      http://www.cpan.org/modules/by-module/MIME/MIME-Base64-%{V_mime_base64}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/MIME/MIME-Explode-%{V_mime_explode}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/MIME/MIME-Types-%{V_mime_types}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/Mail/Mail-Box-%{V_mail_box}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/Mail/Mail-MboxParser-%{V_mail_mboxparser}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/Mail/Mail-Mbox-MessageParser-%{V_mail_mbox_messageparser}.tar.gz
