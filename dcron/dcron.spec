@@ -25,11 +25,11 @@
 #   package information
 Name:         dcron
 Summary:      Dillon's cron
-Group:        System
 URL:          http://www.ibiblio.org/pub/Linux/system/daemons/cron/
 Vendor:       Free Software Foundation
-Packager:     cs@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        System
 License:      GPL
 Version:      2.3.3
 Release:      4

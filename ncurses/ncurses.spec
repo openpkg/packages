@@ -29,11 +29,11 @@
 #   package information
 Name:         ncurses
 Summary:      Terminal Capability and Display Library
-Group:        Terminal
 URL:          http://www.gnu.org/software/ncurses/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Terminal
 License:      GPL
 Version:      %{V_base}
 Release:      5

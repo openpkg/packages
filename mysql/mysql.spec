@@ -29,11 +29,11 @@
 #   package information
 Name:         mysql
 Summary:      Fast Relational Database Management System
-Group:        Database
 URL:          http://www.mysql.com/
 Vendor:       MySQL AB
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Database
 License:      GPL
 Version:      3.23.42
 Release:      2

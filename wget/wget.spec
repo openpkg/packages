@@ -25,11 +25,11 @@
 #   package information
 Name:         wget
 Summary:      Batch Client for HTTP and FTP protocol
-Group:        Web
 URL:          http://sunsite.dk/wget/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      GPL
 Version:      1.7
 Release:      2

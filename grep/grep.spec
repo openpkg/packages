@@ -25,11 +25,11 @@
 #   package information
 Name:         grep
 Summary:      Global Regular Expression Print
-Group:        Text
 URL:          http://www.gnu.org/software/grep/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      GPL
 Version:      2.4.2
 Release:      2

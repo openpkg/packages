@@ -28,11 +28,11 @@
 #   package information
 Name:         squid
 Summary:      Character Set Conversion Tool
-Group:        Web
 URL:          http://www.squid-cache.org/
 Vendor:       Francois Pinard
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      GPL
 Version:      %{V_short}
 Release:      3

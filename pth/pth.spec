@@ -25,11 +25,11 @@
 #   package information
 Name:         pth
 Summary:      GNU Portable Threads
-Group:        System
 URL:          http://www.gnu.org/software/pth/
 Vendor:       Ralf S. Engelschall
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        System
 License:      GPL
 Version:      1.4.0
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         antiword
 Summary:      Microsoft Word to ASCII/PostScript converter
-Group:        Converter
 URL:          http://www.winfield.demon.nl/index.html
 Vendor:       Adri van Os
-Packager:     cs@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Converter
 License:      GPL
 Version:      0.31
 Release:      2

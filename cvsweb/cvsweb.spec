@@ -25,11 +25,11 @@
 #   package information
 Name:         cvsweb
 Summary:      CVS Repository Web-Browsing
-Group:        Web
 URL:          http://www.idaemons.org/~knu/cvsweb/
 Vendor:       Bill Fenner, Henner Zeller, Akinori MUSHA
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      BSD
 Version:      1.112.1.82
 Release:      2

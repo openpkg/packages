@@ -56,11 +56,11 @@
 #   package information
 Name:         openpkg
 Summary:      OpenPKG Bootstrap
-Group:        Bootstrapping
 URL:          http://www.openpkg.org/
 Vendor:       OpenPKG
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Bootstrapping
 License:      GPL
 Version:      %{V_openpkg}
 Release:      %{R_openpkg}

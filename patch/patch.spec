@@ -25,11 +25,11 @@
 #   package information
 Name:         patch
 Summary:      Applies Textual Patches to Files
-Group:        CVS
 URL:          http://www.gnu.org/software/patch/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        CVS
 License:      GPL
 Version:      2.5.4
 Release:      3

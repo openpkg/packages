@@ -25,11 +25,11 @@
 #   package information
 Name:         openldap
 Summary:      Lightweight Directory Access Protocol (LDAP) Toolkit
-Group:        Database
 URL:          http://www.openldap.org/
 Vendor:       OpenLDAP Project
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Database
 License:      GPL
 Version:      2.0.14
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         guile
 Summary:      GNU Scheme-based Extension Language
-Group:        Language
 URL:          http://www.gnu.org/software/guile/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Language
 License:      GPL
 Version:      1.4
 Release:      4

@@ -25,11 +25,11 @@
 #   package information
 Name:         m4
 Summary:      Macro Processing Language
-Group:        Language
 URL:          http://www.seindal.dk/rene/gnu/
 Vendor:       Rene Seindal
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Language
 License:      GPL
 Version:      1.4o
 Release:      2

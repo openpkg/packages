@@ -25,11 +25,11 @@
 #   package information
 Name:         cpio
 Summary:      Un-/Packing of CPIO Archive Files
-Group:        Archiver
 URL:          http://www.gnu.org/software/cpio/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Archiver
 License:      GPL
 Version:      2.4.2
 Release:      2

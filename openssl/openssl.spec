@@ -25,11 +25,11 @@
 #   package information
 Name:         openssl
 Summary:      Cryptography and SSL/TLS Toolkit
-Group:        Cryptography
 URL:          http://www.openssl.org/
 Vendor:       The OpenSSL Project
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Cryptography
 License:      BSD-style
 Version:      0.9.6b
 Release:      2

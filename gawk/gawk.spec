@@ -25,11 +25,11 @@
 #   package information
 Name:         gawk
 Summary:      Pattern Scanning and Processing Language
-Group:        Language
 URL:          http://www.gnu.org/software/gawk/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Language
 License:      GPL
 Version:      3.1.0
 Release:      2

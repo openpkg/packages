@@ -25,11 +25,11 @@
 #   package information
 Name:         libiconv
 Summary:      Character Translation Library
-Group:        Converter
 URL:          http://clisp.cons.org/~haible/packages-libiconv.html
 Vendor:       Bruno Haible
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Converter
 License:      LGPL
 Version:      1.7
 Release:      3

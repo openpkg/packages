@@ -25,11 +25,11 @@
 #   package information
 Name:         units
 Summary:      Unit Conversion Tool
-Group:        Converter
 URL:          http://www.gnu.org/software/units/
 Vendor:       Adrian Mariano
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Converter
 License:      GPL
 Version:      1.74
 Release:      3

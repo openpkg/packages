@@ -25,11 +25,11 @@
 #   package information
 Name:         tin
 Summary:      News User Agent
-Group:        News
 URL:          http://www.tin.org/
 Vendor:       Ian Lea et al.
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        News
 License:      GPL
 Version:      1.5.9
 Release:      3

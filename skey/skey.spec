@@ -25,11 +25,11 @@
 #   package information
 Name:         skey
 Summary:      S/Key One Time Password (OTP) Facility
-Group:        Cryptography
 URL:          http://www.sparc.spb.su/Skey/
 Vendor:       OpenBSD
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Cryptography
 License:      BSD
 Version:      1.1.5
 Release:      3

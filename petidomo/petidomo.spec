@@ -25,11 +25,11 @@
 #   package information
 Name:         petidomo
 Summary:      Mailing List Server
-Group:        Mail
 URL:          http://www.ossp.org/pkg/petidomo/
 Vendor:       Peter Simons
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      GPL
 Version:      4.0b1
 Release:      4

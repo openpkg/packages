@@ -28,11 +28,11 @@
 #   package information
 Name:         strace
 Summary:      System Call Tracing
-Group:        Development
 URL:          http://www.liacs.nl/~wichert/strace/
 Vendor:       Rick Sladkey
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Development
 License:      GPL
 Version:      %{V_major}
 Release:      2

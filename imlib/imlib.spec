@@ -25,11 +25,11 @@
 #   package information
 Name:         imlib
 Summary:      The Gtk Image Library
-Group:        X11
 URL:          http://www.gnome.org/
 Vendor:       Carsten Haitzler
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        X11
 License:      GPL
 Version:      1.9.10
 Release:      2

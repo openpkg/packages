@@ -25,11 +25,11 @@
 #   package information
 Name:         imagemagick
 Summary:      Graphic Image Conversion Tool
-Group:        Graphics
 URL:          http://www.imagemagick.org/
 Vendor:       John Cristy
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Graphics
 License:      GPL
 Version:      5.3.9
 Release:      0

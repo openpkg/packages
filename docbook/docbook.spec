@@ -25,11 +25,11 @@
 #   package information
 Name:         docbook
 Summary:      DocBook SGML DTD and Tools
-Group:        SGML
 URL:          http://www.oasis-open.org/docbook/
 Vendor:       OASIS
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        SGML
 License:      BSD
 Version:      4.1
 Release:      6

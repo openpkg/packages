@@ -25,11 +25,11 @@
 #   package information
 Name:         ncftp
 Summary:      Interactive Client for FTP protocol
-Group:        FTP
 URL:          http://www.ncftp.com/
 Vendor:       Mike Gleason
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        FTP
 License:      GPL
 Version:      3.0.3
 Release:      2

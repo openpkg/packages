@@ -25,11 +25,11 @@
 #   package information
 Name:         texinfo
 Summary:      GNU Documentation System
-Group:        Text
 URL:          http://www.gnu.org/software/texinfo/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      GPL
 Version:      4.0
 Release:      3

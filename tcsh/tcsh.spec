@@ -25,11 +25,11 @@
 #   package information
 Name:         tcsh
 Summary:      TENEX C-Shell
-Group:        Shell
 URL:          http://www2.wbs.ne.jp/~znc/tcsh/
 Vendor:       Christos Zoulas, William Joy et al.
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Shell
 License:      BSD
 Version:      6.11
 Release:      2

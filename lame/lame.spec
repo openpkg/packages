@@ -25,11 +25,11 @@
 #   package information
 Name:         lame
 Summary:      MP3 Encoder
-Group:        Audio
 URL:          http://www.mp3dev.org/
 Vendor:       Mike Cheng
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Audio
 License:      GPL
 Version:      3.89
 Release:      2

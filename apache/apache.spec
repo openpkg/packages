@@ -62,11 +62,11 @@
 #   package information
 Name:         apache
 Summary:      Apache HTTP Server
-Group:        Web
 URL:          http://httpd.apache.org/
 Vendor:       Apache Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      BSD-style
 Version:      %{V_apache}
 Release:      22

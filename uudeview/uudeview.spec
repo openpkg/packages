@@ -25,11 +25,11 @@
 #   package information
 Name:         uudeview
 Summary:      UU Encode/Decoding Tool
-Group:        Converter
 URL:          http://www.informatik.uni-frankfurt.de/~fp/uudeview/
 Vendor:       Frank Pilhofer
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Converter
 License:      GPL
 Version:      0.5.13
 Release:      3

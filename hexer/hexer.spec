@@ -25,11 +25,11 @@
 #   package information
 Name:         hexer
 Summary:      Vi-style Hexadecimal Binary Editor
-Group:        Editor
 URL:          ftp://vieta.math.uni-sb.de/pub/misc/
 Vendor:       Sascha Demetrio
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Editor
 License:      BSD
 Version:      0.1.4c
 Release:      2

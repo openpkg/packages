@@ -28,11 +28,11 @@
 #   package information
 Name:         psutils
 Summary:      Postscript Utilities
-Group:        Converter
 URL:          http://www.dcs.ed.ac.uk/home/ajcd/psutils/
 Vendor:       Francois Pinard
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Converter
 License:      GPL
 Version:      %{V_here}
 Release:      1

@@ -25,11 +25,11 @@
 #   package information
 Name:         binutils
 Summary:      GNU Binary Utilities
-Group:        GNU
 URL:          http://sources.redhat.com/binutils/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG, make
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        GNU
 License:      GPL
 Version:      2.11.2
 Release:      2

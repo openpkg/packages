@@ -28,11 +28,11 @@
 #   package information
 Name:         openssh
 Summary:      Secure Shell (SSH)
-Group:        Cryptography
 URL:          http://www.openssh.com/
 Vendor:       The OpenBSD Project
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Cryptography
 License:      BSD
 Version:      %{V_openssh}
 Release:      8

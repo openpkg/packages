@@ -25,11 +25,11 @@
 #   package information
 Name:         gzip
 Summary:      De-/Compression with GZIP Algorithm
-Group:        Compression
 URL:          http://www.gzip.org/
 Vendor:       Jean-loup Gailly, Mark Adler
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Compression
 License:      GPL
 Version:      1.3
 Release:      2

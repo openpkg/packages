@@ -25,11 +25,11 @@
 #   package information
 Name:         gettext
 Summary:      GNU National Language Support (NLS) Toolkit
-Group:        Converter
 URL:          http://www.gnu.org/software/gettext/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Converter
 License:      GPL
 Version:      0.10.40
 Release:      2

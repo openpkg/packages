@@ -25,11 +25,11 @@
 #   package information
 Name:         dmalloc
 Summary:      Debug Memory Allocator Library
-Group:        Development
 URL:          http://dmalloc.com/
 Vendor:       Gray Watson
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Development
 License:      GPL
 Version:      4.8.2
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         procmail
 Summary:      Local Mail Filtering and Delivering Tool
-Group:        Mail
 URL:          http://www.procmail.org/
 Vendor:       Stephen R. van den Berg
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      GPL
 Version:      3.22
 Release:      3

@@ -25,11 +25,11 @@
 #   package information
 Name:         xdelta
 Summary:      Binary Difference Tool
-Group:        CVS
 URL:          http://sourceforge.net/projects/xdelta/
 Vendor:       Joshua P. MacDonald
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        CVS
 License:      GPL
 Version:      1.1.3
 Release:      0

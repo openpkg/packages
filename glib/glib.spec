@@ -25,11 +25,11 @@
 #   package information
 Name:         glib
 Summary:      The Gtk Utility Library
-Group:        Algorithm
 URL:          http://www.gtk.org/
 Vendor:       The Gtk Project
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Algorithm
 License:      GPL
 Version:      1.2.10
 Release:      2

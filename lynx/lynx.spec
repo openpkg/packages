@@ -28,11 +28,11 @@
 #   package information
 Name:         lynx
 Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP Protocols
-Group:        Web
 URL:          http://lynx.isc.org/
 Vendor:       Internet Software Consortium
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      BSD
 Version:      %{V_real}
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         minicom
 Summary:      Serial Line Terminal Program
-Group:        Communication
 URL:          http://www.pp.clinet.fi/~walker/minicom.html
 Vendor:       Jukka Lahtinen
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Communication
 License:      BSD
 Version:      1.83.1
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         str
 Summary:      String Library
-Group:        Text
 URL:          http://www.engelschall.com/sw/str/
 Vendor:       Ralf S. Engelschall
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      MIT/BSD-style
 Version:      0.9.6
 Release:      2

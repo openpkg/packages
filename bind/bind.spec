@@ -25,11 +25,11 @@
 #   package information
 Name:         bind
 Summary:      Berkeley Internet Name Domain (BIND)
-Group:        DNS
 URL:          http://www.isc.org/products/BIND/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        DNS
 License:      GPL
 Version:      8.2.4
 Release:      8

@@ -25,11 +25,11 @@
 #   package information
 Name:         textutils
 Summary:      GNU Text Utilities
-Group:        GNU
 URL:          http://www.gnu.org/software/textutils/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        GNU
 License:      GPL
 Version:      2.0.14
 Release:      2

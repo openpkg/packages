@@ -25,11 +25,11 @@
 #   package information
 Name:         mkisofs
 Summary:      ISO 9660 Filesystem Image Generation Tool
-Group:        Filesystem
 URL:          http://www.fokus.gmd.de/research/cc/glone/employees/joerg.schilling/private/mkisofs.html
 Vendor:       Joerg Schilling
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Filesystem
 License:      GPL
 Version:      1.13
 Release:      2

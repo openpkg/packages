@@ -25,11 +25,11 @@
 #   package information
 Name:         mm
 Summary:      Shared Memory Library
-Group:        System
 URL:          http://www.engelschall.com/sw/mm/
 Vendor:       Ralf S. Engelschall
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        System
 License:      BSD
 Version:      1.1.3
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         smtpfeed
 Summary:      LMTP Mailer for Mass Delivery via SMTP
-Group:        Mail
 URL:          http://www.gnu.org/software/recode/
 Vendor:       Francois Pinard
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      GPL
 Version:      1.16
 Release:      2

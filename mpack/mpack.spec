@@ -25,11 +25,11 @@
 #   package information
 Name:         mpack
 Summary:      MIME Packing/Unpacking Tool
-Group:        Converter
 URL:          ftp://ftp.andrew.cmu.edu/pub/mpack/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Converter
 License:      GPL
 Version:      1.5
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         sfio
 Summary:      Simple/Stream Fast I/O Library (OSSP version)
-Group:        System
 URL:          http://www.ossp.org/pkg/sfio/
 Vendor:       David Korn & Kiem-Phong Vo
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        System
 License:      BSD
 Version:      1999.4
 Release:      2

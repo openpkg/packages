@@ -25,11 +25,11 @@
 #   package information
 Name:         inn
 Summary:      InterNetNews Usenet Server
-Group:        News
 URL:          http://www.isc.org/products/INN/
 Vendor:       Internet Software Consortium
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        News
 License:      ISC
 Version:      2.3.2
 Release:      8

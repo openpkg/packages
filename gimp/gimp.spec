@@ -25,11 +25,11 @@
 #   package information
 Name:         gimp
 Summary:      GNU Image Manipulation Program
-Group:        Graphics
 URL:          http://www.gimp.org/
 Vendor:       Peter Mattis, Spencer Kimball
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Graphics
 License:      GPL
 Version:      1.2.2
 Release:      2

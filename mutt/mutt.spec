@@ -27,11 +27,11 @@
 #   package information
 Name:         mutt
 Summary:      Mail User Agent
-Group:        Mail
 URL:          http://www.mutt.org/
 Vendor:       Michael Elkins
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
 Release:      2

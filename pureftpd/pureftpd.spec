@@ -25,11 +25,11 @@
 #   package information
 Name:         pureftpd
 Summary:      Alternative FTP Server
-Group:        FTP
 URL:          http://www.pureftpd.org/
 Vendor:       A.Gulbrandsen, Frank DENIS
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        FTP
 License:      GPL
 Version:      0.99.2a
 Release:      1

@@ -25,11 +25,11 @@
 #   package information
 Name:         curl
 Summary:      Batch Client for HTTP, HTTPS, FTP, LDAP and DICT protocol
-Group:        Web
 URL:          http://curl.haxx.se/
 Vendor:       Daniel Stenberg
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      GPL
 Version:      7.8.1
 Release:      3

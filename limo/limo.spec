@@ -25,11 +25,11 @@
 #   package information
 Name:         limo
 Summary:      Alternative List ls(1) Command
-Group:        System
 URL:          http://users.gtn.net/fraserm/limo.html
 Vendor:       Fraser McCrossan
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        System
 License:      GPL
 Version:      0.3.2
 Release:      2

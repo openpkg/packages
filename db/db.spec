@@ -25,11 +25,11 @@
 #   package information
 Name:         db
 Summary:      Berkeley-DB Library
-Group:        Database
 URL:          http://www.sleepycat.com/
 Vendor:       Keith Bostic
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Database
 License:      GPL
 Version:      3.3.11
 Release:      3

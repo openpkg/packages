@@ -25,11 +25,11 @@
 #   package information
 Name:         wml
 Summary:      Website META Language
-Group:        Language
 URL:          http://www.engelschall.com/sw/wml/
 Vendor:       Ralf S. Engelschall
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Language
 License:      GPL
 Version:      2.0.7
 Release:      2

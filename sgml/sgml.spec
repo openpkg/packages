@@ -25,11 +25,11 @@
 #   package information
 Name:         sgml
 Summary:      SGML DTD Framework
-Group:        SGML
 URL:          http://www.sgml.com/
 Vendor:       Unknown
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        SGML
 License:      PD
 Version:      1.0
 Release:      2

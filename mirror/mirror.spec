@@ -25,11 +25,11 @@
 #   package information
 Name:         mirror
 Summary:      Batch Client for FTP Mirroring
-Group:        FTP
 URL:          http://sunsite.doc.ic.ac.uk/packages/mirror/
 Vendor:       Lee McLoughlin
-Packager:     rse@engelschall.com
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        FTP
 License:      BSD
 Version:      2.9
 Release:      3

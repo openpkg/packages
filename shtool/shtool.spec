@@ -25,11 +25,11 @@
 #   package information
 Name:         shtool
 Summary:      GNU Portable Shell Tool
-Group:        Development
 URL:          http://www.gnu.org/software/shtool/
 Vendor:       Ralf S. Engelschall
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Development
 License:      GPL
 Version:      1.5.4
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         zlib
 Summary:      Compression Library
-Group:        Compression
 URL:          http://www.info-zip.org/pub/infozip/zlib/
 Vendor:       Jean-loup Gailly, Mark Adler 
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Compression
 License:      BSD
 Version:      1.1.3
 Release:      2

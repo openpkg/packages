@@ -25,11 +25,11 @@
 #   package information
 Name:         w3m
 Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP Protocols
-Group:        Web
 URL:          http://ei5nazha.yz.yamagata-u.ac.jp/~aito/w3m/eng/
 Vendor:       Akinori Ito
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      BSD
 Version:      0.2.1
 Release:      3

@@ -25,11 +25,11 @@
 #   package information
 Name:         php
 Summary:      Personal HomePage (PHP)
-Group:        Language
 URL:          http://www.php.net/
 Vendor:       The PHP Project
-Packager:     cs@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Language
 License:      PHP
 Version:      4.0.6
 Release:      2

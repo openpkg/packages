@@ -25,11 +25,11 @@
 #   package information
 Name:         rfc
 Summary:      Request For Comment (RFC) Retrival Tool
-Group:        Misc
 URL:          http://www.dewn.com/rfc/
 Vendor:       Derrick Daugherty
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Misc
 License:      PD
 Version:      3.2.2
 Release:      2

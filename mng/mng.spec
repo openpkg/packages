@@ -25,11 +25,11 @@
 #   package information
 Name:         mng
 Summary:      PNG Animated Image Library
-Group:        Graphics
 URL:          http://www.libmng.com/
 Vendor:       Gerard Juyn
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Graphics
 License:      LGPL
 Version:      1.0.3
 Release:      1

@@ -25,11 +25,11 @@
 #   package information
 Name:         termutils
 Summary:      GNU Terminal Utilities
-Group:        Terminal
 URL:          http://www.gnu.org/software/termutils/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Terminal
 License:      GPL
 Version:      2.0
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         png
 Summary:      PNG Image Format with Lossless Compression
-Group:        Graphics
 URL:          http://www.libpng.org/pub/png/
 Vendor:       Greg Roelofs
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Graphics
 License:      BSD
 Version:      1.2.0
 Release:      2

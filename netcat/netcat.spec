@@ -25,11 +25,11 @@
 #   package information
 Name:         netcat
 Summary:      TCP/IP Swiss Army Knife
-Group:        Net
 URL:          http://199.103.168.8:3529/web1/hak/netcat.html
 Vendor:       Avian Research
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Net
 License:      no restrictions
 Version:      1.10
 Release:      2

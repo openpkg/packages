@@ -25,11 +25,11 @@
 #   package information
 Name:         logsurfer
 Summary:      Real-Time Logfile Parsing Tool
-Group:        Security
 URL:          http://www.cert.dfn.de/eng/logsurf/
 Vendor:       Wolfgang Ley, Uwe Ellermann
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Security
 License:      MIT
 Version:      1.5a
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         bzip2
 Summary:      De-/Compression with BZIP2 Algorithm
-Group:        Compression
 URL:          http://sources.redhat.com/bzip2/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Compression
 License:      GPL
 Version:      1.0.1
 Release:      2

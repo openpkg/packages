@@ -25,11 +25,11 @@
 #   package information
 Name:         sitecopy
 Summary:      Interactive Client for HTTP and DAV protocol
-Group:        Web
 URL:          http://www.lyra.org/sitecopy/
 Vendor:       Joe Orton
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      GPL
 Version:      0.10.15
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         tar
 Summary:      Un-/Packing of TAR Archive Files
-Group:        Archiver
 URL:          http://www.gnu.org/software/tar/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Archiver
 License:      GPL
 Version:      1.13.22
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         jpeg
 Summary:      Joint Photographic Experts Group (JPEG) Image Library
-Group:        Graphics
 URL:          http://www.ijg.org/
 Vendor:       IJG
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Graphics
 License:      GPL
 Version:      6b
 Release:      2

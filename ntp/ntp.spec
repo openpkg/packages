@@ -25,11 +25,11 @@
 #   package information
 Name:         ntp
 Summary:      Network Time Protocol (NTP) Daemon
-Group:        Net
 URL:          http://www.ntp.org/
 Vendor:       David L. Mills
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Net
 License:      BSD-style
 Version:      4.1.0
 Release:      6

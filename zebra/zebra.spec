@@ -25,11 +25,11 @@
 #   package information
 Name:         zebra
 Summary:      Internet Routing Daemon
-Group:        Net
 URL:          http://www.zebra.org/
 Vendor:       Kunihiro Ishiguro
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Net
 License:      GPL
 Version:      0.92a
 Release:      2

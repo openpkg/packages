@@ -25,11 +25,11 @@
 #   package information
 Name:         less
 Summary:      Text File Pager
-Group:        Text
 URL:          http://home.flash.net/~marknu/less/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      GPL
 Version:      358
 Release:      6

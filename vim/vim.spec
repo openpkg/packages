@@ -29,11 +29,11 @@
 #   package information
 Name:         vim
 Summary:      The Vi (Improved) Text Editor
-Group:        Editor
 URL:          http://www.vim.org/
 Vendor:       Bram Moolenaar et al.
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Editor
 License:      Charityware
 Version:      %{V_vl}%{V_pl}
 Release:      4

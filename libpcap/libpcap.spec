@@ -25,11 +25,11 @@
 #   package information
 Name:         libpcap
 Summary:      Network Packet Capture Library
-Group:        Net
 URL:          http://www.tcpdump.org/
 Vendor:       The Tcpdump Group
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Net
 License:      GPL
 Version:      0.6.2
 Release:      4

@@ -28,11 +28,11 @@
 #   package information
 Name:         autoconf
 Summary:      GNU Source Autoconfiguration
-Group:        Development
 URL:          http://www.gnu.org/software/autoconf/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Development
 License:      GPL
 Version:      %{V_latest}
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         samba
 Summary:      SMB/CIFS Server
-Group:        Filesystem
 URL:          http://www.samba.org/
 Vendor:       Andrew Tridgell
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Filesystem
 License:      GPL
 Version:      2.2.1a
 Release:      7

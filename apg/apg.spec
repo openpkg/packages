@@ -25,11 +25,11 @@
 #   package information
 Name:         apg
 Summary:      Automated Password Generator
-Group:        System
 URL:          http://www.adel.nursat.kz/apg/
 Vendor:       Adel I. Mirzazhanov
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        System
 License:      GPL
 Version:      2.0.0a3
 Release:      2

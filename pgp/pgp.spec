@@ -29,11 +29,11 @@
 #   package information
 Name:         pgp
 Summary:      Preety Good Privacy
-Group:        Cryptography
 URL:          http://www.pgpi.org/
 Vendor:       Philip Zimmerman
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
 Release:      3

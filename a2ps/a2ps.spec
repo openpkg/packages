@@ -25,11 +25,11 @@
 #   package information
 Name:         a2ps
 Summary:      Any to Postscript Conversion Tool
-Group:        Converter
 URL:          http://www.inf.enst.fr/~demaille/a2ps/
 Vendor:       Akim Demaille
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Converter
 License:      GPL
 Version:      4.13
 Release:      2
@@ -46,11 +46,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    a2ps is an Any to PostScript filter. It started as a Text to PostScript
-    converter, with pretty printing features and all the expected features
-    from this kind of programs. But today, it is also able to deal with other
-    file types (PostScript, Texinfo, compressed, whatever...) provided you
-    have the necessary tools.
+    a2ps is an Any to PostScript filter. It started as a Text to
+    PostScript converter, with pretty printing features and all the
+    expected features from this kind of programs. But today, it is also
+    able to deal with other file types (PostScript, Texinfo, compressed,
+    whatever...) provided you have the necessary tools.
 
 %prep
     %setup -q

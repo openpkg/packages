@@ -25,11 +25,11 @@
 #   package information
 Name:         ghostscript
 Summary:      Ghostscript, Postscript and PDF Rendering Engine
-Group:        Graphics
 URL:          http://www.cs.wisc.edu/~ghost/
 Vendor:       Aladdin Enterprises
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Graphics
 License:      Aladdin
 Version:      6.50
 Release:      2

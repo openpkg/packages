@@ -25,11 +25,11 @@
 #   package information
 Name:         snmp
 Summary:      Simple Network Management Protocol (SNMP) Toolkit
-Group:        Net
 URL:          http://www.net-snmp.org/
 Vendor:       University of California Davis
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Net
 License:      BSD
 Version:      4.2.1
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         mozilla
 Summary:      Graphical Web-Browser
-Group:        Web
 URL:          http://www.mozilla.org/
 Vendor:       Netscape
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      MPL
 Version:      0.9.4
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         fetchmail
 Summary:      Batch client for POP and IMAP protocols
-Group:        Mail
 URL:          http://www.tuxedo.org/~esr/fetchmail/
 Vendor:       Eric S. Raymond
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      GPL
 Version:      5.9.0
 Release:      2

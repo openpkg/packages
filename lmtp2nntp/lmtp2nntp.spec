@@ -25,11 +25,11 @@
 #   package information
 Name:         lmtp2nntp
 Summary:      mail to news gateway
-Group:        Mail
 URL:          http://www.ossp.org/pkg/lmtp2nntp/
 Vendor:       Thomas Lotterer
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      GPL
 Version:      1.0.0
 Release:      2

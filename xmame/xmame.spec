@@ -25,11 +25,11 @@
 #   package information
 Name:         xmame
 Summary:      Multi Arcade Machine Emulator (MAME)
-Group:        Games
 URL:          http://www.mame.net/
 Vendor:       Nicola Salmoria
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Games
 License:      GPL
 Version:      0.54.1
 Release:      2

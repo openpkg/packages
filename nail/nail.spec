@@ -25,11 +25,11 @@
 #   package information
 Name:         nail
 Summary:      A MIME-capable Berkeley Mail
-Group:        Mail
 URL:          http://omnibus.ruf.uni-freiburg.de/~gritter/
 Vendor:       BSD, Gunnar Ritter
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      BSD
 Version:      9.27
 Release:      4

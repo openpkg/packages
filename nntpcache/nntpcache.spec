@@ -25,11 +25,11 @@
 #   package information
 Name:         nntpcache
 Summary:      NNTP Caching Proxy
-Group:        News
 URL:          http://www.nntpcache.org/
 Vendor:       Julian Assange, Luke Bowker
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        News
 License:      BSD
 Version:      2.3.3
 Release:      2

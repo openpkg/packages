@@ -25,11 +25,11 @@
 #   package information
 Name:         sgmlfmt
 Summary:      Translate DocBook and LinuxDoc SGML
-Group:        SGML
 URL:          -
 Vendor:       John R. Fieber
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        SGML
 License:      BSD
 Version:      1.7
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         tiff
 Summary:      Tag Image File Format (TIFF) Image Library
-Group:        Graphics
 URL:          http://www.libtiff.org/
 Vendor:       SGI
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Graphics
 License:      GPL
 Version:      3.5.6
 Release:      3

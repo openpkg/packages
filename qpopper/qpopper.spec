@@ -25,11 +25,11 @@
 #   package information
 Name:         qpopper
 Summary:      POP3 Daemon
-Group:        Mail
 URL:          http://www.eudora.com/qpopper/
 Vendor:       Qualcom
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      GPL
 Version:      4.0.3
 Release:      5

@@ -25,11 +25,11 @@
 #   package information
 Name:         whois
 Summary:      WHOIS Client
-Group:        DNS
 URL:          http://www.linux.it/~md/software/
 Vendor:       Marco d'Itri
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        DNS
 License:      GPL
 Version:      4.5.8
 Release:      2

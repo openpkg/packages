@@ -25,11 +25,11 @@
 #   package information
 Name:         libxslt
 Summary:      XML Stylesheet Language (XSL) Transformation Library
-Group:        SGML
 URL:          http://xmlsoft.org/XSLT/
 Vendor:       Daniel Veillard
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        SGML
 License:      LGPL
 Version:      1.0.4
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         bison
 Summary:      Yacc-compatible LALR(1) Parser Generator
-Group:        Language
 URL:          http://www.gnu.org/software/bison/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Language
 License:      GPL
 Version:      1.29
 Release:      0

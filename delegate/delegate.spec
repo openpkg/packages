@@ -25,11 +25,11 @@
 #   package information
 Name:         delegate
 Summary:      Multi-purpose Application-Level Network Gateway
-Group:        Net
 URL:          http://www.delegate.org/
 Vendor:       Yutaka Sato
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Net
 License:      GPL
 Version:      7.5.0
 Release:      2

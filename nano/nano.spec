@@ -25,11 +25,11 @@
 #   package information
 Name:         nano
 Summary:      GNU clone of the PICO text editor
-Group:        Editor
 URL:          http://www.nano-editor.org/
 Vendor:       Chris Allegretta
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Editor
 License:      GPL
 Version:      1.0.4
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         pcre
 Summary:      Perl Compatible Regular Expressions
-Group:        Text
 URL:          ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/
 Vendor:       Paul Hazel
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      LGPL
 Version:      3.5
 Release:      0

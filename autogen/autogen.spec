@@ -25,11 +25,11 @@
 #   package information
 Name:         autogen
 Summary:      Automated Text and Program Generation Tool
-Group:        Development
 URL:          http://www.gnu.org/software/autogen/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Development
 License:      GPL
 Version:      5.2.10
 Release:      0

@@ -25,11 +25,11 @@
 #   package information
 Name:         mkgallery
 Summary:      thumbnail image generator
-Group:        Web
 URL:          http://mkgallery.sourceforge.net/index.html
 Vendor:       Adriano Freitas
-Packager:     cs@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      GPL
 Version:      1.1
 Release:      2

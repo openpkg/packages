@@ -29,11 +29,11 @@
 #   package information
 Name:         tetex
 Summary:      The TeX Typesetting System
-Group:        Text
 URL:          http://www.tug.org/teTeX/
 Vendor:       Thomas Esser et al.
-Packager:     rse@engelschall.com
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      GPL
 Version:      %{V_src}
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         cftp
 Summary:      Interactive Full-Screen FTP Client
-Group:        FTP
 URL:          http://ftp.giga.or.at/pub/nih/cftp/
 Vendor:       ?
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        FTP
 License:      GPL
 Version:      0.11.1
 Release:      2

@@ -28,11 +28,11 @@
 #   package information
 Name:         freetype
 Summary:      A TrueType Font (TTF) Rendering Library
-Group:        Graphics
 URL:          http://www.freetype.org/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Graphics
 License:      GPL
 Version:      %{V_two}
 Release:      3

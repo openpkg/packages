@@ -25,11 +25,11 @@
 #   package information
 Name:         graphviz
 Summary:      Graph Visualization Tool
-Group:        Graphics
 URL:          http://www.research.att.com/sw/tools/graphviz/
 Vendor:       AT&T
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Graphics
 License:      GPL
 Version:      1.7.6
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         axyftp
 Summary:      Graphical FTP Client
-Group:        FTP
 URL:          http://www.wxftp.seul.org/
 Vendor:       Alexander Yukhimets
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        FTP
 License:      Artistic
 Version:      0.5.1
 Release:      2

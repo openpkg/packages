@@ -25,11 +25,11 @@
 #   package information
 Name:         gnupg
 Summary:      GNU Privacy Guard
-Group:        Cryptography
 URL:          http://www.gnupg.org/
 Vendor:       Werner Koch
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Cryptography
 License:      GPL
 Version:      1.0.6
 Release:      2

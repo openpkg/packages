@@ -28,11 +28,11 @@
 #   package information
 Name:         par
 Summary:      Paragraph Formatter
-Group:        Text
 URL:          http://www.cs.berkeley.edu/~amc/Par/
 Vendor:       Adam M. Costello
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      PD/BSD-style
 Version:      %{V_real}
 Release:      2

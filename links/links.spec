@@ -25,11 +25,11 @@
 #   package information
 Name:         links
 Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP Protocols
-Group:        Web
 URL:          http://artax.karlin.mff.cuni.cz/~mikulas/links/
 Vendor:       Stranka Mikulase Patocky
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      BSD
 Version:      0.96
 Release:      2

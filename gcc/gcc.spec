@@ -29,11 +29,11 @@
 #   package information
 Name:         gcc
 Summary:      GNU C/C++ Compiler
-Group:        Language
 URL:          http://gcc.gnu.org/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Language
 License:      GPL
 Version:      %{V_short}
 Release:      5

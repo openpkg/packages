@@ -25,11 +25,11 @@
 #   package information
 Name:         kermit
 Summary:      The KERMIT Communication Package
-Group:        Communication
 URL:          http://www.kermit-project.org/
 Vendor:       Columbia Univerity
-Packager:     rse@openpkg.org
-Distribution: OpenPKG, gcc
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Communication
 License:      GPL
 Version:      7.1.199
 Release:      2

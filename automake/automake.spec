@@ -28,11 +28,11 @@
 #   package information
 Name:         automake
 Summary:      Automatic Makefile Generation Tools
-Group:        Development
 URL:          http://sources.redhat.com/automake/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Development
 License:      GPL
 Version:      %{V_here}
 Release:      2

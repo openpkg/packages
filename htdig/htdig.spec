@@ -25,11 +25,11 @@
 #   package information
 Name:         htdig
 Summary:      Web Crawler
-Group:        Web
 URL:          http://www.htdig.org/
 Vendor:       The ht://Dig Group
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      GPL
 Version:      3.2.0b3
 Release:      4

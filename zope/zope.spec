@@ -25,11 +25,11 @@
 #   package information
 Name:         zope
 Summary:      Content Management System and Application Server
-Group:        Web
 URL:          http://www.zope.org/
 Vendor:       Zope Corporation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      GPL
 Version:      2.4.1
 Release:      1

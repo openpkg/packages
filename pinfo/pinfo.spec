@@ -25,11 +25,11 @@
 #   package information
 Name:         pinfo
 Summary:      Texinfo Info Page Viewer
-Group:        Text
 URL:          http://zeus.polsl.gliwice.pl/~pborys/
 Vendor:       Przemek Borys
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      GPL
 Version:      0.6.3
 Release:      2

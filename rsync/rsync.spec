@@ -25,11 +25,11 @@
 #   package information
 Name:         rsync
 Summary:      Remote Filesystem Synchronization
-Group:        Filesystem
 URL:          http://rsync.samba.org/
 Vendor:       Andrew Tridgell & Paul Mackerras
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Filesystem
 License:      GPL
 Version:      2.4.6
 Release:      8

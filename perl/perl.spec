@@ -25,11 +25,11 @@
 #   package information
 Name:         perl
 Summary:      Practical Extraction and Reporting Language
-Group:        Language
 URL:          http://www.perl.com/
 Vendor:       The Perl Project
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Language
 License:      Artistic or GPL
 Version:      5.6.1
 Release:      13

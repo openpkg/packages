@@ -25,11 +25,11 @@
 #   package information
 Name:         unixodbc
 Summary:      Unix ODBC Toolkit
-Group:        Database
 URL:          http://www.unixodbc.org/
 Vendor:       Peter Harvey, Nick Gorham
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Database
 License:      GPL
 Version:      2.0.8
 Release:      2

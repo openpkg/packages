@@ -25,11 +25,11 @@
 #   package information
 Name:         xmake
 Summary:      Powerful project making make program
-Group:        Development
 URL:          http://apollo.backplane.com/xmake/
 Vendor:       Matt Dillon
-Packager:     cs@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Development
 License:      no restrictions
 Version:      1.05
 Release:      0

@@ -25,11 +25,11 @@
 #   package information
 Name:         shellutils
 Summary:      GNU Shell Utilities
-Group:        GNU
 URL:          http://www.gnu.org/software/sh-utils/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        GNU
 License:      GPL
 Version:      2.0.11
 Release:      2

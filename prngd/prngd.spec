@@ -25,11 +25,11 @@
 #   package information
 Name:         prngd
 Summary:      Pseudo Random Number Generator Daemon
-Group:        Security
 URL:          http://www.aet.tu-cottbus.de/personen/jaenicke/postfix_tls/prngd.html
 Vendor:       Lutz Jänicke
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Security
 License:      PD
 Version:      0.9.23
 Release:      2

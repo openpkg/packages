@@ -25,11 +25,11 @@
 #   package information
 Name:         ssmtp
 Summary:      Simple SMTP MTA
-Group:        Mail
 URL:          ftp://metalab.unc.edu/pub/Linux/system/mail/mta/
 Vendor:       Matt Ryan
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      GPL
 Version:      2.39.1
 Release:      3

@@ -25,11 +25,11 @@
 #   package information
 Name:         ups
 Summary:      Debugger for C/C++
-Group:        Development
 URL:          http://www.concerto.demon.co.uk/UPS/
 Vendor:       Ian Edwards
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Development
 License:      GPL
 Version:      3.36
 Release:      2

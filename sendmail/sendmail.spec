@@ -30,11 +30,11 @@
 #   package information
 Name:         sendmail
 Summary:      Mail Transfer Agent
-Group:        Mail
 URL:          http://www.sendmail.org/
 Vendor:       Eric Allman
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      BSD
 Version:      %{V_sendmail}
 Release:      13

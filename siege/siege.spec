@@ -25,11 +25,11 @@
 #   package information
 Name:         siege
 Summary:      HTTP/HTTPS Stress Tester
-Group:        Benchmark
 URL:          http://www.joedog.org/siege/
 Vendor:       Jeffrey Fulmer
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Benchmark
 License:      GPL
 Version:      2.09
 Release:      0

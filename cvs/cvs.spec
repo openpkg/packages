@@ -30,11 +30,11 @@
 #   package information
 Name:         cvs
 Summary:      Concurrent Versions Systems (CVS)
-Group:        CVS
 URL:          http://www.cvshome.org/
 Vendor:       B. Berliner, D.D. Zuhn, J. Polk
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        CVS
 License:      GPL
 Version:      %{V_cvs}
 Release:      3

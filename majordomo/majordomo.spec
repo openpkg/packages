@@ -25,11 +25,11 @@
 #   package information
 Name:         majordomo
 Summary:      Mailing List Manager
-Group:        Mail
 URL:          http://www.greatcircle.com/majordomo/
 Vendor:       Great Circle Associates
-Packager:     cs@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         lftp
 Summary:      Interactive Client for FTP and HTTP protocol
-Group:        FTP
 URL:          http://lftp.yar.ru/
 Vendor:       Alexander V. Lukyanov
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        FTP
 License:      GPL
 Version:      2.4.4
 Release:      2

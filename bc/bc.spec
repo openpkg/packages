@@ -25,11 +25,11 @@
 #   package information
 Name:         bc
 Summary:      Arbitrary Precision Calculator Language
-Group:        Algorithm
 URL:          http://www.gnu.org/software/bc/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Algorithm
 License:      GPL
 Version:      1.06
 Release:      2

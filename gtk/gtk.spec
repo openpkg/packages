@@ -25,11 +25,11 @@
 #   package information
 Name:         gtk
 Summary:      The Gtk Toolkit Library
-Group:        X11
 URL:          http://www.gtk.org/
 Vendor:       The Gtk Project
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        X11
 License:      GPL
 Version:      1.2.10
 Release:      2

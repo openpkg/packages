@@ -25,11 +25,11 @@
 #   package information
 Name:         gated
 Summary:      Routing Daemon
-Group:        Net
 URL:          http://www.gated.org/
 Vendor:       Merit GateD Consortium
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Net
 License:      GPL
 Version:      3.6
 Release:      4

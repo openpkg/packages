@@ -25,11 +25,11 @@
 #   package information
 Name:         boxes
 Summary:      Draw Boxes around Text
-Group:        Text
 URL:          http://www6.informatik.uni-erlangen.de/~tsjensen/boxes/
 Vendor:       Thomas Jensen
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      GPL
 Version:      1.0.1
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         proftpd
 Summary:      Professional FTP Daemon
-Group:        FTP
 URL:          http://www.proftpd.net/
 Vendor:       The ProFTPD Project
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        FTP
 License:      GPL
 Version:      1.2.2
 Release:      5

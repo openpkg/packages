@@ -25,11 +25,11 @@
 #   package information
 Name:         pdksh
 Summary:      Public-Domain Korn Shell
-Group:        Shell
 URL:          http://www.cs.mun.ca/~michael/pdksh/
 Vendor:       Eric Gisin, Charles Forsyth
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Shell
 License:      ?
 Version:      5.2.14
 Release:      2

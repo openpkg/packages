@@ -33,11 +33,11 @@
 #   package information
 Name:         html2latex
 Summary:      HTML to LaTeX Conversion Tool
-Group:        Converter
 URL:          http://html2latex.sourceforge.net/
 Vendor:       Peter Thatcher
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Converter
 License:      GPL
 Version:      %{V_html2latex}
 Release:      2

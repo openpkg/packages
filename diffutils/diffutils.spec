@@ -25,11 +25,11 @@
 #   package information
 Name:         diffutils
 Summary:      GNU Diff Utilities
-Group:        CVS
 URL:          http://www.gnu.org/software/diffutils/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        CVS
 License:      GPL
 Version:      2.7.2
 Release:      2

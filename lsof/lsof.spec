@@ -25,11 +25,11 @@
 #   package information
 Name:         lsof
 Summary:      List Open Files
-Group:        Filesystem
 URL:          ftp://vic.cc.purdue.edu/pub/tools/unix/lsof/
 Vendor:       Victor A. Abell
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Filesystem
 License:      BSD
 Version:      4.58
 Release:      2

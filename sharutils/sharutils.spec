@@ -25,11 +25,11 @@
 #   package information
 Name:         sharutils
 Summary:      GNU Shell Archive Utilities
-Group:        Archiver
 URL:          http://www.gnu.org/software/sharutils/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Archiver
 License:      GPL
 Version:      4.2.1
 Release:      2

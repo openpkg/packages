@@ -25,11 +25,11 @@
 #   package information
 Name:         libtool
 Summary:      Library Building Tool
-Group:        Development
 URL:          http://www.gnu.org/software/libtool/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Development
 License:      GPL
 Version:      1.4.2
 Release:      2

@@ -28,11 +28,11 @@
 #   package information
 Name:         iozone
 Summary:      Filesystem Benchmark
-Group:        Benchmark
 URL:          http://www.iozone.org/
 Vendor:       ?
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Benchmark
 License:      ?
 Version:      %{V_logic}
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         bash
 Summary:      Bourne-Again Shell
-Group:        Shell
 URL:          http://www.gnu.org/software/bash/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Shell
 License:      GPL
 Version:      2.05
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         mailgrep
 Summary:      Mail Folder Processing Tool
-Group:        Mail
 URL:          http://www.obsidian.co.za/mailgrep/
 Vendor:       Paul Sheer
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      GPL
 Version:      0.5.0
 Release:      2

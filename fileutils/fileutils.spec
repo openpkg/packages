@@ -25,11 +25,11 @@
 #   package information
 Name:         fileutils
 Summary:      GNU File Utilities
-Group:        GNU
 URL:          http://www.gnu.org/software/fileutils/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        GNU
 License:      GPL
 Version:      4.1
 Release:      2

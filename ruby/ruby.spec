@@ -25,11 +25,11 @@
 #   package information
 Name:         ruby
 Summary:      The Ruby Scripting Language
-Group:        Language
 URL:          http://www.ruby-lang.org/
 Vendor:       Yukihiro ``Matz'' Matsumoto
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Language
 License:      GPL
 Version:      1.6.5
 Release:      1

@@ -25,11 +25,11 @@
 #   package information
 Name:         glimpse
 Summary:      Text Indexing and Searching Toolkit
-Group:        Text
 URL:          http://www.webglimpse.org/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      GPL
 Version:      4.13.1
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         openjade
 Summary:      Document Style Semantics and Specification Language (DSSSL) Processor
-Group:        SGML
 URL:          http://openjade.sourceforge.net/
 Vendor:       James Clark
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        SGML
 License:      GPL
 Version:      1.3
 Release:      3

@@ -25,11 +25,11 @@
 #   package information
 Name:         indent
 Summary:      C/C++ Source Code Re-Formatting
-Group:        Language
 URL:          http://www.xs4all.nl/~carlo17/indent/
 Vendor:       UCB, FSF et al
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Language
 License:      GPL
 Version:      2.2.6
 Release:      2

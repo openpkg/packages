@@ -25,11 +25,11 @@
 #   package information
 Name:         uucp
 Summary:      Unix to Unix CoPy
-Group:        Communication
 URL:          http://www.gnu.org/software/uucp/
 Vendor:       Ian Lance Taylor
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Communication
 License:      GPL
 Version:      1.06.1
 Release:      4

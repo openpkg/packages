@@ -25,11 +25,11 @@
 #   package information
 Name:         analog
 Summary:      Website Logfile Analysing and Reporting
-Group:        Web
 URL:          http://www.statslab.cam.ac.uk/~sret1/analog/
 Vendor:       Stephen Turner
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
 License:      GPL
 Version:      5.03
 Release:      2

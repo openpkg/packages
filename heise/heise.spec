@@ -25,11 +25,11 @@
 #   package information
 Name:         heise
 Summary:      Heise Register
-Group:        Misc
 URL:          http://www.heise.de/ct/ftp/register.shtml
 Vendor:       Heise Verlag, Andy Spiegl, Jan Starzynski
-Packager:     rse@openpkg.org
-Distribution: OpenPKG-misc
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Misc
 License:      GPL
 Version:      2.1.7
 Release:      5

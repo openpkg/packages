@@ -25,11 +25,11 @@
 #   package information
 Name:         ispell
 Summary:      Interactive Spell Checker
-Group:        Text
 URL:          http://fmg-www.cs.ucla.edu/geoff/ispell.html
 Vendor:       R.E. Gorin, Pace Willisson, Geoff Kuenning
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      BSD
 Version:      3.2.06
 Release:      2

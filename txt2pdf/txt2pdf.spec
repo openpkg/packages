@@ -25,11 +25,11 @@
 #   package information
 Name:         txt2pdf
 Summary:      Text to PDF Conversion Tool
-Group:        Converter
 URL:          http://www.sanface.com/txt2pdf.html
 Vendor:       SANFACE Software
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Converter
 License:      G
 Version:      5.2
 Release:      2

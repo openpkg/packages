@@ -25,11 +25,11 @@
 #   package information
 Name:         emacs
 Summary:      The GNU EMACS Text Editor
-Group:        Editor
 URL:          http://www.gnu.org/software/emacs/
 Vendor:       Richard Stallmann et al.
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Editor
 License:      GPL
 Version:      20.7
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         zsh
 Summary:      Z-Shell
-Group:        Shell
 URL:          http://www.zsh.org/
 Vendor:       Paul Falstad
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Shell
 License:      BSD-style
 Version:      4.0.2
 Release:      2

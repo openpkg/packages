@@ -25,11 +25,11 @@
 #   package information
 Name:         dhcpd
 Summary:      DHCP Daemon
-Group:        DNS
 URL:          http://www.isc.org/products/ISC/
 Vendor:       Internet Software Consortium
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        DNS
 License:      ISC/BSD
 Version:      3.0rc12
 Release:      2

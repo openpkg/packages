@@ -25,11 +25,11 @@
 #   package information
 Name:         myodbc
 Summary:      MySQL Interface to UnixODBC
-Group:        Database
 URL:          http://www.mysql.com/downloads/api-myodbc.html
 Vendor:       MySQL AB
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Database
 License:      GPL
 Version:      2.50.37
 Release:      2

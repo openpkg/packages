@@ -25,11 +25,11 @@
 #   package information
 Name:         tcl
 Summary:      Tool Command Language (TCL)
-Group:        Language
 URL:          http://www.tcltk.com/
 Vendor:       Francois Pinard
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Language
 License:      GPL
 Version:      8.3.3
 Release:      3

@@ -25,11 +25,11 @@
 #   package information
 Name:         qt
 Summary:      The Qt Toolkit
-Group:        X11
 URL:          http://www.trolltech.com/products/qt/
 Vendor:       TrollTech
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        X11
 License:      GPL
 Version:      2.3.1
 Release:      2

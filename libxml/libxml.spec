@@ -25,11 +25,11 @@
 #   package information
 Name:         libxml
 Summary:      Extensible Markup Language (XML) Parsing Library
-Group:        SGML
 URL:          http://xmlsoft.org/
 Vendor:       Daniel Veillard
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        SGML
 License:      LGPL
 Version:      2.4.5
 Release:      2

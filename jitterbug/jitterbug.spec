@@ -25,11 +25,11 @@
 #   package information
 Name:         jitterbug
 Summary:      Bug Tracking System (OSSP Version)
-Group:        Database
 URL:          http://jitterbug.samba.org/
 Vendor:       Andrew Tridgell
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Database
 License:      GPL
 Version:      1.6.2.2
 Release:      3

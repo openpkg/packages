@@ -25,11 +25,11 @@
 #   package information
 Name:         perl-addon
 Summary:      Perl Add-on Module Cluster
-Group:        Language
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Language
 License:      GPL/Artistic
 Version:      1.0
 Release:      2

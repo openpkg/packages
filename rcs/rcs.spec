@@ -25,11 +25,11 @@
 #   package information
 Name:         rcs
 Summary:      Revision Control System
-Group:        CVS
 URL:          http://www.gnu.org/software/rcs/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        CVS
 License:      GPL
 Version:      5.7
 Release:      2

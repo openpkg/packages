@@ -25,11 +25,11 @@
 #   package information
 Name:         imapd
 Summary:      Cyrus IMAP Server
-Group:        Mail
 URL:          http://asg.web.cmu.edu/cyrus/imapd/
 Vendor:       Carnegie Mellon University
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      BSD
 Version:      2.0.16
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         stunnel
 Summary:      SSL/TLS Tunneling Tool
-Group:        Net
 URL:          http://www.stunnel.org/
 Vendor:       Michal Trojnara
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Net
 License:      GPL
 Version:      3.20
 Release:      2

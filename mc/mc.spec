@@ -25,11 +25,11 @@
 #   package information
 Name:         mc
 Summary:      Midnight Commander
-Group:        Terminal
 URL:          http://www.gnome.org/mc/
 Vendor:       The GNOME Project
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Terminal
 License:      GPL
 Version:      4.5.55
 Release:      2

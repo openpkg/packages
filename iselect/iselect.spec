@@ -25,11 +25,11 @@
 #   package information
 Name:         iselect
 Summary:      Interactive Selection Tool
-Group:        Terminal
 URL:          http://www.engelschall.com/sw/iselect/
 Vendor:       Ralf S. Engelschall
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Terminal
 License:      BSD
 Version:      1.2.0
 Release:      2

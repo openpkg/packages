@@ -25,11 +25,11 @@
 #   package information
 Name:         recode
 Summary:      Character Set Conversion Tool
-Group:        Converter
 URL:          http://www.gnu.org/software/recode/
 Vendor:       Francois Pinard
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Converter
 License:      GPL
 Version:      3.6
 Release:      3

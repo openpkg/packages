@@ -25,11 +25,11 @@
 #   package information
 Name:         make
 Summary:      The GNU Make
-Group:        Development
 URL:          http://www.gnu.org/software/make/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Development
 License:      GPL
 Version:      3.79.1
 Release:      2

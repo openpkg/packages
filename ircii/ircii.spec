@@ -25,11 +25,11 @@
 #   package information
 Name:         ircii
 Summary:      Internet Relay Chat (IRC) Client
-Group:        IRC
 URL:          http://www.irchelp.org/irchelp/ircii/
 Vendor:       Michael Sandrof, Matthew Green
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        IRC
 License:      BSD
 Version:      4.4Z
 Release:      2

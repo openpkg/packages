@@ -25,11 +25,11 @@
 #   package information
 Name:         instant
 Summary:      Manipulate ESIS tree from parsed SGML instance
-Group:        SGML
 URL:          -
 Vendor:       Open Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        SGML
 License:      BSD
 Version:      1.0
 Release:      2

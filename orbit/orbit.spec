@@ -25,11 +25,11 @@
 #   package information
 Name:         orbit
 Summary:      CORBA Toolkit
-Group:        Net
 URL:          http://orbit-resource.sourceforge.net/
 Vendor:       The GNOME Project
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Net
 License:      GPL
 Version:      0.5.8
 Release:      3

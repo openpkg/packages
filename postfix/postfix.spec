@@ -30,11 +30,11 @@
 #   package information
 Name:         postfix
 Summary:      Mail Transfer Agent (MTA)
-Group:        Mail
 URL:          http://www.postfix.org/
 Vendor:       Wietse Venema
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Mail
 License:      GPL
 Version:      %{V_here}
 Release:      11

@@ -25,11 +25,11 @@
 #   package information
 Name:         sasl
 Summary:      Simple Authentication and Security Layer
-Group:        Cryptography
 URL:          http://asg.web.cmu.edu/sasl/
 Vendor:       Cyrus Project, CMU
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Cryptography
 License:      BSD
 Version:      1.5.27
 Release:      3

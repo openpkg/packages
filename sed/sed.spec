@@ -25,11 +25,11 @@
 #   package information
 Name:         sed
 Summary:      Stream Editor
-Group:        Text
 URL:          http://www.gnu.org/software/sed/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      GPL
 Version:      3.02.80
 Release:      2

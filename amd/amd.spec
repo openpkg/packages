@@ -25,11 +25,11 @@
 #   package information
 Name:         amd
 Summary:      Auto-Mounting Daemon
-Group:        System
 URL:          http://www.am-utils.org/
 Vendor:       UCB
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        System
 License:      BSD
 Version:      6.0.7
 Release:      5

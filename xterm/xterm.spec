@@ -29,11 +29,11 @@
 #   package information
 Name:         xterm
 Summary:      Terminal Emulation for X11
-Group:        X11
 URL:          http://dickey.his.com/xterm/
 Vendor:       X Consortium, Thomas E. Dickey
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        X11
 License:      X11
 Version:      %{V_whole}
 Release:      2

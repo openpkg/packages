@@ -28,11 +28,11 @@
 #   package information
 Name:         figlet
 Summary:      ASCII Figure Fonts
-Group:        Text
 URL:          http://st-www.cs.uiuc.edu/~chai/figlet.html
 Vendor:       John Cowan
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      BSD
 Version:      %{V_here}
 Release:      2

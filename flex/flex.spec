@@ -25,11 +25,11 @@
 #   package information
 Name:         flex
 Summary:      Fast Lexical Analyzer Generator
-Group:        Language
 URL:          http://www.gnu.org/software/flex/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Language
 License:      BSD
 Version:      2.5.4a
 Release:      2

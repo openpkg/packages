@@ -25,11 +25,11 @@
 #   package information
 Name:         sudo
 Summary:      Flexible Switch User Command
-Group:        System
 URL:          http://www.courtesan.com/sudo/
 Vendor:       Todd Miller
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        System
 License:      BSD
 Version:      1.6.3p7
 Release:      4

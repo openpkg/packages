@@ -25,11 +25,11 @@
 #   package information
 Name:         infozip
 Summary:      Un-/Packing Tools for [PK]ZIP Files
-Group:        Archiver
 URL:          http://www.info-zip.org/pub/infozip/
 Vendor:       Samuel H. Smith, Greg Roelofs
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Archiver
 License:      BSD
 Version:      2.3
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         slang
 Summary:      Display/Screen Management Library
-Group:        Terminal
 URL:          http://www.s-lang.org/
 Vendor:       John E. Davis
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Terminal
 License:      BSD
 Version:      1.4.4
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         mpg123
 Summary:      MP3 Decoder/Player
-Group:        Audio
 URL:          http://www.mpg123.org/
 Vendor:       Michael Hipp
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Audio
 License:      GPL
 Version:      0.59r
 Release:      2

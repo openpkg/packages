@@ -25,11 +25,11 @@
 #   package information
 Name:         portsentry
 Summary:      Port Scanning Detection Daemon
-Group:        Security
 URL:          http://www.psionic.com/abacus/portsentry/
 Vendor:       Psionic Software, Inc
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Security
 License:      Open Source
 Version:      1.1
 Release:      3

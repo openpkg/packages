@@ -25,11 +25,11 @@
 #   package information
 Name:         ircd
 Summary:      Internet Relay Chat (IRC) Server
-Group:        IRC
 URL:          http://www.irc.org/~irc/server/
 Vendor:       Jarkko Oikarinen
-Packager:     rse@openpkg.org
-Distribution: OpenPKG, zlib
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        IRC
 License:      BSD
 Version:      2.10.3p2
 Release:      2

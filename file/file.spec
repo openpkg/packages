@@ -25,11 +25,11 @@
 #   package information
 Name:         file
 Summary:      Automatic File Content Type Recognition Tool
-Group:        Filesystem
 URL:          ftp://ftp.astron.com/pub/file/
 Vendor:       Christos Zoulas
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Filesystem
 License:      BSD
 Version:      3.35
 Release:      2

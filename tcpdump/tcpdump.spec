@@ -25,11 +25,11 @@
 #   package information
 Name:         tcpdump
 Summary:      Network Packet Dumping Tool
-Group:        Net
 URL:          http://www.tcpdump.org/
 Vendor:       The Tcpdump Group
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Net
 License:      GPL
 Version:      3.6.2
 Release:      3

@@ -25,11 +25,11 @@
 #   package information
 Name:         groff
 Summary:      GNU Roff Typesetting System
-Group:        Text
 URL:          http://www.gnu.org/software/groff/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Text
 License:      GPL
 Version:      1.17.2
 Release:      2

@@ -25,11 +25,11 @@
 #   package information
 Name:         screen
 Summary:      Virtual Screen Manager
-Group:        Terminal
 URL:          http://www.gnu.org/software/screen/
 Vendor:       Free Software Foundation
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Terminal
 License:      GPL
 Version:      3.9.10
 Release:      2

@@ -28,11 +28,11 @@
 #   package information
 Name:         nmap
 Summary:      Network Mapping Tool
-Group:        Net
 URL:          http://www.insecure.org/nmap/
 Vendor:       Fyodor
-Packager:     rse@openpkg.org
-Distribution: OpenPKG
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Net
 License:      GPL
 Version:      %{V_ours}
 Release:      2
