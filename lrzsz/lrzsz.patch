@@ -20,3 +20,14 @@
  extern time_t time();
  extern char *strerror();
  extern char *strstr();
+--- src/zm.c.orig	1998-12-29 17:48:38.000000000 +0100
++++ src/zm.c	2004-06-03 16:26:25.167954705 +0200
+@@ -251,7 +251,7 @@
+  * Send character c with ZMODEM escape sequence encoding.
+  *  Escape XON, XOFF. Escape CR following @ (Telenet net escape)
+  */
+-inline void 
++void 
+ zsendline(int c)
+ {
+ 
