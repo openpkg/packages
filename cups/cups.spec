@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL/LGPL with exceptions
 Version:      1.1.20
-Release:      20031124
+Release:      20031208
 
 #   package options
 %option       with_openssl   no
@@ -151,4 +151,18 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} cups status 2>/dev/null`
+    [ ".$cups_active" = .yes ] && %{l_rc} cups restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} cups stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/cups/log/* >/dev/null 2>&1 || true
+    exit 0
 
