@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030211
+Release:      20030212
 
 #   package options (suexec related)
 %option       with_suexec             yes
@@ -157,7 +157,7 @@ ERROR: with_mod_php conflicts with with_mod_php3
 %define       with_mod_php3_zlib      yes
 %endif
 %endif
-%if "%{with_php_gdbm}" == "yes"
+%if "%{with_mod_php_gdbm}" == "yes"
 %undefine     with_gdbm_ndbm
 %define       with_gdbm_ndbm          yes
 %endif
