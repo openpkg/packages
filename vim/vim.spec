@@ -24,7 +24,7 @@
 
 %define       V_vl  6.0
 %define       V_vs  60
-%define       V_pl  3
+%define       V_pl  11
 
 #   package information
 Name:         vim
@@ -47,6 +47,14 @@ Source4:      rc.vim
 Patch0:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.001
 Patch1:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.002
 Patch2:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.003
+Patch3:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.004
+Patch4:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.005
+Patch5:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.006
+Patch6:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.007
+Patch7:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.008
+Patch8:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.009
+Patch9:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.010
+Patch10:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.011
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,9 +78,17 @@ AutoReqProv:  no
     %setup2 -q -T -D -a 2
     %setup3 -q -T -D -a 3
     cd vim%{V_vs}
-    %patch0 -p0
-    %patch1 -p0
-    %patch2 -p0
+    %patch0  -p0
+    %patch1  -p0
+    %patch2  -p0
+    %patch3  -p0
+    %patch4  -p0
+    %patch5  -p0
+    %patch6  -p0
+    %patch7  -p0
+    %patch8  -p0
+    %patch9  -p0
+    %patch10 -p0
 
 %build
     ( cd vim%{V_vs}/src
