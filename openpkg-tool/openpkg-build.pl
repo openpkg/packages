@@ -1342,7 +1342,7 @@ sub dep2target ($$) {
     my($dep, $env) = @_;
     my($name,$op,@vers);
     my($i,$r,$b,$cond,$version);
-    my($t,$tdef);
+    my($t,$tdef,$why);
 
     ($name, $op, $version) = ($dep->{name}, $dep->{op}, $dep->{val});
 
@@ -1370,6 +1370,10 @@ sub dep2target ($$) {
 
     $tdef = undef;
 
+    #
+    # search installed target that matches requirement
+    # use it if we are not upgrading (no -U)
+    #
     if ($i && (@vers = get_versions($i, $cond))) {
         foreach (@vers) {
             $t = $i->{$_}->[0];
@@ -1382,17 +1386,36 @@ sub dep2target ($$) {
             }
         }
     }
+
+    #
+    # search target in current build list that matches requirement
+    # use it if it exists
+    #
     if ($b && (@vers = get_versions($b, $cond))) {
         return ($b->{$vers[0]}->[0], 1);
     }
 
+    #
+    # search target in repository and install it, if it is newer
+    # than corresponding installed versions
+    # avoid repository packages that would install 'new' (i.e.
+    # are not an upgrade of an existing package)
+    #
     $t = chose_source($env, $name, undef, $r, get_versions($r, $cond));
     if ($t) {
-        if (!$tdef || target_better($env, $t, $env->{installed})) {
+        if (!$tdef || (
+            $why = target_better($env, $t, $env->{installed}) &&
+            $why ne 'new'
+            )) {
             return ($t, 0);
         }
     }
 
+    #
+    # if nothing is suitable in repository then fall back to
+    # anything we already have installed but that we skipped
+    # above to look for upgrades.
+    #
     if ($tdef) {
         return ($tdef, 1);
     }
