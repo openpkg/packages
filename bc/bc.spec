@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Algorithm
 License:      GPL
 Version:      1.06
-Release:      20020206
+Release:      20020814
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bc/%{name}-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.gnu.org/gnu/bc/%{name}-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, flex
+BuildPreReq:  OpenPKG, openpkg >= 20020206, flex, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
