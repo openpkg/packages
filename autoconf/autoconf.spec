@@ -24,7 +24,7 @@
 ##
 
 #   version numbers
-%define       V_latest 2.58
+%define       V_latest 2.59
 %define       V_old    2.13
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
 Version:      %{V_latest}
-Release:      20031105
+Release:      20031217
 
 #   list of sources
 Source1:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz
