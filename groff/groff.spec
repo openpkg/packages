@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
-Version:      1.18
-Release:      20020821
+Version:      1.18.1
+Release:      20021008
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
-Patch0:       groff.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +52,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
