@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        System
 License:      MIT/X11-style
-Version:      0.9.4
-Release:      20040203
+Version:      0.9.5
+Release:      20040206
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
 
 %track
     prog uuid = {
-        version   = 0.9.4
+        version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/lib/uuid/
         regex     = uuid-(__VER__)\.tar\.gz
     }
