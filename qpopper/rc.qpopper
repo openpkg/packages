@@ -34,7 +34,7 @@
     fi
     @l_prefix@/sbin/qpopper ${qpopper_bind} -S -f @l_prefix@/etc/qpopper/qpopper.config
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     opServiceEnabled qpopper || exit 0
 
     #   rotate logfile
