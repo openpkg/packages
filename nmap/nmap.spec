@@ -33,10 +33,11 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      3.48
-Release:      20031006
+Release:      20031031
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz
+Patch0:       nmap.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,6 +60,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/local/;%{l_prefix}/;g' \
         -e 's;$LIBS -lnsock;-lnsock $LIBS;g' \
