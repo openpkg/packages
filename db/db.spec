@@ -37,7 +37,11 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20030130
+Release:      20030323
+
+#   package options
+%option       with_compat no
+%option       with_cxx    no
 
 #   list of sources
 Source0:      http://www.sleepycat.com/update/snapshot/db-%{V_version}.tar.gz
@@ -62,15 +66,28 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n db-%{V_version}
-    %patch0 -p0
+    %patch -p0
 
 %build
     cd build_unix
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+%if "%{with_cxx}" == "yes"
+    CXX="%{l_cxx}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+%endif
     ../dist/configure \
         --prefix=%{l_prefix} \
+%if "%{with_compat}" == "yes"
         --enable-compat185 \
+%else
+        --disable-compat185 \
+%endif
+%if "%{with_cxx}" == "yes"
+        --enable-cxx \
+%else
+        --disable-cxx \
+%endif
         --disable-shared
     %{l_make} %{l_mflags -O}
 
@@ -81,9 +98,14 @@ AutoReqProv:  no
           prefix=$RPM_BUILD_ROOT%{l_prefix} \
     )
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/docs
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+%if "%{with_compat}" == "no"
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db_185.h
+%endif
+%if "%{with_cxx}" == "no"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db_cxx.h
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/cxx_*.h
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+%endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
