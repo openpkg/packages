@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Shell
 License:      BSD-style
-Version:      4.2.3
-Release:      20050114
+Version:      4.2.4
+Release:      20050203
 
 #   list of sources
-Source0:      ftp://ftp.zsh.org/pub/zsh/zsh-%{version}.tar.bz2
+Source0:      ftp://ftp.zsh.org/pub/zsh-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
