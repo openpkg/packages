@@ -40,7 +40,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031108
+Release:      20031110
 
 #   list of sources
 Source0:      http://download.sourceforge.net/sourceforge/abiword/abiword-%{V_dist}.tar.gz
@@ -262,7 +262,7 @@ AutoReqProv:  no
         abiword-docs/man/abiword.8 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     %{l_shtool} install -c -m 644 \
-        abiword-docs/Manual/Abiword_Manual.abw \
+        abiword-docs/Manual/en/Abiword_Manual.abw \
         $RPM_BUILD_ROOT%{l_prefix}/share/abiword/docs/
     %{l_shtool} install -c -m 644 \
         abiword-docs/help/* \
