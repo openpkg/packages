@@ -26,24 +26,23 @@
 #   package information
 Name:         geoip
 Summary:      Geographic IP Resolution
-URL:          http://maxmind.com/geoip/
+URL:          http://www.maxmind.com/geoip/
 Vendor:       MaxMind
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
-Version:      1.1.3
+Version:      1.1.4
 Release:      20021230
 
 #   list of sources
 Source0:      http://www.maxmind.com/download/geoip/api/c/GeoIP-%{version}.tar.gz
-Patch0:       geoip.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, zlib
-PreReq:       OpenPKG, openpkg >= 20020206, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20021230, zlib
+PreReq:       OpenPKG, openpkg >= 20021230, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,11 +52,10 @@ AutoReqProv:  no
     IP Network Blocks as keys and countries as values, covering every
     public IP address.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n GeoIP-%{version}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
