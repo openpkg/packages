@@ -38,10 +38,11 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040413
+Release:      20040417
 
 #   list of sources
 Source0:      http://www.xchat.org/files/source/%{V_major}/xchat-%{version}.tar.bz2
+Patch0:       http://xchat.org/files/source/%{V_major}/patches/xc208-fixsocks5.diff
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,6 +69,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p1
 
 %build
     CC="%{l_cc}" \
