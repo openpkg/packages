@@ -624,7 +624,6 @@ EOFEOF
         xml_tag(6, $a, 'SourceRPM'),
         xml_tag(6, $a, 'Arch'),
         xml_tag(6, $a, 'Os'),
-        xml_tag(6, $a, 'BuildRoot'),
         xml_tag(6, $a, 'BuildHost'),
         xml_tag(6, $a, 'BuildSystem'),
         xml_tag(6, $a, 'BuildTime'),
@@ -710,7 +709,6 @@ Vendor %{Vendor}
 Group %{Group}
 Packager %{Packager}
 Prefixes %{Prefixes}
-BuildRoot %{BuildRoot}
 BuildHost %{BuildHost}
 BuildTime %{BuildTime}
 Arch %{Arch}
