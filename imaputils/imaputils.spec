@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      2000
-Release:      20040207
+Release:      20040209
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/mail/imap-utils.tar.Z
@@ -49,12 +49,12 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    The imaputilities is a collection of binaries useful in
+    The IMAP utilities is a collection of binaries useful in
     administrating a IMAP server. Although some work best with the
     University of Washington IMAP server, many of the utilites are
     generic and useful with any IMAP server. The utilities include
-    chkmail, dmail, icat, ifrom, imapcopy, imapxfer, mbxcopy,
-    mbxcreat, mbxcvt, mlock, and tmail.
+    chkmail, dmail, icat, ifrom, imapcopy, imapxfer, mbxcopy, mbxcreat,
+    mbxcvt, mlock, and tmail.
 
 %track
     prog imaputils = {
@@ -66,8 +66,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -c -n imaputils-%{version}
-    %patch -p1
+    %setup -q -c
+    %patch -p0
 
 %build
     CC="%{l_cc}"
@@ -103,8 +103,7 @@ AutoReqProv:  no
           fi
         ) || exit $?
     done
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
