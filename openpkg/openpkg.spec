@@ -130,6 +130,7 @@ BuildRoot:    %{l_buildroot}
 AutoReq:      no
 AutoReqProv:  no
 Provides:     OpenPKG
+Provides:     openpkg = 1.3.1-1.3.1
 
 %description
     This is the bootstrap package for the RPM-based Unix Software
