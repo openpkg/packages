@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.7
-Release:      20040621
+Release:      20040622
 
 #   package options
 %option       with_optimize   yes
@@ -53,9 +53,9 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, perl, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130, xsel
 BuildPreReq:  X11, glib, gtk, png, jpeg, orbit, libiconv
-BuildPreReq:  infozip, zlib, openssl, expat, freetype, xft
+BuildPreReq:  infozip, zlib, openssl, freetype
 PreReq:       X11, glib, gtk, png, jpeg, orbit, libiconv
-PreReq:       infozip, zlib, openssl, expat, freetype, xft
+PreReq:       infozip, zlib, openssl, freetype
 AutoReq:      no
 AutoReqProv:  no
 
