@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      7.12.0
-Release:      20040602
+Release:      20040609
 
 #   list of sources
 Source0:      http://curl.haxx.se/download/curl-%{version}.tar.bz2
@@ -67,7 +67,13 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    echo 'ac_cv_header_openssl_engine_h=no' >config.cache
+    %{l_prefix}/lib/openpkg/shtool subst \
+      -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+      configure
+    ( echo 'ac_cv_header_openssl_engine_h=no'
+      echo 'lt_cv_prog_compiler_c_o_F77=no'
+      echo 'lt_cv_sys_max_cmd_len=100'
+    ) >config.cache
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
