@@ -1293,10 +1293,10 @@ sub unique_map {
     my(%out);
     foreach (@_) {
         foreach (@$_) {
-            $out{$_->{name}} = $_;
+            $out{$_->{value}->{name}} = $_;
         }
     }
-    return %out;
+    return (%out);
 }
 
 #
