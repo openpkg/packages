@@ -30,11 +30,11 @@ URL:          http://sweb.cz/tripie/utils/wmctrl/
 Vendor:       Tomas Styblo
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        X11
 License:      GPL
 Version:      1.07
-Release:      20050129
+Release:      20050216
 
 #   list of sources
 Source0:      http://sweb.cz/tripie/utils/wmctrl/dist/wmctrl-%{version}.tar.gz
