@@ -26,8 +26,8 @@
 #   FIXME: crashes with a segfault on startup under at least FreeBSD 4.x
 
 #   package version
-%define       V_base  0.8.0
-%define       V_snap  20030827
+%define       V_base  0.9.1
+%define       V_snap  20030828
 
 #   package information
 Name:         pgadmin
@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      Artistic
 Version:      %{V_base}.%{V_snap}
-Release:      20030827
+Release:      20030828
 
 #   list of sources
 Source0:      http://www.pgadmin.org/snapshots/src/pgadmin3-src-%{V_snap}.tar.gz
