@@ -298,7 +298,8 @@ for cmd in $cmds; do
                     * )             type="WARNING" ;;
                 esac
                 echo "openpkg:rc:${type}: package \"$s_name\" has unresolved configuration file conflicts" 1>&2
-                echo "openpkg:rc:${type}: indicated by \"*.rpm(new|orig|save)\" files in \"$prefix/etc/$s_name\"" 1>&2
+                echo "openpkg:rc:${type}: indicated by \"*.rpm(new|orig|save)\" files" 1>&2
+                echo "openpkg:rc:${type}: in or below \"$prefix/etc/$s_name\"" 1>&2
                 if [ ".$type" = .ERROR ]; then
                     continue
                 fi
