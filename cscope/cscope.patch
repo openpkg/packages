@@ -1,0 +1,12 @@
+Index: src/egrep.y
+--- src/egrep.y.orig	2002-12-11 15:39:10 +0100
++++ src/egrep.y	2004-10-03 17:08:03 +0200
+@@ -605,7 +605,7 @@
+ 
+ /* FIXME HBB: should export this to a separate file and use
+  * AC_REPLACE_FUNCS() */
+-#if BSD
++#if 0
+ /*LINTLIBRARY*/
+ /*
+  * Set an array of n chars starting at sp to the character c.

@@ -34,10 +34,11 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      15.5
-Release:      20040207
+Release:      20041003
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cscope/cscope-%{version}.tar.gz
+Patch0:       cscope.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
