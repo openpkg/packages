@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v2}
-Release:      20041018
+Release:      20050129
 
 #   package options
 %option       with_utf8            no
@@ -87,7 +87,7 @@ AutoReqProv:  no
     prog sqlite:v3 = {
         version   = %{V_v3}
         url       = http://www.sqlite.org/download.html
-        regex     = sqlite-(__VER__)\.tar\.gz
+        regex     = sqlite-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
