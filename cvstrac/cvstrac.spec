@@ -26,14 +26,14 @@
 #   package information
 Name:         cvstrac
 Summary:      Bug Tracking System for CVS
-URL:          http://www.hwaci.com/sw/cvstrac/
+URL:          http://www.cvstrac.org/
 Vendor:       D. Richard Hipp
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
-Version:      1.1.1
-Release:      20020906
+Version:      1.1.2
+Release:      20021218
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/cvstrac/cvstrac-%{version}.tar.gz
