@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      0.87
-Release:      20041004
+Release:      20041006
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
@@ -51,8 +51,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make, infozip
 PreReq:       OpenPKG, openpkg >= 20040130, X11
-BuildPreReq:  zlib
-PreReq:       zlib
+BuildPreReq:  zlib, expat
+PreReq:       zlib, expat
 AutoReq:      no
 AutoReqProv:  no
 
