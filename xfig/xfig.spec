@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20040920
+Release:      20050224
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/xfig.%{version}.code_only.tar.gz
@@ -102,7 +102,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
     #   install binaries
-    %{l_make} install
+    %{l_make} install INSTALL='%{l_shtool} install'
 
     #   install shell wrapper script
     %{l_shtool} mkdir -f -p -m 755 \
