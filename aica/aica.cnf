@@ -2,7 +2,7 @@
 
 # default certificate store directory
 [general info]
-store_dir =@l_prefix@/var/aica/certs
+store_dir =@l_prefix@/var/aica
 [general info end]
 
 # "aica" configure
@@ -15,10 +15,10 @@ ca_dir  =.
 # default subject DIR
 [subject DN]
 C      =country
-ST     =state
-L      =location
-O      =organization
-OU     =unit
+#ST     =state
+L      =loc
+O      =org
+#OU     =unit
 CN     =test
 EMAIL  =test@localhost
 [subject DN end]

@@ -108,7 +108,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/include/aica \
         $RPM_BUILD_ROOT%{l_prefix}/lib/aica/certs \
         $RPM_BUILD_ROOT%{l_prefix}/lib/aica/templates \
-        $RPM_BUILD_ROOT%{l_prefix}/var/aica/certs \
+        $RPM_BUILD_ROOT%{l_prefix}/var/aica \
         $RPM_BUILD_ROOT%{l_prefix}/share/aica
     %{l_shtool} install -c -s -m 755 \
         aica/aica \
@@ -145,8 +145,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/aica/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/aica/aica.cnf' \
-        '%attr(1777,%{l_musr},%{l_mgrp}) %{l_prefix}/var/aica'
+        '%config %{l_prefix}/etc/aica/aica.cnf'
 
 %files -f files
 
