@@ -51,7 +51,7 @@
 %define       V_data_locations           5.4
 %define       V_data_swap                0.05
 %define       V_data_flow                0.09
-%define       V_data_table               1.42
+%define       V_data_table               1.43
 %define       V_devel_stacktrace         1.11
 %define       V_exception_class          1.19
 %define       V_geography_countries      1.4
@@ -88,7 +88,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041031
+Release:      20041110
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
