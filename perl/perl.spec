@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      Artistic or GPL
 Version:      5.6.1
-Release:      20011201
+Release:      20011228
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/CPAN/src/%{name}-%{version}.tar.gz
@@ -66,6 +66,8 @@ Source26:     http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-0.78.tar.
 Source27:     http://www.cpan.org/modules/by-module/Set/Set-Scalar-1.16.tar.gz
 Source28:     http://www.cpan.org/modules/by-module/Mail/MailTools-1.41.tar.gz
 Source29:     http://www.cpan.org/modules/by-module/Date/Date-Calc-5.0.tar.gz
+Source30:     http://www.cpan.org/modules/by-module/File/File-Tail-0.98.tar.gz
+Source31:     http://www.cpan.org/modules/by-module/Net/Net-Netmask-1.9002.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -184,7 +186,9 @@ AutoReqProv:  no
         Inline-0.43.tar.gz \
         Mail-Sendmail-0.78.tar.gz \
         MailTools-1.41.tar.gz \
-        Date-Calc-5.0.tar.gz; \
+        Date-Calc-5.0.tar.gz \
+        File-Tail-0.98.tar.gz \
+        Net-Netmask-1.9002.tar.gz; \
     do
         %{l_gzip} -dc $RPM_SOURCE_DIR/$mod | %{l_tar} xf -
         dir=`echo "$mod" | sed -e 's;\.tar\.gz$;;'`
