@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      GPL
-Version:      3.3.1
-Release:      20030822
+Version:      3.3.7
+Release:      20031008
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz
-Patch0:       ddd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +55,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1
+    %{l_shtool} subst \
+        -e 's; R\([0-9][, ]\); Re\1;' \
+        ddd/ddd.C
+    %{l_shtool} subst \
+        -e 's;extern char PC\;;/*extern char PC\;*/;g' \
+        termcap/termcap.h
 
 %build
     %{l_shtool} subst \
