@@ -18,8 +18,8 @@
 %status -u @l_susr@ -o
     postfix_usable="no"
     postfix_active="no"
-    @l_prefix@/sbin/postfix check 2>&1 >/dev/null && postfix_usable="yes"
-    @l_prefix@/libexec/postfix/master -t 2>&1 >/dev/null || postfix_active="yes"
+    @l_prefix@/sbin/postfix check >/dev/null 2>&1 && postfix_usable="yes"
+    @l_prefix@/libexec/postfix/master -t >/dev/null 2>&1 || postfix_active="yes"
     echo "postfix_enable=\"$postfix_enable\""
     echo "postfix_usable=\"$postfix_usable\""
     echo "postfix_active=\"$postfix_active\""
