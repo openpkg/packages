@@ -38,7 +38,6 @@ Release:      20041206
 
 #   list of sources
 Source0:      http://www.zlib.net/zlib-%{version}.tar.gz
-Patch0:       zlib.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,7 +68,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
