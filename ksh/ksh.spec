@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_pkg   20041225
-%define       V_ksh   2004-12-25
-%define       V_init  2004-12-25
+%define       V_pkg   20050202
+%define       V_ksh   2005-02-02
+%define       V_init  2005-02-02
 
 #   package information
 Name:         ksh
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Shell
 License:      CPL
 Version:      %{V_pkg}
-Release:      20050101
+Release:      20050203
 
 #   list of sources
 #   (downloadable via username "I accept www.opensource.org/licenses/cpl" and password "." only)
