@@ -65,3 +65,13 @@
  	}
  	else if (p->kill_how == kill_always) {
  	    kill(p->pid, SIGKILL);
+--- apache_1.3.28/src/main/util_script.c.orig	Mon Jul 28 17:13:56 2003
++++ apache_1.3.28/src/main/util_script.c	Tue Jul 29 15:55:27 2003
+@@ -246,6 +246,7 @@
+ 	}
+     }
+ 
++    if (!(env_path = ap_pstrdup(r->pool, ap_table_get(r->subprocess_env, "PATH"))))
+     if (!(env_path = ap_pstrdup(r->pool, getenv("PATH")))) {
+ 	env_path = DEFAULT_PATH;
+     }

@@ -798,6 +798,7 @@ AutoReqProv:  no
           --enable-suexec \
           --suexec-caller=%{with_suexec_caller} \
           --suexec-userdir=%{with_suexec_userdir} \
+          --suexec-logfile=%{l_prefix}/var/apache/log/suexec.log \
 %endif
           --enable-module=most \
           --with-perl=%{l_prefix}/bin/perl \
