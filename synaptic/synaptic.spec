@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
-Version:      0.48.1
-Release:      20040406
+Version:      0.48.2
+Release:      20040409
 
 #   list of sources
-Source0:      http://savannah.nongnu.org/download/synaptic/synaptic.pkg/%{version}/synaptic-%{version}.tar.gz
+Source0:      http://savannah.nongnu.org/download/synaptic/synaptic-%{version}.tar.gz
 Patch0:       synaptic.patch
 
 #   build information
