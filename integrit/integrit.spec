@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20020908
+Release:      20020909
 
 #   list of sources
 Source0:      http://unc.dl.sourceforge.net/sourceforge/integrit/integrit-%{version}.tar.gz
@@ -73,7 +73,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n integrit-%{V_major}
-    %patch0 -p1
+    %patch -p1
 
 %build
     CC="%{l_cc}" \
@@ -81,12 +81,23 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} utils
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    cd ./doc/
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+    cd ../utils/
+    %{l_make} %{l_mflags} install \
+        prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+    cd ../
+    %{l_shtool} install -c -m 644 \
+        integrit $RPM_BUILD_ROOT%{l_prefix}/sbin/
+
+    #   install a default configuration
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/integrit \
         $RPM_BUILD_ROOT%{l_prefix}/share/integrit
@@ -94,7 +105,12 @@ AutoReqProv:  no
         %{SOURCE integrit.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/integrit/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+
+    #   strip binaries
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+
+    #   determine files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/integrit/*'
