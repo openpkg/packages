@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030306
+Release:      20030312
 
 #   package options
 %option       with_tls       no
@@ -287,7 +287,7 @@ Conflicts:    sendmail, ssmtp, exim
         #   generate initial configuration
         (cd $RPM_INSTALL_PREFIX/etc/postfix; %{l_make} all >/dev/null 2>&1 || true)
     elif [ $1 -gt 1 ]; then
-        #   re-genersate configuration
+        #   re-generate configuration
         (cd $RPM_INSTALL_PREFIX/etc/postfix; %{l_make} clean all >/dev/null 2>&1 || true)
         #   re-load daemon
         $RPM_INSTALL_PREFIX/etc/rc postfix reload >/dev/null 2>&1 || true
