@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030627
+Release:      20030701
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -186,6 +186,7 @@ Source22:     apache.vhost
 Source23:     apache.pl
 Source24:     rc.apache
 Patch0:       apache.patch
+Patch1:       php.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -312,7 +313,7 @@ AutoReqProv:  no
 %prep
     #   unpack Apache distribution
     %setup0 -q -c
-    %patch -p0
+    %patch0 -p0
 
     #   unpack optional extension modules
 %if "%{with_mod_ssl}" == "yes"
@@ -323,6 +324,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php}" == "yes"
     %setup3 -q -T -D -a 3
+    %patch1 -p0
 %endif
 %if "%{with_mod_dav}" == "yes"
     %setup4 -q -T -D -a 4

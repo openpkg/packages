@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PHP
 Version:      4.3.2
-Release:      20030627
+Release:      20030701
 
 #   package options (analog to apache.spec)
 %option       with_calendar      no
@@ -79,6 +79,7 @@ Release:      20030627
 
 #   list of sources
 Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
+Patch0:       php.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -165,6 +166,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p1
 
 %build
     cflags="%{l_cflags -O}"
