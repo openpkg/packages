@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      2.2.10
-Release:      20041104
+Version:      2.2.11
+Release:      20050305
 
 #   list of sources
 Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz
