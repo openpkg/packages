@@ -37,6 +37,7 @@
 %define       V_object_realize_later     0.10
 %define       V_class_container          0.08
 %define       V_cache_cache              1.01
+%define       V_startup                  0.103
 
 #   package information
 Name:         perl-util
@@ -47,8 +48,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030130
-Release:      20030130
+Version:      20030207
+Release:      20030207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
@@ -64,6 +65,7 @@ Source9:      http://www.cpan.org/modules/by-module/Exception/Exception-Class-%{
 Source10:     http://www.cpan.org/modules/by-module/Object/Object-Realize-Later-%{V_object_realize_later}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/Class/Class-Container-%{V_class_container}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/Cache/Cache-Cache-%{V_cache_cache}.tar.gz
+Source13:     http://www.cpan.org/authors/id/M/MS/MSCHWARTZ/Startup-%{V_startup}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -88,6 +90,7 @@ AutoReqProv:  no
     - Object::Realize::Later (%{V_object_realize_later})
     - Class::Container (%{V_class_container})
     - Cache::Cache (%{V_cache_cache})
+    - Startup (%{V_startup})
 
 %prep
     %setup0  -q -c
@@ -103,6 +106,7 @@ AutoReqProv:  no
     %setup10 -q -T -D -a 10
     %setup11 -q -T -D -a 11
     %setup12 -q -T -D -a 12
+    %setup13 -q -T -D -a 13
 
 %build
 
@@ -124,6 +128,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE10}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE11}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE13}
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
