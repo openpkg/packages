@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      ASF
-Version:      2.0.52
-Release:      20040928
+Version:      2.0.53
+Release:      20050208
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -47,6 +47,8 @@ Release:      20040928
 %option       with_mod_dav              no
 %option       with_mod_ldap             no
 %option       with_mod_proxy            no
+%option       with_mod_filecache        no
+%option       with_shared_core          no
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
@@ -151,6 +153,13 @@ Conflicts:    apache
         --enable-proxy-http \
         --enable-proxy-ftp \
 %endif
+%if "%{with_mod_filecache}" == "yes"
+        --enable-file-cache \
+%endif
+%if "%{with_shared_core}" == "yes"
+        --enable-so \
+%endif
+        --enable-speling \
         --enable-rewrite \
         --enable-headers \
         --enable-info \
