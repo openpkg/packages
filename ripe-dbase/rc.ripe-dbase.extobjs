@@ -5,11 +5,6 @@
 
 %config
     ripe_dbase_enable="$openpkg_rc_def"
-    ripe_dbase_log_prolog="true"
-    ripe_dbase_log_epilog="true"
-    ripe_dbase_log_numfiles="10"
-    ripe_dbase_log_minsize="1M"
-    ripe_dbase_log_complevel="9"
 
 %common
     ripe_dbase_pidfile="@l_prefix@/var/ripe-dbase/whois_rip.pid"
@@ -53,15 +48,4 @@
     rcService ripe-dbase enable yes || exit 0
     rcService ripe-dbase active no  && exit 0
     rc ripe-dbase stop start
-
-%daily -u @l_susr@
-    rcService ripe-dbase enable yes || exit 0
-
-    #   rotate logfile
-    shtool rotate -f \
-        -n ${ripe_dbase_log_numfiles} -s ${ripe_dbase_log_minsize} -d \
-        -z ${ripe_dbase_log_complevel} -m 644 -o @l_susr@ -g @l_sgrp@ \
-        -P "${ripe_dbase_log_prolog}" \
-        -E "${ripe_dbase_log_epilog} && rc ripe_dbase restart" \
-        @l_prefix@/var/ripe-dbase/log/whois_rip.err.log
 
