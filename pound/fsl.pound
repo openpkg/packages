@@ -1,0 +1,16 @@
+##
+##  fsl.pound -- OSSP fsl configuration for Pound
+##
+
+ident (pound)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/pound/pound.log",
+            append=1, perm=0644
+        )
+    }
+};
+
