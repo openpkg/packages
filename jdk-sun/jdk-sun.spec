@@ -25,9 +25,9 @@
 %define       V_release 1.3
 
 %if "%{V_release}" == "1.3"
-%define       V_sunjava 1_3_1_02
-%define       V_filesys 1.3.1_02
-%define       V_openpkg 1.3.1.02
+%define       V_sunjava 1_3_1_04
+%define       V_filesys 1.3.1_04
+%define       V_openpkg 1.3.1.04
 %endif
 
 #   package information
@@ -40,11 +40,11 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20020606
+Release:      20020703
 
 #   list of sources
-Source0:      j2sdk-%{V_sunjava}-linux-i386.bin
-Source1:      j2sdk-%{V_sunjava}-solsparc.sh
+Source0:      j2sdk-%{V_sunjava}-linux-i586.bin
+Source1:      j2sdk-%{V_sunjava}-solaris-sparc.sh
 Source2:      rc.jdk-sun
 Source3:      jdk-sun.patch
 
@@ -74,11 +74,11 @@ Provides:     JDK
     pkgdir=%{V_filesys}
     case "%{l_target}" in
         ix86-linux2.[2-5]* | ix86-freebsd4* )
-            pkgfile="j2sdk-%{V_sunjava}-linux-i386.bin"
+            pkgfile="j2sdk-%{V_sunjava}-linux-i586.bin"
             pkgdir="jdk%{V_filesys}"
             ;;
         sparc64-solaris2.[6-9]*)
-            pkgfile="j2sdk-%{V_sunjava}-solsparc.sh"
+            pkgfile="j2sdk-%{V_sunjava}-solaris-sparc.sh"
             pkgdir="j2sdk%{V_sunjava}"
             ;;
     esac
