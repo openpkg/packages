@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        FTP
 License:      Artistic
 Version:      0.5.1
-Release:      20030223
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://ftp.wxftp.seul.org/pub/wxftp/axyftp-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.wxftp.seul.org/pub/wxftp/axyftp-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gtk
-PreReq:       OpenPKG, openpkg >= 20020206, gtk
+BuildPreReq:  OpenPKG, openpkg >= 20030708, gtk
+PreReq:       OpenPKG, openpkg >= 20030708, gtk
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="-I%{l_prefix}/include" \
+    CPPFLAGS="%{l_cppflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-gui=gtk \
