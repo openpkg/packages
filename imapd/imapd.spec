@@ -33,11 +33,12 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      2.1.15
-Release:      20030922
+Release:      20031014
 
 #   package options
 %option       with_fsl    yes
 %option       with_vhost  no
+%option       with_group  no
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
@@ -47,6 +48,7 @@ Source3:      imapd.conf
 Source4:      fsl.imapd
 Patch0:       imapd.patch
 Patch1:       imapd.patch.vhost
+Patch2:       imapd.patch.group
 
 #   build information
 Prefix:       %{l_prefix}
@@ -75,6 +77,12 @@ AutoReqProv:  no
     %patch0 -p0
 %if "%{with_vhost}" == "yes"
     %patch1 -p0
+%endif
+%if "%{with_group}" == "yes"
+    %patch2 -p0
+    %{l_shtool} subst \
+        -e 's;/etc/imapd\.group;%{l_prefix}/etc/imapd/imapd.group;' \
+        lib/auth_unix.c
 %endif
     %{l_shtool} subst \
         -e 's;-L/usr/local/lib;;g' \
