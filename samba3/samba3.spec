@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      3.0.4
-Release:      20040628
+Release:      20040630
 
 #   package options
 %option       with_pam  no
