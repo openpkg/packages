@@ -17,8 +17,8 @@ Index: Makefile
  #CC	= gcc
  CFLAGS	= $(DEFS) -g
 Index: editline.c
---- editline.c.orig	1997-05-22 20:13:00.000000000 +0200
-+++ editline.c	2004-02-01 11:23:28.000000000 +0100
+--- editline.c.orig	1997-05-22 20:13:00 +0200
++++ editline.c	2005-01-24 15:40:37 +0100
 @@ -5,6 +5,7 @@
  #include "editline.h"
  #include <signal.h>
@@ -27,3 +27,18 @@ Index: editline.c
  
  /*
  **  Manifest constants.
+@@ -104,14 +105,6 @@
+ **  Declarations.
+ */
+ STATIC CHAR	*editinput();
+-extern int	read();
+-extern int	write();
+-#if	defined(USE_TERMCAP)
+-extern char	*getenv();
+-extern char	*tgetstr();
+-extern int	tgetent();
+-extern int	tgetnum();
+-#endif	/* defined(USE_TERMCAP) */
+ 
+ /*
+ **  TTY input/output functions.
