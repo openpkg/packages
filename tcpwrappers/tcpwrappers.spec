@@ -34,7 +34,10 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      7.6k
-Release:      20040207
+Release:      20040401
+
+#   package options
+%option       with_private_namespace  no
 
 #   list of sources
 Source0:      http://www.web-insights.net/socket_wrappers/socket_wrappers-%{version}.tar.gz
@@ -90,6 +93,9 @@ AutoReqProv:  no
     esac
     %{l_make} %{l_mflags} \
         $platform \
+%if "%{with_private_namespace}" != "yes"
+        NAMESPACE="" \
+%endif
         CC="%{l_cc} %{l_cflags -O}"
 
 %install
