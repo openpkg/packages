@@ -71,6 +71,7 @@ Release:      20031127
 #   package options (suphp related)
 %option       with_suphp                no
 %option       with_suphp_caller         %{l_nusr}
+%option       with_suphp_phpcgi         %{l_prefix}/cgi/php
 
 #   package options (additionally used Apache modules; can be enabled without thinking)
 %option       with_mod_ssl              no
@@ -843,7 +844,7 @@ AutoReqProv:  no
           --prefix=%{l_prefix} \
           --with-apxs="" \
           --with-apache-user=%{with_suphp_caller} \
-          --with-php=%{l_prefix}/cgi/php \
+          --with-php=%{with_suphp_phpcgi} \
           --with-logfile=%{l_prefix}/var/apache/log/suphp.log
       %{l_make} %{l_mflags -O}
     ) || exit $?
@@ -1010,6 +1011,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/php.ini
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/php
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/php/build
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/lib/php >/dev/null 2>&1 || true
 %endif
 
     #   optionally install suPHP wrapper binary
