@@ -432,7 +432,10 @@ Provides:     OpenPKG
 
     #   build cURL tool
     ( cd curl-%{V_curl}
-      echo 'ac_cv_header_openssl_engine_h=no' >config.cache
+      ( echo 'ac_cv_header_openssl_engine_h=no'
+        echo 'lt_cv_prog_compiler_c_o_F77=no'
+        echo 'lt_cv_sys_max_cmd_len=100'
+      ) >config.cache
       CC="${l_cc}" \
       CFLAGS="-I`pwd`/../zlib-%{V_zlib}" \
       CPPFLAGS="-I`pwd`/../zlib-%{V_zlib}" \

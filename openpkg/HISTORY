@@ -2,6 +2,7 @@
 2003
 ====
 
+20030805 trick cURL to skip some useless F77 autoconf checks to get it working under NetBSD again
 20030805 allow variables with other characters than A-Z (e.g. LD_LIBRARY_PATH) to be set in %env, too.
 20030730 add entry to /etc/shells only if /etc/shells already exists at all
 20030729 aux.wrap{src,bin}.sh: exit immediately if uudecode cannot be found
