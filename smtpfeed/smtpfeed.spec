@@ -65,6 +65,7 @@ AutoReqProv:  no
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1
+    %{l_shtool} subst -e 's/port program \[argv0 argv1/port argv0 \[argv1 argv2/' smtpfeedd/smtpfeedd.c
     %{l_shtool} subst \
         -e 's;5\.8;5.[89];g' \
         smtpfeed-%{version}/configure
