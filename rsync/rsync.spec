@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      2.6.1
-Release:      20040429
+Release:      20040430
 
 #   package options
 %option       with_timelimit  no
