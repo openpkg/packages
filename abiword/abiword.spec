@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.1.0
-%define       V_dist 2.1.0
+%define       V_opkg 2.1.1
+%define       V_dist 2.1.1
 
 #   package information
 Name:         abiword
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040207
+Release:      20040406
 
 #   list of sources
 Source0:      http://download.sourceforge.net/sourceforge/abiword/abiword-%{V_dist}.tar.gz
@@ -139,13 +139,13 @@ AutoReqProv:  no
         abi/src/af/xap/unix/gnome/xap_UnixGnomeDlg_About.cpp \
         abi/src/af/xap/unix/xap_UnixFrameImpl.cpp
     %{l_shtool} subst \
-        -e 's;AbiWord.*\(/plugins\);abiword\1;' \
+        -e 's;AbiWord\(/plugins\);abiword\1;' \
         abi/src/af/xap/unix/xap_UnixDlg_PluginManager.cpp \
         abi/src/wp/ap/unix/ap_UnixApp.cpp \
         abi/src/wp/ap/unix/GNUmakefile.in \
         abi/src/wp/ap/unix/Makefile
     %{l_shtool} subst \
-        -e 's;AbiWord.*\(/help\);abiword\1;' \
+        -e 's;AbiWord\(/help\);abiword\1;' \
         abi/src/af/xap/unix/xap_UnixDialogHelper.cpp \
         abi/src/af/xap/win/xap_Win32DialogBase.cpp \
         abi/src/af/xap/win/xap_Win32Dlg_FontChooser.cpp \
@@ -153,62 +153,7 @@ AutoReqProv:  no
         abi/src/wp/ap/xp/ap_EditMethods.cpp
     %{l_shtool} subst \
         -e 's;/@PACKAGE@;;' \
-        abi/src/af/ev/qnx/GNUmakefile.in \
-        abi/src/af/ev/unix/GNUmakefile.in \
-        abi/src/af/ev/xp/GNUmakefile.in \
-        abi/src/af/ev/GNUmakefile.in \
-        abi/src/af/gr/qnx/GNUmakefile.in \
-        abi/src/af/gr/unix/GNUmakefile.in \
-        abi/src/af/gr/xp/GNUmakefile.in \
-        abi/src/af/gr/GNUmakefile.in \
-        abi/src/af/util/qnx/GNUmakefile.in \
-        abi/src/af/util/unix/GNUmakefile.in \
-        abi/src/af/util/xp/GNUmakefile.in \
-        abi/src/af/util/GNUmakefile.in \
-        abi/src/af/xap/qnx/GNUmakefile.in \
-        abi/src/af/xap/unix/gnome/GNUmakefile.in \
-        abi/src/af/xap/unix/GNUmakefile.in \
-        abi/src/af/xap/xp/GNUmakefile.in \
-        abi/src/af/xap/GNUmakefile.in \
-        abi/src/af/GNUmakefile.in \
-        abi/src/bindings/perl/GNUmakefile.in \
-        abi/src/bindings/GNUmakefile.in \
-        abi/src/other/GNUmakefile.in \
-        abi/src/other/spell/xp/GNUmakefile.in \
-        abi/src/other/spell/GNUmakefile.in \
-        abi/src/other/ttftool/unix/GNUmakefile.in \
-        abi/src/other/ttftool/GNUmakefile.in \
-        abi/src/text/fmt/xp/GNUmakefile.in \
-        abi/src/text/fmt/GNUmakefile.in \
-        abi/src/text/ptbl/xp/GNUmakefile.in \
-        abi/src/text/ptbl/GNUmakefile.in \
-        abi/src/text/GNUmakefile.in \
-        abi/src/tools/cdump/qnx/GNUmakefile.in \
-        abi/src/tools/cdump/xp/GNUmakefile.in \
-        abi/src/tools/cdump/GNUmakefile.in \
-        abi/src/tools/pfa2afm/unix/GNUmakefile.in \
-        abi/src/tools/pfa2afm/GNUmakefile.in \
-        abi/src/tools/scripts/unix/GNUmakefile.in \
-        abi/src/tools/scripts/GNUmakefile.in \
-        abi/src/tools/GNUmakefile.in \
-        abi/src/tools/ttftool/unix/GNUmakefile.in \
-        abi/src/tools/ttftool/GNUmakefile.in \
-        abi/src/wp/ap/qnx/GNUmakefile.in \
-        abi/src/wp/ap/unix/gnome/GNUmakefile.in \
-        abi/src/wp/ap/unix/GNUmakefile.in \
-        abi/src/wp/ap/xp/GNUmakefile.in \
-        abi/src/wp/ap/GNUmakefile.in \
-        abi/src/wp/main/qnx/GNUmakefile.in \
-        abi/src/wp/main/unix/GNUmakefile.in \
-        abi/src/wp/main/xp/GNUmakefile.in \
-        abi/src/wp/main/GNUmakefile.in \
-        abi/src/wp/impexp/qnx/GNUmakefile.in \
-        abi/src/wp/impexp/unix/GNUmakefile.in \
-        abi/src/wp/impexp/xp/GNUmakefile.in \
-        abi/src/wp/impexp/GNUmakefile.in \
-        abi/src/wp/GNUmakefile.in \
-        abi/src/GNUmakefile.in \
-        abi/GNUmakefile.in
+        `find . -name "GNUmakefile.in" -print`
 
 %build
     #   calculate X11 paths in advance
@@ -262,7 +207,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/abiword/templates \
         $RPM_BUILD_ROOT%{l_prefix}/share/abiword/icons
     %{l_shtool} install -c -s -m 755 \
-        build/src/wp/main/unix/AbiWord-2.0 \
+        build/src/wp/main/unix/AbiWord-2.2 \
         $RPM_BUILD_ROOT%{l_prefix}/bin/abiword
     %{l_shtool} install -c -m 644 \
         abiword-docs/man/abiword.8 \
@@ -270,7 +215,6 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         abiword-docs/Manual/en/Abiword_Manual.abw \
         $RPM_BUILD_ROOT%{l_prefix}/share/abiword/docs/
-    cp -rf abiword-docs/help $RPM_BUILD_ROOT%{l_prefix}/share/abiword/
     %{l_shtool} install -c -m 644 \
         abi/src/af/xap/unix/*.glade \
         abi/src/wp/ap/unix/*.glade \
