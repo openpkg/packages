@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
-Version:      0.20.4
-Release:      20020810
+Version:      0.20.5
+Release:      20020912
 
 #   list of sources
 Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz
@@ -66,6 +66,7 @@ AutoReqProv:  no
         --without-included-neon \
         --with-neon=%{l_prefix} \
         --with-ssl=%{l_prefix}
+    %{l_shtool} subst -e 's;\(lib/getopt1\.o\);\1 lib/getopt.o;' Makefile
     %{l_make} %{l_mflags -O}
 
 %install
