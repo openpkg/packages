@@ -32,15 +32,14 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Filesystem
 License:      GPL
-Version:      2.5.2
-Release:      20020213
+Version:      2.5.4
+Release:      20020314
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
-Source1:      rsyncd.conf
-Source2:      rsyncd.motd
-Source3:      rc.rsyncd
-Patch0:       rsync.patch-zlib
+Source1:      rsync.conf
+Source2:      rsync.motd
+Source3:      rc.rsync
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,7 +60,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -77,28 +75,30 @@ AutoReqProv:  no
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    mv $RPM_BUILD_ROOT%{l_prefix}/man/man5/rsyncd.conf.5 \
+       $RPM_BUILD_ROOT%{l_prefix}/man/man5/rsync.conf.5
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rsync
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_nusr@;%{l_nusr};g' \
         -e 's;@l_ngrp@;%{l_ngrp};g' \
         -e 's;@version@;%{version};g' \
-        %{SOURCE rsyncd.conf} \
-        %{SOURCE rsyncd.motd} \
+        %{SOURCE rsync.conf} \
+        %{SOURCE rsync.motd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rsync/
     %{l_shtool} install -c -m 644 /dev/null \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rsync/rsyncd.passwd
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rsync/rsync.passwd
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_musr@;%{l_musr};g' \
         -e 's;@l_mgrp@;%{l_mgrp};g' \
-        %{SOURCE rc.rsyncd} \
+        %{SOURCE rc.rsync} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/rsync
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/rsync/rsyncd.*'
+        '%config %{l_prefix}/etc/rsync/rsync.*'
 
 %files -f files
 
