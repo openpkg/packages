@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      MIT/X11-style
-Version:      1.0.5
-Release:      20030131
+Version:      1.1.0
+Release:      20031110
 
 #   package options
 %option       with_ex  no
