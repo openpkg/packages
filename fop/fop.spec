@@ -37,6 +37,7 @@ Release:      20021110
 
 #   list of sources
 Source0:      http://xml.apache.org/dist/fop/fop-%{version}-bin.tar.gz
+Source1:      fop.sh
 
 #   build information
 Prefix:       %{l_prefix}
