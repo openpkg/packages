@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      MIT-style
-Version:      0.40
-Release:      20030714
+Version:      0.41
+Release:      20030716
 
 #   package options
 %option       with_fsl  yes
@@ -66,36 +66,50 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+
+    #   add some missing $(DESTDIR) occurrences
     %{l_shtool} subst \
         -e 's;mkdir -p .*\(${dhcplocalstate_clientdir}\);%{l_shtool} mkdir -p $(DESTDIR)\1;' \
+        -e 's; \(${dhcplocalstate_serverdir}\); $(DESTDIR)\1;' \
         src/Makefile.in
-    #   API was renamed inconsistently
+
+    #   fix inconsistently renamed API
     %{l_shtool} subst \
         -e 's;FATAL_ERROR;FATAL_MESSAGE;g' \
         src/dhcp-daemon.c
 
 %build
+    #   configure package
+    defs=""
     case "%{l_target}" in
-    *linux2.2) defs=" -DNEED_IN_ADDR_T" ;;
-    *)         defs=""                  ;;
+        *linux2.2 ) defs=" -DNEED_IN_ADDR_T" ;;
     esac
-
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}$defs" \
-    LDFLAGS="%{l_fsl_ldflags}" \
+    LDFLAGS="-L. %{l_fsl_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-libdnet-prefix=%{l_prefix} \
         --with-libpcap-prefix=%{l_prefix} \
         --disable-shared
-    %{l_shtool} subst -e 's;^LIBS.*=.*;LIBS=%{l_fsl_libs};' src/Makefile
+    %{l_shtool} subst \
+        -e 's;^LIBS.*=.*;LIBS=%{l_fsl_libs};' \
+        src/Makefile
+
+    #   build package
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   install package
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/dhcp-agent
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   post-adjust installation
+    mv  $RPM_BUILD_ROOT%{l_prefix}/etc/dhcp-agent/dhcp-server/lease.conf.example \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/dhcp-agent/dhcp-server/lease.conf
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   install run-command script

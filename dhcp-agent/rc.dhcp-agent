@@ -11,6 +11,14 @@
     dhcp_agent_log_minsize="1M"
     dhcp_agent_log_complevel="9"
 
+%start
+    opServiceEnabled dhcp_agent || exit 0
+    #   FIXME: missing operation
+
+%stop
+    opServiceEnabled dhcp_agent || exit 0
+    #   FIXME: missing operation
+
 %daily -u @l_susr@
     opServiceEnabled dhcp_agent || exit 0
 
