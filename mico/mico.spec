@@ -111,23 +111,15 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
 %if "%{with_ssl}" == "yes"
         --with-ssl=%{l_prefix} \
-%else
-        --with-ssl=no \
 %endif
 %if "%{with_qt}" == "yes"
         --with-qt=%{l_prefix} \
-%else
-        --with-qt=no \
 %endif
 %if "%{with_gtk}" == "yes"
         --with-gtk=%{l_prefix} \
-%else
-        --with-gtk=no \
 %endif
 %if "%{with_tcl}" == "yes"
         --with-tcl=%{l_prefix} \
-%else
-        --with-tcl=no \
 %endif
         --disable-mini-stl \
         --disable-shared
