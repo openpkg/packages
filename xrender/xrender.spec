@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_render  0.8
-%define       V_xrender 0.8.3
+%define       V_xrender 0.8.4
 
 #   package information
 Name:         xrender
@@ -37,11 +37,11 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_xrender}
-Release:      20040920
+Release:      20050405
 
 #   list of sources
-Source0:      http://freedesktop.org/software/fontconfig/releases/render-%{V_render}.tar.gz
-Source1:      http://freedesktop.org/software/fontconfig/releases/xrender-%{V_xrender}.tar.gz
+Source0:      http://freedesktop.org/~ajax/xlibs-release/renderext-%{V_render}.tar.bz2
+Source1:      http://freedesktop.org/~ajax/xlibs-release/libXrender-%{V_xrender}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,15 +55,15 @@ AutoReqProv:  no
     Xrender is an X-Windows extension library for rendering objects.
 
 %track
-    prog xrender:render = {
+    prog xrender:renderext = {
         version   = %{V_render}
-        url       = http://freedesktop.org/software/fontconfig/releases/
-        regex     = \brender-(__VER__)\.tar\.gz
+        url       = http://freedesktop.org/~ajax/xlibs-release/
+        regex     = \brenderext-(__VER__)\.tar\.(gz|bz2)
     }
     prog xrender:xrender = {
-        version   = %{version}
-        url       = http://freedesktop.org/software/fontconfig/releases/
-        regex     = xrender-(__VER__)\.tar\.gz
+        version   = %{V_xrender}
+        url       = http://freedesktop.org/~ajax/xlibs-release/
+        regex     = libXrender-(__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
@@ -71,7 +71,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
 
 %build
-    ( cd render-%{V_render}
+    ( cd renderext-%{V_render}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
@@ -86,7 +86,7 @@ AutoReqProv:  no
       %{l_shtool} mkdir -f -p -m 755 X11/extensions
       %{l_shtool} mkln -s *.h X11/extensions/
     ) || exit $?
-    ( cd xrender-%{V_xrender}
+    ( cd libXrender-%{V_xrender}
       PKG_CONFIG_PATH="`pwd`/../render-%{V_render}" \
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
@@ -103,10 +103,10 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd render-%{V_render}
+    ( cd renderext-%{V_render}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
-    ( cd xrender-%{V_xrender}
+    ( cd libXrender-%{V_xrender}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
