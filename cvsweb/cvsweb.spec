@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      BSD
 Version:      3.0.1
-Release:      20040508
+Release:      20040708
 
 #   list of sources
 Source0:      http://people.freebsd.org/~scop/cvsweb/cvsweb-%{version}.tar.gz
@@ -43,7 +43,7 @@ Source0:      http://people.freebsd.org/~scop/cvsweb/cvsweb-%{version}.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, rcs, perl, cvs, gzip, tar, infozip
+PreReq:       OpenPKG, openpkg >= 20040130, rcs, perl, perl-sys, cvs, gzip, tar, infozip
 AutoReq:      no
 AutoReqProv:  no
 
