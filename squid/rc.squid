@@ -8,7 +8,7 @@
 
 %start -p 200 -u root
     opServiceEnabled squid || exit 0
-    @l_prefix@/bin/squid -D
+    @l_prefix@/sbin/squid -D
 
 %stop -p 200 -u root
     opServiceEnabled squid || exit 0
@@ -18,7 +18,7 @@
     opServiceEnabled squid || exit 0
     kill -TERM `cat @l_prefix@/var/squid/logs/squid.pid`
     sleep 2
-    @l_prefix@/bin/squid -D
+    @l_prefix@/sbin/squid -D
 
 %reload -u root
     opServiceEnabled squid || exit 0
