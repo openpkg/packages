@@ -44,6 +44,7 @@ Release:      20050204
 
 #   list of sources
 Source0:      http://cairographics.org/snapshots/cairo-%{version}.tar.gz
+Patch0:       cairo.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -88,6 +89,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
