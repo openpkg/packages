@@ -45,7 +45,7 @@ Distribution: OpenPKG [BASE]
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20021002
+Release:      20021211
 
 #   list of sources
 Source0:      http://www.cvshome.org/files/19/10/cvs-%{V_cvs}.tar.gz
@@ -94,8 +94,10 @@ AutoReqProv:  no
 
 %prep
     %setup0 -q -c
-    %patch0 -p0
     %setup1 -q -T -D -a 1
+    ( cd cvs-%{V_cvs}
+      %patch0 -p0
+    )
 %if "%{with_rse_patches}" == "yes"
     ( cd cvs-%{V_cvs}
       cat %{SOURCE cvs.patches.rse} |\
