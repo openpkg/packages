@@ -30,11 +30,11 @@ URL:          http://www.lichteblau.com/src.html
 Vendor:       David Lichteblau
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      1.1
-Release:      20040203
+Release:      20040206
 
 #   list of sources
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
