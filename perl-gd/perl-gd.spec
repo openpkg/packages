@@ -34,7 +34,7 @@
 %define       V_chart          2.3
 %define       V_chartthreed    0.01
 %define       V_chartplot      0.11
-%define       V_imagetimeline  0.09
+%define       V_imagetimeline  0.11
 
 #   package information
 Name:         perl-gd
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040224
+Release:      20040226
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz
