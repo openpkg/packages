@@ -24,10 +24,10 @@
 ##
 
 #   package version
-%define       V_whole     1.0
+%define       V_whole     1.0.1
 %define       V_libao     0.8.4
-%define       V_libogg    1.0
-%define       V_libvorbis 1.0
+%define       V_libogg    1.1
+%define       V_libvorbis 1.0.1
 
 #   package information
 Name:         vorbis-libs
@@ -39,7 +39,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      LGPL
 Version:      %{V_whole}
-Release:      20031018
+Release:      20031121
 
 #   list of sources
 Source0:      http://www.xiph.org/ao/src/libao-%{V_libao}.tar.gz
