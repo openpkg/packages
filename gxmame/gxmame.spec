@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist  0.35beta1
+%define       V_opkg  0.35b1
+
 #   package information
 Name:         gxmame
 Summary:      Gtk Frontend for X-MAME
@@ -33,12 +37,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Games
 License:      GPL
-Version:      0.34b
-Release:      20041106
+Version:      %{V_opkg}
+Release:      20050210
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/gxmame/gxmame-%{version}.tar.gz
-Patch0:       gxmame.patch
+Source0:      http://osdn.dl.sourceforge.net/gxmame/gxmame-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,14 +60,13 @@ AutoReqProv:  no
 
 %track
     prog gxmame = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/gxmame/
         regex     = gxmame-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
-    %patch -p0
+    %setup -q -n gxmame-%{V_dist}
 
 %build
     CC="%{l_cc}" \
