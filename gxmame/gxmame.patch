@@ -1,13 +1,14 @@
---- src/options.c.old	2003-06-08 20:48:37.000000000 +0200
-+++ src/options.c	2003-10-09 20:51:45.000000000 +0200
+Index: src/options.c
+--- src/options.c.orig	2003-06-08 20:48:37.000000000 +0200
++++ src/options.c	2003-10-26 19:49:01.000000000 +0100
 @@ -6555,8 +6555,8 @@
  				"-%sanalogstick "
  				"%s "					/* joy */
  				"-%smouse "
 -				"-%shotrod "
 -				"-%shotrodse "
-+				"-%s "					/* fixed for new hotrod options in mame >= 0.74.1 */
-+				"-%s "
++				"%s "
++				"%s "
  				"-%susbpspad "
  				"-%srapidfire "
  				"%s "					/* trackball1 */
