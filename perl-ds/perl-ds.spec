@@ -26,7 +26,7 @@
 #   package versions
 %define       V_bit_vector      6.3
 %define       V_set_scalar      1.18
-%define       V_io_string       1.02
+%define       V_io_string       1.03
 %define       V_io_stringy      2.108
 %define       V_tie_ixhash      1.21
 
@@ -39,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031004
-Release:      20031004
+Version:      20031006
+Release:      20031006
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
