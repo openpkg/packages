@@ -30,7 +30,7 @@ URL:          http://www.gingerall.com/charlie/ga/xml/p_sab.xml
 Vendor:       Ginger Alliance
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        foo
+Group:        SGML
 License:      Mozilla Public License 1.1
 Version:      0.95
 Release:      20020625
