@@ -33,7 +33,7 @@
 %define       V_kolab_ldap_backend_slurpd       0.9
 %define       V_kolab_ldap_backend_dirservd     0.91
 %define       V_kolab_cyrus                     0.9
-%define       V_kolab_conf                      0.96
+%define       V_kolab_conf                      0.97
 %define       V_kolab_dirserv                   0.9
 %define       V_kolab_mailer                    0.9
 
@@ -48,7 +48,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040503
+Release:      20040505
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STEPHANB/Kolab-%{V_kolab}.tar.gz
