@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      3.70
-Release:      20040831
+Release:      20041002
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz
@@ -81,9 +81,9 @@ AutoReqProv:  no
         configure
 
 %build
-    cppflags=""
+    cppflags="%{l_cppflags}"
     case "%{l_platform -t}" in
-        *-sunos5.6 ) cppflags="-D_XPG4_2" ;;
+        *-sunos5.6 ) cppflags="$cppflags -D_XPG4_2" ;;
     esac
     ( echo "ac_cv_prog_CXXPROG=\"%{l_cxx}\""
     ) >config.cache
