@@ -59,7 +59,7 @@ Source3:      etc.tar
 Source4:      http://jimsun.linxnet.com/downloads/pflogsumm-%{V_pflogsumm}.pl
 Source5:      rc.postfix
 Source6:      postfix-sasl2.patch
-Patch0:      postfix-db4.patch
+Patch0:       postfix-db4.patch
 
 #   build information
 Prefix:       %{l_prefix}
