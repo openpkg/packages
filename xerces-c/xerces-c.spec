@@ -23,8 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: thl: flushed work, still does not build
-
 #   package version
 %define       V_opkg             2.3.0
 %define       V_dist             2_3_0
@@ -35,11 +33,11 @@ Summary:      Validating XML parser
 URL:          http://xml.apache.org/xerces-c/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030531
+Release:      20030602
 
 #   package options
 %option       with_pth           no
@@ -60,7 +58,7 @@ Patch1:       xerces-c-pth.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, autoconf, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, autoconf
 PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_pth}" == "yes"
 BuildPreReq:  pth
@@ -84,7 +82,8 @@ AutoReqProv:  no
     ( XERCESCROOT=`pwd`
       export XERCESCROOT
       %{l_shtool} subst \
-          -e 's;@l_ar@;%{l_libtool} --tag=CXX --mode=link c++ -static -o;' \
+          -e 's;@l_ar@;ar cru;' \
+          -e 's;@l_ranlib@;ranlib;' \
           obj/Makefile.in
       cd $XERCESCROOT/src/xercesc
 %if "%{with_cpp_namespace}" == "no"

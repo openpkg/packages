@@ -1,5 +1,5 @@
---- src/xercesc/runConfigure.dist	Mon Feb 10 15:30:59 2003
-+++ src/xercesc/runConfigure	Mon Feb 10 15:36:55 2003
+--- src/xercesc/runConfigure.dist	2003-05-27 17:04:47.000000000 +0200
++++ src/xercesc/runConfigure	2003-06-02 16:17:22.000000000 +0200
 @@ -189,6 +189,7 @@
          linkeroptions="$linkeroptions $2"; shift 2;;
  
@@ -8,28 +8,28 @@
          configureoptions="$configureoptions --prefix=$2"; shift 2;;
  
     -C)
-@@ -301,8 +302,16 @@
+@@ -303,8 +304,16 @@
                 ;;
          esac
      elif test $platform = "freebsd"; then
 -        threadingLibs="-pthread -lc_r"
 -        threadingDefines="-D_THREAD_SAFE -DXML_USE_PTHREADS"
-+        case $thread in
-+            pth)
-+                threadingLibs="-L$prefix/lib -lpth -lc_r"
-+                threadingDefines="-D_THREAD_SAFE -DXML_USE_PTHREADS -DUSE_PTH -I$prefix/include"
-+                ;;
-+            *)
-+                threadingLibs="-pthread -lc_r"
-+                threadingDefines="-D_THREAD_SAFE -DXML_USE_PTHREADS"
-+                ;;
-+        esac
-     elif test $platform = "aix"; then
-         aix_version=`./config.guess`;
-         echo Found host system to be $aix_version
---- src/xercesc/util/Platforms/FreeBSD/FreeBSDPlatformUtils.cpp.dist	Mon Feb 10 15:31:14 2003
-+++ src/xercesc/util/Platforms/FreeBSD/FreeBSDPlatformUtils.cpp	Mon Feb 10 15:36:55 2003
-@@ -95,8 +95,12 @@
++         case $thread in
++             pth)
++                 threadingLibs="-L$prefix/lib -lpth -lc_r"
++                 threadingDefines="-D_THREAD_SAFE -DXML_USE_PTHREADS -DUSE_PTH -I$prefix/include"
++                 ;;
++             *)
++                 threadingLibs="-pthread -lc_r"
++                 threadingDefines="-D_THREAD_SAFE -DXML_USE_PTHREADS"
++                 ;;
++         esac
+     elif test $platform = "netbsd"; then
+         threadingLibs="-pthread -lpthread"
+         threadingDefines="-D_THREAD_SAFE -DXML_USE_PTHREADS"
+--- src/xercesc/util/Platforms/FreeBSD/FreeBSDPlatformUtils.cpp.dist	2003-05-27 17:04:52.000000000 +0200
++++ src/xercesc/util/Platforms/FreeBSD/FreeBSDPlatformUtils.cpp	2003-06-02 16:15:22.000000000 +0200
+@@ -113,8 +113,12 @@
  // ---------------------------------------------------------------------------
  
  #if !defined(APP_NO_THREADS)
@@ -42,7 +42,7 @@
  
  #ifndef _GNU_SOURCE
      #error _GNU_SOURCE is not defined in your compile settings
-@@ -598,6 +602,14 @@
+@@ -506,6 +510,14 @@
  
  void* XMLPlatformUtils::makeMutex()
  {
@@ -57,7 +57,7 @@
      pthread_mutex_t* mutex = new pthread_mutex_t;
      pthread_mutexattr_t*  attr = new pthread_mutexattr_t;
      pthread_mutexattr_init(attr);
-@@ -609,20 +621,24 @@
+@@ -517,20 +529,24 @@
      }
      pthread_mutexattr_destroy(attr);
      delete attr;
@@ -83,7 +83,7 @@
      }
  }
  
-@@ -631,7 +647,11 @@
+@@ -539,7 +555,11 @@
  {
      if (mtxHandle != NULL)
      {
@@ -95,7 +95,7 @@
          {
              ThrowXML(XMLPlatformUtilsException,
                       XMLExcepts::Mutex_CouldNotLock);
-@@ -644,7 +664,11 @@
+@@ -552,7 +572,11 @@
  {
      if (mtxHandle != NULL)
      {

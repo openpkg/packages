@@ -1,31 +1,33 @@
---- obj/Makefile.in.dist	Mon Feb 10 15:35:07 2003
-+++ obj/Makefile.in	Tue Feb 11 10:46:55 2003
+--- obj/Makefile.in.dist	2003-05-27 17:04:32.000000000 +0200
++++ obj/Makefile.in	2003-06-02 16:27:08.000000000 +0200
 @@ -1,4 +1,4 @@
 -#
 +
  # The Apache Software License, Version 1.1
  #
  # Copyright (c) 1999-2000 The Apache Software Foundation.  All rights
-@@ -83,6 +83,9 @@
+@@ -83,6 +83,10 @@
  include ../version.incl
  include ../src/xercesc/Makefile.incl
  
 +#override AR definition in Makefile.incl
 +AR  = @l_ar@
++RANLIB  = @l_ranlib@
 +
  LIB=${XERCESCROOT}/lib
  ## OS390BATCH
  ifeq (${OS390BATCH},1)
-@@ -121,7 +124,7 @@
+@@ -121,7 +125,8 @@
  	\rm -f $(DUMMYEXE)
  
      $(DUMMYEXE): $(ALL_OBJECTS)
 -	${MAKE_SHARED} -o ${@} $^ $(PLATFORM_LIBRARIES) $(ALLLIBS)
 +	${AR} ${FQ_LINK_NAME:.so=.a} ${^} $(TEMPLATESOBJS)
++	${RANLIB} ${FQ_LINK_NAME:.so=.a}
  
      ######  End HP-UX  CC compiler specific stuff #######
    else
-@@ -164,14 +167,8 @@
+@@ -164,14 +169,9 @@
  endif
  
  ${FQ_REAL_NAME}:	$(ALL_OBJECTS)
@@ -39,10 +41,11 @@
 -	rm -rf ${FQ_LINK_NAME} && ln -s ${FQ_SO_NAME} ${FQ_LINK_NAME}
 +	@echo Building ${FQ_LINK_NAME:.so=.a}
 +	${AR} ${FQ_LINK_NAME:.so=.a} ${^} $(TEMPLATESOBJS)
++	${RANLIB} ${FQ_LINK_NAME:.so=.a} 2>/dev/null || true
  
  ## Start OS390 ##
  ifeq (${PLATFORM},OS390)
-@@ -226,8 +223,7 @@
+@@ -226,8 +226,7 @@
  	$(CP) $(XML_LIB_DIR)/${LIBNAME}${SO_TARGET_VERSION}${SHLIBSUFFIX}.a ${DESTDIR}${PREFIX}/lib
  	(cd ${DESTDIR}$(PREFIX)/lib; rm -f ${LINK_NAME}.a libxerces.dll.a; ln -s ${LIBNAME}${SO_TARGET_VERSION}${SHLIBSUFFIX}.a ${LINK_NAME}.a; ln -s ${LIBNAME}${SO_TARGET_VERSION}${SHLIBSUFFIX}.a libxerces.dll.a)
  else
@@ -52,8 +55,8 @@
  endif
  ifeq (${PLATFORM},OS390)
  	$(CP) ${LIBNAME}${VER}${OS390SIDEDECK} ${DESTDIR}$(PREFIX)/lib
---- samples/Makefile.incl.dist	Mon Feb 10 16:47:03 2003
-+++ samples/Makefile.incl	Tue Feb 11 09:23:20 2003
+--- samples/Makefile.incl.dist	2003-05-27 17:04:33.000000000 +0200
++++ samples/Makefile.incl	2003-06-02 16:25:06.000000000 +0200
 @@ -71,8 +71,8 @@
  endif
  THISLIB=${LIB_DIR}/${LIBNAME}
@@ -124,7 +127,7 @@
  EXTRA_LINK_OPTIONS=-lc ${EXTRA_LIBS}
  SHLIBSUFFIX=.so
  endif
-@@ -204,7 +204,7 @@
+@@ -215,7 +215,7 @@
  CMP= -c ${CXXFLAGS}
  CC= ${COMPILER} -c -D__${PLATFORM}__
  LINK =  ${COMPILER} -D__${PLATFORM}__ ${LDFLAGS}
@@ -133,7 +136,7 @@
  EXTRA_LINK_OPTIONS=${EXTRA_LIBS}
  SHLIBSUFFIX=.dll
  endif
-@@ -214,7 +214,7 @@
+@@ -225,7 +225,7 @@
    CMP= -c ${CXXFLAGS}
    CC= ${COMPILER} -c -D${PLATFORM} -fPIC
    LINK = ${COMPILER} -D${PLATFORM} -fPIC ${LDFLAGS}
@@ -142,7 +145,7 @@
    ifdef ICUROOT
      PLATFORM_LIB_LINK_OPTIONS+=-L${ICUROOT} -Wl,-rpath,${ICUROOT}
      EXTRA_LINK_OPTIONS=-licudata -lstdc++ ${EXTRA_LIBS}
-@@ -299,7 +299,7 @@
+@@ -325,7 +325,7 @@
  CMP= -c ${CXXFLAGS}
  CC = ${COMPILER} -c -D${PLATFORM}
  LINK = ${COMPILER} -D${PLATFORM} ${LDFLAGS}
@@ -151,7 +154,7 @@
  SHLIBSUFFIX=.so
  endif
  
-@@ -309,6 +309,6 @@
+@@ -335,6 +335,6 @@
  	CMP= -c ${CXXFLAGS}
  	CC= c++ -c -D${PLATFORM} -D_REENTRANT
  	LINK = c++ -D${PLATFORM} ${LDFLAGS}
@@ -159,8 +162,8 @@
 +	PLATFORM_LIB_LINK_OPTIONS=-L/usr/lib
  	SHLIBSUFFIX=.dylib
  endif
---- tests/Makefile.incl.dist	Mon Feb 10 16:46:44 2003
-+++ tests/Makefile.incl	Tue Feb 11 09:33:34 2003
+--- tests/Makefile.incl.dist	2003-05-27 17:05:07.000000000 +0200
++++ tests/Makefile.incl	2003-06-02 16:25:06.000000000 +0200
 @@ -71,8 +71,8 @@
  endif
  THISLIB=${LIB_DIR}/${LIBNAME}
@@ -231,7 +234,7 @@
  EXTRA_LINK_OPTIONS=-lc ${EXTRA_LIBS}
  SHLIBSUFFIX=.so
  endif
-@@ -203,7 +203,7 @@
+@@ -214,7 +214,7 @@
  CMP= -c ${CXXFLAGS}
  CC= ${COMPILER} -c -D__${PLATFORM}__
  LINK =  ${COMPILER} -D__${PLATFORM}__ ${LDFLAGS}
@@ -240,7 +243,7 @@
  EXTRA_LINK_OPTIONS=${EXTRA_LIBS}
  SHLIBSUFFIX=.dll
  endif
-@@ -213,7 +213,7 @@
+@@ -224,7 +224,7 @@
    CMP= -c ${CXXFLAGS}
    CC= ${COMPILER} -c -D${PLATFORM} -fPIC
    LINK = ${COMPILER} -D${PLATFORM} -fPIC ${LDFLAGS}
@@ -249,7 +252,7 @@
    ifdef ICUROOT
      PLATFORM_LIB_LINK_OPTIONS+=-L${ICUROOT} -Wl,-rpath,${ICUROOT}
      EXTRA_LINK_OPTIONS=-licudata -lstdc++ ${EXTRA_LIBS}
-@@ -298,7 +298,7 @@
+@@ -324,7 +324,7 @@
  CMP= -c ${CXXFLAGS}
  CC = ${COMPILER} -c -D${PLATFORM}
  LINK = ${COMPILER} -D${PLATFORM} ${LDFLAGS}
@@ -258,7 +261,7 @@
  SHLIBSUFFIX=.so
  endif
  
-@@ -308,6 +308,6 @@
+@@ -334,6 +334,6 @@
  	CMP= -c ${CXXFLAGS}
  	CC= c++ -c -D${PLATFORM} -D_REENTRANT
  	LINK = c++ -D${PLATFORM} ${LDFLAGS}
