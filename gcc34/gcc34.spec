@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20030806
+Release:      20030808
 
 #   package options
 %option       with_cxx       yes
@@ -122,7 +122,7 @@ Provides:     gcc = %{version}-%{release}
         --exec-prefix=%{l_prefix} \
         --includedir=%{l_prefix}/include/gcc%{V_comp} \
         --with-gxx-include-dir=%{l_prefix}/include/g++%{V_comp} \
-        --with-local-prefix=%{l_prefix}/lib/gcc%{V_comp}-lib \
+        --with-local-prefix=%{l_prefix}/lib/gcc%{V_comp} \
         --enable-languages="${l_enable_languages}" \
         --enable-threads="${l_enable_threads}" \
         --disable-maintainer-mode \
@@ -130,9 +130,9 @@ Provides:     gcc = %{version}-%{release}
         --disable-nls \
         ${l_with_gnu_ld_as}
 
-    #   explicitly redirect remaining gcc-lib directories
+    #   explicitly redirect remaining gcc library directories
     %{l_shtool} subst -v -s \
-        -e "s;/gcc-lib/;/gcc%{V_comp}-lib/;" \
+        -e "s;(libdir)/gcc/;(libdir)/gcc%{V_comp}/;" \
         `find . -name Makefile -type f -print`
 
     #   determine build flags
@@ -184,16 +184,16 @@ Provides:     gcc = %{version}-%{release}
 
     #   cleanup installation tree
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.a \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}-lib/${triple}/%{V_full}/
+       $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/%{V_full}/
     for multilib in `$RPM_BUILD_ROOT%{l_prefix}/bin/gcc --print-multi-lib`; do
         subdir=`echo "$multilib" | sed -e 's/;.*$//'`
         [ ".$subdir" = .. ] && continue
         mv $RPM_BUILD_ROOT%{l_prefix}/lib/$subdir/lib*.a \
-           $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}-lib/${triple}/%{V_full}/$subdir/
+           $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/%{V_full}/$subdir/
         rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/$subdir
     done
     mv $RPM_BUILD_ROOT%{l_prefix}/${triple}/include/* \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}-lib/${triple}/%{V_full}/include/ \
+       $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/%{V_full}/include/ \
            >/dev/null 2>&1 || true
 
     #   strip installation tree
@@ -207,7 +207,7 @@ Provides:     gcc = %{version}-%{release}
 %endif
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     for prog in cc1 cc1plus collect2 cpp; do
-        strip $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}-lib/${triple}/%{V_full}/${prog} \
+        strip $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/%{V_full}/${prog} \
             >/dev/null 2>&1 || true
     done
 
