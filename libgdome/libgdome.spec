@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        SGML
 License:      LGPL
-Version:      0.7.2
-Release:      20030115
+Version:      0.7.3
+Release:      20030130
 
 #   list of sources
 Source0:      http://gdome2.cs.unibo.it/tarball/gdome2-%{version}.tar.gz
-Patch0:       libgdome.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,7 +58,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n gdome2-%{version}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
