@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      LGPL
 Version:      1.0.40
-Release:      20021012
+Release:      20030117
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
@@ -69,6 +69,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    %{l_prefix}/bin/perl-openpkg prolog
     eval `%{l_prefix}/bin/perl -V:installarchlib`
     installarchlib=`echo $installarchlib | sed -e "s;^%{l_prefix};;"`
     %{l_shtool} subst -e "s;/lib/perl;$installarchlib;g" Makefile
@@ -79,7 +80,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/html
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/examples
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_prefix}/bin/perl-openpkg epilog
 
 %files -f files
 
