@@ -30,7 +30,7 @@
 %define       V_cgi                  3.05
 %define       V_cgi_untaint          1.00
 %define       V_cgi_auth             3.00
-%define       V_cgi_simple           0.075
+%define       V_cgi_simple           0.077
 %define       V_cgi_echo             1.04
 %define       V_cgi_lite             2.02
 %define       V_cgi_panel            0.97
@@ -74,7 +74,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041115
+Release:      20041124
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
