@@ -2,6 +2,7 @@
 2004
 ====
 
+20041220 upgrade to cURL 7.12.3
 20041220 add "tool override" support for Debian-based Ubuntu Linux distribution
 
 20041211 fix system start/stop transfer script for FreeBSD 5 (II)
