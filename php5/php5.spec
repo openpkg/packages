@@ -106,8 +106,8 @@ BuildPreReq:  postgresql
 PreReq:       postgresql
 %endif
 %if "%{with_gd}" == "yes"
-BuildPreReq:  gd, jpeg, png
-PreReq:       gd, jpeg, png
+BuildPreReq:  gd >= 2.0.20, jpeg, png
+PreReq:       gd >= 2.0.20, jpeg, png
 %endif
 %if "%{with_bdb}" == "yes"
 BuildPreReq:  db
