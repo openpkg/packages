@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
 Version:      2.48
-Release:      20020316
+Release:      20020812
 
 #   list of sources
 Source0:      ftp://metalab.unc.edu/pub/Linux/system/mail/mta/ssmtp-%{version}.tar.gz
@@ -47,6 +47,7 @@ PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
+Conflicts:    sendmail
 
 %description
     This is sSMTP, a program that replaces sendmail on workstations
