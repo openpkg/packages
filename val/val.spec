@@ -1,7 +1,8 @@
 ##
 ##  val.spec -- OpenPKG RPM Specification
-##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
-##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2003 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -46,6 +47,16 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
+    OSSP val is a flexible name to value mapping library for ISO-C
+    variables. It allows one to access ISO-C variables through name
+    strings, although the ISO-C language does neither provide such a
+    dedicated facility nor an evaluation construct (which could be used
+    to implement such a facility easily).
+
+    In general, this is used for accessing ISO-C variables without
+    having to know the actual symbol/address. The typical use cases are
+    in combination with flexible configuration parsing and supporting
+    loosly-coupled DSO-based module architectures.
 
     %options
 

@@ -3,8 +3,8 @@ eval 'exec perl -S $0 ${1+"$@"}'
     if $running_under_some_shell;
 ##
 ##  mkproxyrpm -- Make OpenPKG Proxy RPM Package
-##  Copyright (c) 2002 The OpenPKG Project <http://www.openpkg.org/>
-##  Copyright (c) 2002 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2002-2003 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2002-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that

@@ -1,7 +1,7 @@
 #!/bin/sh
 ##
 ##  spegla-mirror -- Spegla Mirror Manager
-##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##
 
 BINDIR="@l_prefix@/bin"

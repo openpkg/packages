@@ -1,7 +1,7 @@
 #!/bin/sh
 ##
 ##  jargon -- Trivial OpenPKG Jargon File Frontend
-##  Copyright (c) 2002 Ralf S. Engelschall <rse@engelschall.com> 
+##  Copyright (c) 2002-2003 Ralf S. Engelschall <rse@engelschall.com> 
 ##
 
 w3m="@l_prefix@/bin/w3m"

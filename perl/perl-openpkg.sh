@@ -1,7 +1,7 @@
 #!/bin/sh
 ##
 ##  perl-openpkg -- OpenPKG utility for use in Perl module packages
-##  Copyright (c) 2002 Ralf S. Engelschall <rse@engelschall.com> 
+##  Copyright (c) 2002-2003 Ralf S. Engelschall <rse@engelschall.com> 
 ##
 
 #   hard-coded OpenPKG instance prefix

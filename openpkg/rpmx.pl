@@ -1,6 +1,6 @@
 ##
 ##  rpmx -- RPM eXtension (Perl program)
-##  Copyright (c) 2001-2002 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2001-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  list all files in the hierarchy which are not listed in RPM database
 ##  $ rpm --stowaway

@@ -1,6 +1,6 @@
 ##
 ##  @l_prefix@/etc/mutt/Muttrc -- OpenPKG Mutt Global Configuration
-##  Copyright (c) 1998-2002 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 1998-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##
 
 #   ignore CTRL-Z
