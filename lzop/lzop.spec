@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.00
-Release:      20020406
+Release:      20021122
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzop/download/lzop-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       lzop.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, lzo, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021122, lzo >= 1.08-20021122, make
+PreReq:       OpenPKG, openpkg >= 20021122
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,8 +57,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="-I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CPPFLAGS="%{l_cppflags lzo}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}

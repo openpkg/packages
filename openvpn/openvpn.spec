@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      1.3.2
-Release:      20021024
+Release:      20021122
 
 #   list of sources
 Source0:      http://belnet.dl.sourceforge.net/sourceforge/openvpn/openvpn-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://belnet.dl.sourceforge.net/sourceforge/openvpn/openvpn-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl, lzo
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021122, openssl, lzo >= 1.08-20021122
+PreReq:       OpenPKG, openpkg >= 20021122
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,11 +57,13 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags lzo openssl}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-ssl-headers=%{l_prefix}/include \
+        --with-ssl-headers=%{l_prefix}/include/openssl \
         --with-ssl-lib=%{l_prefix}/lib \
-        --with-lzo-headers=%{l_prefix}/include \
+        --with-lzo-headers=%{l_prefix}/include/lzo \
         --with-lzo-lib=%{l_prefix}/lib
     %{l_make} %{l_mflags -O}
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        X11
 License:      BSD-style
 Version:      3.8.2
-Release:      20021115
+Release:      20021122
 
 #   list of sources
 Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, gcc, lzo
-PreReq:       OpenPKG, openpkg >= 20020206, X11
+BuildPreReq:  OpenPKG, openpkg >= 20021122, X11, gcc, lzo >= 1.08-20021122
+PreReq:       OpenPKG, openpkg >= 20021122, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,8 +57,10 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CXX="%{l_cxx} -Wno-deprecated" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags lzo}" \
+    CXXFLAGS="%{l_cflags -O} %{l_cppflags lzo}" \
+    CPPFLAGS="%{l_cppflags lzo}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-lzo-lib=%{l_prefix} \
