@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      GPL
 Version:      2.0rc1
-Release:      20030704
+Release:      20030909
 
 #   list of sources
 Source0:      http://www.cobite.com/cvsps/cvsps-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       cvsps.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, zlib
-PreReq:       OpenPKG, openpkg >= 20020206, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, zlib
+PreReq:       OpenPKG, openpkg >= 20030909, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,8 +62,8 @@ AutoReqProv:  no
 
 %build
     extra_libs=""
-    case "%{l_target}" in
-        *-solaris* ) extra_libs="-lsocket -lnsl" ;;
+    case "%{l_platform -t}" in
+        *-sunos* ) extra_libs="-lsocket -lnsl" ;;
     esac
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc} %{l_cppflags}" LDFLAGS="%{l_ldflags} ${extra_libs}"

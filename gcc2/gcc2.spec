@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      GPL
 Version:      2.95.3
-Release:      20030731
+Release:      20030909
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
@@ -42,8 +42,8 @@ Patch0:       gcc2.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,7 +64,7 @@ AutoReqProv:  no
     mkdir obj
     cd obj
     options=""
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
        *-linux* | *-freebsd* ) options="--with-gnu-as --with-gnu-ld" ;;
     esac
     CC="%{l_cc}" \
