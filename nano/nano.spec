@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 1.3
-%define       V_minor 1
+%define       V_minor 2
 
 #   package information
 Name:         nano
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20040403
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_major}/nano-%{version}.tar.gz
@@ -59,7 +59,6 @@ AutoReqProv:  no
 
 %track
     prog nano = {
-        comment   = "ms: 1.3.2: tarball is corrupt or missing"
         version   = %{version}
         url       = http://www.nano-editor.org/download.html
         regex     = nano-(__VER__)\.tar\.gz
