@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.13.4
-Release:      20041109
+Version:      0.13.5
+Release:      20050328
 
 #   list of sources
-Source0:      http://www.nongnu.org/rdiff-backup/rdiff-backup-%{version}.tar.gz
+Source0:      http://savannah.nongnu.org/download/rdiff-backup/rdiff-backup-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
