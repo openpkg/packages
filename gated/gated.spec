@@ -36,7 +36,7 @@ Version:      3.6
 Release:      20020206
 
 #   list of sources
-Source0:      ftp://ftp.gated.merit.edu/net-research/gated/gated-3-6.tar.gz
+Source0:      gated-3-6.tar.gz
 Source1:      gated.8
 Source2:      gdc.8
 Source3:      rc.gated
