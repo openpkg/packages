@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      GPL
-Version:      4.1.2
-Release:      20040823
+Version:      4.1.3
+Release:      20050120
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz

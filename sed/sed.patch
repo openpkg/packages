@@ -12,14 +12,6 @@ Index: lib/getline.c
 Index: configure
 --- configure.orig	2004-07-06 09:19:36 +0200
 +++ configure	2004-07-07 16:53:15 +0200
-@@ -3466,6 +3466,7 @@
- fi
- 
- 
-+  ac_max=0
-   ac_count=0
-   echo $ECHO_N "0123456789$ECHO_C" >"$tmp/conftest.in"
-   while :
 @@ -3548,6 +3549,7 @@
  }
  # Loop through the user's path and test for each of PROGNAME-LIST
