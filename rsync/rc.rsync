@@ -6,7 +6,7 @@
 %config
     rsync_enable="yes"
     rsync_flags=""
-    rsync_nicelevel="20"
+    rsync_nicelevel="10"
     rsync_log_numfiles="5"
     rsync_log_minsize="512K"
     rsync_log_complevel="9"
