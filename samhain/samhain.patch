@@ -1,6 +1,5 @@
-diff -Naur samhain-1.7.12.orig/sh_err_syslog.c samhain-1.7.11/sh_err_syslog.c
---- samhain-1.7.12.orig/sh_err_syslog.c	Fri Mar 21 21:24:50 2003
-+++ samhain-1.7.12/sh_err_syslog.c	Fri Sep  5 16:46:26 2003
+--- samhain-1.8.0/sh_err_syslog.c.orig	Fri Mar 21 21:24:50 2003
++++ samhain-1.8.0/sh_err_syslog.c	Fri Sep  5 16:46:26 2003
 @@ -162,7 +162,7 @@
  
    if (init == 0)
