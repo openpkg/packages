@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Misc
 License:      PD
 Version:      3.2.3
-Release:      20040508
+Release:      20041228
 
 #   list of sources
 Source0:      http://www.dewn.com/rfc/rfc-%{version}.tar.gz
