@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      GPL
 Version:      2.0rc1
-Release:      20030423
+Release:      20030618
 
 #   list of sources
 Source0:      http://www.cobite.com/cvsps/cvsps-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       cvsps.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, zlib
+PreReq:       OpenPKG, openpkg >= 20020206, zlib
 AutoReq:      no
 AutoReqProv:  no
 
