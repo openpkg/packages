@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Cryptography
 License:      LGPL
-Version:      0.1.4
-Release:      20040808
+Version:      0.2.0
+Release:      20041108
 
 #   list of sources
 Source0:      http://josefsson.org/gsasl/releases/libgsasl-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
     from clients, and in clients to authenticate against servers.
 
 %track
-    prog gsasl = {
+    prog libgsasl = {
         version   = %{version}
         url       = http://josefsson.org/gsasl/releases/
         regex     = libgsasl-(__VER__)\.tar\.gz
