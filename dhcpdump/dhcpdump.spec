@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD
-Version:      1.5
-Release:      20021104
+Version:      1.6
+Release:      20031120
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dhcpdump-%{version}.tar.gz
