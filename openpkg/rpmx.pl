@@ -14,6 +14,9 @@
 ##  update the package sources by downloading missing files
 ##  $ rpm --fetch <spec-file>
 ##
+##  make a proxy package
+##  $ rpm --makeproxy <binary-rpm>
+##
 ##  query repository information
 ##  $ rpm -rqa
 ##  $ rpm -rqai
@@ -93,7 +96,7 @@ my $isopt = 1;
 my $optname = '';
 my $arg;
 foreach $arg (@ARGV) {
-    if ($arg =~ m/^--(stowaway|makeindex|update|fetch|repo|smart)$/) {
+    if ($arg =~ m/^--(stowaway|makeindex|update|fetch|makeproxy|repo|smart)$/) {
         $op = $1;
         next;
     }
@@ -134,6 +137,9 @@ else {
     }
     elsif ($op eq 'fetch') {
         $rc = &op_fetch($CFG);
+    }
+    elsif ($op eq 'makeproxy') {
+        $rc = &op_makeproxy($CFG);
     }
     elsif ($op eq 'repo') {
         $rc = &op_repo($CFG);
@@ -561,6 +567,26 @@ sub op_fetch {
     close(SPEC);
 
     return 0;
+}
+
+##  ______________________________________________________________________
+##
+##  Make Proxy Operation
+##  ______________________________________________________________________
+##
+
+sub op_makeproxy {
+    my ($CFG) = @_;
+
+    if ($#{$CFG->{ARG}} ne 0) {
+        print STDERR "rpm: option --makeproxy requires at least one argument\n";
+        return 1;
+    }
+    my $perl    = $^X;
+    my $prefix  = $CFG->{RC}->{"l_prefix"};
+    my $rpm     = $CFG->{PRG}->{"rpm"};
+    my $tmpdir  = $CFG->{RC}->{"_tmppath"};
+    exec $perl, "$prefix/lib/openpkg/mkproxyrpm.pl", "--rpm=$rpm", "--tmpdir=$tmpdir", @{$CFG->{ARG}};
 }
 
 ##  ______________________________________________________________________

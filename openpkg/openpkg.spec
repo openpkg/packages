@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20020403
-%define       R_openpkg 20020403
+%define       V_openpkg 20020404
+%define       R_openpkg 20020404
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -110,6 +110,7 @@ Source39:     db-%{V_db}.patch
 Source40:     rc.conf
 Source41:     aux.prereq.sh
 Source42:     aux.usrgrp.sh
+Source43:     mkproxyrpm.pl
 
 #   build information
 Prefix:       %{l_prefix}
@@ -557,6 +558,9 @@ Provides:     OpenPKG
     sed -e "s;@l_prefix@;%{l_prefix};g" \
         <`SOURCE rpmx.pl` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmx.pl
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmx.pl
+    sed -e "s;@l_prefix@;%{l_prefix};g" \
+        <`SOURCE mkproxyrpm.pl` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/mkproxyrpm.pl
+    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/mkproxyrpm.pl
   
     #   install an own copy of shtool
     cp $shtool $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/shtool
@@ -656,6 +660,7 @@ Provides:     OpenPKG
     %{l_prefix}/etc/openpkg/openpkg.pgp
     %dir %{l_prefix}/include
     %{l_prefix}/include/popt.h
+    %dir %{l_prefix}/include/rpm
     %{l_prefix}/include/rpm/header.h
     %{l_prefix}/include/rpm/misc.h
     %{l_prefix}/include/rpm/rpmbuild.h
@@ -688,6 +693,7 @@ Provides:     OpenPKG
     %{l_prefix}/lib/openpkg/rpmv
     %{l_prefix}/lib/openpkg/rpmx.sh
     %{l_prefix}/lib/openpkg/rpmx.pl
+    %{l_prefix}/lib/openpkg/mkproxyrpm.pl
     %{l_prefix}/lib/openpkg/curl
     %{l_prefix}/lib/openpkg/gzip
     %{l_prefix}/lib/openpkg/bzip2
