@@ -1,0 +1,36 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.imapd -- Run-Commands for IMAP daemon
+##
+
+%config
+    imapd_enable="yes"
+
+%start -p 200 -u root
+    if opServiceEnabled imapd; then
+        @l_prefix@/bin/master &
+    fi
+
+%stop -p 200 -u root
+    if opServiceEnabled imapd; then
+        if [ -f @l_prefix@/var/imapd/imapd.pid ]; then
+            kill -TERM `cat @l_prefix@/var/imapd/imapd.pid`
+        fi
+    fi
+
+%restart -u root
+    if opServiceEnabled imapd; then
+        if [ -f @l_prefix@/var/imapd/imapd.pid ]; then
+            kill -TERM `cat @l_prefix@/var/imapd/imapd.pid`
+            sleep 2
+        fi
+        @l_prefix@/bin/master &
+    fi
+
+%reload -u root
+    if opServiceEnabled imapd; then
+        if [ -f @l_prefix@/var/imapd/imapd.pid ]; then
+            kill -HUP `cat @l_prefix@/var/imapd/imapd.pid`
+        fi
+    fi
+

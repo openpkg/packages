@@ -32,23 +32,31 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      2.1.9
-Release:      20020831
+Release:      20020905
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
+Source1:      imapd.conf
+Source2:      rc.imapd
 Patch0:       imapd.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, sasl, db3, openssl, make
-PreReq:       OpenPKG, openpkg >= 20020206, sasl, db3, MTA, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, sasl, db3, openssl, make, perl
+PreReq:       OpenPKG, openpkg >= 20020206, sasl, db3, openssl, MTA
 AutoReq:      no
 AutoReqProv:  no
 Provides:     IMAP
 
 %description
-    Cyrus IMAP Server is an IMAP4 and POP3 daemon.
+
+    The Cyrus IMAP server is an IMAP4 and POP3 daemon that differs from
+    other IMAP server implementations in that it is generally intended to
+    be run on sealed servers, where normal users are not permitted to log
+    in. The mailbox database is stored in parts of the filesystem that are
+    private to the Cyrus IMAP system. All user access to mail is through
+    the IMAP, POP3, or KPOP protocols.
 
 %prep
     %setup -q -n cyrus-imapd-%{version}
@@ -76,6 +84,10 @@ Provides:     IMAP
         --with-cyrus-prefix=%{l_prefix} \
         --with-cyrus-user=%{l_musr} \
         --with-cyrus-group=%{l_mgrp}
+
+    #   redirect the hard coded file paths
+    %{l_shtool} subst -e "s;/etc/\(.*\).conf;%{l_prefix}/etc/imapd/\\1.conf;" \
+        imap/*.c imap/*.h master/*.c master/*.h
     %{l_make} %{l_mflags}
 
 %install
@@ -85,8 +97,38 @@ Provides:     IMAP
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
         cyrus_prefix=$RPM_BUILD_ROOT%{l_prefix}
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/imapd
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+        $RPM_BUILD_ROOT%{l_prefix}/etc/imapd \
+        $RPM_BUILD_ROOT%{l_prefix}/var/imapd \
+        $RPM_BUILD_ROOT%{l_prefix}/var/spool
+
+    #   offer a sane configuration
+    cp master/conf/small.conf master/conf/cyrus.conf
+    %{l_shtool} subst -e "s;/var/imap/socket;%{l_prefix}/var/imapd/socket;g" \
+        master/conf/cyrus.conf
+    %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_musr@;%{l_musr};g' \
+        %{SOURCE imapd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/imapd/ \
+        master/conf/cyrus.conf $RPM_BUILD_ROOT%{l_prefix}/etc/imapd/
+
+    #   install the run command file
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE rc.imapd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   use mkimap to create many directories for us
+    cp $RPM_BUILD_ROOT%{l_prefix}/etc/imapd/imapd.conf imapd.conf.hack
+    %{l_shtool} subst -e "s;%{l_prefix};$RPM_BUILD_ROOT%{l_prefix};" \
+        imapd.conf.hack
+    %{l_shtool} subst -e "s;/etc/imapd.conf;imapd.conf.hack;" \
+        tools/mkimap
+    tools/mkimap
+
+    #   determine files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/imapd/imapd.conf' \
+        '%config %{l_prefix}/etc/imapd/cyrus.conf'
 
 %files -f files
 
