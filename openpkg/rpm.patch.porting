@@ -21,7 +21,7 @@
 +---------------------------------------------------------------------------
 Index: configure.ac
 --- configure.ac	2 Jul 2003 19:20:52 -0000	1.1.1.4
-+++ configure.ac	26 Aug 2003 08:06:43 -0000
++++ configure.ac	1 Sep 2003 09:26:45 -0000
 @@ -963,12 +964,13 @@
  AC_CHECK_FUNCS(getpassphrase)
  
@@ -37,6 +37,45 @@ Index: configure.ac
  
  AC_CHECK_FUNC(lchown,
     [__CHOWN_RHF="%{__chown} -Rhf"
+
++---------------------------------------------------------------------------
+| Provide fallback definitions for uintX_t stuff, which is used by
+| build/rpmfile.h and not available on all platforms. We do this by
+| adding the same Autoconf checks file/configure already used for its
+| original file.h.
++---------------------------------------------------------------------------
+Index: configure.ac
+--- configure.ac	2 Jul 2003 19:20:52 -0000	1.1.1.4
++++ configure.ac	1 Sep 2003 09:26:45 -0000
+@@ -1253,6 +1255,28 @@
+ dnl # XXX Propagate -lucb to popt ...
+ dnl export LIBS INCPATH CONFIG_SITE
+ 
++dnl OpenPKG: rpmfile.h (used in RPM) from file(1) needs additional checks
++dnl for its use of uintXX_t (which are available in file/config.h, but which
++dnl we cannot include into RPM because of conflicts with RPM's config.h)
++AC_DEFUN([AC_CHECK_TYPE_STDC],
++[AC_REQUIRE([AC_HEADER_STDC])dnl
++AC_MSG_CHECKING(for $1)
++AC_CACHE_VAL(ac_cv_type_$1,
++[AC_EGREP_CPP(dnl
++[(^|[^a-zA-Z_0-9])$1[^a-zA-Z_0-9]],
++[#include <sys/types.h>
++#if STDC_HEADERS
++#include <stdlib.h>
++#include <stddef.h>
++#endif], ac_cv_type_$1=yes, ac_cv_type_$1=no)])dnl
++AC_MSG_RESULT($ac_cv_type_$1)
++if test $ac_cv_type_$1 = no; then
++  AC_DEFINE($1, $2, $1)
++fi])
++AC_CHECK_TYPE_STDC(uint8_t,  unsigned char)
++AC_CHECK_TYPE_STDC(uint16_t, unsigned short)
++AC_CHECK_TYPE_STDC(uint32_t, unsigned int)
++
+ AC_CONFIG_SUBDIRS(popt beecrypt zlib elfutils file db3)
+ 
+ AC_OUTPUT([ Doxyfile Makefile rpmrc macros platform rpmpopt rpm.spec
 
 +---------------------------------------------------------------------------
 | Not all Bourne-Shells support embedded TAB characters in
@@ -173,6 +212,41 @@ Index: tools/Makefile.in
  
  
  staticLDFLAGS = @LDFLAGS_STATIC@ @LDFLAGS_NPTL@
+
++---------------------------------------------------------------------------
+| Drop GCC "inline" attribute if not compiling with GCC.
++---------------------------------------------------------------------------
+Index: file/system.h
+--- file/system.h	24 Jan 2003 19:41:56 -0000	1.1.1.1
++++ file/system.h	1 Sep 2003 08:59:40 -0000
+@@ -246,7 +246,11 @@
+  */
+ /*@-shadow@*/
+ /*@unused@*/ /*@exits@*/ /*@only@*/
++#if defined(__GNUC__)
+ static inline void * vmefail(/*@unused@*/ size_t nb)
++#else
++static void * vmefail(/*@unused@*/ size_t nb)
++#endif
+ 	/*@globals fileSystem @*/
+ 	/*@modifies fileSystem @*/
+ {
+@@ -314,9 +318,14 @@
+ 
+ #if defined(__LCLINT__)
+ #define FILE_RCSID(id)
+-#else
++#elif defined(__GNUC__)
+ #define FILE_RCSID(id) \
+ static inline const char *rcsid(const char *p) { \
++        return rcsid(p = id); \
++}
++#else
++#define FILE_RCSID(id) \
++static const char *rcsid(const char *p) { \
+ 	return rcsid(p = id); \
+ }
+ #endif
 
 +---------------------------------------------------------------------------
 | Use GNU libtool's weaker -static (link with own static libraries)

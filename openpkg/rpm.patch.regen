@@ -22,7 +22,7 @@
 +---------------------------------------------------------------------------
 Index: config.h.in
 --- config.h.in	16 Jul 2003 17:17:13 -0000	1.1.1.18
-+++ config.h.in	24 Aug 2003 18:58:58 -0000
++++ config.h.in	1 Sep 2003 09:26:57 -0000
 @@ -108,6 +108,9 @@
  /* Define if you have the getmntent() function */
  #undef HAVE_GETMNTENT
@@ -33,6 +33,22 @@ Index: config.h.in
  /* Define as 1 if you have getmntinfo_r() (only osf?) */
  #undef HAVE_GETMNTINFO_R
  
+@@ -585,6 +588,15 @@
+ 
+ /* Define to `unsigned' if <sys/types.h> does not define. */
+ #undef size_t
++
++/* uint16_t */
++#undef uint16_t
++
++/* uint32_t */
++#undef uint32_t
++
++/* uint8_t */
++#undef uint8_t
+ 
+ /* Define to unsigned long or unsigned long long if <inttypes.h> and
+    <stdint.h> don't define. */
 
 +---------------------------------------------------------------------------
 | Corresponding patches in "configure" script after regeneration from
@@ -40,7 +56,7 @@ Index: config.h.in
 +---------------------------------------------------------------------------
 Index: configure
 --- configure	16 Jul 2003 17:05:55 -0000	1.1.1.23
-+++ configure	26 Aug 2003 08:22:10 -0000
++++ configure	1 Sep 2003 09:26:56 -0000
 @@ -4040,7 +4040,7 @@
  AS=${AS-as}
  
@@ -253,7 +269,124 @@ Index: configure
  
  cat >>confdefs.h <<_ACEOF
  #define LIBRPMALIAS_FILENAME "$LIBRPMALIAS_FILENAME"
-@@ -25157,7 +25240,6 @@
+@@ -23589,6 +23672,116 @@
+ 
+ 
+ 
++echo "$as_me:$LINENO: checking for uint8_t" >&5
++echo $ECHO_N "checking for uint8_t... $ECHO_C" >&6
++if test "${ac_cv_type_uint8_t+set}" = set; then
++  echo $ECHO_N "(cached) $ECHO_C" >&6
++else
++  cat >conftest.$ac_ext <<_ACEOF
++#line $LINENO "configure"
++/* confdefs.h.  */
++_ACEOF
++cat confdefs.h >>conftest.$ac_ext
++cat >>conftest.$ac_ext <<_ACEOF
++/* end confdefs.h.  */
++#include <sys/types.h>
++#if STDC_HEADERS
++#include <stdlib.h>
++#include <stddef.h>
++#endif
++_ACEOF
++if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
++  $EGREP "(^|[^a-zA-Z_0-9])uint8_t[^a-zA-Z_0-9]" >/dev/null 2>&1; then
++  ac_cv_type_uint8_t=yes
++else
++  ac_cv_type_uint8_t=no
++fi
++rm -f conftest*
++
++fi
++echo "$as_me:$LINENO: result: $ac_cv_type_uint8_t" >&5
++echo "${ECHO_T}$ac_cv_type_uint8_t" >&6
++if test $ac_cv_type_uint8_t = no; then
++
++cat >>confdefs.h <<\_ACEOF
++#define uint8_t unsigned char
++_ACEOF
++
++fi
++echo "$as_me:$LINENO: checking for uint16_t" >&5
++echo $ECHO_N "checking for uint16_t... $ECHO_C" >&6
++if test "${ac_cv_type_uint16_t+set}" = set; then
++  echo $ECHO_N "(cached) $ECHO_C" >&6
++else
++  cat >conftest.$ac_ext <<_ACEOF
++#line $LINENO "configure"
++/* confdefs.h.  */
++_ACEOF
++cat confdefs.h >>conftest.$ac_ext
++cat >>conftest.$ac_ext <<_ACEOF
++/* end confdefs.h.  */
++#include <sys/types.h>
++#if STDC_HEADERS
++#include <stdlib.h>
++#include <stddef.h>
++#endif
++_ACEOF
++if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
++  $EGREP "(^|[^a-zA-Z_0-9])uint16_t[^a-zA-Z_0-9]" >/dev/null 2>&1; then
++  ac_cv_type_uint16_t=yes
++else
++  ac_cv_type_uint16_t=no
++fi
++rm -f conftest*
++
++fi
++echo "$as_me:$LINENO: result: $ac_cv_type_uint16_t" >&5
++echo "${ECHO_T}$ac_cv_type_uint16_t" >&6
++if test $ac_cv_type_uint16_t = no; then
++
++cat >>confdefs.h <<\_ACEOF
++#define uint16_t unsigned short
++_ACEOF
++
++fi
++echo "$as_me:$LINENO: checking for uint32_t" >&5
++echo $ECHO_N "checking for uint32_t... $ECHO_C" >&6
++if test "${ac_cv_type_uint32_t+set}" = set; then
++  echo $ECHO_N "(cached) $ECHO_C" >&6
++else
++  cat >conftest.$ac_ext <<_ACEOF
++#line $LINENO "configure"
++/* confdefs.h.  */
++_ACEOF
++cat confdefs.h >>conftest.$ac_ext
++cat >>conftest.$ac_ext <<_ACEOF
++/* end confdefs.h.  */
++#include <sys/types.h>
++#if STDC_HEADERS
++#include <stdlib.h>
++#include <stddef.h>
++#endif
++_ACEOF
++if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
++  $EGREP "(^|[^a-zA-Z_0-9])uint32_t[^a-zA-Z_0-9]" >/dev/null 2>&1; then
++  ac_cv_type_uint32_t=yes
++else
++  ac_cv_type_uint32_t=no
++fi
++rm -f conftest*
++
++fi
++echo "$as_me:$LINENO: result: $ac_cv_type_uint32_t" >&5
++echo "${ECHO_T}$ac_cv_type_uint32_t" >&6
++if test $ac_cv_type_uint32_t = no; then
++
++cat >>confdefs.h <<\_ACEOF
++#define uint32_t unsigned int
++_ACEOF
++
++fi
++
++
+ 
+ subdirs="$subdirs popt beecrypt zlib elfutils file db3"
+ 
+@@ -25157,7 +25350,6 @@
        esac
      done ;;
      default ) 	echo timestamp > popt/stamp-h.in
