@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      MIT
 Version:      1.13
-Release:      20040525
+Release:      20041109
 
 #   list of sources
 Source0:      http://www.littlecms.com/lcms-%{version}.tar.gz
@@ -55,6 +55,7 @@ AutoReqProv:  no
 
 %track
     prog lcms = {
+        comment   = "tho:09.11.04: wait a bit longer: 1.14beta2"
         version   = %{version}
         url       = http://www.littlecms.com/downloads.htm
         regex     = lcms-(__VER__)\.tar\.gz
