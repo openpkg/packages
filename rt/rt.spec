@@ -26,7 +26,7 @@
 #   FIXME: rse: Error: MM: mm:core: failed to open semaphore file (Permission denied): OS: No such file or directory
 
 #   package versions
-%define       V_rt                         3.2.1
+%define       V_rt                         3.2.2
 %define       V_log_dispatch               2.04
 %define       V_html_mason                 1.26
 %define       V_mldbm                      2.01
@@ -47,7 +47,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_rt}
-Release:      20040911
+Release:      20040929
 
 #   package options
 %option       with_color_primary   336699
