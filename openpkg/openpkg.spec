@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20030916
+%define       V_openpkg  20030918
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -122,6 +122,7 @@ Source52:     bash.patch
 Source53:     rpm-config.sh
 Source54:     rpm-config.pod
 Source55:     rpm-config.8
+Source56:     rpmdb
 
 #   build information
 Prefix:       %{l_prefix}
@@ -773,6 +774,11 @@ Provides:     OpenPKG
       strip $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/bash
     ) || exit $?
     sed -e "s;@l_prefix@;%{l_prefix};g" \
+        -e "s;@l_musr@;%{l_musr};g" \
+        -e "s;@l_mgrp@;%{l_mgrp};g" \
+        <`SOURCE rpmdb` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmdb
+    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmdb
+    sed -e "s;@l_prefix@;%{l_prefix};g" \
         <`SOURCE rpmx.sh` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmx.sh
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmx.sh
     sed -e "s;@l_prefix@;%{l_prefix};g" \
@@ -964,6 +970,7 @@ Provides:     OpenPKG
     %{l_prefix}/lib/openpkg/rc
     %{l_prefix}/lib/openpkg/rpmb
     %{l_prefix}/lib/openpkg/rpmd
+    %{l_prefix}/lib/openpkg/rpmdb
     %{l_prefix}/lib/openpkg/rpmdb_dump
     %{l_prefix}/lib/openpkg/rpmdb_load
     %{l_prefix}/lib/openpkg/rpmdb_verify
@@ -1589,62 +1596,53 @@ Provides:     OpenPKG
         esac
     fi
 
+    #   remember what OpenPKG RPM version was installed, so we can
+    #   correctly upgrade the RPM database in the %post section (see below).
+    if [ -d ${prefix}/RPM/DB -a -x ${prefix}/bin/rpm ]; then
+        rm -f ${prefix}/RPM/DB/.version >/dev/null 2>&1 || true
+        ${prefix}/bin/rpm --version |\
+            sed -e 's;^;X;' \
+                -e 's;^X[^0-9]*\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*$;\1;' \
+                -e 's;^X[^0-9]*\([0-9][0-9]*\.[0-9][0-9]*\).*$;\1;' \
+                -e 's;^X.*$;4.0;' \
+                >${prefix}/RPM/DB/.version
+    fi
+
 %post
-    #   Finally, rebuild the RPM database with the newly installed
-    #   RPM program on upgrades (especially important on upgrade from
-    #   RPM-4.0.x/DB-3.2.x to RPM-4.2.x/DB-4.1.x in order to upgrade
-    #   from DB version 7 to DB version 8 hash format files). Because
-    #   of RPM internal database locking we have to play a little trick
-    #   here and delay the operation until RPM thinks this "%post"
-    #   script has already terminated.
-    if [ ".$1" = .2 ]; then
-        ( #   wait until RPM has released the database
-          i=0
-          while [ $i -lt 10 ]; do
-              if %{l_prefix}/bin/rpm -q openpkg; then
-                  break
-              fi
-              sleep 1
-              i=`expr $i + 1`
-          done
+    #   determine new and old OpenPKG RPM version
+    V_rpm_new="%{V_rpm}"
+    if [ -f %{l_prefix}/RPM/DB/.version ]; then
+        V_rpm_old="`cat %{l_prefix}/RPM/DB/.version`"
+        rm -f %{l_prefix}/RPM/DB/.version >/dev/null 2>&1 || true
+    else
+        V_rpm_old="4.0"
+    fi
 
-          #   rebuild the RPM database
-          %{l_prefix}/bin/rpm --rebuilddb || true
+    #   make sure all RPM database files are present and that their
+    #   attributes are correct, etc. This is not a database rebuild
+    #   operation, so this is fully harmless and can be done always.
+    %{l_prefix}/lib/openpkg/rpmdb --quiet --fixate
 
-          #   import OpenPKG OpenPGP public key into RPM database
-          %{l_prefix}/bin/rpm -q gpg-pubkey-63c4cb9f-3c591eda >/dev/null 2>&1 || \
-              %{l_prefix}/bin/rpm --import %{l_prefix}/etc/openpkg/openpkg.pgp || true
-
-          #   make sure all RPM 4.2.x database files are present
-          for db in \
-              hash:Basenames hash:Conflictname hash:Depends btree:Dirnames hash:Filemd5s \
-              hash:Group btree:Installtid hash:Name hash:Packages hash:Providename \
-              btree:Provideversion hash:Pubkeys hash:Requirename btree:Requireversion \
-              hash:Sha1header hash:Sigmd5 hash:Triggername index:__db.001 index:__db.002 \
-              index:__db.003 index:__db.004 index:__db.005 index:__db.006 index:__db.007 \
-              index:__db.008 index:__db.009; do
-              eval `echo $db | sed -e 's/^\(.*\):\(.*\)$/db_type="\1"; db_file="\2";/'`
-              if [ ! -f %{l_prefix}/RPM/DB/$db_file ]; then
-                  if [ ".$db_type" = .hash -o ".$db_type" = .btree ]; then
-                      ( echo "VERSION=3"
-                        echo "format=bytevalue"
-                        echo "type=${db_type}"
-                        echo "db_pagesize=16384"
-                        echo "HEADER=END"
-                        echo "DATA=END"
-                      ) | %{l_prefix}/lib/openpkg/rpmdb_load \
-                          %{l_prefix}/RPM/DB/$db_file || true
-                  else
-                      touch %{l_prefix}/RPM/DB/$db_file || true
-                  fi
-              fi
-          done
-
-          #   fix ownership and permissions of (especially newly created)
-          #   RPM database files to make sure they are consistent
-          chown %{l_musr}:%{l_mgrp} %{l_prefix}/RPM/DB/* || true
-          chmod 644 %{l_prefix}/RPM/DB/* || true
-        ) </dev/null >/dev/null 2>/dev/null &
+    #   check RPM database for upgrade requirements
+    if [ ".$V_rpm_old" != ".$V_rpm_new" ]; then
+        #   RPM 4.0/4.1 does not allow concurrent database access, so we
+        #   cannot upgrade the database immediately from here (because
+        #   we are still running within the execution context of the
+        #   old RPM which in turn has the database locked) and instead
+        #   have to just drop a note to the administrator about database
+        #   upgrading. RPM 4.2 in general allows concurrent database
+        #   access, but the whole stuff is too risky here, too.
+        ( echo "You are upgrading the OpenPKG bootstrap from a previous"
+          echo "RPM $V_rpm_old based version to this RPM $V_rpm_new based"
+          echo "version. The RPM database in %{l_prefix}/RPM/DB/ can still"
+          echo "be used, but it is strongly recommended to up upgrade it"
+          echo "as soon as possible to the latest Berkeley-DB format files"
+          echo "by executing the command:"
+          echo "    \$ %{l_prefix}/bin/rpm --db-rebuild"
+          echo "In case of problems with the RPM database you can always"
+          echo "execute the command:"
+          echo "    \$ %{l_prefix}/bin/rpm --db-cleanup"
+        ) | %{l_prefix}/lib/openpkg/rpmtool msg -b -t warn
     fi
 
 %preun

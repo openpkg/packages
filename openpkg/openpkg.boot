@@ -464,7 +464,12 @@ export HOME
 ##
 
 echo "++ initializing RPM database"
-$tmpdir/rpm --initdb
+$RPM_BUILD_ROOT$prefix/lib/openpkg/bash \
+$RPM_BUILD_ROOT$prefix/lib/openpkg/rpmdb \
+    --prefix=$RPM_BUILD_ROOT$prefix \
+    --dbpath=$RPM_BUILD_ROOT$prefix/RPM/DB \
+    --rpm=$tmpdir/rpm \
+    --build --quiet
 
 ##
 ##   now turn over and re-iterate over the RPM spec, but this time
@@ -491,13 +496,6 @@ $tmpdir/rpm -bb $spec
 echo "++ overwriting RPM installation by installing via RPM itself"
 $tmpdir/rpm --install --justdb --force --noscripts --notriggers --ignoresize \
     $RPM_BUILD_ROOT$prefix/RPM/PKG/openpkg-*.rpm
-
-##
-##   install OpenPKG OpenPGP public key into RPM database
-##
-
-echo "++ installing OpenPKG OpenPGP public key into RPM database"
-$tmpdir/rpm --import $RPM_BUILD_ROOT$prefix/etc/openpkg/openpkg.pgp
 
 ##  Puhhhh!!! what a tricky bootstrapping procedure. But now we are
 ##  mostly finished. All we finally have to do is to roll a bootstrap
@@ -560,28 +558,12 @@ files=`cat $spec |\
        sed -e 's;%config(noreplace) *;;' -e 's;%config *;;' \
            -e 's;%dir *;;' -e 's;%{l_prefix}/;;' -e 's;^ *;;' -e "s;%{V_rpm};${V_rpm};"`
 db_files=""
-for db in \
-    hash:Basenames hash:Conflictname hash:Depends btree:Dirnames hash:Filemd5s \
-    hash:Group btree:Installtid hash:Name hash:Packages hash:Providename \
-    btree:Provideversion hash:Pubkeys hash:Requirename btree:Requireversion \
-    hash:Sha1header hash:Sigmd5 hash:Triggername index:__db.001 index:__db.002 \
-    index:__db.003 index:__db.004 index:__db.005 index:__db.006 index:__db.007 \
-    index:__db.008 index:__db.009; do
-    eval `echo $db | sed -e 's/^\(.*\):\(.*\)$/db_type="\1"; db_file="\2";/'`
-    if [ ! -f $RPM_BUILD_ROOT$prefix/RPM/DB/$db_file ]; then
-        if [ ".$db_type" = .hash -o ".$db_type" = .btree ]; then
-            ( echo "VERSION=3"
-              echo "format=bytevalue"
-              echo "type=${db_type}"
-              echo "db_pagesize=16384"
-              echo "HEADER=END"
-              echo "DATA=END"
-            ) | $RPM_BUILD_ROOT$prefix/lib/openpkg/rpmdb_load \
-                $RPM_BUILD_ROOT$prefix/RPM/DB/$db_file
-        else
-            touch $RPM_BUILD_ROOT$prefix/RPM/DB/$db_file
-        fi
-    fi
+for db_file in \
+    `$RPM_BUILD_ROOT$prefix/lib/openpkg/bash \
+     $RPM_BUILD_ROOT$prefix/lib/openpkg/rpmdb \
+         --prefix=$RPM_BUILD_ROOT$prefix \
+         --dbpath=$RPM_BUILD_ROOT$prefix/RPM/DB \
+         --list --quiet`; do
     db_files="$db_files RPM/DB/$db_file"
 done
 chmod 644 $RPM_BUILD_ROOT$prefix/RPM/DB/*

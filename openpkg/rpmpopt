@@ -1,3 +1,30 @@
+##
+##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+##  The purpose of this configuration file is to extend and override
+##  the "rpmpopt" directives in the default RPM POPT configuration with
+##  OpenPKG specific extensions and adjustments.
+##
 
 #   RPM extensions: "rpm --stowaway"
 rpm exec --stowaway rpmx.sh --stowaway \
@@ -29,6 +56,16 @@ rpm alias --without --define "with_!#:+ no" \
 rpm alias --option --define "!#:+ !#:+" \
     --POPTdesc=$"set '%option <name> <value>'" \
     --POPTargs=$"<name> <value>"
+
+#   RPM extension: "rpm --db-{build,rebuild,cleanup,fixate}"
+rpm exec --db-build   rpmdb --build \
+    --POPTdesc=$"RPM database administration: build new database (destructive operation; you have to know what you are doing)"
+rpm exec --db-rebuild rpmdb --rebuild \
+    --POPTdesc=$"RPM database administration: rebuild new from old database (upgrading operation; reasonable after upgrades or on DB corruption)"
+rpm exec --db-cleanup rpmdb --cleanup \
+    --POPTdesc=$"RPM database administration: cleanup existing database (cleaning operation; reasonable after DB out-of-sync situations)"
+rpm exec --db-fixate  rpmdb --fixate \
+    --POPTdesc=$"RPM database administration: fixate existing database (harmless operation; for fixating files only)"
 
 #   RPM adjustment: improved and cleaned up "rpm -i/--info"
 rpmq alias --info --qf '\
