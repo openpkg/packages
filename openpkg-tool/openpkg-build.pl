@@ -539,15 +539,14 @@ sub parse_options ($) {
 #
 # parse option from rpm provides list
 #
-sub parse_provideslist ($$) {
-    my($l,$name) = @_;
+sub parse_provideslist ($) {
+    my($l) = @_;
     my($p);
     my($nam,$val,%opts);
 
     foreach (@$l) {
         $p = parse_provides($_);
-	next unless defined $p->{with};
-	next if defined $p->{prefix} && $p->{prefix} ne $name;
+        next unless defined $p->{with} && defined $p->{prefix};
         $opts{$p->{with}} = $p->{version}
     }
 
@@ -584,8 +583,17 @@ sub get_with ($;$) {
             @l = run("$RPM -q --provides -p $fn");
         } else {
             @l = run("$RPM -q --provides $t->{name}");
-	}
-        $opt = parse_provideslist(\@l,$t->{name});
+	    }
+        $opt = parse_provideslist(\@l);
+        if (scalar(keys %$opt) == 0) {
+            if (defined $fn) {
+                @l = run("$RPM -qi -p $fn");
+            } else {
+                @l = run("$RPM -qi $t->{name}");
+            }
+            $opt = parse_options(\@l);
+        }
+
         $t->{OPTIONS} = $opt;
     }
     return $opt;
