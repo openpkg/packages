@@ -843,7 +843,7 @@ sub simple_text_parser ($$$$$$) {
                     my(@t) = get_targets($installed->{$name},sub { 1; });
                     $mywith = combine_options(
                         $options,
-                        @t ? $t[0]->{OPTIONS} : undef,
+                        @t ? get_with($t[0]) : undef,
                         $with
                     );
                 } else {
@@ -939,7 +939,7 @@ sub xml_parser ($$$$$$) {
             my(@t) = get_targets($installed->{$name},sub { 1; });
             $mywith = combine_options(
                 $options,
-                @t ? $t[0]->{OPTIONS} : undef,
+                @t ? get_with($t[0]) : undef,
                 $with
             );
         } else {
