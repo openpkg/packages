@@ -54,8 +54,8 @@
     #   rotate logfile
     shtool rotate -f \
         -n ${cvs_log_numfiles} -s ${cvs_log_minsize} -d \
-        -z ${cvs_log_complevel} -m 644 -o @l_musr@ -g @l_mgrp@ \
+        -z ${cvs_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${cvs_log_prolog}" \
-        -E "${cvs_log_epilog} && rc cvs restart" \
+        -E "${cvs_log_epilog}" \
         @l_prefix@/var/cvs/cvs.log
 

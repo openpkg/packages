@@ -9,7 +9,7 @@ ident (cvs)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/cvs/cvs.log",
-            perm=0644
+            perm=0644, jitter=1
         )
     }
 };
