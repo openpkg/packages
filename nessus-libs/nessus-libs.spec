@@ -42,7 +42,7 @@ Source1:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/libnasl-%{ve
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libpcap, openssl, gcc, bison
+BuildPreReq:  OpenPKG, openpkg >= 20030103, libpcap, openssl, gcc, bison, make
 PreReq:       OpenPKG, openpkg >= 20030103, libpcap, openssl
 AutoReq:      no
 AutoReqProv:  no
