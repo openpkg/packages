@@ -41,7 +41,7 @@
 %define       V_tk_ipentry           0.03
 %define       V_tk_lcd               1.3
 %define       V_tk_mdi               0.2
-%define       V_tk_progressbarmac    1.1
+%define       V_tk_progressbarmac    1.2
 %define       V_tk_multi             1.004
 %define       V_tk_objecthandler     0.03
 %define       V_tk_pathentry         2.17
@@ -64,8 +64,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030802
-Release:      20030802
+Version:      20030826
+Release:      20030826
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
