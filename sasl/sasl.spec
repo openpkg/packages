@@ -41,7 +41,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.7
-Release:      20020822
+Release:      20020823
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-sasl-%{version}.tar.gz
@@ -114,7 +114,7 @@ AutoReqProv:  no
         --disable-sample \
         --disable-krb4 \
         --disable-gssapi
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
