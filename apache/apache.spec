@@ -61,7 +61,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040130
+Release:      20040202
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -395,9 +395,7 @@ AutoReqProv:  no
 %if "%{with_mod_relocate}" == "yes"
     %setup13 -q -T -D -a 13
 %endif
-%if "%{with_mod_auth_ldap}" == "yes"
     %setup14 -q -T -D -a 14
-%endif
 %if "%{with_suphp}" == "yes"
     %setup15 -q -T -D -a 15
 %endif
