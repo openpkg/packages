@@ -26,7 +26,7 @@
 #   package version
 %define       V_full         3.5
 %define       V_comp         35
-%define       V_snap         20040620
+%define       V_snap         20040704
 
 #   package information
 Name:         gcc35
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20040625
+Release:      20040705
 
 #   package options
 %option       with_cxx       yes
@@ -77,7 +77,6 @@ Provides:     gcc = %{version}-%{release}
 
 %track
     prog gcc35 = {
-        comment   = "rse: 20040627: internal compiler error: in avail_expr_eq, at tree-ssa-dom.c:3356"
         version   = %{V_full}-%{V_snap}
         url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
         regex     = (%{V_full}-\d{8})
