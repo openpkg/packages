@@ -24,8 +24,8 @@
 ##
 
 #   package versions
-%define       V_xemacs      21.4.14
-%define       V_sumo        2003-11-13
+%define       V_xemacs      21.4.15
+%define       V_sumo        2004-02-02
 
 #   package information
 Name:         xemacs
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20040203
+Release:      20040206
 
 #   package options
 %option       with_gtk      yes
@@ -70,12 +70,12 @@ AutoReqProv:  no
 
 %track
     prog xemacs = {
-        version   = 21.4.14
+        version   = %{V_xemacs}
         url       = ftp://ftp.xemacs.org/pub/xemacs/stable/
         regex     = xemacs-(__VER__)\.tar\.gz
     }
     prog xemacs:sumo = {
-        version   = 2003-11-13
+        version   = %{V_sumo}
         url       = ftp://ftp.xemacs.org/pub/xemacs/packages/
         regex     = xemacs-sumo-([\d-]+)\.tar\.bz2
     }
