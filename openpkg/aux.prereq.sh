@@ -91,6 +91,9 @@ case $platform in
     *-darwin* )
        support=maybe
        ;;
+    *-64-sgi-irix* )
+       support=maybe
+       ;;
 esac
 case $support in
     yes   ) support="Congratulations: officially supported" ;;
