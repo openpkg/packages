@@ -24,7 +24,7 @@
 ##
 
 #   perl versions
-%define       V_perl  5.8.4
+%define       V_perl  5.8.5
 
 #   package information
 Name:         perl-ripe
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      RIPE NCC
 Version:      1.03
-Release:      20040422
+Release:      20040720
 
 #   list of sources
 Source0:      perl-ripe.tar.gz
