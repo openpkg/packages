@@ -36,11 +36,12 @@ Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.ohse.de/uwe/releases/lrzsz-%{version}.tar.gz
+Patch0:       lrzsz.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, make
 PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
 AutoReq:      no
 AutoReqProv:  no
@@ -52,6 +53,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q 
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -63,6 +65,9 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    %{l_rpmtool} subst \
+        's;rm -f $(bindir);rm -f $(DESTDIR)/$(bindir);g' \
+        -- src/Makefile
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
         DESTDIR=$RPM_BUILD_ROOT
