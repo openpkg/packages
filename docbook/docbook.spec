@@ -27,7 +27,7 @@
 %define       V_dtd_xml_s  412
 %define       V_dtd_sgml_l 4.1
 %define       V_dtd_sgml_s 41
-%define       V_ss_xsl     1.51.0
+%define       V_ss_xsl     1.51.1
 %define       V_ss_dsssl   1.76
 
 #   package information
@@ -40,7 +40,7 @@ Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      BSD
 Version:      4.1
-Release:      20020603
+Release:      20020604
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml_l}/docbkx%{V_dtd_xml_s}.zip
