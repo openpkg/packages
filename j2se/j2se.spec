@@ -42,7 +42,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030218
+Release:      20030404
 
 #   package options
 %option       with_native  yes
@@ -65,6 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20030108
 AutoReq:      no
 AutoReqProv:  no
 Provides:     JDK, JRE
+Conflicts:    j2se14
 
 %description
     This is the Sun Java 2 Platform, Standard Edition (J2SE) 1.3.
