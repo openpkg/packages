@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_postgresql      8.0.0
+%define       V_postgresql      8.0.1
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.4.2
 %define       V_pgperl          2.0.2
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20050121
+Release:      20050131
 
 #   package options
 %option       with_server   yes
@@ -56,7 +56,7 @@ Release:      20050121
 %option       with_pgpool   no
 
 #   list of sources
-Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql}/postgresql-%{V_postgresql}.tar.bz2
+Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql}/postgresql-%{V_postgresql}.tar.gz
 Source1:      ftp://gborg.postgresql.org/pub/libpqpp/stable/libpq++-%{V_libpqpp}.tar.gz
 Source2:      ftp://gborg.postgresql.org/pub/libpqxx/stable/libpqxx-%{V_libpqxx}.tar.gz
 Source3:      ftp://gborg.postgresql.org/pub/pgperl/stable/pgperl-%{V_pgperl}.tar.gz
