@@ -10,23 +10,40 @@
     sysmon_log_numfiles="10"
     sysmon_log_minsize="1M"
     sysmon_log_complevel="9"
+    sysmon_stop_timeout="60"
 
 %common
-    sysmon_pidfile="@l_prefix@/var/sysmon/sysmon.pid"
+    sysmon_pidfile="@l_prefix@/var/sysmon/sysmond.pid"
+    sysmon_signal () {
+        [ -f $sysmon_pidfile ] && kill -$1 `cat $sysmon_pidfile`
+    }
+
+%status -u @l_susr@ -o
+    sysmon_usable="unknown"
+    sysmon_active="no"
+    rcService sysmon enable yes && \
+        sysmon_signal 0 && sysmon_active="yes"
+    echo "sysmon_enable=\"$sysmon_enable\""
+    echo "sysmon_usable=\"$sysmon_usable\""
+    echo "sysmon_active=\"$sysmon_active\""
 
 %start -u @l_susr@
     rcService sysmon enable yes || exit 0
-    rcTmp -i -p sysmon
-    logfile=`rcTmp -f -n log`
-    @l_prefix@/sbin/sysmond -q -f @l_prefix@/etc/sysmon/sysmon.conf >$logfile 2>&1
-    grep "pid" $logfile | sed -e 's;^.*pid \([0-9]*\).*$;\1;' >$sysmon_pidfile
-    rcTmp -k
+    @l_prefix@/sbin/sysmond -q -f @l_prefix@/etc/sysmon/sysmon.conf >/dev/null 2>&1
 
 %stop -u @l_susr@
     rcService sysmon enable yes || exit 0
-    if [ -f $sysmon_pidfile ]; then
-        kill -TERM `cat $sysmon_pidfile`
-    fi
+    sysmon_signal TERM
+
+%restart -u @l_susr@
+    rcService sysmon enable yes || exit 0
+    rc sysmon stop
+    sleep 2
+    rc sysmon start
+
+%reload -u @l_susr@
+    rcService sysmon enable yes || exit 0
+    sysmon_signal HUP
 
 %daily -u @l_susr@
     rcService sysmon enable yes || exit 0

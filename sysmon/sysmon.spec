@@ -67,6 +67,10 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    #   force pidfile path
+    %{l_shtool} subst \
+        -e 's;\(#define PIDFILE\).*;\1 "%{l_prefix}/var/sysmon/sysmond.pid";' \
+        src/config.h
     #   force use of ncurses
     echo "ac_cv_lib_curses_refresh=no" >config.cache
     CC="%{l_cc}" \

@@ -12,16 +12,27 @@
     snmp_log_complevel="9"
 
 %common
+    snmp_pidfile="@l_prefix@/var/snmp/snmpd.pid"
+    snmp_config="@l_prefix@/etc/snmp/snmpd.conf"
     snmp_signal () {
-        if [ -f "@l_prefix@/var/snmp/snmpd.pid" ]; then
-            kill -$1 `cat @l_prefix@/var/snmp/snmpd.pid`
-        fi
+        [ -f $snmp_pidfile ] && kill -$1 `cat $snmp_pidfile`
     }
+
+%status -u @l_susr@ -o
+    snmp_usable="no"
+    snmp_active="no"
+    rcService snmp enable yes && \
+        [ -f $snmp_config ] && snmp_usable="yes"
+    rcService snmp enable yes && \
+        snmp_signal 0 && snmp_active="yes"
+    echo "snmp_enable=\"$snmp_enable\""
+    echo "snmp_usable=\"$snmp_usable\""
+    echo "snmp_active=\"$snmp_active\""
 
 %start -u @l_susr@
     rcService snmp enable yes || exit 0
-    if [ -f @l_prefix@/etc/snmp/snmpd.conf ]; then
-        @l_prefix@/sbin/snmpd -s -P @l_prefix@/var/snmp/snmpd.pid
+    if [ -f $snmp_config ]; then
+        @l_prefix@/sbin/snmpd -s -P $snmp_pidfile
     fi
 
 %stop -u @l_susr@
@@ -30,11 +41,9 @@
 
 %restart -u @l_susr@
     rcService snmp enable yes || exit 0
-    snmp_signal TERM
+    rc snmp stop
     sleep 2
-    if [ -f @l_prefix@/etc/snmp/snmpd.conf ]; then
-        @l_prefix@/sbin/snmpd -s -P @l_prefix@/var/snmp/snmpd.pid
-    fi
+    rc snmp start
 
 %daily -u @l_susr@
     rcService snmp enable yes || exit 0
