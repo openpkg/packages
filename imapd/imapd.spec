@@ -45,7 +45,7 @@ Patch0:       imapd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, sasl, db >= 4.1.24, openssl, make, perl, perl-openpkg, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20020206, sasl, db >= 4.1.24, openssl, make, perl, perl-openpkg
 PreReq:       OpenPKG, openpkg >= 20020206, sasl, openssl, perl, MTA
 AutoReq:      no
 AutoReqProv:  no
@@ -96,16 +96,6 @@ Provides:     IMAP
         -e "s;/etc/imapd.conf;$RPM_BUILD_DIR/cyrus-imapd-%{version}/imapd.conf-mkimap;" \
         -e "s;^\(\$sievedir = \"\).*$;\1$RPM_BUILD_ROOT%{l_prefix}/var/imapd/sieve\"\;;" \
         tools/mkimap
-
-    # avoid sasl2 test in case of dependent libraries from sasl package
-    ( echo 'ac_cv_lib_sasl2_prop_get=yes'
-      echo 'ac_cv_lib_sasl2_sasl_checkapop=yes'
-    ) >cache.config
-
-    # use libtool to catch dependencies
-    %{l_shtool} subst \
-        -e 's;\$(CC) \(\$(LDFLAGS)\);%{l_libtool} --mode=link \$(CC);g' \
-        */Makefile.in
 
 %build
     cflags="-I%{l_prefix}/include"
