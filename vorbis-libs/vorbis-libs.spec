@@ -26,7 +26,7 @@
 #   package version
 %define       V_whole     1.1.0
 %define       V_libao     0.8.5
-%define       V_libogg    1.1.1
+%define       V_libogg    1.1.2
 %define       V_libvorbis 1.1.0
 
 #   package information
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      %{V_whole}
-Release:      20040923
+Release:      20040924
 
 #   list of sources
 Source0:      http://www.xiph.org/ao/src/libao-%{V_libao}.tar.gz
