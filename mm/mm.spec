@@ -24,18 +24,18 @@
 
 #   package information
 Name:         mm
-Summary:      Shared Memory Library
-URL:          http://www.engelschall.com/sw/mm/
+Summary:      Shared Memory Allocation Library
+URL:          http://www.ossp.org/pkg/lib/mm/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
-Version:      1.1.3
-Release:      20020206
+Version:      1.2.0
+Release:      20020726
 
 #   list of sources
-Source0:      http://www.engelschall.com/sw/mm/mm-%{version}.tar.gz
+Source0:      ftp://ftp.ossp.org/pkg/lib/mm/mm-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -46,7 +46,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    MM is a 2-layer abstraction library which simplifies the usage
+    OSSP mm is a 2-layer abstraction library which simplifies the usage
     of shared memory between forked (and this way strongly related)
     processes under Unix platforms. On the first layer it hides all
     platform dependent implementation details (allocation and locking)
