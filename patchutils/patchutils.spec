@@ -42,8 +42,8 @@ Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{versio
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, patch
-PreReq:       OpenPKG, openpkg >= 20040130, perl, patch
+BuildPreReq:  OpenPKG, openpkg >= 20040130, patch, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, patch, perl
 AutoReq:      no
 AutoReqProv:  no
 

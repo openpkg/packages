@@ -75,7 +75,7 @@ AutoReqProv:  no
         *-sunos*   ) os=solaris ;;
         *-linux*   ) os=linux   ;;
         *-freebsd* ) os=freebsd ;;
-        *-netbsd* ) os=netbsd ;;
+        *-netbsd*  ) os=netbsd  ;;
     esac
     %{l_make} %{l_mflags} $os
 
