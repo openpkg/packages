@@ -7,20 +7,20 @@ side) without having to adjust the system and/or user environment (on
 the server side).
 
 Index: session.c
---- session.c.orig	2004-04-16 14:47:55.000000000 +0200
-+++ session.c	2004-05-19 17:02:30.000000000 +0200
+--- session.c.orig	2004-08-12 14:40:25 +0200
++++ session.c	2004-08-17 19:45:21 +0200
 @@ -66,6 +66,10 @@
  #include "ssh-gss.h"
  #endif
  
 +#ifndef SCPBINDIR
-+#define SCPBINDIR "@l_prefix@/bin"
++#define SCPBINDIR "/openpkg-dev/bin"
 +#endif
 +
  /* func */
  
  Session *session_new(void);
-@@ -652,6 +656,21 @@
+@@ -655,6 +659,21 @@
  void
  do_exec(Session *s, const char *command)
  {
@@ -42,12 +42,12 @@ Index: session.c
  	if (forced_command) {
  		original_command = command;
  		command = forced_command;
-@@ -672,6 +691,8 @@
+@@ -675,6 +694,8 @@
  		do_exec_no_pty(s, command);
  
  	original_command = NULL;
 +	if (scp_command != NULL)
-+		xfree(scp_command);
- }
++		(scp_command);
  
- 
+ 	/*
+ 	 * Clear loginmsg: it's the child's responsibility to display

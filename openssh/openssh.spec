@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_base        3.8.1
+%define       V_base        3.9
 %define       V_portable    p1
 %define       V_watchdog    3.8p1
 %define       V_ldap_base   3.7.1p2
@@ -42,7 +42,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20040706
+Release:      20040817
 
 #   package options
 %option       with_fsl          yes
@@ -152,7 +152,7 @@ AutoReqProv:  no
     %{l_gzip} -d -c %{SOURCE ldappubkey-ossh%{V_ldap_base}-%{V_ldap_vers2}.patch} | %{l_patch} -p0 -b
 %endif
 %if "%{with_sftplogging}" == "yes"
-    %patch -p1 -P 5
+    %patch -p0 -P 5
 %endif
     sed -e 's;@l_prefix@;%{l_prefix};g' %{SOURCE openssh.patch.scpbindir} | %{l_patch} -p0 -b
 
