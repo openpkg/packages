@@ -37,7 +37,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030110
+Release:      20030113
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dispatch}.tar.gz
@@ -46,8 +46,8 @@ Source1:      http://www.fsck.com/pub/rt/release/rt-%{V_real}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl-sys, perl-util, perl-ds, perl-text
-PreReq:       OpenPKG, openpkg >= 20020206, perl, mysql, apache, perl-sys, perl-util, perl-ds, perl-text
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl-sys, perl-util, perl-ds, perl-text, perl-dbix
+PreReq:       OpenPKG, openpkg >= 20020206, perl, mysql, apache, perl-sys, perl-util, perl-ds, perl-text, perl-dbix
 AutoReq:      no
 AutoReqProv:  no
 
@@ -148,5 +148,5 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    #rm -rf $RPM_BUILD_ROOT
+    rm -rf $RPM_BUILD_ROOT
 
