@@ -36,7 +36,6 @@ Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.boutell.com/pub/boutell/gd/gd-%{version}.tar.gz
-#Patch0:       gd-%{version}.patch
 
 #   build information
 Prefix:       %{l_prefix}
