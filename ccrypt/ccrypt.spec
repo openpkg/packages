@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
-Version:      1.4
-Release:      20030611
+Version:      1.5
+Release:      20030826
 
 #   list of sources
 Source0:      http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/download/ccrypt-%{version}.tar.gz
-Patch0:       ccrypt.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +56,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
