@@ -132,7 +132,7 @@ AutoReqProv:  no
     #   determine the installed files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/bind/named.conf' \
+        '%config %{l_prefix}/etc/bind/*.conf' \
         '%config %{l_prefix}/etc/bind/named.db/*'
 
 %files -f files
