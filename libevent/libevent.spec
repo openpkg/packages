@@ -23,8 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: mlelstv -- kevents are broken in FreeBSD4
-
 #   package information
 Name:         libevent
 Summary:      Asynchronous Event Notification Library
@@ -34,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD License
-Version:      0.7b
-Release:      20031006
+Version:      0.7c
+Release:      20031026
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{version}.tar.gz
