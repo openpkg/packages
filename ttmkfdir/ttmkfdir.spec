@@ -32,19 +32,20 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      GPL
-Version:      1998
-Release:      20030707
+Version:      20021109
+Release:      20031107
 
 #   list of sources
-Source0:      http://www.joerg-pommnitz.de/TrueType/ttmkfdir.tar.gz
+Source0:      http://people.redhat.com/yshao/ttmkfdir2.%{version}.tar.bz2
+Patch0:       ttmkfdir.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make, flex
 PreReq:       OpenPKG, openpkg >= 20020206
-BuildPreReq:  freetype1
-PreReq:       freetype1
+BuildPreReq:  freetype, zlib, getopt
+PreReq:       freetype, zlib, getopt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,11 +56,13 @@ AutoReqProv:  no
     necessary for the X11 server to know about fonts in a directory.
 
 %prep
-    %setup -q -c
+    %setup -q -n ttmkfdir2
+    %patch -p0
 
 %build
-    %{l_cc} %{l_cflags -O} %{l_cppflags freetype} \
-        -o ttmkfdir ttmkfdir.c %{l_ldflags} -lttf
+    %{l_make} %{l_mflags} \
+        FREETYPE_INCDIR=%{l_prefix}/include \
+        FREETYPE_LIBDIR=%{l_prefix}/lib
 
 %install
     rm -rf $RPM_BUILD_ROOT
