@@ -27,7 +27,7 @@
 %define       V_perl                  5.8.6
 %define       V_module_scandeps       0.51
 %define       V_par_dist              0.07
-%define       V_par                   0.86
+%define       V_par                   0.87
 
 #   package information
 Name:         perl-par
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050108
+Release:      20050131
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Module/Module-ScanDeps-%{V_module_scandeps}.tar.gz
