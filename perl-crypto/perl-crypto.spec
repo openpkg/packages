@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_digest             1.05
 %define       V_digest_sha1        2.07
-%define       V_digest_sha         4.2.1
+%define       V_digest_sha         4.2.2
 %define       V_digest_md2         2.03
 %define       V_digest_md4         1.3
 %define       V_digest_md5         2.33
@@ -59,8 +59,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20040127
-Release:      20040127
+Version:      20040201
+Release:      20040201
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-%{V_digest}.tar.gz
