@@ -3,7 +3,7 @@ Index: CHANGES.RSE
 RCS file: CHANGES.RSE
 diff -N CHANGES.RSE
 --- /dev/null	Thu Nov 21 21:45:01 2002
-+++ /tmp/rse/cvswnxWiC	Thu Nov 21 21:45:22 2002
++++ CHANGES.RSE	Thu Nov 21 21:45:22 2002
 @@ -0,0 +1,19 @@
 +
 +  The following changes were made by Ralf S. Engelschall <rse@engelschall.com>
@@ -26,7 +26,7 @@ diff -N CHANGES.RSE
 +
 Index: lib/Curses/UI.pm
 ===================================================================
-RCS file: /u/rse/wrk/cui/cvs/cui/lib/Curses/UI.pm,v
+RCS file: lib/Curses/UI.pm,v
 retrieving revision 1.1.1.1
 retrieving revision 1.3
 diff -u -d -u -d -r1.1.1.1 -r1.3
