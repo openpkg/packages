@@ -26,26 +26,26 @@
 #   package information
 Name:         vilistextum
 Summary:      HTML to Text Conversion Tool
-URL:          http://www.mysunrise.ch/users/bhaak/vilistextum/
+URL:          http://homepage.sunrise.ch/mysunrise/bhaak/vilistextum/
 Vendor:       Patric Müller
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      2.6.3
-Release:      20040207
+Version:      2.6.4
+Release:      20040513
 
 #   list of sources
-Source0:      http://www.mysunrise.ch/users/bhaak/vilistextum/vilistextum-%{version}.tar.gz
+Source0:      http://homepage.sunrise.ch/mysunrise/bhaak/vilistextum/vilistextum-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libiconv
-PreReq:       libiconv
+BuildPreReq:  libiconv, getopt
+PreReq:       libiconv, getopt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,8 +56,8 @@ AutoReqProv:  no
 %track
     prog vilistextum = {
         version   = %{version}
-        url       = http://www.mysunrise.ch/users/bhaak/vilistextum/
-        regex     = vilistextum-(__VER__)\.tar\.gz
+        url       = http://homepage.sunrise.ch/mysunrise/bhaak/vilistextum/download.html
+        regex     = vilistextum-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
@@ -68,6 +68,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lgetopt" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
