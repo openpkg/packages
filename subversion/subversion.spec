@@ -26,7 +26,7 @@
 #   package version
 %define       V_dist   1.0.6
 %define       V_opkg   1.0.6
-%define       V_tools  20040702
+%define       V_tools  20040720
 
 #   package information
 Name:         subversion
@@ -142,7 +142,7 @@ AutoReqProv:  no
     #   install cvs2svn(1) tool
     ( cd subversion-tools
       %{l_shtool} mkdir -f -p -m 755 \
-          $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/rcsparse
+          $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/cvs2svn_rcsparse
       ( echo "#!/bin/sh"
         echo "PYTHONPATH=\"%{l_prefix}/libexec/subversion/cvs2svn\""
         echo "export PYTHONPATH"
@@ -157,8 +157,8 @@ AutoReqProv:  no
           cvs2svn/cvs2svn.py \
           $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/
       %{l_shtool} install -c -m 644 \
-          cvs2svn/rcsparse/*.py \
-          $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/rcsparse/
+          cvs2svn/cvs2svn_rcsparse/*.py \
+          $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/cvs2svn_rcsparse/
     ) || exit $?
 %endif
 
