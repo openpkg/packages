@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      LGPL+QPL
-Version:      3.06
-Release:      20030723
+Version:      3.07
+Release:      20030929
 
 #   list of sources
 Source0:      http://caml.inria.fr/distrib/ocaml-%{version}/ocaml-%{version}.tar.gz
