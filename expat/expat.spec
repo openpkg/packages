@@ -33,10 +33,11 @@ Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      MIT/X11-style
 Version:      1.95.6
-Release:      20030126
+Release:      20030130
 
 #   list of sources
 Source0:      http://download.sourceforge.net/expat/expat-%{version}.tar.gz
+Patch0:       expat.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,6 +53,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
