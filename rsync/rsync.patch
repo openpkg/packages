@@ -20,3 +20,23 @@ Index: zlib/infcodes.c
        while (c->len)
        {
          NEEDOUT
+Index: flist.c
+--- flist.c.orig	2004-04-29 21:37:15.000000000 +0200
++++ flist.c	2004-05-03 16:11:52.000000000 +0200
+@@ -539,6 +539,7 @@
+ 		rdev_major = 0;
+ 		uid = 0, gid = 0;
+ 		*lastname = '\0';
++		lastdir_len = -1;
+ 		return;
+ 	}
+ 
+@@ -745,7 +746,7 @@
+ 	char *basename, *dirname, *bp;
+ 	unsigned short flags = 0;
+ 
+-	if (!flist)	/* lastdir isn't valid if flist is NULL */
++	if (!flist || !flist->count)	/* lastdir isn't valid if flist is NULL */
+ 		lastdir_len = -1;
+ 
+ 	if (strlcpy(thisname, fname, sizeof thisname)
