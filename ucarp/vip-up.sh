@@ -1,11 +1,11 @@
 #!/bin/sh
 
-# Solaris virtual network interface manipulation
+# SVR4 virtual network interface manipulation
 #/sbin/ifconfig $1:48 >/dev/null 2>&1 || \
 #    /usr/sbin/ifconfig $1:48 plumb && \
 #    /sbin/ifconfig $1:48 127.0.0.2 netmask 255.255.255.0 up
 
-# Solaris IP routing
+# SVR4 IP routing
 #/usr/sbin/route add 127.0.0.2 127.0.0.1
 
 # BSD virtual network interface manipulation

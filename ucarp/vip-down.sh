@@ -1,11 +1,11 @@
 #!/bin/sh
 
-#Solaris virtual network interface manipulation
+# SVR4 virtual network interface manipulation
 #/sbin/ifconfig $1:48 >/dev/null 2>&1 && \
 #    /usr/sbin/ifconfig $1:48 down && \
 #    /sbin/ifconfig $1:48 unplumb
 
-# Solaris IP routing
+# SVR4 IP routing
 #/usr/sbin/route delete 127.0.0.2 127.0.0.1
 
 # BSD virtual network interface manipulation
