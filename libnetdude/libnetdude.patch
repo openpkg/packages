@@ -344,3 +344,15 @@ Index: tools/Makefile.in
  
  DEFS = @DEFS@
  DEFAULT_INCLUDES =  -I. -I$(srcdir) -I$(top_builddir)
+Index: protocols/icmp/libnd_icmp.c
+--- protocols/icmp/libnd_icmp.c.orig	2004-04-19 00:30:23 +0200
++++ protocols/icmp/libnd_icmp.c	2004-10-06 21:45:47 +0200
+@@ -266,7 +266,7 @@
+ 	return ((guchar *) icmphdr + 8 + icmphdr_adv->icmp_hun.ih_rtradv.irt_num_addrs * 8 <= libnd_packet_get_end(packet));
+       }
+ 
+-    default:
++    default: break;
+     }
+ 
+   return FALSE;
