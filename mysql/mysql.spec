@@ -145,7 +145,7 @@ AutoReqProv:  no
     l_mysql_bdb_log_buffer_size=0
     l_mysql_bdb_max_lock=0
 %endif
-%if "%{with_berkeleydb}" == "yes" || "%{with_innobase}" == "yes" || "%{with_gemini}" == "yes"
+%if "%{with_berkeleydb}" == "yes" || "%{with_innobase}" == "yes"
     l_mysqld=mysqld
 %else
     l_mysqld=mysqld-max
