@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      MIT-style
 Version:      0.9.8
-Release:      20040422
+Release:      20040607
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/l2/l2-%{version}.tar.gz
@@ -78,6 +78,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     CC="%{l_cc}" \
