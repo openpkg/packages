@@ -116,6 +116,9 @@ case $cmd in
             "\"%not %dir $installsitearch/auto\"" \
             "\"%not %dir $installsitelib/auto\"" \
             "\"%not ${l_prefix}/man\""
-            ;;
+
+        #   cleanup
+        rm -f ${RPM_BUILD_DIR}/perl
+        ;;
 esac
 
