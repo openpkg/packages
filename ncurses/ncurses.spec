@@ -23,8 +23,9 @@
 ##  
 
 %define       V_base   5.2
-%define       V_patch0 20010908
-%define       V_patch1 20010915
+%define       V_patch0 20011103
+%define       V_patch1 20011110
+%define       V_patch2 20011117
 
 #   package information
 Name:         ncurses
@@ -35,13 +36,14 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Terminal
 License:      GPL
-Version:      %{V_base}
-Release:      20011121.0
+Version:      %{V_base}.%{V_patch2}
+Release:      20011124.0
 
 #   list of sources
 Source0:      ftp://dickey.his.com/ncurses/ncurses-%{V_base}.tar.gz
 Patch0:       ftp://dickey.his.com/ncurses/%{V_base}/patch-%{V_base}-%{V_patch0}.sh
 Patch1:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
+Patch2:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,7 +60,7 @@ AutoReqProv:  no
 %prep
     %setup -q 
     ( PATH="%{l_prefix}/bin:$PATH"; export PATH; sh %{PATCH0} )
-    for patch in %{PATCH1}; do
+    for patch in %{PATCH1} %{PATCH2}; do
         %{l_gzip} -d -c $patch | %{l_patch} -p1
     done
 
