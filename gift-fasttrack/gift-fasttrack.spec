@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.8.8
-Release:      20041204
+Version:      0.8.9
+Release:      20050104
 
 #   list of sources
 Source0:      http://download.berlios.de/gift-fasttrack/giFT-FastTrack-%{version}.tar.gz
