@@ -8,11 +8,20 @@
 
 %start -p 200 -u @l_rusr@
     opServiceEnabled pks || exit 0
-    @l_prefix@/sbin/pksd @l_prefix@/etc/pks/pksd.conf
-    (sleep 4; @l_prefix@/bin/pks-queue-run @l_prefix@/etc/pks/pksd.conf) \
-        </dev/null >/dev/null 2>&1 &
+    (nohup @l_prefix@/sbin/pksd \
+        @l_prefix@/etc/pks/pksd.conf \
+        </dev/null >/dev/null 2>&1 &) >/dev/null 2>&1
+    sleep 2
+    (nohup @l_prefix@/bin/pks-queue-run \
+        @l_prefix@/etc/pks/pksd.conf \
+        </dev/null >/dev/null 2>&1 &) >/dev/null 2>&1
+    echo "$!" >@l_prefix@/var/pks/pks-queue-run.pid
 
 %stop -p 200 -u @l_rusr@
     opServiceEnabled pks || exit 0
     @l_prefix@/bin/pksdctl @l_prefix@/var/pks/pksd.ctl shutdown
+    if [ -f @l_prefix@/var/pks/pks-queue-run.pid ]; then
+        kill `cat @l_prefix@/var/pks/pks-queue-run.pid` >/dev/null 2>&1
+        rm -f @l_prefix@/var/pks/pks-queue-run.pid
+    fi
 
