@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20030723
+Release:      20030725
 
 #   package options
 %option       with_dlz_mysql      no
@@ -108,7 +108,8 @@ Conflicts:    bind8, powerdns
     #   fix up DLZ link libraries for MySQL and PostgreSQL
     %{l_shtool} subst \
         -e '/-lmysqlclient/s;-l\(nsl\|z\|crypt\|m\)\( \|"\);\2;g' \
-        -e 's;\(-lpq\);\1 -lssl -lcrypto;g' \
+        -e 's;\(-lpq\);\1 -lssl -lcrypto -lcrypt;g' \
+        -e 's;\(\$use_dlz_postgres/include\);\1/postgresql;g' \
         configure
 %endif
 
