@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real 5.07
-%define       V_comp 507
+%define       V_real 5.08
+%define       V_comp 508
 
 #   package information
 Name:         acroread
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      Commercial
 Version:      %{V_real}
-Release:      20030723
+Release:      20030808
 
 #   list of sources
 Source0:      ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/linux-%{V_comp}.tar.gz
