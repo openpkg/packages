@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      GPL
-Version:      3.70
-Release:      20041002
+Version:      3.75
+Release:      20041019
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz
-Patch0:       nmap.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,10 +69,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/local/;%{l_prefix}/;g' \
-        -e 's;$LIBS -lnsock;-lnsock $LIBS;g' \
         configure */configure
     %{l_shtool} subst \
         -e 's;\(socklen_t int\);\1 size_t;g' \
