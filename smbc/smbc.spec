@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.0.0
-Release:      20040930
+Version:      1.0.1
+Release:      20050102
 
 #   list of sources
 Source0:      http://smbc.airm.net/%{version}/smbc-%{version}.tgz
