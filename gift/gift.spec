@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.11.6
-Release:      20040707
+Version:      0.11.7
+Release:      20040823
 
 #   package options
 %option       with_imagemagick  yes
@@ -43,7 +43,6 @@ Release:      20040707
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gift/gift-%{version}.tar.bz2
 Source1:      gift.sh
-Patch0:       gift.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,7 +78,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   configure program
