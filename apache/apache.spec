@@ -712,8 +712,6 @@ AutoReqProv:  no
           --enable-suexec \
           --suexec-caller=%{with_suexec_caller} \
           --suexec-userdir=%{with_suexec_userdir} \
-%else
-          --disable-suexec \
 %endif
           --enable-module=most \
           --with-perl=%{l_prefix}/bin/perl \
