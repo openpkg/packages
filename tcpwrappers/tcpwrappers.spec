@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      7.6k
-Release:      20040702
+Release:      20040706
 
 #   package options
 %option       with_private_namespace  no
@@ -47,7 +47,7 @@ Patch0:       tcpwrappers.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no

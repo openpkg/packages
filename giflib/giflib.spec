@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_main}
-Release:      20040705
+Release:      20040706
 
 #   package options
 %option       with_tools  no
@@ -51,7 +51,7 @@ Source1:      http://osdn.dl.sourceforge.net/sourceforge/libungif/libungif-%{V_l
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
