@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Utility
 License:      BSD Protection License
 Version:      4.1
-Release:      20040207
+Release:      20040220
 
 #   list of sources
 Source0:      http://www.daemonology.net/bsdiff/bsdiff-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       bsdiff.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, bzip2
 AutoReq:      no
 AutoReqProv:  no

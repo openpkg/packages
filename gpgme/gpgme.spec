@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      0.4.4
-Release:      20040207
+Release:      20040220
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpgme/gpgme-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpgme/gpgme-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gnupg, gpg-error
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gnupg, gpg-error, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, gnupg, gpg-error
 AutoReq:      no
 AutoReqProv:  no
