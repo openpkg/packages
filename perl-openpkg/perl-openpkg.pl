@@ -438,6 +438,9 @@ if (grep { $_ eq "fixate" } @steps_run) {
         push(@files, '%not %dir '.$pcfg->{installvendorlib}.'/auto');
         push(@files, '%not %dir '.$pcfg->{installvendorlib});
     }
+    else {
+        push(@files, $CF->{path_libdir});
+    }
 
     #   output RPM installation file list
     my $out;
