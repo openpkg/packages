@@ -69,7 +69,7 @@ AutoReqProv:  no
     SGML/DSSSL and XML/XSL only.
 
 %prep
-    %setup -c
+    %setup -c -T
     for zip in %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3}; do
         base=`echo $zip | sed -e 's;^.*/\([^/]*\)\.zip$;\1;'`
         mkdir $base
