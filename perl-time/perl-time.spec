@@ -30,6 +30,8 @@
 %define       V_date_calc          5.3
 %define       V_class_date         1.1.6
 %define       V_benchmark_timer    0.5
+%define       V_benchmark_timer    0.5
+%define       V_time_modules       2003.0211
 
 #   package information
 Name:         perl-time
@@ -40,8 +42,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030318
-Release:      20030318
+Version:      20030325
+Release:      20030325
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
@@ -50,6 +52,7 @@ Source2:      http://www.cpan.org/modules/by-module/Date/DateManip-%{V_date_mani
 Source3:      http://www.cpan.org/modules/by-module/Date/Date-Calc-%{V_date_calc}.tar.gz
 Source4:      http://hacks.dlux.hu/Class-Date/download/Class-Date-%{V_class_date}.tar.gz
 Source5:      http://www.cpan.org/authors/id/A/AN/ANDREWHO/Benchmark-Timer-%{V_benchmark_timer}.tar.gz
+Source6:      http://www.cpan.org/modules/by-authors/id/MUIR/modules/Time-modules-%{V_time_modules}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +70,7 @@ AutoReqProv:  no
     - Date::Calc (%{V_date_calc})
     - Class::Date (%{V_class_date})
     - Benchmark::Timer (%{V_benchmark_timer})
+    - Time::Modules (%{V_time_modules})
 
 %prep
     %setup0  -q -c
@@ -75,6 +79,7 @@ AutoReqProv:  no
     %setup3  -q -T -D -a 3
     %setup4  -q -T -D -a 4
     %setup5  -q -T -D -a 5
+    %setup6  -q -T -D -a 6
 
 %build
 
@@ -89,6 +94,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE5}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE6}
 
     #   FIXME: remove the Date::Calc conflict files
     rm -rf $RPM_BUILD_ROOT$installsitearch/Carp
