@@ -29,8 +29,8 @@
    o  SuSE Linux
       ftp://ftp.suse.com/pub/suse/i386/current/suse/src/
 
-   o  RedHat Linux
-      ftp://ftp.redhat.com/pub/redhat/linux/rawhide/SRPMS/
+   o  RedHat Linux (Fedora)
+      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/
 
    o  Connectiva Linux
       ftp://ftp.conectiva.com/pub/conectiva/snapshot/SRPMS/
