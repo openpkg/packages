@@ -86,7 +86,7 @@ if [ ".$help" != .0 ]; then
     if [ ".$help" != ".Usage" ]; then
         echo "$progname:ERROR: $help" 1>&2
     fi
-    echo "Usage: $progname [-d|--debug] [-h|--help]" 1>&2
+    echo "Usage: $progname [-s|--silent] [-d|--debug] [-h|--help]" 1>&2
     echo "       [-p|--print] [-e|--eval] [-c|--config] [-q|--query] [-r|--raw]" 1>&2
     echo "       <package> <command> [<command> ...]"  1>&2
     if [ ".$help" != ".Usage" ]; then
@@ -387,8 +387,10 @@ for cmd in $cmds; do
             rc=$?
         fi
         if [ $rc -ne 0 ]; then
-            echo ":FAILED" 1>&2
-            echo "openpkg:rc:WARNING: $s_name:%$cmd: failed with return code $rc" 1>&2
+            if [ ".$silent" != .1 ]; then
+                echo ":FAILED" 1>&2
+            fi
+            echo "openpkg:rc:WARNING: @l_prefix@:$s_name:%$cmd: failed with return code $rc" 1>&2
             if [ ".`cat $logfile`" != . ]; then
                 ( echo "+----Output:-----------------------------------------------------------"
                   cat $logfile | sed -e 's;^;| ;'
