@@ -207,7 +207,7 @@ DefaultType text/plain
     SetEnvIf User-Agent ".*MSIE.*" \
              nokeepalive ssl-unclean-shutdown \
              downgrade-1.0 force-response-1.0
-    <Files ~ "\.(cgi|shtml|phtml|php?)$">
+    <Files ~ "\.(cgi|shtml|pl|phtml|php?)$">
         SSLOptions +StdEnvVars
     </Files>
     <Directory "@l_prefix@/cgi">
