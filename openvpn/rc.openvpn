@@ -11,6 +11,41 @@
     openvpn_log_minsize="1M"
     openvpn_log_complevel="9"
 
+%common
+    openvpn_pidfile="@l_prefix@/var/openvpn/openvpn.pid"
+    openvpn_cfgfile="@l_prefix@/etc/openvpn/openvpn.conf"
+    openvpn_signal () {
+        [ -f $openvpn_pidfile ] && kill -$1 `cat $openvpn_pidfile`
+    }
+
+%status -u @l_susr@ -o
+    openvpn_usable="unknown"
+    openvpn_active="no"
+    rcService openvpn enable yes && \
+        openvpn_signal 0 && openvpn_active="yes"
+    echo "openvpn_enable=\"$openvpn_enable\""
+    echo "openvpn_usable=\"$openvpn_usable\""
+    echo "openvpn_active=\"$openvpn_active\""
+
+%start -u @l_susr@
+    rcService openvpn enable yes || exit 0
+    rcService openvpn active yes && exit 0
+    %{l_prefix}/sbin/openvpn --config $openvpn_cfgfile &
+    echo $! >$openvpn_pidfile
+
+%stop -u @l_susr@
+    rcService openvpn enable yes || exit 0
+    rcService openvpn active no && exit 0
+    openvpn_signal TERM
+    rm $openvpn_pidfile
+
+%restart -u @l_susr@
+    rcService openvpn enable yes || exit 0
+    rcService openvpn active no && exit 0
+    rc stop
+    sleep 2
+    rc start
+
 %daily -u @l_susr@
     rcService openvpn enable yes || exit 0
 

@@ -23,17 +23,20 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: ms: JUNK status, because openvpn depends on a tun driver
+#   FIXME:     (probably kernelbound) which OpenPKG can't provide.
+
 #   package information
 Name:         openvpn
 Summary:      Virtual Private Network Facility
 URL:          http://openvpn.sourceforge.net/
 Vendor:       James Yonan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      GPL
 Version:      1.4.3
-Release:      20030805
+Release:      20031113
 
 #   package options
 %option       with_fsl  yes
@@ -42,6 +45,7 @@ Release:      20030805
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/openvpn/openvpn-%{version}.tar.gz
 Source1:      rc.openvpn
 Source2:      fsl.openvpn
+Source3:      openvpn.conf
 
 #   build information
 Prefix:       %{l_prefix}
@@ -51,8 +55,8 @@ PreReq:       OpenPKG, openpkg >= 20030718
 BuildPreReq:  openssl, lzo >= 1.08-20021122
 PreReq:       openssl, lzo >= 1.08-20021122
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl >= 1.3.0
+PreReq:       fsl >= 1.3.0
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -82,6 +86,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/openvpn \
         $RPM_BUILD_ROOT%{l_prefix}/var/openvpn
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
@@ -91,6 +96,11 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.openvpn} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install default config file
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE openvpn.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/openvpn/
 
     #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
@@ -108,4 +118,18 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} openvpn status 2>/dev/null`
+    [ ".$openvpn_active" = .yes ] && %{l_rc} openvpn restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} openvpn stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/openvpn/*.log* >/dev/null 2>&1 || true
+    exit 0
 
