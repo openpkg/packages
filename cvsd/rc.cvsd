@@ -43,15 +43,19 @@
 
 %start -u @l_susr@
     rcService cvsd enable yes || exit 0
+    rcService cvsd active yes && exit 0
     cvsd_chroot || exit 0;
     @l_prefix@/sbin/cvsd
 
 %stop -u @l_susr@
     rcService cvsd enable yes || exit 0
+    rcService cvsd active no && exit 0
     cvsd_signal TERM
+    rm -f $cvsd_pidfile
 
 %restart -u @l_susr@
     rcService cvsd enable yes || exit 0
+    rcService cvsd active no && exit 0
     rc cvsd stop
     sleep 2
     rc cvsd start
@@ -62,8 +66,8 @@
     #   rotate logfile
     shtool rotate -f \
         -n ${cvsd_log_numfiles} -s ${cvsd_log_minsize} -d \
-        -z ${cvsd_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${cvsd_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${cvsd_log_prolog}" \
-        -E "${cvsd_log_epilog}" \
+        -E "${cvsd_log_epilog} && rc cvsd restart" \
         @l_prefix@/var/cvsd/cvsd.log
 
