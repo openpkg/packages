@@ -25,7 +25,7 @@
 
 #   versions of individual parts
 %define       V_perl                  5.8.5
-%define       V_module_scandeps       0.47
+%define       V_module_scandeps       0.48
 %define       V_par_dist              0.07
 %define       V_par                   0.85
 
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040831
+Release:      20040909
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Module/Module-ScanDeps-%{V_module_scandeps}.tar.gz
