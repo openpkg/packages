@@ -34,12 +34,14 @@ Kwiki::Cache
 
 #   Additional Wiki Interface Extensions
 #Kwiki::BreadCrumbs
+#Kwiki::Trackback
 #Kwiki::Favorites
 #Kwiki::GuestBook
 #Kwiki::RecentChangesRSS
 #Kwiki::HomePagePreference
 #Kwiki::PageStats
 #Kwiki::Purple
+#Kwiki::Footnote
 
 #   Additional WAFL Syntax Extensions
 #Kwiki::GoogleLink
@@ -75,6 +77,7 @@ Kwiki::Cache
 #Kwiki::Edit::RequireUserName
 #Kwiki::AuthorOnlyPageEditing
 #Kwiki::Scode
+#Kwiki::TypeKey
 
 #   Esoteric UI Rendering Extensions
 #Kwiki::Theme::OpenPKG
@@ -86,6 +89,7 @@ Kwiki::Cache
 #Kwiki::Icons::Gnome
 #Kwiki::Toolbar::List
 #Kwiki::NavigationToolbar
+#Kwiki::CachedDisplay
 
 #   Esoteric Extension
 #Kwiki::ConfigBlocks
@@ -93,4 +97,5 @@ Kwiki::Cache
 #Kwiki::Notify::Mail
 #Kwiki::Archive::Cvs
 #Kwiki::LiveSearch
+#Kwiki::Raw
 

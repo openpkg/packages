@@ -90,6 +90,11 @@
 %define       V_kwiki_attachments           0.12
 %define       V_kwiki_opensearch            0.02
 %define       V_kwiki_urlblock              0.05
+%define       V_kwiki_cacheddisplay         0.01
+%define       V_kwiki_footnote              0.01
+%define       V_kwiki_raw                   0.01
+%define       V_kwiki_trackback             0.01
+%define       V_kwiki_typekey               0.04
 
 #   package information
 Name:         kwiki
@@ -102,7 +107,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050331
+Release:      20050405
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
@@ -171,6 +176,11 @@ Source62:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Test-%{V_kwiki_t
 Source63:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Attachments-%{V_kwiki_attachments}.tar.gz
 Source64:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-OpenSearch-%{V_kwiki_opensearch}.tar.gz
 Source65:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-URLBlock-%{V_kwiki_urlblock}.tar.gz
+Source66:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-CachedDisplay-%{V_kwiki_cacheddisplay}.tar.gz
+Source67:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Footnote-%{V_kwiki_footnote}.tar.gz
+Source68:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Raw-%{V_kwiki_raw}.tar.gz
+Source69:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Trackback-%{V_kwiki_trackback}.tar.gz
+Source70:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-TypeKey-%{V_kwiki_typekey}.tar.gz
 Source100:    kwiki-apache.conf
 Source101:    kwiki-plugins.txt
 Source102:    kwiki-rules.wiki
@@ -198,11 +208,13 @@ AutoReqProv:  no
 
 %track
     prog kwiki:Spoon = {
+        comment   = "rse: 0.22 corresponds already to kwiki 0.38 AFAIK"
         version   = %{V_spoon}
         url       = http://www.cpan.org/authors/id/I/IN/INGY/
         regex     = Spoon-(__VER__)\.tar\.gz
     }
     prog kwiki:Kwiki = {
+        comment   = "rse: 0.38 seems to be still incompatible to most add-on module AFAIK"
         version   = %{V_kwiki}
         url       = http://www.cpan.org/modules/by-module/Kwiki/
         regex     = Kwiki-(__VER__)\.tar\.gz
@@ -527,6 +539,31 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Kwiki/
         regex     = Kwiki-URLBlock-(__VER__)\.tar\.gz
     }
+    prog kwiki:Kwiki-CachedDisplay = {
+        version   = %{V_kwiki_cacheddisplay}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-CachedDisplay-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-Footnote = {
+        version   = %{V_kwiki_footnote}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Footnote-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-Raw = {
+        version   = %{V_kwiki_raw}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Raw-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-Trackback = {
+        version   = %{V_kwiki_trackback}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Trackback-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-TypeKey = {
+        version   = %{V_kwiki_typekey}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-TypeKey-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -595,6 +632,11 @@ AutoReqProv:  no
     %setup -q -T -D -a 63
     %setup -q -T -D -a 64
     %setup -q -T -D -a 65
+    %setup -q -T -D -a 66
+    %setup -q -T -D -a 67
+    %setup -q -T -D -a 68
+    %setup -q -T -D -a 69
+    %setup -q -T -D -a 70
     sed <%{PATCH0} -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0 -b
 
 %build
@@ -671,6 +713,11 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE63} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE64} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE65} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE66} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE67} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE68} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE69} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE70} configure build install
 
     #   manually install OpenPKG Kwiki theme
     mkdir Kwiki-Theme-OpenPKG
