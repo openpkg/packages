@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_major  2.7.4
-%define       V_minor  0
+%define       V_major  2.7.5
+%define       V_minor  final
 
 #   package information
 Name:         zope
@@ -37,11 +37,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      Zope Public License
-Version:      %{V_major}.%{V_minor}
-Release:      20050116
+Version:      %{V_major}
+Release:      20050319
 
 #   list of sources
-Source0:      http://zope.org/Products/Zope/%{V_major}/Zope-%{V_major}-%{V_minor}.tgz
+Source0:      http://www.zope.org/Products/Zope/%{V_major}/Zope-%{V_major}-%{V_minor}.tgz
 Source1:      rc.zope
 Source2:      zoperun
 Source3:      zopectl
