@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Database
 License:      GPL
-Version:      2.0.20
-Release:      20020116
+Version:      2.0.22
+Release:      20020201
 
 #   list of sources
 Source0:      ftp://ftp.openldap.org/pub/openldap/openldap-release/openldap-%{version}.tgz
