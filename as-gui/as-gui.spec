@@ -45,8 +45,8 @@ Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, x11
-PreReq:       OpenPKG, openpkg >= 20020206, x11
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11
+PreReq:       OpenPKG, openpkg >= 20020206, X11
 BuildPreReq:  qt >= 3.2.3-20031120, pkgconfig, make
 %if "%{with_mico}" == "yes"
 BuildPreReq:  mico
