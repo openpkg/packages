@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Converter
 License:      LGPL
 Version:      1.9.2
-Release:      20040207
+Release:      20041022
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz
@@ -63,6 +63,10 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;-L\$(libdir);-L$(DESTDIR)$(libdir);' \
         src/Makefile.in
+    %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        libcharset/configure \
+        configure
 
 %build
     CC="%{l_cc}" \
