@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      LGPL
-Version:      0.62.3
-Release:      20040410
+Version:      0.62.4
+Release:      20040614
 
 #   package options
 %option       with_shared  no
