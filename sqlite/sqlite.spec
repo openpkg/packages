@@ -50,6 +50,7 @@ Release:      20050215
 Source0:      http://www.sqlite.org/sqlite-%{V_v2}.tar.gz
 Source1:      http://www.sqlite.org/sqlite-%{V_v3}.tar.gz
 Patch0:       sqlite.patch
+Patch1:       sqlite.patch.v3
 
 #   build information
 Prefix:       %{l_prefix}
@@ -92,21 +93,20 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
+    %patch -p0 -d sqlite-%{V_v2} -P 0
 %if "%{with_v3}" == "yes"
     %setup -q -D -T -a 1
     mv sqlite sqlite-%{V_v3}
+    %patch -p0 -d sqlite-%{V_v3} -P 1
 %endif
     for v in %{V_v2} \
 %if "%{with_v3}" == "yes"
         %{V_v3} \
 %endif
     ; do
-        ( cd sqlite-$v
-          %{l_shtool} subst \
-              -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-              configure
-          %patch -p0
-        ) || exit $?
+        %{l_shtool} subst \
+            -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+            sqlite-$v/configure
     done
 
 %build
