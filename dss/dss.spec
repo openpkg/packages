@@ -35,7 +35,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      APSL
 Version:      5.0
-Release:      20031126
+Release:      20031127
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/release/DarwinStreamingSrc%{version}.zip
@@ -45,8 +45,8 @@ Source1:      rc.dss
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20031117, perl, sed, infozip, make, gcc
-PreReq:       OpenPKG, openpkg >= 20031117, perl, perl-ssl
+BuildPreReq:  OpenPKG, openpkg >= 20031127, perl, sed, infozip, make, gcc
+PreReq:       OpenPKG, openpkg >= 20031127, perl, perl-ssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -77,7 +77,7 @@ AutoReqProv:  no
         -e 's;/var/streaming/AdminHtml;%{l_prefix}/var/dss/webadmin;g' \
         -e 's;/var/streaming/playlists/;%{l_prefix}/share/dss/playlists;g' \
         -e 's;"realm", "DSS Admin Server";"realm", "Streaming Admin Server";g' \
-        -e 's;/usr/local/sbin/DarwinStreamingServer;%{l_prefix}/sbin/DarwinStreamingServer -c %{l_prefix}/etc/dss/streamingadmin.conf;g' \
+        -e 's;/usr/local/sbin/DarwinStreamingServer;%{l_prefix}/sbin/DarwinStreamingServer;g' \
         -e 's;/var/streaming/logs/streamingadminserver.log;%{l_prefix}/var/dss/log/StreamingAdmin.log;g' \
         -e 's;/usr/local/bin/qtpasswd;%{l_prefix}/bin/qtpasswd;g' \
         -e 's;/usr/local/bin/PlaylistBroadcaster;%{l_prefix}/bin/PlaylistBroadcaster;g' \
@@ -115,7 +115,8 @@ AutoReqProv:  no
         -e 's;/Library/QuickTimeStreaming/Logs/streamingadminserver.log;%{l_prefix}/var/dss/log/StreamingAdmin.log;g' \
         -e 's;/Library/QuickTimeStreaming/AdminHtml;%{l_prefix}/var/dss/webadmin;g' \
         -e 's;/Library/QuickTimeStreaming/Playlists;%{l_prefix}/share/dss/playlists;g' \
-        -e 's;/usr/sbin/QuickTimeStreamingServer;%{l_prefix}/sbin/DarwinStreamingServer -c %{l_prefix}/etc/dss/streamingserver.xml;g' \
+        -e 's;/usr/sbin/QuickTimeStreamingServer;%{l_prefix}/sbin/DarwinStreamingServer;g' \
+        -e 's;streamingadminserver.conf;streamingadmin.conf;g' \
         WebAdmin/streamingadminserver.conf
     %{l_shtool} subst \
         -e 's;^#!/.*/perl;#! %{l_prefix}/bin/perl;' \
