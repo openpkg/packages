@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        SGML
 License:      LGPL
-Version:      1.0.22
-Release:      20021019
+Version:      1.0.23
+Release:      20021118
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
