@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      0.10.0
-Release:      20031213
+Version:      0.10.0a
+Release:      20031214
 
 #   package options
 %option       with_zlib    yes
