@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.8.0
-Release:      20021231
+Release:      20030103
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -80,6 +80,7 @@ AutoReqProv:  no
         -Dldflags="-L%{l_prefix}/lib" \
         -Dlibpth="%{l_prefix}/lib /lib /usr/lib /usr/ccs/lib" \
         -Dglibpth="%{l_prefix}/lib /lib /usr/lib /usr/ccs/lib" \
+        -Dscriptdir="%{l_prefix}/bin" \
         -Uinstallusrbinperl \
         -Ui_malloc -Ui_iconv -Ui_db
 
