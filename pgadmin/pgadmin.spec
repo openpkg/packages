@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_base  0.9.3
-%define       V_snap  20030926
-
 #   package information
 Name:         pgadmin
 Summary:      PostgreSQL Administration GUI
@@ -36,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      Artistic
-Version:      %{V_base}.%{V_snap}
-Release:      20030926
+Version:      1.0.0
+Release:      20031004
 
 #   list of sources
-Source0:      http://www.pgadmin.org/snapshots/src/pgadmin3-src-%{V_snap}.tar.gz
+Source0:      ftp://ftp.de.postgresql.org/mirror/postgresql/pgadmin3/release/src/pgadmin3-%{version}.tar.gz
 Patch0:       pgadmin.patch
 
 #   build information
@@ -56,7 +52,7 @@ AutoReqProv:  no
     graphical user interface for the PostgreSQL RDBMS.
 
 %prep
-    %setup -q -n pgadmin3-%{V_base}
+    %setup -q -n pgadmin3-%{version}
     %patch -p1
 
 %build
