@@ -35,8 +35,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Misc
 License:      GPL
-Version:      0.5.4
-Release:      20040207
+Version:      0.6.0
+Release:      20040512
 
 #   list of sources
 Source0:      http://tinyca.sm-zone.net/tinyca-%{version}.tar.gz
@@ -45,7 +45,8 @@ Source0:      http://tinyca.sm-zone.net/tinyca-%{version}.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, X11, perl, perl-gtk, perl-gtk::with_gtk1 = yes, openssl
+PreReq:       OpenPKG, openpkg >= 20040130
+PreReq:       X11, perl, perl-gtk, perl-gtk::with_gtk1 = yes, openssl, infozip
 AutoReq:      no
 AutoReqProv:  no
 
@@ -76,9 +77,10 @@ AutoReqProv:  no
         -e "s;'\./lib';'%{l_prefix}/libexec/tinyca';g" \
         -e 's;"\./templates";"%{l_prefix}/etc/tinyca";g' \
         -e 's;/usr/bin/openssl;%{l_prefix}/bin/openssl;g' \
+        -e 's;/usr/bin/zip;%{l_prefix}/bin/zip;g' \
         tinyca $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        templates/* $RPM_BUILD_ROOT%{l_prefix}/etc/tinyca/
+        templates/[a-z]* $RPM_BUILD_ROOT%{l_prefix}/etc/tinyca/
     %{l_shtool} install -c -m 644 \
         lib/*.pm $RPM_BUILD_ROOT%{l_prefix}/libexec/tinyca/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
