@@ -50,3 +50,16 @@
  
  	/* Couldn't free it before now since we were using fields out of it. */
  	FREE(del);
+Index: src/port/solaris/include/port_after.h
+--- src/port/solaris/include/port_after.h.orig	2005-02-18 12:28:23.703175502 +0100
++++ src/port/solaris/include/port_after.h	2005-02-18 12:27:28.150590319 +0100
+@@ -8,7 +8,9 @@
+ #define NETREAD_BROKEN
+ #define USE_WAITPID
+ #define HAVE_FCHMOD
++#if (OS_MAJOR == 5 && OS_MINOR < 10)
+ #define NEED_PSELECT
++#endif
+ #define SETGRENT_VOID
+ #define SETPWENT_VOID
+ #define SIOCGIFCONF_ADDR

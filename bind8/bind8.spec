@@ -34,11 +34,11 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      8.4.6
-Release:      20050125
+Release:      20050218
 
 #   list of sources
-Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
-Source1:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-doc.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/bind8/bind-%{version}-src.tar.gz
+Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/bind8/bind-%{version}-doc.tar.gz
 Source2:      db.root
 Source3:      db.root.sh
 Source4:      db.localhost
