@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        News
 License:      ISC
 Version:      2.3.2
-Release:      8
+Release:      9
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/inn/inn-%{version}.tar.gz
@@ -152,6 +152,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/ovdb_upgrade
     ln $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/ovdb_recover \
        $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/ovdb_upgrade
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   adjust configuration
     ( echo ''
