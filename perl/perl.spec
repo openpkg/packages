@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      Artistic or GPL
 Version:      5.6.1
-Release:      20020425
+Release:      20020426
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/%{name}-%{version}.tar.gz
@@ -53,7 +53,7 @@ Source13:     http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-0.98.tar.gz
 Source14:     http://www.cpan.org/modules/by-module/Time/Time-HiRes-01.20.tar.gz
 Source15:     http://www.cpan.org/modules/by-module/MIME/MIME-tools-5.411.tar.gz 
 Source16:     http://www.cpan.org/modules/by-module/MIME/MIME-Base64-2.12.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/Digest/Digest-MD5-2.16.tar.gz
+Source17:     http://www.cpan.org/modules/by-module/Digest/Digest-MD5-2.17.tar.gz
 Source18:     http://www.cpan.org/modules/by-module/WWW/libwww-perl-5.62.tar.gz
 Source19:     http://www.cpan.org/modules/by-module/Image/Image-Info-1.09.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/Alias/Alias-2.32.tar.gz
@@ -181,7 +181,7 @@ AutoReqProv:  no
         libnet-1.11.tar.gz \
         Unix-Syslog-0.98.tar.gz \
         Time-HiRes-01.20.tar.gz \
-        Digest-MD5-2.16.tar.gz \
+        Digest-MD5-2.17.tar.gz \
         HTML-Parser-3.26.tar.gz \
         URI-1.17.tar.gz \
         MIME-tools-5.411.tar.gz \
