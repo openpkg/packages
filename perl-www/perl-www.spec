@@ -29,7 +29,7 @@
 %define       V_cgi               2.89
 %define       V_cgi_application   3.0
 %define       V_cgi_formbuilder   2.07
-%define       V_cgi_formmagick    0.86
+%define       V_cgi_formmagick    0.89
 %define       V_cgi_minimal       1.09
 %define       V_cgi_safe          1.24
 %define       V_cgi_session       3.11
@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030201
-Release:      20030201
+Version:      20030206
+Release:      20030206
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
