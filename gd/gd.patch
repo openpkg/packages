@@ -70,3 +70,15 @@
      {
        error ("iconv_close() error");
      }
+Index: gdhelpers.h
+--- gdhelpers.h.orig	2003-12-24 20:23:18.000000000 +0100
++++ gdhelpers.h	2003-12-25 09:55:12.000000000 +0100
+@@ -25,7 +25,7 @@
+ #define gdMutexLock(x) EnterCriticalSection(&x)
+ #define gdMutexUnlock(x) LeaveCriticalSection(&x)
+ #else
+-#ifdef HAVE_PTHREAD
++#if 0
+ #include <pthread.h>
+ #define gdMutexDeclare(x) pthread_mutex_t x
+ #define gdMutexSetup(x) pthread_mutex_init(&x, 0)
