@@ -1,0 +1,5 @@
+##
+##  @l_prefix@/etc/pine/pine.conf.fixed - Pine master configuration file
+##
+##  Users are _NOT_ allowed to override settings in their ~/.pinerc
+##
