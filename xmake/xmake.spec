@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Development
 License:      no restrictions
 Version:      1.06
-Release:      20030114
+Release:      20030116
 
 #   list of sources
 Source0:      http://apollo.backplane.com/xmake/xmake-%{version}.tgz
@@ -41,7 +41,7 @@ Source0:      http://apollo.backplane.com/xmake/xmake-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
