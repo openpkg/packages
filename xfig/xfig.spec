@@ -61,8 +61,8 @@ AutoReqProv:  no
     #   configure package
     X11BINDIR=`%{l_prefix}/etc/rc --query x11_bindir`
     %{l_shtool} subst \
-        -e "s;^XCOMM \(BINDIR =\).*$;DESTDIR = \"$RPM_BUILD_ROOT\"\n\1 %{l_prefix}/libexec/xfig;" \
-        -e "s;^XCOMM \(MKDIRHIER =\).*$;\1 $X11BINDIR/mkdirhier;" \
+        -e 's;^XCOMM \(BINDIR =\).*$;\1 %{l_prefix}/libexec/xfig;' \
+        -e "s;^XCOMM \\(MKDIRHIER =\\).*\$;\\1 $X11BINDIR/mkdirhier;" \
         -e 's;^XCOMM \(XAPPLOADDIR =\) .*$;\1 %{l_prefix}/etc/X11/app-defaults;' \
         -e 's;^\(XFIGLIBDIR =\) .*$;\1 %{l_prefix}/lib/X11/xfig;' \
         -e 's;^\(PNGLIBDIR =\) .*$;\1 %{l_prefix}/lib;' \
@@ -78,6 +78,7 @@ AutoReqProv:  no
         -e 's;^\(#define I18N\)$;XCOMM \1;' \
         -e 's;^XCOMM \(USEINLINE = .*\)$;\1;' \
         Imakefile
+    echo "DESTDIR = \"$RPM_BUILD_ROOT\"" >>Imakefile
     X11BINDIR="`%{l_prefix}/etc/rc --query x11_bindir`"
     export PATH="$PATH:$X11BINDIR"
     $X11BINDIR/xmkmf -a
