@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      GPL
 Version:      %{V_linkchecker}
-Release:      20030704
+Release:      20030714
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz
@@ -57,6 +57,10 @@ AutoReqProv:  no
 %prep
     %setup0 -q -c
     %setup1 -q -c -a1
+    #   c99 me harder
+    %{l_shtool} subst \
+        -e '/<stdint\.h>/d' \
+        linkchecker-%{V_linkchecker}/linkcheck/parser/htmllex.c
 
 %build
     ( cd linkchecker-%{V_linkchecker}
@@ -64,16 +68,16 @@ AutoReqProv:  no
           -e 's;share/linkchecker;etc/linkchecker;' \
           -e 's;share/man;man;' \
           `find . -type f -print`
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
     ( cd pydns-%{V_pydns}
       %{l_prefix}/bin/python setup.py install --root=$RPM_BUILD_ROOT
-    )
+    ) || exit $?
     ( cd linkchecker-%{V_linkchecker}
       %{l_prefix}/bin/python setup.py install --root=$RPM_BUILD_ROOT
-    )
+    ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/linkchecker/examples
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
