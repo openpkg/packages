@@ -38,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20031116
+Release:      20031120
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.gz
@@ -87,7 +87,7 @@ AutoReqProv:  no
         --with-html-dir="%{l_prefix}/share" \
         --disable-nls \
         --with-native-locale=no \
-        --with-included-modules=no \
+        --with-included-modules=yes \
         --enable-shm \
         --disable-debug \
         --disable-rebuilds \
