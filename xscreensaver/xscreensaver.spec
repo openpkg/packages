@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindows
 License:      GPL
 Version:      4.14
-Release:      20031116
+Release:      20031117
 
 #   package options
 %option       with_pam  no
@@ -44,7 +44,7 @@ Source0:      http://www.jwz.org/xscreensaver/xscreensaver-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, openssl
 PreReq:       OpenPKG, openpkg >= 20030103, X11
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
@@ -65,6 +65,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="$LIBS -lcrypto" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
