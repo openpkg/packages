@@ -614,7 +614,11 @@ sub op_makeproxy {
     my $prefix  = $CFG->{RC}->{"l_prefix"};
     my $rpm     = $CFG->{PRG}->{"rpm"};
     my $tmpdir  = $CFG->{RC}->{"_tmppath"};
-    exec $perl, "$prefix/lib/openpkg/mkproxyrpm.pl", "--rpm=$rpm", "--tmpdir=$tmpdir", @{$CFG->{ARG}};
+    my @args = @{$CFG->{ARG}};
+    if ($CFG->{OPT_ARG}->{"--prefix"} ne '') {
+        unshift(@args, "--prefix=".$CFG->{OPT_ARG}->{"--prefix"});
+    }
+    exec $perl, "$prefix/lib/openpkg/mkproxyrpm.pl", "--rpm=$rpm", "--tmpdir=$tmpdir", @args;
 }
 
 ##  ______________________________________________________________________

@@ -31,7 +31,7 @@ use Getopt::Long;
 use IO;
 
 my $progname = "mkproxyrpm";
-my $progvers = "0.9.2";
+my $progvers = "0.9.3";
 
 #   parameters (defaults)
 my $version = 0;
@@ -42,6 +42,7 @@ my $rpm     = 'rpm';
 my $tmpdir  = ($ENV{TMPDIR} || $ENV{TEMPDIR} || "/tmp") . "/$progname";
 my $output  = '.';
 my $input   = '-';
+my $prefix  = '';
 
 #   cleanup support
 my @cleanup = ();
@@ -130,7 +131,8 @@ my $result = GetOptions(
     'v|verbose'     => \$verbose,
     'r|rpm=s'       => \$rpm,
     't|tmpdir=s'    => \$tmpdir,
-    'o|output=s'    => \$output
+    'o|output=s'    => \$output,
+    'p|prefix=s'    => \$prefix
 ) || die "option parsing failed";
 if ($help) {
     print "Usage: $progname [options] [FILE]\n" .
@@ -140,6 +142,7 @@ if ($help) {
           " -r,--rpm=FILE      filesystem path to RPM program\n" .
           " -t,--tmpdir=PATH   filesystem path to temporary directory\n" .
           " -o,--output=FILE   filesystem path to output RPM file\n";
+          " -p,--prefix=PATH   filesystem path to referenced master hierarchy\n";
     exit(0);
 }
 if ($version) {
@@ -320,7 +323,11 @@ foreach my $fl (@FL) {
         &verbose("-- | VIRT $1 $lprefix$subdir$file");
     }
 }
-&runcmd("ln -s $rprefix $tmpdir/bld$lprefix/.prefix-".$r->{NAME});
+
+#   create master-reference symbolic link
+my $xprefix = $rprefix;
+$xprefix = $prefix if ($prefix ne '');
+&runcmd("ln -s $xprefix $tmpdir/bld$lprefix/.prefix-".$r->{NAME});
 
 #   rolling output proxy RPM package
 &verbose("++ rolling output proxy RPM package");
@@ -357,6 +364,7 @@ B<mkproxyrpm>
 [B<--rpm>=I<FILE>]
 [B<--tmpdir>=I<DIR>]
 [B<--output>=I<DIR>|I<FILE>|C<->]
+[B<--prefix>=I<RPREFIX>]
 [I<FILE>|C<->]
 
 =head1 DESCRIPTION
@@ -401,7 +409,8 @@ I<rprefix> is the prefix of the remote B<OpenPKG> instance. This allows
 one to redirect a whole package to a different B<OpenPKG> instance by
 just changing the I<lprefix>C</.prefix->B<foo> symbolic link. The idea
 is that later this link even could be automatically controlled by a
-higher-level facility.
+higher-level facility. The I<rprefix> target of the symbolic link can be
+overridden at build-time with the B<--prefix>=I<RPREFIX> option.
 
 =head1 OPTIONS
 
