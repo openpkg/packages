@@ -26,17 +26,17 @@
 #   package information
 Name:         analog
 Summary:      Website Logfile Analysing and Reporting
-URL:          http://www.statslab.cam.ac.uk/~sret1/analog/
+URL:          http://www.analog.cx/
 Vendor:       Stephen Turner
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Web
 License:      GPL
-Version:      5.1
-Release:      20020206
+Version:      5.2
+Release:      20020218
 
 #   list of sources
-Source0:      http://www.statslab.cam.ac.uk/~sret1/analog/analog-%{version}.tar.gz
+Source0:      http://www.analog.cx/analog-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
