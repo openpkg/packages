@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        System
 License:      Commercial
 Version:      5.1.6.2
-Release:      20040203
+Release:      20040217
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/v516/TIVsm-BA.i386.rpm
@@ -49,8 +49,8 @@ Source5:      rc.tsmc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040217
+PreReq:       OpenPKG, openpkg >= 20040217
 AutoReq:      no
 AutoReqProv:  no
 
@@ -84,7 +84,7 @@ AutoReqProv:  no
     #   unpack the corresponding binary only
     case "%{l_platform -t}" in
         *-freebsd* | *-linux* )
-            %{l_prefix}/bin/rpm2cpio %{SOURCE0} | cpio -idmu
+            %{l_rpm2cpio} %{SOURCE0} | cpio -idmu
             mv opt/tivoli/tsm/client root
             ;;
         *-sunos* )

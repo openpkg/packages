@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Terminal
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040212
+Release:      20040217
 
 #   list of sources
 Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/newt-%{V_major}-%{V_minor}.src.rpm
@@ -48,8 +48,8 @@ Patch0:       newt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040212, slang, popt, gcc
-PreReq:       OpenPKG, openpkg >= 20040212, slang
+BuildPreReq:  OpenPKG, openpkg >= 20040217, slang, popt, gcc
+PreReq:       OpenPKG, openpkg >= 20040217, slang
 AutoReq:      no
 AutoReqProv:  no
 
@@ -70,7 +70,7 @@ AutoReqProv:  no
 %prep
     #   unpack and patch distribution
     %setup -q -c -T
-    %{l_prefix}/bin/rpm2cpio %{SOURCE0} | cpio -idvmu
+    %{l_rpm2cpio} %{SOURCE0} | cpio -idvmu
     %{l_gzip} -d -c newt-%{V_major}.tar.gz | %{l_tar} xf -
     %patch -p0 -d newt-%{V_major}
     chmod u+r newt-%{V_major}/*.orig
