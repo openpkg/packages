@@ -35,7 +35,7 @@ Version:      3.2.06
 Release:      20011121.0
 
 #   list of sources
-Source0:      ftp://ftp.cs.ucla.edu/pub/ispell-3.1/ispell-%{version}.tar.gz
+Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{version}.tar.gz
 Source1:      ftp://ftp.informatik.uni-kiel.de/pub/kiel/dicts/hk-deutsch.tar.gz
 Source2:      http://www.suse.de/~bjacke/igerman98/dict/igerman98-20001109.tar.bz2
 Source3:      ftp://ftp.openpkg.org/DST/ispell/words.gz
