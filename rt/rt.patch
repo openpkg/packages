@@ -47,3 +47,54 @@
  % }
  <%INIT>
  use URI::URL;
+--- etc/RT_Config.pm.in.orig	Mon Mar 24 17:38:40 2003
++++ etc/RT_Config.pm.in	Fri Apr  4 16:06:52 2003
+@@ -262,7 +262,8 @@
+ 
+ # $RTLogoURL points to the URL of the RT logo displayed in the web UI
+ 
+-Set($LogoURL , $WebImagesURL . "rt.jpg");
++Set($LogoURL , $WebImagesURL . "/bplogo.gif");
++Set($LogoLink , "http://bestpractical.com/");
+ 
+ # if TrustHTMLAttachments is not defined, we will display them
+ # as text. This prevents malicious HTML and javascript from being
+--- html/Elements/Header.orig	Mon Mar 24 17:38:40 2003
++++ html/Elements/Header	Fri Apr  4 16:02:16 2003
+@@ -40,9 +40,10 @@
+ "
+ % }
+ >
++% if ($session{'CurrentUser'} && $session{'CurrentUser'}->Id && $LoggedIn) {
+ <table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF">
+   <tr> 
+-    <td colspan=2><a href="http://bestpractical.com"><img src="<%$RT::WebImagesURL%>/bplogo.gif" alt="" width="230" height="50"></a></td>
++    <td colspan=2><a href="<%$RT::LogoLink%>"><img src="<%$RT::LogoURL%>" alt="" width="230" height="50"></a></td>
+     <td>&nbsp;</td>
+     <td>&nbsp;</td>
+     <td width="50%" align="right">
+@@ -61,6 +62,7 @@
+     </td>
+   </tr>
+ </table>
++% }
+ <%INIT>
+ 
+ $r->header_out('Pragma' => 'no-cache');
+--- html/Elements/Login.orig	Mon Mar 24 17:38:40 2003
++++ html/Elements/Login	Wed Apr  2 21:17:21 2003
+@@ -86,12 +86,13 @@
+ If you've forgotten your username or password, RT can <A
+ href="/NoAuth/Reminder.html">send you a reminder</a>.
+ -->
++<!--
+ <BR>
+ <BR>
+ <BR>
+ <HR>
+ <&|/l, '2003'&>RT is &copy; Copyright 1996-[_1] Jesse Vincent &lt;jesse@bestpractical.com&gt;.  It is distributed under <a href="http://www.gnu.org/copyleft/gpl.html">Version 2 of the GNU General Public License.</a></&>
+-
++-->
+ <%ARGS>
+ $user => ""
+ $pass => undef
