@@ -10,7 +10,7 @@ Index: src/smbc.c
  #include <sys/ioctl.h>
  #include <libintl.h>
  #include <sys/file.h>
-@@ -1342,7 +1344,7 @@
+@@ -1391,7 +1391,7 @@
    int Rkey, Rsel, RmaxY, Rx6, Ri, RlFirst, RlSelect;
    TTdownload *RdownloadListTmp, *RdownloadListTmp2;
    int Rcut = 0;
