@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Filesystem
 License:      GPL
 Version:      2.6.0
-Release:      20040101
+Release:      20040102
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
@@ -85,12 +85,12 @@ AutoReqProv:  no
 
     #   post-adjust vendor installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    mv $RPM_BUILD_ROOT%{l_prefix}/man/man5/rsyncd.conf.5 \
-       $RPM_BUILD_ROOT%{l_prefix}/man/man5/rsync.conf.5
+    mv  $RPM_BUILD_ROOT%{l_prefix}/man/man5/rsyncd.conf.5 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man5/rsync.conf.5
 
     #   provide default (deamon) configuration
     %{l_shtool} mkdir -f -p -m 755 \
-       $RPM_BUILD_ROOT%{l_prefix}/etc/rsync
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rsync
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         -e 's;@version@;%{version};g' \
         %{SOURCE rsync.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/rsync/
