@@ -232,8 +232,7 @@ AutoReqProv:  no
         '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/log' \
         '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/run' \
         '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/spool' \
-        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/tmp' \
-        '%config %{l_prefix}/var/inn/db/*'
+        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/tmp'
 
 %files -f files
 
@@ -241,8 +240,21 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
+    #   after install, create history db as restricted user
     if [ $1 -eq 1 ]; then
-        #   create history db as restricted user
         su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/libexec/inn/makedbz -i -o"
     fi
+
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} inn status 2>/dev/null`
+    [ ".$inn_active" = .yes ] && %{l_rc} inn restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} inn stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/inn/inn.log* >/dev/null 2>&1 || true
+    exit 0
 
