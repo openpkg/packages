@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      0.96
-Release:      20040616
+Version:      1.0
+Release:      20040630
 
 #   list of sources
-Source0:      http://www.go-mono.com/archive/beta3/mono-%{version}.tar.gz
+Source0:      http://www.go-mono.com/archive/%{version}/mono-%{version}.tar.gz
 Patch0:       mono.patch
 
 #   build information

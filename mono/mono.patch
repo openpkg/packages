@@ -1,11 +1,10 @@
 Index: configure
-diff -Nau configure.orig configure
---- configure.orig	2004-06-14 19:28:19 +0200
-+++ configure	2004-06-16 20:17:58 +0200
-@@ -13897,6 +13897,11 @@
- 
+--- configure.orig	2004-06-25 01:28:02 +0200
++++ configure	2004-06-26 09:30:14 +0200
+@@ -14005,6 +14005,11 @@
  JIT_SUPPORTED=no
  LIBC="libc.so.6"
+ INTL="libc.so.6"
 +case "$host" in
 +    *-*-freebsd* )
 +        LIBC="libc.so"
