@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
-Version:      0.6.2
-Release:      20030806
+Version:      0.6.3
+Release:      20031223
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pipeviewer/pv-%{version}.tar.gz
