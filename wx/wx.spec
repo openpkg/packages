@@ -61,7 +61,7 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags tiff}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -80,6 +80,11 @@ AutoReqProv:  no
 
     #   build package
     %{l_make} %{l_mflags -O}
+    for contrib in xrc stc; do
+        ( cd contrib/src/$contrib
+          %{l_make} %{l_mflags -O}
+        ) || exit $?
+    done
 
 %install
     #   install package
@@ -87,6 +92,13 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+    for contrib in xrc stc; do
+        ( cd contrib/src/$contrib
+          %{l_make} %{l_mflags} install \
+              prefix=$RPM_BUILD_ROOT%{l_prefix} \
+              exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+        ) || exit $?
+    done
 
     #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
