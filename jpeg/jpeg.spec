@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      6b
-Release:      20040207
+Release:      20041028
 
 #   list of sources
 Source0:      ftp://ftp.uu.net/graphics/jpeg/jpegsrc.v%{version}.tar.gz
+Patch0:       jpeg.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -77,7 +79,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_make} %{l_mflags} install install-lib install-headers \
+    %{l_make} %{l_mflags} install install-lib \
         prefix=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
