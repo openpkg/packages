@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.3.3
-Release:      20040303
+Version:      1.3.4
+Release:      20040430
 
 #   list of sources
 Source0:      http://www.nongnu.org/ifile/ifile-%{version}.tar.gz
