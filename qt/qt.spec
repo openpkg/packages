@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
-Version:      3.1.2
+Version:      3.2.0
 Release:      20030723
 
 #   list of sources
