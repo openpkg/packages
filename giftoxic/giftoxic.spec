@@ -34,10 +34,11 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.0.10
-Release:      20041011
+Release:      20050218
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/giftoxic/giFToxic-%{version}.tar.gz
+Patch0:       giftoxic.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n giFToxic-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
