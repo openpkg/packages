@@ -41,7 +41,7 @@ int setenv(const char *kszName, const char *kszValue, int nOverwrite)
     char *szPair = NULL;    /* String we will pass to putenv(3) */
 
     /* Short circuite if overwrite is not enabled on an existing variable */
-    if (nOverwrite == 0 && getenv(kshName) != 0)
+    if (nOverwrite == 0 && getenv(kszName) != 0)
         return 0;
 
     /* Allocate space for name, value, equals, and string terminator */
