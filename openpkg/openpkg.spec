@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20030204
-%define       R_openpkg 20030204
+%define       V_openpkg 20030205
+%define       R_openpkg 20030205
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -704,8 +704,8 @@ Provides:     OpenPKG
 %files
     %defattr(-,%{?l_musr}%{!?l_musr:%{l_fsusr}},%{?l_mgrp}%{!?l_mgrp:%{l_fsgrp}})
     %{l_prefix}/README
-    %{l_prefix}/.bashrc
-    %{l_prefix}/.bash_login
+    %config(noreplace) %{l_prefix}/.bashrc
+    %config(noreplace) %{l_prefix}/.bash_login
     %dir %{l_prefix}/RPM
     %dir %{l_prefix}/RPM/SRC
     %dir %{l_prefix}/RPM/PKG
@@ -717,7 +717,7 @@ Provides:     OpenPKG
     %{l_prefix}/bin/rpm
     %dir %{l_prefix}/etc
     %{l_prefix}/etc/rc
-    %config %{l_prefix}/etc/rc.conf
+    %config(noreplace) %{l_prefix}/etc/rc.conf
     %{l_prefix}/etc/rc.func
     %dir %{l_prefix}/etc/rc.d
     %{l_prefix}/etc/rc.d/rc.openpkg

@@ -469,7 +469,8 @@ sed <`SOURCE aux.wrapbin.sh` \
 files=`cat $spec |\
        sed -e '1,/%files/d' -e '/%clean/,$d' |\
        grep -v '^ *$' | grep -v '%defattr' |\
-       sed -e 's;%config *;;' -e 's;%dir *;;' -e 's;%{l_prefix}/;;' -e 's;^ *;;' -e "s;%{V_rpm};${V_rpm};"`
+       sed -e 's;%config *;;' -e 's;%config(noreplace) *;;' \
+           -e 's;%dir *;;' -e 's;%{l_prefix}/;;' -e 's;^ *;;' -e "s;%{V_rpm};${V_rpm};"`
 for dbfile in Basenames Conflictname Group Name Packages Providename \
     Requirename Triggername; do
     files="$files RPM/DB/$dbfile"
