@@ -38,7 +38,7 @@
 %define       V_soap_lite            0.55
 %define       V_soap_lite_smartproxy 0.11
 %define       V_soap_payload         1.02
-%define       V_www_mechanize        0.64
+%define       V_www_mechanize        0.65
 
 #   package information
 Name:         perl-www
@@ -49,8 +49,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031027
-Release:      20031027
+Version:      20031110
+Release:      20031110
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
