@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.2.29
-Release:      20040405
+Release:      20040602
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.bz2
@@ -42,8 +42,8 @@ Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{versio
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, patch
+PreReq:       OpenPKG, openpkg >= 20040130, perl, patch
 AutoReq:      no
 AutoReqProv:  no
 
