@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_main    1.0.0
-%define       V_snap    20030814
+%define       V_snap    20031203
 %define       V_here    %{V_main}.%{V_snap}
 
 #   package information
@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      %{V_here}
-Release:      20031024
+Release:      20031203
 
 #   list of sources
 Source0:      ftp://ftp.ecartis.org/pub/ecartis/snapshots/tar/ecartis-%{V_main}-snap%{V_snap}.tar.gz
