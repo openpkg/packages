@@ -285,25 +285,24 @@
  	size_t numChars = _tcsftime( szDate, countof( szDate ), szFormat, tm );
  	
 --- src/core/stdcore.h.dist	Tue Jan 28 14:10:57 2003
-+++ src/core/stdcore.h	Tue Jan 28 16:30:56 2003
-@@ -46,6 +46,9 @@
++++ src/core/stdcore.h	Wed Jan 29 21:31:59 2003
+@@ -46,12 +46,16 @@
  #include "platform.h"
  
  //--Where the configuration file is to be found
-+#if 0
++#if 1
 +#define CONFIG_FILE_ROOT    "@l_prefix@/etc/tripwire"
 +#else
  #if IS_BSD
  # define CONFIG_FILE_ROOT	"/usr/local/etc/tripwire"
  #elif defined(USE_FHS)
-@@ -53,6 +56,7 @@
+ # define CONFIG_FILE_ROOT	"/etc/tripwire"
  #else
  # undef CONFIG_FILE_ROOT	// Nowhere, just try current directoy
- #endif
 +#endif
+ #endif
  
  //--Disable some level 4 warnings
- 
 --- src/core/platform.h.dist	Tue Jan 28 15:39:55 2003
 +++ src/core/platform.h	Tue Jan 28 15:42:30 2003
 @@ -128,10 +128,18 @@
