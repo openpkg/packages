@@ -52,7 +52,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040720
+Release:      20040721
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Apache/Apache-AuthCookie-%{V_apache_authcookie}.tar.gz
@@ -77,8 +77,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  apache::with_mod_perl == yes, perl-dbi
-PreReq:       apache::with_mod_perl == yes, perl-dbi
+BuildPreReq:  apache::with_mod_perl = yes, perl-dbi
+PreReq:       apache::with_mod_perl = yes, perl-dbi
 AutoReq:      no
 AutoReqProv:  no
 
