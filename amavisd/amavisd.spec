@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_major 20040701
-%define       V_minor %nil
-
 #   package information
 Name:         amavisd
 Summary:      Interface Daemon between MTA and Content Checker
@@ -37,14 +33,14 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      %{V_major}%{V_minor}
-Release:      20040730
+Version:      2.1.0
+Release:      20040816
 
 #   package options
 %option       with_milter no
 
 #   list of sources
-Source0:      http://www.ijs.si/software/amavisd/amavisd-new-%{V_major}.tar.gz
+Source0:      http://www.ijs.si/software/amavisd/amavisd-new-%{version}.tar.gz
 Source1:      http://homepages.hs-bremen.de/~renegat/amavislogsumm
 Source2:      rc.amavisd
 
@@ -72,13 +68,13 @@ AutoReqProv:  no
 
 %track
     prog amavisd = {
-        version   = %{V_major}-%{V_minor}
+        version   = %{version}
         url       = http://www.ijs.si/software/amavisd/
-        regex     = amavisd-new-(%{V_major}(-p\d+)?)\.tar\.gz
+        regex     = amavisd-new-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n amavisd-new-%{V_major}
+    %setup -q -n amavisd-new-%{version}
     %{l_shtool} subst \
         -e "s;'clamscan';'%{l_prefix}/bin/clamscan';g" \
         -e "s;'uvscan';'%{l_prefix}/bin/uvscan';g" \
