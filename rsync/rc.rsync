@@ -6,6 +6,7 @@
 %config
     rsync_enable="yes"
     rsync_flags=""
+    rsync_nicelevel="20"
     rsync_log_numfiles="5"
     rsync_log_minsize="512K"
     rsync_log_complevel="9"
@@ -17,7 +18,7 @@
 
 %start -p 200 -u root
     if opServiceEnabled rsync; then
-        nice -n 20 @l_prefix@/bin/rsync $rsync_flags \
+        nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags \
              --daemon --config=$rsync_cfgfile
     fi
 
@@ -34,7 +35,7 @@
             kill -TERM `cat $rsync_pidfile`
             sleep 2
         fi
-        nice -n 20 @l_prefix@/bin/rsync $rsync_flags \
+        nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags \
              --daemon --config=$rsync_cfgfile
     fi
 
@@ -44,7 +45,7 @@
             -n ${rsync_log_numfiles} -s ${rsync_log_minsize} \
             -d -z ${rsync_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
             -E "kill -TERM `cat $rsync_pidfile`; sleep 2; \
-                nice -n 20 @l_prefix@/bin/rsync $rsync_flags --daemon --config=$rsync_cfgfile" \
+                nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags --daemon --config=$rsync_cfgfile" \
             $rsync_logfile
     fi
 
