@@ -24,11 +24,11 @@
 ##
 
 #   package versions
-%define       V_spoon                    0.19
-%define       V_kwiki                    0.34
+%define       V_spoon                    0.20
+%define       V_kwiki                    0.36
 %define       V_kwiki_modperl            0.03
 %define       V_kwiki_anchorlink         0.02
-%define       V_kwiki_archive_rcs        0.12
+%define       V_kwiki_archive_rcs        0.13
 %define       V_kwiki_autoformat         0.02
 %define       V_kwiki_cache              0.11
 %define       V_kwiki_revisions          0.13
@@ -65,7 +65,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20041216
+Release:      20041218
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
