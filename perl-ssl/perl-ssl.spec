@@ -36,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020515
-Release:      20020515
+Version:      20020516
+Release:      20020516
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net}.tar.gz
@@ -58,6 +58,7 @@ AutoReqProv:  no
 
 %prep
     %setup0 -q -c -n %{name}-%{version}
+    %setup1  -q -T -D -a 1
 
 %build
 
@@ -79,7 +80,6 @@ AutoReqProv:  no
     chmod a+x $perl
 
     for mod in %{SOURCE0} %{SOURCE1}; do
-        %{l_gzip} -dc $mod | %{l_tar} xf -
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
         chmod -R u+rw .
