@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Text
 License:      LGPL
-Version:      1.35
-Release:      20050107
+Version:      1.36
+Release:      20050210
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       libuuid.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, autoconf
+BuildPreReq:  OpenPKG, openpkg >= 20040130, autoconf, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no

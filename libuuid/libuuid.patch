@@ -1,6 +1,74 @@
-Index: lib/uuid/configure.in
---- lib/uuid/configure.in.orig	Sun Dec  7 18:11:38 2003
-+++ lib/uuid/configure.in	Tue Jan  6 13:37:23 2004
+Index: lib/uuid/Makefile.in
+--- lib/uuid/Makefile.in.orig	2005-02-05 21:48:48 +0100
++++ lib/uuid/Makefile.in	2005-02-10 09:56:44 +0100
+@@ -1,14 +1,18 @@
+ # Makefile for the UUID library
+ #
+ 
++ALL_CFLAGS = @CFLAGS@ -I. -I..
++ALL_LDFLAGS = @LDFLAGS@
++LIBUUID = libuuid.a
++STATIC_LIBUUID = libuuid.a
++SUBSTITUTE = cp
++SUBSTITUTE_UPTIME = cp
++
+ srcdir = @srcdir@
+ top_srcdir = @top_srcdir@
+ VPATH = @srcdir@
+ top_builddir = ../..
+ my_dir = lib/uuid
+-INSTALL = @INSTALL@
+-
+-@MCONFIG@
+ 
+ all:: 
+ 
+@@ -53,24 +57,15 @@
+ BSDLIB_MYDIR = uuid
+ BSDLIB_INSTALL_DIR = $(root_libdir)
+ 
+-@MAKEFILE_LIBRARY@
+-@MAKEFILE_ELF@
+-@MAKEFILE_BSDLIB@
+-@MAKEFILE_PROFILE@
+-@MAKEFILE_CHECKER@
+-
+ .c.o:
+ 	@echo "	CC $<"
+ 	@$(CC) $(ALL_CFLAGS) -c $< -o $@
+-@PROFILE_CMT@	@$(CC) $(ALL_CFLAGS) -g -pg -o profiled/$*.o -c $<
+-@CHECKER_CMT@	@$(CC) $(ALL_CFLAGS) -checker -g -o checker/$*.o -c $<
+-@ELF_CMT@	@$(CC) $(ALL_CFLAGS) -fPIC -o elfshared/$*.o -c $<
+-@BSDLIB_CMT@	@$(CC) $(ALL_CFLAGS) $(BSDLIB_PIC_FLAG) -o pic/$*.o -c $<
+-
+-all:: tst_uuid uuid_time $(SMANPAGES) uuid.pc
+ 
+-$(top_builddir)/lib/uuid/uuid_types.h: $(srcdir)/uuid_types.h.in $(top_builddir)/config.status
+-	cd $(top_builddir); CONFIG_FILES=$(my_dir)/uuid_types.h ./config.status
++libuuid.a: $(OBJS)
++	ar cr libuuid.a $(OBJS)
++	ranlib libuuid.a
++  
++all:: tst_uuid uuid_time $(SMANPAGES)
+ 
+ tst_uuid.o: $(srcdir)/tst_uuid.c
+ 	@echo "	CC $@"
+@@ -172,13 +167,6 @@
+ 	$(RM) -f .depend Makefile uuid.pc \
+ 		$(srcdir)/TAGS $(srcdir)/Makefile.in.old
+ 
+-#
+-# Hack to parallel makes recognize dependencies correctly.
+-#
+-../../lib/libuuid.a: libuuid.a
+-../../lib/libuuid.so: image
+-../../lib/libuuid.dylib: image
+-
+ # +++ Dependency line eater +++
+ # 
+ # Makefile dependencies follow.  This must be the last section in
+--- lib/uuid/configure.in.orig	2003-12-07 18:11:38 +0100
++++ lib/uuid/configure.in	2005-02-10 09:55:37 +0100
 @@ -7,4 +7,31 @@
  
  AC_CHECK_HEADERS(stdlib.h unistd.h sys/sockio.h net/if.h netinet/in.h)
@@ -34,72 +102,3 @@ Index: lib/uuid/configure.in
 +
 +AC_OUTPUT(Makefile uuid_types.h)
 +
-Index: lib/uuid/Makefile.in
---- lib/uuid/Makefile.in.orig	Sun Dec  7 18:11:38 2003
-+++ lib/uuid/Makefile.in	Tue Jan  6 13:47:07 2004
-@@ -5,14 +5,17 @@
- # This file can be redistributed under the terms of the GNU General
- # Public License
- 
-+ALL_CFLAGS = @CFLAGS@ -I. -I..
-+ALL_LDFLAGS = @LDFLAGS@
-+LIBUUID = libuuid.a
-+STATIC_LIBUUID = libuuid.a
-+SUBSTITUTE = cp
-+
- srcdir = @srcdir@
- top_srcdir = @top_srcdir@
- VPATH = @srcdir@
- top_builddir = ../..
- my_dir = lib/uuid
--INSTALL = @INSTALL@
--
--@MCONFIG@
- 
- all:: 
- 
-@@ -66,26 +69,14 @@
- BSDLIB_MYDIR = uuid
- BSDLIB_INSTALL_DIR = $(root_libdir)
- 
--@MAKEFILE_LIBRARY@
--@MAKEFILE_DLL@
--@MAKEFILE_ELF@
--@MAKEFILE_BSDLIB@
--@MAKEFILE_PROFILE@
--@MAKEFILE_CHECKER@
--
- .c.o:
- 	$(CC) $(ALL_CFLAGS) -c $< -o $@
--@PROFILE_CMT@	$(CC) $(ALL_CFLAGS) -g -pg -o profiled/$*.o -c $<
--@CHECKER_CMT@	$(CC) $(ALL_CFLAGS) -checker -g -o checker/$*.o -c $<
--@DLL_CMT@	(export JUMP_DIR=`pwd`/jump; $(CC) -B$(JUMP_PREFIX) $(ALL_CFLAGS) \
--@DLL_CMT@		-o jump/$*.o -c $<)
--@ELF_CMT@	$(CC) $(ALL_CFLAGS) -fPIC -o elfshared/$*.o -c $<
--@BSDLIB_CMT@	$(CC) $(ALL_CFLAGS) -fpic -o pic/$*.o -c $<
- 
--all:: tst_uuid uuid_time $(SMANPAGES)
-+libuuid.a: $(OBJS)
-+	ar cr libuuid.a $(OBJS)
-+	ranlib libuuid.a
- 
--$(top_builddir)/lib/uuid/uuid_types.h: $(srcdir)/uuid_types.h.in $(top_builddir)/config.status
--	cd $(top_builddir); CONFIG_FILES=$(my_dir)/uuid_types.h ./config.status
-+all:: tst_uuid uuid_time $(SMANPAGES)
- 
- tst_uuid.o: $(srcdir)/tst_uuid.c
- 	$(CC) $(ALL_CFLAGS) -c $(srcdir)/tst_uuid.c -o tst_uuid.o
-@@ -161,13 +152,6 @@
- mostlyclean:: clean
- distclean:: clean
- 	$(RM) -f .depend Makefile $(srcdir)/TAGS $(srcdir)/Makefile.in.old
--
--#
--# Hack to parallel makes recognize dependencies correctly.
--#
--../../lib/libuuid.a: libuuid.a
--../../lib/libuuid.so: image
--../../lib/libuuid.dylib: image
- 
- # +++ Dependency line eater +++
- # 
