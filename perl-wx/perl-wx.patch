@@ -1,14 +1,14 @@
 Index: Makefile.PL
---- Makefile.PL.orig	2004-06-20 10:39:38 +0200
-+++ Makefile.PL	2004-06-20 21:31:05 +0200
-@@ -36,9 +36,7 @@
-                  PMLIBDIRS     => [ 'lib', 'build' ],
+--- Makefile.PL.orig	2004-12-08 18:52:16 +0100
++++ Makefile.PL	2004-12-20 09:59:39 +0100
+@@ -47,9 +47,7 @@
                   WX_CORE_LIB   => ( $^O ne 'MSWin32' ? 'adv html core base' :
                                                         'adv core base' ),
+                  NO_META       => 1,
 -#                 ( $wxConfig::o_static ?
 -#                   ( WXLIB => [ 'wxxrc', 'stc' ] ) :
 -#                   () ),
-+                 WX_LIB        => [ 'xrc', 'stc' ],
++                 WX_LIB        => [ 'wxxrc', 'stc' ],
                 );
  
  END {
