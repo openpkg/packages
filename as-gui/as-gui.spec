@@ -33,10 +33,11 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      0.5.10
-Release:      20030116
+Release:      20030117
 
 #   list of sources
 Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
+Patch0:       as-gui.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,6 +53,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n %{name}-%{version}
+    %patch -p1
 
 %build
     ./configure \
