@@ -9,7 +9,7 @@
 ##  'patch' tool to upgrade those files. Each patch snippet is annotated
 ##  with a short description.
 ##
-##  Created on: 22-Sep-2001
+##  Created on: 23-Sep-2001
 ##
 
 +---------------------------------------------------------------------------
@@ -186,7 +186,7 @@ Index: build/parseScript.c
 +---------------------------------------------------------------------------
 Index: lib/rpmrc.c
 --- lib/rpmrc.c	2001/03/13 12:55:25	1.1.1.20
-+++ lib/rpmrc.c	2001/09/22 14:03:55
++++ lib/rpmrc.c	2001/09/23 08:15:32	1.3
 @@ -931,6 +931,26 @@
      if (!gotDefaults) {
  	uname(&un);
