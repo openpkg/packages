@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 5.5.4
-%define       V_minor 3
+%define       V_minor 4
 %if "%{V_minor}" == "0"
 %define       V_dist  %{V_major}
 %else
@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030202
+Release:      20030218
 
 #   package options
 %option       with_perl   no
