@@ -39,7 +39,7 @@ Distribution: OpenPKG [CORE]
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20030927
+Release:      20031002
 
 #   package options
 %option       with_cxx       yes
@@ -55,7 +55,7 @@ Release:      20030927
 
 #   options sanity check
 %if "%{with_bounds}" == "yes" && "%{with_spp}" == "yes"
-RPM ERROR: options with_bounds and with_ssp conflict
+    %{error:build-time options 'with_bounds' and 'with_spp' conflict}
 %endif
 
 #   list of sources
@@ -67,8 +67,8 @@ Patch2:       http://www.trl.ibm.com/projects/security/ssp/gcc3_3/protector-%{V_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20030927, make
+PreReq:       OpenPKG, openpkg >= 20030927
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.13
 PreReq:       binutils >= 2.13
