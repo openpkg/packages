@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      LGPL
 Version:      %{V_libwmf}
-Release:      20030312
+Release:      20030410
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/libwmf-%{V_libwmf}.tar.gz
@@ -59,6 +59,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;-lfreetype;-lfreetype -lz;' \
+        ./configure
 
 %build
     CC="%{l_cc}" \
