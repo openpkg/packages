@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Security
 License:      Open Source
 Version:      1.1
-Release:      20020729
+Release:      20030501
 
 #   list of sources
 Source0:      http://www.psionic.com/downloads/portsentry-%{version}.tar.gz
@@ -91,6 +91,7 @@ AutoReqProv:  no
         /dev/null $RPM_BUILD_ROOT%{l_prefix}/etc/portsentry/portsentry.blocked
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_susr@;%{l_susr};g' \
         %{SOURCE rc.portsentry} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
