@@ -1,6 +1,6 @@
 Index: mozplugger-controller.c
---- mozplugger-controller.c.orig	2004-07-10 03:52:50 +0200
-+++ mozplugger-controller.c	2004-07-12 19:39:41 +0200
+--- mozplugger-controller.c.orig	2005-01-04 18:46:45 +0100
++++ mozplugger-controller.c	2005-01-06 10:34:49 +0100
 @@ -147,7 +147,11 @@
       if(!pid)
       {
@@ -14,20 +14,23 @@ Index: mozplugger-controller.c
  	  cmd[1]="-c";
  	  cmd[2]=argv[1];
 Index: mozplugger.c
---- mozplugger.c.orig	2004-07-10 12:20:50 +0200
-+++ mozplugger.c	2004-07-12 19:38:52 +0200
-@@ -557,13 +557,7 @@
+--- mozplugger.c.orig	2005-01-04 19:04:48 +0100
++++ mozplugger.c	2005-01-06 10:35:26 +0100
+@@ -566,16 +566,7 @@
  	  if (cb(fname, data)) return 1;
       }
  
 -     snprintf(fname, sizeof(fname), "/etc/%s", basename);
 -     if (cb(fname, data)) return 1;
+-
 -     snprintf(fname, sizeof(fname), "/usr/etc/%s", basename);
 -     if (cb(fname, data)) return 1;
+-
 -     snprintf(fname, sizeof(fname), "/usr/local/mozilla/%s", basename);
 -     if (cb(fname, data)) return 1;
+-
 -     snprintf(fname, sizeof(fname), "/usr/local/netscape/%s", basename);
 +     snprintf(fname, sizeof(fname), "@l_prefix@/etc/mozilla-plugger/%s", basename);
       if (cb(fname, data)) return 1;
+ 
       if (cb(basename, data)) return 1;
-   
