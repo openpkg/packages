@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      Commercial
-Version:      8.00p
-Release:      20050327
+Version:      8.00q
+Release:      20050329
 
 #   list of sources
 Source0:      http://www.gimpel.com/::/flexelint-%{version}.tar.gz
@@ -73,7 +73,7 @@ AutoReqProv:  no
 
 %build
     #   build program from obfuscated source code
-    ( cd flexelint/src
+    ( cd src
       %{l_cc} %{l_cflags -O} -I. -o flexelint *.c
     ) || exit $?
 
@@ -91,7 +91,7 @@ AutoReqProv:  no
 
     #   install program and run-time wrapper
     %{l_shtool} install -c -s -m 755 \
-        flexelint/src/flexelint $RPM_BUILD_ROOT%{l_prefix}/libexec/flexelint/
+        src/flexelint $RPM_BUILD_ROOT%{l_prefix}/libexec/flexelint/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE flexelint.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/flexelint
 
@@ -99,14 +99,14 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE flexelint.txt} $RPM_BUILD_ROOT%{l_prefix}/man/cat1/flexelint.1
     %{l_shtool} install -c -m 644 \
-        flexelint/flex.pdf $RPM_BUILD_ROOT%{l_prefix}/share/flexelint/doc/flexelint.pdf
+        flex.pdf $RPM_BUILD_ROOT%{l_prefix}/share/flexelint/doc/flexelint.pdf
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE flexelint.lnt} $RPM_BUILD_ROOT%{l_prefix}/etc/flexelint/
 
     #   install additional prepared configurations
-    ( cd flexelint/supp
+    ( cd supp
       cp -r ansi posix $RPM_BUILD_ROOT%{l_prefix}/include/flexelint/
       %{l_shtool} install -c -m 644 \
           generic/co.lnt $RPM_BUILD_ROOT%{l_prefix}/share/flexelint/lnt/co-generic.lnt
