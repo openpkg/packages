@@ -29,7 +29,7 @@
 %define       V_term_size          0.2
 %define       V_term_query         2.0
 %define       V_term_readline_gnu  1.12
-%define       V_term_readline_perl 0.9908
+%define       V_term_readline_perl 1.02
 
 #   package information
 Name:         perl-term
@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020331
-Release:      20020331
+Version:      20020406
+Release:      20020406
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
