@@ -21,15 +21,3 @@
  y.tab.c y.tab.h: sql.y
  	$(YACC) -d -t $(SRCDIR)/sql.y
  
---- scheduler/pthread.c.orig	2003-10-17 12:53:46.000000000 +0200
-+++ scheduler/pthread.c	2003-10-17 12:54:16.000000000 +0200
-@@ -180,7 +180,9 @@
-         descr = &initial_descr;
-         writejump( "__errno_location", __errno_location );
-         writejump( "__h_errno_location", __h_errno_location );
-+#if !defined(__FreeBSD__)
-         writejump( "__res_state", __res_state );
-+#endif
-     }
-     descr->cancel_state = PTHREAD_CANCEL_ENABLE;
-     descr->cancel_type  = PTHREAD_CANCEL_ASYNCHRONOUS;
