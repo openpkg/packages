@@ -1,0 +1,53 @@
+##
+##  mkdonkeyrc -- MLdonkey server configuration
+##
+
+#   server process
+MLD_HOMEDIR="$HOME/.mldonkey"
+MLD_RUNASUSER=""
+MLD_CLIENT_NAME="MLdonkey"
+MLD_CLIENT_ADDR="0.0.0.0"
+
+#   server user interfaces
+MLD_TELNET_ADDR="127.0.0.1"
+MLD_TELNET_PORT="4000"
+MLD_GUI_ADDR="127.0.0.1"
+MLD_GUI_PORT="4001"
+MLD_CHAT_ADDR="127.0.0.1"
+MLD_CHAT_PORT="4002"
+MLD_HTTP_ADDR="127.0.0.1"
+MLD_HTTP_PORT="4080"
+MLD_GIFT_ADDR="127.0.0.1" # currently not supported
+MLD_GIFT_PORT="1213"
+
+#   server access control
+MLD_ALLOWIPS="127.0.0.1"
+MLD_NOLIMITIPS="127.0.0.1"
+
+#   server P2P networks
+MLD_ENABLE_DONKEY="true" 
+MLD_ENABLE_OVERNET="true" 
+MLD_ENABLE_BITTORRENT="true" 
+MLD_ENABLE_OPENNAP="false"
+MLD_ENABLE_SOULSEEK="false"
+MLD_ENABLE_AUDIOGALAXY="false"
+MLD_ENABLE_GNUTELLA="false"
+MLD_ENABLE_GNUTELLA2="false"
+MLD_ENABLE_FASTTRACK="false"
+MLD_ENABLE_DIRECTCONNECT="false"
+MLD_ENABLE_OPENFT="false"
+MLD_ENABLE_FILETP="false"
+
+#   arbitrary flags to pass to mlnet(1)
+MLD_FLAGS=""
+
+#   user/password for HTTP authentication
+MLD_ADMIN_USER="admin"
+MLD_ADMIN_PASS=""
+
+#   server rates
+MLD_RATE_LOW_DOWNLOAD="6"
+MLD_RATE_LOW_UPLOAD="2"
+MLD_RATE_HIGH_DOWNLOAD="30"
+MLD_RATE_HIGH_UPLOAD="10"
+
