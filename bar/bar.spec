@@ -26,17 +26,17 @@
 #   package information
 Name:         bar
 Summary:      Command Line Progression Bar
-URL:          http://www.tiem.utk.edu/~peek/software/moc/bar/
+URL:          http://clpbar.sourceforge.net/
 Vendor:       Michael Peek
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
 Version:      1.06
-Release:      20031114
+Release:      20031122
 
 #   list of sources
-Source0:      http://www.tiem.utk.edu/~peek/software/moc/bar/%{version}/bar-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/clpbar/bar-%{version}.tar.gz
 Patch0:       bar.patch
 
 #   build information
