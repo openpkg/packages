@@ -34,11 +34,16 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.0.18
-Release:      20040304
+Release:      20040414
 
 #   package options
-%option       with_fsl  yes
-%option       with_pam  no
+%option       with_fsl        yes
+%option       with_pam        no
+%option       with_ldap       no
+%option       with_mysql      no
+%option       with_pgsql      no
+%option       with_minimal    no
+%option       with_everything no
 
 #   list of sources
 Source0:      ftp://ftp.pureftpd.org/pub/pure-ftpd/releases/pure-ftpd-%{version}.tar.gz
@@ -57,6 +62,18 @@ PreReq:       fsl >= 1.2.0
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
+%endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap, openssl
+PreReq:       openldap, openssl
+%endif
+%if "%{with_mysql}" == "yes"
+BuildPreReq:  mysql
+PreReq:       mysql
+%endif
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -91,6 +108,9 @@ AutoReqProv:  no
     CPPFLAGS="-I`%{l_prefix}/etc/rc --query pam_incdir`" \
     LDFLAGS="-L`%{l_prefix}/etc/rc --query pam_libdir` ${LDFLAGS}" \
 %endif
+%if "%{with_ldap}" == "yes"
+    LIBS="${LIBS} -lldap -llber -lssl -lcrypto" \
+%endif
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/pureftpd \
@@ -101,9 +121,28 @@ AutoReqProv:  no
 %if "%{with_pam}" == "yes"
         --with-pam \
 %endif
+%if "%{with_ldap}" == "yes"
+        --with-ldap=%{l_prefix} \
+%endif
+%if "%{with_mysql}" == "yes"
+        --with-mysql=%{l_prefix} \
+%endif
+%if "%{with_pgsql}" == "yes"
+        --with-pgsql=%{l_prefix} \
+%endif
+%if "%{with_minimal}" == "yes"
+        --with-minimal \
+%endif
+%if "%{with_everything}" == "yes"
+        --with-everything \
+%endif
         --with-ftpwho \
         --with-virtualhosts \
         --with-language=english
+    #   workaround broken configure:
+    #   "checking whether realpath likes unreadable directories"
+    #   can leave a test directory, which is not removable.
+    test -d x && chmod 755 x || true
     %{l_make} %{l_mflags -O}
 
 %install
