@@ -23,15 +23,15 @@
     echo "postfix_mailgraph_active=\"$postfix_mailgraph_active\""
 
 %start -u @l_susr@
-    rcService postfix_mailgraph enable yes || exit 0
+    rcService postfix-mailgraph enable yes || exit 0
     @l_prefix@/sbin/mailgraph --daemon
 
 %stop -u @l_susr@
-    rcService postfix_mailgraph enable yes || exit 0
+    rcService postfix-mailgraph enable yes || exit 0
     postfix_mailgraph_signal TERM
 
 %restart -u @l_susr@
-    rcService postfix_mailgraph enable yes || exit 0
+    rcService postfix-mailgraph enable yes || exit 0
     postfix_mailgraph_signal TERM
     sleep 2
     @l_prefix@/sbin/mailgraph --daemon
