@@ -26,9 +26,9 @@
 #   versions of individual parts
 %define       V_text_template                1.44
 %define       V_text_wrapper                 1.000
+%define       V_text_reform                  1.11
 %define       V_text_autoformat              1.12
 %define       V_text_quoted                  1.3
-%define       V_text_reform                  1.11
 %define       V_locale_maketext              1.06
 
 #   package information
@@ -40,15 +40,15 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031009
-Release:      20031009
+Version:      20031202
+Release:      20031202
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Text/Text-Template-%{V_text_template}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Text/Text-Wrapper-%{V_text_wrapper}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Text/Text-Autoformat-%{V_text_autoformat}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Text/Text-Quoted-%{V_text_quoted}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Text/Text-Reform-%{V_text_reform}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/Text/Text-Reform-%{V_text_reform}.tar.gz
+Source3:      http://www.cpan.org/modules/by-module/Text/Text-Autoformat-%{V_text_autoformat}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/Text/Text-Quoted-%{V_text_quoted}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/Locale/Locale-Maketext-%{V_locale_maketext}.tar.gz
 
 #   build information
@@ -63,9 +63,9 @@ AutoReqProv:  no
     Various modules for text manipulation with perl
     - Text::Template (%{V_text_template})
     - Text::Wrapper (%{V_text_wrapper})
+    - Text::Reform (%{V_text_reform})
     - Text::Autoformat (%{V_text_autoformat})
     - Text::Quoted (%{V_text_quoted})
-    - Text::Reform (%{V_text_reform})
     - Locale::Maketext (%{V_locale_maketext})
 
 %prep
