@@ -1,7 +1,7 @@
 Index: scribus/scribus.cpp
 --- scribus/scribus.cpp.orig	2003-12-19 21:42:16.000000000 +0100
 +++ scribus/scribus.cpp	2003-12-28 10:09:44.000000000 +0100
-@@ -5017,7 +5017,7 @@
+@@ -5660,7 +5660,7 @@
  void ScribusApp::slotPrefsOrg()
  {
  	void *mo;
@@ -10,7 +10,7 @@ Index: scribus/scribus.cpp
  	bool zChange = false;
  	typedef Preferences* (*sdem)(QWidget *d, preV *Vor);
  	sdem demo;
-@@ -5472,7 +5472,7 @@
+@@ -6142,7 +6142,7 @@
  bool ScribusApp::getPDFDriver(QString fn, QString nam, int Components, int frPa, int toPa, QMap<int,QPixmap> thumbs)
  {
  	bool ret = false;
