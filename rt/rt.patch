@@ -1,0 +1,11 @@
+--- lib/RT/User_Overlay.pm.dist	Wed Apr  2 14:44:58 2003
++++ lib/RT/User_Overlay.pm	Wed Apr  2 14:45:17 2003
+@@ -541,7 +541,7 @@
+     # coming from a subdomain as coming from second level domain
+     # foo.com
+     if ($RT::CanonicalizeEmailAddressMatch && $RT::CanonicalizeEmailAddressReplace ) {
+-        $email =~ s/\$RT::CanonicalizeEmailAddressMatch/$RT::CanonicalizeEmailAddressReplace/gi;
++        $email =~ s/$RT::CanonicalizeEmailAddressMatch/$RT::CanonicalizeEmailAddressReplace/gi;
+     }
+     return ($email);
+ }
