@@ -2,6 +2,8 @@
 2004
 ====
 
+20040721 disable special RedHat NPTL handling for portability reasons
+20040721 fixed paths in manual pages
 20040716 upgrade to OSSP uuid 1.0.1
 
 20040712 **** RELEASE AS PART OF OPENPKG 2.1.0 ***

@@ -4,7 +4,7 @@
   contains software which was manually installed under @l_prefix@/local/PKG/
   and activated under @l_prefix@/local/ by running:
 
-  $ @l_prefix@/sbin/lsync
+  $ @l_prefix@/bin/openpkg lsync
 
   Use "eval `@l_prefix@/etc/rc --eval all env`" from within a user's
   Bourne (Again) Shell startup script (.profile or .bashrc) in
