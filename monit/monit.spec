@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
-Version:      3.2
-Release:      20030811
+Version:      4.0
+Release:      20030923
 
 #   package options
 %option       with_fsl   yes
@@ -69,15 +69,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
+    %patch -p1
     %{l_shtool} subst %{l_value -s -a} \
         files.c monit.1
     %{l_shtool} subst \
-        -e 's;piddir=;dummy=;' \
+        -e 's;piddir=;dummy=;g' \
         configure
-    %{l_shtool} subst \
-        -e 's;\([^a-z]\)log(;\1monit_log(;g' \
-        `find . -type f -name "*.[chyl]" -print`
 
 %build
     CC="%{l_cc}" \
