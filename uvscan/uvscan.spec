@@ -26,7 +26,7 @@
 #   package versions
 %define       V_engine      4.24
 %define       V_engine_comp 424
-%define       V_datfiles    4292
+%define       V_datfiles    4294
 
 #   package information
 Name:         uvscan
