@@ -40,7 +40,7 @@
 %define       V_filehandle_deluxe   0.92
 %define       V_filehandle_rollback 1.05
 %define       V_filehandle_unget    0.14
-%define       V_spiffy              0.15
+%define       V_spiffy              0.16
 %define       V_io_all              0.16
 
 #   package information
