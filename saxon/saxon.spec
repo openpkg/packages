@@ -36,7 +36,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      MPL
 Version:      %{V_here}
-Release:      20020822
+Release:      20030108
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/saxon/saxon%{V_real}.zip
@@ -46,7 +46,7 @@ Source1:      saxon.sh
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, infozip
-PreReq:       OpenPKG, openpkg >= 20020206, JDK
+PreReq:       OpenPKG, openpkg >= 20020206, JRE
 AutoReq:      no
 AutoReqProv:  no
 
