@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
-Version:      3.9.8
-Release:      20030115
+Version:      3.9.9
+Release:      20030303
 
 #   list of sources
 Source0:      http://mtools.linux.lu/mtools-%{version}.tar.gz
