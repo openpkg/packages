@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Networking
 License:      BSD
-Version:      1.3
-Release:      20020206
+Version:      1.4
+Release:      20020225
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dnstracer-%{version}.tar.gz
