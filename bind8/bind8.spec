@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      GPL
-Version:      8.3.4
-Release:      20030408
+Version:      8.4.0
+Release:      20030602
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
