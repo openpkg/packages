@@ -89,19 +89,23 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   make directory structure
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include/qt/private \
         $RPM_BUILD_ROOT%{l_prefix}/man/man3
+
+    #   copy binaries, headers, and then libraries to their target.
     %{l_shtool} install -c -s -m 755 \
         bin/qmake bin/moc bin/uic \
         bin/linguist bin/lrelease bin/lupdate \
         bin/assistant bin/qtconfig bin/designer \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
-    # FIXME: The touch should be removed, but for now it remains
-    #        due to a broken symbolic link in the Qt distribution
-    touch include/qt_windows.h
+
+    #   qt_windows.h is the only header not copied in the original distribution.
+    rm -f include/qt_windows.h
     %{l_shtool} install -c -m 644 \
         include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/qt/
     %{l_shtool} install -c -m 644 \
