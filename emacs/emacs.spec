@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      21.3
-Release:      20040207
+Release:      20040302
 
 #   package options
 %option       with_x11       no

@@ -122,3 +122,14 @@
  #endif
  
  #define SYSV_SYSTEM_DIR
+--- src/s/sol2-4.h.orig	1998-08-28 19:38:20.000000000 -0400
++++ src/s/sol2-4.h	2004-02-27 16:21:42.615474000 -0500
+@@ -24,7 +24,7 @@
+ /* We use ./prefix-args because we don't know whether LD_SWITCH_X_SITE_AUX
+    has anything in it.  It can be empty.
+    This works ok in temacs.  */
+-#define LD_SWITCH_SYSTEM_TEMACS -L/usr/ccs/lib \
++#define LD_SWITCH_SYSTEM_TEMACS -z nocombreloc -L/usr/ccs/lib \
+  `./prefix-args -Xlinker LD_SWITCH_X_SITE_AUX` \
+   `NOT_USING_MOTIF || echo ' -R/usr/dt/lib -L/usr/dt/lib'`
+ #endif /* GCC */
