@@ -93,7 +93,7 @@ Source22:     lsync.8
 Source23:     lsync.pod
 Source24:     wrap1.sh
 Source25:     wrap2.sh
-Source26:     pubring.gpg
+Source26:     openpkg.pgp
 Source27:     shtool
 Source28:     rpmx.sh
 Source29:     rpmx.pl
@@ -603,8 +603,8 @@ Provides:     OpenPKG
         -e "s:@NPGID@:$npgid:g" \
         <`SOURCE rpmmacros` \
         >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/rpmmacros
-    cp `SOURCE pubring.gpg` \
-       $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/pubring.gpg
+    cp `SOURCE openpkg.pgp` \
+       $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/openpkg.pgp
   
 %files
     %defattr(-,%{l_fsusr},%{l_fsgrp})
@@ -628,7 +628,7 @@ Provides:     OpenPKG
     %dir %{l_prefix}/etc/openpkg
     %config %{l_prefix}/etc/openpkg/rpmmacros
     %config %{l_prefix}/etc/openpkg/rpmrc
-    %{l_prefix}/etc/openpkg/pubring.gpg
+    %{l_prefix}/etc/openpkg/openpkg.pgp
     %dir %{l_prefix}/include
     %dir %{l_prefix}/info
     %dir %{l_prefix}/lib
