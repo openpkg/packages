@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      7.9.0
-Release:      20041206
+Version:      7.11.0
+Release:      20050102
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/kcd/kcd-%{version}.tar.gz
