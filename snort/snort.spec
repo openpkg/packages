@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.1.0
-Release:      20040207
+Release:      20040211
 
 #   package options
 %option       with_mysql  no
@@ -87,13 +87,18 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    LIBS=""
+%if "%{with_pgsql}" == "yes"
+    LIBS="$LIBS -lpq -lcrypt -lssl -lcrypto"
+%endif
+    case "%{l_platform -t}" in
+        *-sunos* ) LIBS="$LIBS -lresolv" ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-%if "%{with_pgsql}" == "yes"
-    LIBS="-lpq -lcrypt -lssl -lcrypto" \
-%endif
+    LIBS="$LIBS" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/snort \
