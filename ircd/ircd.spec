@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      2.11.0b20
-Release:      20041207
+Release:      20041210
 
 #   package options
 %option       with_fsl  yes
@@ -117,8 +117,6 @@ AutoReqProv:  no
     ) || exit $?
     mv $RPM_BUILD_ROOT%{l_prefix}/sbin/chkconf \
        $RPM_BUILD_ROOT%{l_prefix}/sbin/ircd-chkconf
-    mv $RPM_BUILD_ROOT%{l_prefix}/etc/ircd/ircd.conf.example \
-       $RPM_BUILD_ROOT%{l_prefix}/etc/ircd/ircd.conf.sample
     %{l_shtool} install -c -m 644 %{SOURCE ircd.conf} \
        $RPM_BUILD_ROOT%{l_prefix}/etc/ircd/ircd.conf
     %{l_shtool} install -c -m 644 /dev/null \
