@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_xterm        197
+%define       V_xterm        196
 %define       V_xtermset     0.5.2
 %define       V_xtermcontrol 2.6
 
@@ -63,6 +63,7 @@ AutoReqProv:  no
 
 %track
     prog xterm = {
+        comment   = "rse: xterm 197 is broken: segfaults under at least FreeBSD 5.3"
         version   = %{V_xterm}
         url       = ftp://dickey.his.com/xterm/
         regex     = xterm-(__VER__)\.tgz
