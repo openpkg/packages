@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
-Version:      1.6.5p1
-Release:      20020206
+Version:      1.6.5p2
+Release:      20020221
 
 #   list of sources
 Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz
