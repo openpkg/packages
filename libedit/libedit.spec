@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      2.6.7
-Release:      20040415
+Release:      20050216
 
 #   package options
 %option       with_readline no

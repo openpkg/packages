@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2002-03-25 22:20:42.000000000 +0100
-+++ Makefile.in	2004-02-01 11:37:31.000000000 +0100
++++ Makefile.in	2005-02-16 22:55:07.510906984 +0100
 @@ -65,7 +65,7 @@
  .SUFFIXES :
  .SUFFIXES : .c .o .o_a .o_s
@@ -10,7 +10,18 @@ Index: Makefile.in
  
  lib_a : $(LIB_A)
  lib_s : $(LIB_S)
-@@ -90,13 +90,13 @@
+@@ -76,8 +76,8 @@
+ 
+ install_hdr :
+ 	@for i in $(HDR_DIRS) ; do \
+-		echo "$(INSTALL) -d $(PREFIX)/$$i/"; \
+-		$(INSTALL) -d $(PREFIX)/$$i/; \
++		echo "$(INSTALL) -d $(PREFIX)/$$i"; \
++		$(INSTALL) -d $(PREFIX)/$$i; \
+ 	done
+ 	@for i in $(IHDRS); do \
+ 		echo "$(INSTALL) -m 0444 $$i $(PREFIX)/include/`dirname $$i`/"; \
+@@ -90,18 +90,18 @@
  		else \
  			echo "rm -f $(PREFIX)/include/$$i"; \
  			rm -f $(PREFIX)/include/$$i; \
@@ -27,6 +38,13 @@ Index: Makefile.in
  
  install_lib_common :
  	@for i in $(LIB_DIRS) ; do \
+-		echo "$(INSTALL) -d $(PREFIX)/$$i/"; \
+-		$(INSTALL) -d $(PREFIX)/$$i/; \
++		echo "$(INSTALL) -d $(PREFIX)/$$i"; \
++		$(INSTALL) -d $(PREFIX)/$$i; \
+ 	done
+ 
+ install_lib_a : $(LIB_A) install_lib_common
 @@ -113,8 +113,8 @@
  		else \
  			echo "rm -f $(PREFIX)/lib/$$i"; \
@@ -38,7 +56,7 @@ Index: Makefile.in
  			f=; \
  		fi; \
  	done
-@@ -128,8 +128,8 @@
+@@ -128,16 +128,16 @@
  		else \
  			echo "rm -f $(PREFIX)/lib/$$i"; \
  			rm -f $(PREFIX)/lib/$$i; \
@@ -49,6 +67,16 @@ Index: Makefile.in
  			f=; \
  		fi; \
  	done
+ 
+ install_man :
+ 	@for i in $(MAN_DIRS) ; do \
+-		echo "$(INSTALL) -d $(PREFIX)/$$i/"; \
+-		$(INSTALL) -d $(PREFIX)/$$i/; \
++		echo "$(INSTALL) -d $(PREFIX)/$$i"; \
++		$(INSTALL) -d $(PREFIX)/$$i; \
+ 	done
+ 	@for i in $(MAN3); do \
+ 		echo $(INSTALL) -m 0444 $$i $(PREFIX)/man/man3/; \
 @@ -150,8 +150,8 @@
  		else \
  			echo "rm -f $(PREFIX)/man/man3/$$i"; \
