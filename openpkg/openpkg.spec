@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg 20030519
+%define       V_openpkg 20030530
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -113,6 +113,7 @@ Source43:     mkproxyrpm.pl
 Source44:     ftp://ftp.gnu.org/gnu/config/config.guess
 Source45:     ftp://ftp.gnu.org/gnu/config/config.sub
 Source46:     make.patch
+Source47:     HISTORY
 
 #   build information
 Prefix:       %{l_prefix}
