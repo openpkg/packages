@@ -80,7 +80,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e "s;^\\(honeyd_LDADD.*\\)$;\\1 `%{l_prefix}/bin/fsl-config --all --ldflags --libs`;" \
         Makefile
-    %{l_make} %{l_mflags} \
+    %{l_make} %{l_mflags} 
 
 %install
     rm -rf $RPM_BUILD_ROOT
