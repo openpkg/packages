@@ -33,10 +33,11 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      0.38
-Release:      20030102
+Release:      20030108
 
 #   list of sources
 Source0:      ftp://ftp.pangeia.com.br/pub/seg/pac/chkrootkit-%{version}.tar.gz
+Patch0:       chkrootkit.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,19 +56,20 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p1
 
 %build
     CC="%{l_cc}"
-    CFLAGS="%{l_cflags -O} -static"
+    CFLAGS="%{l_cflags -O} -DHAVE_LASTLOG_H"
     LDFLAGS="%{l_ldflags}"
-    CFLAGS="$CFLAGS -DHAVE_LASTLOG_H"
     case "%{l_target}" in
         *-solaris* )
             CFLAGS="$CFLAGS -DSOLARIS2"
-            LDFLAGS="$LDFLAGS -lsocket"
+            STATIC="-B static"
+            LIBS="$LIBS -lsocket -ldl"
             ;;
     esac
-    %{l_make} %{l_mflags} CC=$CC CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
+    %{l_make} %{l_mflags} CC=$CC CFLAGS="$CFLAGS" STATIC="$STATIC" LDFLAGS="$LDFLAGS" LIBS="$LIBS"
 
 %install
     rm -rf $RPM_BUILD_ROOT
