@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Math
 License:      LGPL
-Version:      4.0.1
-Release:      20020206
+Version:      4.1
+Release:      20020524
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
