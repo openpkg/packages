@@ -145,7 +145,6 @@ AutoReqProv:  no
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/sasl2 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/sasl
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libsasl*.so* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
 %if "%{with_fsl}" == "yes"
         '%config %{l_prefix}/etc/fsl/fsl.sasl' \

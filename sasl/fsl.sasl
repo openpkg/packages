@@ -8,7 +8,7 @@ ident (sasl.*)/.+ q{
       timezone=local
     ) 
     -> {
-        debug:    file(path="/sw/var/sasl/log/sasl.debug", append=1, perm=0600);
+        debug:    file(path="@l_prefix@/var/sasl/log/sasl.debug", append=1, perm=0600);
     }
 };
 
