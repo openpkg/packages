@@ -1,0 +1,24 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.j2se15 -- Run-Commands
+##
+
+%config
+    j2se15_enable="$openpkg_rc_def"
+    j2se15_home="@l_prefix@/libexec/j2se15"
+    JRE_home=$j2se15_home
+    JDK_home=$j2se15_home
+
+%status -u root -o
+    j2se15_usable="unknown"
+    j2se15_active="no"
+    ${j2se15_home}/bin/java -version >/dev/null 2>&1 && j2se15_usable="yes"
+    echo "j2se15_enable=\"$j2se15_enable\""
+    echo "j2se15_usable=\"$j2se15_usable\""
+    echo "j2se15_active=\"$j2se15_active\""
+
+%env
+    rcService j2se15 enable yes || exit 0
+    JAVA_HOME="$JDK_home"
+    export JAVA_HOME
+
