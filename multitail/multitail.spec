@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      3.4.1
-Release:      20041030
+Version:      3.4.2
+Release:      20041127
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
