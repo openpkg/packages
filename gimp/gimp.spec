@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      GPL
-Version:      1.2.3
-Release:      20030117
+Version:      1.2.4
+Release:      20030522
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v1.2/v%{version}/gimp-%{version}.tar.bz2
@@ -42,8 +42,8 @@ Patch0:       gimp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libiconv, gtk, tiff, jpeg, xpm, make
-PreReq:       OpenPKG, openpkg >= 20020206, libiconv, gtk, tiff, jpeg, xpm
+BuildPreReq:  OpenPKG, openpkg >= 20020206, libiconv, gtk, glib, tiff, jpeg, xpm, make
+PreReq:       OpenPKG, openpkg >= 20020206, libiconv, gtk, glib, tiff, jpeg, xpm
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,12 +54,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
+    %patch -p1
 
 %build
-    CC="%{l_cc} %{l_cppflags tiff}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags tiff}" \
-    CPPFLAGS="%{l_cppflags tiff}" \
+    CC="%{l_cc} %{l_cppflags tiff glib}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags tiff glib}" \
+    CPPFLAGS="%{l_cppflags tiff glib}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -70,6 +70,7 @@ AutoReqProv:  no
         --with-libiconv-prefix=%{l_prefix} \
         --enable-gimpdir=.gimp \
         --with-html-dir=%{l_prefix}/share/gimp/doc \
+        --disable-print \
         --disable-perl \
         --disable-nls
     %{l_make} %{l_mflags}
