@@ -12,8 +12,8 @@
     openssh_log_complevel="9"
 
 %common
+    openssh_pidfile="@l_prefix@/var/openssh/openssh.pid"
     openssh_signal () {
-        openssh_pidfile="@l_prefix@/var/openssh/openssh.pid"
         [ -f $openssh_pidfile ] && kill -$1 `cat $openssh_pidfile`
     }
 
@@ -44,8 +44,6 @@
 
 %daily -u @l_susr@
     rcService openssh enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${openssh_log_numfiles} -s ${openssh_log_minsize} -d \
         -z ${openssh_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
