@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      0.5.10
-Release:      20030112
+Release:      20030116
 
 #   list of sources
 Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, qt, perl, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, qt, perl
 PreReq:       OpenPKG, openpkg >= 20020206, qt
 AutoReq:      no
 AutoReqProv:  no
