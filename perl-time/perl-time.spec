@@ -39,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020311
-Release:      20020311
+Version:      20020515
+Release:      20020515
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
@@ -52,8 +52,8 @@ Source4:      http://hacks.dlux.hu/Class-Date/download/Class-Date-%{V_class_date
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-util
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-util
 AutoReq:      no
 AutoReqProv:  no
 
