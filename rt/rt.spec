@@ -46,8 +46,12 @@ Source1:      http://www.fsck.com/pub/rt/release/rt-%{V_real}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl-sys, perl-util, perl-ds, perl-text, perl-dbix
-PreReq:       OpenPKG, openpkg >= 20020206, perl, mysql, apache, perl-sys, perl-util, perl-ds, perl-text, perl-dbix
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text
+BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www
+PreReq:       OpenPKG, openpkg >= 20020206, perl, mysql, apache
+PreReq:       perl-sys, perl-util, perl-ds, perl-text
+PreReq:       perl-dbi, perl-dbix, perl-mail, perl-www
 AutoReq:      no
 AutoReqProv:  no
 
