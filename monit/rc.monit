@@ -1,0 +1,32 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.monit -- Run-Commands for Monit
+##
+
+%config
+    monit_enable="yes"
+
+%start -p 200 -u @l_susr@
+    opServiceEnabled monit || exit 0
+    @l_prefix@/bin/monit
+
+%stop -p 200 -u @l_susr@
+    opServiceEnabled monit || exit 0
+    if [ -f @l_prefix@/var/monit/monit.pid ]; then
+        kill -TERM `cat @l_prefix@/var/monit/monit.pid`
+        rm -f @l_prefix@/var/monit/monit.pid
+    fi
+
+%restart -u @l_susr@
+    opServiceEnabled monit || exit 0
+    if [ -f @l_prefix@/var/monit/monit.pid ]; then
+        kill -TERM `cat @l_prefix@/var/monit/monit.pid`
+        rm -f @l_prefix@/var/monit/monit.pid
+    fi
+    @l_prefix@/bin/monit -d ${monit_interval}
+
+%reload -u @l_susr@
+    opServiceEnabled monit || exit 0
+    if [ -f @l_prefix@/var/monit/monit.pid ]; then
+        kill -HUP `cat @l_prefix@/var/monit/monit.pid`
+    fi
