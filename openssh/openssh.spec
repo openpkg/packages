@@ -42,7 +42,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20040419
+Release:      20040505
 
 #   package options
 %option       with_fsl          yes
@@ -72,6 +72,7 @@ Patch2:       openssh.patch.alias
 Patch3:       http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-%{V_watchdog}-watchdog.patch.tgz
 Patch4:       http://ldappubkey.gcu-squad.org/%{V_ldap_vers1}/ldappubkey-ossh%{V_ldap_base}-%{V_ldap_vers2}.patch
 Patch5:       openssh.patch.sftplogging
+Patch6:       openssh.patch.scpbindir
 
 #   build information
 Prefix:       %{l_prefix}
@@ -153,11 +154,13 @@ AutoReqProv:  no
 %if "%{with_sftplogging}" == "yes"
     %patch -p1 -P 5
 %endif
+    %patch -p0 -P 6
 
 %build
     #   configure package
     cflags=""
     ldflags=""
+    cflags="$cflags -DOPENPKG_SCP_BINDIR=\\\"%{l_prefix}/bin\\\""
 %if "%{with_chroot}" == "yes"
     cflags="$cflags -DUSE_CHROOT"
 %endif
