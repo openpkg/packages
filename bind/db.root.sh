@@ -11,7 +11,7 @@ cat >$ROOTFILE <<EOT
 
 EOT
 for i in A B C D E F G H I J K L M; do
-    dig @$i.ROOT-SERVERS.NET . NS >$ROOTFILE.raw && break
+    @l_prefix@/bin/dig @$i.ROOT-SERVERS.NET . NS >$ROOTFILE.raw && break
 done
 [ -f $ROOTFILE.raw ] || exit 1
 awk <$ROOTFILE.raw '

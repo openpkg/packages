@@ -239,7 +239,7 @@ Conflicts:    bind8, powerdns
         %{SOURCE rndc.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/bind/
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/bind/named.db
-    %{l_shtool} install -c -m 644 \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE db.localhost} \
         %{SOURCE db.localhost.ipv4} \
         %{SOURCE db.localhost.ipv6} \
