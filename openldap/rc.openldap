@@ -15,8 +15,8 @@
 
 %common
     openldap_slapd_cfgfile="@l_prefix@/etc/openldap/slapd.conf"
-    openldap_slapd_pidfile="@l_prefix@/var/openldap/slapd.pid"
-    openldap_slurpd_pidfile="@l_prefix@/var/openldap/slurpd.pid"
+    openldap_slapd_pidfile="@l_prefix@/var/openldap/run/slapd.pid"
+    openldap_slurpd_pidfile="@l_prefix@/var/openldap/run/slurpd.pid"
     openldap_slapd_signal () {
         [ -f $openldap_slapd_pidfile ] && kill -$1 `cat $openldap_slapd_pidfile`
     }

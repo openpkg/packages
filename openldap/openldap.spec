@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.10
-Release:      20040416
+Release:      20040419
 
 #   package options
 %option       with_fsl  yes
@@ -166,10 +166,10 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*.default
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*/*.default
 
-    #   post adjustment: remove CVS information from config file
+    #   post adjustment: enable and correct slurpd.pid (slapd.pid as a precaution, too)
     %{l_shtool} subst \
-        -e '/\$OpenLDAP: .*slapd\.conf,v/d' \
-        -e 's;^#\(replica-pidfile \);\1;' \
+        -e 's;^[ #]*\(pidfile \).*$;\1 %{l_prefix}/var/openldap/run/slapd.pid;' \
+        -e 's;^[ #]*\(replica-pidfile \).*$;\1 %{l_prefix}/var/openldap/run/slurpd.pid;' \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/slapd.conf
 
     #   post adjustment: remove OSSP fsl dependency from libtool files
