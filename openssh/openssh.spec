@@ -36,7 +36,7 @@ Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD
 Version:      3.0.2p1
-Release:      20020110
+Release:      20020120
 
 #   list of sources
 Source0:      ftp://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -44,6 +44,7 @@ Source1:      fakesyslog.tar.gz
 Source2:      rc.openssh
 Source3:      sshd_config
 Source4:      ssh_config
+Source5:      ssh-askpass
 
 #   build information
 Prefix:       %{l_prefix}
@@ -136,6 +137,10 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/slogin.1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/openssh/* 2> /dev/null || true
+
+    #   install ssh-askpass wrapper
+    %{l_shtool} install -c -m 755 -e "s;@l_prefix@;%{l_prefix};g" \
+        %{SOURCE ssh-askpass} $RPM_BUILD_ROOT%{l_prefix}/libexec/openssh/
 
     #   make sure the state directory exists
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/openssh
