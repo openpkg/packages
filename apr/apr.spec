@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      Apache
 Version:      0.9.1
-Release:      20021026
+Release:      20030114
 
 #   list of sources
 Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --includedir=%{l_prefix}/include/apr \
         --enable-layout=GNU \
-        --enable-threads \
+        --disable-threads \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
