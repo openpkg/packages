@@ -1,0 +1,15 @@
+##
+##  fsl.pureftpd -- OSSP fsl configuration
+##
+
+ident (pure-ftpd)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/pureftpd/pureftpd.log",
+            append=1, perm=0644
+        )
+    }
+};

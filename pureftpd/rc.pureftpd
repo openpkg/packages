@@ -5,6 +5,11 @@
 
 %config
     pureftpd_enable="yes"
+    pureftpd_log_prolog="true"
+    pureftpd_log_epilog="true"
+    pureftpd_log_numfiles="10"
+    pureftpd_log_minsize="1M"
+    pureftpd_log_complevel="9"
 
 %start -p 200 -u @l_susr@
     if opServiceEnabled pureftpd; then
@@ -25,3 +30,13 @@
         echo "$!" >@l_prefix@/var/pureftpd/pureftpd.pid
     fi
 
+%daily -u @l_susr@
+    opServiceEnabled pureftpd || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${pureftpd_log_numfiles} -s${pureftpd_log_minsize} -d \
+        -z${pureftpd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${pureftpd_log_prolog}" \
+        -E "${pureftpd_log_epilog}" \
+        @l_prefix@/var/pureftpd/pureftpd.log
