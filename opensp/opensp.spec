@@ -74,6 +74,8 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/sgml/doc
+    mv $RPM_BUILD_ROOT%{l_prefix}/share/sgml/OpenSP \
+       $RPM_BUILD_ROOT%{l_prefix}/share/sgml/opensp
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
@@ -86,11 +88,11 @@ AutoReqProv:  no
 
 %post
     if [ $1 -eq 1 ]; then
-        $RPM_INSTALL_PREFIX/bin/mkcatalog -q install OpenSP
+        $RPM_INSTALL_PREFIX/bin/mkcatalog -q install opensp
     fi
 
 %preun
     if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/bin/mkcatalog -q deinstall OpenSP
+        $RPM_INSTALL_PREFIX/bin/mkcatalog -q deinstall opensp
     fi
 
