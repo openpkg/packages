@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      1.1.11
-Release:      20041221
+Release:      20041224
 
 #   list of sources
 Source0:      http://www.danga.com/memcached/dist/memcached-%{V_memcached}.tar.gz
@@ -77,7 +77,7 @@ AutoReqProv:  no
     prog memcached:libmemcache = {
         version   = %{V_libmemcache}
         url       = http://people.freebsd.org/~seanc/libmemcache/
-        regex     = libmemcache-(__VER__)\.tar\.bz2
+        regex     = libmemcache-(\d+\.\d+(\.\d+)*)\.tar\.bz2
     }
 
 %prep
