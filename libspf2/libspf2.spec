@@ -30,11 +30,11 @@ URL:          http://www.libspf2.org/
 Vendor:       Wayne Schlitt
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Mail
 License:      LGPL/BSD
 Version:      1.0.4
-Release:      20040717
+Release:      20041011
 
 #   list of sources
 Source0:      http://www.libspf2.org/spf/libspf2-%{version}.tar.gz

@@ -34,11 +34,11 @@ URL:          http://www.linc.org/
 Vendor:       E. Lee, M. Meeks, M. McLouglin
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20041006
+Release:      20041011
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{version}.tar.gz

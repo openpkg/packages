@@ -30,11 +30,11 @@ URL:          http://www.samba.org/
 Vendor:       Andrew Tridgell
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      3.0.7
-Release:      20040914
+Release:      20041011
 
 #   list of sources
 Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.gz
