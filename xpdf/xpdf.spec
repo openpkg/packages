@@ -1,0 +1,96 @@
+##
+##  xpdf.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         xpdf
+Summary:      Portable Document Format (PDF) Viewer
+URL:          http://foolabs.com/xpdf/
+Vendor:       FooLabs
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EVAL]
+Group:        Graphics
+License:      GPL
+Version:      2.03
+Release:      20031012
+
+#   list of sources
+Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{version}.tar.gz
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, freetype, xpm, lesstif
+PreReq:       OpenPKG, openpkg >= 20030103, X11, freetype, xpm, lesstif
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Xpdf is an open source viewer for Portable Document Format (PDF)
+    files, sometimes also called 'Acrobat' files, from the name of
+    Adobe's PDF software. The Xpdf project also includes a PDF text
+    extractor, PDF-to-PostScript converter, and various other utilities.
+
+%prep
+    %setup -q
+
+%build
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
+    CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/xpdf \
+        --with-x \
+        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --with-appdef-dir=%{l_prefix}/share/xpdf \
+        --with-Xpm-includes=%{l_prefix}/include \
+        --with-Xpm-library=%{l_prefix}/lib \
+        --with-t1-includes=%{l_prefix}/include \
+        --with-t1-library=%{l_prefix}/lib \
+        --with-freetype2-includes=%{l_prefix}/include \
+        --with-freetype2-library=%{l_prefix}/lib \
+        --enable-a4-paper
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    %{l_shtool} subst \
+        -e 's;/usr/local/share/ghostscript/fonts;%{l_prefix}/share/ghostscript/fonts;' \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/xpdf/xpdfrc
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/xpdf/*'
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
