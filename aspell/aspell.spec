@@ -38,12 +38,12 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20030408
+Release:      20030419
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/aspell/aspell-%{V_aspell}.tar.gz
-Source1:      ftp://ftp.gnu.org/gnu/aspell/aspell-en-%{V_aspell_en}.tar.bz2
-Source2:      ftp://ftp.gnu.org/gnu/aspell/aspell-de-%{V_aspell_de}.tar.bz2
+Source1:      ftp://ftp.gnu.org/gnu/aspell/dict/en/aspell-en-%{V_aspell_en}.tar.bz2
+Source2:      ftp://ftp.gnu.org/gnu/aspell/dict/de/aspell-de-%{V_aspell_de}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
