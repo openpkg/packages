@@ -23,13 +23,15 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
 %define       V_base    5.3
 %define       V_patch0  20021231
 %define       V_patch1  20030105
 %define       V_patch2  20030111
 %define       V_patch3  20030118
-%define       V_patchL  %{V_patch3}
-%define       V_patches 3
+%define       V_patch4  20030125
+%define       V_patchL  %{V_patch4}
+%define       V_patches 4
 
 #   package information
 Name:         ncurses
@@ -41,7 +43,7 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20030119
+Release:      20030126
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -49,6 +51,7 @@ Patch0:       ftp://invisible-island.net/ncurses/%{V_base}/patch-%{V_base}-%{V_p
 Patch1:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
 Patch2:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
 Patch3:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
+Patch4:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch4}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
