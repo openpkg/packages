@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_base 2.4
-%define       V_me   110
+%define       V_me   111
 
 #   package information
 Name:         elm
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}
-Release:      20031218
+Release:      20040124
 
 #   list of sources
 Source0:      http://www.ozone.fmi.fi/KEH/elm-%{V_base}ME+%{V_me}.tar.gz
