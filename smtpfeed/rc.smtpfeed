@@ -31,7 +31,7 @@
     smtpfeed_args="$smtpfeed_args -r 1 -R ${smtpfeed_maxrcpt:-100}"
     smtpfeed_args="$smtpfeed_args -s ${smtpfeed_maxsize:-4194304}"
     smtpfeed_signal () {
-        [ -f $smtpfeed_pidfile ] && kill -TERM `cat $smtpfeed_pidfile`
+        [ -f $smtpfeed_pidfile ] && kill -$1 `cat $smtpfeed_pidfile`
     }
     smtpfeed_start () {
         ( @l_prefix@/sbin/smtpfeedd ${smtpfeed_bind_local:-127.0.0.1:2525} \

@@ -102,8 +102,6 @@ AutoReqProv:  no
           smtpfeed $RPM_BUILD_ROOT%{l_prefix}/sbin/
       %{l_shtool} install -c -m 644 \
           smtpfeed.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
-      %{l_shtool} install -c -m 644 \
-          /dev/null $RPM_BUILD_ROOT%{l_prefix}/var/smtpfeed/smtpfeed.log
     ) || exit $?
     %{l_shtool} install -c -s -m 755 \
         smtpfeedd/smtpfeedd $RPM_BUILD_ROOT%{l_prefix}/sbin/
