@@ -1,7 +1,7 @@
 Index: Source/mplayerplug-in.c
---- Source/mplayerplug-in.c.orig	2003-10-20 19:11:32.000000000 +0200
-+++ Source/mplayerplug-in.c	2003-10-20 20:21:46.000000000 +0200
-@@ -70,7 +70,7 @@
+--- Source/mplayerplug-in.c.orig	Tue Jan 20 11:08:49 2004
++++ Source/mplayerplug-in.c	Tue Jan 20 11:09:38 2004
+@@ -71,7 +71,7 @@
      }
  
      if (config == NULL) {
@@ -10,7 +10,7 @@ Index: Source/mplayerplug-in.c
      }
  
      if (config == NULL) {
-@@ -147,7 +147,7 @@
+@@ -148,7 +148,7 @@
  	}
  
  	if (customtypes == NULL) {
@@ -20,9 +20,9 @@ Index: Source/mplayerplug-in.c
  
  	if (customtypes != NULL) {
 Index: Source/support.c
---- Source/support.c.orig	2003-10-20 19:11:32.000000000 +0200
-+++ Source/support.c	2003-10-20 20:21:46.000000000 +0200
-@@ -113,7 +113,7 @@
+--- Source/support.c.orig	Tue Jan 20 11:10:43 2004
++++ Source/support.c	Tue Jan 20 11:10:51 2004
+@@ -116,7 +116,7 @@
      }
  
      if (config == NULL) {
@@ -32,8 +32,8 @@ Index: Source/support.c
  
      if (config == NULL) {
 Index: mplayerplug-in.types
---- mplayerplug-in.types.orig	2003-10-17 18:28:13.000000000 +0200
-+++ mplayerplug-in.types	2003-10-20 20:21:46.000000000 +0200
+--- mplayerplug-in.types.orig	Tue Jan 20 11:11:49 2004
++++ mplayerplug-in.types	Tue Jan 20 11:11:52 2004
 @@ -32,4 +32,4 @@
  audio/x-ms-wma:wma:Windows Media;
  application/x-drm-v2:asx:Windows Media;

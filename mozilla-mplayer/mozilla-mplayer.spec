@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist  1.0
-%define       V_opkg  1.0
+%define       V_dist  1.1
+%define       V_opkg  1.1
 
 #   package information
 Name:         mozilla-mplayer
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031203
+Release:      20040120
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{V_dist}.tar.gz
@@ -59,10 +59,16 @@ AutoReqProv:  no
 %prep
     %setup -q -n mplayerplug-in
     %patch -p0
-    %{l_shtool} subst %{l_value -s l_prefix} Source/*.c
+    %{l_shtool} subst \
+        %{l_value -s l_prefix} \
+        Source/*.c
+    %{l_shtool} subst \
+        -e 's;\(.*LIBOBJS="$LIBOBJS\) lstat.$ac_objext;\1;' \
+        configure
 
 %build
     CC="%{l_cc}" \
+    CPPFLAGS="%{l_cppflags} -I`%{l_prefix}/etc/rc --query x11_incdir`" \
     CFLAGS="%{l_cflags -O} %{l_cppflags} -I`%{l_prefix}/etc/rc --query x11_incdir`" \
     LIBS="%{l_ldflags} -L`%{l_prefix}/etc/rc --query x11_libdir`" \
     ./configure \
