@@ -29,11 +29,11 @@ Summary:      The Perforce SCM System
 URL:          http://www.perforce.com/
 Vendor:       Perforce Software
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PRIV]
+Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Commercial
 Version:      2002.2
-Release:      20021101
+Release:      20030108
 
 #   list of sources
 Source0:      perforce-%{version}.tar.bz2
@@ -45,12 +45,13 @@ Source5:      http://www.perforce.com/perforce/doc.021/manuals/p4sag/p4sag.pdf
 Source6:      http://www.perforce.com/perforce/doc.021/manuals/cmdref/cmdref.pdf
 Source7:      http://www.perforce.com/perforce/doc.021/manuals/p4ftp/p4ftp.pdf
 Source8:      rc.perforce
+%NoSource     0
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030108
+PreReq:       OpenPKG, openpkg >= 20030108
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,6 +66,7 @@ AutoReqProv:  no
     <opensource@perforce.com>.
 
 %prep
+    %integrity
     %setup0 -q -c
     %setup1 -q -T -D -a 1
 

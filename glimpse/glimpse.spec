@@ -29,20 +29,21 @@ Summary:      Text Indexing and Searching Toolkit
 URL:          http://webglimpse.net/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PRIV]
+Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      Commercial/Non-Profit
 Version:      4.17.2
-Release:      20021130
+Release:      20030108
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
+%NoSource     0
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, flex
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030108, make, flex
+PreReq:       OpenPKG, openpkg >= 20030108
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,7 @@ AutoReqProv:  no
     organizations for large data collections.
 
 %prep
+    %integrity
     %setup -q
     %{l_shtool} subst -e 's;^\(INDEXLIBS=\);#\1;' configure
 

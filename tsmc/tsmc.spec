@@ -29,11 +29,11 @@ Summary:      Tivoli Storage Manager (TSM) Client
 URL:          http://www.tivoli.com/support/storage_mgr/clients.html
 Vendor:       Tivoli
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PRIV]
+Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      Commercial
 Version:      5.1.5.6
-Release:      20021222
+Release:      20030108
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/v515/TIVsm-BA.i386.rpm
@@ -42,12 +42,14 @@ Source2:      dsmexec
 Source3:      dsm.sys
 Source4:      dsm.opt
 Source5:      rc.tsmc
+%NoSource     0
+%NoSource     1
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021120
-PreReq:       OpenPKG, openpkg >= 20021120
+BuildPreReq:  OpenPKG, openpkg >= 20030108
+PreReq:       OpenPKG, openpkg >= 20030108
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,7 +59,8 @@ AutoReqProv:  no
     Linux and FreeBSD machines to a TSM server.
 
 %prep
-    %setup -q -T -c -n tsmc-%{version}
+    %integrity
+    %setup -q -T -c
 
 %build
     #   unpack the corresponding binary only

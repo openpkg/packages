@@ -35,11 +35,11 @@ Summary:      Perl Modules for use with ARS
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PRIV]
+Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
-Version:      20021129
-Release:      20021129
+Version:      20030108
+Release:      20030108
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ARS/ARSperl-%{V_arsperl}.tgz
@@ -48,12 +48,14 @@ Source2:      http://www.cpan.org/modules/by-module/Data/Data-DumpXML-%{V_data_d
 Source3:      http://www.cpan.org/modules/by-module/Remedy/Remedy-ARSTools-%{V_remedy_arstools}.tar.gz
 Source4:      ars-c-api-sol.tar.gz
 Source5:      ars-c-api-lnx.tar.gz
+%NoSource     4
+%NoSource     5
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-xml
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20030108, perl >= 5.8.0, perl-xml
+PreReq:       OpenPKG, openpkg >= 20030108, perl >= 5.8.0, perl-xml
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,6 +70,7 @@ AutoReqProv:  no
     ESPECIALLY DOES NOT SUPPORT THIS IN ANY WAY. WORK ON YOUR OWN RISK.
 
 %prep
+    %integrity
     %setup0 -q -c
     %setup1 -q -T -D -a 1
     %setup2 -q -T -D -a 2
