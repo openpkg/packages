@@ -12,7 +12,7 @@
 %common
     cvs_pserverd_pidfile="@l_prefix@/var/cvs/pserverd.pid"
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     if opServiceEnabled cvs_pserverd; then
         rm -f $cvs_pserverd_pidfile >/dev/null 2>&1 || true
         @l_prefix@/bin/cvs -f $cvs_pserverd_gflags \
@@ -20,7 +20,7 @@
                      -l $cvs_pserverd_listen $cvs_pserverd_lflags
     fi
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     if opServiceEnabled cvs_pserverd; then
         if [ -f $cvs_pserverd_pidfile ]; then
             kill -TERM `cat $cvs_pserverd_pidfile` >/dev/null 2>&1 || true
