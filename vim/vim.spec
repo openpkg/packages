@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.1
 %define       V_vs  61
-%define       V_pl  359
+%define       V_pl  364
 
 #   package information
 Name:         vim
@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20030225
+Release:      20030227
 
 #   package options
 %option       with_x11  no
@@ -111,6 +111,11 @@ Patch356:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.356
 Patch357:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.357
 Patch358:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.358
 Patch359:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.359
+Patch360:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.360
+Patch361:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.361
+Patch362:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.362
+Patch363:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.363
+Patch364:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.364
 
 #   build information
 Prefix:       %{l_prefix}
