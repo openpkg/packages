@@ -30,7 +30,7 @@
 %define       V_gettext                      1.03
 %define       V_locale_maketext              1.09
 %define       V_locale_maketext_fuzzy        0.02
-%define       V_locale_maketext_lexicon      0.43
+%define       V_locale_maketext_lexicon      0.44
 
 #   package information
 Name:         perl-locale
