@@ -32,6 +32,9 @@
 %ifndef       with_tls
 %define       with_tls    no
 %endif
+%ifndef       with_sasl
+%define       with_sasl   no
+%endif
 
 #   package information
 Name:         postfix
@@ -43,7 +46,7 @@ Distribution: OpenPKG [REL]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20020615
+Release:      20020705
 
 #   list of sources
 Source0:      ftp://ftp.porcupine.org/mirrors/postfix-release/official/postfix-%{V_postfix}.tar.gz
@@ -52,6 +55,7 @@ Source2:      fakesyslog.tar.gz
 Source3:      etc.tar
 Source4:      http://jimsun.linxnet.com/downloads/pflogsumm-%{V_pflogsumm}.pl
 Source5:      rc.postfix
+Source6:      postfix-sasl2.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +65,10 @@ PreReq:       OpenPKG, openpkg >= 20020206, perl, procmail, perl-time
 BuildPreReq:  db, pcre
 %if "%{with_tls}" == "yes"
 BuildPreReq:  openssl, patch
+%endif
+%if "%{with_sasl}" == "yes"
+BuildPreReq:  sasl
+PreReq:       sasl
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -77,8 +85,9 @@ Provides:     MTA
     o Optional STARTTLS support
     o Optional Berkeley-DB lookup table support
     o Optional PCRE matching support
+    o Optional SASL2 authentication support
 
-    Options: with_tls=%{with_tls}
+    Options: with_tls=%{with_tls} with_sasl=%{with_sasl}
 
 %prep
     %setup0 -q -c -a 0
@@ -90,6 +99,9 @@ Provides:     MTA
     cd postfix-%{V_postfix}
 %if "%{with_tls}" == "yes"
     %{l_patch} -p1 < ../pfixtls-%{V_tls}/pfixtls.diff
+%endif
+%if "%{with_sasl}" == "yes"
+    %{l_patch} -p1 < %{SOURCE postfix-sasl2.patch}
 %endif
     %{l_shtool} subst \
         -e 's/var_config_dir, /var_command_dir, /' \
@@ -134,6 +146,10 @@ Provides:     MTA
 %if "%{with_tls}" == "yes"
     CCARGS="$CCARGS -DHAS_SSL"
     AUXLIBS="$AUXLIBS -lssl -lcrypto"
+%endif
+%if "%{with_sasl}" == "yes"
+    CCARGS="$CCARGS -DUSE_SASL_AUTH -I%{l_prefix}/include/sasl"
+    AUXLIBS="$AUXLIBS -lsasl2"
 %endif
     AUXLIBS="$AUXLIBS -L$fakesyslogdir -lfakesyslog"
     %{l_make} %{l_mflags} makefiles \
