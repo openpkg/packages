@@ -36,7 +36,7 @@
         [ -f $proftpd_pidfile ] && kill -$1 `cat $proftpd_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     proftpd_usable="unknown"
     proftpd_active="no"
     rcService proftpd enable yes && \
@@ -45,11 +45,11 @@
     echo "proftpd_usable=\"$proftpd_usable\""
     echo "proftpd_active=\"$proftpd_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService proftpd enable yes || exit 0
     @l_prefix@/sbin/proftpd
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService proftpd enable yes || exit 0
     proftpd_signal TERM
 

@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Networking
 License:      BSD
 Version:      0.8.7
-Release:      20030721
+Release:      20030722
 
 #   package options
 %option       with_fsl  yes

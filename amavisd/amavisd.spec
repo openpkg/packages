@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20030721
+Release:      20030722
 
 #   package options
 %option       with_milter no

@@ -7,19 +7,19 @@
     tomcat_enable="$openpkg_rc_def"
     tomcat_home="@l_prefix@/libexec/tomcat"
 
-%start -p 200 -u @l_rusr@
+%start -u @l_rusr@
     rcService tomcat enable yes || exit 0
     JAVA_HOME="$JDK_home"; export JAVA_HOME
     TOMCAT_HOME="$tomcat_home"; export TOMCAT_HOME
     $TOMCAT_HOME/bin/tomcat.sh start
 
-%stop -p 200 -u @l_rusr@
+%stop -u @l_rusr@
     rcService tomcat enable yes || exit 0
     JAVA_HOME="$JDK_home"; export JAVA_HOME
     TOMCAT_HOME="$tomcat_home"; export TOMCAT_HOME
     $TOMCAT_HOME/bin/tomcat.sh stop
 
-%restart -p 200 -u @l_rusr@
+%restart -u @l_rusr@
     rcService tomcat enable yes || exit 0
     JAVA_HOME="$JDK_home"; export JAVA_HOME
     TOMCAT_HOME="$tomcat_home"; export TOMCAT_HOME

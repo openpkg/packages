@@ -11,11 +11,11 @@
     gated_log_minsize="1M"
     gated_log_complevel="9"
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService gated enable yes || exit 0
     @l_prefix@/sbin/gdc start
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService gated enable yes || exit 0
     @l_prefix@/sbin/gdc stop
 

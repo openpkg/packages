@@ -24,7 +24,7 @@
         && [ $rc -eq 0 ]
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     portsentry_usable="unknown"
     portsentry_active="no"
     rcService portsentry enable yes && \
@@ -33,12 +33,12 @@
     echo "portsentry_usable=\"$portsentry_usable\""
     echo "portsentry_active=\"$portsentry_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService portsentry enable yes || exit 0
     @l_prefix@/sbin/portsentry -tcp $portsentry_tcp_pidfile
     @l_prefix@/sbin/portsentry -udp $portsentry_udp_pidfile
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService portsentry enable yes || exit 0
     portsentry_signal TERM
 

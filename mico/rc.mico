@@ -29,7 +29,7 @@
         [ $rc_micod -eq 0 -a $rc_nsd -eq 0 ]
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     mico_usable="unknown"
     mico_active="no"
     rcService mico enable yes && \
@@ -39,7 +39,7 @@
     echo "mico_usable=\"$mico_usable\""
     echo "mico_active=\"$mico_active\""
 
-%start -p 200 -u @l_rusr@
+%start -u @l_rusr@
     rcService mico enable yes || exit 0
     #   run the object adapter daemon for dynamic object activation
     if rcVarIsYes mico_micod; then
@@ -52,7 +52,7 @@
         echo $! >$mico_nsd_pidfile
     fi
 
-%stop -p 200 -u @l_rusr@
+%stop -u @l_rusr@
     rcService mico enable yes || exit 0
     mico_signal TERM
     rm -f $mcio_micod_pidfile 2>/dev/null || true

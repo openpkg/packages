@@ -20,7 +20,7 @@
     mysql_log_common=@l_prefix@/var/mysql/common.log
     mysql_log_update=@l_prefix@/var/mysql/update.log
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     mysql_usable="unknown"
     mysql_active="no"
     @l_prefix@/bin/mysqladmin \
@@ -33,7 +33,7 @@
     echo "mysql_usable=\"$mysql_usable\""
     echo "mysql_active=\"$mysql_active\""
 
-%start -p 200 -u @l_rusr@
+%start -p 400 -u @l_rusr@
     rcService mysql enable yes || exit 0
     cd @l_prefix@
     @l_prefix@/bin/mysqld_safe >/dev/null 2>&1 \
@@ -41,13 +41,13 @@
         --pid-file="$mysql_pid_file" \
         --err-log="$mysql_log_err" &
 
-%stop -p 200 -u @l_rusr@
+%stop -p 400 -u @l_rusr@
     rcService mysql enable yes || exit 0
     @l_prefix@/bin/mysqladmin \
         --defaults-extra-file=${mysql_pwd_file} \
         shutdown
 
-%restart -u @l_rusr@
+%restart -p 400 -u @l_rusr@
     rcService mysql enable yes || exit 0
     cd @l_prefix@
     @l_prefix@/bin/mysqladmin \

@@ -17,7 +17,7 @@
         [ -f $amd_pidfile ] && kill -$1 `cat $amd_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     amd_usable="unknown"
     amd_active="no"
     rcService amd enable yes && \
@@ -26,11 +26,11 @@
     echo "amd_usable=\"$amd_usable\""
     echo "amd_active=\"$amd_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService amd enable yes || exit 0
     @l_prefix@/sbin/amd -F @l_prefix@/etc/amd/amd.conf >/dev/null 2>&1
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService amd enable yes || exit 0
     amd_signal TERM
 

@@ -25,7 +25,7 @@
     echo "zebra_usable=\"$zebra_usable\""
     echo "zebra_active=\"$zebra_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService zebra enable yes || exit 0
     cd @l_prefix@/etc/zebra
     @l_prefix@/sbin/zebra -d
@@ -36,7 +36,7 @@
     done
     @l_prefix@/bin/vtysh -b
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService zebra enable yes || exit 0
     if [ -f @l_prefix@/var/zebra/zebra.pid ]; then
         kill -TERM `cat @l_prefix@/var/zebra/zebra.pid` >/dev/null 2>&1 || true
@@ -47,7 +47,7 @@
         fi
     done
 
-%restart -p 200 -u @l_susr@
+%restart -u @l_susr@
     rcService zebra enable yes || exit 0
     rc zebra stop; sleep 1
     rc zebra start

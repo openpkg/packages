@@ -14,12 +14,12 @@
 %common
     whoson_pidfile="@l_prefix@/var/whoson/whoson.pid"
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService whoson enable yes || exit 0
     @l_prefix@/sbin/whosond >$whoson_pidfile
     exit 0
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService whoson enable yes || exit 0
     kill -TERM `cat $whoson_pidfile`
     rm -f $whoson_pidfile

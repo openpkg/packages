@@ -12,7 +12,7 @@
         [ -f $cups_pidfile ] && kill -$1 `cat $cups_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     cups_usable="unknown"
     cups_active="no"
     rcService cups enable yes && \
@@ -21,16 +21,16 @@
     echo "cups_usable=\"$cups_usable\""
     echo "cups_active=\"$cups_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService cups enable yes || exit 0
     @l_prefix@/libexec/cups/cupsd
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService cups enable yes || exit 0
     cups_signal TERM
     rm -f $cups_pidfile 2>/dev/null || true
 
-%restart -p 200 -u @l_susr@
+%restart -u @l_susr@
     rcService cups enable yes || exit 0
     rc cups stop
     sleep 2

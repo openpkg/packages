@@ -13,7 +13,7 @@
         [ -f $clamav_pidfile ] && kill -$1 `cat $clamav_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     clamav_usable="unknown"
     clamav_active="no"
     rcService clamav enable yes && \
@@ -22,22 +22,22 @@
     echo "clamav_usable=\"$clamav_usable\""
     echo "clamav_active=\"$clamav_active\""
 
-%start -p 200 -u @l_rusr@
+%start -u @l_rusr@
     rcService clamav enable yes || exit 0
     @l_prefix@/sbin/clamd --config-file=$clamav_cfgfile
 
-%stop -p 200 -u @l_rusr@
+%stop -u @l_rusr@
     rcService clamav enable yes || exit 0
     clamav_signal TERM
     rm -f $clamav_pidfile 2>/dev/null || true
 
-%restart -p 200 -u @l_rusr@
+%restart -u @l_rusr@
     rcService clamav enable yes || exit 0
     rc clamav stop
     sleep 2
     rc clamav start
 
-%daily -p 200 -u @l_rusr@
+%daily -u @l_rusr@
     rcService clamav enable yes || exit 0
     @l_prefix@/bin/freshclam
 

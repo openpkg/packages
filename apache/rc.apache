@@ -18,7 +18,7 @@
     apache_err_rotprolog="true"
     apache_err_rotepilog="true"
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     apache_usable="no"
     apache_active="no"
     @l_prefix@/sbin/apachectl configtest 2>/dev/null && apache_usable="yes"
@@ -29,11 +29,11 @@
     echo "apache_usable=\"$apache_usable\""
     echo "apache_active=\"$apache_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService apache enable yes || exit 0
     @l_prefix@/sbin/apachectl start
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService apache enable yes || exit 0
     @l_prefix@/sbin/apachectl stop
     sleep 2

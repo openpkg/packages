@@ -17,7 +17,7 @@
         [ -f $openldap_pidfile ] && kill -$1 `cat $openldap_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     openldap_usable="unknown"
     openldap_active="no"
     rcService openldap enable yes && \
@@ -26,11 +26,11 @@
     echo "openldap_usable=\"$openldap_usable\""
     echo "openldap_active=\"$openldap_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService openldap enable yes || exit 0
     @l_prefix@/libexec/openldap/slapd
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService openldap enable yes || exit 0
     openldap_signal INT
 

@@ -18,7 +18,7 @@
         ) </dev/null >/dev/null 2>&1
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     uucp_usable="unknown"
     uucp_active="no"
     rcService uucp enable yes && \
@@ -27,11 +27,11 @@
     echo "uucp_usable=\"$uucp_usable\""
     echo "uucp_active=\"$uucp_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService uucp enable yes || exit 0
     uucp_start
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService uucp enable yes || exit 0
     uucp_signal TERM
     rm -f $uucp_pidfile 2>/dev/null || true

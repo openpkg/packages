@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Commercial
 Version:      2003.1
-Release:      20030719
+Release:      20030722
 
 #   list of sources
 Source0:      perforce-%{version}.tar.bz2

@@ -12,7 +12,7 @@
         [ -f $dcron_pidfile ] && kill -$1 `cat $dcron_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     dcron_usable="unknown"
     dcron_active="no"
     rcService dcron enable yes && \
@@ -21,11 +21,11 @@
     echo "dcron_usable=\"$dcron_usable\""
     echo "dcron_active=\"$dcron_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService dcron enable yes || exit 0
     @l_prefix@/sbin/crond
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService dcron enable yes || exit 0
     dcron_signal TERM
     rm -f @l_prefix@/var/dcron/dcron.pid 2>/dev/null || true

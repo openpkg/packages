@@ -17,7 +17,7 @@
         [ -f $openssh_pidfile ] && kill -$1 `cat $openssh_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     openssh_usable="unknown"
     openssh_active="no"
     rcService openssh enable yes && \
@@ -26,11 +26,11 @@
     echo "openssh_usable=\"$openssh_usable\""
     echo "openssh_active=\"$openssh_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService openssh enable yes || exit 0
     @l_prefix@/bin/sshd
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService openssh enable yes || exit 0
     openssh_signal TERM
     #   sshd removes the pidfile itself

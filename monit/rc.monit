@@ -11,11 +11,11 @@
     monit_log_minsize="1M"
     monit_log_complevel="9"
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService monit enable yes || exit 0
     @l_prefix@/bin/monit
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService monit enable yes || exit 0
     if [ -f @l_prefix@/var/monit/monit.pid ]; then
         kill -TERM `cat @l_prefix@/var/monit/monit.pid`

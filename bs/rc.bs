@@ -7,7 +7,7 @@
     bs_enable="$openpkg_rc_def"
     bs_apachectl="@l_prefix@/libexec/bs/tools/bsapachectl"
 
-%start -p 200 -u @l_rusr@
+%start -u @l_rusr@
     rcService bs enable yes || exit 0
     if [ -f @l_bsdir@/bin/bsmon -a -f @l_bsdir@/etc/bsmon.cfg ]; then
         @l_prefix@/bin/perl @l_bsdir@/bin/bsmon -f @l_bsdir@/etc/bsmon.cfg
@@ -33,7 +33,7 @@
          >@l_prefix@/var/bs/bs.pid
      ${bs_apachectl} start
 
-%stop -p 200 -u @l_rusr@
+%stop -u @l_rusr@
     rcService bs enable yes || exit 0
     if [ -f @l_prefix@/var/bs/bs.pid ]; then
         kill -TERM `cat @l_prefix@/var/bs/bs.pid`

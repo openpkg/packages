@@ -11,7 +11,7 @@
     squid_log_minsize="1M"
     squid_log_complevel="9"
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     squid_usable="unknown"
     squid_active="no"
     rcService squid enable yes && \
@@ -20,11 +20,11 @@
     echo "squid_usable=\"$squid_usable\""
     echo "squid_active=\"$squid_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService squid enable yes || exit 0
     @l_prefix@/sbin/squid -D -s
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService squid enable yes || exit 0
     @l_prefix@/sbin/squid -k shutdown
 

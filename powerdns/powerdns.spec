@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        DNS
 License:      GPL
 Version:      2.9.10
-Release:      20030721
+Release:      20030722
 
 #   package options
 %option       with_fsl   yes

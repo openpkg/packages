@@ -30,7 +30,7 @@
         [ -d $d/tmp ]
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     cvsd_usable="no"
     cvsd_active="no"
     rcService cvsd enable yes && \
@@ -41,12 +41,12 @@
     echo "cvsd_usable=\"$cvsd_usable\""
     echo "cvsd_active=\"$cvsd_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService cvsd enable yes || exit 0
     cvsd_chroot || exit 0;
     @l_prefix@/sbin/cvsd
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService cvsd enable yes || exit 0
     cvsd_signal TERM
 

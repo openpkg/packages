@@ -11,11 +11,11 @@
     vrrpd_log_minsize="1M"
     vrrpd_log_complevel="9"
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService vrrpd enable yes || exit 0
     @l_prefix@/sbin/vrrpd >/dev/null 2>&1
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService vrrpd enable yes || exit 0
     /usr/bin/killall vrrpd >/dev/null 2>&1
 

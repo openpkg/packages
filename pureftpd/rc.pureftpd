@@ -17,7 +17,7 @@
         [ -f $pureftpd_pidfile ] && kill -$1 `cat $pureftpd_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     pureftpd_usable="unknown"
     pureftpd_active="no"
     rcService pureftpd enable yes && \
@@ -26,12 +26,12 @@
     echo "pureftpd_usable=\"$pureftpd_usable\""
     echo "pureftpd_active=\"$pureftpd_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService pureftpd enable yes || exit 0
     @l_prefix@/sbin/pure-ftpd </dev/null &
     echo "$!" >@l_prefix@/var/pureftpd/pureftpd.pid
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService pureftpd enable yes || exit 0
     pureftpd_signal TERM
     rm -f $pureftpd_pidfile

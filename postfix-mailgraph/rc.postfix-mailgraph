@@ -13,7 +13,7 @@
         && kill -$1 `cat $postfix_mailgraph_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     postfix_mailgraph_usable="unknown"
     postfix_mailgraph_active="no"
     rcService postfix_mailgraph enable yes && \
@@ -22,15 +22,15 @@
     echo "postfix_mailgraph_usable=\"$postfix_mailgraph_usable\""
     echo "postfix_mailgraph_active=\"$postfix_mailgraph_active\""
 
-%start -p 100 -u @l_susr@
+%start -u @l_susr@
     rcService postfix_mailgraph enable yes || exit 0
     @l_prefix@/sbin/mailgraph --daemon
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService postfix_mailgraph enable yes || exit 0
     postfix_mailgraph_signal TERM
 
-%restart -p 200 -u @l_susr@
+%restart -u @l_susr@
     rcService postfix_mailgraph enable yes || exit 0
     postfix_mailgraph_signal TERM
     sleep 2

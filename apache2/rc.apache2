@@ -24,7 +24,7 @@
         [ -f $apache2_pidfile ] && kill -$1 `cat $apache2_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     apache2_usable="no"
     apache2_active="no"
     @l_prefix@/sbin/apachectl configtest 2>/dev/null && apache2_usable="yes"
@@ -34,11 +34,11 @@
     echo "apache2_usable=\"$apache2_usable\""
     echo "apache2_active=\"$apache2_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService apache2 enable yes || exit 0
     @l_prefix@/sbin/apachectl start
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService apache2 enable yes || exit 0
     @l_prefix@/sbin/apachectl stop
 

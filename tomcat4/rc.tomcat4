@@ -7,19 +7,19 @@
     tomcat4_enable="$openpkg_rc_def"
     tomcat4_home="@l_prefix@/libexec/tomcat"
 
-%start -p 200 -u @l_rusr@
+%start -u @l_rusr@
     rcService tomcat4 enable yes || exit 0
     JAVA_HOME="$JDK_home"; export JAVA_HOME
     CATALINA_HOME="$tomcat4_home"; export CATALINA_HOME
     $CATALINA_HOME/bin/startup.sh
 
-%stop -p 200 -u @l_rusr@
+%stop -u @l_rusr@
     rcService tomcat4 enable yes || exit 0
     JAVA_HOME="$JDK_home"; export JAVA_HOME
     CATALINA_HOME="$tomcat4_home"; export CATALINA_HOME
     $CATALINA_HOME/bin/shutdown.sh
 
-%restart -p 200 -u @l_rusr@
+%restart -u @l_rusr@
     rcService tomcat4 enable yes || exit 0
     JAVA_HOME="$JDK_home"; export JAVA_HOME
     CATALINA_HOME="$tomcat4_home"; export CATALINA_HOME

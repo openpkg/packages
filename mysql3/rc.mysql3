@@ -20,7 +20,7 @@
     mysql3_log_common=@l_prefix@/var/mysql/common.log
     mysql3_log_update=@l_prefix@/var/mysql/update.log
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     mysql3_usable="unknown"
     mysql3_active="no"
     @l_prefix@/bin/mysql3admin \
@@ -33,7 +33,7 @@
     echo "mysql3_usable=\"$mysql3_usable\""
     echo "mysql3_active=\"$mysql3_active\""
 
-%start -p 200 -u @l_rusr@
+%start -p 400 -u @l_rusr@
     rcService mysql3 enable yes || exit 0
     cd @l_prefix@
     @l_prefix@/bin/safe_mysqld >/dev/null 2>&1 \
@@ -41,13 +41,13 @@
         --pid-file="$mysql3_pid_file" \
         --err-log="$mysql3_log_err" &
 
-%stop -p 200 -u @l_rusr@
+%stop -p 400 -u @l_rusr@
     rcService mysql3 enable yes || exit 0
     @l_prefix@/bin/mysqladmin \
         --defaults-extra-file=${mysql3_pwd_file} \
         shutdown
 
-%restart -u @l_rusr@
+%restart -p 400 -u @l_rusr@
     rcService mysql3 enable yes || exit 0
     cd @l_prefix@
     @l_prefix@/bin/mysqladmin \

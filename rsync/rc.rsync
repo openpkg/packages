@@ -19,7 +19,7 @@
         [ -f $rsync_pidfile ] && kill -$1 `cat $rsync_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     rsync_usable="unknown"
     rsync_active="no"
     rcService rsync enable yes && \
@@ -28,12 +28,12 @@
     echo "rsync_usable=\"$rsync_usable\""
     echo "rsync_active=\"$rsync_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService rsync enable yes || exit 0
     nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags \
          --daemon --config=$rsync_cfgfile
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService rsync enable yes || exit 0
     rsync_signal TERM
     #   rsync removes the pidfile itself

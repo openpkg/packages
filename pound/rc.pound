@@ -11,11 +11,11 @@
     pound_log_minsize="1M"
     pound_log_complevel="9"
 
-%start -p 100 -u @l_susr@
+%start -u @l_susr@
     rcService pound enable yes || exit 0
     @l_prefix@/sbin/pound
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService pound enable yes || exit 0
     kill -TERM `cat @l_prefix@/var/pound/pound.pid`
     sleep 1

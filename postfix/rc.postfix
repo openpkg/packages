@@ -15,7 +15,7 @@
     postfix_log_complevel="9"
     postfix_sum_flags=""
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     postfix_usable="no"
     postfix_active="no"
     @l_prefix@/sbin/postfix check 2>&1 >/dev/null && postfix_usable="yes"
@@ -24,17 +24,17 @@
     echo "postfix_usable=\"$postfix_usable\""
     echo "postfix_active=\"$postfix_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService postfix enable yes || exit 0
     rcService postfix active yes && exit 0
     @l_prefix@/sbin/postfix start
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService postfix enable yes || exit 0
     rcService postfix active no  && exit 0
     @l_prefix@/sbin/postfix stop
 
-%restart -p 200 -u @l_susr@
+%restart -u @l_susr@
     rcService postfix enable yes || exit 0
     rcService postfix active no  && exit 0
     rc postfix stop

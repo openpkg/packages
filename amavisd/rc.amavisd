@@ -13,7 +13,7 @@
         [ -f $amavisd_pidfile ] && kill -$1 `cat $amavisd_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     amavisd_usable="unknown"
     amavisd_active="no"
     rcService amavisd enable yes && \
@@ -22,11 +22,11 @@
     echo "amavisd_usable=\"$amavisd_usable\""
     echo "amavisd_active=\"$amavisd_active\""
 
-%start -p 200 -u @l_rusr@
+%start -u @l_rusr@
     rcService amavisd enable yes || exit 0
     @l_prefix@/sbin/amavisd -c $amavisd_config
 
-%stop -p 200 -u @l_rusr@
+%stop -u @l_rusr@
     rcService amavisd enable yes || exit 0
     @l_prefix@/sbin/amavisd -c $amavisd_config stop
 

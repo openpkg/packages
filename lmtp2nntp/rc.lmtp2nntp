@@ -37,7 +37,7 @@
         [ -f $lmtp2nntp_pidfile ] && kill -$1 `cat $lmtp2nntp_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     lmtp2nntp_usable="unknown"
     lmtp2nntp_active="no"
     rcService lmtp2nntp enable yes && \
@@ -46,15 +46,15 @@
     echo "lmtp2nntp_usable=\"$lmtp2nntp_usable\""
     echo "lmtp2nntp_active=\"$lmtp2nntp_active\""
 
-%start -p 200 -u @l_susr@
+%start -p 400 -u @l_susr@
     rcService lmtp2nntp enable yes || exit 0
     eval $cmd_start
 
-%stop -p 200 -u @l_susr@
+%stop -p 400 -u @l_susr@
     rcService lmtp2nntp enable yes || exit 0
     eval $cmd_stop
 
-%restart -u @l_susr@
+%restart -p 400 -u @l_susr@
     rcService lmtp2nntp enable yes || exit 0
     $cmd_stop
     sleep 1

@@ -12,7 +12,7 @@
         [ -f $dhcpd_pidfile ] && kill -$1 `cat $dhcpd_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     dhcpd_usable="unknown"
     dhcpd_active="no"
     rcService dhcpd enable yes && \
@@ -21,11 +21,11 @@
     echo "dhcpd_usable=\"$dhcpd_usable\""
     echo "dhcpd_active=\"$dhcpd_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService dhcpd enable yes || exit 0
     @l_prefix@/sbin/dhcpd >/dev/null 2>&1
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService dhcpd enable yes || exit 0
     dhcpd_signal TERM
 

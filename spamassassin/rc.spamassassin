@@ -17,7 +17,7 @@
 %common
     spamassassin_pidfile="@l_prefix@/var/spamassassin/spamassassin.pid"
 
-%start -p 100 -u @l_susr@
+%start -p 400 -u @l_susr@
     rcService spamassassin enable yes || exit 0
     @l_prefix@/bin/spamd \
         --daemonize \
@@ -26,7 +26,7 @@
         --port="${spamassassin_port}" \
         --local
 
-%stop -p 200 -u @l_susr@
+%stop -p 400 -u @l_susr@
     rcService spamassassin enable yes || exit 0
     if [ -f "${spamassassin_pidfile}" ] ;then
         kill -TERM `cat "${spamassassin_pidfile}"`
@@ -34,8 +34,6 @@
 
 %daily -u @l_susr@
     rcService spamassassin enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${spamassassin_log_numfiles} -s ${spamassassin_log_minsize} -d \
         -z ${spamassassin_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \

@@ -19,7 +19,7 @@
         [ -f $arpd_pidfile ] && kill -$1 `cat $arpd_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     arpd_usable="unknown"
     arpd_active="no"
     rcService arpd enable yes && \
@@ -28,7 +28,7 @@
     echo "arpd_usable=\"$arpd_usable\""
     echo "arpd_active=\"$arpd_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService arpd enable yes || exit 0
     opts=""
     if [ ".$arpd_interface" != . ]; then
@@ -39,11 +39,11 @@
     fi
     @l_prefix@/sbin/arpd $opts >/dev/null 2>&1
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService arpd enable yes || exit 0
     arpd_signal TERM
 
-%restart -p 200 -u @l_susr@
+%restart -u @l_susr@
     rcService arpd enable yes || exit 0
     rc arpd start
     sleep 2

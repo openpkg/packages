@@ -21,7 +21,7 @@
     postgresql_opts="-i -h $postgresql_socket_inet -k $postgresql_socket_unix"
     postgresql_opts="$postgresql_opts $postgresql_flags"
 
-%status -p 200 -u @l_rusr@ -o
+%status -u @l_rusr@ -o
     postgresql_usable="unknown"
     postgresql_active="no"
     rcService postgresql enable yes && \
@@ -30,19 +30,19 @@
     echo "postgresql_usable=\"$postgresql_usable\""
     echo "postgresql_active=\"$postgresql_active\""
 
-%start -p 200 -u @l_rusr@
+%start -p 400 -u @l_rusr@
     rcService postgresql enable yes || exit 0
     @l_prefix@/bin/pg_ctl start -l $postgresql_log_file -D $postgresql_datadir -o "$postgresql_opts"
 
-%stop -p 200 -u @l_rusr@
+%stop -p 400 -u @l_rusr@
     rcService postgresql enable yes || exit 0
     @l_prefix@/bin/pg_ctl stop -l $postgresql_log_file -D $postgresql_datadir -m $postgresql_shut_mode
 
-%restart -u @l_rusr@
+%restart -p 400 -u @l_rusr@
     rcService postgresql enable yes || exit 0
     @l_prefix@/bin/pg_ctl restart -l $postgresql_log_file -D $postgresql_datadir -o "$postgresql_opts" -m $postgresql_shut_mode
 
-%reload -u @l_rusr@
+%reload -p 400 -u @l_rusr@
     rcService postgresql enable yes || exit 0
     @l_prefix@/bin/pg_ctl reload -D $postgresql_datadir
 

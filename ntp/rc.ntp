@@ -18,7 +18,7 @@
         [ -f $ntp_pidfile ] && kill -$1 `cat $ntp_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     ntp_usable="unknown"
     ntp_active="no"
     rcService ntp enable yes && \
@@ -52,7 +52,7 @@
         rm -f $ntp_pidfile 2>/dev/null || true
     fi
 
-%restart -u @l_susr@
+%restart -p 200 -u @l_susr@
     rcService ntp enable yes || exit 0
     if rcVarIsYes ntp_daemon; then
         ntp_signal TERM

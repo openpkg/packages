@@ -14,7 +14,7 @@
     tftp_log_minsize="1M"
     tftp_log_complevel="9"
 
-%start -p 100 -u @l_susr@
+%start -u @l_susr@
     rcService tftp enable yes || exit 0
     opts="-l -u @l_nusr@ -m @l_prefix@/etc/tftp/tftpd.remap"
     if [ ".$tftp_listen" != . ]; then
@@ -25,7 +25,7 @@
     fi
     @l_prefix@/sbin/tftpd $opts -s $tftp_rootdir
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService tftp enable yes || exit 0
     if [ -f @l_prefix@/var/tftp/tftpd.pid ]; then
         kill -TERM `cat @l_prefix@/var/tftp/tftpd.pid`

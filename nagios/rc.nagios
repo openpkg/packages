@@ -12,11 +12,11 @@
     nagios_log_minsize="1M"
     nagios_log_complevel="9"
 
-%start -p 200
+%start
     rcService nagios enable yes || exit 0
     @l_prefix@/sbin/nagios -d @l_prefix@/etc/nagios/$nagios_cfg >/dev/null 2>&1
 
-%stop -p 200
+%stop
     rcService nagios enable yes || exit 0
     if [ -f @l_prefix@/var/nagios/nagios.pid ]; then
         kill -TERM `cat @l_prefix@/var/nagios/nagios.lock`

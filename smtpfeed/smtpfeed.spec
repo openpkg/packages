@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      1.18
-Release:      20030721
+Release:      20030722
 
 #   package options
 %option       with_fsl yes

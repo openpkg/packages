@@ -7,7 +7,7 @@
     inn_enable="$openpkg_rc_def"
     inn_nntpsend_enable="$openpkg_rc_def"
 
-%status -p 200 -u @l_rusr@ -o
+%status -u @l_rusr@ -o
     inn_usable="unknown"
     inn_active="no"
     @l_prefix@/bin/ctlinnd mode 2>/dev/null && inn_active="yes"
@@ -15,11 +15,11 @@
     echo "inn_usable=\"$inn_usable\""
     echo "inn_active=\"$inn_active\""
 
-%start -p 200 -u @l_rusr@
+%start -u @l_rusr@
     rcService inn enable yes || exit 0
     @l_prefix@/libexec/inn/rc.news
 
-%stop -p 200 -u @l_rusr@
+%stop -u @l_rusr@
     rcService inn enable yes || exit 0
     @l_prefix@/libexec/inn/rc.news stop
 

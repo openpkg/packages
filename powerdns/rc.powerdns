@@ -11,11 +11,11 @@
     powerdns_log_minsize="1M"
     powerdns_log_complevel="9"
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService powerdns enable yes || exit 0
     @l_prefix@/sbin/pdns_server --daemon=yes
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService powerdns enable yes || exit 0
     @l_prefix@/bin/pdns_control quit
 

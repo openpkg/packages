@@ -15,11 +15,11 @@
     exim_log_minsize="1M"
     exim_log_complevel="9"
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService exim enable yes || exit 0
     @l_prefix@/sbin/exim ${exim_flags}
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService exim enable yes || exit 0
     for pidfile in @l_prefix@/var/exim/run/*.pid; do
         [ ".$pidfile" = ".@l_prefix@/var/exim/run/*.pid" ] && break

@@ -52,11 +52,11 @@
         fi
     }
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService sendmail enable yes || exit 0
     sendmail_start
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService sendmail enable yes || exit 0
     sendmail_signal TERM KILL
 

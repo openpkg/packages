@@ -40,7 +40,7 @@
         done
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     ntp_usable="unknown"
     ntp_active="no"
     rcService ntp enable yes && \
@@ -50,11 +50,11 @@
     echo "ntp_usable=\"$ntp_usable\""
     echo "ntp_active=\"$ntp_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService djbdns enable yes || exit 0
     djbdns_start
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService djbdns enable yes || exit 0
     djbdns_stop
 

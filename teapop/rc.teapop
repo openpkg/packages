@@ -13,11 +13,11 @@
     POP_type="teapop"
     POP_logfile="@l_prefix@/var/teapop/teapop.log"
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService teapop enable yes || exit 0
     @l_prefix@/sbin/teapop -s
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService teapop enable yes || exit 0
     if [ -f @l_prefix@/var/teapop/teapop.pid ]; then
         kill -TERM `cat @l_prefix@/var/teapop/teapop.pid`

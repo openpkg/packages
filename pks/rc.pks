@@ -11,7 +11,7 @@
     pks_log_minsize="1M"
     pks_log_complevel="9"
 
-%start -p 200 -u @l_rusr@
+%start -u @l_rusr@
     rcService pks enable yes || exit 0
     (nohup @l_prefix@/sbin/pksd \
         @l_prefix@/etc/pks/pksd.conf \
@@ -22,7 +22,7 @@
         </dev/null >/dev/null 2>&1 &
      echo "$!" >@l_prefix@/var/pks/pks-queue-run.pid ) >/dev/null 2>&1
 
-%stop -p 200 -u @l_rusr@
+%stop -u @l_rusr@
     rcService pks enable yes || exit 0
     @l_prefix@/bin/pksdctl @l_prefix@/var/pks/pksd.ctl shutdown
     if [ -f @l_prefix@/var/pks/pks-queue-run.pid ]; then

@@ -17,7 +17,7 @@
         [ -f $ircd_pidfile ] && kill -$1 `cat $ircd_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     ircd_usable="unknown"
     ircd_active="no"
     rcService ircd enable yes && \
@@ -26,11 +26,11 @@
     echo "ircd_usable=\"$ircd_usable\""
     echo "ircd_active=\"$ircd_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService ircd enable yes || exit 0
     @l_prefix@/sbin/ircd
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService ircd enable yes || exit 0
     ircd_signal TERM
 

@@ -20,11 +20,11 @@
     rt_apachectl=@l_prefix@/libexec/rt/tools/rtapachectl
     rt_sessiondir=@l_prefix@/var/rt/mason-session
 
-%start -p 200 -u @l_rusr@
+%start -u @l_rusr@
     rcService rt enable yes || exit 0
     ${rt_apachectl} start
 
-%stop -p 200 -u @l_rusr@
+%stop -u @l_rusr@
     rcService rt enable yes || exit 0
     ${rt_apachectl} stop
     sleep 2

@@ -20,7 +20,7 @@
         [ -f $qpopper_pidfile ] && kill -$1 `cat $qpopper_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     qpopper_usable="unknown"
     qpopper_active="no"
     rcService qpopper enable yes && \
@@ -29,11 +29,11 @@
     echo "qpopper_usable=\"$qpopper_usable\""
     echo "qpopper_active=\"$qpopper_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService qpopper enable yes || exit 0
     @l_prefix@/sbin/qpopper ${qpopper_bind} -S -f @l_prefix@/etc/qpopper/qpopper.config
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService qpopper enable yes || exit 0
     qpopper_signal TERM
     rm -f $qpopper_pidfile >/dev/null 2>&1 || true

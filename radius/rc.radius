@@ -6,11 +6,11 @@
 %config
     radius_enable="$openpkg_rc_def"
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService radius enable yes || exit 0
     @l_prefix@/sbin/radctl start
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService radius enable yes || exit 0
     @l_prefix@/sbin/radctl stop
 

@@ -11,11 +11,11 @@
     samhain_log_minsize="1M"
     samhain_log_complevel="9"
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService samhain enable yes || exit 0
     @l_prefix@/sbin/samhain -t check -D
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService samhain enable yes || exit 0
     if [ -f @l_prefix@/var/samhain/samhain.pid ]; then
         kill -TERM `cat @l_prefix@/var/samhain/samhain.pid`

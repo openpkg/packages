@@ -19,7 +19,7 @@
         [ -f $imapd_pidfile ] && kill -$1 `cat $imapd_pidfile`
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     imapd_usable="unknown"
     imapd_active="no"
     rcService imapd enable yes && \
@@ -28,12 +28,12 @@
     echo "imapd_usable=\"$imapd_usable\""
     echo "imapd_active=\"$imapd_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService imapd enable yes || exit 0
     @l_prefix@/bin/cyrmaster &
     echo $! >$imapd_pidfile
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService imapd enable yes || exit 0
     imapd_signal TERM
     rm $imapd_pidfile

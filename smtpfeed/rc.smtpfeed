@@ -45,7 +45,7 @@
         rm -f $smtpfeed_pidfile 2>/dev/null || true
     }
 
-%status -p 200 -u @l_susr@ -o
+%status -u @l_susr@ -o
     smtpfeed_usable="unknown"
     smtpfeed_active="no"
     rcService smtpfeed enable yes && \
@@ -54,11 +54,11 @@
     echo "smtpfeed_usable=\"$smtpfeed_usable\""
     echo "smtpfeed_active=\"$smtpfeed_active\""
 
-%start -p 200 -u @l_susr@
+%start -u @l_susr@
     rcService smtpfeed enable yes || exit 0
     smtpfeed_start
 
-%stop -p 200 -u @l_susr@
+%stop -u @l_susr@
     rcService smtpfeed enable yes || exit 0
     smtpfeed_stop
 

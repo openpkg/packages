@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Language
 License:      BSD License
 Version:      0.6
-Release:      20030721
+Release:      20030722
 
 #   package options
 %option       with_fsl  yes
