@@ -52,7 +52,7 @@
 %define       V_xml_sax_expat           0.37
 %define       V_xml_simple              2.12
 %define       V_xml_twig                3.15
-%define       V_xml_writer              0.510
+%define       V_xml_writer              0.520
 %define       V_xml_writer_string       0.1
 %define       V_xml_xpath               1.13
 %define       V_xml_xpath_simple        0.05
@@ -61,7 +61,7 @@
 %define       V_xml_xupdate_libxml      0.5.0
 %define       V_xml_dumper              0.71
 %define       V_xml_mini                1.2.8
-%define       V_xml_smart               1.6.7
+%define       V_xml_smart               1.6.8
 
 #   package information
 Name:         perl-xml
@@ -74,7 +74,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040823
+Release:      20040903
 
 #   package options
 %option       with_libxml            no
