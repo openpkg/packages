@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Communication
 License:      GPL
 Version:      1.07
-Release:      20030730
+Release:      20030813
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
@@ -66,7 +66,6 @@ AutoReqProv:  no
           -e 's;chgrp;true;g' \
           `find . -name Makefile.in -print`
     ) || exit $?
-    %{l_shtool} subst -e 's/port program \[argv0 argv1/port argv0 \[argv1 argv2/' uucpd/uucpd.c
 
 %build
     ( cd uucp-%{version}
