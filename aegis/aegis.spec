@@ -33,19 +33,20 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      GPL
-Version:      4.16
-Release:      20040207
+Version:      4.17
+Release:      20040608
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
+Patch0:       aegis.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, bison, groff
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  zlib, gettext, libiconv
-PreReq:       zlib, gettext, libiconv
+BuildPreReq:  zlib, gettext, libiconv, uuid, curl
+PreReq:       zlib, gettext, libiconv, uuid, curl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's/-chown /-true /g' \
         -e 's/chgrp /true /g' \
