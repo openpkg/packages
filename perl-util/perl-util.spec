@@ -29,7 +29,7 @@
 %define       V_class_container          0.10
 %define       V_class_data_inheritable   0.02
 %define       V_class_factory            1.00
-%define       V_class_factory_util       1.4
+%define       V_class_factory_util       1.5
 %define       V_class_loader             2.02
 %define       V_class_makemethods        1.006
 %define       V_class_methodmaker        1.10
@@ -38,7 +38,7 @@
 %define       V_data_locations           5.2-fixed
 %define       V_devel_stacktrace         1.03
 %define       V_exception_class          1.14
-%define       V_object_realize_later     0.12
+%define       V_object_realize_later     0.14
 %define       V_params_validate          0.64
 %define       V_startup                  0.103
 %define       V_string_divert            0.92
@@ -55,8 +55,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030718
-Release:      20030718
+Version:      20030801
+Release:      20030801
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
