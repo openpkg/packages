@@ -35,8 +35,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Mail
 License:      GPL
-Version:      3.0b1
-Release:      20040331
+Version:      3.0b2
+Release:      20040507
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
