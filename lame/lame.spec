@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Audio
 License:      GPL
-Version:      3.91
-Release:      20020405
+Version:      3.92
+Release:      20020416
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/lame/lame-%{version}.tar.gz
