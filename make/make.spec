@@ -33,10 +33,11 @@ Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
 Version:      3.80
-Release:      20021010
+Release:      20030109
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
+Patch0:       make.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,6 +54,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
