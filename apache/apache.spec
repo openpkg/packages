@@ -102,6 +102,7 @@ Release:      20030207
 %option       with_mod_php_gettext    no
 %option       with_mod_php_imap       no
 %option       with_mod_php_xml        no
+%option       with_mod_php_dom        no
 %option       with_mod_php_bc         no
 %option       with_mod_php_transsid   no
 %option       with_mod_php_curl       no
@@ -130,7 +131,7 @@ ERROR: with_mod_php conflicts with with_mod_php3
 %undefine     with_mod_php_gd
 %define       with_mod_php_gd         yes
 %endif
-%if "%{with_mod_php_mysql}" == "yes" || "%{with_mod_php_pdflib}" == "yes" || "%{with_mod_php_gd}" == "yes"
+%if "%{with_mod_php_mysql}" == "yes" || "%{with_mod_php_pdflib}" == "yes" || "%{with_mod_php_gd}" == "yes" || "%{with_mod_php_dom}" == "yes"
 %undefine     with_mod_php_zlib
 %define       with_mod_php_zlib       yes
 %endif
@@ -227,6 +228,9 @@ BuildPreReq:  imap
 %endif
 %if "%{with_mod_php_xml}" == "yes"
 BuildPreReq:  expat
+%endif
+%if "%{with_mod_php_dom}" == "yes"
+BuildPreReq:  libxml, libxslt
 %endif
 %if "%{with_mod_php_curl}" == "yes"
 BuildPreReq:  curl
@@ -449,6 +453,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_zlib}" == "yes"
           --with-zlib=%{l_prefix} \
+          --with-zlib-dir=%{l_prefix} \
 %endif
 %if "%{with_mod_php_bzip2}" == "yes"
           --with-bz2=%{l_prefix} \
@@ -492,6 +497,11 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_xml}" == "yes"
           --with-xml=%{l_prefix} \
+%endif
+%if "%{with_mod_php_dom}" == "yes"
+          --with-dom=%{l_prefix} \
+          --with-dom-xslt=%{l_prefix} \
+          --with-dom-exslt=%{l_prefix} \
 %endif
 %if "%{with_mod_php_bc}" == "yes"
           --enable-bcmath \
