@@ -39,8 +39,8 @@ Release:      20040630
 #   package options
 %option       with_pam  no
 %option       with_swat no
+%option       with_acl  no
 %option       with_ldap no
-%option       with_smbmount no
 
 #   list of sources
 Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.gz
@@ -52,9 +52,9 @@ Source3:      rc.samba
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  openssl
-PreReq:       openssl
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  openssl, popt, perl
+PreReq:       openssl, popt, perl
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
@@ -69,7 +69,14 @@ Provides:     samba
 
 %description
     Samba is an open source software suite that provides seamless file
-    and print services to SMB/CIFS clients.
+    and print services to SMB/CIFS clients plus name resolution services
+    to NetBIOS clients. The Samba software suite is a collection of
+    programs that implements the Server Message Block (SMB) protocol
+    for UNIX systems. This protocol is sometimes also referred to as
+    the Common Internet File System (CIFS) and is the network protocol
+    which provides filesharing and printing services to MSCLIENT 3.0 for
+    DOS, Windows for Workgroups (LanManager), Windows 95/98/ME, Windows
+    NT/2000/XP/2003, OS/2, MacOS DAVE and Linux smbfs clients.
 
 %track
     prog samba3 = {
@@ -83,9 +90,6 @@ Provides:     samba
 
 %build
     cd source
-    %{l_shtool} subst \
-        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
-        script/findsmb.in
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O}"
     CPPFLAGS="%{l_cppflags openssl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT"
@@ -94,10 +98,14 @@ Provides:     samba
     CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`"
     LDFLAGS="$LDFLAGS -L`%{l_prefix}/etc/rc --query pam_libdir`"
 %endif
+    options=""
+    case "%{l_platform -t}" in
+        *-linux2.[46]* ) options="--with-smbmount" ;;
+    esac
     export CC
     export CFLAGS
-    export LDFLAGS
     export CPPFLAGS
+    export LDFLAGS
     ./configure \
         --prefix=%{l_prefix} \
         --libexecdir=%{l_prefix}/libexec/samba \
@@ -105,27 +113,23 @@ Provides:     samba
         --sysconfdir=%{l_prefix}/etc/samba \
         --with-libdir=%{l_prefix}/lib/samba \
         --with-privatedir=%{l_prefix}/etc/samba \
-        --with-codepagedir=%{l_prefix}/share/samba \
         --with-configdir=%{l_prefix}/etc/samba \
         --with-lockdir=%{l_prefix}/var/samba/run/locks \
         --with-piddir=%{l_prefix}/var/samba/run \
-        --with-privatedir=%{l_prefix}/var/samba/run \
         --with-privatedir=%{l_prefix}/var/samba/run/private \
         --with-swatdir=%{l_prefix}/share/samba \
+        --without-included-popt \
+%if "%{with_acl}" == "yes"
         --with-acl-support \
-        --with-ssl \
-        --with-sslinc=%{l_prefix}/include \
-        --with-included-popt \
+%endif
 %if "%{with_pam}" == "yes"
         --with-pam \
 %endif
 %if "%{with_ldap}" == "yes"
         --with-ldap \
 %endif
-%if "%{with_smbmount}" == "yes"
-        --with-smbmount \
-%endif
-        --with-vfs
+        --with-vfs \
+        $options
     %{l_make} %{l_mflags}
 
 %install
