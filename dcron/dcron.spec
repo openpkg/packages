@@ -23,20 +23,24 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 2
+%define       V_minor 9
+
 #   package information
 Name:         dcron
-Summary:      Dillon's cron
-URL:          http://www.ibiblio.org/pub/Linux/system/daemons/cron/
+Summary:      Dillon's Cron Daemon
+URL:          http://apollo.backplane.com/FreeSrc/
 Vendor:       Matthew Dillon
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
-Version:      2.3.3
+Version:      %{V_major}.%{V_minor}
 Release:      20030202
 
 #   list of sources
-Source0:      http://www.ibiblio.org/pub/Linux/system/daemons/cron/dcron-%{version}.tar.gz
+Source0:      http://apollo.backplane.com/FreeSrc/dcron%{V_major}%{V_minor}.tgz
 Source1:      rc.dcron
 Patch0:       dcron.patch
 
@@ -54,8 +58,8 @@ AutoReqProv:  no
     more to usability and reliability.
 
 %prep
-    %setup -q
-    %patch -p1
+    %setup -q -n dcron
+    %patch -p0
 
 %build
     %{l_shtool} subst \

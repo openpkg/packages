@@ -8,11 +8,13 @@
 
 %start -p 200 -u root
     opServiceEnabled dcron || exit 0
+    rm -f @l_prefix@/var/dcron/dcron.pid
     @l_prefix@/sbin/crond
 
 %stop -p 200 -u root
     opServiceEnabled dcron || exit 0
     if [ -f @l_prefix@/var/dcron/dcron.pid ]; then
         kill -TERM `cat @l_prefix@/var/dcron/dcron.pid`
+        rm -f @l_prefix@/var/dcron/dcron.pid
     fi
 
