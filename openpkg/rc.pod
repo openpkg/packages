@@ -164,16 +164,18 @@ do not use them for arbitrary things instead.
 Throughout these sections it is possible to specify the user to be
 switched to before the code is executed.
 
-A priority can be given for each snippet to control execution sequence
-when "all" packages are given. Higher priority leads to early start and
-late stop. Priority is a number where low numbers mean high priority
-(numeric sort for start). When omitted, the priority defaults to 500.
+A priority can be given for each section to control execution sequence
+if "C<all>" packages are given. Higher priority leads to earlier
+starting and later stopping. The priority is a number where low numbers
+mean high priority (numerically sorted for starting). If omitted, the
+priority defaults to 500.
 
-Output generated to STDOUT and STDERR is captured and normally
-surpressed. In case the scriptlet exits with a nonzero return value the
-intercepted messages are consolidated, reformatted with a surrounding
-ASCII-art border and printed to STDERR. If the section is tagged with -o
-option, STDOUT messages are passed through verbatim.
+Output generated on F<stdout> and F<stderr> is captured and normally
+suppressed. In case the sections script exits with a non-zero return
+value, the intercepted messages are consolidated, reformatted with a
+surrounding ASCII-art border and printed to F<stderr>. If the section
+is tagged with option B<-o>, F<stdout> messages are passed through
+verbatim, even if the section script exists with a zero return value.
 
 =over 4
 
