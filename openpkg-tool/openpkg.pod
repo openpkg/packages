@@ -64,6 +64,7 @@ B<build>
 [B<-W>]
 [B<-X>]
 [B<-K>]
+[B<-e>]
 [B<-P> I<priv-cmd>]
 [B<-N> I<non-priv-cmd>]
 [B<-p> I<platform>]
@@ -282,6 +283,11 @@ simple text parser instead.
 =item B<-K>
 
 Keep packages that were installed temporarily during the build process.
+
+=item B<-e>
+
+Rebuild exact version from repository even when you have installed
+a newer version from another repository.
 
 =item B<-P> I<priv-cmd>
 
