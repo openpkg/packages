@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_ole_storage            0.386
 %define       V_ole_storage_light      0.11
-%define       V_spreadsheet_writeexcel 0.39
+%define       V_spreadsheet_writeexcel 0.40
 %define       V_spreadsheet_parseexcel 0.2602
 
 #   package information
@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021126
-Release:      20021126
+Version:      20021222
+Release:      20021222
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage-%{V_ole_storage}.tar.gz
