@@ -33,10 +33,11 @@ Distribution: OpenPKG [BASE]
 Group:        SCM
 License:      GPL
 Version:      1.0.4
-Release:      20030115
+Release:      20030922
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz
+Patch0:       shiela.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,6 +53,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     ./configure \

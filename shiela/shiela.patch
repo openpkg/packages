@@ -1,0 +1,12 @@
+Index: shiela-install.sh
+--- shiela-install.sh.orig	2002-12-23 15:46:44.000000000 +0100
++++ shiela-install.sh	2003-09-22 13:46:17.000000000 +0200
+@@ -371,7 +371,7 @@
+     CVS_VENDOR=CVSHome.org
+ fi
+ case $CVS_VERSION in
+-   1.10.[789]* | 1.10.1[0123456789]* | 1.11.* )
++   1.10.[789]* | 1.10.1[0123456789]* | 1.1[1-9].* )
+        ;;
+    * )
+        echo "ERROR: CVS has to be at least version 1.10.7"
