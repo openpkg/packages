@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      0.10
-Release:      20040209
+Release:      20040210
 
 #   package options
 %option       with_fsl  yes
@@ -49,7 +49,7 @@ Patch0:       aide.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, bison, flex
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, bison, flex, gcc
 BuildPreReq:  mhash, zlib
 PreReq:       OpenPKG, openpkg >= 20040130
 PreReq:       mhash, zlib
