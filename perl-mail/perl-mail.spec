@@ -33,6 +33,7 @@
 %define       V_mail_box          2.034
 %define       V_mail_mboxparser   0.38
 %define       V_mail_sendmail     0.78
+%define       V_mail_sender       0.8.04
 
 #   package information
 Name:         perl-mail
@@ -43,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030115
-Release:      20030115
+Version:      20030117
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mime_tools}.tar.gz
@@ -56,6 +57,7 @@ Source5:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools
 Source6:      http://www.cpan.org/modules/by-module/Mail/Mail-Box-%{V_mail_box}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/Mail/Mail-MboxParser-%{V_mail_mboxparser}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-%{V_mail_sendmail}.tar.gz
+Source9:      http://www.cpan.org/modules/by-module/Mail/Mail-Sender-%{V_mail_sender}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,12 +71,13 @@ AutoReqProv:  no
     Perl modules for use with email:
     - MIME::Base64 (%{V_mime_base64})
     - Mail::Sendmail (%{V_mail_sendmail})
+    - Mail::Sender (%{V_mail_sender})
+    - Mail::Box (%{V_mail_box})
     - Mail::XXX (%{V_mailtools})
     - MIME::XXX (%{V_mime_tools})
     - MIME::Lite (%{V_mime_lite})
     - MIME::Types (%{V_mime_types})
     - MIME::Explode (%{V_mime_explode})
-    - Mail::Box (%{V_mail_box})
 
 %prep
     %setup0 -q -c
@@ -86,6 +89,7 @@ AutoReqProv:  no
     %setup6 -q -T -D -a 6
     %setup7 -q -T -D -a 7
     %setup8 -q -T -D -a 8
+    %setup9 -q -T -D -a 9
 
 %build
 
@@ -103,6 +107,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE6}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE7}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE9}
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
