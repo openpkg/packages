@@ -1512,7 +1512,7 @@ Index: rpmpopt.in
 +---------------------------------------------------------------------------
 Index: rpmqv.c
 --- rpmqv.c	4 Mar 2003 15:32:57 -0000	1.1.1.8
-+++ rpmqv.c	5 Feb 2004 08:53:36 -0000
++++ rpmqv.c	6 Feb 2004 08:32:07 -0000
 @@ -682,6 +682,10 @@
  	case 'b':
  	    ba->buildAmount |= RPMBUILD_PACKAGEBINARY;
@@ -1647,7 +1647,7 @@ Index: rpm.c
 +---------------------------------------------------------------------------
 Index: rpmqv.c
 --- rpmqv.c	4 Mar 2003 15:32:57 -0000	1.1.1.8
-+++ rpmqv.c	5 Feb 2004 08:53:36 -0000
++++ rpmqv.c	6 Feb 2004 08:32:07 -0000
 @@ -126,7 +126,7 @@
  	/*@globals rpmEVR, fileSystem @*/
  	/*@modifies *fp, fileSystem @*/
@@ -1666,8 +1666,8 @@ Index: rpmqv.c
 +---------------------------------------------------------------------------
 Index: rpmqv.c
 --- rpmqv.c	4 Mar 2003 15:32:57 -0000	1.1.1.8
-+++ rpmqv.c	5 Feb 2004 08:53:36 -0000
-@@ -703,7 +707,18 @@
++++ rpmqv.c	6 Feb 2004 08:32:07 -0000
+@@ -703,7 +707,19 @@
  	    /*@innerbreak@*/ break;
  	case 's':
  	    ba->buildAmount |= RPMBUILD_PACKAGESOURCE;
@@ -1677,10 +1677,11 @@ Index: rpmqv.c
 +#ifdef OPENPKG
 +	case 't':
 +	    ba->buildAmount |= RPMBUILD_TRACK;
-+	    /* enforce no dependency checking and expansion of %setup and %patch macros */
++	    /* enforce no dependency checking and expansion of %setup, %patch and %prep macros */
 +	    ba->noDeps = 1;
 +	    rpmDefineMacro(NULL, "setup #", RMIL_CMDLINE);
 +	    rpmDefineMacro(NULL, "patch #", RMIL_CMDLINE);
++	    rpmDefineMacro(NULL, "prep %%prep", RMIL_CMDLINE);
 +	    /*@innerbreak@*/ break;
 +#endif
  	}

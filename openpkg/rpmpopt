@@ -81,7 +81,7 @@ rpm alias --track -bt \
     --POPTdesc=$"run package vendor source tracking script (%track)"
 
 #   RPM extension: "rpm --track-dump"
-rpm alias --track-dump -bt --define '___track_dump yes' --define 'prep %%prep' \
+rpm alias --track-dump -bt --define '___track_dump yes' \
     --POPTdesc=$"dump the vendor source tracking script (%track)"
 
 #   RPM extension: "rpm --test"
