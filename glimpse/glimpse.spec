@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      Commercial/Non-Profit
 Version:      4.17.2
-Release:      20030108
+Release:      20030114
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030108, make, flex
+BuildPreReq:  OpenPKG, openpkg >= 20030108, make, flex, gcc
 PreReq:       OpenPKG, openpkg >= 20030108
 AutoReq:      no
 AutoReqProv:  no
@@ -59,7 +59,7 @@ AutoReqProv:  no
     %{l_shtool} subst -e 's;^\(INDEXLIBS=\);#\1;' configure
 
 %build
-    CC="%{l_cc}" \
+    CC="%{l_cc} %{l_cflags -O} %{l_cppflags} %{l_ldflags}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
