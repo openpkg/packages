@@ -88,7 +88,6 @@ Source20:     http://www.cpan.org/modules/by-module/String/String-Divert-%{V_str
 Source21:     http://www.cpan.org/modules/by-module/Test/Test-Simple-%{V_test_simple}.tar.gz
 Source22:     http://www.cpan.org/modules/by-module/Test/Test-Manifest-%{V_test_manifest}.tar.gz
 Source23:     http://www.cpan.org/modules/by-module/Geography/Geography-Countries-%{V_geography_countries}.tar.gz
-Patch0:       perl-util.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -272,7 +271,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 21
     %setup -q -T -D -a 22
     %setup -q -T -D -a 23
-    %patch -p0
 
 %build
 
