@@ -33,12 +33,13 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.10
-Release:      20020722
+Release:      20021014
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/exim-%{version}.tar.bz2
 Source1:      exim-man.tar.gz
 Source2:      rc.exim
+Patch0:       exim-db4.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ Conflicts:    sendmail, postfix, ssmtp
 
 %prep
     %setup -q
+    %patch0 -p1
     %{l_gzip} -d -c %{SOURCE exim-man.tar.gz} | %{l_tar} xvf -
 
 %build
