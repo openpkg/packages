@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v2}
-Release:      20050220
+Release:      20050302
 
 #   package options
 %option       with_utf8            no
@@ -60,6 +60,9 @@ PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline
 PreReq:       readline
+%endif
+%if "%{with_v3}" == "yes"
+BuildPreReq:  gawk
 %endif
 AutoReq:      no
 AutoReqProv:  no
