@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        X11
 License:      GPL
-Version:      0.14.0
-Release:      20020206
+Version:      0.16.0
+Release:      20020316
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/unstable/sources/gdk-pixbuf/gdk-pixbuf-%{version}.tar.bz2
