@@ -37,6 +37,9 @@
 %define       with_tcl      no
 %endif
 
+#   package component versions
+%define       V_libpqxx     4.0
+
 #   package information
 Name:         postgresql
 Summary:      PostgreSQL Database
@@ -47,12 +50,13 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      7.3
-Release:      20021218
+Release:      20021219
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.gz
-Source1:      rc.postgresql
-Source2:      pg_migrate
+Source1:      ftp://gborg.postgresql.org/pub/libpqpp/stable/libpq++-%{V_libpqxx}.tar.gz
+Source2:      rc.postgresql
+Source3:      pg_migrate
 
 #   build information
 Prefix:       %{l_prefix}
@@ -90,13 +94,14 @@ AutoReqProv:  no
      --define 'with_tcl %{with_tcl}'
 
 %prep
-    %setup -q
+    %setup0 -q
+    %setup1 -q -T -D -a 1
     %{l_shtool} subst \
         -e 's;\(#define.*DEFAULT_PGSOCKET_DIR[^"]*"\)/tmp\("\);\1%{l_prefix}/var/postgresql/run\2;' \
         src/include/pg_config.h.in
 
 %build
-    #    configure package
+    #   configure package
     CC="%{l_cc}"; export CC
     CFLAGS="%{l_cflags -O}"; export CFLAGS
     CPPFLAGS="%{l_cppflags}"; export CPPFLAGS
@@ -126,8 +131,21 @@ AutoReqProv:  no
         --without-CXX \
         --disable-syslog
 
-    #    build package
+    #   build package
     %{l_make} %{l_mflags -O}
+
+    #   build libpq++ (C++ bindings)
+    ( cd libpq++-%{V_libpqxx}
+      CXX="%{l_cxx}"
+      CFLAGS="%{l_cflags -O}"
+      CPPFLAGS="-DHAVE_NAMESPACE_STD -DHAVE_CXX_STRING_HEADER -DDLLIMPORT= -I. -I../src/interfaces -I../src/interfaces/libpq %{l_cppflags}"
+      LDFLAGS="%{l_ldflags}"
+      OBJS="pgconnection.o pgdatabase.o pgtransdb.o pgcursordb.o pglobject.o"
+      for o in $OBJS; do
+          $CXX $CFLAGS $CPPFLAGS $LDFLAGS -c -o $o `basename $o .o`.cc
+      done
+      ar r libpq++.a $OBJS
+    )
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -178,6 +196,24 @@ AutoReqProv:  no
         -e 's;@l_rgrp@;%{l_rgrp};g' \
         %{SOURCE pg_migrate} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
+
+    #   install libpq++ (C++ bindings)
+    ( cd libpq++-%{V_libpqxx}
+      %{l_shtool} mkdir -f -p -m 755 \
+          $RPM_BUILD_ROOT%{l_prefix}/include/libpq++
+      %{l_shtool} install -c -m 644 \
+          libpq++.h \
+          pgconnection.h \
+          pgdatabase.h \
+          pgtransdb.h \
+          pgcursordb.h \
+          pglobject.h \
+          $RPM_BUILD_ROOT%{l_prefix}/include/libpq++/
+      %{l_shtool} install -c -m 644 \
+          libpq++.a \
+          $RPM_BUILD_ROOT%{l_prefix}/lib/
+      
+    )
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
