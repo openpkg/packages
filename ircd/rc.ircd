@@ -28,20 +28,23 @@
 
 %start -u @l_susr@
     rcService ircd enable yes || exit 0
+    rcService ircd active yes && exit 0
     @l_prefix@/sbin/ircd
 
 %stop -u @l_susr@
     rcService ircd enable yes || exit 0
+    rcService ircd active no  && exit 0
     ircd_signal TERM
+    sleep 2
 
 %restart -u @l_susr@
     rcService ircd enable yes || exit 0
-    ircd_signal TERM
-    sleep 2
-    @l_prefix@/sbin/ircd
+    rcService ircd active no  && exit 0
+    rc ircd stop start
 
 %reload -u @l_susr@
     rcService ircd enable yes || exit 0
+    rcService ircd active no  && exit 0
     ircd_signal HUP
 
 %daily -u @l_susr@
@@ -50,8 +53,8 @@
     #   rotate logfile
     shtool rotate -f \
         -n ${ircd_log_numfiles} -s ${ircd_log_minsize} -d \
-        -z ${ircd_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${ircd_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${ircd_log_prolog}" \
-        -E "${ircd_log_epilog}" \
+        -E "${ircd_log_epilog} && rc ircd restart" \
         @l_prefix@/var/ircd/ircd.log
 

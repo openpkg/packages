@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      0.93b
-Release:      20030723
+Release:      20030724
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz
@@ -139,10 +139,17 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} zebra status 2>/dev/null`
+    [ ".$zebra_active" = .yes ] && %{l_rc} zebra restart
+    exit 0
+
 %preun
-    if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/etc/rc zebra stop >/dev/null 2>&1 || true
-        rm -f $RPM_INSTALL_PREFIX/var/zebra/*.log
-        rm -f $RPM_INSTALL_PREFIX/var/zebra/*.pid
-    fi
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} zebra stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/zebra/zebra.log* >/dev/null 2>&1 || true
+    exit 0
 

@@ -28,17 +28,19 @@
 
 %start -u @l_susr@
     rcService openldap enable yes || exit 0
+    rcService openldap active yes && exit 0
     @l_prefix@/libexec/openldap/slapd
 
 %stop -u @l_susr@
     rcService openldap enable yes || exit 0
+    rcService openldap active no  && exit 0
     openldap_signal INT
+    sleep 2
 
 %restart -u @l_susr@
     rcService openldap enable yes || exit 0
-    openldap_signal INT
-    sleep 2
-    @l_prefix@/libexec/openldap/slapd
+    rcService openldap active no  && exit 0
+    rc openldap stop start
 
 %daily -u @l_susr@
     rcService openldap enable yes || exit 0
@@ -48,6 +50,6 @@
         -n ${openldap_log_numfiles} -s ${openldap_log_minsize} -d \
         -z ${openldap_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${openldap_log_prolog}" \
-        -E "${openldap_log_epilog}" \
+        -E "${openldap_log_epilog} && rc openldap restart" \
         @l_prefix@/var/openldap/openldap.log
 

@@ -5,6 +5,11 @@
 
 %config
     dhcpd_enable="$openpkg_rc_def"
+    dhcpd_log_prolog="true"
+    dhcpd_log_epilog="true"
+    dhcpd_log_numfiles="10"
+    dhcpd_log_minsize="1M"
+    dhcpd_log_complevel="9"
 
 %common
     dhcpd_pidfile="@l_prefix@/var/dhcpd/dhcpd.pid"
@@ -23,19 +28,32 @@
 
 %start -u @l_susr@
     rcService dhcpd enable yes || exit 0
+    rcService dhcpd active yes && exit 0
     @l_prefix@/sbin/dhcpd >/dev/null 2>&1
 
 %stop -u @l_susr@
     rcService dhcpd enable yes || exit 0
+    rcService dhcpd active no  && exit 0
     dhcpd_signal TERM
+    sleep 2
 
 %restart -u @l_susr@
     rcService dhcpd enable yes || exit 0
-    dhcpd_signal TERM
-    sleep 2
-    @l_prefix@/sbin/dhcpd >/dev/null 2>&1
+    rcService dhcpd active no  && exit 0
+    rc dhcpd stop start
 
 %reload -u @l_susr@
     rcService dhcpd enable yes || exit 0
     dhcpd_signal HUP
+
+%daily -u @l_susr@
+    rcService dhcpd enable yes || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n ${dhcpd_log_numfiles} -s ${dhcpd_log_minsize} -d \
+        -z ${dhcpd_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+        -P "${dhcpd_log_prolog}" \
+        -E "${dhcpd_log_epilog} && rc dhcpd restart" \
+        @l_prefix@/var/dhcpd/dhcpd.log
 

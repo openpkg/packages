@@ -35,19 +35,20 @@
 
 %start -u @l_susr@
     rcService portsentry enable yes || exit 0
+    rcService portsentry active yes && exit 0
     @l_prefix@/sbin/portsentry -tcp $portsentry_tcp_pidfile
     @l_prefix@/sbin/portsentry -udp $portsentry_udp_pidfile
 
 %stop -u @l_susr@
     rcService portsentry enable yes || exit 0
+    rcService portsentry active no  && exit 0
     portsentry_signal TERM
+    sleep 2
 
 %restart -u @l_susr@
     rcService portsentry enable yes || exit 0
-    portsentry_signal TERM
-    sleep 2
-    @l_prefix@/sbin/portsentry -tcp $portsentry_tcp_pidfile
-    @l_prefix@/sbin/portsentry -udp $portsentry_udp_pidfile
+    rcService portsentry active no  && exit 0
+    rc portsentry stop start
 
 %daily -u @l_susr@
     rcService portsentry enable yes || exit 0
@@ -55,8 +56,8 @@
     #   rotate logfile
     shtool rotate -f \
         -n ${portsentry_log_numfiles} -s ${portsentry_log_minsize} -d \
-        -z ${portsentry_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${portsentry_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${portsentry_log_prolog}" \
-        -E "${portsentry_log_epilog}" \
+        -E "${portsentry_log_epilog} && rc portsentry restart" \
         @l_prefix@/var/portsentry/portsentry.log
 

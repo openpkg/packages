@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Security
 License:      PD
 Version:      0.9.27
-Release:      20030722
+Release:      20030724
 
 #   package options
 %option       with_fsl  yes
@@ -131,4 +131,18 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} prngd status 2>/dev/null`
+    [ ".$prngd_active" = .yes ] && %{l_rc} prngd restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} prngd stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/prngd/prngd.log* >/dev/null 2>&1 || true
+    exit 0
 

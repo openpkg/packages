@@ -5,6 +5,11 @@
 
 %config
     uucp_enable="$openpkg_rc_def"
+    uucp_log_prolog="true"
+    uucp_log_epilog="true"
+    uucp_log_numfiles="10"
+    uucp_log_minsize="1M"
+    uucp_log_complevel="9"
 
 %common
     uucp_pidfile="@l_prefix@/var/uucp/run/uucpd.pid"
@@ -29,16 +34,29 @@
 
 %start -u @l_susr@
     rcService uucp enable yes || exit 0
+    rcService uucp active yes && exit 0
     uucp_start
 
 %stop -u @l_susr@
     rcService uucp enable yes || exit 0
+    rcService uucp active no  && exit 0
     uucp_signal TERM
+    sleep 2
     rm -f $uucp_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService uucp enable yes || exit 0
-    uucp_signal TERM
-    sleep 2
-    uucp_start
+    rcService uucp active no  && exit 0
+    rc uucp stop start
+
+%daily -u @l_susr@
+    rcService uucp enable yes || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n ${uucp_log_numfiles} -s ${uucp_log_minsize} -d \
+        -z ${uucp_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+        -P "${uucp_log_prolog}" \
+        -E "${uucp_log_epilog} && rc uucp restart" \
+        @l_prefix@/var/uucp/uucp.log
 

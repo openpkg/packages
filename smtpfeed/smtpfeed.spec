@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      1.18
-Release:      20030723
+Release:      20030724
 
 #   package options
 %option       with_fsl yes
@@ -126,4 +126,18 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} smtpfeed status 2>/dev/null`
+    [ ".$smtpfeed_active" = .yes ] && %{l_rc} smtpfeed restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} smtpfeed stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/smtpfeed/smtpfeed.log* >/dev/null 2>&1 || true
+    exit 0
 

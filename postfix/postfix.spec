@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030723
+Release:      20030724
 
 #   package options
 %option       with_fsl       yes

@@ -27,6 +27,7 @@
 
 %start -u @l_susr@
     rcService zebra enable yes || exit 0
+    rcService zebra active yes && exit 0
     cd @l_prefix@/etc/zebra
     @l_prefix@/sbin/zebra -d
     for protocol in $zebra_protocols; do
@@ -38,6 +39,7 @@
 
 %stop -u @l_susr@
     rcService zebra enable yes || exit 0
+    rcService zebra active no  && exit 0
     if [ -f @l_prefix@/var/zebra/zebra.pid ]; then
         kill -TERM `cat @l_prefix@/var/zebra/zebra.pid` >/dev/null 2>&1 || true
     fi
@@ -46,18 +48,22 @@
             kill -TERM `cat @l_prefix@/var/zebra/${protocol}d.pid` >/dev/null 2>&1 || true
         fi
     done
+    sleep 1
+    rm -f @l_prefix@/var/zebra/*.pid >/dev/null 2>&1 || true
 
 %restart -u @l_susr@
     rcService zebra enable yes || exit 0
-    rc zebra stop; sleep 1
-    rc zebra start
+    rcService zebra active no  && exit 0
+    rc zebra stop start
 
 %daily -u @l_susr@
     rcService zebra enable yes || exit 0
+
+    #   rotate logfile
     shtool rotate -f \
         -n ${zebra_log_numfiles} -s ${zebra_log_minsize} -d \
-        -z ${zebra_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${zebra_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${zebra_log_prolog}" \
-        -E "${zebra_log_epilog}" \
+        -E "${zebra_log_epilog} && rc zebra restart" \
         @l_prefix@/var/zebra/zebra.log
 

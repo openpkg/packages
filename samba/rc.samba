@@ -5,6 +5,11 @@
 
 %config
     samba_enable="$openpkg_rc_def"
+    samba_log_prolog="true"
+    samba_log_epilog="true"
+    samba_log_numfiles="10"
+    samba_log_minsize="1M"
+    samba_log_complevel="9"
 
 %common
     samba_smbd_pidfile="@l_prefix@/var/samba/run/smbd.pid"
@@ -30,17 +35,29 @@
 
 %start -u @l_susr@
     rcService samba enable yes || exit 0
+    rcService samba active yes && exit 0
     @l_prefix@/sbin/smbd -D
     @l_prefix@/sbin/nmbd -D
 
 %stop -u @l_susr@
     rcService samba enable yes || exit 0
+    rcService samba active no  && exit 0
     samba_signal TERM
+    sleep 2
 
 %restart -u @l_susr@
     rcService samba enable yes || exit 0
-    samba_signal TERM
-    sleep 2
-    @l_prefix@/sbin/smbd -D
-    @l_prefix@/sbin/nmbd -D
+    rcService samba active no  && exit 0
+    rc samba stop start
+
+%daily -u @l_susr@
+    rcService samba enable yes || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n ${samba_log_numfiles} -s ${FOO_log_minsize} -d \
+        -z ${samba_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+        -P "${samba_log_prolog}" \
+        -E "${samba_log_epilog} && rc FOO restart" \
+        @l_prefix@/var/samba/FOO.log
 

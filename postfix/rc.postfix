@@ -33,13 +33,12 @@
     rcService postfix enable yes || exit 0
     rcService postfix active no  && exit 0
     @l_prefix@/sbin/postfix stop
+    sleep 2
 
 %restart -u @l_susr@
     rcService postfix enable yes || exit 0
     rcService postfix active no  && exit 0
-    rc postfix stop
-    sleep 2
-    rc postfix start
+    rc postfix stop start
 
 %reload -u @l_susr@
     rcService postfix enable yes || exit 0

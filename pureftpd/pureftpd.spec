@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.1.0
-Release:      20030722
+Release:      20030724
 
 #   package options
 %option       with_fsl  yes
@@ -130,19 +130,35 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%pre
+    #   before upgrade, save status and stop service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} pureftpd status 2>/dev/null | tee %{l_tmpfile}`
+    %{l_rc} pureftpd stop 2>/dev/null
+    exit 0
+
 %post
 %if "%{with_pam}" == "yes"
-    #   add PAM configuration entry
     if [ $1 -eq 1 ]; then
+        #   after install, add PAM configuration entry
         $RPM_INSTALL_PREFIX/sbin/pamtool --add --smart --name=pureftpd
     fi
 %endif
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restore status
+        { eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}; true; } >/dev/null 2>&1
+        [ ".$pureftpd_active" = .yes ] && %{l_rc} pureftpd start
+    fi
+    exit 0
 
 %preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} pureftpd stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/pureftpd/pureftpd.log* >/dev/null 2>&1 || true
 %if "%{with_pam}" == "yes"
     #   remove PAM configuration entry
-    if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=pureftpd
-    fi
+    $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=pureftpd
 %endif
+    exit 0
 

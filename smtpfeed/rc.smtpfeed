@@ -56,24 +56,29 @@
 
 %start -u @l_susr@
     rcService smtpfeed enable yes || exit 0
+    rcService smtpfeed active yes && exit 0
     smtpfeed_start
 
 %stop -u @l_susr@
     rcService smtpfeed enable yes || exit 0
+    rcService smtpfeed active no  && exit 0
     smtpfeed_stop
 
 %restart -u @l_susr@
     rcService smtpfeed enable yes || exit 0
+    rcService smtpfeed active no  && exit 0
     smtpfeed_stop
     sleep 2
     smtpfeed_start
 
 %daily -u @l_susr@
     rcService smtpfeed enable yes || exit 0
+
+    #   rotate logfile
     shtool rotate -f \
         -n ${smtpfeed_log_numfiles} -s ${smtpfeed_log_minsize} -d \
-        -z ${smtpfeed_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${smtpfeed_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${smtpfeed_log_prolog}" \
-        -E "${smtpfeed_log_epilog}" \
+        -E "${smtpfeed_log_epilog} && rc smtpfeed restart" \
         @l_prefix@/var/smtpfeed/smtpfeed.log
 
