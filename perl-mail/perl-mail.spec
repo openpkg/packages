@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020514
-Release:      20020514
+Version:      20020515
+Release:      20020515
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mimetools}.tar.gz 
@@ -99,6 +99,9 @@ AutoReqProv:  no
 
 %prep
     %setup0 -q -c -n %{name}-%{version}
+    %setup1  -q -T -D -a 1
+    %setup2  -q -T -D -a 2
+    %setup3  -q -T -D -a 3
 
 %build
 
@@ -109,7 +112,6 @@ AutoReqProv:  no
     # uncompress and build modules
     perl=%{l_prefix}/bin/perl
     for mod in %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3}; do
-        %{l_gzip} -dc $mod | %{l_tar} xf -
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
         chmod -R u+rw .
