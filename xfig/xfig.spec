@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20030723
+Release:      20030808
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/xfig.%{version}.code_only.tar.gz
@@ -83,12 +83,12 @@ AutoReqProv:  no
         -e 's;^XCOMM \(USEINLINE = .*\)$;\1;' \
         Imakefile
     echo "DESTDIR = \"$RPM_BUILD_ROOT\"" >>Imakefile
-    X11BINDIR="`%{l_prefix}/etc/rc --query x11_bindir`"
-    PATH="$PATH:$X11BINDIR"
-    $X11BINDIR/xmkmf -a
-
-    #   build binaries
-    %{l_make} %{l_mflags -O} xfig
+    PATH="$PATH:`%{l_prefix}/etc/rc --query x11_bindir`"
+    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
+    %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
+    %{l_make} includes
+    %{l_make} xfig CC="%{l_cc}"
 
 %install
     rm -rf $RPM_BUILD_ROOT
