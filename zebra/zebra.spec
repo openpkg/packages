@@ -87,8 +87,12 @@ AutoReqProv:  no
         --disable-ipv6 \
         --without-libpam
 
+    #   rebuild vtysh command list
+    ( cd vtysh
+      %{l_shtool} subst -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' extract.pl
+      %{l_make} %{l_mflags} rebuild )
+
     #   build package
-    (cd vtysh && %{l_make} %{l_mflags} rebuild)
     %{l_make} %{l_mflags -O}
 
 %install
