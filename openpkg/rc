@@ -31,7 +31,7 @@
 #   program name, version and date
 progname="rc"
 progvers="1.2.0"
-progdate="16-Jul-2003"
+progdate="28-Jul-2003"
 
 #   path to OpenPKG instance
 prefix="@l_prefix@"
@@ -287,8 +287,15 @@ for cmd in $cmds; do
         #   check for upgraded package with unresolved configuration file conflicts
         if [ -d "$prefix/etc/$s_name" -a ".$eval" != .1 ]; then
             if [ ".`find $prefix/etc/$s_name -print 2>/dev/null | egrep '.*\.rpm(new|orig|save)$'`" != . ]; then
-                echo "openpkg:rc:WARNING: package \"$s_name\" has unresolved configuration file conflicts" 1>&2
-                echo "openpkg:rc:WARNING: indicated by \"*.rpm(new|orig|save)\" files in \"$prefix/etc/$s_name\"" 1>&2
+                case "$cmd" in
+                    start|restart ) type="ERROR"   ;;
+                    * )             type="WARNING" ;;
+                esac
+                echo "openpkg:rc:${type}: package \"$s_name\" has unresolved configuration file conflicts" 1>&2
+                echo "openpkg:rc:${type}: indicated by \"*.rpm(new|orig|save)\" files in \"$prefix/etc/$s_name\"" 1>&2
+                if [ ".$type" = .ERROR ]; then
+                    continue
+                fi
             fi
         fi
 
