@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Cryptography
 License:      GPL
 Version:      1.2.4
-Release:      20031224
+Release:      20040113
 
 #   package options
 %option       with_idea  no
@@ -41,6 +41,7 @@ Release:      20031224
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gnupg/gnupg-%{version}.tar.gz
 Source1:      ftp://ftp.gnupg.dk/pub/contrib-dk/idea.c.gz
+Patch0:       gnupg.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p1
 %if "%{with_idea}" == "yes"
     %{l_gzip} -d -c %{SOURCE idea.c.gz} >cipher/idea.c
 %endif
