@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        System
 License:      MIT-style
-Version:      0.9.0
+Version:      1.0.0
 Release:      20020801
 
 #   package options
@@ -62,8 +62,8 @@ AutoReqProv:  no
     third-party programs without the requirement to change the source code
     of the program.
 
-    Options
-    with_fsl_debug=%{with_fsl_debug}
+    Options:
+    --define 'with_fsl_debug %{with_fsl_debug}'
 
 %prep
     %setup -q
