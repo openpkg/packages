@@ -29,11 +29,11 @@ Summary:      Teapop POP3-Server
 URL:          http://www.toontown.org/teapop/
 Vendor:       ToonTown Consulting
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      0.3.5
-Release:      20021127
+Release:      20030111
 
 #   list of sources
 Source0:      http://www.toontown.org/pub/teapop/teapop-%{version}.tar.gz
@@ -43,7 +43,7 @@ Source2:      fsl.teapop
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, fsl >= 1.0.6
+BuildPreReq:  OpenPKG, openpkg >= 20020206, fsl >= 1.0.6, make
 PreReq:       OpenPKG, openpkg >= 20020206, fsl >= 1.0.6
 AutoReq:      no
 AutoReqProv:  no
