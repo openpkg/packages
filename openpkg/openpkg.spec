@@ -307,16 +307,12 @@ Provides:     openpkg = 1.3.1-1.3.1
     set +x; VERBOSE "PREPARATION: Determine OpenPKG Instance Environment"
 
     #   determine installation location id
-    if [ ".%{?l_location:set}" = .set ]; then
-        loc="%{l_location}"
+    if [ ".%{?l_tag_fmt:set}" = .set ]; then
+        tag="%{l_tag_fmt}"
     else
-        if [ ".`expr %{l_prefix} : '/[^/][^/]*$'`" != .0 ]; then
-            loc=`echo %{l_prefix} | cut -c2-4`
-        else
-            loc=`echo %{l_prefix} | sed -e 's;/\(.\)[^/]*;\1;g' | cut -c1-3`
-        fi
+        tag="<loc>"
     fi
-    echo "loc=\"$loc\"; export loc" >>.buildenv
+    echo "tag=\"$tag\"; export tag" >>.buildenv
 
     #   determine platform id
     s=`(uname -s) 2>/dev/null` || s='Unknown'
@@ -931,7 +927,7 @@ Provides:     openpkg = 1.3.1-1.3.1
         -e "s;@l_build_path@;$l_build_path;g" \
         -e "s;@l_build_ldlp@;$l_build_ldlp;g" \
         -e "s;@l_build_ulim@;$l_build_ulim;g" \
-        -e "s:@LOC@:$loc:g" \
+        -e "s:@TAG@:$tag:g" \
         -e "s:@SUSR@:$susr:g" \
         -e "s:@SGRP@:$sgrp:g" \
         -e "s:@MUSR@:$musr:g" \

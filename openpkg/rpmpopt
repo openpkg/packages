@@ -57,6 +57,11 @@ rpm alias --option --define "!#:+ !#:+" \
     --POPTdesc=$"set '%option <name> <value>'" \
     --POPTargs=$"<name> <value>"
 
+#   RPM extension: "rpm --tag <string>"
+rpm alias --tag --define "l_tag_fmt !#:+" \
+    --POPTdesc=$"set binary package filename tag'" \
+    --POPTargs=$"<string>"
+
 #   RPM extension: "rpm --db-{build,rebuild,cleanup,fixate}"
 rpm exec --db-build   rpmdb --build \
     --POPTdesc=$"RPM database administration: build new database (destructive operation; you have to know what you are doing)"

@@ -2,6 +2,7 @@
 2004
 ====
 
+20040122 add "rpm --tag <string>" support for tagging binary RPMs with arbitrary strings
 20040122 upgrade to latest GNU shtool snapshot for better RHL/RHEL detection and naming
 20040121 cleanup openpkg.spec by sorting SourceX headers
 20040120 add OSSP uuid and companion uuid.sh frontend to provide new <prefix>/etc/openpkg/uuid

@@ -47,6 +47,7 @@ me="openpkg.boot"
 help=0
 verbose=''
 prefix=''
+tag=''
 usr='';  grp=''
 susr=''; sgrp=''
 musr=''; mgrp=''
@@ -69,6 +70,7 @@ do
         -h | --help          ) help=1      ;;
         -v | --verbose       ) verbose=v   ;;
         --prefix=*           ) prefix=$arg ;;
+        --tag=*              ) tag=$arg    ;;
         --usr=* | --user=*   ) usr=$arg    ;;
         --grp=* | --group=*  ) grp=$arg    ;;
         --susr=*             ) susr=$arg   ;;
@@ -96,7 +98,7 @@ if [ ".$bs" = .0 -a ".$prefix" = . ]; then
 fi
 if [ ".$help" = .1 ]; then
     echo "Usage: sh $me [-h|--help] [-v|--verbose]" 2>&1
-    echo "       --prefix=<prefix> [--user=<usr>] [--group=<grp>]" 2>&1
+    echo "       --prefix=<prefix> [--user=<usr>] [--group=<grp>] [--tag=<str>]" 2>&1
     echo "       [--{s,m,r,n}usr=<usr>] [--{s,m,r,n}grp=<grp>]" 2>&1
     exit 1
 fi
@@ -112,6 +114,14 @@ eval `sh aux.usrgrp.sh \
       --muid="$muid" --mgid="$mgid" \
       --ruid="$ruid" --rgid="$rgid" \
       --nuid="$nuid" --ngid="$ngid"`
+
+#   canonicalize prefix
+prefix=`echo "$prefix" | sed -e 's;//*;/;g' -e 's;/$;;'`
+
+#   provide default package tag
+if [ ".$tag" = . ]; then
+    tag="<loc>"
+fi
 
 ##
 ##  determine package information
@@ -203,18 +213,6 @@ if [ ".$bs" = .1 ]; then
     rm -rf $tmpdir
     exit 0
 fi
-
-##
-##  calculate location id
-##
-
-prefix=`echo "$prefix" | sed -e 's;//*;/;g' -e 's;/$;;'`
-if [ ".`expr $prefix : '/[^/][^/]*$'`" != .0 ]; then
-    loc=`echo $prefix | cut -c2-4`
-else
-    loc=`echo $prefix | sed -e 's;/\(.\)[^/]*;\1;g' | cut -c1-3`
-fi
-echo "++ location id: $loc"
 
 ##
 ##  determine distribution directory
@@ -316,7 +314,7 @@ cp /dev/null $prolog
   echo "_tmppath=$tmpdir" 
   echo "_builddir=$tmpdir" 
   echo "l_prefix=$prefix"
-  echo "l_location=$loc"
+  echo "l_tag_fmt=\"$tag\""
   echo "l_buildroot=$tmpdir/$name-$version-root"
   echo "l_susr=$susr"
   echo "l_sgrp=$sgrp"
@@ -440,7 +438,7 @@ sed <`SOURCE rpmmacros` >$tmpdir/rpm.3 \
     -e "s;@RGRP@;$rgrp;" \
     -e "s;@NUSR@;$nusr;" \
     -e "s;@NGRP@;$ngrp;" \
-    -e "s;@LOC@;$loc;" \
+    -e "s;@TAG@;$tag;" \
     -e "s;^\\(%l_root_install *\\)@l_prefix@;\\1 $prefix;" \
     -e "s;^\\(%l_root_rpm *\\)@l_prefix@;\\1 $RPM_BUILD_ROOT$prefix;" \
     -e "s;@l_prefix@;$RPM_BUILD_ROOT$prefix;" \
@@ -507,7 +505,7 @@ $tmpdir/rpm --install --justdb --force --noscripts --notriggers --ignoresize \
 ##  permanent location.
 
 v="$version-$release"
-t="`$tmpdir/rpm --eval '%{l_platform -p}'`-$loc"
+t="`$tmpdir/rpm --eval '%{l_platform -p}-%{l_tag}'`"
 
 #   find a reasonable destination directory for packages
 if [ -d ../PKG/BIN ]; then

@@ -56,7 +56,7 @@ if [ ".$o_version" = .no -a ".$l_prefix" = . ]; then
 fi
 if [ ".$o_help" = .yes ]; then
     echo "Usage: sh $l_me --prefix=<prefix>" 2>&1
-    echo "       [--user=<usr>] [--group=<grp>]" 2>&1
+    echo "       [--user=<usr>] [--group=<grp>] [--tag=<str>]" 2>&1
     echo "       [--{s,m,r,n}usr=<usr>] [--{s,m,r,n}grp=<grp>]" 2>&1
     echo "       [--{s,m,r,n}uid=<uid>] [--{s,m,r,n}gid=<gid>]" 2>&1
     echo "       [-h|--help] [-v|--version]" 2>&1
