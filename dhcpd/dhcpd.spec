@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        DNS
 License:      ISC/BSD
-Version:      3.0.1rc12
-Release:      20040203
+Version:      3.0.1rc13
+Release:      20040207
 
 #   package options
 %option       with_fsl  yes
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog dhcpd = {
-        version   = 3.0.1rc12
+        version   = %{version}
         url       = ftp://ftp.isc.org/isc/dhcp/
         regex     = dhcp-(__VER__)\.tar\.gz
     }
