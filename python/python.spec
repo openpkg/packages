@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.4
-Release:      20041201
+Release:      20050213
 
 #   list of sources
 Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tar.bz2
@@ -110,10 +110,9 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        install
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/smtpd.py
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/idle
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python/test
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
