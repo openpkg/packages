@@ -54,17 +54,6 @@ Index: agent/mibgroup/mibII/tcpTable.c
  
  	nnew->inp_next = tcp_head;
  	tcp_head   = nnew;
-Index: agent/mibgroup/mibII/udpTable.c
---- agent/mibgroup/mibII/udpTable.c.orig	2004-07-21 08:26:18 +0200
-+++ agent/mibgroup/mibII/udpTable.c	2004-08-07 20:15:11 +0200
-@@ -616,6 +616,7 @@
-      *  Unpick this into the constituent 'xinpgen' structures, and extract
-      *     the 'inpcb' elements into a linked list (built in reverse)
-      */
-+#if !defined(__FreeBSD__)
-     xig = (struct xinpgen *) udpcb_buf;
-     xig = (struct xinpgen *) ((char *) xig + xig->xig_len);
- 
 Index: agent/mibgroup/ucd-snmp/diskio.c
 --- agent/mibgroup/ucd-snmp/diskio.c.orig	2004-06-29 13:57:08 +0200
 +++ agent/mibgroup/ucd-snmp/diskio.c	2004-08-07 20:15:11 +0200
