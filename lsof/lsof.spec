@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Filesystem
 License:      BSD
-Version:      4.71
-Release:      20040604
+Version:      4.72
+Release:      20040713
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
-Patch0:       lsof.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +61,6 @@ AutoReqProv:  no
 %prep
     %setup -q -n lsof_%{version}
     %{l_tar} xf lsof_%{version}_src.tar
-    %patch -p0 -d lsof_%{version}_src
 
 %build
     cd lsof_%{version}_src
