@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Networking
 License:      BSD
 Version:      1.4a12
-Release:      20020221
+Release:      20020121
 
 #   list of sources
 Source0:      ftp://ftp.ee.lbl.gov/traceroute-%{version}.tar.gz
