@@ -25,7 +25,7 @@
 
 #   versions of individual parts
 %define       V_net               1.17
-%define       V_crypt             0.40
+%define       V_crypt             0.41
 
 #   package information
 Name:         perl-ssl
@@ -36,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020705
-Release:      20020705
+Version:      20020709
+Release:      20020709
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net}.tar.gz
