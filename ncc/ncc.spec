@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      1.6
-Release:      20040203
+Version:      1.7
+Release:      20040205
 
 #   list of sources
 Source0:      http://students.ceid.upatras.gr/~sxanth/ncc/ncc-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog ncc = {
-        version   = 1.6
+        version   = %{version}
         url       = http://students.ceid.upatras.gr/~sxanth/ncc/
         regex     = ncc-(__VER__)\.tar\.gz
     }
