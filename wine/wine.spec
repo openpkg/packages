@@ -129,7 +129,11 @@ AutoReqProv:  no
             $prog.sh $RPM_BUILD_ROOT%{l_prefix}/libexec/wine/$prog
     done
 
-    #   install a small utility for setting up $HOME/.wine
+    #   install a utilities for setting up $HOME/.wine
+    %{l_shtool} install -c -m 755 \
+        -e 's;^\(BINDIST\)=no;\1=yes;' \
+        tools/wineinstall \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/wineinstall
     %{l_shtool} install -c -m 755 \
         %{SOURCE winesetup.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/winesetup
