@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      0.7
-Release:      20040207
+Release:      20040929
 
 #   list of sources
 Source0:      http://txt2regex.sourceforge.net/txt2regex-%{version}.tgz
