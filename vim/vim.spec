@@ -24,7 +24,7 @@
 
 %define       V_vl  6.0
 %define       V_vs  60
-%define       V_pl  aw
+%define       V_pl  ax
 
 #   package information
 Name:         vim
@@ -36,7 +36,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      Charityware
 Version:      %{V_vl}%{V_pl}
-Release:      3
+Release:      4
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unreleased/unix/vim-%{V_vl}%{V_pl}-src1.tar.gz
