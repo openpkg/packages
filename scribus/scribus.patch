@@ -1,0 +1,84 @@
+diff -Naur scribus-0.9.9.orig/scribus/scribus.cpp scribus-0.9.9/scribus/scribus.cpp
+--- scribus-0.9.9.orig/scribus/scribus.cpp	Sat Apr 19 12:09:44 2003
++++ scribus-0.9.9/scribus/scribus.cpp	Tue May 13 13:42:03 2003
+@@ -2890,7 +2890,7 @@
+ 		}
+ 	dlerror();
+ 	demo = (sdem)dlsym(mo, "Run");
+-	if ((error = dlerror()) != NULL)
++	if ((error = (char *)dlerror()) != NULL)
+ 		{
+ 		std::cout << "Can't find Symbol" << endl;
+ 		dlclose(mo);
+@@ -4446,7 +4446,7 @@
+ 		}
+ 	dlerror();
+ 	demo = (sdem)dlsym(mo, "Run");
+-	if ((error = dlerror()) != NULL)
++	if ((error = (char *)dlerror()) != NULL)
+ 		{
+ 		std::cout << "Can't find Symbol" << endl;
+ 		dlclose(mo);
+@@ -4844,7 +4844,7 @@
+ 		}
+ 	dlerror();
+ 	demo = (sdem)dlsym(PSDriver, "Run");
+-	if ((error = dlerror()) != NULL)
++	if ((error = (char *)dlerror()) != NULL)
+ 		{
+ 		std::cout << "Can't find Symbol" << endl;
+ 		dlclose(PSDriver);
+@@ -4874,7 +4874,7 @@
+ 		}
+ 	dlerror();
+ 	demo = (sdem)dlsym(PDFDriver, "Run");
+-	if ((error = dlerror()) != NULL)
++	if ((error = (char *)dlerror()) != NULL)
+ 		{
+ 		std::cout << "Can't find Symbol" << endl;
+ 		dlclose(PDFDriver);
+@@ -5429,7 +5429,7 @@
+ 			{
+ 			dlerror();
+ 			demo2 = (sdem2)dlsym(it.data().Zeiger, "CleanUpPlug");
+-			if ((error = dlerror()) != NULL)
++			if ((error = (char *)dlerror()) != NULL)
+ 				{
+ 				dlclose(it.data().Zeiger);
+ 				continue;
+@@ -5503,7 +5503,7 @@
+ 		mo = pda.Zeiger;
+ 	dlerror();
+ 	demo = (sdem)dlsym(mo, "Run");
+-	if ((error = dlerror()) != NULL)
++	if ((error = (char *)dlerror()) != NULL)
+ 		{
+ 		std::cout << "Can't find Symbol" << endl;
+ 		dlclose(mo);
+@@ -5531,7 +5531,7 @@
+ 		return false;
+ 	dlerror();
+ 	demo = (sdem0)dlsym(mo, "Name");
+-	if ((error = dlerror()) != NULL)
++	if ((error = (char *)dlerror()) != NULL)
+ 		{
+ 		dlclose(mo);
+ 		return false;
+@@ -5539,7 +5539,7 @@
+ 	*PName = (*demo)();
+ 	dlerror();
+ 	demo1 = (sdem1)dlsym(mo, "Type");
+-	if ((error = dlerror()) != NULL)
++	if ((error = (char *)dlerror()) != NULL)
+ 		{
+ 		dlclose(mo);
+ 		return false;
+@@ -5552,7 +5552,7 @@
+ 		{
+ 		dlerror();
+ 		demo2 = (sdem2)dlsym(mo, "InitPlug");
+-		if ((error = dlerror()) != NULL)
++		if ((error = (char *)dlerror()) != NULL)
+ 			{
+ 			dlclose(mo);
+ 			return false;
