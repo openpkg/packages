@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Cryptography
 License:      GPL
 Version:      1.2.2
-Release:      20030717
+Release:      20030723
 
 #   package options
 %option       with_idea  no
@@ -51,7 +51,6 @@ BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
 AutoReqProv:  no
-Provides:     OPENPGP
 
 %description
      GnuPG (GNU Privacy Guard) is a GNU utility for encrypting data and

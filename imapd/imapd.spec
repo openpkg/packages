@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      2.1.14
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_fsl    yes
@@ -61,7 +61,6 @@ PreReq:       fsl >= 1.2.0
 %endif
 AutoReq:      no
 AutoReqProv:  no
-Provides:     IMAP
 
 %description
     The Cyrus IMAP server is an IMAP4 and POP3 daemon that differs from

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      1.4.1
-Release:      20030717
+Release:      20030723
 
 #   list of sources
 Source0:      http://download.sourceforge.net/squirrelmail/squirrelmail-%{version}.tar.bz2
@@ -43,7 +43,7 @@ Source1:      config.php
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717, IMAP, MTA, apache, apache::with_mod_php = yes
+PreReq:       OpenPKG, openpkg >= 20030717, imapd, MTA, apache, apache::with_mod_php = yes
 AutoReq:      no
 AutoReqProv:  no
 

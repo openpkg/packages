@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GNU
 Version:      3.1.5
-Release:      20030717
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.trends.net/~mu/mgv-%{version}.tar.gz
@@ -45,8 +45,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030717, X11, make
 PreReq:       OpenPKG, openpkg >= 20030717, X11, ghostscript
-BuildPreReq:  MOTIF
-PreReq:       MOTIF
+BuildPreReq:  lesstif
+PreReq:       lesstif
 AutoReq:      no
 AutoReqProv:  no
 

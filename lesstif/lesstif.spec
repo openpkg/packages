@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      LGPL
 Version:      0.93.46
-Release:      20030718
+Release:      20030723
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
@@ -45,7 +45,6 @@ BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc
 PreReq:       OpenPKG, openpkg >= 20030103, X11
 AutoReq:      no
 AutoReqProv:  no
-Provides:     MOTIF
 
 %description
     LessTif is the Hungry Programmers' version of OSF/Motif®. It aims
