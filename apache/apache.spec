@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030123
+Release:      20030202
 
 #   package options (additionally used Apache modules; can be enabled without thinking)
 %option       with_mod_ssl            no
@@ -542,15 +542,6 @@ AutoReqProv:  no
 %endif
           --disable-shared \
           --enable-track-vars
-      #   FIXME: the following options would also be nice to
-      #   be added conditionally, but the RPM 4.0.2 macro processor
-      #   is already at its limit and does not allow more here.
-      #   --enable-safe-mode
-      #   --with-exec-dir[=DIR]
-      #   --enable-magic-quotes
-      #   --enable-memory-limit
-      #   --enable-sysvsem
-      #   --enable-sysvshm
       %{l_make} %{l_mflags}
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
