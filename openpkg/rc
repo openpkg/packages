@@ -26,8 +26,8 @@
 
 #   program name, version and date
 progname="rc"
-progvers="1.0.9"
-progdate="27-Feb-2002"
+progvers="1.0.10"
+progdate="21-Feb-2003"
 
 #   helper variables
 NL="
@@ -177,22 +177,25 @@ else
 fi
 
 #   determine current run-time user
-user="`(whoami) 2>/dev/null | awk '{ printf("%s", $1); }'`"
+user="`(id -un) 2>/dev/null`"
 if [ ".$user" = . ]; then
-    user="`(who am i) 2>/dev/null | awk '{ printf("%s", $1); }'`"
+    user="`(whoami) 2>/dev/null | awk '{ printf("%s", $1); }'`"
     if [ ".$user" = . ]; then
-        user="$LOGNAME"
-    fi
-    if [ ".$user" = . ]; then
-        echo "$0:ERROR: unable to determine current username" 1>&2
+        user="`(who am i) 2>/dev/null | awk '{ printf("%s", $1); }'`"
         if [ ".$user" = . ]; then
-            user="$USER"
-            if [ ".$user" = . ]; then
-                echo "$0:ERROR: unable to determine current username" 1>&2
-                exit 1
-            fi
+            user="$LOGNAME"
         fi
-        exit 1
+        if [ ".$user" = . ]; then
+            echo "$0:ERROR: unable to determine current username" 1>&2
+            if [ ".$user" = . ]; then
+                user="$USER"
+                if [ ".$user" = . ]; then
+                    echo "$0:ERROR: unable to determine current username" 1>&2
+                    exit 1
+                fi
+            fi
+            exit 1
+        fi
     fi
 fi
 

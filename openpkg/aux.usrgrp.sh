@@ -67,10 +67,12 @@ cusr=`(id -un) 2>/dev/null ||\
       (whoami) 2>/dev/null ||\
       (who am i | cut "-d " -f1) 2>/dev/null ||\
       echo $LOGNAME`
-cgid=`(cat /etc/passwd; ypcat passwd) 2>/dev/null |\
-      grep "^${cusr}:" | sed -n -e '1p' | awk -F: '{ print $4; }'`
-cgrp=`(cat /etc/group; ypcat group) 2>/dev/null |\
-      grep ":${cgid}:" | sed -n -e '1p' | awk -F: '{ print $1; }'`
+cgid=`(id -g $cusr) 2>/dev/null ||\
+      ((cat /etc/passwd; ypcat passwd) 2>/dev/null |\
+       grep "^${cusr}:" | sed -n -e '1p' | awk -F: '{ print $4; }')`
+cgrp=`(id -gn $cusr) 2>/dev/null ||\
+      ((cat /etc/group; ypcat group) 2>/dev/null |\
+       grep ":${cgid}:" | sed -n -e '1p' | awk -F: '{ print $1; }')`
 [ ".$cgrp" = . ] && cgrp="$cusr"
 
 #   determine OpenPKG susr/sgrp
@@ -78,14 +80,17 @@ if [ ".$susr" = . ]; then
     susr="root"
 fi
 if [ ".$sgrp" = . ]; then
-    sgid=`(cat /etc/passwd; ypcat passwd) 2>/dev/null |\
-          grep "^${susr}:" | sed -n -e '1p' | awk -F: '{ print $4; }'`
-    if [ ".$sgid" != . ]; then
-        sgrp=`(cat /etc/group; ypcat group) 2>/dev/null |\
-              grep ":${sgid}:" | sed -n -e '1p' | awk -F: '{ print $1; }'`
-    fi
+    sgrp=`(id -gn $susr) 2>/dev/null`
     if [ ".$sgrp" = . ]; then
-        sgrp="wheel"
+        sgid=`(cat /etc/passwd; ypcat passwd) 2>/dev/null |\
+              grep "^${susr}:" | sed -n -e '1p' | awk -F: '{ print $4; }'`
+        if [ ".$sgid" != . ]; then
+            sgrp=`(cat /etc/group; ypcat group) 2>/dev/null |\
+                  grep ":${sgid}:" | sed -n -e '1p' | awk -F: '{ print $1; }'`
+        fi
+        if [ ".$sgrp" = . ]; then
+            sgrp="wheel"
+        fi
     fi
 fi
 
@@ -97,17 +102,20 @@ if [ ".$musr" = . ]; then
     musr="$cusr"
 fi
 if [ ".$mgrp" = . ]; then
-    mgid=`(cat /etc/passwd; ypcat passwd) 2>/dev/null |\
-          grep "^${musr}:" | sed -n -e '1p' | awk -F: '{ print $4; }'`
-    if [ ".$mgid" != . ]; then
-        mgrp=`(cat /etc/group; ypcat group) 2>/dev/null |\
-              grep ":${mgid}:" | sed -n -e '1p' | awk -F: '{ print $1; }'`
-    fi
+    mgrp=`(id -gn $musr) 2>/dev/null`
     if [ ".$mgrp" = . ]; then
-        mgrp="$grp"
-    fi
-    if [ ".$mgrp" = . ]; then
-        mgrp="$cgrp"
+        mgid=`(cat /etc/passwd; ypcat passwd) 2>/dev/null |\
+              grep "^${musr}:" | sed -n -e '1p' | awk -F: '{ print $4; }'`
+        if [ ".$mgid" != . ]; then
+            mgrp=`(cat /etc/group; ypcat group) 2>/dev/null |\
+                  grep ":${mgid}:" | sed -n -e '1p' | awk -F: '{ print $1; }'`
+        fi
+        if [ ".$mgrp" = . ]; then
+            mgrp="$grp"
+        fi
+        if [ ".$mgrp" = . ]; then
+            mgrp="$cgrp"
+        fi
     fi
 fi
 
@@ -119,17 +127,20 @@ if [ ".$rusr" = ".-r" ]; then
     rusr="$cusr"
 fi
 if [ ".$rgrp" = . ]; then
-    rgid=`(cat /etc/passwd; ypcat passwd) 2>/dev/null |\
-          grep "^${rusr}:" | sed -n -e '1p' | awk -F: '{ print $4; }'`
-    if [ ".$rgid" != . ]; then
-        rgrp=`(cat /etc/group; ypcat group) 2>/dev/null |\
-              grep ":${rgid}:" | sed -n -e '1p' | awk -F: '{ print $1; }'`
-    fi
+    rgrp=`(id -gn $rusr) 2>/dev/null`
     if [ ".$rgrp" = . ]; then
-        rgrp="${grp}-r"
-    fi
-    if [ ".$rgrp" = ".-r" ]; then
-        rgrp="$cgrp"
+        rgid=`(cat /etc/passwd; ypcat passwd) 2>/dev/null |\
+              grep "^${rusr}:" | sed -n -e '1p' | awk -F: '{ print $4; }'`
+        if [ ".$rgid" != . ]; then
+            rgrp=`(cat /etc/group; ypcat group) 2>/dev/null |\
+                  grep ":${rgid}:" | sed -n -e '1p' | awk -F: '{ print $1; }'`
+        fi
+        if [ ".$rgrp" = . ]; then
+            rgrp="${grp}-r"
+        fi
+        if [ ".$rgrp" = ".-r" ]; then
+            rgrp="$cgrp"
+        fi
     fi
 fi
 
@@ -141,17 +152,20 @@ if [ ".$nusr" = ".-n" ]; then
     nusr="$cusr"
 fi
 if [ ".$ngrp" = . ]; then
-    ngid=`(cat /etc/passwd; ypcat passwd) 2>/dev/null |\
-          grep "^${nusr}:" | sed -n -e '1p' | awk -F: '{ print $4; }'`
-    if [ ".$ngid" != . ]; then
-        ngrp=`(cat /etc/group; ypcat group) 2>/dev/null |\
-              grep ":${ngid}:" | sed -n -e '1p' | awk -F: '{ print $1; }'`
-    fi
+    ngrp=`(id -gn $nusr) 2>/dev/null`
     if [ ".$ngrp" = . ]; then
-        ngrp="${grp}-n"
-    fi
-    if [ ".$ngrp" = ".-n" ]; then
-        ngrp="$cgrp"
+        ngid=`(cat /etc/passwd; ypcat passwd) 2>/dev/null |\
+              grep "^${nusr}:" | sed -n -e '1p' | awk -F: '{ print $4; }'`
+        if [ ".$ngid" != . ]; then
+            ngrp=`(cat /etc/group; ypcat group) 2>/dev/null |\
+                  grep ":${ngid}:" | sed -n -e '1p' | awk -F: '{ print $1; }'`
+        fi
+        if [ ".$ngrp" = . ]; then
+            ngrp="${grp}-n"
+        fi
+        if [ ".$ngrp" = ".-n" ]; then
+            ngrp="$cgrp"
+        fi
     fi
 fi
 
