@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030529
+Release:      20030603
 
 #   package options (suexec related)
 %option       with_suexec             yes
@@ -204,7 +204,7 @@ BuildPreReq:  gcc, sed, flex, bison
 BuildPreReq:  MYSQL
 %endif
 %if "%{with_mod_php_gd}" == "yes"
-BuildPreReq:  GD, jpeg, png
+BuildPreReq:  gd, jpeg, png
 %endif
 %if "%{with_mod_php_db}" == "yes"
 BuildPreReq:  db
@@ -264,7 +264,7 @@ BuildPreReq:  ORACLE
 %if "%{with_mod_php3}" == "yes"
 BuildPreReq:  make, bison, flex
 %if "%{with_mod_php3_gd}" == "yes"
-BuildPreReq:  GD
+BuildPreReq:  gd
 %endif
 %if "%{with_mod_php3_jpeg}" == "yes"
 BuildPreReq:  jpeg
