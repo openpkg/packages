@@ -42,7 +42,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20040506
+Release:      20040519
 
 #   package options
 %option       with_fsl          yes
@@ -146,15 +146,15 @@ AutoReqProv:  no
 %endif
 %if "%{with_watchdog}" == "yes"
     %{l_gzip} -d -c %{SOURCE openssh-%{V_watchdog}-watchdog.patch.tgz} | %{l_tar} xf -
-    %{l_patch} -p0 <openssh-%{V_watchdog}-watchdog.patch
+    %{l_patch} -p0 -b <openssh-%{V_watchdog}-watchdog.patch
 %endif
 %if "%{with_ldap}" == "yes"
-    %{l_gzip} -d -c %{SOURCE ldappubkey-ossh%{V_ldap_base}-%{V_ldap_vers2}.patch} | %{l_patch} -p0
+    %{l_gzip} -d -c %{SOURCE ldappubkey-ossh%{V_ldap_base}-%{V_ldap_vers2}.patch} | %{l_patch} -p0 -b
 %endif
 %if "%{with_sftplogging}" == "yes"
     %patch -p1 -P 5
 %endif
-    sed -e 's;@l_prefix@;%{l_prefix};g' %{SOURCE openssh.patch.scpbindir} | %{l_patch} -p0
+    sed -e 's;@l_prefix@;%{l_prefix};g' %{SOURCE openssh.patch.scpbindir} | %{l_patch} -p0 -b
 
 %build
     #   configure package
