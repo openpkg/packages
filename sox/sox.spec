@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      12.17.7
-Release:      20041221
+Release:      20050216
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  getopt
 PreReq:       getopt
