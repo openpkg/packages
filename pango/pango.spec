@@ -38,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20030610
+Release:      20030612
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.gz
@@ -47,10 +47,10 @@ Patch0:       pango.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021218, X11, glib2 >= %{V_glib_major}, libiconv
-BuildPreReq:  freetype, fontconfig
-PreReq:       OpenPKG, openpkg >= 20021218, X11, glib2 >= %{V_glib_major}, libiconv
-PreReq:       freetype, fontconfig
+BuildPreReq:  OpenPKG, openpkg >= 20021218, X11, glib2 >= %{V_glib_major}
+BuildPreReq:  libiconv, freetype, fontconfig, make
+PreReq:       OpenPKG, openpkg >= 20021218, X11, glib2 >= %{V_glib_major}
+PreReq:       libiconv, freetype, fontconfig
 AutoReq:      no
 AutoReqProv:  no
 
