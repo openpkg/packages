@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      BSD
 Version:      3.0.0
-Release:      20040227
+Release:      20040320
 
 #   list of sources
 Source0:      http://people.freebsd.org/~scop/cvsweb/cvsweb-%{version}.tar.gz
@@ -66,8 +66,12 @@ AutoReqProv:  no
 %build
     %{l_shtool} subst \
         -e 's;#!/usr/bin/perl;#!%{l_prefix}/bin/perl;' \
-        -e 's;/usr/local/etc/cvsweb/cvsweb.conf;!%{l_prefix}/etc/cvsweb/cvsweb.conf;' \
+        -e 's;/usr/local/etc/cvsweb/cvsweb.conf;%{l_prefix}/etc/cvsweb/cvsweb.conf;' \
         cvsweb.cgi
+    %{l_shtool} subst \
+        -e 's;/usr/bin:/usr/local/bin;%{l_prefix}/bin:/bin:/usr/bin;g' \
+        -e 's;/usr/local/etc/apache/mime\.types;%{l_prefix}/etc/apache/mime.types;g' \
+        cvsweb.conf
 
 %install
     rm -rf $RPM_BUILD_ROOT
