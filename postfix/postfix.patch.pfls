@@ -1,13 +1,12 @@
 This patch makes Pflogsumm working with the particular format
 of the OSSP fsl based Postfix logfile.
 
---- pflogsumm.pl.orig	Tue Jun 17 17:59:57 2003
-+++ pflogsumm.pl	Tue Jun 24 11:41:59 2003
-
-@@ -498,8 +498,8 @@
-     s/: \[ID \d+\s+[^\]]+\] /: /o;	# lose "[ID nnnnnn some.thing]" stuff
+--- pflogsumm.pl.orig	2003-11-28 20:01:19.000000000 +0100
++++ pflogsumm.pl	2003-11-28 20:02:28.000000000 +0100
+@@ -516,8 +516,8 @@
      my $logRmdr;
-     ($msgMonStr, $msgDay, $msgTimeStr, $logRmdr) = /^(...)\s+(\d+)\s(..:..:..)\s\S+\s(.+)$/o;
+     next unless((($msgMonStr, $msgDay, $msgHr, $msgMin, $msgSec, $logRmdr) =
+ 	/^(...) +(\d+) (..):(..):(..) \S+ (.+)$/o) == 6);
 -    unless((($cmd, $qid) = $logRmdr =~ m#^(?:vmailer|postfix|$syslogName)/([^\[:]*).*?: ([^:\s]+)#o) == 2 ||
 -           (($cmd, $qid) = $logRmdr =~ m#^((?:vmailer|postfix)(?:-script)?)(?:\[\d+\])?: ([^:\s]+)#o) == 2)
 +    unless((($cmd, $qid) = $logRmdr =~ m#^<[a-z]+>\s+(?:vmailer|postfix|$syslogName)/([^\[:]*).*?: ([^:\s]+)#o) == 2 ||
@@ -15,7 +14,7 @@ of the OSSP fsl based Postfix logfile.
      {
  	#print UNPROCD "$_";
  	next;
-@@ -1324,7 +1324,7 @@
+@@ -1378,7 +1378,7 @@
      }
      my ($t_mday, $t_mon) = (localtime($time))[3,4];
  
@@ -23,4 +22,4 @@ of the OSSP fsl based Postfix logfile.
 +    return sprintf("%s %02d", $monthNames[$t_mon], $t_mday);
  }
  
- # if there's a real domain: uses that.  Otherwise uses the first
+ # if there's a real domain: uses that.  Otherwise uses the IP addr.
