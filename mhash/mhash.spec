@@ -26,11 +26,11 @@
 #   package information
 Name:         mhash
 Summary:      Thread-safe hash library
-URL:          http://mhash.sf.net
-Vendor:       John Doe
+URL:          http://mhash.sf.net/
+Vendor:       Nikos Mavroyanopoulos
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        Misc
+Group:        Cryptography
 License:      LGPL
 Version:      0.8.17
 Release:      20021025
@@ -61,12 +61,14 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
