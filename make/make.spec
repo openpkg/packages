@@ -1,6 +1,6 @@
 ##
 ##  make.spec -- OpenPKG RPM Specification 
-##  Copyright (c) 2000-2002 Cable & Wireless ECRC GmbH
+##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
