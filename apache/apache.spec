@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040401
+Release:      20040414
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -92,6 +92,7 @@ Release:      20040401
 %option       with_mod_fastcgi          no
 %option       with_mod_throttle         no
 %option       with_mod_access_referer   no
+%option       with_mod_owa              no
 %option       with_mod_roaming          no
 %option       with_mod_relocate         no
 %option       with_mod_security         no
@@ -191,6 +192,7 @@ Source15:     http://www.suphp.org/download/suphp-%{V_suphp}.tar.gz
 Source16:     http://osdn.dl.sourceforge.net/sourceforge/modauthmysql/mod_auth_mysql.tgz
 Source17:     http://www.modsecurity.org/download/mod_security-%{V_mod_security}.tar.gz
 Source18:     http://www.nuclearelephant.com/projects/dosevasive/mod_dosevasive.%{V_mod_dosevasive}.tar.gz
+Source19:     http://www.sharemation.com/~dmcmahon/unix_all.tgz
 Source20:     apache.conf
 Source21:     apache.base
 Source22:     apache.vhost
@@ -198,6 +200,7 @@ Source23:     apache.pl
 Source24:     rc.apache
 Source25:     apache.sh
 Patch0:       apache.patch
+Patch1:       apache.patch.modowa
 
 #   build information
 Prefix:       %{l_prefix}
@@ -211,6 +214,10 @@ PreReq:       openssl, mm
 %if "%{with_mod_perl}" == "yes"
 BuildPreReq:  perl
 PreReq:       perl
+%endif
+%if "%{with_mod_owa}" == "yes"
+BuildPreReq:  oracle
+PreReq:       oracle
 %endif
 %if "%{with_mod_php}" == "yes"
 BuildPreReq:  gcc, sed, flex, bison
@@ -502,6 +509,12 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_dosevasive}" == "yes"
     %setup -q -T -D -a 18
+%endif
+%if "%{with_mod_owa}" == "yes"
+    %setup -q -T -D -a 19
+    sed <%{PATCH apache.patch.modowa} \
+        -e "s;@l_oracle_cflags@;`%{l_prefix}/etc/rc --query oracle_cflags`;g" |\
+        %{l_patch} -p0
 %endif
 
 %build
@@ -875,6 +888,15 @@ AutoReqProv:  no
     ) || exit $?
 %endif
 
+    #   optionally prepare mod_owa
+%if "%{with_mod_owa}" == "yes"
+    ( cd modowa
+      mkdir ../apache_%{V_apache}/src/modules/owa/
+      cp src/*.{c,h} src/Makefile.{libdir,tmpl} \
+          ../apache_%{V_apache}/src/modules/owa/
+    ) || exit $?
+%endif
+
     #   optionally prepare mod_relocate
 %if "%{with_mod_relocate}" == "yes"
     ( cd mod_relocate-%{V_mod_relocate}
@@ -947,6 +969,11 @@ AutoReqProv:  no
       cflags="$cflags %{l_cppflags} -DAPACHE1"
       ldflags="$ldflags %{l_ldflags mysql}"
       libs="$libs -lmysqlclient"
+%endif
+%if "%{with_mod_owa}" == "yes"
+      cflags="$cflags `%{l_prefix}/etc/rc --query oracle_cflags`"
+      ldflags="$ldflags `%{l_prefix}/etc/rc --query oracle_ldflags`"
+      libs="$libs `%{l_prefix}/etc/rc --query oracle_libs`"
 %endif
 %if "%{with_gdbm_ndbm}" == "yes"
       cflags="$cflags %{l_cppflags}"
@@ -1038,6 +1065,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_access_referer}" == "yes"
           --activate-module=src/modules/extra/mod_access_referer.o \
+%endif
+%if "%{with_mod_owa}" == "yes"
+          --activate-module=src/modules/owa/libowa.a \
 %endif
 %if "%{with_mod_roaming}" == "yes"
           --activate-module=src/modules/extra/mod_roaming.o \
