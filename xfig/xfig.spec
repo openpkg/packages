@@ -78,7 +78,6 @@ AutoReqProv:  no
         -e 's;^\(#define I18N\)$;XCOMM \1;' \
         -e 's;^XCOMM \(USEINLINE = .*\)$;\1;' \
         Imakefile
-    echo "DESTDIR = \"$RPM_BUILD_ROOT\"" >>Imakefile
     X11BINDIR="`%{l_prefix}/etc/rc --query x11_bindir`"
     export PATH="$PATH:$X11BINDIR"
     $X11BINDIR/xmkmf -a
