@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        SGML
 License:      GPL
-Version:      1.5
-Release:      20040513
+Version:      1.5.1
+Release:      20040519
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/openjade/OpenSP-%{version}.tar.gz
