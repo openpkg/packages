@@ -102,7 +102,8 @@ AutoReqProv:  no
     )
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/petidomo/*'
+        '%config %{l_prefix}/etc/petidomo/*' \
+        '%attr(6755,%{l_fsusr},%{l_fsgrp}) %{l_prefix}/bin/petidomo'
 
 %files -f files
 
