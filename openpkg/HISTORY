@@ -2,6 +2,9 @@
 2004
 ====
 
+20040130 add support to RPM for new "%track" section which will become the new vcheck(1) source
+20040130 add support to RPM for new "%test" section which will allow run-time testing
+20040130 add support to RPM for new "Class" header which will become the new package class source 
 20040127 fix typos and remove trailing whitespaces from source files
 20040124 add parallel build support in %{l_mflags} for HP/UX
 20040123 adjust copyright year in all messages to cover new year 2004

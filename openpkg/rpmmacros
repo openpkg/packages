@@ -256,6 +256,7 @@
 %l_bison                 %{l_tool_locate bison    bison}
 %l_perl                  %{l_tool_locate perl     perl}
 %l_xmkmf                 %{l_tool_locate xmkmf    xmkmf}
+%l_vcheck                %{l_tool_locate vcheck   vcheck}
 
 #   tool options
 %l_mflags(O)             %(%{l_sane_env}; %{l_rpmtool} mflags %{-O:-O} %{l_make})
@@ -391,4 +392,29 @@ export RPM_BUILD_ROOT}\
 umask 022\
 %{verbose:set -x}%{!verbose:exec >/dev/null}\
 cd %{u2p:%{_builddir}}
+
+#   special %track section support
+%__spec_track_template VCFILE="%{_tmppath}/%{name}-%{version}-%{release}.vc"\
+rm -f $VCFILE\
+set -o noclobber\
+sed -e 's;^ *#.*$;;' -e 's;^    ;;' >$VCFILE <<'EOF'\
+%{nil}
+%__spec_track_post EOF\
+if [ ".%{?___track_dump}" = .yes ]; then\
+    cat $VCFILE\
+else\
+    if [ ! -f "%{l_vcheck}" ]; then\
+        echo "rpm:ERROR: Vendor source tracking functionality currently not available because"\
+        echo "rpm:ERROR: URL tracking tool vcheck(1) not found under \\"%{l_vcheck}\\"."\
+        echo "rpm:ERROR: You have to install the OpenPKG \\"vcheck\\" package first or set"\
+        echo "rpm:ERROR: the RPM macro \\"%%{l_vcheck}\\" to the path of your vcheck(1) tool."\
+        exit 0\
+    fi\
+    ( echo "config = {"\
+      echo "}"\
+    ) >>$VCFILE\
+    %{l_vcheck} -v -f $VCFILE || true\
+fi\
+rm -f $VCFILE\
+%{nil}
 

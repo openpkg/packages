@@ -76,6 +76,15 @@ rpm exec --db-fixate  rpmdb --fixate \
 rpm alias --db-private --define "_rpmdb_private yes" \
     --POPTdesc=$"operate RPM database in Berkeley-DB DB_PRIVATE mode"
 
+#   RPM extension: "rpm --track"
+rpm alias --track -bt \
+    --POPTdesc=$"run package vendor source tracking script (%track)"
+
+#   RPM extension: "rpm --test"
+rpm alias --test -q --qf '%{TEST}\n' \
+    --pipe "grep -v \(none\) | /openpkg-dev/lib/openpkg/bash" \
+    --POPTdesc=$"run package run-time test script (%test)"
+
 #   RPM adjustment: "rpm --setperms ..."
 rpm alias --setperms -q --qf \
     '[\[ -L %{FILENAMES:shescape} \] || chmod %7.7{FILEMODES:octal} %{FILENAMES:shescape}\n]' \
@@ -91,16 +100,16 @@ rpm alias --setugids -q --qf \
 #   RPM adjustment: improved and cleaned up "rpm -i/--info"
 rpmq alias --info --qf '\
 Name:     %-25{NAME} Source RPM:   %{SOURCERPM}\n\
-Version:  %-25{VERSION} Build Host:   %{BUILDHOST}\n\
-Release:  %-25{RELEASE} Build System: %{ARCH}-%{OS}\n\
-Group:    %-25{GROUP} Build Time:   %{BUILDTIME:date}\n\
+Version:  %-25{VERSION} Signature:    %|DSAHEADER?{dsa:%{DSAHEADER:pgpsig}}:{%|RSAHEADER?{rsa:%{RSAHEADER:pgpsig}}:{%|SIGGPG?{gpg:%{SIGGPG:pgpsig}}:{%|SIGPGP?{pgp:%{SIGPGP:pgpsig}}:{%|SIGMD5?{md5:%{SIGMD5}}:{(none)}|}|}|}|}|\n\
+Release:  %-25{RELEASE} Build Host:   %{BUILDHOST}\n\
+Group:    %-25{GROUP} Build System: %{ARCH}-%{OS}\n\
+Class:    %-25{CLASS} Build Time:   %{BUILDTIME:date}\n\
 Distrib:  %-25{DISTRIBUTION} Install Time: %|INSTALLTIME?{%{INSTALLTIME:date}}:{(not installed)}|\n\
-Packager: %-25{PACKAGER} Install Size: %{SIZE} bytes\n\
-Vendor:   %-25{VENDOR} Relocations:  %|PREFIXES?{[%{PREFIXES}]}:{(not relocateable)}|\n\
-License:  %-25{LICENSE} Signature:    %|DSAHEADER?{%{DSAHEADER:pgpsig}}:{%|RSAHEADER?{%{RSAHEADER:pgpsig}}:{%|SIGGPG?{%{SIGGPG:pgpsig}}:{%|SIGPGP?{%{SIGPGP:pgpsig}}:{(none)}|}|}|}|\n\
-Summary:\n\
-    %{SUMMARY}\n\
-    %{URL}\n\
+License:  %-25{LICENSE} Install Size: %{SIZE} bytes\n\
+Packager: %-25{PACKAGER} Relocations:  %|PREFIXES?{[%{PREFIXES} ]}:{(not relocateable)}|\n\
+Vendor:   %{VENDOR}\n\
+Summary:  %{SUMMARY}\n\
+URL:      %{URL}\n\
 Description:\n%{DESCRIPTION}\n\
 %|PROVIDENAME?{Provides:\n\
 [    %{PROVIDENAME} %|PROVIDEFLAGS?{%{PROVIDEFLAGS:depflags} %{PROVIDEVERSION}}:{}|\n]}:{}|\
