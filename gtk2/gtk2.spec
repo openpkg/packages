@@ -28,7 +28,7 @@
 %define       V_gtk_major   2.6
 %define       V_glib_major  2.6
 %define       V_pango_major 1.8
-%define       V_atk_major   1.6
+%define       V_atk_major   1.9
 
 #   package information
 Name:         gtk2
@@ -68,9 +68,9 @@ AutoReqProv:  no
     prog gtk2 = {
         version   = %{version}
         url       = ftp://ftp.gtk.org/pub/gtk/
-        regex     = (v2\.[246])
+        regex     = (v2\.[2468])
         url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
-        regex     = gtk\+-(__VER__)\.tar\.gz
+        regex     = gtk\+-(__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
