@@ -105,7 +105,7 @@ Conflicts:    perl
     %{l_make} %{l_mflags} -f Makefile install
 
     #   install Perl versions of system header files
-    ( cd /usr/include 
+    ( cd /usr/include
       eval `$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installsitearch`
       echo *.h sys/*.h |\
       xargs $RPM_BUILD_ROOT%{l_prefix}/bin/h2ph \

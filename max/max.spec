@@ -25,7 +25,7 @@
 
 #   package information
 Name:         max
-Summary:      Attributation Analyzer Generator 
+Summary:      Attributation Analyzer Generator
 URL:          http://www2.informatik.tu-muenchen.de/forschung/logpu/logpu.html
 Vendor:       TU München
 Packager:     The OpenPKG Project

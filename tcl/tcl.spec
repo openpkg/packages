@@ -62,7 +62,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    The Tool Command Language (TCL), optionally including the 
+    The Tool Command Language (TCL), optionally including the
     popular TCL Widget Toolkit (Tk).
 
     Options: with_x11=%{with_x11}

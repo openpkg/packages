@@ -70,7 +70,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     ( cd src
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT 
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     )
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnats
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

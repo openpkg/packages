@@ -85,7 +85,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    
+
     #   pre-create installation area
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
@@ -107,7 +107,7 @@ AutoReqProv:  no
         doc/minirc.dfl $RPM_BUILD_ROOT%{l_prefix}/etc/minicom/
 
     #   determine installation files
-    attr="4755,uucp,%{l_mgrp}" 
+    attr="4755,uucp,%{l_mgrp}"
     case "%{l_target}" in
         *-freebsd* ) attr="6755,uucp,dialer" ;;
         *-linux*   ) attr="2755,%{l_musr},`ls -l /dev/ttyS0 | awk '{print $4;}'`" ;;

@@ -25,8 +25,8 @@
 
 #   package information
 Name:         llgen
-Summary:      Extended LL(1) Parser Generator 
-URL:          http://www.cs.vu.nl/~ceriel/LLgen.html          
+Summary:      Extended LL(1) Parser Generator
+URL:          http://www.cs.vu.nl/~ceriel/LLgen.html
 Vendor:       Ceriel Jacobs
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]

@@ -54,7 +54,7 @@ AutoReqProv:  no
     control sequences to WEB's 27. The noweb manual is only 3 pages; an
     additional page explains how to customize its LaTeX output. Noweb
     works ``out of the box'' with any programming language, and supports
-    TeX, LaTeX, HTML, and troff back ends. 
+    TeX, LaTeX, HTML, and troff back ends.
 
 %prep
     %setup -q -c

@@ -72,7 +72,7 @@ AutoReqProv:  no
     The GNU Compiler Collection (GCC) provides a standard conforming and
     highly portable ISO C and ISO C++ compiler.
 
-    Options: 
+    Options:
     --define 'with_cxx %{with_cxx}' \
     --define 'with_optimize %{with_optimize}' \
     --define 'with_binutils %{with_binutils}' \

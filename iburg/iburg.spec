@@ -58,7 +58,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
-        LDFLAGS="" 
+        LDFLAGS=""
 
 %install
     rm -rf $RPM_BUILD_ROOT

@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %build
     chmod u+w src/conf.sh
-    %{l_shtool} subst -e 's/\(.*superuser permissions.*\)/\1; : \\/' src/conf.sh 
+    %{l_shtool} subst -e 's/\(.*superuser permissions.*\)/\1; : \\/' src/conf.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \

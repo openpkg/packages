@@ -29,7 +29,7 @@
 
 #   package information
 Name:         rdp
-Summary:      LL(1) Recursive Descent Parser Generator 
+Summary:      LL(1) Recursive Descent Parser Generator
 URL:          http://www.dcs.rhbnc.ac.uk/research/languages/projects/rdp.shtml
 Vendor:       Dr Adrian Johnstone
 Packager:     The OpenPKG Project

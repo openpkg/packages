@@ -110,7 +110,7 @@ AutoReqProv:  no
         --without-wc-funcs \
         --disable-nls \
         $options
-    
+
     #   perform standard build procedure
     %{l_make} %{l_mflags}
 

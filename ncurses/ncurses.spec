@@ -70,7 +70,7 @@ AutoReqProv:  no
           -e 's;gzip -dc;%{l_gzip} -dc;' \
           -e 's;patch -p1;%{l_patch} -p1;' \
           patchbase.sh
-      sh patchbase.sh 
+      sh patchbase.sh
     )
     for patch in %{PATCH1} %{PATCH2} %{PATCH3} %{PATCH4}; do
         %{l_gzip} -d -c $patch | %{l_patch} -p1 || true

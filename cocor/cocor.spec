@@ -41,7 +41,7 @@ Release:      20020717
 
 #   list of sources
 Source0:      ftp://cs.ru.ac.za/pub/coco/cocorc%{V_real}.tgz
-Source1:      ftp://cs.ru.ac.za/pub/coco/Coco.Paper.ps.Z   
+Source1:      ftp://cs.ru.ac.za/pub/coco/Coco.Paper.ps.Z
 Source2:      ftp://cs.ru.ac.za/pub/coco/Coco.Report.ps.Z
 Source3:      cocor.sh
 
