@@ -905,3 +905,22 @@ Index: system.h
          return rcsid(p = id); \
  }
  #endif
+
++---------------------------------------------------------------------------
+| Remove GCC'ism.
++---------------------------------------------------------------------------
+Index: build/rpmfile.h
+--- build/rpmfile.h	24 Jan 2003 19:41:56 -0000	1.1.1.1
++++ build/rpmfile.h	15 Oct 2003 19:23:55 -0000
+@@ -95,7 +95,11 @@
+ 	} value;		/* either number or string */
+ 	uint32_t mask;	/* mask before comparison with value */
+ 	char desc[MAXDESC];	/* description */
++#if defined(__GNUC__)
+ } __attribute__((__packed__));
++#else
++};
++#endif
+ 
+ #define BIT(A)   (1 << (A))
+ #define STRING_IGNORE_LOWERCASE		BIT(0)
