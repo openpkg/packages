@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      5.22
-Release:      20031022
+Release:      20031216
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, perl, perl-mail >= 20030814
-PreReq:       OpenPKG, openpkg >= 20030717, perl, perl-mail >= 20030814
+BuildPreReq:  OpenPKG, openpkg >= 20030717, perl, perl-mail >= 20030814, perl-sys >= 20031216
+PreReq:       OpenPKG, openpkg >= 20030717, perl, perl-mail >= 20030814, perl-sys >= 20031216
 AutoReq:      no
 AutoReqProv:  no
 
