@@ -29,11 +29,11 @@ Summary:      SMB/CIFS Server
 URL:          http://www.samba.org/
 Vendor:       Andrew Tridgell
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      GPL
 Version:      3.0.0
-Release:      20030929
+Release:      20031014
 
 #   package options
 %option       with_pam  no
