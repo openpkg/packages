@@ -30,11 +30,11 @@ URL:          http://www.amanda.org/
 Vendor:       University of Maryland at College Park
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        System
 License:      BSD-style
 Version:      2.4.4p3
-Release:      20040623
+Release:      20041011
 
 #   package options
 %option       with_server      no
@@ -51,7 +51,7 @@ Source5:      xinetd.amidxtape
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, tar, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, tar, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, tar, xinetd
 AutoReq:      no
 AutoReqProv:  no
