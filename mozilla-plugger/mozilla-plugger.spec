@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.5.0
-Release:      20040207
+Version:      1.5.1
+Release:      20040226
 
 #   list of sources
 Source0:      http://mozdev.mirrors.nyphp.org/mozplugger/mozplugger-%{version}.tar.gz
