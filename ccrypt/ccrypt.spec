@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch0 -p0
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
