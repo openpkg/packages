@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
-Version:      4.2a
-Release:      20020206
+Version:      4.3
+Release:      20020718
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/readline/readline-%{version}.tar.gz
