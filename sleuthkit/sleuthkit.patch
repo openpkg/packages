@@ -1,7 +1,7 @@
 Index: Makefile
 --- Makefile.orig	2004-04-20 21:57:10.000000000 +0200
 +++ Makefile	2004-06-18 10:14:40.253031000 +0200
-@@ -14,11 +14,11 @@
+@@ -14,12 +14,12 @@
  compile-static: no-perl-static mactime sorter file test
  
  no-perl:
@@ -10,26 +10,16 @@ Index: Makefile
 -	cd src/fstools; make "CC=$(CC)" MAKELEVEL=
 -	cd src/mmtools; make "CC=$(CC)" MAKELEVEL=
 -	cd src/srchtools; make "CC=$(CC)" MAKELEVEL=
+-	cd src/disktools; make "CC=$(CC)" MAKELEVEL=
 +	cd src/misc; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
 +	cd src/hashtools; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
 +	cd src/fstools; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
 +	cd src/mmtools; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
 +	cd src/srchtools; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/disktools; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
  
  no-perl-static:
  	cd src/misc; make "CC=$(CC)" OPT=-static MAKELEVEL=
-Index: src/fstools/ntfs.c
---- src/fstools/ntfs.c.orig	2004-05-08 21:48:09.000000000 +0200
-+++ src/fstools/ntfs.c	2004-06-18 10:25:58.526356000 +0200
-@@ -752,7 +752,7 @@
- 			((int)attr <= ((int)attrseq + len)) && 
- 			(getu32(fs, attr->len) > 0 &&
- 			(getu32(fs, attr->type) != 0xffffffff));
--	        (int)attr += getu32(fs, attr->len)) 
-+	        *((int *)attr) += getu32(fs, attr->len)) 
- 	{
- 		/* Get the type of this attribute */
- 		u_int32_t	type = getu32(fs, attr->type);
 Index: src/mmtools/mm_tools.h
 --- src/mmtools/mm_tools.h.orig	2004-07-30 07:22:58 +0200
 +++ src/mmtools/mm_tools.h	2004-08-02 10:42:54 +0200
