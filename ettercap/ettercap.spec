@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      0.7.1
-Release:      20041006
+Version:      0.7.2
+Release:      20041222
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/ettercap/ettercap-NG-%{version}.tar.gz
@@ -50,10 +50,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-     Ettercap is a multipurpose sniffer/interceptor/logger for switched
-     LANs. It supports active and passive dissection of many protocols
-     (even ciphered ones) and includes many feature for network and host
-     analysis.
+    Ettercap is a multipurpose sniffer/interceptor/logger for switched
+    LANs. It supports active and passive dissection of many protocols
+    (even ciphered ones) and includes many feature for network and host
+    analysis.
 
 %track
     prog ettercap = {
