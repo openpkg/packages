@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      BSD
-Version:      10.7
-Release:      20040513
+Version:      10.8
+Release:      20040629
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/nail/nail-%{version}.tar.bz2
@@ -68,30 +68,34 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --with-rcfile=%{l_prefix}/etc/nail/nailrc \
-        --with-sendmail=%{l_prefix}/sbin/sendmail \
-        --with-openssl \
-        --enable-all-chars \
-        --disable-nls
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} \
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}" \
+        CPPFLAGS="%{l_cppflags}" \
+        LDFLAGS="%{l_ldflags}" \
+        PREFIX=%{l_prefix} \
+        MANDIR='$(PREFIX)/man' \
+        SYSCONFDIR=%{l_prefix}/etc/nail \
+        SENDMAIL=%{l_prefix}/sbin/sendmail \
+        UCBINSTALL="%{l_shtool} install -c"
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
-        DESTDIR=$RPM_BUILD_ROOT \
-        AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    ln $RPM_BUILD_ROOT%{l_prefix}/bin/nail \
-       $RPM_BUILD_ROOT%{l_prefix}/bin/mail
-    ln $RPM_BUILD_ROOT%{l_prefix}/man/man1/nail.1 \
-       $RPM_BUILD_ROOT%{l_prefix}/man/man1/mail.1
+        PREFIX=%{l_prefix} \
+        MANDIR='$(PREFIX)/man' \
+        SYSCONFDIR=%{l_prefix}/etc/nail \
+        SENDMAIL=%{l_prefix}/sbin/sendmail \
+        UCBINSTALL="%{l_shtool} install -c" \
+        DESTDIR=$RPM_BUILD_ROOT
+    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/nail \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/mail
+    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man1/nail.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/mail.1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/nail/nail.rc'
 
 %files -f files
 
