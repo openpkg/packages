@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_espgs      7.05.6
+%define       V_espgs      7.07.1
 %define       V_fonts      6.0
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      %{V_espgs}
-Release:      20030808
+Release:      20031010
 
 #   package options
 %option       with_cups no
@@ -46,6 +46,7 @@ Release:      20030808
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/espgs/espgs-%{V_espgs}-source.tar.bz2
 Source1:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/gnu/fonts/gnu-gs-fonts-std-%{V_fonts}.tar.gz
 Source2:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/gnu/fonts/gnu-gs-fonts-other-%{V_fonts}.tar.gz
+Patch0:       ghostscript-esp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,6 +73,7 @@ AutoReqProv:  no
     %setup0 -q -n espgs-%{V_espgs}
     %setup1 -q -n espgs-%{V_espgs} -T -D -a 1
     %setup2 -q -n espgs-%{V_espgs} -T -D -a 2
+    %patch0 -p0
 
 %build
     CUPSCONFIG="%{l_prefix}/bin/cups-config" \
