@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major  8.0
-%define       V_minor  206
+%define       V_minor  208
 
 #   package information
 Name:         kermit
@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Communication
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20021031
+Release:      20030312
 
 #   list of sources
 Source0:      ftp://kermit.columbia.edu/kermit/archives/cku%{V_minor}.tar.gz
