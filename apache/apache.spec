@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030218
+Release:      20030228
 
 #   package options (suexec related)
 %option       with_suexec             yes
@@ -455,6 +455,8 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_mysql}" == "yes"
           --with-mysql=%{l_prefix} \
+%else
+          --without-mysql \
 %endif
 %if "%{with_mod_php_gd}" == "yes"
           --with-gd=%{l_prefix} \
@@ -582,6 +584,8 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php3_mysql}" == "yes"
           --with-mysql=%{l_prefix} \
+%else
+          --without-mysql \
 %endif
 %if "%{with_mod_php3_zlib}" == "yes"
           --with-zlib=%{l_prefix} \
