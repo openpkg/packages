@@ -26,7 +26,7 @@
 #   package versions
 %define       V_postfix      2.0.16
 %define       V_tls          0.8.16-2.0.16-0.9.7b
-%define       V_pflogsumm    1.0.16
+%define       V_pflogsumm    1.0.17
 %define       V_whoson       2.0.0.2
 
 #   package information
@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20031128
+Release:      20031130
 
 #   package options
 %option       with_fsl       yes
