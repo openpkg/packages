@@ -27,7 +27,7 @@
 Name:         bogofilter
 Summary:      Bayesian Mail Filter
 URL:          http://www.bogofilter.org/
-Vendor:       Eric S. Raymond et al
+Vendor:       Eric S. Raymond et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Text

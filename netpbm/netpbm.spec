@@ -27,7 +27,7 @@
 Name:         netpbm
 Summary:      Graphic Image Conversion Tool
 URL:          http://netpbm.sourceforge.net/
-Vendor:       Bryan Henderson et al
+Vendor:       Bryan Henderson et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Graphics

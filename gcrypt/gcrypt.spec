@@ -27,7 +27,7 @@
 Name:         gcrypt
 Summary:      Cryptography Library
 URL:          ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/
-Vendor:       Werner Koch et al
+Vendor:       Werner Koch et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Cryptography

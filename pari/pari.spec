@@ -31,7 +31,7 @@
 Name:         pari
 Summary:      GP/PARI number-theory library
 URL:          http://www.parigp-home.de/
-Vendor:       Henri Cohen et al
+Vendor:       Henri Cohen et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Algorithm

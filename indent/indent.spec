@@ -27,7 +27,7 @@
 Name:         indent
 Summary:      C/C++ Source Code Re-Formatting
 URL:          http://home.hccnet.nl/d.ingamells/beautify.html
-Vendor:       UCB, FSF et al
+Vendor:       UCB, FSF et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language

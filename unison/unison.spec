@@ -27,7 +27,7 @@
 Name:         unison
 Summary:      File Synchronizer
 URL:          http://www.cis.upenn.edu/~bcpierce/unison/
-Vendor:       Benjamin Pierce et al
+Vendor:       Benjamin Pierce et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network

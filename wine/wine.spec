@@ -27,7 +27,7 @@
 Name:         wine
 Summary:      Wine Is Not an Emulator (WINE)
 URL:          http://www.wine.org/
-Vendor:       Bob Amstadt, Alexandre Julliard et al
+Vendor:       Bob Amstadt, Alexandre Julliard et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        X11
