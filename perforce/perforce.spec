@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Commercial
 Version:      2003.1
-Release:      20030710
+Release:      20030715
 
 #   list of sources
 Source0:      perforce-%{version}.tar.bz2
@@ -113,6 +113,7 @@ AutoReqProv:  no
     )
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_susr@;%{l_susr};g' \
         -e 's;@l_rusr@;%{l_rusr};g' \
         -e 's;@l_rgrp@;%{l_rgrp};g' \
         %{SOURCE rc.perforce} \
