@@ -25,7 +25,7 @@
 
 #   package information
 Name:         xml2rfc
-Summary:      RFC XML Source to RFC NROFF/HTML Output Rendering
+Summary:      Request For Comment (RFC) Authoring with XML
 URL:          http://xml.resource.org/
 Vendor:       Marshall T. Rose
 Packager:     The OpenPKG Project
