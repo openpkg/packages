@@ -20,3 +20,12 @@ Index: configure
       if test x${LIBGCRYPT_CONFIG+set} != xset ; then
          LIBGCRYPT_CONFIG=$libgcrypt_config_prefix/bin/libgcrypt-config
       fi
+@@ -19091,7 +19090,7 @@
+ done
+ 
+ 
+-LIBOPENCDK_LIBS="$LIBS -L${libdir} -lopencdk $LIBGCRYPT_LIBS"
++LIBOPENCDK_LIBS="-L${libdir} -lopencdk $LIBGCRYPT_LIBS $LIBS"
+ LIBOPENCDK_CFLAGS="$LIBGCRYPT_CFLAGS -I${includedir}"
+ 
+ 
