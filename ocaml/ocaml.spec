@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Language
 License:      LGPL+QPL
-Version:      3.04
-Release:      20020623
+Version:      3.05
+Release:      20020731
 
 #   list of sources
 Source0:      ftp://ftp.inria.fr/lang/caml-light/ocaml-%{version}.tar.gz
