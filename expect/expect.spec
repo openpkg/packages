@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_expect_tar}
-Release:      20050208
+Release:      20050304
 
 #   list of sources
 Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz
@@ -58,7 +58,7 @@ Source1:      ftp://ftp.scriptics.com/pub/tcl/tcl8_4/tcl%{V_tcl}-src.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, tcl = %{V_tcl}
-PreReq:       OpenPKG, openpkg >= 20040130, tcl = %{V_tcl}
+PreReq:       OpenPKG, openpkg >= 20040130, tcl >= %{V_tcl}
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,7 +75,6 @@ AutoReqProv:  no
         regex     = expect-(__VER__)\.tar\.gz
     }
     prog expect:tcl = {
-        comment   = "tho:19.11.04: wait for final 8.4.8"
         version   = %{V_tcl}
         url       = ftp://ftp.scriptics.com/pub/tcl/tcl8_4/
         regex     = tcl(__VER__)-src\.tar\.gz
