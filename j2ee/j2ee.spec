@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030108
+Release:      20030117
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdkee-%{V_sunjava}-solsparc.sh
@@ -89,7 +89,7 @@ AutoReqProv:  no
     ( umask 022
       cd $RPM_BUILD_ROOT%{l_prefix}/libexec
       case "%{l_target}" in
-          ix86-freebsd4* )
+          ix86-freebsd[45]* )
               %{l_gzip} -d -c %{SOURCE j2sdkee-%{V_sunjava}-linux.tar.gz} |\
                   %{l_tar} xf -
               mv j2sdkee%{V_filesys} %{name}
