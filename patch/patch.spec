@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
-Version:      2.5.4
-Release:      20020206
+Version:      2.5.8
+Release:      20030113
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/patch/patch-%{version}.tar.gz
+Source0:      ftp://alpha.gnu.org/gnu/patch/patch-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +61,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
         --disable-largefile
     %{l_make} %{l_mflags -O}
