@@ -33,10 +33,11 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.6.1
-Release:      20020510
+Release:      20020519
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/%{name}-%{version}.tar.gz
+Patch0:       perl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,6 +55,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q 
+    %patch0 -p0
     chmod -R u+w .
     #   Support both "ld: Software Generation Utilities" and "ld:
     #   Solaris Link Editors" in the internal outputs of the Solaris
