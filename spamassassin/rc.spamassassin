@@ -7,7 +7,6 @@
     spamassassin_enable="$openpkg_rc_def"
     spamassassin_iface="127.0.0.1"
     spamassassin_port="783"
-    spamassassin_enable="$openpkg_rc_def"
     spamassassin_log_prolog="true"
     spamassassin_log_epilog="true"
     spamassassin_log_numfiles="10"
