@@ -1,0 +1,12 @@
+Index: crm_var_hash_table.c
+--- crm_var_hash_table.c.orig	2004-08-16 03:17:10 +0200
++++ crm_var_hash_table.c	2004-08-16 20:38:16 +0200
+@@ -677,7 +677,7 @@
+ 		      crm_compress_tdw_section (oldtext, newend, oldend)
+ 		      + crm_compress_tdw_section(oldtext, oldstart, newstart));
+ 	    }
+-	end_of_tests:
++	end_of_tests: break;
+ 	};
+     };
+   //

@@ -24,9 +24,9 @@
 ##
 
 #   package version
-%define       V_dist 20040627
-%define       V_opkg 20040627
-%define       V_name BlameSeifkes
+%define       V_dist 20040815
+%define       V_opkg 20040815
+%define       V_name BlameClockworkOrange
 
 #   package information
 Name:         crm114
@@ -39,10 +39,11 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040628
+Release:      20040816
 
 #   list of sources
-Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}-%{V_name}.src.tar.gz
+Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.%{V_name}.src.tar.gz
+Patch0:       crm114.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,13 +65,14 @@ AutoReqProv:  no
 
 %track
     prog crm114 = {
-        version   = %{V_dist}-%{V_name}
+        version   = %{V_dist}.%{V_name}
         url       = http://crm114.sourceforge.net/
-        regex     = crm114-(__VER__(-[^.]+)?)\.src\.tar\.gz
+        regex     = crm114-(__VER__([-\.][^.]+)?)\.src\.tar\.gz
     }
 
 %prep
-    %setup -q -n crm114-%{V_dist}-%{V_name}.src
+    %setup -q -n crm114-%{V_dist}.%{V_name}.src
+    %patch -p0
 
 %build
     %{l_shtool} subst \
