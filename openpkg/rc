@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash --noprofile
 ##
-##  @l_prefix@/etc/rc -- Run-Command Handling for OpenPKG Hierarchy
+##  rc -- OpenPKG Run-Command Processor
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>
@@ -24,20 +24,36 @@
 ##  SUCH DAMAGE.
 ##
 
-#   provide hook for "openpkg-rc" package which contains the
-#   new OSSP rc implementation as a replacement for this script.
-if [ -f @l_prefix@/lib/openpkg/rcng ]; then
-    exec @l_prefix@/lib/openpkg/rcng ${1+"$@"}
-fi
+##
+##  configuration
+##
 
 #   program name, version and date
 progname="rc"
 progvers="1.2.0"
 progdate="16-Jul-2003"
 
+#   path to OpenPKG instance
+prefix="@l_prefix@"
+
+#   path to GNU bash and GNU shtool
+bash="$prefix/lib/openpkg/bash"
+shtool="$prefix/lib/openpkg/shtool"
+
+#   path to rc.d, rc.conf and rc.func
+rcdir="$prefix/etc/rc.d"
+rcconf="$prefix/etc/rc.conf"
+rcfunc="$prefix/etc/rc.func"
+
 #   helper variables
 NL="
 "
+
+#   provide hook for "openpkg-rc" package which contains the
+#   new OSSP rc implementation as a replacement for this script.
+if [ -f "$prefix/lib/openpkg/rcng" ]; then
+    exec "$prefix/lib/openpkg/rcng" ${1+"$@"}
+fi
 
 ##
 ##  command line option parsing
@@ -52,13 +68,12 @@ print=0
 eval=0
 config=0
 query=0
-rcdir="@l_prefix@/etc/rc.d"
 
 #   iterate over argument line
 while [ $# -gt 0 ]; do
     opt=$1
     case $opt in
-        -*=*) arg=`echo "$opt" | sed 's/^[-_a-zA-Z0-9]*=//'` ;;
+        -*=*) arg=${opt/-*=/} ;;
            *) arg='' ;;
     esac
     case $opt in
@@ -70,7 +85,6 @@ while [ $# -gt 0 ]; do
         -e|--eval    ) eval=1        ;;
         -c|--config  ) config=1      ;;
         -q|--query   ) query=1       ;;
-        --rcdir=*    ) rcdir=$arg    ;;
         -*           ) help="Invalid option \`$opt'"; break ;;
         *            ) break         ;;
     esac
@@ -106,25 +120,18 @@ if [ $silent -eq $verbose ]; then
     fi
 fi
 
-#   determine path to rc.conf and rc.func
-rcconf="`echo $rcdir | sed -e 's;/rc.d$;/rc.conf;'`"
-rcfunc="`echo $rcdir | sed -e 's;/rc.d$;/rc.func;'`"
-
-#   path to GNU Bash
-bash="@l_prefix@/lib/openpkg/bash"
-
 #   extend run-time environment with local OpenPKG tools (shtool, rpmtool, etc)
 PATH_ORIG="$PATH"
-PATH="@l_prefix@/bin:$PATH"
-PATH="@l_prefix@/sbin:$PATH"
-PATH="@l_prefix@/lib/openpkg:$PATH"
+PATH="$prefix/bin:$PATH"
+PATH="$prefix/sbin:$PATH"
+PATH="$prefix/lib/openpkg:$PATH"
 
 #   establish secure temporary directory
 i=0
 while [ $i -lt 10 ]; do
    tmpdir="${TMPDIR:-/tmp}/rc-`date '+%Y%m%d%H%M%S'`-$$"
    (umask 022; mkdir $tmpdir >/dev/null 2>&1) && break
-   i=`expr $i + 1`
+   i=$(($i + 1))
    sleep 1
 done
 if [ $i -eq 10 ]; then
@@ -191,8 +198,8 @@ if [ ".$config" = .1 ]; then
     #   determine how to print in bold mode in case output
     #   is connected to a terminal device
     if [ -t 1 ]; then
-        begin_bold=`@l_prefix@/lib/openpkg/shtool echo -e '%B'`
-        end_bold=`@l_prefix@/lib/openpkg/shtool echo -e '%b'`
+        begin_bold=`$shtool echo -e '%B'`
+        end_bold=`$shtool echo -e '%b'`
     else
         begin_bold=""
         end_bold=""
@@ -213,8 +220,7 @@ if [ ".$config" = .1 ]; then
             begin=""
             end=""
         fi
-        echo dummy | awk '{ printf("%s%-24s %-25s %s %-25s%s\n", begin, var, val, tag, def, end); }' \
-            begin="$begin" var="$var" tag="$tag" val="\"$val\"" def="\"$def\"" end="$end"
+        printf "%s%-24s %-25s %s %-25s%s\n" "$begin" "$var" "\"$val\"" "$tag" "\"$def\"" "$end"
     done
 
     #   stop processing immediately
@@ -230,7 +236,7 @@ if [ $# -lt 2 ]; then
     echo "openpkg:rc:ERROR: no command(s) specified for package" 1>&2
     exit 1
 fi
-scripts=`echo "$1" | sed -e 's;^.*rc\.;;'`
+scripts="${1/*rc./}"
 shift
 isall=0
 if [ ".$scripts" = ".all" ]; then
@@ -282,39 +288,39 @@ for cmd in $cmds; do
         enable=yes
 
         #   check for upgraded package with unresolved configuration file conflicts
-        if [ -d @l_prefix@/etc/$s_name ]; then
-            if [ ".`find @l_prefix@/etc/$s_name -print 2>/dev/null | egrep '.*\.rpm(new|orig|save)$'`" != . ]; then
+        if [ -d "$prefix/etc/$s_name" -a ".$eval" != .1 ]; then
+            if [ ".`find $prefix/etc/$s_name -print 2>/dev/null | egrep '.*\.rpm(new|orig|save)$'`" != . ]; then
                 echo "openpkg:rc:WARNING: package \"$s_name\" has unresolved configuration file conflicts" 1>&2
-                echo "openpkg:rc:WARNING: indicated by \"*.rpm(new|orig|save)\" files in \"@l_prefix@/etc/$s_name\"" 1>&2
+                echo "openpkg:rc:WARNING: indicated by \"*.rpm(new|orig|save)\" files in \"$prefix/etc/$s_name\"" 1>&2
             fi
         fi
 
         #   parse global script options
         #   (currently unused in OpenPKG)
-        shebangline=`head -1 $rcdir/rc.$s_name | grep "^#!rc"`
-        if [ ".$shebangline" != . ]; then
-            shebangopts=`echo "$shebangline" | sed -e "s;^#!rc *;;"`
-            set -- $shebangopts;
-            prev=''
-            for opt
-            do
-                if [ ".$prev" != . ]; then
-                    opt="$prev$opt"
-                    prev=''
-                fi
-                case $opt in
-                    -*=*       ) arg=`echo "$opt" | sed 's/^[-_a-zA-Z0-9]*=//'` ;;
-                    -[a-zA-Z]* ) arg=`echo "$opt" | sed 's/^-[a-zA-Z0-9]//'`    ;;
-                              *) arg='' ;;
-                esac
-                case $opt in
-                    -e|--enable  ) enable=yes ;;
-                    -d|--disable ) enable=no  ;;
-                    *            ) echo "openpkg:rc:WARNING: invalid global option \"$opt\" in \"$rcdir/rc.$s_name:#!rc\""; break ;;
-                esac
-                shift
-            done
-        fi
+        #shebangline=`head -1 $rcdir/rc.$s_name | grep "^#!rc"`
+        #if [ ".$shebangline" != . ]; then
+        #    shebangopts=`echo "$shebangline" | sed -e "s;^#!rc *;;"`
+        #    set -- $shebangopts;
+        #    prev=''
+        #    for opt
+        #    do
+        #        if [ ".$prev" != . ]; then
+        #            opt="$prev$opt"
+        #            prev=''
+        #        fi
+        #        case $opt in
+        #            -*=*       ) arg=`echo "$opt" | sed 's/^[-_a-zA-Z0-9]*=//'` ;;
+        #            -[a-zA-Z]* ) arg=`echo "$opt" | sed 's/^-[a-zA-Z0-9]//'`    ;;
+        #                      *) arg='' ;;
+        #        esac
+        #        case $opt in
+        #            -e|--enable  ) enable=yes ;;
+        #            -d|--disable ) enable=no  ;;
+        #            *            ) echo "openpkg:rc:WARNING: invalid global option \"$opt\" in \"$rcdir/rc.$s_name:#!rc\""; break ;;
+        #        esac
+        #        shift
+        #    done
+        #fi
 
         #   check whether command exists in script at all
         cmdline=`grep "^%$cmd" $rcdir/rc.$s_name`
@@ -333,8 +339,8 @@ for cmd in $cmds; do
                     prev=''
                 fi
                 case $opt in
-                    -*=*       ) arg=`echo "$opt" | sed 's/^[-_a-zA-Z0-9]*=//'` ;;
-                    -[a-zA-Z]* ) arg=`echo "$opt" | sed 's/^-[a-zA-Z0-9]//'`    ;;
+                    -*=*       ) arg=${opt/-*=/} ;;
+                    -[a-zA-Z]* ) arg=${opt/-[a-zA-Z0-9]/} ;;
                               *) arg='' ;;
                 esac
                 case $opt in
@@ -408,8 +414,9 @@ for cmd in $cmds; do
         #   because by design all command scripts see the %config
         #   section of all(!) scripts. Because of $openpkg_rc_def the
         #   variable, we place the %config section of "openpkg" to the front.
-        l_scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;" | egrep -v '^openpkg$' | sort`
+        l_scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;" | egrep -v '^openpkg$'`
         l_scripts="openpkg $l_scripts"
+        cat $l_scripts |\
         for l_name in $l_scripts; do
             sed <$rcdir/rc.$l_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
         done
@@ -424,7 +431,7 @@ for cmd in $cmds; do
     fi
 
     #   iterate over all packages (in priority order!) where the command
-    #   iwas found n order to execute, print, or evaluate their scripts
+    #   was found n order to execute, print, or evaluate their scripts
     verbose_pos=0
     for entry in `echo $list | tr ',' '\012' | sort -n`; do
         [ ".$entry" = . ] && continue
@@ -444,16 +451,16 @@ for cmd in $cmds; do
 
             #   display verbose message parts: prefix (on first), separator and package
             if [ $verbose_pos -eq 0 ]; then
-                echo . | awk '{ printf("OpenPKG: %s: ", cmd); }' cmd="$cmd" 1>&2
-                l=`echo . | awk '{ printf("OpenPKG: %s: ", cmd); }' cmd="$cmd" | wc -c | awk '{ print $1; }'`
-                verbose_pos=`expr $verbose_pos + $l`
-                prefix=""
+                output=$(printf "OpenPKG: %s: " "$cmd")
+                echo -n "$output" 1>&2
+                verbose_pos=$(($verbose_pos + ${#output}))
+                output_prefix=""
             else
-                prefix=", "
+                output_prefix=", "
             fi
-            echo . | awk '{ printf("%s%s", prefix, s_name); }' prefix="$prefix" s_name="$s_name" 1>&2
-            l=`echo . | awk '{ printf("%s%s", prefix, s_name); }' prefix="$prefix" s_name="$s_name" | wc -c | awk '{ print $1; }'`
-            verbose_pos=`expr $verbose_pos + $l`
+            output=$(printf "%s%s" "$output_prefix" "$s_name")
+            echo -n "$output" 1>&2
+            verbose_pos=$(($verbose_pos + ${#output}))
         fi
 
         #   now operate on the particular script
@@ -495,7 +502,7 @@ for cmd in $cmds; do
             #   because by design all command scripts see the %config
             #   section of all(!) scripts. Because of $openpkg_rc_def the
             #   variable, we place the %config section of "openpkg" to the front.
-            l_scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;" | egrep -v '^openpkg$' | sort`
+            l_scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;" | egrep -v '^openpkg$'`
             l_scripts="openpkg $l_scripts"
             for l_name in $l_scripts; do
                 sed <$rcdir/rc.$l_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
@@ -525,7 +532,7 @@ for cmd in $cmds; do
                     verbose_pos=0
                 fi
                 #   give details of execution failure
-                ( echo "openpkg:rc:WARNING: @l_prefix@:$s_name:%$cmd: failed with return code $rc" 1>&2
+                ( echo "openpkg:rc:WARNING: $prefix:$s_name:%$cmd: failed with return code $rc" 1>&2
                   if [ ".`cat $outfile $errfile`" != . ]; then
                       echo "+----Log:--------------------------------------------------------------"
                       cat $outfile $errfile | sed -e 's;^;| ;'

@@ -38,8 +38,8 @@
 .    if (\n(.H=4u)&(1m=20u) .ds -- \(*W\h'-12u'\(*W\h'-8u'-\"  diablo 12 pitch
 .    ds L" ""
 .    ds R" ""
-.    ds C` ""
-.    ds C' ""
+.    ds C` 
+.    ds C' 
 'br\}
 .el\{\
 .    ds -- \|\(em\|
@@ -128,8 +128,8 @@
 .rm #[ #] #H #V #F C
 .\" ========================================================================
 .\"
-.IX Title "RPMTOOL 1"
-.TH RPMTOOL 1 "2003-07-08" "perl v5.8.0" "User Contributed Perl Documentation"
+.IX Title "RPMTOOL 8"
+.TH RPMTOOL 8 "OpenPKG" "RPMTOOL(8)" "OpenPKG"
 .SH "NAME"
 \&\fBrpmtool\fR \- RPM Auxiliary Tool
 .SH "SYNOPSIS"
@@ -184,8 +184,8 @@ Example:
 .Vb 1
 \& CC="$CC" CFLAGS=`rpmtool mflags -O $CC` ./configure ...
 .Ve
-.ie n .IP "\fBcppflags\fR [\fB\-p\fR \fIprefix\fR] [[""+|\-""\fR\fIsubdir ...]" 4
-.el .IP "\fBcppflags\fR [\fB\-p\fR \fIprefix\fR] [[\f(CW+|\-\fR\fIsubdir\fR ...]" 4
+.ie n .IP "\fBcppflags\fR [\fB\-p\fR \fIprefix\fR] [[\*(C`+|\-\*(C'\fR\fIsubdir ...]" 4
+.el .IP "\fBcppflags\fR [\fB\-p\fR \fIprefix\fR] [[\f(CW\*(C`+|\-\*(C'\fR\fIsubdir\fR ...]" 4
 .IX Item "cppflags [-p prefix] [[+|-subdir ...]"
 This command output \fIcpp\fR\|(1) \f(CW\*(C`\-I\*(C'\fR options for the OpenPKG instance
 \&\fIprefix\fR. It optionally can prefix or suffix with one or more \fIsubdir\fR
@@ -198,8 +198,8 @@ Example:
 .Vb 1
 \& rpmtool cppflags -p /foo bar -baz +quux
 .Ve
-.ie n .IP "\fBldflags\fR [\fB\-p\fR \fIprefix\fR] [[""+|\-""\fR\fIsubdir ...]" 4
-.el .IP "\fBldflags\fR [\fB\-p\fR \fIprefix\fR] [[\f(CW+|\-\fR\fIsubdir\fR ...]" 4
+.ie n .IP "\fBldflags\fR [\fB\-p\fR \fIprefix\fR] [[\*(C`+|\-\*(C'\fR\fIsubdir ...]" 4
+.el .IP "\fBldflags\fR [\fB\-p\fR \fIprefix\fR] [[\f(CW\*(C`+|\-\*(C'\fR\fIsubdir\fR ...]" 4
 .IX Item "ldflags [-p prefix] [[+|-subdir ...]"
 This command output \fIld\fR\|(1) \f(CW\*(C`\-L\*(C'\fR options for the OpenPKG instance
 \&\fIprefix\fR. It optionally can prefix or suffix with one or more \fIsubdir\fR

@@ -23,171 +23,224 @@
 ##  SUCH DAMAGE.
 ##
 
+##
+##  NOTICE: This script is a collection of reusable shell functions
+##  running under GNU Bash during the execution of OpenPKG run-command
+##  sections.
+##
+
 #
-#   display an error message.
+#   rcMsg (display message)
 #
-#   Usage:   opErr <message>
-#   Example: opErr "invalid command line"
+#   Usage:       rcMsg [-e] [-w] <message>
+#   Example:     rcMsg -e "invalid command line"
+#   Description: display a regular/warning/error message.
 #
-opErr () {
-    echo "OpenPKG:ERROR: $*" 1>&2
-    exit 1
+rcMsg () {
+    local prefix="rc:"
+    while [ $# -gt 0 ]; do
+        case $1 in
+            -e ) prefix="${prefix}ERROR:";   shift ;;
+            -w ) prefix="${prefix}WARNING:"; shift ;;
+            *  ) break ;;
+        esac
+    done
+    echo "${prefix} $*"
+    return 0
 }
 
 #
-#   display a warning message.
+#   rcPath (manipulate colon-separated PATH-style variable)
 #
-#   Usage:   opWarn <message>
-#   Example: opWarn "unknown variable"
+#   Usage:       rcPath [-a] [-r] [-p] [-e] <var> <dir> [<dir> ...]
+#   Example:     rcPathAdd -a -e PATH /bin /sbin /usr/bin /usr/sbin /usr/ccs/bin
+#   Description: removes (-r) or adds (-a) by appending or prepending
+#                (-p) one or more directories <dir> (optionally have
+#                to be existing if -e is given) to a colon-separated
+#                PATH-style variable <var>. In case a directory already
+#                exists, it is first removed.
 #
-opWarn () {
-    echo "OpenPKG:WARNING: $*" 1>&2
-}
-
-#
-#   append (or optionally prepend) one or more directories (optionally
-#   have to be existing) to a colon-separated path variable. In case a
-#   directory already exists, it is first removed.
-#
-#   Usage:   opPathAdd [-p] [-e] <variable> <dir> [<dir> ...]
-#   Example: opPathAdd -e PATH /bin /sbin /usr/bin /usr/sbin /usr/ccs/bin
-#
-opPathAdd () {
+rcPath () {
+    local mode=""
     local prepend=0
     local exists=0
     while [ $# -gt 0 ]; do
         case $1 in
-            -p ) prepend=1; shift ;;
-            -e ) exists=1;  shift ;;
-            *  ) break ;;
+            -a ) mode="add";    shift ;;
+            -r ) mode="remove"; shift ;;
+            -p ) prepend=1;     shift ;;
+            -e ) exists=1;      shift ;;
+            *  ) break                ;;
         esac
     done
     local var="$1"
     shift
-    local edit_del=""
-    local edit_add=""
-    local dir
-    for dir in "$@"; do
-        if [ ".${exists}" = .1 ] && [ ! -d "${dir}" ]; then
-            continue
+    if [ ".${mode}" = .add ]; then
+        local edit_del=""
+        local edit_add=""
+        local dir
+        for dir in "$@"; do
+            if [ ".${exists}" = .1 ] && [ ! -d "${dir}" ]; then
+                continue
+            fi
+            edit_del="${edit_del} -e 's;^${dir}\$;;' -e 's;^${dir}:;;'"
+            edit_del="${edit_del} -e 's;:${dir}:;:;' -e 's;:${dir}\$;;'"
+            if [ ".${prepend}" = .0 ]; then
+                edit_add="${edit_add} -e 's;\$;:${dir};'"
+            else
+                edit_add="-e 's;^;${dir}:;' ${edit_add}"
+            fi
+        done
+        if [ ".${edit_del}${edit_add}" != . ]; then
+            eval "${var}=\`echo \"\$${var}\" | sed ${edit_del} ${edit_add}\`"
         fi
-        edit_del="${edit_del} -e 's;^${dir}\$;;' -e 's;^${dir}:;;'"
-        edit_del="${edit_del} -e 's;:${dir}:;:;' -e 's;:${dir}\$;;'"
-        if [ ".${prepend}" = .0 ]; then
-            edit_add="${edit_add} -e 's;\$;:${dir};'"
-        else
-            edit_add="-e 's;^;${dir}:;' ${edit_add}"
-        fi
-    done
-    if [ ".${edit_del}${edit_add}" != . ]; then
-        eval "${var}=\`echo \"\$${var}\" | sed ${edit_del} ${edit_add}\`"
+        return 0
+    elif [ ".${mode}" = .remove ]; then
+        local edit=""
+        local dir
+        for dir in "$@"; do
+            edit="${edit} -e 's;^${dir}\$;;' -e 's;^${dir}:;;'"
+            edit="${edit} -e 's;:${dir}:;:;' -e 's;:${dir}\$;;'"
+        done
+        eval "${var}=\`echo \"\$${var}\" | sed ${edit}\`"
+        return 0
+    else
+        rcMsg -e "rcPath: neither add (-a) nor remove (-r) operation specified"
+        return 1
     fi
 }
 
 #
-#   remove one or more directories from a colon-separated path variable
+#   rcTmp (temporary file handling)
 #
-#   Usage:   opPathDel <variable> <dir> [<dir> ...]
-#   Example: opPathDel PATH /bin /sbin /usr/bin /usr/sbin /usr/ccs/bin
+#   Usage:       rcTmp [-i] [-f [-n <name>]] [-k]
+#   Example:     rcTmp -i; tmpfile=`rcTmp -f -n tmp`; ...; rcTmp -k
+#   Description: 
 #
-opPathDel () {
-    local var="$1"
-    shift
-    local edit=""
-    local dir
-    for dir in "$@"; do
-        edit="${edit} -e 's;^${dir}\$;;' -e 's;^${dir}:;;'"
-        edit="${edit} -e 's;:${dir}:;:;' -e 's;:${dir}\$;;'"
+rcTmp () {
+    local mode=""
+    local name=""
+    while [ $# -gt 0 ]; do
+        case $1 in
+            -i ) mode="init"; shift        ;;
+            -f ) mode="file"; shift        ;;
+            -k ) mode="kill"; shift        ;;
+            -n ) name="$2";   shift; shift ;;
+            *  ) break                     ;;
+        esac
     done
-    eval "${var}=\`echo \"\$${var}\" | sed ${edit}\`"
+    if [ ".${mode}" = .init ]; then
+        if [ ".${RC_TMPDIR}" = . ]; then
+            local i=0
+            while [ ${i} -lt 10 ]; do
+               RC_TMPDIR="@l_prefix@/RPM/TMP/rc-`date '+%Y%m%d%H%M%S'`-$$"
+               (umask 022; mkdir ${RC_TMPDIR} >/dev/null 2>&1) && break
+               i=$((${i} + 1))
+               sleep 1
+            done
+            if [ ${i} -eq 10 ]; then
+                rcMsg -e "rcTmp: unable to establish secure temporary directory" 1>&2
+                return 1
+            fi
+            declare -r RC_TMPDIR
+        fi
+        return 0
+    elif [ ".${mode}" = .file ]; then
+        return "${RC_TMPDIR}/${name:-tmp}"
+    elif [ ".${mode}" = .kill ]; then
+        if [ ".${RC_TMPDIR}" = . ]; then
+            rcMsg -e "rcTmp: no secure temporary directory known"
+            return 1
+        else
+            rm -rf ${RC_TMPDIR}
+            return 0
+        fi
+    else
+        rcMsg -e "rcTmp: neither init (-i), file (-f) nor kill (-k) operation specified"
+        return 1
+    fi
 }
 
 #
-#   check whether a variable contains a positive "Yes" value.
+#   rcService (check for service status enable/active/usable)
 #
-#   Usage:   opVarIsYes <variable>
-#   Example: if opVarIsYes foo; then ...
+#   Usage:       rcService <pkg> <service> <val>
+#   Example:     if rcService openssh enable yes; then ...
+#   Description: check <service> of package <pkg> against value <val>.
+#                <service> has to be one of "enable", "active" or "usable".
+#                <val> has to be either "no", "yes", or "unknown".
 #
-opVarIsYes () {
+rcService () {
+    local pkg="`echo ${1} | sed -e 's;-;_;g'`"
+    local var="${pkg}_${2}"
+    local chk="${3}"
+    eval "local val=\$${var}"
+    if [ ".${val}" = . ]; then
+        eval `rc ${1} status`
+        eval "local val=\$${var}"
+    fi
+    if [ ".${val}" = ".${chk}" ]; then
+        return 0
+    else
+        return 1
+    fi
+}
+
+#
+#   rcVarIsYes (check variable for positive value)
+#
+#   Usage:       rcVarIsYes <var>
+#   Example:     if rcVarIsYes foo; then ...
+#   Description: check whether a variable <var> contains a positive
+#                value, i.e., the values "yes", "true", "on" or "1" in
+#                arbitrary lower or upper case.
+#
+rcVarIsYes () {
     local var="${1}"
     eval "local val=\"\$${var}\""
     case "${val}" in
         [Yy][Ee][Ss] | [Tt][Rr][Uu][Ee] | [Oo][Nn] | 1 )
             return 0
             ;;
-        [Nn][Oo] | [Ff][Aa][Ll][Ss][Ee] | [Oo][Ff][Ff] | 0 )
-            return 1
-            ;;
-        *)
-            opWarn "variable \$${var} is not set properly."
+        * )
             return 1
             ;;
     esac
 }
 
 #
-#   FIXME: this function is now already deprecated!
+#   BACKWARD COMPATIBILITY FOR OPENPKG 1.2 ONLY:
+#   Mapping between old opXXX and new rcXXX functions.
 #
-#   check whether a service is enabled.
-#
-#   Usage:   opServiceEnabled <variable>
-#   Example: if opServiceEnabled openssh; then ...
-#
+
+opWarn () {
+    rcMsg -w "$*"
+}
+opErr () {
+    rcMsg -e "$*"
+}
+opPathAdd () {
+    rcPath -a "$@"
+}
+opPathDel () {
+    rcPath -r "$@"
+}
 opServiceEnabled () {
-    opVarIsYes "`echo ${1} | sed -e 's;-;_;g'`_enable"
+    rcService ${1} enable yes
 }
-
-#
-#   check for service status enable/active/usable.
-#
-#   Usage:   opService <pkg> <var> <val>
-#   Example: if opService openssh enable yes; then ...
-#
 opService () {
-    local pkg="`echo ${1} | sed -e 's;-;_;g'`"
-    local var="${pkg}_${2}"
-    local chk="${3}"
-    eval "local val=\$${var}"
-    if [ ".$val" = . ]; then
-        eval `rc ${1} status`
-        eval "local val=\$${var}"
-    fi
-    test ".$val" = ".$chk"
-    return $?
+    rcService "$@"
 }
-
-#
-#   generate temporary file directory
-#
-#   Usage:   opTmpDirGen <program>
-#   Example: opTmpDirGen openssh
-#
 opTmpDirGen () {
-    local tmpdir="@l_prefix@/RPM/TMP/${1}"
-    rm -rf ${tmpdir} >/dev/null 2>&1 || true
-    (umask 077; mkdir ${tmpdir} >/dev/null 2>&1 || true)
+    rcTmp -i -p ${1}
 }
-
-#
-#   set filename of temporary file
-#
-#   Usage:   opTmpDirFile <program> <filename> <variable>
-#   Example: opTmpDirFile openssh 0 tmpfile
-#
 opTmpDirFile () {
-    local tmpdir="@l_prefix@/RPM/TMP/${1}"
-    eval "${3}=\"${tmpdir}/${2}\""
-    (umask 077; touch "${tmpdir}/${2}" >/dev/null 2>&1 || true)
+    eval "${3}=\$(rcTmp -f -n ${2})"
 }
-
-#
-#   delete temporary file directory
-#
-#   Usage:   opTmpDirDel <program>
-#   Example: opTmpDirDel openssh
-#
 opTmpDirDel () {
-    local tmpdir="@l_prefix@/RPM/TMP/${1}"
-    rm -rf ${tmpdir} >/dev/null 2>&1 || true
+    rcTmp -k
+}
+opVarIsYes () {
+    rcVarIsYes "$@"
 }
 

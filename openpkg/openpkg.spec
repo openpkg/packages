@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg 20030717
+%define       V_openpkg 20030718
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -114,6 +114,9 @@ Source44:     ftp://ftp.gnu.org/gnu/config/config.guess
 Source45:     ftp://ftp.gnu.org/gnu/config/config.sub
 Source46:     make.patch
 Source47:     HISTORY
+Source48:     pod2man.sh
+Source49:     rc.8
+Source50:     rc.pod
 
 #   build information
 Prefix:       %{l_prefix}
@@ -492,6 +495,9 @@ Provides:     OpenPKG
         echo "ac_cv_path___PYTHON=true"
         echo "ac_cv_path___DOXYGEN=true"
       ) >config.cache
+      mkdir perl >/dev/null 2>&1 || true
+      touch perl/Makefile.in
+      touch perl/Makefile.PL.in
       case `sh ./config.guess` in
           *-*-linux* ) nlsopt="--disable-nls" ;;
           *          ) nlsopt="--enable-nls --with-included-gettext" ;;
@@ -704,6 +710,9 @@ Provides:     OpenPKG
       echo "exec %{l_prefix}/etc/rc \${1+\"\$@\"}"
     ) >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rc
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rc
+    sed -e "s:@l_prefix@:%{l_prefix}:g" \
+        <`SOURCE rc.8` \
+        >$RPM_BUILD_ROOT%{l_prefix}/man/man8/rc.8
 
     #   hard-code RPM tool for installation hierarchy
     #   and adjust RPM configuration files
@@ -841,6 +850,7 @@ Provides:     OpenPKG
     %dir %{l_prefix}/man/cat9
     %{l_prefix}/man/man8/rpm.8
     %{l_prefix}/man/man8/rpm2cpio.8
+    %{l_prefix}/man/man8/rc.8
     %{l_prefix}/man/man8/lsync.8
     %dir %{l_prefix}/sbin
     %dir %{l_prefix}/pub
