@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
-Version:      4.5.9
-Release:      20030306
+Version:      4.5.10
+Release:      20030314
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/coreutils/coreutils-%{version}.tar.bz2
