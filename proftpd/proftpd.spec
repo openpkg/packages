@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.2.10
-Release:      20050124
+Release:      20050323
 
 #   package options
 %option       with_ifsession  no
