@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GNU
 Version:      3.1.5
-Release:      20030224
+Release:      20030424
 
 #   list of sources
 Source0:      http://www.trends.net/~mu/mgv-%{version}.tar.gz
@@ -57,14 +57,15 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    x11_inc=`%{l_prefix}/etc/rc --query x11_incdir`
-    x11_lib=`%{l_prefix}/etc/rc --query x11_libdir`
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I${x11_inc}" \
-    LDFLAGS="%{l_ldflags} -L${x11_lib}" \
+    CFLAGS="%{l_cflags -O}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --bindir=%{l_prefix}/libexec/mgv \
+        --with-x \
+        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
         --enable-optimize \
         --disable-debug
     %{l_make} %{l_mflags}
