@@ -44,8 +44,8 @@ Patch0:       mgv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030211, X11
-PreReq:       OpenPKG, openpkg >= 20030211
+BuildPreReq:  OpenPKG, openpkg >= 20030211, X11, lesstif
+PreReq:       OpenPKG, openpkg >= 20030211, lesstif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,8 +58,8 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-	x11_inc=`%{l_prefix}/etc/rc --query x11_incdir`
-	x11_lib=`%{l_prefix}/etc/rc --query x11_libdir`
+    x11_inc=`%{l_prefix}/etc/rc --query x11_incdir`
+    x11_lib=`%{l_prefix}/etc/rc --query x11_libdir`
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -I${x11_inc}" \
     LDFLAGS="%{l_ldflags} -L${x11_lib} -rpath ${x11_lib}" \
@@ -72,9 +72,9 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
     #   create filesystem hierachy
-	%{l_shtool} mkdir -f -p -m 755 \
+    %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-		$RPM_BUILD_ROOT%{l_prefix}/man/man1
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
 
     #   install files
     %{l_shtool} install -c -s -m 755 \
