@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
-Version:      5.00
-Release:      20030717
+Version:      5.10
+Release:      20030807
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{version}.tar.gz
