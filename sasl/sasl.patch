@@ -22,3 +22,15 @@ Index: lib/server.c
  
    c = strchr(path_to_config, PATHS_DELIMITER);
  
+Index: saslauthd/lak.c
+--- saslauthd/lak.c.orig	2003-10-30 18:21:47.000000000 +0100
++++ saslauthd/lak.c	2004-01-28 21:17:16.000000000 +0100
+@@ -57,7 +57,7 @@
+ 
+ #include <ldap.h>
+ #include <lber.h>
+-#include <sasl/sasl.h>
++#include "sasl.h"
+ #include "lak.h"
+ 
+ typedef struct lak_auth_method {
