@@ -1,6 +1,19 @@
+Index: command.c
+--- command.c.orig	2004-01-21 09:31:42.000000000 +0100
++++ command.c	2004-01-21 13:58:27.000000000 +0100
+@@ -68,6 +68,9 @@
+ #include "udp.h"
+ #include "fdpass.h"
+ #include "pyextend.h"
++#ifndef HAVE_SETENV
++#include "setenv.h"
++#endif
+ 
+ ssize_t atomicio(ssize_t (*)(), int, void *, size_t);
+ 
 Index: compat/getopt.h
---- compat/getopt.h.orig	2003-05-31 17:44:36.000000000 +0200
-+++ compat/getopt.h	2003-11-24 23:36:41.000000000 +0100
+--- compat/getopt.h.orig	2004-01-21 09:31:42.000000000 +0100
++++ compat/getopt.h	2004-01-21 13:58:27.000000000 +0100
 @@ -40,7 +40,11 @@
  #ifndef _GETOPT_H_
  #define _GETOPT_H_
@@ -13,23 +26,10 @@ Index: compat/getopt.h
  
  /*
   * GNU-like getopt_long() and 4.4BSD getsubopt()/optreset extensions
-Index: command.c
---- command.c.orig	2003-11-22 21:56:25.000000000 +0100
-+++ command.c	2003-11-24 23:36:41.000000000 +0100
-@@ -66,6 +66,9 @@
- #include "udp.h"
- #include "fdpass.h"
- #include "pyextend.h"
-+#ifndef HAVE_SETENV
-+#include "setenv.h"
-+#endif
- 
- ssize_t atomicio(ssize_t (*)(), int, void *, size_t);
- 
 Index: config.h.in
---- config.h.in.orig	2003-11-23 00:27:41.000000000 +0100
-+++ config.h.in	2003-11-24 23:36:41.000000000 +0100
-@@ -183,6 +183,9 @@
+--- config.h.in.orig	2004-01-21 06:57:25.000000000 +0100
++++ config.h.in	2004-01-21 13:58:27.000000000 +0100
+@@ -189,6 +189,9 @@
  /* Define if you have the `strtoul' function. */
  #undef HAVE_STRTOUL
  
@@ -39,7 +39,7 @@ Index: config.h.in
  /* Define if your system defines struct sockaddr_storage */
  #undef HAVE_STRUCT_SOCKADDR_STORAGE
  
-@@ -210,6 +213,9 @@
+@@ -216,6 +219,9 @@
  /* Define if you have the <sys/types.h> header file. */
  #undef HAVE_SYS_TYPES_H
  
@@ -50,8 +50,8 @@ Index: config.h.in
  #undef HAVE_SYS_WAIT_H
  
 Index: configure
---- configure.orig	2003-11-23 00:27:08.000000000 +0100
-+++ configure	2003-11-24 23:36:41.000000000 +0100
+--- configure.orig	2004-01-21 06:57:27.000000000 +0100
++++ configure	2004-01-21 13:59:02.000000000 +0100
 @@ -4143,7 +4143,7 @@
  
  fi
@@ -65,15 +65,15 @@ Index: configure
  fi
  done
  
--for ac_func in dup2 fgetln gettimeofday memmove memset strcasecmp strchr strdup strncasecmp strtoul strspn getaddrinfo getnameinfo freeaddrinfo setgroups sendmsg recvmsg
-+for ac_func in dup2 fgetln gettimeofday memmove memset strcasecmp strchr strdup strncasecmp strtoul strspn getaddrinfo getnameinfo freeaddrinfo setgroups sendmsg recvmsg setenv
+-for ac_func in dup2 fgetln gettimeofday memmove memset strcasecmp strchr strdup strncasecmp strtoul strspn getaddrinfo getnameinfo freeaddrinfo setgroups sendmsg recvmsg setregid setruid
++for ac_func in dup2 fgetln gettimeofday memmove memset strcasecmp strchr strdup strncasecmp strtoul strspn getaddrinfo getnameinfo freeaddrinfo setgroups sendmsg recvmsg setregid setruid setenv
  do
  as_ac_var=`echo "ac_cv_func_$ac_func" | $as_tr_sh`
  echo "$as_me:5111: checking for $ac_func" >&5
 Index: honeyd.c
---- honeyd.c.orig	2003-11-23 05:47:22.000000000 +0100
-+++ honeyd.c	2003-11-24 23:36:41.000000000 +0100
-@@ -86,6 +86,9 @@
+--- honeyd.c.orig	2004-01-21 09:31:42.000000000 +0100
++++ honeyd.c	2004-01-21 13:58:27.000000000 +0100
+@@ -88,6 +88,9 @@
  #include "gre.h"
  #include "log.h"
  #include "osfp.h"
@@ -83,10 +83,76 @@ Index: honeyd.c
  
  #ifdef HAVE_PYTHON
  #include "pyextend.h"
+Index: honeyd_overload.c
+--- honeyd_overload.c.orig	2004-01-21 09:31:42.000000000 +0100
++++ honeyd_overload.c	2004-01-21 13:58:27.000000000 +0100
+@@ -252,7 +252,7 @@
+ 	struct fd *nfd;
+ 	int pair[2];
+ 
+-	if (socketpair(AF_LOCAL, type, 0, pair) == -1) {
++	if (socketpair(AF_UNIX, type, 0, pair) == -1) {
+ 		warn("%s: socketpair", __func__);
+ 		return (NULL);
+ 	}
+@@ -530,7 +530,7 @@
+ 	}
+ 
+ 	/* Get another socketpair */
+-	if (socketpair(AF_LOCAL, SOCK_STREAM, 0, pair) == -1) {
++	if (socketpair(AF_UNIX, SOCK_STREAM, 0, pair) == -1) {
+ 		DPRINTF((stderr, "%s: socketpair failed", __func__));
+ 		errno = ETIMEDOUT; /* XXX */
+ 		return (-1);
+@@ -637,6 +637,7 @@
+ }
+ #endif /* !__FreeBSD__ */
+ 
++#ifndef sun
+ ssize_t
+ recvfrom(int sock, void *buf, size_t len, int flags, struct sockaddr *from,
+     socklen_t *fromlen)
+@@ -664,6 +665,7 @@
+  out:
+ 	return (ret);
+ }
++#endif /* !sun */
+ 
+ ssize_t
+ sendto(int sock, const void *buf, size_t len, int flags,
+@@ -688,6 +690,7 @@
+ 	return (ret);
+ }
+ 
++#ifndef sun
+ int
+ getsockname(int sock, struct sockaddr *to, socklen_t *tolen)
+ {
+@@ -713,6 +716,7 @@
+ 
+ 	return (0);
+ }
++#endif /* !sun */
+ 
+ ssize_t
+ sendmsg(int sock, const struct msghdr *msg, int flags)
+@@ -805,6 +809,7 @@
+ 	return (ret);
+ }
+ 
++#ifndef sun
+ int
+ accept(int sock, struct sockaddr *addr, socklen_t *addrlen)
+ {
+@@ -843,3 +848,4 @@
+ 
+ 	return (fd);
+ }
++#endif /* !sun */
 Index: personality.c
---- personality.c.orig	2003-11-08 20:44:22.000000000 +0100
-+++ personality.c	2003-11-24 23:36:41.000000000 +0100
-@@ -30,6 +30,9 @@
+--- personality.c.orig	2004-01-21 09:31:42.000000000 +0100
++++ personality.c	2004-01-21 13:58:27.000000000 +0100
+@@ -32,6 +32,9 @@
  
  #include <sys/param.h>
  #include <sys/types.h>
@@ -97,8 +163,8 @@ Index: personality.c
  #include "config.h"
  
 Index: pf_osfp.c
---- pf_osfp.c.orig	2003-11-22 23:43:19.000000000 +0100
-+++ pf_osfp.c	2003-11-24 23:57:40.000000000 +0100
+--- pf_osfp.c.orig	2004-01-21 09:31:42.000000000 +0100
++++ pf_osfp.c	2004-01-21 13:58:27.000000000 +0100
 @@ -50,6 +50,10 @@
  #  define DPFPRINTF(format, x...)	((void)0)
  # endif /* PFDEBUG */
@@ -110,69 +176,3 @@ Index: pf_osfp.c
  SLIST_HEAD(pf_osfp_list, pf_os_fingerprint) pf_osfp_list;
  pool_t pf_osfp_entry_pl;
  pool_t pf_osfp_pl;
-diff -Naur honeyd-0.6a.orig/honeyd_overload.c honeyd-0.6a/honeyd_overload.c
---- honeyd_overload.c.orig	2003-09-24 22:40:49.815986404 +0200
-+++ honeyd_overload.c	2003-09-24 22:40:15.154417000 +0200
-@@ -222,7 +222,7 @@
- 	struct fd *nfd;
- 	int pair[2];
- 
--	if (socketpair(AF_LOCAL, type, 0, pair) == -1) {
-+	if (socketpair(AF_UNIX, type, 0, pair) == -1) {
- 		warn("%s: socketpair", __func__);
- 		return (NULL);
- 	}
-@@ -500,7 +500,7 @@
- 	}
- 
- 	/* Get another socketpair */
--	if (socketpair(AF_LOCAL, SOCK_STREAM, 0, pair) == -1) {
-+	if (socketpair(AF_UNIX, SOCK_STREAM, 0, pair) == -1) {
- 		DPRINTF((stderr, "%s: socketpair failed", __func__));
- 		errno = ETIMEDOUT; /* XXX */
- 		return (-1);
-@@ -607,6 +607,7 @@
- }
- #endif /* !__FreeBSD__ */
- 
-+#ifndef sun
- ssize_t
- recvfrom(int sock, void *buf, size_t len, int flags, struct sockaddr *from,
-     socklen_t *fromlen)
-@@ -634,6 +635,7 @@
-  out:
- 	return (ret);
- }
-+#endif /* !sun */
- 
- ssize_t
- sendto(int sock, const void *buf, size_t len, int flags,
-@@ -658,6 +660,7 @@
- 	return (ret);
- }
- 
-+#ifndef sun
- int
- getsockname(int sock, struct sockaddr *to, socklen_t *tolen)
- {
-@@ -683,6 +686,7 @@
- 
- 	return (0);
- }
-+#endif /* !sun */
- 
- ssize_t
- sendmsg(int sock, const struct msghdr *msg, int flags)
-@@ -775,6 +779,7 @@
- 	return (ret);
- }
- 
-+#ifndef sun
- int
- accept(int sock, struct sockaddr *addr, socklen_t *addrlen)
- {
-@@ -813,3 +818,4 @@
- 
- 	return (fd);
- }
-+#endif /* !sun */
