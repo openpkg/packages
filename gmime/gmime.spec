@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 2.1
-%define       V_minor 9
+%define       V_minor 10
 
 #   package information
 Name:         gmime
@@ -38,10 +38,11 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20041001
+Release:      20050112
 
 #   list of sources
 Source0:      http://spruce.sourceforge.net/gmime/sources/v%{V_major}/gmime-%{version}.tar.gz
+Patch0:       gmime.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,11 +68,16 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
+    case "%{l_platform -t}" in
+        *-freebsd* ) CPPFLAGS="%{l_cppflags} -U_POSIX_SOURCE" ;;
+        *          ) CPPFLAGS="%{l_cppflags}" ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="$CPPFLAGS" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -79,6 +85,7 @@ AutoReqProv:  no
         --with-glib-prefix=%{l_prefix} \
         --with-libiconv-prefix=%{l_prefix} \
         --disable-gtk-doc \
+        --disable-mono \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
