@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      1.0
-Release:      20040814
+Release:      20041014
 
 #   list of sources
 Source0:      http://www.sqlite.org/cvstrac/getfile/sqlite/tool/lemon.c
