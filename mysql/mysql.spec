@@ -116,7 +116,8 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/mysql/mysql-%{version}.spec
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/mysql/binary-configure
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*     2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/* 2> /dev/null || true
 
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/mysql

@@ -218,7 +218,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   strip binaries
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*         2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/* 2> /dev/null || true
 
     #   determine file list
     %{l_rpmtool} files -v -o../files -r$RPM_BUILD_ROOT \
