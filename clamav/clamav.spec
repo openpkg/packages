@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      0.80
-Release:      20041018
+Version:      0.81rc1
+Release:      20050122
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
@@ -46,8 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, bzip2
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  zlib
-PreReq:       zlib
+BuildPreReq:  zlib, curl
+PreReq:       zlib, curl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -81,6 +81,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/clamav \
+        --with-zlib=%{l_prefix} \
+        --with-libcurl \
         --with-user=%{l_rusr} \
         --with-group=%{l_rgrp} \
         --disable-clamav \
