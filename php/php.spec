@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      PHP
-Version:      4.2.0
-Release:      20020423
+Version:      4.2.1
+Release:      20020514
 
 #   list of sources
 Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
         --enable-force-cgi-redirect \
         --enable-discard-path \
         --enable-track-vars
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
