@@ -42,7 +42,7 @@ Patch0:       ddd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc, MOTIF, xpm, readline, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc, MOTIF, xpm, readline, ncurses, flex
 PreReq:       OpenPKG, openpkg >= 20030103, X11, xterm
 AutoReq:      no
 AutoReqProv:  no
