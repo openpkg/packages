@@ -42,6 +42,7 @@ Release:      20020724
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/fsl/fsl-%{version}.tar.gz
+Source1:      fsl.default
 
 #   build information
 Prefix:       %{l_prefix}
