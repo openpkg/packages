@@ -32,12 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      Commercial
-Version:      5.1.5.14
-Release:      20030328
+Version:      5.1.6.2
+Release:      20030705
 
 #   list of sources
-Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/v515/TIVsm-BA.i386.rpm
-Source1:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Solaris/v515/IP22545_14.tar.Z
+Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/v516/TIVsm-BA.i386.rpm
+Source1:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Solaris/v516/IP22658.tar.Z
 Source2:      dsmexec
 Source3:      dsm.sys
 Source4:      dsm.opt
