@@ -46,14 +46,14 @@
 %define       V_tk_objecthandler     0.03
 %define       V_tk_pathentry         2.17
 %define       V_tk_popentry          0.06
-%define       V_tk_radiobuttongroup  0.2.1
+%define       V_tk_radiobuttongroup  0.2.2
 %define       V_tk_rotcanvas         1.2
 %define       V_tk_splashscreen      1.0
-%define       V_tk_task              1.0
-%define       V_tk_textansicolor     0.14
+%define       V_tk_task              1.1
+%define       V_tk_textansicolor     0.15
 %define       V_tk_treegraph         1.024
 %define       V_tk_workspace         1.75
-%define       V_tk_worldcanvas       1.2.5
+%define       V_tk_worldcanvas       1.2.7
 
 #   package information
 Name:         perl-tk
@@ -64,8 +64,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030912
-Release:      20030912
+Version:      20031009
+Release:      20031009
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
@@ -90,7 +90,7 @@ Source18:     http://www.cpan.org/modules/by-module/Tk/Tk-Multi-%{V_tk_multi}.ta
 Source19:     http://www.cpan.org/modules/by-module/Tk/Tk-ObjectHandler-%{V_tk_objecthandler}.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/Tk/Tk-PathEntry-%{V_tk_pathentry}.tar.gz
 Source21:     http://www.cpan.org/modules/by-module/Tk/Tk-PopEntry-%{V_tk_popentry}.tar.gz
-Source22:     http://www.cpan.org/modules/by-module/Tk/Tk-RadiobuttonGroup-%{V_tk_radiobuttongroup}.tgz
+Source22:     http://www.cpan.org/modules/by-module/Tk/Tk-RadiobuttonGroup-%{V_tk_radiobuttongroup}.tar.gz
 Source23:     http://www.cpan.org/modules/by-module/Tk/Tk-RotCanvas-%{V_tk_rotcanvas}.tar.gz
 Source24:     http://www.cpan.org/modules/by-module/Tk/Tk-Splashscreen-%{V_tk_splashscreen}.tar.gz
 Source25:     http://www.cpan.org/modules/by-module/Tk/Tk-Task-%{V_tk_task}.tar.gz
@@ -98,6 +98,7 @@ Source26:     http://www.cpan.org/modules/by-module/Tk/Tk-TextANSIColor-%{V_tk_t
 Source27:     http://www.cpan.org/modules/by-module/Tk/Tk-TreeGraph-%{V_tk_treegraph}.tar.gz
 Source28:     http://www.cpan.org/modules/by-module/Tk/Tk-Workspace-%{V_tk_workspace}.tar.gz
 Source29:     http://www.cpan.org/modules/by-module/Tk/Tk-WorldCanvas-%{V_tk_worldcanvas}.tar.gz
+Patch0:       perl-tk.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -142,6 +143,7 @@ AutoReqProv:  no
 
 %prep
     %setup0  -q -c
+    %patch0 -p0
     %setup1  -q -T -D -a 1
     %setup2  -q -T -D -a 2
     %setup3  -q -T -D -a 3
