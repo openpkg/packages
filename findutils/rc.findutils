@@ -5,7 +5,7 @@
 
 %config
     findutils_enable="$openpkg_rc_def"
-    findutils_tmpdir="/tmp"
+    findutils_tmpdir="/var/tmp"
     findutils_localpaths="/"
     findutils_netpaths=""
     findutils_prunepaths="/tmp /usr/tmp /var/tmp /afs"
