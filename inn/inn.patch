@@ -1,5 +1,6 @@
---- scripts/innwatch.in.dist  Wed Dec  4 15:02:05 2002
-+++ scripts/innwatch.in       Wed Dec  4 15:05:21 2002
+Index: scripts/innwatch.in
+--- scripts/innwatch.in.orig	2004-12-22 05:21:19 +0100
++++ scripts/innwatch.in	2004-12-24 11:31:18 +0100
 @@ -126,7 +126,12 @@
  NEXTSLEEP=1
  HASEXITED=false
@@ -14,73 +15,14 @@
      NEXTSLEEP=${INNWATCHSLEEPTIME}
  
      ##  If news.daily is running, idle:  we don't want to change the
-
---- storage/ovdb/ovdb-private.h.orig	2004-01-07 23:47:19.000000000 +0100
-+++ storage/ovdb/ovdb-private.h	2004-01-08 12:07:08.000000000 +0100
-@@ -188,8 +188,7 @@
+Index: site/Makefile
+--- site/Makefile.orig	2004-12-22 05:21:19 +0100
++++ site/Makefile	2004-12-24 12:01:24 +0100
+@@ -137,7 +137,6 @@
+ 	chmod $(FILEMODE) $@
+ $D$(PATH_HISTORY):
+ 	touch $@
+-	$(PATHBIN)/makedbz -i -o
  
- #define TRYAGAIN EAGAIN
- 
--#else
--/* version 3 */
-+#elif DB_VERSION_MAJOR == 3
- 
- #define TXN_START(label, tid) \
- label: { \
-@@ -209,6 +208,28 @@
- 
- #define TRYAGAIN DB_LOCK_DEADLOCK
- 
-+#elif DB_VERSION_MAJOR == 4
-+
-+#define TXN_START(label, tid) \
-+label: { \
-+  int txn_ret; \
-+  txn_ret = OVDBenv->txn_begin(OVDBenv, NULL, &tid, 0); \
-+  if (txn_ret != 0) { \
-+    syslog(L_ERROR, "OVDB: " #label " txn_begin: %s", db_strerror(ret)); \
-+    tid = NULL; \
-+  } \
-+}
-+
-+#define TXN_RETRY(label, tid) \
-+{ tid->abort(tid); goto label; }
-+
-+#define TXN_ABORT(label, tid) tid->abort(tid)
-+#define TXN_COMMIT(label, tid) tid->commit(tid, 0)
-+
-+#define TRYAGAIN DB_LOCK_DEADLOCK
-+
-+#else
-+#error "unknown DB_VERSION_MAJOR"
- #endif /* DB_VERSION_MAJOR == 2 */
- 
- #endif /* USE_BERKELEY_DB */
-
-Index: frontends/ovdb_stat.c
---- frontends/ovdb_stat.c.orig	2004-01-07 23:47:19 +0100
-+++ frontends/ovdb_stat.c	2004-11-13 13:55:17 +0100
-@@ -586,7 +586,10 @@
- {
-     DB_BTREE_STAT *sp;
- 
--#if DB_VERSION_MAJOR >= 4 || (DB_VERSION_MAJOR >= 3 && DB_VERSION_MINOR >= 3)
-+#if DB_VERSION_MAJOR > 4 || (DB_VERSION_MAJOR >= 4 && DB_VERSION_MINOR >= 3)
-+    if(db->stat(db, NULL, &sp, 0))
-+	return 1;
-+#elif DB_VERSION_MAJOR >= 4 || (DB_VERSION_MAJOR >= 3 && DB_VERSION_MINOR >= 3)
-     if(db->stat(db, &sp, 0))
- 	return 1;
- #else
-@@ -646,7 +649,10 @@
- #else
-     DB_HASH_STAT *sp;
- 
--#if DB_VERSION_MAJOR == 3 && DB_VERSION_MINOR <= 2
-+#if DB_VERSION_MAJOR > 4 || (DB_VERSION_MAJOR == 4 && DB_VERSION_MINOR >= 3)
-+    if(db->stat(db, NULL, &sp, 0))
-+	return 1;
-+#elif DB_VERSION_MAJOR == 3 && DB_VERSION_MINOR <= 2
-     if(db->stat(db, &sp, NULL, 0))
- 	return 1;
- #else
+ ##  Remove files that are unchanged from the release version.
+ clean:
