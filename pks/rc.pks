@@ -32,8 +32,6 @@
 
 %daily -u @l_rusr@
     opServiceEnabled pks || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n${pks_log_numfiles} -s${pks_log_minsize} -d \
         -z${pks_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
