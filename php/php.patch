@@ -1,0 +1,28 @@
+--- php-4.3.7/scripts/phpize.in.orig	2003-11-14 04:21:15.000000000 +0100
++++ php-4.3.7/scripts/phpize.in	2004-06-11 09:27:51.866609632 +0200
+@@ -1,5 +1,25 @@
+ #! /bin/sh
+ 
++PATH="@l_prefix@/bin;@l_prefix@/sbin:$PATH"
++export PATH
++
++prereq_fail=""
++for prereq in autoconf automake libtool; do
++    @l_rpm@ --quiet -q $prereq
++    if [ $? -ne 0 ]; then
++        prereq_fail="$prereq_fail $prereq"
++    fi
++done
++if [ ".$prereq_fail" != . ]; then
++    { echo "OpenPKG: ERROR: please install following OpenPKG packages first"
++      echo "before running $0:"
++      for prereq in $prereq_fail; do
++          echo "o $prereq"
++      done
++    } | @l_rpmtool@ msg -b -t error
++    exit 1
++fi
++
+ prefix='@prefix@'
+ phpdir="$prefix/lib/php/build"
+ includedir="$prefix/include/php"
