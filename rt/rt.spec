@@ -27,7 +27,7 @@
 %define       V_here         2.0.15
 %define       V_log_dispatch 2.01
 %define       V_html_mason   1.18
-%define       V_libapreq     1.0
+%define       V_libapreq     1.1
 
 #   package information
 Name:         rt
@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030128
+Release:      20030129
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dispatch}.tar.gz
