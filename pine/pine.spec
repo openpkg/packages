@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Mail
 License:      Free but restricted
 Version:      %{V_here}
-Release:      20040624
+Release:      20040625
 
 #   package options
 %option       with_ssl  no
@@ -110,6 +110,13 @@ AutoReqProv:  no
          -e "s;^\(#define SYSTEM_PINERC[ 	]\).*$;\1 \"$PINE_CONF\";" \
          -e "s;^\(#define SENDMAIL[ 	]\).*$;\1 \"$SENDMAIL\";" \
          $OS_DEP_FILE
+     case "%{l_platform -t}" in
+             *-sunos* )
+                    %{l_shtool} subst \
+                         -e "s;^#include <stropts.h>;;" \
+                         pico/osdep/read.pol
+             ;;
+     esac
 
     #   clean up before building Pine
     sh ./build clean
