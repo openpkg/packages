@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      2.2.14
-Release:      20040706
+Version:      2.2.15
+Release:      20040728
 
 #   package options
 %option       with_fsl   yes
