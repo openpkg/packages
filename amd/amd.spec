@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
-Version:      6.0.8
-Release:      20030114
+Version:      6.0.9
+Release:      20030127
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -68,7 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n am-utils-%{version}
-    %patch -p0
+    %patch -p1
 
 %build
     #   disable system LDAP support because it makes trouble (at least under Solaris 9)
