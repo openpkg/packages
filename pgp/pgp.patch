@@ -464,7 +464,7 @@
 --- libs/pgpcdk/unix/ui/PGPKeyServerDialogs.cpp.orig	Tue Mar  9 18:52:17 1999
 +++ libs/pgpcdk/unix/ui/PGPKeyServerDialogs.cpp	Fri Sep 29 20:51:02 2000
 @@ -5,6 +5,7 @@
- 	$Id: pgp.patch,v 1.1 2003/07/22 13:33:04 rse Exp $
+ 	$Id: pgp.patch,v 1.2 2003/07/24 09:22:10 mlelstv Exp $
  ____________________________________________________________________________*/
  #include <string.h>
 +#include <stdlib.h>
@@ -554,3 +554,15 @@
  	return( err );
  }
  
+--- libs/pfl/common/lthread/pgpThreads.h.orig	Mon Apr 19 19:59:53 1999
++++ libs/pfl/common/lthread/pgpThreads.h	Mon Jul 28 10:29:14 2003
+@@ -148,6 +148,9 @@
+ #ifdef PGP_UNIX_HPUX
+ #include <semaphore.h>
+ typedef sem_t PGPSem_t; /* not a struct under HP-UX 10.20 */
++#elif defined(__FreeBSD__)
++#include <semaphore.h>
++typedef sem_t PGPSem_t;
+ #else
+ typedef struct sem_t PGPSem_t;
+ #endif /* !PGP_UNIX_HPUX */
