@@ -2,19 +2,20 @@
 2004
 ====
 
+20040507 **** RELEASE AS PART OF OPENPKG 2.0.3 ***
 20040507 synchronize aux.prereq.sh platform checks with official list as of OpenPKG 2.0
 20040507 fix disk space detection in aux.prereq.sh script
-20040506 finally remove <prefix>/bin/{rpm,rpm2cpio} wrappers in preparation to OpenPKG 2.1
+20040506 finally remove <prefix>/bin/{rpm,rpm2cpio} wrappers in preparation to OpenPKG 2.1 (excluded in 2.0.3)
 20040505 rc: skip .snap (FreeBSD 5) and .snapshot (NetApp) directories in *.rpmxxx checking
 20040501 use better GCC detection in "rpmtool cflags" (taken over from "gcc" package)
 20040429 make sure <prefix>/etc/rc does not complain in cronjobs of non-privileged setups
-20040429 port to NetBSD 1.6.2
+20040429 port to NetBSD 1.6.2 (excluded in 2.0.3)
 20040428 fix "openpkg man" command now that OPENPKG_TOOLS_CMDPATH is not provided
 20040428 let rc point out that it searches subdirectories for unresolved file conflicts
 20040427 fixed rpmpopt: replace hard-coded bash path and do not use reserved shell keywords
-20040426 upgrade to cURL 7.11.2
-20040422 backout added hack to "rpmtool cflags -O" processing because it was incorrect
-20040421 add hack to "rpmtool cflags -O" processing because Tru64 doesn't know plain "-O" option
+20040426 upgrade to cURL 7.11.2 (excluded in 2.0.3)
+20040422 backout added hack to "rpmtool cflags -O" processing because it was incorrect (excluded in 2.0.3)
+20040421 add hack to "rpmtool cflags -O" processing because Tru64 doesn't know plain "-O" option (excluded in 2.0.3)
 20040421 POSIX compliance: replace "head -1" with "sed -e 'q'" and "tail -1" with "sed -n -e '$p'"
 
 20040418 **** RELEASE AS PART OF OPENPKG 2.0.2 ***
