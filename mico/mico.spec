@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      LGPL/GPL
-Version:      2.3.7
-Release:      20030123
+Version:      2.3.8
+Release:      20030124
 
 #   package options
 %option       with_ssl      no
