@@ -38,6 +38,7 @@ Release:      20030115
 #   list of sources
 Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz
 Source1:      ftp://ftp.mew.org/pub/mgp/ttf.tar.gz
+Source2:      default.mgp
 Patch0:       magicpoint.patch
 
 #   build information
@@ -58,6 +59,14 @@ AutoReqProv:  no
     %patch0 -p0
 
 %build
+    # patch paths to data directory
+    %{l_shtool} subst \
+        -e 's;/usr/X11R6/lib/X11/mgp;%{l_prefix}/share/mgp;g' \
+        USAGE
+    %{l_shtool} subst \
+        -e 's;\$(LIBDIR)/mgp;%{l_prefix}/share/mgp;g' \
+        Imakefile.in
+
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
@@ -72,7 +81,6 @@ AutoReqProv:  no
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
     %{l_make} includes
-
     %{l_make}
 
 %install
@@ -93,7 +101,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -s -m 755 \
         contrib/xwintoppm/xwintoppm $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        sample/default.mgp $RPM_BUILD_ROOT%{l_prefix}/share/mgp/
+        %{SOURCE default.mgp} $RPM_BUILD_ROOT%{l_prefix}/share/mgp/
     %{l_shtool} install -c -m 644 \
         sample/mgp[1-3].jpg $RPM_BUILD_ROOT%{l_prefix}/share/mgp/image/
     %{l_shtool} install -c -m 644 \
