@@ -1,0 +1,12 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.spegla -- Run-Commands for Spegla
+##
+
+%config
+    spegla_enable="no"
+
+%hourly -u root
+    opServiceEnabled spegla || exit 0
+    @l_prefix@/bin/spegla-mirror
+
