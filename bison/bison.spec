@@ -24,8 +24,8 @@
 ##
 
 #   package versions
-%define       V_release        1.35
-%define       V_beta           1.875
+%define       V_new      1.875
+%define       V_old      1.35
 
 #   package information
 Name:         bison
@@ -37,86 +37,79 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Language
 License:      GPL
-Version:      %{V_release}
-Release:      20040212
-
-#   package options
-%option       with_beta  yes
+Version:      %{V_new}
+Release:      20041031
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_release}.tar.gz
-Source1:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_beta}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
+Source1:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_old}.tar.gz
 Patch0:       bison.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040212, make, m4
+BuildPreReq:  OpenPKG, openpkg >= 20040212, m4, make
 PreReq:       OpenPKG, openpkg >= 20040212, m4
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Bison is a general-purpose parser generator that converts a grammar
-    description for an LALR(1) context-free grammar into a C program to parse
-    that grammar. Once you are proficient with bison, you may use it to
-    develop a wide range of language parsers, from those used in simple desk
-    calculators to complex programming languages. Bison is upward compatible
-    with yacc: all properly-written yacc grammars ought to work with bison
-    with no change. Anyone familiar with yacc should be able to use bison with
-    little trouble.
+    description for an LALR(1) context-free grammar into a C program
+    to parse that grammar. Once you are proficient with bison, you may
+    use it to develop a wide range of language parsers, from those used
+    in simple desk calculators to complex programming languages. Bison
+    is upward compatible with yacc: all properly-written yacc grammars
+    ought to work with bison with no change. Anyone familiar with yacc
+    should be able to use bison with little trouble.
 
 %track
-    prog bison:release = {
-        version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/bison/
-        regex     = bison-(1\.3\d+)\.tar\.gz
-    }
-    prog bison:beta = {
-        version   = %{V_beta}
+    prog bison:new = {
+        version   = %{V_new}
         url       = ftp://ftp.gnu.org/gnu/bison/
         regex     = bison-(1\.[5-9]\d+)\.tar\.gz
     }
+    prog bison:old = {
+        version   = %{V_old}
+        url       = ftp://ftp.gnu.org/gnu/bison/
+        regex     = bison-(1\.3\d+)\.tar\.gz
+    }
 
 %prep
-    %setup -q -c -n bison-%{V_release}
-%if "%{with_beta}" == "yes"
+    %setup -q -c -n bison-%{V_new}
+    %patch -p0 -d bison-%{V_new}
     %setup -q -T -D -a 1
-    %patch -p0 -d bison-%{V_beta}
-%endif
 
 %build
-    ( cd bison-%{V_release}
+    ( cd bison-%{V_new}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CONFIG_SHELL=/bin/sh \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --disable-nls
+      %{l_make} -f Makefile %{l_mflags}
+    ) || exit $?
+    ( cd bison-%{V_old}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CONFIG_SHELL=/bin/sh \
       ./configure \
           --prefix=%{l_prefix}
+          --disable-nls
       %{l_make} -f Makefile %{l_mflags}
     ) || exit $?
-%if "%{with_beta}" == "yes"
-    ( cd bison-%{V_beta}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CONFIG_SHELL=/bin/sh \
-      ./configure \
-          --prefix=%{l_prefix}
-      %{l_make} -f Makefile %{l_mflags}
-    ) || exit $?
-%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
-%if "%{with_beta}" == "yes"
-    ( cd bison-%{V_beta}
+    ( cd bison-%{V_old}
       %{l_make} -f Makefile %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
       mv $RPM_BUILD_ROOT%{l_prefix}/bin/bison \
-         $RPM_BUILD_ROOT%{l_prefix}/bin/bison-beta
+         $RPM_BUILD_ROOT%{l_prefix}/bin/bison-old
       mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison.1 \
-         $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison-beta.1
+         $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison-old.1
     ) || exit $?
-%endif
-    ( cd bison-%{V_release}
+    ( cd bison-%{V_new}
       %{l_make} -f Makefile %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
