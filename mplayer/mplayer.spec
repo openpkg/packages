@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20031027
+Release:      20031030
 
 #   build options
 %option       with_gui    no
@@ -230,7 +230,7 @@ AutoReqProv:  no
 
     #   install fonts for OSD and subtitles
     %{l_bzip2} -dc %{SOURCE font-arial-iso-8859-1.tar.bz2} | %{l_tar} -xvf -
-    cp -f font-arial-iso-8859-1/font-arial-24-iso-8859-1/* \
+    cp -f font-arial-*-iso-8859-1/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/font/
 
 %if "%{with_win32}" == "yes"
