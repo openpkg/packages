@@ -34,7 +34,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
-Version:      4.21
+Version:      4.22
 Release:      20030818
 
 #   package options
