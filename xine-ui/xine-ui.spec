@@ -35,8 +35,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Video
 License:      GPL
-Version:      0.9.21
-Release:      20030707
+Version:      0.9.22
+Release:      20030901
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-ui-%{version}.tar.gz
@@ -61,6 +61,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;[ \t]*/usr/local/lib${libsuff};;g' \
+        -e 's;[ \t]*-I/usr/local/include;;g' \
+        -e 's;[ \t]*/usr/local/include;;g' \
+        -e 's;[ \t]*-L/usr/local/lib;;g' \
+        -e 's;[ \t]*/usr/local/lib;;g' \
+        configure
 
 %build
     CC="%{l_cc}" \
@@ -78,6 +85,7 @@ AutoReqProv:  no
         --with-libiconv-prefix=%{l_prefix} \
         --with-xine-prefix=%{l_prefix} \
         --with-curses \
+        --disable-mbs \
         --with-curl-prefix=%{l_prefix} \
         --with-png-prefix=%{l_prefix}
     %{l_make} %{l_mflags -O} CPPFLAGS="%{l_cppflags ncurses}"
