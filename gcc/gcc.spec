@@ -76,10 +76,10 @@ AutoReqProv:  no
     highly portable ISO C and ISO C++ compiler.
 
     Options:
-    --define 'with_cxx %{with_cxx}' \
-    --define 'with_optimize %{with_optimize}' \
-    --define 'with_binutils %{with_binutils}' \
-    --define 'with_threads %{with_threads}' \
+    --define 'with_cxx %{with_cxx}'
+    --define 'with_optimize %{with_optimize}'
+    --define 'with_binutils %{with_binutils}'
+    --define 'with_threads %{with_threads}'
 
 %prep
     %setup -q -n gcc-%{V_long}

@@ -83,7 +83,7 @@ AutoReqProv:  no
     repository area).
 
     Options:
-    --define 'with_rse_patches               %{with_rse_patches}' \
+    --define 'with_rse_patches               %{with_rse_patches}'
     --define 'with_rse_patch_cvsuser_caller  %{with_rse_patch_cvsuser_caller}'
 
 %if "%{with_rse_patches}" == "yes"

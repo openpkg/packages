@@ -73,9 +73,9 @@ AutoReqProv:  no
     highly portable ISO C and ISO C++ compiler.
 
     Options:
-    --define 'with_cxx %{with_cxx}' \
-    --define 'with_optimize %{with_optimize}' \
-    --define 'with_binutils %{with_binutils}' \
+    --define 'with_cxx %{with_cxx}'
+    --define 'with_optimize %{with_optimize}'
+    --define 'with_binutils %{with_binutils}'
 
 %prep
     %setup -q -n gcc-%{V_major}-snapshot

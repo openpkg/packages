@@ -98,8 +98,8 @@ Conflicts:    sendmail, ssmtp, exim
     o Optional SASL2 authentication support
 
     Options:
-    --define 'with_mysql   %{with_mysql}' \
-    --define 'with_sasl    %{with_sasl}' \
+    --define 'with_mysql   %{with_mysql}'
+    --define 'with_sasl    %{with_sasl}'
     --define 'with_tls     %{with_tls}'
 
 %prep

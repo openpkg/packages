@@ -68,9 +68,9 @@ AutoReqProv:  no
     The popular GNU EMACS text editor.
 
     Options:
-    --define 'with_fsl    %{with_fsl}'  \
-    --define 'with_x11    %{with_x11}'  \
-    --define 'with_jpeg   %{with_jpeg}' \
+    --define 'with_fsl    %{with_fsl}'
+    --define 'with_x11    %{with_x11}'
+    --define 'with_jpeg   %{with_jpeg}'
     --define 'with_png    %{with_png}'
 
 %prep

@@ -67,7 +67,7 @@ AutoReqProv:  no
     color terminals, MIME, and a threaded sorting mode.
 
     Options:
-    --define 'with_comp  %{with_comp}' \
+    --define 'with_comp  %{with_comp}'
     --define 'with_nntp  %{with_nntp}'
 
 %prep

@@ -89,8 +89,8 @@ AutoReqProv:  no
     speed than what any database vendor could offer.
 
     Options:
-    --define 'with_berkeleydb  %{with_berkeleydb}' \
-    --define 'with_innobase    %{with_innobase}' \
+    --define 'with_berkeleydb  %{with_berkeleydb}'
+    --define 'with_innobase    %{with_innobase}'
     --define 'with_gemini      %{with_gemini}'
 
 %prep
