@@ -39,14 +39,14 @@
 
 #   the package version and release
 %define       V_openpkg 0.9
-%define       R_openpkg 20011102.0
+%define       R_openpkg 20011104.0
 
 #   the used software versions
 %define       V_rpm     4.0.2
 %define       V_zlib    1.1.3
 %define       V_bzip2   1.0.1
 %define       V_db      3.2.9
-%define       V_curl    7.9
+%define       V_curl    7.9.1
 %define       V_make    3.79.1
 %define       V_gzip    1.3
 %define       V_patch   2.5.4
