@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Shell
 License:      BSD
 Version:      6.12.00
-Release:      20040207
+Release:      20040208
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/tcsh/tcsh-%{version}.tar.gz
+Patch0:       tcsh.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +64,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n tcsh-%{version}
+    %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \

@@ -1,0 +1,19 @@
+Index: sh.h
+--- sh.h.orig	2002-07-23 18:13:22.000000000 +0200
++++ sh.h	2004-02-08 19:40:54.000000000 +0100
+@@ -462,6 +462,7 @@
+ 
+ #include "sh.types.h"
+ 
++#if 0
+ #ifndef WINNT_NATIVE
+ # ifndef POSIX
+ extern pid_t getpgrp __P((int));
+@@ -474,6 +475,7 @@
+ # endif /* POSIX */
+ extern pid_t setpgrp __P((pid_t, pid_t));
+ #endif /* !WINNT_NATIVE */
++#endif
+ 
+ typedef sigret_t (*signalfun_t) __P((int));
+ 
