@@ -138,7 +138,7 @@ BuildRoot:    %{l_buildroot}
 AutoReq:      no
 AutoReqProv:  no
 Provides:     OpenPKG
-Provides:     openpkg = 2.0.1-2.0.1
+Provides:     openpkg = 2.0.2-2.0.2
 
 %description
     This is the bootstrap package for the RPM-based Unix Software
@@ -652,7 +652,7 @@ Provides:     openpkg = 2.0.1-2.0.1
     ( br=`pwd`
       cd rpm-%{V_rpm}
 
-      #   remove objects files accidently distributed with the RPM tarball
+      #   remove object files accidentally distributed with the RPM tarball
       rm -f db/build_unix/*.o
       rm -f db/build_unix/*.lo
 
