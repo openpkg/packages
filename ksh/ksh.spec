@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
 %define       V_pkg   20030422
 %define       V_ksh   2003-04-22
 %define       V_init  2003-04-22
@@ -37,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Shell
 License:      AT&T
 Version:      %{V_pkg}
-Release:      20030424
+Release:      20030428
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
@@ -67,8 +68,8 @@ Conflicts:    pdksh
     %setup1 -q -T -D -a 1
 
 %build
-    ./bin/package read || true
-    ./bin/package make CC="%{l_cc}"
+    ./bin/package "read" || true
+    ./bin/package "make" CC="%{l_cc}"
 
 %install
     rm -rf $RPM_BUILD_ROOT

@@ -55,7 +55,7 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20030420
+Release:      20030428
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -97,10 +97,10 @@ AutoReqProv:  no
           -e 's;patch -p1;%{l_patch} -p1;' \
           patchbase.sh
       sh patchbase.sh )
-    for patch in \
+    for patchfile in \
         %{expand:%(i=1; while [ $i -le %{V_patches} ]; do %{l_shtool} echo -n " %%{PATCH$i}"; i=`expr $i + 1`; done)}
     do
-        %{l_gzip} -d -c $patch | %{l_patch} -p1 || true
+        %{l_gzip} -d -c $patchfile | %{l_patch} -p1 || true
     done
 
 %build

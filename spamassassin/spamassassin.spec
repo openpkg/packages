@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: build step is to be moved to the %build section when
+#   FIXME: rse: build step is to be moved to the build section when
 #   FIXME: rse: perl-openpkg offers adequate support for this
 #   FIXME: cs:  provide better default configuration
 #   FIXME: cs:  spamc/spamd configuration not tested
@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL/Artistic
 Version:      2.53
-Release:      20030330
+Release:      20030428
 
 #   list of sources
 Source0:      http://www.spamassassin.org/released/Mail-SpamAssassin-%{version}.tar.gz
