@@ -56,7 +56,7 @@ Version:      %{V_here}
 %else
 Version:      %{V_unstable}
 %endif
-Release:      13
+Release:      15
 
 #   list of sources
 Source0:      ftp://ftp.porcupine.org/mirrors/postfix-release/official/postfix-%{V_real}.tar.gz
@@ -231,7 +231,7 @@ Provides:     MTA
     #   pre-create variable stuff
     ( cd $RPM_BUILD_ROOT%{l_prefix}/var/postfix
       %{l_shtool} mkdir -f -p -m 700 \
-	      incoming active bounce defer deferred flush saved corrupt
+	      incoming active bounce defer deferred flush saved corrupt private
       %{l_shtool} mkdir -f -p -m 755 \
           log pid public
       %{l_shtool} install -c -m 755 \
@@ -243,7 +243,7 @@ Provides:     MTA
     #   install addons
     %{l_shtool} install -c -m 755 \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
-        %{SOURCE3} $RPM_BUILD_ROOT%{l_prefix}/sbin/pflogsumm
+        %{SOURCE4} $RPM_BUILD_ROOT%{l_prefix}/sbin/pflogsumm
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -252,7 +252,7 @@ Provides:     MTA
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_fsusr@;%{l_fsusr};g' \
         -e 's;@l_fsgrp@;%{l_fsgrp};g' \
-        %{SOURCE4} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE5} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   generate file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
