@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      3.7.0
-Release:      20041016
+Release:      20041022
 
 #   list of sources
 Source0:      ftp://ftp.remotesensing.org/pub/libtiff/tiff-%{version}.tar.gz
@@ -74,15 +74,6 @@ AutoReqProv:  no
         --includedir=%{l_prefix}/include/tiff \
         --disable-shared \
         --enable-static \
-        --enable-ccitt \
-        --enable-packbits \
-        --enable-lzw \
-        --enable-thunder \
-        --enable-next \
-        --enable-logluv \
-        --enable-zlib \
-        --enable-pixarlog \
-        --enable-jpeg \
         --with-zlib-include-dir=%{l_prefix}/include \
         --with-zlib-lib-dir=%{l_prefix}/lib \
         --with-jpeg-include-dir=%{l_prefix}/include \
