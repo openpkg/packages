@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD-style
 Version:      2.3
-Release:      20020822
+Release:      20030323
 
 #   list of sources
 Source0:      http://www.monkey.org/~dugsong/dsniff/dsniff-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       dsniff.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, db, openssl, libpcap, libnet, libnids
+BuildPreReq:  OpenPKG, openpkg >= 20020206, db, db::with_compat = yes, openssl, libpcap, libnet, libnids
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
