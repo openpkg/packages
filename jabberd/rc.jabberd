@@ -1,0 +1,22 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.jabberd -- Run-Commands for Jabber Daemon
+##
+
+%config
+    jabberd_enable="yes"
+
+%start -p 100 -u @l_nusr@
+    if opServiceEnabled jabberd; then
+        umask 077
+        @l_prefix@/sbin/jabberd -B -h `hostname` -c @l_prefix@/etc/jabberd/jabber.xml
+    fi
+
+%stop -p 200 -u @l_nusr@
+    if opServiceEnabled jabberd; then
+        if [ -f @l_prefix@/var/jabberd/jabberd.pid ]; then
+            kill `cat @l_prefix@/var/jabberd/jabberd.pid`
+            rm -f @l_prefix@/var/jabberd/jabberd.pid
+        fi
+    fi
+
