@@ -49,7 +49,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    GQview is an image viewer for Unix operating systems. It's key
+    GQview is an image viewer for Unix operating systems. Its key
     features include single click file viewing, external editor support,
     thumbnail preview and zoom features.
 
