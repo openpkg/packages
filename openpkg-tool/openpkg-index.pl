@@ -763,6 +763,10 @@ EOFEOF
     $a{'PreReq'} =~ s/^rpmlib\(.*$//mg;
     $a{'Description'} = [ $a{'Description'} ];
 
+    foreach ('Conflicts', 'PreReq', 'Provides') {
+        $a{$_} = [ map { make_resource($_) } split(/\n+/, $a{$_}) ];
+    }
+
     return { map {
         $_ => { '' => (ref $a{$_} ? $a{$_} : [ split(/\n+/, $a{$_}) ]) }
     } keys %a };
