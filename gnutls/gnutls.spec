@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
 Version:      0.8.9
-Release:      20030629
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcrypt, libtasn1, opencdk, lzo, getopt
-PreReq:       OpenPKG, openpkg >= 20020206, gcrypt, libtasn1, opencdk, lzo, getopt
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  gcrypt, libtasn1, lzo, getopt
+PreReq:       gcrypt, libtasn1, lzo, getopt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,11 +63,10 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags} %{l_cppflags lzo}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lgetopt" \
+    LIBOPENCDK_CONFIG=no \
     ./configure \
         --prefix=%{l_prefix} \
         --with-libgcrypt-prefix=%{l_prefix} \
-        --with-libopencdk-prefix=%{l_prefix} \
-        --disable-libopencdktest \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
