@@ -69,6 +69,7 @@ AutoReqProv:  no
         prefix=$RPM_BUILD_ROOT%{l_prefix}
     %{l_shtool} subst \
         -e 's;installed=no;installed=yes;' \
+        -e 's;libdir=.*;libdir="%{l_prefix}/lib";' \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libpdf.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
