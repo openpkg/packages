@@ -36,13 +36,14 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20030918
+Release:      20030929
 
 #   build options
 %option       with_comp      no
 %option       with_nntp      no
 %option       with_initials  no
 %option       with_quote     no
+%option       with_ncurses   no
 
 #   list of sources
 Source0:      ftp://ftp.mutt.org/mutt/mutt-%{V_mutt}i.tar.gz
@@ -58,8 +59,15 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030909, make
 PreReq:       OpenPKG, openpkg >= 20030909
-BuildPreReq:  openssl, slang
-PreReq:       openssl, slang
+BuildPreReq:  openssl
+PreReq:       openssl
+%if "%{with_ncurses}" == "yes"
+BuildPreReq:  ncurses
+PreReq:       ncurses
+%else
+BuildPreReq:  slang
+PreReq:       slang
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -100,14 +108,22 @@ AutoReqProv:  no
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+%if "%{with_ncurses}" == "yes"
+    CPPFLAGS="%{l_cppflags ncurses .}" \
+%else
     CPPFLAGS="%{l_cppflags}" \
+%endif
     LDFLAGS="-Limap %{l_ldflags}" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mutt \
         --with-docdir=%{l_prefix}/share/mutt \
+%if "%{with_ncurses}" == "yes"
+        --with-curses=%{l_prefix} \
+%else
         --with-slang=%{l_prefix} \
+%endif
         --with-ssl=%{l_prefix} \
         --enable-pop \
         --enable-imap \
