@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
-Version:      1.0
-Release:      20040124
+Version:      1.1
+Release:      20040127
 
 #   list of sources
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
