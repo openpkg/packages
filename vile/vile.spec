@@ -41,7 +41,7 @@
 %define       V_patch14 n
 %define       V_patch15 o
 %define       V_patch16 p
-%define       V_patchL  %{V_patch15}
+%define       V_patchL  %{V_patch16}
 
 #   package information
 Name:         vile
