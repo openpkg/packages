@@ -33,10 +33,11 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      8.5.8
-Release:      20030725
+Release:      20030728
 
 #   list of sources
 Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.gz
+Source1:      rc.delegate
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,15 +71,38 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/var/delegate \
+        $RPM_BUILD_ROOT%{l_prefix}/var/delegate/cache \
         $RPM_BUILD_ROOT%{l_prefix}/share/delegate
     %{l_shtool} install -c -s -m 755 \
         src/delegated $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
         doc/Manual.htm $RPM_BUILD_ROOT%{l_prefix}/share/delegate/manual.html
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.delegate} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} delegate status 2>/dev/null`
+    [ ".$delegate_active" = .yes ] && %{l_rc} delegate restart
+    exit 0
+
+%preun
+    #   before erase, stop service
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} delegate stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/delegate/*.log* >/dev/null 2>&1 || true
+    exit 0
 
