@@ -24,7 +24,7 @@
 ##
 
 #   the involved versions
-%define       V_cvs       1.11.2
+%define       V_cvs       1.11.3
 %define       V_cvslock   0.2
 
 #   optional support for applying the RSE patches
@@ -45,7 +45,7 @@ Distribution: OpenPKG [BASE]
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20021211
+Release:      20021228
 
 #   list of sources
 Source0:      http://www.cvshome.org/files/19/10/cvs-%{V_cvs}.tar.gz
@@ -54,7 +54,6 @@ Source2:      http://www.red-bean.com/cvs2cl/cvs2cl.pl
 Source3:      cvs.patches.rse
 Source4:      cvs.patches.msvb
 Source5:      rc.cvs
-Patch0:       cvs.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -95,9 +94,6 @@ AutoReqProv:  no
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1
-    ( cd cvs-%{V_cvs}
-      %patch0 -p0
-    )
 %if "%{with_rse_patches}" == "yes"
     ( cd cvs-%{V_cvs}
       cat %{SOURCE cvs.patches.rse} |\
