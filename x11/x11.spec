@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Meta
 License:      PD
-Version:      20020826
-Release:      20020826
+Version:      20020829
+Release:      20020829
 
 #   list of sources
 Source0:      rc.x11
@@ -64,6 +64,7 @@ Provides:     X11
     #    search for binary directory
     for bindir in \
         `echo $PATH | sed -e 's/:/ /g'` \
+        /usr/openwin/bin \
         /usr/[xX]/bin \
         /usr/[xX]11*/bin \
         /usr/[xX]386/bin \
@@ -72,7 +73,6 @@ Provides:     X11
         /usr/local/[xX]11*/bin \
         /usr/local/[xX]386/bin \
         /usr/local/[xX]ree86/bin \
-        /usr/openwin/bin \
         /usr/athena/bin \
     ; do
         if [ -f "$bindir/xmkmf" ]; then
@@ -83,6 +83,8 @@ Provides:     X11
 
     #   search for include directory
     for incdir in \
+        /usr/openwin/include \
+        /usr/openwin/share/include \
         /usr/include \
         /usr/include/[xX] \
         /usr/include/[xX]11* \
@@ -101,8 +103,6 @@ Provides:     X11
         /usr/local/[xX]11*/include \
         /usr/local/[xX]386/include \
         /usr/local/[xX]ree86/include \
-        /usr/openwin/include \
-        /usr/openwin/share/include \
         /usr/athena/include \
         /usr/unsupported/include \
     ; do
@@ -114,6 +114,8 @@ Provides:     X11
 
     #   search for library directory
     for libdir in \
+        /usr/openwin/lib \
+        /usr/openwin/share/lib \
         /lib \
         /usr/lib \
         /usr/lib/[xX] \
@@ -133,8 +135,6 @@ Provides:     X11
         /usr/local/[xX]11*/lib \
         /usr/local/[xX]386/lib \
         /usr/local/[xX]ree86/lib \
-        /usr/openwin/lib \
-        /usr/openwin/share/lib \
         /usr/athena/lib \
         /usr/unsupported/lib \
     ; do
