@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      2.0.50
-Release:      20040730
+Release:      20040913
 
 #   package options (suexec related)
 %option       with_suexec               yes
