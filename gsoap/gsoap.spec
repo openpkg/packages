@@ -32,24 +32,35 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
-License:      gSOAP 1.1
-Version:      2.1.10
-Release:      20040207
+License:      gSOAP and GPL
+Version:      2.7
+Release:      20040914
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/gsoap2/gsoap-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/gsoap2/gsoap-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, flex, bison, autoconf
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, flex, bison
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    The gSOAP toolkit provides a unique SOAP-to-C/C++ language binding for the
-    development of SOAP Web Services and clients.
+    Conforming to all SOAP 1.1 and 1.2 as well as the WSDL 1.1 standard,
+    the gSOAP toolkit provides a unique SOAP to C/C++ language binding
+    for the development of SOAP web services and clients. Relieving the
+    user from the typical burden of WSDL and SOAP details, the gSOAP
+    compiler generates efficient XML serializers for native and user
+    defined C and C++ data types.
+
+%track
+    prog easysoap = {
+        version   = %{version}
+        url       = http://prdownloads.sourceforge.net/gsoap2/
+        regex     = gsoap-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
@@ -68,6 +79,9 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
 
