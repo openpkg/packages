@@ -42,7 +42,7 @@
 %define       V_cgi_session          3.95
 %define       V_fcgi                 0.67
 %define       V_rpc_xml              0.53
-%define       V_soap_lite            0.60
+%define       V_soap_lite            0.60a
 %define       V_soap_lite_smartproxy 0.11
 %define       V_soap_payload         1.02
 %define       V_www_mechanize        0.70
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040218
+Release:      20040226
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
