@@ -28,7 +28,7 @@
 
 #   package versions
 %define       V_release        1.35
-%define       V_beta           1.75
+%define       V_beta           1.875
 
 #   package information
 Name:         bison
@@ -40,7 +40,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_release}
-Release:      20021230
+Release:      20030101
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_release}.tar.gz
