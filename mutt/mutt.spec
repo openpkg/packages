@@ -36,7 +36,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20030323
+Release:      20030325
 
 #   build options
 %option       with_comp   no
@@ -82,6 +82,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="-DICONV_CONST=const" \
+    LDFLAGS="-Limap %{l_ldflags}" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
