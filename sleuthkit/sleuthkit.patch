@@ -43,3 +43,33 @@
  	size_t bytesconsumed, old_n, n, width = 0;
  	mbstate_t state;
  	wchar_t nextchar;
+Index: Makefile
+--- Makefile.orig	2004-04-20 21:57:10.000000000 +0200
++++ Makefile	2004-06-18 10:14:40.253031000 +0200
+@@ -14,10 +14,10 @@
+ compile-static: no-perl-static mactime sorter file test
+ 
+ no-perl:
+-	cd src/misc; make "CC=$(CC)" MAKELEVEL=
+-	cd src/hashtools; make "CC=$(CC)" MAKELEVEL=
+-	cd src/fstools; make "CC=$(CC)" MAKELEVEL=
+-	cd src/mmtools; make "CC=$(CC)" MAKELEVEL=
++	cd src/misc; make "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/hashtools; make "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/fstools; make "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/mmtools; make "CC=$(CC)" OPT=-O MAKELEVEL=
+ 
+ no-perl-static:
+ 	cd src/misc; make "CC=$(CC)" OPT=-static MAKELEVEL=
+Index: src/fstools/ntfs.c
+--- src/fstools/ntfs.c.orig	2004-05-08 21:48:09.000000000 +0200
++++ src/fstools/ntfs.c	2004-06-18 10:25:58.526356000 +0200
+@@ -698,7 +698,7 @@
+ 			((int)attr <= ((int)attrseq + len)) && 
+ 			(getu32(fs, attr->len) > 0 &&
+ 			(getu32(fs, attr->type) != 0xffffffff));
+-	        (int)attr += getu32(fs, attr->len)) 
++	        *((int *)attr) += getu32(fs, attr->len)) 
+ 	{
+ 		/* Get the type of this attribute */
+ 		u_int32_t	type = getu32(fs, attr->type);
