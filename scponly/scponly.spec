@@ -29,11 +29,11 @@ Summary:      Secure Shell (SSH) Wrapper for SCP/SFTP Access Only
 URL:          http://www.sublimation.org/scponly/
 Vendor:       Joe Boyle
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      MIT-style
 Version:      2.4
-Release:      20020822
+Release:      20020823
 
 #   list of sources
 Source0:      http://www.sublimation.org/scponly/scponly-%{version}.tgz

@@ -29,11 +29,11 @@ Summary:      Simple/Stream Fast I/O Library
 URL:          http://www.research.att.com/sw/tools/sfio/
 Vendor:       David Korn & Kiem-Phong Vo
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [EVAL]
 Group:        System
 License:      BSD
 Version:      2002
-Release:      20020822
+Release:      20020823
 
 #   list of sources
 Source0:      http://www.research.att.com/tmp/reuse/pkg?????????/sfio_%{version}.src.unix_tar.tar
