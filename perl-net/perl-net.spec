@@ -25,7 +25,7 @@
 
 #   versions of individual parts
 %define       V_net_daemon            0.36
-%define       V_net_server            0.82
+%define       V_net_server            0.84
 %define       V_net_ext               1.011
 %define       V_libnet                1.12
 %define       V_net_netmask           1.9002
@@ -34,7 +34,7 @@
 %define       V_net_services          1.3
 %define       V_net_tftp              0.15
 %define       V_net_telnet            3.02
-%define       V_net_telnet_cisco      1.09
+%define       V_net_telnet_cisco      1.10
 
 #   package information
 Name:         perl-net
@@ -45,8 +45,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020604
-Release:      20020604
+Version:      20020621
+Release:      20020621
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-%{V_net_daemon}.tar.gz
