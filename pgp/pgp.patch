@@ -464,7 +464,7 @@
 --- libs/pgpcdk/unix/ui/PGPKeyServerDialogs.cpp.orig	Tue Mar  9 18:52:17 1999
 +++ libs/pgpcdk/unix/ui/PGPKeyServerDialogs.cpp	Fri Sep 29 20:51:02 2000
 @@ -5,6 +5,7 @@
- 	$Id: pgpsrc658unix.patch,v 1.2 2001/10/19 15:50:31 rse Exp $
+ 	$Id: pgp.patch,v 1.1 2003/07/22 13:33:04 rse Exp $
  ____________________________________________________________________________*/
  #include <string.h>
 +#include <stdlib.h>
@@ -492,4 +492,65 @@
 +LIBS=-lPGPui -lPGPsdkNetwork -lPGPsdk -lPGPui -lpfl @THREADLIB@ $(RSALIBS) @LIBS@
  
  SHAREDOBJS=$(SHAREDDIR)/pgpDiskWiper.o $(SHAREDDIR)/pgpClientErrors.o
+ 
+--- libs/pfl/common/file/pgpStdFileIO.c.dist	2003-07-24 11:05:41.000000000 +0200
++++ libs/pfl/common/file/pgpStdFileIO.c	2003-07-24 11:13:16.000000000 +0200
+@@ -23,6 +23,9 @@
+ #define PGP_USE_FILE_SPEC_PRIV
+ #include "pgpFileSpecPriv.h"
+ 
++#ifdef PGP_UNIX
++#define PGP_HAVE_SEEKO
++#endif
+ 
+ #define GetParentVTBL()		pgpFileIOGetClassVTBL()
+ 
+@@ -124,8 +127,12 @@
+ 	
+ 	PGPValidatePtr( self->stdioFILE );
+ 	
++#ifdef PGP_HAVE_SEEKO
++	result	= fseeko( self->stdioFILE, (off_t) newPos, SEEK_SET );
++#else
+ 	tempPos	= newPos;
+ 	result	= fsetpos( self->stdioFILE, &tempPos );
++#endif
+ 	if ( result != 0 )
+ 	{
+ 		err	= kPGPError_FileOpFailed;
+@@ -192,7 +199,11 @@
+ 	PGPStdFileIORef	self	= (PGPStdFileIORef)ref;
+ 	FILE *			stdioFILE	= self->stdioFILE;
+ 	fpos_t			startPos;
++#ifdef PGP_HAVE_SEEKO
++    off_t           eofOff;
++#else
+ 	fpos_t			eofPos;
++#endif
+ 	int				fResult;
+ 	
+ 	*eof	= 0;
+@@ -205,7 +216,11 @@
+ 		/* seek to the end of the file so we can get its length */
+ 		fResult	= fseek( stdioFILE, 0, SEEK_END );
+ 		if ( fResult == 0 )
++#ifdef PGP_HAVE_SEEKO
++			eofOff = ftello( stdioFILE );
++#else
+ 			fResult	= fgetpos( stdioFILE, &eofPos);
++#endif
+ 		
+ 		if ( fResult != 0 )
+ 			err	= kPGPError_FileOpFailed;
+@@ -221,7 +236,11 @@
+ 	}
+ 	
+ 	
++#ifdef PGP_HAVE_SEEKO
++	*eof	= eofOff;
++#else
+ 	*eof	= eofPos;
++#endif
+ 	return( err );
+ }
  
