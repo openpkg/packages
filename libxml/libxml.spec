@@ -34,7 +34,7 @@ Class:        BASE
 Group:        SGML
 License:      LGPL
 Version:      2.6.14
-Release:      20040929
+Release:      20041022
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
@@ -64,6 +64,9 @@ AutoReqProv:  no
 %prep
     %setup -q -n libxml2-%{version}
     %patch -p0
+    %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     %{l_shtool} subst \
