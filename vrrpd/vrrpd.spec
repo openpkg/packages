@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Network
 License:      BSD
 Version:      0.8.7
-Release:      20040819
+Release:      20041014
 
 #   package options
 %option       with_fsl  yes
@@ -46,6 +46,7 @@ Source0:      http://www.bsdshell.net/download/freevrrpd-%{version}.tar.gz
 Source1:      vrrpd.conf
 Source2:      rc.vrrpd
 Source3:      fsl.vrrpd
+Patch0:       vrrpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,6 +74,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n freevrrpd-%{version}
+    %patch -p0
 
 %build
     %{l_shtool} subst \
