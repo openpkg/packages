@@ -23,9 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_dist  1.2
-%define       V_opkg  1.2
+#   FIXME: tho: segfaults during runtime
+
+#   versions of individual parts
+%define       V_gecko_sdk        1.7
 
 #   package information
 Name:         mozilla-mplayer
@@ -37,12 +38,12 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      %{V_opkg}
-Release:      20040207
+Version:      2.66
+Release:      20040802
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{V_dist}.tar.gz
-Patch0:       mozilla-mplayer.patch
+Source0:      http://osdn.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{version}.tar.gz
+Source1:      http://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla%{V_gecko_sdk}/gecko-sdk-i686-pc-linux-gnu-%{V_gecko_sdk}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,16 +64,18 @@ AutoReqProv:  no
         url       = http://prdownloads.sourceforge.net/mplayerplug-in/
         regex     = mplayerplug-in-(__VER__)\.tar\.gz
     }
+    prog gecko-sdk = {
+        version   = %{V_gecko_sdk}
+        url       = http://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/
+        regex     = mozilla\.\*/gecko-sdk-i686-pc-linux-gnu-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n mplayerplug-in
-    %patch -p0
+    %setup -q -n mplayerplug-in -a 1
     %{l_shtool} subst \
-        %{l_value -s l_prefix} \
-        Source/*.c
-    %{l_shtool} subst \
-        -e 's;\(.*LIBOBJS="$LIBOBJS\) lstat.$ac_objext;\1;' \
-        configure
+        -e '/\/etc\/mplayerplug/s;/etc;%{l_prefix}/etc/mozilla-mplayer;' \
+        Source/plugin-setup.cpp
 
 %build
     CC="%{l_cc}" \
@@ -84,7 +87,10 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-x \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`
+        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --disable-gtk2 \
+        --enable-gtk1 \
+        --with-gecko-sdk=./gecko-sdk
     %{l_make} %{l_mflags}
 
 %install
