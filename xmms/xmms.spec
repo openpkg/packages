@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      GPL
 Version:      1.2.8
-Release:      20030905
+Release:      20040122
 
 #   list of sources
 Source0:      http://xmms.org/files/1.2.x/xmms-%{version}.tar.bz2
@@ -59,6 +59,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p1
+    %{l_shtool} subst \
+        -e 's;\(#include <locale.h>\);/*\1*/;' \
+        wmxmms/wmxmms.c
     %{l_shtool} subst \
         -e 's;@l_tar@;%{l_tar};g' \
         -e 's;@l_gzip@;%{l_gzip};g' \
