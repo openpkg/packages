@@ -59,6 +59,9 @@
 %define       V_xml_xsh                 1.8.2
 %define       V_xml_xslt                0.48
 %define       V_xml_xupdate_libxml      0.5.0
+%define       V_xml_dumper              0.71
+%define       V_xml_mini                1.2.8
+%define       V_xml_smart               1.5.9
 
 #   package information
 Name:         perl-xml
@@ -123,6 +126,9 @@ Source30:     http://www.cpan.org/modules/by-module/XML/XML-XUpdate-LibXML-%{V_x
 Source31:     http://www.cpan.org/modules/by-module/XML/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
 Source32:     http://osdn.dl.sourceforge.net/sourceforge/xsh/XML-XSH-%{V_xml_xsh}.tar.gz
 Source33:     http://www.cpan.org/modules/by-module/XML/XML-GDOME-%{V_xml_gdome}.tar.gz
+Source34:     http://www.cpan.org/modules/by-module/XML/XML-Dumper-%{V_xml_dumper}.tar.gz
+Source35:     http://www.cpan.org/modules/by-module/XML/XML-Mini-%{V_xml_mini}.tar.gz
+Source36:     http://www.cpan.org/modules/by-module/XML/XML-Smart-%{V_xml_smart}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -183,6 +189,9 @@ AutoReqProv:  no
     - XML::Quote (%{V_xml_quote})
     - XML::Writer (%{V_xml_writer})
     - XML::Writer::String (%{V_xml_writer_string})
+    - XML::Dumper (%{V_xml_dumper})
+    - XML::Mini (%{V_xml_mini})
+    - XML::Smart (%{V_xml_smart})
     - HTML::Tagset (%{V_html_tagset})
     - HTML::Parser (%{V_html_parser})
     - HTML::Tree (%{V_html_tree})
@@ -361,6 +370,21 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-XUpdate-LibXML-(__VER__)\.tar\.gz
     }
+    prog perl-xml:XML-Dumper = {
+        version   = %{V_xml_dumper}
+        url       = http://www.cpan.org/modules/by-module/XML/
+        regex     = XML-Dumper-(__VER__)\.tar\.gz
+    }
+    prog perl-xml:XML-Mini = {
+        version   = %{V_xml_mini}
+        url       = http://www.cpan.org/modules/by-module/XML/
+        regex     = XML-Mini-(__VER__)\.tar\.gz
+    }
+    prog perl-xml:XML-Smart = {
+        version   = %{V_xml_smart}
+        url       = http://www.cpan.org/modules/by-module/XML/
+        regex     = XML-Smart-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -397,10 +421,9 @@ AutoReqProv:  no
     %setup -q -T -D -a 31
     %setup -q -T -D -a 32
     %setup -q -T -D -a 33
-    #   FIXME: rse: required in XML-LibXML 1.56 for libxml 2.6.x
-    %{l_shtool} subst \
-        -e 's;LIBXML_DLL_IMPORT extern;LIBXML_DLL_IMPORT;g' \
-        XML-LibXML-%{V_xml_libxml}/LibXML.xs
+    %setup -q -T -D -a 34
+    %setup -q -T -D -a 35
+    %setup -q -T -D -a 36
 
 %build
 
@@ -449,6 +472,9 @@ AutoReqProv:  no
 %if "%{with_libgdome}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE33} configure build install
 %endif
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE34} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE35} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE36} configure build install
 
     #   pre-activate the XML::SAX parsers
     eval `%{l_prefix}/bin/perl -V:installvendorlib`
