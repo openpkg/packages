@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20030513
+Release:      20030514
 
 #   package options
 %option       with_threads  no
@@ -72,6 +72,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/glib-2\.0;/glib2;g' \
         -e 's;-l\(g[a-z]*\)-2\.0;-l\12;g' \
+        -e 's;-Wl,--export-dynamic;;g' \
         *-2.0.pc.in
 
 %build
@@ -89,7 +90,7 @@ AutoReqProv:  no
 %else
         --disable-threads
 %endif
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
