@@ -26,21 +26,21 @@
 #   package information
 Name:         smtpfeed
 Summary:      LMTP Mailer for Mass Delivery via SMTP
-URL:          http://www.kyoto.wide.ad.jp/smtpfeed/
+URL:          http://member.wide.ad.jp/wg/smtp/smtpfeed.html
 Vendor:       Motonori Nakamura
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      1.18
-Release:      20040706
+Version:      1.20
+Release:      20040812
 
 #   package options
 %option       with_fsl yes
 
 #   list of sources
-Source0:      ftp://ftp.kyoto.wide.ad.jp/pub/mail/smtpfeed/smtpfeed-%{version}.tar.gz
+Source0:      ftp://sh.wide.ad.jp/WIDE/free-ware/smtpfeed/smtpfeed-%{version}.tar.gz
 Source1:      smtpfeedd.tar.gz
 Source2:      rc.smtpfeed
 Source3:      fsl.smtpfeed
@@ -65,9 +65,8 @@ AutoReqProv:  no
 
 %track
     prog smtpfeed = {
-        comment   = "thl: master site down and only known mirror is netsw!"
         version   = %{version}
-        url       = ftp://ftp.kyoto.wide.ad.jp/pub/mail/smtpfeed/
+        url       = ftp://sh.wide.ad.jp/WIDE/free-ware/smtpfeed/
         regex     = smtpfeed-(__VER__)\.tar\.gz
     }
 
