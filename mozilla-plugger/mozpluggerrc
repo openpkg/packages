@@ -1,0 +1,48 @@
+##
+##  mozpluggerrc -- Mozilla Plugger Plug-In Run-Commands
+##
+
+application/rtf: rtf: Rich Text Format (RTF) Document
+    noisy: msov --format=doc "$file"
+    noisy nokill exits: openoffice "$file"
+    repeat noisy swallow(AbiWord) fill: abiword --nosplash --geometry +9000+9000 "$file"
+
+application/vnd.ms-word: doc, dot: Microsoft Word Document
+application/msword: doc, dot: Microsoft Word Document
+application/x-msword: doc, dot: Microsoft Word Document
+    noisy: msov --format=doc "$file"
+    noisy nokill exits: openoffice "$file"
+    repeat noisy swallow(AbiWord) fill: abiword --nosplash --geometry +9000+9000 "$file"
+    nokill exits: kword "$file"
+
+application/vnd.ms-excel: xls, xlb: Microsoft Excel Document
+application/excel: xls, xlb: Microsoft Excel Document
+application/x-excel: xls, xlb: Microsoft Excel Document
+    noisy: msov --format=xls "$file"
+    noisy nokill exits: openoffice "$file"
+    repeat swallow(PluggerGnumeric) fill: gnumeric --class PluggerGnumeric "$file"
+
+application/vnd.ms-powerpoint: ppt: Microsoft PowerPoint Document
+application/powerpoint: ppt: Microsoft PowerPoint Document
+application/x-powerpoint: ppt: Microsoft PowerPoint Document
+    noisy: msov --format=ppt "$file"
+    noisy nokill exits: openoffice "$file"
+
+application/pdf: pdf: Portable Document Format (PDF) Document
+application/x-pdf: pdf: Portable Document Format (PDF) Document
+text/pdf: pdf: PDF file
+text/x-pdf: pdf: PDF file
+    noisy: acroread "$file"
+    noisy: gv -safer -quiet -antialias "$file"
+    noisy: mgv "$file"
+    noisy: gs "$file"
+
+application/x-postscript: ps: PostScript Document
+application/postscript: ps: PostScript Document
+    noisy: gv -safer -quiet -antialias "$file"
+    noisy: mgv "$file"
+    noisy: gs "$file"
+
+application/x-dvi: dvi: Device Independent (DVI) Document
+    noisy: xdvi -safer -hush "$file"
+
