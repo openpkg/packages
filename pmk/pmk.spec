@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Development
 License:      BSD
 Version:      0.8.1
-Release:      20040314
+Release:      20040506
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pmk/pmk-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog pmk = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/pmk/
-        regex     = pmk-(?:snap-)?(__VER__)\.tar\.gz
+        regex     = pmk-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
