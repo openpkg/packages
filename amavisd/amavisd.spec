@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20031110
+Release:      20031202
 
 #   package options
 %option       with_milter no
@@ -49,7 +49,7 @@ Source1:      rc.amavisd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030718, sed
 PreReq:       OpenPKG, openpkg >= 20030718, spamassassin
 PreReq:       perl, perl-net, perl-util, perl-mail, perl-time
 PreReq:       perl-sys, perl-comp, perl-conv

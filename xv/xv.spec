@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      XV
 Version:      3.10a
-Release:      20030707
+Release:      20031202
 
 #   list of sources
 Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.tar.gz
@@ -46,7 +46,7 @@ Patch3:       xv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, jpeg, png, zlib, tiff
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, jpeg, png, zlib, tiff, sed
 PreReq:       OpenPKG, openpkg >= 20020206, X11, jpeg, png, zlib, tiff, gzip
 AutoReq:      no
 AutoReqProv:  no

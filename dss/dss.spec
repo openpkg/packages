@@ -35,7 +35,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      APSL
 Version:      5.0
-Release:      20031128
+Release:      20031202
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/release/DarwinStreamingSrc%{version}.zip
@@ -45,7 +45,7 @@ Source1:      rc.dss
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20031127, perl, infozip, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20031127, perl, infozip, make, gcc, sed
 PreReq:       OpenPKG, openpkg >= 20031127, perl, perl-ssl
 AutoReq:      no
 AutoReqProv:  no

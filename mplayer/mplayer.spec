@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20031126
+Release:      20031202
 
 #   build options
 %option       with_gui    no
@@ -56,7 +56,7 @@ Patch0:       mplayer.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, gcc, sed
 PreReq:       OpenPKG, openpkg >= 20030909, X11
 BuildPreReq:  zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo
 PreReq:       zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo

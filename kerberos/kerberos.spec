@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      MIT
 Version:      1.3.1
-Release:      20031127
+Release:      20031202
 
 #   package options
 %option       with_fsl  yes
@@ -50,7 +50,7 @@ Patch0:       kerberos.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, flex, bison, make
+BuildPreReq:  OpenPKG, openpkg >= 20030718, flex, bison, make, sed
 PreReq:       OpenPKG, openpkg >= 20030718
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
