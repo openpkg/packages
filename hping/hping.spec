@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040503
+Release:      20050124
 
 #   list of sources
 Source0:      http://www.hping.org/hping%{V_dst}.tar.gz
