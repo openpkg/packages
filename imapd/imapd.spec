@@ -34,12 +34,13 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      2.2.3
-Release:      20040328
+Release:      20040414
 
 #   package options
 %option       with_fsl    yes
 %option       with_group  no
 %option       with_atvdom no
+%option       with_drac   no
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
@@ -87,6 +88,12 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/etc/imapd\.group;%{l_prefix}/etc/imapd/imapd.group;' \
         lib/auth_unix.c
+%endif
+%if "%{with_drac}" == "yes"
+    %{l_shtool} subst -e 's;@DRACLIBS@;-ldrac;g' contrib/drac_auth.patch
+    %{l_patch} -p0 <contrib/drac_auth.patch
+    sleep 1
+    touch configure
 %endif
     %{l_shtool} subst \
         -e 's;-L/usr/local/lib;;g' \
@@ -143,6 +150,9 @@ AutoReqProv:  no
     case "%{l_platform -t}" in
         *-sunos*   ) ldflags="$ldflags -lsocket -lnsl" ;;
     esac
+%if "%{with_drac}" == "yes"
+    cflags="$cflags -DDRAC_AUTH"
+%endif
     CC="%{l_cc}" \
     CPPFLAGS="$cflags" \
     CFLAGS="%{l_cflags -O} $cflags" \
