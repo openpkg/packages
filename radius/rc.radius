@@ -1,0 +1,16 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.radius -- Run-Commands for RADIUS Daemon
+##
+
+%config
+    radius_enable="yes"
+
+%start -p 200 -u root
+    opServiceEnabled radius || exit 0
+    @l_prefix@/sbin/radctl start 
+
+%stop -p 200 -u root
+    opServiceEnabled radius || exit 0
+    @l_prefix@/sbin/radctl stop 
+
