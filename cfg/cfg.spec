@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
 License:      MIT-style
-Version:      0.9.0
-Release:      20030111
+Version:      0.9.1
+Release:      20031110
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/cfg/cfg-%{version}.tar.gz
