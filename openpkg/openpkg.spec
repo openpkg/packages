@@ -93,22 +93,21 @@ Source22:     lsync.8
 Source23:     lsync.pod
 Source24:     wrap1.sh
 Source25:     wrap2.sh
-Source26:     rpmdev.mk
-Source27:     pubring.gpg
-Source28:     shtool
-Source29:     rpmx.sh
-Source30:     rpmx.pl
-Source31:     ftp://ftp.gnu.org/gnu/make/make-%{V_make}.tar.gz
-Source32:     ftp://alpha.gnu.org/gnu/gzip/gzip-%{V_gzip}.tar
-Source33:     ftp://ftp.gnu.org/gnu/patch/patch-%{V_patch}.tar.gz
-Source34:     rc.openpkg
-Source35:     ftp://ftp.gnu.org/gnu/tar/tar-%{V_tar}.tar.gz
-Source36:     ftp://ftp.gnu.org/gnu/bash/bash-%{V_bash}.tar.gz
-Source37:     dot.bashrc
-Source38:     dot.bash_login
-Source39:     dot.lsyncrc
-Source40:     db-%{V_db}.patch
-Source41:     rc.conf
+Source26:     pubring.gpg
+Source27:     shtool
+Source28:     rpmx.sh
+Source29:     rpmx.pl
+Source30:     ftp://ftp.gnu.org/gnu/make/make-%{V_make}.tar.gz
+Source31:     ftp://alpha.gnu.org/gnu/gzip/gzip-%{V_gzip}.tar
+Source32:     ftp://ftp.gnu.org/gnu/patch/patch-%{V_patch}.tar.gz
+Source33:     rc.openpkg
+Source34:     ftp://ftp.gnu.org/gnu/tar/tar-%{V_tar}.tar.gz
+Source35:     ftp://ftp.gnu.org/gnu/bash/bash-%{V_bash}.tar.gz
+Source36:     dot.bashrc
+Source37:     dot.bash_login
+Source38:     dot.lsyncrc
+Source39:     db-%{V_db}.patch
+Source40:     rc.conf
 
 #   build information
 Prefix:       %{l_prefix}
@@ -606,8 +605,6 @@ Provides:     OpenPKG
         >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/rpmmacros
     cp `SOURCE pubring.gpg` \
        $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/pubring.gpg
-    cp `SOURCE rpmdev.mk` \
-       $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/rpmdev.mk
   
 %files
     %defattr(-,%{l_fsusr},%{l_fsgrp})
@@ -632,7 +629,6 @@ Provides:     OpenPKG
     %config %{l_prefix}/etc/openpkg/rpmmacros
     %config %{l_prefix}/etc/openpkg/rpmrc
     %{l_prefix}/etc/openpkg/pubring.gpg
-    %{l_prefix}/etc/openpkg/rpmdev.mk
     %dir %{l_prefix}/include
     %dir %{l_prefix}/info
     %dir %{l_prefix}/lib

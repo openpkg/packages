@@ -55,8 +55,7 @@
   wrap1.sh ................ wrapper script for generating openpkg-X.X-X.src.sh
   wrap2.sh ................ wrapper script for generating openpkg-X.X-X.YYY-YYYY-ZZ.sh 
 
-  rpmdev.mk ............... convinience Makefile definitions for package developers
-  pubring.gpg ............. the GnuPG public key of C&W-AS-DEV-RPM.
+  pubring.gpg ............. the OpenPGP public key of "The OpenPKG Project"
 
   shtool .................. the pre-generated GNU shtool program
 
