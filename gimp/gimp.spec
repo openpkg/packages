@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 2.0
-%define       V_minor 5
+%define       V_minor 6
 
 #   package information
 Name:         gimp
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040925
+Release:      20041104
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v%{V_major}/gimp-%{version}.tar.bz2
@@ -64,7 +64,7 @@ AutoReqProv:  no
     prog gimp = {
         version   = %{version}
         url       = ftp://ftp.gimp.org/pub/gimp/
-        regex     = (?<!\w)v(2\.[024])
+        regex     = v(2\.[024])
         url       = ftp://ftp.gimp.org/pub/gimp/v__NEWVER__/
         regex     = gimp-(__VER__)\.tar\.bz2
     }
