@@ -23,49 +23,7 @@
      }
    } else {
      /* 0 is our socket descriptor */
---- configure.dist	2003-07-23 14:56:19.000000000 +0200
-+++ configure	2003-07-23 14:58:11.000000000 +0200
-@@ -10629,12 +10629,6 @@
-   LIBXTRA=true LIBOBJS="$LIBOBJS bsdsignal.$ac_objext"
- fi
- 
--if $LIBXTRA; then
--	LIBS="../lib/libxtra.a $LIBS"
--fi
--
--
--common_libs="$LIBS"
- 
- echo "$as_me:$LINENO: checking if netinet/in.h defines IPPORT_TFTP" >&5
- echo $ECHO_N "checking if netinet/in.h defines IPPORT_TFTP... $ECHO_C" >&6
-@@ -11668,8 +11662,11 @@
- fi
- fi;
- 
--TFTPD_LIBS="$LIBS"
--LIBS="$common_libs"
-+if $LIBXTRA; then
-+	TFTPD_LIBS="../lib/libxtra.a $LIBS"
-+else
-+    TFTPD_LIBS="$LIBS"
-+fi
- 
- 
- 
-@@ -12684,8 +12681,11 @@
- fi
- fi;
- 
--TFTP_LIBS="$LIBS"
--LIBS="$common_libs"
-+if $LIBXTRA; then
-+	TFTP_LIBS="../lib/libxtra.a $LIBS"
-+else
-+    TFTP_LIBS="$LIBS"
-+fi
- 
- 
- 
+
 --- Makefile.dist	2003-07-28 09:32:28.000000000 +0200
 +++ Makefile	2003-07-28 09:34:55.000000000 +0200
 @@ -54,9 +54,9 @@
@@ -81,3 +39,4 @@
  
  configure: configure.in aclocal.m4
  	rm -f MCONFIG configure config.log acconfig.h config.cache
+
