@@ -56,6 +56,7 @@ AutoReqProv:  no
 
     This package is the giFT Server Plugin for the OpenFT P2P protocol
     as used by the official network of the giFT community itself.
+    OpenFT is derived from the FastTrack protocol.
 
 %track
     prog gift-openft = {

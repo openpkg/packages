@@ -56,6 +56,7 @@ AutoReqProv:  no
 
     This package is the giFT Server Plugin for the FastTrack P2P
     protocol as used by the KaZaA, Grokster and iMesh networks.
+    FastTrack is derived from the Gnutella protocol.
 
 %track
     prog gift-fasttrack = {

@@ -56,6 +56,7 @@ AutoReqProv:  no
 
     This package is the giFT Server Plugin for the Gnutella P2P
     protocol as used by the Gnutella networks.
+    Gnutella is an original protocol.
 
 %track
     prog gift-gnutella = {
