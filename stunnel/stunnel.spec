@@ -33,11 +33,12 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      4.04
-Release:      20030116
+Release:      20030322
 
 #   list of sources
 Source0:      http://www.stunnel.org/download/stunnel/src/stunnel-%{version}.tar.gz
 Source1:      stunnel.pem
+Patch0:       http://www.stunnel.org/patches/patches/blinding-4.x_bri.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,6 +59,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p1
 
 %build
     CC="%{l_cc}" \
