@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      %{V_nagios}
-Release:      20040401
+Release:      20040715
 
 #   package options
 %option       with_eperl  yes
@@ -76,12 +76,12 @@ AutoReqProv:  no
 %track
     prog nagios = {
         version   = %{V_nagios}
-        url       = http://osdn.dl.sourceforge.net/sourceforge/nagios/
+        url       = http://prdownloads.sourceforge.net/nagios/
         regex     = nagios-(\d+(\.\d+)+)\.tar\.gz
     }
     prog nagios::plugins = {
         version   = %{V_nagios_plugins}
-        url       = http://osdn.dl.sourceforge.net/sourceforge/nagiosplug/
+        url       = http://prdownloads.sourceforge.net/nagiosplug/
         regex     = nagios-plugins-(\d+(\.\d+)+)\.tar\.gz
     }
 
