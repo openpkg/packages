@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.6.1
-Release:      20041228
+Release:      20050120
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gv/gv-%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       gv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, xaw3d, ghostscript, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, X11, xaw3d, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, xaw3d, ghostscript, getopt, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11, xaw3d, ghostscript, getopt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -78,7 +78,7 @@ AutoReqProv:  no
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir`
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} LDADD="-lgetopt"
 
 %install
     rm -rf $RPM_BUILD_ROOT
