@@ -52,8 +52,10 @@
   lsync.8 ................. the lsync tool (manual page)
   lsync.pod ............... the lsync tool (manual page source)
 
-  wrap1.sh ................ wrapper script for generating openpkg-X.X-X.src.sh
-  wrap2.sh ................ wrapper script for generating openpkg-X.X-X.YYY-YYYY-ZZ.sh 
+  aux.wrapsrc.sh .......... wrapper script for generating openpkg-X.X-X.src.sh
+  aux.wrapbin.sh .......... wrapper script for generating openpkg-X.X-X.YYY-YYYY-ZZ.sh 
+  aux.usrgrp.sh ........... user/group name/id determination script
+  aux.prereq.sh ........... prerequisite checking script
 
   openpkg.pgp ............. the OpenPGP public key of "The OpenPKG Project"
 

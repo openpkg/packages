@@ -19,17 +19,65 @@
 #   by a non-priviledged user and no access to the real installation
 #   location filesystem location.
 
+me="openpkg.boot"
+
 ##
 ##  command line handling
 ##
 
-if [ $# -lt 1 -o $# -gt 3 ]; then
-    echo "Usage: $0 <prefix> [<user> [<group>]]" 1>&2
+#   command line parameters (defaults)
+help=0
+verbose=''
+prefix=''
+usr='';  grp=''
+susr=''; sgrp=''
+musr=''; mgrp=''
+rusr=''; rgrp=''
+nusr=''; ngrp=''
+bs=0
+
+#   parse command line options
+for opt
+do
+    case $opt in
+        -*=*) arg=`echo "$opt" | sed 's/^[-_a-zA-Z0-9]*=//'` ;;
+           *) arg='' ;;
+    esac
+    case $opt in
+        -h | --help          ) help=1      ;;
+        -v | --verbose       ) verbose=v   ;;
+        --prefix=*           ) prefix=$arg ;;
+        --usr=* | --user=*   ) usr=$arg    ;;
+        --grp=* | --group=*  ) grp=$arg    ;;
+        --susr=*             ) susr=$arg   ;;
+        --sgrp=*             ) sgrp=$arg   ;;
+        --musr=*             ) musr=$arg   ;;
+        --mgrp=*             ) mgrp=$arg   ;;
+        --rusr=*             ) rusr=$arg   ;;
+        --rgrp=*             ) rgrp=$arg   ;;
+        --nusr=*             ) nusr=$arg   ;;
+        --ngrp=*             ) ngrp=$arg   ;;
+        -bs | -s             ) bs=1        ;;
+        *                    ) help=1      ;;
+    esac
+done
+if [ ".$bs" = .0 -a ".$prefix" = . ]; then
+    help=1
+fi
+if [ ".$help" = .1 ]; then
+    echo "Usage: sh $me [-h|--help] [-v|--verbose]" 2>&1
+    echo "       --prefix=<prefix> [--user=<usr>] [--group=<grp>]" 2>&1
+    echo "       [--{s,m,r,n}usr=<usr>] [--{s,m,r,n}grp=<grp>]" 2>&1
     exit 1
 fi
-root="$1"
-fsusr="$2"
-fsgrp="$3"
+
+#   determine missing parameters
+eval `sh aux.usrgrp.sh \
+      --usr="$usr" --grp="$grp" \
+      --susr="$susr" --sgrp="$sgrp" \
+      --musr="$musr" --mgrp="$mgrp" \
+      --rusr="$rusr" --rgrp="$rgrp" \
+      --nusr="$nusr" --ngrp="$ngrp"`
 
 ##
 ##  determine package information
@@ -41,38 +89,47 @@ version=`grep V_openpkg $spec | head -1 | awk '{ printf("%s", $3); }'`
 release=`grep R_openpkg $spec | head -1 | awk '{ printf("%s", $3); }'`
 
 ##
-##   special argument processing
+##  display headline
 ##
 
-if [ ".$root" = ".-s" ]; then
+sh ./shtool echo -e "%BOpenPKG Bootstrap Procedure%b"
+echo "++ bootstrap version: $version-$release"
+echo "++ user/group pairs: $susr/$sgrp $musr/$mgrp $rusr/$rgrp $nusr/$ngrp"
+
+##
+##   optionally roll just a bootstrap source package
+##
+
+if [ ".$bs" = .1 ]; then
     srcdir=.
     if [ -d ../../DST ]; then
        dstdir=../../DST/openpkg
     else
        dstdir=.
     fi
-    tmpdir="/tmp/openpkg.boot.$$"
-    if [ -d ../PKG ]; then
+    tmpdir="/tmp/$me.$$"
+    if [ -d ../PKG/SRC ]; then
+       pkgdir=../PKG/SRC
+    elif [ -d ../PKG ]; then
        pkgdir=../PKG
-    elif [ -d ../../PKG/BIN ]; then
-       pkgdir=../../PKG/BIN
+    elif [ -d ../../PKG/SRC ]; then
+       pkgdir=../../PKG/SRC
     elif [ -d ../../PKG ]; then
        pkgdir=../../PKG
-    elif [ -d ../../ftp/current/SRC ]; then
-       pkgdir=../../ftp/current/SRC
     else
        pkgdir=..
     fi
-    echo "Rolling source bootstrap package: $pkgdir/$name-$version-$release.src.sh"
+    echo "** rolling source bootstrap package:"
+    echo "   $pkgdir/$name-$version-$release.src.sh"
     rm -rf $tmpdir
     mkdir $tmpdir
     (cd $dstdir && tar cf - *) | (cd $tmpdir && tar xf -)
     (cd $srcdir && tar cf - *) | (cd $tmpdir && tar xf -)
-    sed <$srcdir/wrap1.sh >$pkgdir/$name-$version-$release.src.sh \
+    sed <$srcdir/aux.wrapsrc.sh >$pkgdir/$name-$version-$release.src.sh \
         -e "s;@DIR@;$name-$version-$release.src;" -e "s;@TGZ@;$name-$version-$release.src.tar.Z;"
     (cd $tmpdir && tar cf - *) | compress |\
     uuencode $name-$version-$release.src.tar.Z \
-        | dd bs=64000 >>$pkgdir/$name-$version-$release.src.sh
+        | dd bs=64000 2>/dev/null >>$pkgdir/$name-$version-$release.src.sh
     exit 0
 fi
 
@@ -80,90 +137,31 @@ fi
 ##  calculate location id
 ##
 
-if [ ".`expr $root : '/[^/][^/]*$'`" != .0 ]; then
-    loc=`echo $root | cut -c2-4`
+prefix=`echo "$prefix" | sed -e 's;//*;/;g' -e 's;/$;;'`
+if [ ".`expr $prefix : '/[^/][^/]*$'`" != .0 ]; then
+    loc=`echo $prefix | cut -c2-4`
 else
-    loc=`echo $root | sed -e 's;/\(.\)[^/]*;\1;g' | cut -c1-3`
+    loc=`echo $prefix | sed -e 's;/\(.\)[^/]*;\1;g' | cut -c1-3`
 fi
+echo "++ location id: $loc"
 
 ##
-##  determine distribution directory (developers only)
+##  determine distribution directory
 ##
 
 V_rpm=`grep V_rpm $spec | head -1 | awk '{ printf("%s", $3); }'`
 if [ -f "../../DST/openpkg/rpm-${V_rpm}.tar.gz" ]; then
-    distdir="`cd ../../DST/openpkg; pwd`"
+    distdir="`cd ../../DST/openpkg; pwd`" # developer only
 else
     distdir="`pwd`"
 fi
+echo "++ distribution directory: $distdir"
 
 ##
-##  make sure the underlying platform is a supported one
+##  perform prerequisite checks
 ##
 
-sh ./shtool echo -e "%BOpenPKG Bootstrap Procedure%b"
-platform=`sh ./shtool guessos`
-support=no
-case $platform in
-    *-solaris* )
-       support=maybe
-       case $platform in
-           *-solaris2.[678] )
-               support=yes
-               ;;
-       esac
-       ;;
-    *-linux* ) 
-       support=maybe
-       if [ -f /etc/debian_version ]; then
-           debian=`cat /etc/debian_version`
-           if [ ".$debian" = ".2.2" ]; then
-               support=yes
-           fi
-       fi
-       ;;
-    *-freebsd* )
-       support=maybe
-       case $platform in
-           *-freebsd4.[1234] )
-               support=yes
-               ;;
-       esac
-       ;;
-    *-netbsd* )
-       support=maybe
-       case $platform in
-           *-netbsd1.5* )
-               support=yes
-               ;;
-       esac
-       ;;
-    *-osf* )
-       support=maybe
-       case $platform in
-           *-osf5.[01] )
-               support=yes
-               ;;
-       esac
-       ;;
-    *-hpux* )
-       support=maybe
-       case $platform in
-           *-hpux10.20 )
-               support=yes
-               ;;
-       esac
-       ;;
-esac
-case $support in
-    yes   ) support="Congratulations: fully supported" ;;
-    maybe ) support="Good luck: still supported in general, but may break!" ;;
-    no    ) support="Sorry: entirely unsupported!" ;;
-esac
-sh ./shtool echo -e "Platform: %B$platform%b ($support)"
-case $support in
-    no ) exit 1 ;;
-esac
+sh ./aux.prereq.sh source
 
 ##
 ##  find reasonable run-time paths and tools
@@ -244,11 +242,17 @@ cp /dev/null $prolog
   echo "_sourcedir=$distdir" 
   echo "_tmppath=$tmpdir" 
   echo "_builddir=$tmpdir" 
-  echo "l_prefix=$root"
+  echo "l_prefix=$prefix"
   echo "l_location=$loc"
   echo "l_buildroot=$tmpdir/$name-$version-root"
-  echo "l_fsusr=$fsusr"
-  echo "l_fsgrp=$fsgrp"
+  echo "l_susr=$susr"
+  echo "l_sgrp=$sgrp"
+  echo "l_musr=$musr"
+  echo "l_mgrp=$mgrp"
+  echo "l_rusr=$rusr"
+  echo "l_rgrp=$rgrp"
+  echo "l_nusr=$nusr"
+  echo "l_ngrp=$ngrp"
   echo "l_tar=$l_tar"
   echo "l_make=$l_make"
   echo "l_cc=$l_cc"
@@ -288,7 +292,7 @@ runscript () {
     sed -e 's;%{[?]\([^:]*\):\([^}]*\)};${\1+\2};g' \
         -e 's;%{![?]\([^:]*\):\([^}]*\)};${\1-\2};g' \
         -e 's;%{\([^}]*\)};${\1};g' >>$script
-    echo "Executing(%$step): sh $script"
+    echo "++ executing(%$step): sh $script"
     sh $script
     if [ $? -ne 0 ]; then
         rm -f $script
@@ -312,11 +316,11 @@ cwd=`pwd`
 . $prolog
 cd $cwd
 
-#   suck in buildenv script in order to get fsusr/fsgrp
-#   ???XXX???
+#   suck in buildenv script in order to get musr/mgrp
 . $tmpdir/openpkg-*/.buildenv
 
 #   create a custom "rpm" command
+echo "++ creating custom RPM command"
 rm -f $tmpdir/rpm >/dev/null 2>&1
 rmdir $tmpdir/rpm >/dev/null 2>&1
 if [ -d "$tmpdir/rpm" ]; then
@@ -341,13 +345,19 @@ sed <$RPM_BUILD_ROOT$prefix/lib/openpkg/macros >$tmpdir/rpm.2 \
 
 #   override the vendor macro set
 sed <`SOURCE rpmmacros` >$tmpdir/rpm.3 \
-    -e "s;@FSUSR@;$fsusr;" \
-    -e "s;@FSGRP@;$fsgrp;" \
+    -e "s;@SUSR@;$susr;" \
+    -e "s;@SGRP@;$sgrp;" \
+    -e "s;@MUSR@;$musr;" \
+    -e "s;@MGRP@;$mgrp;" \
+    -e "s;@RUSR@;$rusr;" \
+    -e "s;@RGRP@;$rgrp;" \
+    -e "s;@NUSR@;$nusr;" \
+    -e "s;@NGRP@;$ngrp;" \
     -e "s;@LOC@;$loc;" \
     -e "s;^\\(%l_root_install *\\)@l_prefix@;\\1 $prefix;" \
     -e "s;^\\(%l_root_rpm *\\)@l_prefix@;\\1 $RPM_BUILD_ROOT$prefix;" \
+    -e "s;^\\(%_specdir *\\).*;\\1 `pwd`;" \
     -e "s;^\\(%_sourcedir *\\).*;\\1 $distdir;" \
-    -e "s;^\\(%_specdir *\\).*;\\1 $RPM_SOURCE_DIR;" \
     -e "s;^\\(%_builddir *\\).*;\\1 $tmpdir;" \
     -e "s;^\\(%_tmppath *\\).*;\\1 $tmpdir;" \
     -e "s;^\\(%_buildshell *\\).*;\\1 /bin/sh;"
@@ -366,6 +376,7 @@ export HOME
 ##   now initialize the RPM database under the temporary install location
 ##
 
+echo "++ initializing RPM database"
 $tmpdir/rpm --initdb
 
 ##
@@ -373,6 +384,7 @@ $tmpdir/rpm --initdb
 ##   with the real RPM tool.
 ##
 
+echo "++ re-iterating over RPM specification procedures"
 OPENPKG_BOOT=1
 export OPENPKG_BOOT
 $tmpdir/rpm -bb $spec
@@ -389,6 +401,7 @@ $tmpdir/rpm -bb $spec
 ##   anything. But as a side-effect, the database is now correct.
 ##
 
+echo "++ overwriting RPM installation by installing via RPM itself"
 $tmpdir/rpm -Uvh --force --noscripts --justdb --ignoresize \
     $RPM_BUILD_ROOT$prefix/RPM/PKG/openpkg-*.rpm
 
@@ -401,34 +414,50 @@ v="$version-$release"
 t="`$tmpdir/rpm --eval '%{_target}'`-$loc"
 
 #   find a reasonable destination directory for packages
-if [ -d $RPM_SOURCE_DIR/../PKG ]; then
-   dstdir=$RPM_SOURCE_DIR/../PKG
-elif [ -d $RPM_SOURCE_DIR/../../PKG ]; then
-   dstdir=$RPM_SOURCE_DIR/../../PKG
+if [ -d ../PKG/BIN ]; then
+   dstdir=../PKG/BIN
+elif [ -d ../PKG ]; then
+   dstdir=../PKG
+elif [ -d ../../PKG/BIN ]; then
+   dstdir=../../PKG/BIN
+elif [ -d ../../PKG ]; then
+   dstdir=../../PKG
 else
-   dstdir=$RPM_SOURCE_DIR/..
+   dstdir=..
 fi
 
 #   create Source-RPM file
-$tmpdir/rpm -bs --nodeps $RPM_SOURCE_DIR/$spec
+echo "++ creating bootstrap source RPM file"
+$tmpdir/rpm -bs --nodeps $spec
 cp $RPM_BUILD_ROOT$prefix/RPM/PKG/openpkg-$v.src.rpm $dstdir/
 rm -f $RPM_BUILD_ROOT$prefix/RPM/PKG/openpkg-$v.src.rpm
 
 #   create Binary-RPM file
+echo "++ creating bootstrap binary RPM file"
 cp $RPM_BUILD_ROOT$prefix/RPM/PKG/openpkg-$v.$t.rpm $dstdir/
 rm -f $RPM_BUILD_ROOT$prefix/RPM/PKG/openpkg-$v.$t.rpm
 
 #   create Binary-Bootstrap file
-cat $spec | sed -e "/^%pre$/,/^%/ p" -e 'd' | sed -e '/^%/d' -e 's/^  //' >$tmpdir/rpm.pre
-sed <`SOURCE wrap2.sh` \
-    -e "s;@FSUSR@;$fsusr;" -e "s;@FSGRP@;$fsgrp;" \
+echo "++ creating bootstrap binary shell script"
+cat $spec | sed -e "/^%pre$/,/^%/ p" -e 'd' | sed -e '/^%/d' -e 's/^ 	//' >$tmpdir/rpm.pre
+sed <`SOURCE aux.wrapbin.sh` \
+    -e "s;@SUSR@;$susr;" -e "s;@SGRP@;$sgrp;" \
+    -e "s;@MUSR@;$musr;" -e "s;@MGRP@;$mgrp;" \
+    -e "s;@RUSR@;$rusr;" -e "s;@RGRP@;$rgrp;" \
+    -e "s;@NUSR@;$nusr;" -e "s;@NGRP@;$ngrp;" \
     -e "s;@l_prefix@;$prefix;" -e "s;@TGZ@;openpkg-$v.$t.tar.Z;" \
     -e "/^@PRE@/r $tmpdir/rpm.pre" |\
     sed -e '/^@PRE@/d' >$dstdir/openpkg-$v.$t.sh
-(cd $RPM_BUILD_ROOT$prefix; tar cf - .[a-zA-Z]* *) |\
+files=`cat $spec |\
+       sed -e '1,/%files/d' -e '/%clean/,$d' |\
+       grep -v '^ *$' | grep -v '%defattr' |\
+       sed -e 's;%config *;;' -e 's;%dir *;;' -e 's;%{l_prefix}/;;' -e 's;^ *;;' -e "s;%{V_rpm};${V_rpm};"`
+( cd $RPM_BUILD_ROOT$prefix;
+  $RPM_BUILD_ROOT$prefix/lib/openpkg/tar --no-recursion -cf - $files) |\
 compress | uuencode openpkg-$v.$t.tar.Z >>$dstdir/openpkg-$v.$t.sh
 
 #   cleanup
+echo "++ cleaning up"
 rm -rf $RPM_BUILD_ROOT
 rm -rf $tmpdir/$name-$version
 rm -f $tmpdir/rpm $tmpdir/rpm.[123] $tmpdir/.popt $tmpdir/rpm.pre
@@ -436,6 +465,6 @@ rm -f $prolog
 
 #   final hint about results
 set +x
-echo "Resulting files (placed into $dstdir):"
+echo "++ resulting files (placed into $dstdir):"
 (cd $dstdir; ls -l openpkg-$v.$t.sh openpkg-$v.$t.rpm openpkg-$v.src.rpm)
 

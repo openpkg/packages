@@ -166,7 +166,15 @@ fi
 scripts=`echo "$1" | sed -e 's;^.*rc\.;;'`
 shift
 if [ ".$scripts" = ".all" ]; then
-    scripts=`ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;"`
+    . $rcconf
+    case "$openpkg_ignall" in
+        [Yy][Ee][Ss] | [Tt][Rr][Uu][Ee] | [Oo][Nn] | 1 ) 
+            scripts=`ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;"`
+            ;;
+        * ) 
+            exit 0 
+            ;;
+    esac
 else
     if [ ! -f "$rcdir/rc.$scripts" ]; then
         echo "$0:ERROR: script \`$rcdir/rc.$scripts' not found" 1>&2
