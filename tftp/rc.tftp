@@ -45,7 +45,7 @@
     rcService tftp enable yes || exit 0
     rcService tftp active no && exit 0
     tftp_signal TERM
-    rm -f $tftp_pidfile 2>&1 || true
+    rm -f $tftp_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService tftp enable yes || exit 0

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD-style
 Version:      3.17.1
-Release:      20031009
+Release:      20031127
 
 #   package options
 %option       with_perl   no

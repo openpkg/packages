@@ -36,7 +36,7 @@
     rcService spread enable yes || exit 0
     rcService spread active no && exit 0
     spread_signal TERM
-    rm -f $spread_pidfile
+    rm -f $spread_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService spread enable yes || exit 0

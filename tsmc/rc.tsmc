@@ -47,7 +47,7 @@
     tsmc_signal TERM
     sleep 2
     tsmc_signal KILL
-    rm -f $tsmc_pidfile
+    rm -f $tsmc_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService tsmc enable yes || exit 0

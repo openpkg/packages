@@ -22,14 +22,14 @@
 %stop -u @l_susr@
     rcService whoson enable yes || exit 0
     kill -TERM `cat $whoson_pidfile`
-    rm -f $whoson_pidfile
+    rm -f $whoson_pidfile 2>/dev/null || true
     exit 0
 
 %restart -u @l_susr@
     rcService whoson enable yes || exit 0
     kill -TERM `cat $whoson_pidfile`
     sleep 2
-    rm -f $whoson_pidfile
+    rm -f $whoson_pidfile 2>/dev/null || true
     @l_prefix@/sbin/whosond >$whoson_pidfile
     exit 0
 
