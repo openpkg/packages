@@ -33,15 +33,16 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      ASF
 Version:      2.0.43
-Release:      20021004
+Release:      20030111
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
+Patch0:       apache2.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, make, expat
 PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no
@@ -64,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n httpd-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -72,6 +74,7 @@ AutoReqProv:  no
         --enable-layout=GNU \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/apache2 \
+        --with-expat=%{l_prefix} \
         --with-mpm=prefork \
         --disable-shared
     %{l_make} %{l_mflags}
