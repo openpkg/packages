@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20040911
+Release:      20041015
 
 #   package options
 %option       with_fsl  yes
@@ -99,6 +99,7 @@ AutoReqProv:  no
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --without-tcl \
         --without-krb4 \
         --disable-shared
     %{l_make} %{l_mflags}
