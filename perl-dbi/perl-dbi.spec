@@ -30,7 +30,7 @@
 %define       V_sql_abstract   1.17
 %define       V_dbd_anydata    0.08
 %define       V_dbd_sprite     0.50
-%define       V_dbd_sqlite     1.07
+%define       V_dbd_sqlite     1.08
 %define       V_dbd_mysql      2.9004
 %define       V_dbd_pgsql      1.40
 %define       V_dbd_oracle     1.16
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050222
+Release:      20050227
 
 #   package options
 %option       with_dbd_sqlite  no
@@ -210,7 +210,10 @@ AutoReqProv:  no
       #   remove local SQLite sources (we use external one)
       #   in order to not confuse ExtUtils::MakeMaker
       mv ppport.h dbdimp.[ch] SQLiteXS.h ..
-      rm -f *.[ch] getsqlite.pl
+      for file in `echo *.[ch] getsqlite.pl`; do
+          sed -e "s;^ *$file *$;;" <MANIFEST >MANIFEST.NEW && mv MANIFEST.NEW MANIFEST
+          rm -f $file
+      done
       mv ../ppport.h ../dbdimp.[ch] ../SQLiteXS.h .
       #   substitute paths in patched Makefile.PL
       %{l_shtool} subst %{l_value -s -a} Makefile.PL
