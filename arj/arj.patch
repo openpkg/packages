@@ -1,0 +1,24 @@
+Index: fardata.c
+--- fardata.c.orig	2004-04-17 13:39:42 +0200
++++ fardata.c	2005-01-16 11:30:57 +0100
+@@ -655,7 +655,7 @@
+     num=va_arg(args, unsigned long);
+    else if(qualifier=='h')
+    {
+-#ifdef __linux__
++#if 1
+     if (flags&SIGN)
+      num=va_arg(args, int);             /* num=va_arg(args, short);      */
+     else
+Index: integr.c
+--- integr.c.orig	2002-03-28 01:03:00 +0100
++++ integr.c	2005-01-16 11:29:53 +0100
+@@ -5,7 +5,7 @@
+  *
+  */
+ 
+-static char intergrity_identifier[]={0xB0, 0x03, 0xB0, 0x02, 0xB0, 0x03,
++char intergrity_identifier[]={0xB0, 0x03, 0xB0, 0x02, 0xB0, 0x03,
+                                      0xB0, 0x04, 0xB0, 0x05,
+                                      0x90, 0x90, 0x90, 0x90,
+                                      0x90, 0x90, 0x90, 0x90,
