@@ -26,18 +26,18 @@
 #   package information
 Name:         tla
 Summary:      Tom Lord's Arch revision control system
-URL:          http://regexps.srparish.net/www/
+URL:          http://www.gnu.org/software/gnu-arch/
 Vendor:       Tom Lord
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      1.1
-Release:      20040207
+Version:      1.2pre2
+Release:      20040220
 
 #   list of sources
-Source0:      http://regexps.srparish.net/src/tla/tla-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/gnu-arch/tla-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,8 +61,8 @@ AutoReqProv:  no
 %track
     prog tla = {
         version   = %{version}
-        url       = http://regexps.srparish.net/src/tla/
-        regex     = tla-(\d+\.\d+(\.\d+)*)\.tar\.gz
+        url       = ftp://ftp.gnu.org/gnu/gnu-arch/
+        regex     = tla-(__VER__)\.tar\.gz
     }
 
 %prep
