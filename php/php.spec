@@ -206,6 +206,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;\(/include\)/freetype2;\1;' \
+        configure \
+        ext/gd/config.m4
 
 %build
     #   configure package
