@@ -31,7 +31,7 @@
 %define       V_html_mason                 1.26
 %define       V_mldbm                      2.01
 %define       V_html_format                2.03
-%define       V_locale_maketext_lexicon    0.37
+%define       V_locale_maketext_lexicon    0.38
 %define       V_locale_maketext_fuzzy      0.02
 %define       V_regexp_common              2.113
 %define       V_cache_cache                1.02
@@ -47,7 +47,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_rt}
-Release:      20040422
+Release:      20040427
 
 #   package options
 %option       with_color_primary   336699
