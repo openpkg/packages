@@ -2,6 +2,10 @@
 2004
 ====
 
+20040712 make --prefix optional in aux.wrapsrc.sh and default to /openpkg
+20040712 let the --susr/--sgrp default to "root" only if --user/--group was specified
+20040712 emulate GNU libtool environment for bzip2 to make sure RPM picks it up before a vendor version
+20040712 fix final install detection in "openpkg install" command
 20040702 reorder and split building of tools in order to already unpack problematic cURL tarball with GNU tar
 20040702 make sure $PATH contains at least "/bin:/sbin:/usr/bin:/usr/sbin" for bootstrapping
 20040702 upgrade to GNU shtool 2.0.0

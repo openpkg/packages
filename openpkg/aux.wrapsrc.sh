@@ -29,7 +29,7 @@ l_me="$0"
 o_help=no
 o_version=no
 o_tar=no
-l_prefix=''
+l_prefix='/openpkg'
 l_dir='@l_dir@'
 l_release="@l_release@"
 l_version="@l_version@"
@@ -54,9 +54,6 @@ do
         --prefix=*      ) l_prefix=$arg ;;
     esac
 done
-if [ ".$o_version" = .no ] && [ ".$o_tar" = .no ] && [ ".$l_prefix" = . ]; then
-    o_help=yes
-fi
 if [ ".$o_help" = .yes ]; then
     echo "Usage: sh $l_me" 2>&1
     echo "       [--prefix=<prefix>]" 2>&1

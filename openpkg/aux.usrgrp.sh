@@ -89,7 +89,11 @@ cgrp=`(id -gn $cusr) 2>/dev/null ||\
 
 #   determine OpenPKG susr/sgrp
 if [ ".$susr" = . ]; then
-    susr="root"
+    if [ ".$usr" = . ]; then
+        susr="$cusr"
+    else
+        susr="root"
+    fi
 fi
 if [ ".$sgrp" = . ]; then
     sgrp=`(id -gn $susr) 2>/dev/null`

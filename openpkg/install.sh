@@ -122,7 +122,7 @@ for pkg in openpkg make binutils gcc perl openpkg-tools; do
 done
 
 #   display final result message
-if [ -f "$OPENPKG_PREFIX/lib/openpkg-tools/openpkg.sh" ]; then
+if [ -d "$OPENPKG_PREFIX/lib/openpkg-tools" ]; then
     ( echo "Congratulations, you have bootstrapped the OpenPKG Tool Chain."
       echo "You now have additional management ommands available. Run"
       echo "    \$ $OPENPKG_PREFIX/bin/openpkg --help"
