@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Graphics
 License:      MIT
-Version:      1.12
-Release:      20040403
+Version:      1.13
+Release:      20040519
 
 #   list of sources
 Source0:      http://www.littlecms.com/lcms-%{version}.tar.gz
