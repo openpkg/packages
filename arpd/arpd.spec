@@ -114,7 +114,7 @@ AutoReqProv:  no
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.arpd' \
-        '%attr(755,%{l_susr},%{l_rgrp}) %{l_prefix}/var/arpd'
+        '%attr(750,%{l_susr},%{l_mgrp}) %{l_prefix}/var/arpd'
 
 %files -f files
 
