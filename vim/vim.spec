@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.1
 %define       V_vs  61
-%define       V_pl  409
+%define       V_pl  410
 
 #   package information
 Name:         vim
@@ -66,6 +66,7 @@ Patch406:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.406
 Patch407:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.407
 Patch408:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.408
 Patch409:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.409
+Patch410:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.410
 
 #   build information
 Prefix:       %{l_prefix}
