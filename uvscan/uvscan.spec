@@ -31,7 +31,7 @@
 #   package information
 Name:         uvscan
 Summary:      McAfee VirusScan
-URL:          http://www.mcafee-at-home.com/
+URL:          http://www.mcafee.com/
 Vendor:       Network Associates
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -42,7 +42,7 @@ Version:      %{V_engine}.%{V_datfiles}
 Release:      20040428
 
 #   list of sources
-Source0:      ftp://ftp.nai.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
+Source0:      ftp://ftp.mcafee.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
 Source1:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/bsd/v%{V_engine}/vbsd%{V_engine_comp}e.tar.Z
 Source2:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/linux/v%{V_engine}/intel/vlnx%{V_engine_comp}e.tar.Z
 Source3:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/sun/v%{V_engine}/vsun%{V_engine_comp}e.tar.Z
@@ -68,7 +68,7 @@ AutoReqProv:  no
 %track
     prog uvscan:datfiles = {
         version   = %{V_datfiles}
-        url       = ftp://ftp.nai.com/pub/antivirus/datfiles/4.x/
+        url       = ftp://ftp.mcafee.com/pub/antivirus/datfiles/4.x/
         regex     = dat-(\d+).tar
     }
 
