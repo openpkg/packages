@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 6.0.0
-%define       V_minor 0
+%define       V_minor 1
 %if "%{V_minor}" == "0"
 %define       V_dist  %{V_major}
 %else
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040411
+Release:      20040414
 
 #   package options
 %option       with_perl   no
