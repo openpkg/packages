@@ -30,7 +30,7 @@
 %define       V_convert_ebcdic           0.06
 %define       V_convert_scalar           0.1e
 %define       V_convert_units            0.43
-%define       V_convert_uulib            1.0
+%define       V_convert_uulib            1.01
 %define       V_convert_tnef             0.17
 
 #   FIXME: thl: tarball directory structure does not match tarball name
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040218
+Release:      20040317
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
