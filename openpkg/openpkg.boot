@@ -174,11 +174,17 @@ if [ ".$bs" = .1 ]; then
     ) >$tmpdir/.sh
     sh $tmpdir/.sh
     rm -f $tmpdir/.sh
-    sed <$srcdir/aux.wrapsrc.sh >$pkgdir/$name-$version-$release.src.sh \
-        -e "s;@DIR@;$name-$version-$release.src;" -e "s;@TGZ@;$name-$version-$release.src.tar;"
-    (cd $tmpdir && tar cf - *) |\
-    uuencode $name-$version-$release.src.tar |\
-        dd bs=64000 2>/dev/null >>$pkgdir/$name-$version-$release.src.sh
+    sed <$srcdir/aux.wrapsrc.sh >$tmpdir/openpkg.boot.tmp \
+        -e "s;@DIR@;$name-$version-$release.src;"
+    echo . | awk '{
+        for (i = 0; i < 8192; i++) {
+            printf("        ");
+        }
+    }' >>$tmpdir/openpkg.boot.tmp
+    dd if=$tmpdir/openpkg.boot.tmp bs=8192 count=8 \
+        of=$pkgdir/$name-$version-$release.src.sh 2>/dev/null
+    rm -f $tmpdir/openpkg.boot.tmp
+    (cd $tmpdir && tar cf - *) >>$pkgdir/$name-$version-$release.src.sh
     rm -rf $tmpdir
     exit 0
 fi
@@ -547,9 +553,18 @@ sed <`SOURCE aux.wrapbin.sh` \
     -e "s;@MUID@;$muid;" -e "s;@MGID@;$mgid;" \
     -e "s;@RUID@;$ruid;" -e "s;@RGID@;$rgid;" \
     -e "s;@NUID@;$nuid;" -e "s;@NGID@;$ngid;" \
-    -e "s;@l_prefix@;$prefix;" -e "s;@TGZ@;openpkg-$v.$t.tar;" \
+    -e "s;@l_prefix@;$prefix;" \
     -e "/^@PRE@/r $tmpdir/rpm.pre" |\
-    sed -e '/^@PRE@/d' >$dstdir/openpkg-$v.$t.sh
+    sed -e '/^@PRE@/d' >$tmpdir/openpkg.boot.tmp
+echo . | awk '{
+    for (i = 0; i < 8192; i++) {
+        printf("        ");
+    }
+}' >>$tmpdir/openpkg.boot.tmp
+rm -f $dstdir/openpkg-$v.$t.sh
+dd if=$tmpdir/openpkg.boot.tmp bs=8192 count=8 \
+   of=$dstdir/openpkg-$v.$t.sh 2>/dev/null
+rm -f $tmpdir/openpkg.boot.tmp
 files=`cat $spec |\
        sed -e '1,/%files/d' -e '/%clean/,$d' |\
        grep -v '^ *$' | grep -v '%defattr' |\
@@ -566,9 +581,9 @@ for db_file in \
 done
 chmod 644 $RPM_BUILD_ROOT$prefix/RPM/DB/*
 files="$files $db_files"
-( cd $RPM_BUILD_ROOT$prefix;
-  $RPM_BUILD_ROOT$prefix/lib/openpkg/tar --no-recursion -cf - $files) |\
-$l_uuencode openpkg-$v.$t.tar >>$dstdir/openpkg-$v.$t.sh
+( cd $RPM_BUILD_ROOT$prefix
+  $RPM_BUILD_ROOT$prefix/lib/openpkg/tar --no-recursion -cf - $files
+) >>$dstdir/openpkg-$v.$t.sh
 
 #   cleanup
 echo "++ cleaning up"

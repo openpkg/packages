@@ -27,7 +27,6 @@
 #   program parameters
 me="$0"
 dir='@DIR@'
-tgz='@TGZ@'
 
 #   establish standard environment
 LC_CTYPE=C
@@ -36,7 +35,7 @@ umask 022
 
 #   make sure all essential unpacking tools are available
 #   (the build tools are checked later from within openpkg.spec)
-for tool in /bin/sh uudecode mkdir cat tar rm chown chgrp sed; do
+for tool in /bin/sh mkdir cat tar rm chown chgrp sed dd; do
     found=0
     case $tool in
         /* )
@@ -103,22 +102,17 @@ fi
 
 #   extract the tarball
 echo "$me: extracting to $dir..."
-uudecode $me || exit 1
-if [ ! -f $tgz ]; then
-    echo "$me: failed to uudecode \"$me\" into tarball \"$tgz\"" 1>&2
-    exit 1
-fi
 rm -rf $dir >/dev/null 2>&1
 mkdir $dir || exit 1
-cat $tgz | (cd $dir; tar x${v}f - 2>/dev/null)
+dd if=$me bs=8192 skip=8 2>/dev/null | (cd $dir; tar x${v}f - 2>/dev/null)
 if [ ".$cusr" = .root ]; then
-    ( cd $dir 
+    ( cd $dir || exit 1
       chown -R -h $cusr . >/dev/null 2>&1 || true
       chgrp -R -h $cgrp . >/dev/null 2>&1 || true
     ) || exit 1
 fi
 if [ ! -f $dir/openpkg.boot ]; then
-    echo "$me: failed to unpack tarball \"$tgz\" into directory \"$dir\"" 1>&2
+    echo "$me: failed to unpack into directory \"$dir\"" 1>&2
     exit 1
 fi
 echo "$me: extraction done."
@@ -133,11 +127,15 @@ echo "$me: building done."
 echo "$me: cleaning up..."
 cd ..
 rm -rf $dir >/dev/null 2>&1
-rm -f  $tgz >/dev/null 2>&1
 echo "$me: cleaned up."
 
 #   die explicitly just before the shell would discover
 #   that we carry mega-bytes of data with us...
 exit 0
 
-#   the distribution tarball
+#   the distribution tarball is appended in raw format directly to the
+#   end of this script, just leaded by padding whitespaces which make
+#   sure that the tarball data starts at the pre-defined offset of 64KB.
+#   This allows us to unpack the tarball by just skipping the leading
+#   64KB (= 8192*8, see above).
+

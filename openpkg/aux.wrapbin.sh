@@ -25,11 +25,10 @@
 ##
 
 #   defaults
-f="$0"
+me="$0"
 help=0
 verbose=0
 prefix='@l_prefix@'
-tgz='@TGZ@'
 susr='@SUSR@'
 sgrp='@SGRP@'
 musr='@MUSR@'
@@ -46,6 +45,35 @@ ruid='@RUID@'
 rgid='@RGID@'
 nuid='@NUID@'
 ngid='@NGID@'
+
+#   establish standard environment
+LC_CTYPE=C
+export LC_CTYPE
+umask 022
+
+#   make sure all essential unpacking tools are available
+for tool in sed mkdir dd tar chown chgrp; do
+    found=0
+    case $tool in
+        /* )
+            if [ -f $tool ]; then
+                found=1
+            fi
+            ;;
+        * )
+            for p in `IFS=:; echo $PATH`; do
+                if [ -f "$p/$tool" ]; then
+                    found=1
+                    break
+                fi
+            done
+            ;;
+    esac
+    if [ $found -eq 0 ]; then
+        echo "$me: unable to find tool \"$tool\"" 1>&2
+        exit 1
+    fi
+done
 
 #   parse command line options
 for opt
@@ -68,11 +96,6 @@ if [ ".$help" = .1 ]; then
     echo "Usage: sh $0 [-h|--help] [-v|--verbose] [--prefix=<prefix>]" 2>&1
     exit 1
 fi
-
-#   establish standard environment
-LC_CTYPE=C
-export LC_CTYPE
-umask 022
 
 #   determine current username
 cusr=`(id -un) 2>/dev/null ||\
@@ -114,9 +137,7 @@ else
 fi
 
 #   extract installation files
-uudecode $f || exit 1
-cat $tgz | (cd $prefix; tar x${v}f -)
-rm -f $tgz >/dev/null 2>&1
+dd if=$me bs=8192 skip=8 2>/dev/null | (cd $prefix; tar x${v}f - 2>/dev/null)
 if [ ".$cusr" = .root ]; then
     ( cd $prefix || exit 1
       chown -R -h $musr . >/dev/null 2>&1 || true
@@ -129,4 +150,9 @@ echo "$0: installation done."
 #   that we carry mega-bytes of data with us...
 exit 0
 
-#   the distribution tarball
+#   the distribution tarball is appended in raw format directly to the
+#   end of this script, just leaded by padding whitespaces which make
+#   sure that the tarball data starts at the pre-defined offset of 64KB.
+#   This allows us to unpack the tarball by just skipping the leading
+#   64KB (= 8192*8, see above).
+
