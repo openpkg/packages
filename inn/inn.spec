@@ -34,7 +34,7 @@ Class:        BASE
 Group:        News
 License:      ISC
 Version:      2.4.1
-Release:      20041113
+Release:      20041206
 
 #   package options
 %option       with_fsl  yes
@@ -89,11 +89,17 @@ AutoReqProv:  no
         -e 's;\(ExtUtils::Embed.*ldopts.*tail -1\);\1 | sed -e "s/ -lc\\$/ /" -e "s/ -lc / /";' \
         configure
 
+    #   correctly specify missing realtime functions library
+    LIBS="%{l_fsl_libs}"
+    case "%{l_platform -t}" in
+        *-sunos* ) LIBS="$LIBS -lrt" ;;
+    esac
+
     #   configure the source tree
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="%{l_fsl_libs}" \
+    LIBS="$LIBS" \
     ./configure \
         --prefix=%{l_prefix} \
         --bindir=%{l_prefix}/libexec/inn \
