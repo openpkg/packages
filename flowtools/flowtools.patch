@@ -1,0 +1,57 @@
+Index: src/flow-cat.c
+--- src/flow-cat.c.orig	2003-04-02 20:03:01 +0200
++++ src/flow-cat.c	2004-12-16 13:12:06 +0100
+@@ -550,7 +550,7 @@
+       if (done)
+         break;
+ 
+-next_file:
++next_file: continue;
+ 
+     }  /* FOREACH filename in dir */
+ 
+Index: src/flow-dscan.c
+--- src/flow-dscan.c.orig	2003-11-25 11:14:27 +0100
++++ src/flow-dscan.c	2004-12-16 13:10:55 +0100
+@@ -559,7 +559,7 @@
+     if (ds.ager_timeout && (!(total_flows % 1000)))
+       ager(&ds, total_flows32);
+ 
+-skip2:
++skip2: continue;
+ 
+ 
+   } /* while rec */
+@@ -805,7 +805,7 @@
+   ager_i = 0;
+   fterr_info("ager: reset hash run");
+ 
+-skip3:
++skip3: return;
+ 
+ } /* ager */
+ 
+Index: src/flow-receive.c
+--- src/flow-receive.c.orig	2003-11-25 06:37:04 +0100
++++ src/flow-receive.c	2004-12-16 13:11:19 +0100
+@@ -732,7 +732,7 @@
+ 
+       } /* for */
+ 
+-skip1:
++skip1: continue;
+ 
+     } /* if FD_ISSET */
+ 
+Index: src/flow-fanout.c
+--- src/flow-fanout.c.orig	2003-12-01 00:38:37 +0100
++++ src/flow-fanout.c	2004-12-16 13:11:36 +0100
+@@ -839,7 +839,7 @@
+     
+       } /* fte.buf_size */
+     
+-skip1:
++skip1: ;
+ 
+     } /* if FD_ISSET */
+ 
