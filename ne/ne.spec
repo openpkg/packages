@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      1.39
-Release:      20041124
+Release:      20050206
 
 #   list of sources
 Source0:      http://ne.dsi.unimi.it/ne-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       ne.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  ncurses
 PreReq:       ncurses
