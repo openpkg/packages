@@ -32,17 +32,16 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Archiver
 License:      GPL
-Version:      2.4.2
-Release:      20020529
+Version:      2.5
+Release:      20020615
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/cpio/cpio-%{version}.tar.gz
-Patch0:       cpio.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, texinfo
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -55,14 +54,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O} cpio
+    %{l_make} %{l_mflags -O} cpio cpio.info
 
 %install
     rm -rf $RPM_BUILD_ROOT
