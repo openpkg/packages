@@ -73,10 +73,12 @@ AutoReqProv:  no
     features to either KDE kolab clients or Microsoft Outlook[tm]
     clients using third party plugins. In addition it is a robust
     and flexible general IMAP mail server with LDAP addressbooks.
+    Kolab %{V_ei_maj}.%{V_ei_min}, Engine %{V_ei_eng}, Admin %{V_ei_adm}
 
     The Code Fusion fork adds functionality such as integration with
     Active Directory, a more modularised backend, separation of the
     daemon and the configuration generator and more.
+    Code Fusion Engine %{V_cf}, shares Admin (see above)
 
 %track
     prog kolab-cf = {
@@ -85,8 +87,8 @@ AutoReqProv:  no
         regex     = cfkolab-(__VER__)\.tar\.bz2
     }
     prog kolab-ei = {
-        version   = %{V_ei_eng}-%{V_ei_eng}.14
-        url       = http://www.erfrakon.de/projects/kolab/download/kolab-server-1.0/src/
+        version   = %{V_ei_eng}-%{V_ei_adm}
+        url       = http://www.erfrakon.de/projects/kolab/download/kolab-server-%{V_ei_maj}/src/
         regex     = kolab-(__VER__)\.src\.rpm
     }
 
