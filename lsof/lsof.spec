@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      BSD
-Version:      4.64
-Release:      20020815
+Version:      4.65
+Release:      20021012
 
 #   list of sources
 Source0:      ftp://vic.cc.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
         *-solaris* ) platform="solaris" ;;
         * ) echo "Platform %{l_target} not supported" 1>&2; exit 1 ;;
     esac
-    ./Configure -n $platform
+    PATH=/bin:/usr/bin:$PATH ./Configure -n $platform
     %{l_make} %{l_mflags}
 
 %install
