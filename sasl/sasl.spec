@@ -237,11 +237,7 @@ AutoReqProv:  no
 %if "%{with_pam}" == "yes"
     l_authmech="pam"
 %else
-    case "%{l_target}" in
-        ix86-linux* ) l_authmech="shadow"   ;;
-        *-solaris*  ) l_authmech="shadow"   ;;
-        *           ) l_authmech="getpwent" ;;
-    esac
+    l_authmech="getpwent"
 %endif
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
