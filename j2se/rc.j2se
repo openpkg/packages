@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.j2se -- Run-Commands for the Sun Java 2 Platform, Standard Edition
+##  rc.j2se -- Run-Commands for J2SE
 ##
 
 %config
