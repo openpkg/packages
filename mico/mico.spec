@@ -123,6 +123,15 @@ AutoReqProv:  no
       for name in mico micoaux micocoss micoir micox; do
           mv lib${name}%{version}.a lib${name}.a
       done
+%if "%{with_qt}" == "yes"
+          mv libmicoqt%{version}.a libmicoqt.a
+%endif
+%if "%{with_gtk}" == "yes"
+          mv libmicogtk%{version}.a libmicogtk.a
+%endif
+%if "%{with_tcl}" == "yes"
+          mv libmicotcl%{version}.a libmicotcl.a
+%endif
     )
 
     #   generate files listing
