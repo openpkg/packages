@@ -49,7 +49,7 @@
 %define       V_class_trigger            0.08
 %define       V_class_whitehole          0.04
 %define       V_data_locations           5.2-fixed
-%define       V_data_swap                0.02
+%define       V_data_swap                0.05
 %define       V_devel_stacktrace         1.11
 %define       V_exception_class          1.19
 %define       V_geography_countries      1.4
@@ -77,7 +77,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040926
+Release:      20040930
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
