@@ -110,6 +110,7 @@ AutoReqProv:  no
     esac
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        "%config %{l_prefix}/etc/minicom/*" \
         "%attr($attr) %{l_prefix}/bin/minicom"
 
 %files -f files
