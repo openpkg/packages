@@ -34,7 +34,7 @@
 %define       V_html_template           2.7
 %define       V_html_template_extension 0.24
 %define       V_css                     1.07
-%define       V_css_tiny                1.06
+%define       V_css_tiny                1.07
 %define       V_xml_dom                 1.43
 %define       V_xml_dtdparser           2.01
 %define       V_xml_easyobj             1.12
@@ -80,7 +80,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050212
+Release:      20050215
 
 #   package options
 %option       with_libxml            no
