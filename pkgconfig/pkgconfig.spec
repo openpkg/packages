@@ -33,10 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      0.15.0
-Release:      20030117
+Release:      20031107
 
 #   list of sources
 Source0:      http://www.freedesktop.org/software/pkgconfig/releases/pkgconfig-%{version}.tar.gz
+Patch0:       pkgconfig.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,6 +54,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p1
 
 %build
     CC="%{l_cc}" \

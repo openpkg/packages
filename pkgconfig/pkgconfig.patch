@@ -1,0 +1,24 @@
+diff -Naur pkgconfig-0.15.0.orig/parse.c pkgconfig-0.15.0/parse.c
+--- pkgconfig-0.15.0.orig/parse.c	Fri Nov  7 10:55:19 2003
++++ pkgconfig-0.15.0/parse.c	Fri Nov  7 11:37:53 2003
+@@ -1239,7 +1239,7 @@
+ 
+       return pkg;
+     }
+-  else
++  else if (strncmp (name, "gnome", strlen("gnome")) == 0)
+     {
+       /* Check for the module in gnome-config */
+       char *output;
+@@ -1337,6 +1337,11 @@
+       g_free (output);
+ 
+       return pkg;
++    }
++  else
++    {
++      g_free (pkg);
++      return NULL;
+     }
+ #endif
+ }
