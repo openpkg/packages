@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      2.1.22
-Release:      20030724
+Release:      20030725
 
 #   package options
 %option       with_fsl  yes
@@ -122,6 +122,11 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '/\$OpenLDAP: .*slapd\.conf,v/d' \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/slapd.conf
+
+    #   remove fsl dependency from libtool files
+    %{l_shtool} subst \
+        -e 's;-lfsl *;;' \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
