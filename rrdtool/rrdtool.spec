@@ -32,12 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Database
 License:      LGPL
-Version:      1.0.42
-Release:      20030412
+Version:      1.0.43
+Release:      20030704
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
-Source1:      rrdtool.patch
+Patch0:       rrdtool.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,35 +59,47 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    case "%{l_target}" in
-        *-solaris2.6* )
-            rm -f doc/*.es.*;
-            %{l_patch} -p0 <%{SOURCE rrdtool.patch}
-            ;;
-    esac
+    %patch -p0
 
 %build
+    #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
+
+    #   build package
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   prepare for Perl module
     %{l_prefix}/bin/perl-openpkg prolog
+
+    #   adjust installation procedure for Perl module
     eval `%{l_prefix}/bin/perl -V:installarchlib`
     installarchlib=`echo $installarchlib | sed -e "s;^%{l_prefix};;"`
     %{l_shtool} subst -e "s;/lib/perl;$installarchlib;g" Makefile
+
+    #   perform installation procedure
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   strip down installation hierarchy
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/contrib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/html
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/examples
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+
+    #   finalize Perl module installation
+    #   (but keep the manual pages)
     %{l_prefix}/bin/perl-openpkg epilog
+    ( grep -v /man files
+      echo "%{l_prefix}/man/man1/*.1"
+    ) >files.new && mv files.new files
 
 %files -f files
 

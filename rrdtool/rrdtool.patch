@@ -1,22 +1,13 @@
---- doc/Makefile.in.org	Wed Feb 12 16:30:25 2003
-+++ doc/Makefile.in	Wed Feb 12 16:31:26 2003
-@@ -95,7 +95,7 @@
+--- Makefile.in.orig	Thu Jul  3 19:03:40 2003
++++ Makefile.in	Fri Jul  4 09:39:53 2003
+@@ -398,8 +398,8 @@
+ 	$(INSTALL) -m 644 perl-piped/RRDp.pm $(DESTDIR)$(prefix)/lib/perl
+ 	$(INSTALL) -m 644 perl-shared/RRDs.pm $(DESTDIR)$(prefix)/lib/perl
+ 	$(INSTALL) -m 644 perl-shared/blib/arch/auto/RRDs/RRDs.bs $(DESTDIR)$(prefix)/lib/perl/auto/RRDs
+-	[ -f perl-shared/blib/arch/auto/RRDs/RRDs.@SO_EXT@ ] && $(INSTALL) -m 755 perl-shared/blib/arch/auto/RRDs/RRDs.@SO_EXT@ $(DESTDIR)$(prefix)/lib/perl/auto/RRDs
+-	[ -f perl-shared/blib/arch/auto/RRDs/RRDs.bundle ] && $(INSTALL) -m 755 perl-shared/blib/arch/auto/RRDs/RRDs.bundle $(DESTDIR)$(prefix)/lib/perl/auto/RRDs
++	[ -f perl-shared/blib/arch/auto/RRDs/RRDs.@SO_EXT@ ] && $(INSTALL) -m 755 perl-shared/blib/arch/auto/RRDs/RRDs.@SO_EXT@ $(DESTDIR)$(prefix)/lib/perl/auto/RRDs || true
++	[ -f perl-shared/blib/arch/auto/RRDs/RRDs.bundle ] && $(INSTALL) -m 755 perl-shared/blib/arch/auto/RRDs/RRDs.bundle $(DESTDIR)$(prefix)/lib/perl/auto/RRDs || true
  
- CLEANFILES = *.1 *.html *.txt *-dircache *.pm *.pdf *~ core *itemcache *.rej *.orig
- 
--POD = rrdtool.pod rrdlast.pod rrdcreate.pod rrdupdate.pod  rrdtutorial.es.pod 	cdeftutorial.pod rpntutorial.pod rrdgraph.pod  bin_dec_hex.pod 	rrdfetch.pod rrdrestore.pod rrddump.pod rrdtune.pod rrdresize.pod 	rrdcgi.pod rrdtutorial.pod rrdinfo.pod rrdxport.pod
-+POD = rrdtool.pod rrdlast.pod rrdcreate.pod rrdupdate.pod cdeftutorial.pod rpntutorial.pod rrdgraph.pod  bin_dec_hex.pod 	rrdfetch.pod rrdrestore.pod rrddump.pod rrdtune.pod rrdresize.pod 	rrdcgi.pod rrdtutorial.pod rrdinfo.pod rrdxport.pod
- 
- 
- PMP = RRDs.pm RRDp.pm
---- doc/Makefile.am.org	Wed Feb 12 16:30:44 2003
-+++ doc/Makefile.am	Wed Feb 12 16:31:40 2003
-@@ -8,7 +8,7 @@
- 
- CLEANFILES = *.1 *.html *.txt *-dircache *.pm *.pdf *~ core *itemcache *.rej *.orig
- 
--POD = rrdtool.pod rrdlast.pod rrdcreate.pod rrdupdate.pod  rrdtutorial.es.pod \
-+POD = rrdtool.pod rrdlast.pod rrdcreate.pod rrdupdate.pod \
- 	cdeftutorial.pod rpntutorial.pod rrdgraph.pod  bin_dec_hex.pod \
- 	rrdfetch.pod rrdrestore.pod rrddump.pod rrdtune.pod rrdresize.pod \
- 	rrdcgi.pod rrdtutorial.pod rrdinfo.pod rrdxport.pod
+ perl_piped:: $(top_builddir)/perl-piped
+ 	test -d perl-piped \
