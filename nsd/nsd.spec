@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      2.1.2
-Release:      20040920
+Release:      20041015
 
 #   package option
 %option       with_fsl  yes
@@ -54,7 +54,7 @@ Patch0:       nsd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
