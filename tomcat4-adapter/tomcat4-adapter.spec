@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      4.1.29
-Release:      20031217
+Release:      20040124
 
 #   list of sources
 Source0:      http://www.apache.org/dist/jakarta/tomcat-4/v%{version}/src/jakarta-tomcat-connectors-%{version}-src.tar.gz
@@ -43,7 +43,7 @@ Patch0:       tomcat4-adapter.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, apache, perl, autoconf, libtool, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20030717, apache, perl, autoconf, libtool, gcc, make
 PreReq:       OpenPKG, openpkg >= 20030717
 BuildPreReq:  apr
 PreReq:       apr
