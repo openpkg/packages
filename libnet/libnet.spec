@@ -37,11 +37,12 @@ Release:      20020820
 
 #   list of sources
 Source0:      http://www.packetfactory.net/libnet/dist/libnet-%{version}.tar.gz
+Patch0:       libnet.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make, bind
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -57,12 +58,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n Libnet-latest
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    LDFLAGS="-L%{l_prefix}/lib" \
-    LIBS="-lbind" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
