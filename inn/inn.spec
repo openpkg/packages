@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_inn        2.3.3
+%define       V_inn        2.3.4
 %define       V_cleanfeed  20010805
 
 #   package information
@@ -37,15 +37,14 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
 Version:      %{V_inn}
-Release:      20021204
+Release:      20030101
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/inn/inn-%{V_inn}.tar.gz
 Source1:      http://www.bofh.it/~md/cleanfeed/cleanfeed-%{V_cleanfeed}.tgz
 Source2:      rc.inn
 Source3:      fsl.inn
-Patch0:       inn-db4.patch
-Patch1:       inn-watch.patch
+Patch0:       inn.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,7 +65,6 @@ AutoReqProv:  no
     %setup0 -q -c
     %setup1 -q -T -D -a 1
     %patch0 -p0
-    %patch1 -p0
 
 %build
     #   build inn
