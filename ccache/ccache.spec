@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
-Version:      2.2
-Release:      20030217
+Version:      2.3
+Release:      20030928
 
 #   list of sources
 Source0:      http://ccache.samba.org/ftp/ccache/ccache-%{version}.tar.gz
