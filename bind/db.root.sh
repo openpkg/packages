@@ -2,6 +2,13 @@
 
 ROOTFILE=./db.root
 
+echo '@l_prefix@' | egrep '^@l_' | egrep 'prefix@$' >/dev/null
+if [ $? -eq 0 ]; then
+    DIG='dig'
+else
+    DIG='@l_prefix@/bin/dig'
+fi
+
 date=`date '+%Y-%m-%d'`
 cat >$ROOTFILE <<EOT
 ;;
@@ -11,7 +18,7 @@ cat >$ROOTFILE <<EOT
 
 EOT
 for i in A B C D E F G H I J K L M; do
-    @l_prefix@/bin/dig @$i.ROOT-SERVERS.NET . NS >$ROOTFILE.raw && break
+    ${DIG} @$i.ROOT-SERVERS.NET . NS >$ROOTFILE.raw && break
 done
 [ -f $ROOTFILE.raw ] || exit 1
 awk <$ROOTFILE.raw '
