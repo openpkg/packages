@@ -33,7 +33,7 @@
 ##  go with the macro mechanism. But do not try to repeat this!
 
 #   package component versions
-%define       V_apache             1.3.32
+%define       V_apache             1.3.33
 %define       V_mod_ssl            2.8.21-1.3.32
 %define       V_mod_perl           1.29
 %define       V_mod_php            4.3.9
@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20041028
+Release:      20041029
 
 #   package options (suexec related)
 %option       with_suexec               yes

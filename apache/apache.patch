@@ -1,6 +1,6 @@
-Index: apache_1.3.32/configure
---- apache_1.3.32/configure.orig	2004-02-20 23:40:50 +0100
-+++ apache_1.3.32/configure	2004-10-22 11:53:40 +0200
+Index: apache_1.3.33/configure
+--- apache_1.3.33/configure.orig	2004-02-20 23:40:50 +0100
++++ apache_1.3.33/configure	2004-10-22 11:53:40 +0200
 @@ -1174,10 +1174,10 @@
  ##   or we cannot support the case where the relative
  ##   path is just the emtpy one, i.e. ""]
@@ -16,9 +16,9 @@ Index: apache_1.3.32/configure
  
  ##
  ##  check and debug
-Index: apache_1.3.32/src/Configure
---- apache_1.3.32/src/Configure.orig	2004-09-16 01:45:17 +0200
-+++ apache_1.3.32/src/Configure	2004-10-22 11:53:40 +0200
+Index: apache_1.3.33/src/Configure
+--- apache_1.3.33/src/Configure.orig	2004-09-16 01:45:17 +0200
++++ apache_1.3.33/src/Configure	2004-10-22 11:53:40 +0200
 @@ -1157,14 +1157,20 @@
  	    SHLIB_SUFFIX_DEPTH=0
  	    ;;
@@ -77,9 +77,9 @@ Index: apache_1.3.32/src/Configure
  fi
  
  ####################################################################
-Index: apache_1.3.32/src/main/util_script.c
---- apache_1.3.32/src/main/util_script.c.orig	2004-02-16 23:29:33 +0100
-+++ apache_1.3.32/src/main/util_script.c	2004-10-22 11:53:40 +0200
+Index: apache_1.3.33/src/main/util_script.c
+--- apache_1.3.33/src/main/util_script.c.orig	2004-02-16 23:29:33 +0100
++++ apache_1.3.33/src/main/util_script.c	2004-10-22 11:53:40 +0200
 @@ -203,6 +203,7 @@
  	}
      }
