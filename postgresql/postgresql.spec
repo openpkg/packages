@@ -28,7 +28,7 @@
 %define       V_libpqpp         4.0
 %define       V_libpqxx         1.5.1
 %define       V_pgperl          2.0.2
-%define       V_psqlodbc        07.03.0100
+%define       V_psqlodbc        07.03.0200
 
 #   package information
 Name:         postgresql
@@ -40,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030725
+Release:      20031024
 
 #   package options
 %option       with_cxx      no
