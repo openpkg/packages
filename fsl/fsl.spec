@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        System
 License:      MIT-style
-Version:      1.4a1
-Release:      20031117
+Version:      1.4b1
+Release:      20040109
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -42,7 +42,6 @@ Release:      20031117
 Source0:      ftp://ftp.ossp.org/pkg/lib/fsl/fsl-%{version}.tar.gz
 Source1:      rc.fsl
 Source2:      fsl.fsl
-Patch0:       fsl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,7 +63,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst -e 's;^\(all: .*\) pcre_test *$;\1;' lib_pcre/Makefile.in
     %{l_shtool} subst \
         -e 's;pcre;fsl_pcre;g' \
@@ -74,7 +72,7 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -DPCRE_FORCENATIVEMALLOC" \
+    CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
 %if "%{with_fsl_debuglogcode}" == "yes"
