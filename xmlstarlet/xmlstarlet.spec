@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      GPL
 Version:      0.4.0
-Release:      20030620
+Release:      20030702
 
 #   list of sources
 Source0:      http://unc.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://unc.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libxml, libxslt, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, libxml, libxslt, libiconv
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
