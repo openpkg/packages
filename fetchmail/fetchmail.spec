@@ -58,10 +58,17 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    #   don't outguess configure parameters
+    %{l_shtool} subst \
+        -e 's;test -r $with_ssl/include/openssl/ssl.h;false;' \
+        -e 's;test -r /usr/include/ssl/ssl.h;false;' \
+        configure
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-ssl=%{l_prefix} \
