@@ -54,7 +54,7 @@ Patch0:       gcc33.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, flex, bison
 PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.13
