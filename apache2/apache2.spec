@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      2.0.53
-Release:      20050301
+Release:      20050328
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -187,6 +187,12 @@ Conflicts:    apache
     %{l_shtool} subst \
         -e 's;^\(Listen\).*;\1 127.0.0.1:80;' \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache2/httpd.conf
+
+%if "%{with_shared_core}" == "yes"
+    %{l_shtool} subst \
+        -e 's;^build_libtool_libs=no;build_libtool_libs=yes;' \
+        $RPM_BUILD_ROOT%{l_prefix}/share/apache2/build/libtool
+%endif
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
