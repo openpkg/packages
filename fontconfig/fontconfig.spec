@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      2.2.1
-Release:      20030731
+Release:      20030820
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
@@ -98,7 +98,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/fontconfig
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
 

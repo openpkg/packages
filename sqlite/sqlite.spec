@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      PD
 Version:      2.8.5
-Release:      20030722
+Release:      20030820
 
 #   package options
 %option       with_utf8            no
@@ -110,7 +110,9 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         sqlite.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
 

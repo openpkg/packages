@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.2.0
-Release:      20030813
+Release:      20030820
 
 #   package options
 %option       with_pgsql    no
@@ -196,6 +196,7 @@ AutoReqProv:  no
         mv $man `echo $man | sed -e 's;\.3qt$;.3;'`
     done
 
+    #   copy files to their destinations
     %{l_shtool} install -c -m 644 \
         include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/qt/
     %{l_shtool} install -c -m 644 \
@@ -216,7 +217,11 @@ AutoReqProv:  no
         doc/man/man3/*.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
     %{l_shtool} install -c -m 644 \
         doc/man/man1/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
 

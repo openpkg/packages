@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030723
+Release:      20030820
 
 #   package options
 %option       with_perl   no
@@ -150,7 +150,9 @@ AutoReqProv:  no
     ) || exit $?
 
 %if "%{with_perl}" != "yes"
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        "%not %dir %{l_prefix}/lib/pkgconfig"
 %else
     eval `%{l_prefix}/bin/perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -164,7 +166,8 @@ AutoReqProv:  no
         "%not %dir $installarchlib/auto" \
         "%not %dir $installprivlib/auto" \
         "%not %dir $installsitearch/auto" \
-        "%not %dir $installsitelib/auto"
+        "%not %dir $installsitelib/auto" \
+        "%not %dir %{l_prefix}/lib/pkgconfig"
 %endif
 
 %files -f files
