@@ -38,19 +38,13 @@
              --daemon --config=$rsync_cfgfile
     fi
 
-%reload -u root
-    if opServiceEnabled rsync; then
-        if [ -f $rsync_pidfile ]; then
-            kill -HUP `cat $rsync_pidfile`
-        fi
-    fi
-
 %daily -u root
     if opServiceEnabled rsync; then
         shtool rotate -f \
             -n ${rsync_log_numfiles} -s ${rsync_log_minsize} \
             -d -z ${rsync_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
-            -E "kill -HUP `cat $rsync_pidfile`" \
+            -E "kill -TERM `cat $rsync_pidfile`; sleep 2; \
+                @l_prefix@/bin/rsync $rsync_flags --daemon --config=$rsync_cfgfile" \
             $rsync_logfile
     fi
 
