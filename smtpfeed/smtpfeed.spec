@@ -26,7 +26,7 @@
 #   package information
 Name:         smtpfeed
 Summary:      LMTP Mailer for Mass Delivery via SMTP
-URL:          ftp://ftp.kyoto.wide.ad.jp/pub/mail/smtpfeed/
+URL:          http://www.kyoto.wide.ad.jp/smtpfeed/
 Vendor:       Motonori Nakamura
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
