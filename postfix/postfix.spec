@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_postfix      2.1.4
+%define       V_postfix      2.1.5
 %define       V_tls          0.8.18-2.1.3-0.9.7d
 %define       V_spf          2.1.3-4
 %define       V_srs          2.1.4-1
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20040727
+Release:      20040916
 
 #   package options
 %option       with_fsl       yes
