@@ -1,0 +1,15 @@
+##
+##  fsl.ssmtp -- OSSP fsl configuration
+##
+
+ident (.+)/mail q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/ssmtp/ssmtp.log",
+            append=1, perm=0644
+        )
+    }
+};
