@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 6.0.4
-%define       V_minor 2
+%define       V_minor 3
 %define       V_dist1 %{V_major}
 %define       V_dist2 %{V_major}-%{V_minor}
 %define       V_dist  %{V_dist2}
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040806
+Release:      20040807
 
 #   package options
 %option       with_perl   no
