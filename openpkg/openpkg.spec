@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg 20030415
+%define       V_openpkg 20030416
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -1425,7 +1425,7 @@ Provides:     OpenPKG
 
         #   check whether group already exists
         exists=`(getent group; cat /etc/group; ypcat group; nidump group .) 2>/dev/null | grep "^$grp:"`
-        if [ ".$exists" = . ]; then
+        if [ ".$exists" != . ]; then
             if [ ".$cusr" != ".root" ]; then
                 echo "openpkg:WARNING: skipping deletion of OpenPKG $class group $grp" 1>&2
                 echo "openpkg:WARNING: (would require root-privileges)" 1>&2
