@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      2.3.7
-Release:      20021230
+Release:      20030102
 
 #   list of sources
 Source0:      http://www.mico.org/mico-%{version}.tar.gz
@@ -119,7 +119,7 @@ AutoReqProv:  no
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/mico-setup.*
     ( cd $RPM_BUILD_ROOT%{l_prefix}/lib
       for name in mico micoaux micocoss micoir micox; do
-          mv lib$name%{version}.a lib$name.a
+          mv lib${name}%{version}.a lib${name}.a
       done
     )
 
