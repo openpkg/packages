@@ -2,6 +2,8 @@
 2004
 ====
 
+20040408 upgraded to GNU shtool 2.0b3
+
 20040507 **** RELEASE AS PART OF OPENPKG 2.0.3 ***
 20040507 synchronize aux.prereq.sh platform checks with official list as of OpenPKG 2.0
 20040507 fix disk space detection in aux.prereq.sh script
