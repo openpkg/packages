@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Language
 License:      GPL
-Version:      0.6.6
-Release:      20040629
+Version:      0.6.8
+Release:      20040808
 
 #   package options
 %option       with_threads no
