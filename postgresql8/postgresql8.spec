@@ -393,8 +393,10 @@ Provides:     postgresql = %{version}
       %{l_shtool} mkdir -f -p -m 755 \
           $RPM_BUILD_ROOT%{l_prefix}/include/pqxx
       %{l_shtool} install -c -m 644 \
-          include/pqxx/*.h \
+          include/pqxx/* \
           $RPM_BUILD_ROOT%{l_prefix}/include/pqxx/
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/include/pqxx/Makefile*
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/include/pqxx/config.h*
       %{l_shtool} install -c -m 644 \
           src/.libs/libpqxx.a \
           $RPM_BUILD_ROOT%{l_prefix}/lib/
