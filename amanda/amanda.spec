@@ -34,10 +34,10 @@ Class:        EVAL
 Group:        System
 License:      BSD-style
 Version:      2.4.4p2
-Release:      20040221
+Release:      20040229
 
 #   package options
-%option       with_server      yes
+%option       with_server      no
 %option       with_port_range  yes
 
 #   list of sources
@@ -78,6 +78,11 @@ AutoReqProv:  no
     %{l_shtool} subst -s \
         -e 's;/etc/amandates;%{l_prefix}/etc/amanda/amandates;g' \
         client-src/amandates.h
+
+    #   relocate .amandahosts to %{l_prefix}/etc/amanda
+    %{l_shtool} subst -s \
+        -e 's;pwptr->pw_dir, "/.amandahosts";"%{l_prefix}/etc/amanda", "/.amandahosts";g' \
+        common-src/security.c
 
 %build
     #   configure package
@@ -123,9 +128,10 @@ AutoReqProv:  no
 
     #   create additional directories
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/amanda \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/xinetd/xinetd.d \
         $RPM_BUILD_ROOT%{l_prefix}/var/amanda/gnutar-lists \
-        $RPM_BUILD_ROOT%{l_prefix}/var/amanda/DailySet1 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/xinetd/xinetd.d
+        $RPM_BUILD_ROOT%{l_prefix}/var/amanda/DailySet1
 
     #   create additional server-specific directories
 %if "%{with_server}" == "yes"
@@ -137,8 +143,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/amanda/DailySet1/index
 %endif
 
-    #   create empty files (FIXME: path of .amandahosts!!)
-    touch $RPM_BUILD_ROOT%{l_prefix}/.amandahosts
+    #   create empty files
+    touch $RPM_BUILD_ROOT%{l_prefix}/etc/amanda/.amandahosts
     touch $RPM_BUILD_ROOT%{l_prefix}/etc/amanda/amandates
     touch $RPM_BUILD_ROOT%{l_prefix}/lib/amanda/exclude.gtar
 
@@ -181,10 +187,12 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/amanda/DailySet1/*' \
         '%not %dir %{l_prefix}/etc/xinetd/xinetd.d' \
         '%config(noreplace) %{l_prefix}/etc/xinetd/xinetd.d/*' \
-        '%attr(660,%{l_musr},%{l_mgrp}) %config(noreplace) %{l_prefix}/.amandahosts' \
+        '%attr(660,%{l_musr},%{l_mgrp}) %config(noreplace) %{l_prefix}/etc/amanda/.amandahosts' \
+%if "%{with_server}" == "yes"
         '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/amcheck' \
         '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/dumper' \
         '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/planner' \
+%endif
         '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/runtar' \
         '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/rundump' \
         '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/calcsize' \
