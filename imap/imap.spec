@@ -33,11 +33,11 @@ Summary:      The IMAP Library
 URL:          http://www.washington.edu/imap/
 Vendor:       University of Washington
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20040124
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
