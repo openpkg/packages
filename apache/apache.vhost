@@ -13,7 +13,6 @@
     ServerAlias       www.foo.net www.foo.org
     ServerAdmin       webmaster@foo.com
     ServerSignature   on
-    ServerTokens      Full
 
     #   document area
     DocumentRoot /home/foo/htdocs/
