@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Meta
 License:      PD
-Version:      20030207
-Release:      20030207
+Version:      20030210
+Release:      20030210
 
 #   package options
 %option       with_oracle_owner   none
@@ -100,7 +100,7 @@ Provides:     ORACLE
             /u01/app/oracle \
             /u02/app/oracle \
             /u03/app/oracle \
-            /u04/app/oracle \
+            /u04/app/oracle
         do
             if [ -d "$dir/product" ]; then
                 l_oracle_base="$dir"
