@@ -26,14 +26,14 @@
 #   package information
 Name:         cpu
 Summary:      Change Password Utility for LDAP
-URL:          http://www.gnu.org/software/recode/
+URL:          http://cpu.sourceforge.net/
 Vendor:       Blake Matheny
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
-Version:      1.3.10
-Release:      20020210
+Version:      1.3.11
+Release:      20020216
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/cpu/cpu-%{version}.tar.gz
