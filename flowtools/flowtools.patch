@@ -1,6 +1,31 @@
+Index: flow-tools-0.67/docs/flow-capture.1.in
+--- flow-tools-0.67/docs/flow-capture.1.in.orig	2003-11-29 07:41:31 +0100
++++ flow-tools-0.67/docs/flow-capture.1.in	2004-12-17 19:48:35 +0100
+@@ -123,7 +123,7 @@
+ Configure the number of times flow-capture will create a new file per day\&.
+ The default is 95, or every 15 minutes\&.
+ .IP "-N\fI nesting_level\fP" 10
+-Configure the nesting level for storing flow files\&.  The default is 0\&.
++Configure the nesting level for storing flow files\&.  The default is 3\&.
+    -3    YYYY/YYYY-MM/YYYY-MM-DD/flow-file
+    -2    YYYY-MM/YYYY-MM-DD/flow-file
+    -1    YYYY-MM-DD/flow-file
+@@ -184,10 +184,9 @@
+ .SH "EXAMPLES"
+ .PP
+ Receive flows from the exporter at 10\&.0\&.0\&.1 port 9800\&.  Maintain 5 Gigabytes
+-of flow files in /flows/krc4\&.  Mask the source and destination IP addresses
+-contained in the flow exports with 255\&.255\&.248\&.0\&.
++of flow files in /flows/krc4\&.
+ .PP
+-  \fBflow-capture -w /flows/krc4 -m 255\&.255\&.248\&.0 -E5G 0/10\&.0\&.0\&.1/9800\fP
++  \fBflow-capture -w /flows/krc4 -E5G 0/10\&.0\&.0\&.1/9800\fP
+ .PP
+ Receive flows from any exporter on port 9800\&.  Do not perform any flow
+ file space management\&.  Store the exports in /flows/krc4\&.  Emit a stat
 Index: flow-tools-0.67/src/flow-cat.c
 --- flow-tools-0.67/src/flow-cat.c.orig	2003-04-02 20:03:01 +0200
-+++ flow-tools-0.67/src/flow-cat.c	2004-12-17 16:37:33 +0100
++++ flow-tools-0.67/src/flow-cat.c	2004-12-17 17:46:49 +0100
 @@ -550,7 +550,7 @@
        if (done)
          break;
@@ -12,7 +37,7 @@ Index: flow-tools-0.67/src/flow-cat.c
  
 Index: flow-tools-0.67/src/flow-dscan.c
 --- flow-tools-0.67/src/flow-dscan.c.orig	2003-11-25 11:14:27 +0100
-+++ flow-tools-0.67/src/flow-dscan.c	2004-12-17 16:37:33 +0100
++++ flow-tools-0.67/src/flow-dscan.c	2004-12-17 17:46:49 +0100
 @@ -559,7 +559,7 @@
      if (ds.ager_timeout && (!(total_flows % 1000)))
        ager(&ds, total_flows32);
@@ -33,7 +58,7 @@ Index: flow-tools-0.67/src/flow-dscan.c
  
 Index: flow-tools-0.67/src/flow-fanout.c
 --- flow-tools-0.67/src/flow-fanout.c.orig	2003-12-01 00:38:37 +0100
-+++ flow-tools-0.67/src/flow-fanout.c	2004-12-17 16:37:33 +0100
++++ flow-tools-0.67/src/flow-fanout.c	2004-12-17 17:46:49 +0100
 @@ -839,7 +839,7 @@
      
        } /* fte.buf_size */
@@ -45,7 +70,7 @@ Index: flow-tools-0.67/src/flow-fanout.c
  
 Index: flow-tools-0.67/src/flow-receive.c
 --- flow-tools-0.67/src/flow-receive.c.orig	2003-11-25 06:37:04 +0100
-+++ flow-tools-0.67/src/flow-receive.c	2004-12-17 16:37:33 +0100
++++ flow-tools-0.67/src/flow-receive.c	2004-12-17 17:46:49 +0100
 @@ -732,7 +732,7 @@
  
        } /* for */

@@ -48,6 +48,7 @@ Release:      20041217
 Source0:      ftp://ftp.eng.oar.net/pub/flow-tools/flow-tools-%{V_flowtools}.tar.gz
 Source1:      http://security.uchicago.edu/tools/net-forensics/files/flowextract-%{V_flowextract}.cpio.gz
 Source2:      http://net.doit.wisc.edu/~plonka/Cflow/Cflow-%{V_cflow}.tar.gz
+Source3:      rc.flowtools
 Patch0:       flowtools.patch
 
 #   build information
@@ -98,6 +99,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    #   build flow-tools
     ( cd flow-tools-%{V_flowtools}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
@@ -109,6 +111,8 @@ AutoReqProv:  no
           --localstatedir=%{l_prefix}/var/flowtools
       %{l_make} %{l_mflags -O}
     ) || exit $?
+
+    #   build flow-extract addon
     ( cd flowextract-%{V_flowextract}
       %{l_make} %{l_mflags} \
           CC="%{l_cc}" \
@@ -117,7 +121,9 @@ AutoReqProv:  no
           LIBS="-L../flow-tools-%{V_flowtools}/lib %{l_ldflags} -lft -lz" \
           YACC="bison -y"
     ) || exit $?
+
 %if "%{with_perl}" == "yes"
+    #   build Perl API
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg \
         -d Cflow-%{V_cflow} \
@@ -128,15 +134,21 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   install flow-tools
     ( cd flow-tools-%{version}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
+
+    #   install flow-extract addon
     ( cd flowextract-%{V_flowextract}
       %{l_shtool} install -c -s -m 755 \
           flow-extract $RPM_BUILD_ROOT%{l_prefix}/bin/
       %{l_shtool} install -c -m 644 \
           flow-extract.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     ) || exit $?
+
+    #   install Perl API
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d Cflow-%{V_cflow} install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
@@ -148,16 +160,44 @@ AutoReqProv:  no
 %else
     >perl-openpkg-files
 %endif
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.flowtools} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   create additional directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/flowtools/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/flowtools/db
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-%if "%{with_perl}" == "yes"
-        %{l_files_std} `cat perl-openpkg-files`
-%else
-        %{l_files_std}
-%endif
+        %{l_files_std} `cat perl-openpkg-files` \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/flowtools/db' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/flowtools/run'
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} flowtools status 2>/dev/null`
+    [ ".$flowtools_active" = .yes ] && %{l_rc} flowtools restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} flowtools stop 2>/dev/null
+    rm -rf $RPM_INSTALL_PREFIX/var/flowtools/db/*  >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/flowtools/run/* >/dev/null 2>&1 || true
+    exit 0
 
