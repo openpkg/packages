@@ -34,13 +34,12 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      1.0
-Release:      20040209
+Release:      20040814
 
 #   list of sources
-Source0:      http://www.hwaci.com/sw/lemon/lemon.c
-Source1:      http://www.hwaci.com/sw/lemon/lempar.c
+Source0:      http://www.sqlite.org/cvstrac/getfile/sqlite/tool/lemon.c
+Source1:      http://www.sqlite.org/cvstrac/getfile/sqlite/tool/lempar.c
 Source2:      http://www.hwaci.com/sw/lemon/lemon.html
-Patch0:       lemon.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,7 +66,6 @@ AutoReqProv:  no
 %prep
     %setup -T -c
     cp %{SOURCE lemon.c} lemon.c
-    %patch -p0
     %{l_shtool} subst \
         -e 's;"lempar.c";"%{l_prefix}/share/lemon/lempar.c";g' \
         lemon.c
