@@ -25,7 +25,7 @@
 
 #   package component versions
 %define       V_php                     4.3.8
-%define       V_php_hardened            0.2.0
+%define       V_php_hardened            0.2.1
 
 #   package information
 Name:         php
