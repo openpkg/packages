@@ -42,7 +42,7 @@ Patch0:       libgdome.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libxml, libiconv, glib
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, libxml, libiconv, glib
 PreReq:       OpenPKG, openpkg >= 20020206, libxml, libiconv, glib
 AutoReq:      no
 AutoReqProv:  no
