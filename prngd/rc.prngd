@@ -5,6 +5,11 @@
 
 %config
     prngd_enable="yes"
+    prngd_log_prolog="true"
+    prngd_log_epilog="true"
+    prngd_log_numfiles="10"
+    prngd_log_minsize="1M"
+    prngd_log_complevel="9"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled prngd || exit 0
@@ -13,3 +18,14 @@
 %stop -p 200 -u @l_susr@
     opServiceEnabled prngd || exit 0
     @l_prefix@/sbin/prngd -k -p @l_prefix@/etc/prngd/prngd.pid -m 660 @l_prefix@/var/prngd/prngd.socket
+
+%daily -u @l_susr@
+    opServiceEnabled prngd || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${prngd_log_numfiles} -s${prngd_log_minsize} -d \
+        -z${prngd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${prngd_log_prolog}" \
+        -E "${prngd_log_epilog}" \
+        @l_prefix@/var/prngd/prngd.log

@@ -35,17 +35,25 @@ License:      PD
 Version:      0.9.27
 Release:      20030702
 
+#   package options
+%option       with_fsl  yes
+
 #   list of sources
 Source0:      ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/related/prngd/prngd-%{version}.tar.gz
 Source1:      prngd.conf
 Source2:      rc.prngd
+Source3:      fsl.prngd
 Patch0:       prngd.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030415, gcc
+PreReq:       OpenPKG, openpkg >= 20030415
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -69,8 +77,10 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O}"
-    LIBS=""
-    DEFS="-DRANDSAVENAME=\\\"%{l_prefix}/var/prngd/prngd.seed\\\""
+    LDFLAGS="%{l_fsl_ldflags}"
+    LIBS="%{l_fsl_libs}"
+    DEFS=""
+    DEFS="$DEFS -DRANDSAVENAME=\\\"%{l_prefix}/var/prngd/prngd.seed\\\""
     DEFS="$DEFS -DCONFIGFILE=\\\"%{l_prefix}/etc/prngd/prngd.conf\\\""
     case "%{l_target}" in
        *-freebsd* ) ;;
@@ -109,9 +119,18 @@ AutoReqProv:  no
         -e 's;@l_rgrp@;%{l_rgrp};g' \
         %{SOURCE rc.%{name}} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
+    #   OSSP fake syslog library
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE fsl.%{name}} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
         '%config %{l_prefix}/etc/prngd/prngd.conf'
 
 %files -f files
