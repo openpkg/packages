@@ -175,7 +175,7 @@ AutoReqProv:  no
         MIME-Base64-2.12.tar.gz \
         libwww-perl-5.62.tar.gz \
         Image-Info-1.08.tar.gz \
-        Image-Size-2.94.tar.gz \
+        Image-Size-2.96.tar.gz \
         Alias-2.32.tar.gz \
         Archive-Tar-0.22.tar.gz \
         Expect-1.12.tar.gz \
