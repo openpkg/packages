@@ -24,8 +24,8 @@
 ##
 
 #   package versions
-%define       V_src     2.99.5.20041207
-%define       V_texmf   2.99.5.20041207
+%define       V_src     2.99.6.20041211
+%define       V_texmf   2.99.6.20041211
 
 #   package information
 Name:         tetex3
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20041208
+Release:      20041211
 
 #   package options
 %option       with_x11  no
