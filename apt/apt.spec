@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20031129
+Release:      20031130
 
 #   list of sources
 Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{V_base}cnc%{V_rev}.tar.bz2
@@ -47,6 +47,7 @@ Source3:      vendors.list
 Source4:      translate.list
 Source5:      rpmpriorities
 Source6:      preferences
+Source7:      apt-man.tar
 Patch0:       apt.patch
 
 #   build information
@@ -75,7 +76,7 @@ AutoReqProv:  no
         *sunos* ) l_rpmlibs_extra="${l_rpmlibs_extra} -lsocket" ;;
     esac
     find . -type f ! -name "*.orig" -print | \
-    xargs %{l_shtool} subst \
+    xargs %{l_shtool} subst -s \
         %{l_value -s l_prefix} \
         -e "s;@l_rpmlibs_base@;${l_rpmlibs_base};g" \
         -e "s;@l_rpmlibs_extra@;${l_rpmlibs_extra};g"
@@ -119,33 +120,48 @@ AutoReqProv:  no
     #   install package
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
-    #   remove file that conflicts with 'grep' package
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
+    #   install pre-generated manual pages
+    %{l_tar} xf %{SOURCE apt-man.tar}
+    %{l_shtool} mkdir -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man5 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8
+    %{l_shtool} install -c -m 644 \
+        apt-man/*.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
+    %{l_shtool} install -c -m 644 \
+        apt-man/*.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
 
-    #   create directory for local state
+    #   create directories for local state
     for dir in lib/lists lib/lists/partial cache/archives/partial; do
         %{l_shtool} mkdir -f -p -m 755 \
             $RPM_BUILD_ROOT%{l_prefix}/var/apt/$dir
     done
 
-    #   install default (blank) configuration files
+    #   install default configuration files
     %{l_shtool} mkdir -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/apt/apt \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/apt/apt.conf.d
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apt/apt.conf.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apt/vendor.list.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apt/sources.list.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apt/translate.list.d
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE apt.conf} \
-        %{SOURCE rpmpriorities} %{SOURCE preferences} \
+        %{SOURCE apt.conf} %{SOURCE rpmpriorities} %{SOURCE preferences} \
         %{SOURCE sources.list} %{SOURCE vendors.list} %{SOURCE translate.list} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apt/
+    %{l_shtool} install -c -m 644 \
+        doc/examples/configure-index \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apt/apt.conf.idx
 
     #   strip down installation
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*             >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/lib/apt/methods/* >/dev/null 2>&1 || true
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/apt/*'
+        '%config %{l_prefix}/etc/apt/apt.conf' \
+        '%config %{l_prefix}/etc/apt/rpmpriorities' \
+        '%config %{l_prefix}/etc/apt/preferences' \
+        '%config %{l_prefix}/etc/apt/*.list'
 
 %files -f files
 
