@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        Compression
 License:      GPL
 Version:      %{V_long}
-Release:      20030723
+Release:      20040112
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/bzip2/v%{V_short}/bzip2-%{V_long}.tar.gz
@@ -59,6 +59,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;^\(PATH="\)\(.*\)$;\1%{l_prefix}/bin:\2;' \
+        bzdiff bzgrep bzmore
 
 %build
     #   build package
