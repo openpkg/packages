@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      0.10
-Release:      20040920
+Release:      20050221
 
 #   package options
 %option       with_fsl  yes
@@ -101,7 +101,7 @@ AutoReqProv:  no
         --with-dbhmactype=sha1 \
         --with-dbhmackey=T3BlblBLRyBNYWludGFpbmVy \
         --with-zlib=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
