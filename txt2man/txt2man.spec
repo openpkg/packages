@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
-Version:      1.4.3
-Release:      20020206
+Version:      1.4.4
+Release:      20020626
 
 #   list of sources
 Source0:      http://mvertes.free.fr/download/txt2man-%{version}.tar.gz
