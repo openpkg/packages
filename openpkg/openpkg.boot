@@ -538,7 +538,7 @@ echo "++ creating bootstrap binary shell script"
 files=`cat $spec |\
        sed -e '1,/%files/d' -e '/%clean/,$d' |\
        grep -v '^ *$' | grep -v '%defattr' |\
-       sed -e 's;%config(noreplace) *;;' -e 's;%config *;;' \
+       sed -e 's;%config(noreplace) *;;' -e 's;%config *;;' -e 's;%ghost *;;' \
            -e 's;%dir *;;' -e 's;%{l_prefix}/;;' -e 's;^ *;;' -e "s;%{V_rpm};${V_rpm};"`
 db_files=""
 for db_file in \
@@ -580,8 +580,17 @@ cat $spec |\
         -e 's;%{![?]l_\([^:}]*\):\([^}]*\)};${\1-\2};g' \
         -e 's;%{[?]l_\([^:}]*\)};${\1+""};g' \
         -e 's;%{![?]l_\([^:}]*\)};${\1-""};g' \
-        -e 's;%{l_\([^}]*\)};${\1};g' >>$script \
+        -e 's;%{l_\([^}]*\)};${\1};g' \
     >$tmpdir/rpm.pre
+cat $spec |\
+    sed -e "/^%post$/,/^%/ p" -e 'd' |\
+    sed -e '/^%/d' -e 's/^ 	//' |\
+    sed -e 's;%{[?]l_\([^:}]*\):\([^}]*\)};${\1+\2};g' \
+        -e 's;%{![?]l_\([^:}]*\):\([^}]*\)};${\1-\2};g' \
+        -e 's;%{[?]l_\([^:}]*\)};${\1+""};g' \
+        -e 's;%{![?]l_\([^:}]*\)};${\1-""};g' \
+        -e 's;%{l_\([^}]*\)};${\1};g' \
+    >$tmpdir/rpm.post
 sed <`SOURCE aux.wrapbin.sh` \
     -e "s;@SUSR@;$susr;" -e "s;@SGRP@;$sgrp;" \
     -e "s;@MUSR@;$musr;" -e "s;@MGRP@;$mgrp;" \
@@ -595,8 +604,9 @@ sed <`SOURCE aux.wrapbin.sh` \
     -e "s;@l_platform@;$l_platform;" \
     -e "s;@l_release@;$l_release;" \
     -e "s;@l_version@;$l_version;" \
-    -e "/^@PRE@/r $tmpdir/rpm.pre" |\
-    sed -e '/^@PRE@/d' >$tmpdir/openpkg.boot.tmp
+    -e "/^@PRE@/r $tmpdir/rpm.pre" \
+    -e "/^@POST@/r $tmpdir/rpm.post" |\
+    sed -e '/^@PRE@/d' -e '/^@POST@/d' >$tmpdir/openpkg.boot.tmp
 echo . | awk '{
     for (i = 0; i < 8192; i++) {
         printf("        ");
@@ -616,7 +626,7 @@ echo "++ cleaning up"
 cp `SOURCE rpmtool` $tmpdir/rpmtool
 rm -rf $RPM_BUILD_ROOT
 rm -rf $tmpdir/$name-$version
-rm -f $tmpdir/rpm $tmpdir/rpm.[123] $tmpdir/.popt $tmpdir/rpm.pre
+rm -f $tmpdir/rpm $tmpdir/rpm.[123] $tmpdir/.popt $tmpdir/rpm.pre $tmpdir/rpm.post
 rm -f $prolog
 
 #   final hint about results

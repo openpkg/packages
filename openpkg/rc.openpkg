@@ -16,6 +16,17 @@
     echo "openpkg_usable=\"$openpkg_usable\""
     echo "openpkg_active=\"$openpkg_active\""
 
+%info -o
+    @l_prefix@/lib/openpkg/uuid.sh info
+
+%start
+    rcService openpkg enable yes || exit 0
+    @l_prefix@/lib/openpkg/uuid.sh update >/dev/null 2>&1 || true
+
+%daily
+    rcService openpkg enable yes || exit 0
+    @l_prefix@/lib/openpkg/uuid.sh update >/dev/null 2>&1 || true
+
 %env -p0
     rcService openpkg enable yes || exit 0
 

@@ -168,6 +168,22 @@ echo "++ fixating OpenPKG instance filesystem hierarchy"
       grep -v '(none)' | sed 's/^fixate .../fixate /' | sed -e "s; ::\\(.\\)@l_prefix@; \\1$l_prefix;"
 ) | sh 2>/dev/null || true
 
+#   running the embedded %post script
+echo "++ post-processing OpenPKG bootstrap installation"
+prefix="$l_prefix"
+susr='@SUSR@'; sgrp='@SGRP@'
+musr='@MUSR@'; mgrp='@MGRP@'
+rusr='@RUSR@'; rgrp='@RGRP@'
+nusr='@NUSR@'; ngrp='@NGRP@'
+suid='@SUID@'; sgid='@SGID@'
+muid='@MUID@'; mgid='@MGID@'
+ruid='@RUID@'; rgid='@RGID@'
+nuid='@NUID@'; ngid='@NGID@'
+set -- 1 # emulate RPM's $1 when executing scripts
+#   ---- BEGIN EMBEDDED %post SCRIPT ----
+@POST@
+#   ---- END EMBEDDED %post SCRIPT ----
+
 #   display final information
 ( echo "Congratulations!"
   echo ""

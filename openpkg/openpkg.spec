@@ -52,6 +52,7 @@
 %define       V_patch    2.5.9
 %define       V_tar      1.13.25
 %define       V_bash     2.05b
+%define       V_uuid     0.9.4
 
 #   package information
 Name:         openpkg
@@ -122,6 +123,8 @@ Source52:     rpm-config.sh
 Source53:     rpm-config.pod
 Source54:     rpm-config.8
 Source55:     rpmdb
+Source56:     ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{V_uuid}.tar.gz
+Source57:     uuid.sh
 
 #   build information
 Prefix:       %{l_prefix}
@@ -148,7 +151,7 @@ Provides:     openpkg = 1.3.1-1.3.1
         RedHat RPM %{V_rpm}, ZLib %{V_zlib}, GNU Bzip2 %{V_bzip2},
         GNU Gzip %{V_gzip}, GNU Tar %{V_tar}, GNU Patch %{V_patch},
         GNU Make %{V_make}, GNU Bash %{V_bash}, cURL %{V_curl},
-        BeeCrypt %{V_beecrypt}
+        OSSP uuid %{V_uuid}, BeeCrypt %{V_beecrypt}
 
 %prep
     #   skip in bootstrap phase 2 (see openpkg.boot)
@@ -374,6 +377,7 @@ Provides:     openpkg = 1.3.1-1.3.1
     ${l_gzip} -dc `SOURCE patch-%{V_patch}.tar.gz`       | ${l_tar} xf - 2>/dev/null || true
     ${l_gzip} -dc `SOURCE tar-%{V_tar}.tar.gz`           | ${l_tar} xf - 2>/dev/null || true
     ${l_gzip} -dc `SOURCE bash-%{V_bash}.tar.gz`         | ${l_tar} xf - 2>/dev/null || true
+    ${l_gzip} -dc `SOURCE uuid-%{V_uuid}.tar.gz`         | ${l_tar} xf - 2>/dev/null || true
     ${l_gzip} -dc `SOURCE beecrypt-%{V_beecrypt}.tar.gz` | ${l_tar} xf - 2>/dev/null || true
 
     #   update config.guess/config.sub
@@ -519,6 +523,17 @@ Provides:     openpkg = 1.3.1-1.3.1
 
     #   display verbosity header
     set +x; VERBOSE "BUILD: Build cURL (URL Fetching Tool)"
+
+    #   build OSSP uuid tool
+    ( cd uuid-%{V_uuid}
+      CC="${l_cc}" \
+      CFLAGS="-O" \
+      ./configure \
+        --prefix=%{l_prefix} \
+        --disable-shared
+      ${l_make} || exit $?
+      ( mv uuid ..; ${l_make} clean || true; mv ../uuid . ) || exit $?
+    ) || exit $?
 
     #   build cURL tool
     ( cd curl-%{V_curl}
@@ -810,6 +825,15 @@ Provides:     openpkg = 1.3.1-1.3.1
       cp bash $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/bash
       strip $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/bash
     ) || exit $?
+    ( cd uuid-%{V_uuid}
+      cp uuid $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/uuid
+      strip $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/uuid
+    ) || exit $?
+    sed -e "s;@l_prefix@;%{l_prefix};g" \
+        -e "s;@l_musr@;%{l_musr};g" \
+        -e "s;@l_mgrp@;%{l_mgrp};g" \
+        <`SOURCE uuid.sh` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/uuid.sh
+    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/uuid.sh
     sed -e "s;@l_prefix@;%{l_prefix};g" \
         -e "s;@l_musr@;%{l_musr};g" \
         -e "s;@l_mgrp@;%{l_mgrp};g" \
@@ -892,6 +916,10 @@ Provides:     openpkg = 1.3.1-1.3.1
         >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/platform
     chmod 644 $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/platform
 
+    #   install UUID configuration file (ghost)
+    touch $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/uuid
+    chmod 644 $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/uuid
+
     #   install overriding RPM configuration files
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE rpmpopt` \
@@ -943,6 +971,7 @@ Provides:     openpkg = 1.3.1-1.3.1
     %dir %{l_prefix}/etc/rc.d
     %{l_prefix}/etc/rc.d/rc.openpkg
     %dir %{l_prefix}/etc/openpkg
+    %ghost %{l_prefix}/etc/openpkg/uuid
     %config %{l_prefix}/etc/openpkg/platform
     %config %{l_prefix}/etc/openpkg/rpmmacros
     %config %{l_prefix}/etc/openpkg/rpmrc
@@ -991,6 +1020,8 @@ Provides:     openpkg = 1.3.1-1.3.1
     %{l_prefix}/lib/openpkg/bzip2
     %{l_prefix}/lib/openpkg/config.guess
     %{l_prefix}/lib/openpkg/config.sub
+    %{l_prefix}/lib/openpkg/uuid
+    %{l_prefix}/lib/openpkg/uuid.sh
     %{l_prefix}/lib/openpkg/curl
     %{l_prefix}/lib/openpkg/file
     %{l_prefix}/lib/openpkg/gzip
@@ -1678,6 +1709,9 @@ Provides:     openpkg = 1.3.1-1.3.1
     fi
 
 %post
+    #   update or initially create OpenPKG UUID configuration
+    %{l_prefix}/lib/openpkg/uuid.sh update >/dev/null 2>&1 || true
+
     #   determine new and old OpenPKG RPM version
     V_rpm_new="%{V_rpm}"
     if [ -f %{l_prefix}/RPM/DB/.version ]; then
@@ -1693,7 +1727,7 @@ Provides:     openpkg = 1.3.1-1.3.1
     %{l_prefix}/lib/openpkg/rpmdb --quiet --fixate
 
     #   check RPM database for upgrade requirements
-    if [ ".$V_rpm_old" != ".$V_rpm_new" ]; then
+    if [ ".$1" = .2 -a ".$V_rpm_old" != ".$V_rpm_new" ]; then
         #   RPM 4.0/4.1 does not allow concurrent database access, so we
         #   cannot upgrade the database immediately from here (because
         #   we are still running within the execution context of the
