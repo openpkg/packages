@@ -43,6 +43,7 @@ Release:      20031128
 Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{V_base}cnc%{V_rev}.tar.bz2
 Source1:      apt.conf
 Source2:      rpmpriorities
+Source3:      sources.list
 Patch0:       apt.patch
 
 #   build information
@@ -91,7 +92,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/rpm-config --ldflags`" \
     ./configure \
         --prefix=%{l_prefix} \
-        --libdir=%{l_prefix}/lib/apt \
+        --libdir=%{l_prefix}/lib \
         --localstatedir=%{l_prefix}/var/apt \
         --disable-shared \
         --enable-static \
@@ -126,9 +127,10 @@ AutoReqProv:  no
 
     #   install default (blank) configuration files
     %{l_shtool} mkdir -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/apt
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apt/apt \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apt/apt.conf.d
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE apt.conf} %{SOURCE rpmpriorities} \
+        %{SOURCE apt.conf} %{SOURCE rpmpriorities} %{SOURCE sources.list} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apt/
 
     #   strip down installation

@@ -1,0 +1,7 @@
+##  
+##  sources.list -- APT package source list
+##
+
+rpm     ftp://ftp.openpkg.org/ private/apt current
+rpm-src ftp://ftp.openpkg.org/ private/apt current
+
