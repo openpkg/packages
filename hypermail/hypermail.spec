@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Mail
 License:      Open Source
 Version:      2.1.8
-Release:      20041215
+Release:      20050216
 
 #   list of sources
 Source0:      http://www.hypermail.org/dist/hypermail-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       hypermail.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  gdbm
 PreReq:       gdbm
