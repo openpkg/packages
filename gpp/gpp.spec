@@ -26,17 +26,17 @@
 #   package information
 Name:         gpp
 Summary:      Generic Preprocessor
-URL:          http://www.math.polytechnique.fr/cmat/auroux/prog/gpp.html
+URL:          http://www.nothingisreal.com/gpp/
 Vendor:       Denis Auroux
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Text
-License:      GPL
-Version:      2.1a
-Release:      20031124
+License:      LGPL
+Version:      2.13
+Release:      20031231
 
 #   list of sources
-Source0:      http://www.math.polytechnique.fr/cmat/auroux/prog/gpp-%{version}.tar.gz
+Source0:      http://www.nothingisreal.com/gpp/gpp-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,20 +61,15 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    %{l_shtool} subst \
-        -e 's;gcc -O2 -Wall;%{l_cc} %{l_cppflags} %{l_cflags -O};' \
-        Makefile
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -s -m 755 \
-        gpp $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        gpp.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
