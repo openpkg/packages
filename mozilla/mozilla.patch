@@ -52,6 +52,7 @@ Index: nsprpub/pr/src/pthreads/ptio.c
          fd = pt_SetMethods(osfd, ftype, PR_FALSE, PR_FALSE);
          if (fd == NULL) close(osfd);
 
+Index: modules/libimg/png/pngrtran.c
 --- modules/libimg/png/pngrtran.c.orig	Wed Oct  2 20:20:24 2002
 +++ modules/libimg/png/pngrtran.c	Wed Jan 15 11:30:23 2003
 @@ -1965,8 +1965,8 @@
@@ -80,7 +81,7 @@ Index: nsprpub/pr/src/pthreads/ptio.c
 Steve G <linux_4ever@yahoo.com>
 Libpng accesses memory that is out of bounds when creating an error message
 
-Index: pngerror.c
+Index: modules/libimg/png/pngerror.c
 --- modules/libimg/png/pngerror.c.orig	2002-10-03 13:32:27.000000000 +0200
 +++ modules/libimg/png/pngerror.c	2004-04-28 13:24:22.000000000 +0200
 @@ -135,10 +135,13 @@

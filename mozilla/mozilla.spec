@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.7
-Release:      20040620
+Release:      20040621
 
 #   package options
 %option       with_optimize   yes
@@ -50,10 +50,12 @@ Patch0:       mozilla.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, perl, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130, xsel
-BuildPreReq:  X11, glib, gtk, orbit, libiconv, infozip, openssl, freetype
-PreReq:       X11, glib, gtk, orbit, libiconv, infozip, openssl, freetype
+BuildPreReq:  X11, glib, gtk, png, jpeg, orbit, libiconv
+BuildPreReq:  infozip, zlib, openssl, expat, freetype, xft
+PreReq:       X11, glib, gtk, png, jpeg, orbit, libiconv
+PreReq:       infozip, zlib, openssl, expat, freetype, xft
 AutoReq:      no
 AutoReqProv:  no
 
@@ -177,7 +179,7 @@ AutoReqProv:  no
     #   build program
     %{l_make} %{l_mflags}
 
-    #   post-adjustments to builded program
+    #   post adjustments to built program
     ( cd dist/bin
       #   prepare for multi-user usage
       LD_LIBRARY_PATH=.; export LD_LIBRARY_PATH
@@ -186,7 +188,7 @@ AutoReqProv:  no
       ./regchrome || true
       touch chrome/user-skins.rdf chrome/user-locales.rdf
 
-      #   re-adjust paths to reflect final location
+      #   readjust paths to reflect final location
       %{l_shtool} subst \
           -e "s;`pwd`;%{l_prefix}/lib/mozilla;" \
           components/xpti.dat components/compreg.dat
@@ -196,7 +198,7 @@ AutoReqProv:  no
       rm -f mozilla-config mkdepend nsinstall bloaturls.txt TestGtk* LICENSE README
       rm -rf res/samples
 
-      #   workaround run-time startup problems
+      #   work around runtime startup problems
       mkdir .autoreg >/dev/null 2>&1 || true
     ) || exit $?
 
