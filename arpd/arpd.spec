@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20041015
+Release:      20050302
 
 #   package options
 %option       with_fsl  yes
@@ -81,6 +81,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;LIBS=$DNETLIB;LIBS="$LIBS $DNETLIB";' \
         -e 's;CFLAGS=$DNETINC;CFLAGS="$CFLAGS $DNETINC";' \
+        -e 's;net/bpf\.h;pcap-bpf.h;g' \
         configure
     %{l_shtool} subst \
         -e 's;/var/run/arpd.pid;%{l_prefix}/var/arpd/arpd.pid;' \
