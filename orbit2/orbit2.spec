@@ -35,11 +35,11 @@ URL:          http://orbit-resource.sourceforge.net/
 Vendor:       The GNOME Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20040915
+Release:      20041011
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit%{V_major}/%{V_major}.%{V_minor}/ORBit%{V_major}-%{version}.tar.gz
