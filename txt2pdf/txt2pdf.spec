@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      Shareware
-Version:      7.2
-Release:      20040316
+Version:      7.3
+Release:      20040423
 
 #   list of sources
 Source0:      http://www.sanface.com/archive/txt2pdf.tar.gz
