@@ -31,8 +31,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
-Version:      3.79.1
-Release:      20020206
+Version:      3.80
+Release:      20021004
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
