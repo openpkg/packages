@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      LGPL
 Version:      1.0.46
-Release:      20040126
+Release:      20040128
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
@@ -61,25 +61,35 @@ AutoReqProv:  no
 
 %build
     #   configure package
+    echo "ac_cv_path_PERL=no" >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --disable-shared
 
     #   build package
     %{l_make} %{l_mflags -O}
 
+    #   build Perl part
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d perl-piped  configure build
+    %{l_prefix}/bin/perl-openpkg -d perl-shared configure build
+
 %install
     rm -rf $RPM_BUILD_ROOT
 
-    #   perform installation procedure
+    #   install package
+    %{l_shtool} subst \
+        -e 's/^\(install-data-am:\).*/\1/' \
+        Makefile
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
-    %{l_prefix}/bin/perl-openpkg prepare
-    %{l_prefix}/bin/perl-openpkg -d perl-piped  configure build install
-    %{l_prefix}/bin/perl-openpkg -d perl-shared configure build install
+    #   install Perl part
+    %{l_prefix}/bin/perl-openpkg -d perl-piped  install
+    %{l_prefix}/bin/perl-openpkg -d perl-shared install
 
     #   strip down installation hierarchy
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/contrib
@@ -88,8 +98,12 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/examples
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
 
+    #   post-process Perl part
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 
