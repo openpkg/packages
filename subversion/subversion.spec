@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_release}
-Release:      20021205
+Release:      20030111
 
 #   list of sources
 Source0:      http://subversion.tigris.org/files/documents/%{V_subdir}/subversion-r%{V_built}.tar.gz
@@ -71,7 +71,7 @@ AutoReqProv:  no
         --with-ssl \
         --with-zlib \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
