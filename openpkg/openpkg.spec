@@ -39,19 +39,19 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg 20030820
+%define       V_openpkg  20030826
 
 #   the used software versions
-%define       V_rpm     4.0.2
-%define       V_zlib    1.1.4
-%define       V_bzip2   1.0.2
-%define       V_db      3.2.9
-%define       V_curl    7.10.7
-%define       V_make    3.80
-%define       V_gzip    1.3.5
-%define       V_patch   2.5.4
-%define       V_tar     1.13.25
-%define       V_bash    2.05b
+%define       V_rpm      4.2.1
+%define       V_zlib     1.1.4
+%define       V_bzip2    1.0.2
+%define       V_beecrypt 3.1.0
+%define       V_curl     7.10.6
+%define       V_make     3.80
+%define       V_gzip     1.3.5
+%define       V_patch    2.5.4
+%define       V_tar      1.13.25
+%define       V_bash     2.05b
 
 #   package information
 Name:         openpkg
@@ -68,12 +68,12 @@ Release:      %{V_openpkg}
 #   list of sources
 Source0:      README
 Source1:      openpkg.boot
-Source2:      ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.0.x/rpm-%{V_rpm}.tar.gz
+Source2:      ftp://ftp.openpkg.org/sources/CPY/openpkg/rpm-%{V_rpm}.tar.gz
 Source3:      rpm.patch.bugfix
 Source4:      rpm.patch.feature
 Source5:      rpm.patch.porting
 Source6:      rpm.patch.regen
-Source7:      http://www.sleepycat.com/update/%{V_db}/db-%{V_db}.tar.gz
+Source7:      http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{V_beecrypt}.tar.gz
 Source8:      ftp://sources.redhat.com/pub/bzip2/v102/bzip2-%{V_bzip2}.tar.gz
 Source9:      ftp://ftp.info-zip.org/pub/infozip/zlib/zlib-%{V_zlib}.tar.gz
 Source10:     http://curl.haxx.se/download/curl-%{V_curl}.tar.gz
@@ -105,18 +105,18 @@ Source35:     ftp://ftp.gnu.org/gnu/bash/bash-%{V_bash}.tar.gz
 Source36:     dot.bashrc
 Source37:     dot.bash_login
 Source38:     dot.lsyncrc
-Source39:     db.patch
-Source40:     rc.conf
-Source41:     aux.prereq.sh
-Source42:     aux.usrgrp.sh
-Source43:     mkproxyrpm.pl
-Source44:     ftp://ftp.gnu.org/gnu/config/config.guess
-Source45:     ftp://ftp.gnu.org/gnu/config/config.sub
-Source46:     make.patch
-Source47:     HISTORY
-Source48:     pod2man.sh
-Source49:     rc.8
-Source50:     rc.pod
+Source39:     rc.conf
+Source40:     aux.prereq.sh
+Source41:     aux.usrgrp.sh
+Source42:     mkproxyrpm.pl
+Source43:     ftp://ftp.gnu.org/gnu/config/config.guess
+Source44:     ftp://ftp.gnu.org/gnu/config/config.sub
+Source45:     make.patch
+Source46:     HISTORY
+Source47:     pod2man.sh
+Source48:     rc.8
+Source49:     rc.pod
+Source50:     platform
 
 #   build information
 Prefix:       %{l_prefix}
@@ -139,10 +139,10 @@ Provides:     OpenPKG
 
     Internally the OpenPKG bootstrap package is based on the
     following particular vendor products:
-        RedHat RPM %{V_rpm}, Berkeley-DB %{V_db}, ZLib %{V_zlib},
-        GNU Bzip2 %{V_bzip2}, GNU Gzip %{V_gzip}, GNU Tar %{V_tar},
-        GNU Patch %{V_patch}, GNU Make %{V_make}, GNU Bash %{V_bash},
-        cURL %{V_curl}
+        RedHat RPM %{V_rpm}, ZLib %{V_zlib}, GNU Bzip2 %{V_bzip2},
+        GNU Gzip %{V_gzip}, GNU Tar %{V_tar}, GNU Patch %{V_patch},
+        GNU Make %{V_make}, GNU Bash %{V_bash}, cURL %{V_curl},
+        BeeCrypt %{V_beecrypt}
 
 %prep
     #   skip in bootstrap phase 2 (see openpkg.boot)
@@ -165,7 +165,15 @@ Provides:     OpenPKG
     echo >>.buildenv '        echo "%{_sourcedir}/$1"'
     echo >>.buildenv '    fi'
     echo >>.buildenv '}'
+    echo >>.buildenv 'VERBOSE () {'
+    echo >>.buildenv '    set +x'
+    echo >>.buildenv '    echo "$*" | sh %{_specdir}/rpmtool msg'
+    echo >>.buildenv '    set -x'
+    echo >>.buildenv '}'
     . ./.buildenv
+
+    #   display verbosity header
+    VERBOSE "PREPARATION: Determine Build Tool Paths"
 
     #   determine path to shtool
     shtool=`SOURCE shtool`
@@ -212,6 +220,9 @@ Provides:     OpenPKG
     #   determine path to aux.usrgrp.sh script
     usrgrp=`SOURCE aux.usrgrp.sh`
     echo "usrgrp=$usrgrp" >>./.buildenv
+
+    #   display verbosity header
+    VERBOSE "PREPERATION: Determine OpenPKG User/Group Name/Id Pairs"
 
     #   determine user/group name/id pairs
     #   - bootstrapping: %{l_[smrn]{usr,grp}} is set via sed(1)
@@ -264,6 +275,9 @@ Provides:     OpenPKG
     echo "nuid=\"$nuid\"; export nuid" >>.buildenv
     echo "ngid=\"$ngid\"; export ngid" >>.buildenv
 
+    #   display verbosity header
+    VERBOSE "PREPERATION: Determine OpenPKG Instance Environment"
+
     #   determine installation location id
     if [ ".%{?l_location:set}" = .set ]; then
         loc="%{l_location}"
@@ -307,64 +321,86 @@ Provides:     OpenPKG
     echo "l_build_ldlp=\"$l_build_ldlp\"; export l_build_ldlp" >>.buildenv
     echo "l_build_ulim=\"$l_build_ulim\"; export l_build_ulim" >>.buildenv
 
+    #   display verbosity header
+    VERBOSE "PREPERATION: Build GNU gzip (Compression Tool)"
+
     #   bootstrap GNU zip tool
     ${l_tar} xf `SOURCE gzip-%{V_gzip}.tar` 2>/dev/null || true
     ( cd gzip-%{V_gzip}
-      CC="${l_cc}" ./configure
+      echo "ac_cv_prog_cc_g=no" >config.cache
+      CC="${l_cc}" \
+      ./configure \
+          --cache-file=./config.cache
       ${l_make}
     ) || exit $?
     l_gzip="`pwd`/gzip-%{V_gzip}/gzip"; export l_gzip
     echo "l_gzip=\"$l_gzip\"; export l_gzip" >>.buildenv
 
+    #   display verbosity header
+    VERBOSE "PREPERATION: Unpack Distribution Tarballs"
+
     #   unpack distribution tarballs
-    ${l_gzip} -dc `SOURCE rpm-%{V_rpm}.tar.gz`     | ${l_tar} xf - 2>/dev/null || true
-    ${l_gzip} -dc `SOURCE zlib-%{V_zlib}.tar.gz`   | ${l_tar} xf - 2>/dev/null || true
-    ${l_gzip} -dc `SOURCE bzip2-%{V_bzip2}.tar.gz` | ${l_tar} xf - 2>/dev/null || true
-    ${l_gzip} -dc `SOURCE db-%{V_db}.tar.gz`       | ${l_tar} xf - 2>/dev/null || true
-    ${l_gzip} -dc `SOURCE curl-%{V_curl}.tar.gz`   | ${l_tar} xf - 2>/dev/null || true
-    ${l_gzip} -dc `SOURCE make-%{V_make}.tar.gz`   | ${l_tar} xf - 2>/dev/null || true
-    ${l_gzip} -dc `SOURCE patch-%{V_patch}.tar.gz` | ${l_tar} xf - 2>/dev/null || true
-    ${l_gzip} -dc `SOURCE tar-%{V_tar}.tar.gz`     | ${l_tar} xf - 2>/dev/null || true
-    ${l_gzip} -dc `SOURCE bash-%{V_bash}.tar.gz`   | ${l_tar} xf - 2>/dev/null || true
+    ${l_gzip} -dc `SOURCE rpm-%{V_rpm}.tar.gz`           | ${l_tar} xf - 2>/dev/null || true
+    ${l_gzip} -dc `SOURCE zlib-%{V_zlib}.tar.gz`         | ${l_tar} xf - 2>/dev/null || true
+    ${l_gzip} -dc `SOURCE bzip2-%{V_bzip2}.tar.gz`       | ${l_tar} xf - 2>/dev/null || true
+    ${l_gzip} -dc `SOURCE curl-%{V_curl}.tar.gz`         | ${l_tar} xf - 2>/dev/null || true
+    ${l_gzip} -dc `SOURCE make-%{V_make}.tar.gz`         | ${l_tar} xf - 2>/dev/null || true
+    ${l_gzip} -dc `SOURCE patch-%{V_patch}.tar.gz`       | ${l_tar} xf - 2>/dev/null || true
+    ${l_gzip} -dc `SOURCE tar-%{V_tar}.tar.gz`           | ${l_tar} xf - 2>/dev/null || true
+    ${l_gzip} -dc `SOURCE bash-%{V_bash}.tar.gz`         | ${l_tar} xf - 2>/dev/null || true
+    ${l_gzip} -dc `SOURCE beecrypt-%{V_beecrypt}.tar.gz` | ${l_tar} xf - 2>/dev/null || true
 
     #   update config.guess/config.sub
-    for dir in rpm-%{V_rpm} rpm-%{V_rpm}/popt db-%{V_db}/dist \
-               curl-%{V_curl} make-%{V_make} patch-%{V_patch} tar-%{V_tar} bash-%{V_bash}/support; do
+    for dir in rpm-%{V_rpm} rpm-%{V_rpm}/popt beecrypt-%{V_beecrypt} \
+               curl-%{V_curl} make-%{V_make} patch-%{V_patch} tar-%{V_tar} \
+               bash-%{V_bash}/support; do
         chmod u+w $dir/config.guess $dir/config.sub >/dev/null 2>&1 || true
         cp `SOURCE config.guess` $dir/
         cp `SOURCE config.sub`   $dir/
     done
 
+    #   display verbosity header
+    VERBOSE "PREPERATION: Build GNU patch (Source Patching Tool)"
+
     #   bootstrap GNU patch tool
     ( cd patch-%{V_patch}
       echo 'ac_cv_func_setmode=${ac_cv_func_setmode=no}' >config.cache
+      echo "ac_cv_prog_cc_g=no" >>config.cache
       false=`sh $shtool path false`
       echo "ac_cv_path_ed_PROGRAM=\${ac_cv_path_ed_PROGRAM=$false}" >>config.cache
-      CC="${l_cc}" ./configure --disable-largefile
+      CC="${l_cc}" \
+      ./configure \
+          --disable-largefile
       ${l_make}
       ( mv patch ..; ${l_make} clean || true; mv ../patch . ) || exit $?
     ) || exit $?
     l_patch="`pwd`/patch-%{V_patch}/patch"; export l_patch
     echo "l_patch=\"$l_patch\"; export l_patch" >>.buildenv
 
+    #   display verbosity header
+    VERBOSE "PREPERATION: Apply OpenPKG Patches to Distibutions"
+
     #   apply OpenPKG patches to distribution trees
     ( cd rpm-%{V_rpm}
-      ${l_patch} -p0 <`SOURCE rpm.patch.bugfix`
-      ${l_patch} -p0 <`SOURCE rpm.patch.feature`
-      ${l_patch} -p0 <`SOURCE rpm.patch.porting`
-      ${l_patch} -p0 <`SOURCE rpm.patch.regen`
-      touch aclocal.m4 configure
-    ) || exit $?
-    ( cd db-%{V_db}
-      ${l_patch} -p0 <`SOURCE db.patch`
+      sed -e "s;@l_prefix@;%{l_prefix};g" <`SOURCE rpm.patch.bugfix`  | ${l_patch} -p0
+      sed -e "s;@l_prefix@;%{l_prefix};g" <`SOURCE rpm.patch.feature` | ${l_patch} -p0
+      sed -e "s;@l_prefix@;%{l_prefix};g" <`SOURCE rpm.patch.porting` | ${l_patch} -p0
+      sed -e "s;@l_prefix@;%{l_prefix};g" <`SOURCE rpm.patch.regen`   | ${l_patch} -p0
+      rm -rf db/docs # just reduce disk size of source tree
     ) || exit $?
     ( cd make-%{V_make}
       ${l_patch} -p0 <`SOURCE make.patch`
     ) || exit $?
 
+    #   display verbosity header
+    VERBOSE "PREPERATION: Build GNU make (Build Tool)"
+
     #   bootstrap GNU make tool
     ( cd make-%{V_make}
-      CC="${l_cc}" ./configure --disable-nls --disable-largefile
+      CC="${l_cc}" \
+      ./configure \
+          --disable-nls \
+          --disable-largefile
       ${l_make}
       ( mv make ..; ${l_make} clean || true; mv ../make . ) || exit $?
     ) || exit $?
@@ -379,6 +415,9 @@ Provides:     OpenPKG
     cd openpkg-%{version}
     . ./.buildenv
 
+    #   display verbosity header
+    VERBOSE "BUILD: Build GNU bash (Bourne-Again Shell)"
+
     #   build GNU bash tool
     ( cd bash-%{V_bash}
       ( #   force disabled wide-character support
@@ -391,6 +430,8 @@ Provides:     OpenPKG
         echo "ac_cv_func_textdomain=no"
         echo "ac_cv_func_bindtextdomain=no"
         echo "ac_cv_lib_intl_bindtextdomain=no"
+        #   disable building with debug symbols
+        echo "ac_cv_prog_cc_g=no"
       ) >config.cache
       CC="${l_cc}"
       ./configure \
@@ -403,11 +444,15 @@ Provides:     OpenPKG
       ( mv bash ..; ${l_make} clean || true; mv ../bash . ) || exit $?
     ) || exit $?
 
+    #   display verbosity header
+    VERBOSE "BUILD: Build GNU tar (Archiving Tool)"
+
     #   build GNU tar tool
     ( cd tar-%{V_tar}
       echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
       echo 'am_cv_lib_iconv=${am_cv_lib_iconv=no}' >config.cache
       echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
+      echo 'ac_cv_prog_cc_g=no' >config.cache
       sh $shtool subst -e 's;^rm conftest.sed;rm -f conftest.sed;' configure
       CC="${l_cc}"
       ../bash-%{V_bash}/bash \
@@ -419,16 +464,37 @@ Provides:     OpenPKG
       ( mv src/tar ..; ${l_make} clean || true; mv ../tar src/ ) || exit $?
     ) || exit $?
 
+    #   display verbosity header
+    VERBOSE "BUILD: Build GNU bzip2 (Compression Library)"
+
     #   build BZIP2 library
     ( cd bzip2-%{V_bzip2}
       ${l_make} CC="${l_cc}" CFLAGS="-O" libbz2.a bzip2 || exit $?
     ) || exit $?
+
+    #   display verbosity header
+    VERBOSE "BUILD: Build Zlib (Compression Library)"
 
     #   build ZLIB library
     ( cd zlib-%{V_zlib}
       CC="${l_cc}" CFLAGS="-O" ./configure
       ${l_make} CC="${l_cc}" CFLAGS="-O" libz.a || exit $?
     ) || exit $?
+
+    #   build BeeCrypt library
+    ( cd beecrypt-%{V_beecrypt}
+      CC="${l_cc}" \
+      CFLAGS="-O" \
+      ./configure \
+        --prefix=%{l_prefix} \
+        --disable-threads \
+        --disable-shared
+      ${l_make} || exit $?
+      cp .libs/libbeecrypt.a .
+    ) || exit $?
+
+    #   display verbosity header
+    VERBOSE "BUILD: Build cURL (URL Fetching Tool)"
 
     #   build cURL tool
     ( cd curl-%{V_curl}
@@ -451,77 +517,63 @@ Provides:     OpenPKG
       ( mv src/curl ..; ${l_make} clean || true; mv ../curl ./src ) || exit $?
     ) || exit $?
 
-    #   build Berkeley-DB library
-    ( cd db-%{V_db}/build_unix
-      #   avoid dependency to pthread
-      case `sh ../dist/config.guess` in
-          *-*-osf* ) echo 'db_cv_mutex=${db_cv_mutex=UNIX/msem_init}' >config.cache ;;
-      esac
-      CC="${l_cc}" ../dist/configure
-      ${l_make} libdb.a || exit $?
-      ln libdb.a libdbXXX.a # workaround for Tru64
-    ) || exit $?
+    #   display verbosity header
+    VERBOSE "BUILD: Build RPM (RedHat Package Manager)"
 
     #   build RPM
-    #   - we make sure RPM builds without NLS/gettext problems :-(
-    #   - we make sure RPM finds and uses our own BZIP2/ZLIB/DB libraries
-    #   - we speed up building by skipping the NLS/gettext data
     ( br=`pwd`
       cd rpm-%{V_rpm}
-      sed -e 's;(aclocal --version);false;' \
-          -e 's;(automake --version);false;' \
-          -e 's;(autoconf --version);false;' \
-          -e 's;(autoheader --version);false;' \
-          -e 's;(makeinfo --version);false;' \
-          -e 's;/lib/rpm;/lib/openpkg;' \
-          -e "s;MKDIR_P=.*;MKDIR_P='%{l_prefix}/lib/openpkg/shtool mkdir -f -p -m 755';" \
-          -e 's;LDFLAGS_STATIC="[^"]*";LDFLAGS_STATIC="";g' \
-          -e 's;db-[0-9][0-9.]*;db;g' \
-          <configure >configure.n && \
-          mv configure.n configure
-      sed -e 's;@INTLLIBS@;@INTLLIBS@ @LIBMISC@;' \
-          <tools/Makefile.in >tools/Makefile.in.n && \
-          mv tools/Makefile.in.n tools/Makefile.in
-      sed -e 's;^\(SUBDIRS[ 	]*=.*\) po \(.*\)$;\1 \2;' \
-          -e 's;^\(SUBDIRS[ 	]*=.*\) tools \(.*\)$;\1 \2;' \
-          -e 's;^\(LIBS[ 	]*=\).*;\1 @LIBS@ $(EXTRA_LIBS);' \
-          <Makefile.in >Makefile.in.n && mv Makefile.in.n Makefile.in
-      sed -e 's;^\(SUBDIRS[ 	]*=.*\) po$;\1;' \
-          <popt/Makefile.in >popt/Makefile.in.n && \
-          mv popt/Makefile.in.n popt/Makefile.in
-      sed -e 's;BUFSIZ;8192;g' \
-          <rpmio/macro.c >rpmio/macro.c.n && \
-          mv rpmio/macro.c.n rpmio/macro.c
+
+      #   remove embedded zlib (we are linking with an external one)
+      rm -rf zlib
+
+      #   kill Linux-based preconfigured DB header, to allow the Makefiles to
+      #   symlink to it the header that is configured for the current system.
+      rm -f rpmdb/db.h
+
+      #   make sure we do not trigger Autoconf/Automake tools
+      touch configure
+      touch config.h.in
+
+      #   disable running of any Autoconf/Automake tools
+      export ACLOCAL=true
+      export AUTOCONF=true
+      export AUTOMAKE=true
+      export AUTOHEADER=true
+      export MAKEINFO=true
+      export AMTAR=true
+
+      #   cheat GNU Autoconf
       ( echo 'ac_cv_path_MSGFMT=${ac_cv_path_MSGFMT=no}'
         echo 'ac_cv_path_GMSGFMT=${ac_cv_path_GMSGFMT=no}'
-        echo "ac_cv_path_MKDIR=%{l_prefix}/lib/openpkg/shtool mkdir -f -p -m 755}"
-        echo "ac_cv_path___MKDIR=%{l_prefix}/lib/openpkg/shtool mkdir -f -p -m 755}"
+        echo "ac_cv_path_MKDIR='%{l_prefix}/lib/openpkg/shtool mkdir -f -p -m 755'"
+        echo "ac_cv_path___MKDIR='%{l_prefix}/lib/openpkg/shtool mkdir -f -p -m 755'"
         echo "ac_cv_path___PYTHON=true"
         echo "ac_cv_path___DOXYGEN=true"
+        echo "acl_cv_rpath=no"
       ) >config.cache
-      mkdir perl >/dev/null 2>&1 || true
-      touch perl/Makefile.in
-      touch perl/Makefile.PL.in
-      case `sh ./config.guess` in
-          *-*-linux* ) nlsopt="--disable-nls" ;;
-          *          ) nlsopt="--enable-nls --with-included-gettext" ;;
-      esac
-      nlsopt="--disable-nls"
-      CC="${l_cc} -DOPENPKG -I$br/db-%{V_db}/build_unix -I$br/zlib-%{V_zlib} -I$br/bzip2-%{V_bzip2}" \
-      CFLAGS="-DOPENPKG -I$br/db-%{V_db}/build_unix -I$br/zlib-%{V_zlib} -I$br/bzip2-%{V_bzip2}" \
-      CPPFLAGS="-DOPENPKG -I$br/db-%{V_db}/build_unix -I$br/zlib-%{V_zlib} -I$br/bzip2-%{V_bzip2}" \
-      LDFLAGS="-L$br/db-%{V_db}/build_unix -L$br/zlib-%{V_zlib} -L$br/bzip2-%{V_bzip2}" \
-      LIBS="-L$br/db-%{V_db}/build_unix -ldbXXX -L$br/zlib-%{V_zlib} -lz -L$br/bzip2-%{V_bzip2} -lbz2" \
+
+      #   set build tool flags
+      export CC="${l_cc}"
+      export CPPFLAGS="-DOPENPKG -I$br/zlib-%{V_zlib} -I$br/bzip2-%{V_bzip2} -I$br/beecrypt-%{V_beecrypt}"
+      export CFLAGS="$CPPFLAGS"
+      export LDFLAGS="-L$br/zlib-%{V_zlib} -L$br/bzip2-%{V_bzip2} -L$br/beecrypt-%{V_beecrypt}"
+      export LIBS="$LDFLAGS -lz -lbz2 -lbeecrypt"
+
+      #   configure the package
       sh ./configure \
+          --cache-file=./config.cache \
           --prefix=%{l_prefix} \
           --disable-shared \
-          --disable-db1 \
+          --disable-rpath \
+          --with-db \
           --with-glob \
           --without-python \
           --without-apidocs \
-          $nlsopt
-      ${l_make} \
-          EXTRA_LIBS="-L$br/db-%{V_db}/build_unix -ldbXXX -L$br/zlib-%{V_zlib} -lz -L$br/bzip2-%{V_bzip2} -lbz2"
+          --disable-nls
+
+      #   build the package
+      ${l_make}
     ) || exit $?
 
 %install
@@ -531,6 +583,9 @@ Provides:     OpenPKG
     #   switch into a temporary build area
     cd openpkg-%{version}
     . ./.buildenv
+
+    #   display verbosity header
+    VERBOSE "INSTALL: Create Installation Filesystem Hierarchy"
 
     #   create installation hierarchy
     rm -rf $RPM_BUILD_ROOT
@@ -562,10 +617,16 @@ Provides:     OpenPKG
         mkdir $RPM_BUILD_ROOT%{l_prefix}/RPM/$dir
     done
 
+    #   display verbosity header
+    VERBOSE "INSTALL: Installation of RPM"
+
     #   install RPM into installation hierarchy
     ( cd rpm-%{V_rpm}
       ${l_make} DESTDIR="$RPM_BUILD_ROOT" install
     ) || exit $?
+
+    #   display verbosity header
+    VERBOSE "INSTALL: Stripping Down Installation"
 
     #   strip RPM installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* \
@@ -573,7 +634,7 @@ Provides:     OpenPKG
     for dir in man/ja man/pl man/ru man/sk src; do
         rm -rf $RPM_BUILD_ROOT%{l_prefix}/$dir >/dev/null 2>&1 || true
     done
-    for file in rpmbuild rpmdb rpme rpmi rpmsign rpmu rpmverify rpmquery gendiff; do
+    for file in rpme rpmi rpmsign rpmu rpmverify rpmquery gendiff; do
         rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$file >/dev/null 2>&1 || true
     done
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/* >/dev/null 2>&1 || true
@@ -586,21 +647,26 @@ Provides:     OpenPKG
     for file in \
         u_pkg.sh vpkg-provides.sh vpkg-provides2.sh rpmdiff.cgi rpmdiff \
         perl.prov perl.req mkinstalldirs magic.prov magic.req http.req \
-        getpo.sh get_magic.pl find-requires.perl find-req.pl find-provides.perl \
+        getpo.sh get_magic.pl find-provides find-requires \
+        find-requires.perl find-req.pl find-provides.perl \
         find-prov.pl find-lang.sh cpanflute convertrpmrc.sh check-prereqs \
         rpmputtext rpmgettext brp-compress brp-redhat brp-sparc64-linux \
         brp-strip brp-strip-shared brp-strip-comment-note rpmrc \
-        config.guess config.sub; do
+        config.guess config.sub check-files; do
         rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/$file >/dev/null 2>&1 || true
     done
+
+    #   display verbosity header
+    VERBOSE "INSTALL: Install Additional Files"
 
     #   add additional development files
     cp zlib-%{V_zlib}/zlib.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
     cp zlib-%{V_zlib}/libz.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmz.a
     cp bzip2-%{V_bzip2}/bzlib.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
     cp bzip2-%{V_bzip2}/libbz2.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmbz2.a
-    cp db-%{V_db}/build_unix/db.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
-    cp db-%{V_db}/build_unix/libdb.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmdb.a
+
+    #   display verbosity header
+    VERBOSE "INSTALL: Post-Adjust Installation"
 
     #   post-adjust RPM installation (namespace-clean POPT inclusion)
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/libpopt.a \
@@ -615,6 +681,12 @@ Provides:     OpenPKG
         ln $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/$src \
            $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/$dst
     done
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/rpmbuild
+    ln $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmb \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/rpmbuild
+
+    #   display verbosity header
+    VERBOSE "INSTALL: Install Additional Tools"
 
     #   install lsync tool
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
@@ -629,6 +701,10 @@ Provides:     OpenPKG
         >$RPM_BUILD_ROOT%{l_prefix}/man/man8/lsync.8
 
     #   install RPM extension
+    ( cd rpm-%{V_rpm}
+      cp file/file $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/file
+      strip $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/file
+    ) || exit $?
     ( cd curl-%{V_curl}
       cp src/curl $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/curl
       strip $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/curl
@@ -676,6 +752,9 @@ Provides:     OpenPKG
     cp `SOURCE config.sub` $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/config.sub
 
+    #   display verbosity header
+    VERBOSE "INSTALL: Install Configuration Files"
+
     #   install a few README files
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE root.README` \
@@ -718,18 +797,19 @@ Provides:     OpenPKG
         <`SOURCE rc.8` \
         >$RPM_BUILD_ROOT%{l_prefix}/man/man8/rc.8
 
-    #   hard-code RPM tool for installation hierarchy
-    #   and adjust RPM configuration files
-    mv $RPM_BUILD_ROOT%{l_prefix}/bin/rpm \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpm
-    ( echo "#!%{l_prefix}/lib/openpkg/bash";
-      echo "exec %{l_prefix}/lib/openpkg/rpm --rcfile %{l_prefix}/etc/openpkg/rpmrc \${1+\"\$@\"}"
-    ) >$RPM_BUILD_ROOT%{l_prefix}/bin/rpm
-    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/rpm
-    cat `SOURCE rpmpopt` \
-        >>$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmpopt-%{V_rpm}
+    #   create configuration directory
     test -d $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg || \
-    mkdir $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg
+        mkdir $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg
+
+    #   install platform identification program and output
+    cp `SOURCE platform`  $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/platform
+    sh `SOURCE platform` >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/platform
+    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/platform
+    chmod 644 $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/platform
+
+    #   install overriding RPM configuration files
+    cat `SOURCE rpmpopt` \
+        >>$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmpopt
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE rpmrc` \
         >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/rpmrc
@@ -751,6 +831,9 @@ Provides:     OpenPKG
     cp `SOURCE openpkg.pgp` \
        $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/openpkg.pgp
 
+    #   display verbosity header
+    VERBOSE "INSTALL: Done. Thank you for flying OpenPKG..."
+
 %files
     %defattr(-,%{?l_musr}%{!?l_musr:%{l_fsusr}},%{?l_mgrp}%{!?l_mgrp:%{l_fsgrp}})
     %{l_prefix}/README
@@ -765,6 +848,7 @@ Provides:     OpenPKG
     %dir %{l_prefix}/bin
     %{l_prefix}/bin/rpm2cpio
     %{l_prefix}/bin/rpm
+    %{l_prefix}/bin/rpmbuild
     %dir %{l_prefix}/etc
     %{l_prefix}/etc/rc
     %config(noreplace) %{l_prefix}/etc/rc.conf
@@ -772,6 +856,7 @@ Provides:     OpenPKG
     %dir %{l_prefix}/etc/rc.d
     %{l_prefix}/etc/rc.d/rc.openpkg
     %dir %{l_prefix}/etc/openpkg
+    %config %{l_prefix}/etc/openpkg/platform
     %config %{l_prefix}/etc/openpkg/rpmmacros
     %config %{l_prefix}/etc/openpkg/rpmrc
     %{l_prefix}/etc/openpkg/openpkg.pgp
@@ -801,19 +886,17 @@ Provides:     OpenPKG
     %{l_prefix}/lib/openpkg/bash
     %{l_prefix}/lib/openpkg/bzip2
     %{l_prefix}/lib/openpkg/curl
-    %{l_prefix}/lib/openpkg/find-provides
-    %{l_prefix}/lib/openpkg/find-requires
+    %{l_prefix}/lib/openpkg/file
     %{l_prefix}/lib/openpkg/gzip
     %{l_prefix}/lib/openpkg/macros
     %{l_prefix}/lib/openpkg/mkproxyrpm.pl
     %{l_prefix}/lib/openpkg/patch
-    %{l_prefix}/lib/openpkg/rpm
     %{l_prefix}/lib/openpkg/rpmb
-    %{l_prefix}/lib/openpkg/rpmdb
+    %{l_prefix}/lib/openpkg/rpmd
     %{l_prefix}/lib/openpkg/rpme
     %{l_prefix}/lib/openpkg/rpmi
     %{l_prefix}/lib/openpkg/rpmk
-    %{l_prefix}/lib/openpkg/rpmpopt-%{V_rpm}
+    %{l_prefix}/lib/openpkg/rpmpopt
     %{l_prefix}/lib/openpkg/rpmq
     %{l_prefix}/lib/openpkg/rpmt
     %{l_prefix}/lib/openpkg/rpmtool
@@ -825,6 +908,7 @@ Provides:     OpenPKG
     %{l_prefix}/lib/openpkg/tar
     %{l_prefix}/lib/openpkg/config.guess
     %{l_prefix}/lib/openpkg/config.sub
+    %{l_prefix}/lib/openpkg/platform
     %{l_prefix}/lib/librpmpopt.a
     %{l_prefix}/lib/librpm.a
     %{l_prefix}/lib/librpmbuild.a
@@ -853,6 +937,7 @@ Provides:     OpenPKG
     %dir %{l_prefix}/man/cat8
     %dir %{l_prefix}/man/cat9
     %{l_prefix}/man/man8/rpm.8
+    %{l_prefix}/man/man8/rpmbuild.8
     %{l_prefix}/man/man8/rpm2cpio.8
     %{l_prefix}/man/man8/rc.8
     %{l_prefix}/man/man8/lsync.8
@@ -1433,6 +1518,14 @@ Provides:     OpenPKG
     fi
 
 %post
+    #   On upgrades (especially from OpenPKG 1.2 or earlier), make
+    #   sure the OpenPKG OpenPGP public key is available to RPM for
+    #   out-of-the-box package signature verification.
+    if [ ".$1" = .2 ]; then
+        %{l_prefix}/bin/rpm -q gpg-pubkey-63c4cb9f-3c591eda >/dev/null 2>&1 || \
+            %{l_prefix}/bin/rpm --import %{l_prefix}/etc/openpkg/openpkg.pgp
+    fi
+
     #   Finally, rebuild the RPM database with the newly installed RPM
     #   program on upgrades. Because of RPM internal database locking we
     #   have to play a little trick here and delay the operation until RPM

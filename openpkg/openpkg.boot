@@ -411,8 +411,12 @@ if [ -f "$tmpdir/rpm" ]; then
     echo "$0:ERROR: file $tmpdir/rpm exists, cannot override"
     exit 1
 fi
-echo "#!/bin/sh" >$tmpdir/rpm
-echo "exec $RPM_BUILD_ROOT$prefix/lib/openpkg/rpm --rcfile $tmpdir/rpm.1 \"\$@\"" >>$tmpdir/rpm
+( echo "#!/bin/sh"
+  echo "exec $RPM_BUILD_ROOT$prefix/bin/rpm \\"
+  echo "    --rcfile \"$tmpdir/rpm.1\" \\"
+  echo "    --define \"__platform $RPM_BUILD_ROOT$prefix/etc/openpkg/platform\" \\"
+  echo "    \"\$@\""
+) >$tmpdir/rpm
 chmod a+x $tmpdir/rpm
 
 #   direct our own "rpm" tool to adjusted macro sets
@@ -448,8 +452,8 @@ sed <`SOURCE rpmmacros` >$tmpdir/rpm.3 \
 #   use an own $HOME/.popt in order to make sure the "rpm"
 #   tool is able to execute its sub-tools "rpm<x>".
 V_rpm=`grep V_rpm $spec | head -1 | awk '{ printf("%s", $3); }'`
-sed <$RPM_BUILD_ROOT$prefix/lib/openpkg/rpmpopt-${V_rpm} >$tmpdir/.popt \
-    -e "s;^\\(rpm.*exec.*\\)\\(rpm[bdeukv]*\\);\\1$RPM_BUILD_ROOT$prefix/lib/openpkg/\\2;"
+sed <$RPM_BUILD_ROOT$prefix/lib/openpkg/rpmpopt >$tmpdir/.popt \
+    -e "s;^\\(rpm.*exec.*\\)\\(rpm[bdieukvq]*\\);\\1$RPM_BUILD_ROOT$prefix/lib/openpkg/\\2;"
 
 #   activate the .popt file
 HOME=$tmpdir
@@ -461,6 +465,14 @@ export HOME
 
 echo "++ initializing RPM database"
 $tmpdir/rpm --initdb
+
+##
+##   save an empty DB file so that we can install below the
+##   yet untouched databases with correct owner and permissions.
+##
+
+cp $RPM_BUILD_ROOT$prefix/RPM/DB/Packages \
+   $RPM_BUILD_ROOT$prefix/RPM/DB/Empty
 
 ##
 ##   now turn over and re-iterate over the RPM spec, but this time
@@ -485,8 +497,15 @@ $tmpdir/rpm -bb $spec
 ##
 
 echo "++ overwriting RPM installation by installing via RPM itself"
-$tmpdir/rpm -Uvh --force --noscripts --notriggers --justdb --ignoresize \
+$tmpdir/rpm --install --justdb --force --noscripts --notriggers --ignoresize \
     $RPM_BUILD_ROOT$prefix/RPM/PKG/openpkg-*.rpm
+
+##
+##   install OpenPKG OpenPGP public key into RPM database
+##
+
+echo "++ installing OpenPKG OpenPGP public key into RPM database"
+$tmpdir/rpm --import $RPM_BUILD_ROOT$prefix/etc/openpkg/openpkg.pgp
 
 ##  Puhhhh!!! what a tricky bootstrapping procedure. But now we are
 ##  mostly finished. All we finally have to do is to roll a bootstrap
@@ -548,10 +567,17 @@ files=`cat $spec |\
        grep -v '^ *$' | grep -v '%defattr' |\
        sed -e 's;%config(noreplace) *;;' -e 's;%config *;;' \
            -e 's;%dir *;;' -e 's;%{l_prefix}/;;' -e 's;^ *;;' -e "s;%{V_rpm};${V_rpm};"`
-for dbfile in Basenames Conflictname Group Name Packages Providename \
-    Requirename Triggername; do
+for dbfile in \
+    Packages Name Basenames Group Requirename Providename Conflictname \
+    Triggername Dirnames Requireversion Provideversion Installtid \
+    Sigmd5 Sha1header Filemd5s Depends Pubkeys; do
+    if [ ! -f $RPM_BUILD_ROOT$prefix/RPM/DB/$dbfile ]; then
+        cp $RPM_BUILD_ROOT$prefix/RPM/DB/Empty \
+           $RPM_BUILD_ROOT$prefix/RPM/DB/$dbfile
+    fi
     files="$files RPM/DB/$dbfile"
 done
+rm -f $RPM_BUILD_ROOT$prefix/RPM/DB/Empty
 ( cd $RPM_BUILD_ROOT$prefix;
   $RPM_BUILD_ROOT$prefix/lib/openpkg/tar --no-recursion -cf - $files) |\
 $l_uuencode openpkg-$v.$t.tar >>$dstdir/openpkg-$v.$t.sh

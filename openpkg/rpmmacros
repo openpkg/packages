@@ -26,9 +26,56 @@
 ##  macros in the OpenPKG RPM installation for the @l_prefix@ hierarchy.
 ##
 
-#   the platform identification
-%l_target                %{_target}
+#   the OpenPKG instance location
 %l_location              @LOC@
+
+#   standard RPM host platform identification
+#   (defaults via "platform" and uname(3); used internally)
+#%_host_cpu              ...USE INTERNAL DEFAULT...
+#%_host_vendor           ...USE INTERNAL DEFAULT...
+#%_host_os               ...USE INTERNAL DEFAULT...
+%_host_alias             %{nil}
+%_host                   %{_host_cpu}-%{_host_os}
+
+#   standard RPM build platform identification
+#   (defaults via %{_host*} macros; not used internally AFAIK)
+%_build_cpu              %{_host_cpu}
+%_build_vendor           %{_host_vendor}
+%_build_os               %{_host_os}
+%_build_alias            %{_host_alias}
+%_build                  %{_host}
+
+#   standard RPM target platform identification
+#   (defaults via %{_host*} macros; used internally for %ifarch/%ifnarch)
+%_target_cpu             %{_host_cpu}    
+%_target_vendor          %{_host_vendor}
+%_target_os              %{_host_os}    
+%_target_alias           %{_host_alias}
+%_target                 %{_host}
+
+#   legacy RPM platform macros
+#   (defaults via config.guess/config.sub under RPM build-time)
+%_arch                   %{_host_cpu}
+%_vendor                 %{_host_vendor}
+%_os                     %{_host_os}
+
+#   legacy RPM platform macros
+#   (defaults via various other macros; partly used internally)
+%_build_arch             %{_arch}
+%_target_platform        %{_target_cpu}-%{_target_vendor}-%{_target_os}
+%_gnu                    %{nil}
+
+#   official OpenPKG host platform identification
+%l_host_arch             %{_host_cpu}
+%l_host_vendor           %{_host_vendor}
+%l_host_os               %{_host_os}
+%l_host                  %{_host_cpu}-%{_host_os}
+
+#   standard OpenPKG platform identification
+%l_target_arch           %{_host_cpu}             
+%l_target_vendor         %{_host_vendor}          
+%l_target_os             %{_host_os}              
+%l_target                %{_host_cpu}-%{_host_os} 
 
 #   the *S*uper-user user/group name/id pair
 %l_susr                  @SUSR@
@@ -106,6 +153,10 @@
 %_specdir                %{l_root_rpm}/SRC/%{name}
 %_rpmdir                 %{l_root_rpm}/PKG
 %_srcrpmdir              %{l_root_rpm}/PKG
+%_repackage_dir          %{l_root_rpm}/PKG
+%_cache_dbpath           %{l_root_rpm}/PKG
+%_solve_dbpath           %{l_root_rpm}/PKG
+%_solve_pkgsdir          %{l_root_rpm}/PKG
 %_defaultdocdir          %{l_docdir}
 
 #   complement the %{SOURCE<n>} and %{PATCH<n>} with %{SOURCE <file>} and %{PATCH <file>}
@@ -139,12 +190,22 @@
 %__sed                   sed
 %__ssh                   ssh
 %__tar                   %{_tarbin}
+%__unzip                 %{_unzipbin}
+
+#   override some more RPM macros where the default value is not acceptable
+%_dependency_whiteout    %{nil}
+%__debug_install_post    %{nil}
+%_unpackaged_files_terminate_build 0
 
 #   provide fixed paths to tools (standard)
 %_gzipbin                %{l_prefix}/lib/openpkg/gzip
 %_bzip2bin               %{l_prefix}/lib/openpkg/bzip2
 %_patchbin               %{l_prefix}/lib/openpkg/patch
 %_tarbin                 %{l_prefix}/lib/openpkg/tar
+%_unzipbin               %{l_prefix}/lib/openpkg/unzip
+
+#   provide path to platform identification file
+%__platform              %{l_prefix}/etc/openpkg/platform
 
 #   provide fixed paths to tools (additional)
 %l_rc                    %{l_prefix}/etc/rc
@@ -192,7 +253,7 @@
 %l_files_defattr         '%defattr(-,%{l_musr},%{l_mgrp})'
 %l_files_all             '%{l_prefix}'
 %l_files_noshared        '%not %dir {%{l_prefix},%{l_prefix}/*,%{l_prefix}/etc/rc.d,%{l_prefix}/man/*}'
-%l_files_std(o:g:)       %l_files_defattr %l_files_all %l_files_noshared
+%l_files_std()           %l_files_defattr %l_files_all %l_files_noshared
 
 #   path to local build root
 %l_buildroot             %{_tmppath}/%{name}-%{version}-root
@@ -206,6 +267,9 @@
 
 #   override the name scheme for RPM files
 %_rpmfilename            %%{NAME}-%%{VERSION}-%%{RELEASE}.%%{ARCH}-%%{OS}-@LOC@.rpm
+%_build_name_fmt         %%{NAME}-%%{VERSION}-%%{RELEASE}.%%{ARCH}-%%{OS}-@LOC@.rpm
+%_repackage_name_fmt     %%{NAME}-%%{VERSION}-%%{RELEASE}.%%{ARCH}-%%{OS}-@LOC@.rpm
+%_solve_name_fmt         %{_solve_pkgsdir}/%%{NAME}-%%{VERSION}-%%{RELEASE}.%%{ARCH}-%%{OS}-@LOC@.rpm
 
 #   override the payload compression for the CPIO parts of an RPM 
 #   (we use the equivalent of "bzip2 -9")
@@ -213,7 +277,9 @@
 %_binary_payload         w9.bzdio
 
 #   package signature type is OpenPGP via GnuPG
+%__gpg                   gpg
 %_signature              gpg
+%__vsflags               1
 
 #   two macro-processor add-ons (should be part of forthcoming RPM releases)
 %ifdef()                 %if %{expand:%%{?%{1}:1}%%{!?%{1}:0}}
@@ -282,8 +348,8 @@ export HOME SHELL TMPDIR TEMPDIR USER LOGNAME PATH LD_LIBRARY_PATH\
 RPM_SOURCE_DIR=\"%{u2p:%{_sourcedir}}\"\
 RPM_BUILD_DIR=\"%{u2p:%{_builddir}}\"\
 RPM_OPT_FLAGS=\"%{optflags}\"\
-RPM_ARCH=\"%{_arch}\"\
-RPM_OS=\"%{_os}\"\
+RPM_ARCH=\"%{l_host_arch}\"\
+RPM_OS=\"%{l_host_os}\"\
 RPM_DOC_DIR=\"%{_docdir}\"\
 RPM_PACKAGE_NAME=\"%{name}\"\
 RPM_PACKAGE_VERSION=\"%{version}\"\

@@ -1,30 +1,50 @@
 
-#   link extension into "rpm" command line
-rpm     alias -r           --repo
-rpm     alias -s           --smart
-rpm     exec  --stowaway   rpmx.sh --stowaway
-rpm     exec  --makeindex  rpmx.sh --makeindex
-rpm     exec  --makeproxy  rpmx.sh --makeproxy
-rpm     exec  --update     rpmx.sh --update
-rpm     exec  --fetch      rpmx.sh --fetch
-rpm     exec  --repo       rpmx.sh --repo
-rpm     exec  --smart      rpmx.sh --smart
-rpm     alias --restriction   --define "restriction yes"
-rpm     alias --norestriction --define "restriction no"
+#   RPM extensions: "rpm --stowaway"
+rpm exec --stowaway rpmx.sh --stowaway \
+    --POPTdesc=$"show files not covered by RPM database"
 
-#   override -i/--info display
+#   RPM extensions: "rpm --makeproxy"
+rpm exec --makeproxy rpmx.sh --makeproxy \
+    --POPTdesc=$"build proxy binary RPM from foreign binary RPM"
+
+#   RPM extensions: "rpm --stowaway"
+rpm exec --fetch rpmx.sh --fetch \
+    --POPTdesc=$"fetch all Source/Patch files of a package"
+
+#   RPM exentsion: "rpm -bs --[no]restriction"
+rpm alias --restriction   --define "restriction yes" \
+    --POPTdesc=$"exclude %NoSource files in .src.rpm"
+rpm alias --norestriction --define "restriction no" \
+    --POPTdesc=$"include %NoSource files in .src.rpm"
+
+#   RPM extension: "rpm --with[out] <name>" 
+rpm alias --with --define "with_!#:+ yes" \
+    --POPTdesc=$"set '%option <name> yes'" \
+    --POPTargs=$"<name>"
+rpm alias --without --define "with_!#:+ no" \
+    --POPTdesc=$"set '%option with_<name> no'" \
+    --POPTargs=$"<name>"
+
+#   RPM extension: "rpm --option <name> <value>"
+rpm alias --option --define "!#:+ !#:+" \
+    --POPTdesc=$"set '%option <name> <value>'" \
+    --POPTargs=$"<name> <value>"
+
+#   RPM adjustment: improved and cleaned up "rpm -i/--info"
 rpmq alias --info --qf '\
-Name:    %-27{NAME} Source RPM:   %{SOURCERPM}\n\
-Version: %-27{VERSION} Packager:     %{PACKAGER}\n\
-Release: %-27{RELEASE} Build Host:   %{BUILDHOST}\n\
-Group:   %-27{GROUP} Build System: %{ARCH}-%{OS}\n\
-Distrib: %-27{DISTRIBUTION} Build Time:   %{BUILDTIME:date}\n\
-License: %-27{LICENSE} Relocations:  %|PREFIXES?{[%{PREFIXES}]}:{(not relocateable)}|\n\
-Vendor:  %-27{VENDOR} Install Size: %{SIZE} bytes\n\
-URL:     %-27{URL} Install Time: %|INSTALLTIME?{%{INSTALLTIME:date}}:{(not installed)}|\n\
-Summary: %{SUMMARY}\n\
+Name:     %-25{NAME} Source RPM:   %{SOURCERPM}\n\
+Version:  %-25{VERSION} Build Host:   %{BUILDHOST}\n\
+Release:  %-25{RELEASE} Build System: %{ARCH}-%{OS}\n\
+Group:    %-25{GROUP} Build Time:   %{BUILDTIME:date}\n\
+Distrib:  %-25{DISTRIBUTION} Install Time: %|INSTALLTIME?{%{INSTALLTIME:date}}:{(not installed)}|\n\
+Packager: %-25{PACKAGER} Install Size: %{SIZE} bytes\n\
+Vendor:   %-25{VENDOR} Relocations:  %|PREFIXES?{[%{PREFIXES}]}:{(not relocateable)}|\n\
+License:  %-25{LICENSE} Signature:    %|DSAHEADER?{%{DSAHEADER:pgpsig}}:{%|RSAHEADER?{%{RSAHEADER:pgpsig}}:{%|SIGGPG?{%{SIGGPG:pgpsig}}:{%|SIGPGP?{%{SIGPGP:pgpsig}}:{(none)}|}|}|}|\n\
+Summary:\n\
+    %{SUMMARY}\n\
+    %{URL}\n\
 Description:\n%{DESCRIPTION}\n\
 %|PROVIDENAME?{Provides:\n\
 [    %{PROVIDENAME} %|PROVIDEFLAGS?{%{PROVIDEFLAGS:depflags} %{PROVIDEVERSION}}:{}|\n]}:{}|\
-'
+' --POPTdesc=$"list descriptive information from package(s)"
 

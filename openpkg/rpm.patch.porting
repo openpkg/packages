@@ -1,5 +1,5 @@
 ##
-##  rpm-4.0.2.patch.porting -- Annotated patch file
+##  rpm.patch.porting -- Annotated patch file
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>
@@ -10,103 +10,99 @@
 ##  'patch' tool to upgrade those files. Each patch snippet is annotated
 ##  with a short description.
 ##
-##  Created on: 23-Sep-2001
+##  Created on: 26-Aug-2003
 ##
 
 +---------------------------------------------------------------------------
-| Replace RedHat-specific #include with general one.
-| Add support for Berkeley-DB 3.2.x.
+| Add support for BSD getmntinfo(3).
 +---------------------------------------------------------------------------
-Index: lib/db3.c
---- lib/db3.c	2001/02/15 00:16:09	1.1.1.3
-+++ lib/db3.c	2001/06/25 14:49:03	1.2
-@@ -13,7 +13,7 @@
+Index: configure.ac
+--- configure.ac	2 Jul 2003 19:20:52 -0000	1.1.1.4
++++ configure.ac	26 Aug 2003 08:06:43 -0000
+@@ -963,12 +964,13 @@
+ AC_CHECK_FUNCS(getpassphrase)
  
- #include "system.h"
+ AC_CHECK_FUNC(getmntent, AC_DEFINE(HAVE_GETMNTENT, 1, [Define if you have the getmntent() function]), [
++ AC_CHECK_FUNC(getmntinfo, AC_DEFINE(HAVE_GETMNTINFO, 1, [Define as 1 if you have the getmntinfo() function]), [
+   AC_CHECK_FUNC(mntctl, AC_DEFINE(HAVE_MNTCTL, 1, [Define as 1 if you have mntctl() (only aix?)]),[
+     AC_CHECK_FUNC(getmntinfo_r, AC_DEFINE(HAVE_GETMNTINFO_R, 1, [Define as 1 if you have getmntinfo_r() (only osf?)]), [
+       AC_CHECK_LIB(c_r, getmntinfo_r, [LIBS="$LIBS -lc_r"; 
+ 					AC_DEFINE(HAVE_GETMNTINFO_R, 1, [Define as 1 if you have getmntinfo_r() (only osf?)])], [
+ 		 AC_DEFINE([USE_GETMNTENT], 1, [Defined if getmntent replacement is used])
+-                 AC_LIBOBJ(getmntent)])])])])
++                 AC_LIBOBJ(getmntent)])])])])])
  
--#include <db3/db.h>
-+#include <db.h>
- 
- #include <rpmlib.h>
- #include <rpmmacro.h>
-@@ -135,7 +135,7 @@
- 
- 	xx = db_env_create(&dbenv, 0);
- 	xx = cvtdberr(dbi, "db_env_create", rc, _debug);
--#if DB_VERSION_MAJOR == 3 && DB_VERSION_MINOR == 1
-+#if DB_VERSION_MAJOR == 3 && DB_VERSION_MINOR >= 1
- 	xx = dbenv->remove(dbenv, dbhome, 0);
- #else
- 	xx = dbenv->remove(dbenv, dbhome, NULL, 0);
-@@ -213,7 +213,7 @@
-  /* dbenv->set_tx_max(???) */
-  /* dbenv->set_tx_recover(???) */
-     if (dbi->dbi_no_fsync) {
--#if DB_VERSION_MAJOR == 3 && DB_VERSION_MINOR == 1
-+#if DB_VERSION_MAJOR == 3 && DB_VERSION_MINOR >= 1
- 	xx = db_env_set_func_fsync(db3_fsync_disable);
- #else
- 	xx = dbenv->set_func_fsync(dbenv, db3_fsync_disable);
-@@ -231,7 +231,7 @@
- #endif	/* __USE_DB3 */
- 
- #if defined(__USE_DB3)
--#if DB_VERSION_MAJOR == 3 && DB_VERSION_MINOR == 1
-+#if DB_VERSION_MAJOR == 3 && DB_VERSION_MINOR >= 1
-     rc = dbenv->open(dbenv, dbhome, eflags, dbi->dbi_perms);
- #else
-     rc = dbenv->open(dbenv, dbhome, NULL, eflags, dbi->dbi_perms);
+ AC_CHECK_FUNC(lchown,
+    [__CHOWN_RHF="%{__chown} -Rhf"
 
 +---------------------------------------------------------------------------
-| Replace RedHat-specific #include with general one.
+| Not all Bourne-Shells support embedded TAB characters in
+| here-document style constructs. Insert the TAB character indirectly
+| to workaround problems. Additionally, there is no need to build a
+| shared library version of Berkeley-DB.
 +---------------------------------------------------------------------------
-Index: lib/dbconfig.c
---- lib/dbconfig.c	2001/02/14 19:49:14	1.1.1.1
-+++ lib/dbconfig.c	2001/06/25 14:49:03	1.2
-@@ -4,7 +4,7 @@
+Index: db3/configure
+--- db3/configure	18 Jan 2003 14:04:22 -0000	1.1.1.4
++++ db3/configure	25 Aug 2003 10:35:39 -0000
+@@ -8,18 +8,18 @@
+ ARGS="`echo $* | sed -e 's% [^ ]*CFLAGS=[^ ]*%%' -e 's% -[^-][^ ]*%%g' -e 's%--cache-file=.*$%%'`"
  
- #include "system.h"
+ CC="$CC" CFLAGS="$CFLAGS" $db_dist/configure $ARGS \
+-	--enable-shared --enable-static --enable-rpc \
++	--disable-shared --enable-static --enable-rpc \
+ 	--with-uniquename=_rpmdb --srcdir=$db_dist
  
--#include <db3/db.h>
-+#include <db.h>
+ mv Makefile Makefile.orig
+ cat Makefile.orig | sed -e '/^install[:-]/c\
+ .PHONY: listobjs\
+ listobjs:\
+-	@echo $(OBJS) $(C_OBJS) \
++~@echo $(OBJS) $(C_OBJS) \
+ \
+ distdir install check:\
+ \
+-db4_install: all install_setip' > Makefile
++db4_install: all install_setip' | tr '~' '	' > Makefile
  
- #include <rpmlib.h>
- #include <rpmmacro.h>
+ mv db.h db.h.orig
+ cat db.h.orig | sed \
 
 +---------------------------------------------------------------------------
-| Avoid non-portable construct: a self-referencing structure
-| declaration cannot be combined with the corresponding typedef.
-| Although GCC supports this (and does the correct thing), most 
-| other stricter compilers complain and fail.
+| Add support for BSD getmntinfo(3).
 +---------------------------------------------------------------------------
-Index: rpmio/rpmmacro.h
---- rpmio/rpmmacro.h	2000/12/11 18:41:27	1.1.1.2
-+++ rpmio/rpmmacro.h	2001/06/25 19:26:59	1.2
-@@ -6,14 +6,15 @@
-  */
+Index: lib/fs.c
+--- lib/fs.c	4 Jun 2003 18:09:43 -0000	1.1.1.13
++++ lib/fs.c	24 Aug 2003 13:10:21 -0000
+@@ -164,6 +164,12 @@
+     int nextMount = 0;
  
- /*! The structure used to store a macro. */
--typedef /*@abstract@*/ struct MacroEntry {
-+struct MacroEntry {
-     struct MacroEntry *prev;/*!< Macro entry stack. */
-     const char *name;	/*!< Macro name. */
-     const char *opts;	/*!< Macro parameters (a la getopt) */
-     const char *body;	/*!< Macro body. */
-     int	used;		/*!< No. of expansions. */
-     int	level;		/*!< Scoping level. */
--} MacroEntry;
-+};
-+typedef /*@abstract@*/ struct MacroEntry MacroEntry;
+ 	getmntinfo_r(&mounts, flags, &mntCount, &bufSize);
++#   elif HAVE_GETMNTINFO
++    struct statfs * mounts = NULL;
++    int mntCount, flags = MNT_NOWAIT;
++    int nextMount = 0;
++
++	mntCount = getmntinfo(&mounts, flags);
+ #   endif
  
- /*! The structure used to store the set of macros in a context. */
- typedef /*@abstract@*/ struct MacroContext {
+     filesystems = xcalloc((numAlloced + 1), sizeof(*filesystems));	/* XXX memory leak */
+@@ -191,6 +197,9 @@
+ 	    if (getmntent(mtab, &item)) break;
+ 	    mntdir = item.our_mntdir;
+ #	elif HAVE_GETMNTINFO_R
++	    if (nextMount == mntCount) break;
++	    mntdir = mounts[nextMount++].f_mntonname;
++#	elif HAVE_GETMNTINFO
+ 	    if (nextMount == mntCount) break;
+ 	    mntdir = mounts[nextMount++].f_mntonname;
+ #	endif
 
 +---------------------------------------------------------------------------
-| Add support for OSF1/Tru64.
+| Add support for Compaq/HP OSF1/Tru64.
 +---------------------------------------------------------------------------
 Index: misc/fnmatch.h
---- misc/fnmatch.h	2000/03/10 22:02:29	1.1.1.2
-+++ misc/fnmatch.h	2001/06/25 19:43:38	1.2
+--- misc/fnmatch.h	22 Feb 2002 17:12:15 -0000	1.1.1.3
++++ misc/fnmatch.h	24 Aug 2003 13:10:21 -0000
 @@ -55,7 +55,7 @@
  #define	FNM_NOESCAPE	(1 << 1) /* Backslashes don't quote special chars.  */
  #define	FNM_PERIOD	(1 << 2) /* Leading `.' is matched only explicitly.  */
@@ -118,11 +114,21 @@ Index: misc/fnmatch.h
  # define FNM_CASEFOLD	 (1 << 4)	/* Compare without regard to case.  */
 
 +---------------------------------------------------------------------------
-| Add support for OSF1/Tru64.
+| Use more correct Autoconf based size_t check.
+| Add support for Compaq/HP OSF1/Tru64.
 +---------------------------------------------------------------------------
 Index: misc/glob.h
---- misc/glob.h	2000/03/11 20:59:30	1.1.1.3
-+++ misc/glob.h	2001/06/25 19:43:38	1.2
+--- misc/glob.h	11 Mar 2000 20:59:30 -0000	1.1.1.3
++++ misc/glob.h	24 Aug 2003 13:10:21 -0000
+@@ -46,7 +46,7 @@
+ #endif /* C++ or ANSI C.  */
+ 
+ /* We need `size_t' for the following definitions.  */
+-#ifndef __size_t
++#if !defined(__size_t) && !defined(_SIZE_T_DECLARED)
+ # if defined __GNUC__ && __GNUC__ >= 2
+ typedef __SIZE_TYPE__ __size_t;
+ #  ifdef _XOPEN_SOURCE
 @@ -74,7 +74,7 @@
  #define	GLOB_PERIOD	(1 << 7)/* Leading `.' can be matched by metachars.  */
  
@@ -134,108 +140,511 @@ Index: misc/glob.h
  # define GLOB_BRACE	 (1 << 10)/* Expand "{a,b}" to "a" "b".  */
 
 +---------------------------------------------------------------------------
-| Make sure db1xxx() function references are only used if Berkeley-DB
-| 1.x was really found.
+| Add libmisc.a for platform portability.
 +---------------------------------------------------------------------------
-Index: lib/rpmdb.c
---- lib/rpmdb.c	2001/02/23 21:43:20	1.1.1.17
-+++ lib/rpmdb.c	2001/06/25 19:45:29	1.2
-@@ -2124,6 +2124,7 @@
-     case 2:
-     case 1:
-     case 0:
-+#if USE_DB1
- 	for (i = 0; i < dbiTagsMax; i++) {
- 	    const char * base = db1basename(dbiTags[i]);
- 	    sprintf(filename, "%s/%s/%s", rootdir, dbpath, base);
-@@ -2131,6 +2132,7 @@
- 	    xx = unlink(filename);
- 	    free((void *)base);
- 	}
+Index: tools/Makefile.am
+--- tools/Makefile.am	29 May 2003 17:40:17 -0000	1.1.1.14
++++ tools/Makefile.am	26 Aug 2003 07:57:50 -0000
+@@ -22,7 +22,7 @@
+ 
+ LDADD = \
+ 	$(top_builddir)/lib/librpm.la \
+-	@INTLLIBS@
++	@INTLLIBS@ @LIBMISC@
+ 
+ staticLDFLAGS = @LDFLAGS_STATIC@ @LDFLAGS_NPTL@
+ 
+
++---------------------------------------------------------------------------
+| Add libmisc.a for platform portability.
++---------------------------------------------------------------------------
+Index: tools/Makefile.in
+--- tools/Makefile.in	16 Jul 2003 17:05:51 -0000	1.1.1.20
++++ tools/Makefile.in	26 Aug 2003 07:57:42 -0000
+@@ -275,7 +275,7 @@
+ 
+ LDADD = \
+ 	$(top_builddir)/lib/librpm.la \
+-	@INTLLIBS@
++	@INTLLIBS@ @LIBMISC@
+ 
+ 
+ staticLDFLAGS = @LDFLAGS_STATIC@ @LDFLAGS_NPTL@
+
++---------------------------------------------------------------------------
+| Use GNU libtool's weaker -static (link with own static libraries)
+| instead of the strong -all-static (link even with static libc, etc),
+| because OpenPKG does not need to be fully static.
++---------------------------------------------------------------------------
+Index: rpmdb/Makefile.am
+--- rpmdb/Makefile.am	2 Jul 2003 20:14:07 -0000	1.1.1.7
++++ rpmdb/Makefile.am	26 Aug 2003 10:10:23 -0000
+@@ -18,7 +18,7 @@
+ EXTRA_PROGRAMS = tjfn
+ 
+ tjfn_SOURCES = tjfn.c
+-tjfn_LDFLAGS = -all-static
++tjfn_LDFLAGS = -static
+ tjfn_LDADD = librpmdb.la
+ 
+ pkgincdir = $(pkgincludedir)
+@@ -180,4 +180,4 @@
+ 	$(LINT) $(DEFS) $(INCLUDES) $(librpmdb_la_SOURCES)
+ 
+ tdbi: librpmdb.la tdbi.o
+-	$(LINK) -all-static $@.o $< $(mylibpaths) $(mylibs) $(LIBS)
++	$(LINK) -static $@.o $< $(mylibpaths) $(mylibs) $(LIBS)
+
++---------------------------------------------------------------------------
+| Use GNU libtool's weaker -static (link with own static libraries)
+| instead of the strong -all-static (link even with static libc, etc),
+| because OpenPKG does not need to be fully static.
++---------------------------------------------------------------------------
+Index: rpmdb/Makefile.in
+--- rpmdb/Makefile.in	16 Jul 2003 17:05:48 -0000	1.1.1.7
++++ rpmdb/Makefile.in	26 Aug 2003 10:10:46 -0000
+@@ -273,7 +273,7 @@
+ EXTRA_PROGRAMS = tjfn
+ 
+ tjfn_SOURCES = tjfn.c
+-tjfn_LDFLAGS = -all-static
++tjfn_LDFLAGS = -static
+ tjfn_LDADD = librpmdb.la
+ 
+ pkgincdir = $(pkgincludedir)
+@@ -952,7 +952,7 @@
+ 	$(LINT) $(DEFS) $(INCLUDES) $(librpmdb_la_SOURCES)
+ 
+ tdbi: librpmdb.la tdbi.o
+-	$(LINK) -all-static $@.o $< $(mylibpaths) $(mylibs) $(LIBS)
++	$(LINK) -static $@.o $< $(mylibpaths) $(mylibs) $(LIBS)
+ # Tell versions [3.59,3.63) of GNU make to not export all variables.
+ # Otherwise a system limit (for SysV at least) may be exceeded.
+ .NOEXPORT:
+
++---------------------------------------------------------------------------
+| Use GNU libtool's weaker -static (link with own static libraries)
+| instead of the strong -all-static (link even with static libc, etc),
+| because OpenPKG does not need to be fully static.
++---------------------------------------------------------------------------
+Index: rpmio/Makefile.am
+--- rpmio/Makefile.am	5 Jun 2003 12:05:23 -0000	1.1.1.9
++++ rpmio/Makefile.am	26 Aug 2003 07:34:21 -0000
+@@ -68,27 +68,27 @@
+ tdigest_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ tdir_SOURCES = tdir.c
+-tdir_LDFLAGS = -all-static
++tdir_LDFLAGS = -static
+ tdir_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ tfts_SOURCES = tfts.c
+-tfts_LDFLAGS = -all-static
++tfts_LDFLAGS = -static
+ tfts_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ tglob_SOURCES = tglob.c
+-tglob_LDFLAGS = -all-static
++tglob_LDFLAGS = -static
+ tglob_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ tinv_SOURCES = tinv.c
+-tinv_LDFLAGS = -all-static
++tinv_LDFLAGS = -static
+ tinv_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ tkey_SOURCES = tkey.c
+-tkey_LDFLAGS = -all-static
++tkey_LDFLAGS = -static
+ tkey_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ tring_SOURCES = tring.c
+-tring_LDFLAGS = -all-static
++tring_LDFLAGS = -static
+ tring_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ trpmio_SOURCES = trpmio.c
+
++---------------------------------------------------------------------------
+| Use GNU libtool's weaker -static (link with own static libraries)
+| instead of the strong -all-static (link even with static libc, etc),
+| because OpenPKG does not need to be fully static.
+| Additionally, remove hard-coded Linux'ism of linking against POSIX
+| rt/pthread libraries (is not needed even under Linux itself) and
+| make sure the build does not break by an empty argument list when
+| iterating over (the not existing) BeeCrypt objects.
++---------------------------------------------------------------------------
+Index: rpmio/Makefile.in
+--- rpmio/Makefile.in	16 Jul 2003 17:05:49 -0000	1.1.1.9
++++ rpmio/Makefile.in	26 Aug 2003 07:34:30 -0000
+@@ -288,8 +288,7 @@
+ librpmio_la_LDFLAGS = -release 4.2 \
+ 	@WITH_BEECRYPT_LIB@ \
+ 	$(top_builddir)/file/libfmagic.la \
+-	@WITH_ZLIB_LIB@ \
+-	-lrt -lpthread
++	@WITH_ZLIB_LIB@
+ 
+ librpmio_la_LIBADD = $(BEECRYPTLOBJS)
+ librpmio_la_DEPENDENCIES = .created
+@@ -298,27 +297,27 @@
+ tdigest_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ tdir_SOURCES = tdir.c
+-tdir_LDFLAGS = -all-static
++tdir_LDFLAGS = -static
+ tdir_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ tfts_SOURCES = tfts.c
+-tfts_LDFLAGS = -all-static
++tfts_LDFLAGS = -static
+ tfts_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ tglob_SOURCES = tglob.c
+-tglob_LDFLAGS = -all-static
++tglob_LDFLAGS = -static
+ tglob_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ tinv_SOURCES = tinv.c
+-tinv_LDFLAGS = -all-static
++tinv_LDFLAGS = -static
+ tinv_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ tkey_SOURCES = tkey.c
+-tkey_LDFLAGS = -all-static
++tkey_LDFLAGS = -static
+ tkey_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ tring_SOURCES = tring.c
+-tring_LDFLAGS = -all-static
++tring_LDFLAGS = -static
+ tring_LDADD = librpmio.la $(top_builddir)/popt/libpopt.la
+ 
+ trpmio_SOURCES = trpmio.c
+@@ -743,8 +742,8 @@
+ .created:
+ 	if test X"@WITH_BEECRYPT_SUBDIR@" != X; then \
+ 	${MAKE} -C $(top_builddir)/@WITH_BEECRYPT_SUBDIR@ listobjs ; \
+-	for lo in $(BEECRYPTLOBJS); do \
+-	  [ -f $$lo ] || $(LN_S) $(top_builddir)/@WITH_BEECRYPT_SUBDIR@/$$lo $$lo ; \
++	for lo in $(BEECRYPTLOBJS) ''; do \
++	  [ ".$$lo" = . ] || [ -f $$lo ] || $(LN_S) $(top_builddir)/@WITH_BEECRYPT_SUBDIR@/$$lo $$lo ; \
+ 	done \
+ 	fi
+ 	touch $@
+
++---------------------------------------------------------------------------
+| Add FreeBSD support.
++---------------------------------------------------------------------------
+Index: rpmio/fts.c
+--- rpmio/fts.c	18 Jan 2003 16:13:17 -0000	1.1.1.3
++++ rpmio/fts.c	25 Aug 2003 09:19:37 -0000
+@@ -34,6 +34,8 @@
+ static char sccsid[] = "@(#)fts.c	8.6 (Berkeley) 8/14/94";
+ #endif /* LIBC_SCCS and not lint */
+ 
++#include <limits.h>
++
+ #if defined(_LIBC)
+ #include <sys/param.h>
+ #include <include/sys/stat.h>
+@@ -58,6 +60,13 @@
+ #   define dirfd(dirp)		-1
+ #   define _STAT_VER		0
+ #   define __fxstat64(_stat_ver, _fd, _sbp)	fstat((_fd), (_sbp))
 +#endif
- 	break;
++#if defined(__FreeBSD__)
++#   define __errno_location()	(&errno)
++#   define stat64 stat
++#   define _STAT_VER		0
++#   define __fxstat64(_stat_ver, _fd, _sbp)	fstat((_fd), (_sbp))
++#   define _D_EXACT_NAMLEN(d) ((d)->d_namlen)
+ #endif
+ #include "system.h"
+ #include "fts.h"
+
++---------------------------------------------------------------------------
+| Remove inclusion of system <glob.h> because RPM uses its own glob(3)
+| implementation and this can conflict with the system one.
++---------------------------------------------------------------------------
+Index: rpmio/rpmio.h
+--- rpmio/rpmio.h	12 Jun 2003 18:22:18 -0000	1.1.1.7
++++ rpmio/rpmio.h	24 Aug 2003 13:10:21 -0000
+@@ -9,9 +9,6 @@
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <dirent.h>
+-/*@-noparams@*/
+-#include <glob.h>
+-/*@=noparams@*/
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <unistd.h>
+
++---------------------------------------------------------------------------
+| Make this whole "dirent" fiddling at least working on FreeBSD,
+| Solaris and HPUX. This certainly is a bad corner of RPM which
+| inherently leads to portability problems.
++---------------------------------------------------------------------------
+Index: rpmio/rpmrpc.c
+--- rpmio/rpmrpc.c	29 May 2003 22:14:04 -0000	1.1.1.8
++++ rpmio/rpmrpc.c	24 Aug 2003 13:10:21 -0000
+@@ -1079,6 +1079,8 @@
+     return rc;
+ }
+ 
++#if !defined(__FreeBSD__) && !defined(sun)
++
+ struct __dirstream {
+     int fd;			/* File descriptor.  */
+     char * data;		/* Directory block.  */
+@@ -1091,6 +1093,8 @@
+ #endif
+ };
+ 
++#endif
++
+ #if !defined(DT_DIR)
+ # define DT_UNKNOWN	0
+ # define DT_FIFO	1
+@@ -1101,14 +1105,30 @@
+ # define DT_LNK		10
+ # define DT_SOCK	12
+ # define DT_WHT		14
+-typedef struct __dirstream *	FTPDIR;
+-#else
+-typedef DIR *			FTPDIR;
+ #endif
+ 
++struct mydirstreament {
++    unsigned char type;
++    char *name;
++};
++struct mydirstream {
++    DIR dir;
++    struct dirent ent;
++    unsigned int offset;
++    unsigned int size;
++    struct mydirstreament av[1];
++};
++typedef struct mydirstream *FTPDIR;
++
+ /*@unchecked@*/
+ static int ftpmagicdir = 0x8440291;
+-#define	ISFTPMAGIC(_dir) (!memcmp((_dir), &ftpmagicdir, sizeof(ftpmagicdir)))
++#if !defined(__FreeBSD__) && !defined(sun)
++#define SETFTPMAGIC(_dir) ((_dir)->fd) = ftpmagicdir
++#define ISFTPMAGIC(_dir) ((_dir)->fd == ftpmagicdir)
++#else
++#define SETFTPMAGIC(_dir) ((_dir)->dd_fd) = ftpmagicdir
++#define ISFTPMAGIC(_dir) ((_dir)->dd_fd == ftpmagicdir)
++#endif
+ 
+ /*@-boundswrite@*/
+ /*@-type@*/ /* FIX: abstract DIR */
+@@ -1121,8 +1141,7 @@
+     struct dirent * dp;
+     size_t nb;
+     const char * s, * sb, * se;
+-    const char ** av;
+-    unsigned char * dt;
++    struct mydirstreament * av;
+     char * t;
+     int ac;
+     int c;
+@@ -1165,28 +1184,22 @@
+ 	}
      }
  
-@@ -2213,6 +2215,7 @@
-     case 2:
-     case 1:
-     case 0:
-+#if USE_DB1
- 	for (i = 0; i < dbiTagsMax; i++) {
- 	    const char * base;
- 	    int rpmtag;
-@@ -2240,6 +2243,7 @@
- 		rc = 1;
- 	    free((void *)base);
+-    nb += sizeof(*mydir) + sizeof(*dp) + ((ac + 1) * sizeof(*av)) + (ac + 1);
++    nb = sizeof(*mydir) + (ac * sizeof(*av)) + nb;
+     mydir = xcalloc(1, nb);
+     /*@-abstract@*/
+-    dp = (struct dirent *) (mydir + 1);
+-    av = (const char **) (dp + 1);
+-    dt = (char *) (av + (ac + 1));
+-    t = (char *) (dt + ac + 1);
++    dp = &mydir->ent;
++    av = &mydir->av[0];
++    t  = (char *)&mydir->av[ac+1];
+     /*@=abstract@*/
+ 
+-    mydir->fd = ftpmagicdir;
+-/*@-usereleased@*/
+-    mydir->data = (char *) dp;
+-/*@=usereleased@*/
+-    mydir->allocation = nb;
+-    mydir->size = ac;
+-    mydir->offset = -1;
+-    mydir->filepos = 0;
++    SETFTPMAGIC((DIR *)mydir);
++    mydir->size   = ac;
++    mydir->offset = 0;
+ 
+     ac = 0;
+     /*@-dependenttrans -unrecog@*/
+-    dt[ac] = DT_DIR;	av[ac++] = t;	t = stpcpy(t, ".");	t++;
+-    dt[ac] = DT_DIR;	av[ac++] = t;	t = stpcpy(t, "..");	t++;
++    av[ac].type = DT_DIR; av[ac].name = t; t = stpcpy(t, ".");  ++ac;
++    av[ac].type = DT_DIR; av[ac].name = t; t = stpcpy(t, ".."); ++ac;
+     /*@=dependenttrans =unrecog@*/
+     sb = NULL;
+     s = se = ftpBuf;
+@@ -1198,34 +1211,34 @@
+ 	    /*@switchbreak@*/ break;
+ 	case '\r':
+ 	    /*@-dependenttrans@*/
+-	    av[ac] = t;
++	    av[ac].name = t;
+ 	    /*@=dependenttrans@*/
+ 	    if (sb == NULL) {
+ 		/*@-unrecog@*/
+ 		switch(*s) {
+ 		case 'p':
+-		    dt[ac] = DT_FIFO;
++		    av[ac].type = DT_FIFO;
+ 		    /*@innerbreak@*/ break;
+ 		case 'c':
+-		    dt[ac] = DT_CHR;
++		    av[ac].type = DT_CHR;
+ 		    /*@innerbreak@*/ break;
+ 		case 'd':
+-		    dt[ac] = DT_DIR;
++		    av[ac].type = DT_DIR;
+ 		    /*@innerbreak@*/ break;
+ 		case 'b':
+-		    dt[ac] = DT_BLK;
++		    av[ac].type = DT_BLK;
+ 		    /*@innerbreak@*/ break;
+ 		case '-':
+-		    dt[ac] = DT_REG;
++		    av[ac].type = DT_REG;
+ 		    /*@innerbreak@*/ break;
+ 		case 'l':
+-		    dt[ac] = DT_LNK;
++		    av[ac].type = DT_LNK;
+ 		    /*@innerbreak@*/ break;
+ 		case 's':
+-		    dt[ac] = DT_SOCK;
++		    av[ac].type = DT_SOCK;
+ 		    /*@innerbreak@*/ break;
+ 		default:
+-		    dt[ac] = DT_UNKNOWN;
++		    av[ac].type = DT_UNKNOWN;
+ 		    /*@innerbreak@*/ break;
+ 		}
+ 		/*@=unrecog@*/
+@@ -1243,7 +1256,7 @@
+ 	    /*@switchbreak@*/ break;
  	}
-+#endif
- 	break;
      }
-     if (rc || _olddbapi == _newdbapi)
+-    av[ac] = NULL;
++    av[ac].name = NULL;
+ 
+ /*@-kepttrans@*/
+     return (DIR *) mydir;
+@@ -1258,43 +1271,50 @@
+ {
+     FTPDIR mydir = (FTPDIR)dir;
+     struct dirent * dp;
+-    const char ** av;
+-    unsigned char * dt;
++    struct mydirstreament * av;
+     int ac;
+     int i;
+ 
+     /*@+voidabstract@*/
+-    if (mydir == NULL || !ISFTPMAGIC(mydir) || mydir->data == NULL) {
++    if (dir == NULL || !ISFTPMAGIC(dir)) {
+ 	/* XXX TODO: EBADF errno. */
+ 	return NULL;
+     }
+     /*@=voidabstract@*/
+ 
+-    dp = (struct dirent *) mydir->data;
+-    av = (const char **) (dp + 1);
++    dp = &mydir->ent;
++    av = &mydir->av[0];
+     ac = mydir->size;
+-    dt = (char *) (av + (ac + 1));
+-    i = mydir->offset + 1;
++    i  = mydir->offset + 1;
+ 
+ /*@-boundsread@*/
+-    if (i < 0 || i >= ac || av[i] == NULL)
++    if (i < 0 || i >= ac || av[i].name == NULL)
+ 	return NULL;
+ /*@=boundsread@*/
+ 
+     mydir->offset = i;
+ 
++#if defined(__FreeBSD__)
++    dp->d_ino = i + 1;
++    dp->d_reclen = 0;
++    dp->d_type = av[i].type;
++    strncpy(dp->d_name, av[i].name, sizeof(dp->d_name) - 1);
++    dp->d_name[sizeof(dp->d_name)-1] = '\0';
++    dp->d_namlen = strlen(dp->d_name);
++#elif defined(hpux) || defined(sun)
++    /* XXX glob(3) uses REAL_DIR_ENTRY(dp) test on d_ino */
++    dp->d_ino = i + 1;		/* W2DO? */
++    dp->d_reclen = 0;		/* W2DO? */
++    strncpy(dp->d_name, av[i].name, sizeof(dp->d_name));
++#else
+     /* XXX glob(3) uses REAL_DIR_ENTRY(dp) test on d_ino */
+     dp->d_ino = i + 1;		/* W2DO? */
+     dp->d_reclen = 0;		/* W2DO? */
+-
+-#if !defined(hpux) && !defined(sun)
+     dp->d_off = 0;		/* W2DO? */
+-/*@-boundsread@*/
+-    dp->d_type = dt[i];
+-/*@=boundsread@*/
++    dp->d_type = av[i].type;
++    strncpy(dp->d_name, av[i].name, sizeof(dp->d_name));
+ #endif
+ 
+-    strncpy(dp->d_name, av[i], sizeof(dp->d_name));
+ /*@+voidabstract@*/
+ if (_ftp_debug)
+ fprintf(stderr, "*** ftpReaddir(%p) %p \"%s\"\n", (void *)mydir, dp, dp->d_name);
+@@ -1313,7 +1333,7 @@
+     /*@+voidabstract@*/
+ if (_ftp_debug)
+ fprintf(stderr, "*** ftpClosedir(%p)\n", (void *)mydir);
+-    if (mydir == NULL || !ISFTPMAGIC(mydir)) {
++    if (dir == NULL || !ISFTPMAGIC(dir)) {
+ 	/* XXX TODO: EBADF errno. */
+ 	return -1;
+     }
 
 +---------------------------------------------------------------------------
-| Add support for BSD getmntinfo(3).
+| Remove inclusion of ancient (and since years deprecated) <malloc.h>
+| header. This especially makes sure RPM build does not break on
+| strict platforms like FreeBSD 5.
 +---------------------------------------------------------------------------
-Index: acconfig.h
---- acconfig.h	2000/12/11 18:40:56	1.1.1.7
-+++ acconfig.h	2001/07/05 11:44:10	1.2
-@@ -65,6 +65,9 @@
- /* Define as 1 if you have getmntinfo_r() (only osf?) */
- #undef HAVE_GETMNTINFO_R
+Index: system.h
+--- system.h	1 Mar 2003 19:53:08 -0000	1.1.1.10
++++ system.h	24 Aug 2003 13:10:21 -0000
+@@ -256,10 +256,6 @@
+ #include <err.h>
+ #endif
  
-+/* Define as 1 if you have getmntinfo() */
-+#undef HAVE_GETMNTINFO
-+
- /* Define as 1 if you have "struct mnttab" (only sco?) */
- #undef HAVE_STRUCT_MNTTAB
- 
-
-+---------------------------------------------------------------------------
-| Add support for BSD getmntinfo(3).
-+---------------------------------------------------------------------------
-Index: config.h.in
---- config.h.in	2001/02/21 20:47:08	1.1.1.12
-+++ config.h.in	2001/07/05 11:44:10	1.11
-@@ -123,6 +123,9 @@
- /* Define as 1 if you have getmntinfo_r() (only osf?) */
- #undef HAVE_GETMNTINFO_R
- 
-+/* Define as 1 if you have getmntinfo() */
-+#undef HAVE_GETMNTINFO
-+
- /* Define as 1 if you have "struct mnttab" (only sco?) */
- #undef HAVE_STRUCT_MNTTAB
- 
-
-+---------------------------------------------------------------------------
-| Add support for BSD getmntinfo(3).
-+---------------------------------------------------------------------------
-Index: configure.in
---- configure.in	2001/02/25 17:13:26	1.1.1.17
-+++ configure.in	2001/07/05 11:44:11	1.2
-@@ -815,12 +815,13 @@
- AC_CHECK_FUNCS(getpassphrase)
- 
- AC_CHECK_FUNC(getmntent, AC_DEFINE(HAVE_GETMNTENT), [
-+ AC_CHECK_FUNC(getmntinfo, AC_DEFINE(HAVE_GETMNTINFO), [
-   AC_CHECK_FUNC(mntctl, AC_DEFINE(HAVE_MNTCTL),[
-     AC_CHECK_FUNC(getmntinfo_r, AC_DEFINE(HAVE_GETMNTINFO_R), [
-       AC_CHECK_LIB(c_r, getmntinfo_r, [LIBS="$LIBS -lc_r"; 
- 					AC_DEFINE(HAVE_GETMNTINFO_R)], [
- 		 AC_DEFINE([USE_GETMNTENT], 1, [Defined if getmntent replacement is used])
--                 LIBOBJS="$LIBOBJS getmntent.o"])])])])
-+                 LIBOBJS="$LIBOBJS getmntent.o"])])])])])
- 
- AC_CHECK_FUNC(lchown,
-    [__CHOWN_RHF="%{__chown} -Rhf"
+-#if HAVE_MALLOC_H && !defined(__LCLINT__)
+-#include <malloc.h>
+-#endif
+-
+ /*@-declundef -incondefs @*/ /* FIX: these are macros */
+ /**
+  */
 
 +---------------------------------------------------------------------------
 | Add support for BSD getmntinfo(3).
 +---------------------------------------------------------------------------
 Index: system.h
---- system.h	2000/12/11 18:40:56	1.1.1.5
-+++ system.h	2001/07/05 11:44:11	1.2
-@@ -325,7 +325,7 @@
+--- system.h	1 Mar 2003 19:53:08 -0000	1.1.1.10
++++ system.h	24 Aug 2003 13:10:21 -0000
+@@ -550,7 +546,7 @@
  #define lchown chown
  #endif
  
@@ -244,86 +653,3 @@ Index: system.h
  # define GETMNTENT_ONE 0
  # define GETMNTENT_TWO 0
  # if HAVE_SYS_MNTCTL_H
-
-+---------------------------------------------------------------------------
-| Add support for BSD getmntinfo(3).
-+---------------------------------------------------------------------------
-Index: lib/fs.c
---- lib/fs.c	2001/01/15 23:10:04	1.1.1.8
-+++ lib/fs.c	2001/07/05 11:44:14	1.2
-@@ -138,7 +138,7 @@
- #   if GETMNTENT_ONE || GETMNTENT_TWO
-     our_mntent item;
-     FILE * mtab;
--#   elif HAVE_GETMNTINFO_R
-+#   elif HAVE_GETMNTINFO_R || HAVE_GETMNTINFO
-     struct statfs * mounts = NULL;
-     int mntCount = 0, bufSize = 0, flags = MNT_NOWAIT;
-     int nextMount = 0;
-@@ -155,6 +155,8 @@
- 	}
- #   elif HAVE_GETMNTINFO_R
- 	getmntinfo_r(&mounts, flags, &mntCount, &bufSize);
-+#   elif HAVE_GETMNTINFO
-+	mntCount = getmntinfo(&mounts, flags);
- #   endif
- 
-     filesystems = xcalloc((numAlloced + 1), sizeof(*filesystems));	/* XXX memory leak */
-@@ -175,7 +177,7 @@
- 	    /* Solaris, maybe others */
- 	    if (getmntent(mtab, &item)) break;
- 	    mntdir = item.our_mntdir;
--#	elif HAVE_GETMNTINFO_R
-+#	elif HAVE_GETMNTINFO_R || HAVE_GETMNTINFO
- 	    if (nextMount == mntCount) break;
- 	    mntdir = mounts[nextMount++].f_mntonname;
- #	endif
-+---------------------------------------------------------------------------
-| Fix inconsistency in declaration.
-+---------------------------------------------------------------------------
-Index: rpmio/rpmio_internal.h
---- rpmio/rpmio_internal.h.orig	Fri Aug  9 22:21:42 2002
-+++ rpmio/rpmio_internal.h	Fri Aug  9 22:21:42 2002
-@@ -5,7 +5,7 @@
-  * \file rpmio/rpmio_internal.h
-  */
- 
--static inline int fdFileno(void * cookie);
-+inline int fdFileno(void * cookie);
- 
- #include <rpmio.h>
- #include <rpmurl.h>
-+---------------------------------------------------------------------------
-| Fix for FreeBSD 5.0
-+---------------------------------------------------------------------------
-Index: misc/glob.h
---- misc/glob.h	2002/09/23 16:45:45	1.1
-+++ misc/glob.h	2002/09/23 16:46:23
-@@ -46,7 +46,7 @@
- #endif /* C++ or ANSI C.  */
- 
- /* We need `size_t' for the following definitions.  */
--#ifndef __size_t
-+#if !defined(__size_t) && !defined(_SIZE_T_DECLARED)
- # if defined __GNUC__ && __GNUC__ >= 2
- typedef __SIZE_TYPE__ __size_t;
- #  ifdef _XOPEN_SOURCE
-+---------------------------------------------------------------------------
-| Fix for Power Macs running MacOS X
-+---------------------------------------------------------------------------
-Index: lib/rpmrc.c
---- lib/rpmrc.c	Sat Mar 15 17:32:40 2003
-+++ lib/rpmrc.c	Sat Mar 15 17:35:44 2003
-@@ -949,6 +949,12 @@
-                 }
-                 strcat(un.sysname, cpR);
-             }
-+            /* fix up machine hardware name containing white-space as it
-+             * happens to be on Power Macs running MacOS X
-+             */
-+            if (!strncmp(un.machine, "Power Macintosh", 15)) {
-+                sprintf(un.machine, "powerpc");
-+            }
-         }
- #else /* OPENPKG */
- #if !defined(__linux__)

@@ -7,35 +7,11 @@
 ##  list all files in the hierarchy which are not listed in RPM database
 ##  $ rpm --stowaway
 ##
-##  generate repository information (on server only)
-##  $ rpm --makeindex <pkgdir>
-##
-##  update local database with latest repository information
-##  $ rpm --update
-##
 ##  update the package sources by downloading missing files
 ##  $ rpm --fetch <spec-file>
 ##
 ##  make a proxy package
 ##  $ rpm --makeproxy <binary-rpm>
-##
-##  query repository information
-##  $ rpm -rqa
-##  $ rpm -rqai
-##  $ rpm -rqal
-##  $ rpm -rqalv
-##  $ rpm -rqi package
-##  $ rpm -rql package
-##  $ rpm -rqlv package
-##
-##  update already installed packages
-##  $ rpm -Uvhs '*'
-##
-##  install/update a particular package and its dependencies
-##  $ rpm -Uvhs file-pattern
-##
-##  erase a particular package and its dependencies
-##  $ rpm -es file-pattern
 ##
 
 require 5.000;
@@ -113,7 +89,7 @@ foreach $arg (@ARGV) {
 	$isdef = 0;
 	next;
     }
-    if ($arg =~ m/^--(stowaway|makeindex|update|fetch|makeproxy|repo|smart)$/) {
+    if ($arg =~ m/^--(stowaway|fetch|makeproxy)$/) {
         $op = $1;
         next;
     }
@@ -150,81 +126,13 @@ else {
     if ($op eq 'stowaway') {
         $rc = &op_stowaway($CFG);
     }
-    elsif ($op eq 'makeindex') {
-        $rc = &op_makeindex($CFG);
-    }
-    elsif ($op eq 'update') {
-        $rc = &op_update($CFG);
-    }
     elsif ($op eq 'fetch') {
         $rc = &op_fetch($CFG);
     }
     elsif ($op eq 'makeproxy') {
         $rc = &op_makeproxy($CFG);
     }
-    elsif ($op eq 'repo') {
-        $rc = &op_repo($CFG);
-    }
-    elsif ($op eq 'smart') {
-        $rc = &op_smart($CFG);
-    }
     exit($rc);
-}
-
-##  ______________________________________________________________________
-##
-##  Database Handling
-##  ______________________________________________________________________
-##
-
-#   read database file from disk
-sub db_load {
-    my ($dbfile) = @_;
-
-    if (not -f $dbfile) {
-        my $DB = {};
-        return $DB;
-    }
-    my $fp = new IO::File ("<$dbfile") || die "cannot read from Database file `$dbfile'";
-    my $db = '';
-    my $buf; 
-    $db .= $buf while ($fp->read($buf, 128*1024));
-    $fp->close;
-
-    my $DB = {};
-    $db =~ s|<rpm\s+(\S+)>\n(.+?)</rpm>|&load_rpm($DB, $2, $1), ''|isge;
-    sub load_rpm {
-        my ($DB, $db, $rpm) = @_;
-        $DB->{$rpm} = {};
-        $db =~ s/<(repos|info|files|requires)>\n(.+?)<\/\1>/$DB->{$rpm}->{uc($1)} = $2, ''/isge;
-    }
-    return $DB;
-}
-
-#   write database file to disk
-sub db_store {
-    my ($dbfile, $DB) = @_;
-
-    my $fp = new IO::File (">$dbfile") || die "cannot store to Database file `$dbfile'";
-    my $rpm;
-    foreach $rpm (sort(keys(%{$DB}))) {
-        print $fp "<rpm $rpm>\n" .
-                  "<repos>\n" .
-                  $DB->{$rpm}->{REPOS} .
-                  "</repos>\n" .
-                  "<requires>\n" .
-                  $DB->{$rpm}->{REQUIRES} .
-                  "</requires>\n" .
-                  "<info>\n" .
-                  $DB->{$rpm}->{INFO} .
-                  "</info>\n" .
-                  "<files>\n" .
-                  $DB->{$rpm}->{FILES} .
-                  "</files>\n" .
-                  "</rpm>\n";
-    }
-    $fp->close;
-    return;
 }
 
 ##  ______________________________________________________________________
@@ -331,181 +239,6 @@ sub op_stowaway {
         }
     }
     return 0; 
-}
-
-##  ______________________________________________________________________
-##
-##  Generate Repository Index
-##  ______________________________________________________________________
-##
-
-sub op_makeindex {
-    my ($CFG) = @_;
-
-    if ($#{$CFG->{ARG}} ne 0) {
-        print STDERR "rpm: option --makeindex requires an argument\n";
-        return 1;
-    }
-    my $dir = $CFG->{ARG}->[0];
-    if (not -d $dir) {
-        print STDERR "rpm: --makeindex argument `$dir' is not a directory\n";
-        return 1;
-    }
-    my $index = '';
-    my $file;
-    my $rpm = $CFG->{PRG}->{"rpm"};
-    foreach $file (sort(glob("$dir/*.rpm"))) {
-        $file =~ s|^$dir/*||;
-        $index .= "<rpm $file>\n";
-        $index .= "<requires>\n";
-        $index .= `$rpm -qp --qf '[%{REQUIRENAME} %{REQUIREFLAGS:depflags} %{REQUIREVERSION}\n]' $dir/$file`;
-        $index .= "</requires>\n";
-        $index .= "<info>\n";
-        $index .= `$rpm -qpi $dir/$file`;
-        $index .= "</info>\n";
-        $index .= "<files>\n";
-        $index .= `$rpm -qplv $dir/$file`;
-        $index .= "</files>\n";
-        $index .= "</rpm>\n";
-    }
-    open(FP, "|".$CFG->{PRG}->{"bzip2"}.">$dir/INDEX.bz2");
-    print FP $index;
-    close(FP);
-    return 0;
-}
-
-##  ______________________________________________________________________
-##
-##  Fetch Repository Indices
-##  ______________________________________________________________________
-##
-
-sub op_update {
-    my ($CFG) = @_;
-
-    my $DB = {};
-    my $tmpfile = $CFG->{RC}->{_tmppath}."/rpm.update.tmp.".$$;
-
-    for ($i = 9; $i >= 0; $i--) {
-        my $repo = $CFG->{RC}->{"l_repo_$i"};
-        next if (not defined($repo) or $repo eq '' or $repo eq '-');
-        $repo =~ s|([^/])$|$1/|;
-
-        my $src = $repo."INDEX.bz2";
-
-        my $prefix = $src;
-        $prefix = substr($prefix, 0, 37)."..." if (length($prefix) > 40);
-        printf(STDOUT "%-40s ", $prefix);
-
-        if (($err = &fetch_url($CFG, $src, $tmpfile))) {
-            $err = substr($err, 0, 37)."..." if (length($err) > 40);
-            print STDOUT "FAILED: $err\n";
-            next;
-        }
-
-        my $size = (stat($tmpfile))[7];
-        print STDOUT "OK: $size bytes\n";
-
-        my $fh = new IO::Handle; 
-        open($fh, $CFG->{PRG}->{"bzip2"}." -d -c $tmpfile|");
-        my $db = '';
-        my $buf; 
-        $db .= $buf while ($fh->read($buf, 128*1024));
-        $fh->close;
-
-        unlink($tmpfile);
-
-        $db =~ s|<rpm\s+(\S+)>\n(.+?)</rpm>|&load_rpm2($DB, $repo, $2, $1), ''|isge;
-        sub load_rpm2 {
-            my ($DB, $repo, $db, $rpm) = @_;
-            my $target = $CFG->{RC}->{_target};
-            return if ($rpm !~ m|\.src\.rpm$| and $rpm !~ m|\.$target\.rpm$|);
-            my $repos = ''; 
-            if (defined($DB->{$rpm})) {
-                $repos = $DB->{$rpm}->{REPOS};
-            }
-            $repos = $repo."\n".$repos;
-            $DB->{$rpm} = {};
-            $DB->{$rpm}->{REPOS} = $repos;
-            $db =~ s/<(info|files|requires)>\n(.+?)<\/\1>/$DB->{$rpm}->{uc($1)} = $2, ''/isge;
-        }
-    }
-
-    my $dbfile = $CFG->{RC}->{_dbpath}."/Repository";
-    &db_store($dbfile, $DB);
-
-    return 0;
-}
-
-##  ______________________________________________________________________
-##
-##  Repository Queries
-##  ______________________________________________________________________
-##
-
-sub op_repo {
-    my ($CFG) = @_;
-
-    #   argument line consistency check
-    if (not defined($CFG->{OPT_OPT}->{"-q"})) {
-        print STDERR "rpm: option --repo always requires option -q\n";
-        return 1;
-    }
-    my @optok = (qw(--rcfile -q --all -i --list --verbose));
-    my $opt;
-    my $check;
-    foreach $opt (keys(%{$CFG->{OPT_OPT}})) {
-        my $ok = 0;
-        foreach $check (@optok) {
-            if ($check eq $opt) {
-                $ok = 1;
-                last;
-            }
-        }
-        if (not $ok) {
-            print STDERR "rpm: option $opt not supported in conjunction with option --repo\n";
-            return 1;
-        }
-    }
-
-    #   load database
-    my $dbfile = $CFG->{RC}->{_dbpath}."/Repository";
-    if (not -f $dbfile) {
-        print STDERR "rpm: option --repo requires local repository index.\n";
-        print STDERR "rpm: run \"rpm --update\", first.\n";
-        return 1;
-    }
-    my $DB = &db_load($dbfile);
-
-    #   perform query operation
-    my $target = $CFG->{RC}->{_target};
-    my $rpm;
-    my $rpms = {};
-    foreach $rpm (sort(keys(%{$DB}))) {
-        my $name = $rpm;
-        $name =~ s|\.src\.rpm$||;
-        $name =~ s|\.${target}\.rpm$||;
-        next if (defined($rpms->{$name}));
-        $rpms->{$name} = 1;
-        if ((defined($CFG->{ARG}->[0]) and $rpm =~ m|^$CFG->{ARG}->[0]|)
-            or defined($CFG->{OPT_OPT}->{"--all"})) {
-            if (not defined($CFG->{OPT_OPT}->{"--list"}) and not defined($CFG->{OPT_OPT}->{"-i"})) {
-                print "$name\n";
-            }
-            if (defined($CFG->{OPT_OPT}->{"-i"})) {
-                print $DB->{$rpm}->{INFO};
-            }
-            if (defined($CFG->{OPT_OPT}->{"--list"})) {
-                my $files = $DB->{$rpm}->{FILES};
-                if (not defined($CFG->{OPT_OPT}->{"--verbose"})) {
-                    if (not ($files =~ s|^.*\s+(\S+\s+->\s+\S+)\s*$|$1|mg)) {
-                        $files =~ s|^.*\s+(\S+)\s*$|$1|mg;
-                    }
-                }
-                print "$files";
-            }
-        }
-    }
 }
 
 ##  ______________________________________________________________________
@@ -660,79 +393,5 @@ sub op_makeproxy {
         unshift(@args, "--prefix=".$CFG->{OPT_ARG}->{"--prefix"});
     }
     exec $perl, "$prefix/lib/openpkg/mkproxyrpm.pl", "--rpm=$rpm", "--tmpdir=$tmpdir", @args;
-}
-
-##  ______________________________________________________________________
-##
-##  Smart Operations
-##  ______________________________________________________________________
-##
-
-sub op_smart {
-    my ($CFG) = @_;
-
-    if ($#{$CFG->{ARG}} ne 0) {
-        print STDERR "rpm: option --smart requires one argument\n";
-        return 1;
-    }
-    my $package = $CFG->{ARG}->[0];
-
-    #   load database
-    my $dbfile = $CFG->{RC}->{_dbpath}."/Repository";
-    if (not -f $dbfile) {
-        print STDERR "rpm: option --smart requires local repository index.\n";
-        print STDERR "rpm: run \"rpm --update\", first.\n";
-        return 1;
-    }
-    my $DB = &db_load($dbfile);
-
-    my $deps = [];
-    &find_deps($CFG, $DB, $deps, $package, '=', 'ANY');
-    sub find_deps {
-        my ($CFG, $DB, $deps, $pkg, $op, $ver) = @_;
-        push(@{$deps}, "$pkg $op $ver");
-        my $rpm;
-        foreach $rpm (keys(%{$DB})) {
-            if (&match_rpm($CFG, $rpm, $pkg, $op, $ver)) {
-                my $req;
-                foreach $req (split(/\n/, $DB->{$rpm}->{REQUIRES})) {
-                    $req =~ s|^\s+||sg;
-                    $req =~ s|\s+$||sg;
-                    if ($req =~ m|^OpenPKG$| or
-                        $req =~ m|^rpmlib\(.+\)|) {
-                        next;
-                    }
-                    if ($req =~ m|^(\S+)$|) {
-                        $req .= " = ANY";
-                    }
-                    if ($req =~ m|^(\S+)\s+([=><]+)\s+(\S+)$|) {
-                        &find_deps($CFG, $DB, $deps, $1, $2, $3);
-                    }
-                }
-            }
-        }
-    }
-    sub match_rpm {
-        my ($CFG, $rpm, $name, $op, $ver) = @_;
-        my $rc = 0;
-        my $target = $CFG->{RC}->{_target};
-        $rpm =~ s|\.src\.rpm$||;
-        $rpm =~ s|\.${target}\.rpm$||;
-        if ($rpm =~ m|^(\S+)-([^-]+-[^-]+)$|) {
-            my ($tname, $tver) = ($1, $2);
-            if ($name eq $tname and &match_version($ver, $op, $tver)) {
-                $rc = 1;
-            }
-        }
-        return $rc;
-    }
-    sub match_version {
-        my ($ver, $op, $tver) = @_;
-        return 1;
-    }
-    my $dep;
-    foreach $dep (@{$deps}) {
-        print "$dep\n";
-    }
 }
 
