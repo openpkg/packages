@@ -24,3 +24,17 @@
  		&& _bfd_elf_section_offset (output_bfd, info, input_section,
  					    rel->r_offset) == (bfd_vma) -1)
  	      break;
+Index: bfd/configure
+--- bfd/configure.orig	2003-06-12 16:25:46.000000000 +0200
++++ bfd/configure	2004-04-30 22:01:31.000000000 +0200
+@@ -5133,6 +5133,10 @@
+   i[3456]86-*-bsdi)
+ 	COREFILE=
+ 	;;
++  i[3456]86-*-freebsd4.1[0-9]*)
++	COREFILE=''
++	TRAD_HEADER='"hosts/i386bsd.h"'
++	;;
+   i[3456]86-*-bsd* | i[34567]86-*-freebsd[123] | i[34567]86-*-freebsd[123]\.* | i[34567]86-*-freebsd4\.[01234]* | i[34567]86-*-freebsd*aout*)
+ 	COREFILE=trad-core.lo
+ 	TRAD_HEADER='"hosts/i386bsd.h"'
