@@ -30,11 +30,11 @@ URL:          http://www.php.net/
 Vendor:       The PHP Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      5.0.3
-Release:      20050217
+Release:      20050218
 
 #   package options
 %option       with_calendar      no

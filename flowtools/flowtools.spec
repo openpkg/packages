@@ -35,11 +35,11 @@ URL:          http://www.splintered.net/sw/flow-tools/
 Vendor:       Mark Fullmer
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20050216
+Release:      20050218
 
 #   package options
 %option       with_fsl   yes

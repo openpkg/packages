@@ -30,11 +30,11 @@ URL:          http://www.hypermail.org/
 Vendor:       Hypermail.org
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Mail
 License:      Open Source
 Version:      2.1.8
-Release:      20050216
+Release:      20050218
 
 #   list of sources
 Source0:      http://www.hypermail.org/dist/hypermail-%{version}.tar.gz

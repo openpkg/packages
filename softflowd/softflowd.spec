@@ -30,11 +30,11 @@ URL:          http://www.mindrot.org/softflowd.html
 Vendor:       Damien Miller
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      0.9.7
-Release:      20050115
+Release:      20050218
 
 #   package options
 %option       with_fsl  yes
