@@ -26,7 +26,7 @@
 Name:         tcl
 Summary:      Tool Command Language (TCL)
 URL:          http://www.tcltk.com/
-Vendor:       Francois Pinard
+Vendor:       John Ousterhout
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Language
