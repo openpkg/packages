@@ -57,7 +57,7 @@ Patch1:       tacacs.patch.radius
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make
 PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
