@@ -32,14 +32,14 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      MIT
-Version:      1.2.8
-Release:      20030826
+Version:      1.3.1
+Release:      20030910
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://www.mirrors.wiretapped.net/security/cryptography/apps/kerberos/krb5-mit/unix/krb5-%{version}.tar.gz
+Source0:      http://www.crypto-publish.org/dist/mit-kerberos5/krb5-%{version}.tar.gz
 Source1:      rc.kerberos
 Source2:      fsl.kerberos
 Source3:      krb5.conf
@@ -143,7 +143,6 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/kerberos/
     rmdir $RPM_BUILD_ROOT%{l_prefix}/sbin
 
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/include/asn.1
     mv \
         $RPM_BUILD_ROOT%{l_prefix}/include/*.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/gssapi \
