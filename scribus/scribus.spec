@@ -23,8 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   ms: Has JUNK status, because it fails to finds missing postscript
-#       fonts, and may even lock up while searching on FreeBSD.
+#   ms: Has JUNK status, because it lock up during runtime on FreeBSD.
 
 #   package information
 Name:         scribus
@@ -36,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Misc
 License:      GPL
 Version:      0.9.10
-Release:      20030517
+Release:      20030522
 
 #   list of sources
 Source0:      http://web2.altmuehlnet.de/fschmid/scribus-%{version}.tar.gz

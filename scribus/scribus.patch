@@ -1,6 +1,6 @@
-diff -Naur scribus-0.9.9.orig/scribus/scribus.cpp scribus-0.9.9/scribus/scribus.cpp
---- scribus-0.9.9.orig/scribus/scribus.cpp	Sat Apr 19 12:09:44 2003
-+++ scribus-0.9.9/scribus/scribus.cpp	Tue May 13 16:07:27 2003
+diff -Naur scribus-0.9.10.orig/scribus/scribus.cpp scribus-0.9.10/scribus/scribus.cpp
+--- scribus-0.9.10.orig/scribus/scribus.cpp	Sat Apr 19 12:09:44 2003
++++ scribus-0.9.10/scribus/scribus.cpp	Tue May 13 16:07:27 2003
 @@ -2877,7 +2877,7 @@
  void ScribusApp::slotHelpAbout()
  {
@@ -64,9 +64,9 @@ diff -Naur scribus-0.9.9.orig/scribus/scribus.cpp scribus-0.9.9/scribus/scribus.
  	typedef QString (*sdem0)();
  	typedef int (*sdem1)();
  	typedef void (*sdem2)(QWidget *d, ScribusApp *plug);
-diff -Naur scribus-0.9.9.orig/scribus/icc34.h scribus-0.9.9/scribus/icc34.h
---- scribus-0.9.9.orig/scribus/icc34.h	Sun Mar  2 13:41:48 2003
-+++ scribus-0.9.9/scribus/icc34.h	Wed May 14 10:26:21 2003
+diff -Naur scribus-0.9.10.orig/scribus/icc34.h scribus-0.9.10/scribus/icc34.h
+--- scribus-0.9.10.orig/scribus/icc34.h	Sun Mar  2 13:41:48 2003
++++ scribus-0.9.10/scribus/icc34.h	Wed May 14 10:26:21 2003
 @@ -180,10 +180,10 @@
  typedef int32_t       icSignature; 
  
@@ -91,9 +91,9 @@ diff -Naur scribus-0.9.9.orig/scribus/icc34.h scribus-0.9.9/scribus/icc34.h
  
  #else /* default definitions */
  
-diff -Naur scribus-0.9.9.orig/scribus/scfonts_ttf.cpp scribus-0.9.9/scribus/scfonts_ttf.cpp
---- scribus-0.9.9.orig/scribus/scfonts_ttf.cpp	Fri Apr 11 23:11:08 2003
-+++ scribus-0.9.9/scribus/scfonts_ttf.cpp	Wed May 14 10:25:46 2003
+diff -Naur scribus-0.9.10.orig/scribus/scfonts_ttf.cpp scribus-0.9.10/scribus/scfonts_ttf.cpp
+--- scribus-0.9.10.orig/scribus/scfonts_ttf.cpp	Fri Apr 11 23:11:08 2003
++++ scribus-0.9.10/scribus/scfonts_ttf.cpp	Wed May 14 10:25:46 2003
 @@ -22,7 +22,7 @@
  #endif
  // #define doPost
@@ -196,9 +196,9 @@ diff -Naur scribus-0.9.9.orig/scribus/scfonts_ttf.cpp scribus-0.9.9/scribus/scfo
  		for(int i=0;i<idarraylength;++i)
  			idarray[i]=readBEUInt16();
  		if(error)
-diff -Naur scribus-0.9.9.orig/scribus/scfonts_ttftypes.h scribus-0.9.9/scribus/scfonts_ttftypes.h
---- scribus-0.9.9.orig/scribus/scfonts_ttftypes.h	Sun Mar  2 13:40:52 2003
-+++ scribus-0.9.9/scribus/scfonts_ttftypes.h	Wed May 14 10:26:41 2003
+diff -Naur scribus-0.9.10.orig/scribus/scfonts_ttftypes.h scribus-0.9.10/scribus/scfonts_ttftypes.h
+--- scribus-0.9.10.orig/scribus/scfonts_ttftypes.h	Sun Mar  2 13:40:52 2003
++++ scribus-0.9.10/scribus/scfonts_ttftypes.h	Wed May 14 10:26:41 2003
 @@ -10,7 +10,7 @@
  struct fxp16_16_t
  {
