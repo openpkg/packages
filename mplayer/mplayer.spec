@@ -122,7 +122,7 @@ AutoReqProv:  no
                 ARCH_LIB=`grep '^ARCH_LIB' config.mak | \
                     sed -e 's;^ARCH_LIB[ \t]*=[ \t]*\(.*\)-pthread[^s]\(.*\);\1 -pthreads \2 -ldl -lrt;'`
             fi
-        ;;
+            ;;
     esac
 
     #   build programs
@@ -160,16 +160,20 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/mplayer.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/mencoder.1
 
-    #   install codecs configuration
+    #   install configuration files
     %{l_shtool} install -c -m 644 \
-        etc/codecs.conf \
+        -e 's;^\([a-z]\);# \1;' \
+        etc/example.conf \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/mplayer/mplayer.conf
+    %{l_shtool} install -c -m 644 \
+        etc/codecs.conf etc/input.conf etc/menu.conf \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mplayer/
 
 %if "%{with_gui}" == "yes"
     #   install a default skin
-    (  cd $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/Skin
-       %{l_bzip2} -dc %{SOURCE Blue-%{V_blue}.tar.bz2} | %{l_tar} -xvf -
-       %{l_shtool} mkln -s -f Blue default
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/Skin
+      %{l_bzip2} -dc %{SOURCE Blue-%{V_blue}.tar.bz2} | %{l_tar} -xvf -
+      %{l_shtool} mkln -s -f Blue default
     )
 %endif
 
