@@ -23,15 +23,19 @@
 ##  SUCH DAMAGE.
 ##
 
-# TODO:
-# 1 User, group ids in %files must be reviewed
-# 2 default config files use 8.11.6 options
-
-#   build options
-%{!?with_tls:                %define  with_tls               yes}
-%{!?with_sasl:               %define  with_sasl               no}
-%{!?with_milter:             %define  with_milter             no}
-%{!?with_ldap:               %define  with_ldap               no}
+#   package options
+%ifndef with_tls
+%define with_tls      no
+%endif
+%ifndef with_sasl
+%define with_sasl     no
+%endif
+%ifndef with_milter
+%define with_milter   no
+%endif
+%ifndef with_ldap
+%define with_ldap     no
+%endif
 
 #   package information
 Name:         sendmail
@@ -42,8 +46,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
-Version:      8.12.6
-Release:      20021211
+Version:      8.12.7
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{version}.tar.gz
@@ -51,16 +55,11 @@ Source1:      etc.sendmail.tar
 Source2:      cf.tar
 Source3:      fsl.sendmail
 Source4:      rc.sendmail
-Patch0:       http://www.sendmail.org/patches/smrsh-20020924.patch
-Patch1:       http://www.sendmail.org/patches/proto.m4.8.649.2.13
-Patch2:       http://www.sendmail.org/~ca/email/patches/recipient.c.8.330.2.1
-Patch3:       http://www.sendmail.org/~ca/email/patches/proto.m4.8.646
-Patch4:       sendmail-db4.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg, m4, fsl, tar, gcc, make, db
+BuildPreReq:  OpenPKG, openpkg, m4, fsl, tar, gcc, make, db >= 4.1.25
 PreReq:       OpenPKG, openpkg, m4, fsl, make, perl
 %if "%{with_tls}" == "yes"
 BuildPreReq:  openssl
@@ -77,33 +76,21 @@ Provides:     MTA
 Conflicts:    ssmtp, exim, postfix
 
 %description
-    Sendmail is the most popular Mail Transfer Agent (MTA). This copy contains
-    features specific to the OpenPKG distribution including fsl(3) logging
-    rather than syslog(3) and STARTTLS support by default.
+    Sendmail is the most popular Mail Transfer Agent (MTA). This copy
+    contains features specific to the OpenPKG distribution including
+    fsl(3) logging rather than syslog(3) and optional STARTTLS,
+    SMTPAUTH, Milter and LDAP support.
 
     Options:
-    --define 'with_tls                  %{with_tls}'
-    --define 'with_sasl                 %{with_sasl}'
-    --define 'with_milter               %{with_milter}'
-    --define 'with_ldap                 %{with_ldap}'
+    --define 'with_tls    %{with_tls}'
+    --define 'with_sasl   %{with_sasl}'
+    --define 'with_milter %{with_milter}'
+    --define 'with_ldap   %{with_ldap}'
 
 %prep
     #   unpack standard tarballs
     %setup0 -q -c
     %setup1 -q -T -D -a 1
-    ( cd sendmail-%{version}/smrsh
-      %patch0 -p0
-    )
-    ( cd sendmail-%{version}/cf/m4
-      %patch1 -p0
-    )
-    ( cd sendmail-%{version}/sendmail
-      %patch2 -p0
-    )
-    ( cd sendmail-%{version}/cf/m4
-      %patch3 -p0
-    )
-    %patch4 -p0
 
     #   add own M4 stuff to Sendmail configuration set
     ( cd sendmail-%{version}
