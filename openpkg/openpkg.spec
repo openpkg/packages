@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040923
+%define       V_openpkg  20040924
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -530,6 +530,9 @@ Provides:     OpenPKG
          -e 's;cppglue\.cxx;;g' \
          -e '/^CXX = /s;@CXX@;@CC@;g' \
          Makefile.in
+      %{l_shtool} subst \
+          -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+          configure
     ) || exit $?
 
     #   display verbosity header
