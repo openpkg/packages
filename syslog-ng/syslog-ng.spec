@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_sl_major 1.6
-%define       V_sl_minor 3
+%define       V_sl_minor 4
 %define       V_ol_major 0.3
 %define       V_ol_minor 13
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20040510
+Release:      20040515
 
 #   list of sources
 Source0:      http://www.balabit.com/downloads/syslog-ng/%{V_sl_major}/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz
