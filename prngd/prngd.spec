@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Security
 License:      PD
-Version:      0.9.28
-Release:      20040706
+Version:      0.9.29
+Release:      20040712
 
 #   package options
 %option       with_fsl  yes
