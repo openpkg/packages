@@ -23,13 +23,17 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: requires docbook catalogs to be fixed for building
+#   FIXME: rse: requires external "getopt" or has to be converted to Bash internal "getopts"
+#   FIXME: rse: requires "tetex" package under runtime for DVI,PS,PDF
+
 #   package information
 Name:         xmlto
-Summary:      DocBook and XSL-FO converter
+Summary:      XML/DocBook and XML/XSL-FO Converter
 URL:          http://cyberelk.net/tim/xmlto/
 Vendor:       Tim Waugh
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        SGML
 License:      GPL
 Version:      0.0.13
@@ -47,10 +51,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    xmlto converts an XML file (DocBook or XSL-FO) into a specified
-    format (PS, PDF, HTML, man, ASCII, XSL-FO, etc.) by applying
-    an appropriate XSL-T stylesheet and then performing whatever
-    post-processing is necessary.
+    xmlto converts an XML input format (DocBook or XSL-FO) into a
+    specified output format (PS, PDF, HTML, man, ASCII, XSL-FO, etc.)
+    by applying an appropriate XSL-T stylesheet and then performing
+    whatever post-processing is necessary.
 
 %prep
     %setup -q
@@ -60,6 +64,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/usr/bin/\([a-z]*\);`which \1`;g' \
         format/docbook/txt
+    %{l_shtool} subst \
+        -e 's;bash ;$(BASH) ;g' \
+        Makefile.in
 
 %build
     CC="%{l_cc}" \
