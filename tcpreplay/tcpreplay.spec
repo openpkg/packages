@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD-style
-Version:      1.4.2
-Release:      20030525
+Version:      1.4.3
+Release:      20030601
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
