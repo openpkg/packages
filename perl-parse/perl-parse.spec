@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030627
-Release:      20030627
+Version:      20030722
+Release:      20030722
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
@@ -76,7 +76,6 @@ AutoReqProv:  no
     - Parse::RecDescent::Deparse (%{V_parse_recdescent_deparse})
     - Parse::RecDescent::Consumer (%{V_parse_recdescent_consumer})
     - Parse::Yapp (%{V_parse_yapp})
-    - Parse::Nibbler (%{V_parse_nibbler})
     - Parse::Earley (%{V_parse_earley})
     - ParseLex (%{V_parse_lex})
 
