@@ -33,24 +33,26 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      2.1.23
-Release:      20031114
+Release:      20031115
 
 #   package options
 %option       with_fsl  yes
 %option       with_sasl no
+%option       with_perl no
 
 #   list of sources
 Source0:      ftp://ftp.openldap.org/pub/openldap/openldap-release/openldap-%{version}.tgz
 Source1:      rc.openldap
 Source2:      fsl.openldap
+Patch0:       openldap.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc
 PreReq:       OpenPKG, openpkg >= 20030718
-BuildPreReq:  openssl, db >= 4.1.24
-PreReq:       openssl, db >= 4.1.24
+BuildPreReq:  readline, openssl, db >= 4.1.24
+PreReq:       readline, openssl, db >= 4.1.24
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -71,14 +73,18 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
-    #   make sure our Berkeley-DB is picked up first
+    #   configure toolkit
+    #   (1. use hard-links)
+    #   (2. make sure our Berkeley-DB is picked up first)
     %{l_shtool} subst \
+        -e 's;ln -s;ln;g' \
         -e 's;-ldb41;-ldb;g' \
         configure
 %if "%{with_sasl}" == "yes"
-    #   hard-code configure to use SASL2 library
+    #   (3. hard-code configure to use SASL2 library)
     %{l_shtool} subst \
         -e '4s/.*/ac_cv_lib_sasl2_sasl_client_init=yes/' \
         configure
@@ -92,13 +98,13 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --libexecdir=%{l_prefix}/libexec/openldap \
         --localstatedir=%{l_prefix}/var/openldap \
-        --enable-ldbm \
-        --with-ldbm-api=berkeley \
-        --with-ldbm-module=static \
-        --with-ldbm-type=btree \
+        --enable-syslog \
+        --with-readline \
+        --with-tls \
 %if "%{with_sasl}" == "yes"
         --with-cyrus-sasl \
         --enable-spasswd \
@@ -106,24 +112,54 @@ AutoReqProv:  no
         --without-cyrus-sasl \
         --disable-spasswd \
 %endif
-        --enable-slurpd \
-        --disable-shared
+        --disable-dynamic \
+        --disable-shared \
+        --enable-modules \
+        --enable-rewrite \
+        --enable-ldbm \
+        --with-ldbm-module=static \
+        --with-ldbm-api=berkeley \
+        --with-ldbm-type=btree \
+        --enable-bdb \
+        --with-bdb-module=static \
+        --enable-ldap \
+        --with-ldap-module=static \
+        --enable-meta \
+        --with-meta-module=static \
+        --enable-monitor \
+        --with-monitor-module=static \
+        --enable-dnssrv \
+        --with-dnssrv-module=static \
+        --enable-null \
+        --with-null-module=static \
+        --enable-shell \
+        --with-shell-module=static \
+%if "%{with_perl}" == "yes"
+        --enable-perl \
+        --with-perl-module=static \
+%endif
+        --enable-slurpd
+
+    #   build toolkit
     %{l_make} %{l_mflags}
 
 %install
+    #   install toolkit
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/openldap
     %{l_make} %{l_mflags} install DESTDIR="$RPM_BUILD_ROOT"
+
+    #   post adjustment: remove extra files
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*.default
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*/*.default
 
-    #   remove CVS information from config file
+    #   post adjustment: remove CVS information from config file
     %{l_shtool} subst \
         -e '/\$OpenLDAP: .*slapd\.conf,v/d' \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/slapd.conf
 
-    #   remove fsl dependency from libtool files
+    #   post adjustment: remove OSSP fsl dependency from libtool files
     %{l_shtool} subst \
         -e 's;-lfsl *;;' \
         $RPM_BUILD_ROOT%{l_prefix}/lib/*.la

@@ -13,7 +13,7 @@ Index: servers/slapd/slapd.conf
 +#######################################################################
 +
 +# master server configuration
-+#replogfile      %LOCALSTATEDIR%/replog
++#replogfile      %LOCALSTATEDIR%/openldap-slurp
 +#replica-pidfile %LOCALSTATEDIR%/slurpd.pid
 +#replica         host=slave.example.com:389
 +#                binddn="cn=admin,dc=example,dc=org"
@@ -23,3 +23,18 @@ Index: servers/slapd/slapd.conf
 +#updatedn        "cn=admin,dc=example,dc=org"
 +#updateref       ldap://master.example.org
 +
+Index: configure
+--- configure.orig	2003-11-15 15:39:31.000000000 +0100
++++ configure	2003-11-15 15:44:31.000000000 +0100
+@@ -7809,9 +7809,9 @@
+ 	else
+ 		PERL_CPPFLAGS="`$PERLBIN -MExtUtils::Embed -e ccopts`"
+ 		if test x"$ol_with_perl_module" = "xstatic" ; then
+-			SLAPD_PERL_LDFLAGS="`$PERLBIN -MExtUtils::Embed -e ldopts|sed -e s/-lc//`"
++			SLAPD_PERL_LDFLAGS="`$PERLBIN -MExtUtils::Embed -e ldopts|sed -e 's/-lc$//' -e 's/-lc / /'`"
+ 		else
+-			MOD_PERL_LDFLAGS="`$PERLBIN -MExtUtils::Embed -e ldopts|sed -e s/-lc//`"
++			MOD_PERL_LDFLAGS="`$PERLBIN -MExtUtils::Embed -e ldopts|sed -e 's/-lc$//' -e 's/-lc / /'`"
+ 		fi
+ 				ol_link_perl=yes
+ 	fi
