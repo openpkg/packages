@@ -21,7 +21,7 @@
     mysql3_log_update=@l_prefix@/var/mysql/update.log
 
 %start -p 200 -u @l_rusr@
-    opServiceEnabled mysql || exit 0
+    opServiceEnabled mysql3 || exit 0
     cd @l_prefix@
     @l_prefix@/bin/safe_mysqld >/dev/null 2>&1 \
         --mysqld=@l_mysqld@ \
@@ -29,13 +29,13 @@
         --err-log="$mysql3_log_err" &
 
 %stop -p 200 -u @l_rusr@
-    opServiceEnabled mysql || exit 0
+    opServiceEnabled mysql3 || exit 0
     @l_prefix@/bin/mysqladmin \
         --defaults-extra-file=${mysql3_pwd_file} \
         shutdown
 
 %restart -u @l_rusr@
-    opServiceEnabled mysql || exit 0
+    opServiceEnabled mysql3 || exit 0
     cd @l_prefix@
     @l_prefix@/bin/mysqladmin \
         --defaults-extra-file=${mysql3_pwd_file} \
@@ -46,7 +46,7 @@
         --err-log="$mysql3_log_err" &
 
 %daily -u @l_rusr@
-    opServiceEnabled mysql || exit 0
+    opServiceEnabled mysql3 || exit 0
     shtool rotate -f \
         -n${mysql3_log_numfiles} -s${mysql3_log_minsize} -d \
         -z${mysql3_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

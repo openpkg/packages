@@ -31,31 +31,27 @@
     proftpd_xfer_complevel="9"
 
 %start -p 200 -u @l_susr@
-    if opServiceEnabled proftpd; then
-        @l_prefix@/sbin/proftpd
-    fi
+    opServiceEnabled proftpd || exit 0
+    @l_prefix@/sbin/proftpd
 
 %stop -p 200 -u @l_susr@
-    if opServiceEnabled proftpd; then
-        if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
-            kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
-        fi
+    opServiceEnabled proftpd || exit 0
+    if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
     fi
 
 %restart -u @l_susr@
-    if opServiceEnabled proftpd; then
-        if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
-            kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
-            sleep 2
-        fi
-        @l_prefix@/sbin/proftpd
+    opServiceEnabled proftpd || exit 0
+    if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
+        sleep 2
     fi
+    @l_prefix@/sbin/proftpd
 
 %reload -u @l_susr@
-    if opServiceEnabled proftpd; then
-        if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
-            kill -HUP `cat @l_prefix@/var/proftpd/proftpd.pid`
-        fi
+    opServiceEnabled proftpd || exit 0
+    if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
+        kill -HUP `cat @l_prefix@/var/proftpd/proftpd.pid`
     fi
 
 %daily -u @l_susr@

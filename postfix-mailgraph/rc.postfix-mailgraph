@@ -7,15 +7,13 @@
     postfix_mailgraph_enable="yes"
 
 %start -p 100 -u @l_susr@
-    if opServiceEnabled postfix_mailgraph; then
-        @l_prefix@/sbin/mailgraph --daemon
-    fi
+    opServiceEnabled postfix_mailgraph || exit 0
+    @l_prefix@/sbin/mailgraph --daemon
 
 %stop -p 200 -u @l_susr@
-    if opServiceEnabled postfix_mailgraph; then
-        if [ -f @l_prefix@/var/postfix-mailgraph/run/mailgraph.pid ]; then
-            kill -TERM `cat @l_prefix@/var/postfix-mailgraph/run/mailgraph.pid` >/dev/null 2>&1 || true
-            sleep 2
-        fi
+    opServiceEnabled postfix_mailgraph || exit 0
+    if [ -f @l_prefix@/var/postfix-mailgraph/run/mailgraph.pid ]; then
+        kill -TERM `cat @l_prefix@/var/postfix-mailgraph/run/mailgraph.pid` >/dev/null 2>&1 || true
+        sleep 2
     fi
 

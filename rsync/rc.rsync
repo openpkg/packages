@@ -17,37 +17,33 @@
     rsync_pidfile="@l_prefix@/var/rsync/rsync.pid"
 
 %start -p 200 -u @l_susr@
-    if opServiceEnabled rsync; then
-        nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags \
-             --daemon --config=$rsync_cfgfile
-    fi
+    opServiceEnabled rsync || exit 0
+    nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags \
+         --daemon --config=$rsync_cfgfile
 
 %stop -p 200 -u @l_susr@
-    if opServiceEnabled rsync; then
-        if [ -f $rsync_pidfile ]; then
-            kill -TERM `cat $rsync_pidfile`
-        fi
+    opServiceEnabled rsync || exit 0
+    if [ -f $rsync_pidfile ]; then
+        kill -TERM `cat $rsync_pidfile`
     fi
 
 %restart -u @l_susr@
-    if opServiceEnabled rsync; then
-        if [ -f $rsync_pidfile ]; then
-            kill -TERM `cat $rsync_pidfile`
-            sleep 2
-        fi
-        nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags \
-             --daemon --config=$rsync_cfgfile
+    opServiceEnabled rsync || exit 0
+    if [ -f $rsync_pidfile ]; then
+        kill -TERM `cat $rsync_pidfile`
+        sleep 2
     fi
+    nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags \
+         --daemon --config=$rsync_cfgfile
 
 %daily -u @l_susr@
-    if opServiceEnabled rsync; then
-        shtool rotate -f \
-            -n ${rsync_log_numfiles} -s ${rsync_log_minsize} \
-            -d -z ${rsync_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
-            -E "test -f $rsync_pidfile && kill -TERM \`cat $rsync_pidfile\`; sleep 2; \
-                nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags --daemon --config=$rsync_cfgfile" \
-            $rsync_logfile
-    fi
+    opServiceEnabled rsync || exit 0
+    shtool rotate -f \
+        -n ${rsync_log_numfiles} -s ${rsync_log_minsize} \
+        -d -z ${rsync_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
+        -E "test -f $rsync_pidfile && kill -TERM \`cat $rsync_pidfile\`; sleep 2; \
+            nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags --daemon --config=$rsync_cfgfile" \
+        $rsync_logfile
 
 %env
     if opServiceEnabled rsync; then

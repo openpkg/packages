@@ -3,9 +3,14 @@
 ##  rc.less -- Run-Commands
 ##
 
+%config
+    less_enable="yes"
+
 %env
-    PAGER="@l_prefix@/bin/less -E -r"
-    export PAGER
-    LESSOPEN="|@l_prefix@/bin/lesspipe %s"
-    export LESSOPEN
+    if opServiceEnabled less; then
+        PAGER="@l_prefix@/bin/less -E -r"
+        export PAGER
+        LESSOPEN="|@l_prefix@/bin/lesspipe %s"
+        export LESSOPEN
+    fi
 

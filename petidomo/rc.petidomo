@@ -4,6 +4,7 @@
 ##
 
 %config
+    petidomo_enable="yes"
     petidomo_log_prolog="true"
     petidomo_log_epilog="true"
     petidomo_log_numfiles="10"

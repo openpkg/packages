@@ -4,10 +4,10 @@
 ##
 
 %config
-    cvs_pserverd_enable="no"
-    cvs_pserverd_gflags=""
-    cvs_pserverd_lflags=""
-    cvs_pserverd_listen="127.0.0.1:2401"
+    cvs_enable="no"
+    cvs_gflags=""
+    cvs_lflags=""
+    cvs_listen="127.0.0.1:2401"
     cvs_log_prolog="true"
     cvs_log_epilog="true"
     cvs_log_numfiles="10"
@@ -18,21 +18,19 @@
     cvs_pserverd_pidfile="@l_prefix@/var/cvs/pserverd.pid"
 
 %start -p 200 -u @l_susr@
-    if opServiceEnabled cvs_pserverd; then
-        rm -f $cvs_pserverd_pidfile >/dev/null 2>&1 || true
-        @l_prefix@/bin/cvs -f $cvs_pserverd_gflags \
-            pserverd -d -p $cvs_pserverd_pidfile \
-                     -l $cvs_pserverd_listen $cvs_pserverd_lflags
-    fi
+    opServiceEnabled cvs || exit 0
+    rm -f $cvs_pserverd_pidfile >/dev/null 2>&1 || true
+    @l_prefix@/bin/cvs -f $cvs_gflags \
+        pserverd -d -p $cvs_pserverd_pidfile \
+        -l $cvs_listen $cvs_lflags
 
 %stop -p 200 -u @l_susr@
-    if opServiceEnabled cvs_pserverd; then
-        if [ -f $cvs_pserverd_pidfile ]; then
-            kill -TERM `cat $cvs_pserverd_pidfile` >/dev/null 2>&1 || true
-            sleep 2
-            kill -KILL `cat $cvs_pserverd_pidfile` >/dev/null 2>&1 || true
-            rm -f $cvs_pserverd_pidfile >/dev/null 2>&1 || true
-        fi
+    opServiceEnabled cvs || exit 0
+    if [ -f $cvs_pserverd_pidfile ]; then
+        kill -TERM `cat $cvs_pserverd_pidfile` >/dev/null 2>&1 || true
+        sleep 2
+        kill -KILL `cat $cvs_pserverd_pidfile` >/dev/null 2>&1 || true
+        rm -f $cvs_pserverd_pidfile >/dev/null 2>&1 || true
     fi
 
 %daily -u @l_susr@

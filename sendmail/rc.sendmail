@@ -73,17 +73,21 @@
     }
 
 %start -p 200 -u @l_susr@
+    opServiceEnabled sendmail || exit 0
     sendmail_start
 
 %stop -p 200 -u @l_susr@
+    opServiceEnabled sendmail || exit 0
     sendmail_signal TERM KILL
 
 %restart -u @l_susr@
+    opServiceEnabled sendmail || exit 0
     sendmail_signal TERM KILL
     sleep 2
     sendmail_start
 
 %reload -u @l_susr@
+    opServiceEnabled sendmail || exit 0
     #   sendmail does not like SIGHUP on queue-only processes,
     #   so we have to perform actually a restart...
     sendmail_signal TERM KILL
@@ -91,29 +95,28 @@
     sendmail_start
 
 %daily -u @l_susr@
-    if opServiceEnabled sendmail; then
-        opTmpDirGen sendmail
-        opTmpDirFile sendmail hint hintfile
-        prolog="true"
-        if [ ".$sendmail_log_prolog" != . ]; then
-            prolog="$prolog; $sendmail_log_prolog"
-        fi
-        epilog="echo 'epilog' >$hintfile"
-        if [ ".$sendmail_log_epilog" != . ]; then
-            epilog="$epilog; $sendmail_log_epilog"
-        fi
-        shtool rotate -f \
-            -n${sendmail_log_numfiles} -s${sendmail_log_minsize} \
-            -d -z${sendmail_log_complevel} \
-            -o@l_musr@ -g@l_mgrp@ -m644 \
-            -P "$prolog" \
-            -E "$epilog" \
-            @l_prefix@/var/sendmail/sendmail.log
-        if [ ".`cat $hintfile`" = ".epilog" ]; then
-            sendmail_signal TERM KILL
-            sleep 2
-            sendmail_start
-        fi
-        opTmpDirDel sendmail
+    opServiceEnabled sendmail || exit 0
+    opTmpDirGen sendmail
+    opTmpDirFile sendmail hint hintfile
+    prolog="true"
+    if [ ".$sendmail_log_prolog" != . ]; then
+        prolog="$prolog; $sendmail_log_prolog"
     fi
+    epilog="echo 'epilog' >$hintfile"
+    if [ ".$sendmail_log_epilog" != . ]; then
+        epilog="$epilog; $sendmail_log_epilog"
+    fi
+    shtool rotate -f \
+        -n${sendmail_log_numfiles} -s${sendmail_log_minsize} \
+        -d -z${sendmail_log_complevel} \
+        -o@l_musr@ -g@l_mgrp@ -m644 \
+        -P "$prolog" \
+        -E "$epilog" \
+        @l_prefix@/var/sendmail/sendmail.log
+    if [ ".`cat $hintfile`" = ".epilog" ]; then
+        sendmail_signal TERM KILL
+        sleep 2
+        sendmail_start
+    fi
+    opTmpDirDel sendmail
 

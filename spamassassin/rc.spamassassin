@@ -18,20 +18,18 @@
     spamassassin_pidfile="@l_prefix@/var/spamassassin/spamassassin.pid"
 
 %start -p 100 -u @l_susr@
-    if opServiceEnabled spamassassin; then
-        @l_prefix@/bin/spamd \
-            --daemonize \
-            --pidfile="${spamassassin_pidfile}" \
-            --listen-ip="${spamassassin_iface}" \
-            --port="${spamassassin_port}" \
-            --local
-    fi
+    opServiceEnabled spamassassin || exit 0
+    @l_prefix@/bin/spamd \
+        --daemonize \
+        --pidfile="${spamassassin_pidfile}" \
+        --listen-ip="${spamassassin_iface}" \
+        --port="${spamassassin_port}" \
+        --local
 
 %stop -p 200 -u @l_susr@
-    if opServiceEnabled spamassassin; then
-        if [ -f "${spamassassin_pidfile}" ] ;then
-            kill -TERM `cat "${spamassassin_pidfile}"`
-        fi
+    opServiceEnabled spamassassin || exit 0
+    if [ -f "${spamassassin_pidfile}" ] ;then
+        kill -TERM `cat "${spamassassin_pidfile}"`
     fi
 
 %daily -u @l_susr@

@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20030708
+Release:      20030709
 
 #   optional support for applying the RSE patches
 %option       with_fsl                      yes

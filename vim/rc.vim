@@ -4,8 +4,10 @@
 ##
 
 %env
-    EDITOR="@l_prefix@/bin/vim"
-    export EDITOR
-    VISUAL="@l_prefix@/bin/vim"
-    export VISUAL
+    if opServiceEnabled vim; then
+        EDITOR="@l_prefix@/bin/vim"
+        export EDITOR
+        VISUAL="@l_prefix@/bin/vim"
+        export VISUAL
+    fi
 

@@ -15,19 +15,17 @@
     sysmon_pidfile="@l_prefix@/var/sysmon/sysmon.pid"
 
 %start -p 200 -u @l_susr@
-    if opServiceEnabled sysmon; then
-        opTmpDirGen sysmon
-        opTmpDirFile sysmon log logfile
-        @l_prefix@/sbin/sysmond -q -f @l_prefix@/etc/sysmon/sysmon.conf >$logfile 2>&1
-        grep "pid" $logfile | sed -e 's;^.*pid \([0-9]*\).*$;\1;' >$sysmon_pidfile
-        opTmpDirDel sysmon
-    fi
+    opServiceEnabled sysmon || exit 0
+    opTmpDirGen sysmon
+    opTmpDirFile sysmon log logfile
+    @l_prefix@/sbin/sysmond -q -f @l_prefix@/etc/sysmon/sysmon.conf >$logfile 2>&1
+    grep "pid" $logfile | sed -e 's;^.*pid \([0-9]*\).*$;\1;' >$sysmon_pidfile
+    opTmpDirDel sysmon
 
 %stop -p 200 -u @l_susr@
-    if opServiceEnabled sysmon; then
-        if [ -f $sysmon_pidfile ]; then
-            kill -TERM `cat $sysmon_pidfile`
-        fi
+    opServiceEnabled sysmon || exit 0
+    if [ -f $sysmon_pidfile ]; then
+        kill -TERM `cat $sysmon_pidfile`
     fi
 
 %daily -u @l_susr@

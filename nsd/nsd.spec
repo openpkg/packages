@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        DNS
 License:      GPL
 Version:      1.1.0
-Release:      20030708
+Release:      20030709
 
 #   package option
 %option       with_fsl  yes

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.1.0
-Release:      20030708
+Release:      20030709
 
 #   package options
 %option       with_fsl  yes

@@ -12,19 +12,16 @@
     nsd_log_complevel="9"
 
 %start -p 100 -u @l_susr@
-    if opServiceEnabled nsd; then
-        @l_prefix@/sbin/nsdc start
-    fi
+    opServiceEnabled nsd || exit 0
+    @l_prefix@/sbin/nsdc start
 
 %stop -p 200 -u @l_susr@
-    if opServiceEnabled nsd; then
-        @l_prefix@/sbin/nsdc stop
-    fi
+    opServiceEnabled nsd || exit 0
+    @l_prefix@/sbin/nsdc stop
 
 %reload -p 200 -u @l_susr@
-    if opServiceEnabled nsd; then
-        @l_prefix@/sbin/nsdc reload
-    fi
+    opServiceEnabled nsd || exit 0
+    @l_prefix@/sbin/nsdc reload
 
 %daily -u @l_rusr@
     opServiceEnabled nsd || exit 0

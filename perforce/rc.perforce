@@ -11,23 +11,21 @@
     perforce_logfile="@l_prefix@/var/perforce/p4d.log"
 
 %start -p 100 -u @l_susr@
-    if opServiceEnabled perforce; then
-        cmd="@l_prefix@/sbin/p4d"
-        cmd="$cmd -q -d -z"
-        cmd="$cmd -p ${perforce_port}"
-        cmd="$cmd -r ${perforce_rootdir}"
-        cmd="$cmd -J ${perforce_journal}"
-        cmd="$cmd -L ${perforce_logfile}"
-        umask 077
-        su @l_rusr@ -c "nohup $cmd </dev/null >/dev/null 2>&1 &"
-    fi
+    opServiceEnabled perforce || exit 0
+    cmd="@l_prefix@/sbin/p4d"
+    cmd="$cmd -q -d -z"
+    cmd="$cmd -p ${perforce_port}"
+    cmd="$cmd -r ${perforce_rootdir}"
+    cmd="$cmd -J ${perforce_journal}"
+    cmd="$cmd -L ${perforce_logfile}"
+    umask 077
+    su @l_rusr@ -c "nohup $cmd </dev/null >/dev/null 2>&1 &"
 
 %stop -p 200 -u @l_susr@
-    if opServiceEnabled perforce; then
-        cmd="@l_prefix@/bin/p4"
-        cmd="$cmd -p ${perforce_port}"
-        cmd="$cmd admin stop"
-        umask 077
-        su @l_rusr@ -c "$cmd"
-    fi
+    opServiceEnabled perforce || exit 0
+    cmd="@l_prefix@/bin/p4"
+    cmd="$cmd -p ${perforce_port}"
+    cmd="$cmd admin stop"
+    umask 077
+    su @l_rusr@ -c "$cmd"
 
