@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.11
-Release:      20050205
+Release:      20050301
 
 #   package options
 %option       with_pam  no
@@ -88,6 +88,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e '/WINBINDD_SOCKET_DIR/s;/tmp/\.winbindd;%{l_prefix}/var/samba/tmp/\.winbindd;' \
+        source/nsswitch/winbindd_nss.h
 
 %build
     cd source
@@ -142,6 +145,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/samba \
         $RPM_BUILD_ROOT%{l_prefix}/var/samba/spool \
         $RPM_BUILD_ROOT%{l_prefix}/var/samba/netlogon \
+        $RPM_BUILD_ROOT%{l_prefix}/var/samba/tmp \
         $RPM_BUILD_ROOT%{l_prefix}/var/samba/profiles
     ( cd source
       %{l_make} %{l_mflags} \
