@@ -40,8 +40,8 @@ Source0:      http://www.idaemons.org/distfiles/cvsweb-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011023.0
-PreReq:       OpenPKG, openpkg >= 20011023.0, rcs, perl, cvs, gzip, tar, infozip
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, rcs, perl, cvs, gzip, tar, infozip
 AutoReq:      no
 AutoReqProv:  no
 

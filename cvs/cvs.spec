@@ -48,8 +48,8 @@ Source3:      http://www.red-bean.com/cvs2cl/cvs2cl.pl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011023.0, perl, patch
-PreReq:       OpenPKG, openpkg >= 20011023.0, perl, patch
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, perl, patch
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, perl, patch
 AutoReq:      no
 AutoReqProv:  no
 

@@ -40,8 +40,8 @@ Source0:      http://downloads.laffeycomputer.com/current_builds/whatmask/whatma
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011023.0, gcc, make
-PreReq:       OpenPKG, openpkg >= 20011023.0
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, gcc, make
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
 AutoReq:      no
 AutoReqProv:  no
 

@@ -73,8 +73,8 @@ Patch24:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.025
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011022.0
-PreReq:       OpenPKG, openpkg >= 0.9-20011022.0
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
 AutoReq:      no
 AutoReqProv:  no
 

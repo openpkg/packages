@@ -40,8 +40,8 @@ Source0:      http://prdownloads.sourceforge.net/grepmail/grepmail-%{version}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011022.0, perl
-PreReq:       OpenPKG, openpkg >= 0.9-20011022.0, perl
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, perl
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, perl
 AutoReq:      no
 AutoReqProv:  no
 

@@ -40,8 +40,8 @@ Source0:      http://omnibus.ruf.uni-freiburg.de/~gritter/archive/nail/nail-%{ve
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011023.0, MTA
-PreReq:       OpenPKG, openpkg >= 20011023.0, MTA
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, MTA
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, MTA
 AutoReq:      no
 AutoReqProv:  no
 

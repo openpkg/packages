@@ -40,8 +40,8 @@ Source0:      ftp://ei5nazha.yz.yamagata-u.ac.jp/w3m/w3m-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011023.0, ncurses, openssl, make
-PreReq:       OpenPKG, openpkg >= 20011023.0, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, ncurses, openssl, make
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, ncurses
 AutoReq:      no
 AutoReqProv:  no
 

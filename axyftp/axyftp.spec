@@ -40,8 +40,8 @@ Source0:      ftp://ftp.wxftp.seul.org/pub/wxftp/%{version}/axyftp-%{version}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011023.0, gtk
-PreReq:       OpenPKG, openpkg >= 20011023.0, gtk
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, gtk
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, gtk
 AutoReq:      no
 AutoReqProv:  no
 

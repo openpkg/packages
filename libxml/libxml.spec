@@ -40,8 +40,8 @@ Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011023.0, make, zlib, libiconv
-PreReq:       OpenPKG, openpkg >= 20011023.0, zlib, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, make, zlib, libiconv
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, zlib, libiconv
 AutoReq:      no
 AutoReqProv:  no
 

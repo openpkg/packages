@@ -42,8 +42,8 @@ Patch0:       dcron-%{version}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011023.0
-PreReq:       OpenPKG, openpkg >= 20011023.0, MTA, vim
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, MTA, vim
 AutoReq:      no
 AutoReqProv:  no
 

@@ -124,8 +124,8 @@ Source23:     rc.apache
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  openpkg >= 0.9-20011022.0
-PreReq:       openpkg >= 0.9-20011022.0
+BuildPreReq:  openpkg >= 0.9-20011025.0
+PreReq:       openpkg >= 0.9-20011025.0
 %if "%{mod_ssl}" == "yes"
 BuildPreReq:  openssl, mm
 %endif

@@ -53,8 +53,8 @@ Source6:      docbk41.catalog
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011023.0, infozip, sgml
-PreReq:       OpenPKG, openpkg >= 20011023.0, sgml
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, infozip, sgml
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, sgml
 AutoReq:      no
 AutoReqProv:  no
 

@@ -40,8 +40,8 @@ Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011023.0, make, libxml
-PreReq:       OpenPKG, openpkg >= 20011023.0, libxml
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, make, libxml
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, libxml
 AutoReq:      no
 AutoReqProv:  no
 

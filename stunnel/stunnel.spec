@@ -40,8 +40,8 @@ Source0:      http://www.stunnel.org/download/stunnel/src/stunnel-%{version}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011023.0, openssl
-PreReq:       OpenPKG, openpkg >= 20011023.0
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, openssl
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
 AutoReq:      no
 AutoReqProv:  no
 

@@ -45,8 +45,8 @@ Patch0:       autoconf-%{V_old}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011023.0, m4
-PreReq:       OpenPKG, openpkg >= 20011023.0, m4
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, m4
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, m4
 AutoReq:      no
 AutoReqProv:  no
 
