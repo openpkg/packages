@@ -33,10 +33,11 @@ Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      2.8.4
-Release:      20020922
+Release:      20030112
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz
+Patch0:       diffutils.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -51,6 +52,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
