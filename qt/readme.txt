@@ -19,6 +19,12 @@ standard, making it even harder to troubleshoot.
 Fragen:
 Is there a way to tell Qt where to find the freetype includes and libraries during configuration buildtime?
 
+Fragen:
+  Why doesn't DESTDIR work?
+Antwort:
+  Qt uses $INSTALL_ROOT instead, but isn't recursively passed to subsequent
+  make calls so is relatively useless in a spec file.
+
 -------- First problem building with -system-libpng
 
 $ rpm --rebuild qt-3.0.4-20020610.src.rpm
