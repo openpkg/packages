@@ -28,7 +28,7 @@
 %define       V_gtk_perl           0.7009
 %define       V_extutils_depends   0.204
 %define       V_extutils_pkgconfig 1.06
-%define       V_glib               1.071
+%define       V_glib               1.072
 %define       V_gtk2               1.071
 
 #   package information
@@ -42,7 +42,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041130
+Release:      20050110
 
 #   package options
 %option       with_gtk1          yes
