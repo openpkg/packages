@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Archiver
 License:      MIT-style
-Version:      1.01.011
-Release:      20040824
+Version:      1.01.015
+Release:      20040907
 
 #   list of sources
 Source0:      http://people.freebsd.org/~kientzle/libarchive/src/bsdtar-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog bsdtar = {
         version   = %{version}
-        url       = ftp://ftp.bsdtar.org/pub/bsdtar/
+        url       = http://people.freebsd.org/~kientzle/libarchive/src/
         regex     = bsdtar-(__VER__)\.tar\.gz
     }
 
