@@ -141,6 +141,14 @@ case $platform in
                ;;
        esac
        ;;
+    *-hpux* )
+       support=maybe
+       case $platform in
+           *-hpux10.20 )
+               support=yes
+               ;;
+       esac
+       ;;
 esac
 case $support in
     yes   ) support="Congratulations: fully supported" ;;

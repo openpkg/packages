@@ -269,7 +269,7 @@ Provides:     OpenPKG
   
     #   bootstrap GNU make tool
     ( cd make-%{V_make}
-      CC="${l_cc}" ./configure --disable-nls
+      CC="${l_cc}" ./configure --disable-nls --disable-largefile
       ${l_make}
       (mv make ..; ${l_make} clean || true; mv ../make .)
     )
@@ -803,6 +803,11 @@ Provides:     OpenPKG
                     entry="${user}:*:${ugid}:${ugid}:${realname}:${prefix}:${shell}"
                     update="(PATH=\$PATH:/usr/sbin; mkpasswd /etc/passwd)"
                     ;;
+                HP-UX/* )
+                    file=/etc/passwd
+                    entry="${user}:*:${ugid}:${ugid}:${realname}:${prefix}:${shell}"
+                    update=":"
+                    ;;
             esac
             cp $file $file.old
             (grep -v '^+:' $file.old; echo $entry; grep '^+:' $file.old) >$file
@@ -974,6 +979,27 @@ Provides:     OpenPKG
                     )
                 fi
                 ;;
+            HP-UX/* )
+                if [ ! -f /sbin/init.d/${name} ]; then
+                    #   install transfer script
+                    (   echo "#!/bin/sh"
+                        echo "#"
+                        echo "# ${name} -- startup/shutdown transfer script for ${prefix} OpenPKG hierarchy"
+                        echo "#"
+                        echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
+                        echo "case \$1 in"
+                        echo "    start ) exec ${prefix}/etc/rc all start ;;"
+                        echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
+                        echo "esac"
+                    ) >/sbin/init.d/${name}
+                    chmod 755 /sbin/init.d/${name}
+                    #   create corresponding symbolic links
+                    ( cd /sbin
+                      ln -s ../init.d/${name} rc2.d/S900${name}
+                      ln -s ../init.d/${name} rc1.d/K100${name}
+                    )
+                fi
+                ;;
         esac
     fi
 
@@ -997,7 +1023,7 @@ Provides:     OpenPKG
                     ) >>/etc/crontab
                 fi
                 ;;
-            SunOS/5.* | OSF1/V5.* | NetBSD/* )
+            SunOS/5.* | OSF1/V5.* | NetBSD/* | HP-UX/* )
                 exists=`crontab -l | grep "$prefix/etc/rc"`
                 if [ ".$exists" = . ]; then
                     EDITOR=/tmp/vipw.$$
@@ -1100,6 +1126,10 @@ Provides:     OpenPKG
                     grep -v "^${user}:" /etc/passwd.bak >/etc/passwd
                     (PATH="$PATH:/usr/sbin"; mkpasswd /etc/passwd)
                     ;;
+                HP-UX/* )
+                    cp /etc/passwd /etc/passwd.bak
+                    grep -v "^${user}:" /etc/passwd.bak >/etc/passwd
+                    ;;
             esac
             cp /etc/group /etc/group.bak
             grep -v "^${user}:" /etc/group.bak >/etc/group
@@ -1163,6 +1193,11 @@ Provides:     OpenPKG
                 rm -f /sbin/rc3.d/S99${name} >/dev/null 2>&1
                 rm -f /sbin/rc0.d/K00${name} >/dev/null 2>&1
                 ;;
+            HP-UX/* )
+                rm -f /sbin/init.d/${name} >/dev/null 2>&1
+                rm -f /etc/rc2.d/S900${name} >/dev/null 2>&1
+                rm -f /etc/rc1.d/K100${name} >/dev/null 2>&1
+                ;;
         esac
     fi
 
@@ -1182,7 +1217,7 @@ Provides:     OpenPKG
                     >/etc/crontab 
                 fi
                 ;;
-            SunOS/5.* | OSF1/V5.* | NetBSD/* )
+            SunOS/5.* | OSF1/V5.* | NetBSD/* | HP-UX/* )
                 EDITOR=/tmp/vipw.$$
                 VISUAL="$EDITOR"
                 export EDITOR

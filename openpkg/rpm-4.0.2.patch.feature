@@ -9,7 +9,7 @@
 ##  'patch' tool to upgrade those files. Each patch snippet is annotated
 ##  with a short description.
 ##
-##  Created on: 21-Sep-2001
+##  Created on: 22-Sep-2001
 ##
 
 +---------------------------------------------------------------------------
@@ -186,32 +186,35 @@ Index: build/parseScript.c
 +---------------------------------------------------------------------------
 Index: lib/rpmrc.c
 --- lib/rpmrc.c	2001/03/13 12:55:25	1.1.1.20
-+++ lib/rpmrc.c	2001/06/25 19:35:42	1.2
-@@ -931,6 +931,23 @@
++++ lib/rpmrc.c	2001/09/22 14:03:55
+@@ -931,6 +931,26 @@
      if (!gotDefaults) {
  	uname(&un);
  
 +#ifdef OPENPKG
 +        {
 +            char *cp;
++            char *cpR;
 +            int n;
-+            if ((n = strspn(un.release, "0123456789.")) > 0) {
++            cpR = un.release;
++            if ((n = strcspn(cpR, "0123456789")) > 0)
++                cpR += n;
++            if ((n = strspn(cpR, "0123456789.")) > 0) {
 +                /* terminate after "N.N.N...." prefix */
-+                un.release[n] = '\0';
++                cpR[n] = '\0';
 +                /* shorten to "N.N" if longer */
-+                if ((cp = strchr(un.release, '.')) != NULL) {
-+                    if ((cp = strchr(cp+1, '.')) != NULL) {
++                if ((cp = strchr(cpR, '.')) != NULL) {
++                    if ((cp = strchr(cp+1, '.')) != NULL)
 +                        *cp = '\0';
-+                    }
 +                }
-+                strcat(un.sysname, un.release);
++                strcat(un.sysname, cpR);
 +            }
 +        }
 +#else /* OPENPKG */
  #if !defined(__linux__)
  #ifdef SNI
  	/* USUALLY un.sysname on sinix does start with the word "SINIX"
-@@ -1114,6 +1131,7 @@
+@@ -1114,6 +1134,7 @@
  		un.machine[1] = class;
  	}
  #	endif
