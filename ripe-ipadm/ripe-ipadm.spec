@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      Commercial
-Version:      0.6.9
-Release:      20040609
+Version:      0.6.11
+Release:      20040617
 
 #   list of sources
 Source0:      ftp://ipadm0.eu.cw.net/ipadmin/ipadmin-%{version}.tar.gz
@@ -43,8 +43,8 @@ Source0:      ftp://ipadm0.eu.cw.net/ipadmin/ipadmin-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-net, ripe-asused
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-net, ripe-asused
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, bash, perl-net, ripe-asused
+PreReq:       OpenPKG, openpkg >= 20040130, perl, bash, perl-net, ripe-asused
 AutoReq:      no
 AutoReqProv:  no
 
@@ -73,6 +73,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install \
         SHTOOL=%{l_shtool} \
         PERL=%{l_prefix}/bin/perl \
+        BASH=%{l_prefix}/bin/bash \
         DESTDIR=$RPM_BUILD_ROOT \
         prefix=%{l_prefix} \
         sysconfdir=%{l_prefix}/etc/ripe-ipadm \
