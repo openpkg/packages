@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major   2.7
-%define       V_minor   1
+%define       V_minor   2
 
 #   package information
 Name:         librsvg
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040403
+Release:      20040609
 
 #   list of sources
 Source0:      http://fgo-temp.acc.umu.se/pub/gnome/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
