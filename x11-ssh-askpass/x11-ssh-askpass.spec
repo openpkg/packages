@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      1.2.4.1
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      http://www.pobox.com/~jmknoble/software/x11-ssh-askpass/x11-ssh-askpass-%{version}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
     %setup -q -n x11-ssh-askpass-%{version}
 
 %build
-    x11_bindir=`%{l_prefix}/etc/rc --query x11_bindir`
+    x11_bindir=`%{l_rc} --query x11_bindir`
     PATH="$x11_bindir:$PATH"
     %{l_shtool} subst \
         -e 's;rgb:70/80/90;rgb:ff/33/33;g' \
@@ -74,7 +74,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-app-defaults=SshAskpass-1337.ad \
         --disable-installing-app-defaults
-    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    x11config=`%{l_rc} --query x11_libdir`/X11/config
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} %{l_mflags} \
         SshAskpass_ad.h \
