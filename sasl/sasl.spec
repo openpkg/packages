@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
-Version:      2.1.12
-Release:      20030414
+Version:      2.1.13
+Release:      20030415
 
 #   package options
 %option       with_pam    no
