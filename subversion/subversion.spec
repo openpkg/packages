@@ -29,11 +29,11 @@ Summary:      Source Revision Control System
 URL:          http://subversion.tigris.org/
 Vendor:       Tigris
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        SCM
 License:      Apache/BSD
 Version:      0.37.0
-Release:      20040201
+Release:      20040202
 
 #   package options
 %option       with_cvs2svn  no
