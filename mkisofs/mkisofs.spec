@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      %{V_mkisofs}
-Release:      20030708
+Release:      20030731
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{V_cdrtools}.tar.gz
@@ -60,6 +60,14 @@ AutoReqProv:  no
     %setup -q -n cdrtools-%{V_cdrtools}
 
 %build
+    case "%{l_target}" in
+        *-freebsd* )
+            arch=`uname -m`
+            if [ ".$arch" != .i386 -a ! -f RULES/$arch-freebsd-cc.rul ]; then
+                ln -s RULES/i386-freebsd-cc.rul RULES/$arch-freebsd-cc.rul
+            fi
+            ;;
+    esac
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags}"
