@@ -26,7 +26,7 @@
 #   package information
 Name:         jikes
 Summary:      Java Source to Bytecode Compiler
-URL:          http://www10.software.ibm.com/developerworks/opensource/jikes/
+URL:          http://jikes.sourceforge.net/
 Vendor:       IBM
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,10 +34,10 @@ Class:        PLUS
 Group:        Language
 License:      IBMPL
 Version:      1.22
-Release:      20041004
+Release:      20050309
 
 #   list of sources
-Source0:      http://oss.software.ibm.com/pub/jikes/%{version}/jikes-%{version}.tar.bz2
+Source0:      http://osdn.dl.sourceforge.net/jikes/jikes-%{version}.tar.bz2
 Patch0:       jikes.patch
 
 #   build information
@@ -59,9 +59,9 @@ AutoReqProv:  no
 %track
     prog jikes = {
         version   = %{version}
-        url       = http://oss.software.ibm.com/pub/jikes/
+        url       = http://prdownloads.sourceforge.net/jikes/
         regex     = (__VER__)/
-        url       = http://oss.software.ibm.com/pub/jikes/__NEWVER__/
+        url       = http://prdownloads.sourceforge.net/jikes/__NEWVER__/
         regex     = jikes-(__NEWVER__)\.tar\.bz2
     }
 
