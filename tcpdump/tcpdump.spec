@@ -33,10 +33,11 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      3.7.2
-Release:      20030707
+Release:      20030716
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
+Patch0:       tcpdump.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,6 +54,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst -e 's;des_;DES_;g' configure
