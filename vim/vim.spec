@@ -24,7 +24,7 @@
 
 %define       V_vl  6.0
 %define       V_vs  60
-%define       V_pl  21
+%define       V_pl  25
 
 #   package information
 Name:         vim
@@ -65,6 +65,10 @@ Patch17:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.018
 Patch18:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.019
 Patch19:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.020
 Patch20:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.021
+Patch21:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.022
+Patch22:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.023
+Patch23:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.024
+Patch24:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.025
 
 #   build information
 Prefix:       %{l_prefix}
@@ -109,6 +113,10 @@ AutoReqProv:  no
     %patch18 -p0
     %patch19 -p0
     %patch20 -p0
+    %patch21 -p0
+    %patch22 -p0
+    %patch23 -p0
+    %patch24 -p0
 
 %build
     ( cd vim%{V_vs}/src
