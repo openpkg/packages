@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
-Version:      1.0.9
-Release:      20020807
+Version:      1.1.0
+Release:      20020818
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/cvstrac/cvstrac-%{version}.tar.gz
