@@ -5,6 +5,11 @@
 
 %config
     cvsd_enable="yes"
+    cvsd_log_prolog="true"
+    cvsd_log_epilog="true"
+    cvsd_log_numfiles="10"
+    cvsd_log_minsize="1M"
+    cvsd_log_complevel="9"
 
 %start -p 200 -u @l_susr@
     if opServiceEnabled cvsd; then
@@ -27,3 +32,13 @@
         @l_prefix@/sbin/cvsd
     fi
 
+%daily -u @l_susr@
+    opServiceEnabled cvsd || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${cvsd_log_numfiles} -s${cvsd_log_minsize} -d \
+        -z${cvsd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${cvsd_log_prolog}" \
+        -E "${cvsd_log_epilog}" \
+        @l_prefix@/var/cvsd/cvsd.log

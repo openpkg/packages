@@ -1,0 +1,15 @@
+##
+##  fsl.cvsd -- OSSP fsl configuration
+##
+
+ident (cvsd)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/cvsd/cvsd.log",
+            append=1, perm=0644
+        )
+    }
+};
