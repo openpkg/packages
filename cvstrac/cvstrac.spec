@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      1.1.4
-Release:      20040806
+Release:      20041109
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/cvstrac/cvstrac-%{version}.tar.gz
@@ -59,8 +59,8 @@ AutoReqProv:  no
 %track
     prog cvstrac = {
         version   = %{version}
-        url       = http://www.cvstrac.org/
-        regex     = version:.(__VER__)
+        url       = ftp://ftp.openpkg.org/sources/CPY/cvstrac/
+        regex     = cvstrac-(__VER__)\.tar\.gz
     }
 
 %prep
