@@ -24,7 +24,7 @@
 
 %define       V_build    stable
 %define       V_release  2.3.2
-%define       V_stable   20011114
+%define       V_stable   20011124
 
 #   package information
 Name:         inn
@@ -40,7 +40,7 @@ Version:      %{V_release}
 %else
 Version:      %{V_release}.%{V_stable}
 %endif
-Release:      20011121.0
+Release:      20011124.0
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/DST/inn/fakesyslog.tar.gz
