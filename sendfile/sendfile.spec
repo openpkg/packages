@@ -116,8 +116,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/sendfile/spool \
         $RPM_BUILD_ROOT%{l_prefix}/var/sendfile/spool/OUTGOING \
         $RPM_BUILD_ROOT%{l_prefix}/var/sendfile/spool/LOG \
-        $RPM_BUILD_ROOT%{l_prefix}/var/sendfile/run \
-        $RPM_BUILD_ROOT%{l_prefix}/var/sendfile/log
+        $RPM_BUILD_ROOT%{l_prefix}/var/sendfile/run
 
     #   install programs
     ( cd src
