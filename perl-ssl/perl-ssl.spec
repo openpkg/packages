@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_net               1.15
+%define       V_net               1.16
 %define       V_crypt             0.37
 
 #   package information
@@ -36,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020517
-Release:      20020517
+Version:      20020606
+Release:      20020606
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net}.tar.gz
