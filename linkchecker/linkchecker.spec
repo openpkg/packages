@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_linkchecker 1.8.3
+%define       V_linkchecker 1.8.4
 %define       V_pydns       2.3.0
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
 Version:      %{V_linkchecker}
-Release:      20030109
+Release:      20030113
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz
