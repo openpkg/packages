@@ -33,11 +33,12 @@ Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      LGPL
 Version:      2.1
-Release:      20040112
+Release:      20040127
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/bochs/fdos-10meg.tar.gz
+Patch0:       bochs.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -49,18 +50,17 @@ AutoReqProv:  no
 
 %description
     Bochs is a highly portable open source IA-32 (x86) PC emulator
-    written in C++, that runs on most popular platforms. It includes
-    emulation of the Intel x86 CPU, common I/O devices, and a custom
-    BIOS. Currently, Bochs can be compiled to emulate a 386, 486 or
-    Pentium CPU. Bochs is capable of running most Operating Systems
-    inside the emulation including Linux, Windows, DOS, etc.
-
-    This package also contains a pre-configured FreeDOS 8h1 image
-    for Bochs demonstration purposes and to see Bochs running easily.
+    that runs on most popular platforms. It includes emulation of
+    the Intel x86 CPU, common I/O devices, and a custom BIOS. Bochs
+    can be compiled to emulate a 386, 486 or Pentium CPU. It can
+    then run most Operating Systems inside the emulation including
+    Linux, Windows, DOS, and others. This package also contains a
+    pre-configured FreeDOS 8h1 image to demonstrate Bochs in action.
 
 %prep
     %setup0 -q
     %setup1 -q -T -D -a 1
+    %patch0 -p0
 
     #   remove CVS sub-directories because they would be
     #   picked up by "make install" later.
