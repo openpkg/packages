@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      LGPL
 Version:      2.0.1
-Release:      20031107
+Release:      20031120
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/2.0/libglade-%{version}.tar.bz2
@@ -42,7 +42,7 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/2.0/libglade-%{vers
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, gtk2, libxml
-PreReq:       OpenPKG, openpkg >= 20030103
+PreReq:       OpenPKG, openpkg >= 20030103, gtk2, libxml
 AutoReq:      no
 AutoReqProv:  no
 
