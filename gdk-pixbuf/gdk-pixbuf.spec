@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040211
+Release:      20040214
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.bz2
@@ -46,7 +46,7 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, glib, gtk, png, jpeg, tiff, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, glib, gtk, png, jpeg, tiff, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, X11, glib, gtk, png, jpeg, tiff
 AutoReq:      no
 AutoReqProv:  no
