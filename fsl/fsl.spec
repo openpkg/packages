@@ -73,12 +73,9 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-cfgdir=%{l_prefix}/etc/fsl \
 %if "%{with_debug}" == "yes"
-        --with-debug="\
-            prefix(prefix=\\\"%%%%b %%%%d %%%%H:%%%%M:%%%%S <%%%%L> [%%%%P]: \\\", timezone=local) \
-            -> { \
-                     trace : file(path=\\\"%{l_prefix}/var/fsl/trace.log\\\",append=1,perm=432); \
-                    (debug): file(path=\\\"%{l_prefix}/var/fsl/debug.log\\\",append=0,perm=432)  \
-               }" \
+        --with-debug="prefix(prefix=\\\"%%b %%d %%H:%%M:%%S <%%L> [%%P]: \\\", timezone=local) \
+                      -> { trace:   file(path=\\\"%{l_prefix}/var/fsl/trace.log\\\",append=1,perm=432); \
+                           (debug): file(path=\\\"%{l_prefix}/var/fsl/debug.log\\\",append=0,perm=432) }" \
 %endif
         --disable-shared
     %{l_make} %{l_mflags}
@@ -92,10 +89,10 @@ AutoReqProv:  no
         %{SOURCE fsl.default} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/fsl
-    touch $RPM_BUILD_ROOT%{l_prefix}/var/fsl/trace.log
-    touch $RPM_BUILD_ROOT%{l_prefix}/var/fsl/debug.log
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/fsl/fsl.default'
 
 %files -f files
 
