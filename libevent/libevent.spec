@@ -63,18 +63,23 @@ AutoReqProv:  no
         -e 's;\(MAKEINFO\)=.*;\1=true;' \
         -e 's;\(AMTAR\)=.*;\1=true;' \
         configure
+    %{l_shtool} move \
+        compat/sys/time.h compat/sys/time.h.mist
+
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
+
+    %{l_make} %{l_mflags -O} SUBDIRS=.
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -p $RPM_BUILD_ROOT%{l_prefix}/man/man3
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT SUBDIRS=.
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
