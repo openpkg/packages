@@ -26,7 +26,7 @@
 #   package version
 %define       V_full         3.3
 %define       V_comp         %nil
-%define       V_bounds       1.00
+%define       V_bounds       1.01
 
 #   package information
 Name:         gcc
@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_full}
-Release:      20030614
+Release:      20030625
 
 #   package options
 %option       with_cxx       yes
