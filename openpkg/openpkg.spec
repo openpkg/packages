@@ -1531,8 +1531,17 @@ Provides:     OpenPKG
     #   have to play a little trick here and delay the operation until RPM
     #   thinks this "post" script has already terminated.
     if [ ".$1" = .2 ]; then
-        ( sleep 2
-          %{l_prefix}/bin/rpm --rebuilddb
+        ( #   wait until RPM has released the database
+          i=0
+          while [ $i -lt 10 ]; do
+              %{l_prefix}/bin/rpm -q openpkg >/dev/null 2>&1 && break
+              sleep 1
+              i=`expr $i + 1`
+          done
+          #   rebuild the RPM database
+          #   (especially important on upgrade from RPM-4.0.x/DB-3.2.x in order
+          #   to upgrade from DB version 7 to DB version 8 format files)
+          %{l_prefix}/bin/rpm --rebuilddb || true
           chown %{l_musr}:%{l_mgrp} %{l_prefix}/RPM/DB/* || true
         ) </dev/null >/dev/null 2>/dev/null &
     fi
