@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      2.2.6
-Release:      20030721
+Release:      20030813
 
 #   list of sources
 Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz
@@ -53,24 +53,56 @@ AutoReqProv:  no
     %setup -q -n unixODBC-%{version}
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --sysconfdir=%{l_prefix}/etc/unixodbc \
-        --disable-gui \
-        --disable-shared \
-        --enable-threads
-    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/unixodbc
+
+    #   shared functions for configuring, building and installing
+    configure () {
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}" \
+        LDFLAGS="%{l_ldflags}" \
+        ./configure \
+            --prefix=%{l_prefix} \
+            --sysconfdir=%{l_prefix}/etc/unixodbc \
+            --disable-gui \
+            --enable-threads \
+            $@
+    }
+    build () {
+        %{l_make} %{l_mflags -O}
+    }
+    install () {
+        %{l_make} %{l_mflags} install \
+            prefix=$RPM_BUILD_ROOT%{l_prefix} \
+            exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+            sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/unixodbc
+    }
+    cleanup () {
+        %{l_make} %{l_mflags -O} distclean
+    }
+
+    #   configure and install package with both static and shared libraries
+    configure --enable-static --enable-shared
+    build
+    install
+    cleanup
+
+    #   remember the shared library versions separately
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/unixodbc
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.so* \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/unixodbc/
+
+    #   configure and install package with static libraries only
+    configure --enable-static --disable-shared
+    build
+    install
+
+    #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
