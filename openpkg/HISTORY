@@ -2,6 +2,7 @@
 2003
 ====
 
+20031020 finish porting to SCO UnixWare 7.1.3
 20031019 port mostly to SCO UnixWare 7.1.3 (only some libtool issues remaining)
 20031019 provide %{l_cppflags -i} for platform identification defines
 20031019 use <prefix>/lib/openpkg/bash for rpmtool and lsync for better portability
