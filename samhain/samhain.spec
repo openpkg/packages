@@ -138,7 +138,17 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
-    if [ $1 -eq 1 ]; then
-        $RPM_INSTALL_PREFIX/sbin/samhain -t init
-    fi
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} samhain status 2>/dev/null`
+    [ ".$samhain_active" = .yes ] && %{l_rc} samhain restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files and database
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} samhain stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/samhain/samhain.data 2>/dev/null || true
+    rm -f $RPM_INSTALL_PREFIX/var/samhain/samhain.log* 2>/dev/null || true
+    exit 0
 
