@@ -48,3 +48,14 @@ Index: gcc/config/alpha/osf.h
     %{!static:%{shared:-shared -hidden_symbol _GLOBAL_*} \
     %{!shared:-call_shared}} %{pg} %{taso} %{rpath*}"
  
+Index: libcpp/internal.h
+--- libcpp/internal.h.orig	2004-09-09 21:16:55 +0200
++++ libcpp/internal.h	2004-09-27 20:04:43 +0200
+@@ -29,6 +29,7 @@
+ #if defined HAVE_ICONV_H && defined HAVE_ICONV
+ #include <iconv.h>
+ #else
++#undef  HAVE_ICONV
+ #define HAVE_ICONV 0
+ typedef int iconv_t;  /* dummy */
+ #endif
