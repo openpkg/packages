@@ -32,7 +32,7 @@
 %define       V_html_mason                 1.25
 %define       V_mldbm                      2.01
 %define       V_html_format                2.03
-%define       V_locale_maketext_lexicon    0.34
+%define       V_locale_maketext_lexicon    0.35
 %define       V_locale_maketext_fuzzy      0.02
 %define       V_regexp_common              2.113
 %define       V_cache_cache                1.02
