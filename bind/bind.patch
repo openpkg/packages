@@ -1,0 +1,3149 @@
+--- dlz.patch.dist	Tue Mar  4 15:24:31 2003
++++ dlz.patch	Tue Mar  4 15:46:48 2003
+@@ -4800,2900 +4800,6 @@
+  	stream = NULL;
+  	db = NULL;
+  	ver = NULL;
+-diff -Naur bind-9.2.1-orig/configure bind-9.2.1/configure
+---- bind-9.2.1-orig/configure	Tue Dec  4 21:30:08 2001
+-+++ bind-9.2.1/configure	Mon Sep 23 19:15:20 2002
+-@@ -179,6 +179,18 @@
+- ac_default_prefix=/usr/local
+- # Any additions from configure.in:
+- ac_help="$ac_help
+-+  --with-dlz-postgres[=PATH]   Build with Postgres DLZ driver [yes|no|path].
+-+                               (Required to use Postgres with DLZ)"
+-+ac_help="$ac_help
+-+  --with-dlz-mysql[=PATH]   Build with MySQL DLZ driver [yes|no|path].
+-+                               (Required to use MySQL with DLZ)"
+-+ac_help="$ac_help
+-+  --with-dlz-filesystem[=PATH]   Build with filesystem DLZ driver [yes|no].
+-+                               (Required to use file system driver with DLZ)"
+-+ac_help="$ac_help
+-+  --with-dlz-stub[=PATH]   Build with stub DLZ driver [yes|no].
+-+                               (Required to use stub driver with DLZ)"
+-+ac_help="$ac_help
+-   --with-openssl[=PATH]   Build with OpenSSL [yes|no|path].
+-                           (Required for DNSSEC)"
+- ac_help="$ac_help
+-@@ -911,7 +923,7 @@
+- fi
+- 
+- echo $ac_n "checking host system type""... $ac_c" 1>&6
+--echo "configure:915: checking host system type" >&5
+-+echo "configure:927: checking host system type" >&5
+- 
+- host_alias=$host
+- case "$host_alias" in
+-@@ -933,7 +945,7 @@
+- 
+- 
+- echo $ac_n "checking whether ${MAKE-make} sets \${MAKE}""... $ac_c" 1>&6
+--echo "configure:937: checking whether ${MAKE-make} sets \${MAKE}" >&5
+-+echo "configure:949: checking whether ${MAKE-make} sets \${MAKE}" >&5
+- set dummy ${MAKE-make}; ac_make=`echo "$2" | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_prog_make_${ac_make}_set'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -962,7 +974,7 @@
+- # Extract the first word of "ranlib", so it can be a program name with args.
+- set dummy ranlib; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:966: checking for $ac_word" >&5
+-+echo "configure:978: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_prog_RANLIB'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -1001,7 +1013,7 @@
+- # SVR4 /usr/ucb/install, which tries to use the nonexistent group "staff"
+- # ./install, which can be erroneously created by make from ./install.sh.
+- echo $ac_n "checking for a BSD compatible install""... $ac_c" 1>&6
+--echo "configure:1005: checking for a BSD compatible install" >&5
+-+echo "configure:1017: checking for a BSD compatible install" >&5
+- if test -z "$INSTALL"; then
+- if eval "test \"`echo '$''{'ac_cv_path_install'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -1062,7 +1074,7 @@
+- # Extract the first word of "ar", so it can be a program name with args.
+- set dummy ar; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:1066: checking for $ac_word" >&5
+-+echo "configure:1078: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_path_AR'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -1121,7 +1133,7 @@
+- # Extract the first word of "$ac_prog", so it can be a program name with args.
+- set dummy $ac_prog; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:1125: checking for $ac_word" >&5
+-+echo "configure:1137: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_path_ETAGS'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -1163,7 +1175,7 @@
+- #
+- if test "X$ETAGS" != "X"; then
+- 	echo $ac_n "checking for Exuberant Ctags etags""... $ac_c" 1>&6
+--echo "configure:1167: checking for Exuberant Ctags etags" >&5
+-+echo "configure:1179: checking for Exuberant Ctags etags" >&5
+- 	if $ETAGS --version 2>&1 | grep 'Exuberant Ctags' >/dev/null 2>&1; then
+- 		echo "$ac_t""yes" 1>&6
+- 		ETAGS="$ETAGS -L"
+-@@ -1181,7 +1193,7 @@
+- # Extract the first word of "$ac_prog", so it can be a program name with args.
+- set dummy $ac_prog; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:1185: checking for $ac_word" >&5
+-+echo "configure:1197: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_path_PERL'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -1328,7 +1340,7 @@
+- # Extract the first word of "gcc", so it can be a program name with args.
+- set dummy gcc; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:1332: checking for $ac_word" >&5
+-+echo "configure:1344: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_prog_CC'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -1358,7 +1370,7 @@
+-   # Extract the first word of "cc", so it can be a program name with args.
+- set dummy cc; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:1362: checking for $ac_word" >&5
+-+echo "configure:1374: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_prog_CC'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -1409,7 +1421,7 @@
+-       # Extract the first word of "cl", so it can be a program name with args.
+- set dummy cl; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:1413: checking for $ac_word" >&5
+-+echo "configure:1425: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_prog_CC'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -1441,7 +1453,7 @@
+- fi
+- 
+- echo $ac_n "checking whether the C compiler ($CC $CFLAGS $LDFLAGS) works""... $ac_c" 1>&6
+--echo "configure:1445: checking whether the C compiler ($CC $CFLAGS $LDFLAGS) works" >&5
+-+echo "configure:1457: checking whether the C compiler ($CC $CFLAGS $LDFLAGS) works" >&5
+- 
+- ac_ext=c
+- # CFLAGS is not in ac_cpp because -g, -O, etc. are not valid cpp options.
+-@@ -1452,12 +1464,12 @@
+- 
+- cat > conftest.$ac_ext << EOF
+- 
+--#line 1456 "configure"
+-+#line 1468 "configure"
+- #include "confdefs.h"
+- 
+- main(){return(0);}
+- EOF
+--if { (eval echo configure:1461: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:1473: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   ac_cv_prog_cc_works=yes
+-   # If we can't run a trivial program, we are probably using a cross compiler.
+-   if (./conftest; exit) 2>/dev/null; then
+-@@ -1483,12 +1495,12 @@
+-   { echo "configure: error: installation or configuration problem: C compiler cannot create executables." 1>&2; exit 1; }
+- fi
+- echo $ac_n "checking whether the C compiler ($CC $CFLAGS $LDFLAGS) is a cross-compiler""... $ac_c" 1>&6
+--echo "configure:1487: checking whether the C compiler ($CC $CFLAGS $LDFLAGS) is a cross-compiler" >&5
+-+echo "configure:1499: checking whether the C compiler ($CC $CFLAGS $LDFLAGS) is a cross-compiler" >&5
+- echo "$ac_t""$ac_cv_prog_cc_cross" 1>&6
+- cross_compiling=$ac_cv_prog_cc_cross
+- 
+- echo $ac_n "checking whether we are using GNU C""... $ac_c" 1>&6
+--echo "configure:1492: checking whether we are using GNU C" >&5
+-+echo "configure:1504: checking whether we are using GNU C" >&5
+- if eval "test \"`echo '$''{'ac_cv_prog_gcc'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -1497,7 +1509,7 @@
+-   yes;
+- #endif
+- EOF
+--if { ac_try='${CC-cc} -E conftest.c'; { (eval echo configure:1501: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }; } | egrep yes >/dev/null 2>&1; then
+-+if { ac_try='${CC-cc} -E conftest.c'; { (eval echo configure:1513: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }; } | egrep yes >/dev/null 2>&1; then
+-   ac_cv_prog_gcc=yes
+- else
+-   ac_cv_prog_gcc=no
+-@@ -1516,7 +1528,7 @@
+- ac_save_CFLAGS="$CFLAGS"
+- CFLAGS=
+- echo $ac_n "checking whether ${CC-cc} accepts -g""... $ac_c" 1>&6
+--echo "configure:1520: checking whether ${CC-cc} accepts -g" >&5
+-+echo "configure:1532: checking whether ${CC-cc} accepts -g" >&5
+- if eval "test \"`echo '$''{'ac_cv_prog_cc_g'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -1549,7 +1561,7 @@
+- 
+- 
+- echo $ac_n "checking how to run the C preprocessor""... $ac_c" 1>&6
+--echo "configure:1553: checking how to run the C preprocessor" >&5
+-+echo "configure:1565: checking how to run the C preprocessor" >&5
+- # On Suns, sometimes $CPP names a directory.
+- if test -n "$CPP" && test -d "$CPP"; then
+-   CPP=
+-@@ -1564,13 +1576,13 @@
+-   # On the NeXT, cc -E runs the code through the compiler's parser,
+-   # not just through cpp.
+-   cat > conftest.$ac_ext <<EOF
+--#line 1568 "configure"
+-+#line 1580 "configure"
+- #include "confdefs.h"
+- #include <assert.h>
+- Syntax Error
+- EOF
+- ac_try="$ac_cpp conftest.$ac_ext >/dev/null 2>conftest.out"
+--{ (eval echo configure:1574: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+-+{ (eval echo configure:1586: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+- ac_err=`grep -v '^ *+' conftest.out | grep -v "^conftest.${ac_ext}\$"`
+- if test -z "$ac_err"; then
+-   :
+-@@ -1581,13 +1593,13 @@
+-   rm -rf conftest*
+-   CPP="${CC-cc} -E -traditional-cpp"
+-   cat > conftest.$ac_ext <<EOF
+--#line 1585 "configure"
+-+#line 1597 "configure"
+- #include "confdefs.h"
+- #include <assert.h>
+- Syntax Error
+- EOF
+- ac_try="$ac_cpp conftest.$ac_ext >/dev/null 2>conftest.out"
+--{ (eval echo configure:1591: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+-+{ (eval echo configure:1603: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+- ac_err=`grep -v '^ *+' conftest.out | grep -v "^conftest.${ac_ext}\$"`
+- if test -z "$ac_err"; then
+-   :
+-@@ -1598,13 +1610,13 @@
+-   rm -rf conftest*
+-   CPP="${CC-cc} -nologo -E"
+-   cat > conftest.$ac_ext <<EOF
+--#line 1602 "configure"
+-+#line 1614 "configure"
+- #include "confdefs.h"
+- #include <assert.h>
+- Syntax Error
+- EOF
+- ac_try="$ac_cpp conftest.$ac_ext >/dev/null 2>conftest.out"
+--{ (eval echo configure:1608: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+-+{ (eval echo configure:1620: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+- ac_err=`grep -v '^ *+' conftest.out | grep -v "^conftest.${ac_ext}\$"`
+- if test -z "$ac_err"; then
+-   :
+-@@ -1629,12 +1641,12 @@
+- echo "$ac_t""$CPP" 1>&6
+- 
+- echo $ac_n "checking for ANSI C header files""... $ac_c" 1>&6
+--echo "configure:1633: checking for ANSI C header files" >&5
+-+echo "configure:1645: checking for ANSI C header files" >&5
+- if eval "test \"`echo '$''{'ac_cv_header_stdc'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 1638 "configure"
+-+#line 1650 "configure"
+- #include "confdefs.h"
+- #include <stdlib.h>
+- #include <stdarg.h>
+-@@ -1642,7 +1654,7 @@
+- #include <float.h>
+- EOF
+- ac_try="$ac_cpp conftest.$ac_ext >/dev/null 2>conftest.out"
+--{ (eval echo configure:1646: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+-+{ (eval echo configure:1658: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+- ac_err=`grep -v '^ *+' conftest.out | grep -v "^conftest.${ac_ext}\$"`
+- if test -z "$ac_err"; then
+-   rm -rf conftest*
+-@@ -1659,7 +1671,7 @@
+- if test $ac_cv_header_stdc = yes; then
+-   # SunOS 4.x string.h does not declare mem*, contrary to ANSI.
+- cat > conftest.$ac_ext <<EOF
+--#line 1663 "configure"
+-+#line 1675 "configure"
+- #include "confdefs.h"
+- #include <string.h>
+- EOF
+-@@ -1677,7 +1689,7 @@
+- if test $ac_cv_header_stdc = yes; then
+-   # ISC 2.0.2 stdlib.h does not declare free, contrary to ANSI.
+- cat > conftest.$ac_ext <<EOF
+--#line 1681 "configure"
+-+#line 1693 "configure"
+- #include "confdefs.h"
+- #include <stdlib.h>
+- EOF
+-@@ -1698,7 +1710,7 @@
+-   :
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 1702 "configure"
+-+#line 1714 "configure"
+- #include "confdefs.h"
+- #include <ctype.h>
+- #define ISLOWER(c) ('a' <= (c) && (c) <= 'z')
+-@@ -1709,7 +1721,7 @@
+- exit (0); }
+- 
+- EOF
+--if { (eval echo configure:1713: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+-+if { (eval echo configure:1725: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+- then
+-   :
+- else
+-@@ -1737,17 +1749,17 @@
+- do
+- ac_safe=`echo "$ac_hdr" | sed 'y%./+-%__p_%'`
+- echo $ac_n "checking for $ac_hdr""... $ac_c" 1>&6
+--echo "configure:1741: checking for $ac_hdr" >&5
+-+echo "configure:1753: checking for $ac_hdr" >&5
+- if eval "test \"`echo '$''{'ac_cv_header_$ac_safe'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 1746 "configure"
+-+#line 1758 "configure"
+- #include "confdefs.h"
+- #include <$ac_hdr>
+- EOF
+- ac_try="$ac_cpp conftest.$ac_ext >/dev/null 2>conftest.out"
+--{ (eval echo configure:1751: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+-+{ (eval echo configure:1763: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+- ac_err=`grep -v '^ *+' conftest.out | grep -v "^conftest.${ac_ext}\$"`
+- if test -z "$ac_err"; then
+-   rm -rf conftest*
+-@@ -1775,12 +1787,12 @@
+- 
+- 
+- echo $ac_n "checking for working const""... $ac_c" 1>&6
+--echo "configure:1779: checking for working const" >&5
+-+echo "configure:1791: checking for working const" >&5
+- if eval "test \"`echo '$''{'ac_cv_c_const'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 1784 "configure"
+-+#line 1796 "configure"
+- #include "confdefs.h"
+- 
+- int main() {
+-@@ -1829,7 +1841,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:1833: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:1845: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   ac_cv_c_const=yes
+- else
+-@@ -1850,21 +1862,21 @@
+- fi
+- 
+- echo $ac_n "checking for inline""... $ac_c" 1>&6
+--echo "configure:1854: checking for inline" >&5
+-+echo "configure:1866: checking for inline" >&5
+- if eval "test \"`echo '$''{'ac_cv_c_inline'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   ac_cv_c_inline=no
+- for ac_kw in inline __inline__ __inline; do
+-   cat > conftest.$ac_ext <<EOF
+--#line 1861 "configure"
+-+#line 1873 "configure"
+- #include "confdefs.h"
+- 
+- int main() {
+- } $ac_kw foo() {
+- ; return 0; }
+- EOF
+--if { (eval echo configure:1868: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:1880: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   ac_cv_c_inline=$ac_kw; break
+- else
+-@@ -1890,12 +1902,12 @@
+- esac
+- 
+- echo $ac_n "checking for sysctlbyname""... $ac_c" 1>&6
+--echo "configure:1894: checking for sysctlbyname" >&5
+-+echo "configure:1906: checking for sysctlbyname" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_sysctlbyname'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 1899 "configure"
+-+#line 1911 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char sysctlbyname(); below.  */
+-@@ -1918,7 +1930,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:1922: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:1934: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_sysctlbyname=yes"
+- else
+-@@ -1946,9 +1958,9 @@
+- # is reported to not support "static inline" (RT #1212).
+- #
+- echo $ac_n "checking for static inline breakage""... $ac_c" 1>&6
+--echo "configure:1950: checking for static inline breakage" >&5
+-+echo "configure:1962: checking for static inline breakage" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 1952 "configure"
+-+#line 1964 "configure"
+- #include "confdefs.h"
+- 
+- int main() {
+-@@ -1965,7 +1977,7 @@
+- 	
+- ; return 0; }
+- EOF
+--if { (eval echo configure:1969: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:1981: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""no" 1>&6
+- else
+-@@ -1981,12 +1993,12 @@
+- rm -f conftest*
+- 
+- echo $ac_n "checking for size_t""... $ac_c" 1>&6
+--echo "configure:1985: checking for size_t" >&5
+-+echo "configure:1997: checking for size_t" >&5
+- if eval "test \"`echo '$''{'ac_cv_type_size_t'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 1990 "configure"
+-+#line 2002 "configure"
+- #include "confdefs.h"
+- #include <sys/types.h>
+- #if STDC_HEADERS
+-@@ -2014,12 +2026,12 @@
+- fi
+- 
+- echo $ac_n "checking for ssize_t""... $ac_c" 1>&6
+--echo "configure:2018: checking for ssize_t" >&5
+-+echo "configure:2030: checking for ssize_t" >&5
+- if eval "test \"`echo '$''{'ac_cv_type_ssize_t'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 2023 "configure"
+-+#line 2035 "configure"
+- #include "confdefs.h"
+- #include <sys/types.h>
+- #if STDC_HEADERS
+-@@ -2047,12 +2059,12 @@
+- fi
+- 
+- echo $ac_n "checking whether time.h and sys/time.h may both be included""... $ac_c" 1>&6
+--echo "configure:2051: checking whether time.h and sys/time.h may both be included" >&5
+-+echo "configure:2063: checking whether time.h and sys/time.h may both be included" >&5
+- if eval "test \"`echo '$''{'ac_cv_header_time'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 2056 "configure"
+-+#line 2068 "configure"
+- #include "confdefs.h"
+- #include <sys/types.h>
+- #include <sys/time.h>
+-@@ -2061,7 +2073,7 @@
+- struct tm *tp;
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2065: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:2077: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   ac_cv_header_time=yes
+- else
+-@@ -2082,16 +2094,16 @@
+- fi
+- 
+- echo $ac_n "checking for long long""... $ac_c" 1>&6
+--echo "configure:2086: checking for long long" >&5
+-+echo "configure:2098: checking for long long" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 2088 "configure"
+-+#line 2100 "configure"
+- #include "confdefs.h"
+- 
+- int main() {
+- long long i = 0; return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2095: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:2107: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 		ISC_PLATFORM_HAVELONGLONG="#define ISC_PLATFORM_HAVELONGLONG 1"
+-@@ -2111,9 +2123,9 @@
+- case $ac_cv_header_unistd_h in
+- yes)
+- echo $ac_n "checking if unistd.h defines fd_set""... $ac_c" 1>&6
+--echo "configure:2115: checking if unistd.h defines fd_set" >&5
+-+echo "configure:2127: checking if unistd.h defines fd_set" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 2117 "configure"
+-+#line 2129 "configure"
+- #include "confdefs.h"
+- 
+- #include <unistd.h>
+-@@ -2121,7 +2133,7 @@
+- fd_set read_set; return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2125: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:2137: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 	 ISC_PLATFORM_NEEDSYSSELECTH="#undef ISC_PLATFORM_NEEDSYSSELECTH"
+-@@ -2163,14 +2175,14 @@
+- # Find the machine's endian flavor.
+- #
+- echo $ac_n "checking whether byte ordering is bigendian""... $ac_c" 1>&6
+--echo "configure:2167: checking whether byte ordering is bigendian" >&5
+-+echo "configure:2179: checking whether byte ordering is bigendian" >&5
+- if eval "test \"`echo '$''{'ac_cv_c_bigendian'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   ac_cv_c_bigendian=unknown
+- # See if sys/param.h defines the BYTE_ORDER macro.
+- cat > conftest.$ac_ext <<EOF
+--#line 2174 "configure"
+-+#line 2186 "configure"
+- #include "confdefs.h"
+- #include <sys/types.h>
+- #include <sys/param.h>
+-@@ -2181,11 +2193,11 @@
+- #endif
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2185: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:2197: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   # It does; now see whether it defined to BIG_ENDIAN or not.
+- cat > conftest.$ac_ext <<EOF
+--#line 2189 "configure"
+-+#line 2201 "configure"
+- #include "confdefs.h"
+- #include <sys/types.h>
+- #include <sys/param.h>
+-@@ -2196,7 +2208,7 @@
+- #endif
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2200: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:2212: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   ac_cv_c_bigendian=yes
+- else
+-@@ -2216,7 +2228,7 @@
+-     { echo "configure: error: can not run test program while cross compiling" 1>&2; exit 1; }
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 2220 "configure"
+-+#line 2232 "configure"
+- #include "confdefs.h"
+- main () {
+-   /* Are we little or big endian?  From Harbison&Steele.  */
+-@@ -2229,7 +2241,7 @@
+-   exit (u.c[sizeof (long) - 1] == 1);
+- }
+- EOF
+--if { (eval echo configure:2233: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+-+if { (eval echo configure:2245: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+- then
+-   ac_cv_c_bigendian=no
+- else
+-@@ -2254,10 +2266,203 @@
+- 
+- 
+- #
+-+# Build DLZ support?
+-+#
+-+# The use_dlz flag is set to no.  If one of the DLZ drivers is selected
+-+# for build the use_dlz flag will be set to yes
+-+#
+-+
+-+use_dlz=no
+-+
+-+#
+-+# was --with-dlz-postgres specified?
+-+#
+-+
+-+echo $ac_n "checking for Postgres DLZ driver""... $ac_c" 1>&6
+-+echo "configure:2283: checking for Postgres DLZ driver" >&5
+-+# Check whether --with-dlz_postgres or --without-dlz_postgres was given.
+-+if test "${with_dlz_postgres+set}" = set; then
+-+  withval="$with_dlz_postgres"
+-+  use_dlz_postgres="$withval"
+-+else
+-+  use_dlz_postgres="no"
+-+fi
+-+
+-+
+-+case "$use_dlz_postgres" in
+-+	no)
+-+		echo "$ac_t""no" 1>&6
+-+		;;
+-+	*)
+-+		#set use_dlz = "yes" so the DLZ core will be built
+-+		use_dlz=yes
+-+		if test "$use_dlz_postgres" = "yes"
+-+		then
+-+			# User did not specify a path - guess it
+-+			pgdirs="/usr /usr/local /usr/local/pgsql /usr/pkg"
+-+			for d in $pgdirs
+-+			do
+-+				if test -f $d/include/libpq-fe.h
+-+				then
+-+					use_dlz_postgres=$d
+-+					break
+-+				fi
+-+			done
+-+			if test "$use_dlz_postgres" = "yes"
+-+			then
+-+				echo "$ac_t""not found" 1>&6
+-+				{ echo "configure: error: PostgreSQL was not found in any of $pgdirs; use --with-dlz-postgres=/path" 1>&2; exit 1; }
+-+			fi
+-+		fi
+-+		USE_DLZ_POSTGRES='-DDLZ_POSTGRES'
+-+		DLZ_POSTGRES_INC="-I$use_dlz_postgres/include"
+-+		DLZ_POSTGRES_LIBS="-L$use_dlz_postgres/lib  -lpq"
+-+		echo "$ac_t""using PostgreSQL from $use_dlz_postgres/lib and $use_dlz_postgres/include" 1>&6
+-+		;;
+-+esac
+-+
+-+
+-+
+-+
+-+
+-+
+-+
+-+#
+-+# was --with-dlz-mysql specified?
+-+#
+-+
+-+echo $ac_n "checking for MySQL DLZ driver""... $ac_c" 1>&6
+-+echo "configure:2336: checking for MySQL DLZ driver" >&5
+-+# Check whether --with-dlz_mysql or --without-dlz_mysql was given.
+-+if test "${with_dlz_mysql+set}" = set; then
+-+  withval="$with_dlz_mysql"
+-+  use_dlz_mysql="$withval"
+-+else
+-+  use_dlz_mysql="no"
+-+fi
+-+
+-+
+-+case "$use_dlz_mysql" in
+-+	no)
+-+		echo "$ac_t""no" 1>&6
+-+		;;
+-+	*)
+-+		#set use_dlz = "yes" so the DLZ core will be built
+-+		use_dlz=yes
+-+		if test "$use_dlz_mysql" = "yes"
+-+		then
+-+			# User did not specify a path - guess it
+-+			mysqldirs="/usr /usr/local /usr/local/mysql /usr/pkg"
+-+			for d in $mysqldirs
+-+			do
+-+				if test -f $d/include/mysql/mysql.h
+-+				then
+-+					use_dlz_mysql=$d
+-+					break
+-+				fi
+-+			done
+-+			if test "$use_dlz_mysql" = "yes"
+-+			then
+-+				echo "$ac_t""not found" 1>&6
+-+				{ echo "configure: error: MySQL was not found in any of $mysqldirs; use --with-dlz-mysql=/path" 1>&2; exit 1; }
+-+			fi
+-+		fi
+-+                USE_DLZ_MYSQL='-DDLZ_MYSQL'
+-+                DLZ_MYSQL_INC="-I$use_dlz_mysql/include/mysql"
+-+                DLZ_MYSQL_LIBS="-L$use_dlz_mysql/lib/mysql -lmysqlclient -lz -lcrypt -lnsl -lm"
+-+                echo "$ac_t""using mysqlQL from $use_dlz_mysql/lib/mysql and $use_dlz_mysql/include/mysql" 1>&6                
+-+		;;
+-+esac
+-+
+-+
+-+
+-+
+-+
+-+                                                                                     
+-+#
+-+# was --with-dlz-filesystem specified?
+-+#
+-+
+-+echo $ac_n "checking for file system DLZ driver""... $ac_c" 1>&6
+-+echo "configure:2388: checking for file system DLZ driver" >&5
+-+# Check whether --with-dlz_filesystem or --without-dlz_filesystem was given.
+-+if test "${with_dlz_filesystem+set}" = set; then
+-+  withval="$with_dlz_filesystem"
+-+  use_dlz_filesystem="$withval"
+-+else
+-+  use_dlz_filesystem="no"
+-+fi
+-+
+-+
+-+case "$use_dlz_filesystem" in
+-+	no)
+-+		echo "$ac_t""no" 1>&6
+-+		;;
+-+	*)
+-+		#set use_dlz = "yes" so the DLZ core will be built
+-+		use_dlz=yes
+-+                USE_DLZ_FILESYSTEM='-DDLZ_FILESYSTEM'
+-+                echo "$ac_t""yes" 1>&6
+-+		;;
+-+esac
+-+
+-+
+-+
+-+                                                                                     
+-+#
+-+# was --with-dlz-stub specified?
+-+#
+-+
+-+echo $ac_n "checking for stub DLZ driver""... $ac_c" 1>&6
+-+echo "configure:2418: checking for stub DLZ driver" >&5
+-+# Check whether --with-dlz_stub or --without-dlz_stub was given.
+-+if test "${with_dlz_stub+set}" = set; then
+-+  withval="$with_dlz_stub"
+-+  use_dlz_stub="$withval"
+-+else
+-+  use_dlz_stub="no"
+-+fi
+-+
+-+
+-+case "$use_dlz_stub" in
+-+	no)
+-+		echo "$ac_t""no" 1>&6
+-+		;;
+-+	*)
+-+		#set use_dlz = "yes" so the DLZ core will be built
+-+		use_dlz=yes
+-+                USE_DLZ_STUB='-DDLZ_STUB'
+-+                echo "$ac_t""yes" 1>&6
+-+		;;
+-+esac
+-+
+-+
+-+
+-+
+-+#
+-+# If any DLZ driver is built, the DLZ core is built too.
+-+#
+-+
+-+echo $ac_n "checking for DLZ""... $ac_c" 1>&6
+-+echo "configure:2448: checking for DLZ" >&5
+-+
+-+# check if any DLZ driver was built
+-+if test "$use_dlz" = "yes"
+-+then
+-+	echo "$ac_t""yes" 1>&6
+-+	USE_DLZ="-DDLZ"
+-+else
+-+	echo "$ac_t""no" 1>&6
+-+fi
+-+
+-+
+-+
+-+
+-+#
+- # was --with-openssl specified?
+- #
+- echo $ac_n "checking for OpenSSL library""... $ac_c" 1>&6
+--echo "configure:2261: checking for OpenSSL library" >&5
+-+echo "configure:2466: checking for OpenSSL library" >&5
+- # Check whether --with-openssl or --without-openssl was given.
+- if test "${with_openssl+set}" = set; then
+-   withval="$with_openssl"
+-@@ -2298,7 +2503,7 @@
+- 		echo "$ac_t""using openssl from $use_openssl/lib and $use_openssl/include" 1>&6
+- 
+- 		echo $ac_n "checking OpenSSL library version""... $ac_c" 1>&6
+--echo "configure:2302: checking OpenSSL library version" >&5
+-+echo "configure:2507: checking OpenSSL library version" >&5
+- 		saved_cflags="$CFLAGS"
+- 		saved_libs="$LIBS"
+- 		CFLAGS="$CFLAGS $DST_OPENSSL_INC"
+-@@ -2307,7 +2512,7 @@
+-   echo "$ac_t""assuming target platform has compatible version" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 2311 "configure"
+-+#line 2516 "configure"
+- #include "confdefs.h"
+- 
+- #include <stdio.h>
+-@@ -2322,7 +2527,7 @@
+- }
+- 
+- EOF
+--if { (eval echo configure:2326: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+-+if { (eval echo configure:2531: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+- then
+-   echo "$ac_t""ok" 1>&6
+- else
+-@@ -2387,7 +2592,7 @@
+- # was --with-randomdev specified?
+- #
+- echo $ac_n "checking for random device""... $ac_c" 1>&6
+--echo "configure:2391: checking for random device" >&5
+-+echo "configure:2596: checking for random device" >&5
+- # Check whether --with-randomdev or --without-randomdev was given.
+- if test "${with_randomdev+set}" = set; then
+-   withval="$with_randomdev"
+-@@ -2411,7 +2616,7 @@
+- 		
+- ac_safe=`echo "$devrandom" | sed 'y%./+-%__p_%'`
+- echo $ac_n "checking for $devrandom""... $ac_c" 1>&6
+--echo "configure:2415: checking for $devrandom" >&5
+-+echo "configure:2620: checking for $devrandom" >&5
+- if eval "test \"`echo '$''{'ac_cv_file_$ac_safe'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -2463,7 +2668,7 @@
+- #
+- 
+- echo $ac_n "checking whether to build with thread support""... $ac_c" 1>&6
+--echo "configure:2467: checking whether to build with thread support" >&5
+-+echo "configure:2672: checking whether to build with thread support" >&5
+- 
+- case $host in
+- *-dec-osf*)
+-@@ -2551,7 +2756,7 @@
+- 		# experiment with it.
+- 		CC="gcc"
+- 		echo $ac_n "checking which NetBSD thread library to use""... $ac_c" 1>&6
+--echo "configure:2555: checking which NetBSD thread library to use" >&5
+-+echo "configure:2760: checking which NetBSD thread library to use" >&5
+- 
+- 		# Check whether --with-ptl2 or --without-ptl2 was given.
+- if test "${with_ptl2+set}" = set; then
+-@@ -2590,7 +2795,7 @@
+- 		;;
+- 		*)
+- 			echo $ac_n "checking for pthread_create in -lpthread""... $ac_c" 1>&6
+--echo "configure:2594: checking for pthread_create in -lpthread" >&5
+-+echo "configure:2799: checking for pthread_create in -lpthread" >&5
+- ac_lib_var=`echo pthread'_'pthread_create | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -2598,7 +2803,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-lpthread  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 2602 "configure"
+-+#line 2807 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -2609,7 +2814,7 @@
+- pthread_create()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2613: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:2818: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -2635,7 +2840,7 @@
+- else
+-   echo "$ac_t""no" 1>&6
+- echo $ac_n "checking for __pthread_create in -lpthread""... $ac_c" 1>&6
+--echo "configure:2639: checking for __pthread_create in -lpthread" >&5
+-+echo "configure:2844: checking for __pthread_create in -lpthread" >&5
+- ac_lib_var=`echo pthread'_'__pthread_create | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -2643,7 +2848,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-lpthread  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 2647 "configure"
+-+#line 2852 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -2654,7 +2859,7 @@
+- __pthread_create()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2658: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:2863: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -2680,7 +2885,7 @@
+- else
+-   echo "$ac_t""no" 1>&6
+- echo $ac_n "checking for __pthread_create_system in -lpthread""... $ac_c" 1>&6
+--echo "configure:2684: checking for __pthread_create_system in -lpthread" >&5
+-+echo "configure:2889: checking for __pthread_create_system in -lpthread" >&5
+- ac_lib_var=`echo pthread'_'__pthread_create_system | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -2688,7 +2893,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-lpthread  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 2692 "configure"
+-+#line 2897 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -2699,7 +2904,7 @@
+- __pthread_create_system()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2703: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:2908: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -2725,7 +2930,7 @@
+- else
+-   echo "$ac_t""no" 1>&6
+- echo $ac_n "checking for pthread_create in -lc_r""... $ac_c" 1>&6
+--echo "configure:2729: checking for pthread_create in -lc_r" >&5
+-+echo "configure:2934: checking for pthread_create in -lc_r" >&5
+- ac_lib_var=`echo c_r'_'pthread_create | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -2733,7 +2938,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-lc_r  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 2737 "configure"
+-+#line 2942 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -2744,7 +2949,7 @@
+- pthread_create()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2748: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:2953: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -2770,7 +2975,7 @@
+- else
+-   echo "$ac_t""no" 1>&6
+- echo $ac_n "checking for pthread_create in -lc""... $ac_c" 1>&6
+--echo "configure:2774: checking for pthread_create in -lc" >&5
+-+echo "configure:2979: checking for pthread_create in -lc" >&5
+- ac_lib_var=`echo c'_'pthread_create | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -2778,7 +2983,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-lc  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 2782 "configure"
+-+#line 2987 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -2789,7 +2994,7 @@
+- pthread_create()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2793: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:2998: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -2835,7 +3040,7 @@
+- 	# We'd like to use sigwait() too
+- 	#
+- 	echo $ac_n "checking for sigwait in -lc""... $ac_c" 1>&6
+--echo "configure:2839: checking for sigwait in -lc" >&5
+-+echo "configure:3044: checking for sigwait in -lc" >&5
+- ac_lib_var=`echo c'_'sigwait | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -2843,7 +3048,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-lc  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 2847 "configure"
+-+#line 3052 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -2854,7 +3059,7 @@
+- sigwait()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2858: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:3063: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -2876,7 +3081,7 @@
+- else
+-   echo "$ac_t""no" 1>&6
+- echo $ac_n "checking for sigwait in -lpthread""... $ac_c" 1>&6
+--echo "configure:2880: checking for sigwait in -lpthread" >&5
+-+echo "configure:3085: checking for sigwait in -lpthread" >&5
+- ac_lib_var=`echo pthread'_'sigwait | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -2884,7 +3089,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-lpthread  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 2888 "configure"
+-+#line 3093 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -2895,7 +3100,7 @@
+- sigwait()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2899: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:3104: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -2917,7 +3122,7 @@
+- else
+-   echo "$ac_t""no" 1>&6
+- echo $ac_n "checking for _Psigwait in -lpthread""... $ac_c" 1>&6
+--echo "configure:2921: checking for _Psigwait in -lpthread" >&5
+-+echo "configure:3126: checking for _Psigwait in -lpthread" >&5
+- ac_lib_var=`echo pthread'_'_Psigwait | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -2925,7 +3130,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-lpthread  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 2929 "configure"
+-+#line 3134 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -2936,7 +3141,7 @@
+- _Psigwait()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2940: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:3145: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -2966,12 +3171,12 @@
+- 
+- 
+- 	echo $ac_n "checking for pthread_attr_getstacksize""... $ac_c" 1>&6
+--echo "configure:2970: checking for pthread_attr_getstacksize" >&5
+-+echo "configure:3175: checking for pthread_attr_getstacksize" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_pthread_attr_getstacksize'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 2975 "configure"
+-+#line 3180 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char pthread_attr_getstacksize(); below.  */
+-@@ -2994,7 +3199,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:2998: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:3203: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_pthread_attr_getstacksize=yes"
+- else
+-@@ -3026,7 +3231,7 @@
+- 		#
+- 		*-freebsd*)
+- 			echo $ac_n "checking for sigwait in -lc_r""... $ac_c" 1>&6
+--echo "configure:3030: checking for sigwait in -lc_r" >&5
+-+echo "configure:3235: checking for sigwait in -lc_r" >&5
+- ac_lib_var=`echo c_r'_'sigwait | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -3034,7 +3239,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-lc_r  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 3038 "configure"
+-+#line 3243 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -3045,7 +3250,7 @@
+- sigwait()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:3049: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:3254: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -3100,12 +3305,12 @@
+- EOF
+- 
+- 			echo $ac_n "checking for pthread_setconcurrency""... $ac_c" 1>&6
+--echo "configure:3104: checking for pthread_setconcurrency" >&5
+-+echo "configure:3309: checking for pthread_setconcurrency" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_pthread_setconcurrency'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 3109 "configure"
+-+#line 3314 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char pthread_setconcurrency(); below.  */
+-@@ -3128,7 +3333,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:3132: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:3337: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_pthread_setconcurrency=yes"
+- else
+-@@ -3166,12 +3371,12 @@
+- 	# Look for sysconf to allow detection of the number of processors.
+- 	#
+- 	echo $ac_n "checking for sysconf""... $ac_c" 1>&6
+--echo "configure:3170: checking for sysconf" >&5
+-+echo "configure:3375: checking for sysconf" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_sysconf'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 3175 "configure"
+-+#line 3380 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char sysconf(); below.  */
+-@@ -3194,7 +3399,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:3198: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:3403: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_sysconf=yes"
+- else
+-@@ -3275,12 +3480,12 @@
+- # be defined.
+- #
+- echo $ac_n "checking for flockfile""... $ac_c" 1>&6
+--echo "configure:3279: checking for flockfile" >&5
+-+echo "configure:3484: checking for flockfile" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_flockfile'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 3284 "configure"
+-+#line 3489 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char flockfile(); below.  */
+-@@ -3303,7 +3508,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:3307: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:3512: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_flockfile=yes"
+- else
+-@@ -3326,12 +3531,12 @@
+- fi
+- 
+- echo $ac_n "checking for getc_unlocked""... $ac_c" 1>&6
+--echo "configure:3330: checking for getc_unlocked" >&5
+-+echo "configure:3535: checking for getc_unlocked" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_getc_unlocked'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 3335 "configure"
+-+#line 3540 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char getc_unlocked(); below.  */
+-@@ -3354,7 +3559,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:3358: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:3563: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_getc_unlocked=yes"
+- else
+-@@ -3381,7 +3586,7 @@
+- # Indicate what the final decision was regarding threads.
+- #
+- echo $ac_n "checking whether to build with threads""... $ac_c" 1>&6
+--echo "configure:3385: checking whether to build with threads" >&5
+-+echo "configure:3590: checking whether to build with threads" >&5
+- if $use_threads; then
+- 	echo "$ac_t""yes" 1>&6
+- else
+-@@ -3457,12 +3662,12 @@
+- # NLS
+- #
+- echo $ac_n "checking for catgets""... $ac_c" 1>&6
+--echo "configure:3461: checking for catgets" >&5
+-+echo "configure:3666: checking for catgets" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_catgets'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 3466 "configure"
+-+#line 3671 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char catgets(); below.  */
+-@@ -3485,7 +3690,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:3489: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:3694: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_catgets=yes"
+- else
+-@@ -3523,7 +3728,7 @@
+- 		;;
+- 	*)
+- 		echo $ac_n "checking for socket in -lsocket""... $ac_c" 1>&6
+--echo "configure:3527: checking for socket in -lsocket" >&5
+-+echo "configure:3732: checking for socket in -lsocket" >&5
+- ac_lib_var=`echo socket'_'socket | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -3531,7 +3736,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-lsocket  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 3535 "configure"
+-+#line 3740 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -3542,7 +3747,7 @@
+- socket()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:3546: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:3751: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -3570,7 +3775,7 @@
+- fi
+- 
+- 		echo $ac_n "checking for inet_ntoa in -lnsl""... $ac_c" 1>&6
+--echo "configure:3574: checking for inet_ntoa in -lnsl" >&5
+-+echo "configure:3779: checking for inet_ntoa in -lnsl" >&5
+- ac_lib_var=`echo nsl'_'inet_ntoa | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -3578,7 +3783,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-lnsl  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 3582 "configure"
+-+#line 3787 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -3589,7 +3794,7 @@
+- inet_ntoa()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:3593: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:3798: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -3623,7 +3828,7 @@
+- # Purify support
+- #
+- echo $ac_n "checking whether to use purify""... $ac_c" 1>&6
+--echo "configure:3627: checking whether to use purify" >&5
+-+echo "configure:3832: checking whether to use purify" >&5
+- # Check whether --with-purify or --without-purify was given.
+- if test "${with_purify+set}" = set; then
+-   withval="$with_purify"
+-@@ -3640,7 +3845,7 @@
+- 		# Extract the first word of "purify", so it can be a program name with args.
+- set dummy purify; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:3644: checking for $ac_word" >&5
+-+echo "configure:3849: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_path_purify_path'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -3717,12 +3922,12 @@
+- case $use_libtool in
+- 	yes)
+- 		echo $ac_n "checking for Cygwin environment""... $ac_c" 1>&6
+--echo "configure:3721: checking for Cygwin environment" >&5
+-+echo "configure:3926: checking for Cygwin environment" >&5
+- if eval "test \"`echo '$''{'ac_cv_cygwin'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 3726 "configure"
+-+#line 3931 "configure"
+- #include "confdefs.h"
+- 
+- int main() {
+-@@ -3733,7 +3938,7 @@
+- return __CYGWIN__;
+- ; return 0; }
+- EOF
+--if { (eval echo configure:3737: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:3942: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   ac_cv_cygwin=yes
+- else
+-@@ -3750,19 +3955,19 @@
+- CYGWIN=
+- test "$ac_cv_cygwin" = yes && CYGWIN=yes
+- echo $ac_n "checking for mingw32 environment""... $ac_c" 1>&6
+--echo "configure:3754: checking for mingw32 environment" >&5
+-+echo "configure:3959: checking for mingw32 environment" >&5
+- if eval "test \"`echo '$''{'ac_cv_mingw32'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 3759 "configure"
+-+#line 3964 "configure"
+- #include "confdefs.h"
+- 
+- int main() {
+- return __MINGW32__;
+- ; return 0; }
+- EOF
+--if { (eval echo configure:3766: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:3971: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   ac_cv_mingw32=yes
+- else
+-@@ -3848,7 +4053,7 @@
+- fi
+- 
+- echo $ac_n "checking build system type""... $ac_c" 1>&6
+--echo "configure:3852: checking build system type" >&5
+-+echo "configure:4057: checking build system type" >&5
+- 
+- build_alias=$build
+- case "$build_alias" in
+-@@ -3877,7 +4082,7 @@
+- if test "$GCC" = yes; then
+-   # Check if gcc -print-prog-name=ld gives a path.
+-   echo $ac_n "checking for ld used by GCC""... $ac_c" 1>&6
+--echo "configure:3881: checking for ld used by GCC" >&5
+-+echo "configure:4086: checking for ld used by GCC" >&5
+-   case $host in
+-   *-*-mingw*)
+-     # gcc leaves a trailing carriage return which upsets mingw
+-@@ -3907,10 +4112,10 @@
+-   esac
+- elif test "$with_gnu_ld" = yes; then
+-   echo $ac_n "checking for GNU ld""... $ac_c" 1>&6
+--echo "configure:3911: checking for GNU ld" >&5
+-+echo "configure:4116: checking for GNU ld" >&5
+- else
+-   echo $ac_n "checking for non-GNU ld""... $ac_c" 1>&6
+--echo "configure:3914: checking for non-GNU ld" >&5
+-+echo "configure:4119: checking for non-GNU ld" >&5
+- fi
+- if eval "test \"`echo '$''{'lt_cv_path_LD'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -3945,7 +4150,7 @@
+- fi
+- test -z "$LD" && { echo "configure: error: no acceptable ld found in \$PATH" 1>&2; exit 1; }
+- echo $ac_n "checking if the linker ($LD) is GNU ld""... $ac_c" 1>&6
+--echo "configure:3949: checking if the linker ($LD) is GNU ld" >&5
+-+echo "configure:4154: checking if the linker ($LD) is GNU ld" >&5
+- if eval "test \"`echo '$''{'lt_cv_prog_gnu_ld'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -3962,7 +4167,7 @@
+- 
+- 
+- echo $ac_n "checking for $LD option to reload object files""... $ac_c" 1>&6
+--echo "configure:3966: checking for $LD option to reload object files" >&5
+-+echo "configure:4171: checking for $LD option to reload object files" >&5
+- if eval "test \"`echo '$''{'lt_cv_ld_reload_flag'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -3974,7 +4179,7 @@
+- test -n "$reload_flag" && reload_flag=" $reload_flag"
+- 
+- echo $ac_n "checking for BSD-compatible nm""... $ac_c" 1>&6
+--echo "configure:3978: checking for BSD-compatible nm" >&5
+-+echo "configure:4183: checking for BSD-compatible nm" >&5
+- if eval "test \"`echo '$''{'lt_cv_path_NM'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -4012,7 +4217,7 @@
+- echo "$ac_t""$NM" 1>&6
+- 
+- echo $ac_n "checking whether ln -s works""... $ac_c" 1>&6
+--echo "configure:4016: checking whether ln -s works" >&5
+-+echo "configure:4221: checking whether ln -s works" >&5
+- if eval "test \"`echo '$''{'ac_cv_prog_LN_S'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -4033,7 +4238,7 @@
+- fi
+- 
+- echo $ac_n "checking how to recognise dependant libraries""... $ac_c" 1>&6
+--echo "configure:4037: checking how to recognise dependant libraries" >&5
+-+echo "configure:4242: checking how to recognise dependant libraries" >&5
+- if eval "test \"`echo '$''{'lt_cv_deplibs_check_method'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -4206,13 +4411,13 @@
+- deplibs_check_method=$lt_cv_deplibs_check_method
+- 
+- echo $ac_n "checking for object suffix""... $ac_c" 1>&6
+--echo "configure:4210: checking for object suffix" >&5
+-+echo "configure:4415: checking for object suffix" >&5
+- if eval "test \"`echo '$''{'ac_cv_objext'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   rm -f conftest*
+- echo 'int i = 1;' > conftest.$ac_ext
+--if { (eval echo configure:4216: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:4421: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   for ac_file in conftest.*; do
+-     case $ac_file in
+-     *.c) ;;
+-@@ -4232,7 +4437,7 @@
+- 
+- 
+- echo $ac_n "checking for executable suffix""... $ac_c" 1>&6
+--echo "configure:4236: checking for executable suffix" >&5
+-+echo "configure:4441: checking for executable suffix" >&5
+- if eval "test \"`echo '$''{'ac_cv_exeext'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -4242,7 +4447,7 @@
+-   rm -f conftest*
+-   echo 'int main () { return 0; }' > conftest.$ac_ext
+-   ac_cv_exeext=
+--  if { (eval echo configure:4246: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; }; then
+-+  if { (eval echo configure:4451: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; }; then
+-     for file in conftest.*; do
+-       case $file in
+-       *.c | *.o | *.obj) ;;
+-@@ -4273,7 +4478,7 @@
+- 
+- # Check for command to grab the raw symbol name followed by C symbol from nm.
+- echo $ac_n "checking command to parse $NM output""... $ac_c" 1>&6
+--echo "configure:4277: checking command to parse $NM output" >&5
+-+echo "configure:4482: checking command to parse $NM output" >&5
+- if eval "test \"`echo '$''{'lt_cv_sys_global_symbol_pipe'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -4349,10 +4554,10 @@
+- int main(){nm_test_var='a';nm_test_func();return(0);}
+- EOF
+- 
+--  if { (eval echo configure:4353: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+  if { (eval echo configure:4558: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-     # Now try to grab the symbols.
+-     nlist=conftest.nm
+--    if { (eval echo configure:4356: \"$NM conftest.$ac_objext \| $lt_cv_sys_global_symbol_pipe \> $nlist\") 1>&5; (eval $NM conftest.$ac_objext \| $lt_cv_sys_global_symbol_pipe \> $nlist) 2>&5; } && test -s "$nlist"; then
+-+    if { (eval echo configure:4561: \"$NM conftest.$ac_objext \| $lt_cv_sys_global_symbol_pipe \> $nlist\") 1>&5; (eval $NM conftest.$ac_objext \| $lt_cv_sys_global_symbol_pipe \> $nlist) 2>&5; } && test -s "$nlist"; then
+-       # Try sorting and uniquifying the output.
+-       if sort "$nlist" | uniq > "$nlist"T; then
+- 	mv -f "$nlist"T "$nlist"
+-@@ -4403,7 +4608,7 @@
+- 	  save_CFLAGS="$CFLAGS"
+- 	  LIBS="conftstm.$ac_objext"
+- 	  CFLAGS="$CFLAGS$no_builtin_flag"
+--	  if { (eval echo configure:4407: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest; then
+-+	  if { (eval echo configure:4612: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest; then
+- 	    pipe_works=yes
+- 	  fi
+- 	  LIBS="$save_LIBS"
+-@@ -4449,17 +4654,17 @@
+- do
+- ac_safe=`echo "$ac_hdr" | sed 'y%./+-%__p_%'`
+- echo $ac_n "checking for $ac_hdr""... $ac_c" 1>&6
+--echo "configure:4453: checking for $ac_hdr" >&5
+-+echo "configure:4658: checking for $ac_hdr" >&5
+- if eval "test \"`echo '$''{'ac_cv_header_$ac_safe'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 4458 "configure"
+-+#line 4663 "configure"
+- #include "confdefs.h"
+- #include <$ac_hdr>
+- EOF
+- ac_try="$ac_cpp conftest.$ac_ext >/dev/null 2>conftest.out"
+--{ (eval echo configure:4463: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+-+{ (eval echo configure:4668: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+- ac_err=`grep -v '^ *+' conftest.out | grep -v "^conftest.${ac_ext}\$"`
+- if test -z "$ac_err"; then
+-   rm -rf conftest*
+-@@ -4494,7 +4699,7 @@
+- file_magic*)
+-   if test "$file_magic_cmd" = '$MAGIC_CMD'; then
+-     echo $ac_n "checking for ${ac_tool_prefix}file""... $ac_c" 1>&6
+--echo "configure:4498: checking for ${ac_tool_prefix}file" >&5
+-+echo "configure:4703: checking for ${ac_tool_prefix}file" >&5
+- if eval "test \"`echo '$''{'lt_cv_path_MAGIC_CMD'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -4556,7 +4761,7 @@
+- if test -z "$lt_cv_path_MAGIC_CMD"; then
+-   if test -n "$ac_tool_prefix"; then
+-     echo $ac_n "checking for file""... $ac_c" 1>&6
+--echo "configure:4560: checking for file" >&5
+-+echo "configure:4765: checking for file" >&5
+- if eval "test \"`echo '$''{'lt_cv_path_MAGIC_CMD'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -4627,7 +4832,7 @@
+- # Extract the first word of "${ac_tool_prefix}ranlib", so it can be a program name with args.
+- set dummy ${ac_tool_prefix}ranlib; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:4631: checking for $ac_word" >&5
+-+echo "configure:4836: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_prog_RANLIB'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -4659,7 +4864,7 @@
+-   # Extract the first word of "ranlib", so it can be a program name with args.
+- set dummy ranlib; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:4663: checking for $ac_word" >&5
+-+echo "configure:4868: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_prog_RANLIB'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -4694,7 +4899,7 @@
+- # Extract the first word of "${ac_tool_prefix}strip", so it can be a program name with args.
+- set dummy ${ac_tool_prefix}strip; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:4698: checking for $ac_word" >&5
+-+echo "configure:4903: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_prog_STRIP'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -4726,7 +4931,7 @@
+-   # Extract the first word of "strip", so it can be a program name with args.
+- set dummy strip; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:4730: checking for $ac_word" >&5
+-+echo "configure:4935: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_prog_STRIP'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -4775,8 +4980,8 @@
+- case $host in
+- *-*-irix6*)
+-   # Find out which ABI we are using.
+--  echo '#line 4779 "configure"' > conftest.$ac_ext
+--  if { (eval echo configure:4780: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+  echo '#line 4984 "configure"' > conftest.$ac_ext
+-+  if { (eval echo configure:4985: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-     case `/usr/bin/file conftest.$ac_objext` in
+-     *32-bit*)
+-       LD="${LD-ld} -32"
+-@@ -4797,7 +5002,7 @@
+-   SAVE_CFLAGS="$CFLAGS"
+-   CFLAGS="$CFLAGS -belf"
+-   echo $ac_n "checking whether the C compiler needs -belf""... $ac_c" 1>&6
+--echo "configure:4801: checking whether the C compiler needs -belf" >&5
+-+echo "configure:5006: checking whether the C compiler needs -belf" >&5
+- if eval "test \"`echo '$''{'lt_cv_cc_needs_belf'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -4810,14 +5015,14 @@
+- cross_compiling=$ac_cv_prog_cc_cross
+- 
+-      cat > conftest.$ac_ext <<EOF
+--#line 4814 "configure"
+-+#line 5019 "configure"
+- #include "confdefs.h"
+- 
+- int main() {
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:4821: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:5026: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   lt_cv_cc_needs_belf=yes
+- else
+-@@ -4932,7 +5137,7 @@
+- ## FIXME: this should be a separate macro
+- ##
+- echo $ac_n "checking for objdir""... $ac_c" 1>&6
+--echo "configure:4936: checking for objdir" >&5
+-+echo "configure:5141: checking for objdir" >&5
+- rm -f .libs 2>/dev/null
+- mkdir .libs 2>/dev/null
+- if test -d .libs; then
+-@@ -4963,7 +5168,7 @@
+- # in isolation, and that seeing it set (from the cache) indicates that
+- # the associated values are set (in the cache) correctly too.
+- echo $ac_n "checking for $compiler option to produce PIC""... $ac_c" 1>&6
+--echo "configure:4967: checking for $compiler option to produce PIC" >&5
+-+echo "configure:5172: checking for $compiler option to produce PIC" >&5
+- if eval "test \"`echo '$''{'lt_cv_prog_cc_pic'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -5115,21 +5320,21 @@
+- 
+-   # Check to make sure the pic_flag actually works.
+-   echo $ac_n "checking if $compiler PIC flag $lt_cv_prog_cc_pic works""... $ac_c" 1>&6
+--echo "configure:5119: checking if $compiler PIC flag $lt_cv_prog_cc_pic works" >&5
+-+echo "configure:5324: checking if $compiler PIC flag $lt_cv_prog_cc_pic works" >&5
+-   if eval "test \"`echo '$''{'lt_cv_prog_cc_pic_works'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-       save_CFLAGS="$CFLAGS"
+-     CFLAGS="$CFLAGS $lt_cv_prog_cc_pic -DPIC"
+-     cat > conftest.$ac_ext <<EOF
+--#line 5126 "configure"
+-+#line 5331 "configure"
+- #include "confdefs.h"
+- 
+- int main() {
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:5133: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:5338: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-         case $host_os in
+-       hpux9* | hpux10* | hpux11*)
+-@@ -5185,7 +5390,7 @@
+- ## FIXME: this should be a separate macro
+- ##
+- echo $ac_n "checking if $compiler static flag $lt_cv_prog_cc_static works""... $ac_c" 1>&6
+--echo "configure:5189: checking if $compiler static flag $lt_cv_prog_cc_static works" >&5
+-+echo "configure:5394: checking if $compiler static flag $lt_cv_prog_cc_static works" >&5
+- if eval "test \"`echo '$''{'lt_cv_prog_cc_static_works'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -5193,14 +5398,14 @@
+-   save_LDFLAGS="$LDFLAGS"
+-   LDFLAGS="$LDFLAGS $lt_cv_prog_cc_static"
+-   cat > conftest.$ac_ext <<EOF
+--#line 5197 "configure"
+-+#line 5402 "configure"
+- #include "confdefs.h"
+- 
+- int main() {
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:5204: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:5409: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   lt_cv_prog_cc_static_works=yes
+- else
+-@@ -5231,7 +5436,7 @@
+- ##
+- # Check to see if options -o and -c are simultaneously supported by compiler
+- echo $ac_n "checking if $compiler supports -c -o file.$ac_objext""... $ac_c" 1>&6
+--echo "configure:5235: checking if $compiler supports -c -o file.$ac_objext" >&5
+-+echo "configure:5440: checking if $compiler supports -c -o file.$ac_objext" >&5
+- if eval "test \"`echo '$''{'lt_cv_compiler_c_o'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -5250,7 +5455,7 @@
+- save_CFLAGS="$CFLAGS"
+- CFLAGS="$CFLAGS -o out/conftest2.$ac_objext"
+- compiler_c_o=no
+--if { (eval echo configure:5254: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>out/conftest.err; } && test -s out/conftest2.$ac_objext; then
+-+if { (eval echo configure:5459: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>out/conftest.err; } && test -s out/conftest2.$ac_objext; then
+-   # The compiler can only warn and ignore the option if not recognized
+-   # So say no if there are warnings
+-   if test -s out/conftest.err; then
+-@@ -5279,7 +5484,7 @@
+- if test x"$compiler_c_o" = x"yes"; then
+-   # Check to see if we can write to a .lo
+-   echo $ac_n "checking if $compiler supports -c -o file.lo""... $ac_c" 1>&6
+--echo "configure:5283: checking if $compiler supports -c -o file.lo" >&5
+-+echo "configure:5488: checking if $compiler supports -c -o file.lo" >&5
+-   if eval "test \"`echo '$''{'lt_cv_compiler_o_lo'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -5288,14 +5493,14 @@
+-   save_CFLAGS="$CFLAGS"
+-   CFLAGS="$CFLAGS -c -o conftest.lo"
+-   cat > conftest.$ac_ext <<EOF
+--#line 5292 "configure"
+-+#line 5497 "configure"
+- #include "confdefs.h"
+- 
+- int main() {
+- int some_variable = 0;
+- ; return 0; }
+- EOF
+--if { (eval echo configure:5299: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:5504: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-       # The compiler can only warn and ignore the option if not recognized
+-     # So say no if there are warnings
+-@@ -5329,7 +5534,7 @@
+- if test "$compiler_c_o" = no && test "$need_locks" != no; then
+-   # do not overwrite the value of need_locks provided by the user
+-   echo $ac_n "checking if we can lock with hard links""... $ac_c" 1>&6
+--echo "configure:5333: checking if we can lock with hard links" >&5
+-+echo "configure:5538: checking if we can lock with hard links" >&5
+-   hard_links=yes
+-   $rm conftest*
+-   ln conftest.a conftest.b 2>/dev/null && hard_links=no
+-@@ -5352,20 +5557,20 @@
+- if test "$GCC" = yes; then
+-   # Check to see if options -fno-rtti -fno-exceptions are supported by compiler
+-   echo $ac_n "checking if $compiler supports -fno-rtti -fno-exceptions""... $ac_c" 1>&6
+--echo "configure:5356: checking if $compiler supports -fno-rtti -fno-exceptions" >&5
+-+echo "configure:5561: checking if $compiler supports -fno-rtti -fno-exceptions" >&5
+-   echo "int some_variable = 0;" > conftest.$ac_ext
+-   save_CFLAGS="$CFLAGS"
+-   CFLAGS="$CFLAGS -fno-rtti -fno-exceptions -c conftest.$ac_ext"
+-   compiler_rtti_exceptions=no
+-   cat > conftest.$ac_ext <<EOF
+--#line 5362 "configure"
+-+#line 5567 "configure"
+- #include "confdefs.h"
+- 
+- int main() {
+- int some_variable = 0;
+- ; return 0; }
+- EOF
+--if { (eval echo configure:5369: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:5574: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-       # The compiler can only warn and ignore the option if not recognized
+-     # So say no if there are warnings
+-@@ -5396,7 +5601,7 @@
+- ##
+- # See if the linker supports building shared libraries.
+- echo $ac_n "checking whether the linker ($LD) supports shared libraries""... $ac_c" 1>&6
+--echo "configure:5400: checking whether the linker ($LD) supports shared libraries" >&5
+-+echo "configure:5605: checking whether the linker ($LD) supports shared libraries" >&5
+- 
+- allow_undefined_flag=
+- no_undefined_flag=
+-@@ -6016,7 +6221,7 @@
+- ##
+- # Check hardcoding attributes.
+- echo $ac_n "checking how to hardcode library paths into programs""... $ac_c" 1>&6
+--echo "configure:6020: checking how to hardcode library paths into programs" >&5
+-+echo "configure:6225: checking how to hardcode library paths into programs" >&5
+- hardcode_action=
+- if test -n "$hardcode_libdir_flag_spec" || \
+-    test -n "$runpath_var"; then
+-@@ -6048,7 +6253,7 @@
+- striplib=
+- old_striplib=
+- echo $ac_n "checking whether stripping libraries is possible""... $ac_c" 1>&6
+--echo "configure:6052: checking whether stripping libraries is possible" >&5
+-+echo "configure:6257: checking whether stripping libraries is possible" >&5
+- if test -n "$STRIP" && $STRIP -V 2>&1 | grep "GNU strip" >/dev/null; then
+-   test -z "$old_striplib" && old_striplib="$STRIP --strip-debug"
+-   test -z "$striplib" && striplib="$STRIP --strip-unneeded"
+-@@ -6066,7 +6271,7 @@
+- ##
+- # PORTME Fill in your ld.so characteristics
+- echo $ac_n "checking dynamic linker characteristics""... $ac_c" 1>&6
+--echo "configure:6070: checking dynamic linker characteristics" >&5
+-+echo "configure:6275: checking dynamic linker characteristics" >&5
+- library_names_spec=
+- libname_spec='lib$name'
+- soname_spec=
+-@@ -6456,7 +6661,7 @@
+- ##
+- # Report the final consequences.
+- echo $ac_n "checking if libtool supports shared libraries""... $ac_c" 1>&6
+--echo "configure:6460: checking if libtool supports shared libraries" >&5
+-+echo "configure:6665: checking if libtool supports shared libraries" >&5
+- echo "$ac_t""$can_build_shared" 1>&6
+- ##
+- ## END FIXME
+-@@ -6497,7 +6702,7 @@
+- 
+-   *)
+-     echo $ac_n "checking for dlopen in -ldl""... $ac_c" 1>&6
+--echo "configure:6501: checking for dlopen in -ldl" >&5
+-+echo "configure:6706: checking for dlopen in -ldl" >&5
+- ac_lib_var=`echo dl'_'dlopen | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -6505,7 +6710,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-ldl  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 6509 "configure"
+-+#line 6714 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -6516,7 +6721,7 @@
+- dlopen()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:6520: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:6725: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -6535,12 +6740,12 @@
+- else
+-   echo "$ac_t""no" 1>&6
+- echo $ac_n "checking for dlopen""... $ac_c" 1>&6
+--echo "configure:6539: checking for dlopen" >&5
+-+echo "configure:6744: checking for dlopen" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_dlopen'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 6544 "configure"
+-+#line 6749 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char dlopen(); below.  */
+-@@ -6563,7 +6768,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:6567: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:6772: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_dlopen=yes"
+- else
+-@@ -6581,12 +6786,12 @@
+- else
+-   echo "$ac_t""no" 1>&6
+- echo $ac_n "checking for shl_load""... $ac_c" 1>&6
+--echo "configure:6585: checking for shl_load" >&5
+-+echo "configure:6790: checking for shl_load" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_shl_load'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 6590 "configure"
+-+#line 6795 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char shl_load(); below.  */
+-@@ -6609,7 +6814,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:6613: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:6818: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_shl_load=yes"
+- else
+-@@ -6627,7 +6832,7 @@
+- else
+-   echo "$ac_t""no" 1>&6
+- echo $ac_n "checking for dlopen in -lsvld""... $ac_c" 1>&6
+--echo "configure:6631: checking for dlopen in -lsvld" >&5
+-+echo "configure:6836: checking for dlopen in -lsvld" >&5
+- ac_lib_var=`echo svld'_'dlopen | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -6635,7 +6840,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-lsvld  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 6639 "configure"
+-+#line 6844 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -6646,7 +6851,7 @@
+- dlopen()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:6650: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:6855: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -6665,7 +6870,7 @@
+- else
+-   echo "$ac_t""no" 1>&6
+- echo $ac_n "checking for shl_load in -ldld""... $ac_c" 1>&6
+--echo "configure:6669: checking for shl_load in -ldld" >&5
+-+echo "configure:6874: checking for shl_load in -ldld" >&5
+- ac_lib_var=`echo dld'_'shl_load | sed 'y%./+-%__p_%'`
+- if eval "test \"`echo '$''{'ac_cv_lib_$ac_lib_var'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+-@@ -6673,7 +6878,7 @@
+-   ac_save_LIBS="$LIBS"
+- LIBS="-ldld  $LIBS"
+- cat > conftest.$ac_ext <<EOF
+--#line 6677 "configure"
+-+#line 6882 "configure"
+- #include "confdefs.h"
+- /* Override any gcc2 internal prototype to avoid an error.  */
+- /* We use char because int might match the return type of a gcc2
+-@@ -6684,7 +6889,7 @@
+- shl_load()
+- ; return 0; }
+- EOF
+--if { (eval echo configure:6688: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:6893: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_lib_$ac_lib_var=yes"
+- else
+-@@ -6737,7 +6942,7 @@
+-     LIBS="$lt_cv_dlopen_libs $LIBS"
+- 
+-     echo $ac_n "checking whether a program can dlopen itself""... $ac_c" 1>&6
+--echo "configure:6741: checking whether a program can dlopen itself" >&5
+-+echo "configure:6946: checking whether a program can dlopen itself" >&5
+- if eval "test \"`echo '$''{'lt_cv_dlopen_self'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -6747,7 +6952,7 @@
+-     lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
+-   lt_status=$lt_dlunknown
+-   cat > conftest.$ac_ext <<EOF
+--#line 6751 "configure"
+-+#line 6956 "configure"
+- #include "confdefs.h"
+- 
+- #if HAVE_DLFCN_H
+-@@ -6808,7 +7013,7 @@
+-     exit (status);
+- }
+- EOF
+--  if { (eval echo configure:6812: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} 2>/dev/null; then
+-+  if { (eval echo configure:7017: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} 2>/dev/null; then
+-     (./conftest; exit; ) 2>/dev/null
+-     lt_status=$?
+-     case x$lt_status in
+-@@ -6831,7 +7036,7 @@
+-     if test "x$lt_cv_dlopen_self" = xyes; then
+-       LDFLAGS="$LDFLAGS $link_static_flag"
+-       echo $ac_n "checking whether a statically linked program can dlopen itself""... $ac_c" 1>&6
+--echo "configure:6835: checking whether a statically linked program can dlopen itself" >&5
+-+echo "configure:7040: checking whether a statically linked program can dlopen itself" >&5
+- if eval "test \"`echo '$''{'lt_cv_dlopen_self_static'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -6841,7 +7046,7 @@
+-     lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
+-   lt_status=$lt_dlunknown
+-   cat > conftest.$ac_ext <<EOF
+--#line 6845 "configure"
+-+#line 7050 "configure"
+- #include "confdefs.h"
+- 
+- #if HAVE_DLFCN_H
+-@@ -6902,7 +7107,7 @@
+-     exit (status);
+- }
+- EOF
+--  if { (eval echo configure:6906: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} 2>/dev/null; then
+-+  if { (eval echo configure:7111: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} 2>/dev/null; then
+-     (./conftest; exit; ) 2>/dev/null
+-     lt_status=$?
+-     case x$lt_status in
+-@@ -6953,14 +7158,14 @@
+-     # systems, -lgcc has to come before -lc. If gcc already passes -lc
+-     # to ld, don't add -lc before -lgcc.
+-     echo $ac_n "checking whether -lc should be explicitly linked in""... $ac_c" 1>&6
+--echo "configure:6957: checking whether -lc should be explicitly linked in" >&5
+-+echo "configure:7162: checking whether -lc should be explicitly linked in" >&5
+-     if eval "test \"`echo '$''{'lt_cv_archive_cmds_need_lc'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   $rm conftest*
+-     echo 'static int dummy;' > conftest.$ac_ext
+- 
+--    if { (eval echo configure:6964: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+    if { (eval echo configure:7169: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-       soname=conftest
+-       lib=conftest
+-       libobjs=conftest.$ac_objext
+-@@ -6973,7 +7178,7 @@
+-       libname=conftest
+-       save_allow_undefined_flag=$allow_undefined_flag
+-       allow_undefined_flag=
+--      if { (eval echo configure:6977: \"$archive_cmds 2\>\&1 \| grep \" -lc \" \>/dev/null 2\>\&1\") 1>&5; (eval $archive_cmds 2\>\&1 \| grep \" -lc \" \>/dev/null 2\>\&1) 2>&5; }
+-+      if { (eval echo configure:7182: \"$archive_cmds 2\>\&1 \| grep \" -lc \" \>/dev/null 2\>\&1\") 1>&5; (eval $archive_cmds 2\>\&1 \| grep \" -lc \" \>/dev/null 2\>\&1) 2>&5; }
+-       then
+- 	lt_cv_archive_cmds_need_lc=no
+-       else
+-@@ -7630,9 +7835,9 @@
+- # the right suffix on the files.
+- #
+- echo $ac_n "checking for IPv6 structures""... $ac_c" 1>&6
+--echo "configure:7634: checking for IPv6 structures" >&5
+-+echo "configure:7839: checking for IPv6 structures" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 7636 "configure"
+-+#line 7841 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -7642,7 +7847,7 @@
+- struct sockaddr_in6 sin6; return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:7646: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:7851: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 	 found_ipv6=yes
+-@@ -7660,7 +7865,7 @@
+- # This is done before other IPv6 linking tests to LIBS is properly set.
+- #
+- echo $ac_n "checking for Kame IPv6 support""... $ac_c" 1>&6
+--echo "configure:7664: checking for Kame IPv6 support" >&5
+-+echo "configure:7869: checking for Kame IPv6 support" >&5
+- # Check whether --with-kame or --without-kame was given.
+- if test "${with_kame+set}" = set; then
+-   withval="$with_kame"
+-@@ -7751,9 +7956,9 @@
+- 		LWRES_PLATFORM_HAVEIPV6="#define LWRES_PLATFORM_HAVEIPV6 1"
+- 
+- 		echo $ac_n "checking for in6_addr""... $ac_c" 1>&6
+--echo "configure:7755: checking for in6_addr" >&5
+-+echo "configure:7960: checking for in6_addr" >&5
+- 		cat > conftest.$ac_ext <<EOF
+--#line 7757 "configure"
+-+#line 7962 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -7766,7 +7971,7 @@
+- struct in6_addr in6; return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:7770: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:7975: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 		 ISC_PLATFORM_HAVEINADDR6="#undef ISC_PLATFORM_HAVEINADDR6"
+-@@ -7784,9 +7989,9 @@
+- rm -f conftest*
+- 
+- 		echo $ac_n "checking for in6addr_any""... $ac_c" 1>&6
+--echo "configure:7788: checking for in6addr_any" >&5
+-+echo "configure:7993: checking for in6addr_any" >&5
+- 		cat > conftest.$ac_ext <<EOF
+--#line 7790 "configure"
+-+#line 7995 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -7800,7 +8005,7 @@
+- struct in6_addr in6; in6 = in6addr_any; return (in6.s6_addr[0]);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:7804: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:8009: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 			 ISC_PLATFORM_NEEDIN6ADDRANY="#undef ISC_PLATFORM_NEEDIN6ADDRANY"
+-@@ -7816,9 +8021,9 @@
+- rm -f conftest*
+- 
+- 		echo $ac_n "checking for in6addr_loopback""... $ac_c" 1>&6
+--echo "configure:7820: checking for in6addr_loopback" >&5
+-+echo "configure:8025: checking for in6addr_loopback" >&5
+- 		cat > conftest.$ac_ext <<EOF
+--#line 7822 "configure"
+-+#line 8027 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -7832,7 +8037,7 @@
+- struct in6_addr in6; in6 = in6addr_loopback; return (in6.s6_addr[0]);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:7836: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:8041: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 			 ISC_PLATFORM_NEEDIN6ADDRLOOPBACK="#undef ISC_PLATFORM_NEEDIN6ADDRLOOPBACK"
+-@@ -7848,9 +8053,9 @@
+- rm -f conftest*
+- 
+- 		echo $ac_n "checking for sin6_scope_id in struct sockaddr_in6""... $ac_c" 1>&6
+--echo "configure:7852: checking for sin6_scope_id in struct sockaddr_in6" >&5
+-+echo "configure:8057: checking for sin6_scope_id in struct sockaddr_in6" >&5
+- 		cat > conftest.$ac_ext <<EOF
+--#line 7854 "configure"
+-+#line 8059 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -7863,7 +8068,7 @@
+- struct sockaddr_in6 xyzzy; xyzzy.sin6_scope_id = 0; return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:7867: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8072: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 			 result="#define LWRES_HAVE_SIN6_SCOPE_ID 1"
+-@@ -7878,9 +8083,9 @@
+- 		LWRES_HAVE_SIN6_SCOPE_ID="$result"
+- 
+- 		echo $ac_n "checking for in6_pktinfo""... $ac_c" 1>&6
+--echo "configure:7882: checking for in6_pktinfo" >&5
+-+echo "configure:8087: checking for in6_pktinfo" >&5
+- 		cat > conftest.$ac_ext <<EOF
+--#line 7884 "configure"
+-+#line 8089 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -7893,7 +8098,7 @@
+- struct in6_pktinfo xyzzy; return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:7897: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8102: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 			 ISC_PLATFORM_HAVEIN6PKTINFO="#define ISC_PLATFORM_HAVEIN6PKTINFO 1"
+-@@ -7948,9 +8153,9 @@
+- #
+- 
+- echo $ac_n "checking for inet_ntop""... $ac_c" 1>&6
+--echo "configure:7952: checking for inet_ntop" >&5
+-+echo "configure:8157: checking for inet_ntop" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 7954 "configure"
+-+#line 8159 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -7960,7 +8165,7 @@
+- inet_ntop(0, 0, 0, 0); return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:7964: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:8169: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+-         ISC_PLATFORM_NEEDNTOP="#undef ISC_PLATFORM_NEEDNTOP"
+-@@ -7981,13 +8186,13 @@
+- # zeros should also be rejected.
+- 
+- echo $ac_n "checking for inet_pton""... $ac_c" 1>&6
+--echo "configure:7985: checking for inet_pton" >&5
+-+echo "configure:8190: checking for inet_pton" >&5
+- if test "$cross_compiling" = yes; then
+-   echo "$ac_t""assuming target platform has working inet_pton" 1>&6
+- 	ISC_PLATFORM_NEEDPTON="#undef ISC_PLATFORM_NEEDPTON"
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 7991 "configure"
+-+#line 8196 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -7997,7 +8202,7 @@
+- main() { char a[4]; return (inet_pton(AF_INET, "1.2.3", a) == 1 ? 1 :
+- 			    inet_pton(AF_INET, "1.2.3.04", a) == 1 ? 1 : 0); }
+- EOF
+--if { (eval echo configure:8001: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+-+if { (eval echo configure:8206: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+- then
+-   echo "$ac_t""yes" 1>&6
+-         ISC_PLATFORM_NEEDPTON="#undef ISC_PLATFORM_NEEDPTON"
+-@@ -8015,9 +8220,9 @@
+- 
+- 
+- echo $ac_n "checking for inet_aton""... $ac_c" 1>&6
+--echo "configure:8019: checking for inet_aton" >&5
+-+echo "configure:8224: checking for inet_aton" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8021 "configure"
+-+#line 8226 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -8027,7 +8232,7 @@
+- struct in_addr in; inet_aton(0, &in); return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8031: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:8236: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+-         ISC_PLATFORM_NEEDATON="#undef ISC_PLATFORM_NEEDATON"
+-@@ -8060,9 +8265,9 @@
+- esac
+- 
+- echo $ac_n "checking for sa_len in struct sockaddr""... $ac_c" 1>&6
+--echo "configure:8064: checking for sa_len in struct sockaddr" >&5
+-+echo "configure:8269: checking for sa_len in struct sockaddr" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8066 "configure"
+-+#line 8271 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -8071,7 +8276,7 @@
+- struct sockaddr sa; sa.sa_len = 0; return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8075: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8280: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 	ISC_PLATFORM_HAVESALEN="#define ISC_PLATFORM_HAVESALEN 1"
+-@@ -8092,9 +8297,9 @@
+- # Look for a 4.4BSD or 4.3BSD struct msghdr
+- #
+- echo $ac_n "checking for struct msghdr flavor""... $ac_c" 1>&6
+--echo "configure:8096: checking for struct msghdr flavor" >&5
+-+echo "configure:8301: checking for struct msghdr flavor" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8098 "configure"
+-+#line 8303 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -8103,7 +8308,7 @@
+- struct msghdr msg; msg.msg_flags = 0; return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8107: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8312: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""4.4BSD" 1>&6
+- 	ISC_PLATFORM_MSGHDRFLAVOR="#define ISC_NET_BSD44MSGHDR 1"
+-@@ -8121,9 +8326,9 @@
+- # Look for in_port_t.
+- #
+- echo $ac_n "checking for type in_port_t""... $ac_c" 1>&6
+--echo "configure:8125: checking for type in_port_t" >&5
+-+echo "configure:8330: checking for type in_port_t" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8127 "configure"
+-+#line 8332 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -8132,7 +8337,7 @@
+- in_port_t port = 25; return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8136: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8341: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 	ISC_PLATFORM_NEEDPORTT="#undef ISC_PLATFORM_NEEDPORTT"
+-@@ -8150,9 +8355,9 @@
+- # Check for addrinfo
+- #
+- echo $ac_n "checking for struct addrinfo""... $ac_c" 1>&6
+--echo "configure:8154: checking for struct addrinfo" >&5
+-+echo "configure:8359: checking for struct addrinfo" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8156 "configure"
+-+#line 8361 "configure"
+- #include "confdefs.h"
+- 
+- #include <netdb.h>
+-@@ -8160,7 +8365,7 @@
+- struct addrinfo a; return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8164: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8369: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 	ISC_LWRES_NEEDADDRINFO="#undef ISC_LWRES_NEEDADDRINFO"
+-@@ -8182,9 +8387,9 @@
+- # Check for rrsetinfo
+- #
+- echo $ac_n "checking for struct rrsetinfo""... $ac_c" 1>&6
+--echo "configure:8186: checking for struct rrsetinfo" >&5
+-+echo "configure:8391: checking for struct rrsetinfo" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8188 "configure"
+-+#line 8393 "configure"
+- #include "confdefs.h"
+- 
+- #include <netdb.h>
+-@@ -8192,7 +8397,7 @@
+- struct rrsetinfo r; return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8196: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8401: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 	ISC_LWRES_NEEDRRSETINFO="#undef ISC_LWRES_NEEDRRSETINFO"
+-@@ -8207,9 +8412,9 @@
+- 
+- 
+- echo $ac_n "checking for int sethostent""... $ac_c" 1>&6
+--echo "configure:8211: checking for int sethostent" >&5
+-+echo "configure:8416: checking for int sethostent" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8213 "configure"
+-+#line 8418 "configure"
+- #include "confdefs.h"
+- 
+- #include <netdb.h>
+-@@ -8217,7 +8422,7 @@
+- int i = sethostent(0); return(0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8221: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8426: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 	ISC_LWRES_SETHOSTENTINT="#define ISC_LWRES_SETHOSTENTINT 1"
+-@@ -8232,9 +8437,9 @@
+- 
+- 
+- echo $ac_n "checking for int endhostent""... $ac_c" 1>&6
+--echo "configure:8236: checking for int endhostent" >&5
+-+echo "configure:8441: checking for int endhostent" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8238 "configure"
+-+#line 8443 "configure"
+- #include "confdefs.h"
+- 
+- #include <netdb.h>
+-@@ -8242,7 +8447,7 @@
+- int i = endhostent(); return(0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8246: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8451: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 	ISC_LWRES_ENDHOSTENTINT="#define ISC_LWRES_ENDHOSTENTINT 1"
+-@@ -8257,9 +8462,9 @@
+- 
+- 
+- echo $ac_n "checking for getnetbyaddr(in_addr_t, ...)""... $ac_c" 1>&6
+--echo "configure:8261: checking for getnetbyaddr(in_addr_t, ...)" >&5
+-+echo "configure:8466: checking for getnetbyaddr(in_addr_t, ...)" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8263 "configure"
+-+#line 8468 "configure"
+- #include "confdefs.h"
+- 
+- #include <netdb.h>
+-@@ -8268,7 +8473,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8272: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8477: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 	ISC_LWRES_GETNETBYADDRINADDR="#define ISC_LWRES_GETNETBYADDRINADDR 1"
+-@@ -8283,9 +8488,9 @@
+- 
+- 
+- echo $ac_n "checking for int setnetent""... $ac_c" 1>&6
+--echo "configure:8287: checking for int setnetent" >&5
+-+echo "configure:8492: checking for int setnetent" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8289 "configure"
+-+#line 8494 "configure"
+- #include "confdefs.h"
+- 
+- #include <netdb.h>
+-@@ -8293,7 +8498,7 @@
+- int i = setnetent(0); return(0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8297: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8502: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 	ISC_LWRES_SETNETENTINT="#define ISC_LWRES_SETNETENTINT 1"
+-@@ -8308,9 +8513,9 @@
+- 
+- 
+- echo $ac_n "checking for int endnetent""... $ac_c" 1>&6
+--echo "configure:8312: checking for int endnetent" >&5
+-+echo "configure:8517: checking for int endnetent" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8314 "configure"
+-+#line 8519 "configure"
+- #include "confdefs.h"
+- 
+- #include <netdb.h>
+-@@ -8318,7 +8523,7 @@
+- int i = endnetent(); return(0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8322: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8527: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 	ISC_LWRES_ENDNETENTINT="#define ISC_LWRES_ENDNETENTINT 1"
+-@@ -8333,9 +8538,9 @@
+- 
+- 
+- echo $ac_n "checking for gethostbyaddr(const void *, size_t, ...)""... $ac_c" 1>&6
+--echo "configure:8337: checking for gethostbyaddr(const void *, size_t, ...)" >&5
+-+echo "configure:8542: checking for gethostbyaddr(const void *, size_t, ...)" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8339 "configure"
+-+#line 8544 "configure"
+- #include "confdefs.h"
+- 
+- #include <netdb.h>
+-@@ -8344,7 +8549,7 @@
+- return(0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8348: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8553: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 	ISC_LWRES_GETHOSTBYADDRVOID="#define ISC_LWRES_GETHOSTBYADDRVOID 1"
+-@@ -8359,9 +8564,9 @@
+- 
+- 
+- echo $ac_n "checking for h_errno in netdb.h""... $ac_c" 1>&6
+--echo "configure:8363: checking for h_errno in netdb.h" >&5
+-+echo "configure:8568: checking for h_errno in netdb.h" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8365 "configure"
+-+#line 8570 "configure"
+- #include "confdefs.h"
+- 
+- #include <netdb.h>
+-@@ -8369,7 +8574,7 @@
+- h_errno = 1; return(0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8373: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:8578: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+- 	ISC_LWRES_NEEDHERRNO="#undef ISC_LWRES_NEEDHERRNO"
+-@@ -8384,12 +8589,12 @@
+- 
+- 
+- echo $ac_n "checking for getipnodebyname""... $ac_c" 1>&6
+--echo "configure:8388: checking for getipnodebyname" >&5
+-+echo "configure:8593: checking for getipnodebyname" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_getipnodebyname'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 8393 "configure"
+-+#line 8598 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char getipnodebyname(); below.  */
+-@@ -8412,7 +8617,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8416: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:8621: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_getipnodebyname=yes"
+- else
+-@@ -8433,12 +8638,12 @@
+- fi
+- 
+- echo $ac_n "checking for getnameinfo""... $ac_c" 1>&6
+--echo "configure:8437: checking for getnameinfo" >&5
+-+echo "configure:8642: checking for getnameinfo" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_getnameinfo'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 8442 "configure"
+-+#line 8647 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char getnameinfo(); below.  */
+-@@ -8461,7 +8666,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8465: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:8670: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_getnameinfo=yes"
+- else
+-@@ -8482,12 +8687,12 @@
+- fi
+- 
+- echo $ac_n "checking for getaddrinfo""... $ac_c" 1>&6
+--echo "configure:8486: checking for getaddrinfo" >&5
+-+echo "configure:8691: checking for getaddrinfo" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_getaddrinfo'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 8491 "configure"
+-+#line 8696 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char getaddrinfo(); below.  */
+-@@ -8510,7 +8715,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8514: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:8719: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_getaddrinfo=yes"
+- else
+-@@ -8535,12 +8740,12 @@
+- fi
+- 
+- echo $ac_n "checking for gai_strerror""... $ac_c" 1>&6
+--echo "configure:8539: checking for gai_strerror" >&5
+-+echo "configure:8744: checking for gai_strerror" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_gai_strerror'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 8544 "configure"
+-+#line 8749 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char gai_strerror(); below.  */
+-@@ -8563,7 +8768,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8567: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:8772: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_gai_strerror=yes"
+- else
+-@@ -8593,9 +8798,9 @@
+- # Look for a sysctl call to get the list of network interfaces.
+- #
+- echo $ac_n "checking for interface list sysctl""... $ac_c" 1>&6
+--echo "configure:8597: checking for interface list sysctl" >&5
+-+echo "configure:8802: checking for interface list sysctl" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8599 "configure"
+-+#line 8804 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/param.h>
+-@@ -8632,16 +8837,16 @@
+- # AC_CHECK_FUNC() incorrectly succeeds because it declares
+- # the function itself.
+- echo $ac_n "checking for correctly declared strsep()""... $ac_c" 1>&6
+--echo "configure:8636: checking for correctly declared strsep()" >&5
+-+echo "configure:8841: checking for correctly declared strsep()" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8638 "configure"
+-+#line 8843 "configure"
+- #include "confdefs.h"
+- #include <string.h>
+- int main() {
+- char *sp; char *foo = strsep(&sp, ".");
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8645: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:8850: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6; ISC_PLATFORM_NEEDSTRSEP="#undef ISC_PLATFORM_NEEDSTRSEP"
+- else
+-@@ -8653,12 +8858,12 @@
+- rm -f conftest*
+- 
+- echo $ac_n "checking for vsnprintf""... $ac_c" 1>&6
+--echo "configure:8657: checking for vsnprintf" >&5
+-+echo "configure:8862: checking for vsnprintf" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_vsnprintf'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 8662 "configure"
+-+#line 8867 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char vsnprintf(); below.  */
+-@@ -8681,7 +8886,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8685: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:8890: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_vsnprintf=yes"
+- else
+-@@ -8706,12 +8911,12 @@
+- 
+- 
+- echo $ac_n "checking for strerror""... $ac_c" 1>&6
+--echo "configure:8710: checking for strerror" >&5
+-+echo "configure:8915: checking for strerror" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_strerror'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 8715 "configure"
+-+#line 8920 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char strerror(); below.  */
+-@@ -8734,7 +8939,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8738: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:8943: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_strerror=yes"
+- else
+-@@ -8768,17 +8973,17 @@
+- # but that's defined elsewhere since we don't use configure on Win32.
+- #
+- echo $ac_n "checking printf format modifier for 64-bit integers""... $ac_c" 1>&6
+--echo "configure:8772: checking printf format modifier for 64-bit integers" >&5
+-+echo "configure:8977: checking printf format modifier for 64-bit integers" >&5
+- if test "$cross_compiling" = yes; then
+-   echo "$ac_t""assuming target platform uses ll" 1>&6
+- 	ISC_PLATFORM_QUADFORMAT='#define ISC_PLATFORM_QUADFORMAT "ll"'
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 8778 "configure"
+-+#line 8983 "configure"
+- #include "confdefs.h"
+- main() { exit(!(sizeof(long long int) == sizeof(long int))); }
+- EOF
+--if { (eval echo configure:8782: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+-+if { (eval echo configure:8987: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+- then
+-   echo "$ac_t""l" 1>&6
+- 	ISC_PLATFORM_QUADFORMAT='#define ISC_PLATFORM_QUADFORMAT "l"'
+-@@ -8798,12 +9003,12 @@
+- # Security Stuff
+- #
+- echo $ac_n "checking for chroot""... $ac_c" 1>&6
+--echo "configure:8802: checking for chroot" >&5
+-+echo "configure:9007: checking for chroot" >&5
+- if eval "test \"`echo '$''{'ac_cv_func_chroot'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 8807 "configure"
+-+#line 9012 "configure"
+- #include "confdefs.h"
+- /* System header to define __stub macros and hopefully few prototypes,
+-     which can conflict with char chroot(); below.  */
+-@@ -8826,7 +9031,7 @@
+- 
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8830: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-+if { (eval echo configure:9035: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext}; then
+-   rm -rf conftest*
+-   eval "ac_cv_func_chroot=yes"
+- else
+-@@ -8860,17 +9065,17 @@
+- do
+- ac_safe=`echo "$ac_hdr" | sed 'y%./+-%__p_%'`
+- echo $ac_n "checking for $ac_hdr""... $ac_c" 1>&6
+--echo "configure:8864: checking for $ac_hdr" >&5
+-+echo "configure:9069: checking for $ac_hdr" >&5
+- if eval "test \"`echo '$''{'ac_cv_header_$ac_safe'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 8869 "configure"
+-+#line 9074 "configure"
+- #include "confdefs.h"
+- #include <$ac_hdr>
+- EOF
+- ac_try="$ac_cpp conftest.$ac_ext >/dev/null 2>conftest.out"
+--{ (eval echo configure:8874: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+-+{ (eval echo configure:9079: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+- ac_err=`grep -v '^ *+' conftest.out | grep -v "^conftest.${ac_ext}\$"`
+- if test -z "$ac_err"; then
+-   rm -rf conftest*
+-@@ -8904,17 +9109,17 @@
+- do
+- ac_safe=`echo "$ac_hdr" | sed 'y%./+-%__p_%'`
+- echo $ac_n "checking for $ac_hdr""... $ac_c" 1>&6
+--echo "configure:8908: checking for $ac_hdr" >&5
+-+echo "configure:9113: checking for $ac_hdr" >&5
+- if eval "test \"`echo '$''{'ac_cv_header_$ac_safe'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 8913 "configure"
+-+#line 9118 "configure"
+- #include "confdefs.h"
+- #include <$ac_hdr>
+- EOF
+- ac_try="$ac_cpp conftest.$ac_ext >/dev/null 2>conftest.out"
+--{ (eval echo configure:8918: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+-+{ (eval echo configure:9123: \"$ac_try\") 1>&5; (eval $ac_try) 2>&5; }
+- ac_err=`grep -v '^ *+' conftest.out | grep -v "^conftest.${ac_ext}\$"`
+- if test -z "$ac_err"; then
+-   rm -rf conftest*
+-@@ -8945,9 +9150,9 @@
+- # BSD/OS, and perhaps some others, don't define rlim_t.
+- #
+- echo $ac_n "checking for type rlim_t""... $ac_c" 1>&6
+--echo "configure:8949: checking for type rlim_t" >&5
+-+echo "configure:9154: checking for type rlim_t" >&5
+- cat > conftest.$ac_ext <<EOF
+--#line 8951 "configure"
+-+#line 9156 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -8957,7 +9162,7 @@
+- rlim_t rl = 19671212; return (0);
+- ; return 0; }
+- EOF
+--if { (eval echo configure:8961: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-+if { (eval echo configure:9166: \"$ac_compile\") 1>&5; (eval $ac_compile) 2>&5; }; then
+-   rm -rf conftest*
+-   echo "$ac_t""yes" 1>&6
+-  ISC_PLATFORM_RLIMITTYPE="#define ISC_PLATFORM_RLIMITTYPE rlim_t"
+-@@ -8968,12 +9173,12 @@
+-   echo "$ac_t""no" 1>&6
+- 
+- echo $ac_n "checking type of rlim_cur""... $ac_c" 1>&6
+--echo "configure:8972: checking type of rlim_cur" >&5
+-+echo "configure:9177: checking type of rlim_cur" >&5
+- if test "$cross_compiling" = yes; then
+-   { echo "configure: error: cannot determine type of rlim_cur when cross compiling - define rlim_t" 1>&2; exit 1; }
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 8977 "configure"
+-+#line 9182 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -8981,7 +9186,7 @@
+- #include <sys/resource.h>
+- main() { struct rlimit r; exit(!(sizeof(r.rlim_cur) == sizeof(int)));}
+- EOF
+--if { (eval echo configure:8985: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+-+if { (eval echo configure:9190: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+- then
+-   echo "$ac_t""int" 1>&6
+- ISC_PLATFORM_RLIMITTYPE="#define ISC_PLATFORM_RLIMITTYPE int"
+-@@ -8994,7 +9199,7 @@
+-   { echo "configure: error: this cannot happen" 1>&2; exit 1; }
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 8998 "configure"
+-+#line 9203 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -9002,7 +9207,7 @@
+- #include <sys/resource.h>
+- main() { struct rlimit r; exit(!(sizeof(r.rlim_cur) == sizeof(long int)));}
+- EOF
+--if { (eval echo configure:9006: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+-+if { (eval echo configure:9211: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+- then
+-   echo "$ac_t""long int" 1>&6
+- ISC_PLATFORM_RLIMITTYPE="#define ISC_PLATFORM_RLIMITTYPE long int"
+-@@ -9015,7 +9220,7 @@
+-   { echo "configure: error: this cannot happen" 1>&2; exit 1; }
+- else
+-   cat > conftest.$ac_ext <<EOF
+--#line 9019 "configure"
+-+#line 9224 "configure"
+- #include "confdefs.h"
+- 
+- #include <sys/types.h>
+-@@ -9023,7 +9228,7 @@
+- #include <sys/resource.h>
+- main() { struct rlimit r; exit((!sizeof(r.rlim_cur) == sizeof(long long int)));}
+- EOF
+--if { (eval echo configure:9027: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+-+if { (eval echo configure:9232: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
+- then
+-   echo "$ac_t""long long int" 1>&6
+- ISC_PLATFORM_RLIMITTYPE="#define ISC_PLATFORM_RLIMITTYPE long long int"
+-@@ -9147,7 +9352,7 @@
+- # Extract the first word of "$ac_prog", so it can be a program name with args.
+- set dummy $ac_prog; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:9151: checking for $ac_word" >&5
+-+echo "configure:9356: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_path_OPENJADE'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -9194,7 +9399,7 @@
+- # Extract the first word of "$ac_prog", so it can be a program name with args.
+- set dummy $ac_prog; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:9198: checking for $ac_word" >&5
+-+echo "configure:9403: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_path_JADETEX'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -9237,7 +9442,7 @@
+- # Extract the first word of "$ac_prog", so it can be a program name with args.
+- set dummy $ac_prog; ac_word=$2
+- echo $ac_n "checking for $ac_word""... $ac_c" 1>&6
+--echo "configure:9241: checking for $ac_word" >&5
+-+echo "configure:9446: checking for $ac_word" >&5
+- if eval "test \"`echo '$''{'ac_cv_path_PDFJADETEX'+set}'`\" = set"; then
+-   echo $ac_n "(cached) $ac_c" 1>&6
+- else
+-@@ -9293,7 +9498,7 @@
+- 
+- SGMLCATALOG=""
+- echo $ac_n "checking for catalog""... $ac_c" 1>&6
+--echo "configure:9297: checking for catalog" >&5
+-+echo "configure:9502: checking for catalog" >&5
+- for d in $sgmltrees
+- do
+- 	f=$d/catalog
+-@@ -9335,7 +9540,7 @@
+- 
+- HTMLSTYLE=""
+- echo $ac_n "checking for html/docbook.dsl""... $ac_c" 1>&6
+--echo "configure:9339: checking for html/docbook.dsl" >&5
+-+echo "configure:9544: checking for html/docbook.dsl" >&5
+- for d in $stylepath
+- do
+- 	f=$d/html/docbook.dsl
+-@@ -9356,7 +9561,7 @@
+- 
+- PRINTSTYLE=""
+- echo $ac_n "checking for print/docbook.dsl""... $ac_c" 1>&6
+--echo "configure:9360: checking for print/docbook.dsl" >&5
+-+echo "configure:9565: checking for print/docbook.dsl" >&5
+- for d in $stylepath
+- do
+- 	f=$d/print/docbook.dsl
+-@@ -9382,7 +9587,7 @@
+- 
+- XMLDCL=""
+- echo $ac_n "checking for docbook/dsssl/modular/dtds/decls/xml.dcl""... $ac_c" 1>&6
+--echo "configure:9386: checking for docbook/dsssl/modular/dtds/decls/xml.dcl" >&5
+-+echo "configure:9591: checking for docbook/dsssl/modular/dtds/decls/xml.dcl" >&5
+- for d in $sgmltrees
+- do
+- 	f=$d/docbook/dsssl/modular/dtds/decls/xml.dcl
+-@@ -9408,7 +9613,7 @@
+- 
+- DOCBOOK2MANSPEC=""
+- echo $ac_n "checking for docbook2X/docbook2man-spec.pl""... $ac_c" 1>&6
+--echo "configure:9412: checking for docbook2X/docbook2man-spec.pl" >&5
+-+echo "configure:9617: checking for docbook2X/docbook2man-spec.pl" >&5
+- for d in $sgmltrees
+- do
+- 	f=$d/docbook2X/docbook2man-spec.pl
+-@@ -9713,6 +9918,15 @@
+- s%@ISC_PLATFORM_HAVELONGLONG@%$ISC_PLATFORM_HAVELONGLONG%g
+- s%@ISC_PLATFORM_NEEDSYSSELECTH@%$ISC_PLATFORM_NEEDSYSSELECTH%g
+- s%@LWRES_PLATFORM_NEEDSYSSELECTH@%$LWRES_PLATFORM_NEEDSYSSELECTH%g
+-+s%@DLZ_POSTGRES_INC@%$DLZ_POSTGRES_INC%g
+-+s%@DLZ_POSTGRES_LIBS@%$DLZ_POSTGRES_LIBS%g
+-+s%@USE_DLZ_POSTGRES@%$USE_DLZ_POSTGRES%g
+-+s%@DLZ_MYSQL_INC@%$DLZ_MYSQL_INC%g
+-+s%@DLZ_MYSQL_LIBS@%$DLZ_MYSQL_LIBS%g
+-+s%@USE_DLZ_MYSQL@%$USE_DLZ_MYSQL%g
+-+s%@USE_DLZ_FILESYSTEM@%$USE_DLZ_FILESYSTEM%g
+-+s%@USE_DLZ_STUB@%$USE_DLZ_STUB%g
+-+s%@USE_DLZ@%$USE_DLZ%g
+- s%@DST_OPENSSL_INC@%$DST_OPENSSL_INC%g
+- s%@DNS_OPENSSL_LIBS@%$DNS_OPENSSL_LIBS%g
+- s%@USE_OPENSSL@%$USE_OPENSSL%g
+-@@ -9828,7 +10042,7 @@
+- 
+- # Split the substitutions into bite-sized pieces for seds with
+- # small command number limits, like on Digital OSF/1 and HP-UX.
+--ac_max_sed_cmds=50 # Maximum number of lines to put in a sed script.
+-+ac_max_sed_cmds=90 # Maximum number of lines to put in a sed script.
+- ac_file=1 # Number of current file.
+- ac_beg=1 # First line for current file.
+- ac_end=$ac_max_sed_cmds # Line after last line for current file.
+ diff -Naur bind-9.2.1-orig/configure.in bind-9.2.1/configure.in
+ --- bind-9.2.1-orig/configure.in	Tue Dec  4 21:28:36 2001
+ +++ bind-9.2.1/configure.in	Sat Sep 21 17:58:06 2002
+--- configure.dist	Tue Mar  4 15:48:27 2003
++++ configure	Wed Mar  5 00:18:28 2003
+@@ -998,6 +998,14 @@
+ Optional Packages:
+   --with-PACKAGE[=ARG]    use PACKAGE [ARG=yes]
+   --without-PACKAGE       do not use PACKAGE (same as --with-PACKAGE=no)
++  --with-dlz-postgres[=PATH]   Build with Postgres DLZ driver [yes|no|path].
++                               (Required to use Postgres with DLZ)"
++  --with-dlz-mysql[=PATH]      Build with MySQL DLZ driver [yes|no|path].
++                               (Required to use MySQL with DLZ)"
++  --with-dlz-filesystem[=PATH] Build with filesystem DLZ driver [yes|no].
++                               (Required to use file system driver with DLZ)"
++  --with-dlz-stub[=PATH]       Build with stub DLZ driver [yes|no].
++                               (Required to use stub driver with DLZ)"
+   --with-openssl=PATH   Build with OpenSSL yes|no|path.
+                           (Required for DNSSEC)
+   --with-randomdev=PATH Specify path for random device
+@@ -4111,6 +4119,201 @@
+    { (exit 1); exit 1; }; } ;;
+ esac
+ 
++#
++# Build DLZ support?
++#
++# The use_dlz flag is set to no.  If one of the DLZ drivers is selected
++# for build the use_dlz flag will be set to yes
++#
++
++use_dlz=no
++
++#
++# was --with-dlz-postgres specified?
++#
++
++echo $ac_n "checking for Postgres DLZ driver""... $ac_c" 1>&6
++echo "configure:XXXX: checking for Postgres DLZ driver" >&5
++# Check whether --with-dlz_postgres or --without-dlz_postgres was given.
++if test "${with_dlz_postgres+set}" = set; then
++  withval="$with_dlz_postgres"
++  use_dlz_postgres="$withval"
++else
++  use_dlz_postgres="no"
++fi
++
++
++case "$use_dlz_postgres" in
++   no)
++       echo "$ac_t""no" 1>&6
++       ;;
++   *)
++       #set use_dlz = "yes" so the DLZ core will be built
++       use_dlz=yes
++       if test "$use_dlz_postgres" = "yes"
++       then
++           # User did not specify a path - guess it
++           pgdirs="/usr /usr/local /usr/local/pgsql /usr/pkg"
++           for d in $pgdirs
++           do
++               if test -f $d/include/libpq-fe.h
++               then
++                   use_dlz_postgres=$d
++                   break
++               fi
++           done
++           if test "$use_dlz_postgres" = "yes"
++           then
++               echo "$ac_t""not found" 1>&6
++               { echo "configure: error: PostgreSQL was not found in any of $pgdirs; use --with-dlz-postgres=/path" 1>&2; exit 1; }
++           fi
++       fi
++      USE_DLZ_POSTGRES='-DDLZ_POSTGRES'
++       DLZ_POSTGRES_INC="-I$use_dlz_postgres/include"
++       DLZ_POSTGRES_LIBS="-L$use_dlz_postgres/lib  -lpq"
++       echo "$ac_t""using PostgreSQL from $use_dlz_postgres/lib and $use_dlz_postgres/include" 1>&6
++       ;;
++esac
++
++
++
++
++
++
++
++#
++# was --with-dlz-mysql specified?
++#
++
++echo $ac_n "checking for MySQL DLZ driver""... $ac_c" 1>&6
++echo "configure:XXXX: checking for MySQL DLZ driver" >&5
++# Check whether --with-dlz_mysql or --without-dlz_mysql was given.
++if test "${with_dlz_mysql+set}" = set; then
++  withval="$with_dlz_mysql"
++  use_dlz_mysql="$withval"
++else
++  use_dlz_mysql="no"
++fi
++
++
++case "$use_dlz_mysql" in
++   no)
++       echo "$ac_t""no" 1>&6
++       ;;
++   *)
++       #set use_dlz = "yes" so the DLZ core will be built
++       use_dlz=yes
++       if test "$use_dlz_mysql" = "yes"
++       then
++           # User did not specify a path - guess it
++           mysqldirs="/usr /usr/local /usr/local/mysql /usr/pkg"
++           for d in $mysqldirs
++           do
++               if test -f $d/include/mysql/mysql.h
++               then
++                   use_dlz_mysql=$d
++                   break
++               fi
++           done
++           if test "$use_dlz_mysql" = "yes"
++           then
++               echo "$ac_t""not found" 1>&6
++               { echo "configure: error: MySQL was not found in any of $mysqldirs; use --with-dlz-mysql=/path" 1>&2; exit 1; }
++           fi
++       fi
++                USE_DLZ_MYSQL='-DDLZ_MYSQL'
++                DLZ_MYSQL_INC="-I$use_dlz_mysql/include/mysql"
++                DLZ_MYSQL_LIBS="-L$use_dlz_mysql/lib/mysql -lmysqlclient -lz -lcrypt -lm"
++                echo "$ac_t""using mysqlQL from $use_dlz_mysql/lib/mysql and $use_dlz_mysql/include/mysql" 1>&6
++       ;;
++esac
++
++
++
++
++
++                                                                                 
++#
++# was --with-dlz-filesystem specified?
++#
++
++echo $ac_n "checking for file system DLZ driver""... $ac_c" 1>&6
++echo "configure:XXXX: checking for file system DLZ driver" >&5
++# Check whether --with-dlz_filesystem or --without-dlz_filesystem was given.
++if test "${with_dlz_filesystem+set}" = set; then
++  withval="$with_dlz_filesystem"
++  use_dlz_filesystem="$withval"
++else
++  use_dlz_filesystem="no"
++fi
++
++
++case "$use_dlz_filesystem" in
++   no)
++       echo "$ac_t""no" 1>&6
++       ;;
++   *)
++       #set use_dlz = "yes" so the DLZ core will be built
++       use_dlz=yes
++                USE_DLZ_FILESYSTEM='-DDLZ_FILESYSTEM'
++                echo "$ac_t""yes" 1>&6
++       ;;
++esac
++
++
++
++                                                                                 
++#
++# was --with-dlz-stub specified?
++#
++
++echo $ac_n "checking for stub DLZ driver""... $ac_c" 1>&6
++echo "configure:XXXX: checking for stub DLZ driver" >&5
++# Check whether --with-dlz_stub or --without-dlz_stub was given.
++if test "${with_dlz_stub+set}" = set; then
++  withval="$with_dlz_stub"
++  use_dlz_stub="$withval"
++else
++  use_dlz_stub="no"
++fi
++
++
++case "$use_dlz_stub" in
++   no)
++       echo "$ac_t""no" 1>&6
++       ;;
++   *)
++       #set use_dlz = "yes" so the DLZ core will be built
++       use_dlz=yes
++                USE_DLZ_STUB='-DDLZ_STUB'
++                echo "$ac_t""yes" 1>&6
++       ;;
++esac
++
++
++
++
++#
++# If any DLZ driver is built, the DLZ core is built too.
++#
++
++echo $ac_n "checking for DLZ""... $ac_c" 1>&6
++echo "configure:XXXX: checking for DLZ" >&5
++
++# check if any DLZ driver was built
++if test "$use_dlz" = "yes"
++then
++   echo "$ac_t""yes" 1>&6
++   USE_DLZ="-DDLZ"
++else
++   echo "$ac_t""no" 1>&6
++fi
++
++
++
++
++
++
+ 
+ #
+ # was --with-openssl specified?
+@@ -4507,10 +4710,6 @@
+ # it as needed) if it is found.
+ #
+ 
+-
+-
+-
+-
+ #
+ # was --with-gssapi specified?
+ #
+@@ -13981,6 +14180,15 @@
+ s,@ISC_PLATFORM_HAVELONGLONG@,$ISC_PLATFORM_HAVELONGLONG,;t t
+ s,@ISC_PLATFORM_NEEDSYSSELECTH@,$ISC_PLATFORM_NEEDSYSSELECTH,;t t
+ s,@LWRES_PLATFORM_NEEDSYSSELECTH@,$LWRES_PLATFORM_NEEDSYSSELECTH,;t t
++s%@DLZ_POSTGRES_INC@%$DLZ_POSTGRES_INC%g
++s%@DLZ_POSTGRES_LIBS@%$DLZ_POSTGRES_LIBS%g
++s%@USE_DLZ_POSTGRES@%$USE_DLZ_POSTGRES%g
++s%@DLZ_MYSQL_INC@%$DLZ_MYSQL_INC%g
++s%@DLZ_MYSQL_LIBS@%$DLZ_MYSQL_LIBS%g
++s%@USE_DLZ_MYSQL@%$USE_DLZ_MYSQL%g
++s%@USE_DLZ_FILESYSTEM@%$USE_DLZ_FILESYSTEM%g
++s%@USE_DLZ_STUB@%$USE_DLZ_STUB%g
++s%@USE_DLZ@%$USE_DLZ%g
+ s,@DST_OPENSSL_INC@,$DST_OPENSSL_INC,;t t
+ s,@DNS_OPENSSL_LIBS@,$DNS_OPENSSL_LIBS,;t t
+ s,@USE_OPENSSL@,$USE_OPENSSL,;t t
