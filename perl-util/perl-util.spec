@@ -44,7 +44,7 @@
 %define       V_string_divert            0.92
 %define       V_test                     1.24
 %define       V_test_inline              0.15
-%define       V_test_harness             2.29
+%define       V_test_harness             2.30
 
 #   package information
 Name:         perl-util
@@ -55,8 +55,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030813
-Release:      20030813
+Version:      20030815
+Release:      20030815
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
