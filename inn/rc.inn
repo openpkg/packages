@@ -31,5 +31,5 @@
 
 %quarterly -u root
     opServiceEnabled inn || exit 0
-    opServiceEnabled inn_nntpsend && @l_prefix@/bin/nntpsend
+    opServiceEnabled inn_nntpsend && @l_prefix@/bin/nntpsend || true
 
