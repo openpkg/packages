@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      BSD
-Version:      9.29
-Release:      20020206
+Version:      9.30
+Release:      20020220
 
 #   list of sources
 Source0:      http://omnibus.ruf.uni-freiburg.de/~gritter/archive/nail/nail-%{version}.tar.gz
