@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_glib2_major  2.2
-%define       V_glib2_minor  3
+%define       V_glib2_major  2.3
+%define       V_glib2_minor  0
 
 #   package information
 Name:         glib2
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20030827
+Release:      20031025
 
 #   package options
 %option       with_threads  no
@@ -102,7 +102,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/locale
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/glib-2.0
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
