@@ -73,3 +73,23 @@ Index: src/fstools/ntfs.c
  	{
  		/* Get the type of this attribute */
  		u_int32_t	type = getu32(fs, attr->type);
+Index: src/mmtools/mm_tools.h
+--- src/mmtools/mm_tools.h.orig	2004-04-18 21:50:51.000000000 +0200
++++ src/mmtools/mm_tools.h	2004-06-18 11:02:00.686157000 +0200
+@@ -94,6 +94,16 @@
+ #define STRTOUL		strtoul
+ #endif
+ 
++/*
++ * FreeBSD
++ *
++ */
++#if defined(NETBSD16)
++#define SUPPORTED
++#define STRTOUL		strtoul
++#endif /* NETBSD */
++
++
+ #if defined(DARWIN)
+ #define SUPPORTED
+ #define STRTOUL		strtoul
