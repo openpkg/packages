@@ -42,7 +42,8 @@
 %define       V_patch15 o
 %define       V_patch16 p
 %define       V_patch17 q
-%define       V_patchL  %{V_patch17}
+%define       V_patch18 r
+%define       V_patchL  %{V_patch18}
 
 #   package information
 Name:         vile
@@ -55,7 +56,7 @@ Class:        EVAL
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
-Release:      20050203
+Release:      20050323
 
 #   package options
 %option       with_x11   no
@@ -80,11 +81,12 @@ Patch14:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch14}
 Patch15:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch15}.patch.gz
 Patch16:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch16}.patch.gz
 Patch17:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch17}.patch.gz
+Patch18:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch18}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -112,8 +114,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n vile-%{V_base}
-    %patch -p1 -P 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+    %patch -p1 -P 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
     %patch -p0 -P 0
+    chmod u+w filters/sql-filt.l*
+    %{l_shtool} subst \
+        -e 's;= LEAD;= 0;' \
+        filters/sql-filt.l
 
 %build
 %if "%{with_x11}" == "yes"
