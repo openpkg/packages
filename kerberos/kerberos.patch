@@ -1,22 +1,21 @@
 Index: src/appl/gssftp/configure.in
---- src/appl/gssftp/configure.in.orig	2003-06-06 01:54:14.000000000 +0200
-+++ src/appl/gssftp/configure.in	2004-04-10 12:36:57.000000000 +0200
-@@ -21,6 +21,7 @@
+--- src/appl/gssftp/configure.in.orig	2004-09-23 00:59:44 +0200
++++ src/appl/gssftp/configure.in	2005-01-31 19:55:02 +0100
+@@ -20,6 +20,7 @@
+ AC_REPLACE_FUNCS(getdtablesize)
  AC_CHECK_FUNCS(getcwd getdtablesize getusershell seteuid setreuid setresuid strerror getenv)
  AC_CHECK_LIB(crypt,crypt) dnl 
- AC_CHECK_LIB(util,logwtmp) dnl
 +AC_CHECK_TYPE(sig_t,[AC_DEFINE([HAVE_SIG_T])],,[#include <signal.h>]) dnl
+ KRB5_AC_LIBUTIL
  dnl 
  dnl copied from appl/bsd/configure.in
- dnl
 Index: src/appl/gssftp/configure
---- src/appl/gssftp/configure.orig	2004-04-06 22:06:01.000000000 +0200
-+++ src/appl/gssftp/configure	2004-04-10 12:36:57.000000000 +0200
-@@ -7285,7 +7285,71 @@
-   LIBS="-lutil $LIBS"
- 
+--- src/appl/gssftp/configure.orig	2005-01-27 23:12:30 +0100
++++ src/appl/gssftp/configure	2005-01-31 19:57:12 +0100
+@@ -8302,6 +8302,71 @@
  fi
-- echo "$as_me:$LINENO: checking setenv" >&5
+ 
+ 
 + echo "$as_me:$LINENO: checking for sig_t" >&5
 +echo $ECHO_N "checking for sig_t... $ECHO_C" >&6
 +if test "${ac_cv_type_sig_t+set}" = set; then
@@ -81,10 +80,10 @@ Index: src/appl/gssftp/configure
 +
 +fi
 +
-+echo "$as_me:$LINENO: checking setenv" >&5
++
+ echo "$as_me:$LINENO: checking setenv" >&5
  echo $ECHO_N "checking setenv... $ECHO_C" >&6
  if test "${krb5_cv_setenv+set}" = set; then
-   echo $ECHO_N "(cached) $ECHO_C" >&6
 Index: src/appl/gssftp/ftp/cmds.c
 --- src/appl/gssftp/ftp/cmds.c.orig	2003-06-17 00:37:39.000000000 +0200
 +++ src/appl/gssftp/ftp/cmds.c	2004-04-10 12:36:57.000000000 +0200
@@ -196,7 +195,7 @@ Index: src/appl/gssftp/ftp/ftp_var.h
 Index: src/lib/krb5/os/hst_realm.c
 --- src/lib/krb5/os/hst_realm.c.orig	2002-10-16 00:51:50.000000000 +0200
 +++ src/lib/krb5/os/hst_realm.c	2004-04-10 12:36:57.000000000 +0200
-@@ -438,7 +438,7 @@
+@@ -366,7 +366,7 @@
  	return EAFNOSUPPORT;
      case EAI_MEMORY:
  	return ENOMEM;
@@ -208,7 +207,7 @@ Index: src/lib/krb5/os/hst_realm.c
 Index: src/lib/krb5/os/locate_kdc.c
 --- src/lib/krb5/os/locate_kdc.c.orig	2004-01-06 03:30:15.000000000 +0100
 +++ src/lib/krb5/os/locate_kdc.c	2004-04-10 12:36:57.000000000 +0200
-@@ -185,7 +185,7 @@
+@@ -186,7 +186,7 @@
  #ifdef EAI_ADDRFAMILY
      case EAI_ADDRFAMILY:
  #endif

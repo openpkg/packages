@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_major 1.3
-%define       V_minor 6
-
 #   package information
 Name:         kerberos
 Summary:      Kerberos Network Authentication System
@@ -37,14 +33,14 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
-Version:      %{V_major}.%{V_minor}
-Release:      20041222
+Version:      1.4
+Release:      20050131
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://web.mit.edu/kerberos/dist/krb5/%{V_major}/krb5-%{version}-signed.tar
+Source0:      http://web.mit.edu/kerberos/dist/krb5/%{version}/krb5-%{version}-signed.tar
 Source1:      rc.kerberos
 Source2:      fsl.kerberos
 Source3:      krb5.conf
@@ -104,6 +100,7 @@ AutoReqProv:  no
         --sbindir=%{l_prefix}/libexec/kerberos \
         --without-tcl \
         --without-krb4 \
+        --enable-static \
         --disable-shared
     %{l_make} %{l_mflags}
 
