@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
-Version:      0.31.0
-Release:      20021025
+Version:      0.31.1
+Release:      20021109
 
 #   list of sources
 Source0:      http://telia.dl.sourceforge.net/sourceforge/autotrace/autotrace-%{version}.tar.gz
