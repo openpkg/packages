@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real   1.4.1
-%define       V_unpack 1.4.1
+%define       V_real   1.4.2
+%define       V_unpack 1.4.2
 
 #   package information
 Name:         cpu
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      %{V_real}
-Release:      20030922
+Release:      20031013
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n cpu-%{V_unpack}
-    %patch -p1
+    %patch -p0
 
 %build
     libs=""
