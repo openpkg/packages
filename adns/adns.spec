@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      GPL
-Version:      1.0
-Release:      20030801
+Version:      1.1
+Release:      20030921
 
 #   list of sources
 Source0:      ftp://ftp.chiark.greenend.org.uk/users/ian/adns/adns-%{version}.tar.gz
