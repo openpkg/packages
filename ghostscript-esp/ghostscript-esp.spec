@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      %{V_espgs}
-Release:      20030711
+Release:      20030808
 
 #   package options
 %option       with_cups no
@@ -93,6 +93,7 @@ AutoReqProv:  no
 %else
         --disable-cups \
 %endif
+        --without-gimp-print \
         --with-ijs
     %{l_make} %{l_mflags}
 
