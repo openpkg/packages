@@ -26,8 +26,8 @@
 #   package versions
 %define       V_major        3.3
 %define       V_short        33
-%define       V_snap_comp    20030120
-%define       V_snap_dash    2003-01-20
+%define       V_snap_comp    20030127
+%define       V_snap_dash    2003-01-27
 
 #   package information
 Name:         gcc33
@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      %{V_major}s%{V_snap_comp}
-Release:      20030121
+Release:      20030128
 
 #   package options
 %option       with_cxx       yes
@@ -150,6 +150,7 @@ AutoReqProv:  no
         -e "s;^\\(gxx_include_dir[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/include/g++%{V_short};" \
         -e "s;^\\(glibcppinstalldir[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/include/g++%{V_short};" \
         -e "s;^\\(local_prefix[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_short}-lib;" \
+        -e "s;^\\(includedir[ 	]*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/include/gcc;" \
         -e "s;/gcc-lib/;/gcc%{V_short}-lib;" \
         `find . -name Makefile -type f -print`
 
