@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_here  20030621
-%define       V_init  2003-06-21
-%define       V_base  2003-06-21
+%define       V_here  20030724
+%define       V_init  2003-07-24
+%define       V_base  2003-07-24
 
 #   package information
 Name:         pax
@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      AT&T
 Version:      %{V_here}
-Release:      20030628
+Release:      20030726
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
