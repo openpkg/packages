@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Editor
 License:      GPL
 Version:      1.54
-Release:      20030115
+Release:      20030116
 
 #   list of sources
 Source0:      http://jewfish.net/downloads/hexcurse-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://jewfish.net/downloads/hexcurse-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20020206, ncurses, gcc
 PreReq:       OpenPKG, openpkg >= 20020206, ncurses
 AutoReq:      no
 AutoReqProv:  no
