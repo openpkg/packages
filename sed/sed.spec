@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
-Version:      3.96
-Release:      20021018
+Version:      4.0
+Release:      20021023
 
 #   list of sources
-Source0:      ftp://alpha.gnu.org/gnu/sed/sed-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
