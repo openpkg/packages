@@ -37,7 +37,7 @@
 %define       V_xml_sax_expat        0.35
 %define       V_xml_xslt             0.40
 %define       V_xml_twig             3.09
-%define       V_xml_xpath            1.12
+%define       V_xml_xpath            1.13
 %define       V_xml_xpath_simple     0.05
 %define       V_xml_easyobj          1.12
 %define       V_xml_rss              0.97
@@ -62,8 +62,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030123
-Release:      20030123
+Version:      20030127
+Release:      20030127
 
 #   package options
 %option       with_libxml            no
