@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_mkisofs  1.15
+%define       V_mkisofs  2.0.3
 %define       V_cdrtools 2.00.3
 
 #   package information
