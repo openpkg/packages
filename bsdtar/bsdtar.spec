@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Archiver
 License:      MIT-style
-Version:      1.02.005
-Release:      20050209
+Version:      1.02.006
+Release:      20050213
 
 #   list of sources
 Source0:      http://people.freebsd.org/~kientzle/libarchive/src/bsdtar-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libarchive, zlib, bzip2, getopt
-PreReq:       libarchive, zlib, bzip2, getopt
+BuildPreReq:  libarchive >= %{version}, zlib, bzip2, getopt
+PreReq:       libarchive >= %{version}, zlib, bzip2, getopt
 AutoReq:      no
 AutoReqProv:  no
 
