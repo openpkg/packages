@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      0.38
-Release:      20021225
+Release:      20030102
 
 #   list of sources
 Source0:      ftp://ftp.pangeia.com.br/pub/seg/pac/chkrootkit-%{version}.tar.gz
@@ -47,7 +47,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    chkrootkit is the most badly packaged program in the OpenPKG world.
+    The chkrootkit is a tool to locally check for signs of a rootkit.
+    It checks system binaries for rootkit modification, checks if the
+    interface is in promiscuous mode, checks for lastlog, wtmp, and
+    wtmpx deletions, checks for signs of LKM trojans, and performs
+    quick and dirty strings replacement.
 
     %options
 
