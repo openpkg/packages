@@ -1,0 +1,14 @@
+--- rlscan.lex.orig	Tue Jul  8 20:28:26 2003
++++ rlscan.lex	Tue Jul  8 20:30:06 2003
+@@ -749,11 +749,3 @@
+ 	return 1;
+ }
+ 
+-/* Dummy function to eliminate any warnings about 
+- * yyunput (which is static) being unused. */
+-void neverCalled()
+-{
+-	yyunput(0,0);
+-}
+-
+-
