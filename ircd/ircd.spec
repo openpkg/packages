@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        IRC
 License:      BSD
 Version:      2.10.3p2
-Release:      3
+Release:      5
 
 #   list of sources
 Source0:      ftp://ftp.irc.org/irc/server/irc%{version}.tgz
@@ -69,9 +69,13 @@ AutoReqProv:  no
         --sysconfdir=%{l_prefix}/etc/ircd \
         --libdir=%{l_prefix}/lib/ircd \
         --localstatedir=%{l_prefix}/var/ircd \
+        --with-zlib-prefix=%{l_prefix} \
         --with-zlib \
         --disable-dsm
     ( cd *-*-*
+      %{l_rpmtool} subst \
+          's;^#undef ZIP_LINKS;#define ZIP_LINKS;' \
+          -- config.h
       %{l_make} %{l_mflags -O} server \
           ircd_dir=%{l_prefix} \
           ircd_conf_dir=%{l_prefix}/etc/ircd \
