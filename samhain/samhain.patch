@@ -1,11 +1,12 @@
---- sh_err_syslog.c.orig	Fri Mar 21 21:24:50 2003
-+++ sh_err_syslog.c	Fri Sep  5 16:46:26 2003
-@@ -162,7 +162,7 @@
- 
+Index: src/sh_err_syslog.c
+--- src/sh_err_syslog.c.orig	2004-10-07 07:52:44 +0200
++++ src/sh_err_syslog.c	2004-11-02 12:47:15 +0100
+@@ -167,7 +167,7 @@
    if (init == 0)
      {
+       /*@-unrecog@*/
 -      openlog (sh.prg_name, LOG_PID, my_syslog_facility);
 +      openlog ("samhain", LOG_PID, my_syslog_facility);
+       /*@+unrecog@*/
        init = 1;
      }
- 
