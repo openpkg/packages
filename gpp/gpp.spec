@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
-Version:      2.1
-Release:      20030728
+Version:      2.1a
+Release:      20031123
 
 #   list of sources
 Source0:      http://www.math.polytechnique.fr/cmat/auroux/prog/gpp-%{version}.tar.gz
