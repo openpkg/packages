@@ -24,28 +24,28 @@
 ##
 
 #   package version
-%define       V_real 3.000000-pre1
-%define       V_here 3.000000pre1
-%define       V_sdir 3.000000
+%define       V_real 3.0.0-pre2
+%define       V_here 3.0.0pre2
+%define       V_sdir 3.0.0
 
 #   package information
 Name:         spamassassin
 Summary:      Mail Filter Identifying Spam
-URL:          http://www.spamassassin.org/
+URL:          http://spamassassin.apache.org/
 Vendor:       Justin Mason
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        BASE
 Group:        Mail
-License:      GPL/Artistic
+License:      ASF
 Version:      %{V_here}
-Release:      20040622
+Release:      20040713
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://www.spamassassin.org/released/Mail-SpamAssassin-%{V_real}.tar.gz
+Source0:      http://old.spamassassin.org/devel/Mail-SpamAssassin-%{V_real}.tar.gz
 Source1:      rc.spamassassin
 Source2:      local.cf
 Source3:      fsl.spamassassin
@@ -53,8 +53,8 @@ Source3:      fsl.spamassassin
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 5.8.3-20040127, perl-db, perl-xml, make
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 5.8.3-20040127, perl-db, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 5.8.4, perl-db, perl-xml, make
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 5.8.4, perl-db, perl-xml
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
@@ -74,7 +74,7 @@ AutoReqProv:  no
 %track
     prog spamassassin = {
         version   = %{V_real}
-        url       = http://www.spamassassin.org/released/
+        url       = http://spamassassin.apache.org/downloads.html
         regex     = Mail-SpamAssassin-(__VER__)\.tar\.gz
     }
 
