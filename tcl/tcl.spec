@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
 Version:      8.3.4
-Release:      20020418
+Release:      20020610
 
 #   list of sources
 Source0:      ftp://ftp.scriptics.com/pub/tcl/tcl8_3/tcl%{version}.tar.gz
@@ -70,8 +70,8 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     ( cd $RPM_BUILD_ROOT%{l_prefix}
       mv bin/tclsh8.3 bin/tclsh
-      ln lib/libtcl8.3.so lib/libtcl.so
-      ln lib/libtclstub8.3.a lib/libtclstub.a
+      ln lib/libtcl83.a lib/libtcl.a
+      ln lib/libtclstub83.a lib/libtclstub.a
       cd man/mann
       for mo in *.n; do
           mn=`echo $mo | sed -e 's;\.n$;.3;'`
