@@ -3,12 +3,12 @@
 ##  rc.postgresql -- Run-Command for PostgreSQL Database
 ##
 
-%common
+%config
     postgresql_enable="yes"
     postgresql_flags=""
     postgresql_datadir="@l_prefix@/var/postgresql/db"
     postgresql_socket_inet="localhost"
-    postgresql_socket_unix="@l_prefix@/var/postgresql/run/postmaster.socket"
+    postgresql_socket_unix="@l_prefix@/var/postgresql/run/"
     postgresql_log_file="@l_prefix@/var/postgresql/run/postmaster.log"
     postgresql_log_prolog="true"
     postgresql_log_epilog="true"

@@ -55,6 +55,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q 
+    %{l_shtool} subst \
+        -e 's;\(#define.*DEFAULT_PGSOCKET_DIR.*"\)/tmp\("\);\1%{l_prefix}/var/postgresql/run\2;'
+        include/pg_config.h.in
 
 %build
     #    configure package
