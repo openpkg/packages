@@ -24,9 +24,8 @@
 ##  
 
 #   the involved versions
-%define       V_cvs       1.11.1p1
+%define       V_cvs       1.11.2
 %define       V_cvslock   0.2
-%define       V_cvs2cl    2.38
 
 #   optional support for applying the RSE patches
 %ifndef       with_rse_patches
@@ -46,7 +45,7 @@ Distribution: OpenPKG [REL]
 Group:        CVS
 License:      GPL
 Version:      %{V_cvs}
-Release:      20020328
+Release:      20020418
 
 #   list of sources
 Source0:      http://www.cvshome.org/files/19/10/cvs-%{V_cvs}.tar.gz
