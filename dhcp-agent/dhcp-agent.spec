@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      MIT-style
 Version:      0.40
-Release:      20030708
+Release:      20030709
 
 #   package options
 %option       with_fsl  yes
@@ -42,6 +42,7 @@ Release:      20030708
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/dhcp-agent/dhcp-agent-%{version}.tar.gz
 Source1:      rc.dhcp-agent
 Source2:      fsl.dhcp-agent
+Patch0:       dhcp-agent.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,13 +65,19 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;mkdir -p .*\(${dhcplocalstate_clientdir}\);%{l_shtool} mkdir -p $(DESTDIR)\1;' \
         src/Makefile.in
 
 %build
+    case "%{l_target}" in
+    *linux2.2) defs=" -DNEED_IN_ADDR_T" ;;
+    *)         defs=""                  ;;
+    esac
+
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O}$defs" \
     LDFLAGS="%{l_fsl_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
