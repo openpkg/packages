@@ -21,31 +21,31 @@
 %status -u @l_susr@ -o
     ripe_dbase_usable="unknown"
     ripe_dbase_active="no"
-    rcService ripe_dbase enable yes && \
+    rcService ripe-dbase enable yes && \
         ripe_dbase_signal 0 && ripe_dbase_active="yes"
     echo "ripe_dbase_enable=\"$ripe_dbase_enable\""
     echo "ripe_dbase_usable=\"$ripe_dbase_usable\""
     echo "ripe_dbase_active=\"$ripe_dbase_active\""
 
 %start -u @l_susr@
-    rcService ripe_dbase enable yes || exit 0
-    rcService ripe_dbase active yes && exit 0
+    rcService ripe-dbase enable yes || exit 0
+    rcService ripe-dbase active yes && exit 0
     nohup @l_prefix@/bin/whois_rip -p ${ripe_dbase_pidfile} \
         -c ${ripe_dbase_cfgfile} &
 
 %stop -u @l_susr@
-    rcService ripe_dbase enable yes || exit 0
-    rcService ripe_dbase active no  && exit 0
+    rcService ripe-dbase enable yes || exit 0
+    rcService ripe-dbase active no  && exit 0
     ripe_dbase_signal TERM
     sleep 2
 
 %restart -u @l_susr@
-    rcService ripe_dbase enable yes || exit 0
-    rcService ripe_dbase active no  && exit 0
+    rcService ripe-dbase enable yes || exit 0
+    rcService ripe-dbase active no  && exit 0
     rc ripe-dbase stop start
 
 %daily -u @l_susr@
-    rcService ripe_dbase enable yes || exit 0
+    rcService ripe-dbase enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20040311
+Release:      20040315
 
 #   package options
 %option       with_extobjs  no
@@ -75,6 +75,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    cp -f defs/variants/RIPE/*.xml defs/
+    cp -f defs/variants/RIPE/*.h defs/
+    cp -f defs/variants/RIPE/Makefile.syntax defs/
+    cp -f defs/variants/RIPE/*.def include/
     %patch -p0
 %if "%{with_extobjs}" == "yes"
     %patch -p0 -P 1
