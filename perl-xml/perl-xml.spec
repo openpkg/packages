@@ -61,7 +61,7 @@
 %define       V_xml_xupdate_libxml      0.5.0
 %define       V_xml_dumper              0.71
 %define       V_xml_mini                1.2.8
-%define       V_xml_smart               1.5.9
+%define       V_xml_smart               1.6
 
 #   package information
 Name:         perl-xml
@@ -74,7 +74,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040508
+Release:      20040510
 
 #   package options
 %option       with_libxml            no
