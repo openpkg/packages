@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      3.51.06
-Release:      20030707
+Release:      20030819
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/MyODBC-%{version}.tar.gz
@@ -61,13 +61,14 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/myodbc \
+        --libdir=%{l_prefix}/lib/myodbc \
         --with-mysql-libs=%{l_prefix}/lib/mysql \
         --with-mysql-includes=%{l_prefix}/include/mysql \
         --with-unixODBC \
         --with-unixODBC-libs=%{l_prefix}/lib \
         --with-unixODBC-includes=%{l_prefix}/include \
-        --disable-shared \
-        --enable-static
+        --enable-shared \
+        --disable-static
     %{l_make} %{l_mflags -O}
 
 %install
@@ -75,7 +76,8 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/myodbc
+        sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/myodbc \
+        libdir=$RPM_BUILD_ROOT%{l_prefix}/lib/myodbc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
