@@ -30,7 +30,7 @@
 %define       V_font_other 6.0
 %define       V_jpeg       6b
 %define       V_png        1.2.5
-%define       V_zlib       1.1.4
+%define       V_zlib       1.2.1
 
 #   package information
 Name:         ghostscript
@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20031011
+Release:      20031124
 
 #   package options
 %option       with_x11     yes
@@ -55,6 +55,7 @@ Source2:      http://osdn.dl.sourceforge.net/sourceforge/libpng/libpng-%{V_png}.
 Source3:      http://www.gzip.org/zlib/zlib-%{V_zlib}.tar.gz
 Source4:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/fonts/ghostscript-fonts-std-%{V_font_std}.tar.gz
 Source5:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/fonts/ghostscript-fonts-other-%{V_font_other}.tar.gz
+Patch0:       ghostscript.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -83,6 +84,9 @@ AutoReqProv:  no
     %setup3 -q -T -D -a 3
     %setup4 -q -T -D -a 4
     %setup5 -q -T -D -a 5
+    ( cd ghostscript-%{version}
+      %patch0 -p0
+    ) || exit $?
     mv jpeg-%{V_jpeg}  ghostscript-%{version}/jpeg
     mv libpng-%{V_png} ghostscript-%{version}/libpng
     mv zlib-%{V_zlib}  ghostscript-%{version}/zlib

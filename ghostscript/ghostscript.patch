@@ -1,0 +1,33 @@
+Index: src/zlib.mak
+--- src/zlib.mak.orig	2002-05-09 18:29:16.000000000 +0200
++++ src/zlib.mak	2003-11-24 11:32:29.000000000 +0100
+@@ -84,7 +84,7 @@
+ $(ZGEN)zlibe_1.dev : $(TOP_MAKEFILES) $(ZLIB_MAK) $(ECHOGS_XE)
+ 	$(SETMOD) $(ZGEN)zlibe_1 -lib $(ZLIB_NAME)
+ 
+-zlibe_=$(ZOBJ)adler32.$(OBJ) $(ZOBJ)deflate.$(OBJ) $(ZOBJ)trees.$(OBJ)
++zlibe_=$(ZOBJ)adler32.$(OBJ) $(ZOBJ)deflate.$(OBJ) $(ZOBJ)compress.$(OBJ) $(ZOBJ)trees.$(OBJ)
+ $(ZGEN)zlibe_0.dev : $(ZLIB_MAK) $(ECHOGS_XE) $(ZGEN)zlibc.dev $(zlibe_)
+ 	$(SETMOD) $(ZGEN)zlibe_0 $(zlibe_)
+ 	$(ADDMOD) $(ZGEN)zlibe_0 -include $(ZGEN)zlibc.dev
+@@ -95,6 +95,9 @@
+ $(ZOBJ)deflate.$(OBJ) : $(ZSRC)deflate.c $(ZDEP)
+ 	$(ZCC) $(ZO_)deflate.$(OBJ) $(C_) $(ZSRC)deflate.c
+ 
++$(ZOBJ)compress.$(OBJ) : $(ZSRC)compress.c $(ZDEP)
++	$(ZCC) $(ZO_)compress.$(OBJ) $(C_) $(ZSRC)compress.c
++
+ $(ZOBJ)trees.$(OBJ) : $(ZSRC)trees.c $(ZDEP)
+ 	$(ZCC) $(ZO_)trees.$(OBJ) $(C_) $(ZSRC)trees.c
+ 
+@@ -123,8 +126,8 @@
+ $(ZGEN)zlibd_1.dev : $(TOP_MAKEFILES) $(ZLIB_MAK) $(ECHOGS_XE)
+ 	$(SETMOD) $(ZGEN)zlibd_1 -lib $(ZLIB_NAME)
+ 
+-zlibd1_=$(ZOBJ)infblock.$(OBJ) $(ZOBJ)infcodes.$(OBJ) $(ZOBJ)inffast.$(OBJ)
+-zlibd2_=$(ZOBJ)inflate.$(OBJ) $(ZOBJ)inftrees.$(OBJ) $(ZOBJ)infutil.$(OBJ)
++zlibd1_=$(ZOBJ)inffast.$(OBJ)
++zlibd2_=$(ZOBJ)inflate.$(OBJ) $(ZOBJ)inftrees.$(OBJ)
+ zlibd_ = $(zlibd1_) $(zlibd2_)
+ $(ZGEN)zlibd_0.dev : $(ZLIB_MAK) $(ECHOGS_XE) $(ZGEN)zlibc.dev $(zlibd_)
+ 	$(SETMOD) $(ZGEN)zlibd_0 $(zlibd1_)
