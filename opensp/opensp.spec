@@ -82,6 +82,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/share/sgml'
+    exit 42
 
 %files -f files
 
@@ -90,11 +91,14 @@ AutoReqProv:  no
 
 %post
     if [ $1 -eq 1 ]; then
-        $RPM_INSTALL_PREFIX/bin/mkcatalog -q install opensp
+        $RPM_INSTALL_PREFIX/bin/sgmlcatalog \
+            -p "-//SGML Open:TR95xx//SYNTAX Extended (ISO/IEC 10646-1:1993 repertoire)//EN" \
+            -i opensp
     fi
 
 %preun
     if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/bin/mkcatalog -q deinstall opensp
+        $RPM_INSTALL_PREFIX/bin/sgmlcatalog \
+            -d opensp
     fi
 
