@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      3.8.3
-Release:      20040516
+Release:      20040604
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst -e 's;des_;DES_;g' configure
+    %{l_shtool} subst -e 's;des_cbc;DES_cbc;g' configure
 
 %build
     CC="%{l_cc}" \
