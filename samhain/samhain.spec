@@ -34,13 +34,13 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      1.8.10b
-Release:      20040713
+Release:      20040829
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://la-samhna.de/samhain/samhain-current.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/samhain/samhain-%{version}.tar.gz
 Source1:      rc.samhain
 Source2:      fsl.samhain
 Patch0:       samhain.patch
@@ -67,8 +67,8 @@ AutoReqProv:  no
 %track
     prog samhain = {
         version   = %{version}
-        url       = http://la-samhna.de/samhain/s_download.html
-        regex     = Version.(__VER__)
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/samhain/
+        regex     = samhain-(__VER__)\.tar\.gz
     }
 
 %prep
