@@ -1,7 +1,7 @@
 Index: lib/defines.h
---- lib/defines.h.orig	2003-08-13 12:24:26.000000000 +0200
-+++ lib/defines.h	2003-10-31 08:43:23.000000000 +0100
-@@ -35,6 +35,7 @@
+--- lib/defines.h.orig	2003-11-17 09:41:25.000000000 +0100
++++ lib/defines.h	2003-11-29 12:42:38.000000000 +0100
+@@ -25,6 +25,7 @@
  
  #ifdef STDC_HEADERS
  # include <string.h>
@@ -9,3 +9,16 @@ Index: lib/defines.h
  # include <stdlib.h>
  # include <stdio.h>
  # include <ctype.h>
+Index: src/common.c
+--- src/common.c.orig	2003-11-22 17:27:07.000000000 +0100
++++ src/common.c	2003-11-29 12:46:16.000000000 +0100
+@@ -548,9 +548,6 @@
+ 			if (strncasecmp(ciphers[i], "AES", 3) == 0)
+ 				cipher_priority[j++] =
+ 				    GNUTLS_CIPHER_AES_128_CBC;
+-			if (strncasecmp(ciphers[i], "TWO", 3) == 0)
+-				cipher_priority[j++] =
+-				    GNUTLS_CIPHER_TWOFISH_128_CBC;
+ 			if (strncasecmp(ciphers[i], "3DE", 3) == 0)
+ 				cipher_priority[j++] =
+ 				    GNUTLS_CIPHER_3DES_CBC;

@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
-Version:      0.9.98
-Release:      20031116
+Version:      0.9.99
+Release:      20031129
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030909
 PreReq:       OpenPKG, openpkg >= 20030909
-BuildPreReq:  gcrypt >= 1.1.44, libtasn1, lzo, getopt
-PreReq:       gcrypt >= 1.1.44, libtasn1, lzo, getopt
+BuildPreReq:  gcrypt >= 1.1.44, opencdk >= 0.5.2, libtasn1, lzo, getopt
+PreReq:       gcrypt >= 1.1.44, opencdk >= 0.5.2, libtasn1, lzo, getopt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -70,11 +70,11 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags} %{l_cppflags lzo}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="$libs -lgetopt `%{l_prefix}/bin/gpg-error-config --libs`" \
-    LIBOPENCDK_CONFIG=no \
     ./configure \
         --cache-file=config.cache \
         --prefix=%{l_prefix} \
         --with-libgcrypt-prefix=%{l_prefix} \
+        --with-libopencdk-prefix=%{l_prefix} \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
