@@ -94,8 +94,8 @@ AutoReqProv:  no
     %setup -q -c -T
     %{l_bzip2} -c -d %{SOURCE1} | %{l_tar} xf -
     rpm2cpio <%{SOURCE0} | cpio -iv kolab-%{V_ei_maj}.tar.gz
-    %{l_gzip} -c -d kolab-%{V_ei_maj}.tar.gz | %{l_tar} xf -
 %if "%{with_cf}" == "yes"
+    %{l_gzip} -c -d kolab-%{V_ei_maj}.tar.gz | %{l_tar} xf - admin/
     mv cfkolab-%{V_cf}/* .
     %{l_shtool} subst \
         -e "s;^\(# kolab_bootstrap Version .*\);\1, OpenPKG kolab-%{version}-%{release}, kolab-cf=%{V_cf};" \
@@ -104,6 +104,7 @@ AutoReqProv:  no
         -e "s;\(>Version \).[^<]*<;\1cf-%{V_cf}<;" \
         admin/kolab/index.php
 %else
+    %{l_gzip} -c -d kolab-%{V_ei_maj}.tar.gz | %{l_tar} xf -
     %{l_shtool} subst \
         -e "s;^\(# kolab_bootstrap Version .*\);\1, OpenPKG kolab-%{version}-%{release}, kolab-ei=%{V_ei_maj}.%{V_ei_min}, engine=%{V_ei_eng}, admin=%{V_ei_adm};" \
         kolab_bootstrap
