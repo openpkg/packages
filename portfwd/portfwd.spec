@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      0.26rc3
-Release:      20030115
+Version:      0.26rc5
+Release:      20030215
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/portfwd/portfwd-%{version}.tar.gz
