@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.9.1
-Release:      20041227
+Release:      20041230
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/flow2rrd/flow2rrd-%{version}.tar.gz
@@ -84,7 +84,7 @@ AutoReqProv:  no
       echo "    echo \"\$0:ERROR: invalid number of arguments\" 1>&2"
       echo "    exit 1"
       echo "fi"
-      echo "exec %{l_prefix}/bin/flow2rrd --store <\$1"
+      echo "%{l_prefix}/bin/flow-export -f0 <\$1 | %{l_prefix}/bin/flow2rrd --store"
     ) >flow2rrd-store
 
 %install
