@@ -41,8 +41,8 @@ Source0:      http://cyberelk.net/tim/data/xmlto/stable/xmlto-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libxslt, docbook
-PreReq:       OpenPKG, openpkg >= 20030103, libxslt, docbook
+BuildPreReq:  OpenPKG, openpkg >= 20030103, libxml, libxslt, docbook
+PreReq:       OpenPKG, openpkg >= 20030103, libxml, libxslt, docbook
 AutoReq:      no
 AutoReqProv:  no
 
