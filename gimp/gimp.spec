@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050111
+Release:      20050119
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v%{V_major}/gimp-%{version}.tar.bz2
@@ -46,7 +46,7 @@ Source0:      ftp://ftp.gimp.org/pub/gimp/v%{V_major}/gimp-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig, perl-xml
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  glib2, gtk2, pango, fontconfig, freetype, gettext, libiconv
 PreReq:       glib2, gtk2, pango, fontconfig, freetype, gettext, libiconv
