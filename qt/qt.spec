@@ -37,11 +37,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
-Version:      3.0.6
-Release:      20021106
+Version:      3.1.0
+Release:      20021113
 
 #   list of sources
-Source0:      ftp://ftp.trolltech.com/qt/source/qt-x11-free-%{version}.tar.gz
+Source0:      ftp://ftp.silug.org/pub/qt/source/qt-x11-free-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -99,7 +99,6 @@ AutoReqProv:  no
     echo "yes" | ./configure \
         -prefix %{l_prefix} -release \
         -docdir %{l_prefix}/share/qt/doc \
-        -release -static -qt-gif -qt-zlib \
         -static -qt-gif -qt-zlib \
         -platform $oscomp -thread -stl \
         -qt-libpng -qt-libjpeg -qt-libmng \
