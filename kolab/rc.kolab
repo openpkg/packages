@@ -24,7 +24,7 @@
 %start -p 600 -u @l_susr@
     rcService kolab enable yes || exit 0
     rcService kolab active yes && exit 0
-    @l_prefix@/etc/kolab/kolab &
+    @l_prefix@@kolab_daemon@ &
     sleep 5
 
 %stop -p 600 -u @l_susr@
