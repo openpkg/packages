@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XWindow
 License:      MIT-style
 Version:      0.1.4
-Release:      20050308
+Release:      20050330
 
 #   list of sources
 Source0:      http://cairographics.org/snapshots/libpixman-%{version}.tar.gz
@@ -59,6 +59,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;\(# if defined (__OpenBSD__)\);\1 || defined (__FreeBSD__);' \
+        src/pixman.h
 
 %build
     CC="%{l_cc}" \
