@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      0.5.5
-Release:      20021218
+Release:      20030111
 
 #   list of sources
 Source0:      http://as.is.eu.cw.com/source/as-cui-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://as.is.eu.cw.com/source/as-cui-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
 PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-curses >= 20021125, perl-xml, perl-parse >= 20021016, perl-crypto >= 20021030
 AutoReq:      no
 AutoReqProv:  no
