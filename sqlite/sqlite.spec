@@ -23,6 +23,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package options
+%ifndef       with_utf8
+%define       with_utf8            no
+%endif
+
 #   package information
 Name:         sqlite
 Summary:      SQL Lite
@@ -33,7 +38,7 @@ Distribution: OpenPKG [REL]
 Group:        Database
 License:      PD
 Version:      2.6.0
-Release:      20020718
+Release:      20020719
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/sqlite/sqlite-%{version}.tar.gz
@@ -57,6 +62,8 @@ AutoReqProv:  no
     the server. The SQLite library reads and writes directly to and from
     the database files on disk.
 
+    Options: with_utf8=%{with_utf8}
+
 %prep
     %setup -q -n sqlite
 
@@ -65,6 +72,9 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+%if "%{with_utf8}" == "yes"
+        --enable-utf8 \
+%endif
         --disable-shared
     %{l_make} %{l_mflags -O}
 
