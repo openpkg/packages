@@ -11,6 +11,21 @@
     pureftpd_log_minsize="1M"
     pureftpd_log_complevel="9"
 
+%common
+    pureftpd_pidfile="@l_prefix@/var/pureftpd/pureftpd.pid"
+    pureftpd_signal () {
+        [ -f $pureftpd_pidfile ] && kill -$1 `cat $pureftpd_pidfile`
+    }
+
+%status -p 200 -u @l_susr@ -o
+    pureftpd_usable="unknown"
+    pureftpd_active="no"
+    opService pureftpd enable yes && \
+        pureftpd_signal 0 && pureftpd_active="yes"
+    echo "pureftpd_enable=\"$pureftpd_enable\""
+    echo "pureftpd_usable=\"$pureftpd_usable\""
+    echo "pureftpd_active=\"$pureftpd_active\""
+
 %start -p 200 -u @l_susr@
     opService pureftpd enable yes || exit 0
     @l_prefix@/sbin/pure-ftpd </dev/null &
@@ -18,14 +33,15 @@
 
 %stop -p 200 -u @l_susr@
     opService pureftpd enable yes || exit 0
-    kill -TERM `cat @l_prefix@/var/pureftpd/pureftpd.pid`
+    pureftpd_signal TERM
+    rm -f $pureftpd_pidfile
 
 %restart -u @l_susr@
     opService pureftpd enable yes || exit 0
-    kill -TERM `cat @l_prefix@/var/pureftpd/pureftpd.pid`
+    pureftpd_signal TERM
     sleep 2
     @l_prefix@/sbin/pure-ftpd </dev/null &
-    echo "$!" >@l_prefix@/var/pureftpd/pureftpd.pid
+    echo "$!" >$pureftpd_pidfile
 
 %daily -u @l_susr@
     opService pureftpd enable yes || exit 0
