@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      BSD
 Version:      3.0.4
-Release:      20041107
+Release:      20041207
 
 #   list of sources
 Source0:      http://people.freebsd.org/~scop/cvsweb/cvsweb-%{version}.tar.gz
@@ -90,7 +90,9 @@ AutoReqProv:  no
         icons/minidir.gif $RPM_BUILD_ROOT%{l_prefix}/share/cvsweb/dir.gif
     %{l_shtool} install -c -m 644 \
         icons/minitext.gif $RPM_BUILD_ROOT%{l_prefix}/share/cvsweb/text.gif
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/cvsweb/cvsweb.conf'
 
 %files -f files
 
