@@ -58,7 +58,7 @@ AutoReqProv:  no
     relaying to other server sites.
 
 %prep
-    %setup0 -q -n irc%{version}
+    %setup -q -n irc%{version}
     %patch0 -p0
     case "%{l_target}" in
         *-freebsd* )
