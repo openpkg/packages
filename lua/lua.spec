@@ -41,7 +41,7 @@ Source0:      http://www.lua.org/ftp/lua-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
