@@ -26,7 +26,7 @@
 #   package information
 Name:         wx
 Summary:      Cross-Platform GUI Library
-URL:          http://www.wxwindows.org/
+URL:          http://www.wxwidgets.org/
 Vendor:       wxWindows Team
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      2.4.2
-Release:      20040207
+Release:      20040223
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
@@ -57,7 +57,7 @@ AutoReqProv:  no
     prog wx = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/wxwindows/
-        regex     = wxGTK-(__VER__)\.tar\.bz2
+        regex     = wxGTK-(\d+\.[02468]\.\d+)\.tar\.bz2
     }
 
 %prep
