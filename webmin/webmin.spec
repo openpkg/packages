@@ -23,9 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: ms - Configuration files are not marked, due to their mass
-#   quantities.
-
 #   package information
 Name:         webmin
 Summary:      Web Interface for Unix System Administration
@@ -37,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD-style
 Version:      1.160
-Release:      20041109
+Release:      20041110
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/webadmin/webmin-%{version}.tar.gz
@@ -85,9 +82,9 @@ AutoReqProv:  no
 
 %install
     case "%{l_platform -t}" in
-        *-sunos*   ) os="1"              ;;
-        *-freebsd* ) os="42"  ;;
-        *-linux*   ) os="6"    ;;
+        *-sunos*   ) os="1"  ;;
+        *-freebsd* ) os="42" ;;
+        *-linux*   ) os="6"  ;;
         * ) echo "platform %{l_platform -t} not supported" 2>&1; exit 1 ;;
     esac
     rm -rf $RPM_BUILD_ROOT
@@ -131,7 +128,6 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/webmin/miniserv.pem' \
         '%config %{l_prefix}/etc/webmin/miniserv.users' \
         '%config %{l_prefix}/etc/webmin/webmin.acl'
-#        '%config `find %{l_prefix}/etc/webmin/ -type d -exec find {} \; | %{l_shtool} subst -e "s;$RPM_BUILD_ROOT;;"`' \
 
 %files -f files
 
