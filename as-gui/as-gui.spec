@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      0.5.8
-Release:      20021218
+Version:      0.5.9
+Release:      20021219
 
 #   list of sources
 Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
