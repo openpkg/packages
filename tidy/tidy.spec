@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE. 
 ##  
 
-%define       V_here 20020413
-%define       V_real 020413
+%define       V_here 20020415
+%define       V_real 020415
 
 #   package information
 Name:         tidy
@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      GPL
 Version:      %{V_here}
-Release:      20020415
+Release:      20020417
 
 #   list of sources
 Source0:      http://tidy.sourceforge.net/src/tidy_src_%{V_real}.tgz
