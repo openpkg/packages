@@ -159,8 +159,8 @@
 %l_xmkmf                 %{l_tool_locate xmkmf}
 
 #   tool options
-%l_mflags(O)             %(%{l_rpmtool} flags -m %{-O:-O} %{l_make})
-%l_cflags(O)             %(%{l_rpmtool} flags -c %{-O:-O} %{l_cc})
+%l_mflags(O)             %(%{l_sane_env}; %{l_rpmtool} flags -m %{-O:-O} %{l_make})
+%l_cflags(O)             %(%{l_sane_env}; %{l_rpmtool} flags -c %{-O:-O} %{l_cc})
 %l_cppflags              -I%{l_prefix}/include
 %l_ldflags               -L%{l_prefix}/lib
 
@@ -219,12 +219,17 @@
 %l_fetch_backup_8        -
 %l_fetch_backup_9        ftp://ftp.openpkg.org/sources/DST/%{name}/
 
-#   sane build environment
+#   sane build environment setup
 %l_build_path            %{l_prefix}/bin:@l_build_path@
 %l_build_ldlp            %{l_prefix}/lib:@l_build_ldlp@
 %l_build_ulim            @l_build_ulim@
 %l_build_shell_cmd       %{l_prefix}/lib/openpkg/bash
 %l_build_shell_opt       --norc --noprofile --posix
+
+#   sane build environment for manual usage in macros (currently just $PATH)
+%l_sane_env              PATH="%{l_build_path}"; export PATH; LD_LIBRARY_PATH="%{l_build_ldlp}"; export LD_LIBRARY_PATH
+
+#   sane build environment for %prep/%build/%install
 %_buildshell             env -i %{l_build_shell_cmd} %{l_build_shell_opt}
 %___build_pre \
 HOME="%{l_prefix}"\
