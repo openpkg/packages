@@ -51,7 +51,7 @@
 %define       V_xml_sax_base            1.02
 %define       V_xml_sax_expat           0.37
 %define       V_xml_simple              2.11
-%define       V_xml_twig                3.13
+%define       V_xml_twig                3.14
 %define       V_xml_writer              0.500
 %define       V_xml_writer_string       0.1
 %define       V_xml_xpath               1.13
