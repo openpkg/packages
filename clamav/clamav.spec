@@ -38,6 +38,7 @@ Release:      20030702
 #   list of sources
 Source0:      http://www.clamav.org/stable/clamav-%{version}.tar.gz
 Source1:      rc.clamav
+Patch0:       clamav.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,6 +60,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure package
