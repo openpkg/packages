@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      Commercial
 Version:      4.2.1
-Release:      20020412
+Release:      20020418
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/maintenance/client/v4r2/Linux86/v421/IP22369.tar
@@ -98,7 +98,7 @@ AutoReqProv:  no
         %{SOURCE dsmexec} $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/
 
     #   install binaries
-    for f in dsmagent dsmc dsmcad dsmstat dsmtca; do
+    for f in dsmagent dsmc dsmcad dsmstat dsmtca dsmadmc; do
         %{l_shtool} install -c -m 755 \
             root/ba/bin/$f \
             $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/
