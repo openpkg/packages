@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      LGPL
-Version:      1.0.6
-Release:      20040207
+Version:      1.0.7
+Release:      20040323
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libmng/libmng-%{version}.tar.gz
