@@ -38,7 +38,7 @@
 %define       V_xml_libxml              1.58_1
 %define       V_xml_libxml_common       0.13
 %define       V_xml_libxml_iterator     1.00
-%define       V_xml_libxml_perl         0.07
+%define       V_xml_libxml_perl         0.08
 %define       V_xml_libxml_xpathcontext 0.06
 %define       V_xml_libxslt             1.57
 %define       V_xml_namespacesupport    1.08
@@ -74,7 +74,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040814
+Release:      20040821
 
 #   package options
 %option       with_libxml            no
