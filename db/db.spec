@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20040426
+Release:      20040429
 
 #   package options
 %option       with_compat no
@@ -90,7 +90,13 @@ AutoReqProv:  no
 %build
     mutex="no"
     case "%{l_platform -p}" in
-        ix86-* ) mutex="x86/gcc-assembly" ;;
+        ix86-*   ) mutex="x86/gcc-assembly"   ;;
+        ia64-*   ) mutex="ia64/gcc-assembly"  ;;
+        sparc*-* ) mutex="Sparc/gcc-assembly" ;;
+        hppa*-*  ) mutex="HPPA/gcc-assembly"  ;;
+        ppc*-*   ) mutex="PPC/gcc-assembly"   ;;
+        alpha*-* ) mutex="ALPHA/gcc-assembly" ;;
+        *        ) mutex="UNIX/fcntl"         ;;
     esac
     cd build_unix
     CC="%{l_cc}" \
