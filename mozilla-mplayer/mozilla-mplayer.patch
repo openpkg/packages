@@ -1,0 +1,25 @@
+Index: Source/plugin.h
+--- Source/plugin.h.orig	2004-12-13 22:24:03 +0100
++++ Source/plugin.h	2004-12-24 20:24:42 +0100
+@@ -40,7 +40,11 @@
+ #ifdef BSD
+ #include <cmath>
+ #endif
++#ifdef __FreeBSD__
++#define _XOPEN_SOURCE 600
++#else
+ #define _XOPEN_SOURCE 500
++#endif
+ 
+ #ifndef BSD
+ #ifndef _GNU_SOURCE
+@@ -57,6 +61,9 @@
+ #include <sys/types.h>
+ #include <signal.h>
+ #include <string.h>
++#ifdef HAVE_STRINGS_H
++#include <strings.h>
++#endif
+ 
+ class nsPluginInstance:public nsPluginInstanceBase {
+   public:
