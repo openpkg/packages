@@ -26,17 +26,17 @@
 #   package information
 Name:         lcal
 Summary:      Lunar Phase Calendar
-URL:          http://fronzek.akshor.com/pcal/
+URL:          http://www.sunpoint.net/~pcal/
 Vendor:       Andrew Rogers et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      Open Source
 Version:      1.2
-Release:      20030704
+Release:      20030820
 
 #   list of sources
-Source0:      http://fronzek.akshor.com/pcal/lcal-%{version}.tar.gz
+Source0:      http://www.sunpoint.net/~pcal/lcal-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
