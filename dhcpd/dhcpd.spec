@@ -34,7 +34,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.2rc2
-Release:      20041113
+Release:      20041206
 
 #   package options
 %option       with_fsl  yes
@@ -71,6 +71,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n dhcp-%{version}
+    %{l_shtool} subst \
+        -e 's;^\(MANCAT.*\)[a-zA-Z0-9\.\-\/]*;\1man;' \
+        Makefile.conf
+    %{l_shtool} subst \
+        -e 's;nroff;true;g' \
+        `find . -name "Makefile.dist" -print`
     %patch -p0
 
 %build
