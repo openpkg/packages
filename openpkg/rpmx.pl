@@ -606,8 +606,8 @@ sub op_fetch {
 sub op_makeproxy {
     my ($CFG) = @_;
 
-    if ($#{$CFG->{ARG}} ne 0) {
-        print STDERR "rpm: option --makeproxy requires at least one argument\n";
+    if ($#{$CFG->{ARG}} != 0) {
+        print STDERR "rpm: option --makeproxy requires exactly one argument\n";
         return 1;
     }
     my $perl    = $^X;
