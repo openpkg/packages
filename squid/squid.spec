@@ -45,6 +45,7 @@ Release:      20040720
 %option       with_fsl   yes
 %option       with_ssl   no
 %option       with_snmp  no
+%option       with_ntlm  no
 %option       with_icap  no
 
 #   list of sources
@@ -128,11 +129,16 @@ AutoReqProv:  no
 %if "%{with_icap}" == "yes"
         --enable-icap-support \
 %endif
+%if "%{with_ntlm}" == "yes"
+        --enable-auth="ntlm basic digest" \
+        --enable-external-acl-helpers="wbinfo_group" \
+%else
+        --enable-auth="basic digest" \
+%endif
         --enable-default-err-language=English \
         --enable-err-languages=English \
         --enable-storeio="ufs diskd null" \
         --enable-removal-policies="lru heap" \
-        --enable-auth="basic digest" \
         --enable-cache-digests \
         --enable-forw-via-db \
         --enable-useragent-log \
