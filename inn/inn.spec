@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_inn        2.3.4
+%define       V_inn        2.3.5
 %define       V_cleanfeed  20010805
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
 Version:      %{V_inn}
-Release:      20030129
+Release:      20030321
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/inn/inn-%{V_inn}.tar.gz
