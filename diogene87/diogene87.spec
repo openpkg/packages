@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      0.9.2pre1
-Release:      20050313
+Version:      0.9.2pre2
+Release:      20050315
 
 #   package options
 %option       with_fsl  yes
@@ -107,6 +107,8 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^#\(PID_FILE.*\);\1;' \
         -e 's;^#\(USER_ACCOUNT\)=.*;\1=%{l_rusr};' \
+        -e 's;^#\(IPPORT=.*\);\1;' \
+        -e 's;^#\(IPADDR\)=.*;\1=127.0.0.1;' \
         $RPM_BUILD_ROOT%{l_prefix}/etc/diogene87/dio87d.conf
 
     #   install OSSP fsl configuration
