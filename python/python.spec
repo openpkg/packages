@@ -64,17 +64,16 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O} \
-        VERSION=""
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} \
-        VERSION="" \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        altinstall altbininstall maninstall
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python/test
+        install
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python2.2/test
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/python2.2
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
