@@ -64,6 +64,7 @@ AutoReqProv:  no
 
 %track
     prog xine-lib = {
+        comment   = "ms: 1-rc5: INT16_MIN undeclared on FreeBSD"
         version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/xine/
         regex     = xine-lib-(__VER__)\.tar\.gz
