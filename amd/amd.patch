@@ -133,3 +133,30 @@ Index: conf/nfs_prot/nfs_prot_freebsd3.h
  #ifdef HAVE_NFSCLIENT_NFS_H
  # include <nfsclient/nfs.h>
  #endif /* HAVE_NFSCLIENT_NFS_H */
+--- libamu/mount_fs.c.orig	2003-01-23 23:13:02.000000000 +0100
++++ libamu/mount_fs.c	2004-02-02 16:15:59.986753646 +0100
+@@ -624,8 +624,10 @@
+     nap->flags |= MNT2_NFS_OPT_BIODS;
+ #endif /* MNT2_NFS_OPT_BIODS */
+ 
++#ifdef MNT2_NFS_OPT_SOFT
+   if (hasmntopt(mntp, MNTTAB_OPT_SOFT) != NULL)
+     nap->flags |= MNT2_NFS_OPT_SOFT;
++#endif /* MNT2_NFS_OPT_SOFT */
+ 
+ #ifdef MNT2_NFS_OPT_SPONGY
+   if (hasmntopt(mntp, MNTTAB_OPT_SPONGY) != NULL) {
+--- conf/mount/mount_linux.c.orig	2002-12-28 15:49:09.000000000 +0100
++++ conf/mount/mount_linux.c	2004-02-02 20:07:31.668824640 +0100
+@@ -50,7 +50,9 @@
+ #endif /* HAVE_CONFIG_H */
+ #include <am_defs.h>
+ #include <amu.h>
+-
++#ifndef NFS_MOUNT_VERSION
++#define NFS_MOUNT_VERSION 4
++#endif /* NFS_MOUNT_VERSION */
+ 
+ struct opt_map {
+   const char *opt;		/* option name */
+
