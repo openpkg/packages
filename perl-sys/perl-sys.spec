@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030718
-Release:      20030718
+Version:      20030721
+Release:      20030721
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
@@ -86,7 +86,7 @@ AutoReqProv:  no
     %setup5 -q -T -D -a 5
     %setup6 -q -T -D -a 6
     %setup7 -q -T -D -a 7
-    %setup7 -q -T -D -a 8
+    %setup8 -q -T -D -a 8
 
 %build
 

@@ -96,7 +96,7 @@ Conflicts:    ssmtp, exim, postfix
 
     #   apply patches for MySQL map support
     ( cd sendmail-%{version}
-      %{l_patch} -p1 <%{SOURCE sendmail.patch} )
+      %{l_patch} -p1 <%{PATCH sendmail.patch} )
 
     #   make install process unprivileged
     ( cd sendmail-%{version}

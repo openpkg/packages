@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
 Version:      %{V_latest}
-Release:      20021204
+Release:      20030721
 
 #   list of sources
 Source1:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
     %setup0 -q -c -n autoconf-%{V_latest}
     %setup1 -q -T -D -a 1
     cd autoconf-%{V_old}
-    %{l_patch} -p0 <%{SOURCE autoconf-%{V_old}.patch}
+    %{l_patch} -p0 <%{PATCH autoconf-%{V_old}.patch}
 
 %build
     ( cd autoconf-%{V_old}

@@ -126,7 +126,7 @@ Conflicts:    sendmail, ssmtp, exim
 %endif
 
     #   apply pflogsumm patch
-    ( cd pflogsumm-%{V_pflogsumm}; %{l_patch} -p0 <%{SOURCE pflogsumm.patch} )
+    ( cd pflogsumm-%{V_pflogsumm}; %{l_patch} -p0 <%{PATCH pflogsumm.patch} )
 
     #   drop deprecated openldap API
     %patch1 -p0

@@ -116,7 +116,7 @@ Provides:     IMAP
 
 %if "%{with_vhost_hack}" == "yes"
     #   allow @ in LMTP mailbox names
-    %{l_patch} -p1 <%{SOURCE vhosthack.patch}
+    %{l_patch} -p1 <%{PATCH vhosthack.patch}
 %endif
 
 %build

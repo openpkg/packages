@@ -39,7 +39,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_full}
-Release:      20030717
+Release:      20030721
 
 #   package options
 %option       with_cxx       yes
@@ -88,7 +88,7 @@ Provides:     gcc = %{version}-%{release}
 %endif
 %if "%{with_spp}" == "yes"
     ( cd gcc
-      %{l_gzip} -d -c %{SOURCE protector-%{version}-%{V_spp}.tar.gz} | %{l_tar} xf -
+      %{l_gzip} -d -c %{PATCH protector-%{version}-%{V_spp}.tar.gz} | %{l_tar} xf -
       %{l_patch} -p1 <protector.dif ) || exit $?
 %endif
     %{l_shtool} subst -v -s \

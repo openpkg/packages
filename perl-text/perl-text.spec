@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030622
-Release:      20030622
+Version:      20030721
+Release:      20030721
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Text/Text-Template-%{V_text_template}.tar.gz
@@ -73,8 +73,8 @@ AutoReqProv:  no
     %setup1 -q -T -D -a 1
     %setup2 -q -T -D -a 2
     %setup3 -q -T -D -a 3
-    %setup3 -q -T -D -a 4
-    %setup3 -q -T -D -a 5
+    %setup4 -q -T -D -a 4
+    %setup5 -q -T -D -a 5
 
 %build
 

@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030719
+Release:      20030721
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-linux-i586.bin
@@ -81,12 +81,12 @@ Conflicts:    j2se
     pkgdir=%{V_filesys}
     case "%{l_target}" in
         ix86-linux2.[2-5]* | ix86-freebsd[45]* )
-            pkgfile="j2sdk-%{V_sunjava}-linux-i586.bin"
+            pkgfile="%{SOURCE j2sdk-%{V_sunjava}-linux-i586.bin}"
             pkgdir="j2sdk%{V_filesys}"
             ;;
         sparc64-solaris2.[6-9]*)
-            pkgfile="j2sdk-%{V_sunjava}-solaris-sparc.sh"
-            suppfile="j2sdk-%{V_sunjava}-solaris-sparcv9.sh"
+            pkgfile="%{SOURCE j2sdk-%{V_sunjava}-solaris-sparc.sh}"
+            suppfile="%{SOURCE j2sdk-%{V_sunjava}-solaris-sparcv9.sh}"
             pkgdir="j2sdk%{V_filesys}"
             ;;
     esac
@@ -109,13 +109,13 @@ Conflicts:    j2se
         cd $RPM_BUILD_ROOT%{l_prefix}/libexec
         case "%{l_target}" in
             ix86-linux2.[2-5]* | ix86-freebsd4* )
-                echo "yes" | sh $RPM_SOURCE_DIR/$pkgfile \
+                echo "yes" | sh $pkgfile \
                     >$RPM_BUILD_ROOT%{l_prefix}/share/j2se14/doc/COPYING.32
                 ;;
             sparc64-solaris2.[6-9]*)
-                echo "yes" | sh $RPM_SOURCE_DIR/$pkgfile \
+                echo "yes" | sh $pkgfile \
                     >$RPM_BUILD_ROOT%{l_prefix}/share/j2se14/doc/COPYING.32
-                echo "yes" | sh $RPM_SOURCE_DIR/$suppfile \
+                echo "yes" | sh $suppfile \
                     >$RPM_BUILD_ROOT%{l_prefix}/share/j2se14/doc/COPYING.64
                 ;;
         esac
