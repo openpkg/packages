@@ -54,10 +54,10 @@ Index: Makefile
 -	cd src/hashtools; make "CC=$(CC)" MAKELEVEL=
 -	cd src/fstools; make "CC=$(CC)" MAKELEVEL=
 -	cd src/mmtools; make "CC=$(CC)" MAKELEVEL=
-+	cd src/misc; make "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/hashtools; make "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/fstools; make "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/mmtools; make "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/misc;  make -e "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/hashtools; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/fstools; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/mmtools; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
  
  no-perl-static:
  	cd src/misc; make "CC=$(CC)" OPT=-static MAKELEVEL=
