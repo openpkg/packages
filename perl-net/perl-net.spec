@@ -29,6 +29,7 @@
 %define       V_ext               1.011
 %define       V_libnet            1.11
 %define       V_netmask           1.9002
+%define       V_netftp            2.9
 
 #   package information
 Name:         perl-net
@@ -39,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020515
-Release:      20020515
+Version:      20020516
+Release:      20020516
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-%{V_daemon}.tar.gz
@@ -48,6 +49,7 @@ Source1:      http://www.cpan.org/modules/by-module/Net/Net-Server-%{V_server}.t
 Source2:      http://www.cpan.org/modules/by-module/Net/Net-ext-%{V_ext}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Net/libnet-%{V_libnet}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Net/Net-Netmask-%{V_netmask}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/Net/Net-FTP-Common-%{V_netftp}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,6 +78,7 @@ AutoReqProv:  no
     - Net::POP3 (%{V_libnet})
     - Net::SNPP (%{V_libnet})
     - Net::Netmask (%{V_netmask})
+    - Net::FTP::Common (%{V_netftp})
 
 %prep
     %setup0 -q -c -n %{name}-%{version}
@@ -83,6 +86,7 @@ AutoReqProv:  no
     %setup2  -q -T -D -a 2
     %setup3  -q -T -D -a 3
     %setup4  -q -T -D -a 4
+    %setup5  -q -T -D -a 5
 
 %build
 
@@ -104,7 +108,7 @@ AutoReqProv:  no
     chmod a+x $perl
 
     # uncompress and build modules
-    for mod in %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4}; do
+    for mod in %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5}; do
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
         chmod -R u+rw .
