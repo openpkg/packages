@@ -33,11 +33,12 @@ Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.6d
-Release:      20020630
+Release:      20020728
 
 #   list of sources
 Source0:      ftp://ftp.openssl.org/source/%{name}-%{version}.tar.gz
 Patch0:       openssl.patch
+Patch1:       ftp://ftp.openssl.org/???/openssl-0.9.6d-sec.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,7 +59,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
+    %patch0 -p0
+    %patch1 -p0
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
