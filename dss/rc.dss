@@ -35,20 +35,17 @@
 %start -u @l_susr@
     rcService dss enable yes || exit 0
     rcService dss active yes && exit 0
-    @l_prefix@/sbin/DarwinStreamingServer -d >/dev/null 2>&1 &
-    echo $! >$dss_daemon_pidfile
+    @l_prefix@/sbin/DarwinStreamingServer >/dev/null 2>&1
     if rcVarIsYes dss_admin; then
         @l_prefix@/sbin/streamingadminserver \
             -c @l_prefix@/etc/dss/streamingadmin.conf \
-            >/dev/null 2>&1 &
-        echo $! >$dss_admin_pidfile
+            >/dev/null 2>&1
     fi
 
 %stop -u @l_susr@
     rcService dss enable yes || exit 0
     rcService dss active no && exit 0
     dss_signal TERM
-    rm -f $dss_daemon_pidfile 2>/dev/null || true
     rm -f $dss_admin_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
