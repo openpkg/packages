@@ -57,8 +57,8 @@
 #   backward compatibility (openpkg < 20020204)
 %l_fsusr                 %{l_musr}
 %l_fsgrp                 %{l_mgrp}
-%l_fsuid                 %{l_muid}
-%l_fsgid                 %{l_mgid}
+%l_npuid                 %{l_nuid}
+%l_npgid                 %{l_ngid}
 
 #   the two root directories
 %l_root_install          @l_prefix@
