@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist 20031023-RC3
-%define       V_opkg 20031023rc3
+%define       V_dist 20031102-RC4
+%define       V_opkg 20031102rc4
 %define       V_tre  0.5.3
 
 #   package information
@@ -38,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031031
+Release:      20031103
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.src.tar.gz
