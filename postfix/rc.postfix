@@ -39,7 +39,7 @@
     #   generate logfile summary
     shtool rotate -f \
         -n${postfix_log_numfiles} -s0 \
-        -z${postfix_log_complevel} -o@l_fsusr@ -o@l_fsgrp@ -m644 \
+        -z${postfix_log_complevel} -o@l_fsusr@ -g@l_fsgrp@ -m644 \
         @l_prefix@/var/postfix/log/postfix.sum
     logfiles="@l_prefix@/var/postfix/log/postfix.log"
     if [ -f "@l_prefix@/var/postfix/log/postfix.log.0" ]; then

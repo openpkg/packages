@@ -36,7 +36,7 @@
     if [ ".$apache_log_files" != . ]; then
         shtool rotate -f \
             -n${apache_log_rotsteps} -s${apache_log_rotminsize} -d \
-            -z${apache_log_rotcomplevel} -o@l_fsusr@ -o@l_fsgrp@ -m644 \
+            -z${apache_log_rotcomplevel} -o@l_fsusr@ -g@l_fsgrp@ -m644 \
             -P "$apache_log_rotprolog" \
             -E "@l_prefix@/sbin/apachectl restart; $apache_log_rotepilog" \
             $apache_log_files
