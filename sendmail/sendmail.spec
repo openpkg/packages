@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.9
-Release:      20030723
+Release:      20030801
 
 #   package options
 %option       with_fsl      yes
@@ -255,8 +255,9 @@ Conflicts:    exim, postfix, ssmtp
       compress $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.tar
       %{l_shtool} install -c -m 644 cf/README \
           $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.README
-      %{l_shtool} install -c -m 755 contrib/re-mqueue.pl \
-          $RPM_BUILD_ROOT%{l_prefix}/sbin/re-mqueue
+      %{l_shtool} install -c -m 755 \
+        -e 's;^#!.*;#!%{l_prefix}/bin/perl;' \
+          contrib/re-mqueue.pl $RPM_BUILD_ROOT%{l_prefix}/sbin/re-mqueue
       %{l_shtool} install -c -m 755 \
         -e 's;^#!.*;#!%{l_prefix}/bin/perl;' \
           contrib/qtool.pl $RPM_BUILD_ROOT%{l_prefix}/sbin/qtool
