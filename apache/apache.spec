@@ -34,7 +34,7 @@
 
 #   package component versions
 %define       V_apache             1.3.27
-%define       V_mod_ssl            2.8.12-1.3.27
+%define       V_mod_ssl            2.8.13-1.3.27
 %define       V_mod_perl           1.27
 %define       V_mod_php            4.3.1
 %define       V_mod_php3           3.0.18
@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030305
+Release:      20030318
 
 #   package options (suexec related)
 %option       with_suexec             yes
