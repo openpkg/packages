@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      MIT
 Version:      1.2.8
-Release:      20030822
+Release:      20030825
 
 #   package options
 %option       with_fsl  yes
@@ -70,9 +70,9 @@ AutoReqProv:  no
     %setup -q -n krb5-%{version}
     %patch -p1
     %{l_shtool} subst \
-        -e 's;/etc/krb5.conf:;;g' \
+        -e 's;/etc/krb5.conf:@SYSCONFDIR/krb5.conf;@SYSCONFDIR/kerberos/krb5.conf;g' \
         -e 's;@LOCALSTATEDIR/krb5kdc;@LOCALSTATEDIR/kerberos;g' \
-        -e 's;DEFAULT_KDC_PROFILE\t"@LOCALSTATEDIR/kerberos;DEFAULT_KDC_PROFILE "@SYSCONFDIR;g' \
+        -e 's;DEFAULT_KDC_PROFILE\t"@LOCALSTATEDIR;DEFAULT_KDC_PROFILE "@SYSCONFDIR;g' \
         src/include/krb5/stock/osconf.h
 
 %build
@@ -157,7 +157,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.kerberos} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE krb5.conf} \
         %{SOURCE kdc.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/kerberos/
