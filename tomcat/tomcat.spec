@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.2.4
-Release:      20021122
+Release:      20030108
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version}/bin/jakarta-tomcat-%{version}.tar.gz
@@ -44,7 +44,7 @@ Source2:      tomcat.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20021120
-PreReq:       OpenPKG, openpkg >= 20021120, JDK
+PreReq:       OpenPKG, openpkg >= 20021120, JRE
 AutoReq:      no
 AutoReqProv:  no
 
