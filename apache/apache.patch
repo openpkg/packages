@@ -1,5 +1,5 @@
---- apache_1.3.29/configure.orig	Tue May 21 14:24:59 2002
-+++ apache_1.3.29/configure	Mon Feb 10 11:08:40 2003
+--- apache_1.3.31/configure.orig	Tue May 21 14:24:59 2002
++++ apache_1.3.31/configure	Mon Feb 10 11:08:40 2003
 @@ -1216,10 +1216,10 @@
  ##   or we cannot support the case where the relative
  ##   path is just the emtpy one, i.e. ""]
@@ -15,8 +15,8 @@
  
  ##
  ##  check and debug
---- apache_1.3.29/src/Configure.dist	2003-06-11 11:59:51.000000000 +0200
-+++ apache_1.3.29/src/Configure	2003-06-11 12:46:14.000000000 +0200
+--- apache_1.3.31/src/Configure.dist	2003-06-11 11:59:51.000000000 +0200
++++ apache_1.3.31/src/Configure	2003-06-11 12:46:14.000000000 +0200
 @@ -1190,14 +1190,20 @@
  	    SHLIB_SUFFIX_DEPTH=0
  	    ;;
@@ -44,8 +44,8 @@
  	    SHLIB_SUFFIX_DEPTH=1
  	    ;;
  	*-sunos4*)
---- apache_1.3.29/src/main/util_script.c.orig	Mon Jul 28 17:13:56 2003
-+++ apache_1.3.29/src/main/util_script.c	Tue Jul 29 15:55:27 2003
+--- apache_1.3.31/src/main/util_script.c.orig	Mon Jul 28 17:13:56 2003
++++ apache_1.3.31/src/main/util_script.c	Tue Jul 29 15:55:27 2003
 @@ -246,6 +246,7 @@
  	}
      }
@@ -67,8 +67,8 @@ RCS file: /home/cvspublic/apache-1.3/src/modules/standard/mod_access.c,v
 retrieving revision 1.46
 retrieving revision 1.47
 diff -u -r1.46 -r1.47
---- apache_1.3.29/src/modules/standard/mod_access.c	2004/02/20 20:37:40	1.46
-+++ apache_1.3.29/src/modules/standard/mod_access.c	2004/03/07 21:47:14	1.47
+--- apache_1.3.31/src/modules/standard/mod_access.c	2004/02/20 20:37:40	1.46
++++ apache_1.3.31/src/modules/standard/mod_access.c	2004/03/07 21:47:14	1.47
 @@ -39,8 +39,8 @@
      union {
  	char *from;
