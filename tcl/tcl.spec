@@ -25,12 +25,12 @@
 
 #   package version
 %define       V_major  8
-%define       V_minor  3
-%define       V_level  4
+%define       V_minor  4
+%define       V_level  0
 
 #   package options
 %ifndef       with_x11
-%define       with_x11 no
+%define       with_x11 %{l_test -p x11}
 %endif
 
 #   package information
@@ -43,11 +43,11 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20020610
+Release:      20021017
 
 #   list of sources
-Source0:      ftp://ftp.scriptics.com/pub/tcl/tcl%{V_major}_%{V_minor}/tcl%{V_major}.%{V_minor}.%{V_level}.tar.gz
-Source1:      ftp://ftp.scriptics.com/pub/tcl/tcl%{V_major}_%{V_minor}/tk%{V_major}.%{V_minor}.%{V_level}.tar.gz
+Source0:      ftp://ftp.scriptics.com/pub/tcl/tcl%{V_major}_%{V_minor}/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
+Source1:      ftp://ftp.scriptics.com/pub/tcl/tcl%{V_major}_%{V_minor}/tk%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,7 +65,8 @@ AutoReqProv:  no
     The Tool Command Language (TCL), optionally including the
     popular TCL Widget Toolkit (Tk).
 
-    Options: with_x11=%{with_x11}
+    Options: 
+    --define 'with_x11 %{with_x11}'
 
 %prep
     %setup0 -q -c -n tcl-%{V_major}.%{V_minor}.%{V_level}
@@ -109,8 +110,8 @@ AutoReqProv:  no
     )
     ( cd $RPM_BUILD_ROOT%{l_prefix}
       mv bin/tclsh%{V_major}.%{V_minor} bin/tclsh
-      ln lib/libtcl%{V_major}%{V_minor}.a lib/libtcl.a
-      ln lib/libtclstub%{V_major}%{V_minor}.a lib/libtclstub.a
+      ln lib/libtcl%{V_major}.%{V_minor}.a lib/libtcl.a
+      ln lib/libtclstub%{V_major}.%{V_minor}.a lib/libtclstub.a
       cd man/mann
       for mo in *.n; do
           mn=`echo $mo | sed -e 's;\.n$;.3;'`
@@ -135,8 +136,8 @@ AutoReqProv:  no
     )
     ( cd $RPM_BUILD_ROOT%{l_prefix}
       mv bin/wish%{V_major}.%{V_minor} bin/wish
-      ln lib/libtk%{V_major}%{V_minor}.a lib/libtk.a
-      ln lib/libtkstub%{V_major}%{V_minor}.a lib/libtkstub.a
+      ln lib/libtk%{V_major}.%{V_minor}.a lib/libtk.a
+      ln lib/libtkstub%{V_major}.%{V_minor}.a lib/libtkstub.a
       cd man/mann
       for mo in *.n; do
           mn=`echo $mo | sed -e 's;\.n$;.3;'`
