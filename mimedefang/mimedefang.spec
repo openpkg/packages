@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_mimedefang    2.48
+%define       V_mimedefang    2.49
 %define       V_mime_tools    5.415
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_mimedefang}
-Release:      20041029
+Release:      20041129
 
 #   package options
 %option       with_clamav    no
