@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 3.51
-%define       V_minor 10
+%define       V_minor 11
 
 #   package information
 Name:         myodbc
@@ -38,11 +38,10 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050113
+Release:      20050210
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/MyODBC-%{version}.tar.gz
-Source1:      strndup.c
 Patch0:       myodbc.patch
 
 #   build information
@@ -50,8 +49,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  mysql < 4.1, unixodbc
-PreReq:       mysql < 4.1, unixodbc
+BuildPreReq:  mysql, unixodbc
+PreReq:       mysql, unixodbc
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,7 +67,6 @@ AutoReqProv:  no
 %prep
     %setup -q -n MyODBC-%{V_major}.%{V_minor}
     %patch -p0
-    cp %{SOURCE strndup.c} util/
 
 %build
     CC="%{l_cc}" \
@@ -82,6 +80,7 @@ AutoReqProv:  no
         --with-unixODBC=%{l_prefix} \
         --with-unixODBC-libs=%{l_prefix}/lib \
         --with-unixODBC-includes=%{l_prefix}/include \
+        --disable-thread-safe \
         --enable-shared \
         --disable-static
     %{l_make} %{l_mflags -O}
