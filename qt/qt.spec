@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.3.2
-Release:      20040429
+Release:      20040615
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -371,7 +371,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_shared}" == "yes"
     %{l_shtool} install -c -m 644 \
-        dyn/lib*.so* dyn/*.prl dyn/*.pc $RPM_BUILD_ROOT%{l_prefix}/lib/qtdyn/
+        dyn/lib*.so* dyn/lib*.sl* dyn/*.prl dyn/*.pc $RPM_BUILD_ROOT%{l_prefix}/lib/qtdyn/
 %endif
 %if "%{with_tools}" == "yes"
     %{l_shtool} install -c -m 644 \
