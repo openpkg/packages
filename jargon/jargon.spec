@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      PD
-Version:      4.4.1
-Release:      20030513
+Version:      4.4.2
+Release:      20030522
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/jargon/jargon-%{version}.tar.gz
@@ -62,17 +62,11 @@ AutoReqProv:  no
 
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/jargon \
         $RPM_BUILD_ROOT%{l_prefix}/share/jargon
 
-    cp -r * $RPM_BUILD_ROOT%{l_prefix}/share/jargon
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/jargon/html/*-frame.html
-    mv $RPM_BUILD_ROOT%{l_prefix}/share/jargon/html/U/UN\*X.html \
-       $RPM_BUILD_ROOT%{l_prefix}/share/jargon/html/U/UN_X.html
-
-    %{l_shtool} subst \
-        -e 's/UN\*X\.html/UN_X.html/g;' \
-        $RPM_BUILD_ROOT%{l_prefix}/share/jargon/html/U.html
+    cp *.css     $RPM_BUILD_ROOT%{l_prefix}/share/jargon/
+    cp -r html/* $RPM_BUILD_ROOT%{l_prefix}/share/jargon/
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/jargon/*-frame.html
 
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \

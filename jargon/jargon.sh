@@ -6,7 +6,7 @@
 
 w3m="@l_prefix@/bin/w3m"
 awk="@l_prefix@/bin/gawk"
-html="@l_prefix@/share/jargon/html"
+html="@l_prefix@/share/jargon"
 
 IDX='
     BEGIN {
