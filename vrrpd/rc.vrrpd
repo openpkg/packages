@@ -19,13 +19,11 @@
     opServiceEnabled vrrpd || exit 0
     /usr/bin/killall vrrpd >/dev/null 2>&1
 
-%daily -u @l_rusr@
+%daily -u @l_susr@
     opServiceEnabled vrrpd || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n${vrrpd_log_numfiles} -s${vrrpd_log_minsize} -d \
         -z${vrrpd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${vrrpd_log_prolog}" \
         -E "${vrrpd_log_epilog}" \
-        @l_prefix@/var/vrrpd/log/vrrpd.log
+        @l_prefix@/var/vrrpd/vrrpd.log
