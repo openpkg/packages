@@ -29,11 +29,11 @@ Summary:      Grep-Like File Searcher
 URL:          http://www.glark.org/
 Vendor:       Jeff Pace
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      1.5.4
-Release:      20020806
+Release:      20020821
 
 #   list of sources
 Source0:      http://telia.dl.sourceforge.net/sourceforge/glark/glark-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      http://telia.dl.sourceforge.net/sourceforge/glark/glark-%{version}
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206, ruby
 AutoReq:      no
 AutoReqProv:  no
 
