@@ -16,21 +16,31 @@
  ##
  ##  check and debug
 --- apache_1.3.27/src/Configure.dist	2003-06-11 11:59:51.000000000 +0200
-+++ apache_1.3.27/src/Configure	2003-06-11 12:00:44.000000000 +0200
-@@ -1192,12 +1192,14 @@
++++ apache_1.3.27/src/Configure	2003-06-11 12:46:14.000000000 +0200
+@@ -1190,14 +1190,20 @@
+ 	    SHLIB_SUFFIX_DEPTH=0
+ 	    ;;
  	*-solaris2*)
- 	    if [ "x`$CC -v 2>&1 | grep gcc`" != "x" ]; then
- 	        CFLAGS_SHLIB="-fPIC"
-+	        LDFLAGS_SHLIB="-shared"
-+	        LDFLAGS_SHLIB_EXPORT="-Wl,-E"
- 	    else
- 	        CFLAGS_SHLIB="-KPIC"
-+	        LDFLAGS_SHLIB="-G"
-+	        LDFLAGS_SHLIB_EXPORT=""
- 	    fi
--	    LDFLAGS_SHLIB="-G"
- 	    LDFLAGS_MOD_SHLIB=$LDFLAGS_SHLIB
--	    LDFLAGS_SHLIB_EXPORT=""
+-	    if [ "x`$CC -v 2>&1 | grep gcc`" != "x" ]; then
+-	        CFLAGS_SHLIB="-fPIC"
+-	    else
+-	        CFLAGS_SHLIB="-KPIC"
+-	    fi
++	    CFLAGS_SHLIB="-KPIC"
+ 	    LDFLAGS_SHLIB="-G"
+-	    LDFLAGS_MOD_SHLIB=$LDFLAGS_SHLIB
+ 	    LDFLAGS_SHLIB_EXPORT=""
++	    for word in `$CC -v 2>&1` ; do
++            case $word in 
++            --with-gnu-ld)
++                LDFLAGS_SHLIB="-shared"
++                ;;
++            *gcc*)
++                CFLAGS_SHLIB="-fPIC"
++                ;;
++            esac
++        done
++	    LDFLAGS_MOD_SHLIB=$LDFLAGS_SHLIB
  	    SHLIB_SUFFIX_DEPTH=1
  	    ;;
  	*-sunos4*)
