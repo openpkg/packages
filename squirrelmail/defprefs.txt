@@ -32,6 +32,7 @@ folder_sizes_left_link=1
 folder_sizes_on_folder_page=0
 folder_sizes_subtotals=0
 wrap_at=72
+custom_css=sans-10.css
 newmail_enable=on
 newmail_changetitle=on
 translate_server=babelfish
