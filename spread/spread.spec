@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Network
 License:      BSD-style
-Version:      3.16.1
-Release:      20020206
+Version:      3.16.2
+Release:      20020413
 
 #   list of sources
 Source0:      spread-src-%{version}.tar.gz
