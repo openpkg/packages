@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_sunjava 1_4_2_06
-%define       V_filesys 1.4.2_06
-%define       V_openpkg 1.4.2.06
+%define       V_sunjava 1_4_2_07
+%define       V_filesys 1.4.2_07
+%define       V_openpkg 1.4.2.07
 %define       V_sunsupp 1_4_2
 
 #   package information
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20041224
+Release:      20050203
 
 #   package options
 %option       with_demo     no
@@ -81,11 +81,11 @@ Conflicts:    j2se
 
 %track
     prog j2se14 = {
-        disabled
-        comment   = "rse: no tracking possible"
-        version   = %{V_sunjava}
+        version   = %{V_filesys}
         url       = http://java.sun.com/j2se/
-        regex     = j2se-(__VER__)\.tar\.gz
+        regex     = /j2se/(1\.4(\.\d+)+)/index.jsp
+        url       = http://java.sun.com/j2se/__NEWVER__/download.html
+        regex     = "J2SE v (__VER__)&nbsp;"
     }
 
 %prep
