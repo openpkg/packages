@@ -131,7 +131,7 @@ AutoReqProv:  no
             PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
             PERL=%{l_prefix}/bin/perl \
             FULLPERL=%{l_prefix}/bin/perl
-        %{l_make} %{l_mflags} 
+        %{l_make} %{l_mflags}
         %{l_make} %{l_mflags} install
       )
 %endif

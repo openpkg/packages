@@ -31,7 +31,7 @@
 Name:         webalizer
 Summary:      Graphical Web Statistics Program
 URL:          http://www.mrunix.net/webalizer/
-Vendor:       Bradford L. Barrett 
+Vendor:       Bradford L. Barrett
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web

@@ -66,7 +66,7 @@ AutoReqProv:  no
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
         --enable-menubar \
         --enable-transparency \
-        --enable-xim 
+        --enable-xim
     %{l_shtool} subst -e 's;@LN@;ln;g' `find . -type f -name Makefile -print`
     %{l_make} %{l_mflags -O}
 

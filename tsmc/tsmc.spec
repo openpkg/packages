@@ -117,8 +117,8 @@ AutoReqProv:  no
     #   install default configuration
     case "%{l_target}" in
         *-freebsd* ) l_resutil="1" ;;
-        * )          l_resutil="2" ;; 
-    esac 
+        * )          l_resutil="2" ;;
+    esac
     %{l_shtool} install -c -m 755 \
         -e "s;@resutil@;${l_resutil};g" \
         -e 's;@l_prefix@;%{l_prefix};g' \

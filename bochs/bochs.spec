@@ -26,7 +26,7 @@
 #   package information
 Name:         bochs
 Summary:      IA-32 Emulator
-URL:          http://bochs.sourceforge.net/ 
+URL:          http://bochs.sourceforge.net/
 Vendor:       John Doe
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]

@@ -27,7 +27,7 @@
 Name:         pstoedit
 Summary:      Postscript to Vector Graphic Format Conversion
 URL:          http://www.pstoedit.net/
-Vendor:       Wolfgang Glunz 
+Vendor:       Wolfgang Glunz
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Converter

@@ -391,7 +391,7 @@ AutoReqProv:  no
 %if "%{with_mod_ssl}" == "yes"
       CFLAGS="$CFLAGS -DEAPI"
 %endif
-%if "%{with_mod_php_gd}" == "yes" 
+%if "%{with_mod_php_gd}" == "yes"
       LIBS="$LIBS -lpng -lz"
 %endif
 %if "%{with_mod_php_gettext}" == "yes"
@@ -525,7 +525,7 @@ AutoReqProv:  no
 %endif
           --disable-shared \
           --enable-track-vars
-      #   FIXME: the following options would also be nice to 
+      #   FIXME: the following options would also be nice to
       #   be added conditionally, but the RPM 4.0.2 macro processor
       #   is already at its limit and does not allow more here.
       #   --enable-safe-mode

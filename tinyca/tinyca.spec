@@ -47,7 +47,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    TinyCA is a simple graphical user-interface written in Perl/Tk 
+    TinyCA is a simple graphical user-interface written in Perl/Tk
     to manage a small Certification Authority (CA).
 
     %options

@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %build
     ( echo "ac_cv_lib_pthread_pthread_create=no"
-      echo "ac_cv_lib_pth_pth_version=no" 
+      echo "ac_cv_lib_pth_pth_version=no"
     ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \

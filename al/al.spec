@@ -62,7 +62,7 @@ AutoReqProv:  no
     has convenient chunk traversal methods and optional OSSP ex based
     exception handling.
 
-    %options 
+    %options
 
 %prep
     %setup -q

@@ -62,7 +62,7 @@ Provides:     GD
     %setup -q
 
 %build
-    ( echo "ac_cv_header_iconv_h=no" 
+    ( echo "ac_cv_header_iconv_h=no"
       echo "am_cv_func_iconv=no"
     ) >config.cache
     CC="%{l_cc}" \

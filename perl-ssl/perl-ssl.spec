@@ -72,7 +72,7 @@ AutoReqProv:  no
     #   perform common prolog operations
     %{l_prefix}/bin/perl-openpkg prolog
 
-    #   special module preparations    
+    #   special module preparations
     ( cd Crypt-SSLeay-%{V_crypt_ssleay}
       %{l_shtool} subst \
           -e 's;^\(my @POSSIBLE_SSL_DIRS = qw(\)[^)]*\().*\)$;\1%{l_prefix}\2;' \

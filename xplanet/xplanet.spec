@@ -50,7 +50,7 @@ AutoReqProv:  no
     Xplanet was inspired by Xearth, which renders an image of the earth into
     the X root window. Azimuthal, Mercator, Mollweide, orthographic, or
     rectangular projections can be shown. The other planets and some
-    satellites may also be displayed. 
+    satellites may also be displayed.
 
     One can retrieve suitable maps e.g. at ...
     o http://www.radcyberzine.com/xglobe/

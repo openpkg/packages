@@ -60,7 +60,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}"
     CFLAGS="$CFLAGS -DHAVE_LASTLOG_H"
     case "%{l_target}" in
-        *-solaris* ) 
+        *-solaris* )
             CFLAGS="$CFLAGS -DSOLARIS2"
             LDFLAGS="$LDFLAGS -lsocket"
             ;;

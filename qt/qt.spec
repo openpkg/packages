@@ -132,7 +132,7 @@ AutoReqProv:  no
         tools/linguist/phrasebooks/*.qph $RPM_BUILD_ROOT%{l_prefix}/share/qt/phrasebooks/
     %{l_shtool} install -c -m 644 \
         tools/designer/designer/images/* $RPM_BUILD_ROOT%{l_prefix}/share/qt/images/
-    
+
     ( cd lib && tar cf - * ) |\
     ( cd $RPM_BUILD_ROOT%{l_prefix}/lib && tar xf - )
     ( cd doc/man/man3

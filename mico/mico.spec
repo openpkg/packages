@@ -119,7 +119,7 @@ AutoReqProv:  no
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/mico-setup.*
     ( cd $RPM_BUILD_ROOT%{l_prefix}/lib
       for name in mico micoaux micocoss micoir micox; do
-          mv lib$name%{version}.a lib$name.a 
+          mv lib$name%{version}.a lib$name.a
       done
     )
 

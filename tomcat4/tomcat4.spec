@@ -59,7 +59,7 @@ Conflicts:    tomcat
     %setup -q -n jakarta-tomcat-%{version}
 
 %build
-    
+
 %install
     rm -rf $RPM_BUILD_ROOT
 

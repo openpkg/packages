@@ -102,7 +102,7 @@ AutoReqProv:  no
 %build
     #   FIXME: remove in later version of DBD::Sprite
     ( cd DBD-Sprite-%{V_dbd_sprite}
-      %{l_shtool} subst -e '/realclean/d' Makefile.PL ) 
+      %{l_shtool} subst -e '/realclean/d' Makefile.PL )
 
 %install
     #   perform common prolog operations

@@ -119,9 +119,9 @@ Provides:     JDK, JRE
               echo "yes" | sh $RPM_SOURCE_DIR/j2sdk-%{V_sol_dist}-solaris-sparc.sh >/dev/null
               mv j2sdk%{V_sol_fsys} %{name}
               ;;
-          * ) 
+          * )
               echo "Sorry, unsupported architecture '%{l_target}'" 1>&2
-              exit 1 
+              exit 1
               ;;
       esac
     )
