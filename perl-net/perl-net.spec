@@ -35,7 +35,7 @@
 %define       V_net_tftp              0.16
 %define       V_net_telnet            3.03
 %define       V_net_telnet_cisco      1.10
-%define       V_plrpc                 0.2016
+%define       V_plrpc                 0.2017
 %define       V_curl_easy             1.35
 %define       V_net_imap_simple       0.93
 %define       V_net_bgp               0.04
@@ -49,8 +49,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030607
-Release:      20030607
+Version:      20030609
+Release:      20030609
 
 #   package options
 %option       with_curl   no
