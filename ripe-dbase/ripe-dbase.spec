@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20040318
+Release:      20040319
 
 #   package options
 %option       with_extobjs  no

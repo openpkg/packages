@@ -37,7 +37,7 @@
     rcService ripe-dbase enable yes || exit 0
     rcService ripe-dbase active no  && exit 0
     ripe_dbase_signal TERM
-    sleep 2
+    sleep 8
 
 %restart -u @l_susr@
     rcService ripe-dbase enable yes || exit 0
