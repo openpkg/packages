@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
-Version:      4.1.18
-Release:      20030120
+Version:      4.1.24
+Release:      20030322
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat-4.0/release/v%{version}/src/jakarta-tomcat-connectors-%{version}-src.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n jakarta-tomcat-connectors-%{version}-src
-    %patch0 -p0
+    %patch -p0
 
 %build
     #   create installation tree
