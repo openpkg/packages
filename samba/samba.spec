@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Filesystem
 License:      GPL
-Version:      2.2.4
-Release:      20020614
+Version:      2.2.5
+Release:      20020621
 
 #   list of sources
 Source0:      ftp://ftp.samba.org/pub/samba/samba-%{version}.tar.bz2
