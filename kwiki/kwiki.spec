@@ -57,7 +57,7 @@
 %define       V_kwiki_authoronlypageediting 0.01
 %define       V_kwiki_breadcrumbs           0.12
 %define       V_kwiki_comments              0.06
-%define       V_kwiki_edit_requireusername  0.01
+%define       V_kwiki_edit_requireusername  0.02
 %define       V_kwiki_favorites             0.13
 %define       V_kwiki_guestbook             0.13
 %define       V_kwiki_htmlblocks            0.11
@@ -90,7 +90,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050117
+Release:      20050121
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
