@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      2.1.8
-Release:      20040525
+Version:      2.1.9
+Release:      20040625
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/freetype/freetype2/freetype-%{version}.tar.gz
