@@ -26,7 +26,7 @@
 #   package version
 %define       V_full         3.4
 %define       V_comp         34
-%define       V_snap         20040107
+%define       V_snap         20040128
 
 #   package information
 Name:         gcc34
@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20040108
+Release:      20040128
 
 #   package options
 %option       with_cxx       yes
