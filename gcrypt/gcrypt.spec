@@ -23,7 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_gcrypt      1.1.42
+##  FIXME: mlelstv - version 1.1.42 has API change that break other packages
+
+%define       V_gcrypt      1.1.12
 %define       V_gpg_error   0.3
 
 #   package information
@@ -36,19 +38,16 @@ Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      LGPL
 Version:      %{V_gcrypt}
-Release:      20030806
+Release:      20030807
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/libgcrypt-%{V_gcrypt}.tar.gz
-Source1:      ftp://ftp.gnupg.org/gcrypt/alpha/libgpg-error/libgpg-error-%{V_gpg_error}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
-BuildPreReq:  libiconv, gettext
-PreReq:       libiconv, gettext
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,52 +55,23 @@ AutoReqProv:  no
     GCrypt is the split-out cryptography library from GnuPG.
 
 %prep
-    %setup -q -c
-    %setup -q -T -D -a 1
-    %{l_shtool} subst \
-        -e 's;/usr/local;%{prefix};g' \
-        */configure
+    %setup -q -n libgcrypt-%{version}
 
 %build
-    ( cd libgpg-error-%{V_gpg_error}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      ./configure \
-          --cache-file=./config.cache \
-          --prefix=%{l_prefix} \
-          --disable-shared
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
-
-    gpgerror="$RPM_BUILD_DIR/gcrypt-%{version}/libgpg-error-%{V_gpg_error}/src"
-
-    ( cd libgcrypt-%{V_gcrypt}
-      ( echo "ac_cv_lib_pthread_pthread_create=no"
-        echo "ac_cv_lib_pth_pth_version=no"
-      ) >config.cache
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O} -I$gpgerror" \
-      ./configure \
-          --cache-file=./config.cache \
-          --prefix=%{l_prefix} \
-          --disable-shared
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
+    ( echo "ac_cv_lib_pthread_pthread_create=no"
+      echo "ac_cv_lib_pth_pth_version=no"
+    ) >config.cache
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --cache-file=./config.cache \
+        --prefix=%{l_prefix} \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd libgpg-error-%{V_gpg_error}
-      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    ) || exit $?
-    ( cd libgcrypt-%{V_gcrypt}
-      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    ) || exit $?
-
-    #   fixup gcrypt config script for compatibility
-    %{l_shtool} subst \
-        -e 's;^libs=.*;libs="-lgcrypt -lgpg-error -lintl -liconv";' \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/libgcrypt-config
-
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
