@@ -40,7 +40,6 @@ if [ ".$opt_h" = .yes ]; then
     exit 0
 fi
 if [ $# -eq 1 ]; then
-    man_sect=""
     man_page="$1"
 elif [ $# -eq 2 ]; then
     man_sect="$1"
@@ -50,11 +49,26 @@ else
     exit 1
 fi
 
+#   determine path to commands
+openpkg_tools="${OPENPKG_TOOLS}"
+openpkg_tools_cmdpath="${OPENPKG_TOOLS_CMDPATH}"
+if [ ".${openpkg_tools}" != . -a ".${openpkg_tools_cmdpath}" = . ]; then
+    openpkg_tools_cmdpath="${openpkg_tools}/cmd:@"
+fi
+cmdpath="${prefix}/libexec/openpkg"
+if [ -d "${prefix}/libexec/openpkg-tools" ]; then
+    cmdpath="${prefix}/libexec/openpkg-tools:${cmdpath}"
+fi
+if [ ".${openpkg_tools_cmdpath}" != . ]; then
+    cmdpath=`echo "${openpkg_tools_cmdpath}" | sed -e "s;@;${cmdpath};"`
+fi
+openpkg_tools_cmdpath=`echo "${cmdpath}" | sed -e 's/::/:/g' -e 's/^://' -e 's/:$//'`
+
 #   search for manual page in OpenPKG Tool Chain
 man_file=""
 man_type=""
 OIFS="$IFS"; IFS=":"
-for dir in ${OPENPKG_TOOLS_CMDPATH-"$prefix/libexec/openpkg"}; do
+for dir in ${openpkg_tools_cmdpath}; do
     IFS="$OIFS"
     for file in $dir/$man_page.${man_sect-"1"} $dir/$man_page.[1-9]; do
         if [ -f "$file" ]; then
