@@ -35,8 +35,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      GPL
-Version:      1.4.3
-Release:      20031113
+Version:      1.5.0
+Release:      20031121
 
 #   package options
 %option       with_fsl  yes
