@@ -33,10 +33,12 @@ Distribution: OpenPKG [REL]
 Group:        Network
 License:      GPL
 Version:      0.91.11
-Release:      20020613
+Release:      20020810
 
 #   list of sources
 Source0:      ftp://puck.nether.net/pub/jared/sysmon-%{version}.tar.gz
+Source1:      sysmon.conf
+Source2:      rc.sysmon
 
 #   build information
 Prefix:       %{l_prefix}
