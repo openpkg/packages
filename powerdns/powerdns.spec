@@ -35,12 +35,13 @@ Distribution: OpenPKG [JUNK]
 Group:        unknown
 License:      GPL
 Version:      2.9.6
-Release:      20030305
+Release:      20030312
 
 #   list of sources
 Source0:      http://downloads.powerdns.com/releases/pdns-%{version}.tar.gz
 Source1:      rc.powerdns
 Source2:      fsl.powerdns
+Source3:      powerdnssetup
 
 #   package options
 %option       with_fsl   yes
@@ -156,13 +157,11 @@ AutoReqProv:  no
         -e 's;@l_musr@;%{l_musr};g' -e 's;@l_mgrp@;%{l_mgrp};g' \
         %{SOURCE rc.powerdns} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-%if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes"
     #   Install setup script
     %{l_shtool} mkdir -p -m 755 \
-        powerdnssetup} $RPM_BUILD_ROOT%{l_prefix}/sbin
+        $RPM_BUILD_ROOT%{l_prefix}/sbin
     %{l_shtool} install -c -m 755 \
         %{SOURCE powerdnssetup} $RPM_BUILD_ROOT%{l_prefix}/sbin/
-%endif
 
     #   Creating fsl directory
     %{l_shtool} mkdir -f -p -m 755 \
