@@ -42,7 +42,7 @@ __theme/openpkg/template/tt2/kwiki_screen.html__
   <table width=100%>
     <tr>
       <td align=left valign=bottom>
-        <img src="http://www.openpkg.org/openpkg.gif" alt="OpenPKG">
+        <a href="http://www.openpkg.org/"><img src="http://www.openpkg.org/openpkg.gif" alt="OpenPKG" border="0"></a>
       </td>
       <td align=right valign=bottom>
         <table><tr><td>
