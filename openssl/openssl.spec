@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD-style
-Version:      0.9.6b
-Release:      20011201
+Version:      0.9.6c
+Release:      20011222
 
 #   list of sources
 Source0:      ftp://ftp.openssl.org/source/%{name}-%{version}.tar.gz
