@@ -30,7 +30,7 @@
 #   package information
 Name:         jabberd
 Summary:      Jabber Instant Messaging Daemon
-URL:          http://jabberd.jabberstudio.org/2/
+URL:          http://jabberstudio.org/
 Vendor:       Jabber Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}%{V_minor}
-Release:      20050302
+Release:      20050323
 
 #   package options
 %option       with_mysql  no
@@ -46,7 +46,7 @@ Release:      20050302
 %option       with_pam    no
 
 #   list of sources
-Source0:      http://www.jabberstudio.org/files/jabberd2/jabberd-%{version}.tar.gz
+Source0:      http://files.jabberstudio.org/jabberd2/jabberd-%{version}.tar.gz
 Source1:      rc.jabberd
 Patch0:       jabberd.patch
 
@@ -84,7 +84,7 @@ AutoReqProv:  no
 %track
     prog jabberd = {
         version   = %{version}
-        url       = http://www.jabberstudio.org/files/jabberd2/
+        url       = http://files.jabberstudio.org/jabberd2/
         regex     = jabberd-(\d+\.\d+(\.\d+|s\d+))\.tar\.gz
     }
 
