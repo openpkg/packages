@@ -272,7 +272,7 @@ Index: Makefile.in
 +---------------------------------------------------------------------------
 Index: build/build.c
 --- build/build.c	4 Mar 2003 15:27:33 -0000	1.1.1.20
-+++ build/build.c	12 Sep 2003 11:27:33 -0000
++++ build/build.c	12 Sep 2003 12:54:07 -0000
 @@ -33,7 +33,15 @@
  
      for (p = spec->sources; p != NULL; p = p->next) {
@@ -315,7 +315,7 @@ Index: build/build.c
 +---------------------------------------------------------------------------
 Index: build/build.c
 --- build/build.c	4 Mar 2003 15:27:33 -0000	1.1.1.20
-+++ build/build.c	12 Sep 2003 11:27:33 -0000
++++ build/build.c	12 Sep 2003 12:54:07 -0000
 @@ -242,7 +258,9 @@
      
  exit:
@@ -326,6 +326,41 @@ Index: build/build.c
  	    (void) Unlink(scriptName);
  	scriptName = _free(scriptName);
      }
+
++---------------------------------------------------------------------------
+| In OpenPKG we use per-package %{_sourcedir} and %{_specdir}
+| definitions (macros have trailing ".../%{name}"). On removal
+| of source(s) and .spec file, this per-package directory would
+| be kept (usually <prefix>/RPM/SRC/<name>/), because RPM does
+| not know about this OpenPKG convention.  So, let RPM try(!) to
+| remove the two directories (if they are empty) and just ignore
+| removal failures (if they are still not empty).
++---------------------------------------------------------------------------
+Index: build/build.c
+--- build/build.c	4 Mar 2003 15:27:33 -0000	1.1.1.20
++++ build/build.c	12 Sep 2003 12:54:07 -0000
+@@ -337,6 +355,21 @@
+ 
+     if (what & RPMBUILD_RMSPEC)
+ 	(void) Unlink(spec->specFile);
++
++#ifdef OPENPKG
++    if (what & RPMBUILD_RMSOURCE) {
++        const char *pn;
++        pn = rpmGetPath("%{_sourcedir}", NULL);
++        Rmdir(pn); /* ignore error, it is ok if it fails (usually with ENOTEMPTY) */
++        pn = _free(pn);
++    }
++    if (what & RPMBUILD_RMSPEC) {
++        const char *pn;
++        pn = rpmGetPath("%{_specdir}", NULL);
++        Rmdir(pn); /* ignore error, it is ok if it fails (usually with ENOTEMPTY) */
++        pn = _free(pn);
++    }
++#endif
+ 
+ exit:
+     if (rc && rpmlogGetNrecs() > 0) {
 
 +---------------------------------------------------------------------------
 | Make sure the "Provides" headers are available for querying from the
