@@ -24,9 +24,9 @@
 ##
 
 #   involved versions
-%define       V_postfix   1.1.12
+%define       V_postfix   2.0.0
 %define       V_tls       0.8.12-1.1.12-0.9.6h
-%define       V_pflogsumm 1.0.4
+%define       V_pflogsumm 1.0.5
 
 #   build options
 %ifndef       with_tls
@@ -49,7 +49,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20021209
+Release:      20021223
 
 #   list of sources
 Source0:      ftp://ftp.porcupine.org/mirrors/postfix-release/official/postfix-%{V_postfix}.tar.gz
@@ -58,17 +58,15 @@ Source2:      fsl.postfix
 Source3:      etc.tar
 Source4:      http://jimsun.linxnet.com/downloads/pflogsumm-%{V_pflogsumm}.pl
 Source5:      rc.postfix
-Source6:      postfix-sasl2.patch
-Patch0:       postfix-db4.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, fsl
-PreReq:       OpenPKG, openpkg >= 20020206, perl, fsl, procmail, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20021020, perl, fsl
+PreReq:       OpenPKG, openpkg >= 20021020, perl, fsl, procmail, perl-time
 BuildPreReq:  db, pcre
 %if "%{with_tls}" == "yes"
-BuildPreReq:  openssl, patch
+BuildPreReq:  openssl
 %endif
 %if "%{with_sasl}" == "yes"
 BuildPreReq:  sasl
@@ -90,21 +88,19 @@ Conflicts:    sendmail, ssmtp, exim
     Local specifics in this OpenPKG version:
     o Postfix delivers locally via Procmail
     o Postfix logs directly to the filesystem and not via syslog(3)
-    o Optional IPv6 support
+    o Berkeley-DB lookup table support
+    o PCRE matching support
     o Optional STARTTLS support
-    o Optional Berkeley-DB lookup table support
-    o Optional MySQL support
-    o Optional PCRE matching support
     o Optional SASL2 authentication support
+    o Optional MySQL support
 
     Options:
-    --define 'with_mysql   %{with_mysql}'
-    --define 'with_sasl    %{with_sasl}'
-    --define 'with_tls     %{with_tls}'
+    --define 'with_tls   %{with_tls}'
+    --define 'with_sasl  %{with_sasl}'
+    --define 'with_mysql %{with_mysql}'
 
 %prep
     %setup0 -q -c -a 0
-    %patch0 -p0
 %if "%{with_tls}" == "yes"
     %setup1 -q -T -D -a 1
 %endif
@@ -112,9 +108,6 @@ Conflicts:    sendmail, ssmtp, exim
     cd postfix-%{V_postfix}
 %if "%{with_tls}" == "yes"
     %{l_patch} -p1 < ../pfixtls-%{V_tls}/pfixtls.diff
-%endif
-%if "%{with_sasl}" == "yes"
-    %{l_patch} -p1 < %{SOURCE postfix-sasl2.patch}
 %endif
     %{l_shtool} subst \
         -e 's/var_config_dir, /var_command_dir, /' \
@@ -138,7 +131,7 @@ Conflicts:    sendmail, ssmtp, exim
     CCARGS=""
     CCARGS="$CCARGS %{l_cflags -O}"
     CCARGS="$CCARGS -I%{l_prefix}/include"
-    CCARGS="$CCARGS -DDEF_CONFIG_DIR=\\\\\\\"%{l_prefix}/etc/postfix\\\\\\\""
+    CCARGS="$CCARGS -DDEF_CONFIG_DIR=\\\"%{l_prefix}/etc/postfix\\\""
     AUXLIBS=""
     AUXLIBS="$AUXLIBS -L%{l_prefix}/lib"
     CCARGS="$CCARGS -DHAS_DB"
