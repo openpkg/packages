@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_release}
-Release:      20030420
+Release:      20030508
 
 #   list of sources
 Source0:      http://subversion.tigris.org/files/documents/%{V_subdir}/subversion-%{V_release}.tar.gz
