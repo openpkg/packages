@@ -33,7 +33,7 @@
 %option       with_gemini      no
 
 #   package option decisions
-%if %{with_berkeleydb} == "yes"
+%if "%{with_berkeleydb}" == "yes"
 %define       mysql_bdb_cache_size        8M
 %define       mysql_bdb_log_buffer_size   32k
 %define       mysql_bdb_max_lock          10000
@@ -42,7 +42,7 @@
 %define       mysql_bdb_log_buffer_size   0
 %define       mysql_bdb_max_lock          0
 %endif
-%if %{with_berkeleydb} == "yes" || %{with_innobase} == "yes" || %{with_gemini} == "yes"
+%if "%{with_berkeleydb}" == "yes" || "%{with_innobase}" == "yes" || "%{with_gemini}" == "yes"
 %define       mysqld     mysqld
 %else
 %define       mysqld     mysqld-max
@@ -58,7 +58,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20021230
+Release:      20021231
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{version}.tar.gz
