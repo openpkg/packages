@@ -44,8 +44,8 @@ Patch0:       kde-qt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, png
-PreReq:       OpenPKG, openpkg >= 20040130, X11, png
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, png, mng, jpeg, zlib
+PreReq:       OpenPKG, openpkg >= 20040130, X11, png, mng, jpeg, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -144,7 +144,8 @@ AutoReqProv:  no
         -docdir %{l_prefix}/share/kde/qt/doc \
         -datadir %{l_prefix}/share/kde/qt/data \
         -release -shared -stl -sm \
-        -qt-zlib -system-libpng -qt-libjpeg -qt-libmng -qt-gif \
+        -system-zlib -system-libpng \
+        -system-libjpeg -system-libmng -qt-gif \
         -no-nis -no-cups -no-nas-sound -no-xinerama \
         -xrender -no-xft -no-tablet -no-xkb \
         -disable-opengl -enable-sql \
