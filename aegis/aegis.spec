@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
-Version:      4.15
-Release:      20031117
+Version:      4.16
+Release:      20040115
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
-Patch0:       aegis.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,7 +57,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e 's/-chown /-true /g' \
         -e 's/chgrp /true /g' \
