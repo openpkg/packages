@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      BSD
-Version:      2.0.5
-Release:      20020724
+Version:      2.0.6
+Release:      20020927
 
 #   list of sources
-Source0:      ftp://ftp.FreeBSD.org/pub/FreeBSD/ports/local-distfiles/scop/cvsweb-%{version}.tar.gz
+Source0:      http://people.freebsd.org/~scop/cvsweb/cvsweb-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
