@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_engine   2.18
+%define       V_engine   2.19
 %define       V_ides_maj 3
 %define       V_ides_min 81
 
