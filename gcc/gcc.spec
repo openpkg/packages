@@ -39,7 +39,7 @@ Distribution: OpenPKG [CORE]
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20030809
+Release:      20030812
 
 #   package options
 %option       with_cxx       yes
