@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      1.02
-Release:      20030827
+Release:      20040124
 
 #   list of sources
 Source0:      http://www.cs.binghamton.edu/~zdu/dist/zlex-%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %build
     %{l_shtool} subst \
         -e 's;^all:.*;all: $(PROGRAM).info;' \
-        libz/doc/Makefile.in
+        zlex/doc/Makefile.in
     echo "zz_cv_cc_tok_cat=yes" >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \

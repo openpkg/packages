@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      LGPL
 Version:      0.7
-Release:      20031125
+Release:      20040124
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xmlrpcpp/xmlrpc++%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://download.sourceforge.net/xmlrpcpp/xmlrpc++%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
@@ -55,7 +55,7 @@ AutoReqProv:  no
     %setup -q -n xmlrpc++%{version}
     %{l_shtool} subst \
         -e 's;\(params[0][params[0].size\);(std::string)\1;' \
-        tests/Validator.cpp
+        test/Validator.cpp
 
 %build
     %{l_make} %{l_mflags -O} libXmlRpc.a
