@@ -29,16 +29,16 @@
 
 #   package information
 Name:         xemacs
-Summary:      The GNU EMACS Text Editor (X11/Lucid Version)
+Summary:      The XEmacs Text Editor
 URL:          http://www.xemacs.org/
-Vendor:       Richard Stallmann et al.
+Vendor:       The XEmacs Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20050207
+Release:      20050228
 
 #   package options
 %option       with_gtk      yes
@@ -67,7 +67,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    The popular GNU EMACS text editor (X11/Lucid Version).
+    XEmacs is a highly customizable open source text editor and
+    application development system. It is related to other versions of
+    Emacs, in particular GNU Emacs. Its emphasis is on modern graphical
+    user interface support.
 
 %track
     prog xemacs = {
