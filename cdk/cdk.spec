@@ -37,7 +37,7 @@ Distribution: OpenPKG [REL]
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20020810
+Release:      20020813
 
 #   list of sources
 Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
@@ -70,10 +70,10 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    touch BUGS # install requires this missing file
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT \
-        DOCUMENT_DIR=$RPM_BUILD_ROOT%{l_prefix}/share/cdk \
-        || true
+        DOCUMENT_DIR=$RPM_BUILD_ROOT%{l_prefix}/share/cdk
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/cdk
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
