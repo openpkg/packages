@@ -26,17 +26,17 @@
 #   package information
 Name:         x11-ssh-askpass
 Summary:      X11 Pass Phrase Dialog for OpenSSH
-URL:          http://www.ntrnet.net/~jmknoble/software/x11-ssh-askpass/
+URL:          http://www.pobox.com/~jmknoble/software/x11-ssh-askpass/
 Vendor:       Jim Knoble
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.2.4.1
-Release:      20030114
+Release:      20030117
 
 #   list of sources
-Source0:      http://www.ntrnet.net/~jmknoble/software/x11-ssh-askpass/x11-ssh-askpass-%{version}.tar.gz
+Source0:      http://www.pobox.com/~jmknoble/software/x11-ssh-askpass/x11-ssh-askpass-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
