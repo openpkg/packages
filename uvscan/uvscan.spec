@@ -24,8 +24,8 @@
 ##
 
 #   package versions
-%define       V_engine      4.24
-%define       V_engine_comp 424
+%define       V_engine      4.32
+%define       V_engine_comp 432
 %define       V_datfiles    4316
 
 #   package information
@@ -42,9 +42,9 @@ Release:      20040119
 
 #   list of sources
 Source0:      ftp://ftp.nai.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
-Source1:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/bsd/version_%{V_engine}/vbsd%{V_engine_comp}e.tar.Z
-Source2:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/linux/version_%{V_engine}/intel/vlnx%{V_engine_comp}e.tar.Z
-Source3:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/sun/version_%{V_engine}/vsun%{V_engine_comp}e.tar.Z
+Source1:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/bsd/v%{V_engine}/vbsd%{V_engine_comp}e.tar.Z
+Source2:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/linux/v%{V_engine}/intel/vlnx%{V_engine_comp}e.tar.Z
+Source3:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/sun/v%{V_engine}/vsun%{V_engine_comp}e.tar.Z
 Source4:      uvscan.sh
 Source5:      rc.uvscan
 %NoSource     0
