@@ -61,6 +61,7 @@ Kwiki::Cache
 #Kwiki::VimMode
 
 #   Optional Authorization Extensions
+#Kwiki::SpamWhitelist
 #Kwiki::PagePrivacy
 #Kwiki::User::Remote
 #Kwiki::Edit::RequireUserName

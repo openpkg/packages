@@ -158,6 +158,7 @@ Source101:    kwiki-plugins.txt
 Source102:    kwiki-rules.wiki
 Source103:    kwiki-sandbox.wiki
 Source104:    kwiki-openpkg.pm
+Source105:    kwiki-spamwhitelist.pm
 Patch0:       kwiki.patch
 
 #   build information
@@ -599,6 +600,18 @@ AutoReqProv:  no
     ) >Kwiki-Theme-OpenPKG/Makefile.PL
     cp %{SOURCE kwiki-openpkg.pm} Kwiki-Theme-OpenPKG/OpenPKG.pm
     %{l_prefix}/bin/perl-openpkg -d Kwiki-Theme-OpenPKG configure build install
+
+    #   manually install Anti-Spam extensions
+    mkdir Kwiki-SpamWhitelist
+    ( echo "use ExtUtils::MakeMaker;"
+      echo "WriteMakefile("
+      echo "    NAME         => 'Kwiki::SpamWhitelist',"
+      echo "    VERSION_FROM => 'SpamWhitelist.pm',"
+      echo "    NO_META      => 1,"
+      echo ");"
+    ) >Kwiki-SpamWhitelist/Makefile.PL
+    cp %{SOURCE kwiki-spamwhitelist.pm} Kwiki-SpamWhitelist/SpamWhitelist.pm
+    %{l_prefix}/bin/perl-openpkg -d Kwiki-SpamWhitelist configure build install
 
     #   finalize Perl module installation
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
