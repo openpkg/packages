@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      2.2.8a
-Release:      20040603
+Release:      20040630
 
 #   package options
 %option       with_pam  no
