@@ -74,14 +74,14 @@ Provides:     POP
 %build
     #    Building Teapop with OSSP fsl
     CC="%{l_cc}" \
-    CFLAGS="`%{l_prefix}/bin/fsl-config --all --cflags`" \
-    CPPFLAGS="`%{l_prefix}/bin/fsl-config --all --cflags`" \
-    LDFLAGS="`%{l_prefix}/bin/fsl-config --all --ldflags`" \
+    CFLAGS="%{l_cflags} `%{l_prefix}/bin/fsl-config --all --cflags`" \
+    CPPFLAGS="%{l_cppflags} `%{l_prefix}/bin/fsl-config --all --cflags`" \
+    LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/fsl-config --all --ldflags`" \
     LIBS="`%{l_prefix}/bin/fsl-config --all --libs`" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/teapop \
-        --libexecdir=%{prefix}/libexec/teapop \
+        --libexecdir=%{prefix}/sbin \
         --localstatedir=%{l_prefix}/var/teapop \
         --enable-piddir=%{l_prefix}/var/teapop \
         --enable-homespool=.mail/inbox \
@@ -107,7 +107,7 @@ Provides:     POP
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE fsl.teapop} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
-    
+
     #   Stripping installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/cronpopauth.pl \
         >/dev/null 2>&1 || true

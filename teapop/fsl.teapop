@@ -12,5 +12,5 @@ ident (teapop)/.+ q{
             append=1, perm=0600
         )
     }
-}
+};
 
