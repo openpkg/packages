@@ -51,7 +51,7 @@
         ${bs_apachectl} stop
 		rm @l_prefix@/var/bs/run/apache.pid
     fi
-     
+
 %restart -u @l_rusr@
     opServiceEnabled bs || exit 0
     if [ -f @l_prefix@/var/bs/bs.pid ]; then

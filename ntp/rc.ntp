@@ -56,7 +56,6 @@
             `grep "^server" @l_prefix@/etc/ntp/ntp.conf |\
              awk '{ printf(" %s", $2); }'`
     ) >/dev/null &
-        
 
 %daily -u @l_susr@
     opServiceEnabled ntp && opVarIsYes ntp_daemon || exit 0
