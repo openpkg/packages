@@ -48,6 +48,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20011227, MTA, openssl
 PreReq:       OpenPKG, openpkg >= 20011227, MTA, openssl
 AutoReq:      no
 AutoReqProv:  no
+Provides:     POP
 
 %description
     Qualcom Popper is a POP3 Daemon.
