@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      ASF
-Version:      2.0.48
-Release:      20040221
+Version:      2.0.49
+Release:      20040320
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
