@@ -53,10 +53,9 @@ AutoReqProv:  no
 
 %description
     hping is a network tool able to send custom TCP/IP packets and to
-    display target replies like ping program does with ICMP replies.
-    hping handle fragmentation, arbitrary packets body and size and can
-    be used in order to transfer files encapsulated under supported
-    protocols.
+    display target replies like the ping program does with ICMP replies.
+    hping handles fragmentation, arbitrary packets body and size and can
+    be used to transfer files encapsulated in supported protocols.
 
 %prep
     %setup -q -n hping%{V_src}
