@@ -29,7 +29,7 @@ Summary:      Tivoli Storage Manager (TSM) Client
 URL:          http://www.tivoli.com/support/storage_mgr/clients.html
 Vendor:       Tivoli
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      Commercial
 Version:      4.2.1
