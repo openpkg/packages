@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Editor
 License:      GPL
-Version:      1.38
-Release:      20041011
+Version:      1.39
+Release:      20041124
 
 #   list of sources
 Source0:      http://ne.dsi.unimi.it/ne-%{version}.tar.gz
