@@ -1,0 +1,16 @@
+##
+##  fsl.nessus -- OSSP fsl configuration
+##
+
+ident (nessus)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/nessus/logs/nessusd.log",
+            perm=0644, jitter=1, monitor=3600
+        )
+    }
+};
+
