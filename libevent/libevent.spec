@@ -23,17 +23,19 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: mlelstv -- kevents are broken in FreeBSD4
+
 #   package information
 Name:         libevent
 Summary:      Asynchronous Event Notification Library
 URL:          http://monkey.org/~provos/libevent/
 Vendor:       Dug Song
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      BSD License
 Version:      0.7a
-Release:      20030504
+Release:      20030721
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{version}.tar.gz
@@ -65,7 +67,7 @@ AutoReqProv:  no
         configure
 
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags} -g" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
