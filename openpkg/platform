@@ -362,7 +362,9 @@ case "${UNAME}" in
         if [ -f /etc/lsb-release ]; then
             eval `( . /etc/lsb-release
                 echo "SC=\"LSB${LSB_VERSION}\""
-                echo "SP=\"${DISTRIB_ID} ${DISTRIB_RELEASE}\""
+                if [ ".${DISTRIB_ID}" != . ]; then
+                    echo "SP=\"${DISTRIB_ID} ${DISTRIB_RELEASE}\""
+                fi
             ) 2>/dev/null`
         fi
         if [ ".$SP" = . ]; then
