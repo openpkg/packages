@@ -101,7 +101,7 @@ AutoReqProv:  no
                 v=`(rpm -q --qf '%{VERSION}' binutils) 2>/dev/null`
             fi
             case "$v" in
-                2.10.* | 2.11.* ) ;;
+                2.1[1-9].* ) ;;
                 * ) cc=`%{l_shtool} path -p/bin:/usr/bin:$PATH cc`; cflags="-O" ;;
             esac
             ;;
