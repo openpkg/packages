@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      %{V_espgs}
-Release:      20030709
+Release:      20030711
 
 #   package options
 %option       with_cups no
@@ -120,6 +120,12 @@ AutoReqProv:  no
 
     #   strip installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/de || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/pv.sh
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/fixmswrd.pl
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/unix-lpr.sh
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/pj-gs.sh
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/sysvlp.sh
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/lprsetup.sh
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   generate file list
