@@ -33,11 +33,11 @@ Summary:      SOPHOS Anti-Virus
 URL:          http://www.sophos.com/
 Vendor:       SOPHOS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PRIV]
+Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      Commercial/Free-Trail
 Version:      %{V_full}
-Release:      20021122
+Release:      20030108
 
 #   list of sources
 Source0:      http://www.sophos.com/downloads/ide/%{V_short}_ides.zip
@@ -46,12 +46,16 @@ Source2:      http://downloads.sophos.com/dp/full/linux.intel.libc6.tar.Z
 Source3:      http://downloads.sophos.com/dp/full/solaris.sparc.tar.Z
 Source4:      sweep.sh
 Source5:      freebsd.libc.so.3
+%NoSource     0
+%NoSource     1
+%NoSource     2
+%NoSource     3
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021120, infozip
-PreReq:       OpenPKG, openpkg >= 20021120
+BuildPreReq:  OpenPKG, openpkg >= 20030108, infozip
+PreReq:       OpenPKG, openpkg >= 20030108
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,9 +64,8 @@ AutoReqProv:  no
     command line virus scanner for Unix.
 
 %prep
-    rm -rf sav-%{version}
-    mkdir sav-%{version}
-    cd sav-%{version}
+    %integrity
+    %setup -q -T -c
     case "%{l_target}" in
         *-freebsd* ) engine="%{SOURCE1}" ;;
         *-linux*   ) engine="%{SOURCE2}" ;;
@@ -79,7 +82,6 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    cd sav-%{version}
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/sav \
@@ -109,9 +111,9 @@ AutoReqProv:  no
     esac
     %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE sweep.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/sweep
-    %{l_rpmtool} files -v -o files -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
-%files -f sav-%{version}/files
+%files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
