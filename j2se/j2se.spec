@@ -31,6 +31,8 @@
 %define       V_lnx_fsys   1.3.1_10
 %define       V_bsd_dist   1.3.1p8_2
 %define       V_bsd_fsys   1.3.1
+%define       V_jsse_dist  1_0_3_02
+%define       V_jsse_fsys  1.0.3_02
 
 #   package information
 Name:         j2se
@@ -42,10 +44,11 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20040130
+Release:      20040202
 
 #   package options
 %option       with_native  yes
+%option       with_jsse    no
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sol_dist}-solaris-sparc.sh
@@ -53,15 +56,20 @@ Source1:      http://java.sun.com/j2se/::/j2sdk-%{V_lnx_dist}-linux-i586.bin
 Source2:      http://java.sun.com/j2se/::/jdk-%{V_bsd_dist}.tgz
 Source3:      rc.j2se
 Source4:      j2se.patch
+Source5:      http://java.sun.com/products/jsse/::/jsse-%{V_jsse_dist}-gl.zip
 %NoSource     0
 %NoSource     1
 %NoSource     2
+%NoSource     5
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20031117
 PreReq:       OpenPKG, openpkg >= 20031117
+%if "%{with_jsse}" == "yes"
+BuildPreReq:  infozip
+%endif
 AutoReq:      no
 AutoReqProv:  no
 Provides:     JDK, JRE
@@ -128,7 +136,8 @@ Conflicts:    j2se14
 
     #   post-adjustments to installation area
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/demo 2>/dev/null || true
-    cp $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/man1/* \
+    %{l_shtool} install -c -m 644 \
+       $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/man1/* \
        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man 2>/dev/null || true
 
@@ -145,6 +154,14 @@ Conflicts:    j2se14
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.j2se} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+%if "%{with_jsse}" == "yes"
+    #   install optional Java Secure Socket Extension (JSSE)
+    %{l_prefix}/bin/unzip %{SOURCE jsse-%{V_jsse_dist}-gl.zip}
+    %{l_shtool} install -c -m 644 \
+        jsse%{V_jsse_fsys}/lib/*.jar \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/lib/
+%endif
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
