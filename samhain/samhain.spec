@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
-Version:      1.5.3
-Release:      20020706
+Version:      1.5.4
+Release:      20020719
 
 #   list of sources
 Source0:      http://la-samhna.de/samhain/samhain-current.tar.gz
