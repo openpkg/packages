@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      BSD
 Version:      1.2.5
-Release:      20040207
+Release:      20040429
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz

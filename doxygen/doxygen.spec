@@ -34,10 +34,11 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.3.6
-Release:      20040212
+Release:      20040429
 
 #   list of sources
 Source0:      ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%{version}.src.tar.gz
+Patch0:       doxygen.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,6 +60,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch
 
 %build
     opt=""

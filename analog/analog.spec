@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      5.32
-Release:      20040207
+Release:      20040429
 
 #   list of sources
 Source0:      http://www.analog.cx/analog-%{version}.tar.gz
+Patch0:       analog.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch
 
 %build
     cd src

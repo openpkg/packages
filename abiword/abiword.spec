@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.1.1
-%define       V_dist 2.1.1
+%define       V_opkg 2.1.2
+%define       V_dist 2.1.2
 
 #   package information
 Name:         abiword
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040406
+Release:      20040429
 
 #   list of sources
 Source0:      http://download.sourceforge.net/sourceforge/abiword/abiword-%{V_dist}.tar.gz

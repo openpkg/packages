@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.3.2
-Release:      20040428
+Release:      20040429
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no

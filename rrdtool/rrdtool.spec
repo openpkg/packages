@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.0.48
-Release:      20040407
+Release:      20040429
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
+Patch0:       rrdtool.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,6 +67,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch
 
 %build
     #   configure package

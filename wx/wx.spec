@@ -34,10 +34,11 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      2.4.2
-Release:      20040425
+Release:      20040429
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
+Patch0:       wx.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n wxGTK-%{version}
+    %patch
 
 %build
     #   configure package

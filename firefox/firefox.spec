@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      MPL
 Version:      0.8
-Release:      20040210
+Release:      20040429
 
 #   package options
 %option       with_optimize   yes
