@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      1.1.3
-Release:      20040505
+Release:      20040806
 
 #   list of sources
 Source0:      http://www.cvstrac.org/cvstrac-src.tar.gz
