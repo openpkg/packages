@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20031211
+Release:      20040121
 
 #   list of sources
 Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
@@ -45,10 +45,8 @@ Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
-BuildPreReq:  ncurses
-PreReq:       ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, ncurses
+PreReq:       OpenPKG, openpkg >= 20020206, make, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
