@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.1rc12
-Release:      20031018
+Release:      20031019
 
 #   package options
 %option       with_fsl  yes
@@ -67,7 +67,7 @@ AutoReqProv:  no
       echo 'CFLAGS       = %{l_cflags -O}'
 %if "%{with_fsl}" == "yes"
       echo 'LDFLAGS      = %{l_fsl_ldflags}'
-      echo 'LIBS         = %{l_fsl_libs}'
+      echo 'LIBS         = %{l_fsl_ldflags} %{l_fsl_libs}'
 %endif
       echo 'USERBINDIR   = %{l_prefix}/bin'
       echo 'BINDIR       = %{l_prefix}/sbin'
