@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
-Version:      0.5.8
-Release:      20030626
+Version:      0.5.10
+Release:      20030726
 
 #   package options
 %option       with_threads no
