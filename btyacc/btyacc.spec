@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      BSD
 Version:      %{V_here}
-Release:      20030706
+Release:      20031031
 
 #   list of sources
 Source0:      http://www.siber.com/btyacc/btyacc-%{V_real}.tar.gz
@@ -61,7 +61,8 @@ AutoReqProv:  no
 %build
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}"
+        CFLAGS="%{l_cflags -O}" \
+        LDFLAGS=""
 
 %install
     rm -rf $RPM_BUILD_ROOT
