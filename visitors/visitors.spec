@@ -25,7 +25,7 @@
 
 #   package information
 Name:         visitors
-Summary:      Visitors, a fast web log analyzer
+Summary:      Fast Web Log Analyzer
 URL:          http://www.hping.org/visitors/
 Vendor:       Salvatore Sanfilippo
 Packager:     The OpenPKG Project
@@ -42,7 +42,7 @@ Source0:      http://www.hping.org/visitors/visitors-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, w3m
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -63,14 +63,19 @@ AutoReqProv:  no
     %setup -q -n visitors_%{version}
 
 %build
-    %{l_make} CC="%{l_cc}" %{l_mflags -O}
+    %{l_make} %{l_mflags -O} \
+        CC="%{l_cc}" CFLAGS="%{l_cflags -O}"
+    %{l_prefix}/bin/w3m -dump doc.html >visitors.1
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} install -c -s -m 755 visitors \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/cat1
+    %{l_shtool} install -c -s -m 755 \
+        visitors $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        visitors.1 $RPM_BUILD_ROOT%{l_prefix}/man/cat1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
