@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      4.2.0
-Release:      20040901
+Release:      20041018
 
 #   package options
 %option       with_fsl     yes
@@ -92,6 +92,9 @@ AutoReqProv:  no
 
 %build
     #   configure program
+    %{l_shtool} subst \
+        -e 's;\(CFLAGS="$CFLAGS -W.*\);#\1;g' \
+        configure
     AUTOCONF=true \
     AUTOMAKE=true \
     ACLOCAL=true \
