@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      0.13.4
-Release:      20040207
+Release:      20040416
 
 #   list of sources
 Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz
+Patch0:       sitecopy.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
