@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Compiler
 License:      Open Source
-Version:      2.51e
-Release:      20040207
+Version:      2.51f
+Release:      20040705
 
 #   list of sources
 Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
