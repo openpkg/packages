@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %build
     %{l_shtool} subst \
-        -e 's;\(--mode=link $(CCLD)\);\1 -all-static;' \
+        -e 's;\(--mode=link $(CCLD)\);\1 -static;' \
         exe/Makefile.in
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
