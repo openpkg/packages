@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_opkg 2.1.2
-%define       V_dist 2.1.2
-
 #   package information
 Name:         abiword
 Summary:      X11 Word Processor
@@ -37,21 +33,21 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      %{V_opkg}
-Release:      20040429
+Version:      2.1.2
+Release:      20040513
 
 #   list of sources
-Source0:      http://download.sourceforge.net/sourceforge/abiword/abiword-%{V_dist}.tar.gz
-Source1:      http://download.sourceforge.net/sourceforge/abiword/abispell-de-DE.i386.tar.gz
-Source2:      http://download.sourceforge.net/sourceforge/abiword/abispell-de-DE.ppc.tar.gz
-Source3:      http://download.sourceforge.net/sourceforge/abiword/abispell-es-ES.i386.tar.gz
-Source4:      http://download.sourceforge.net/sourceforge/abiword/abispell-es-ES.ppc.tar.gz
-Source5:      http://download.sourceforge.net/sourceforge/abiword/abispell-fr-FR.i386.tar.gz
-Source6:      http://download.sourceforge.net/sourceforge/abiword/abispell-fr-FR.ppc.tar.gz
-Source7:      http://download.sourceforge.net/sourceforge/abiword/abispell-en-GB.i386.tar.gz
-Source8:      http://download.sourceforge.net/sourceforge/abiword/abispell-en-GB.ppc.tar.gz
-Source9:      http://download.sourceforge.net/sourceforge/abiword/abispell-en-US.i386.tar.gz
-Source10:     http://download.sourceforge.net/sourceforge/abiword/abispell-en-US.ppc.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz
+Source1:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-de-DE.i386.tar.gz
+Source2:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-de-DE.ppc.tar.gz
+Source3:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-es-ES.i386.tar.gz
+Source4:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-es-ES.ppc.tar.gz
+Source5:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-fr-FR.i386.tar.gz
+Source6:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-fr-FR.ppc.tar.gz
+Source7:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-en-GB.i386.tar.gz
+Source8:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-en-GB.ppc.tar.gz
+Source9:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-en-US.i386.tar.gz
+Source10:     http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-en-US.ppc.tar.gz
 Patch0:       abiword.patch
 
 #   build information
@@ -77,27 +73,27 @@ AutoReqProv:  no
 %track
     prog abiword = {
         version   = %{version}
-        url       = http://download.sourceforge.net/sourceforge/abiword/
+        url       = http://osdn.dl.sourceforge.net/sourceforge/abiword/
         regex     = abiword-(\d+\.\d+\.\d+(-\d+)?)\.tar\.gz
     }
 
 %prep
-    %setup -q -n abiword-%{V_dist}
+    %setup -q
     %patch -p0
     case "%{l_platform -t}" in
         sparc*-* )
-            %setup -q -n abiword-%{V_dist} -T -D -a 2
-            %setup -q -n abiword-%{V_dist} -T -D -a 4
-            %setup -q -n abiword-%{V_dist} -T -D -a 6
-            %setup -q -n abiword-%{V_dist} -T -D -a 8
-            %setup -q -n abiword-%{V_dist} -T -D -a 10
+            %setup -q -T -D -a 2
+            %setup -q -T -D -a 4
+            %setup -q -T -D -a 6
+            %setup -q -T -D -a 8
+            %setup -q -T -D -a 10
             ;;
         *86*-* )
-            %setup -q -n abiword-%{V_dist} -T -D -a 1
-            %setup -q -n abiword-%{V_dist} -T -D -a 3
-            %setup -q -n abiword-%{V_dist} -T -D -a 5
-            %setup -q -n abiword-%{V_dist} -T -D -a 7
-            %setup -q -n abiword-%{V_dist} -T -D -a 9
+            %setup -q -T -D -a 1
+            %setup -q -T -D -a 3
+            %setup -q -T -D -a 5
+            %setup -q -T -D -a 7
+            %setup -q -T -D -a 9
             ;;
         * ) echo "Only SPARC and ix86 architectures are supported" 2>&1
             exit 1
