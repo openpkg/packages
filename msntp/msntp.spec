@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      OSS-style
 Version:      1.6
-Release:      20040207
+Release:      20040209
 
 #   package options
 %option       with_fsl    yes
@@ -63,8 +63,6 @@ AutoReqProv:  no
 
 %track
     prog msntp = {
-        disabled
-        comment   = "rse: website is not up-to-date and still shows version 1.5"
         version   = %{version}
         url       = http://www.hpcf.cam.ac.uk/export/
         regex     = msntp-(__VER__)\.tar\.gz
