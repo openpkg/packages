@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Archiver
 License:      GPL
 Version:      1.15.1
-Release:      20041222
+Release:      20050131
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/tar/tar-%{version}.tar.gz

@@ -46,8 +46,8 @@ Index: rmt/rmt.c
  #ifndef EXIT_FAILURE
  # define EXIT_FAILURE 1
 Index: src/tar.c
---- src/tar.c.orig	2004-12-18 21:01:07 +0100
-+++ src/tar.c	2004-12-20 20:01:54 +0100
+--- src/tar.c.orig	2004-12-21 15:11:26 +0100
++++ src/tar.c	2005-01-31 21:34:57 +0100
 @@ -20,6 +20,7 @@
     59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.  */
  
@@ -56,3 +56,39 @@ Index: src/tar.c
  
  #include <fnmatch.h>
  #include <argp.h>
+@@ -617,9 +618,9 @@
+   
+   switch (key)
+     {
+-      case 1:
++      case ARGP_KEY_ARG:
+ 	/* File name or non-parsed option, because of ARGP_IN_ORDER */
+-	name_add (optarg);
++	name_add (arg);
+ 	args->input_files++;
+ 	break;
+ 
+Index: src/compare.c
+--- src/compare.c.orig	2004-09-06 13:30:29 +0200
++++ src/compare.c	2005-01-31 21:34:57 +0100
+@@ -327,7 +327,7 @@
+ 	size_t len = strlen (current_stat_info.link_name);
+ 	char *linkbuf = alloca (len + 1);
+ 
+-	status = readlink (current_stat_info.file_name, linkbuf, len + 1);
++	status = readlink (current_stat_info.file_name, linkbuf, len);
+ 
+ 	if (status < 0)
+ 	  {
+Index: src/create.c
+--- src/create.c.orig	2004-10-04 11:21:31 +0200
++++ src/create.c	2005-01-31 21:34:57 +0100
+@@ -1482,7 +1482,7 @@
+ 	  if (linklen != st->stat.st_size || linklen + 1 == 0)
+ 	    xalloc_die ();
+ 	  buffer = (char *) alloca (linklen + 1);
+-	  size = readlink (p, buffer, linklen + 1);
++	  size = readlink (p, buffer, linklen);
+ 	  if (size < 0)
+ 	    {
+ 	      readlink_diag (p);
