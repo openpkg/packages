@@ -1671,7 +1671,9 @@ sub make_defines ($$$) {
     # skip parameter templates from index
     #
     $with = join(' ',map { "--define '$_ $old->{$_}'" }
-                     sort grep { $old->{$_} !~ /^%/ } keys %$old);
+                     sort grep { $old->{$_} =~ /\S/ &&
+                                 $old->{$_} !~ /^%/
+                     } keys %$old);
 
     $with = ' '.$with if $with ne '';
 
