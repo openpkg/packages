@@ -2,6 +2,7 @@
 2003
 ====
 
+20030918 add RPM internal %{_force_oldpackage} option for enforcing --oldpackage on upgrades
 20030918 introduce new rpmdb utility for administrating the RPM database on the lower level
 20030916 RPM database mutex workaround for Solaris plus the passing of option -b to patch(1)
 20030915 remove the librpmmisc.a library because its contents RPM includes in librpmio.a
