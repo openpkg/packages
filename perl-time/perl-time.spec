@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040918
+Release:      20040922
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
@@ -80,6 +80,7 @@ AutoReqProv:  no
 
 %track
     prog perl-time:Benchmark-Timer = {
+        comment   = "tho: 22.09.04: Benchmark-Timer > 1.6 needs Statistics::PointEstimation"
         version   = %{V_benchmark_timer}
         url       = http://www.cpan.org/modules/by-module/Benchmark/
         regex     = Benchmark-Timer-(__VER__)\.tar\.gz
