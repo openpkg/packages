@@ -31,7 +31,6 @@
 %define       V_html_mason                 1.28
 %define       V_mldbm                      2.01
 %define       V_html_format                2.04
-%define       V_cache_cache                1.03
 %define       V_html_scrubber              0.08
 %define       V_module_version             1.02
 %define       V_cache_simple_timedexpiry   0.23
@@ -47,7 +46,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_rt}
-Release:      20050216
+Release:      20050318
 
 #   package options
 %option       with_color_primary   336699
@@ -72,30 +71,29 @@ Source1:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dis
 Source2:      http://www.cpan.org/modules/by-module/HTML/HTML-Mason-%{V_html_mason}.tar.gz
 Source3:      http://www.cpan.org/modules/by-authors/id/C/CH/CHAMAS/MLDBM-%{V_mldbm}.tar.gz
 Source4:      http://www.cpan.org/modules/by-authors/id/S/SB/SBURKE/HTML-Format-%{V_html_format}.tar.gz
-Source5:      http://www.cpan.org/modules/by-authors/id/D/DC/DCLINTON/Cache-Cache-%{V_cache_cache}.tar.gz
-Source6:      http://www.cpan.org/modules/by-authors/id/P/PO/PODMASTER/HTML-Scrubber-%{V_html_scrubber}.tar.gz
-Source7:      http://www.cpan.org/modules/by-authors/id/S/SB/SBURKE/Module-Versions-Report-%{V_module_version}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Cache/Cache-Simple-TimedExpiry-%{V_cache_simple_timedexpiry}.tar.gz
-Source9:      rc.rt
-Source10:     rtsetup
-Source11:     rtcleanup
-Source12:     rtupgrade
-Source13:     rtapachectl
-Source14:     rtapache.conf
-Source15:     config.layout
-Source16:     rt-mailgate.sh
+Source5:      http://www.cpan.org/modules/by-authors/id/P/PO/PODMASTER/HTML-Scrubber-%{V_html_scrubber}.tar.gz
+Source6:      http://www.cpan.org/modules/by-authors/id/S/SB/SBURKE/Module-Versions-Report-%{V_module_version}.tar.gz
+Source7:      http://www.cpan.org/modules/by-module/Cache/Cache-Simple-TimedExpiry-%{V_cache_simple_timedexpiry}.tar.gz
+Source8:      rc.rt
+Source9:      rtsetup
+Source10:     rtcleanup
+Source11:     rtupgrade
+Source12:     rtapachectl
+Source13:     rtapache.conf
+Source14:     config.layout
+Source15:     rt-mailgate.sh
 Patch0:       rt.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 5.8.3-20040126
-BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text, perl-apache
-BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www, perl-locale, perl-devel, perl-cache
-BuildPreReq:  apache, apache::with_mod_perl = yes
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-PreReq:       perl-sys, perl-util, perl-ds, perl-text, perl-apache, perl-dbi
+BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text, perl-apache
+PreReq:       perl-sys, perl-util, perl-ds, perl-text, perl-apache
+BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www, perl-locale, perl-devel, perl-cache
 PreReq:       perl-dbi, perl-dbix, perl-mail, perl-www, perl-locale, perl-devel, perl-cache
+BuildPreReq:  apache, apache::with_mod_perl = yes
 PreReq:       apache, apache::with_mod_perl = yes
 %if "%{with_db_mysql}" == "yes"
 PreReq:       mysql, mysql::with_innodb = yes, perl-dbi::with_dbd_mysql = yes
@@ -122,11 +120,6 @@ AutoReqProv:  no
         version   = %{V_rt}
         url       = http://bestpractical.com/rt/download.html
         regex     = rt-(__VER__)\.tar\.gz
-    }
-    prog rt:cache-cache = {
-        version   = %{V_cache_cache}
-        url       = http://www.cpan.org/modules/by-authors/id/D/DC/DCLINTON/
-        regex     = Cache-Cache-(__VER__)\.tar\.gz
     }
     prog rt:html-format = {
         version   = %{V_html_format}
@@ -177,7 +170,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 5
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
-    %setup -q -T -D -a 8
 
     #   patch RT distribution
     cd rt-%{V_rt}
@@ -241,8 +233,6 @@ AutoReqProv:  no
     #   install remaining prerequisite Perl modules which
     #   are not part of the OpenPKG perl-xxx packages.
     %{l_prefix}/bin/perl-openpkg -d Log-Dispatch-%{V_log_dispatch} \
-        -l %{l_prefix}/libexec/rt configure build install
-    %{l_prefix}/bin/perl-openpkg -d Cache-Cache-%{V_cache_cache} \
         -l %{l_prefix}/libexec/rt configure build install
     %{l_prefix}/bin/perl-openpkg -d HTML-Mason-%{V_html_mason} \
         -l %{l_prefix}/libexec/rt configure build install
