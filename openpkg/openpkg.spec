@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20031205
+%define       V_openpkg  20031211
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -50,7 +50,7 @@
 %define       V_make     3.80
 %define       V_gzip     1.3.5
 %define       V_patch    2.5.9
-%define       V_tar      1.13.25
+%define       V_tar      1.13.91
 %define       V_bash     2.05b
 
 #   package information
@@ -100,7 +100,7 @@ Source30:     ftp://ftp.gnu.org/gnu/make/make-%{V_make}.tar.gz
 Source31:     ftp://alpha.gnu.org/gnu/gzip/gzip-%{V_gzip}.tar
 Source32:     ftp://alpha.gnu.org/gnu/patch/patch-%{V_patch}.tar.gz
 Source33:     rc.openpkg
-Source34:     ftp://ftp.gnu.org/gnu/tar/tar-%{V_tar}.tar.gz
+Source34:     ftp://alpha.gnu.org/gnu/tar/tar-%{V_tar}.tar.gz
 Source35:     ftp://ftp.gnu.org/gnu/bash/bash-%{V_bash}.tar.gz
 Source36:     dot.bashrc
 Source37:     dot.bash_login
