@@ -40,7 +40,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20030905
+Release:      20031008
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
