@@ -41,7 +41,7 @@ Patch0:       minicom-%{version}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, gettext, lrzsz
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, gettext, lrzsz, make
 PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, lrzsz
 AutoReq:      no
 AutoReqProv:  no
