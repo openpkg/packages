@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      GPL
-Version:      3.50
-Release:      20040603
+Version:      3.55
+Release:      20040713
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz
@@ -83,15 +83,18 @@ AutoReqProv:  no
     case "%{l_platform -t}" in
         *-sunos5.6 ) cppflags="-D_XPG4_2" ;;
     esac
+    ( echo "ac_cv_prog_CXXPROG=\"%{l_cxx}\""
+    ) >config.cache
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} $cppflags" \
     CXXFLAGS="%{l_cxxflags -O} $cppflags" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --without-nmapfe
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
