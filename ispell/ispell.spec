@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      BSD
 Version:      %{V_ispell}
-Release:      20030728
+Release:      20030918
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz
@@ -49,8 +49,8 @@ Patch0:       ispell.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, bison, perl
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make, bison, perl
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -98,8 +98,8 @@ AutoReqProv:  no
       echo "#define WORDS      \"$RPM_BUILD_DIR/words\""
       echo "#define YACC       \"%{l_prefix}/bin/bison -y\""
       echo "#define TERMLIB    \"$termlib\""
-      case "%{l_target}" in
-          *-linux* | *-solaris* ) echo "#define USG" ;;
+      case "%{l_platform -t}" in
+          *-linux* | *-sunos* ) echo "#define USG" ;;
       esac
       #   echo "#define LANGUAGES \"{american,MASTERDICTS=american.med+,HASHFILES=americanmed+.hash,EXTRADICT=$RPM_BUILD_DIR/words}\""
     ) >local.h

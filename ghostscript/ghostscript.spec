@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20030818
+Release:      20030918
 
 #   package options
 %option       with_x11     yes
@@ -58,8 +58,8 @@ Source5:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/fonts/ghostscript-
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030909
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -89,10 +89,10 @@ AutoReqProv:  no
 %build
     mtcflags=""
     mtldflags=""
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) mtcflags=""; mtldflags="-lc_r"     ;;
         *-linux*   ) mtcflags=""; mtldflags="-lpthread" ;;
-        *-solaris* ) mtcflags=""; mtldflags="-lpthread" ;;
+        *-sunos*   ) mtcflags=""; mtldflags="-lpthread" ;;
     esac
     cd ghostscript-%{version}
 %if "%{with_x11}" == "yes"

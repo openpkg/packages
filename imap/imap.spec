@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20030910
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
@@ -45,8 +45,8 @@ Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20030909, openssl, gcc
+PreReq:       OpenPKG, openpkg >= 20030909, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,12 +58,12 @@ AutoReqProv:  no
 
 %build
     os=""
-    case "%{l_target}" in
-        *-freebsd*) os=bsf ;;
-        *-linux*  ) os=slx ;;
-        *-solaris*) os=gso ;;
-        *-irix*   ) os=gsg ;;
-        *) echo "Unsupported platform %{l_target}" 1>&2; exit 1 ;;
+    case "%{l_platform -t}" in
+        *-freebsd* ) os=bsf ;;
+        *-linux*   ) os=slx ;;
+        *-sunos*   ) os=gso ;;
+        *-irix*    ) os=gsg ;;
+        *) echo "Unsupported platform %{l_platform -t}" 1>&2; exit 1 ;;
     esac
     %{l_make} $os \
         SSLDIR=%{l_prefix} \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      1.3.3
-Release:      20030725
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%{version}.src.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%{version}.src.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, make, flex, bison, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make, flex, bison, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,10 +54,10 @@ AutoReqProv:  no
 
 %build
     opt=""
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) opt="--platform freebsd-g++" ;;
         *-linux*   ) opt="--platform linux-g++"   ;;
-        *-solaris* ) opt="--platform solaris-g++" ;;
+        *-sunos*   ) opt="--platform solaris-g++" ;;
     esac
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \

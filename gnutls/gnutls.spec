@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
 Version:      0.8.10
-Release:      20030810
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       gnutls.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909
+PreReq:       OpenPKG, openpkg >= 20030909
 BuildPreReq:  gcrypt, libtasn1, lzo, getopt
 PreReq:       gcrypt, libtasn1, lzo, getopt
 AutoReq:      no
@@ -60,17 +60,16 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    case "%{l_target}" in
-        *-solaris*) libs="-lsocket -lnsl " ;;
-        *)          libs=""                ;;
+    libs=""
+    case "%{l_platform -t}" in
+        *-sunos* ) libs="-lsocket -lnsl" ;;
     esac
-
     echo 'ac_cv_type_ptrdiff_t=yes' >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags lzo}" \
     CPPFLAGS="%{l_cppflags} %{l_cppflags lzo}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="$libs-lgetopt" \
+    LIBS="$libs -lgetopt" \
     LIBOPENCDK_CONFIG=no \
     ./configure \
         --cache-file=config.cache \

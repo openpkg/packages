@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Archiver
 License:      BSD
-Version:      20030731
-Release:      20030731
+Version:      20030918
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip%{V_zip_real}.tar.gz
@@ -49,8 +49,8 @@ Patch0:       infozip.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -70,9 +70,9 @@ AutoReqProv:  no
     ) || exit $?
     ( cd unzip-%{V_unzip_here}
       os=generic
-      case "%{l_target}" in
+      case "%{l_platform -t}" in
           *-linux*      ) os=linux_noasm ;;
-          *-solaris*    ) os=solaris     ;;
+          *-sunos*      ) os=solaris     ;;
           ix86-freebsd* ) os=freebsd     ;;
           *-freebsd*    ) os=bsd         ;;
       esac

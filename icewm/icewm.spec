@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      1.2.12
-Release:      20030828
+Release:      20030918
 
 #   package options
 %option       with_iconv   no
@@ -47,8 +47,8 @@ Patch0:       icewm.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, imlib, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103, X11, imlib
+BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, imlib, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030909, X11, imlib
 %if "%{with_iconv}" == "yes"
 BuildPreReq:  libiconv
 PreReq:       libiconv
@@ -68,7 +68,7 @@ AutoReqProv:  no
         src/*.cc src/*.h
 
 %build
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) libs="-lkvm" ;;
         * )          libs=""      ;;
     esac
@@ -114,7 +114,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) attr="2755,%{l_musr},kmem"      ;;
         * )          attr="0755,%{l_musr},%{l_mgrp}" ;;
     esac

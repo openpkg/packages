@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Benchmark
 License:      Open Source
 Version:      %{V_logic}
-Release:      20030728
+Release:      20030918
 
 #   list of sources
 Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar
@@ -45,8 +45,8 @@ Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,12 +64,12 @@ AutoReqProv:  no
     cd src/current
     platform="generic"
     defs=""
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd*  ) platform="freebsd"  ;;
         *-linux2.2* ) platform="linux"
                       defs="-DNO_MADVISE" ;;
         *-linux*    ) platform="linux"    ;;
-        *-solaris*  ) platform="Solaris"  ;;
+        *-sunos*    ) platform="Solaris"  ;;
     esac
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" CFLAGS="%{l_cflags -O}" MADV="$defs" \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
 Version:      1.6.4
-Release:      20030801
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       guile.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, texinfo, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make, texinfo, gcc
+PreReq:       OpenPKG, openpkg >= 20030909, libtool
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,10 +57,8 @@ AutoReqProv:  no
 
 %build
     opt="%{l_cflags -O}"
-    case "%{l_target}" in
-        *-solaris* )
-            opt="%{l_cflags}"
-            ;;
+    case "%{l_platform -t}" in
+        *-sunos* ) opt="%{l_cflags}" ;;
     esac
     CC="%{l_cc}" \
     LD="%{l_prefix}/bin/ld" \

@@ -59,7 +59,7 @@ AutoReqProv:  no
 %build
     opts=""
     case "%{l_platform -t}" in
-        *-solaris* ) opts="--disable-ipv6" ;;
+        *-sunos* ) opts="--disable-ipv6" ;;
     esac
     ACLOCAL=true \
     AUTOCONF=true \

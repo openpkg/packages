@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Editor
 License:      BSD
 Version:      0.1.4c
-Release:      20030728
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.netsw.org/system/tools/fileutils/edit/hexer-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       hexer.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20030909
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,10 +58,10 @@ AutoReqProv:  no
     #   choose platform specific configuration file
     #   and always rely on having an ISO C compiler
     ext=any
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) ext=bsd   ;;
         *-linux*   ) ext=linux ;;
-        *-solaris* ) ext=sunos ;;
+        *-sunos*   ) ext=sunos ;;
     esac
     %{l_shtool} install \
         -e 's;\(USE_STDARG\).*;\1 1;' \
