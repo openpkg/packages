@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Network
 License:      MIT-style
-Version:      2.1
-Release:      20020707
+Version:      2.2
+Release:      20020720
 
 #   list of sources
 Source0:      http://www.sublimation.org/scponly/scponly-%{version}.tgz
