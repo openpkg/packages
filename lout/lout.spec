@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      GPL
 Version:      3.25
-Release:      20020322
+Release:      20020323
 
 #   list of sources
 Source0:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.tar.gz
