@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      %{V_full}s%{V_snap_comp}
-Release:      20030630
+Release:      20030701
 
 #   package options
 %option       with_cxx       yes
@@ -50,6 +50,7 @@ Release:      20030630
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_snap_dash}/gcc-%{V_snap_comp}.tar.bz2
+Patch0:       gcc33.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,6 +73,7 @@ Provides:     gcc = %{version}-%{release}
 
 %prep
     %setup -q -n gcc-%{V_snap_comp}
+    %patch -p0
     %{l_shtool} subst -v -s \
         -e "s;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g" \
         gcc/configure
@@ -129,30 +131,29 @@ Provides:     gcc = %{version}-%{release}
         `find . -name Makefile -type f -print`
 
     #   determine build flags
-    l_cflags=""
     l_boot_cflags=""
+    l_cflags=""
     l_libcflags="-g"
     l_libcxxflags="-g"
 %if "%{with_binutils}" == "yes"
     #   at least GNU as from GNU binutils supports -pipe always
-    l_boot_cflags="$l_boot_cflags -pipe"
+    l_cflags="$l_cflags -pipe"
     l_libcflags="$l_libcflags -pipe"
     l_libcxxflags="$l_libcxxflags -pipe"
 %endif
 %if "%{with_optimize}" == "yes"
     #   conservatively optimize the generated program code
     #   (also _tune_ for particular CPUs, but _without_ requiring these CPUs!)
-    l_cflags="$l_cflags -O"
-    l_boot_cflags="$l_boot_cflags -O2 -fomit-frame-pointer -funroll-loops"
+    l_cflags="$l_cflags -O2 -fomit-frame-pointer -funroll-loops"
     case "%{l_target}" in
-        *x86-*     ) l_boot_cflags="$l_boot_cflags -mcpu=pentium3" ;;
-        *sparc64-* ) l_boot_cflags="$l_boot_cflags -mtune=v9"      ;;
+        *x86-*     ) l_cflags="$l_cflags -mcpu=pentium3" ;;
+        *sparc64-* ) l_cflags="$l_cflags -mtune=v9"      ;;
     esac
     l_libcflags="$l_libcflags -O2"
     l_libcxxflags="$l_libcxxflags -O2 -fno-implicit-templates"
 %else
     #   else do no optimizations at all to reduce problems to minimum in advance
-    l_boot_cflags="$l_boot_cflags -O0"
+    l_cflags="$l_cflags -O0"
     l_libcflags="$l_libcflags -O0"
     l_libcxxflags="$l_libcxxflags -O0"
 %endif
