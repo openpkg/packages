@@ -71,7 +71,6 @@ Provides:     GD
           gdcache.h
 
 %build
-
     %{l_make} %{l_mflags} \
         COMPILER="%{l_cc}" \
         CFLAGS="%{l_cflags -O} -DHAVE_LIBPNG -DHAVE_LIBJPEG -DHAVE_LIBFREETYPE" \
