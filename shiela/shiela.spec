@@ -30,7 +30,7 @@ URL:          http://www.ossp.org/pkg/shiela/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        CVS
+Group:        SCM
 License:      GPL
 Version:      0.9.1
 Release:      20020206

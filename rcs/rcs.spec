@@ -30,7 +30,7 @@ URL:          http://www.gnu.org/software/rcs/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        CVS
+Group:        SCM
 License:      GPL
 Version:      5.7
 Release:      20020206

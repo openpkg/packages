@@ -30,7 +30,7 @@ URL:          http://www.gnu.org/software/patch/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        CVS
+Group:        Utility
 License:      GPL
 Version:      2.5.4
 Release:      20020206

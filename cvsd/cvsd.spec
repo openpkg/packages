@@ -30,7 +30,7 @@ URL:          http://tiefighter.et.tudelft.nl/~arthur/cvsd/
 Vendor:       Arthur de Jong
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        CVS
+Group:        SCM
 License:      GPL
 Version:      0.9.9
 Release:      20020624

@@ -30,7 +30,7 @@ URL:          http://sourceforge.net/projects/xdelta/
 Vendor:       Joshua P. MacDonald
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        CVS
+Group:        SCM
 License:      GPL
 Version:      1.1.3
 Release:      20020206

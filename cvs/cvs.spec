@@ -42,7 +42,7 @@ URL:          http://www.cvshome.org/
 Vendor:       B. Berliner, D.D. Zuhn, J. Polk
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        CVS
+Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
 Release:      20020714
