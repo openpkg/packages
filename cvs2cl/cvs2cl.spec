@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        SCM
 License:      GPL
-Version:      2.55
-Release:      20040705
+Version:      2.57
+Release:      20040829
 
 #   list of sources
-Source0:      http://www.red-bean.com/cvs2cl/cvs2cl.pl
-Patch0:       cvs2cl.patch
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/cvs2cl/cvs2cl-%{version}.pl
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,20 +54,17 @@ AutoReqProv:  no
 
 %track
     prog cvs2cl = {
-        disabled
-        comment   = "rse: author does not provide versioned distribution file"
         version   = %{version}
-        url       = http://www.red-bean.com/cvs2cl/
-        regex     = cvs2cl\.pl
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/cvs2cl/
+        regex     = cvs2cl-(__VER__)\.pl
     }
 
 %prep
     %setup -q -c -T
-    cp %{SOURCE cvs2cl.pl} .
-    %patch -p0
+    cp %{SOURCE0} cvs2cl
 
 %build
-    pod2man --section=1 cvs2cl.pl >cvs2cl.1
+    pod2man --section=1 cvs2cl >cvs2cl.1
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -78,7 +74,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         -e 's;#!/bin/sh;#!%{l_prefix}/bin/perl;' \
         -e 's;^exec perl;#exec perl;' \
-        cvs2cl.pl $RPM_BUILD_ROOT%{l_prefix}/bin/cvs2cl
+        cvs2cl $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         cvs2cl.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
