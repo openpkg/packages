@@ -33,11 +33,12 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.5.5.1
-Release:      20041030
+Version:      1.5.6.1
+Release:      20041209
 
 #   list of sources
 Source0:      http://kiza.kcore.de/software/snownews/download/snownews-%{version}.tar.gz
+Patch0:       snownews.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
+
+%build
     ./configure
     %{l_shtool} subst \
         -e 's;^\(CC=\).*$;\1%{l_cc};' \
@@ -77,8 +81,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;\((String)\)s;\1;g' \
         config.h
-
-%build
     %{l_make} %{l_mflags -O}
 
 %install
