@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030124
+Release:      20030211
 
 #   package options
 %option       with_berkeleydb  yes
@@ -94,6 +94,24 @@ Conflicts:    mysql4
     %{l_shtool} subst \
         -e 's;@l_prefix@;%{l_prefix};g' \
         mysys/default.c
+
+    #   patch socklen_t for Sol6
+    case "%{l_target}" in
+        *-solaris2.6* )
+            %{l_shtool} subst \
+                -e 's;socklen_t;size_t;g' \
+                acinclude.m4 \
+                aclocal.m4 \
+                configure \
+                include/global.h \
+                include/my_global.h \
+                libmysql/acinclude.m4
+            %{l_shtool} subst \
+                -e 's;socklen_t;size_socket;g' \
+                sql/mini_client.cc \
+                sql/mysqld.cc
+        ;;
+    esac
 
     #   determine additional configure options
     case "%{l_target}" in
