@@ -34,7 +34,7 @@ Class:        BASE
 Group:        SGML
 License:      LGPL
 Version:      1.1.7
-Release:      20040517
+Release:      20040603
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
@@ -64,8 +64,10 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
+    CXXCPP="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lz -liconv" \
     ./configure \
