@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
-Version:      3.32
-Release:      20021025
+Version:      3.33
+Release:      20030105
 
 #   list of sources
-Source0:      http://home.t-online.de/home/helga.glunz/wglunz/pstoedit/pstoedit-3.32.tar.gz
+Source0:      http://home.t-online.de/home/helga.glunz/wglunz/pstoedit/pstoedit-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
