@@ -30,11 +30,11 @@ URL:          http://www.amanda.org/
 Vendor:       University of Maryland at College Park
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        System
 License:      BSD-style
 Version:      2.4.4p4
-Release:      20041215
+Release:      20050218
 
 #   package options
 %option       with_server      no
