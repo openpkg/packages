@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Database
 License:      GPL
-Version:      0.8.6
-Release:      20040926
+Version:      0.8.6a
+Release:      20041005
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz
