@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      %{V_nagios}
-Release:      20041028
+Release:      20041210
 
 #   package options
 %option       with_eperl  yes
@@ -94,6 +94,9 @@ AutoReqProv:  no
         -e 's;LDAPLIBS=.*-lldap.*;LDAPLIBS="-lldap -llber -lssl -lcrypto";' \
         -e 's;LDAPINCLUDE=.*-I.*;LDAPINCLUDE="-I/%{l_prefix}/include";' \
         nagios-plugins-1.3.1/configure
+    %{l_shtool} subst \
+        -e 's;^ *\(lock_file=@l_prefix@/var/nagios/\)log/\(nagios.lock\);\1\2;' \
+        etc/nagios.cfg
 
 %build
     CC="%{l_cc}" \
