@@ -34,15 +34,17 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      21.3
-Release:      20040302
+Release:      20040305
 
 #   package options
 %option       with_x11       no
 %option       with_jpeg      no
 %option       with_png       no
+%option       with_tiff      no
+%option       with_gif       no
 
 #   package option dependencies
-%if "%{with_jpeg}" == "yes" || "%{with_png}" == "yes"
+%if "%{with_jpeg}" == "yes" || "%{with_png}" == "yes" || "%{with_tiff}" == "yes" || "%{with_gif}" == "yes"
 %undefine     with_x11
 %define       with_x11       yes
 %endif
@@ -66,6 +68,14 @@ PreReq:       jpeg
 %if "%{with_png}" == "yes"
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
+%endif
+%if "%{with_tiff}" == "yes"
+BuildPreReq:  tiff
+PreReq:       tiff
+%endif
+%if "%{with_gif}" == "yes"
+BuildPreReq:  giflib
+PreReq:       giflib
 %endif
 %endif
 AutoReq:      no
@@ -93,7 +103,11 @@ AutoReqProv:  no
         configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+%if "%{with_tiff}" == "yes"
+    CPPFLAGS="%{l_cppflags tiff .}" \
+%else
     CPPFLAGS="%{l_cppflags}" \
+%endif
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -106,6 +120,12 @@ AutoReqProv:  no
 %endif
 %if "%{with_png}" == "yes"
         --with-png \
+%endif
+%if "%{with_tiff}" == "yes"
+        --with-tiff \
+%endif
+%if "%{with_gif}" == "yes"
+        --with-gif \
 %endif
         --with-x-toolkit=yes
 %else
