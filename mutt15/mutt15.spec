@@ -25,6 +25,7 @@
 
 #   package version
 %define       V_mutt         1.5.7
+%define       V_sidebar      20050203
 
 #   package information
 Name:         mutt15
@@ -44,6 +45,7 @@ Release:      20050207
 %option       with_nntp      no
 %option       with_initials  no
 %option       with_quote     no
+%option       with_sidebar   no
 
 #   list of sources
 Source0:      ftp://ftp.mutt.org/mutt/devel/mutt-%{V_mutt}i.tar.gz
@@ -53,6 +55,7 @@ Patch0:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.rr.c
 Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.nntp.gz
 Patch2:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.initials.gz
 Patch3:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.quote.gz
+Patch4:       http://thomer.com/mutt/patch-%{V_mutt}i.sidebar.%{V_sidebar}.txt
 
 #   build information
 Prefix:       %{l_prefix}
@@ -106,6 +109,11 @@ Provides:     mutt
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.vvv\.quote\.gz
     }
+    prog mutt15:patch_sidebar = {
+        version   = %{V_sidebar}
+        url       = http://thomer.com/mutt/
+        regex     = patch-%{V_mutt}i.sidebar.(__VER__).txt
+    }
 
 %prep
     %setup -q -n mutt-%{V_mutt}
@@ -127,6 +135,9 @@ Provides:     mutt
 %endif
 %if "%{with_quote}" == "yes"
     %patch -p1 -P 3
+%endif
+%if "%{with_sidebar}" == "yes"
+    %patch -p1 -P 4
 %endif
 
 %build
