@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20041206
+Release:      20041209
 
 #   package options
 %option       with_fsl       yes
@@ -73,8 +73,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, perl, procmail, perl-time
-BuildPreReq:  pcre, db
-PreReq:       pcre, db
+BuildPreReq:  make, pcre, db
+PreReq:       make, pcre, db
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
@@ -415,7 +415,7 @@ Conflicts:    exim, sendmail, ssmtp
     %{l_rc} postfix stop 2>/dev/null
     rm -f $RPM_INSTALL_PREFIX/var/postfix/log/postfix.log* >/dev/null 2>&1 || true
     #   remove generated configuration files
-    ( cd $RPM_INSTALL_PREFIX/etc/postfix/; %{l_make} clean >/dev/null 2>&1 || true ) || true
+    ( cd $RPM_INSTALL_PREFIX/etc/postfix && %{l_make} clean >/dev/null 2>&1; true ) || true
     #   remove generated run-time files and directories
     rm -rf $RPM_INSTALL_PREFIX/etc/postfix/prng_exch
     rm -rf $RPM_INSTALL_PREFIX/var/postfix/pid/*
