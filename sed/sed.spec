@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      4.0.9
-Release:      20040207
+Release:      20040215
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
@@ -63,6 +63,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    case "%{l_platform -t}" in
+        *-sunos5.6) %{l_shtool} subst -e 's;ISPRINT;isprint;g' sed/execute.c ;;
+    esac
 
 %build
     echo 'ac_cv_header_locale_h=no' >config.cache
