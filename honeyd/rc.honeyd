@@ -40,7 +40,7 @@
         kill -HUP `cat @l_prefix@/var/honeyd/honeyd.pid`
     fi
 
-%daily -u @l_rusr@
+%daily -u @l_susr@
     opServiceEnabled honeyd || exit 0
 
     #   rotate logfile
