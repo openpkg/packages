@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         magicpoint
@@ -52,7 +52,7 @@ AutoReqProv:  no
     slides from a markup language based description.
 
 %prep
-    %setup -q 
+    %setup -q
     %setup1 -q -T -D -a 1
 
 %build

@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         mpg123
@@ -50,7 +50,7 @@ AutoReqProv:  no
     mpg123 is a real time MPEG Audio Player for Layer 1,2 and Layer3.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH

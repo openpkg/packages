@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         postgresql
@@ -54,7 +54,7 @@ AutoReqProv:  no
      open-source database available anywhere.
 
 %prep
-    %setup -q 
+    %setup -q
     %{l_shtool} subst \
         -e 's;\(#define.*DEFAULT_PGSOCKET_DIR[^"]*"\)/tmp\("\);\1%{l_prefix}/var/postgresql/run\2;' \
         src/include/pg_config.h.in
@@ -146,12 +146,12 @@ AutoReqProv:  no
           sed -e 's;^\([^#]\);# \1;' -e 's;^$;#;'
           echo ""
           echo "#   OpenPKG PostgreSQL default access policy"
-          echo "local all                           md5" 
+          echo "local all                           md5"
           echo "host  all 127.0.0.1 255.255.255.255 md5"
           echo ""
         ) >$RPM_INSTALL_PREFIX/var/postgresql/db/pg_hba.conf
         rm -f $RPM_INSTALL_PREFIX/var/postgresql/db/pg_hba.conf.old
-        
+
         #   display information about next steps
         ( echo "An initial PostgreSQL DB was created with the two standard"
           echo "databases 'template0' and 'template1'. The owner of both"

@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   versions of individual parts
 %define       V_libwww_perl       5.64
@@ -52,10 +52,10 @@ Source1:      http://www.cpan.org/modules/by-module/WWW/libwww-perl-%{V_libwww_p
 Source2:      http://www.cpan.org/modules/by-module/CGI/CGI.pm-%{V_cgi}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/CGI/CGI-Application-%{V_cgi_application}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/CGI/CGI-FormBuilder-%{V_cgi_formbuilder}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/CGI/CGI-FormMagick-%{V_cgi_formmagick}.tar.gz 
-Source6:      http://www.cpan.org/modules/by-module/CGI/CGI-Minimal-%{V_cgi_minimal}.tar.gz 
+Source5:      http://www.cpan.org/modules/by-module/CGI/CGI-FormMagick-%{V_cgi_formmagick}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/CGI/CGI-Minimal-%{V_cgi_minimal}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/CGI/CGI-Safe-%{V_cgi_safe}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/CGI/CGI-Session-%{V_cgi_session}.tar.gz  
+Source8:      http://www.cpan.org/modules/by-module/CGI/CGI-Session-%{V_cgi_session}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -140,7 +140,7 @@ AutoReqProv:  no
       $make $makeargs all
       $make $makeargs install
       #   resolve conflict with shipped CGI module of Perl
-      rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man3/CGI* 
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man3/CGI*
     )
 
     #   build remaining modules

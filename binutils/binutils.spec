@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         binutils
@@ -61,9 +61,9 @@ AutoReqProv:  no
     addresses to file and line. nlmconv - Converts object code into
     an NLM. windres - A compiler for Windows resource files. gprof -
     Displays profiling information.
-    
+
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     PATH="%{l_prefix}/bin:%{l_prefix}/sbin:$PATH"

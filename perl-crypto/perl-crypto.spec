@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   versions of individual parts
 %define       V_digest_sha1        2.01
@@ -99,23 +99,23 @@ AutoReqProv:  no
     - Digest::MD4 (%{V_digest_md4})
     - Digest::MD5 (%{V_digest_md5})
     - Digest::HMAC (%{V_digest_hmac})
-    - Crypt::RIPEMD160 (%{V_crypt_ripemd160}) 
-    - Crypt::Enigma (%{V_crypt_enigma}) 
+    - Crypt::RIPEMD160 (%{V_crypt_ripemd160})
+    - Crypt::Enigma (%{V_crypt_enigma})
     - Crypt::UnixCrypt::%{V_crypt_unixcrypt})
     - Crypt::PasswdMD5 (%{V_crypt_passwdmd5})
-    - Crypt::DES (%{V_crypt_des}) 
+    - Crypt::DES (%{V_crypt_des})
     - Crypt::DES::EDE3 (%{V_crypt_des_ede3})
-    - Crypt::RC4 (%{V_crypt_rc4}) 
-    - Crypt::RC5 (%{V_crypt_rc5}) 
+    - Crypt::RC4 (%{V_crypt_rc4})
+    - Crypt::RC5 (%{V_crypt_rc5})
     - Crypt::RC6 (%{V_crypt_rc6})
-    - Crypt::GOST (%{V_crypt_ghost}) 
+    - Crypt::GOST (%{V_crypt_ghost})
     - Crypt::Blowfish (%{V_crypt_blowfish})
     - Crypt::Twofish (%{V_crypt_twofish})
-    - Crypt::Rot13 (%{V_crypt_rot13})  
-    - Crypt::NULL (%{V_crypt_null}) 
-    - Crypt::ECB (%{V_crypt_ecb}) 
-    - Crypt::CBC (%{V_crypt_cbc}) 
-#   - Crypt::Random (%{V_crypt_random})  
+    - Crypt::Rot13 (%{V_crypt_rot13})
+    - Crypt::NULL (%{V_crypt_null})
+    - Crypt::ECB (%{V_crypt_ecb})
+    - Crypt::CBC (%{V_crypt_cbc})
+#   - Crypt::Random (%{V_crypt_random})
 
 %prep
     %setup0 -q -c -n %{name}-%{version}

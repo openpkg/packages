@@ -1,5 +1,5 @@
 ##
-##  texinfo.spec -- OpenPKG RPM Specification 
+##  texinfo.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
@@ -63,7 +63,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-included-gettext
-    %{l_make} %{l_mflags}  
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT

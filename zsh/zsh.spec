@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         zsh
@@ -53,7 +53,7 @@ AutoReqProv:  no
     were added.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     CC="%{l_cc}" \
@@ -61,7 +61,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --enable-etcdir=%{l_prefix}/etc/zsh \
-        --disable-dynamic 
+        --disable-dynamic
     %{l_make} %{l_mflags}
 
 %install
@@ -83,7 +83,7 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
-%post 
+%post
     if [ ".$1" = .1 ]; then
         if [ -f /etc/shells ]; then
             if [ ".`grep $RPM_INSTALL_PREFIX/bin/zsh /etc/shells`" = . ]; then
@@ -92,5 +92,5 @@ AutoReqProv:  no
                 ) | %{l_rpmtool} msg -b -t notice
             fi
         fi
-    fi  
+    fi
 

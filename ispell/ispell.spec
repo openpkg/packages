@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         ispell
@@ -80,7 +80,7 @@ AutoReqProv:  no
       echo "#define WORDS      \"$RPM_BUILD_DIR/words\""
       echo "#define YACC       \"%{l_prefix}/bin/bison -y\""
       case "%{l_target}" in
-          *-linux* | *-solaris* ) echo "#define USG" ;; 
+          *-linux* | *-solaris* ) echo "#define USG" ;;
       esac
       #echo "#define LANGUAGES \"{american,MASTERDICTS=american.med+,HASHFILES=americanmed+.hash,EXTRADICT=$RPM_BUILD_DIR/words}\""
     ) >local.h

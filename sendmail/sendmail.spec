@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 %define       V_sendmail  8.11.6
 %define       V_wide      8.11.6+3.4W
@@ -80,7 +80,7 @@ Provides:     MTA
 
     #   add own M4 stuff to Sendmail configuration set
     ( cd sendmail-%{V_sendmail}
-      %{l_tar} xf %{SOURCE cf.tar} 
+      %{l_tar} xf %{SOURCE cf.tar}
     )
 
 %build
@@ -93,7 +93,7 @@ Provides:     MTA
       CFLAGS="%{l_cflags -O}" \
       ./configure \
           --with-logfile=%{l_prefix}/var/sendmail/sendmail.log
-      %{l_make} %{l_mflags} 
+      %{l_make} %{l_mflags}
     )
 
     #   build Sendmail
@@ -146,7 +146,7 @@ Provides:     MTA
       ) >devtools/Site/site.config.m4
 
       #   build Sendmail package
-      %{l_make} %{l_mflags} 
+      %{l_make} %{l_mflags}
     )
 
 %install
@@ -206,7 +206,7 @@ Provides:     MTA
     )
 
     #   install a reasonable default configuration
-    ( cd etc.sendmail 
+    ( cd etc.sendmail
       l_hostname=`%{l_shtool} echo -e %h`
       l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
       l_ostype=bsd4.4
@@ -269,7 +269,7 @@ Provides:     MTA
 %clean
     rm -rf $RPM_BUILD_ROOT
 
-%post 
+%post
     if [ $1 -eq 1 ]; then
         (cd $RPM_INSTALL_PREFIX/etc/sendmail; %{l_make} all >/dev/null 2>&1 || true)
     elif [ $1 -gt 1 ]; then

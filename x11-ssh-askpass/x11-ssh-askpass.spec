@@ -20,14 +20,14 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         x11-ssh-askpass
 Summary:      X11 Pass Phrase Dialog for OpenSSH
 URL:          http://www.ntrnet.net/~jmknoble/software/x11-ssh-askpass/
-Vendor:       Jim Knoble 
+Vendor:       Jim Knoble
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter

@@ -1,5 +1,5 @@
 ##
-##  make.spec -- OpenPKG RPM Specification 
+##  make.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
 ##
@@ -51,7 +51,7 @@ AutoReqProv:  no
      recompiled, and issue the commands to recompile them.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     CC="%{l_cc}" \

@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   versions of individual parts
 %define       V_base64            2.12
@@ -45,7 +45,7 @@ Release:      20020517
 Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-Base64-%{V_base64}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-%{V_sendmail}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mimetools}.tar.gz 
+Source3:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mimetools}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

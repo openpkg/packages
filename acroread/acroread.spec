@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 %define       V_real 5.05
 %define       V_comp 505
@@ -51,11 +51,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    This is the freely-available Adobe Acrobat Reader (v5) for the 
+    This is the freely-available Adobe Acrobat Reader (v5) for the
     Adobe Portable Document Format (PDF).
 
 %prep
-    %setup -q -T -c -n acroread-%{version} 
+    %setup -q -T -c -n acroread-%{version}
 
 %build
     #   no-op
@@ -124,7 +124,7 @@ AutoReqProv:  no
 %post
     if [ $1 -eq 1 ]; then
         case "%{l_target}" in
-            *-freebsd*) 
+            *-freebsd*)
                 if [ ! -f /compat/linux/bin/sh ]; then
                     ( echo "The Linux ABI base system is not installed under /compat/linux/."
                       echo "Please install the FreeBSD port/package linux_base."

@@ -1,5 +1,5 @@
 ##
-##  gzip.spec -- OpenPKG RPM Specification 
+##  gzip.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
@@ -71,7 +71,7 @@ AutoReqProv:  no
     %{l_shtool} subst -v \
         -e "s;\\(prefix *= *\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
         Makefile
-    %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix} 
+    %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

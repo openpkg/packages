@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         exim
@@ -75,7 +75,7 @@ Provides:     MTA
       echo "SPOOL_DIRECTORY=%{l_prefix}/var/exim/spool"
       echo "INFO_DIRECTORY=%{l_prefix}/info"
       echo "SUPPORT_MOVE_FROZEN_MESSAGES=yes"
-      echo "SUPPORT_TLS=yes" 
+      echo "SUPPORT_TLS=yes"
       echo "TLS_INCLUDE=-I%{l_prefix}/include"
       echo "TLS_LIBS=-L%{l_prefix}/lib -lssl -lcrypto"
       echo "TRANSPORT_LMTP=yes"
@@ -101,7 +101,7 @@ Provides:     MTA
         *-freebsd* ) make="/usr/bin/make"; mflags="" ;;
     esac
     $make $mflags makefile
-    $make $mflags 
+    $make $mflags
 
 %install
     rm -rf $RPM_BUILD_ROOT

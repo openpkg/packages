@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 %define       V_base    5.2
 %define       V_patch0  20020427
@@ -67,7 +67,7 @@ AutoReqProv:  no
     %setup -q -n ncurses-%{V_base}
     ( PATH="%{l_prefix}/bin:$PATH"; export PATH;
       %{l_gzip} -d -c %{PATCH0} | sh - )
-    for patch in %{PATCH1} %{PATCH2} %{PATCH3} %{PATCH4}; do 
+    for patch in %{PATCH1} %{PATCH2} %{PATCH3} %{PATCH4}; do
         %{l_gzip} -d -c $patch | %{l_patch} -p1
     done
 
@@ -93,11 +93,11 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} subst -e "s;ln -s;ln;g" man/edit_man.sh
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ( 
+    (
       cd $RPM_BUILD_ROOT%{l_prefix}/man
       for dir in man1 man3; do
           cd $dir
-          for file in *.[13][a-z]*; do 
+          for file in *.[13][a-z]*; do
               if [ ".$file" = ".*.[13][a-z]*" ]; then
                   break
               fi

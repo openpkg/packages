@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         shellutils
@@ -53,7 +53,7 @@ AutoReqProv:  no
     sleep, stty, tee, test, true, tty, uname, users, who, whoami, yes.
 
 %prep
-    %setup -q -n sh-utils-%{version} 
+    %setup -q -n sh-utils-%{version}
 
 %build
     CC="%{l_cc}" \

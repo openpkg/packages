@@ -1,5 +1,5 @@
 ##
-##  less.spec -- OpenPKG RPM Specification 
+##  less.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
@@ -63,7 +63,7 @@ AutoReqProv:  no
     because less(1) is backward compatible to more(1).
 
 %prep
-    %setup -q 
+    %setup -q
     %patch -p1
 
 %build

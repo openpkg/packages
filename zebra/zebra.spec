@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         zebra
@@ -38,10 +38,10 @@ Release:      20020206
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz
 Source1:      rc.zebra
-Source2:      bgpd.conf  
+Source2:      bgpd.conf
 Source3:      ospfd.conf
-Source4:      ripd.conf  
-Source5:      zebra.conf 
+Source4:      ripd.conf
+Source5:      zebra.conf
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +62,7 @@ AutoReqProv:  no
     software offers true modularity.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     #   patch configure script for correct pid directory
@@ -76,7 +76,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/zebra \
-        --disable-ipv6 
+        --disable-ipv6
 
     #   build package
     %{l_make} %{l_mflags -O}

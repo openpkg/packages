@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         bash
@@ -55,7 +55,7 @@ AutoReqProv:  no
     and Tools specification (IEEE Working Group 1003.2).
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     CC="%{l_cc}" \
@@ -90,7 +90,7 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
-%post 
+%post
     if [ ".$1" = .1 ]; then
         if [ -f /etc/shells ]; then
             if [ ".`grep $RPM_INSTALL_PREFIX/bin/bash /etc/shells`" = . ]; then
@@ -99,5 +99,5 @@ AutoReqProv:  no
                 ) | %{l_rpmtool} msg -b -t notice
             fi
         fi
-    fi  
+    fi
 

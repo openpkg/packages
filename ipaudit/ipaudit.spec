@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         ipaudit
@@ -58,12 +58,12 @@ AutoReqProv:  no
     both directions. When IPaudit receives a signal SIGTERM (kill) or SIGINT
     (kill -2, usually the same as a Control-C), it stops collecting data and
     writes the tabulated results.
- 
+
     IPaudit is built using the pcap packet capture library to read the network
     port from LBNL Network Research Group.
 
 %prep
-    %setup -q 
+    %setup -q
     %patch -p0
 
 %build

@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         nail
@@ -55,7 +55,7 @@ AutoReqProv:  no
     Address.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     CC="%{l_cc}" \
@@ -72,7 +72,7 @@ AutoReqProv:  no
         DESTDIR=$RPM_BUILD_ROOT \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ln $RPM_BUILD_ROOT%{l_prefix}/bin/nail \
-       $RPM_BUILD_ROOT%{l_prefix}/bin/mail 
+       $RPM_BUILD_ROOT%{l_prefix}/bin/mail
     ln $RPM_BUILD_ROOT%{l_prefix}/man/man1/nail.1 \
        $RPM_BUILD_ROOT%{l_prefix}/man/man1/mail.1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

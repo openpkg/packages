@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         petidomo
@@ -66,7 +66,7 @@ AutoReqProv:  no
       CFLAGS="%{l_cflags -O}" \
       ./configure \
           --with-logfile=%{l_prefix}/var/petidomo/petidomo.log
-      %{l_make} %{l_mflags} 
+      %{l_make} %{l_mflags}
     )
     ( cd petidomo-%{version}
       PATH="%{l_prefix}/bin:$PATH"
@@ -93,7 +93,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/petidomo
     %{l_shtool} install -c -m 644 \
         /dev/null $RPM_BUILD_ROOT%{l_prefix}/var/petidomo/petidomo.log
-    ( cd etc.petidomo 
+    ( cd etc.petidomo
       l_hostname=`%{l_shtool} echo -e '%h%d'`
       %{l_shtool} install -c -m - \
           -e "s;@l_hostname@;${l_hostname};g" \
@@ -110,7 +110,7 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
-%post 
+%post
     #   add hook into MTA configuration
     if [ ".$1" = .1 ]; then
         aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query mta_aliases_file`
@@ -133,7 +133,7 @@ AutoReqProv:  no
         fi
     fi
 
-%postun 
+%postun
     #   remove hook from MTA configuration
     if [ ".$1" = .0 ]; then
         aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query mta_aliases_file`

@@ -19,8 +19,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         tomcat-adapter
@@ -82,13 +82,13 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat-adapter \
         $RPM_BUILD_ROOT%{l_prefix}/var/tomcat-adapter
 
-    #   install config 
+    #   install config
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE tomcat-adapter.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/tomcat-adapter/
 
-    #   install DSO 
+    #   install DSO
     %{l_shtool} install -c -m 755 \
         src/native/apache1.3/mod_jk.so \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat-adapter

@@ -77,7 +77,7 @@ AutoReqProv:  no
         -ljpeg -lpng -lz
     %{l_make} %{l_mflags -O} \
         MAKE="%{l_make} %{l_mflags -O}" \
-        symlinks src-moc sub-src sub-tools 
+        symlinks src-moc sub-src sub-tools
 
 %install
     rm -rf $RPM_BUILD_ROOT

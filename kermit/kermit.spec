@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         kermit
@@ -51,7 +51,7 @@ AutoReqProv:  no
     offering a consistent, medium-independent, cross-platform approach to
     connection establishment, terminal sessions, file transfer, character-set
     translation, numeric and alphanumeric paging, and automation of
-    communication tasks. 
+    communication tasks.
 
 %prep
     %setup -q -c -n kermit-%{version}

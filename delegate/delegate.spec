@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         delegate
@@ -60,7 +60,7 @@ AutoReqProv:  no
     %setup -q -n delegate%{version}
 
 %build
-    ( %{l_shtool} echo -e "ADMIN = %u@%h%d" 
+    ( %{l_shtool} echo -e "ADMIN = %u@%h%d"
       echo "CC = %{l_cc}"
       echo "CFLAGS = %{l_cflags}"
     ) >src/DELEGATE_CONF

@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         textutils
@@ -52,7 +52,7 @@ AutoReqProv:  no
     sha1sum, sort, split, sum, tac, tail, tr, tsort, unexpand, uniq, wc.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     CC="%{l_cc}" \

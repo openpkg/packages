@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         tsmc
@@ -57,7 +57,7 @@ AutoReqProv:  no
     Linux and FreeBSD machines to a TSM server.
 
 %prep
-    %setup -q -T -c -n tsmc-%{version} 
+    %setup -q -T -c -n tsmc-%{version}
 
 %build
     #   unpack the corresponding binary only
@@ -153,14 +153,14 @@ AutoReqProv:  no
 %post
     if [ $1 -eq 1 ]; then
         case "%{l_target}" in
-            *-freebsd*) 
+            *-freebsd*)
                 if [ ! -f /compat/linux/bin/sh ]; then
                     ( echo "The Linux ABI base system is not installed under /compat/linux/."
                       echo "Please install the FreeBSD port/package linux_base-6.1."
                     ) | %{l_rpmtool} msg -b
                 fi
                 if [ ! -f /compat/linux/etc/mtab ]; then
-                    ( echo "TSM insists on an /etc/mtab in the Linux ABI base system. Please" 
+                    ( echo "TSM insists on an /etc/mtab in the Linux ABI base system. Please"
                       echo "create /compat/linux/etc/mtab with at least these lines:"
                       awk </etc/fstab '
                           /^\/.+ufs.+/ { printf("%s\t%s\text2\trw\t1\t1\n", $1, $2); }
@@ -186,7 +186,7 @@ AutoReqProv:  no
                   esac
                 )
                 ;;
-            *-linux*) 
+            *-linux*)
                 ( echo "Please make sure you have the vendor libstdc++ 2.9 package installed:"
                   echo "- RedHat Linux 7.x:     compat-libstdc++-6.2-2.9.0.16"
                   echo "- Debian GNU/Linux 2.2: libstdc++2.9-glibc2.1"

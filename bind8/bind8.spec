@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         bind8
@@ -70,7 +70,7 @@ Conflicts:    bind
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
     cd src
-    
+
     #   make sure BIND accepts our overriding parameters later
     systype=`sh ./port/systype`
     rm -f .settings .systype
@@ -86,7 +86,7 @@ Conflicts:    bind
     esac
     cc="$cc"
 
-    #   now configure and build the package 
+    #   now configure and build the package
     %{l_make} %{l_mflags} \
         CC="$cc" \
         DESTDIR="$RPM_BUILD_ROOT" \
@@ -171,7 +171,7 @@ Conflicts:    bind
         #   stop daemon before any upgrade
         $RPM_INSTALL_PREFIX/sbin/ndc stop >/dev/null 2>&1
     fi
- 
+
 %preun
     if [ $1 -eq 0 ]; then
         #   stop daemon before removing package

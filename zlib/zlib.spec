@@ -20,14 +20,14 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         zlib
 Summary:      Compression Library
 URL:          http://www.info-zip.org/pub/infozip/zlib/
-Vendor:       Jean-loup Gailly, Mark Adler 
+Vendor:       Jean-loup Gailly, Mark Adler
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Compression

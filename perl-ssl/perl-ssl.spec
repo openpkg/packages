@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   versions of individual parts
 %define       V_net               1.15
@@ -86,7 +86,7 @@ AutoReqProv:  no
         cp Makefile.PL Makefile.PL.orig
         sed -e "s:\$^X:'$perl':g" <Makefile.PL.orig >Makefile.PL
         arg="PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl"
-        case $dir in 
+        case $dir in
             Net_SSLeay* | Crypt-SSLeay* ) arg="%{l_prefix} $arg" ;;
         esac
         $perl Makefile.PL $arg </dev/null

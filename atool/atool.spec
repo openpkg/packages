@@ -20,14 +20,14 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         atool
 Summary:      Archiving Tool
 URL:          http://www.student.lu.se/~nbi98oli/
-Vendor:       Oskar Liljeblad 
+Vendor:       Oskar Liljeblad
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Archiver

@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         w3m
@@ -83,7 +83,7 @@ AutoReqProv:  no
     ( echo "%{l_prefix}/include"
       echo "%{l_prefix}/lib"
       echo "2"
-    ) | ./configure -yes 
+    ) | ./configure -yes
     %{l_make} %{l_mflags}
 
 %install
@@ -100,7 +100,7 @@ AutoReqProv:  no
         scripts/dirlist.cgi $RPM_BUILD_ROOT%{l_prefix}/libexec/w3m/
     %{l_shtool} install -c -m 644 w3mhelp-w3m_en.html \
         $RPM_BUILD_ROOT%{l_prefix}/share/w3m/w3mhelp.html
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} 
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 

@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         graphviz
@@ -53,7 +53,7 @@ AutoReqProv:  no
      Automatic generation of graph drawings has important applications
      in key technologies such as database design, software engineering,
      VLSI and network design and visual interfaces in other domains.
-    
+
 %prep
     %setup -q
 

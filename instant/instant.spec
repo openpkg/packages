@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         instant
@@ -51,10 +51,10 @@ AutoReqProv:  no
     variety of ways, including translating into a form suitable for a
     formatting application and printing information about this instance.
     Input to instant is the output of onsgmls (OpenJade), whose format
-    is called Element Structure Information Set (ESIS). 
+    is called Element Structure Information Set (ESIS).
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     %{l_make} %{l_mflags -O} \

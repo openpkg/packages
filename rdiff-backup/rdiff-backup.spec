@@ -20,14 +20,14 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         rdiff-backup
 Summary:      Remote Incremental Backup
 URL:          http://www.stanford.edu/~bescoto/rdiff-backup/
-Vendor:       Ben Escoto 
+Vendor:       Ben Escoto
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Network

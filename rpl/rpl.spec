@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         rpl
@@ -52,7 +52,7 @@ AutoReqProv:  no
     and supports limiting the search to specific file suffixes.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     %{l_cc} %{l_cflags -O} src/replace.c -o bin/rpl

@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         htdig
@@ -58,7 +58,7 @@ AutoReqProv:  no
     as long as they understand common protocols like HTTP.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
@@ -78,7 +78,7 @@ AutoReqProv:  no
         --with-zlib=%{l_prefix} \
         --with-apache=%{l_prefix}/bin/apache \
         --disable-bigfile \
-        --disable-shared 
+        --disable-shared
     %{l_make} %{l_mflags}
 
 %install

@@ -20,14 +20,14 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         gnuplot
 Summary:      Plotting System
 URL:          http://www.gnuplot.info/
-Vendor:       Thomas Williams, Colin Kelley 
+Vendor:       Thomas Williams, Colin Kelley
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Graphics
@@ -54,7 +54,7 @@ AutoReqProv:  no
     representation.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     CC="%{l_cc}" \

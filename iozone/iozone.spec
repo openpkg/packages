@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 %define       V_logic  3.94
 %define       V_real   3_94
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
-    cd src/current 
+    cd src/current
     platform="generic"
     case "%{l_target}" in
         *-freebsd* ) platform="freebsd" ;;
@@ -68,7 +68,7 @@ AutoReqProv:  no
     esac
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" CFLAGS="%{l_cflags -O}" \
-        $platform 
+        $platform
 
 %install
     rm -rf $RPM_BUILD_ROOT

@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         dsniff
@@ -56,9 +56,9 @@ AutoReqProv:  no
     (e.g, due to layer-2 switching). sshmitm and webmitm implement
     active monkey-in-the-middle attacks against redirected SSH and HTTPS
     sessions by exploiting weak bindings in ad-hoc PKI.
-    
+
 %prep
-    %setup -q 
+    %setup -q
     %patch -p0
 
 %build

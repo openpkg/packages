@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         tiff
@@ -72,7 +72,7 @@ AutoReqProv:  no
     (cd $RPM_BUILD_ROOT%{l_prefix}/lib && tar xf -)
     (cd libtiff && tar cf - *.h) |\
     (cd $RPM_BUILD_ROOT%{l_prefix}/include/tiff && tar xf -)
-    (cd tools 
+    (cd tools
      for tool in *; do
          if [ -x $tool ]; then
              echo $tool
@@ -82,7 +82,7 @@ AutoReqProv:  no
     (cd $RPM_BUILD_ROOT%{l_prefix}/bin && tar xf -)
     (cd man/apps && tar cf - *.1) |\
     (cd $RPM_BUILD_ROOT%{l_prefix}/man/man1 && tar xf -)
-    (cd man/lib 
+    (cd man/lib
      for manpage in *.3t; do
          base=`echo $manpage | sed -e 's;\.3t$;;'`
          mv $base.3t $base.3

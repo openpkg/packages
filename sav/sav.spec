@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package versions
 %define       V_full       3.56
@@ -69,9 +69,9 @@ AutoReqProv:  no
         *-solaris* ) engine="%{SOURCE3}" ;;
         * ) echo "Sorry, platform %{l_target} not supported" 1>&2; exit 1 ;;
     esac
-    %{l_prefix}/bin/gzip -d -c $engine | %{l_prefix}/bin/tar xf - 
-    ( mkdir ides; cd ides; 
-      %{l_prefix}/bin/unzip -x %{SOURCE0} 
+    %{l_prefix}/bin/gzip -d -c $engine | %{l_prefix}/bin/tar xf -
+    ( mkdir ides; cd ides;
+      %{l_prefix}/bin/unzip -x %{SOURCE0}
     )
 
 %build
@@ -101,7 +101,7 @@ AutoReqProv:  no
            $ide $RPM_BUILD_ROOT%{l_prefix}/share/sav/
     done
     case "%{l_target}" in
-        *-freebsd* ) 
+        *-freebsd* )
             %{l_shtool} install -c -m 755 \
                 %{SOURCE freebsd.libc.so.3} \
                 $RPM_BUILD_ROOT%{l_prefix}/libexec/sav/libc.so.3

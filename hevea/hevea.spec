@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 %define       V_dist 2002.05.21
 %define       V_opkg 20020521
@@ -68,7 +68,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O} \
         TARGET=opt CPP="%{l_cc} -E -P -x c" \
         BINDIR=%{l_prefix}/bin \
-        LIBDIR=%{l_prefix}/share/hevea 
+        LIBDIR=%{l_prefix}/share/hevea
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -78,7 +78,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O} install \
         TARGET=opt CPP="%{l_cc} -E -P -x c" \
         BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
-        LIBDIR=$RPM_BUILD_ROOT%{l_prefix}/share/hevea 
+        LIBDIR=$RPM_BUILD_ROOT%{l_prefix}/share/hevea
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

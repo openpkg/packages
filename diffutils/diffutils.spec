@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         diffutils
@@ -50,7 +50,7 @@ AutoReqProv:  no
     The GNU set of diff utilities: cmp, diff, diff3 and sdiff.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH

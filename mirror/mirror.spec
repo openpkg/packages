@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         mirror
@@ -66,7 +66,7 @@ AutoReqProv:  no
           echo 'unshift(@INC, "%{l_prefix}/libexec/mirror");'
           echo 'unshift(@INC, "%{l_prefix}/etc/mirror");'
           echo '}'
-          %{l_sed} -e '1d' $prog 
+          %{l_sed} -e '1d' $prog
         ) >$prog.new
         mv $prog.new $prog
     done
@@ -86,7 +86,7 @@ AutoReqProv:  no
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/do_unlinks \
         $RPM_BUILD_ROOT%{l_prefix}/bin/mirror-unlink
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/pkgs_to_mmin \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/mirror-pkg2mmin 
+        $RPM_BUILD_ROOT%{l_prefix}/bin/mirror-pkg2mmin
     %{l_shtool} install -c -m 755 -e "s;/usr/bin/perl;%{l_prefix}/bin/perl;" \
         %{SOURCE mirror-summary} $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 %{SOURCE mirror.defaults} \

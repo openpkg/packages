@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         smtpfeed
@@ -68,7 +68,7 @@ AutoReqProv:  no
       CFLAGS="%{l_cflags -O}" \
       ./configure \
           --with-logfile=%{l_prefix}/var/smtpfeed/smtpfeed.log
-      %{l_make} %{l_mflags} 
+      %{l_make} %{l_mflags}
     )
 
     #   build SMTPfeed
@@ -83,7 +83,7 @@ AutoReqProv:  no
       LIBS="-lfakesyslog" \
       ./configure \
           --prefix=%{l_prefix}
-      %{l_make} %{l_mflags -O} 
+      %{l_make} %{l_mflags -O}
     )
 
     #   build smtpfeed daemon
@@ -91,7 +91,7 @@ AutoReqProv:  no
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure
-      %{l_make} %{l_mflags} 
+      %{l_make} %{l_mflags}
     )
 
 %install

@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         bind
@@ -149,7 +149,7 @@ AutoReqProv:  no
         #   reload daemon
         $RPM_INSTALL_PREFIX/sbin/rndc reload >/dev/null 2>&1 || true
     fi
- 
+
 %preun
     if [ $1 -eq 0 ]; then
         #   stop daemon

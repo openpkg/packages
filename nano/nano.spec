@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         nano
@@ -51,7 +51,7 @@ AutoReqProv:  no
     package. It is a very small editor targeted for novice users.
 
 %prep
-    %setup -q 
+    %setup -q
     %{l_shtool} subst -s -e "s;strcasestr;nano_strcasestr;g" *.[ch]
 
 %build

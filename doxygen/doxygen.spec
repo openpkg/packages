@@ -20,7 +20,7 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
+##  SUCH DAMAGE.
 ##
 
 #   package information
@@ -50,7 +50,7 @@ AutoReqProv:  no
     Doxygen is a documentation system for C, C++, Java, and IDL.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
@@ -70,7 +70,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     PATH="%{l_prefix}/bin:$PATH"; export PATH
     %{l_make} %{l_mflags} install \
-        INSTALL=$RPM_BUILD_ROOT%{l_prefix} 
+        INSTALL=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

@@ -19,8 +19,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 %define       V_base  1.0
 %define       V_src   1.0.7
@@ -126,7 +126,7 @@ AutoReqProv:  no
 %build
     #   we cannot use %{l_make}, because teTeX dislikes absolute
     #   paths for make. Instead we work-around via $PATH.
-    PATH="%{l_prefix}/bin:$PATH"; export PATH 
+    PATH="%{l_prefix}/bin:$PATH"; export PATH
 
     #   configure the system by using the (wrong) paths to the temporary
     #   installation area, followed by by a step for fixing the paths
@@ -136,7 +136,7 @@ AutoReqProv:  no
     #   that the built-in paths are correct.
     %{l_shtool} subst -s -v \
         -e 's;^vartexfonts =.*;vartexfonts = %{l_prefix}/var/tetex/fonts;' \
-        texk/make/paths.mk 
+        texk/make/paths.mk
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -161,11 +161,11 @@ AutoReqProv:  no
     )
 
     #   build the sources
-    make %{l_mflags} all 
+    make %{l_mflags} all
 
 %install
     #   again same $PATH trick as above.
-    PATH="%{l_prefix}/bin:$PATH"; export PATH 
+    PATH="%{l_prefix}/bin:$PATH"; export PATH
 
     #   perform the standard installation procdure of teTeX
     make %{l_mflags} install

@@ -1,5 +1,5 @@
 ##
-##  openpkg.spec -- OpenPKG RPM Specification 
+##  openpkg.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
@@ -137,7 +137,7 @@ Provides:     OpenPKG
         RedHat RPM %{V_rpm}, Berkeley-DB %{V_db}, ZLib %{V_zlib},
         GNU Bzip2 %{V_bzip2}, GNU Gzip %{V_gzip}, GNU Tar %{V_tar},
         GNU Patch %{V_patch}, GNU Make %{V_make}, GNU Bash %{V_bash},
-        cURL %{V_curl}  
+        cURL %{V_curl}
 
 %prep
     #   skip in bootstrap phase 2 (see openpkg.boot)
@@ -173,7 +173,7 @@ Provides:     OpenPKG
         exit 1
     fi
     echo "l_tar=\"$l_tar\"; export l_tar" >>.buildenv
-  
+
     #   manually make sure make(1) is available
     l_make=`sh $shtool path gmake make`; export l_make
     if [ ".$l_make" = . ]; then
@@ -181,7 +181,7 @@ Provides:     OpenPKG
         exit 1
     fi
     echo "l_make=\"$l_make\"; export l_make" >>.buildenv
-  
+
     #   manually make sure cc(1) is available
     l_cc=`sh $shtool path gcc cc`; export l_cc
     if [ ".$l_cc" = . ]; then
@@ -223,7 +223,7 @@ Provides:     OpenPKG
     echo "rgrp=\"$rgrp\"; export rgrp" >>.buildenv
     echo "nusr=\"$nusr\"; export nusr" >>.buildenv
     echo "ngrp=\"$ngrp\"; export ngrp" >>.buildenv
-  
+
     #   determine installation location id
     if [ ".%{?l_location:set}" = .set ]; then
         loc="%{l_location}"
@@ -263,7 +263,7 @@ Provides:     OpenPKG
     echo "l_build_path=\"$l_build_path\"; export l_build_path" >>.buildenv
     echo "l_build_ldlp=\"$l_build_ldlp\"; export l_build_ldlp" >>.buildenv
     echo "l_build_ulim=\"$l_build_ulim\"; export l_build_ulim" >>.buildenv
-  
+
     #   bootstrap GNU zip tool
     ${l_tar} xf `SOURCE gzip-%{V_gzip}.tar` 2>/dev/null
     ( cd gzip-%{V_gzip}
@@ -272,7 +272,7 @@ Provides:     OpenPKG
     )
     l_gzip="`pwd`/gzip-%{V_gzip}/gzip"; export l_gzip
     echo "l_gzip=\"$l_gzip\"; export l_gzip" >>.buildenv
-  
+
     #   unpack distribution tarballs
     ${l_gzip} -dc `SOURCE rpm-%{V_rpm}.tar.gz`     | ${l_tar} xf -
     ${l_gzip} -dc `SOURCE zlib-%{V_zlib}.tar.gz`   | ${l_tar} xf -
@@ -283,7 +283,7 @@ Provides:     OpenPKG
     ${l_gzip} -dc `SOURCE patch-%{V_patch}.tar.gz` | ${l_tar} xf -
     ${l_gzip} -dc `SOURCE tar-%{V_tar}.tar.gz`     | ${l_tar} xf -
     ${l_gzip} -dc `SOURCE bash-%{V_bash}.tar.gz`   | ${l_tar} xf -
-  
+
     #   bootstrap GNU make tool
     ( cd make-%{V_make}
       CC="${l_cc}" ./configure --disable-nls --disable-largefile
@@ -292,7 +292,7 @@ Provides:     OpenPKG
     )
     l_make="`pwd`/make-%{V_make}/make"; export l_make
     echo "l_make=\"$l_make\"; export l_make" >>.buildenv
-  
+
     #   bootstrap GNU patch tool
     ( cd patch-%{V_patch}
       echo 'ac_cv_func_setmode=${ac_cv_func_setmode=no}' >config.cache
@@ -304,7 +304,7 @@ Provides:     OpenPKG
     )
     l_patch="`pwd`/patch-%{V_patch}/patch"; export l_patch
     echo "l_patch=\"$l_patch\"; export l_patch" >>.buildenv
-  
+
     #   apply OpenPKG patches to RPM distribution tree
     ( cd rpm-%{V_rpm}
       ${l_patch} -p0 <`SOURCE rpm.patch.bugfix`
@@ -323,18 +323,18 @@ Provides:     OpenPKG
     ( cd curl-%{V_curl}
       ${l_patch} -p0 <`SOURCE curl.patch`
     )
-  
+
 %build
     #   skip in bootstrap phase 2 (see openpkg.boot)
     [ ".$OPENPKG_BOOT" = .1 ] && exit 0
-  
+
     #   switch into a temporary build area
     cd %{name}-%{version}
     . ./.buildenv
 
     #   build GNU bash tool
     ( cd bash-%{V_bash}
-      CC="${l_cc}" 
+      CC="${l_cc}"
       ./configure \
           --prefix=%{l_prefix} \
           --without-curses \
@@ -342,13 +342,13 @@ Provides:     OpenPKG
       ${l_make}
       (mv bash ..; ${l_make} clean || true; mv ../bash .)
     )
-  
+
     #   build GNU tar tool
     ( cd tar-%{V_tar}
       echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
       echo 'am_cv_lib_iconv=${am_cv_lib_iconv=no}' >config.cache
       echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
-      CC="${l_cc}" 
+      CC="${l_cc}"
       ./configure \
           --config-cache \
           --prefix=%{l_prefix} \
@@ -356,7 +356,7 @@ Provides:     OpenPKG
       ${l_make}
       (mv src/tar ..; ${l_make} clean || true; mv ../tar src/)
     )
-  
+
     #   build cURL tool
     ( cd curl-%{V_curl}
       CC="${l_cc}" \
@@ -368,28 +368,28 @@ Provides:     OpenPKG
       ${l_make}
       (mv src/curl ..; ${l_make} clean || true; mv ../curl ./src)
     )
-  
+
     #   build BZIP2 library
     ( cd bzip2-%{V_bzip2}
       ${l_make} CC="${l_cc}" CFLAGS="-O" libbz2.a bzip2
     )
-     
+
     #   build ZLIB library
     ( cd zlib-%{V_zlib}
       CC="${l_cc}" CFLAGS="-O" ./configure
-      ${l_make} CC="${l_cc}" CFLAGS="-O" libz.a 
+      ${l_make} CC="${l_cc}" CFLAGS="-O" libz.a
     )
-     
+
     #   build Berkeley-DB library
     ( cd db-%{V_db}/build_unix
       case `sh ../dist/config.guess` in
           *-*-osf* ) echo 'db_cv_mutex=${db_cv_mutex=UNIX/msem_init}' >config.cache ;; # avoid dependency to pthread
       esac
       CC="${l_cc}" ../dist/configure
-      ${l_make} libdb.a 
+      ${l_make} libdb.a
       ln libdb.a libdbXXX.a # workaround for Tru64
     )
-   
+
     #   build RPM
     #   - we make sure RPM builds without NLS/gettext problems :-(
     #   - we make sure RPM finds and uses our own BZIP2/ZLIB/DB libraries
@@ -436,11 +436,11 @@ Provides:     OpenPKG
       ${l_make} \
           EXTRA_LIBS="-L$br/db-%{V_db}/build_unix -ldbXXX -L$br/zlib-%{V_zlib} -lz -L$br/bzip2-%{V_bzip2} -lbz2" \
     )
-  
+
 %install
     #   skip in bootstrap phase 2 (see openpkg.boot)
     [ ".$OPENPKG_BOOT" = .1 ] && exit 0
-  
+
     #   switch into a temporary build area
     cd %{name}-%{version}
     . ./.buildenv
@@ -474,12 +474,12 @@ Provides:     OpenPKG
         test -d $RPM_BUILD_ROOT%{l_prefix}/RPM/$dir || \
         mkdir $RPM_BUILD_ROOT%{l_prefix}/RPM/$dir
     done
-  
+
     #   install RPM into installation hierarchy
     ( cd rpm-%{V_rpm}
       ${l_make} DESTDIR="$RPM_BUILD_ROOT" install
     )
-  
+
     #   strip RPM installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* \
           $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/* >/dev/null 2>&1 || true
@@ -512,7 +512,7 @@ Provides:     OpenPKG
        $RPM_BUILD_ROOT%{l_prefix}/lib/librpmpopt.a
     mv $RPM_BUILD_ROOT%{l_prefix}/include/popt.h \
        $RPM_BUILD_ROOT%{l_prefix}/include/rpm/popt.h
-  
+
     #   replace symlinks with hardlinks
     for entry in rpme:rpmi rpmt:rpmb rpmu:rpmi rpmv:rpmq; do
         eval `echo $entry | sed -e 's/^\(.*\):\(.*\)$/dst=\1; src=\2/'`
@@ -520,7 +520,7 @@ Provides:     OpenPKG
         ln $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/$src \
            $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/$dst
     done
-  
+
     #   install additional RPM tools (rpmtool, lsync)
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE rpmtool` \
@@ -539,7 +539,7 @@ Provides:     OpenPKG
         >$RPM_BUILD_ROOT%{l_prefix}/man/man8/lsync.8
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/sbin/rpmtool
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/sbin/lsync
-  
+
     #   install RPM extension
     ( cd curl-%{V_curl}
       cp src/curl $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/curl
@@ -574,11 +574,11 @@ Provides:     OpenPKG
     sed -e "s;@l_prefix@;%{l_prefix};g" \
         <`SOURCE mkproxyrpm.pl` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/mkproxyrpm.pl
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/mkproxyrpm.pl
-  
+
     #   install an own copy of shtool
     cp $shtool $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/shtool
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/shtool
-  
+
     #   install a few README files
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE root.README` \
@@ -594,7 +594,7 @@ Provides:     OpenPKG
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE dot.bash_login` \
         >$RPM_BUILD_ROOT%{l_prefix}/.bash_login
-  
+
     #   install Run-Command files
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE rc` \
@@ -613,12 +613,12 @@ Provides:     OpenPKG
         <`SOURCE rc.openpkg` \
         >$RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/rc.openpkg
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/rc.openpkg
-  
+
     #   hard-code RPM tool for installation hierarchy
     #   and adjust RPM configuration files
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/rpm \
        $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpm
-    ( echo "#!/bin/sh"; 
+    ( echo "#!/bin/sh";
       echo "exec %{l_prefix}/lib/openpkg/rpm --rcfile %{l_prefix}/etc/openpkg/rpmrc \${1+\"\$@\"}"
     ) >$RPM_BUILD_ROOT%{l_prefix}/bin/rpm
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/rpm
@@ -646,7 +646,7 @@ Provides:     OpenPKG
         >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/rpmmacros
     cp `SOURCE openpkg.pgp` \
        $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/openpkg.pgp
-  
+
 %files
     %defattr(-,%{?l_musr}%{!?l_musr:%{l_fsusr}},%{?l_mgrp}%{!?l_mgrp:%{l_fsgrp}})
     %{l_prefix}/README
@@ -777,7 +777,7 @@ Provides:     OpenPKG
     %dir %{l_prefix}/local/man/cat8
     %dir %{l_prefix}/local/man/cat9
     %dir %{l_prefix}/local/sbin
-  
+
 %clean
     #   skip in bootstrap phase 2 (see openpkg.boot)
     [ ".$OPENPKG_BOOT" = .1 ] && exit 0
@@ -896,7 +896,7 @@ Provides:     OpenPKG
                 case "$plid" in
                     FreeBSD/* | NetBSD/* )
                         file=/etc/master.passwd
-                        entry="${usr}:*:${uid}:${gid}::0:0:${realname}:${prefix}:${shell}" 
+                        entry="${usr}:*:${uid}:${gid}::0:0:${realname}:${prefix}:${shell}"
                         update="(PATH=\$PATH:/usr/sbin; pwd_mkdb -p /etc/master.passwd)"
                         ;;
                     Linux/* )
@@ -926,7 +926,7 @@ Provides:     OpenPKG
                 eval $update
             fi
         fi
-                
+
         #    check whether group already exists
         exists=`(cat /etc/group; ypcat group) 2>/dev/null | grep "^$grp:"`
         if [ ".$exists" = . ]; then
@@ -945,7 +945,7 @@ Provides:     OpenPKG
     done
 
     #   create the startup/shutdown transfer script
-    name=`echo "$prefix" | sed -e 's;/;;g'` 
+    name=`echo "$prefix" | sed -e 's;/;;g'`
     if [ ".$cusr" != ".root" ]; then
         echo "openpkg:WARNING: skipping creation of system run-command hooks" 1>&2
         echo "openpkg:WARNING: (would require root-priviledges)" 1>&2
@@ -970,7 +970,7 @@ Provides:     OpenPKG
                         if [ ".$found" = .0 ]; then
                           cp -p /etc/rc.conf /etc/rc.conf.bak
                           (
-                            grep -v local_startup /etc/rc.conf.bak 
+                            grep -v local_startup /etc/rc.conf.bak
                             echo "local_startup=\"/etc/rc.d $local_startup\""
                           ) >/etc/rc.conf
                         fi
@@ -1180,7 +1180,7 @@ Provides:     OpenPKG
                 ;;
         esac
     fi
-  
+
 %post
     #   Finally, rebuild the RPM database with the newly installed RPM
     #   program on upgrades. Because of RPM internal database locking we
@@ -1245,7 +1245,7 @@ Provides:     OpenPKG
             grep -v "^${shell}" /etc/shells.bak >/etc/shells
         fi
     fi
-  
+
     #   remove the hierarchy user/group
     for req in "super-user:%{l_susr}:%{l_suid}:%{l_sgrp}:%{l_sgid}" \
                "management:%{l_musr}:%{l_muid}:%{l_mgrp}:%{l_mgid}" \
@@ -1307,7 +1307,7 @@ Provides:     OpenPKG
     done
 
     #   remove the startup/shutdown transfer ripts
-    name=`echo "$prefix" | sed -e 's;/;;g'` 
+    name=`echo "$prefix" | sed -e 's;/;;g'`
     if [ ".$cusr" != ".root" ]; then
         echo "openpkg:WARNING: skipping deletion of system run-command hooks" 1>&2
         echo "openpkg:WARNING: (would require root-priviledges)" 1>&2
@@ -1394,7 +1394,7 @@ Provides:     OpenPKG
                     cp /etc/crontab /etc/crontab.bak
                     cat /etc/crontab.bak |\
                     sed -e "/<OpenPKG prefix=$p pkg=openpkg>/,/<\\/OpenPKG>/d" \
-                    >/etc/crontab 
+                    >/etc/crontab
                 fi
                 ;;
             SunOS/5.* | OSF1/V5.* | NetBSD/* | HP-UX/* )

@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   involved versions
 %define       V_postfix   1.1.11
@@ -68,7 +68,7 @@ Provides:     MTA
 
 %description
     Postfix is a new-generation Mail Transfer Agent (MTA) able to
-    fully replace the Sendmail MTA. 
+    fully replace the Sendmail MTA.
 
     Local specifics in this OpenPKG version:
     o Postfix delivers locally via Procmail
@@ -115,7 +115,7 @@ Provides:     MTA
       CFLAGS="%{l_cflags -O}" \
       ./configure \
           --with-logfile=%{l_prefix}/var/postfix/log/postfix.log
-      %{l_make} %{l_mflags} 
+      %{l_make} %{l_mflags}
     )
 
     #   configure Postfix
@@ -146,7 +146,7 @@ Provides:     MTA
     rm -rf $RPM_BUILD_ROOT
 
     #   perform standard installation procedure
-    ( 
+    (
       cd postfix-%{V_postfix}
       %{l_shtool} subst -e "s;chown;true;" postfix-install
       sh postfix-install -non-interactive \
@@ -165,7 +165,7 @@ Provides:     MTA
           -e 's;/usr/sbin/sendmail;%{l_prefix}/sbin/sendmail;g' \
           auxiliary/rmail/rmail $RPM_BUILD_ROOT%{l_prefix}/sbin/rmail
     )
-    
+
     #   post-adjust binaries
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/mailq
     ln $RPM_BUILD_ROOT%{l_prefix}/sbin/sendmail \
@@ -210,11 +210,11 @@ Provides:     MTA
     #   pre-create variable stuff
     ( cd $RPM_BUILD_ROOT%{l_prefix}/var/postfix
       %{l_shtool} mkdir -f -p -m 700 active bounce corrupt defer deferred \
-                                     flush incoming private saved 
+                                     flush incoming private saved
       %{l_shtool} mkdir -f -p -m 730 maildrop
       %{l_shtool} mkdir -f -p -m 710 public
       %{l_shtool} mkdir -f -p -m 755 log pid
-    ) 
+    )
 
     #   install addons
     %{l_shtool} install -c -m 755 \

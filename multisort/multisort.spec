@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         multisort
@@ -50,10 +50,10 @@ AutoReqProv:  no
     Multisort takes any number of httpd logfiles in the Common Log Format and
     merges them together, ordered by the date string. This is extremely useful
     for servers that use round-robin DNS for a website hosted on multiple
-    servers; it allows you to merge the logfiles to do analysis.  
+    servers; it allows you to merge the logfiles to do analysis.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     %{l_cc} %{l_cflags -O} -o multisort multisort.c

@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   the involved versions
 %define       V_cvs       1.11.2
@@ -89,10 +89,10 @@ AutoReqProv:  no
     %setup0 -q -c
     %setup1 -q -T -D -a 1
 %if "%{with_rse_patches}" == "yes"
-    ( cd cvs-%{V_cvs} 
+    ( cd cvs-%{V_cvs}
       cat %{SOURCE cvs.patches.rse} |\
       sed -e 's;\(#define RSE_PATCH_CVSUSER_CALLER "\)cvs\("\);\1%{with_rse_patch_cvsuser_caller}\2;' |\
-      %{l_prefix}/bin/patch -p0 
+      %{l_prefix}/bin/patch -p0
     )
 %endif
 
@@ -147,7 +147,7 @@ AutoReqProv:  no
         -e 's;@l_mgrp@;%{l_mgrp};g' \
         %{SOURCE rc.cvs} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
 %endif
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} 
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 

@@ -1,5 +1,5 @@
 ##
-##  perl.spec -- OpenPKG RPM Specification 
+##  perl.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
@@ -54,7 +54,7 @@ AutoReqProv:  no
     from Larry Wall and his community.
 
 %prep
-    %setup -q 
+    %setup -q
     %patch0 -p0
     chmod -R u+w .
     #   Support both "ld: Software Generation Utilities" and "ld:
@@ -65,14 +65,14 @@ AutoReqProv:  no
     %{l_shtool} subst -e 's;ld: Software Generation Utilities;ld: So;g' hints/solaris_2.sh
 
 %build
-    #   Eval hack for obsolete Linux versions (like Debian 2.2) with too old 
+    #   Eval hack for obsolete Linux versions (like Debian 2.2) with too old
     #   binutils where our GCC 3.0 makes trouble on Perl loading DSO based modules.
-    #   In order to avoid having to require the user to update to binutils 2.11, 
-    #   we have to force Perl to use the system-supplied compiler... :-(  
+    #   In order to avoid having to require the user to update to binutils 2.11,
+    #   we have to force Perl to use the system-supplied compiler... :-(
     cc="%{l_cc}"
-    cflags="%{l_cflags -O}" 
+    cflags="%{l_cflags -O}"
     case "%{l_target}" in
-        *-linux* ) 
+        *-linux* )
             v=unknown
             if [ -f /etc/debian_version ]; then
                 v=`/usr/bin/dpkg -l binutils | grep binutils | awk '{ print $3; }'`
@@ -126,7 +126,7 @@ AutoReqProv:  no
 
     #   determine installed files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
-  
+
 %files -f files
 
 %clean

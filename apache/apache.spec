@@ -50,7 +50,7 @@
 %{!?with_mod_roaming:        %define  with_mod_roaming        no}
 %{!?with_mod_relocate:       %define  with_mod_relocate       no}
 
-#   more optional settings 
+#   more optional settings
 #   (requires "with_mod_php" set to "yes" above!)
 %{!?with_mod_php_mysql:      %define  with_mod_php_mysql      no}
 %{!?with_mod_php_gd:         %define  with_mod_php_gd         no}
@@ -212,7 +212,7 @@ AutoReqProv:  no
     volunteers are known as the Apache Group. In addition, hundreds
     of users have contributed ideas, code, and documentation to the
     project.
-   
+
     Options (additional modules I):
     with_mod_ssl=%{with_mod_ssl} with_mod_perl=%{with_mod_perl} with_mod_php=%{with_mod_php}
     with_mod_dav=%{with_mod_dav} with_mod_layout=%{with_mod_layout} with_mod_macro=%{with_mod_macro}
@@ -335,7 +335,7 @@ AutoReqProv:  no
           EVERYTHING=1 \
           PERL_TIE_TABLES=1 \
           PERL_DIRECTIVE_HANDLERS=1
-      %{l_make} %{l_mflags} 
+      %{l_make} %{l_mflags}
       %{l_make} %{l_mflags} install
       mkdir $RPM_BUILD_ROOT%{l_prefix}/perl5
       mv $RPM_BUILD_ROOT%{l_prefix}/lib/* $RPM_BUILD_ROOT%{l_prefix}/perl5/
@@ -428,7 +428,7 @@ AutoReqProv:  no
 %endif
           --disable-shared \
           --enable-track-vars
-      %{l_make} %{l_mflags} 
+      %{l_make} %{l_mflags}
       %{l_shtool} subst \
           -e "s;^\\(EXTENSION_DIR = \\)\\(%{l_prefix}\\);\\1$RPM_BUILD_ROOT\\2;" \
           -e "s;^\\(PEAR_INSTALLDIR = \\)\\(%{l_prefix}\\);\\1$RPM_BUILD_ROOT\\2;" \

@@ -20,12 +20,12 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package information
 Name:         dhcpdump
-Summary:      DHCP Packet Dumper 
+Summary:      DHCP Packet Dumper
 URL:          http://www.mavetju.org/unix/general.php
 Vendor:       Edwin Groothuis
 Packager:     The OpenPKG Project
@@ -47,10 +47,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    A post-processor of tcpdump output to analyze sniffed DHCP packets. 
+    A post-processor of tcpdump output to analyze sniffed DHCP packets.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     CC="%{l_cc}" \

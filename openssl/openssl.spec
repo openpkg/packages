@@ -1,5 +1,5 @@
 ##
-##  openssl.spec -- OpenPKG RPM Specification 
+##  openssl.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
@@ -56,7 +56,7 @@ AutoReqProv:  no
     documentation.
 
 %prep
-    %setup -q 
+    %setup -q
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
@@ -79,8 +79,8 @@ AutoReqProv:  no
       rm -rf .%{l_prefix}/etc/openssl/certs
       rm -rf .%{l_prefix}/etc/openssl/misc
       rm -rf .%{l_prefix}/etc/openssl/lib
-      mv .%{l_prefix}/etc/openssl/man .%{l_prefix}/man 
-      cd .%{l_prefix}/man 
+      mv .%{l_prefix}/etc/openssl/man .%{l_prefix}/man
+      cd .%{l_prefix}/man
       for dir in man[1-9]; do
           for file in `cd $dir; echo *`; do
               mv $dir/$file $dir/openssl_$file
@@ -89,7 +89,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/openssl/openssl.cnf'
-  
+
 %files -f files
 
 %clean

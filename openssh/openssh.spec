@@ -1,5 +1,5 @@
 ##
-##  openssh.spec -- OpenPKG RPM Specification 
+##  openssh.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
@@ -100,7 +100,7 @@ AutoReqProv:  no
       CFLAGS="%{l_cflags -O}" \
       ./configure \
           --with-logfile=%{l_prefix}/var/openssh/sshd.log
-      %{l_make} %{l_mflags} 
+      %{l_make} %{l_mflags}
     )
 
     #   build OpenSSH
@@ -146,7 +146,7 @@ AutoReqProv:  no
           --without-rsh \
           --with-mantype=man \
           --with-default-path=%{l_prefix}/bin:/bin:/usr/bin:/usr/local/bin
-    
+
       #   build package
       %{l_make} %{l_mflags -O}
     )

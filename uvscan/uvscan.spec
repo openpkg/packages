@@ -20,8 +20,8 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
-##  
+##  SUCH DAMAGE.
+##
 
 #   package versions
 %define       V_engine       4.1.6
@@ -57,7 +57,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    This is the free-trail version of the NAI McAfee VirusScan 4 
+    This is the free-trail version of the NAI McAfee VirusScan 4
     command line virus scanner for Unix.
 
 %prep
@@ -71,10 +71,10 @@ AutoReqProv:  no
         * ) echo "Sorry, platform %{l_target} not supported" 1>&2; exit 1 ;;
     esac
     ( mkdir engine; cd engine
-      %{l_prefix}/bin/gzip -d -c $engine | %{l_prefix}/bin/tar xf - 
+      %{l_prefix}/bin/gzip -d -c $engine | %{l_prefix}/bin/tar xf -
     )
-    ( mkdir datfiles; cd datfiles; 
-      %{l_prefix}/bin/tar xf %{SOURCE0} 
+    ( mkdir datfiles; cd datfiles;
+      %{l_prefix}/bin/tar xf %{SOURCE0}
     )
 
 %build
