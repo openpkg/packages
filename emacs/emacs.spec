@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
 Version:      21.3
-Release:      20030729
+Release:      20030731
 
 #   package options
 %option       with_x11       no
