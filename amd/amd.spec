@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      6.0.9
-Release:      20030131
+Release:      20030203
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -77,6 +77,12 @@ AutoReqProv:  no
       echo "ac_cv_lib_ldap_ldap_open=\${ac_cv_lib_ldap_ldap_open='no'}"
       echo "ac_cv_map_ldap=\${ac_cv_map_ldap='no'}"
     ) >config.cache
+    ACLOCAL=true \
+    AUTOCONF=true \
+    AUTOMAKE=true \
+    AUTOHEADER=true \
+    MAKEINFO=true \
+    AMTAR=true \
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
