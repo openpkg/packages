@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      0.7.6
-Release:      20040812
+Release:      20040818
 
 #   package options
 %option       with_mico    yes
@@ -46,10 +46,8 @@ Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11
-PreReq:       OpenPKG, openpkg >= 20040130, X11
-BuildPreReq:  qt >= 3.2.3-20031120, pkgconfig, make
-PreReq:       qt >= 3.2.3-20031120
+BuildPreReq:  OpenPKG, openpkg >= 20040130, qt >= 3.2.3, pkgconfig, make
+PreReq:       OpenPKG, openpkg >= 20040130, qt >= 3.2.3
 %if "%{with_mico}" == "yes"
 BuildPreReq:  mico
 PreReq:       mico
