@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      Non-Profit
-Version:      4.17.2
-Release:      20030731
+Version:      4.17.4
+Release:      20030904
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
