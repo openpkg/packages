@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      1.8.2
-Release:      20021216
+Release:      20030123
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
