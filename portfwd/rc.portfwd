@@ -12,13 +12,34 @@
     portfwd_log_minsize="1M"
     portfwd_log_complevel="9"
 
+%common
+    portfwd_pidfile="@l_prefix@/var/portfwd/portfwd.pid"
+    portfwd_signal () {
+        [ -f $portfwd_pidfile ] && kill -$1 `cat $portfwd_pidfile`
+    }
+
+%status -u @l_susr@ -o
+    portfwd_usable="unknown"
+    portfwd_active="no"
+    rcService portfwd enable yes && \
+        portfwd_signal 0 && portfwd_active="yes"
+    echo "portfwd_enable=\"$portfwd_enable\""
+    echo "portfwd_usable=\"$portfwd_usable\""
+    echo "portfwd_active=\"$portfwd_active\""
+
 %start -u @l_susr@
     rcService portfwd enable yes || exit 0
-    @l_prefix@/sbin/portfwd $portfwd_flags
+    @l_prefix@/sbin/portfwd -p $portfwd_pidfile $portfwd_flags
 
 %stop -u @l_susr@
     rcService portfwd enable yes || exit 0
-    rpmtool signal -d 1 -m @l_prefix@/sbin/portfwd TERM KILL >/dev/null 2>&1 || true
+    portfwd_signal TERM
+
+%restart -u @l_susr@
+    rcService portfwd enable yes || exit 0
+    rc portfwd stop
+    sleep 2
+    rc portfwd start
 
 %daily -u @l_susr@
     rcService portfwd enable yes || exit 0

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.26rc6
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_fsl yes
@@ -43,6 +43,7 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/portfwd/portfwd-%{versi
 Source1:      portfwd.cfg
 Source2:      rc.portfwd
 Source3:      fsl.portfwd
+Patch0:       portfwd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
     #   patch source tree
     %{l_shtool} subst \
