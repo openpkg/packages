@@ -33,10 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      GPL
 Version:      1.5
-Release:      20030307
+Release:      20030627
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/OpenSP-%{version}.tar.gz
+Patch0:       opensp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,10 +54,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n OpenSP-%{version}
+    %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
+    CC="/usr/bin/cc" \
+    CXX="/usr/bin/c++" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
