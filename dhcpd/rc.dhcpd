@@ -6,21 +6,21 @@
 %config
     dhcpd_enable="yes"
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     opServiceEnabled dhcpd || exit 0
     @l_prefix@/sbin/dhcpd >/dev/null 2>&1
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     opServiceEnabled dhcpd || exit 0
     kill -TERM `cat @l_prefix@/var/dhcpd/dhcpd.pid`
 
-%restart -u root
+%restart -u @l_susr@
     opServiceEnabled dhcpd || exit 0
     kill -TERM `cat @l_prefix@/var/dhcpd/dhcpd.pid`
     sleep 2
     @l_prefix@/sbin/dhcpd >/dev/null 2>&1
 
-%reload -u root
+%reload -u @l_susr@
     opServiceEnabled dhcpd || exit 0
     kill -HUP `cat @l_prefix@/var/dhcpd/dhcpd.pid`
 
