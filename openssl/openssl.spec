@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD-style
-Version:      0.9.6f
+Version:      0.9.6g
 Release:      20020809
 
 #   list of sources
