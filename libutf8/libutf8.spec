@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      LGPL
 Version:      0.8
-Release:      20040625
+Release:      20050206
 
 #   list of sources
 Source0:      ftp://ftp.ilog.fr/pub/Users/haible/utf8/libutf8-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      ftp://ftp.ilog.fr/pub/Users/haible/utf8/libutf8-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, config
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -66,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_prefix}/bin/config install
     %{l_shtool} subst \
         -e 's;case "$host_os" in;case "NO$host_os" in;' \
         configure
