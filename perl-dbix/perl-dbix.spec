@@ -55,9 +55,9 @@ AutoReqProv:  no
 
 %description
     Various modules for using the DBI API of Perl:
-    - DBIx::DBSchema (%{V_dbix_dbschema}) [%{with_dbix}]
-    - DBIx::DataSource (%{V_dbix_datasource}) [%{with_dbix}]
-    - DBIx::SearchBuilder (%{V_dbix_searchbuilder}) [%{with_dbix}]
+    - DBIx::DBSchema (%{V_dbix_dbschema})
+    - DBIx::DataSource (%{V_dbix_datasource})
+    - DBIx::SearchBuilder (%{V_dbix_searchbuilder})
 
 %prep
     %setup0 -q -c
