@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      1.4.2
-Release:      20030821
+Release:      20030912
 
 #   package options
 %option       with_fsl     yes
@@ -41,6 +41,7 @@ Release:      20030821
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/inetutils/inetutils-%{version}.tar.gz
+Patch0:       inetutils.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
