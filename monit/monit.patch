@@ -51,3 +51,14 @@
  .SH "SIGNALS"
  .IX Header "SIGNALS"
  If a monit daemon is running, \s-1SIGUSR1\s0 wakes it up from its sleep
+--- monitor.h.orig	Mon Aug 11 11:25:52 2003
++++ monitor.h	Mon Aug 11 11:28:51 2003
+@@ -336,7 +336,7 @@
+ int   exist_file(char *);
+ char *get_ctime();
+ char *get_RFC1123date(long *);
+-char *get_uptime(long delta);
++char *get_uptime(time_t delta);
+ char *get_process_uptime(char *);
+ char *get_md5sum(char *);
+ int   check_md5(char *, char *);

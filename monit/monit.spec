@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      3.2
-Release:      20030723
+Release:      20030811
 
 #   package options
 %option       with_fsl   yes
@@ -75,6 +75,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;piddir=;dummy=;' \
         configure
+    %{l_shtool} subst \
+        -e 's;\([^a-z]\)log(;\1monit_log(;g' \
+        `find . -type f -name "*.[chyl]" -print`
 
 %build
     CC="%{l_cc}" \
