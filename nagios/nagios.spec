@@ -79,7 +79,7 @@ AutoReqProv:  no
         url       = http://prdownloads.sourceforge.net/nagios/
         regex     = nagios-(\d+(\.\d+)+)\.tar\.gz
     }
-    prog nagios::plugins = {
+    prog nagios:plugins = {
         version   = %{V_nagios_plugins}
         url       = http://prdownloads.sourceforge.net/nagiosplug/
         regex     = nagios-plugins-(\d+(\.\d+)+)\.tar\.gz
@@ -94,9 +94,6 @@ AutoReqProv:  no
         -e 's;LDAPLIBS=.*-lldap.*;LDAPLIBS="-lldap -llber -lssl -lcrypto";' \
         -e 's;LDAPINCLUDE=.*-I.*;LDAPINCLUDE="-I/%{l_prefix}/include";' \
         nagios-plugins-1.3.1/configure
-    %{l_shtool} subst \
-        -e 's;^ *\(lock_file=@l_prefix@/var/nagios/\)log/\(nagios.lock\);\1\2;' \
-        etc/nagios.cfg
 
 %build
     CC="%{l_cc}" \
