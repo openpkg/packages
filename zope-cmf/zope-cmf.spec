@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Zope Public License
-Version:      1.4.2
-Release:      20040315
+Version:      1.4.4
+Release:      20040530
 
 #   list of sources
 Source0:      http://cmf.zope.org/download/CMF-%{version}/CMF-%{version}.tar.gz
