@@ -1,5 +1,6 @@
---- libguile/__scm.h.orig	Sat Apr 12 14:16:08 2003
-+++ libguile/__scm.h	Sun Jun  1 16:32:36 2003
+Index: libguile/__scm.h
+--- libguile/__scm.h.orig	2003-04-12 19:24:56 +0200
++++ libguile/__scm.h	2004-10-06 19:57:29 +0200
 @@ -354,7 +354,8 @@
   * that all the state of the process is contained in the stack. 
   */
@@ -10,9 +11,10 @@
  # define SCM_FLUSH_REGISTER_WINDOWS asm("ta 3")
  #else
  # define SCM_FLUSH_REGISTER_WINDOWS /* empty */
---- libguile/gc_os_dep.c.orig	Wed Apr 16 13:16:21 2003
-+++ libguile/gc_os_dep.c	Thu May 22 20:41:37 2003
-@@ -93,6 +93,14 @@
+Index: libguile/gc_os_dep.c
+--- libguile/gc_os_dep.c.orig	2004-06-16 00:55:31 +0200
++++ libguile/gc_os_dep.c	2004-10-06 19:57:29 +0200
+@@ -107,6 +107,14 @@
  #    define OPENBSD
  #    define mach_type_known
  # endif
@@ -27,7 +29,7 @@
  # if defined(__NetBSD__) && defined(__powerpc__)
  #    define POWERPC
  #    define NETBSD
-@@ -225,7 +233,11 @@
+@@ -239,7 +247,11 @@
  #    define ARM32
  #    define mach_type_known
  # endif
@@ -40,7 +42,7 @@
  #   define ALPHA
  #   if !defined(LINUX)
  #     define OSF1	/* a.k.a Digital Unix */
-@@ -1468,7 +1480,7 @@
+@@ -1489,7 +1501,7 @@
  #   include <setjmp.h>
  #endif
  
@@ -49,3 +51,16 @@
  #  include <machine/trap.h>
  #endif
  
+Index: srfi/srfi-4.c
+--- srfi/srfi-4.c.orig	2004-09-20 07:48:00 +0200
++++ srfi/srfi-4.c	2004-10-06 20:03:20 +0200
+@@ -337,6 +337,9 @@
+ inline static SCM
+ make_uvec (const int pos, const char * func_name, int type, size_t len)
+ {
++#ifndef SIZE_MAX
++#define SIZE_MAX ~((size_t)0)
++#endif
+   if (len > ((size_t) SIZE_MAX >> uvec_shifts[type]))
+   {
+     if(pos < 0)
