@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Network
 License:      BSD-style
 Version:      4.2.0
-Release:      20031015
+Release:      20031019
 
 #   package options
 %option       with_fsl  yes
@@ -71,38 +71,50 @@ AutoReqProv:  no
     and some provide automatic server discovery using IP multicast.
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
+    %setup -q
+    %setup -q -T -D -a 1
 
 %build
-    ( cd ntp-%{version}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      LDFLAGS="%{l_fsl_ldflags}" \
-      LIBS="%{l_fsl_libs}" \
-      ./configure \
-          --prefix=%{l_prefix}
-      %{l_shtool} subst \
-          -e 's;\(CONFIG_FILE[^"]*"\)/etc/ntp.conf;\1%{l_prefix}/etc/ntp/ntp.conf;' \
-          include/ntp_config.h ntpdate/ntptime_config.c
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
+    #   configure program
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    LDFLAGS="%{l_fsl_ldflags}" \
+    LIBS="%{l_fsl_libs}" \
+    ./configure \
+        --prefix=%{l_prefix}
+    %{l_shtool} subst \
+        -e 's;\(CONFIG_FILE[^"]*"\)/etc/ntp.conf;\1%{l_prefix}/etc/ntp/ntp.conf;' \
+        include/ntp_config.h ntpdate/ntptime_config.c
+
+    #   build program
+    %{l_make} %{l_mflags -O}
 
 %install
+    #   install program
     rm -rf $RPM_BUILD_ROOT
-    ( cd ntp-%{version}
-      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    ) || exit $?
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   install manual pages
     ( cd ntp-doc
-      %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man5
-      %{l_shtool} install -c -m 644 *.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
-      %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man8
-      %{l_shtool} install -c -m 644 *.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+      %{l_shtool} mkdir -f -p -m 755 \
+          $RPM_BUILD_ROOT%{l_prefix}/man/man5
+      %{l_shtool} install -c -m 644 \
+          *.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
+      %{l_shtool} mkdir -f -p -m 755 \
+          $RPM_BUILD_ROOT%{l_prefix}/man/man8
+      %{l_shtool} install -c -m 644 *.8 \
+          $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     ) || exit $?
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/ntp
+
+    #   install default configuration
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/ntp
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE ntp.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/ntp/
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/ntp/ntpd.stat
+
+    #   post-adjust installation
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/ntp/ntpd.stat
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   install run-command script
