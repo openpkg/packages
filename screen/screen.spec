@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Terminal
 License:      GPL
 Version:      3.9.11
-Release:      20020215
+Release:      20020708
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz
@@ -78,6 +78,7 @@ AutoReqProv:  no
     mkdir $RPM_BUILD_ROOT%{l_prefix}/etc/screen
     %{l_shtool} install -c -m 644 -e 's;^#\(startup_message.off\);\1;' \
         etc/etcscreenrc $RPM_BUILD_ROOT%{l_prefix}/etc/screen/screenrc
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
