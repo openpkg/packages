@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      BSD
 Version:      2.9
-Release:      20030717
+Release:      20030801
 
 #   list of sources
 Source0:      ftp://sunsite.org.uk/packages/mirror/mirror-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    for prog in mirror.pl mm.pl do_unlinks.pl; do
+    for prog in mirror.pl mm.pl do_unlinks.pl pkgs_to_mmin.pl; do
         ( echo '#!%{l_prefix}/bin/perl -s'
           echo 'BEGIN {'
           echo 'unshift(@INC, "%{l_prefix}/libexec/mirror");'
