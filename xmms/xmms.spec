@@ -41,14 +41,14 @@ Source0:      ftp://ftp.xmms.org/xmms/1.2.x/xmms-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030114, X11, gtk, glib, libxml
+BuildPreReq:  OpenPKG, openpkg >= 20030114, X11, gtk, glib, libxml, libmikmod
 PreReq:       OpenPKG, openpkg >= 20030114, X11
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    XMMS is a cross-platform Multimedia Player for Unix/X11 resembling
-    the look & feel of the popular WinAmp.
+    The X Multimedia System (XMMS) is a cross-platform Multimedia player
+    for Unix/X11 resembling the look & feel of the popular WinAmp.
 
 %prep
     %setup -q
@@ -64,18 +64,19 @@ AutoReqProv:  no
         --with-glib-prefix=%{l_prefix} \
         --with-gtk-prefix=%{l_prefix} \
         --with-libxml-prefix=%{l_prefix} \
+        --with-libmikmod-prefix=%{l_prefix} \
         --without-gnome \
-        --disable-mikmod \
         --disable-esd \
         --disable-nls \
-        --disable-3dnow
+        --disable-3dnow \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/wmxmms
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/xmms/*/lib*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/gnomexmms.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/wmxmms.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
