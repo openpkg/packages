@@ -2,6 +2,8 @@
 2003
 ====
 
+20031019 provide %{l_cppflags -i} for platform identification defines
+20031019 use <prefix>/lib/openpkg/bash for rpmtool and lsync for better portability
 20031015 fix RPM for building without GCC again
 20031014 port to Solaris 8 with Forte C compiler
 20031014 fix filesystem space checking (aux.prereq.sh)

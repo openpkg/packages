@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20031015
+%define       V_openpkg  20031019
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -587,9 +587,13 @@ Provides:     openpkg = 1.3.1-1.3.1
         echo "acl_cv_rpath=no"
       ) >config.cache
 
+      #   provide platform identification
+      os_name=`(uname -s) 2>/dev/null` || os_name='Unknown'
+      os_name=`echo "${os_name}" | tr 'abcdefghijklmnopqrstuvwxyz' 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'`
+
       #   set build tool flags
       CC="${l_cc}"
-      CPPFLAGS="-DOPENPKG -I$br/zlib-%{V_zlib} -I$br/bzip2-%{V_bzip2} -I$br/beecrypt-%{V_beecrypt}"
+      CPPFLAGS="-DOPENPKG -DOPENPKG_${os_name} -I$br/zlib-%{V_zlib} -I$br/bzip2-%{V_bzip2} -I$br/beecrypt-%{V_beecrypt}"
       CFLAGS="$CPPFLAGS"
       LDFLAGS="-L$br/zlib-%{V_zlib} -L$br/bzip2-%{V_bzip2} -L$br/beecrypt-%{V_beecrypt}"
       LIBS="$LDFLAGS -lz -lbz2 -lbeecrypt"

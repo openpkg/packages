@@ -242,8 +242,8 @@
 %l_mflags(O)             %(%{l_sane_env}; %{l_rpmtool} mflags %{-O:-O} %{l_make})
 %l_cflags(O)             %(%{l_sane_env}; %{l_rpmtool} cflags %{-O:-O} %{l_cc})
 %l_cxxflags(O)           %(%{l_sane_env}; %{l_rpmtool} cflags %{-O:-O} %{l_cxx})
-%l_cppflags()            %(%{l_sane_env}; %{l_rpmtool} cppflags -p%{l_prefix} -- %*)
-%l_ldflags()             %(%{l_sane_env}; %{l_rpmtool} ldflags  -p%{l_prefix} -- %*)
+%l_cppflags(i)           %(%{l_sane_env}; %{l_rpmtool} cppflags -p%{l_prefix} %{-i:-i} -- %*)
+%l_ldflags()             %(%{l_sane_env}; %{l_rpmtool} ldflags  -p%{l_prefix}          -- %*)
 
 #   OSSP fake syslog library
 %l_fsl_ldflags()         %(if [ ".%{with_fsl}" = ".yes" ]; then flags=`(%{l_prefix}/bin/fsl-config --all --ldflags) 2>/dev/null`; else flags=''; fi; echo $flags)

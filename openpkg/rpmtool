@@ -1,4 +1,4 @@
-#!/bin/sh
+#!@l_prefix@/lib/openpkg/bash
 ##
 ##  rpmtool -- RPM Auxiliary Tool
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
@@ -95,13 +95,13 @@ case $tool in
         opt_O=no
         ;;
     cppflags )
-        str_usage="[<subdir> ...]"
+        str_usage="[-p <prefix>] [-i] [<subdir> ...]"
         arg_spec="0+"
-        opt_spec="p:"
+        opt_spec="p:i."
         opt_p="/"
         ;;
     ldflags )
-        str_usage="[<subdir> ...]"
+        str_usage="[-p <prefix>] [<subdir> ...]"
         arg_spec="0+"
         opt_spec="p:"
         opt_p="/"
@@ -457,6 +457,19 @@ case $tool in
         done
         if [ $std -eq 0 ]; then
             cppflags="-I${opt_p}/include$cppflags"
+        fi
+        if [ ".$opt_i" = .yes ]; then
+            eval `sh /cw/lib/openpkg/platform -U -S ":" -C "" -F "%<ac>:%<st>" |\
+                  sed -e 's/^\(.*\):\(.*\):\(.*\)$/arch="\1"; os_name="\2"; os_vers="\3";/'`
+            V=0; R=0; L=0
+            eval `echo "$os_vers" |\
+                  sed -e 's/^/X/' \
+                      -e 's/^X[^0-9]*\([0-9][0-9]*\)[^0-9][^0-9]*\([0-9][0-9]*\)[^0-9][^0-9]*\([0-9][0-9]*\).*$/V="\1"; R="\2"; L="\3";/' \
+                      -e 's/^X[^0-9]*\([0-9][0-9]*\)[^0-9][^0-9]*\([0-9][0-9]*\).*$/V="\1"; R="\2";/' \
+                      -e 's/^X[^0-9]*\([0-9][0-9]*\).*$/V="\1";/' \
+                      -e 's/^X.*$/:/'`
+            os_vers=`echo . | awk '{ printf("%02d%02d%02d", V, R, L); }' V="$V" R="$R" L="$L"`
+            cppflags="$cppflags -D__OPENPKG_${arch} -D__OPENPKG_${os_name}=${os_vers}"
         fi
         echo "x$cppflags" | sed -e 's;^x;;' -e 's;^ *;;'
         ;;
