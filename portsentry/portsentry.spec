@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Security
 License:      Open Source
 Version:      1.1
-Release:      3
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://www.psionic.com/tools/portsentry-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        System
 License:      BSD
 Version:      1999.4
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/sfio/ossp-sfio-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Archiver
 License:      GPL
 Version:      2.4.2
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/cpio/cpio-%{version}.tar.gz

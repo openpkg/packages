@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL
 Version:      1.6.5
-Release:      1
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{version}.tar.gz

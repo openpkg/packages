@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
 Version:      4.0b1
-Release:      4
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/petidomo/petidomo-%{version}.tar.gz

@@ -37,7 +37,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      BSD
 Version:      %{V_sendmail}
-Release:      14
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{V_sendmail}.tar.gz

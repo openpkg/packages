@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        CVS
 License:      GPL
 Version:      5.7
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz

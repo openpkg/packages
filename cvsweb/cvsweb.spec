@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      BSD
 Version:      1.112.1.82
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://www.idaemons.org/distfiles/cvsweb-%{version}.tar.gz

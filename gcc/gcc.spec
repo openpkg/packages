@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL
 Version:      %{V_short}
-Release:      5
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/%{V_long}/gcc-%{V_long}.tar.bz2

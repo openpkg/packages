@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
 Version:      1.74
-Release:      3
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/units/units-%{version}.tar.gz

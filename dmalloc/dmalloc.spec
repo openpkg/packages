@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Development
 License:      GPL
 Version:      4.8.2
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz

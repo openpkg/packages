@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{version}.tar.gz

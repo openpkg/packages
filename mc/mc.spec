@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Terminal
 License:      GPL
 Version:      4.5.55
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/stable/sources/mc/mc-%{version}.tar.gz

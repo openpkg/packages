@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL
 Version:      1.29
-Release:      1
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.2
-Release:      0
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.samba.org/pub/samba/samba-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      GPL
 Version:      4.0
-Release:      3
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/texinfo/texinfo-%{version}.tar.gz

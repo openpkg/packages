@@ -63,7 +63,7 @@ Distribution: OpenPKG [EXP]
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_openpkg}
-Release:      %{R_openpkg}
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      README

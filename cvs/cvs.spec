@@ -37,7 +37,7 @@ Distribution: OpenPKG [EXP]
 Group:        CVS
 License:      GPL
 Version:      %{V_cvs}
-Release:      3
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/ossp-cvs/ossp-cvs-%{V_cvs}.tar.gz

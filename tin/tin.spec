@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        News
 License:      GPL
 Version:      1.5.9
-Release:      3
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/unstable/tin-%{version}.tar.bz2

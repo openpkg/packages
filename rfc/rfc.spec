@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Misc
 License:      PD
 Version:      3.2.2
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://www.dewn.com/rfc/rfc-%{version}.tar.gz

@@ -28,11 +28,11 @@ Summary:      Any to Postscript Conversion Tool
 URL:          http://www.inf.enst.fr/~demaille/a2ps/
 Vendor:       Akim Demaille
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      4.13
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.enst.fr/pub/unix/a2ps/a2ps-%{version}.tar.gz

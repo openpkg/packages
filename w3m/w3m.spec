@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      BSD
 Version:      0.2.1
-Release:      3
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ei5nazha.yz.yamagata-u.ac.jp/w3m/w3m-%{version}.tar.gz

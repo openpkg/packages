@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Editor
 License:      GPL
 Version:      20.7
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.gz

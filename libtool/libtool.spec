@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Development
 License:      GPL
 Version:      1.4.2
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz

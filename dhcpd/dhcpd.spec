@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.1rc1
-Release:      0
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{version}.tar.gz

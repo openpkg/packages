@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Audio
 License:      GPL
 Version:      3.89
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://lame.sourceforge.net/pub/lame/src/lame%{version}beta.tar.gz

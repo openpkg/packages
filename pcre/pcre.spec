@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      LGPL
 Version:      3.5
-Release:      0
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{version}.tar.gz

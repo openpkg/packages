@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        FTP
 License:      BSD
 Version:      2.9
-Release:      3
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://sunsite.doc.ic.ac.uk/packages/mirror/mirror-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Filesystem
 License:      GPL
 Version:      1.13
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.fokus.gmd.de/pub/unix/cdrecord/mkisofs/mkisofs-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      MIT/BSD-style
 Version:      0.9.6
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://www.engelschall.com/sw/str/str-%{version}.tar.gz

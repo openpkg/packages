@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Archiver
 License:      GPL
 Version:      1.13.22
-Release:      3
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz

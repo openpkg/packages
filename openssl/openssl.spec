@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.6b
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.openssl.org/source/%{name}-%{version}.tar.gz

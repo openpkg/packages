@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Communication
 License:      GPL
 Version:      7.1.199
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://kermit.columbia.edu/kermit/archive/cku197.tar.gz

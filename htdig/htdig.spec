@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      GPL
 Version:      3.2.0b3
-Release:      4
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://ftp.sourceforge.net/htdig/htdig-%{version}.tar.gz

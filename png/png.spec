@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      BSD
 Version:      1.2.0
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/libpng/libpng-%{version}.tar.gz

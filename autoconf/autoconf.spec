@@ -35,7 +35,7 @@ Distribution: OpenPKG [EXP]
 Group:        Development
 License:      GPL
 Version:      %{V_latest}
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source1:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Communication
 License:      BSD
 Version:      1.83.1
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://www.clinet.fi/~walker/minicom-%{version}.src.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        System
 License:      BSD
 Version:      1.1.3
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://www.engelschall.com/sw/mm/mm-%{version}.tar.gz

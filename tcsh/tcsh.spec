@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Shell
 License:      BSD
 Version:      6.11
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/tcsh/tcsh-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      GPL
 Version:      1.3
-Release:      3
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/openjade-%{version}.tar.gz

@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}
-Release:      5
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://dickey.his.com/ncurses/ncurses-%{V_base}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        CVS
 License:      GPL
 Version:      2.7.2
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/diffutils-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Compression
 License:      GPL
 Version:      1.3
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{version}.tar

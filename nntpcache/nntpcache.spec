@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        News
 License:      BSD
 Version:      2.3.3
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.nntpcache.org/pub/nntpcache/nntpcache-%{version}.tar.gz

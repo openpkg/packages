@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Database
 License:      LGPL
 Version:      1.0.33
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://ee-staff.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz

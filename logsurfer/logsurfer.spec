@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Security
 License:      MIT
 Version:      1.5a
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.cert.dfn.de/pub/tools/audit/logsurfer/logsurfer-%{version}.tar.gz

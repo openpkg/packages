@@ -32,7 +32,7 @@ Distribution: OpenPKG [DEV]
 Group:        Office
 License:      GPL
 Version:      1.09a
-Release:      0
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        GNU
 License:      GPL
 Version:      4.1
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/fileutils/fileutils-%{version}.tar.gz

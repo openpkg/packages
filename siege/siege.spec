@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Benchmark
 License:      GPL
 Version:      2.09
-Release:      0
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.armstrong.com/pub/siege/siege-%{version}.tar.gz

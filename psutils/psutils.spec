@@ -35,7 +35,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      1
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.tardis.ed.ac.uk/users/ajcd/psutils-%{V_real}.tar.gz

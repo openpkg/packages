@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      G
 Version:      5.2
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://www.sanface.com/archive/txt2pdf.tar.gz

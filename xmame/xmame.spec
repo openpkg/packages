@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Games
 License:      GPL
 Version:      0.55.2
-Release:      0
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Editor
 License:      BSD
 Version:      0.1.4c
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://vieta.math.uni-sb.de/pub/misc/hexer-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      GPL
 Version:      1.7.6
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://www.research.att.com/sw/tools/graphviz/dist/graphviz-%{version}.tar.gz

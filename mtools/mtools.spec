@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        System
 License:      GPL
 Version:      3.9.8
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://mtools.linux.lu/mtools-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Shell
 License:      BSD-style
 Version:      4.0.2
-Release:      2
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.zsh.org/pub/zsh/zsh-%{version}.tar.bz2

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      LGPL
 Version:      1.0.3
-Release:      1
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/libmng/libmng-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL
 Version:      2.2b1
-Release:      0
+Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      http://download.sourceforge.net/python/Python-%{version}.tgz
