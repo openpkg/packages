@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_compress_zlib        1.30
+%define       V_compress_zlib        1.31
 %define       V_compress_lzo         1.08
 %define       V_compress_bzip2       1.00
 %define       V_io_zlib              1.01
