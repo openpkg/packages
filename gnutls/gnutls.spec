@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
-Version:      0.8.11
-Release:      20031004
+Version:      0.9.93
+Release:      20031027
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz
@@ -69,7 +69,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O} %{l_cppflags lzo}" \
     CPPFLAGS="%{l_cppflags} %{l_cppflags lzo}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="$libs -lgetopt" \
+    LIBS="$libs -lgetopt `%{l_prefix}/bin/gpg-error-config --libs`" \
     LIBOPENCDK_CONFIG=no \
     ./configure \
         --cache-file=config.cache \
