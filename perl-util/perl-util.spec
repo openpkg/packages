@@ -32,7 +32,7 @@
 %define       V_class_factory_util       1.5
 %define       V_class_loader             2.02
 %define       V_class_makemethods        1.006
-%define       V_class_methodmaker        1.10
+%define       V_class_methodmaker        1.11
 %define       V_class_returnvalue        0.51
 %define       V_class_xpath              1.1
 %define       V_data_locations           5.2-fixed
@@ -55,8 +55,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030808
-Release:      20030808
+Version:      20030813
+Release:      20030813
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
