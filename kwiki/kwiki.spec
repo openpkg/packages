@@ -34,7 +34,7 @@
 %define       V_kwiki_revisions          0.12
 %define       V_kwiki_diff               0.01
 %define       V_kwiki_recentchanges      0.11
-%define       V_kwiki_recentchangesrss   0.04
+%define       V_kwiki_recentchangesrss   0.05
 %define       V_kwiki_search             0.11
 %define       V_kwiki_gdgraphgenerator   0.03
 %define       V_kwiki_googlelink         0.01
@@ -65,7 +65,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20041107
+Release:      20041215
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
@@ -145,7 +145,121 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Kwiki/
         regex     = Kwiki-Cache-(__VER__)\.tar\.gz
     }
-    #   FIXME
+    prog kwiki:Kwiki-Revisions = {
+        version   = %{V_kwiki_revisions}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Revisions-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-Diff = {
+        version   = %{V_kwiki_diff}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Diff-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-RecentChanges = {
+        version   = %{V_kwiki_recentchanges}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-RecentChanges-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-RecentChangesRSS = {
+        version   = %{V_kwiki_recentchangesrss}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-RecentChangesRSS-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-Search = {
+        version   = %{V_kwiki_search}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Search-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-GDGraphGenerator = {
+        version   = %{V_kwiki_gdgraphgenerator}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-GDGraphGenerator-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-GoogleLink = {
+        version   = %{V_kwiki_googlelink}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-GoogleLink-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-Icons-Crystal = {
+        version   = %{V_kwiki_icons_crystal}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Icons-Crystal-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-Icons-Gnome = {
+        version   = %{V_kwiki_icons_gnome}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Icons-Gnome-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-Image = {
+        version   = %{V_kwiki_image}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Image-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-MindMap = {
+        version   = %{V_kwiki_mindmap}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-MindMap-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-ModPerl = {
+        version   = %{V_kwiki_modperl}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-ModPerl-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-NewPage = {
+        version   = %{V_kwiki_newpage}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-NewPage-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-Notify-Mail = {
+        version   = %{V_kwiki_notify_mail}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Notify-Mail-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-PageInclude = {
+        version   = %{V_kwiki_pageinclude}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-PageInclude-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-ParagraphBlocks = {
+        version   = %{V_kwiki_paragraphblocks}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-ParagraphBlocks-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-PreformattedBlocks = {
+        version   = %{V_kwiki_preformattedblocks}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-PreformattedBlocks-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-ShellBlocks = {
+        version   = %{V_kwiki_shellblocks}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-ShellBlocks-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-ShortcutLinks = {
+        version   = %{V_kwiki_shortcutlinks}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-ShortcutLinks-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-Toolbar-List = {
+        version   = %{V_kwiki_toolbar_list}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Toolbar-List-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-UserName = {
+        version   = %{V_kwiki_username}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-UserName-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-UserPreferences = {
+        version   = %{V_kwiki_userpreferences}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-UserPreferences-(__VER__)\.tar\.gz
+    }
+    prog kwiki:Kwiki-VimMode = {
+        version   = %{V_kwiki_vimmode}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-VimMode-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
