@@ -439,3 +439,14 @@
  export EXTRA_LIBS
  
  echo
+--- src/xercesc/util/RefArrayOf.c.orig	2004-10-25 16:47:18 +0200
++++ src/xercesc/util/RefArrayOf.c	2004-10-25 17:03:22 +0200
+@@ -92,6 +92,8 @@
+ #include <xercesc/util/RefArrayOf.hpp>
+ #endif
+ 
++#include <xercesc/framework/MemoryManager.hpp>
++
+ XERCES_CPP_NAMESPACE_BEGIN
+ 
+ // ---------------------------------------------------------------------------

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20040207
+Release:      20041025
 
 #   package options
 %option       with_pth           no
