@@ -45,6 +45,7 @@ Release:      20050306
 %option       with_cvs2svn  no
 %option       with_svn2cvs  no
 %option       with_perl     no
+%option       with_python   no
 
 #   list of sources
 Source0:      http://subversion.tigris.org/tarballs/subversion-%{V_dist}.tar.gz
@@ -68,9 +69,16 @@ PreReq:       rcs, python
 BuildPreReq:  perl
 PreReq:       perl, perl-xml, cvs, rcs
 %endif
+%if "%{with_perl}" == "yes" || "%{with_python}" == "yes"
+BuildPreReq:  swig
+%endif
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl, swig
+BuildPreReq:  perl
 PreReq:       perl
+%endif
+%if "%{with_python}" == "yes"
+BuildPreReq:  python, swig
+PreReq:       python
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -110,6 +118,12 @@ AutoReqProv:  no
         -e 's;/etc/subversion;%{l_prefix}/etc/subversion;g' \
         subversion/libsvn_subr/config_impl.h \
         subversion/libsvn_subr/config_file.c
+%if "%{with_perl}" == "yes"
+    bindings="${bindings}${bindings+,}perl"
+%endif
+%if "%{with_python}" == "yes"
+    bindings="${bindings}${bindings+,}python"
+%endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags libxml2 .}" \
@@ -120,9 +134,9 @@ AutoReqProv:  no
         --with-neon=%{l_prefix} \
         --with-zlib \
         --enable-static \
-%if "%{with_perl}" == "yes"
+%if "%{with_perl}" == "yes" || "%{with_python}" == "yes"
         --with-swig=%{l_prefix}/bin/swig-old \
-        --enable-swig-bindings=perl \
+        --enable-swig-bindings="$bindings" \
 %endif
         --disable-nls \
         --disable-shared \
@@ -133,7 +147,12 @@ AutoReqProv:  no
 %if "%{with_perl}" == "yes"
     ( cd apr;      ln -s .libs/libapr-0.a .     ) || exit $?
     ( cd apr-util; ln -s .libs/libaprutil-0.a . ) || exit $?
+    %{l_shtool} mkdir -f -p -m 755 \
+        subversion/bindings/swig/perl/native/blib/arch/auto/SVN/{_Client,_Delta,_Fs,_Ra,_Repos,_Wc}
     %{l_make} %{l_mflags} swig-pl
+%endif
+%if "%{with_python}" == "yes"
+    %{l_make} %{l_mflags} swig-py
 %endif
 
 %install
@@ -142,6 +161,9 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 %if "%{with_perl}" == "yes"
     %{l_make} %{l_mflags} install-swig-pl DESTDIR=$RPM_BUILD_ROOT
+%endif
+%if "%{with_python}" == "yes"
+    %{l_make} %{l_mflags} install-swig-py DESTDIR=$RPM_BUILD_ROOT
 %endif
 
     #   strip down installation
