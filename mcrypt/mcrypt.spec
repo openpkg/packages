@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
-Version:      2.6.3
-Release:      20030115
+Version:      2.6.4
+Release:      20030222
 
 #   list of sources
 Source0:      ftp://mcrypt.hellug.gr/pub/crypto/mcrypt/mcrypt-%{version}.tar.gz
