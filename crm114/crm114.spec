@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist 2003-06-23-alpha
-%define       V_opkg 20030623
+%define       V_dist 2003-07-01-alpha
+%define       V_opkg 20030701
 
 #   package information
 Name:         crm114
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030629
+Release:      20030701
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.tar.gz
