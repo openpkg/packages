@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_release}
-Release:      20030103
+Release:      20030604
 
 #   package options
 %option       with_beta  yes
@@ -69,10 +69,10 @@ AutoReqProv:  no
     %setup0 -q -c -n bison-%{V_release}
 %if "%{with_beta}" == "yes"
     %setup1 -q -T -D -a 1
-%endif
     ( cd bison-%{V_beta}
       %patch -p0
     )
+%endif
 
 %build
     ( cd bison-%{V_release}
