@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      3.2.3
-Release:      20030427
+Release:      20030430
 
 #   package options
 %option       with_cxx       yes
@@ -45,7 +45,7 @@ Release:      20030427
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
 Patch0:       gcc.patch
-Patch1:       http://web.inter.nl.net/hcc/Haj.Ten.Brugge/bounds-checking-gcc-%{version}-1.00.patch.bz2
+Patch1:       http://web.inter.nl.net/hcc/Haj.Ten.Brugge/bounds-checking-gcc-%{version}-1.01.patch.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,9 +68,6 @@ AutoReqProv:  no
     %patch0 -p0
 %if "%{with_bounds}" == "yes"
     %patch1 -p1
-    %{l_shtool} subst -v -s \
-        -e 's; $(libsubdir); $(DESTDIR)$(libsubdir);g' \
-        gcc/Makefile.in
 %endif
     %{l_shtool} subst -v -s \
         -e "s;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g" \
