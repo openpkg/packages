@@ -29,11 +29,11 @@ Summary:      Abtract Syntax Tree Compiler Compiler
 URL:          http://www.southern-storm.com.au/treecc.html
 Vendor:       Southern Storm Software
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
 Version:      0.1.2
-Release:      20020627
+Release:      20020821
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/treecc-%{version}.tar.gz

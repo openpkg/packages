@@ -29,11 +29,11 @@ Summary:      Purdue Compiler-Compiler Tool Set
 URL:          http://www.polhode.com/pccts.html
 Vendor:       Terence J. Parr
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.33mr33
-Release:      20020716
+Release:      20020821
 
 #   list of sources
 Source0:      http://www.polhode.com/pccts133mr.zip

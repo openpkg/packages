@@ -29,11 +29,11 @@ Summary:      Parser Generator for ECLR-attributed grammars
 URL:          http://www.is.titech.ac.jp/~sassa/lab/rie-e.html
 Vendor:       M. Sassa
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      GPL
 Version:      1.0.6
-Release:      20020717
+Release:      20020821
 
 #   list of sources
 Source0:      ftp://ftp.is.titech.ac.jp/pub/Rie/rie-%{version}.tar.gz

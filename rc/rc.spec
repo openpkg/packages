@@ -29,11 +29,11 @@ Summary:      The Plan9 Shell
 URL:          http://www.star.le.ac.uk/~tjg/rc/
 Vendor:       Byron Rakitzis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.7
-Release:      20020621
+Release:      20020821
 
 #   list of sources
 Source0:      http://www.star.le.ac.uk/~tjg/rc/release/rc-%{version}.tar.gz
