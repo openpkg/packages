@@ -26,21 +26,21 @@
 #   package information
 Name:         portsentry
 Summary:      Port Scanning Detection Daemon
-URL:          http://www.psionic.com/products/portsentry.html
+URL:          http://sourceforge.net/projects/sentrytools/
 Vendor:       Psionic Software, Inc
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        BASE
 Group:        Security
 License:      Open Source
-Version:      1.1
-Release:      20040602
+Version:      1.2
+Release:      20040705
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://www.psionic.com/downloads/portsentry-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sentrytools/portsentry-%{version}.tar.gz
 Source1:      rc.portsentry
 Source2:      fsl.portsentry
 Patch0:       portsentry.patch
@@ -64,19 +64,14 @@ AutoReqProv:  no
 
 %track
     prog portsentry = {
-        disabled
-        comment   = "rse: download URL not browsable, no other working possibility"
         version   = %{version}
-        url       = http://www.psionic.com/products/portsentry.html
-        regex     = ??
+        url       = http://prdownloads.sourceforge.net/sentrytools/
+        regex     = portsentry-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n portsentry_beta
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;portsentry_util.c$;portsentry_util.c $(LIBS);' \
-        Makefile
 
 %build
     %{l_shtool} subst \
