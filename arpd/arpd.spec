@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20031007
+Release:      20040124
 
 #   package options
 %option       with_fsl  yes
@@ -47,7 +47,7 @@ Patch0:       arpd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, libdnet, libpcap, libevent
+BuildPreReq:  OpenPKG, openpkg >= 20030718, libdnet, libpcap, libevent, gcc
 PreReq:       OpenPKG, openpkg >= 20030718, libdnet, libpcap, libevent
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
@@ -82,7 +82,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="%{l_fsl_libs}" \
+    LIBS="%{l_fsl_libs} -lpcap" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-libdnet=%{l_prefix} \
