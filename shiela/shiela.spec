@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        SCM
 License:      GPL
-Version:      1.1.3
-Release:      20040627
+Version:      1.1.4
+Release:      20040702
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz
