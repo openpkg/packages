@@ -40,7 +40,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030202
+Release:      20030203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dispatch}.tar.gz
@@ -53,6 +53,7 @@ Source6:      rtcleanup
 Source7:      rtupgrade
 Source8:      rtapachectl
 Source9:      rt-mailgate.c
+Source10:     rtapache.conf
 
 #   build information
 Prefix:       %{l_prefix}
