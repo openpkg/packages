@@ -2,6 +2,7 @@
 2003
 ====
 
+20031028 remove problematic INCPATH stuff in RPM configure which picks up external stuff
 20031028 upgrade to latest OSSP platform script for Darwin 6.6 and Solaris 10 support
 20031027 port RPM to OpenDarwin 6.6.2
 20031027 try to cleanup glob(3) replacement hacks in RPM
