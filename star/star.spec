@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major  1.5
-%define       V_minor  a47
+%define       V_minor  a49
 
 #   package information
 Name:         star
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040908
+Release:      20041001
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/star/alpha/star-%{version}.tar.bz2
