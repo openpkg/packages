@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
-Version:      0.20.4
-Release:      20030717
+Version:      0.20.5
+Release:      20030924
 
 #   list of sources
-Source0:      http://xml.apache.org/dist/fop/fop-%{version}-bin.tar.gz
+Source0:      ftp://ftp.apache.de/pub/apache/xml/fop/fop-%{version}-bin.tar.gz
 Source1:      fop.sh
 
 #   build information
