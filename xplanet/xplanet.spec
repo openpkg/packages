@@ -33,18 +33,19 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      0.94
-Release:      20030715
+Release:      20031023
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/xplanet/xplanet-nomap-%{version}.tar.gz
+Source1:      http://www.zewall.com/globe/earthmap2k.jpg
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, gcc
 PreReq:       OpenPKG, openpkg >= 20030708, X11
-BuildPreReq:  freetype, jpeg, png, tiff
-PreReq:       freetype, jpeg, png, tiff
+BuildPreReq:  freetype, jpeg, png, tiff, zlib
+PreReq:       freetype, jpeg, png, tiff, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,17 +55,14 @@ AutoReqProv:  no
     rectangular projections can be shown. The other planets and some
     satellites may also be displayed.
 
-    One can retrieve suitable maps e.g. at ...
-    o http://www.radcyberzine.com/xglobe/
-    o http://www.vterrain.org/Imagery/whole_earth.html
-    o http://gw.marketingden.com/planets/planets.html
-    Take a look at the xplanet home page for more details.
-
 %prep
     %setup -q
     %{l_shtool} subst \
         -e 's;ctime(\(&current_time.tv_sec\));ctime((time_t *) \1);' \
         xplanetbg.cc
+    %{l_shtool} subst \
+        -e 's;-ltiff -lm;-ltiff -ljpeg -lz -lm;' \
+        configure
 
 %build
     CC="%{l_cc}" \
@@ -97,6 +95,9 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags}  install prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE earthmap2k.jpg} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/xplanet/images/earth.jpg
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/tkxplanet
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/tzcoord.pl
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/tkxplanet.1
