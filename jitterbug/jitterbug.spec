@@ -33,10 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      1.6.2.3
-Release:      20030721
+Release:      20030722
 
 #   list of sources
-Source0:      ossp-jitterbug-%{version}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/DST/jitterbug/ossp-jitterbug-%{version}.tar.gz
 Source1:      config.tar
 
 #   build information

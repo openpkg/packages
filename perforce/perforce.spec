@@ -36,7 +36,7 @@ Version:      2003.1
 Release:      20030722
 
 #   list of sources
-Source0:      perforce-%{version}.tar.bz2
+Source0:      ftp://ftp.openpkg.org/sources/DST/perforce/perforce-%{version}.tar.bz2
 Source1:      ftp://ftp.perforce.com/perforce/utils/c4/c4.tar.gz
 Source2:      http://www.perforce.com/perforce/doc.021/man/p4.1
 Source3:      http://www.perforce.com/perforce/doc.021/man/p4d.1

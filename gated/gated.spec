@@ -44,7 +44,7 @@ Release:      20030722
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      gated-%{V_minus}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/DST/gated/gated-%{V_minus}.tar.gz
 Source1:      gated.8
 Source2:      gdc.8
 Source3:      rc.gated

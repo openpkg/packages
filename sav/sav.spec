@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      Commercial/Free-Trail
 Version:      %{V_full}
-Release:      20030717
+Release:      20030722
 
 #   list of sources
 Source0:      http://www.sophos.com/downloads/ide/%{V_short}_ides.zip
@@ -45,7 +45,7 @@ Source1:      http://downloads.sophos.com/dp/full/freebsd.elf.tar.Z
 Source2:      http://downloads.sophos.com/dp/full/linux.intel.libc6.tar.Z
 Source3:      http://downloads.sophos.com/dp/full/solaris.sparc.tar.Z
 Source4:      sweep.sh
-Source5:      freebsd.libc.so.3
+Source5:      ftp://ftp.openpkg.org/sources/DST/sav/freebsd.libc.so.3
 %NoSource     0
 %NoSource     1
 %NoSource     2

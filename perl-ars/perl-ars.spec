@@ -38,16 +38,16 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
-Version:      20030513
-Release:      20030513
+Version:      20030722
+Release:      20030722
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ARS/ARSperl-%{V_arsperl}.tgz
 Source1:      http://www.cpan.org/modules/by-module/Array/Array-RefElem-%{V_array_refelem}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Data/Data-DumpXML-%{V_data_dumpxml}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Remedy/Remedy-ARSTools-%{V_remedy_arstools}.tar.gz
-Source4:      ars-c-api-sol.tar.gz
-Source5:      ars-c-api-lnx.tar.gz
+Source4:      ftp://ftp.openpkg.org/sources/DST/perl-ars/ars-c-api-sol.tar.gz
+Source5:      ftp://ftp.openpkg.org/sources/DST/perl-ars/ars-c-api-lnx.tar.gz
 %NoSource     4
 %NoSource     5
 

@@ -33,10 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      BSD
 Version:      1.7
-Release:      20030717
+Release:      20030722
 
 #   list of sources
-Source0:      sgmlfmt-%{version}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/DST/sgmlfmt/sgmlfmt-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
