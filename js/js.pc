@@ -1,0 +1,10 @@
+prefix=@l_prefix@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include/js
+
+Name: js
+Description: JavaScript (JS) Library
+Version: @version@
+Libs: -L${libdir} -ljs -ljsfdlibm -lm
+Cflags: -I${includedir}
