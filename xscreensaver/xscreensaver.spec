@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      4.14
-Release:      20031128
+Release:      20040124
 
 #   package options
 %option       with_pam  no
@@ -44,7 +44,7 @@ Source0:      http://www.jwz.org/xscreensaver/xscreensaver-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, openssl, make
 PreReq:       OpenPKG, openpkg >= 20030103, X11
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
