@@ -29,11 +29,11 @@ Summary:      Graphical Internet Communication Frontend
 URL:          http://www.mozilla.org/
 Vendor:       The Mozilla Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      MPL
 Version:      1.5.1
-Release:      20031217
+Release:      20031221
 
 #   package options
 %option       with_optimize   yes
