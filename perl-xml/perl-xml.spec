@@ -34,7 +34,7 @@
 %define       V_xml_dom                 1.43
 %define       V_xml_dtdparser           1.7
 %define       V_xml_easyobj             1.12
-%define       V_xml_gdome               0.85
+%define       V_xml_gdome               0.86
 %define       V_xml_libxml              1.57
 %define       V_xml_libxml_common       0.13
 %define       V_xml_libxml_iterator     1.00
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040319
+Release:      20040331
 
 #   package options
 %option       with_libxml            no
