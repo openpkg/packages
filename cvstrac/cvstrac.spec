@@ -33,16 +33,17 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      1.1.2
-Release:      20030219
+Release:      20030706
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/cvstrac/cvstrac-%{version}.tar.gz
 Source1:      cvstrac.cgi
+Patch0:       cvstrac.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020416, make, gcc, sqlite
+BuildPreReq:  OpenPKG, openpkg >= 20020416, make, gcc, sqlite >= 2.8.4
 PreReq:       OpenPKG, openpkg >= 20020416, cvs, rcs
 AutoReq:      no
 AutoReqProv:  no
@@ -55,6 +56,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     libs="-lsqlite -lcrypt"
@@ -63,9 +65,9 @@ AutoReqProv:  no
     esac
     %{l_make} %{l_mflags} -f main.mk \
         SRCDIR=`pwd` \
-        BCC="%{l_cc} %{l_cflags -O} -I%{l_prefix}/include" \
-        TCC="%{l_cc} %{l_cflags -O} -I%{l_prefix}/include" \
-        LIBSQLITE="-L%{l_prefix}/lib $libs" \
+        BCC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
+        TCC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
+        LIBSQLITE="%{l_ldflags} $libs" \
         E=""
 
 %install
