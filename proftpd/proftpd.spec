@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.6
-Release:      20020904
+Release:      20020916
 
 #   list of sources
 Source0:      ftp://ftp.proftpd.net/distrib/source/proftpd-%{version}.tar.bz2
@@ -75,7 +75,8 @@ AutoReqProv:  no
     list of some of the sites ProFTPD powers -- many of them handling large
     volumes of traffic on a daily basis.
 
-    Options: with_pam=%{with_pam}
+    Options: 
+    --define 'with_pam %{with_pam}'
 
 %prep
     %setup -q
@@ -168,7 +169,7 @@ AutoReqProv:  no
 %if "%{with_pam}" == "yes"
     #   add PAM configuration entry
     if [ $1 -eq 1 ]; then
-        $RPM_INSTALL_PREFIX/sbin/pamtool -a -s -n "proftpd"
+        $RPM_INSTALL_PREFIX/sbin/pamtool --add --smart --name=proftpd
     fi
 %endif
 
@@ -176,7 +177,7 @@ AutoReqProv:  no
 %if "%{with_pam}" == "yes"
     #   remove PAM configuration entry
     if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/sbin/pamtool -r -s -n "proftpd"
+        $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=proftpd
     fi
 %endif
     if [ $1 -eq 0 ]; then

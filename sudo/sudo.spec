@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      1.6.6
-Release:      20020828
+Release:      20020916
 
 #   list of sources
 Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz
@@ -60,7 +60,8 @@ AutoReqProv:  no
     users (or groups of users) the ability to run some (or all) commands
     as root or another user while logging the commands and arguments.
 
-    Options: with_pam=%{with_pam}
+    Options: 
+    --define 'with_pam %{with_pam}'
 
 %prep
     %setup -q
@@ -123,7 +124,7 @@ AutoReqProv:  no
 %if "%{with_pam}" == "yes"
     #   add PAM configuration entry
     if [ $1 -eq 1 ]; then
-        $RPM_INSTALL_PREFIX/sbin/pamtool -a -s -n "sudo"
+        $RPM_INSTALL_PREFIX/sbin/pamtool --add --smart --name=sudo
     fi
 %endif
 
@@ -131,7 +132,7 @@ AutoReqProv:  no
 %if "%{with_pam}" == "yes"
     #   remove PAM configuration entry
     if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/sbin/pamtool -r -s -n "sudo"
+        $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=sudo
     fi
 %endif
 

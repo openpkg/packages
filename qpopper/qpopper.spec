@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      4.0.4
-Release:      20020911
+Release:      20020916
 
 #   list of sources
 Source0:      ftp://ftp.qualcomm.com/eudora/servers/unix/popper/qpopper%{version}.tar.gz
@@ -62,7 +62,8 @@ Provides:     POP
 %description
     Qualcom Popper is a full-featured POP3 daemon.
 
-    Options: with_pam=%{with_pam}
+    Options: 
+    --define 'with_pam %{with_pam}'
 
 %prep
     %setup0 -q -c
@@ -151,7 +152,7 @@ Provides:     POP
 %if "%{with_pam}" == "yes"
     #   add PAM configuration entry
     if [ $1 -eq 1 ]; then
-        $RPM_INSTALL_PREFIX/sbin/pamtool -a -s -n "qpopper"
+        $RPM_INSTALL_PREFIX/sbin/pamtool --add --smart --name=qpopper
     fi
 %endif
 
@@ -159,7 +160,7 @@ Provides:     POP
 %if "%{with_pam}" == "yes"
     #   remove PAM configuration entry
     if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/sbin/pamtool -r -s -n "qpopper"
+        $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=qpopper
     fi
 %endif
 

@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.5
-Release:      20020810
+Release:      20020916
 
 #   list of sources
 Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.bz2
@@ -61,6 +61,9 @@ AutoReqProv:  no
 %description
     Samba is an open source software suite that provides seamless file
     and print services to SMB/CIFS clients.
+
+    Options:
+    --define 'with_pam %{with_pam}'
 
 %prep
     %setup -q
@@ -155,7 +158,7 @@ AutoReqProv:  no
 %if "%{with_pam}" == "yes"
     #   add PAM configuration entry
     if [ $1 -eq 1 ]; then
-        $RPM_INSTALL_PREFIX/sbin/pamtool -a -s -n "smbd"
+        $RPM_INSTALL_PREFIX/sbin/pamtool --add --smart --name=smbd
     fi
 %endif
 
@@ -163,7 +166,7 @@ AutoReqProv:  no
 %if "%{with_pam}" == "yes"
     #   remove PAM configuration entry
     if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/sbin/pamtool -r -s -n "smbd"
+        $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=smbd
     fi
 %endif
 
