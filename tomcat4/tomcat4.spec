@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      4.1.18
-Release:      20030108
+Release:      20030120
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat-4.0/release/v%{version}/bin/jakarta-tomcat-%{version}.tar.gz
@@ -81,18 +81,27 @@ Conflicts:    tomcat
     mv $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/conf \
        $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/conf
 
-    #   provide symlink for ${jkHome}/work and ${jkHome}/conf
+    #   move ${jkHome}/webapps to var
+    mv $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/webapps \
+       $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/webapps
+
+    #   provide symlink for ${jkHome}/{work,conf,webapps}
     ln -s \
         %{l_prefix}/var/tomcat/work \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/work
     ln -s \
         %{l_prefix}/var/tomcat/conf \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/conf
+    ln -s \
+        %{l_prefix}/var/tomcat/webapps \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/webapps
 
     #   patch paths for logs and temp
-    %{l_shtool} subst \
+    %{l_shtool} -d subst \
         -e 's;directory="logs";directory="%{l_prefix}/var/tomcat/log";' \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/conf/server.xml
+        -e '13,$s;^<!--.*;;' \
+        -e '13,$s;^-->;;' \
+        $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/conf/server.xml
     %{l_shtool} subst \
         -e 's;"$CATALINA_BASE"/temp;%{l_prefix}/var/tomcat/temp;' \
         -e 's;"$CATALINA_BASE"/logs;%{l_prefix}/var/tomcat/log;' \
