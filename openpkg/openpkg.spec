@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20020807
-%define       R_openpkg 20020807
+%define       V_openpkg 20020808
+%define       R_openpkg 20020808
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -300,22 +300,12 @@ Provides:     OpenPKG
     ${l_gzip} -dc `SOURCE bash-%{V_bash}.tar.gz`   | ${l_tar} xf -
 
     #   update config.guess/config.sub
-    cp `SOURCE config.guess` rpm-%{V_rpm}/
-    cp `SOURCE config.sub`   rpm-%{V_rpm}/
-    cp `SOURCE config.guess` rpm-%{V_rpm}/popt/
-    cp `SOURCE config.sub`   rpm-%{V_rpm}/popt/
-    cp `SOURCE config.guess` db-%{V_db}/dist/
-    cp `SOURCE config.sub`   db-%{V_db}/dist/
-    cp `SOURCE config.guess` curl-%{V_curl}/
-    cp `SOURCE config.sub`   curl-%{V_curl}/
-    cp `SOURCE config.guess` make-%{V_make}/
-    cp `SOURCE config.sub`   make-%{V_make}/
-    cp `SOURCE config.guess` patch-%{V_patch}/
-    cp `SOURCE config.sub`   patch-%{V_patch}/
-    cp `SOURCE config.guess` tar-%{V_tar}/
-    cp `SOURCE config.sub`   tar-%{V_tar}/
-    cp `SOURCE config.guess` bash-%{V_bash}/support/
-    cp `SOURCE config.sub`   bash-%{V_bash}/support/
+    for dir in rpm-%{V_rpm} rpm-%{V_rpm}/popt db-%{V_db}/dist \
+               curl-%{V_curl} make-%{V_make} patch-%{V_patch} tar-%{V_tar} bash-%{V_bash}/support; do
+        chmod u+w $dir/config.guess $dir/config.sub >/dev/null 2>&1 || true
+        cp `SOURCE config.guess` $dir/
+        cp `SOURCE config.sub`   $dir/
+    done
 
     #   bootstrap GNU make tool
     ( cd make-%{V_make}
