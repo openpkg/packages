@@ -3,6 +3,9 @@
 ##  rc.vim -- Run-Commands
 ##
 
+%config
+    vim_enable="$openpkg_rc_def"
+
 %env
     if opServiceEnabled vim; then
         EDITOR="@l_prefix@/bin/vim"
