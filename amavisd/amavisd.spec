@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040423
+Release:      20040429
 
 #   package options
 %option       with_milter no
@@ -86,7 +86,7 @@ AutoReqProv:  no
         -e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
         -e 's;/var/virusmails;%{l_prefix}/var/amavisd/virusmails;g' \
         -e 's;/usr/bin/sendmail;%{l_prefix}/sbin/sendmail;g' \
-        -e 's; -C/etc/sendmail.orig.cf ;;g' \
+        -e 's; -C/etc/sendmail\.orig\.cf;;g' \
         -e 's;/usr/bin/exim;%{l_prefix}/bin/exim;g' \
         -e 's;/usr/local/sbin;%{l_prefix}/sbin;g' \
         -e 's;/usr/local/bin;%{l_prefix}/bin;g' \
@@ -113,7 +113,7 @@ AutoReqProv:  no
         --with-sendmail="%{l_prefix}/sbin/sendmail" \
         --with-runtime-dir="%{l_prefix}/var/amavisd" \
         --with-sockname="%{l_prefix}/var/amavisd/amavisd.sock" \
-        --with-user="@l_rusr@" \
+        --with-user="%{l_rusr}" \
         --with-milterinc="%{l_prefix}/include/libmilter" \
         --with-milterlib="%{l_prefix}/lib"
 %endif

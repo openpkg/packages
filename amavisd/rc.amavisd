@@ -19,7 +19,7 @@
         [ -f $amavisd_pidfile ] && kill -$1 `cat $amavisd_pidfile`
     }
 
-%status -u @l_susr@ -o
+%status -u @l_rusr@ -o
     amavisd_usable="unknown"
     amavisd_active="no"
     rcService amavisd enable yes && \
@@ -28,30 +28,30 @@
     echo "amavisd_usable=\"$amavisd_usable\""
     echo "amavisd_active=\"$amavisd_active\""
 
-%start -u @l_susr@
+%start -u @l_rusr@
     rcService amavisd enable yes || exit 0
     rcService amavisd active yes && exit 0
     @l_prefix@/sbin/amavisd -c $amavisd_cfgfile
 
-%stop -u @l_susr@
+%stop -u @l_rusr@
     rcService amavisd enable yes || exit 0
     rcService amavisd active no && exit 0
     @l_prefix@/sbin/amavisd -c $amavisd_cfgfile stop
 
-%restart -u @l_susr@
+%restart -u @l_rusr@
     rcService amavisd enable yes || exit 0
     rcService amavisd active no && exit 0
     rc amavisd stop
     sleep 2
     rc amavisd start
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     rcService amavisd enable yes || exit 0
 
     #   rotate summary logfile
     shtool rotate -f \
         -n ${amavisd_log_numfiles} -s 0 \
-        -z ${amavisd_log_complevel} -m 640 -o @l_susr@ -g @l_rgrp@ \
+        -z ${amavisd_log_complevel} -m 640 \
         @l_prefix@/var/amavisd/amavisd.sum
 
     #   generate summary logfile
@@ -66,7 +66,7 @@
     #   rotate logfile
     shtool rotate -f \
         -n ${amavisd_log_numfiles} -s ${amavisd_log_minsize} -d \
-        -z ${amavisd_log_complevel} -m 640 -o @l_susr@ -g @l_rgrp@ \
+        -z ${amavisd_log_complevel} -m 640 \
         -P "${amavisd_log_prolog}" \
         -E "${amavisd_log_epilog} && rc amavisd restart" \
         @l_prefix@/var/amavisd/amavisd.log
