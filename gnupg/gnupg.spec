@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Cryptography
 License:      GPL
-Version:      1.2.6
-Release:      20040826
+Version:      1.4.0
+Release:      20041216
 
 #   package options
 %option       with_idea  no
@@ -46,8 +46,8 @@ Source1:      ftp://ftp.gnupg.dk/pub/contrib-dk/idea.c.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib, make
-PreReq:       OpenPKG, openpkg >= 20040130, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib, bzip2, make
+PreReq:       OpenPKG, openpkg >= 20040130, zlib, bzip2
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -75,12 +75,20 @@ AutoReqProv:  no
 %endif
 
 %build
+    LIBS=""
+    echo "int main(int argc, char *argv[]) { return 0; }" >dummy.c
+    for lib in termcap termlib curses ncurses; do
+        rc=0; %{l_cc} -o dummy dummy.c -l$lib >/dev/null 2>&1 || rc=1
+        if [ $rc -eq 0 ]; then LIBS="-l$lib"; break; fi
+    done
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="$LIBS" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-zlib=%{l_prefix} \
+        --with-bzip2=%{l_prefix} \
         --with-included-gettext \
         --disable-mailto \
         --disable-exec \
