@@ -1,6 +1,6 @@
 ;
 ;   db.root -- BIND "hint" file
-;   [automatically created on Wed Jan 17 10:27:26 CET 2001 by db.root.sh]
+;   [automatically created on Tue Mar  4 12:52:28 CET 2003 by db.root.sh]
 ;
 ;   Notice: Although this file officially is only used to initially load
 ;   the cache of the BIND nameserver, it is actually used to specify the
@@ -29,7 +29,7 @@ F.ROOT-SERVERS.NET.  99999999  IN  A   192.5.5.241
 G.ROOT-SERVERS.NET.  99999999  IN  A   192.112.36.4
 H.ROOT-SERVERS.NET.  99999999  IN  A   128.63.2.53
 I.ROOT-SERVERS.NET.  99999999  IN  A   192.36.148.17
-J.ROOT-SERVERS.NET.  99999999  IN  A   198.41.0.10
+J.ROOT-SERVERS.NET.  99999999  IN  A   192.58.128.30
 K.ROOT-SERVERS.NET.  99999999  IN  A   193.0.14.129
 L.ROOT-SERVERS.NET.  99999999  IN  A   198.32.64.12
 M.ROOT-SERVERS.NET.  99999999  IN  A   202.12.27.33
