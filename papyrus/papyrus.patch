@@ -42,8 +42,8 @@ Index: equation/lexer.l
 Index: backend/Makefile.in
 --- backend/Makefile.in.orig	2004-06-08 20:40:27 +0200
 +++ backend/Makefile.in	2004-06-08 20:44:47 +0200
-@@ -172,7 +172,7 @@
- 
+@@ -176,7 +176,7 @@
+         linkchecker-%{V_linkchecker}/linkcheck/HtmlParser/htmllex.c
  papyrus_backend_SOURCES = backend.c $(libpapyrus_backend_la_SOURCES)
  papyrus_backend_LDFLAGS = -rdynamic @LDFLAGS@ @GLIB_CFLAGS@
 -papyrus_backend_LDADD = -ldl \
@@ -54,7 +54,7 @@ Index: backend/Makefile.in
 Index: backend/convert.c
 --- backend/convert.c.orig	2004-06-08 12:59:25 +0200
 +++ backend/convert.c	2004-06-08 20:42:33 +0200
-@@ -315,6 +315,9 @@
+@@ -333,6 +333,9 @@
  	xmlNodePtr child;
  	char *old, *eq_str = NULL;
  	char *data;
