@@ -91,6 +91,7 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} $cppflags" \
     CXXFLAGS="%{l_cxxflags -O} $cppflags" \
+    CPPFLAGS="$cppflags" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --cache-file=./config.cache \
