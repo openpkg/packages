@@ -94,8 +94,8 @@ Release:      20040212
 %option       with_mod_access_referer   no
 %option       with_mod_roaming          no
 %option       with_mod_relocate         no
-%option       with_mod_security         yes
-%option       with_mod_dosevasive       yes
+%option       with_mod_security         no
+%option       with_mod_dosevasive       no
 
 #   package options (optional PHP4 specific settings; requires "with_mod_php")
 %option       with_mod_php_calendar     no
