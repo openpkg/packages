@@ -54,6 +54,8 @@ if [ ".$root" = ".-s" ]; then
     tmpdir="/tmp/openpkg.boot.$$"
     if [ -d ../PKG ]; then
        pkgdir=../PKG
+    elif [ -d ../../PKG/BIN ]; then
+       pkgdir=../../PKG/BIN
     elif [ -d ../../PKG ]; then
        pkgdir=../../PKG
     elif [ -d ../../ftp/current/SRC ]; then
