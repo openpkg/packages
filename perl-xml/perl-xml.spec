@@ -43,6 +43,17 @@
 %define       V_soap_lite_smartproxy 0.11
 %define       V_soap_payload         1.02
 
+#   package options
+%ifndef       with_libxml
+%define       with_libxml            no
+%endif
+%ifndef       with_libxslt
+%define       with_libxslt           no
+%endif
+%if "%{with_libxslt}" == "yes" && "%{with_libxml}" == "no" 
+%define       with_libxml            yes
+%endif
+
 #   package information
 Name:         perl-xml
 Summary:      Perl Modules for use with XML
@@ -52,8 +63,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020928
-Release:      20020928
+Version:      20021001
+Release:      20021001
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/XML/XML-Parser-%{V_xml_parser}.tar.gz
@@ -86,8 +97,12 @@ AutoReqProv:  no
 %description
     Perl modules for use with XML:
     - XML::Parser (%{V_xml_parser})
+%if "%{with_libxml}" == "yes"
     - XML::LibXML (%{V_xml_libxml})
+%endif
+%if "%{with_libxslt}" == "yes"
     - XML::LibXSLT (%{V_xml_libxslt})
+%endif
     - XML::Simple (%{V_xml_simple})
     - XML::NamespaceSupport (%{V_xml_namespacesupport})
     - XML::SAX (%{V_xml_sax})
@@ -169,6 +184,7 @@ AutoReqProv:  no
         cd ..
     done
 
+%if "%{with_libxml}" == "yes"
     #   build XML::LibXML
     ( cd XML-LibXML-%{V_xml_libxml}
       $perl Makefile.PL \
@@ -177,7 +193,9 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
       %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
     )
+%endif
 
+%if "%{with_libxslt}" == "yes"
     #   build XML::LibXSLT
     ( cd XML-LibXSLT-%{V_xml_libxslt}
       $perl Makefile.PL \
@@ -186,6 +204,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
       %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
     )
+%endif
 
     #   clean up
     find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
