@@ -108,3 +108,14 @@
  #else
  # include <SDL/SDL.h>
  #endif
+--- src/video_out/libdha/libdha.h.orig       2004-03-29 12:47:54.000000000 +0200
++++ src/video_out/libdha/libdha.h    2004-03-29 12:52:44.000000000 +0200
+@@ -18,6 +18,8 @@
+ 
+ #if defined (__FreeBSD__)
+ # include <inttypes.h>
++#elif  defined (__linux)
++# include <stdint.h>
+ #else
+ # include <sys/types.h>
+ #endif

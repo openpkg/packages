@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040324
+Release:      20040329
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-lib-%{V_dist}.tar.gz
@@ -72,9 +72,6 @@ AutoReqProv:  no
 %prep
     %setup -q -n xine-lib-%{V_dist}
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;<stdint.h>;<sys/types.h>;g' \
-        `find . -name "*.[ch]" -type f -print`
 
 %build
     CC="%{l_cc}" \
