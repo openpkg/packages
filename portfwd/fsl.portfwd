@@ -5,7 +5,7 @@
 ident portfwd/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> portfwd[%P]: "
-    ) 
+    )
     -> {
         debug: file(
             path="@l_prefix@/var/portfwd/portfwd.log",

@@ -5,7 +5,7 @@
 ident (imapd)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
-    ) 
+    )
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/imapd.log",
@@ -17,7 +17,7 @@ ident (imapd)/.+ q{
 ident (pop3d)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
-    ) 
+    )
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/pop3d.log",
@@ -41,7 +41,7 @@ ident (timsieved)/.+ q{
 ident (lmtpd)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
-    ) 
+    )
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/lmtpd.log",
@@ -53,7 +53,7 @@ ident (lmtpd)/.+ q{
 ident (idled)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
-    ) 
+    )
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/idled.log",
@@ -65,7 +65,7 @@ ident (idled)/.+ q{
 ident (notifyd)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
-    ) 
+    )
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/notifyd.log",
@@ -77,7 +77,7 @@ ident (notifyd)/.+ q{
 ident (cyrdeliver)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
-    ) 
+    )
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/cyrdeliver.log",
@@ -89,7 +89,7 @@ ident (cyrdeliver)/.+ q{
 ident (master)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
-    ) 
+    )
     -> {
         debug: file(
             path="@l_prefix@/var/imapd/log/master.log",

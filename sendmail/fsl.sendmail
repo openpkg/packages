@@ -4,12 +4,12 @@
 
 ident (.+)/mail q{
     notice: prefix(
-        prefix="%b %d %H:%M:%S %N $1[%P]: ", 
+        prefix="%b %d %H:%M:%S %N $1[%P]: ",
         timezone=local
     )
     -> file(
-        path="@l_prefix@/var/sendmail/sendmail.log", 
-        append=1, 
+        path="@l_prefix@/var/sendmail/sendmail.log",
+        append=1,
         perm=0644
     )
 };
