@@ -6,9 +6,13 @@
 %config
     rsync_enable="$openpkg_rc_def"
     rsync_flags=""
+    rsync_bind="127.0.0.1"
+    rsync_port="873"
     rsync_nicelevel="10"
-    rsync_log_numfiles="5"
-    rsync_log_minsize="512K"
+    rsync_log_prolog="true"
+    rsync_log_epilog="true"
+    rsync_log_numfiles="10"
+    rsync_log_minsize="1M"
     rsync_log_complevel="9"
 
 %common
@@ -30,29 +34,40 @@
 
 %start -u @l_susr@
     rcService rsync enable yes || exit 0
-    nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags \
+    rcService rsync active yes && exit 0
+    flags="$rsync_flags"
+    echo $flags | grep -- --address >/dev/null
+    if [ $? -ne 0 -a ".$rsync_bind" != . ]; then
+        flags="$flags --address=$rsync_bind"
+    fi
+    echo $flags | grep -- --port >/dev/null
+    if [ $? -ne 0 -a ".$rsync_port" != . ]; then
+        flags="$flags --port=$rsync_port"
+    fi
+    nice -n $rsync_nicelevel @l_prefix@/bin/rsync $flags \
          --daemon --config=$rsync_cfgfile
+    sleep 2
 
 %stop -u @l_susr@
     rcService rsync enable yes || exit 0
+    rcService rsync active no  && exit 0
     rsync_signal TERM
-    #   rsync removes the pidfile itself
-    #   rm -f $rsync_pidfile 2>/dev/null || true
+    sleep 2
 
 %restart -u @l_susr@
     rcService rsync enable yes || exit 0
-    rsync_signal TERM
-    sleep 2
-    nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags \
-         --daemon --config=$rsync_cfgfile
+    rcService rsync active no  && exit 0
+    rc rsync stop start
 
 %daily -u @l_susr@
     rcService rsync enable yes || exit 0
+
+    #   rotate logfile
     shtool rotate -f \
-        -n ${rsync_log_numfiles} -s ${rsync_log_minsize} \
-        -d -z ${rsync_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
-        -E "test -f $rsync_pidfile && kill -TERM \`cat $rsync_pidfile\`; sleep 2; \
-            nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags --daemon --config=$rsync_cfgfile" \
+        -n ${rsync_log_numfiles} -s ${rsync_log_minsize} -d \
+        -z ${rsync_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+        -P "${rsync_log_prolog}" \
+        -E "${rsync_log_epilog} && rc rsync restart" \
         $rsync_logfile
 
 %env
