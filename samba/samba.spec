@@ -23,6 +23,11 @@
 ##  SUCH DAMAGE. 
 ##  
 
+#   package options
+%ifndef       with_pam
+%define       with_pam  no
+%endif
+
 #   package information
 Name:         samba
 Summary:      SMB/CIFS Server
@@ -33,7 +38,7 @@ Distribution: OpenPKG [REL]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.3a
-Release:      20020208
+Release:      20020319
 
 #   list of sources
 Source0:      ftp://ftp.samba.org/pub/samba/samba-%{version}.tar.gz
@@ -46,6 +51,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl
 PreReq:       OpenPKG, openpkg >= 20020206
+%if "%{with_pam}" == "yes"
+BuildPreReq:  PAM
+PreReq:       PAM
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,9 +67,17 @@ AutoReqProv:  no
 
 %build
     ( cd source
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O} -I%{l_prefix}/include -I%{l_prefix}/include/openssl" \
-      LDFLAGS="-L%{l_prefix}/lib" \
+      CC="%{l_cc}"
+      CFLAGS="%{l_cflags -O}"
+      CPPFLAGS="-I%{l_prefix}/include -I%{l_prefix}/include/openssl"
+      LDFLAGS="-L%{l_prefix}/lib"
+%if "%{with_pam}" == "yes"
+      CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`" \
+      LDFLAGS="$LDFLAGS -L`%{l_prefix}/etc/rc --query pam_libdir`" \
+%endif
+      export CC
+      export CFLAGS
+      export LDFLAGS
       ./configure \
           --prefix=%{l_prefix} \
           --localstatedir=%{l_prefix}/var/samba/run \
@@ -71,7 +88,9 @@ AutoReqProv:  no
           --with-swatdir=%{l_prefix}/share/samba \
           --with-codepagedir=%{l_prefix}/share/samba \
           --with-ssl --with-sslinc=%{l_prefix}/include \
+%if "%{with_pam}" == "yes"
           --with-pam \
+%endif
           --with-vfs
       %{l_make} %{l_mflags -O} \
           CONFIGFILE=%{l_prefix}/etc/samba/smb.conf \
@@ -131,4 +150,20 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+%if "%{with_pam}" == "yes"
+    #   add PAM configuration entry
+    if [ $1 -eq 1 ]; then
+        $RPM_INSTALL_PREFIX/sbin/pamtool -a -s -n "smbd"
+    fi
+%endif
+
+%preun
+%if "%{with_pam}" == "yes"
+    #   remove PAM configuration entry
+    if [ $1 -eq 0 ]; then
+        $RPM_INSTALL_PREFIX/sbin/pamtool -r -s -n "smbd"
+    fi
+%endif
 
