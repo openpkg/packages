@@ -1,0 +1,216 @@
+##
+##  amanda.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         amanda
+Summary:      The Advanced Maryland Automatic Network Disk Archiver
+URL:          http://www.amanda.org/
+Vendor:       University of Maryland at College Park
+Packager:     The OpenPKG Project
+Distribution: OpenPKG
+Class:        EVAL
+Group:        System
+License:      BSD-style
+Version:      2.4.4p2
+Release:      20040221
+
+#   package options
+%option       with_server      yes
+%option       with_port_range  yes
+
+#   list of sources
+Source0:      http://osdn.dl.sourceforge.net/amanda/amanda-%{version}.tar.gz
+Source1:      amanda.conf
+Source2:      amanda.disklist
+Source3:      xinetd.amanda
+Source4:      xinetd.amandaidx
+Source5:      xinetd.amidxtape
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20040130, tar, make
+PreReq:       OpenPKG, openpkg >= 20040130, tar, xinetd
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    AMANDA, the Advanced Maryland Automatic Network Disk Archiver, is
+    a backup system that allows the administrator of a LAN to set up a
+    single master backup server to back up multiple hosts to a single
+    large capacity tape drive. AMANDA uses native dump and/or GNU tar
+    facilities and can back up a large number of workstations running
+    multiple versions of Unix.
+
+%track
+    prog amanda = {
+        version   = %{version}
+        url       = http://www.amanda.org/download.php
+        regex     = amanda-(\d+\.[02468]\.\d+(p\d+)?)\.tar\.gz
+    }
+
+%prep
+    %setup -q
+
+    #   patch /etc/amandates problem
+    %{l_shtool} subst -s \
+        -e 's;/etc/amandates;%{l_prefix}/etc/amanda/amandates;g' \
+        client-src/amandates.h
+
+%build
+    #   configure package
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+    LIBS="%{l_fsl_libs}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/amanda \
+        --libexecdir=%{l_prefix}/libexec/amanda \
+        --libdir=%{l_prefix}/lib/amanda \
+        --localstatedir=%{l_prefix}/var/amanda \
+        --includedir=%{l_prefix}/include/amanda \
+        --disable-shared \
+        --with-user=%{l_musr} \
+        --with-group=%{l_mgrp} \
+        --with-configdir=%{l_prefix}/etc/amanda \
+        --with-gnutar=%{l_prefix}/bin/tar \
+        --with-gnutar-listdir=%{l_prefix}/var/amanda/gnutar-lists \
+%if "%{with_port_range}" == "yes"
+        --with-portrange=50000,50040 \
+        --with-udpportrange=890,899 \
+%endif
+%if "%{with_server}" == "yes"
+        --with-server
+%else
+        --without-server
+%endif
+
+    #   build package
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+
+    #   perform standard installation procedure
+    %{l_make} %{l_mflags} install \
+        DESTDIR=$RPM_BUILD_ROOT \
+        BINARY_OWNER="`%{l_shtool} echo -e %u`" \
+        SETUID_GROUP="`%{l_shtool} echo -e %u`"
+
+    #   create additional directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/amanda/gnutar-lists \
+        $RPM_BUILD_ROOT%{l_prefix}/var/amanda/DailySet1 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/xinetd/xinetd.d
+
+    #   create additional server-specific directories
+%if "%{with_server}" == "yes"
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/amanda \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/amanda/DailySet1 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/amanda/dumps \
+        $RPM_BUILD_ROOT%{l_prefix}/var/amanda/DailySet1/curinfo \
+        $RPM_BUILD_ROOT%{l_prefix}/var/amanda/DailySet1/index
+%endif
+
+    #   create empty files (FIXME: path of .amandahosts!!)
+    touch $RPM_BUILD_ROOT%{l_prefix}/.amandahosts
+    touch $RPM_BUILD_ROOT%{l_prefix}/etc/amanda/amandates
+    touch $RPM_BUILD_ROOT%{l_prefix}/lib/amanda/exclude.gtar
+
+    #   install xinetd configuration files
+    %{l_shtool} install -c -m 644 \
+        -e 's;@USER@;%{l_musr};g' \
+        -e 's;@GROUP@;%{l_mgrp};g' \
+        -e 's;@LIBDIR@;%{l_prefix}/libexec/amanda;g' \
+        %{SOURCE xinetd.amanda} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/xinetd/xinetd.d/amanda
+%if "%{with_server}" == "yes"
+    %{l_shtool} install -c -m 644 \
+        -e 's;@USER@;%{l_musr};g' \
+        -e 's;@GROUP@;%{l_mgrp};g' \
+        -e 's;@LIBDIR@;%{l_prefix}/libexec/amanda;g' \
+        %{SOURCE xinetd.amandaidx} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/xinetd/xinetd.d/amandaidx
+    %{l_shtool} install -c -m 644 \
+        -e 's;@USER@;%{l_musr};g' \
+        -e 's;@GROUP@;%{l_mgrp};g' \
+        -e 's;@LIBDIR@;%{l_prefix}/libexec/amanda;g' \
+        %{SOURCE xinetd.amidxtape} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/xinetd/xinetd.d/amidxtape
+%endif
+
+%if "%{with_server}" == "yes"
+    #   install example server configuration
+    %{l_shtool} install -c -m 644 \
+        -e 's;@PREFIX@;%{l_prefix};g' \
+        %{SOURCE amanda.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/amanda/DailySet1/
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE amanda.disklist} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/amanda/DailySet1/disklist
+%endif
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/amanda/DailySet1/*' \
+        '%not %dir %{l_prefix}/etc/xinetd/xinetd.d' \
+        '%config(noreplace) %{l_prefix}/etc/xinetd/xinetd.d/*' \
+        '%attr(660,%{l_musr},%{l_mgrp}) %config(noreplace) %{l_prefix}/.amandahosts' \
+        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/amcheck' \
+        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/dumper' \
+        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/planner' \
+        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/runtar' \
+        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/rundump' \
+        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/calcsize' \
+        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/amanda/killpgrp'
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
+%post
+    if [ $1 = 1 ]; then
+        #   add entries to /etc/services
+        ( echo "amanda    10080/udp # AMANDA"
+          echo "amandaidx 10082/tcp # AMANDA"
+          echo "amidxtape 10083/tcp # AMANDA"
+        ) | $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+            -a -i "$RPM_INSTALL_PREFIX:amanda" /etc/services
+    fi
+    exit 0
+
+%preun
+    if [ $1 = 0 ]; then
+        #   remove entries from /etc/services
+        $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+            -r -i "$RPM_INSTALL_PREFIX:amanda" /etc/services
+    fi
+    exit 0
+

@@ -1,0 +1,15 @@
+# default: off
+#
+# description: Part of the amanda server package
+#
+
+service amidxtape
+{
+	socket_type		= stream
+	protocol		= tcp
+	wait			= no
+	user			= @USER@
+	group			= @GROUP@
+	server			= @LIBDIR@/amidxtaped
+	disable			= yes
+}

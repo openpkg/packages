@@ -1,0 +1,14 @@
+# default: off
+#
+# description: Part of the Amanda server package
+
+service amandaidx
+{
+	socket_type		= stream
+	protocol		= tcp
+	wait			= no
+	user			= @USER@
+	group			= @GROUP@
+	server			= @LIBDIR@/amindexd 
+	disable			= yes
+}

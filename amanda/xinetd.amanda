@@ -1,0 +1,15 @@
+# default: off
+# description:  The client for the Amanda backup system.\
+#               This must be on for systems being backed up\
+#               by Amanda.
+
+service amanda
+{
+	socket_type		= dgram
+	protocol		= udp
+	wait			= yes
+	user			= @USER@
+	group			= @GROUP@
+	server			= @LIBDIR@/amandad 
+	disable			= yes
+}
