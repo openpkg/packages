@@ -27,13 +27,13 @@
 Name:         bochs
 Summary:      IA-32 Emulator
 URL:          http://bochs.sourceforge.net/
-Vendor:       John Doe
+Vendor:       Kevin Lawton
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      LGPL
 Version:      2.0.2
-Release:      20030122
+Release:      20030128
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
