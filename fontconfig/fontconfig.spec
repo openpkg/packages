@@ -29,11 +29,11 @@ Summary:      A library for configuring and customizing font access
 URL:          http://fontconfig.org/
 Vendor:       Keith Packard
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        X11
 License:      GPL
 Version:      2.2.0
-Release:      20030520
+Release:      20030610
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
