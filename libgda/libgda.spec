@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 1.1
+%define       V_minor 99
+
 #   package information
 Name:         libgda
 Summary:      GNU Data Access Library
@@ -33,8 +37,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      GPL/LGPL
-Version:      1.0.4
-Release:      20040706
+Version:      %{V_major}.%{V_minor}
+Release:      20050106
 
 #   package options
 %option       with_sqlite  yes
@@ -43,13 +47,13 @@ Release:      20040706
 %option       with_ldap    no
 
 #   list of sources
-Source0:      ftp://ftp.gnome-db.org/pub/gnome-db/sources/v%{version}/libgda-%{version}.tar.gz
+Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libgda/%{V_major}/libgda-%{version}.tar.gz
 Patch0:       libgda.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libxml, libxslt
 PreReq:       libxml, libxslt
@@ -88,9 +92,9 @@ AutoReqProv:  no
 %track
     prog libgda = {
         version   = %{version}
-        url       = ftp://ftp.gnome-db.org/pub/gnome-db/sources/
-        regex     = (v\d+.[02468]\.\d+)
-        url       = ftp://ftp.gnome-db.org/pub/gnome-db/sources/__NEWVER__/
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/libgda/
+        regex     = (\d+.\d+)
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/libgda/__NEWVER__/
         regex     = libgda-(__VER__)\.tar\.gz
     }
 
@@ -120,11 +124,13 @@ AutoReqProv:  no
         --disable-rebuilds \
         --enable-shared \
         --enable-static
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    %{l_make} %{l_mflags} install \
+        AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
+        mkinstalldirs="%{l_shtool} mkdir -f -p -m 755"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
