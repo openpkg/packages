@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        SGML
 License:      LGPL
-Version:      0.7.3
-Release:      20030130
+Version:      0.7.4
+Release:      20030312
 
 #   list of sources
 Source0:      http://gdome2.cs.unibo.it/tarball/gdome2-%{version}.tar.gz
