@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20040702
+Release:      20040916
 
 #   package options
 %option       with_x11  no
@@ -184,6 +184,7 @@ AutoReqProv:  no
         --without-x11 \
         --without-x11win \
 %endif
+        --without-texinfo \
         --disable-multiplatform \
         --enable-gf \
         --with-system-pnglib \
@@ -245,20 +246,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/*.1
 
     #   cleanup the installation
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/install-info
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/makeinfo
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/texi2dvi
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/texindex
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/info
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/infokey
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/info*
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/texinfo*
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/install-info.1
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/makeinfo.1
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/texi2dvi.1
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/texindex.1
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/info.1
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
