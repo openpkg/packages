@@ -22,11 +22,6 @@
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
 ##  SUCH DAMAGE.
 ##
-# FIXME thl differences between FreeBSD4.7 and FreeBSD5
-# FIXME thl checking for netinet/ip_compat.h... yes vs.  no
-# FIXME thl checking for netinet/ip_fil.h...    yes vs.  no
-# FIXME thl checking for stdint.h...            no  vs. yes
-# FIXME thl lots of defines missing i.e. IP_FW_SETNSRCP, IP_FW_GETNSRCP, IFNAMSIZ
 
 #   package information
 Name:         libdnet
@@ -38,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      MIT-style
 Version:      1.5
-Release:      20020821
+Release:      20030114
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
@@ -64,9 +59,13 @@ AutoReqProv:  no
     touch configure
 
 %build
+    case "%{l_target}" in
+        *-freebsd5* ) echo "ac_cv_header_netinet_ip_fw_h=no" >config.cache
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
