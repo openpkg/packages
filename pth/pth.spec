@@ -33,7 +33,10 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      GPL
 Version:      2.0.0
-Release:      20030217
+Release:      20030506
+
+#   package options
+%option       with_pthread  no
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/pth/pth-%{version}.tar.gz
@@ -62,7 +65,9 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+%if "%{with_pthread}" == "yes"
         --enable-pthread \
+%endif
         --disable-tests \
         --enable-batch \
         --enable-syscall-soft \
