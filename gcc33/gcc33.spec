@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_full         3.3.4
+%define       V_full         3.3.5
 %define       V_comp         33
 %define       V_ssp          3.3.2-3
 
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20040911
+Release:      20041001
 
 #   package options
 %option       with_cxx       yes
