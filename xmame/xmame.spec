@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Games
 License:      GPL
-Version:      0.55.2
+Version:      0.56.1
 Release:      20011201
 
 #   list of sources
