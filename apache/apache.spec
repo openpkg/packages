@@ -53,7 +53,7 @@
 %define       php_pcre             no
 %define       php_ftp              no
 %define       php_java             no
-%define       php_oci8             no # ORACLE 8i (requires $ORACLE_HOME set!)
+%define       php_oci8             no
 
 #   the software versions
 %define       V_apache             1.3.22
