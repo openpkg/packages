@@ -1130,7 +1130,7 @@ Index: configure
 +int
 +main ()
 +{
-+frexpl(1.6, 2);
++frexpl(1.6, 0);
 +  ;
 +  return 0;
 +}
