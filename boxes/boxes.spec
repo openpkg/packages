@@ -54,6 +54,8 @@ AutoReqProv:  no
     in any programming language. With the help of an editor macro or
     mapping, damaged boxes can easily be repaired.
 
+    %options
+
 %prep
     %setup -q
     %{l_shtool} subst -e 's;-traditional;;' src/regexp/Makefile

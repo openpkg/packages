@@ -55,7 +55,7 @@ AutoReqProv:  no
      detection, file/line number reporting, and general logging of
      statistics.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

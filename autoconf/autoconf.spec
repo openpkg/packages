@@ -60,7 +60,7 @@ AutoReqProv:  no
     file that lists the operating system features that the package
     can use, in the form of m4 macro calls.
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c -n autoconf-%{V_latest}

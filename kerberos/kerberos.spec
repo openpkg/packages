@@ -54,7 +54,7 @@ AutoReqProv:  no
     Technology (MIT). Kerberos is available in many commercial products
     as well.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n krb5-%{version}

@@ -54,7 +54,7 @@ AutoReqProv:  no
     to live' field and attempts to elicit an ICMP TIME_EXCEEDED response
     from each gateway along the path to some host.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

@@ -53,7 +53,7 @@ AutoReqProv:  no
     performance and accurate network monitoring. Currently supported
     protocols include SMTP, IMAP, HTTP, TCP, UDP, NNTP, and PING tests.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

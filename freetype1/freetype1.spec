@@ -50,7 +50,7 @@ AutoReqProv:  no
     FreeType is a full-featured rendering library for TrueType Fonts
     (TTF).
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -n freetype-%{version}

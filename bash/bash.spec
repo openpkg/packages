@@ -62,6 +62,8 @@ AutoReqProv:  no
     Bash is intended to be a conformant implementation of the IEEE POSIX Shell
     and Tools specification (IEEE Working Group 1003.2).
 
+    %options
+
 %prep
     %setup -q
     %patch0 -p0

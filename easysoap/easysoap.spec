@@ -52,7 +52,7 @@ AutoReqProv:  no
     implements most of the SOAP specification, and interoperates well
     with many other soap implementations.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n EasySoap++-%{version}

@@ -54,7 +54,7 @@ AutoReqProv:  no
    deleting large messages from your mailbox, or generating automatic
    replies to messages matching certain criteria.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

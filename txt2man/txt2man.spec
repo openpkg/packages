@@ -49,7 +49,7 @@ AutoReqProv:  no
 %description
     Txt2man converts flat ASCII text to man page format.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

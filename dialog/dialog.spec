@@ -57,7 +57,7 @@ AutoReqProv:  no
     is a much-reduced variation of dialog, called lxdialog, which is
     used in Linux kernel configuration.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n dialog-%{V_maj}-%{V_min}

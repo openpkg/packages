@@ -63,7 +63,7 @@ AutoReqProv:  no
     authentication to prevent accidental or malicious protocol attacks
     and some provide automatic server discovery using IP multicast.
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

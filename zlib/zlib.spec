@@ -58,7 +58,7 @@ AutoReqProv:  no
     independent of the input data and can be reduced, if necessary, at
     some cost in compression.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

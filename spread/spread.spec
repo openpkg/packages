@@ -53,7 +53,7 @@ AutoReqProv:  no
     groupware, distributed servers, client-server applications, chat and
     news services, and many other networked enabled tools.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n spread-src-%{version}

@@ -52,7 +52,7 @@ AutoReqProv:  no
     used by individuals for their personal file systems as well as by
     organizations for large data collections.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

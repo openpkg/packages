@@ -51,7 +51,7 @@ AutoReqProv:  no
     provides a DHCP client which supports basic network setup out of the
     box and a DHCP sniffer for diagnostic purposes.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

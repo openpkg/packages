@@ -67,6 +67,8 @@ AutoReqProv:  no
     to run cvsd without any write permissions to any directory on the
     system.
 
+    %options
+
 %prep
     %setup -q
     %patch -p0

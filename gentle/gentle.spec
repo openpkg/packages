@@ -55,7 +55,7 @@ AutoReqProv:  no
     translation, and optimal code selection for microprocessors. Gentle
     provides a uniform framework for all of these tasks.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

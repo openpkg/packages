@@ -54,7 +54,7 @@ AutoReqProv:  no
     occured in your system, when these changes have occured, and who
     was logged into the system at the respective time.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -c samhain-%{version}

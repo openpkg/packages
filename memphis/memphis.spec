@@ -55,7 +55,7 @@ AutoReqProv:  no
     match statements that process these data using tree pattern
     matching.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

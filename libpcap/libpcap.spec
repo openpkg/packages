@@ -53,7 +53,7 @@ AutoReqProv:  no
     BSD packet filter. On systems that don't have BPF, all packets are read
     into user-space and the BPF filters are evaluated in the libpcap library.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

@@ -55,7 +55,7 @@ AutoReqProv:  no
     compression, hence does not require licensing). Both are source and
     binary compatible.
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

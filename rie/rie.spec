@@ -62,7 +62,7 @@ AutoReqProv:  no
      is called ECLR-attributed grammar, where EC stands for equivalence
      class.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

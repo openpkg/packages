@@ -55,7 +55,7 @@ AutoReqProv:  no
     & clients. It takes care of connection initiation and maintainance,
     and the details of various transports.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

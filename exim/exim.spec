@@ -60,7 +60,7 @@ Conflicts:    sendmail, postfix, ssmtp
     installed in place of sendmail, although the configuration of Exim
     is quite different to that of Sendmail.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

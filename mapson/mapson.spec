@@ -52,7 +52,7 @@ AutoReqProv:  no
     installed via the system's .forward mechanism. It prevents UCE by
     verifying the sender through a requested reply.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

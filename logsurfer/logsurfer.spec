@@ -49,7 +49,7 @@ AutoReqProv:  no
 
 %description
 
-    Options: none
+    %options
 
 %prep
     %setup -q

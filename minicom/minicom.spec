@@ -50,7 +50,7 @@ AutoReqProv:  no
 %description
     Minicom is a terminal program for serial line communications.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

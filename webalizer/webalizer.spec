@@ -55,7 +55,7 @@ AutoReqProv:  no
     It produces highly detailed, easily configurable usage reports in
     HTML format, for viewing with a standard web browser.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n webalizer-%{V_real}

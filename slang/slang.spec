@@ -54,7 +54,7 @@ AutoReqProv:  no
     most exciting feature of the library is the slang interpreter that
     may be easily embedded into a program to make it extensible.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

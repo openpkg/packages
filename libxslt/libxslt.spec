@@ -51,7 +51,7 @@ AutoReqProv:  no
     developped for the Gnome project. It provides an XSLT engine for
     transforming XML documents into other (output) markup languages.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

@@ -50,7 +50,7 @@ AutoReqProv:  no
 %description
     TIN is a threaded NNTP and spool based Usenet newsreader.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

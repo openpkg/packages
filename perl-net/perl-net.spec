@@ -111,7 +111,7 @@ AutoReqProv:  no
     - Curl::easy (%{V_curl_easy})
 %endif
 
-    Options: none
+    %options
 
 %prep
     %setup0  -q -c

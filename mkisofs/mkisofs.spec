@@ -54,7 +54,7 @@ AutoReqProv:  no
     with a utility such as cdrecord. It has support for many formats,
     including Rock Ridge, Joliet, and Apple HFS (beta).
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n cdrtools-%{V_cdrtools}

@@ -50,7 +50,7 @@ AutoReqProv:  no
     Expat is an XML 1.0 parser written in C. It aims to be fully
     conforming. It is currently not a validating XML parser.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

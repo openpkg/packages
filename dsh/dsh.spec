@@ -54,7 +54,7 @@ ExclusiveOS:  linux2.2
     Dsh executes command remotely on several different machines at the same
     time.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n dsh

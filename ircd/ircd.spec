@@ -56,7 +56,7 @@ AutoReqProv:  no
     user messages are passed directly to the server for processing and
     relaying to other server sites.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n irc%{version}

@@ -54,7 +54,7 @@ AutoReqProv:  no
     pf, ...), network interface lookup and manipulation, raw IP
     packet and Ethernet frame, and data transmission.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

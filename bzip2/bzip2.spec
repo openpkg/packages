@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
 %define       V_long  1.0.2
 %define       V_short 102
 
@@ -55,6 +56,8 @@ AutoReqProv:  no
     of the best available techniques (the PPM family of statistical
     compressors), whilst being around twice as fast at compression and
     six times faster at decompression.
+
+    %options
 
 %prep
     %setup -q

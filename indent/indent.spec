@@ -52,7 +52,7 @@ AutoReqProv:  no
     amount about the syntax of C, but it also attempts to cope with
     incomplete and misformed syntax.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

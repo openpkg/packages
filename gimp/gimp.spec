@@ -52,7 +52,7 @@ AutoReqProv:  no
     distributed piece of software suitable for such tasks as photo
     retouching, image composition and image authoring.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

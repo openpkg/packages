@@ -54,7 +54,7 @@ AutoReqProv:  no
     implementing the LDAP protocol, and utilities, tools, and sample
     clients.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

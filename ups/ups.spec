@@ -52,7 +52,7 @@ AutoReqProv:  no
     Magnum 3000, Sony NEWS (MIPS), SunOS & Solaris, and Ultrix 3.x,4.2 on
     DECstation), on others it can be built as a front end to GNU gdb.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

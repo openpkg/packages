@@ -55,6 +55,8 @@ AutoReqProv:  no
     CVS tracks revision information, it is often difficult to see what
     changes were committed "atomically" to the repository.
 
+    %options
+
 %prep
     %setup -q
 

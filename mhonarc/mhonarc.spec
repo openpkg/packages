@@ -51,7 +51,7 @@ AutoReqProv:  no
     archiving with index, mail thread linking, etc; plus other capabilities
     including support for MIME and powerful user customization features.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n MHonArc%{version}

@@ -52,7 +52,7 @@ AutoReqProv:  no
     Xalan is an XSLT processor for transforming XML documents into HTML,
     text, or other XML document types.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n xml-xalan

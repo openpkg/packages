@@ -57,7 +57,7 @@ AutoReqProv:  no
     Desktop Protocol (RDP) in order to present the user's NT desktop.
     Unlike Citrix ICA, no server extensions are required.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n rdesktop-%{V_major}

@@ -53,7 +53,7 @@ AutoReqProv:  no
     and audio device. It is used by MPEG playback software, emulators,
     and many popular games.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n SDL-%{version}

@@ -52,7 +52,7 @@ AutoReqProv:  no
     parser generator supporting LL(k>=1) grammars and arbitrary
     lookahead with backtracking.
 
-    Options: none
+    %options
 
 %prep
     %setup -T -c

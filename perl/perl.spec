@@ -54,7 +54,7 @@ AutoReqProv:  no
     language. This is the original implementation of the Perl 5 interpreter
     from Larry Wall and his community.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

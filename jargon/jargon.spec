@@ -53,7 +53,7 @@ AutoReqProv:  no
     compendium of hacker slang illuminating many aspects of hackish
     tradition, folklore, and humor.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

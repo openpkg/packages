@@ -60,7 +60,7 @@ AutoReqProv:  no
     using the "new" color model (i.e., background color erase). It also
     implements most of the control sequences for VT220.
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

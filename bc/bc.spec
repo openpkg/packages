@@ -52,6 +52,8 @@ AutoReqProv:  no
     multi-character variable names, an `else' statement and full Boolean
     expressions. GNU bc does not require the separate GNU dc program.
 
+    %options
+
 %prep
     %setup -q
 

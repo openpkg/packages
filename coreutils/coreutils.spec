@@ -62,6 +62,8 @@ AutoReqProv:  no
     chgrp, chmod, chown, cp, dd, df, dir, dircolors, du, install, ln,
     ls, mkdir, mkfifo, mknod, mv, rm, rmdir, shred, sync, touch, vdir.
 
+    %options
+
 %prep
     %setup -q
 

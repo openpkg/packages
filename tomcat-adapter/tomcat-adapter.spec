@@ -50,7 +50,7 @@ AutoReqProv:  no
     Apache Jakarta Tomcat Webserver Adapter %{version} is a glue code
     between the Apache webserver and Tomcat.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n jakarta-tomcat-%{version}-src

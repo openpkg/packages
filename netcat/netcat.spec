@@ -56,7 +56,7 @@ AutoReqProv:  no
     connection you would need and has several interesting built-in
     capabilities.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -c /%{name}-%{version}

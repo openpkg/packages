@@ -65,7 +65,7 @@ AutoReqProv:  no
     - IO::stringy (%{V_io_stringy})
     - Tie::IxHash (%{V_tie_ixhash})
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

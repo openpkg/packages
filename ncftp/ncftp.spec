@@ -49,7 +49,7 @@ AutoReqProv:  no
 %description
     NcFTP is an interactive FTP client.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

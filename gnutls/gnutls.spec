@@ -53,7 +53,7 @@ AutoReqProv:  no
     library implements the proposed standards by the IETF's TLS working
     group (RFC2246, TLS 1.0).
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

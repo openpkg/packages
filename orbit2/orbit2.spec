@@ -59,7 +59,7 @@ AutoReqProv:  no
     environment, with a focus on performance, low resource usage, and
     security.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n ORBit%{V_major}-%{version}

@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
 %define       V_here 2.0.42
 %define       V_real 2.0@42
 
@@ -51,6 +52,8 @@ AutoReqProv:  no
 
 %description
     Recode converts files between various character sets and surfaces.
+
+    %options
 
 %prep
     %setup -q -c %{V_here}

@@ -52,6 +52,8 @@ AutoReqProv:  no
     (TTF): it generates the fonts.scale/fonts.dir files which are
     necessary for the X11 server to know about fonts in a directory.
 
+    %options
+
 %prep
     %setup -q -c
 

@@ -58,7 +58,7 @@ AutoReqProv:  no
     web servers. The type of these different web servers doesn't matter
     as long as they understand common protocols like HTTP.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

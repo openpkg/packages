@@ -49,7 +49,7 @@ AutoReqProv:  no
 %description
     The GNU set of diff utilities: cmp, diff, diff3 and sdiff.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

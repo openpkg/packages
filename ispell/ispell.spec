@@ -57,7 +57,7 @@ AutoReqProv:  no
     spell, it is faster and much easier to use. Ispell can also handle
     languages other than English.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

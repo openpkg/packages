@@ -54,7 +54,7 @@ AutoReqProv:  no
     contains some minor enhancements like the ability to set a From:
     Address.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

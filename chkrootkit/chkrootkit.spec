@@ -49,7 +49,7 @@ AutoReqProv:  no
 %description
     chkrootkit is the most badly packaged program in the OpenPKG world.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

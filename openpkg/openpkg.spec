@@ -140,7 +140,7 @@ Provides:     OpenPKG
         GNU Patch %{V_patch}, GNU Make %{V_make}, GNU Bash %{V_bash},
         cURL %{V_curl}
 
-    Options: none
+    %options
 
 %prep
     #   skip in bootstrap phase 2 (see openpkg.boot)

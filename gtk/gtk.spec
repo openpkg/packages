@@ -49,7 +49,7 @@ AutoReqProv:  no
 %description
     The toolkit library Gtk.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n gtk+-%{version}

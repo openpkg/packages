@@ -57,7 +57,7 @@ AutoReqProv:  no
     and UnZip compressor-archiver utilities that are compatible with the
     DOS-based PKZIP by PKWARE, Inc.
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

@@ -60,7 +60,7 @@ AutoReqProv:  no
     be done is to edit a rule file. You can even customize your own HTML rule
     files for specialized output.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n aft

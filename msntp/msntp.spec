@@ -50,7 +50,7 @@ AutoReqProv:  no
     MSNTP is a small client and server for the Simple Network Time
     Protocol (SNTP, RFC2030).
 
-    Options: none
+    %options
 
 %prep
     %setup -q

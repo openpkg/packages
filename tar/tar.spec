@@ -54,7 +54,7 @@ AutoReqProv:  no
     a magnetic tape, but can be a floppy diskette or any regular disk
     file.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

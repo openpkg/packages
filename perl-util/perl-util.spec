@@ -83,7 +83,7 @@ AutoReqProv:  no
     - Exception::Class            (%{V_exception_class})
     - Object::Realize::Later      (%{V_object_realize_later})
 
-    Options: none
+    %options
 
 %prep
     %setup0  -q -c

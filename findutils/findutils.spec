@@ -50,7 +50,7 @@ AutoReqProv:  no
 %description
     The GNU set of find utilities: find, locate, updatedb and xargs.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

@@ -48,7 +48,7 @@ AutoReqProv:  no
 %description
     sipcalc is an IP subnet calculator
 
-    Options: none
+    %options
 
 %prep
     %setup -q

@@ -56,7 +56,7 @@ AutoReqProv:  no
     interfaces for such runtime functionality as an event loop, threads,
     dynamic loading, and an object system.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n glib-%{version}

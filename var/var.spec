@@ -62,7 +62,7 @@ AutoReqProv:  no
     performed through a callback function, so OSSP var can expand arbitrary
     values.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

@@ -59,7 +59,7 @@ AutoReqProv:  no
     checks specifically enabled by annotations, many of the traditional
     lint checks are improved by exploiting this additional information.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

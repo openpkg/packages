@@ -54,7 +54,7 @@ AutoReqProv:  no
     measures a variety of file operations. Iozone has been ported to
     many machines and runs under many operating systems.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -c

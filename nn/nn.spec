@@ -50,7 +50,7 @@ AutoReqProv:  no
     NN ("No News is Good News") is one of the oldest and most popular
     Usenet News clients.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

@@ -52,6 +52,8 @@ AutoReqProv:  no
     when a compilation can be satisfied from cache. This often results
     in a 5 to 10 times speedup in common compilations.
 
+    %options
+
 %prep
     %setup -q
 

@@ -59,7 +59,7 @@ AutoReqProv:  no
     - DBIx::DataSource (%{V_dbix_datasource})
     - DBIx::SearchBuilder (%{V_dbix_searchbuilder})
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

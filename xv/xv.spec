@@ -64,7 +64,7 @@ AutoReqProv:  no
     with version 3.5.7 of Sam Leffler's TIFF library. It is also patched
     to additionally allow for PNG file viewing.
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q

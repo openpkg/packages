@@ -53,7 +53,7 @@ AutoReqProv:  no
     Perl modules for use with Gtk GUI:
     - Gtk-Perl (%{V_gtk_perl})
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

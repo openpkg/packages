@@ -53,7 +53,7 @@ AutoReqProv:  no
     Par is a text paragraph reformatter, vaguely similar to the standard
     Unix cmmand fmt(1), but much better.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n Par%{V_comp}

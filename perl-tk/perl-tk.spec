@@ -140,7 +140,7 @@ AutoReqProv:  no
     - Tk::Workspace (%{V_tk_workspace})
     - Tk::WorldCanvas (%{V_tk_worldcanvas})
 
-    Options: none
+    %options
 
 %prep
     %setup0  -q -c

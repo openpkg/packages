@@ -52,7 +52,7 @@ AutoReqProv:  no
 %description
     This is a HTML/XHTML markup code cleaning tool.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n tidy

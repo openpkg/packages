@@ -55,7 +55,7 @@ AutoReqProv:  no
 %description
     Utility to seach in the index of the german magazine publisher Heise.
 
-    Options: none
+    %options
 
 %prep
     %setup -T -c

@@ -54,7 +54,7 @@ AutoReqProv:  no
     RDP compiles attributed LL(1) grammars decorated with C-language
     semantic actions into recursive descent parsers.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n rdp

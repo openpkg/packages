@@ -54,7 +54,7 @@ AutoReqProv:  no
     the total number of hits recorded, bytes transferred, response time,
     concurrency, and return status.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

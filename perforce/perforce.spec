@@ -64,7 +64,7 @@ AutoReqProv:  no
     restricted to 2 users. For a real license one has to contact
     <opensource@perforce.com>.
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

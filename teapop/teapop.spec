@@ -54,7 +54,7 @@ Provides:     POP
     gaining world-wide recognition. With its' flexible virtual domain support,
     Teapop distinguishes itself from other POP3-servers.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

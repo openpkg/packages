@@ -50,7 +50,7 @@ AutoReqProv:  no
     pstoedit translates PostScript and PDF graphics into other vector
     formats.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

@@ -55,7 +55,7 @@ AutoReqProv:  no
     useful way of spooling files (usually Email and News files) and
     transferring them to a remote site in batch.
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c -n uucp-%{version}

@@ -54,7 +54,7 @@ AutoReqProv:  no
     calendar time, basic memory management (malloc and free) and shared
     library linking.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

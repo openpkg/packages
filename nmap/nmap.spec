@@ -60,7 +60,7 @@ AutoReqProv:  no
     command-line modes. Several popular handheld devices are also
     supported, including the Sharp Zaurus and the iPAQ.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n nmap-%{V_real}

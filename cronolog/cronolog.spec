@@ -58,6 +58,8 @@ AutoReqProv:  no
     Cronolog is intended to be used in conjunction with a web server, such
     as Apache to split the access log into daily or monthly logs.
 
+    %options
+
 %prep
     %setup -q
 

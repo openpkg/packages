@@ -62,6 +62,8 @@ Conflicts:    bind
     of the Domain Name System, including a Domain Name System server
     (named)
 
+    %options
+
 %prep
     %setup0 -q -c -n bind8-%{version}
     %setup1 -q -T -D -a 1

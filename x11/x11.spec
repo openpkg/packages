@@ -50,7 +50,7 @@ Provides:     X11
 %description
     This is the information resource package for X11.
 
-    Options: none
+    %options
 
 %prep
 

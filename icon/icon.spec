@@ -57,7 +57,7 @@ AutoReqProv:  no
     a syntax reminiscent of C and Pascal, but with semantics at a much
     higher level.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n icon.v%{V_real}src

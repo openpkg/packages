@@ -51,7 +51,7 @@ AutoReqProv:  no
     complexity of using shared libraries behind a consistent, portable
     interface.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

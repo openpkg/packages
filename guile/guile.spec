@@ -50,7 +50,7 @@ AutoReqProv:  no
     Guile is an interpreter for the Scheme programming language,
     packaged as a library which can be incorperated into programs.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

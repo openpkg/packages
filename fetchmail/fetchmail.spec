@@ -54,7 +54,7 @@ AutoReqProv:  no
     APOP, KPOP, all flavors of IMAP, and ESMTP ETRN. It can even support
     IPv6 and IPSEC.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

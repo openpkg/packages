@@ -54,6 +54,8 @@ AutoReqProv:  no
     candidate for the Advanced Encryption Standard (AES). This cipher is
     believed to provide very strong security.
 
+    %options
+
 %prep
     %setup -q
 

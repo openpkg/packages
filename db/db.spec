@@ -59,7 +59,7 @@ AutoReqProv:  no
     database recovery, online backups, and separate access to locking,
     logging and shared memory caching subsystems.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n db-%{V_version}

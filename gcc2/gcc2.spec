@@ -53,7 +53,7 @@ AutoReqProv:  no
     This is an old version of GCC. Do not use it unless you have a good
     reason.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n gcc-%{version}

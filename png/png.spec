@@ -51,7 +51,7 @@ AutoReqProv:  no
     with lossless compression. It was invented to replace the GIF
     format.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n libpng-%{version}

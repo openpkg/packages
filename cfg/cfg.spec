@@ -61,6 +61,8 @@ AutoReqProv:  no
     into an Abstract Syntax Tree (AST), traversing the AST and optionally
     exporting the AST again as a configuration text.
 
+    %options
+
 %prep
     %setup -q
 

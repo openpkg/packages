@@ -53,7 +53,7 @@ AutoReqProv:  no
     handle SNMP traps; a version of the unix 'netstat' command using
     SNMP; etc.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n net-snmp-%{version}

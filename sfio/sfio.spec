@@ -52,7 +52,7 @@ AutoReqProv:  no
     library, but via a distinct interface that is more powerful, robust
     and efficient.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -c -n sfio-%{version}

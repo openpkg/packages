@@ -50,7 +50,7 @@ AutoReqProv:  no
     Search for emails in a normal or compressed mailbox using a regular
     expression or date constraint.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

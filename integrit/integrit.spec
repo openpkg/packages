@@ -71,7 +71,7 @@ AutoReqProv:  no
     removed. integrit is a robust, stable piece of software designed for
     professional use.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n integrit-%{V_major}

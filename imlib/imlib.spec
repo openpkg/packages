@@ -49,7 +49,7 @@ AutoReqProv:  no
 %description
     The image library for Gtk.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

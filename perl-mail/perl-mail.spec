@@ -76,7 +76,7 @@ AutoReqProv:  no
     - MIME::Explode (%{V_mime_explode})
     - Mail::Box (%{V_mail_box})
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

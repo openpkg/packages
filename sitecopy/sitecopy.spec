@@ -49,7 +49,7 @@ AutoReqProv:  no
 %description
     Sitecopy is a HTTP and DAV client.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

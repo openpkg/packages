@@ -49,7 +49,7 @@ AutoReqProv:  no
 %description
     GCrypt is the split-out cryptography library from GnuPG.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n libgcrypt-%{version}

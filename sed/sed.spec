@@ -51,7 +51,7 @@ AutoReqProv:  no
     files are specified, makes editing changes according to a list of
     commands, and writes the results to the standard output.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

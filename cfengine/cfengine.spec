@@ -56,6 +56,8 @@ AutoReqProv:  no
     strengths with your own scripts. You can also use it as a netwide
     front-end for `cron'.
 
+    %options
+
 %prep
     %setup -q
 

@@ -55,7 +55,7 @@ AutoReqProv:  no
     Language (IDL) files, which is a specification for defining portable
     interfaces.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n libIDL-%{version}

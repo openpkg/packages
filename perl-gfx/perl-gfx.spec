@@ -56,7 +56,7 @@ AutoReqProv:  no
     - Image::Info (%{V_image_info})
     - Image::Size (%{V_image_size})
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

@@ -50,7 +50,7 @@ AutoReqProv:  no
 %description
     Hexer is a Vi-style hexadecimal editor for editing binary files.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

@@ -52,7 +52,7 @@ AutoReqProv:  no
     parser, XPath and XPointer implementations, DOM and SAX interfaces
     and support fetching remote resources via HTTP and FTP.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n libxml2-%{version}

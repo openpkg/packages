@@ -58,7 +58,7 @@ AutoReqProv:  no
     This package also contains a pre-configured FreeBSD 8h1 image
     for Bochs demonstration purposes and to see Bochs running easily.
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q

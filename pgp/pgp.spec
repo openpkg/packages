@@ -55,7 +55,7 @@ AutoReqProv:  no
     PGP (Pretty Good Privacy) is a public key encryption program
     originally written by Phil Zimmermann in 1991.
 
-    Options: none
+    %options
 
 %prep
     %setup -c -n pgp-%{V_long}

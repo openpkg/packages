@@ -66,7 +66,7 @@ AutoReqProv:  no
     inaccessible and then mount replacement filesystems as and when they
     become available.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n am-utils-%{version}

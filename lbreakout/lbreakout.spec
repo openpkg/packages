@@ -55,7 +55,7 @@ AutoReqProv:  no
     malus magnet), and special bricks (growing bricks, explosive bricks,
     regenerative bricks, indestructable bricks, chaotic bricks).
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n lbreakout2-%{version}

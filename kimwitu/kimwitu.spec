@@ -64,7 +64,7 @@ AutoReqProv:  no
     formats and do manipulations like list concatenation.
 
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n kc-distr.V%{V_real}

@@ -80,7 +80,7 @@ AutoReqProv:  no
     - Parse::Earley (%{V_parse_earley})
     - ParseLex (%{V_parse_lex})
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

@@ -49,7 +49,7 @@ AutoReqProv:  no
 %description
     TIFF is a widely used format for storing image data.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n tiff-v%{version}

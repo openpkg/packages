@@ -56,7 +56,7 @@ AutoReqProv:  no
     - Text::Template (%{V_text_template})
     - Text::Wrapper (%{V_text_wrapper})
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

@@ -52,7 +52,7 @@ AutoReqProv:  no
     to the X Window System. It is able to run over 1600 original arcade
     games through their ROM sets.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

@@ -62,7 +62,7 @@ AutoReqProv:  no
     used by some commands, as indicated.  This package also provides more(1),
     because less(1) is backward compatible to more(1).
 
-    Options: none
+    %options
 
 %prep
     %setup -q

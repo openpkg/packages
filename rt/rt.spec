@@ -56,7 +56,7 @@ AutoReqProv:  no
     support staffs, NOCs, developers and even marketing departments at
     over a thousand sites around the world.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n rt-%{V_real}

@@ -52,7 +52,7 @@ AutoReqProv:  no
     technique is required. This makes Accent much simpler to use than
     traditional systems such as Yacc.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

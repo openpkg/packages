@@ -67,7 +67,7 @@ AutoReqProv:  no
     THE SCOPE OF THE OPENPKG PROJECT'S DEVELOPERS. THE OPENPKG PROJECT
     ESPECIALLY DOES NOT SUPPORT THIS IN ANY WAY. WORK ON YOUR OWN RISK.
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

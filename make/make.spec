@@ -50,7 +50,7 @@ AutoReqProv:  no
      determine automatically which pieces of a large program need to be
      recompiled, and issue the commands to recompile them.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

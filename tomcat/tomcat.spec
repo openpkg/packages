@@ -52,7 +52,7 @@ AutoReqProv:  no
     supplies the functionality of both a Servlet API 2.2 and a JSP 1.1
     compliant container.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n jakarta-tomcat-%{version}

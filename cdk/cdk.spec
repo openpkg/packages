@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   version information
+#   package version
 %define       V_maj 4.9.10
 %define       V_min 20020809
 
@@ -53,6 +53,8 @@ AutoReqProv:  no
 %description
     The Curses Development Kit (CDK) is a C library providing 21 reusable
     NCurses widgets for implementing text based applications.
+
+    %options
 
 %prep
     %setup -q -n cdk-%{V_maj}-%{V_min}

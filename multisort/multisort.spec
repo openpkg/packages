@@ -52,7 +52,7 @@ AutoReqProv:  no
     for servers that use round-robin DNS for a website hosted on multiple
     servers; it allows you to merge the logfiles to do analysis.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

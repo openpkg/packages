@@ -50,7 +50,7 @@ AutoReqProv:  no
     NANO is a clone of the popular PICO text editor from the PINE mail
     package. It is a very small editor targeted for novice users.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

@@ -51,7 +51,7 @@ AutoReqProv:  no
     variants of SSH. It uses only the stock X11 libraries (libX11,
     libXt) for its user interface.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n x11-ssh-askpass-%{version}

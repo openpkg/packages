@@ -49,7 +49,7 @@ AutoReqProv:  no
 %description
     S/Key is a One Time Password (OTP) toolkit.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

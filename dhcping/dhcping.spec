@@ -50,7 +50,7 @@ AutoReqProv:  no
     This small tool let you perform a dhcp-request to find out if a
     dhcp-server is still running.
 
-    Options: none
+    %options
 
 %prep
     %setup -q

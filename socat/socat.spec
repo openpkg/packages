@@ -57,7 +57,7 @@ AutoReqProv:  no
     - raw, UDP, TCP), a file descriptor (stdin etc.), a program, or an
     arbitrary combination of two of these.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -n socat-%{V_major}

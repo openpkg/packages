@@ -52,7 +52,7 @@ AutoReqProv:  no
     the command line. You can paste stuff from the X11 selection to
     stdout and copy stuff from stdin to X11 selection.
 
-    Options: none
+    %options
 
 %prep
     %setup -q -c -T

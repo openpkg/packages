@@ -54,7 +54,7 @@ AutoReqProv:  no
 %description
     LinkChecker checks your HTML documents for broken links.
 
-    Options: none
+    %options
 
 %prep
     %setup0 -q -c

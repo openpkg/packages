@@ -71,7 +71,7 @@ AutoReqProv:  no
     the server. The SQLite library reads and writes directly to and from
     the database files on disk.
 
-    Options: none
+    %options
     --define "with_utf8 %{with_utf8}"
     --define "with_assert %{with_assert}"
     --define "with_readline %{with_readline}"

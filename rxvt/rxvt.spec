@@ -51,7 +51,7 @@ AutoReqProv:  no
     replacement for users who do not require features such as Tektronix
     4014 emulation and toolkit-style configurability.
 
-    Options: none
+    %options
 
 %prep
     %setup -q
