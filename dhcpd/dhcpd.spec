@@ -34,7 +34,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.2rc1
-Release:      20041107
+Release:      20041109
 
 #   package options
 %option       with_fsl  yes
