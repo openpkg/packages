@@ -567,6 +567,7 @@ files=`cat $spec |\
        grep -v '^ *$' | grep -v '%defattr' |\
        sed -e 's;%config(noreplace) *;;' -e 's;%config *;;' \
            -e 's;%dir *;;' -e 's;%{l_prefix}/;;' -e 's;^ *;;' -e "s;%{V_rpm};${V_rpm};"`
+dbfiles=""
 for dbfile in \
     Packages Name Basenames Group Requirename Providename Conflictname \
     Triggername Dirnames Requireversion Provideversion Installtid \
@@ -575,9 +576,10 @@ for dbfile in \
         cp $RPM_BUILD_ROOT$prefix/RPM/DB/Empty \
            $RPM_BUILD_ROOT$prefix/RPM/DB/$dbfile
     fi
-    files="$files RPM/DB/$dbfile"
+    dbfiles="$dbfiles RPM/DB/$dbfile"
 done
 rm -f $RPM_BUILD_ROOT$prefix/RPM/DB/Empty
+files="$files $dbfiles"
 ( cd $RPM_BUILD_ROOT$prefix;
   $RPM_BUILD_ROOT$prefix/lib/openpkg/tar --no-recursion -cf - $files) |\
 $l_uuencode openpkg-$v.$t.tar >>$dstdir/openpkg-$v.$t.sh
