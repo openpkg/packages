@@ -29,11 +29,11 @@ Summary:      XML Parsing Library
 URL:          http://expat.sourceforge.net/
 Vendor:       James Clark
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      MIT/X11-style
 Version:      1.95.5
-Release:      20021111
+Release:      20030115
 
 #   list of sources
 Source0:      http://download.sourceforge.net/expat/expat-%{version}.tar.gz
