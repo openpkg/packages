@@ -39,7 +39,7 @@
 %define       with_fsl    no
 %endif
 %ifndef       with_mysql
-$define       with_mysql  no
+%define       with_mysql  no
 %endif
 
 #   package information
