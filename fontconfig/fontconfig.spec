@@ -32,11 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
-Version:      2.2.1
-Release:      20030924
+Version:      2.2.90
+Release:      20031116
 
 #   list of sources
-Source0:      http://pdx.freedesktop.org/software/fontconfig/releases/fontconfig-%{version}.tar.gz
+Source0:      http://freedesktop.org/software/fontconfig/releases/fontconfig-%{version}.tar.gz
+Patch0:       fontconfig.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,6 +56,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     x11inc=`%{l_prefix}/etc/rc --query x11_incdir`

@@ -1,0 +1,12 @@
+Index: src/fcfreetype.c
+--- src/fcfreetype.c.orig	2003-05-17 04:15:21.000000000 +0200
++++ src/fcfreetype.c	2003-11-16 12:01:27.000000000 +0100
+@@ -57,7 +57,7 @@
+ 
+ #if (FREETYPE_MINOR > 1 || (FREETYPE_MINOR == 1 && FREETYPE_PATCH >= 4))
+ #include <freetype/ftbdf.h>
+-#include <freetype/ftmodule.h>
++#include <freetype/ftmodapi.h>
+ #define USE_FTBDF
+ #define HAS_BDF_PROPERTY(f) ((f) && (f)->driver && \
+ 			     (f)->driver->root.clazz->get_interface)
