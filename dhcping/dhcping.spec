@@ -37,6 +37,7 @@ Release:      20020820
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dhcping-%{version}.tar.gz
+Patch0:       dhcping.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,10 +53,16 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
+    defs=""
+    case "%{l_target}" in
+         *-solaris2.6* ) defs="-DNEED_SOCKLEN_T" ;;
+         *-irix*       ) defs="-DNEED_SOCKLEN_T";;
+    esac
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} $defs" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
