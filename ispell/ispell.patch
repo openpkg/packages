@@ -1,0 +1,26 @@
+--- config.X.orig	Mon Jan 23 19:28:24 1995
++++ config.X	Sun Mar 18 13:11:18 2001
+@@ -107,9 +107,6 @@
+ 
+ #include <sys/param.h>
+ #include <sys/types.h>
+-#ifndef USG
+-#include <sys/dir.h>
+-#endif /* USG */
+ 
+ /*
+ ** Things that normally go in a Makefile.  Define these just like you
+--- ispell.c.orig	2004-05-19 18:07:49.552575166 +0200
++++ ispell.c	2004-05-19 18:08:46.017820502 +0200
+@@ -494,6 +494,11 @@
+ #else /* MINIMENU */
+ 		    (void) printf ("\t!MINIMENU\n");
+ #endif /* MINIMENU */
++#ifdef NO8BIT
++		    (void) printf ("\tNO8BIT\n");
++#else /* NO8BIT */
++		    (void) printf ("\t!NO8BIT\n");
++#endif /* NO8BIT */
+ 		    (void) printf ("\tMINWORD = %d\n", MINWORD);
+ 		    (void) printf ("\tMSDOS_BINARY_OPEN = 0x%x\n",
+ 		      (unsigned int) MSDOS_BINARY_OPEN);
