@@ -31,11 +31,14 @@
 20030830 replace Bash variable exporting constructs with compatible Bourne-Shell constructs
 20030828 fix unpacking of non-compressed tarballs
 20030827 enhance and fix %post script to correctly rebuild RPM DB and import OpenPGP public key
+
 20030826 **** MAJOR UPGRADE FROM RPM 4.0.2 TO RPM 4.2.1 ****
 20030820 name internal bootstrapping tarball just .tar instead of .tar.Z -- it is no longer compressed.
 20030806 fix "rcTmp -f" functionality
 20030805 trick cURL to skip some useless F77 autoconf checks to get it working under NetBSD again
 20030805 allow variables with other characters than A-Z (e.g. LD_LIBRARY_PATH) to be set in %env, too.
+
+20030802 **** RELEASE AS PART OF OPENPKG 1.3.0 ***
 20030730 add entry to /etc/shells only if /etc/shells already exists at all
 20030729 aux.wrap{src,bin}.sh: exit immediately if uudecode cannot be found
 20030729 rc: fixed processing of $openpkg_rc_def (requires pre-inclusion of rc.conf)
@@ -98,6 +101,8 @@
 20030202 workaround problem of missing PATH for scripts executed under different users
 20030130 fix rpmtool PATH fiddling
 20030128 fix typo
+
+20030121 **** RELEASE AS PART OF OPENPKG 1.2.0 ***
 20030114 upgrade to cURL 7.10.3
 20030113 make sure we stop on errors
 20030110 some vendor tar complain about setuid bits and other flags, but work fine
@@ -137,5 +142,7 @@
 20020904 Add unofficial support for Darwin OS.
 20020829 fix for more modern SuSE
 20020826 also add sbin directory to $PATH
+
+20030826 **** RELEASE AS PART OF OPENPKG 1.1.0 ***
 ...
 
