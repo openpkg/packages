@@ -40,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030628
+Release:      20030701
 
 #   package options
 %option       with_cxx      no
@@ -56,6 +56,7 @@ Source3:      ftp://gborg.postgresql.org/pub/pgperl/stable/pgperl-%{V_pgperl}.ta
 Source4:      ftp://ftp.us.postgresql.org/odbc/versions/src/psqlodbc-%{V_psqlodbc}.tar.gz
 Source5:      rc.postgresql
 Source6:      pg_migrate
+Patch0:       postgresql.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -81,6 +82,7 @@ AutoReqProv:  no
 
 %prep
     %setup0 -q
+    %patch0 -p0
 %if "%{with_cxx}" == "yes"
     %setup1 -q -T -D -a 1
     %setup2 -q -T -D -a 2
