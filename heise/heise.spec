@@ -33,7 +33,7 @@ Summary:      Heise Register
 URL:          http://www.heise.de/ct/ftp/register.shtml
 Vendor:       Heise Verlag, Andy Spiegl, Jan Starzynski
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [PRIV]
 Group:        Misc
 License:      GPL
 Version:      %{V_vl}
@@ -57,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -T -c
+    %update_config_scripts
     %{l_prefix}/bin/unzip -x %{SOURCE regpl%{V_vs}.zip}
     %{l_prefix}/bin/unzip -x %{SOURCE register.zip}
 
