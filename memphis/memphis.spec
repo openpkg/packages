@@ -29,11 +29,11 @@ Summary:      Tree Builder & Tree Walker Tool
 URL:          http://memphis.compilertools.net/
 Vendor:       GMD/FIRST
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      GPL
 Version:      1.6
-Release:      20020716
+Release:      20020821
 
 #   list of sources
 Source0:      http://memphis.compilertools.net/memphis-%{version}.tar.gz

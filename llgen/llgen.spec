@@ -29,11 +29,11 @@ Summary:      Extended LL(1) Parser Generator
 URL:          http://www.cs.vu.nl/~ceriel/LLgen.html          
 Vendor:       Ceriel Jacobs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      MIT-style
 Version:      19990423
-Release:      20020716
+Release:      20020821
 
 #   list of sources
 Source0:      ftp://ftp.cs.vu.nl/pub/ceriel/LLgen.tar.gz
