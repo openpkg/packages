@@ -31,7 +31,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
-Version:      2.0.15
+Version:      2.0.18
 Release:      %{l_branch}.0
 
 #   list of sources
