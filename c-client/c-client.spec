@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real 2002.RC6
-%define       V_here 2002rc6
+%define       V_real 2002.RC7
+%define       V_here 2002rc7
 
 #   package information
 Name:         c-client
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20020914
+Release:      20021003
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
@@ -45,8 +45,8 @@ Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, openssl
+PreReq:       OpenPKG, openpkg >= 20020206, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,7 +64,10 @@ AutoReqProv:  no
         *-solaris*) os=gso ;;
         *) echo "Unsupported platform %{l_target}" 1>&2; exit 1 ;;
     esac
-    %{l_make} $os
+    %{l_make} $os \
+        SSLDIR=%{l_prefix} \
+        EXTRACFLAGS='-I%{l_prefix}/include' \
+        EXTRALDFLAGS='-L%{l_prefix}/lib'
 
 %install
     rm -rf $RPM_BUILD_ROOT
