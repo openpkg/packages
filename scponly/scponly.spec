@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      MIT-style
-Version:      2.4
-Release:      20020823
+Version:      3.1
+Release:      20020912
 
 #   list of sources
 Source0:      http://www.sublimation.org/scponly/scponly-%{version}.tgz
@@ -42,7 +42,7 @@ Source0:      http://www.sublimation.org/scponly/scponly-%{version}.tgz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206, openssh
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,15 +56,30 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc}" C_FLAGS="%{l_cflags -O}"
+    ( echo "ac_cv_path_scponly_PROG_SFTP_SERVER=%{l_prefix}/libexec/openssh/sftp-server"
+      echo "ac_cv_path_scponly_PROG_SCP=%{l_prefix}/bin/scp"
+      echo "ac_cv_path_scponly_PROG_RSYNC=%{l_prefix}/bin/rsync"
+    ) >config.cache
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --cache-file=./config.cache \
+        --prefix=%{l_prefix} \
+        --enable-rsync
+    %{l_make} %{l_mflags -O} all debuglevel
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/etc/scponly \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8
     %{l_shtool} install -c -s -m 755 \
         scponly $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        scponly.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+    %{l_shtool} install -c -m 644 \
+        debuglevel $RPM_BUILD_ROOT%{l_prefix}/etc/scponly/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
