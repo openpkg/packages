@@ -25,10 +25,9 @@
 
 #   package version
 %define       V_major 6.1.6
-%define       V_minor 0
-%define       V_dist1 %{V_major}
-%define       V_dist2 %{V_major}-%{V_minor}
-%define       V_dist  %{V_dist2}
+%define       V_minor 1
+%define       V_dist  %{V_major}-%{V_minor}
+%define       V_opkg  %{V_major}.%{V_minor}
 
 #   package information
 Name:         imagemagick
@@ -40,8 +39,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20041204
+Version:      %{V_opkg}
+Release:      20041208
 
 #   package options
 %option       with_perl   no
@@ -81,7 +80,7 @@ AutoReqProv:  no
 
 %track
     prog imagemagick = {
-        version   = %{V_major}-%{V_minor}
+        version   = %{V_dist}
         url       = ftp://ftp.imagemagick.org/pub/ImageMagick/
         regex     = ImageMagick-(\d+\.\d+\.\d+(-\d+)?)\.tar\.gz
     }
