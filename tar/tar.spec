@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Archiver
 License:      GPL
 Version:      1.13.25
-Release:      20020206
+Release:      20020319
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz
@@ -61,7 +61,8 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --disable-nls
     %{l_make} %{l_mflags -O}
 
 %install
