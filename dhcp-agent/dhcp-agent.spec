@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      MIT-style
-Version:      0.37
-Release:      20020822
+Version:      0.39
+Release:      20030628
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/dhcp-agent/dhcp-agent-%{version}.tar.gz
@@ -53,6 +53,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;mkdir -p .*\(${dhcplocalstate_clientdir}\);%{l_shtool} mkdir -p $(DESTDIR)\1;' \
+        src/Makefile.in
 
 %build
     CC="%{l_cc}" \
@@ -60,8 +63,9 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-libdnet-prefix=%{l_prefix} \
-        --with-libpcap-prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+        --with-libpcap-prefix=%{l_prefix} \
+        --disable-shared
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
