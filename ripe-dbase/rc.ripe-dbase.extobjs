@@ -13,21 +13,31 @@
     ripe_dbase_log_complevel="9"
 
 %common
-    ripe_dbase_pidrip="@l_prefix@/var/ripe-dbase/whois_rip.pid"
-    ripe_dbase_pidfilt="@l_prefix@/var/ripe-dbase/whois_filt.pid"
+    ripe_dbase_pidfile="@l_prefix@/var/ripe-dbase/whois_rip.pid"
+    ripe_filter_pidfile="@l_prefix@/var/ripe-dbase/whois_filt.pid"
     ripe_dbase_cfgfile="@l_prefix@/etc/ripe-dbase/rip.config.sample"
     ripe_dbase_signal () {
         [ -f $ripe_dbase_pidfile ] && kill -$1 `cat $ripe_dbase_pidfile`
+    }
+    ripe_filter_signal () {
+        [ -f $ripe_filter_pidfile ] && kill -$1 `cat $ripe_filter_pidfile`
     }
 
 %status -u @l_susr@ -o
     ripe_dbase_usable="unknown"
     ripe_dbase_active="no"
+    ripe_filter_usable="unknown"
+    ripe_filter_active="no"
     rcService ripe-dbase enable yes && \
         ripe_dbase_signal 0 && ripe_dbase_active="yes"
+    rcService ripe-filter enable yes && \
+        ripe_filter_signal 0 && ripe_filter_active="yes"
     echo "ripe_dbase_enable=\"$ripe_dbase_enable\""
     echo "ripe_dbase_usable=\"$ripe_dbase_usable\""
     echo "ripe_dbase_active=\"$ripe_dbase_active\""
+    echo "ripe_filter_enable=\"$ripe_filter_enable\""
+    echo "ripe_filter_usable=\"$ripe_filter_usable\""
+    echo "ripe_filter_active=\"$ripe_filter_active\""
 
 %start -u @l_susr@
     #   main server
