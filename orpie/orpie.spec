@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      1.3.0
-Release:      20040718
+Version:      1.3.1
+Release:      20040723
 
 #   list of sources
 Source0:      http://www.eecs.umich.edu/~pelzlpj/orpie/orpie-%{version}.tar.gz
