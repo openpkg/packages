@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20040909
+Release:      20040911
 
 #   package options
 %option       with_cxx       yes
@@ -87,7 +87,7 @@ Provides:     gcc = %{version}-%{release}
     prog gcc33:spp = {
         version   = %{V_ssp}
         url       = http://www.trl.ibm.com/projects/security/ssp/
-        regex     = protector-(3\.3\.\d+-\d+).tar.gz
+        regex     = protector-(3\.3\.\d+-\d+)\.tar\.gz
     }
 
 %prep
@@ -211,7 +211,9 @@ Provides:     gcc = %{version}-%{release}
 
     #   perform the standard installation procedure
     ( cd obj
-      %{l_make} %{l_mflags} install INSTALL="%{l_shtool} install -c" DESTDIR=$RPM_BUILD_ROOT
+      %{l_make} %{l_mflags} install \
+          INSTALL="%{l_shtool} install -c" \
+          DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
 
     #   cleanup installation tree
