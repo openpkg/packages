@@ -52,7 +52,7 @@
 %define       V_patch    2.5.9
 %define       V_tar      1.14
 %define       V_bash     3.0
-%define       V_uuid     1.1.0
+%define       V_uuid     1.1.1
 
 #   package information
 Name:         openpkg
