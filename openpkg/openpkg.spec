@@ -167,7 +167,11 @@ Provides:     OpenPKG
     echo >>.buildenv '}'
     echo >>.buildenv 'VERBOSE () {'
     echo >>.buildenv '    set +x'
-    echo >>.buildenv '    echo "$*" | sh %{_specdir}/rpmtool msg'
+    echo >>.buildenv '    if [ -f "%{_specdir}/$1" ]; then'
+    echo >>.buildenv '        echo "$*" | sh %{_specdir}/rpmtool msg'
+    echo >>.buildenv '    else'
+    echo >>.buildenv '        echo "$*" | sh %{_sourcedir}/rpmtool msg'
+    echo >>.buildenv '    fi'
     echo >>.buildenv '    set -x'
     echo >>.buildenv '}'
     . ./.buildenv

@@ -142,12 +142,12 @@
 
   Operating System         Fully Supported  Partially Supported  Known to work
   -----------------------  ---------------  -------------------  -------------
-  FreeBSD (ix86)           4.7, 5.0         4.[0-6]              -
+  FreeBSD (ix86)           4.8, 5.0         4.[0-7]              -
   Debian GNU/Linux (ix86)  3.0, 2.2         -                    -
-  RedHat Linux (ix86)      -                7.[0-2], 8.0         -
+  RedHat Linux (ix86)      -                8.0, 9.0             7.[0-2]
   Solaris (SPARC64)        8, 9             2.6, 7               -
-  Solaris (ix86)           -                -                    2.8
-  NetBSD (ix86)            -                -                    1.5.[0-2], 1.6
+  Solaris (ix86)           -                -                    8, 9
+  NetBSD (ix86)            -                -                    1.5.[0-2], 1.6[0-1]
   OpenBSD (ix86)           -                -                    2.9
   HP-UX (PA/IPF)           -                -                    10.20
   Tru64 (ix86)             -                -                    5.0A, 5.1A
