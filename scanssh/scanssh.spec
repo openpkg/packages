@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Security
 License:      BSD
-Version:      2.0
-Release:      20041007
+Version:      2.1
+Release:      20050306
 
 #   list of sources
 Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz
