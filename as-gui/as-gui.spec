@@ -32,12 +32,15 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      0.5.10
-Release:      20030117
+Version:      0.5.20
+Release:      20030123
+
+#   package options
+%option       with_mico    no
+%option       with_esoap   no
 
 #   list of sources
 Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
-Patch0:       as-gui.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -46,6 +49,12 @@ BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, qt, perl
 PreReq:       OpenPKG, openpkg >= 20020206, qt
 AutoReq:      no
 AutoReqProv:  no
+%if "%{with_mico}" == "yes"
+BuildPreReq:  mico
+%endif
+%if "%{with_esoap}" == "yes"
+BuildPreReq:  easysoap
+%endif
 
 %description
     Accounting System (AS) is the Cable & Wireless time tracking and
@@ -53,11 +62,16 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n %{name}-%{version}
-    %patch -p1
 
 %build
     ./configure \
         --prefix=%{l_prefix} \
+%if "%{with_mico}" == "yes"
+        --with-mico=%{l_prefix} \
+%endif
+%if "%{with_esoap}" == "yes"
+        --with-esoap=%{l_prefix} \
+%endif
         --with-qtdir=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
