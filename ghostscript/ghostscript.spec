@@ -30,7 +30,7 @@
 %define       V_font_other 6.0
 %define       V_jpeg       6b
 %define       V_png        1.2.8
-%define       V_zlib       1.2.1
+%define       V_zlib       1.2.2
 
 #   package information
 Name:         ghostscript
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20041203
+Release:      20050221
 
 #   package options
 %option       with_x11     yes
