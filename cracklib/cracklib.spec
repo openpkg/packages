@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Security
 License:      Artistic
 Version:      2.7
-Release:      20040625
+Release:      20040628
 
 #   list of sources
 Source0:      http://www.crypticide.com/users/alecm/security/cracklib,%{version}.tar.gz
