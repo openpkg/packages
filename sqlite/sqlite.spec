@@ -24,13 +24,13 @@
 ##
 
 #   package version
-%define       V_v2  2.8.14
-%define       V_v3  3.0.2
+%define       V_v2  2.8.15
+%define       V_v3  3.0.3
 
 #   package information
 Name:         sqlite
 Summary:      SQL Lite
-URL:          http://www.hwaci.com/sw/sqlite/
+URL:          http://www.sqlite.org/
 Vendor:       D. Richard Hipp
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v2}
-Release:      20040701
+Release:      20040723
 
 #   package options
 %option       with_utf8            no
@@ -47,8 +47,8 @@ Release:      20040701
 %option       with_v3              no
 
 #   list of sources
-Source0:      http://www.hwaci.com/sw/sqlite/sqlite-%{V_v2}.tar.gz
-Source1:      http://www.hwaci.com/sw/sqlite/sqlite-%{V_v3}.tar.gz
+Source0:      http://www.sqlite.org/sqlite-%{V_v2}.tar.gz
+Source1:      http://www.sqlite.org/sqlite-%{V_v3}.tar.gz
 Patch0:       sqlite.patch
 
 #   build information
@@ -81,12 +81,12 @@ AutoReqProv:  no
 %track
     prog sqlite = {
         version   = %{V_v2}
-        url       = http://www.hwaci.com/sw/sqlite/download.html
+        url       = http://www.sqlite.org/download.html
         regex     = sqlite-(2\.\d+\.\d+)\.tar\.gz
     }
     prog sqlite:v3 = {
         version   = %{V_v3}
-        url       = http://www.hwaci.com/sw/sqlite/download.html
+        url       = http://www.sqlite.org/download.html
         regex     = sqlite-(__VER__)\.tar\.gz
     }
 
@@ -160,8 +160,6 @@ AutoReqProv:  no
           prefix=$RPM_BUILD_ROOT%{l_prefix}
       %{l_shtool} install -c -m 644 \
           sqlite.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlite3.1
-      mv $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/sqlite.pc \
-         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/sqlite3.pc
     ) || exit $?
 %endif
     ( cd sqlite-%{V_v2}
