@@ -39,7 +39,7 @@ rpm alias --norestriction --define "restriction no" \
 
 #   RPM extension: "rpm --with[out] <name>"
 rpm alias --with --define "with_!#:+ yes" \
-    --POPTdesc=$"set '%option <name> yes'" \
+    --POPTdesc=$"set '%option with_<name> yes'" \
     --POPTargs=$"<name>"
 rpm alias --without --define "with_!#:+ no" \
     --POPTdesc=$"set '%option with_<name> no'" \

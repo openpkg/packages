@@ -2,6 +2,8 @@
 2004
 ====
 
+20040414 fix "rpm --help" output related to option "--with"
+20040414 fix building of GNU tar by applying more "no iconv here" enforcement
 20040409 removed old RPM extensions (now part of "openpkg-tools")
 20040409 worked-off <prefix>/bin/openpkg frontend in order to provide better tool chain processing
 20040408 fixed internal OPENPKG_TOOLS variable processing in <prefix>/bin/openpkg frontend

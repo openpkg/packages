@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040409
+%define       V_openpkg  20040414
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -550,9 +550,11 @@ Provides:     openpkg = 2.0.1-2.0.1
 
     #   build GNU tar tool
     ( cd tar-%{V_tar}
-      ( echo 'am_cv_func_iconv=${am_cv_func_iconv=no}'
-        echo 'am_cv_lib_iconv=${am_cv_lib_iconv=no}'
-        echo 'ac_cv_prog_cc_g=no'
+      ( echo 'am_cv_func_iconv=no'
+        echo 'am_cv_lib_iconv=no'
+        echo 'ac_cv_lib_iconv_iconv=no'
+        echo 'ac_cv_header_iconv_h=no'
+        echo 'ac_cv_type_iconv_t=no'
       ) >config.cache
       sh $shtool subst \
           -e 's;^rm conftest\.sed;rm -f conftest.sed;' \
