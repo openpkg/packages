@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Database
 License:      PD
-Version:      2.8.11
-Release:      20040207
+Version:      2.8.12
+Release:      20040209
 
 #   package options
 %option       with_utf8            no
