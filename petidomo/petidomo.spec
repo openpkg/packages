@@ -29,7 +29,7 @@ Summary:      Mailing List Server
 URL:          http://www.ossp.org/pkg/petidomo/
 Vendor:       Peter Simons
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
 Version:      4.0b1
@@ -73,7 +73,7 @@ AutoReqProv:  no
       export PATH
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      LDFLAGS="-L$fakesyslogdir" \
+      LDFLAGS="-L$fakesyslogdir -lfakesyslog" \
       LIBS="-lfakesyslog" \
       ./configure \
           --prefix=%{l_prefix} \
@@ -91,6 +91,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/petidomo
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/petidomo
+    %{l_shtool} install -c -m 644 \
+        /dev/null $RPM_BUILD_ROOT%{l_prefix}/var/petidomo/petidomo.log
     ( cd etc.petidomo 
       l_hostname=`%{l_shtool} echo -e '%h%d'`
       %{l_shtool} install -c -m - \
