@@ -23,8 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: does not compile under FreeBSD 4!
-
 #   package versions
 %define       V_base  7.0.0
 %define       V_pl    alpha10
@@ -36,19 +34,20 @@ Summary:      Remote File Distribution
 URL:          http://www.magnicomp.com/rdist/
 Vendor:       MagniComp
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}
-Release:      20031001
+Release:      20031010
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.rge.com/download/rdist/rdist-%{V_base}-%{V_pl}.tar.gz
+Source0:      ftp://ftp.rge.com/pub/admin/rdist/rdist-%{V_base}-%{V_pl}.tar.gz
 Source1:      rc.rdist
 Source2:      fsl.rdist
+Patch0:       rdist.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n rdist-%{V_base}-%{V_pl}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
