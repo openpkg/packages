@@ -30,29 +30,38 @@
     proftpd_xfer_minsize="1M"
     proftpd_xfer_complevel="9"
 
+%common
+    proftpd_pidfile="@l_prefix@/var/proftpd/proftpd.pid"
+    proftpd_signal () {
+        [ -f $proftpd_pidfile ] && kill -$1 `cat $proftpd_pidfile`
+    }
+
+%status -p 200 -u @l_susr@ -o
+    proftpd_usable="unknown"
+    proftpd_active="no"
+    opService proftpd enable yes && \
+        proftpd_signal 0 && proftpd_active="yes"
+    echo "proftpd_enable=\"$proftpd_enable\""
+    echo "proftpd_usable=\"$proftpd_usable\""
+    echo "proftpd_active=\"$proftpd_active\""
+
 %start -p 200 -u @l_susr@
     opService proftpd enable yes || exit 0
     @l_prefix@/sbin/proftpd
 
 %stop -p 200 -u @l_susr@
     opService proftpd enable yes || exit 0
-    if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
-        kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
-    fi
+    proftpd_signal TERM
 
 %restart -u @l_susr@
     opService proftpd enable yes || exit 0
-    if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
-        kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
-        sleep 2
-    fi
+    proftpd_signal TERM
+    sleep 2
     @l_prefix@/sbin/proftpd
 
 %reload -u @l_susr@
     opService proftpd enable yes || exit 0
-    if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
-        kill -HUP `cat @l_prefix@/var/proftpd/proftpd.pid`
-    fi
+    proftpd_signal HUP
 
 %daily -u @l_susr@
     opService proftpd enable yes || exit 0
