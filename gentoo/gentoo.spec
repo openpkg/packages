@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      0.11.53
-Release:      20041108
+Version:      0.11.54
+Release:      20050101
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gentoo/gentoo-%{version}.tar.gz
