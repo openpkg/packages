@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_release 0.23.0
-%define       V_subdir  15/4218
+%define       V_release 0.24.2
+%define       V_subdir  15/4807
 
 #   package information
 Name:         subversion
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_release}
-Release:      20030519
+Release:      20030629
 
 #   list of sources
 Source0:      http://subversion.tigris.org/files/documents/%{V_subdir}/subversion-%{V_release}.tar.gz
