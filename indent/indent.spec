@@ -33,10 +33,11 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      2.2.8a
-Release:      20020713
+Release:      20030113
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz
+Patch0:       indent.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,6 +55,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     PATH="$PATH:."
