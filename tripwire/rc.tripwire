@@ -1,0 +1,24 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.tripwire -- Run-Commands
+##
+
+%config
+    tripwire_enable="yes"
+    tripwire_log_prolog="true"
+    tripwire_log_epilog="true"
+    tripwire_log_numfiles="10"
+    tripwire_log_minsize="1M"
+    tripwire_log_complevel="9"
+
+%daily -u @l_susr@
+    opServiceEnabled tripwire || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${tripwire_log_numfiles} -s${tripwire_log_minsize} -d \
+        -z${tripwire_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${tripwire_log_prolog}" \
+        -E "${tripwire_log_epilog}" \
+        @l_prefix@/var/tripwire/tripwire.log
+
