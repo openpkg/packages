@@ -45,7 +45,7 @@ Release:      20040429
 
 #   checking option conflicts
 %if "%{with_mysql}" == "yes" && "%{with_pgsql}" == "yes"
-RPM ERROR: with_mysql conflicts with with_pgsql
+    %{error:build-time options 'with_mysql' and 'with_pgsql' conflict}
 %endif
 
 #   list of sources
