@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Network
 License:      GPL
-Version:      0.9.4
-Release:      20020725
+Version:      0.9.5
+Release:      20020810
 
 #   list of sources
 Source0:      http://rdiff-backup.stanford.edu/rdiff-backup-%{version}.tar.gz
