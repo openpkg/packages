@@ -22,11 +22,15 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
 %define       V_base  1.0
 %define       V_src   1.0.7
 %define       V_texmf 1.0.2
 
+#   package options
+%ifndef       with_x11
 %define       with_x11  no
+%endif
 
 #   package information
 Name:         tetex
@@ -38,7 +42,7 @@ Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20020206
+Release:      20020601
 
 #   list of sources
 Source0:      ftp://sunsite.informatik.rwth-aachen.de/pub/comp/tex/teTeX/1.0/distrib/sources/teTeX-src-%{V_src}.tar.gz
@@ -51,6 +55,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gzip, infozip, flex, bison
 PreReq:       OpenPKG, openpkg >= 20020206
+%if "%{with_x11}" == "yes"
+BuildPreReq:  X11
+PreReq:       X11
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -144,7 +152,15 @@ AutoReqProv:  no
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
         --datadir=$RPM_BUILD_ROOT%{l_prefix}/share \
-%if "%{with_x11}" == "no"
+%if "%{with_x11}" == "yes"
+        --with-xdvik \
+        --with-oxdvik \
+        --with-x \
+        --with-x11 \
+        --with-x11win \
+        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+%else
         --without-xdvik \
         --without-oxdvik \
         --without-x \
