@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      %{V_release}
-Release:      20040324
+Release:      20040421
 
 #   package options
 %option       with_legacy  no
@@ -90,7 +90,6 @@ AutoReqProv:  no
         -e 's;^\(install-exec-local:\).*;\1;' \
         -e 's;^\(bin_PROGRAMS =\);\1 su;' \
         src/Makefile.in
-    ( cd man && touch nice.1 stat.1 test.1 ls.1 dir.1 vdir.1 ) || exit 1
 
 %build
     CC="%{l_cc}" \
@@ -103,7 +102,6 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --program-prefix=g \
         --disable-nls
-    chmod a+rx config/install-sh
     %{l_make} %{l_mflags -O}
 
 %install
