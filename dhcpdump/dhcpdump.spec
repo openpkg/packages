@@ -30,7 +30,7 @@ URL:          http://www.mavetju.org/unix/general.php
 Vendor:       Edwin Groothuis
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        Networking
+Group:        Network
 License:      BSD
 Version:      1.4
 Release:      20020206

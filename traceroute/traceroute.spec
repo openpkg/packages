@@ -30,7 +30,7 @@ URL:          ftp://ftp.ee.lbl.gov/
 Vendor:       LBL
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        Networking
+Group:        Network
 License:      BSD
 Version:      1.4a12
 Release:      20020206

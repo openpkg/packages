@@ -30,7 +30,7 @@ URL:          http://www.gnu.org/software/radius/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        Networking
+Group:        Network
 License:      GPL
 Version:      0.96.3
 Release:      20020606

@@ -30,7 +30,7 @@ URL:          http://www.gentoo.org/projects/keychain/
 Vendor:       Daniel Robbins
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        Networking
+Group:        Network
 License:      GPL
 Version:      1.9
 Release:      20020503

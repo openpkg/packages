@@ -33,7 +33,7 @@ URL:          http://www.adobe.com/products/acrobat/
 Vendor:       Adobe
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        Print
+Group:        Graphics
 License:      Commercial
 Version:      %{V_real}
 Release:      20020724
