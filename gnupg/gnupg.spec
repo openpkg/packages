@@ -38,6 +38,7 @@ Release:      20041216
 
 #   package options
 %option       with_idea  no
+%option       with_ldap  no
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gnupg/gnupg-%{version}.tar.gz
@@ -46,10 +47,14 @@ Source1:      ftp://ftp.gnupg.dk/pub/contrib-dk/idea.c.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib, bzip2, make
-PreReq:       OpenPKG, openpkg >= 20040130, zlib, bzip2
-BuildPreReq:  zlib
-PreReq:       zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  zlib, bzip2, readline
+PreReq:       zlib, bzip2, readline
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap, openssl
+PreReq:       openldap, openssl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -79,20 +84,32 @@ AutoReqProv:  no
     echo "int main(int argc, char *argv[]) { return 0; }" >dummy.c
     for lib in termcap termlib curses ncurses; do
         rc=0; %{l_cc} -o dummy dummy.c -l$lib >/dev/null 2>&1 || rc=1
-        if [ $rc -eq 0 ]; then LIBS="-l$lib"; break; fi
+        if [ $rc -eq 0 ]; then LIBS="$LIBS -l$lib"; break; fi
     done
+%if "%{with_ldap}" == "yes"
+    LIBS="$LIBS -lssl -lcrypto"
+%endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="$LIBS" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-zlib=%{l_prefix} \
         --with-bzip2=%{l_prefix} \
-        --with-included-gettext \
+        --enable-exec \
+        --enable-keyserver-helpers \
+%if "%{with_ldap}" == "yes"
+        --enable-ldap \
+%else
+        --disable-ldap \
+%endif
+        --enable-finger \
+        --enable-http \
+        --enable-hkp \
         --disable-mailto \
-        --disable-exec \
-        --disable-dynload \
+        --with-included-gettext \
         --disable-nls
     %{l_make} %{l_mflags}
 
