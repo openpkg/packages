@@ -68,7 +68,7 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20030727
+Release:      20030730
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -102,6 +102,7 @@ Patch26:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V
 Patch27:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch27}.patch.gz
 Patch28:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch28}.patch.gz
 Patch29:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch29}.patch.gz
+Patch30:      ncurses.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -129,6 +130,7 @@ AutoReqProv:  no
     do
         %{l_gzip} -d -c $patchfile | %{l_patch} -p1 || true
     done
+    %patch30
 
 %build
     CC="%{l_cc}" \
