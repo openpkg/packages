@@ -1,0 +1,12 @@
+Index: src/Makefile
+--- src/Makefile.orig	2003-10-10 08:30:46 +0200
++++ src/Makefile	2004-05-21 12:00:10 +0200
+@@ -201,7 +201,7 @@
+ 	rm -f testcc.ml
+ 
+ install:
+-	mkdir -p "$(INSTALLDIR)" "$(BINDIR)" "$(DLLDIR)"
++	mkdir -p "$(INSTALLDIR)" "$(BINDIR)" "$(DLLDIR)" >/dev/null 2>&1 || true
+ 	cp $(ALLOBJS:.cmo=.cmi) $(THOBJS:.cmo=.cmi) "$(INSTALLDIR)"
+ 	cp -p *.mli "$(INSTALLDIR)"
+ 	cp -p $(ALLOBJS:.cmo=.ml) $(ALLTHOBJS:.cmo=.ml) "$(INSTALLDIR)"
