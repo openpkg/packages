@@ -41,6 +41,7 @@ Release:      20031024
 
 #   list of sources
 Source0:      ftp://ftp.uk.linux.org/pub/linux/openmotif/%{V_short}/src/openMotif-%{V_long}.tar.gz
+Patch0:       openmotif.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,6 +59,7 @@ Conflicts:    lesstif
 
 %prep
     %setup -q -n openMotif-%{V_long}
+    %patch -p0
 
     #   due to missing animate.c we skip building demos entirely
     %{l_shtool} subst -s -e 's;^demos/.*$;;' configure.in configure
@@ -72,6 +74,7 @@ Conflicts:    lesstif
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lc_r" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
@@ -79,7 +82,7 @@ Conflicts:    lesstif
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
         --enable-static \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
