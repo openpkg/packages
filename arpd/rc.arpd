@@ -1,0 +1,42 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.arpd -- Run-Commands for arpd
+##
+
+%config
+    arpd_enable="yes"
+    arpd_listen=""
+    arpd_interface=""
+
+%start -p 200 -u @l_susr@
+    opServiceEnabled arpd || exit 0
+    if [ ".$arpd_interface" = "." ]; then
+        @l_prefix@/sbin/arpd $arpd_listen \
+           >/dev/null 2>&1
+    else 
+        @l_prefix@/sbin/arpd -i $arpd_interface $arpd_listen\
+           $arpd_listen >/dev/null 2>&1
+    fi
+
+%stop -p 200 -u @l_susr@
+    opServiceEnabled arpd || exit 0
+    if [ -f @l_prefix@/var/arpd/arpd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/arpd/arpd.pid`
+    fi
+
+%restart -u @l_susr@
+    opServiceEnabled arpd || exit 0
+    if [ -f @l_prefix@/var/arpd/arpd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/arpd/arpd.pid`
+        sleep 2
+    fi
+    @l_prefix@/sbin/arpd \
+        -f @l_prefix@/etc/arpd/arpd.conf \
+        >/dev/null 2>&1
+
+%reload -u @l_susr@
+    opServiceEnabled arpd || exit 0
+    if [ -f @l_prefix@/var/arpd/arpd.pid ]; then
+        kill -HUP `cat @l_prefix@/var/arpd/arpd.pid`
+    fi
+
