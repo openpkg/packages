@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_xterm        193
+%define       V_xterm        194
 %define       V_xtermset     0.5.2
 %define       V_xtermcontrol 2.4
 
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        XWindow
 License:      X11
 Version:      %{V_xterm}
-Release:      20040720
+Release:      20040728
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
