@@ -46,6 +46,7 @@
 %define       V_crypt_ecb          1.1
 %define       V_crypt_cbc          2.02
 %define       V_data_uuid          0.07
+%define       V_string_crc32       1.2
 
 #   package information
 Name:         perl-crypto
@@ -56,8 +57,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021001
-Release:      20021001
+Version:      20021030
+Release:      20021030
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-SHA1-%{V_digest_sha1}.tar.gz
@@ -82,6 +83,7 @@ Source18:     http://www.cpan.org/modules/by-module/Crypt/Crypt-NULL-%{V_crypt_n
 Source19:     http://www.cpan.org/modules/by-module/Crypt/Crypt-ECB-%{V_crypt_ecb}.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/Crypt/Crypt-CBC-%{V_crypt_cbc}.tar.gz
 Source21:     http://www.cpan.org/modules/by-module/Data/Data-UUID-%{V_data_uuid}.tar.gz
+Source22:     http://www.cpan.org/modules/by-module/String/String-CRC32-%{V_string_crc32}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -115,6 +117,7 @@ AutoReqProv:  no
     - Crypt::ECB (%{V_crypt_ecb})
     - Crypt::CBC (%{V_crypt_cbc})
     - Data::UUID (%{V_data_uuid})
+    - String::CRC32 (%{V_string_crc32})
 
 %prep
     %setup0  -q -c -n %{name}-%{version}
@@ -139,6 +142,7 @@ AutoReqProv:  no
     %setup19 -q -T -D -a 19
     %setup20 -q -T -D -a 20
     %setup21 -q -T -D -a 21
+    %setup22 -q -T -D -a 22
 
 %build
 
@@ -164,7 +168,7 @@ AutoReqProv:  no
         %{SOURCE0}  %{SOURCE1}  %{SOURCE2}  %{SOURCE3}  %{SOURCE4}  %{SOURCE5}  \
         %{SOURCE6}  %{SOURCE7}  %{SOURCE8}  %{SOURCE9}  %{SOURCE10} %{SOURCE11} \
         %{SOURCE12} %{SOURCE13} %{SOURCE14} %{SOURCE15} %{SOURCE16} %{SOURCE17} \
-        %{SOURCE18} %{SOURCE19} %{SOURCE20} %{SOURCE21}
+        %{SOURCE18} %{SOURCE19} %{SOURCE20} %{SOURCE21} %{SOURCE22}
     do
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
