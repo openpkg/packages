@@ -31,8 +31,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        News
 License:      GPL
-Version:      1.5.9
-Release:      20011121.0
+Version:      1.5.10
+Release:      20011124.0
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/unstable/tin-%{version}.tar.bz2
