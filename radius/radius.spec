@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      1.1
-Release:      20030722
+Release:      20030728
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
@@ -56,6 +56,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    case "%{l_target}" in
+        *-solaris2.6)
+            %{l_shtool} subst \
+                -e 's;socklen_t;int;g' \
+                radiusd/radiusd.c
+            ;;
+    esac
 
 %build
     CC="%{l_cc}" \
