@@ -31,7 +31,7 @@
 %define       V_html_mason                 1.26
 %define       V_mldbm                      2.01
 %define       V_html_format                2.04
-%define       V_regexp_common              2.113
+%define       V_regexp_common              2.115
 %define       V_cache_cache                1.02
 
 #   package information
@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_rt}
-Release:      20040602
+Release:      20040610
 
 #   package options
 %option       with_color_primary   336699
