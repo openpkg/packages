@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
-Version:      2.0.0
-Release:      20020206
+Version:      2.0.1
+Release:      20020411
 
 #   list of sources
 Source0:      http://www.idaemons.org/distfiles/cvsweb-%{version}.tar.gz
