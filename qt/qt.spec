@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
-Version:      3.1.1
-Release:      20030226
+Version:      3.1.2
+Release:      20030305
 
 #   package options
 %option       with_xft    no
