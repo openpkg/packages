@@ -81,18 +81,29 @@ set -- 1
 @PRE@
 
 #   make sure prefix/root directory exists
-d=''
-for c in `IFS=/; echo $prefix`; do
-    d="$d/$c"
-    if [ ! -d $d ]; then
-        mkdir $d || exit 1
-        chmod 755 $d || exit 1
-        if [ ".$cusr" = .root ]; then
-            chown $musr $d >/dev/null 2>&1 || true
-            chgrp $mgrp $d >/dev/null 2>&1 || true
+#   and has correct permissions and owner/group
+if [ ! -d $prefix ]; then
+    #   create prefix/root directory from scratch
+    d=''
+    for c in `IFS=/; echo $prefix`; do
+        d="$d/$c"
+        if [ ! -d $d ]; then
+            mkdir $d || exit 1
+            chmod 755 $d || exit 1
+            if [ ".$cusr" = .root ]; then
+                chown $musr $d >/dev/null 2>&1 || true
+                chgrp $mgrp $d >/dev/null 2>&1 || true
+            fi
         fi
+    done
+else
+    #   adjust already existing prefix/root directory
+    chmod 755 $prefix || exit 1
+    if [ ".$cusr" = .root ]; then
+        chown $musr $prefix >/dev/null 2>&1 || true
+        chgrp $mgrp $prefix >/dev/null 2>&1 || true
     fi
-done
+fi
 
 #   extract installation files
 uudecode $f
