@@ -39,11 +39,11 @@ URL:          http://www.postgresql.org/
 Vendor:       PostgreSQL Group
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        BASE
+Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20050220
+Release:      20050224
 
 #   package options
 %option       with_server   yes
