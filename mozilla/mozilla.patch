@@ -1,6 +1,6 @@
-diff -Naur mozilla.orig/nsprpub/pr/include/md/_freebsd.h mozilla/nsprpub/pr/include/md/_freebsd.h
---- mozilla.orig/nsprpub/pr/include/md/_freebsd.h	2003-01-17 00:09:12.000000000 +0100
-+++ mozilla/nsprpub/pr/include/md/_freebsd.h	2003-10-16 18:54:05.000000000 +0200
+Index: nsprpub/pr/include/md/_freebsd.h
+--- nsprpub/pr/include/md/_freebsd.h	2003-01-17 00:09:12.000000000 +0100
++++ nsprpub/pr/include/md/_freebsd.h	2003-10-16 18:54:05.000000000 +0200
 @@ -40,6 +40,7 @@
  #if __FreeBSD__ >= 2
  #include <osreldate.h>  /* for __FreeBSD_version */
@@ -9,9 +9,9 @@ diff -Naur mozilla.orig/nsprpub/pr/include/md/_freebsd.h mozilla/nsprpub/pr/incl
  #include <sys/syscall.h>
  
  #define PR_LINKER_ARCH	"freebsd"
-diff -Naur mozilla.orig/nsprpub/pr/src/md/unix/unix.c mozilla/nsprpub/pr/src/md/unix/unix.c
---- mozilla.orig/nsprpub/pr/src/md/unix/unix.c	2002-12-12 01:19:57.000000000 +0100
-+++ mozilla/nsprpub/pr/src/md/unix/unix.c	2003-10-16 19:02:04.000000000 +0200
+Index: nsprpub/pr/src/md/unix/unix.c
+--- nsprpub/pr/src/md/unix/unix.c	2002-12-12 01:19:57.000000000 +0100
++++ nsprpub/pr/src/md/unix/unix.c	2003-10-16 19:02:04.000000000 +0200
 @@ -65,7 +65,8 @@
   * PRInt32* pointer to a _PRSockLen_t* pointer.
   */
@@ -31,9 +31,9 @@ diff -Naur mozilla.orig/nsprpub/pr/src/md/unix/unix.c mozilla/nsprpub/pr/src/md/
      || defined(NETBSD) || defined(OPENBSD) || defined(UNIXWARE) \
      || defined(DGUX) || defined(VMS) || defined(NTO)
  #define _PRSockLen_t size_t
-diff -Naur mozilla.orig/nsprpub/pr/src/pthreads/ptio.c mozilla/nsprpub/pr/src/pthreads/ptio.c
---- mozilla.orig/nsprpub/pr/src/pthreads/ptio.c	2003-07-14 23:59:47.000000000 +0200
-+++ mozilla/nsprpub/pr/src/pthreads/ptio.c	2003-10-16 18:59:28.000000000 +0200
+Index: nsprpub/pr/src/pthreads/ptio.c
+--- nsprpub/pr/src/pthreads/ptio.c	2003-07-14 23:59:47.000000000 +0200
++++ nsprpub/pr/src/pthreads/ptio.c	2003-10-16 18:59:28.000000000 +0200
 @@ -3469,6 +3469,16 @@
              (void)setsockopt(osfd, IPPROTO_IPV6, IPV6_V6ONLY,
                      &on, sizeof(on));

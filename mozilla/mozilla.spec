@@ -75,7 +75,7 @@ AutoReqProv:  no
     %setup -q -n mozilla -D -T -a 1
 
     #   patch source distribution
-    %patch -p1
+    %patch -p0
 
     #   strip down source distribution (save disk space)
     find . -type d -name "CVS" -print | xargs rm -rf
