@@ -25,7 +25,7 @@
  	conftest2.o conftest3.o; then
      gcc_cv_ld_ro_rw_mix=`$gcc_cv_objdump -h conftest1.so \
 -			 | grep -A1 myfoosect`
-+			 | sed -ne '/myfoosect/{N;p}'`
++			 | sed -ne '/myfoosect/{N;p;}'`
      if echo "$gcc_cv_ld_ro_rw_mix" | grep CONTENTS > /dev/null; then
        if echo "$gcc_cv_ld_ro_rw_mix" | grep READONLY > /dev/null; then
  	gcc_cv_ld_ro_rw_mix=read-only
