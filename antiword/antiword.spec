@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
-Version:      0.34
-Release:      20030912
+Version:      0.35
+Release:      20031206
 
 #   list of sources
 Source0:      http://www.winfield.demon.nl/linux/antiword-%{version}.tar.gz
