@@ -50,7 +50,7 @@
 %define       V_www_mechanize        1.04
 %define       V_www_mechanize_cached 1.32
 %define       V_www_mechanize_formfi 0.05
-%define       V_www_mechanize_shell  0.34
+%define       V_www_mechanize_shell  0.36
 %define       V_www_mechanize_sleepy 0.5
 %define       V_www_mechanize_timed  0.42
 %define       V_www_search           2.475
@@ -74,7 +74,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041201
+Release:      20041205
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
