@@ -41,9 +41,6 @@ License:      BSD
 Version:      %{V_new}
 Release:      20041031
 
-#   package options
-%option       with_new  yes
-
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lex/flex-%{V_new}.tar.gz
 Source1:      ftp://ftp.gnu.org/gnu/non-gnu/flex/flex-%{V_old}.tar.gz
