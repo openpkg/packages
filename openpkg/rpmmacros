@@ -192,6 +192,28 @@
 %ifdef()                 %if %{expand:%%{?%{1}:1}%%{!?%{1}:0}}
 %ifndef()                %if %{expand:%%{?%{1}:0}%%{!?%{1}:1}}
 
+#   default list of vendor source fetching locations
+%l_fetch_mirror_0        -
+%l_fetch_mirror_1        -
+%l_fetch_mirror_2        -
+%l_fetch_mirror_3        -
+%l_fetch_mirror_4        -
+%l_fetch_mirror_5        -
+%l_fetch_mirror_6        -
+%l_fetch_mirror_7        -
+%l_fetch_mirror_8        -
+%l_fetch_mirror_9        -
+%l_fetch_backup_0        -
+%l_fetch_backup_1        -
+%l_fetch_backup_2        -
+%l_fetch_backup_3        -
+%l_fetch_backup_4        -
+%l_fetch_backup_5        -
+%l_fetch_backup_6        -
+%l_fetch_backup_7        -
+%l_fetch_backup_8        -
+%l_fetch_backup_9        ftp://ftp.openpkg.org/sources/DST/%{name}/
+
 #   sane build environment
 %l_build_path            %{l_prefix}/bin:@l_build_path@
 %l_build_ldlp            %{l_prefix}/lib:@l_build_ldlp@
