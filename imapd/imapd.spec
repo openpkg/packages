@@ -36,8 +36,8 @@ Version:      2.1.14
 Release:      20030722
 
 #   package options
-%option       with_fsl         yes
-%option       with_vhost_hack  no
+%option       with_fsl    yes
+%option       with_vhost  no
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
@@ -46,7 +46,7 @@ Source2:      cyrus.conf
 Source3:      imapd.conf
 Source4:      fsl.imapd
 Patch0:       imapd.patch
-Patch1:       vhosthack.patch
+Patch1:       imapd.patch.vhost
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,7 +73,10 @@ Provides:     IMAP
 
 %prep
     %setup -q -n cyrus-imapd-%{version}
-    %patch -p0
+    %patch0 -p0
+%if "%{with_vhost}" == "yes"
+    %patch1 -p0
+%endif
     %{l_shtool} subst \
         -e 's;db-4.1;db;g' \
         configure
@@ -113,11 +116,6 @@ Provides:     IMAP
     %{l_shtool} subst \
         -e '/config_init/s;"deliver";"cyrdeliver";' \
         imap/deliver.c
-
-%if "%{with_vhost_hack}" == "yes"
-    #   allow @ in LMTP mailbox names
-    %{l_patch} -p1 <%{PATCH vhosthack.patch}
-%endif
 
 %build
     cflags="%{l_cppflags}"
@@ -161,7 +159,6 @@ Provides:     IMAP
     export SASL_LIB="%{l_ldflags} -lsasl2"
     export OPENSSL_INC="%{l_cppflags}"
     export OPENSSL_LIB="%{l_ldflags} -lssl -lcrypto"
-
     %{l_prefix}/bin/perl-openpkg install -d perl/imap
     ( cd perl/sieve
       #   FIXME: private information from perl-openpkg
@@ -173,10 +170,13 @@ Provides:     IMAP
     %{l_prefix}/bin/perl-openpkg install -d perl/sieve/acap
     %{l_prefix}/bin/perl-openpkg epilog
 
+    #   install package
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
         cyrus_prefix=$RPM_BUILD_ROOT%{l_prefix}
+
+    #   create additional directories
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/imapd \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
@@ -189,7 +189,6 @@ Provides:     IMAP
         $RPM_BUILD_ROOT%{l_prefix}/bin/sieveshell
 
     #   offer a sane configuration
-
     l_hostname=`%{l_shtool} echo -e %h`
     l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
