@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20040308
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz
@@ -72,6 +72,9 @@ AutoReqProv:  no
         -e 's;libIDL-2\.la;libIDL2.la;g' \
         -e 's;-lIDL-2;-lIDL2;g' \
         Makefile.in libIDL-config-2.in libIDL-2.0.pc.in
+    %{l_shtool} subst \
+        -e 's;^\(libIDLincludedir.*=.*libIDL\)-2.0/libIDL;\1;' \
+        include/libIDL/Makefile.in
 
 %build
     CC="%{l_cc}" \
