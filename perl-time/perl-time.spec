@@ -52,8 +52,8 @@ Source4:      http://hacks.dlux.hu/Class-Date/download/Class-Date-%{V_class_date
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-util
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-util
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-ds
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-ds
 AutoReq:      no
 AutoReqProv:  no
 
