@@ -31,8 +31,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Compression
 License:      GPL
-Version:      1.3
-Release:      20011121.0
+Version:      1.3.2
+Release:      20011124.0
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{version}.tar
