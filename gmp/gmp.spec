@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Algorithm
 License:      LGPL
-Version:      4.1.2
-Release:      20040207
+Version:      4.1.3
+Release:      20040506
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
