@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
 Version:      0.8.9
-Release:      20030710
+Release:      20030714
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz
@@ -60,12 +60,17 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    case "%{l_target}" in
+        *-solaris*) libs="-lsocket -lnsl " ;;
+        *)          libs=""                ;;
+    esac
+
     echo 'ac_cv_type_ptrdiff_t=yes' >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags lzo}" \
     CPPFLAGS="%{l_cppflags} %{l_cppflags lzo}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lgetopt" \
+    LIBS="$libs-lgetopt" \
     LIBOPENCDK_CONFIG=no \
     ./configure \
         --cache-file=config.cache \
