@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Archiver
 License:      GPL
-Version:      4.2.1
-Release:      20040413
+Version:      4.3.77
+Release:      20040930
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.gz
-Patch0:       sharutils.patch
+Source0:      ftp://ftp.gnu.org/gnu/sharutils/%{version}/sharutils-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,7 +71,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch
 
 %build
     CC="%{l_cc}" \
