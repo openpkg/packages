@@ -69,6 +69,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    DEFAULT_CATALOG_XML="%{l_prefix}/share/sgml/catalog.xml" \
+    DEFAULT_CATALOG_SGML="%{l_prefix}/share/sgml/catalog.sgml" \
     ./configure \
         --prefix=%{l_prefix} \
         --exec-prefix=%{l_prefix}
@@ -77,7 +79,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} DESTDIR=$RPM_BUILD_ROOT install
-    rm -rf $RPM_BUILD_ROOT/%{l_prefix}/share
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
