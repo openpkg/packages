@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      3.1.0
-Release:      20040217
+Version:      3.1.1
+Release:      20040221
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -72,7 +72,7 @@ AutoReqProv:  no
     esac
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
+        CFLAGS="%{l_cflags -O} %{l_cppflags ncurses} -DVERSION=\\\"%{version}\\\"" \
         LDFLAGS="%{l_ldflags} $libs"
 
 %install
