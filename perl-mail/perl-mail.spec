@@ -30,7 +30,7 @@
 %define       V_mime_explode      0.15
 %define       V_mime_types        1.005
 %define       V_mailtools         1.53
-%define       V_mail_box          2.033
+%define       V_mail_box          2.034
 %define       V_mail_mboxparser   0.37
 %define       V_mail_sendmail     0.78
 
