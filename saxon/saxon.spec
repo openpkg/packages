@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE. 
 ##  
 
-%define       V_here 6.5.1
-%define       V_real 6_5_1
+%define       V_here 6.5.2
+%define       V_real 6_5_2
 
 #   package information
 Name:         saxon
@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      MPL
 Version:      %{V_here}
-Release:      20020210
+Release:      20020413
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/saxon/saxon%{V_real}.zip
