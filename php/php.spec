@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PHP
 Version:      4.3.3
-Release:      20030828
+Release:      20030904
 
 #   package options (analog to apache.spec)
 %option       with_calendar      no
@@ -67,6 +67,7 @@ Release:      20030828
 %option       with_gdbm          no
 %option       with_versioning    no
 %option       with_pear          no
+%option       with_snmp          no
 
 #   fixing implicit inter-module dependencies and correlations
 %if "%{with_freetype}" == "yes"
@@ -179,6 +180,10 @@ PreReq:       gdbm, gdbm::with_ndbm = yes
 %endif
 %if "%{with_oci7}" == "yes" || "%{with_oci8}" == "yes"
 BuildPreReq:  ORACLE
+%endif
+%if "%{with_snmp}" == "yes"
+BuildPreReq:  snmp
+PreReq:       snmp
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -342,6 +347,9 @@ AutoReqProv:  no
         --with-pear \
 %else
         --without-pear \
+%endif
+%if "%{with_snmp}" == "yes"
+        --with-snmp=%{l_prefix} \
 %endif
         --enable-force-cgi-redirect \
         --enable-discard-path \
