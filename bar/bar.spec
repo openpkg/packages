@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
 Version:      1.03
-Release:      20030911
+Release:      20031019
 
 #   list of sources
 Source0:      http://www.tiem.utk.edu/~peek/software/moc/bar/bar-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       bar.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
