@@ -1,0 +1,38 @@
+Index: config/gen/makefiles/CFLAGS.in
+--- config/gen/makefiles/CFLAGS.in.orig	2004-07-08 19:22:05 +0200
++++ config/gen/makefiles/CFLAGS.in	2005-03-08 21:06:28 +0100
+@@ -5,6 +5,8 @@
+ #
+ # Note, empty regex/options are just ignored.
+ #
++ops/core_ops_switch.c -{-O2} # workaround GCC 3.4.3 optimizer problems
++ops/core_ops_cgp.c    -{-O2} # workaround GCC 3.4.3 optimizer problems
+ src/spf_render.c -{-Wformat-nonliteral}   # noisy
+ src/tsq.c        -{${optimize}}           # never optimize tsq.c!
+ ops/core_ops_cg.c   -{${optimize}}       # takes too long
+Index: src/packdump.c
+--- src/packdump.c.orig	2004-07-30 09:08:59 +0200
++++ src/packdump.c	2005-03-08 21:14:25 +0100
+@@ -85,8 +85,10 @@
+         PIO_printf(interpreter, "    [ 'PFC_STRING', {\n");
+         PIO_printf(interpreter, "        FLAGS    => 0x%04lx,\n",
+                    (long)PObj_get_FLAGS(self->u.string));
++#if 0
+         PIO_printf(interpreter, "        REPRESENTATION => %ld,\n",
+                    self->u.string->representation);
++#endif
+         PIO_printf(interpreter, "        SIZE     => %ld,\n",
+                    (long)self->u.string->bufused);
+         /* TODO: Won't do anything reasonable for most encodings */
+Index: config/gen/icu.pl
+--- config/gen/icu.pl.orig	2004-10-11 12:09:26 +0200
++++ config/gen/icu.pl	2005-03-16 22:57:11 +0100
+@@ -81,7 +81,7 @@
+     # location of header files
+     $icuheaders = `$icuconfig --prefix`;
+     chomp $icuheaders;
+-    $icuheaders .= "${slash}include";
++    $icuheaders .= "${slash}include/icu";
+     
+     # icu data dir
+     $icudatadir = `$icuconfig --icudatadir`;
