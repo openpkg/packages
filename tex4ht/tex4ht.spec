@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Text
 License:      LPPL
-Version:      0
+Version:      20030119
 Release:      20030127
 
 #   list of sources
