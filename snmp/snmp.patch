@@ -1,0 +1,23 @@
+--- snmplib/system.c.dist	Thu Aug  7 16:42:30 2003
++++ snmplib/system.c	Thu Aug  7 16:44:19 2003
+@@ -751,7 +751,7 @@
+ 
+ #ifndef HAVE_SETENV
+ int
+-setenv(const char *name, const char *value, int overwrite)
++__netsnmp_setenv(const char *name, const char *value, int overwrite)
+ {
+     char           *cp;
+     int             ret;
+--- include/net-snmp/library/system.h.dist	Thu Aug  7 16:41:56 2003
++++ include/net-snmp/library/system.h	Thu Aug  7 16:44:45 2003
+@@ -87,7 +87,8 @@
+     char           *strdup(const char *);
+ #endif
+ #ifndef HAVE_SETENV
+-    int             setenv(const char *, const char *, int);
++    int             __netsnmp_setenv(const char *, const char *, int);
++#   define          setenv(a,b,c) __netsnmp_setenv(a,b,c)
+ #endif
+ 
+     int             calculate_time_diff(struct timeval *,

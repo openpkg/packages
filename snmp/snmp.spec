@@ -44,6 +44,7 @@ Source0:      http://osdn.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
 Source1:      rc.snmp
 Source2:      snmpd.conf
 Source3:      fsl.snmp
+Patch0:       snmp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,22 +70,31 @@ AutoReqProv:  no
 %prep
     #   unpack and patch package
     %setup -q -n net-snmp-%{version}
+    %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/include/rpm;%{l_prefix}/include/rpm;g' \
         -e 's;-lpopt\([^a-z]\);-lrpmpopt\1;g' \
-        -e 's;-ldb\([^a-z]\);-lrpmdb\1;g' \
+        -e 's;db-3\.1;rpmdb;g' \
         -e 's;-lz\([^a-z]\);-lrpz\1;g' \
         -e 's;-lrpm\([^a-z]\);-lrpm -lrpmio\1;g' \
         -e 's;-lrpmio\([^a-z]\);-lrpmio -lrpmpopt -lrpmbz2 -lrpmz\1;g' \
         configure
 
 %build
+    #   disable search for db library
+    ( echo "ac_cv_lib_db1_dbopen=no"
+      echo "ac_cv_lib_db_dbopen=no"
+      echo "ac_cv_lib_rpmdb_db_create=yes"
+      echo "ac_cv_lib_db_3_0_db_create=no"
+    ) >config.cache
+
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --cache-file=./config.cache \
         --with-cc="%{l_cc}" \
         --with-cflags="%{l_cflags -O}" \
         --with-ldflags="%{l_ldflags} %{l_fsl_ldflags}" \
