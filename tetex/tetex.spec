@@ -25,8 +25,8 @@
 
 #   package versions
 %define       V_base    2.0
-%define       V_src     2.0.1
-%define       V_texmf   2.0.1
+%define       V_src     2.0.2
+%define       V_texmf   2.0.2
 
 #   package information
 Name:         tetex
@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20030222
+Release:      20030301
 
 #   package options
 %option       with_x11  no
