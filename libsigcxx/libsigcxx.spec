@@ -25,7 +25,7 @@
 #   FIXME MSvB: Still needs renaming of versioned libs
 
 #   package version
-%define       V_libsigcxx        2.0.10
+%define       V_libsigcxx        2.0.11
 %define       V_libsigcxx_major  2.0
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Development
 License:      LGPL
 Version:      %{V_libsigcxx}
-Release:      20050309
+Release:      20050331
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libsigc++/%{V_libsigcxx_major}/libsigc++-%{version}.tar.bz2
