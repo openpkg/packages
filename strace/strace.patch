@@ -1,5 +1,6 @@
---- net.c.orig	Mon Jan 20 12:42:42 2003
-+++ net.c	Mon Jan 20 12:45:46 2003
+Index: net.c
+--- net.c.orig	2003-06-24 01:39:59.000000000 +0200
++++ net.c	2003-09-25 10:33:49.000000000 +0200
 @@ -43,12 +43,8 @@
  #endif
  
@@ -31,3 +32,30 @@
  	tprintf("}");
  }
  
+Index: file.c
+--- file.c.orig	2003-07-17 11:03:02.000000000 +0200
++++ file.c	2003-09-25 10:42:40.000000000 +0200
+@@ -1387,7 +1387,11 @@
+ 		statbuf.f_bsize, statbuf.f_blocks, statbuf.f_bfree);
+ 	tprintf("f_bavail=%u, f_files=%u, f_ffree=%u, f_fsid={%d, %d}, f_namelen=%u",
+ 		statbuf.f_bavail,statbuf.f_files, statbuf.f_ffree,
++#ifdef LINUX
+ 		statbuf.f_fsid.__val[0], statbuf.f_fsid.__val[1],
++#else
++		statbuf.f_fsid.val[0], statbuf.f_fsid.val[1],
++#endif
+ 		statbuf.f_namelen);
+ #else /* !ALPHA */
+ 	tprintf("{f_type=%s, f_bsize=%lu, f_blocks=%lu, f_bfree=%lu, ",
+@@ -1399,7 +1403,11 @@
+ 		(unsigned long)statbuf.f_bavail,
+ 		(unsigned long)statbuf.f_files,
+ 		(unsigned long)statbuf.f_ffree,
++#ifdef LINUX
+ 		statbuf.f_fsid.__val[0], statbuf.f_fsid.__val[1]);
++#else
++		statbuf.f_fsid.val[0], statbuf.f_fsid.val[1]);
++#endif
+ #ifdef LINUX
+ 	tprintf(", f_namelen=%lu", (unsigned long)statbuf.f_namelen);
+ #endif /* LINUX */
