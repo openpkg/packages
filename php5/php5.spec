@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      PHP
-Version:      5.0.2
-Release:      20041130
+Version:      5.0.3
+Release:      20041216
 
 #   package options
 %option       with_calendar      no
