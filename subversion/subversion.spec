@@ -26,7 +26,7 @@
 #   package version
 %define       V_dist   1.1.0
 %define       V_opkg   1.1.0
-%define       V_tools  20040829
+%define       V_tools  20040930
 
 #   package information
 Name:         subversion
