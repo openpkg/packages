@@ -24,7 +24,7 @@
 ##
 
 #   the involved versions
-%define       V_cvs       1.11.4
+%define       V_cvs       1.11.5
 %define       V_cvslock   0.2
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20030114
+Release:      20030121
 
 #   optional support for applying the RSE patches
 %option       with_rse_patches              no
