@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}
-Release:      20040920
+Release:      20050223
 
 #   package options
 %option       with_fsl  yes
@@ -83,6 +83,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
+    YACC="bison-old -y" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
