@@ -5,6 +5,9 @@
 
 %config
     dhcpd_enable="$openpkg_rc_def"
+    dhcpd_flags="-q"
+    dhcpd_if=""
+    dhcpd_port="67"
     dhcpd_log_prolog="true"
     dhcpd_log_epilog="true"
     dhcpd_log_numfiles="10"
@@ -20,6 +23,7 @@
 %status -u @l_susr@ -o
     dhcpd_usable="unknown"
     dhcpd_active="no"
+    [ ".$dhcpd_if" = . ] && dhcpd_usable="no"
     rcService dhcpd enable yes && \
         dhcpd_signal 0 && dhcpd_active="yes"
     echo "dhcpd_enable=\"$dhcpd_enable\""
@@ -28,8 +32,14 @@
 
 %start -u @l_susr@
     rcService dhcpd enable yes || exit 0
+    rcService dhcpd usable no  && exit 0
     rcService dhcpd active yes && exit 0
-    @l_prefix@/sbin/dhcpd >/dev/null 2>&1
+    flags="$dhcpd_flags"
+    echo $flags | grep -- -p >/dev/null
+    if [ $? -ne 0 -a ".$dhcpd_port" != . ]; then
+        flags="$flags -p $dhcpd_port"
+    fi
+    @l_prefix@/sbin/dhcpd $flags $dhcpd_if >/dev/null 2>&1
 
 %stop -u @l_susr@
     rcService dhcpd enable yes || exit 0
