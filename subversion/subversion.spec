@@ -24,9 +24,8 @@
 ##
 
 #   package version
-%define       V_release 0.18.0
-%define       V_subdir  15/2979
-%define       V_built   4973
+%define       V_release 0.21.0
+%define       V_subdir  15/3712
 
 #   package information
 Name:         subversion
@@ -38,10 +37,10 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_release}
-Release:      20030222
+Release:      20030420
 
 #   list of sources
-Source0:      http://subversion.tigris.org/files/documents/%{V_subdir}/subversion-r%{V_built}.tar.gz
+Source0:      http://subversion.tigris.org/files/documents/%{V_subdir}/subversion-%{V_release}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +56,7 @@ AutoReqProv:  no
     Subversion client.
 
 %prep
-    %setup -q -n subversion-r%{V_built}
+    %setup -q -n subversion-%{V_release}
 
 %build
     CC="%{l_cc}" \
