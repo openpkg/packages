@@ -3594,7 +3594,7 @@ diff -u -d -r1.1.1.16 server.c
 +#include <netinet/in.h>
 +#include <arpa/inet.h>
 +#include <netdb.h>
-+#ifdef __sun__
++#ifdef __SVR4
 +#include <termio.h>
 +#endif
 +#endif
