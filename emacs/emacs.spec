@@ -24,8 +24,9 @@
 ##
 
 #   package version
-%define       V_emacs 21.4
-%define       V_leim  21.3
+%define       V_emacs  21.4a
+%define       V_subdir 21.4
+%define       V_leim   21.4
 
 #   package information
 Name:         emacs
@@ -38,7 +39,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_emacs}
-Release:      20050207
+Release:      20050217
 
 #   package options
 %option       with_x11       no
@@ -108,7 +109,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -n emacs-%{V_subdir}
 %if "%{with_leim}" == "yes"
     %setup -q -T -D -b 1
 %endif
