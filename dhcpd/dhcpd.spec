@@ -34,7 +34,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.2rc3
-Release:      20041207
+Release:      20041230
 
 #   package options
 %option       with_fsl  yes
@@ -135,8 +135,6 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/dhclient-script
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/dhclient-script.8
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
-    %{l_shtool} install -c -m 644 /dev/null \
-        $RPM_BUILD_ROOT%{l_prefix}/var/dhcpd/dhcpd.leases
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
