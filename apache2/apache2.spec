@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      ASF
-Version:      2.0.43
-Release:      20030111
+Version:      2.0.44
+Release:      20030125
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
-Patch0:       apache2.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,7 +64,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n httpd-%{version}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
