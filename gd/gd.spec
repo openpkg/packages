@@ -33,10 +33,11 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      2.0.15
-Release:      20030709
+Release:      20030725
 
 #   list of sources
 Source0:      http://www.boutell.com/gd/http/gd-%{version}.tar.gz
+Patch0:       gd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     ( echo "ac_cv_header_iconv_h=no"
