@@ -5,11 +5,24 @@
 
 %config
     kerberos_enable="$openpkg_rc_def"
-    kerberos_log_prolog="true"
-    kerberos_log_epilog="true"
-    kerberos_log_numfiles="10"
-    kerberos_log_minsize="1M"
-    kerberos_log_complevel="9"
+    kerberos_kdc_log="@l_prefix@/var/kerberos/log/krb5kdc.log"
+    kerberos_kdc_prolog="true"
+    kerberos_kdc_epilog="true"
+    kerberos_kdc_numfiles="10"
+    kerberos_kdc_minsize="1M"
+    kerberos_kdc_complevel="9"
+    kerberos_admin_log="@l_prefix@/var/kerberos/log/kadmin.log"
+    kerberos_admin_prolog="true"
+    kerberos_admin_epilog="true"
+    kerberos_admin_numfiles="10"
+    kerberos_admin_minsize="1M"
+    kerberos_admin_complevel="9"
+    kerberos_def_log="@l_prefix@/var/kerberos/log/krb5lib.log"
+    kerberos_def_prolog="true"
+    kerberos_def_epilog="true"
+    kerberos_def_numfiles="10"
+    kerberos_def_minsize="1M"
+    kerberos_def_complevel="9"
 
 %common
     krb5kdc_pidfile="@l_prefix@/var/kerberos/krb5kdc.pid"
@@ -33,9 +46,9 @@
 %start -u @l_susr@
     rcService kerberos enable yes || exit 0
     rcService kerberos active yes && exit 0
-    @l_prefix@/libexec/kerberos/krb5kdc
+    @l_prefix@/libexec/kerberos/krb5kdc -n &
     echo $! >$krb5kdc_pidfile
-    @l_prefix@/libexec/kerberos/kadmind
+    @l_prefix@/libexec/kerberos/kadmind -nofork &
     echo $! >$kadmind_pidfile
 
 %stop -u @l_susr@
@@ -56,11 +69,29 @@
 %daily -u @l_susr@
     rcService kerberos enable yes || exit 0
 
-    #   rotate logfile
+    #   rotate logfiles
+    rcTmp -i
+    hintfile=`rcTmp -f -n hint`
     shtool rotate -f \
-        -n ${kerberos_log_numfiles} -s ${kerberos_log_minsize} -d \
-        -z ${kerberos_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
-        -P "${kerberos_log_prolog}" \
-        -E "${kerberos_log_epilog} && rc kerberos restart" \
-        @l_prefix@/var/kerberos/kerberos.log
+        -n ${kerberos_kdc_numfiles} -s ${kerberos_kdc_minsize} -d \
+        -z ${kerberos_kdc_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
+        -P "${kerberos_kdc_prolog}" \
+        -E "${kerberos_kdc_epilog} && echo 1 >$hintfile" \
+        ${kerberos_kdc_log}
+    shtool rotate -f \
+        -n ${kerberos_admin_numfiles} -s ${kerberos_admin_minsize} -d \
+        -z ${kerberos_admin_complevel} -o @s_rusr@ -g @m_rgrp@ -m 644 \
+        -P "${kerberos_admin_prolog}" \
+        -E "${kerberos_admin_epilog} && echo 1 >$hintfile" \
+        ${kerberos_admin_log}
+    shtool rotate -f \
+        -n ${kerberos_def_numfiles} -s ${kerberos_def_minsize} -d \
+        -z ${kerberos_def_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
+        -P "${kerberos_def_prolog}" \
+        -E "${kerberos_def_epilog} && echo 1 >$hintfile" \
+        ${kerberos_def_log}
+    if [ -s $hintfile ]; then
+        rc kerberos restart
+    fi
+    rcTmp -k
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      MIT
 Version:      1.2.8
-Release:      20030825
+Release:      20030826
 
 #   package options
 %option       with_fsl  yes
@@ -44,6 +44,7 @@ Source1:      rc.kerberos
 Source2:      fsl.kerberos
 Source3:      krb5.conf
 Source4:      kdc.conf
+Source5:      krb5quick.ps
 Patch0:       kerberos.patch
 
 #   build information
@@ -71,6 +72,7 @@ AutoReqProv:  no
     %patch -p1
     %{l_shtool} subst \
         -e 's;/etc/krb5.conf:@SYSCONFDIR/krb5.conf;@SYSCONFDIR/kerberos/krb5.conf;g' \
+        -e 's;FILE:/etc/krb5.keytab;FILE:@SYSCONFDIR/kerberos/krb5.keytab;g' \
         -e 's;@LOCALSTATEDIR/krb5kdc;@LOCALSTATEDIR/kerberos;g' \
         -e 's;DEFAULT_KDC_PROFILE\t"@LOCALSTATEDIR;DEFAULT_KDC_PROFILE "@SYSCONFDIR;g' \
         src/include/krb5/stock/osconf.h
@@ -101,8 +103,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/lib/kerberos \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/kerberos \
         $RPM_BUILD_ROOT%{l_prefix}/var/kerberos/log \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/share/kerberos/doc \
         $RPM_BUILD_ROOT%{l_prefix}/etc/kerberos \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
 
     #   include catalog compiler for libcomm
@@ -164,6 +167,12 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.kerberos} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
+    #   install documentation
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        doc/*.ps \
+        %{SOURCE krb5quick.ps} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/kerberos/doc/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
