@@ -42,7 +42,7 @@ Version:      %{V_pango}
 Release:      20041224
 
 #   list of sources
-Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.gz
+Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.bz2
 Patch0:       pango.patch
 
 #   build information
@@ -68,7 +68,7 @@ AutoReqProv:  no
         url       = ftp://ftp.gtk.org/pub/gtk/
         regex     = (v2\.[2468])
         url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
-        regex     = pango-(__VER__)\.tar\.gz
+        regex     = pango-(__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
