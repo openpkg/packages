@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20030929
+Release:      20031007
 
 #   package options
 %option       with_fsl  yes
@@ -114,7 +114,7 @@ AutoReqProv:  no
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.arpd' \
-        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/arpd'
+        '%attr(755,%{l_susr},%{l_rgrp}) %{l_prefix}/var/arpd'
 
 %files -f files
 
