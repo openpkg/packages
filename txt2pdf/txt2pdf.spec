@@ -31,9 +31,9 @@ Vendor:       SANFACE Software
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Converter
-License:      G
-Version:      5.2
-Release:      20011201
+License:      Shareware
+Version:      5.5
+Release:      20020116
 
 #   list of sources
 Source0:      http://www.sanface.com/archive/txt2pdf.tar.gz
