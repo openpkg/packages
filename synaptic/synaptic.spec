@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      0.47
-Release:      20040207
+Release:      20040217
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/synaptic/synaptic.pkg/%{version}/synaptic-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       synaptic.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gtk, libglade, apt, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, X11, gtk, libglade, apt
+BuildPreReq:  OpenPKG, openpkg >= 20040217, X11, gtk, libglade, apt, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040217, X11, gtk, libglade, apt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -69,7 +69,7 @@ AutoReqProv:  no
     touch help/C/html_timestamp
 
 %build
-    libs="`%{l_prefix}/bin/rpm-config --libs`"
+    libs="`%{l_rpm_config} --libs`"
     case "%{l_platform -t}" in
         *-freebsd4* ) libs="$libs -lc_r"     ;;
         *-freebsd5* ) libs="$libs -lpthread" ;;

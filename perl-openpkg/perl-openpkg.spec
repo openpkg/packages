@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      PD
-Version:      20040213
-Release:      20040213
+Version:      20040217
+Release:      20040217
 
 #   list of sources
 Source0:      perl-openpkg.pl
@@ -42,8 +42,8 @@ Source0:      perl-openpkg.pl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= 5.8.3
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= 5.8.3
+BuildPreReq:  OpenPKG, openpkg >= 20040217, perl >= 5.8.3
+PreReq:       OpenPKG, openpkg >= 20040217, perl >= 5.8.3
 AutoReq:      no
 AutoReqProv:  no
 

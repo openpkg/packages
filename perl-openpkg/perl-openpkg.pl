@@ -51,7 +51,7 @@ my $CF = {
     perl_stdin     => "/dev/null",
     files_file     => "-",
     files_unquoted => 0,
-    prog_rpm       => '%path_prefix%/bin/rpm',
+    prog_rpm       => '%path_prefix%/bin/openpkg rpm',
     prog_perl      => '%path_prefix%/bin/perl',
     mode_quiet     => 0,
     mode_verbose   => 0,
@@ -558,7 +558,7 @@ as provided by the RPM build-time environment.
 
 =item B<-R>, B<--rpm> I<file-path>
 
-Filesystem path to RPM program. Default is I<prefix>C</bin/rpm>.
+Filesystem path to RPM program. Default is "I<prefix>C</bin/openpkg rpm>".
 
 =item B<-P>, B<--perl> I<file-path>
 
