@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040331
+Release:      20040403
 
 #   package options
 %option       with_perl   no
@@ -143,11 +143,11 @@ AutoReqProv:  no
       rm -f bin/cgimagick
       rm -f bin/iptcutil
       rm -f man/man4/miff.4
-      rm -rf share/ImageMagick/www
-      rm -f share/ImageMagick/*.txt
-      rm -f share/ImageMagick/*.html
-      rm -rf share/ImageMagick/images
-      rmdir share/ImageMagick >/dev/null 2>&1 || true
+      rm -rf share/ImageMagick-%{V_major}/www
+      rm -f share/ImageMagick-%{V_major}/*.txt
+      rm -f share/ImageMagick-%{V_major}/*.html
+      rm -rf share/ImageMagick-%{V_major}/images
+      rmdir share/ImageMagick* >/dev/null 2>&1 || true
       rm -f lib/libMagick.la
     ) || exit $?
 
