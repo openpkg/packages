@@ -37,7 +37,7 @@ Release:      20030312
 
 #   list of sources
 Source0:      ftp://epb.lbl.gov/xfig/xfig.%{version}.code_only.tar.gz
-Source1:      xfig
+Source1:      xfig.sh
 
 #   build information
 Prefix:       %{l_prefix}
@@ -49,13 +49,17 @@ AutoReqProv:  no
 
 %description
     xfig is an X Window System tool for creating basic vector graphics,
-    including bezier curves, lines, rulers and more. The resulting graphics can
-    be saved, printed on PostScript printers or converted to a variety of other
-    formats (e.g., X11 bitmaps, Encapsulated PostScript, LaTeX).
+    including bezier curves, lines, rulers and more. The resulting
+    graphics can be saved, printed on PostScript printers or converted
+    to a variety of other formats (e.g., X11 bitmaps, Encapsulated
+    PostScript, LaTeX).
 
 %prep
     %setup -q -n xfig.%{version}
-    X11BINDIR="`%{l_prefix}/etc/rc --query x11_bindir`"
+
+%build
+    #   configure package
+    X11BINDIR=`%{l_prefix}/etc/rc --query x11_bindir`
     %{l_shtool} subst \
         -e "s;^XCOMM \(BINDIR =\).*$;DESTDIR = \"$RPM_BUILD_ROOT\"\n\1 %{l_prefix}/libexec/xfig;" \
         -e "s;^XCOMM \(MKDIRHIER =\).*$;\1 $X11BINDIR/mkdirhier;" \
@@ -74,12 +78,12 @@ AutoReqProv:  no
         -e 's;^\(#define I18N\)$;XCOMM \1;' \
         -e 's;^XCOMM \(USEINLINE = .*\)$;\1;' \
         Imakefile
-    echo "DESTDIR = \"$RPM_BUILD_ROOT\"" >> Imakefile
-
-%build
+    echo "DESTDIR = \"$RPM_BUILD_ROOT\"" >>Imakefile
     X11BINDIR="`%{l_prefix}/etc/rc --query x11_bindir`"
     export PATH="$PATH:$X11BINDIR"
     $X11BINDIR/xmkmf -a
+
+    #   build binaries
     %{l_make} %{l_mflags -O} xfig
 
 %install
@@ -93,8 +97,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE xfig} \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        %{SOURCE xfig.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/xfig
 
     #   strip binaries
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/xfig/* >/dev/null 2>&1 || true
@@ -103,12 +107,11 @@ AutoReqProv:  no
     ( cd $RPM_BUILD_ROOT%{l_prefix}/etc/X11/app-defaults
       chmod u+rw Fig Fig-color
       %{l_shtool} install -m 644 \
-          Fig \
-          Fig-classic
+          Fig Fig-classic
       %{l_shtool} install -m 644 \
           -e 's;^\(#include \)"Fig"$;\1"Fig-classic";' \
-          Fig-color \
-          Fig
+          Fig-color Fig
+      rm -f Fig-color
     )
 
     #   generate file list
