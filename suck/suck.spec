@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
-Version:      4.3.0
-Release:      20020820
+Version:      4.3.1
+Release:      20020925
 
 #   list of sources
 Source0:      http://www.sucknews.org/suck-%{version}.tar.gz
