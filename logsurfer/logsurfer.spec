@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Security
 License:      MIT
 Version:      1.5b
-Release:      20021001
+Release:      20030408
 
 #   list of sources
 Source0:      ftp://ftp.cert.dfn.de/pub/tools/audit/logsurfer/logsurfer-%{version}.tar.gz
@@ -68,7 +68,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man4
     %{l_shtool} install -c -s -m 755 \
-        src/logsurfer $RPM_BUILD_ROOT%{l_prefix}/bin
+        src/logsurfer $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         man/logsurfer.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 644 \
