@@ -57,6 +57,8 @@ verbose () {
 #   establish Mozilla environment
 MOZILLA_FIVE_HOME="$mozilla_dir"
 export MOZILLA_FIVE_HOME
+LANG=en_US.ISO8859-1
+export LANG
 
 #   special case of direct remote option
 if [ ".$opt_r" != . ]; then
