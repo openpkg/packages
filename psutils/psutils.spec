@@ -29,17 +29,17 @@
 #   package information
 Name:         psutils
 Summary:      Postscript Utilities
-URL:          http://www.dcs.ed.ac.uk/home/ajcd/psutils/
+URL:          http://www.tardis.ed.ac.uk/~ajcd/psutils/
 Vendor:       Angus Duggan
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20020206
+Release:      20020405
 
 #   list of sources
-Source0:      ftp://ftp.tardis.ed.ac.uk/users/ajcd/psutils-%{V_real}.tar.gz
+Source0:      ftp://ftp.dcs.ed.ac.uk/pub/ajcd/psutils-%{V_real}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
