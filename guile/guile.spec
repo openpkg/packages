@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
-Version:      1.4
-Release:      20020206
+Version:      1.4.1
+Release:      20020515
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -65,8 +65,8 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    mv $RPM_BUILD_ROOT%{l_prefix}/share/guile/1.4/ice-9/and-let\*.scm \
-       $RPM_BUILD_ROOT%{l_prefix}/share/guile/1.4/ice-9/and-let.scm
+    mv $RPM_BUILD_ROOT%{l_prefix}/share/guile/%{version}/ice-9/and-let\*.scm \
+       $RPM_BUILD_ROOT%{l_prefix}/share/guile/%{version}/ice-9/and-let.scm
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
