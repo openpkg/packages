@@ -2,6 +2,7 @@
 2004
 ====
 
+20041118 fix rc(1) command processing for "%cmd -u foo" situations under umask 027 and similar
 20041008 port to MacOS X 10.3.6 by disabling assembly code in gzip
 
 20041004 **** RELEASE AS PART OF OPENPKG 2.2.1 ***

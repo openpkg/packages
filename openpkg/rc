@@ -424,7 +424,7 @@ for cmd in $cmds; do
     fi
 
     #   iterate over all packages (in priority order!) where the command
-    #   was found n order to execute, print, or evaluate their scripts
+    #   was found in order to execute, print, or evaluate their scripts
     verbose_pos=0
     for entry in `echo $list | tr ',' '\012' | sort -n`; do
         [ ".$entry" = . ] && continue
@@ -480,7 +480,7 @@ for cmd in $cmds; do
 
             #   prepare temporary files
             rm -f $tmpfile $outfile $errfile
-            touch $tmpfile $outfile $errfile
+            (umask 077; touch $tmpfile $outfile $errfile)
 
             #   generate: optionally enable shell debugging
             if [ ".$debug" = .1 ]; then
@@ -516,8 +516,9 @@ for cmd in $cmds; do
                 #   execute as different user
                 if [ ".$verbose" = .1 ]; then
                     echo "openpkg:rc:NOTICE: $prefix:$s_name:%$cmd: executing as user $s_user"
-                fi 
+                fi
                 if [ ".$user" = ".@l_susr@" -a ".@l_susr@" = ".root" ]; then
+                    chown $s_user $tmpfile
                     if [ ".$debug" = .1 ]; then
                         su - $s_user -c "PATH=\"$PATH\"; $bash $tmpfile" >$outfile
                         rc=$?
@@ -540,7 +541,7 @@ for cmd in $cmds; do
                 #   execute as current user
                 if [ ".$verbose" = .1 ]; then
                     echo "openpkg:rc:NOTICE: $prefix:$s_name:%$cmd: executing as user $user"
-                fi 
+                fi
                 if [ ".$debug" = .1 ]; then
                     $bash $tmpfile >$outfile
                     rc=$?
