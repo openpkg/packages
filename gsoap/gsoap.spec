@@ -60,7 +60,7 @@ AutoReqProv:  no
     CXXLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
