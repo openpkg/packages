@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      MIT-style
-Version:      3.8
-Release:      20030721
+Version:      3.9
+Release:      20031231
 
 #   package options
 %option       with_fsl  yes
