@@ -42,10 +42,10 @@ Source0:      http://osdn.dl.sourceforge.net/gift/gift-gnutella-%{version}.tar.b
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gift, pkgconfig, db, zlib
-PreReq:       gift, pkgconfig, db, zlib
+BuildPreReq:  gift, zlib, libxml
+PreReq:       gift, zlib, libxml
 AutoReq:      no
 AutoReqProv:  no
 
@@ -76,7 +76,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-zlib=%{l_prefix} \
-        --enable-libdb \
+        --with-libxml=%{l_prefix} \
         --enable-shared
     %{l_make} %{l_mflags -O}
 
