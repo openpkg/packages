@@ -37,59 +37,37 @@ Release:      20020108
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/CPAN/src/%{name}-%{version}.tar.gz
-
--parse
-Source5:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-2.21.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Parse/Parse-RecDescent-1.80.tar.gz
-
--ds
+Source1:      http://www.cpan.org/modules/by-module/CGI/CGI.pm-3.02.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-6.1.tar.gz
-Source27:     http://www.cpan.org/modules/by-module/Set/Set-Scalar-1.16.tar.gz
-
--time
 Source3:      http://www.cpan.org/modules/by-module/Date/TimeDate-1.10.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Date/DateManip-5.40.tar.gz
-Source29:     http://www.cpan.org/modules/by-module/Date/Date-Calc-5.0.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/Time/Time-HiRes-01.20.tar.gz
-
--sys
-Source23:     http://www.cpan.org/modules/by-module/IPC/IPC-Shareable-0.60.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/Unix/Syslog-0.96.tar.gz
-Source22:     http://www.cpan.org/modules/by-module/Expect/Expect-1.12.tar.gz
-
--file
-Source21:     http://www.cpan.org/modules/by-module/Archive/Archive-Tar-0.22.tar.gz
-Source30:     http://www.cpan.org/modules/by-module/File/File-Tail-0.98.tar.gz
-
--int
-Source20:     http://www.cpan.org/modules/by-module/Alias/Alias-2.32.tar.gz
-Source25:     http://www.cpan.org/modules/by-module/Inline/Inline-0.43.tar.gz
-
--mail
-Source28:     http://www.cpan.org/modules/by-module/Mail/MailTools-1.41.tar.gz
-Source26:     http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-0.78.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/MIME/MIME-tools-5.411.tar.gz 
-Source16:     http://www.cpan.org/modules/by-module/MIME/MIME-Base64-2.12.tar.gz
-
--image
-Source24:     http://www.cpan.org/modules/by-module/Image/Image-Size-2.96.tar.gz
-Source19:     http://www.cpan.org/modules/by-module/Image/Image-Info-1.08.tar.gz
-
--net
-Source31:     http://www.cpan.org/modules/by-module/Net/Net-Netmask-1.9002.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-2.21.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/Parse/Parse-RecDescent-1.80.tar.gz
+Source7:      http://www.cpan.org/modules/by-module/HTML/HTML-Parser-3.25.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-0.36.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/Net/Net-Server-0.81.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Net/Net-ext-0.932.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/Net/libnet-1.0704.tar.gz
-
--www
-Source1:      http://www.cpan.org/modules/by-module/CGI/CGI.pm-3.02.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/WWW/libwww-perl-5.62.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/URI/URI-1.17.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/HTML/HTML-Parser-3.25.tar.gz
-
--crypt
+Source13:     http://www.cpan.org/modules/by-module/Unix/Syslog-0.96.tar.gz
+Source14:     http://www.cpan.org/modules/by-module/Time/Time-HiRes-01.20.tar.gz
+Source15:     http://www.cpan.org/modules/by-module/MIME/MIME-tools-5.411.tar.gz 
+Source16:     http://www.cpan.org/modules/by-module/MIME/MIME-Base64-2.12.tar.gz
 Source17:     http://www.cpan.org/modules/by-module/Digest/Digest-MD5-2.16.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/WWW/libwww-perl-5.62.tar.gz
+Source19:     http://www.cpan.org/modules/by-module/Image/Image-Info-1.08.tar.gz
+Source20:     http://www.cpan.org/modules/by-module/Alias/Alias-2.32.tar.gz
+Source21:     http://www.cpan.org/modules/by-module/Archive/Archive-Tar-0.22.tar.gz
+Source22:     http://www.cpan.org/modules/by-module/Expect/Expect-1.12.tar.gz
+Source23:     http://www.cpan.org/modules/by-module/IPC/IPC-Shareable-0.60.tar.gz
+Source24:     http://www.cpan.org/modules/by-module/Image/Image-Size-2.96.tar.gz
+Source25:     http://www.cpan.org/modules/by-module/Inline/Inline-0.43.tar.gz
+Source26:     http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-0.78.tar.gz
+Source27:     http://www.cpan.org/modules/by-module/Set/Set-Scalar-1.16.tar.gz
+Source28:     http://www.cpan.org/modules/by-module/Mail/MailTools-1.41.tar.gz
+Source29:     http://www.cpan.org/modules/by-module/Date/Date-Calc-5.0.tar.gz
+Source30:     http://www.cpan.org/modules/by-module/File/File-Tail-0.98.tar.gz
+Source31:     http://www.cpan.org/modules/by-module/Net/Net-Netmask-1.9002.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
