@@ -32,12 +32,13 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Cryptography
 License:      GPL
-Version:      0.6.0
-Release:      20021208
+Version:      0.8.0
+Release:      20030122
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz
 Source1:      getopt.tar.gz
+Patch0:       gnutls.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1
+    %patch -p0
 
 %build
     ( cd getopt
@@ -72,6 +74,7 @@ AutoReqProv:  no
           --prefix=%{l_prefix} \
           --with-libgcrypt-prefix=%{l_prefix} \
           --disable-shared
+      
       %{l_make} %{l_mflags -O}
     )
 

@@ -1,0 +1,52 @@
+--- gnutls-0.8.0/configure.orig	Wed Jan 22 13:16:28 2003
++++ gnutls-0.8.0/configure	Wed Jan 22 13:17:22 2003
+@@ -12615,7 +12615,7 @@
+           ac_config_commands="$ac_config_commands includes/gnutls/gnutls.h"
+ 
+ 
+-                                                                                                                                                                          ac_config_files="$ac_config_files Makefile src/Makefile libextra/Makefile lib/Makefile lib/libgnutls-config libextra/libgnutls-extra-config doc/Makefile src/x509/Makefile src/srp/Makefile src/openpgp/Makefile doc/tex/Makefile doc/tex/cover.tex doc/scripts/Makefile doc/examples/Makefile lib/minitasn1/Makefile includes/Makefile includes/gnutls/Makefile"
++                                                                                                                                                                          ac_config_files="$ac_config_files Makefile src/Makefile libextra/Makefile lib/Makefile lib/libgnutls-config libextra/libgnutls-extra-config doc/Makefile src/x509/Makefile src/srp/Makefile src/openpgp/Makefile doc/tex/Makefile doc/tex/cover.tex doc/examples/Makefile lib/minitasn1/Makefile includes/Makefile includes/gnutls/Makefile"
+ 
+ 
+ cat >confcache <<\_ACEOF
+--- gnutls-0.8.0/lib/gnutls_mpi.h.orig	Wed Jan 22 13:28:37 2003
++++ gnutls-0.8.0/lib/gnutls_mpi.h	Wed Jan 22 13:29:06 2003
+@@ -2,7 +2,7 @@
+ # define GNUTLS_MPI_H
+ 
+ # include <gcrypt.h>
+-# include <libtasn1.h>
++# include <minitasn1/libtasn1.h>
+ 
+ #define GNUTLS_MPI GCRY_MPI
+ 
+--- gnutls-0.8.0/lib/gnutls_cert.h.orig	Wed Jan 22 13:33:47 2003
++++ gnutls-0.8.0/lib/gnutls_cert.h	Wed Jan 22 13:34:05 2003
+@@ -2,7 +2,7 @@
+ # define GNUTLS_CERT_H
+ 
+ #include <gnutls_pk.h>
+-#include <libtasn1.h>
++#include <minitasn1/libtasn1.h>
+ #include <gnutls_ui.h>
+ 
+ #define MAX_PARAMS_SIZE 6 /* ok for RSA and DSA */
+--- gnutls-0.8.0/lib/gnutls_global.h.orig	Wed Jan 22 13:37:15 2003
++++ gnutls-0.8.0/lib/gnutls_global.h	Wed Jan 22 13:37:32 2003
+@@ -1,7 +1,7 @@
+ #ifndef GNUTLS_GLOBAL_H
+ # define GNUTLS_GLOBAL_H
+ 
+-#include <libtasn1.h>
++#include <minitasn1/libtasn1.h>
+ 
+ int gnutls_global_init( void);
+ int gnutls_is_secure_memory(const void* mem);
+--- gnutls-0.8.0/lib/gnutls_x509.h.orig	Wed Jan 22 13:39:21 2003
++++ gnutls-0.8.0/lib/gnutls_x509.h	Wed Jan 22 13:39:38 2003
+@@ -1,4 +1,4 @@
+-#include <libtasn1.h>
++#include <minitasn1/libtasn1.h>
+ 
+ int _gnutls_x509_cert_verify_peers(gnutls_session session);
+ 
