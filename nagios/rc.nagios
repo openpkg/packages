@@ -43,7 +43,7 @@
 %start -u @l_musr@
     rcService nagios enable yes || exit 0
     rcService nagios active yes && exit 0
-    @l_prefix@/sbin/nagios -d @l_prefix@/etc/nagios/$nagios_cfg >/dev/null 2>&1
+    @l_prefix@/bin/nagios -d @l_prefix@/etc/nagios/$nagios_cfg >/dev/null 2>&1
 
 %stop -u @l_musr@
     rcService nagios enable yes || exit 0

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      %{V_nagios}
-Release:      20040309
+Release:      20040401
 
 #   package options
 %option       with_eperl  yes
@@ -47,14 +47,15 @@ Release:      20040309
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/nagios/nagios-%{V_nagios}.tar.gz
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/nagiosplug/nagios-plugins-%{V_nagios_plugins}.tar.gz
-Source2:      rc.nagios
-Source3:      fsl.nagios
+Source2:      etc.tar
+Source3:      rc.nagios
+Source4:      fsl.nagios
 Patch0:       nagios.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, traceroute, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, traceroute, gcc, openldap
 PreReq:       OpenPKG, openpkg >= 20040130, traceroute, apache, MTA
 BuildPreReq:  zlib, jpeg, png, gd
 PreReq:       zlib, jpeg, png, gd
@@ -87,7 +88,12 @@ AutoReqProv:  no
 %prep
     %setup -q
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;LDAPLIBS=.*-lldap.*;LDAPLIBS="-lldap -llber -lssl -lcrypto";' \
+        -e 's;LDAPINCLUDE=.*-I.*;LDAPINCLUDE="-I/%{l_prefix}/include";' \
+        nagios-plugins-1.3.1/configure
 
 %build
     CC="%{l_cc}" \
@@ -152,6 +158,10 @@ AutoReqProv:  no
       %{l_make} install DESTDIR="$RPM_BUILD_ROOT"
     ) || exit $?
 
+    #   install default configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        etc/* $RPM_BUILD_ROOT%{l_prefix}/etc/nagios/
+
     #   install start script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.nagios} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
@@ -185,7 +195,7 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} nagios stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/nagios/*.log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/nagios/log/*.log* >/dev/null 2>&1 || true
     rm -f $RPM_INSTALL_PREFIX/var/nagios/status.sav >/dev/null 2>&1 || true
     exit 0
 
