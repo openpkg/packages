@@ -42,7 +42,7 @@
 %define       V_test_harness             2.28
 %define       V_class_xpath              1.1
 %define       V_data_locations           5.2-fixed
-%define       V_string_divert            0.91
+%define       V_string_divert            0.92
 
 #   package information
 Name:         perl-util
@@ -53,8 +53,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030525
-Release:      20030525
+Version:      20030529
+Release:      20030529
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
