@@ -66,8 +66,6 @@
 %daily -u @l_susr@
     rcService rsync enable yes || exit 0
     rcVarIsYes rsync_daemon || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${rsync_log_numfiles} -s ${rsync_log_minsize} -d \
         -z ${rsync_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
