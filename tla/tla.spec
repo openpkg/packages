@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      1.2.1
-Release:      20040821
+Release:      20041224
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gnu-arch/tla-%{version}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
     prog tla = {
         version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/gnu-arch/
-        regex     = tla-(__VER__)\.tar\.gz
+        regex     = tla-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
 %prep
