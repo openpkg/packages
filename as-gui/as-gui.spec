@@ -67,6 +67,8 @@ BuildPreReq:  easysoap
     ./configure \
         --prefix=%{l_prefix} \
         --datadir=%{l_prefix}/share/%{name} \
+        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
 %if "%{with_mico}" == "yes"
         --with-mico=%{l_prefix} \
 %endif
