@@ -39,7 +39,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20050122
+Release:      20050123
 
 #   package options
 %option       with_cvs2svn  no
@@ -133,6 +133,12 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/*-config
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   install svn_load_dirs(1) tool
+    %{l_shtool} install -c -m 755 \
+        -e 's;#!/usr/bin/perl;#!%{l_prefix}/bin/perl;' \
+        contrib/client-side/svn_load_dirs.pl \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/svn_load_dirs
 
     #   install Subversion default global configuration files
     %{l_shtool} mkdir -f -p -m 755 \
