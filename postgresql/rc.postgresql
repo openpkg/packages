@@ -8,9 +8,8 @@
     postgresql_flags=""
     postgresql_datadir="@l_prefix@/var/postgresql/db"
     postgresql_shut_mode="smart"
-    postgresql_socket_inet="localhost"
+    postgresql_socket_inet="127.0.0.1"
     postgresql_socket_unix="@l_prefix@/var/postgresql/run/"
-    postgresql_log_file="@l_prefix@/var/postgresql/run/postmaster.log"
     postgresql_log_prolog="true"
     postgresql_log_epilog="true"
     postgresql_log_numfiles="10"
@@ -20,6 +19,7 @@
 %common
     postgresql_opts="-i -h $postgresql_socket_inet -k $postgresql_socket_unix"
     postgresql_opts="$postgresql_opts $postgresql_flags"
+    postgresql_log_file="@l_prefix@/var/postgresql/run/postgresql.log"
 
 %status -u @l_rusr@ -o
     postgresql_usable="unknown"
@@ -32,26 +32,32 @@
 
 %start -p 400 -u @l_rusr@
     rcService postgresql enable yes || exit 0
+    rcService postgresql active yes && exit 0
     @l_prefix@/bin/pg_ctl start -l $postgresql_log_file -D $postgresql_datadir -o "$postgresql_opts"
 
 %stop -p 400 -u @l_rusr@
     rcService postgresql enable yes || exit 0
+    rcService postgresql active no  && exit 0
     @l_prefix@/bin/pg_ctl stop -l $postgresql_log_file -D $postgresql_datadir -m $postgresql_shut_mode
 
 %restart -p 400 -u @l_rusr@
     rcService postgresql enable yes || exit 0
+    rcService postgresql active no  && exit 0
     @l_prefix@/bin/pg_ctl restart -l $postgresql_log_file -D $postgresql_datadir -o "$postgresql_opts" -m $postgresql_shut_mode
 
 %reload -p 400 -u @l_rusr@
     rcService postgresql enable yes || exit 0
+    rcService postgresql active no  && exit 0
     @l_prefix@/bin/pg_ctl reload -D $postgresql_datadir
 
 %daily -u @l_rusr@
     rcService postgresql enable yes || exit 0
+
+    #   rotate logfile
     shtool rotate -f \
         -n ${postgresql_log_numfiles} -s ${postgresql_log_minsize} -d \
-        -z ${postgresql_log_complevel} -m 644 \
+        -z ${postgresql_log_complevel} -m 600 -o @l_rusr@ -g @l_rgrp@ \
         -P "$postgresql_log_prolog" \
-        -E "@l_prefix@/bin/pg_ctl reload -D $postgresql_datadir; $postgresql_log_epilog" \
+        -E "$postgresql_log_epilog && rc postgresql reload" \
         $postgresql_log_file
 
