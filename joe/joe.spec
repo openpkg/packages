@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      2.9.8
-Release:      20030506
+Release:      20030630
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/joe-editor/joe-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/joe-editor/joe-%{versio
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, ncurses, gcc
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
