@@ -13,11 +13,20 @@
     ntp_log_complevel="9"
 
 %common
+    ntp_pidfile="@l_prefix@/var/ntp/ntpd.pid"
     ntp_signal () {
-        if [ -f "@l_prefix@/var/ntp/ntpd.pid" ]; then
-            kill -$1 `cat @l_prefix@/var/ntp/ntpd.pid`
-        fi
+        [ -f $ntp_pidfile ] && kill -$1 `cat $ntp_pidfile`
     }
+
+%status -p 200 -u @l_susr@ -o
+    ntp_usable="unknown"
+    ntp_active="no"
+    opServiceEnabled ntp && \
+    opVarIsYes ntp_daemon && \
+        ntp_signal 0 && ntp_active="yes"
+    echo "ntp_enable=\"$ntp_enable\""
+    echo "ntp_usable=\"$ntp_usable\""
+    echo "ntp_active=\"$ntp_active\""
 
 %start -p 200 -u @l_susr@
     opServiceEnabled ntp || exit 0
@@ -40,6 +49,7 @@
     opServiceEnabled ntp || exit 0
     if opVarIsYes ntp_daemon; then
         ntp_signal TERM
+        rm -f $ntp_pidfile 2>/dev/null || true
     fi
 
 %restart -u @l_susr@
