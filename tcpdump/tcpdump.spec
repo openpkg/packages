@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      3.7.1
-Release:      20020222
+Release:      20020822
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
     LDFLAGS="-L%{l_prefix}/lib" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_shtool} subst -e 's;-I/usr/include;;' 's;-L/usr/lib;;' Makefile
+    %{l_shtool} subst -e 's;-I/usr/include;;' -e 's;-L/usr/lib;;' Makefile
     %{l_make} %{l_mflags -O}
 
 %install
