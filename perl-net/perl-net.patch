@@ -1,5 +1,5 @@
---- Net-Server-0.86/lib/Net/Server.pm.dist	Tue Apr 22 14:38:13 2003
-+++ Net-Server-0.86/lib/Net/Server.pm	Tue Apr 22 14:39:16 2003
+--- Net-Server-0.87/lib/Net/Server.pm.dist	Tue Apr 22 14:38:13 2003
++++ Net-Server-0.87/lib/Net/Server.pm	Tue Apr 22 14:39:16 2003
 @@ -402,7 +402,7 @@
      $self->log(1,"Group Not Defined.  Defaulting to EGID '$)'\n");
      $prop->{group}  = $);
