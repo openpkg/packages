@@ -24,8 +24,9 @@
 ##
 
 #   package versions
-%define       V_base       3.7.1
-%define       V_portable   p2
+%define       V_base        3.7.1
+%define       V_portable    p2
+%define       V_watchdog    3.7.1p1
 
 #   package information
 Name:         openssh
@@ -37,15 +38,16 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20030927
+Release:      20031009
 
 #   package options
-%option       with_fsl     yes
-%option       with_pam     no
-%option       with_pcre    no
-%option       with_skey    no
-%option       with_x11     no
-%option       with_chroot  no
+%option       with_fsl      yes
+%option       with_pam      no
+%option       with_pcre     no
+%option       with_skey     no
+%option       with_x11      no
+%option       with_chroot   no
+%option       with_watchdog no
 
 #   list of sources
 Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -58,6 +60,7 @@ Source6:      ssh-keyman
 Source7:      ssh-keyman.1
 Source8:      ssh-keyman.pod
 Patch0:       openssh.patch
+Patch1:       http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-%{V_watchdog}-watchdog.patch.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -107,6 +110,10 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;@l_openpkg_release@;%{l_openpkg_release -F "OpenPKG-%s"};' \
         version.h
+%if "%{with_watchdog}" == "yes"
+    %{l_gzip} -d -c %{SOURCE openssh-%{V_watchdog}-watchdog.patch.tgz} | %{l_tar} xf -
+    %{l_patch} -p0 <openssh-%{V_watchdog}-watchdog.patch
+%endif
 
 %build
     #   configure package
