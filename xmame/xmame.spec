@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Games
 License:      GPL
-Version:      0.90
-Release:      20050120
+Version:      0.92
+Release:      20050224
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
@@ -96,7 +96,7 @@ AutoReqProv:  no
         MY_CPU="$cpu" \
         X11INC="-I$x11_inc" \
         X11LIB="-L$x11_lib" \
-        LIBS="%{l_ldflags} -lz" \
+        LIBS="%{l_ldflags} -lexpat -lz" \
         INCLUDE="%{l_cppflags}"
 
 %install
