@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20040313
+Release:      20040416
 
 #   package options
 %option       with_cvs2svn  no
@@ -49,6 +49,7 @@ Source0:      http://subversion.tigris.org/tarballs/subversion-%{V_dist}.tar.gz
 Source1:      http://svnbook.red-bean.com/book.pdf
 Source2:      http://svn2cvs.tigris.org/nonav/source/browse/*checkout*/svn2cvs/src/svn2cvs.pl
 Source3:      rc.subversion
+Patch0:       subversion.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -81,6 +82,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n subversion-%{V_dist}
+    %patch -p0
 
 %build
     #   configure package
