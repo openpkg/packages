@@ -52,7 +52,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Xrender is an X-Windows extension library for redering objects.
+    Xrender is an X-Windows extension library for rendering objects.
 
 %prep
     %setup -q -c
