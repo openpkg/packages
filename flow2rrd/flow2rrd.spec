@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.9.1
-Release:      20041226
+Release:      20041227
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/flow2rrd/flow2rrd-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
     RRDTool Round-Robin-Database (RRD) for visualization purposes.
 
 %track
-    prog svs = {
+    prog flow2rrd = {
         version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/tool/flow2rrd/
         regex     = flow2rrd-(__VER__)\.tar\.gz
