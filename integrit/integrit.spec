@@ -94,7 +94,7 @@ AutoReqProv:  no
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
     cd ../
-    %{l_shtool} install -c -m 644 \
+    %{l_shtool} install -c -m 655 \
         integrit $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install a default configuration
