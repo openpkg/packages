@@ -49,7 +49,7 @@ Source2:      http://www.vorbis.com/files/%{V_whole}/unix/libvorbis-%{V_libvorbi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
