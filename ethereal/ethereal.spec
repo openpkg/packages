@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.10.0a
-Release:      20040207
+Version:      0.10.2
+Release:      20040224
 
 #   package options
 %option       with_zlib    yes
@@ -120,7 +120,7 @@ AutoReqProv:  no
         --without-ssl \
 %endif
 %if "%{with_snmp}" == "yes"
-        --with-net-snmp=%{l_prefix} \
+        --with-net-snmp=%{l_prefix}/bin/net-snmp-config \
 %else
         --without-net-snmp \
 %endif
