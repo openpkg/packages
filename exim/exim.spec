@@ -60,8 +60,8 @@ PreReq:       OpenPKG, openpkg >= 20040130, make, perl, gzip
 BuildPreReq:  db >= 4.1.24, libiconv
 PreReq:       db >= 4.1.24, libiconv
 %if "%{with_mysql}" == "yes"
-BuildPreReq:  mysql
-PreReq:       mysql
+BuildPreReq:  mysql, zlib
+PreReq:       mysql, zlib
 %endif
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql, openssl
@@ -120,6 +120,8 @@ Conflicts:    postfix, sendmail, ssmtp
       echo 'INCLUDE=%{l_cppflags}'
       echo 'CFLAGS=%{l_cflags -O}'
       echo 'LDFLAGS=%{l_ldflags}'
+      echo "EXTRALIBS+=$EXTRALIBS"
+      echo "EXTRALIBS_EXIM+=$EXTRALIBS"
 
       #   user/group settings
       echo 'EXIM_USER=%{l_rusr}'
@@ -146,7 +148,6 @@ Conflicts:    postfix, sendmail, ssmtp
       #   Sieve filter
       echo 'HAVE_ICONV=YES'
       echo 'HEADERS_CHARSET=ISO-8859-1'
-      echo "EXTRALIBS_EXIM+=$EXTRALIBS"
 
       #   use Berkeley DB in native mode as DBM library
       echo 'USE_DB=yes'
@@ -195,7 +196,7 @@ Conflicts:    postfix, sendmail, ssmtp
       #   TCP wrapper support
 %if "%{with_wrap}" == "yes"
       echo 'USE_TCP_WRAPPERS=yes'
-      echo "EXTRALIBS_EXIM+=%{l_ldflags} -lwrap"
+      echo 'EXTRALIBS_EXIM+=%{l_ldflags} -lwrap'
 %endif
     ) >Local/Makefile
 
