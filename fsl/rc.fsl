@@ -16,8 +16,8 @@
 
     #   rotate logfile
     shtool rotate -f \
-        -n${fsl_log_numfiles} -s${fsl_log_minsize} -d \
-        -z${fsl_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${fsl_log_numfiles} -s ${fsl_log_minsize} -d \
+        -z ${fsl_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${fsl_log_prolog}" \
         -E "${fsl_log_epilog}" \
         @l_prefix@/var/fsl/fsl.log

@@ -36,8 +36,8 @@
 %daily -u @l_susr@
     rcService bind8 enable yes || exit 0
     shtool rotate -f \
-        -n${bind8_log_numfiles} -s${bind8_log_minsize} \
-        -d -z${bind8_log_complevel} -o@l_musr@ -o@l_mgrp@ -m644 \
+        -n ${bind8_log_numfiles} -s ${bind8_log_minsize} \
+        -d -z ${bind8_log_complevel} -o @l_musr@ -o @l_mgrp@ -m 644 \
         -E '@l_prefix@/sbin/ndc restart | grep -v "new pid is"' \
         @l_prefix@/var/bind/named.log
 

@@ -40,8 +40,8 @@
 %daily -u @l_susr@
     rcService bind enable yes || exit 0
     shtool rotate -f \
-        -n${bind_log_numfiles} -s${bind_log_minsize} \
-        -d -z${bind_log_complevel} -o@l_musr@ -g@l_mgrp@ -m644 \
+        -n ${bind_log_numfiles} -s ${bind_log_minsize} \
+        -d -z ${bind_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
         -E '@l_prefix@/sbin/rndc reload' \
         @l_prefix@/var/bind/named.log
 

@@ -61,8 +61,8 @@
 %daily -u @l_rusr@
     rcService mysql3 enable yes || exit 0
     shtool rotate -f \
-        -n${mysql3_log_numfiles} -s${mysql3_log_minsize} -d \
-        -z${mysql3_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${mysql3_log_numfiles} -s ${mysql3_log_minsize} -d \
+        -z ${mysql3_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${mysql3_log_prolog}" \
         -E "@l_prefix@/bin/mysqladmin \
             --defaults-extra-file=${mysql3_pwd_file} \

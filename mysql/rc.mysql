@@ -61,8 +61,8 @@
 %daily -u @l_rusr@
     rcService mysql enable yes || exit 0
     shtool rotate -f \
-        -n${mysql_log_numfiles} -s${mysql_log_minsize} -d \
-        -z${mysql_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${mysql_log_numfiles} -s ${mysql_log_minsize} -d \
+        -z ${mysql_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${mysql_log_prolog}" \
         -E "@l_prefix@/bin/mysqladmin \
             --defaults-extra-file=${mysql_pwd_file} \

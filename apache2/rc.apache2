@@ -34,16 +34,16 @@
     rcService apache2 enable yes || exit 0
     if [ ".$apache2_log_files" != . ]; then
         shtool rotate -f \
-            -n${apache2_log_rotsteps} -s${apache2_log_rotminsize} -d \
-            -z${apache2_log_rotcomplevel} -o@l_musr@ -g@l_mgrp@ -m644 \
+            -n ${apache2_log_rotsteps} -s ${apache2_log_rotminsize} -d \
+            -z ${apache2_log_rotcomplevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
             -P "$apache2_log_rotprolog" \
             -E "@l_prefix@/sbin/apachectl restart; $apache2_log_rotepilog" \
             $apache2_log_files
     fi
     if [ ".$apache2_err_files" != . ]; then
         shtool rotate -f \
-            -n${apache2_err_rotsteps} -s${apache2_err_rotminsize} -d \
-            -z${apache2_err_rotcomplevel} -o@l_musr@ -g@l_mgrp@ -m644 \
+            -n ${apache2_err_rotsteps} -s ${apache2_err_rotminsize} -d \
+            -z ${apache2_err_rotcomplevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
             -P "$apache2_err_rotprolog" \
             -E "@l_prefix@/sbin/apachectl restart; $apache2_err_rotepilog" \
             $apache2_err_files

@@ -55,8 +55,8 @@
 
     #   rotate logfile
     shtool rotate -f \
-        -n${imapd_log_numfiles} -s${imapd_log_minsize} -d \
-        -z${imapd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${imapd_log_numfiles} -s ${imapd_log_minsize} -d \
+        -z ${imapd_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${imapd_log_prolog}" \
         -E "${imapd_log_epilog}" \
         @l_prefix@/var/imapd/log/*.log

@@ -34,8 +34,8 @@
 %daily -u @l_rusr@
     rcService nsd enable yes || exit 0
     shtool rotate -f \
-        -n${nsd_log_numfiles} -s${nsd_log_minsize} -d \
-        -z${nsd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${nsd_log_numfiles} -s ${nsd_log_minsize} -d \
+        -z ${nsd_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${nsd_log_prolog}" \
         -E "${nsd_log_epilog}" \
         @l_prefix@/var/nsd/nsd.log

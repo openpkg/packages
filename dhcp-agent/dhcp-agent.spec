@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      MIT-style
 Version:      0.41
-Release:      20030719
+Release:      20030721
 
 #   package options
 %option       with_fsl  yes

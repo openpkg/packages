@@ -16,8 +16,8 @@
 
     #   rotate logfile
     shtool rotate -f \
-        -n${cfengine_log_numfiles} -s${cfengine_log_minsize} -d \
-        -z${cfengine_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${cfengine_log_numfiles} -s ${cfengine_log_minsize} -d \
+        -z ${cfengine_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${cfengine_log_prolog}" \
         -E "${cfengine_log_epilog}" \
         @l_prefix@/var/cfengine/cfengine.log

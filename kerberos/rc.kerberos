@@ -16,8 +16,8 @@
 
     #   rotate logfile
     shtool rotate -f \
-        -n${kerberos_log_numfiles} -s${kerberos_log_minsize} -d \
-        -z${kerberos_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${kerberos_log_numfiles} -s ${kerberos_log_minsize} -d \
+        -z ${kerberos_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${kerberos_log_prolog}" \
         -E "${kerberos_log_epilog}" \
         @l_prefix@/var/kerberos/kerberos.log

@@ -16,8 +16,8 @@
     ( cd @l_prefix@/var/heise \
           && @l_prefix@/bin/curl -s -o register.zip ${heise_url} \
           && @l_prefix@/bin/shtool rotate -f \
-              -n${heise_idx_numfiles} -s0 \
-              -z${heise_idx_complevel} -o@l_musr@ -g@l_mgrp@ -m644 \
+              -n ${heise_idx_numfiles} -s 0 \
+              -z ${heise_idx_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
               inhalt.frm \
           && @l_prefix@/bin/unzip -jop register.zip INHALT.FRM >inhalt.frm
     )

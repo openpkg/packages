@@ -39,8 +39,8 @@
 %daily -u @l_susr@
     rcService monit enable yes || exit 0
     shtool rotate -f \
-        -n${monit_log_numfiles} -s${monit_log_minsize} -d \
-        -z${monit_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${monit_log_numfiles} -s ${monit_log_minsize} -d \
+        -z ${monit_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${monit_log_prolog}" \
         -E "${monit_log_epilog}" \
         @l_prefix@/var/monit/monit.log

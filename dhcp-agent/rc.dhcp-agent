@@ -24,8 +24,8 @@
 
     #   rotate logfile
     shtool rotate -f \
-        -n${dhcp_agent_log_numfiles} -s${dhcp_agent_log_minsize} -d \
-        -z${dhcp_agent_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${dhcp_agent_log_numfiles} -s ${dhcp_agent_log_minsize} -d \
+        -z ${dhcp_agent_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${dhcp_agent_log_prolog}" \
         -E "${dhcp_agent_log_epilog}" \
         @l_prefix@/var/dhcp-agent/dhcp-agent.log
