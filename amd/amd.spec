@@ -71,14 +71,6 @@ AutoReqProv:  no
     %patch -p1
 
 %build
-    case "%{l_platform -p}" in
-        *-netbsd* )
-            %{l_shtool} subst \
-                -e 's;\(!defined(__FreeBSD__)\);(\1 || !defined(__NetBSD__));g' \
-                hlfsd/stubs.c
-            ;;
-    esac
-
     #   disable system LDAP support because it makes trouble (at least under Solaris 9)
     ( echo "ac_cv_func_ldap_open=\${ac_cv_func_ldap_open='no'}"
       echo "ac_cv_header_ldap_h=\${ac_cv_header_ldap_h='no'}"
