@@ -46,7 +46,6 @@ if [ ".$1" = ".-h" -o ".$1" = ".--help" ]; then
     echo ''
     echo 'Available <cmd-name> [<cmd-options>] [<cmd-args>]:'
     echo '  platform' 
-    echo '  subst  [-v] [-t] [-s] <sed-cmd> [...] -- <file> [...]'
     echo '  flags  [-m] [-c] [-O] <tool>'
     echo '  files  [-v] [-o <outfile>] [-r <buildroot>] [<filelist>]'
     echo '  user   [-c] [-d] [-p <passwd>] [-n <realname>] [-d <homedir>]'
@@ -79,15 +78,6 @@ case $tool in
         str_usage=""
         arg_spec="0="
         opt_spec=""
-        ;;
-    subst )
-        str_usage="[-v] [-t] [-s] <sed-cmd> [...] -- <file> [...]"
-        arg_spec="3+"
-        opt_spec="v.t.s."
-        opt_v=no
-        opt_t=no
-        opt_s=no
-        gen_tmpfile=yes
         ;;
     flags )
         str_usage="[-m] [-c] [-O] <tool>"
@@ -325,54 +315,6 @@ case $tool in
         echo "${m}-${s}${r}"
         ;;
 
-    subst )
-        #    substitute variables (in-place)
-        ops=""
-        files=""
-        isop=1
-        for arg
-        do
-            if [ ".$arg" = ".--" ]; then
-               isop=0
-               continue
-            fi
-            if [ ".$isop" = .1 ]; then
-                ops="$ops%$arg"
-            else
-                files="$files%$arg"
-            fi
-        done
-        cmd='sed'
-        OIFS="$IFS"; IFS="%"
-        for op in $ops; do
-            test ".$op" = . && continue
-            cmd="$cmd -e '$op'"
-        done
-        IFS="$OIFS"
-        for file in `IFS="%"; echo $files`; do
-            test ".$file" = . && continue
-            if [ ! -f $file ]; then
-                echo "$msgprefix:Warning: file \`$file' not found" 1>&2
-                continue
-            fi
-            if [ ".$opt_v" = .yes ]; then
-                echo "patching file \`$file'" 1>&2
-            fi
-            if [ ".$opt_t" = .yes ]; then
-                echo "\$ cp -p $file $file.orig"
-                echo "\$ $cmd <$file.orig >$file"
-            fi
-            cp -p $file $file.orig
-            eval "$cmd <$file.orig >$file"
-            if [ ".$opt_s" = .yes ]; then
-                if [ ".$opt_t" = .yes ]; then
-                    echo "\$ touch -r $file.orig $file"
-                fi
-                touch -r $file.orig $file
-            fi
-        done
-        ;;
- 
     flags )
         tool="$1"
         if [ ".$opt_m" = .yes ]; then

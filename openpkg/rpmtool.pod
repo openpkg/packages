@@ -59,26 +59,6 @@ Example:
      *-linux2.[24].* ) ... ;;
  esac
 
-=item B<subst> [B<-v>] [B<-t>] [B<-s>] I<sed-op> [I<sed-op> ...] B<--> I<file> [I<file> ...]
-
-This is a convinience command which provides a useful wrapper around
-sed(1). It iterates over all I<file> arguments, creates I<file>B<.orig>
-from I<file>, applies the I<sed-op> with sed(1) and writes the output
-to I<file>. Use this command for easily substituting strings in a bunch
-of files from within RPM C<%build> or C<%install> scripts. Option B<-v>
-(verbose) it prints the actually patched files (useful in combination
-with shell wildcard globbing), option B<-t> (trace) prints the actually
-executed commands. And if option B<-s> (stealth mode) is used, the
-timestamp preserved.
-
-Example:
-
- %install
- rpmtool subst \
-     "s;^\\(prefix = \\).*;\\1 $RPM_BUILD_ROOT%{prefix};" \
-     "s;install;shtool install;" -- \
-     Makefile */Makefile
-
 =item B<flags> [B<-m>] [B<-c>] [B<-O>] I<tool>
 
 This command outputs additional flags for make (B<-m>) or compiler (B<-c>) for
@@ -128,8 +108,8 @@ string sets.
 
 =item B<Overriding Entries>
 
-This is the most important feature and the reason why rpmtool(1)'s
-B<subst> command was implemented. Although RPM allows one to specify a
+This is the most important feature and the reason why shtool(1)'s
+B<files> command was implemented. Although RPM allows one to specify a
 directory in a file list and then implicitly expands this recursively
 into its contents, it unfortunately does not allow one to later
 explcitly override particular entries (usually if an individual
