@@ -26,20 +26,20 @@
 #   package information
 Name:         less
 Summary:      Text File Pager
-URL:          http://home.flash.net/~marknu/less/
+URL:          http://www.greenwoodsoftware.com/less/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
-Version:      358
-Release:      20011201
+Version:      371
+Release:      20020108
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/less/less-%{version}.tar.gz
+Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
 Source1:      lesspipe
 Source2:      rc.less
-Patch0:       less-%{version}.patch
+Patch0:       less.patch
 
 #   build information
 Prefix:       %{l_prefix}
