@@ -23,19 +23,17 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: still JUNK, because seems to require more config adjustments
-
 #   package information
 Name:         jabberd
 Summary:      Jabber Daemon
 URL:          http://jabberd.jabberstudio.org/
 Vendor:       Jabber Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      JOSL/GPL
 Version:      1.4.2
-Release:      20030724
+Release:      20030811
 
 #   list of sources
 Source0:      http://jabberd.jabberstudio.org/downloads/jabber-%{version}.tar.gz
@@ -57,7 +55,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n jabber-%{version}
-    %{l_shtool} subst -e 's;^\(JHOME=`pwd`\);#\1;' configure
+    %{l_shtool} subst \
+        -e 's;^\(JHOME=`pwd`\);#\1;' \
+        -e 's;\(-I\$ssldir/include\)/openssl;\1;' \
+        configure
+    %{l_shtool} subst \
+        -e 's;<ssl\.h>;<openssl/ssl.h>;' \
+        jabberd/jabberd.h
 
 %build
     CC="%{l_cc}" \
