@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      3.0.7
-Release:      20041011
+Version:      3.0.8
+Release:      20041109
 
 #   list of sources
-Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.gz
+Source0:      ftp://ftp.samba.org/pub/samba/samba-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
