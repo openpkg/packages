@@ -2,6 +2,7 @@
 2003
 ====
 
+20030715 work-off "rc" again: add -o/--output options, better cleanup, global return code
 20030715 add to "rc" the -v/--verbose option again and provide terminal-detection
 20030714 reduce run-time of "rc" --eval/--print operations by parsing %config sections just once
 20030714 add convinience macros %l_rc and %l_rpm; resolve conflict with openpkg-rc package
