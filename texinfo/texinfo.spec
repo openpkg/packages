@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
-Version:      4.0d
-Release:      20020206
+Version:      4.0g
+Release:      20020222
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/texinfo-%{version}.tar.gz
