@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20040421
+Release:      20040426
 
 #   package options
 %option       with_cxx       yes
@@ -142,6 +142,7 @@ Provides:     gcc = %{version}-%{release}
     #   configure the package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
+    CONFIG_SHELL="%{l_bash}" \
     ../configure \
         --cache-file=./config.cache \
         --srcdir=`pwd`/.. \

@@ -40,7 +40,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20040422
+Release:      20040426
 
 #   package options
 %option       with_cxx       yes
@@ -164,6 +164,7 @@ Provides:     gcc = %{version}-%{release}
     #   configure the package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
+    CONFIG_SHELL="%{l_bash}" \
     ../configure \
         --prefix=%{l_prefix} \
         --exec-prefix=%{l_prefix} \
