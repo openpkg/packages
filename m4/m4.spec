@@ -33,15 +33,16 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      1.4o
-Release:      20020206
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://ftp.seindal.dk/pub/rene/gnu/m4-%{version}.tar.gz
+Source1:      m4.1
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -56,11 +57,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;/\(man_MANS =\).*;\1;' \
+        doc/Makefile.in
 
 %build
-    %{l_shtool} subst -v \
-        -e "s;/usr/bin/perl;%{l_prefix}/bin/perl;g" \
-        doc/helptoman.pl
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
@@ -71,6 +72,9 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE m4.1} \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     ln $RPM_BUILD_ROOT%{l_prefix}/bin/m4 $RPM_BUILD_ROOT%{l_prefix}/bin/gm4
