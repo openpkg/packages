@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Network
 License:      GPL
 Version:      0.96.3
-Release:      20020606
+Release:      20020810
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/gnu-radius-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source1:      rc.radius
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, flex, bison, m4, guile
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, flex, bison, m4, gcc, guile, libtool
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -61,6 +61,7 @@ AutoReqProv:  no
     PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    LIBS="-lltdl" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/radius \
