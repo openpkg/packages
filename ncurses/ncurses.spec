@@ -130,7 +130,7 @@ AutoReqProv:  no
     do
         %{l_gzip} -d -c $patchfile | %{l_patch} -p1 || true
     done
-    %patch30
+    %patch30 -p0
 
 %build
     CC="%{l_cc}" \
