@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Database
 License:      GPL
-Version:      3.3.11
-Release:      20020206
+Version:      4.0.14
+Release:      20020306
 
 #   list of sources
 Source0:      http://www.sleepycat.com/update/%{version}/db-%{version}.tar.gz
@@ -71,7 +71,9 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     ( cd build_unix
-      %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix})
+      %{l_make} %{l_mflags} install \
+          prefix=$RPM_BUILD_ROOT%{l_prefix} \
+    )
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/docs
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db_cxx.h
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/cxx_*.h

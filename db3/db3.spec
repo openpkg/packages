@@ -1,0 +1,102 @@
+##
+##  db3.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE. 
+##  
+
+#   package information
+Name:         db3
+Summary:      Berkeley-DB Library (v3)
+URL:          http://www.sleepycat.com/
+Vendor:       Keith Bostic
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [REL]
+Group:        Database
+License:      GPL
+Version:      3.3.11
+Release:      20020306
+
+#   list of sources
+Source0:      http://www.sleepycat.com/update/%{version}/db-%{version}.tar.gz
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Berkeley DB is a programmatic toolkit that provides high-performance
+    built-in database support for desktop and server applications and
+    for information appliances. The Berkeley DB access methods include
+    B+tree, Extended Linear Hashing, Fixed and Variable-length records,
+    and Queues. Berkeley DB provides full transactional support,
+    database recovery, online backups, and separate access to locking,
+    logging and shared memory caching subsystems.
+
+    NOTICE:
+    This is the already obsolete Berkeley-DB version 3!
+    It is provided for backward compatibility reasons only.
+
+%prep
+    %setup -q -n db-%{version}
+
+%build
+    cd build_unix
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ../dist/configure \
+        --prefix=%{l_prefix} \
+        --includedir=%{l_prefix}/include/db3 \
+        --enable-compat185 \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    ( cd build_unix
+      %{l_make} %{l_mflags} install \
+          prefix=$RPM_BUILD_ROOT%{l_prefix} \
+          includedir=$RPM_BUILD_ROOT%{l_prefix}/include/db3
+    )
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/docs
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db3/db_cxx.h
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db3/cxx_*.h
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
+      for bin in db_*; do
+          bin3=`echo $bin | sed -e 's;^\(db\)\(_.*\)$;\13\2;'`
+          mv $bin $bin3
+      done )
+    mv $RPM_BUILD_ROOT%{l_prefix}/lib/libdb.a \
+       $RPM_BUILD_ROOT%{l_prefix}/lib/libdb3.a
+
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
