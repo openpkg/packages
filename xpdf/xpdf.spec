@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_base       3.00
+%define       V_patchlevel 2
+
 #   package information
 Name:         xpdf
 Summary:      Portable Document Format (PDF) Viewer
@@ -33,11 +37,13 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Graphics
 License:      GPL
-Version:      3.00
-Release:      20040920
+Version:      %{V_base}pl%{V_patchlevel}
+Release:      20041222
 
 #   list of sources
-Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{version}.tar.gz
+Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz
+Patch0:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl1.patch
+Patch1:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl2.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,7 +67,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -n xpdf-%{V_base}
+    %patch -p0 -d xpdf -P 0 1
 
 %build
     CC="%{l_cc}" \
