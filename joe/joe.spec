@@ -33,11 +33,11 @@ Summary:      Joe's Own Editor
 URL:          http://sourceforge.net/projects/joe-editor/
 Vendor:       Joseph H. Allen & Marek 'Marx' Grac
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      %{V_vp}
-Release:      20030121
+Release:      20030202
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/joe-editor/joe-%{V_vv}.tgz
@@ -66,9 +66,9 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CPPFLAGS="-I%{l_prefix}/include" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CPPFLAGS="%{l_cppflags}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/joe
