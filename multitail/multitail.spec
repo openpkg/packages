@@ -33,11 +33,12 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      3.1.6
-Release:      20040401
+Version:      3.1.7
+Release:      20040424
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
+Patch0:       multitail.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     libs="-lncurses -lm"
