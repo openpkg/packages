@@ -5,6 +5,11 @@
 
 %config
     sysmon_enable="yes"
+    sysmon_log_prolog="true"
+    sysmon_log_epilog="true"
+    sysmon_log_numfiles="10"
+    sysmon_log_minsize="1M"
+    sysmon_log_complevel="9"
 
 %common
     sysmon_pidfile="@l_prefix@/var/sysmon/sysmon.pid"
@@ -25,3 +30,13 @@
         fi
     fi
 
+%daily -u @l_susr@
+    opServiceEnabled sysmon || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${sysmon_log_numfiles} -s${sysmon_log_minsize} -d \
+        -z${sysmon_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${sysmon_log_prolog}" \
+        -E "${sysmon_log_epilog}" \
+        @l_prefix@/var/sysmon/sysmon.log
