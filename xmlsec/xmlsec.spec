@@ -38,7 +38,6 @@ Release:      20040604
 
 #   list of sources
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz
-Patch0:       xmlsec.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +61,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n xmlsec1-%{version}
-    %patch -p0
+    %{l_shtool} subst \
+        -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     CC="%{l_cc}" \
