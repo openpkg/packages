@@ -32,11 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
-Version:      1.8.10
-Release:      20021002
+Version:      1.9
+Release:      20030218
 
 #   list of sources
 Source0:      http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-%{version}.tar.gz
+Patch0:       graphviz.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -47,15 +48,16 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-     Graphviz is a set of graph drawing tools. Graph drawing addresses
-     the problem of visualizing structural information by constructing
-     geometric representations of abstract graphs and networks.
-     Automatic generation of graph drawings has important applications
-     in key technologies such as database design, software engineering,
-     VLSI and network design and visual interfaces in other domains.
+    Graphviz is a set of graph drawing tools. Graph drawing addresses
+    the problem of visualizing structural information by constructing
+    geometric representations of abstract graphs and networks.
+    Automatic generation of graph drawings has important applications
+    in key technologies such as database design, software engineering,
+    VLSI and network design and visual interfaces in other domains.
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -70,8 +72,8 @@ AutoReqProv:  no
         --with-pnglibdir=%{l_prefix}/lib \
         --with-jpegincludedir=%{l_prefix}/include \
         --with-jpeglibdir=%{l_prefix}/lib \
-        --without-tcl \
-        --without-tk \
+        --without-tclsh \
+        --without-wish \
         --without-x \
         --disable-shared \
         --enable-static
