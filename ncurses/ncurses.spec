@@ -24,12 +24,8 @@
 ##
 
 %define       V_base    5.2
-%define       V_patch0  20020727
-%define       V_patch1  20020803
-%define       V_patch2  20020810
-%define       V_patch3  20020817
-%define       V_patch4  20020824
-%define       V_patchL  %{V_patch4}
+%define       V_patch0  20020901
+%define       V_patchL  %{V_patch0}
 
 #   package information
 Name:         ncurses
@@ -41,15 +37,12 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20020825
+Release:      20020902
 
 #   list of sources
 Source0:      ftp://dickey.his.com/ncurses/ncurses-%{V_base}.tar.gz
 Patch0:       ftp://dickey.his.com/ncurses/%{V_base}/patch-%{V_base}-%{V_patch0}.sh.gz
-Patch1:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
-Patch2:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
-Patch3:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
-Patch4:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch4}.patch.gz
+#Patch1:      ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,9 +65,9 @@ AutoReqProv:  no
           patchbase.sh
       sh patchbase.sh
     )
-    for patch in %{PATCH1} %{PATCH2} %{PATCH3} %{PATCH4}; do
-        %{l_gzip} -d -c $patch | %{l_patch} -p1 || true
-    done
+    #for patch in %{PATCH1}; do
+    #    %{l_gzip} -d -c $patch | %{l_patch} -p1 || true
+    #done
 
 %build
     CC="%{l_cc}" \
