@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real 1_0_6
-%define       V_here 1.0.6
+%define       V_real 1_0_7
+%define       V_here 1.0.7
 
 #   package information
 Name:         cvstrac
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20020707
+Release:      20020711
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/cvstrac/cvstrac-%{V_real}.tar.gz
