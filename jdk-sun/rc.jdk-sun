@@ -3,7 +3,13 @@
 ##  rc.jdk-sun -- Run-Commands for Sun Java 2 Software Development Kit
 ##
 
+%config
+    jdk_enable="yes"
+    jdk_home="@l_prefix@/libexec/jdk-sun"
+
 %env
-    JAVA_HOME="@l_prefix@/libexec/jdk-sun"
-    export JAVA_HOME
+    if opServiceEnabled jdk; then
+        JAVA_HOME="$jdk_home"
+        export JAVA_HOME
+    fi
 
