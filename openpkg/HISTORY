@@ -2,6 +2,9 @@
 2004
 ====
 
+20040716 upgrade to OSSP uuid 1.0.1
+
+20040712 **** RELEASE AS PART OF OPENPKG 2.1.0 ***
 20040712 make --prefix optional in aux.wrapsrc.sh and default to /openpkg
 20040712 let the --susr/--sgrp default to "root" only if --user/--group was specified
 20040712 emulate GNU libtool environment for bzip2 to make sure RPM picks it up before a vendor version
