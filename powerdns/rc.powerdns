@@ -1,0 +1,17 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.powerdns -- Run-Commands for PowerDNS DNS-Server
+##
+
+%config
+    powerdns_enable="yes"
+
+%start -p 200 -u root
+    opServiceEnabled powerdns || exit 0
+
+%stop -p 200 -u root
+    opServiceEnabled powerdns || exit 0
+
+%restart -u root
+    opServiceEnabled powerdns || exit 0
+
