@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_perl}
-Release:      20040502
+Release:      20040508
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ARS/ARSperl-%{V_arsperl}.tgz
@@ -94,6 +94,7 @@ AutoReqProv:  no
 %build
 
 %install
+    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
 
     #   build and install ARSperl

@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040423
+Release:      20040508
 
 #   package options
 %option       with_dbd_mysql   no
@@ -164,6 +164,7 @@ AutoReqProv:  no
 %build
 
 %install
+    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
 
     #   build and install individual modules

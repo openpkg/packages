@@ -48,7 +48,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040505
+Release:      20040508
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STEPHANB/Kolab-%{V_kolab}.tar.gz
@@ -152,6 +152,7 @@ AutoReqProv:  no
 %build
 
 %install
+    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install

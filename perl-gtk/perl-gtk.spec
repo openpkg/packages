@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040422
+Release:      20040508
 
 #   package options
 %option       with_gtk1          yes
@@ -120,6 +120,7 @@ AutoReqProv:  no
 %build
 
 %install
+    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
 %if "%{with_gtk1}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} \
