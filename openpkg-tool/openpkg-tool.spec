@@ -46,8 +46,8 @@ Source5:      Makefile
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 1.0.0
+PreReq:       OpenPKG, openpkg >= 1.0.0
 AutoReq:      no
 AutoReqProv:  no
 

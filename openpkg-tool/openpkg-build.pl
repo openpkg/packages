@@ -1562,8 +1562,6 @@ sub build_deps ($$) {
                 : ( )
             } @list;
 
-    @out = @list;
-
     #
     # recurse over dependencies
     #
@@ -1573,6 +1571,7 @@ sub build_deps ($$) {
         next if $env->{builddeps}->{$_->{name}};
         $env->{builddeps}->{$_->{name}} = 1;
 
+        push @out, $_;
         $list = build_deps($_->{name}, $env);
         push @out, @$list;
     }
@@ -1849,9 +1848,7 @@ sub print_map ($$$$$) {
 sub print_deps ($) {
     my($list) = @_;
 
-    foreach (@$list) {
-        print vsn($_),"\n";
-    }
+    print join("\n", sort map { vsn($_) } @$list),"\n";
 }
 
 #######################################################################
