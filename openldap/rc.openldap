@@ -6,7 +6,7 @@
 %config
     openldap_enable="$openpkg_rc_def"
     openldap_flags=""
-    openldap_url="ldap://127.0.0.1:389/ ldaps://127.0.0.1:636/"
+    openldap_url="ldap://127.0.0.1:389/"
     openldap_log_prolog="true"
     openldap_log_epilog="true"
     openldap_log_numfiles="10"
@@ -39,9 +39,9 @@
     flags="$openldap_flags"
     echo $flags | grep -- -h >/dev/null
     if [ $? -ne 0 -a ".$openldap_url" != . ]; then
-        flags="$flags -h $openldap_url"
+        flags="$flags -h \"$openldap_url\""
     fi
-    @l_prefix@/libexec/openldap/slapd $flags
+    eval @l_prefix@/libexec/openldap/slapd $flags
     if [ ".`grep '^replogfile' $openldap_slapd_cfgfile`" != . ]; then
         @l_prefix@/libexec/openldap/slurpd
     fi
