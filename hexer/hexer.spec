@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Editor
 License:      BSD
 Version:      0.1.4c
-Release:      20030718
+Release:      20030728
 
 #   list of sources
 Source0:      ftp://ftp.netsw.org/system/tools/fileutils/edit/hexer-%{version}.tar.gz
@@ -55,25 +55,48 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    #   choose platform specific configuration file
+    #   and always rely on having an ISO C compiler
     ext=any
     case "%{l_target}" in
         *-freebsd* ) ext=bsd   ;;
         *-linux*   ) ext=linux ;;
         *-solaris* ) ext=sunos ;;
     esac
-    #   always rely on ISO C compilers
     %{l_shtool} install \
         -e 's;\(USE_STDARG\).*;\1 1;' \
         config.$ext config.h
-    %{l_make} %{l_mflags} CC="%{l_cc}" CFLAGS="%{l_cflags -O} \$(DEFINES)"
+
+    #   determine available terminal library
+    #   kludge: determine whether vendor termcap, termlib or curses library exists
+    #   reason: some brean-dead platforms (like SuSE, etc) have no termcap library installed.
+    termlib=""
+    echo "int main(int argc, char *argv[]) { return 0; }" >dummy.c
+    for lib in termcap termlib curses ncurses; do
+        rc=0; %{l_cc} -o dummy dummy.c -l$lib >/dev/null 2>&1 || rc=1
+        if [ $rc -eq 0 ]; then termlib="-l$lib"; break; fi
+    done
+    [ ".$termlib" = . ] && exit 1
+
+    #   build package
+    %{l_make} %{l_mflags} \
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O} \$(DEFINES)" \
+        TERMCAP="$termlib -lm"
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   install package
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -s -m 755 hexer $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 hexer.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_shtool} install -c -s -m 755 \
+        hexer $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        hexer.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
