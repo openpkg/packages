@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      GPL
-Version:      3.3.3
-Release:      20040920
+Version:      3.3.4
+Release:      20050201
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
