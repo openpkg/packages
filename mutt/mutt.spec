@@ -47,7 +47,7 @@ Version:      %{V_mutt}i
 Release:      20020826
 
 #   list of sources
-Source0:      ftp://ftp.mutt.org/pub/mutt/mutt-%{V_mutt}i.tar.gz
+Source0:      ftp://ftp.mutt.org/mutt/mutt-%{V_mutt}i.tar.gz
 Source1:      mailcap
 Source2:      muttrc
 Patch0:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.rr.compressed.gz
