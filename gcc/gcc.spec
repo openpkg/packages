@@ -42,7 +42,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20040512
+Release:      20040530
 
 #   package options
 %option       with_cxx       yes
@@ -148,6 +148,11 @@ Provides:     gcc = %{version}-%{release}
 %else
     l_enable_threads="single"
 %endif
+
+    #   override threads setting for platforms with known limitations
+    case "%{l_platform -t}" in
+        *-netbsd1.6* ) l_enable_threads="single" ;;
+    esac
 
     #   determine language usage
     l_enable_languages="c"
