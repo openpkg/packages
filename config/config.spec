@@ -30,11 +30,11 @@ URL:          http://savannah.gnu.org/projects/config/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        BASE
 Group:        System
 License:      GPL
 Version:      20050124
-Release:      20050124
+Release:      20050212
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/config/config-%{version}.tar.gz
