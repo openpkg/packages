@@ -55,7 +55,7 @@ AutoReqProv:  no
     as whole.
 
 %prep
-    %setup0 -q -n scanssh
+    %setup -q -n scanssh
 
 %build
     CC="%{l_cc}" \

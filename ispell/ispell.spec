@@ -58,8 +58,8 @@ AutoReqProv:  no
     languages other than English.
 
 %prep
-    %setup0 -q
-    %patch0 -p0
+    %setup -q
+    %patch -p0
     %{l_gzip} -d -c %{SOURCE words.gz} >$RPM_BUILD_DIR/words
     mkdir hk-deutsch
     (cd hk-deutsch; %{l_gzip} -d -c %{SOURCE hk-deutsch.tar.gz} | %{l_tar} xf -)

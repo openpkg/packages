@@ -51,7 +51,7 @@ AutoReqProv:  no
     Concurrent Versions System (CVS) repositories.
 
 %prep
-    %setup0 -q
+    %setup -q
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH

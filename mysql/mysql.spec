@@ -61,7 +61,7 @@ AutoReqProv:  no
     speed than what any database vendor could offer.
 
 %prep
-    %setup0 -q
+    %setup -q
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH

@@ -58,7 +58,7 @@ AutoReqProv:  no
     Linux and FreeBSD machines to a TSM server.
 
 %prep
-    %setup0 -q -T -c -n tsmc-%{version} 
+    %setup -q -T -c -n tsmc-%{version} 
 
 %build
     #   unpack the corresponding binary only
