@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_release}
-Release:      20030111
+Release:      20030114
 
 #   list of sources
 Source0:      http://subversion.tigris.org/files/documents/%{V_subdir}/subversion-r%{V_built}.tar.gz
@@ -47,7 +47,7 @@ Patch0:       subversion.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libxml, db, diffutils, openssl, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20020206, diffutils, libxml, db, openssl, zlib, make
 PreReq:       OpenPKG, openpkg >= 20020206, diffutils
 AutoReq:      no
 AutoReqProv:  no
