@@ -26,18 +26,18 @@
 #   package information
 Name:         libsndfile
 Summary:      Sound Format File Library
-URL:          http://www.zip.com.au/~erikd/libsndfile/
+URL:          http://www.mega-nerd.com/libsndfile/
 Vendor:       Erik de Castro Lopo
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Audio
 License:      LGPL
-Version:      1.0.6
-Release:      20040211
+Version:      1.0.7
+Release:      20040226
 
 #   list of sources
-Source0:      http://www.zip.com.au/~erikd/libsndfile/libsndfile-%{version}.tar.gz
+Source0:      http://www.mega-nerd.com/libsndfile/libsndfile-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog libsndfile = {
         version   = %{version}
-        url       = http://www.zip.com.au/~erikd/libsndfile/
+        url       = http://www.mega-nerd.com/libsndfile/
         regex     = libsndfile-(__VER__)\.tar\.gz
     }
 
