@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist   1.0.8
-%define       V_opkg   1.0.8
+%define       V_dist   1.1.0
+%define       V_opkg   1.1.0
 %define       V_tools  20040829
 
 #   package information
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20040923
+Release:      20040930
 
 #   package options
 %option       with_cvs2svn  no
