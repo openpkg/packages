@@ -719,6 +719,7 @@ sub simple_text_parser ($$$$$$) {
             $platform  = undef;
             $prefix    = undef;
             $bags      = {};
+            @provides  = ();
         }
 
         if (!(defined $href) &&
