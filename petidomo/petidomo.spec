@@ -42,6 +42,7 @@ Release:      20030624
 Source0:      ftp://ftp.ossp.org/pkg/tool/petidomo/petidomo-%{version}.tar.gz
 Source1:      etc.petidomo.tar
 Source2:      fsl.petidomo
+Source3:      rc.petidomo
 
 #   build information
 Prefix:       %{l_prefix}
@@ -100,6 +101,16 @@ AutoReqProv:  no
           * $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo/
     )
 
+    #   rc script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+      %{l_shtool} install -c -m - \
+          -e 's;@l_prefix@;%{l_prefix};g' \
+          -e 's;@l_rusr@;%{l_rusr};g' \
+          -e 's;@l_rgrp@;%{l_rgrp};g' \
+          %{SOURCE rc.petidomo} \
+          $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
     #   OSSP fake syslog library
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
@@ -112,6 +123,7 @@ AutoReqProv:  no
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
         '%config %{l_prefix}/etc/petidomo/*' \
+        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/petidomo/*' \
         '%attr(6755,%{l_musr},%{l_mgrp}) %{l_prefix}/bin/petidomo'
 
 %files -f files

@@ -10,7 +10,7 @@
     petidomo_log_minsize="1M"
     petidomo_log_complevel="9"
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     opServiceEnabled petidomo || exit 0
 
     #   rotate logfile
