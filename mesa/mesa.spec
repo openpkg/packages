@@ -33,12 +33,16 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      6.2.1
-Release:      20050323
+Release:      20050324
+
+#   package options
+%option       with_demos  no
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaLib-%{version}.tar.bz2
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaDemos-%{version}.tar.bz2
 Patch0:       mesa.patch
+Patch1:       mesa.patch.demos
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,11 +72,16 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n Mesa-%{version}
-    %setup -q -n Mesa-%{version} -T -D -b 1
     %patch -p0
+%if "%{with_demos}" == "yes"
+    %setup -q -n Mesa-%{version} -T -D -b 1
+    %patch -p0 -P 1
+    %{l_shtool} subst \
+        -e 's;"\.\./images;"%{l_prefix}/lib/mesa/images;g' \
+        `find . -type f -exec grep "\"\.\.\/images" {} \; -print | grep "^\.\/"`
+%endif
 
 %build
-    plat=""
     case "%{l_platform -t}" in
         *-freebsd* )
             plat="freebsd"
@@ -85,6 +94,10 @@ AutoReqProv:  no
             ;;
         sun*-sunos* )
             plat="sunos5-gcc"
+            ;;
+        * )
+            echo "platform %{l_platform -t} not supported" 2>&1;
+            exit 1;
             ;;
     esac
     CC="%{l_cc}" \
@@ -99,18 +112,25 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/mesa \
+        $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include/GL
+    %{l_shtool} install -c -m 644 \
+        lib/* $RPM_BUILD_ROOT%{l_prefix}/lib/
+    %{l_shtool} install -c -m 644 \
+        include/GL/*.h $RPM_BUILD_ROOT%{l_prefix}/include/GL/
+%if "%{with_demos}" == "yes"
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/mesa/demos \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/mesa/images
     %{l_shtool} install -s -c -m 755 \
         `find progs/demos/ -type f -prune -perm 755 -print` \
         `find progs/redbook/ -type f -prune -perm 755 -print` \
         `find progs/samples/ -type f -prune -perm 755 -print` \
         `find progs/xdemos/ -type f -prune -perm 755 -print` \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/mesa/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/mesa/demos/
     %{l_shtool} install -c -m 644 \
-        lib/* $RPM_BUILD_ROOT%{l_prefix}/lib/
-    %{l_shtool} install -c -m 644 \
-        include/GL/*.h $RPM_BUILD_ROOT%{l_prefix}/include/GL/
+        progs/images/* $RPM_BUILD_ROOT%{l_prefix}/lib/mesa/images/
+%endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
