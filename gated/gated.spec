@@ -39,13 +39,13 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_here}
-Release:      20040207
+Release:      20040829
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/DST/gated/gated-%{V_minus}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/gated/gated-%{V_minus}.tar.gz
 Source1:      gated.8
 Source2:      gdc.8
 Source3:      rc.gated
@@ -73,10 +73,8 @@ AutoReqProv:  no
 
 %track
     prog gated = {
-        disabled
-        comment   = "rse: disabled because gated source no longer distributed"
         version   = %{V_minus}
-        url       = ftp://ftp.gated.merit.edu/net-research/gated/
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/gated/
         regex     = gated-(\d+-\d+)\.tar\.gz
     }
 
