@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Terminal
 License:      GPL
 Version:      3.9.10
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Compression
 License:      BSD
 Version:      1.1.3
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/zlib/zlib-%{version}.tar.gz

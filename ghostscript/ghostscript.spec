@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      Aladdin
 Version:      6.50
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-%{version}.tar.bz2

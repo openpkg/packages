@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        DNS
 License:      GPL
 Version:      4.5.8
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.linux.it/~md/software/whois_%{version}.tar.gz

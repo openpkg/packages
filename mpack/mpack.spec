@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
 Version:      1.5
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/mpack/mpack-%{version}-src.tar.Z

@@ -32,7 +32,7 @@ Distribution: OpenPKG [DEV]
 Group:        Graphics
 License:      GPL
 Version:      1.09a
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz

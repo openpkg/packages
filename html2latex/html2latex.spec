@@ -40,7 +40,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
 Version:      %{V_html2latex}
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/html2latex/html2latex-%{V_html2latex}.tar.gz

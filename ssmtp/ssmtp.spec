@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
 Version:      2.39.1
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://metalab.unc.edu/pub/Linux/system/mail/mta/ssmtp-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Filesystem
 License:      GPL
 Version:      2.4.6
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz

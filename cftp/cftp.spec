@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        FTP
 License:      GPL
 Version:      0.11.1
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://ftp.giga.or.at/pub/nih/cftp/cftp-%{version}.tar.gz

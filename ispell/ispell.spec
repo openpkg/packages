@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      BSD
 Version:      3.2.06
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.cs.ucla.edu/pub/ispell-3.1/ispell-%{version}.tar.gz

@@ -35,7 +35,7 @@ Distribution: OpenPKG [EXP]
 Group:        Development
 License:      GPL
 Version:      %{V_here}
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 #Source0:     ftp://sourceware.cygnus.com/pub/automake/automake-%{V_real}.tar.gz

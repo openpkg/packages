@@ -35,7 +35,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      GPL
 Version:      %{V_short}
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.squid-cache.org/Versions/v2/2.4/squid-%{V_long}-src.tar.gz

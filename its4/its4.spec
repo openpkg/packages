@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Devel
 License:      OSS-style
 Version:      1.1.1
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.cigital.com/its4/-NO-DIRECT-URL-/its4-%{version}.tgz

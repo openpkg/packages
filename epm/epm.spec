@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        System
 License:      GPL
 Version:      3.2.1
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.easysw.com/pub/epm/epm-%{version}-source.tar.bz2

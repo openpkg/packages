@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Archiver
 License:      GPL
 Version:      4.2.1
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.gz

@@ -45,7 +45,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
 Version:      1.0
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz

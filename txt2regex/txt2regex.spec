@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
 Version:      0.6
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://txt2regex.sourceforge.net/txt2regex-%{version}.tgz

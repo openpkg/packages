@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      GPL
 Version:      2.4.2
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz

@@ -35,7 +35,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      BSD
 Version:      %{V_real}
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://lynx.isc.org/release/lynx%{V_real}.tar.bz2

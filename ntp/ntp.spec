@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Net
 License:      BSD-style
 Version:      4.1.0
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.eecis.udel.edu/~ntp/ntp_spool/ntp4/ntp-%{version}.tar.gz

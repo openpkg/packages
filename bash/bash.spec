@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Shell
 License:      GPL
 Version:      2.05a
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{version}.tar.gz

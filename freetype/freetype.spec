@@ -35,7 +35,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      GPL
 Version:      %{V_two}
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/pub/freetype1/freetype-%{V_one}.tar.gz

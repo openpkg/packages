@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Editor
 License:      GPL
 Version:      1.0.6
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v1.0/nano-%{version}.tar.gz

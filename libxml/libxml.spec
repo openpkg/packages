@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      LGPL
 Version:      2.4.10
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        System
 License:      GPL
 Version:      2.0.0a3
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      GPL
 Version:      3.5.6
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.libtiff.org/tiff-v%{version}-beta.tar.gz

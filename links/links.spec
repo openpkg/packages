@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      BSD
 Version:      0.96
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://artax.karlin.mff.cuni.cz/~mikulas/links/download/links-%{version}.tar.gz

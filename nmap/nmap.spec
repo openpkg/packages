@@ -35,7 +35,7 @@ Distribution: OpenPKG [EXP]
 Group:        Net
 License:      GPL
 Version:      %{V_ours}
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{V_real}.tgz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Filesystem
 License:      BSD
 Version:      3.37
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/file/file-%{version}.tar.gz

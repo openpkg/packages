@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Terminal
 License:      BSD
 Version:      1.2.0
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.engelschall.com/sw/iselect/distrib/iselect-%{version}.tar.gz

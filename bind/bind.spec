@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        DNS
 License:      GPL
 Version:      8.2.5
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
 Version:      2.0.18
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.openldap.org/pub/openldap/openldap-release/openldap-%{version}.tgz

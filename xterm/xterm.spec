@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        X11
 License:      X11
 Version:      %{V_whole}
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://dickey.his.com/xterm/xterm-%{V_xterm}.tgz

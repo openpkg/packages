@@ -35,7 +35,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      PD/BSD-style
 Version:      %{V_real}
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.cs.berkeley.edu/~amc/Par/Par%{V_comp}.tar.gz

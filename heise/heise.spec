@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Misc
 License:      GPL
 Version:      2.1.7
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.heise.de/pub/ct/register/regpl217.zip

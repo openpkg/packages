@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL
 Version:      8.3.4
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.scriptics.com/pub/tcl/tcl8_3/tcl%{version}.tar.gz

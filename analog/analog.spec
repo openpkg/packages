@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      GPL
 Version:      5.03
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.statslab.cam.ac.uk/~sret1/analog/analog-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Communication
 License:      GPL
 Version:      1.06.1
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz

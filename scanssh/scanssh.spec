@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Security
 License:      BSD
 Version:      1.6
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      BSD
 Version:      1.7
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/DST/sgmlfmt/sgmlfmt-%{version}.tar.gz

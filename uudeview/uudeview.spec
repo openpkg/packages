@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
 Version:      0.5.13
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://www.informatik.uni-frankfurt.de/~fp/uudeview/Apps/frank/uudeview-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        GNU
 License:      GPL
 Version:      2.0.11
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/fetish/sh-utils-%{version}.tar.gz

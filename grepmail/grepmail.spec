@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      GPL
 Version:      4.60
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/grepmail/grepmail-%{version}.tar.gz

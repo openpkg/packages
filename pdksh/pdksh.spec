@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Shell
 License:      ?
 Version:      5.2.14
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.cs.mun.ca/pub/pdksh/pdksh-%{version}.tar.gz

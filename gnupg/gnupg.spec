@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Cryptography
 License:      GPL
 Version:      1.0.6
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/pub/gcrypt/gnupg/gnupg-%{version}.tar.gz

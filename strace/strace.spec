@@ -35,7 +35,7 @@ Distribution: OpenPKG [EXP]
 Group:        Development
 License:      GPL
 Version:      %{V_major}
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/strace/strace_%{V_major}-%{V_minor}.tar.gz

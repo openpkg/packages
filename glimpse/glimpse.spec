@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      GPL
 Version:      4.13.1
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.polito.it/pub/tools/unix/harvest/glimpse-%{version}.tar.gz

@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Filesystem
 License:      BSD
 Version:      4.58
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://vic.cc.purdue.edu/pub/tools/unix/lsof/lsof_%{version}_W.tar.gz

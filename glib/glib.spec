@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Algorithm
 License:      GPL
 Version:      1.2.10
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/glib-%{version}.tar.gz

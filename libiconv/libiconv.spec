@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      LGPL
 Version:      1.7
-Release:      %{l_branch}.0
+Release:      20011121.0
 
 #   list of sources
 Source0:      ftp://ftp.ilog.fr/pub/Users/haible/gnu/libiconv-%{version}.tar.gz
