@@ -57,19 +57,15 @@
     rcService mysql3 active no  && exit 0
     @l_prefix@/bin/mysqladmin \
         --defaults-extra-file=${mysql3_pwd_file} \
+        flush-logs
+    @l_prefix@/bin/mysqladmin \
+        --defaults-extra-file=${mysql3_pwd_file} \
         shutdown
 
 %restart -p 400 -u @l_rusr@
     rcService mysql3 enable yes || exit 0
     rcService mysql3 active no  && exit 0
-    cd @l_prefix@
-    @l_prefix@/bin/mysqladmin \
-        --defaults-extra-file=${mysql3_pwd_file} \
-        shutdown
-    @l_prefix@/bin/safe_mysqld >/dev/null 2>&1 \
-        --mysqld=@l_mysqld@ \
-        --pid-file="$mysql3_pid_file" \
-        --err-log="$mysql3_log_err" &
+    rc mysql3 stop start
 
 %daily -u @l_rusr@
     rcService mysql3 enable yes || exit 0
@@ -81,22 +77,19 @@
         -n ${mysql3_common_numfiles} -s ${mysql3_common_minsize} -d \
         -z ${mysql3_common_complevel} -m 660 -o @l_rusr@ -g @l_rgrp@ \
         -P "${mysql3_common_prolog}" \
-        -E "${mysql3_common_epilog} && @l_prefix@/bin/mysqladmin \
-            --defaults-extra-file=${mysql3_pwd_file} flush-logs" \
+        -E "${mysql3_common_epilog} && echo 1 >$hintfile" \
         ${mysql3_common_log}
     shtool rotate -f \
         -n ${mysql3_update_numfiles} -s ${mysql3_update_minsize} -d \
         -z ${mysql3_update_complevel} -m 660 -o @l_rusr@ -g @l_rgrp@ \
         -P "${mysql3_update_prolog}" \
-        -E "${mysql3_update_epilog} && @l_prefix@/bin/mysqladmin \
-            --defaults-extra-file=${mysql3_pwd_file} flush-logs" \
+        -E "${mysql3_update_epilog} && echo 1 >$hintfile" \
         ${mysql3_update_log}
     shtool rotate -f \
         -n ${mysql3_err_numfiles} -s ${mysql3_err_minsize} -d \
         -z ${mysql3_err_complevel} -m 660 -o @l_rusr@ -g @l_rgrp@ \
         -P "${mysql3_err_prolog}" \
-        -E "${mysql3_err_epilog} && @l_prefix@/bin/mysqladmin \
-            --defaults-extra-file=${mysql3_pwd_file} flush-logs" \
+        -E "${mysql3_err_epilog} && echo 1 >$hintfile" \
         ${mysql3_err_log}
     if [ -s $hintfile ]; then
         rc mysql3 restart
