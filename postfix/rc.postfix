@@ -4,6 +4,9 @@
 ##
 
 %config
+    mta_name="postfix"
+    mta_aliases_file="@l_prefix@/etc/postfix/aliases"
+    mta_aliases_update="cd @l_prefix@/etc/postfix && @l_prefix@/sbin/postalias aliases"
     postfix_enable="yes"
     postfix_log_prolog="true"
     postfix_log_epilog="true"

@@ -37,7 +37,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      BSD
 Version:      %{V_sendmail}
-Release:      13
+Release:      14
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{V_sendmail}.tar.gz
@@ -312,15 +312,15 @@ Provides:     MTA
 
 %post 
     if [ $1 -eq 1 ]; then
-        (cd $RPM_INSTALL_PREFIX/etc/sendmail; %{l_make} all >/dev/null 2>&1)
+        (cd $RPM_INSTALL_PREFIX/etc/sendmail; %{l_make} all >/dev/null 2>&1 || true)
     elif [ $1 -gt 1 ]; then
-        (cd $RPM_INSTALL_PREFIX/etc/sendmail; %{l_make} clean all >/dev/null 2>&1)
+        (cd $RPM_INSTALL_PREFIX/etc/sendmail; %{l_make} clean all >/dev/null 2>&1 || true)
         $RPM_INSTALL_PREFIX/etc/rc sendmail reload >/dev/null 2>&1 || true
     fi
 
 %preun
     if [ $1 -eq 0 ]; then
         $RPM_INSTALL_PREFIX/etc/rc sendmail stop >/dev/null 2>&1 || true
-        (cd $RPM_INSTALL_PREFIX/etc/sendmail/; %{l_make} clean >/dev/null 2>&1)
+        (cd $RPM_INSTALL_PREFIX/etc/sendmail/; %{l_make} clean >/dev/null 2>&1 || true)
     fi
 

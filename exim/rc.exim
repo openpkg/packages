@@ -4,6 +4,9 @@
 ##
 
 %config
+    mta_name="exim"
+    mta_aliases_file="@l_prefix@/etc/exim/aliases"
+    mta_aliases_update="true"
     exim_enable="yes"
     exim_flags="-bd -q30m"
 
