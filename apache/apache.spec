@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030206
+Release:      20030207
 
 #   package options (additionally used Apache modules; can be enabled without thinking)
 %option       with_mod_ssl            no
@@ -96,6 +96,7 @@ Release:      20030206
 %option       with_mod_php_pcre       no
 %option       with_mod_php_ftp        no
 %option       with_mod_php_java       no
+%option       with_mod_php_oci7       no
 %option       with_mod_php_oci8       no
 %option       with_mod_php_freetype   no
 %option       with_mod_php_gettext    no
@@ -232,6 +233,9 @@ BuildPreReq:  curl
 %endif
 %if "%{with_mod_php_mhash}" == "yes"
 BuildPreReq:  mhash
+%endif
+%if "%{with_mod_php_oci7}" == "yes" || "%{with_mod_php_oci8}" == "yes"
+BuildPreReq:  ORACLE
 %endif
 %endif
 %if "%{with_mod_php3}" == "yes"
@@ -411,6 +415,10 @@ AutoReqProv:  no
 %if "%{with_mod_php_imap}" == "yes"
       LIBS="$LIBS -lssl -lcrypto"
 %endif
+%if "%{with_mod_php_oci7}" == "yes" || "%{with_mod_php_oci8}" == "yes"
+      ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
+      export ORACLE_HOME
+%endif
       ./configure \
           --prefix=%{l_prefix} \
           --with-apache=../apache_%{V_apache} \
@@ -468,6 +476,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_java}" == "yes"
           --with-java=%{l_prefix}/libexec/j2se \
+%endif
+%if "%{with_mod_php_oci7}" == "yes"
+          --with-oracle \
 %endif
 %if "%{with_mod_php_oci8}" == "yes"
           --with-oci8 \
