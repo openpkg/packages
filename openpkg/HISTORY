@@ -2,6 +2,7 @@
 2004
 ====
 
+20040928 fix broken shtool usage introduced in 20040924
 20040924 remove the beecrypt C++ preprocessor configure test
 20040923 fix building of cURL under at least FreeBSD 5.3.
 20040922 correct usage text of openpkg.boot (matching aux.wrapsrc.sh exactly)
