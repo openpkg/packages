@@ -40,7 +40,7 @@ Release:      20040903
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://www.pureftpd.org/ucarp/ucarp-%{version}.tar.bz2
+Source0:      ftp://ftp.ucarp.org/pub/ucarp/ucarp-%{version}.tar.bz2
 Source1:      rc.ucarp
 Source2:      fsl.ucarp
 Source3:      vip-up.sh
@@ -73,7 +73,7 @@ AutoReqProv:  no
 %track
     prog ucarp = {
         version   = %{version}
-        url       = http://www.pureftpd.org/ucarp/
+        url       = ftp://ftp.ucarp.org/pub/ucarp/
         regex     = ucarp-(__VER__)\.tar\.bz2
     }
 
