@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      BSD
-Version:      11.7
-Release:      20040917
+Version:      11.8
+Release:      20040923
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/nail/nail-%{version}.tar.bz2
@@ -68,7 +68,7 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    %{l_make} %{l_mflags -O} \
+    %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
         CPPFLAGS="%{l_cppflags}" \
