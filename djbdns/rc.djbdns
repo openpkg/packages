@@ -1,0 +1,25 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.djbdns -- djbdns Run-Commands
+##
+
+%config
+    djbdns_enable="yes"
+
+%start -p 200 -u root
+    opServiceEnabled djbdns || exit 0
+    echo "Don't know how to start djbdns"
+    exit 1
+
+%stop -p 200 -u root
+    opServiceEnabled djbdns || exit 0
+    echo "Don't know how to stop djbdns"
+    exit 1
+
+%restart -u root
+    opServiceEnabled djbdns || exit 0
+    echo "Don't know how to restart djbdns"
+    exit 1
+
+%daily -u root
+    opServiceEnabled djbdns || exit 0

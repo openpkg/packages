@@ -1,0 +1,31 @@
+--- hier.c.orig	Thu Dec 28 16:35:18 2000
++++ hier.c	Thu Dec 28 16:35:49 2000
+@@ -2,7 +2,7 @@
+ 
+ void hier()
+ {
+-  c("/","etc","dnsroots.global",-1,-1,0644);
++  c(auto_home,"etc/djbdns","dnsroots.global",-1,-1,0644);
+ 
+   h(auto_home,-1,-1,02755);
+   d(auto_home,"bin",-1,-1,02755);
+--- dnscache-conf.c.orig	Thu Dec 28 16:36:17 2000
++++ dnscache-conf.c	Thu Dec 28 16:38:03 2000
+@@ -89,13 +89,13 @@
+   if (chdir(auto_home) == -1)
+     strerr_die4sys(111,FATAL,"unable to switch to ",auto_home,": ");
+ 
+-  fdrootservers = open_read("/etc/dnsroots.local");
++  fdrootservers = open_read("etc/djbdns/dnsroots.local");
+   if (fdrootservers == -1) {
+     if (errno != error_noent)
+-      strerr_die2sys(111,FATAL,"unable to open /etc/dnsroots.local: ");
+-    fdrootservers = open_read("/etc/dnsroots.global");
++      strerr_die4sys(111,FATAL,"unable to open ",auto_home,"/etc/djbdns/dnsroots.local: ");
++    fdrootservers = open_read("etc/djbdns/dnsroots.global");
+     if (fdrootservers == -1)
+-      strerr_die2sys(111,FATAL,"unable to open /etc/dnsroots.global: ");
++      strerr_die4sys(111,FATAL,"unable to open ",auto_home,"/etc/djbdns/dnsroots.global: ");
+   }
+ 
+   init(dir,FATAL);
