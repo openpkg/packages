@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      LGPL
-Version:      0.2.3
-Release:      20030707
+Version:      0.2.4
+Release:      20030926
 
 #   list of sources
 Source0:      ftp://oss.sgi.com/projects/audiofile/download/audiofile-%{version}.tar.gz
