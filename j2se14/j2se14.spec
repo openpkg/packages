@@ -41,9 +41,9 @@ Version:      %{V_openpkg}
 Release:      20030108
 
 #   list of sources
-Source0:      j2sdk-%{V_sunjava}-linux-i586.bin
-Source1:      j2sdk-%{V_sunjava}-solaris-sparc.sh
-Source2:      j2sdk-%{V_sunjava}-solaris-sparcv9.sh
+Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-linux-i586.bin
+Source1:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-solaris-sparc.sh
+Source2:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-solaris-sparcv9.sh
 Source3:      rc.j2se14
 %NoSource     0
 %NoSource     1
