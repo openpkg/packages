@@ -65,17 +65,16 @@ AutoReqProv:  no
     %patch -p0 -P 0
 
     #   replace hard-coded paths with OpenPKG ones
-    l_rpmlibs=""
+    l_rpmlibs_base="`%{l_prefix}/bin/rpm-config --libs`"
+    l_rpmlibs_extra=""
     case "%{l_platform -t}" in
-        *sunos* ) l_rpmlibs="${l_rpmlibs} -lsocket" ;;
+        *sunos* ) l_rpmlibs_extra="${l_rpmlibs_extra} -lsocket" ;;
     esac
     find . -type f ! -name "*.orig" -print | \
     xargs %{l_shtool} subst \
         %{l_value -s l_prefix} \
-        -e 's;@l_bindir@;%{l_prefix}/bin;g' \
-        -e 's;@name@;apt;g' \
-        -e "s;@rpmlibs@;`%{l_prefix}/bin/rpm-config --libs`;g" \
-        -e "s;@l_rpmlibs@;${l_rpmlibs};g"
+        -e "s;@l_rpmlibs_base@;${l_rpmlibs_base};g" \
+        -e "s;@l_rpmlibs_extra@;${l_rpmlibs_extra};g"
 
     #   regenerate GNU autoconf based files
     %{l_prefix}/bin/autoconf

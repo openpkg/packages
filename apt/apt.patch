@@ -31,7 +31,7 @@ Index: apt-pkg/init.cc
     
     // State   
 -   Cnf.Set("Dir::State","var/lib/apt/");
-+   Cnf.Set("Dir::State","var/@name@/lib/");
++   Cnf.Set("Dir::State","var/apt/lib/");
     
     /* Just in case something goes horribly wrong, we can fall back to the
        old /var/state paths.. */
@@ -40,14 +40,14 @@ Index: apt-pkg/init.cc
     
     // Cache
 -   Cnf.Set("Dir::Cache","var/cache/apt/");
-+   Cnf.Set("Dir::Cache","var/@name@/cache/");
++   Cnf.Set("Dir::Cache","var/apt/cache/");
     Cnf.Set("Dir::Cache::archives","archives/");
     Cnf.Set("Dir::Cache::srcpkgcache","srcpkgcache.bin");
     Cnf.Set("Dir::Cache::pkgcache","pkgcache.bin");
     
     // Configuration
 -   Cnf.Set("Dir::Etc","etc/apt/");
-+   Cnf.Set("Dir::Etc","etc/@name@/");
++   Cnf.Set("Dir::Etc","etc/apt/");
     Cnf.Set("Dir::Etc::sourcelist","sources.list");
     // CNC:2003-03-03
     Cnf.Set("Dir::Etc::sourceparts","sources.list.d");
@@ -214,7 +214,7 @@ Index: apt-pkg/rpm/rpmsystem.cc
  bool rpmSystem::Initialize(Configuration &Cnf)
  {
 -   Cnf.CndSet("Dir::Bin::rpm","/bin/rpm");
-+   Cnf.CndSet("Dir::Bin::rpm","@l_bindir@/rpm");
++   Cnf.CndSet("Dir::Bin::rpm","@l_prefix@/bin/rpm");
     Cnf.CndSet("Dir::Etc::rpmpriorities", "rpmpriorities");
     Cnf.CndSet("Dir::Etc::translatelist", "translate.list");
     Cnf.CndSet("Dir::Etc::translateparts", "translate.list.d");
@@ -229,7 +229,7 @@ Index: apt-pkg/rpm/rpmsystem.cc
     if (FileExists(RPMDBHandler::DataPath(false)))
        Score += 10;
 -   if (FileExists(Cnf.FindFile("Dir::Bin::rpm","/bin/rpm")) == true)
-+   if (FileExists(Cnf.FindFile("Dir::Bin::rpm","@l_bindir@/rpm")) == true)
++   if (FileExists(Cnf.FindFile("Dir::Bin::rpm","@l_prefix@/bin/rpm")) == true)
        Score += 10;
  
     return Score;
@@ -264,16 +264,16 @@ Index: configure.in
  [
     AC_CHECK_LIB(rpmdb,rpmdbOpen,
 -     [RPMDBLIBS="-lrpmdb"],
-+     [RPMDBLIBS="@rpmlibs@"],
++     [RPMDBLIBS="@l_rpmlibs_base@"],
       [RPMDBLIBS="-ldb-3.1"],
 -     [-lrpm -lrpmio -lz -lbz2 -lpopt])
-+     [@rpmlibs@ @l_rpmlibs@])
++     [@l_rpmlibs_base@ @l_rpmlibs_extra@])
  
     AC_CHECK_LIB(rpm,rpmdbGetIteratorOffset,
       [AC_DEFINE_UNQUOTED(HAVE_RPM, 1)
        AC_DEFINE_UNQUOTED(HAVE_RPM4, 1)
 -      RPMLIBS="-lrpm $RPMDBLIBS -lrpmio -lz -lbz2 -lpopt"
-+      RPMLIBS="@rpmlibs@ $RPMDBLIBS @l_rpmlibs@"
++      RPMLIBS="@l_rpmlibs_base@ $RPMDBLIBS @l_rpmlibs_extra@"
        AC_CHECK_LIB(rpm, rpmtsUpdateDSI,
       	      [AC_DEFINE_UNQUOTED(HAVE_RPM41, 1)
       	       rpm_version="4.1"],
@@ -282,13 +282,13 @@ Index: configure.in
       [AC_CHECK_LIB(rpm,rpmdbFirstRecNum,
                [AC_DEFINE_UNQUOTED(HAVE_RPM, 1) 
 -               RPMLIBS="-lrpm -ldb1 -lz -lbz2 -lpopt"
-+               RPMLIBS="@rpmlibs@"
++               RPMLIBS="@l_rpmlibs_base@"
                 rpm_version="3"],,
 -	      [-ldb1 -lz -lbz2 -lpopt])
-+	      [@rpmlibs@])
++	      [@l_rpmlibs_base@])
       ],
 -     [$RPMDBLIBS -lrpmio -lz -lbz2 -lpopt])
-+     [$RPMDBLIBS @rpmlibs@ @l_rpmlibs@])
++     [$RPMDBLIBS @l_rpmlibs_base@ @l_rpmlibs_extra@])
  
     AC_SUBST(RPMLIBS)
  ])
