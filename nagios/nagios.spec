@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GNU
 Version:      1.1
-Release:      20030628
+Release:      20030702
 
 #   package options
 %option       with_fsl  yes
@@ -47,7 +47,7 @@ Patch0:       nagios.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, gd, jpeg, png, zlib, traceroute
+BuildPreReq:  OpenPKG, openpkg >= 20030415, gcc, gd, jpeg, png, zlib, traceroute
 PreReq:       OpenPKG, openpkg >= 20030415, apache, traceroute
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
