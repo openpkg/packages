@@ -78,7 +78,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         -e 's;#!/bin/sh;#!%{l_prefix}/bin/perl;' \
         -e 's;^exec perl;#exec perl;' \
-        %{SOURCE cvs2cl.pl} $RPM_BUILD_ROOT%{l_prefix}/bin/cvs2cl
+        cvs2cl.pl $RPM_BUILD_ROOT%{l_prefix}/bin/cvs2cl
     %{l_shtool} install -c -m 644 \
         cvs2cl.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
