@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      GPL
 Version:      1.8.4
-Release:      20020306
+Release:      20020731
 
 #   list of sources
 Source0:      http://www.boutell.com/gd/http/gd-%{version}.tar.gz

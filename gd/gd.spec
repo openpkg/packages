@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Graphics
 License:      GPL
 Version:      2.0.1
-Release:      20020517
+Release:      20020731
 
 #   list of sources
 Source0:      http://www.boutell.com/gd/http/gd-%{version}.tar.gz
