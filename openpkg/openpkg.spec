@@ -39,7 +39,7 @@
 
 #   the package version and release
 %define       V_openpkg 0.9
-%define       R_openpkg 32
+%define       R_openpkg 33
 
 #   the used software versions
 %define       V_rpm     4.0.2
