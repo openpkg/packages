@@ -40,6 +40,7 @@ Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
 Source1:      uucpd.tar.gz
 Source2:      etc.tar
 Source3:      rc.uucp
+Patch0:       uucp-%{version}.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup0 -q -c -n uucp-%{version}
+    %patch0 -p0
     %setup1 -q -T -D -a 1
     %setup2 -q -T -D -a 2
 
