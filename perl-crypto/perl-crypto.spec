@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041010
+Release:      20041022
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-%{V_digest}.tar.gz
@@ -278,22 +278,22 @@ AutoReqProv:  no
     }
     prog perl-crypto:Crypt-OpenSSL-DSA = {
         version   = %{V_crypt_openssl_dsa}
-        url       = http://www.cpan.org/modules/by-module/DSA/
+        url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-OpenSSL-DSA-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-OpenSSL-RSA = {
         version   = %{V_crypt_openssl_rsa}
-        url       = http://www.cpan.org/modules/by-module/RSA/
+        url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-OpenSSL-RSA-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-OpenSSL-Random = {
         version   = %{V_crypt_openssl_random}
-        url       = http://www.cpan.org/modules/by-module/RSA/
+        url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-OpenSSL-Random-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-OpenSSL-X509 = {
         version   = %{V_crypt_openssl_x509}
-        url       = http://www.cpan.org/modules/by-module/RSA/
+        url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-OpenSSL-X509-(__VER__)\.tar\.gz
     }
 
