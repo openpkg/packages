@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      LGPL
 Version:      0.6.1
-Release:      20021211
+Release:      20030114
 
 #   list of sources
 Source0:      http://download.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       easysoap.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, expat, openssl, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20021204, expat, openssl, gcc, make
 PreReq:       OpenPKG, openpkg >= 20021204, expat, openssl
 AutoReq:      no
 AutoReqProv:  no

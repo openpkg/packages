@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      0.19.0
-Release:      20020914
+Release:      20030114
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/unstable/sources/gdk-pixbuf/gdk-pixbuf-%{version}.tar.bz2
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/unstable/sources/gdk-pixbuf/gdk-pixb
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib, gtk, png, jpeg, tiff
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib, gtk, png, jpeg, tiff, make
 PreReq:       OpenPKG, openpkg >= 20020206, X11, glib, gtk, png, jpeg, tiff
 AutoReq:      no
 AutoReqProv:  no
