@@ -35,6 +35,9 @@ License:      GPL
 Version:      2.0.20
 Release:      20040109
 
+#   package options
+%option       with_xpm  no
+
 #   list of sources
 Source0:      http://www.boutell.com/gd/http/gd-%{version}.tar.gz
 Patch0:       gd.patch
@@ -46,6 +49,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20030709
 PreReq:       OpenPKG, openpkg >= 20030709, perl
 BuildPreReq:  png, zlib, jpeg, freetype
 PreReq:       png, zlib, jpeg, freetype
+%if "%{with_xpm}" == "yes"
+BuildPreReq:  X11, xpm
+PreReq:       X11, xpm
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -73,7 +80,15 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+%if "%{with_xpm}" == "yes"
+        --with-x \
+        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --with-xpm=%{l_prefix} \
+%else
         --without-x \
+        --without-xpm \
+%endif
         --with-png=%{l_prefix} \
         --with-freetype=%{l_prefix} \
         --with-jpeg=%{l_prefix} \
