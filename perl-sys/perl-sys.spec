@@ -29,7 +29,7 @@
 %define       V_archive_tar         1.08
 %define       V_archive_zip         1.09
 %define       V_expect              1.15
-%define       V_storable            2.10
+%define       V_storable            2.11
 %define       V_ipc_shareable       0.60
 %define       V_file_tail           0.98
 %define       V_freezethaw          0.43
