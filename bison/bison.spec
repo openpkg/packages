@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_new      1.875e
+%define       V_new      2.0
 %define       V_old      1.35
 
 #   package information
@@ -38,10 +38,10 @@ Class:        CORE
 Group:        Language
 License:      GPL
 Version:      %{V_new}
-Release:      20050103
+Release:      20050105
 
 #   list of sources
-Source0:      ftp://alpha.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
 Source1:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_old}.tar.gz
 Patch0:       bison.patch
 
@@ -66,8 +66,8 @@ AutoReqProv:  no
 %track
     prog bison:new = {
         version   = %{V_new}
-        url       = ftp://alpha.gnu.org/gnu/bison/
-        regex     = bison-(1\.[5-9]\d+[a-z])\.tar\.gz
+        url       = ftp://ftp.gnu.org/gnu/bison/
+        regex     = bison-(2.\d+(.\d+)*[a-z]?)\.tar\.gz
     }
     prog bison:old = {
         version   = %{V_old}
