@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      0.34
-Release:      20041221
+Release:      20041222
 
 #   list of sources
 Source0:      ftp://ftp.sourceforge.net/pub/sourceforge/s/so/sodipodi/sodipodi-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source0:      ftp://ftp.sourceforge.net/pub/sourceforge/s/so/sodipodi/sodipodi-%
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gtk2, xft
-PreReq:       OpenPKG, openpkg >= 20040130, gtk2, xft
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gtk2, xft, gettext, libart, libxml, libiconv, freetype, zlib
+PreReq:       OpenPKG, openpkg >= 20040130, gtk2, xft, gettext, libart, libxml, libiconv, freetype, zlib
 AutoReq:      no
 AutoReqProv:  no
 
