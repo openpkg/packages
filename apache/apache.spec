@@ -124,6 +124,7 @@ Release:      20040618
 %option       with_mod_php_oci7         no
 %option       with_mod_php_oci8         no
 %option       with_mod_php_freetype     no
+%option       with_mod_php_t1lib        no
 %option       with_mod_php_gettext      no
 %option       with_mod_php_imap         no
 %option       with_mod_php_xml          no
@@ -292,6 +293,10 @@ PreReq:       j2se
 %if "%{with_mod_php_freetype}" == "yes"
 BuildPreReq:  freetype
 PreReq:       freetype
+%endif
+%if "%{with_mod_php_t1lib}" == "yes"
+BuildPreReq:  t1lib
+PreReq:       t1lib
 %endif
 %if "%{with_mod_php_gettext}" == "yes"
 BuildPreReq:  gettext, libiconv
@@ -731,6 +736,9 @@ AutoReqProv:  no
           --enable-gd-imgstrttf \
           --enable-gd-native-ttf \
           --with-freetype-dir=%{l_prefix} \
+%endif
+%if "%{with_mod_php_t1lib}" == "yes"
+          --with-t1lib=%{l_prefix} \
 %endif
 %if "%{with_mod_php_bdb}" == "yes"
           --with-db4=%{l_prefix} \
