@@ -59,7 +59,7 @@ AutoReqProv:  no
     #   Note that there is nothing to build since the Ant binary distribution
     #   is used. The reason for that is that a Ant build would require other
     #   tools which build procedures depend on Ant which leads to a chicken
-    #   and egg problem. But in the ned this doesn't hurt very much since we
+    #   and egg problem. But in the end this doesn't hurt very much since we
     #   are talking about Java byte code and shell scripts which are portable
     #   anyway.
 
