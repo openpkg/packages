@@ -30,11 +30,11 @@ URL:          http://www.ossp.org/pkg/tool/snmpdx/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.2.10
-Release:      20040816
+Release:      20041018
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz
