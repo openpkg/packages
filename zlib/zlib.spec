@@ -26,17 +26,18 @@
 #   package information
 Name:         zlib
 Summary:      Compression Library
-URL:          http://www.info-zip.org/pub/infozip/zlib/
+URL:          http://www.gzip.org/zlib/
 Vendor:       Jean-loup Gailly, Mark Adler
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Compression
 License:      BSD
 Version:      1.1.4
-Release:      20020312
+Release:      20030227
 
 #   list of sources
-Source0:      ftp://ftp.info-zip.org/pub/infozip/zlib/zlib-%{version}.tar.gz
+Source0:      http://www.gzip.org/zlib/zlib-%{version}.tar.gz
+Patch0:       zlib.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,13 +61,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p1
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O} CC="%{l_cc}" CFLAGS="%{l_cflags -O}"
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
