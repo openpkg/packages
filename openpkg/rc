@@ -416,7 +416,6 @@ for cmd in $cmds; do
         #   variable, we place the %config section of "openpkg" to the front.
         l_scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;" | egrep -v '^openpkg$'`
         l_scripts="openpkg $l_scripts"
-        cat $l_scripts |\
         for l_name in $l_scripts; do
             sed <$rcdir/rc.$l_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
         done
