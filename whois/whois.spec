@@ -34,7 +34,7 @@ Class:        BASE
 Group:        DNS
 License:      GPL
 Version:      4.6.9
-Release:      20040207
+Release:      20040209
 
 #   list of sources
 Source0:      http://www.linux.it/~md/software/whois_%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n whois-%{version}
+    %setup -q
 
 %build
     %{l_shtool} subst -e "s;perl;%{l_prefix}/bin/perl;" Makefile

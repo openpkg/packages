@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Shell
 License:      AT&T
 Version:      %{V_pkg}
-Release:      20040207
+Release:      20040209
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
@@ -77,7 +77,7 @@ Conflicts:    pdksh
     }
 
 %prep
-    %setup -q -c -n ksh-%{version}
+    %setup -q -c
     %setup -q -T -D -a 1
 
 %build

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      1.07
-Release:      20040207
+Release:      20040209
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -c -n uucp-%{version}
+    %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     ( cd uucp-%{version}

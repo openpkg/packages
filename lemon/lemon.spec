@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      1.0
-Release:      20040207
+Release:      20040209
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/lemon/lemon.c
@@ -65,7 +65,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -T -c -n lemon-%{version}
+    %setup -T -c
     cp %{SOURCE lemon.c} lemon.c
     %patch -p0
     %{l_shtool} subst \

@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20040209
 
 #   package options
 %option       with_fsl  yes
@@ -75,7 +75,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -c -n kermit-%{version}
+    %setup -q -c
 
 %build
     %{l_shtool} subst \

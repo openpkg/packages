@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20040207
+Release:      20040209
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.gz
@@ -72,7 +72,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n pango-%{version}
+    %setup -q
     %patch -p0
     %{l_shtool} subst \
         -e 's;/pango-1\.0;/pango;g' \

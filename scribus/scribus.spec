@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      1.1.4
-Release:      20040207
+Release:      20040209
 
 #   package options
 %option       with_python  no
@@ -75,7 +75,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n scribus-%{version}
+    %setup -q
     %patch -p0
     %{l_shtool} subst \
         -e 's; ! -f $libstdcpp;;g' \

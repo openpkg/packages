@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        System
 License:      BSD
 Version:      2002
-Release:      20040203
+Release:      20040209
 
 #   list of sources
 Source0:      http://www.research.att.com/tmp/reuse/pkg?????????/sfio_%{version}.src.unix_tar.tar
@@ -54,7 +54,7 @@ AutoReqProv:  no
     and efficient.
 
 %prep
-    %setup -q -c -n sfio-%{version}
+    %setup -q -c
 
 %build
     cd src/lib/sfio

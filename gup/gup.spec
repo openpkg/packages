@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      Public Domain
 Version:      0.5.9
-Release:      20040207
+Release:      20040209
 
 #   list of sources
 Source0:      ftp://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n gup-%{version}
+    %setup -q
     %patch -p0
 
 %build
