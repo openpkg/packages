@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Archiver
 License:      GPL
 Version:      0.27.0
-Release:      20031115
+Release:      20031121
 
 #   list of sources
 Source0:      http://www.student.lu.se/~nbi98oli/src/atool-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.student.lu.se/~nbi98oli/src/atool-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
 PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no
