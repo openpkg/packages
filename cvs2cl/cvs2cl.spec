@@ -38,6 +38,7 @@ Release:      20040627
 
 #   list of sources
 Source0:      http://www.red-bean.com/cvs2cl/cvs2cl.pl
+Patch0:       cvs2cl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,9 +64,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c -T
+    cp %{SOURCE cvs2cl.pl} .
+    %patch -p0
 
 %build
-    pod2man --section=1 %{SOURCE cvs2cl.pl} >cvs2cl.1
+    pod2man --section=1 cvs2cl.pl >cvs2cl.1
 
 %install
     rm -rf $RPM_BUILD_ROOT
