@@ -29,8 +29,8 @@ require 5;
 $|=1; # autoflush
 
 use strict;
-use vars qw/$opt_R $opt_r $opt_f $opt_u $opt_U $opt_a $opt_A $opt_z $opt_Z $opt_P $opt_N $opt_E $opt_i $opt_D $opt_p $opt_q $opt_s $opt_S $opt_X/;
-my $getopts = 'R:r:f:uUaAzZP:N:E:iD:p:qsSX';
+use vars qw/$opt_R $opt_r $opt_f $opt_u $opt_U $opt_a $opt_A $opt_z $opt_Z $opt_P $opt_N $opt_E $opt_i $opt_D $opt_p $opt_q $opt_s $opt_S $opt_X $opt_M/;
+my $getopts = 'R:r:f:uUaAzZP:N:E:iD:p:qsSXM';
 getopts($getopts);
 
 ##########################################################################
@@ -223,12 +223,14 @@ sub vcmp ($$) {
 
 sub vs ($) {
     my($t) = @_;
-    return "$t->{version}-$t->{release}";
+    return defined $t->{release}
+        ? "$t->{version}-$t->{release}"
+        : $t->{version};
 }
 
 sub vsn ($) {
     my($t) = @_;
-    return "$t->{name}-$t->{version}-$t->{release}";
+    return "$t->{name}-".vs($t);
 }
 
 ##########################################################################
@@ -269,6 +271,7 @@ sub get_release () {
     } elsif ($rel =~ /^(\d+\.\d+)/) {
         $rel = $1;
         print "# $PROG release($rel)\n";
+        print "# using '$RPM_NPRIV' (build) and '$RPM_PRIV' (install)\n";
         $url = "ftp://ftp.openpkg.org/release/$rel/";
     } else {
         die "FATAL: don't know how to handle this release\n";
@@ -1247,8 +1250,8 @@ sub dep2target ($$) {
 #
 #
 #
-sub make_dep ($$$$$$) {
-    my($target,$depth,$env,$list,$blist,$clist) = @_;
+sub make_dep ($$$$$$$) {
+    my($who,$target,$depth,$env,$list,$blist,$clist) = @_;
     my($d,$k,%d,%k,$t,$old);
     my(@deps,$conflict);
 
@@ -1359,12 +1362,14 @@ sub make_dep ($$$$$$) {
 
         unless ($conflict) {
             foreach $t (@deps) {
-                make_dep($t,$depth+1,$env,$list,$blist,$clist);
+                make_dep($target,$t,$depth+1,$env,$list,$blist,$clist);
             }
         }
     }
 
     print "# adding ".vsn($target)." to list\n";
+    $target->{WHO} = $who;
+    $target->{WHY} = $target->{STATUS};
     push(@$list, $target);
 
     foreach (@{$target->{nosource}}) {
@@ -1394,7 +1399,7 @@ sub make_dep ($$$$$$) {
             push(@$blist, $t);
 
             print "# rebuilding revdep ".vsn($t)."\n";
-            make_dep($t,$depth+1,$env,$list,$blist,$clist);
+            make_dep(undef,$t,$depth+1,$env,$list,$blist,$clist);
         }
     }
 }
@@ -1484,7 +1489,7 @@ sub build_list ($$) {
     @keeps   = @goals;
     foreach $t (@goals) {
         print "# recursing over dependencies for ".vsn($t)."\n";
-        make_dep($t,0,$env,\@targets,\@keeps,\@conflicts);
+        make_dep(undef,$t,0,$env,\@targets,\@keeps,\@conflicts);
     }
 
     %keep = map { $_ => 1 } @keeps;
@@ -1739,6 +1744,25 @@ sub print_status ($$$$$) {
     }
 }
 
+#
+# print dependency map
+#
+sub print_map ($$$$$) {
+    my($installed,$repository,$list,$bonly,$clist) = @_;
+    my(%dep);
+
+    foreach (@$bonly) {
+        $_->{status} = 'TEMP';
+    }
+
+    foreach (reverse @$list) {
+        printf "%-35s %-8s %s\n",
+            $_->{WHO} ? vsn($_->{WHO}) : "GOAL",
+            $_->{WHY} ? $_->{WHY} : '???',
+            vsn($_);
+    }
+}
+
 #######################################################################
 
 my($config,$url,$repository,$installed,$env,$list,$bonly,$clist);
@@ -1808,7 +1832,9 @@ $env = {
 ($list,$bonly,$clist) = build_list($pattern, $env);
 die "FATAL: cannot find package\n" unless defined $list;
 
-if ($opt_S) {
+if ($opt_M) {
+    print_map($installed,$repository,$list,$bonly,$clist);
+} elsif ($opt_S) {
     print_status($installed,$repository,$list,$bonly,$clist);
 } elsif ($opt_s) {
     print_status($installed,{},$list,$bonly,$clist);

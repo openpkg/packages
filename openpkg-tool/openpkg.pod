@@ -59,6 +59,7 @@ B<build>
 [B<-q>]
 [B<-s>]
 [B<-S>]
+[B<-M>]
 [B<-X>]
 [B<-P> I<priv-cmd>]
 [B<-N> I<non-priv-cmd>]
@@ -249,6 +250,10 @@ repository. The following tag might appear in the map.
 The package exists in the repository but isn't required yet.
 
 =back
+
+=item B<-M>
+
+Similar to B<-s> but print a short dependency map.
 
 =item B<-X>
 
