@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Algorithm
 License:      GPL
-Version:      2.11.8
-Release:      20030704
+Version:      2.11.8.1
+Release:      20030826
 
 #   list of sources
 Source0:      http://www.isthe.com/chongo/src/calc/calc-%{version}.tar.gz
