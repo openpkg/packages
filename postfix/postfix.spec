@@ -51,6 +51,7 @@ BuildPreReq:  OpenPKG, openpkg >= 0.9-30, db, openssl
 PreReq:       OpenPKG, openpkg >= 0.9-30, db, openssl
 AutoReq:      no
 AutoReqProv:  no
+Provides:     MTA
 
 %description
     Postfix is a new-generation Mail Transfer Agent (MTA) aimed to

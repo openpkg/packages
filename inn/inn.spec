@@ -1,0 +1,202 @@
+##
+##  inn.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE. 
+##  
+
+#   package information
+Name:         inn
+Summary:      InterNetNews Usenet Server
+Group:        News
+URL:          http://www.isc.org/products/INN/
+Vendor:       Internet Software Consortium
+Packager:     rse@openpkg.org
+Distribution: OpenPKG
+License:      ISC
+Version:      2.3.2
+Release:      6
+
+#   list of sources
+Source0:      ftp://ftp.isc.org/isc/inn/inn-%{version}.tar.gz
+Source1:      ftp://ftp.openpkg.org/DST/inn/fakesyslog.tar.gz
+Source2:      rc.inn
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 0.9-30, make, perl, db, openssl
+PreReq:       OpenPKG, openpkg >= 0.9-30, perl, MTA
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    InterNetNews (INN) is a complete Usenet system. It includes innd, an
+    NNTP server, and nnrpd, a newsreading server. INN separates hosts
+    that feed you news from those that have users reading news.
+
+%prep
+    %setup0 -q -c
+    %setup1 -q -T -D -a 1
+
+%build
+    #   make sure INN finds our own files
+    PATH="%{l_prefix}/bin:$PATH"
+    export PATH
+
+    #   build faked syslog(3) library
+    fakesyslogdir="`pwd`/fakesyslog"
+    ( cd fakesyslog
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      ./configure \
+          --with-logfile=%{l_prefix}/var/inn/log/news.log
+      %{l_make} %{l_mflags} 
+    )
+
+    #   adjust some too strange INN paths
+    cd inn-%{version}
+    %{l_rpmtool} subst \
+        "s;^\\(PATHBIN.*=\\).*;\\1 \$(PATHNEWS)/libexec/inn;" \
+        -- Makefile.global.in
+    %{l_rpmtool} subst \
+        "s;^\\(pathbin:.*\\)@prefix@.*;\\1@prefix@/libexec/inn;" \
+        -- samples/inn.conf.in
+
+    #   configure the source tree
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    LDFLAGS="-L$fakesyslogdir" \
+    LIBS="-lfakesyslog" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --bindir=%{l_prefix}/libexec/inn \
+        --with-etc-dir=%{l_prefix}/etc/inn \
+        --with-db-dir=%{l_prefix}/var/inn/db \
+        --with-control-dir=%{l_prefix}/libexec/inn/control \
+        --with-filter-dir=%{l_prefix}/libexec/inn/filter \
+        --with-lib-dir=%{l_prefix}/lib/inn \
+        --with-log-dir=%{l_prefix}/var/inn/log \
+        --with-run-dir=%{l_prefix}/var/inn/run \
+        --with-spool-dir=%{l_prefix}/var/inn/spool \
+        --with-tmp-path=%{l_prefix}/var/inn/tmp \
+        --with-openssl=%{l_prefix} \
+        --with-berkeleydb=%{l_prefix} \
+        --with-news-user=%{l_fsusr} \
+        --with-news-group=%{l_fsusr} \
+        --with-news-master=%{l_fsusr} \
+        --with-sendmail=%{l_prefix}/sbin/sendmail
+
+    #   build the INN system
+    %{l_make} %{l_mflags}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    cd inn-%{version}
+
+    #   determine current user and group
+    thisuser=`(id -un) 2>/dev/null ||\
+          (whoami) 2>/dev/null ||\
+          (who am i | cut "-d " -f1) 2>/dev/null ||\
+          echo $LOGNAME`
+    thisgroup=`(cat /etc/passwd; ypcat passwd) 2>/dev/null |\
+               grep "^${thisuser}:" | awk -F: '{ print $4; }' | head -1`
+    thisgroup=`(cat /etc/group; ypcat group) 2>/dev/null |\
+               grep ":${thisgroup}:" | awk -F: '{ print $1; }' | head -1`
+    if [ ".$thisgroup" = . ]; then
+        thisgroup="$thisuser"
+    fi
+
+    #   adjust INN installation procedure
+    %{l_rpmtool} subst \
+        "s;^\\(prefix.*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
+        "s;^\\(PATH.*=[    ]*\\)\\(%{l_prefix}\\);\\1 $RPM_BUILD_ROOT\\2;" \
+        "s;^\\(NEWSUSER.*=\\).*;\\1 $thisuser;" \
+        "s;^\\(NEWSGROUP.*=\\).*;\\1 $thisgroup;" \
+        "s;^\\(OWNER.*=\\).*;\\1;" \
+        "s;^\\(ROWNER.*=\\).*;\\1;" \
+        -- Makefile.global
+
+    #   perform installation procedure
+    %{l_make} %{l_mflags} install 
+
+    #   make some programs manually accessible
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin/
+    for bin in controlbatch controlchan news2mail startinnfeed overchan \
+        archive innmail innconfval ctlinnd inews rnews nntpsend; do
+        ln $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/$bin \
+           $RPM_BUILD_ROOT%{l_prefix}/bin/$bin
+    done
+
+    #   strip installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/filter/*.py
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/inn/*.tcl
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/inn/lib*.a
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/ovdb_upgrade
+    ln $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/ovdb_recover \
+       $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/ovdb_upgrade
+
+    #   adjust configuration
+    ( echo ''
+      echo '# dummy entry to make INN happy as long as'
+      echo '# this server has no real newsfeeds configured.'
+      echo 'echo "dummy-feed:!*::'
+      echo ''
+    ) >>$RPM_BUILD_ROOT%{l_prefix}/etc/inn/newsfeeds
+    ( echo ''
+      echo '# use the traditional spool area for storage'
+      echo 'method tradspool {'
+      echo '       newsgroups: *'
+      echo '       class: 1'
+      echo '}'
+    ) >>$RPM_BUILD_ROOT%{l_prefix}/etc/inn/storage.conf
+
+    #   create initial history database
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/var/inn/db
+      touch history
+      INNCONF=$RPM_BUILD_ROOT%{l_prefix}/etc/inn/inn.conf \
+      $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/makedbz -i -f ./history
+      chmod 644 history*
+    )
+
+    #   create empty logfiles
+    touch $RPM_BUILD_ROOT%{l_prefix}/var/inn/log/news.log
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_fsusr@;%{l_fsusr};g' \
+        -e 's;@l_fsgrp@;%{l_fsgrp};g' \
+        %{SOURCE rc.inn} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine file list
+    %{l_rpmtool} files -v -o../files -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/inn/*' \
+        '%attr(4755,root,%{l_fsgrp}) %{l_prefix}/libexec/inn/inndstart' \
+        '%attr(4755,root,%{l_fsgrp}) %{l_prefix}/libexec/inn/startinnfeed'
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
