@@ -1,0 +1,14 @@
+Index: Makefile.in
+--- Makefile.in.orig	2003-10-13 08:09:48.000000000 +0200
++++ Makefile.in	2003-11-27 11:14:12.000000000 +0100
+@@ -370,8 +370,8 @@
+ 
+ distccmon-gnome@EXEEXT@: $(mon_obj) $(gnome_obj)
+ 	$(CC) -o $@ $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $(LIBS)	\
+-		`pkg-config --cflags --libs $(GNOME_PACKAGES) ` \
+-		$(mon_obj) $(gnome_obj)
++		`pkg-config --cflags $(GNOME_PACKAGES) ` \
++		$(mon_obj) $(gnome_obj) `pkg-config --libs $(GNOME_PACKAGES)`
+ 
+ 
+ ## Dist targets
