@@ -32,7 +32,7 @@
 %define       V_tie_ixhash      1.21
 %define       V_tree_dag_node   1.04
 %define       V_tree_nary       1.3
-%define       V_tree_simple     1.06
+%define       V_tree_simple     1.07
 %define       V_tree_trie       1.0
 %define       V_tree_bptree     1.06
 
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040720
+Release:      20040801
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
