@@ -27,7 +27,7 @@
 %define       V_ei_maj 1.0
 %define       V_ei_min 8
 %define       V_ei_eng %{V_ei_maj}
-%define       V_ei_adm 1.0.14
+%define       V_ei_adm 20040426
 %define       V_cf     1.0.4
 
 #   package information
@@ -40,8 +40,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      20040421
-Release:      20040421
+Version:      %{V_ei_eng}.%{V_ei_adm}
+Release:      20040426
 
 #   package options
 %option       with_genuine   no
