@@ -62,10 +62,10 @@ AutoReqProv:  no
 %build
     %{l_shtool} subst \
         -e 's;"freevrrpd";"vrrpd";' \
-        vrrpd_main.c
+        vrrp_main.c
     %{l_shtool} subst \
-        -e 's;/usr/local/etc/freevrrpd.conf;%{l_prefix}/etc/vrrpd/vrrpd.conf";' \
-        vrrpd_main.c
+        -e 's;/usr/local/etc/freevrrpd.conf;%{l_prefix}/etc/vrrpd/vrrpd.conf;' \
+        vrrp_define.h
     %{l_shtool} subst \
         -e "s;^\\(LDADD=.*\\);\\1 `%{l_prefix}/bin/fsl-config --ldflags --libs`;" \
         Makefile
