@@ -24,9 +24,9 @@
 ##
 
 #   package version
-%define       V_real  7.22
-%define       V_comp  722
-%define       V_date  20031103.1
+%define       V_real  7.23
+%define       V_comp  723
+%define       V_date  20031119.1
 
 #   package information
 Name:         opera
@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Commercial
 Version:      %{V_real}
-Release:      20031105
+Release:      20031120
 
 #   list of sources
 Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_comp}/final/en/static/opera-%{V_real}-%{V_date}-static-qt.i386.freebsd-en.tar.bz2
