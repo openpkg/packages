@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      0.6.8
-Release:      20040207
+Release:      20040209
 
 #   list of sources
 Source0:      http://dione.ids.pl/~pborys/software/pinfo/pinfo-%{version}.tar.gz
@@ -61,7 +61,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %update_config_scripts
 
 %build
     CC="%{l_cc}" \
