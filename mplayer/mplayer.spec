@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_mplayer     1.0pre4
+%define       V_mplayer     1.0pre5
 %define       V_blue        1.4
 %define       V_live        2004.02.20a
 
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20040602
+Release:      20040727
 
 #   build options
 %option       with_gui    no
@@ -52,7 +52,6 @@ Source2:      ftp://ftp.mplayerhq.hu/MPlayer/releases/codecs/win32codecs.tar.bz2
 Source3:      ftp://ftp.mplayerhq.hu/MPlayer/releases/codecs/qt5dlls.tar.bz2
 Source4:      ftp://ftp.mplayerhq.hu/MPlayer/Skin/Blue-%{V_blue}.tar.bz2
 Source5:      http://www.live.com/liveMedia/public/live.%{V_live}.tar.gz
-Patch0:       mplayer.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -97,7 +96,6 @@ AutoReqProv:  no
 %prep
     %setup -q -n MPlayer-%{V_mplayer}
     %setup -q -n MPlayer-%{V_mplayer} -T -D -a 5
-    %patch -p0
     %{l_shtool} subst \
         -e 's;u_int\([0-9]*\)_t;uint\1_t;g' \
         drivers/radeon/radeonfb.c \
