@@ -33,10 +33,10 @@ diff -N CHANGES.RSE
 Index: lib/Curses/UI.pm
 ===================================================================
 RCS file: /u/rse/wrk/cui/cvs/cui/lib/Curses/UI.pm,v
-retrieving revision 1.1.1.5
-diff -u -d -u -d -r1.1.1.5 UI.pm
---- lib/Curses/UI.pm	1 Sep 2003 07:24:35 -0000	1.1.1.5
-+++ lib/Curses/UI.pm	1 Sep 2003 07:33:38 -0000
+retrieving revision 1.1.1.6
+diff -u -d -u -d -r1.1.1.6 UI.pm
+--- lib/Curses/UI.pm	9 Oct 2003 18:09:41 -0000	1.1.1.6
++++ lib/Curses/UI.pm	9 Oct 2003 18:10:11 -0000
 @@ -70,6 +70,7 @@
  	-debug         => undef, # Turn on debugging mode?
  	-language      => undef, # Which language to use?
@@ -68,11 +68,11 @@ diff -u -d -u -d -r1.1.1.5 UI.pm
 Index: lib/Curses/UI/Common.pm
 ===================================================================
 RCS file: /u/rse/wrk/cui/cvs/cui/lib/Curses/UI/Common.pm,v
-retrieving revision 1.1.1.2
-retrieving revision 1.2
-diff -u -d -u -d -r1.1.1.2 -r1.2
---- lib/Curses/UI/Common.pm	28 Mar 2003 08:22:36 -0000	1.1.1.2
-+++ lib/Curses/UI/Common.pm	1 Sep 2003 07:29:04 -0000	1.2
+retrieving revision 1.1.1.3
+retrieving revision 1.3
+diff -u -d -u -d -r1.1.1.3 -r1.3
+--- lib/Curses/UI/Common.pm	9 Oct 2003 18:09:43 -0000	1.1.1.3
++++ lib/Curses/UI/Common.pm	9 Oct 2003 18:10:02 -0000	1.3
 @@ -35,6 +35,9 @@
  @EXPORT = qw(
      keys_to_lowercase
@@ -212,11 +212,11 @@ diff -u -d -u -d -r1.1.1.2 -r1.2
 Index: lib/Curses/UI/Listbox.pm
 ===================================================================
 RCS file: /u/rse/wrk/cui/cvs/cui/lib/Curses/UI/Listbox.pm,v
-retrieving revision 1.1.1.4
-retrieving revision 1.6
-diff -u -d -u -d -r1.1.1.4 -r1.6
---- lib/Curses/UI/Listbox.pm	1 Sep 2003 07:24:35 -0000	1.1.1.4
-+++ lib/Curses/UI/Listbox.pm	1 Sep 2003 07:29:04 -0000	1.6
+retrieving revision 1.1.1.5
+retrieving revision 1.7
+diff -u -d -u -d -r1.1.1.5 -r1.7
+--- lib/Curses/UI/Listbox.pm	9 Oct 2003 18:09:41 -0000	1.1.1.5
++++ lib/Curses/UI/Listbox.pm	9 Oct 2003 18:10:02 -0000	1.7
 @@ -303,10 +303,7 @@
                  (($this->{-multi} or $this->{-radio}) ? 4 : 0);
  
@@ -261,11 +261,11 @@ diff -u -d -u -d -r1.1.1.4 -r1.6
 Index: lib/Curses/UI/TextEditor.pm
 ===================================================================
 RCS file: /u/rse/wrk/cui/cvs/cui/lib/Curses/UI/TextEditor.pm,v
-retrieving revision 1.1.1.4
-retrieving revision 1.5
-diff -u -d -u -d -r1.1.1.4 -r1.5
---- lib/Curses/UI/TextEditor.pm	1 Sep 2003 07:24:36 -0000	1.1.1.4
-+++ lib/Curses/UI/TextEditor.pm	1 Sep 2003 07:27:51 -0000	1.5
+retrieving revision 1.1.1.5
+retrieving revision 1.6
+diff -u -d -u -d -r1.1.1.5 -r1.6
+--- lib/Curses/UI/TextEditor.pm	9 Oct 2003 18:09:42 -0000	1.1.1.5
++++ lib/Curses/UI/TextEditor.pm	9 Oct 2003 18:10:02 -0000	1.6
 @@ -151,6 +151,7 @@
          -vscrollbar      => 0,           # show vertical scrollbar
          -hscrollbar      => 0,           # show horizontal scrollbar
@@ -312,10 +312,10 @@ diff -u -d -u -d -r1.1.1.4 -r1.5
 Index: lib/Curses/UI/Widget.pm
 ===================================================================
 RCS file: /u/rse/wrk/cui/cvs/cui/lib/Curses/UI/Widget.pm,v
-retrieving revision 1.1.1.4
-diff -u -d -u -d -r1.1.1.4 Widget.pm
---- lib/Curses/UI/Widget.pm	1 Sep 2003 07:24:35 -0000	1.1.1.4
-+++ lib/Curses/UI/Widget.pm	1 Sep 2003 07:32:21 -0000
+retrieving revision 1.1.1.5
+diff -u -d -u -d -r1.1.1.5 Widget.pm
+--- lib/Curses/UI/Widget.pm	9 Oct 2003 18:09:42 -0000	1.1.1.5
++++ lib/Curses/UI/Widget.pm	9 Oct 2003 18:10:11 -0000
 @@ -85,6 +85,7 @@
          -onblur         => undef,    # onBlur event handler
          -intellidraw    => 1,        # Support intellidraw()?
@@ -356,7 +356,7 @@ RCS file: /u/rse/wrk/cui/cvs/cui/examples/demo-widgets,v
 retrieving revision 1.1.1.4
 diff -u -d -u -d -r1.1.1.4 demo-widgets
 --- examples/demo-widgets	1 Sep 2003 07:24:37 -0000	1.1.1.4
-+++ examples/demo-widgets	1 Sep 2003 07:30:05 -0000
++++ examples/demo-widgets	1 Sep 2003 07:36:29 -0000
 @@ -1,6 +1,11 @@
 -#!/usr/bin/perl -w
 +#!/usr/lpkg/bin/perl -w
