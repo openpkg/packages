@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major   4.0
-%define       V_minor   12
+%define       V_minor   13
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -39,7 +39,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030505
+Release:      20030521
 
 #   package options
 %option       with_berkeleydb  yes
