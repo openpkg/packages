@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      LGPL
 Version:      0.93.94
-Release:      20040207
+Release:      20040707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, xft
+PreReq:       OpenPKG, openpkg >= 20040130, X11, xft
 AutoReq:      no
 AutoReqProv:  no
 
