@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Security
 License:      BSD
 Version:      1.0
-Release:      20050106
+Release:      20050107
 
 #   package options
 %option       with_fsl  yes
@@ -56,6 +56,8 @@ Source11:     honeyd.conf
 Source12:     cdefs.h
 Source13:     setenv.h
 Source14:     setenv.c
+Source15:     vasprintf.c
+Source16:     vasprintf.h
 Patch0:       honeyd.patch
 
 #   build information
@@ -100,11 +102,13 @@ AutoReqProv:  no
         -e 's;AF_LOCAL;AF_UNIX;' \
         *.c
     %{l_shtool} subst \
-        -e 's;^\(honeyd_SOURCES *=[^\\]*\);\1 setenv.c ;' \
-        -e 's;^\(honeyd_OBJECTS *=[^\\]*\);\1 setenv.o ;' \
+        -e 's;^\(honeyd_SOURCES *=[^\\]*\);\1 setenv.c vasprintf.c;' \
+        -e 's;^\(honeyd_OBJECTS *=[^\\]*\);\1 setenv.o vasprintf.o ;' \
         Makefile.in
     cp -f %{SOURCE setenv.c} .
     cp -f %{SOURCE setenv.h} .
+    cp -f %{SOURCE vasprintf.c} .
+    cp -f %{SOURCE vasprintf.h} .
     cp -f %{SOURCE cdefs.h} .
     %{l_shtool} subst \
         -e 's;/var/run/honeyd.pid;%{l_prefix}/var/honeyd/honeyd.pid;' \
@@ -114,6 +118,16 @@ AutoReqProv:  no
         -e 's;test "*$\(hardcode_into_libs\)"* *\([!=]*\) *"*\([a-zA-Z_][a-zA-Z_]*\)"*;test ".$\1" \2 ".$\3";g' \
         -e 's;test "*$\(build_libtool_need_lc\)"* *\([!=]*\) *"*\([a-zA-Z_][a-zA-Z_]*\)"*;test ".$\1" \2 ".$\3";g' \
         ltmain.sh
+    case "%{l_platform -t}" in
+        *-sunos* )
+            %{l_shtool} subst \
+                -e 's;-levent;-levent -lsocket -lnsl;g' \
+                configure
+            %{l_shtool} subst \
+                -e 's;\(\$(honeydctl_LDADD)\);\1 -lsocket -lnsl;g' \
+                Makefile.in
+            ;;
+    esac
 
 %build
     CC="%{l_cc}" \
