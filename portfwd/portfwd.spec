@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.26rc6
-Release:      20030715
+Release:      20030716
 
 #   package options
 %option       with_fsl yes
@@ -47,8 +47,8 @@ Source3:      fsl.portfwd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, gcc, make, flex
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030716, gcc, make, flex
+PreReq:       OpenPKG, openpkg >= 20030716
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -67,11 +67,17 @@ AutoReqProv:  no
     %setup -q
 
     #   patch source tree
-    rm -f config/install-sh
-    rm -f config/missing
+    %{l_shtool} subst \
+        -e 's;\(AUTOMAKE\)=.*;\1=true;' \
+        -e 's;\(AUTOCONF\)=.*;\1=true;' \
+        -e 's;\(AUTOHEADER\)=.*;\1=true;' \
+        -e 's;\(ACLOCAL\)=.*;\1=true;' \
+        -e 's;\(MAKEINFO\)=.*;\1=true;' \
+        configure
+    rm -f config/missing config/install-sh
     echo "#!/bin/sh" >config/install-sh
     echo "#!/bin/sh" >config/missing
-    ( echo "#!/bin/sh" ; echo 'exec "$@"' ) >config/depcomp
+    (echo "#!/bin/sh" ; echo 'exec "$@"') >config/depcomp
     chmod a+x config/missing config/install-sh config/depcomp
 
 %build
@@ -107,31 +113,23 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         doc/portfwd.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     %{l_shtool} install -c -m 644 \
-        -e 's;conf.txt;portfwd.txt;g' \
+        -e 's;conf\.txt;portfwd.txt;g' \
         doc/portfwd.cfg.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
 
     #   install default configuration and configuration grammar summary
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_nusr@;%{l_nusr};g' \
-        -e 's;@l_ngrp@;%{l_ngrp};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE portfwd.cfg} $RPM_BUILD_ROOT%{l_prefix}/etc/portfwd/
     %{l_shtool} install -c -m 644 \
         doc/conf.txt $RPM_BUILD_ROOT%{l_prefix}/etc/portfwd/portfwd.txt
 
     #   install run-command script
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE rc.portfwd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.portfwd} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE fsl.portfwd} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
