@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
-Version:      0.6
-Release:      20020206
+Version:      0.7
+Release:      20020305
 
 #   list of sources
 Source0:      http://txt2regex.sourceforge.net/txt2regex-%{version}.tgz
