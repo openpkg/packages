@@ -306,33 +306,6 @@ for cmd in $cmds; do
             fi
         fi
 
-        #   parse global script options
-        #   (currently unused in OpenPKG)
-        #shebangline=`sed -e 'q' $rcdir/rc.$s_name | grep "^#!rc"`
-        #if [ ".$shebangline" != . ]; then
-        #    shebangopts=`echo "$shebangline" | sed -e "s;^#!rc *;;"`
-        #    set -- $shebangopts;
-        #    prev=''
-        #    for opt
-        #    do
-        #        if [ ".$prev" != . ]; then
-        #            opt="$prev$opt"
-        #            prev=''
-        #        fi
-        #        case $opt in
-        #            -*=*       ) arg=`echo "$opt" | sed 's/^[-_a-zA-Z0-9]*=//'` ;;
-        #            -[a-zA-Z]* ) arg=`echo "$opt" | sed 's/^-[a-zA-Z0-9]//'`    ;;
-        #                      *) arg='' ;;
-        #        esac
-        #        case $opt in
-        #            -e|--enable  ) enable=yes ;;
-        #            -d|--disable ) enable=no  ;;
-        #            *            ) echo "openpkg:rc:WARNING: invalid global option \"$opt\" in \"$rcdir/rc.$s_name:#!rc\""; break ;;
-        #        esac
-        #        shift
-        #    done
-        #fi
-
         #   check whether command exists in script at all
         cmdline=`grep "^%$cmd" $rcdir/rc.$s_name | sed -e "s;^%$cmd[^ 	].*;;"`
         if [ ".$cmdline" != . ]; then
