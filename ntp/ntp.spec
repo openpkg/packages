@@ -33,13 +33,14 @@ Distribution: OpenPKG [REL]
 Group:        Net
 License:      BSD-style
 Version:      4.1.1a
-Release:      20020429
+Release:      20020630
 
 #   list of sources
 Source0:      ftp://ftp.udel.edu/pub/ntp/ntp4/ntp-%{version}.tar.gz
 Source1:      ntp-doc.tar.gz
 Source2:      ntp.conf
 Source3:      rc.ntp
+Patch0:       ntp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,8 @@ AutoReqProv:  no
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1
+    cd ntp-%{version}
+    %patch0 -p0
 
 %build
     ( cd ntp-%{version}
