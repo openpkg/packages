@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
-Version:      0.2.5
+Version:      0.2.6
 Release:      20030910
 
 #   list of sources
@@ -71,4 +71,17 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   add snmpd(8) hook
+    snmpdx_mibprefix=`$RPM_INSTALL_PREFIX/bin/snmptranslate \
+        -M $RPM_INSTALL_PREFIX/share/snmpdx -m snmpdx -Ib -On snmpdx`
+    echo "pass_persist $snmpdx_mibprefix $RPM_INSTALL_PREFIX/sbin/snmpdx" |\
+    $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+        -a -s -i "$RPM_INSTALL_PREFIX:snmpdx" $RPM_INSTALL_PREFIX/etc/snmp/snmpd.conf
+
+%preun
+    #   remove snmpd(8) hook
+    $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+        -r -s -i "$RPM_INSTALL_PREFIX:snmpdx" $RPM_INSTALL_PREFIX/etc/snmp/snmpd.conf
 
