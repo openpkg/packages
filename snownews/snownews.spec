@@ -25,7 +25,7 @@
 
 #   package information
 Name:         snownews
-Summary:      Text-mode RSS newsreader
+Summary:      Text-Mode RDF/RSS News Reader
 URL:          http://home.kcore.de/~kiza/software/snownews/
 Vendor:       Oliver Feiler
 Packager:     The OpenPKG Project
@@ -42,15 +42,15 @@ Source0:      http://home.kcore.de/~kiza/software/snownews/download/snownews-%{v
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, ncurses, libxml
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, libxml, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, ncurses, libxml
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    snownews is a text-mode RSS/RDF newsreader. It supports RSS 1.0
+    SnowNews is a text-mode RSS/RDF news reader. It supports RSS 1.0
     feeds that comply with the W3C RDF specification and also supports
-    Radio Userland's RSS 0.91 and 2.0 versions
+    Radio Userland's RSS 0.91 and 2.0 versions.
 
 %track
     prog snownews = {
@@ -61,7 +61,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-
     %{l_shtool} subst \
         -e 's;^\(MAKE=\).*$;\1%{l_make};' \
         -e 's;^\(CC=\).*$;\1%{l_cc};' \
@@ -74,7 +73,6 @@ AutoReqProv:  no
         -e 's;\($(CC)\) \($(LDFLAGS)\) \($(OBJFILES)\);\1 \3 \2;' \
         -e 's;^\([ 	]*cat $(MAN).*\| sed s#PREFIX#\)\$(PREFIX)\(#.*\)$;\1%{l_prefix}\2;' \
         Makefile
-
     %{l_shtool} subst \
         -e 's;\((String)\)s;\1;g' \
         config.h
@@ -84,7 +82,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install PREFIX="$RPM_BUILD_ROOT/%{l_prefix}"
+    %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
