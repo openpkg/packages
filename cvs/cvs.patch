@@ -4,7 +4,7 @@
  
  #include <assert.h>
  #include "cvs.h"
-+#ifdef SERVER_SUPPORT && HAVE_SYSLOG_H
++#if defined(SERVER_SUPPORT) && defined(HAVE_SYSLOG_H)
 +#include <syslog.h>
 +#include <stdarg.h>
 +#endif
@@ -16,8 +16,8 @@
          don't use it. */
      int option_index = 0;
 +
-+#ifdef SERVER_SUPPORT && HAVE_SYSLOG_H
-+    /* fsl identification */
++#if defined(SERVER_SUPPORT) && defined(HAVE_SYSLOG_H)
++    /* OSSP fsl identification */
 +    openlog("cvs", 0, LOG_DAEMON);
 +#endif
  
