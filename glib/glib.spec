@@ -38,13 +38,14 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib_major}.%{V_glib_minor}
-Release:      20040207
+Release:      20040428
 
 #   package options
 %option       with_threads  no
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/glib-%{version}.tar.gz
+Patch0:       glib.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,6 +70,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;glib-%{V_glib_major};glib;g' \
         Makefile.in glib-config.in glib.pc.in \
