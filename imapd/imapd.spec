@@ -202,7 +202,7 @@ Provides:     IMAP
         '%config %{l_prefix}/etc/imapd/cyrus.conf' \
         '%config %{l_prefix}/etc/fsl/fsl.imapd' \
         '%not %dir %{l_prefix}/etc/fsl' \
-        '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/imapd' \
+        '%dir %attr(0750,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/imapd' \
         '%dir %attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/imapd/*' \
         '%dir %attr(0770,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/imapd/*/*' \
         '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/imapd/socket'
