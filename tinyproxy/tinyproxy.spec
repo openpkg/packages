@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.7.0
-Release:      20040207
+Release:      20040212
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tinyproxy/tinyproxy-%{version}.tar.gz
@@ -45,8 +45,8 @@ Patch0:       tinyproxy.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, openssl, flex, bison
-PreReq:       OpenPKG, openpkg >= 20040130, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, openssl, pcre, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, openssl, pcre
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,12 +71,20 @@ AutoReqProv:  no
     rm -f src/grammar.c
     rm -f src/scanner.c
 
+    #   enforce use of PCRE
+    #   (mainly to work-around problems with system libraries)
+    %{l_shtool} subst \
+        -e 's;regex\.h;pcreposix.h;g' \
+        -e 's;REGEX_H;PCREPOSIX_H;g' \
+        config.h.in configure src/common.h
+
 %build
     #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lpcreposix -lpcre" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-config=%{l_prefix}/etc/tinyproxy/tinyproxy.conf \
