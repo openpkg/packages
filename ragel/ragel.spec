@@ -32,17 +32,16 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      GPL
-Version:      1.3.0
-Release:      20020905
+Version:      1.3.1
+Release:      20021003
 
 #   list of sources
 Source0:      http://www.essemage.com/ragel/ragel-%{version}.tar.gz
-Patch0:       ragel.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make, flex, bison
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -62,7 +61,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1
 
 %build
     CC="%{l_cc}" \
@@ -77,11 +75,11 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/share/ragel
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
         ragel $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        doc/user.txt $RPM_BUILD_ROOT%{l_prefix}/share/ragel/
+        doc/ragel.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
