@@ -62,7 +62,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20031231
+Release:      20040106
 
 #   package options (suexec related)
 %option       with_suexec               yes
