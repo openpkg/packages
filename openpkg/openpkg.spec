@@ -50,7 +50,7 @@
 %define       V_make     3.80
 %define       V_gzip     1.3.5
 %define       V_patch    2.5.9
-%define       V_tar      1.13.94
+%define       V_tar      1.14
 %define       V_bash     2.05b
 %define       V_uuid     1.0.0
 
@@ -72,7 +72,7 @@ Source0:      ftp://ftp.openpkg.org/sources/CPY/openpkg/rpm-%{V_rpm}.tar.gz
 Source1:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{V_uuid}.tar.gz
 Source2:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{V_gzip}.tar
 Source3:      ftp://alpha.gnu.org/gnu/patch/patch-%{V_patch}.tar.gz
-Source4:      ftp://alpha.gnu.org/gnu/tar/tar-%{V_tar}.tar.gz
+Source4:      ftp://ftp.gnu.org/gnu/tar/tar-%{V_tar}.tar.gz
 Source5:      ftp://ftp.gnu.org/gnu/bash/bash-%{V_bash}.tar.gz
 Source6:      ftp://ftp.gnu.org/gnu/config/config.guess
 Source7:      ftp://ftp.gnu.org/gnu/config/config.sub
