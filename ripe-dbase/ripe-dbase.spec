@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20040315
+Release:      20040317
 
 #   package options
 %option       with_extobjs  no
@@ -44,7 +44,8 @@ Release:      20040315
 #   list of sources
 Source0:      ftp://ftp.ripe.net/ripe/dbase/software/ripe-dbase-%{version}.tar.gz
 Source1:      ripe-dbase-setup.sh
-Source2:      rc.ripe-dbase
+Source2:      ripe-dbase-modify.sh
+Source3:      rc.ripe-dbase
 Patch0:       ripe-dbase.patch
 Patch1:       ripe-dbase.patch.extobjs
 
@@ -140,6 +141,11 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE ripe-dbase-setup.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/ripe-dbase-setup
+%if "%{with_extobjs}" == "yes"
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE ripe-dbase-modify.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/ripe-dbase-modify
+%endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/ripe-dbase/*' \
@@ -183,8 +189,16 @@ AutoReqProv:  no
           echo "          -c $RPM_INSTALL_PREFIX/etc/ripe-dbase/rip.config.sample \\"
           echo "          -s RIPE -1"
           echo ""
+%if "%{with_extobjs}" == "yes"
+          echo "4. Modify the native RIPE datastructures to accommodate the"
+          echo "   extra objects (which you selected by using with_extobjs):"
+          echo "      \$ $RPM_INSTALL_PREFIX/sbin/ripe-dbase-modify"
+          echo "5. Finally start the WHOIS server by running:"
+          echo "     \$ $RPM_INSTALL_PREFIX/etc/rc ripe-dbase start"
+%else
           echo "4. Finally start the WHOIS server by running:"
           echo "     \$ $RPM_INSTALL_PREFIX/etc/rc ripe-dbase start"
+%endif
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
