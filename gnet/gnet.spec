@@ -33,7 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        Networking
 License:      LGPL
 Version:      1.1.9
-Release:      20030430
+Release:      20030710
+
+#   package options
+%option       with_threads no
 
 #   list of sources
 Source0:      http://www.gnetlibrary.org/src/gnet-%{version}.tar.gz
@@ -43,6 +46,13 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, glib
 PreReq:       OpenPKG, openpkg >= 20030103, glib
+%if "%{with_threads}" == "yes"
+BuildPreReq:  glib::with_threads = yes
+PreReq:       glib::with_threads = yes
+%else
+BuildPreReq:  glib::with_threads = no
+PreReq:       glib::with_threads = no
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +63,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e '/gtkdoc-fixxref/d' \
+        -e '/mv/s; \(\$(HTML_DIR)\) *$; $(DESTDIR)\1;' \
+        doc/Makefile.in
 
 %build
     CC="%{l_cc}" \
@@ -62,12 +76,15 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --disable-pthreads \
+%if "%{with_threads}" != "yes"
+        --enable-threadsafe-gethostbyname \
+%endif
         --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
