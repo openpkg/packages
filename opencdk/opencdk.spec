@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
 Version:      0.5.1
-Release:      20030710
+Release:      20030711
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/opencdk/opencdk-%{version}.tar.bz2
@@ -58,9 +58,14 @@ AutoReqProv:  no
         src/*.c
 
 %build
+    case "%{l_target}" in
+        *-solaris*)  defs="-DNEED_VASPRINTF" ;;
+        *)           defs=""                 ;;
+    esac
+
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags} $defs" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \

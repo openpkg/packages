@@ -8,3 +8,14 @@
  # include <sys/socket.h>
  # include <netinet/in.h>
  # include <arpa/inet.h>
+--- src/misc.c.dist	2003-07-11 11:19:24.000000000 +0200
++++ src/misc.c	2003-07-11 11:20:48.000000000 +0200
+@@ -470,7 +470,7 @@
+ }
+ 
+ 
+-#ifdef __MINGW32__
++#if defined(__MINGW32__) || defined(NEED_VASPRINTF)
+ /* 
+  * Like vsprintf but provides a pointer to malloc'd storage, which
+  * must be freed by the caller (gcry_free).  Taken from libiberty as
