@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.15
-Release:      20040728
+Release:      20040825
 
 #   package options
 %option       with_fsl   yes
@@ -68,10 +68,9 @@ AutoReqProv:  no
 
 %description
     OpenLDAP is an open source implementation of the Lightweight
-    Directory Access Protocol. The suite includes: slapd: stand-alone
-    LDAP server; slurpd:- stand-alone LDAP replication server; libraries
-    implementing the LDAP protocol, and utilities, tools, and sample
-    clients.
+    Directory Access Protocol (LDAP). The suite includes libraries
+    implementing the LDAP protocol plus a stand-alone LDAP server
+    slapd(8) and a stand-alone LDAP replication server slurpd(8).
 
 %track
     prog openldap = {
@@ -164,7 +163,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/openldap
-    %{l_make} %{l_mflags} install DESTDIR="$RPM_BUILD_ROOT"
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
     #   post adjustment: remove extra files
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*.default
