@@ -16,6 +16,9 @@ standard, making it even harder to troubleshoot.
 
                                     - Michael Schloh von Bennewitz
 
+Fragen:
+Is there a way to tell Qt where to find the freetype includes and libraries during configuration buildtime?
+
 -------- First problem building with -system-libpng
 
 $ rpm --rebuild qt-3.0.4-20020610.src.rpm
