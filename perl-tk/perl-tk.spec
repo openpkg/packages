@@ -64,8 +64,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030719
-Release:      20030719
+Version:      20030723
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
@@ -183,7 +183,7 @@ AutoReqProv:  no
       %{l_prefix}/bin/perl-openpkg install \
           X11INC=`%{l_prefix}/etc/rc --query x11_incdir` \
           X11LIB=`%{l_prefix}/etc/rc --query x11_libdir`
-    )
+    ) || exit $?
 
     #   build Tk::TIFF
     ( cd Tk-TIFF-%{V_tk_tiff}
@@ -192,12 +192,12 @@ AutoReqProv:  no
           -e 's;-L/usr/local/lib;%{l_ldflags};' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 
     #   build Tk::JPEG
     ( cd Tk-JPEG-%{V_tk_jpeg}
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 
     #   build Tk::PNG
     ( cd Tk-PNG-%{V_tk_png}
@@ -206,7 +206,7 @@ AutoReqProv:  no
           -e 's;-lpng -lz;%{l_ldflags} -lpng -lz;' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 
     #   build remaining modules
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE4}

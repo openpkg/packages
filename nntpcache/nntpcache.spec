@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      BSD
 Version:      3.0.1
-Release:      20030721
+Release:      20030723
 
 #   package options
 %option       with_fsl  yes
@@ -123,7 +123,8 @@ AutoReqProv:  no
     ( cd $RPM_BUILD_ROOT%{l_prefix}/etc/nntpcache
       for file in *-dist; do
           mv $file `echo $file | sed -e 's;-dist$;;'`
-      done )
+      done
+    ) || exit $?
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      GPL
 Version:      1.5.4
-Release:      20030714
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.essemage.com/ragel/ragel-%{version}.tar.gz
@@ -70,7 +70,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
-    ( cd doc && %{l_make} ragel.1 )
+    ( cd doc && %{l_make} ragel.1 ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT

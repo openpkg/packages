@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Networking
 License:      BSD
 Version:      0.8.7
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_fsl  yes
@@ -79,7 +79,7 @@ AutoReqProv:  no
     case "%{l_target}" in
         *-freebsd* ) ;;
         * ) echo "Sorry, this package currently supports FreeBSD 4 only" |\
-            %{l_rpmtool} msg -t error; exit 1
+            %{l_rpmtool} msg -t error; exit 1 ;;
     esac
     /usr/bin/make CC=/usr/bin/cc
 

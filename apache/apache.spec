@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030722
+Release:      20030723
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -409,7 +409,7 @@ AutoReqProv:  no
       ./configure \
           --with-apache=../apache_%{V_apache} \
           --expert --force
-    )
+    ) || exit $?
 %endif
 
     #   optionally pre-configure Apache for mod_php, mod_php3 and mod_dav
@@ -429,7 +429,7 @@ AutoReqProv:  no
           --libexecdir=%{l_prefix}/lib/apache \
           --datadir=%{l_prefix}/share/apache \
           --localstatedir=%{l_prefix}/var/apache
-    )
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_perl
@@ -462,7 +462,7 @@ AutoReqProv:  no
       rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
       %{l_shtool} subst -e "s;^\\(PERL = \\).*;\\1 $perl;" \
           ../apache_%{V_apache}/src/modules/perl/mod_perl.config
-    )
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_php
@@ -615,7 +615,7 @@ AutoReqProv:  no
           config_vars.mk
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
-    )
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_php3
@@ -658,7 +658,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags}
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
-    )
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_dav
@@ -675,7 +675,7 @@ AutoReqProv:  no
           --with-apache=../apache_%{V_apache}
       %{l_make} %{l_mflags}
       %{l_make} %{l_mflags} install
-    )
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_layout
@@ -684,14 +684,14 @@ AutoReqProv:  no
       mkdir ../apache_%{V_apache}/src/modules/layout
       cp * ../apache_%{V_apache}/src/modules/layout/ 2>/dev/null || true
       chmod -R u+w ../apache_%{V_apache}/src/modules/layout
-    )
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_macro
 %if "%{with_mod_macro}" == "yes"
     ( cd mod_macro-%{V_mod_macro}
       cp mod_macro.c ../apache_%{V_apache}/src/modules/extra/
-    )
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_auth_pam
@@ -699,14 +699,14 @@ AutoReqProv:  no
     ( cd mod_auth_pam-%{V_mod_auth_pam}
       sed -e '234N;s/\n//' -e '239N;s/\n//' <mod_auth_pam.c \
           >../apache_%{V_apache}/src/modules/extra/mod_auth_pam.c
-    )
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_auth_ldap
 %if "%{with_mod_auth_ldap}" == "yes"
     ( cd modauthldap
       cp mod_auth_ldap.c ../apache_%{V_apache}/src/modules/extra/
-    )
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_gzip
@@ -719,35 +719,35 @@ AutoReqProv:  no
     ( cd mod_fastcgi-%{V_mod_fastcgi}
       mkdir ../apache_%{V_apache}/src/modules/fastcgi
       cp -rp * ../apache_%{V_apache}/src/modules/fastcgi/
-    )
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_throttle
 %if "%{with_mod_throttle}" == "yes"
     ( cd mod_throttle-*
       cp mod_throttle.c ../apache_%{V_apache}/src/modules/extra/
-    )
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_access_referer
 %if "%{with_mod_access_referer}" == "yes"
     ( cd mod_access_referer-%{V_mod_access_referer}
       cp mod_access_referer.c ../apache_%{V_apache}/src/modules/extra/
-    )
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_roaming
 %if "%{with_mod_roaming}" == "yes"
     ( cd mod_roaming-%{V_mod_roaming}
       cp mod_roaming.c ../apache_%{V_apache}/src/modules/extra/
-    )
+    ) || exit $?
 %endif
 
     #   optionally prepare mod_relocate
 %if "%{with_mod_relocate}" == "yes"
     ( cd mod_relocate-%{V_mod_relocate}
       cp mod_relocate.c ../apache_%{V_apache}/src/modules/extra/
-    )
+    ) || exit $?
 %endif
 
     #   configure Apache
@@ -852,7 +852,7 @@ AutoReqProv:  no
 %endif
           --enable-module=so
       %{l_make} %{l_mflags -O} build-quiet
-    )
+    ) || exit $?
 
 %install
     #   install Apache
@@ -874,7 +874,7 @@ AutoReqProv:  no
       mv $RPM_BUILD_ROOT%{l_prefix}/share/apache/cgi-bin \
          $RPM_BUILD_ROOT%{l_prefix}/cgi/
       rm -rf $RPM_BUILD_ROOT%{l_prefix}/cgi/test-cgi
-    )
+    ) || exit $?
 
 %if "%{with_mod_perl}" == "yes"
     #   cleanup for mod_perl

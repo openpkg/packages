@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030614
-Release:      20030614
+Version:      20030723
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net_ssleay}.tar.gz
@@ -74,7 +74,8 @@ AutoReqProv:  no
     ( cd Crypt-SSLeay-%{V_crypt_ssleay}
       %{l_shtool} subst \
           -e 's;^\(my @POSSIBLE_SSL_DIRS = qw(\)[^)]*\().*\)$;\1%{l_prefix}\2;' \
-          Makefile.PL )
+          Makefile.PL
+    ) || exit $?
 
     #   build and install individual modules
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0} %{l_prefix}

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.3.1a
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version}/bin/jakarta-tomcat-%{version}.tar.gz
@@ -72,15 +72,16 @@ AutoReqProv:  no
     #   unpack vendor distribution and relocate to final location
     %{l_tar} -cf - --exclude lib/test \
         bin/*.sh conf lib webapps |\
-    (   umask 022; \
-        cd $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/; \
-        %{l_tar} -xf - )
+    ( umask 022; \
+      cd $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/; \
+      %{l_tar} -xf -
+    ) || exit $?
 
     #   patch vendor distribution
-    (   cd $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat
-        cat %{SOURCE tomcat.patch} |\
-        sed -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0
-    )
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat
+      cat %{SOURCE tomcat.patch} |\
+      sed -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0
+    ) || exit $?
 
     #   move conf to var
     mv $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/conf \

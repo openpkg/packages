@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.8a
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_pam  no
@@ -66,37 +66,35 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    ( cd source
-      CC="%{l_cc}"
-      CFLAGS="%{l_cflags -O}"
-      CPPFLAGS="%{l_cppflags openssl}"
-      LDFLAGS="%{l_ldflags}"
+    CC="%{l_cc}"
+    CFLAGS="%{l_cflags -O}"
+    CPPFLAGS="%{l_cppflags openssl}"
+    LDFLAGS="%{l_ldflags}"
 %if "%{with_pam}" == "yes"
-      CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`" \
-      LDFLAGS="$LDFLAGS -L`%{l_prefix}/etc/rc --query pam_libdir`" \
+    CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`" \
+    LDFLAGS="$LDFLAGS -L`%{l_prefix}/etc/rc --query pam_libdir`" \
 %endif
-      export CC
-      export CFLAGS
-      export LDFLAGS
-      ./configure \
-          --prefix=%{l_prefix} \
-          --localstatedir=%{l_prefix}/var/samba/run \
-          --sysconfdir=%{l_prefix}/etc/samba \
-          --with-privatedir=%{l_prefix}/var/samba/run \
-          --with-sambaconfdir=%{l_prefix}/etc/samba \
-          --with-lockdir=%{l_prefix}/var/samba/run \
-          --with-swatdir=%{l_prefix}/share/samba \
-          --with-codepagedir=%{l_prefix}/share/samba \
-          --with-ssl --with-sslinc=%{l_prefix}/include \
-          --with-included-popt \
+    export CC
+    export CFLAGS
+    export LDFLAGS
+    ./configure \
+        --prefix=%{l_prefix} \
+        --localstatedir=%{l_prefix}/var/samba/run \
+        --sysconfdir=%{l_prefix}/etc/samba \
+        --with-privatedir=%{l_prefix}/var/samba/run \
+        --with-sambaconfdir=%{l_prefix}/etc/samba \
+        --with-lockdir=%{l_prefix}/var/samba/run \
+        --with-swatdir=%{l_prefix}/share/samba \
+        --with-codepagedir=%{l_prefix}/share/samba \
+        --with-ssl --with-sslinc=%{l_prefix}/include \
+        --with-included-popt \
 %if "%{with_pam}" == "yes"
-          --with-pam \
+        --with-pam \
 %endif
-          --with-vfs
-      %{l_make} %{l_mflags -O} \
-          CONFIGFILE=%{l_prefix}/etc/samba/smb.conf \
-          LMHOSTSFILE=%{l_prefix}/etc/samba/smb.hosts
-    )
+        --with-vfs
+    %{l_make} %{l_mflags -O} \
+        CONFIGFILE=%{l_prefix}/etc/samba/smb.conf \
+        LMHOSTSFILE=%{l_prefix}/etc/samba/smb.hosts
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -120,7 +118,7 @@ AutoReqProv:  no
           CODEPAGEDIR=$RPM_BUILD_ROOT%{l_prefix}/share/samba \
           CONFIGFILE=%{l_prefix}/etc/samba/smb.conf \
           LMHOSTSFILE=%{l_prefix}/etc/samba/smb.hosts
-    )
+    ) || exit $?
     l_hostname=`%{l_shtool} echo -e %h%d`
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         -e "s;@l_hostname@;$l_hostname;g" \

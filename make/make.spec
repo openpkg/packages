@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
 Version:      3.80
-Release:      20030109
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
@@ -79,7 +79,8 @@ AutoReqProv:  no
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     ( cd $RPM_BUILD_ROOT%{l_prefix}
       ln bin/make bin/gmake
-      ln man/man1/make.1 man/man1/gmake.1 )
+      ln man/man1/make.1 man/man1/gmake.1
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

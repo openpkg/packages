@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      5.0.1
-Release:      20030716
+Release:      20030723
 
 #   package options
 %option       with_legacy  no
@@ -101,7 +101,7 @@ AutoReqProv:  no
       for i in g*; do
           ln -s $i `echo "$i" | sed -e 's;^g;;'`
       done
-    )
+    ) || exit $?
 %endif
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias

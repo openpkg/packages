@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.10
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_ssl      no
@@ -152,7 +152,7 @@ AutoReqProv:  no
 %if "%{with_tcl}" == "yes"
       mv libmicotcl%{version}.a libmicotcl.a
 %endif
-    )
+    ) || exit $?
 
     #   generate files listing
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

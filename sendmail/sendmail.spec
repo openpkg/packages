@@ -96,7 +96,8 @@ Conflicts:    ssmtp, exim, postfix
 
     #   apply patches for MySQL map support
     ( cd sendmail-%{version}
-      %{l_patch} -p1 <%{PATCH sendmail.patch} )
+      %{l_patch} -p1 <%{PATCH sendmail.patch}
+    ) || exit $?
 
     #   make install process unprivileged
     ( cd sendmail-%{version}
@@ -110,12 +111,12 @@ Conflicts:    ssmtp, exim, postfix
           -e 's;chgrp;true;g' \
           -e 's;chmod;true;g' \
           devtools/bin/install.sh
-    )
+    ) || exit $?
 
     #   add own M4 stuff to Sendmail configuration set
     ( cd sendmail-%{version}
       %{l_tar} xf %{SOURCE cf.tar}
-    )
+    ) || exit $?
 
     #   override platform-specific definitions
     ( cd sendmail-%{version}
@@ -125,7 +126,7 @@ Conflicts:    ssmtp, exim, postfix
         -e 's;\(include *<paths.h>.*\);\1\n#ifdef _PATH_SENDMAIL\n#undef _PATH_SENDMAIL\n#endif;g' \
         -e '/undef *_PATH_SENDMAILPID/d' \
         include/sendmail/pathnames.h include/sm/conf.h
-    )
+    ) || exit $?
 
 %build
     #   build Sendmail
@@ -250,7 +251,7 @@ Conflicts:    ssmtp, exim, postfix
 %endif
 
       #   remember the Sendmail M4 stuff for re-configuration
-      (%{l_tar} cf $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.tar cf)
+      ( %{l_tar} cf $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.tar cf ) || exit $?
       compress $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.tar
       %{l_shtool} install -c -m 644 cf/README \
           $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.README
@@ -341,9 +342,9 @@ Conflicts:    ssmtp, exim, postfix
 
 %post
     if [ $1 -eq 1 ]; then
-        (cd $RPM_INSTALL_PREFIX/etc/sendmail; %{l_make} all >/dev/null 2>&1 || true)
+        ( cd $RPM_INSTALL_PREFIX/etc/sendmail; %{l_make} all >/dev/null 2>&1 || true ) || true
     elif [ $1 -gt 1 ]; then
-        (cd $RPM_INSTALL_PREFIX/etc/sendmail; %{l_make} clean all >/dev/null 2>&1 || true)
+        ( cd $RPM_INSTALL_PREFIX/etc/sendmail; %{l_make} clean all >/dev/null 2>&1 || true ) || true
         $RPM_INSTALL_PREFIX/etc/rc sendmail reload >/dev/null 2>&1 || true
     fi
 
@@ -352,7 +353,7 @@ Conflicts:    ssmtp, exim, postfix
         $RPM_INSTALL_PREFIX/etc/rc sendmail stop >/dev/null 2>&1 || true
         ( cd $RPM_INSTALL_PREFIX/etc/sendmail/;
           %{l_make} distclean >/dev/null 2>&1 || true
-        )
+        ) || true
         d=$RPM_INSTALL_PREFIX/var/sendmail/mqueue/.hoststat/*
         if [ ."$d" != . ]; then
             rm -rf $d

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.0b1
-Release:      20030721
+Release:      20030723
 
 #   package options
 %option       with_fsl  yes
@@ -78,13 +78,13 @@ AutoReqProv:  no
           --prefix=%{l_prefix} \
           --sysconfdir=%{l_prefix}/etc/petidomo
       %{l_make} %{l_mflags}
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
     ( cd petidomo-%{version}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    )
+    ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/petidomo
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/petidomo
@@ -98,7 +98,7 @@ AutoReqProv:  no
       %{l_shtool} install -c -m - \
           -e "s;@l_hostname@;${l_hostname};g" %{l_value -s -a} \
           * $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo/
-    )
+    ) || exit $?
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \

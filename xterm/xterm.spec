@@ -39,7 +39,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      X11
 Version:      %{V_whole}
-Release:      20030717
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
@@ -92,7 +92,7 @@ AutoReqProv:  no
           --disable-vt52 \
           --disable-active-icon
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
     ( cd xtermset-%{V_xtermset}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
@@ -100,26 +100,26 @@ AutoReqProv:  no
           --cache-file=./config.cache \
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
     ( cd xtermcontrol-%{V_xtermcontrol}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
     ( cd xterm-%{V_xterm}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    )
+    ) || exit $?
     ( cd xtermset-%{V_xtermset}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    )
+    ) || exit $?
     ( cd xtermcontrol-%{V_xtermcontrol}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    )
+    ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/aclocal
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

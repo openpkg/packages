@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20030707
+Release:      20030723
 
 #   build options
 %option       with_gui    no
@@ -181,7 +181,7 @@ AutoReqProv:  no
     ( cd $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/Skin
       %{l_bzip2} -dc %{SOURCE Blue-%{V_blue}.tar.bz2} | %{l_tar} -xvf -
       %{l_shtool} mkln -s -f Blue default
-    )
+    ) || exit $?
 %endif
 
     #   install fonts for OSD and subtitles
@@ -193,7 +193,7 @@ AutoReqProv:  no
     ( %{l_shtool} mkdir -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/libexec/mplayer
       cd $RPM_BUILD_ROOT%{l_prefix}/libexec/mplayer
       %{l_bzip2} -dc %{SOURCE win32codecs.tar.bz2} | %{l_tar} -xvf -
-    )
+    ) || exit $?
     %{l_bzip2} -dc %{SOURCE qt5dlls.tar.bz2} | %{l_tar} -xvf -
     mv -f qt5dlls/* $RPM_BUILD_ROOT%{l_prefix}/libexec/mplayer/win32codecs/
 %endif

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      2.95.3
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
@@ -140,17 +140,17 @@ AutoReqProv:  no
       for file in *; do
           mv ${file} ${file}2
       done
-    )
+    ) || exit $?
     ( cd $RPM_BUILD_ROOT%{l_prefix}/info
       for file in *; do
           mv ${file} `echo ${file} | sed -e 's;^\([^.]*\)\(\..*\)$;\12\2;'`
       done
-    )
+    ) || exit $?
     ( cd $RPM_BUILD_ROOT%{l_prefix}/man/man1
       for file in *; do
           mv ${file} `echo ${file} | sed -e 's;^\([^.]*\)\(\..*\)$;\12\2;'`
       done
-    )
+    ) || exit $?
 
     #   cleanup tree
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libiberty.a

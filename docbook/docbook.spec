@@ -44,7 +44,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      BSD
 Version:      4.2
-Release:      20030721
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml}/docbook-xml-%{V_dtd_xml}.zip
@@ -80,7 +80,7 @@ AutoReqProv:  no
     for zip in %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5}; do
         base=`echo $zip | sed -e 's;^.*/\([^/]*\)\.zip$;\1;'`
         mkdir $base
-        (cd $base; %{l_prefix}/bin/unzip -q -x $zip)
+        ( cd $base; %{l_prefix}/bin/unzip -q -x $zip ) || exit $?
     done
     for tgz in %{SOURCE6} %{SOURCE7}; do
         %{l_gzip} -d -c $tgz | %{l_tar} -xf -

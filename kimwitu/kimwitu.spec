@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20020715
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.cs.utwente.nl/pub/src/kimwitu/kc-distr.V%{V_real}.tar.gz
@@ -67,10 +67,10 @@ AutoReqProv:  no
     %setup -q -n kc-distr.V%{V_real}
 
 %build
-    ( cd src
-      %{l_make} %{l_mflags -O} \
-          CC="%{l_cc}" \
-          CFLAGS="%{l_cflags -O}" )
+    cd src
+    %{l_make} %{l_mflags -O} \
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}"
 
 %install
     rm -rf $RPM_BUILD_ROOT

@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.7b
-Release:      20030708
+Release:      20030723
 
 #   package options
 %option       with_zlib     no
@@ -108,7 +108,8 @@ AutoReqProv:  no
           for file in `cd $dir; echo *`; do
               mv $dir/$file $dir/openssl_$file
           done
-      done )
+      done
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/openssl/openssl.cnf' \

@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Archiver
 License:      BSD
-Version:      20030710
-Release:      20030710
+Version:      20030723
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip%{V_zip_real}.tar.gz
@@ -67,7 +67,7 @@ AutoReqProv:  no
 %build
     ( cd zip-%{V_zip_here}
       %{l_make} %{l_mflags} -f unix/Makefile generic
-    )
+    ) || exit $?
     ( cd unzip-%{V_unzip_here}
       os=generic
       case "%{l_target}" in
@@ -76,7 +76,7 @@ AutoReqProv:  no
           *-freebsd* ) os=freebsd     ;;
       esac
       %{l_make} %{l_mflags} -f unix/Makefile $os
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -85,12 +85,12 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} -f unix/Makefile install \
           prefix=$RPM_BUILD_ROOT%{l_prefix} \
           INSTALL_D="%{l_shtool} mkdir -f -p -m 755"
-    )
+    ) || exit $?
     ( cd unzip-%{V_unzip_here}
       %{l_make} %{l_mflags} -f unix/Makefile install \
           prefix=$RPM_BUILD_ROOT%{l_prefix} \
           INSTALL_D="%{l_shtool} mkdir -f -p -m 755"
-    )
+    ) || exit $?
     chmod -R u+w $RPM_BUILD_ROOT%{_prefix}
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

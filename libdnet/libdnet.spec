@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      MIT-style
 Version:      1.7
-Release:      20030322
+Release:      20030723
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %build
     case "%{l_target}" in
-        *-freebsd5* ) echo "ac_cv_header_netinet_ip_fw_h=no" >config.cache
+        *-freebsd5* ) echo "ac_cv_header_netinet_ip_fw_h=no" >config.cache ;;
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \

@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030719
+Release:      20030723
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdkee-%{V_sunjava}-solsparc.sh
@@ -112,7 +112,7 @@ AutoReqProv:  no
               exit 1
               ;;
       esac
-    )
+    ) || exit $?
 
     #   activate binaries
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
@@ -121,7 +121,7 @@ AutoReqProv:  no
           deploytool runclient verifier; do
           ln -s ../libexec/j2ee/bin/$bin .
       done
-    )
+    ) || exit $?
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \

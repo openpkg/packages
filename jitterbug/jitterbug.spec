@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      1.6.2.3
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/jitterbug/ossp-jitterbug-%{version}.tar.gz
@@ -90,7 +90,7 @@ AutoReqProv:  no
           $RPM_BUILD_ROOT%{l_prefix}/etc/jitterbug/
       cp -rp var/* var/.[a-z]* \
           $RPM_BUILD_ROOT%{l_prefix}/var/jitterbug/bugdb/
-    )
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/jitterbug/*' \

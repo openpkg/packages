@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      PD
 Version:      %{V_cflow}
-Release:      20030704
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/devel/lang/c/cflow-%{V_cflow}.tar.gz
@@ -72,13 +72,15 @@ AutoReqProv:  no
           CC="%{l_cc}" \
           OPT="%{l_cflags -O}" \
           PREFIX=%{l_prefix} \
-          CFLOW_SHELL=%{l_bash} )
+          CFLOW_SHELL=%{l_bash}
+    ) || exit $?
     ( cd cflow2vcg-%{V_cflow2vcg}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure
       cd src
-      %{l_make} %{l_mflags} )
+      %{l_make} %{l_mflags}
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -92,10 +94,12 @@ AutoReqProv:  no
       %{l_shtool} install -c -s -m 755 \
           prcc prcg $RPM_BUILD_ROOT%{l_prefix}/libexec/cflow/
       %{l_shtool} install -c -m 644 \
-          cflow.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/ )
+          cflow.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    ) || exit $?
     ( cd cflow2vcg-%{V_cflow2vcg}
       %{l_shtool} install -c -s -m 755 \
-          src/cflow2vcg $RPM_BUILD_ROOT%{l_prefix}/bin/ )
+          src/cflow2vcg $RPM_BUILD_ROOT%{l_prefix}/bin/
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030721
+Release:      20030723
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-linux-i586.bin
@@ -120,7 +120,7 @@ Conflicts:    j2se
                 ;;
         esac
         mv $pkgdir j2se14
-    )
+    ) || exit $?
 
     #   fix vendor distribution
     (   cd $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se14/bin
@@ -135,7 +135,7 @@ Conflicts:    j2se
                 find . -type f -print | xargs chmod u+w
                 ;;
         esac
-    )
+    ) || exit $?
 
     #   optionally brand ELF binaries (FreeBSD only)
     case "%{l_target}" in
@@ -171,9 +171,11 @@ Conflicts:    j2se
           orbd policytool rmic rmid rmiregistry serialver servertool \
           tnameserv; do
           ln -s ../libexec/j2se14/bin/$bin .
-      done )
+      done
+    ) || exit $?
     ( cd $RPM_BUILD_ROOT%{l_prefix}/cgi
-      ln -s ../libexec/j2se14/java-rmi.cgi java-rmi.cgi )
+      ln -s ../libexec/j2se14/java-rmi.cgi java-rmi.cgi
+    ) || exit $?
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \

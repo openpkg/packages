@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      4.1.24
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat-4.0/release/v%{version}/bin/jakarta-tomcat-%{version}.tar.gz
@@ -75,7 +75,8 @@ Conflicts:    tomcat
         bin/*.sh bin/*.jar common conf server shared webapps |\
     ( umask 022
       cd $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/
-      %{l_tar} -xf - )
+      %{l_tar} -xf -
+    ) || exit $?
 
     #   move ${jkHome}/conf to var
     mv $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/conf \

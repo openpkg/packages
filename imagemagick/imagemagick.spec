@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030708
+Release:      20030723
 
 #   package options
 %option       with_perl   no
@@ -120,20 +120,20 @@ AutoReqProv:  no
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
 %if "%{with_perl}" == "yes"
-      ( cd PerlMagick
-        %{l_shtool} mkdir -f -p -m 755 \
-            $RPM_BUILD_ROOT%{l_prefix}/lib/perl
-        %{l_shtool} subst \
-            -e "s;-L\\%{l_prefix}/lib;-L$RPM_BUILD_ROOT%{l_prefix}/lib;g" \
-            -e "s;-I\\%{l_prefix}/include;-I$RPM_BUILD_ROOT%{l_prefix}/include;g" \
-            Makefile.PL
-        %{l_prefix}/bin/perl Makefile.PL \
-            PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
-            PERL=%{l_prefix}/bin/perl \
-            FULLPERL=%{l_prefix}/bin/perl
-        %{l_make} %{l_mflags}
-        %{l_make} %{l_mflags} install
-      )
+    ( cd PerlMagick
+      %{l_shtool} mkdir -f -p -m 755 \
+          $RPM_BUILD_ROOT%{l_prefix}/lib/perl
+      %{l_shtool} subst \
+          -e "s;-L\\%{l_prefix}/lib;-L$RPM_BUILD_ROOT%{l_prefix}/lib;g" \
+          -e "s;-I\\%{l_prefix}/include;-I$RPM_BUILD_ROOT%{l_prefix}/include;g" \
+          Makefile.PL
+      %{l_prefix}/bin/perl Makefile.PL \
+          PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
+          PERL=%{l_prefix}/bin/perl \
+          FULLPERL=%{l_prefix}/bin/perl
+      %{l_make} %{l_mflags}
+      %{l_make} %{l_mflags} install
+    ) || exit $?
 %endif
 
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
@@ -147,7 +147,7 @@ AutoReqProv:  no
       rm -rf share/ImageMagick/images
       rmdir share/ImageMagick >/dev/null 2>&1 || true
       rm -f lib/libMagick.la
-    )
+    ) || exit $?
 
 %if "%{with_perl}" != "yes"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

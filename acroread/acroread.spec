@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      Commercial
 Version:      %{V_real}
-Release:      20030711
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/linux-%{V_comp}.tar.gz
@@ -147,7 +147,7 @@ AutoReqProv:  no
                       . /etc/rc.conf
                   fi
                   case ${linux_enable} in
-                      [Yy][Ee][Ss])
+                      [Yy][Ee][Ss] )
                           ;;
                       * )
                           ( echo "Acrobat Reader requires the Linux ABI in the kernel."
@@ -157,7 +157,7 @@ AutoReqProv:  no
                           ) | %{l_rpmtool} msg -b
                           ;;
                   esac
-                )
+                ) || exit $?
                 ;;
         esac
     fi

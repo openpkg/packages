@@ -39,7 +39,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      LGPL
 Version:      %{V_whole}
-Release:      20030704
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.vorbis.com/files/%{V_whole}/unix/libao-%{V_libao}.tar.gz
@@ -78,7 +78,7 @@ AutoReqProv:  no
           --enable-shared \
           --enable-static
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
 
     #   build libogg
     ( cd libogg-%{V_libogg}
@@ -90,7 +90,7 @@ AutoReqProv:  no
           --prefix=%{l_prefix} \
           --disable-shared
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
 
     #   build libvorbis
     ogg_libdir="`pwd`/libogg-%{V_libogg}/src"
@@ -113,7 +113,7 @@ AutoReqProv:  no
           -e "s;-L$ogg_libdir/\\.libs/*;;" \
           -e "s;-L$ogg_libdir/*;;" \
           lib/*.la lib/.libs/*.la
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -126,13 +126,13 @@ AutoReqProv:  no
           -e 's;^\(dlname\)=.*;\1="";' \
           -e 's;^\(library_names\)=.*;\1="";' \
           $RPM_BUILD_ROOT%{l_prefix}/lib/libao.la
-    )
+    ) || exit $?
     ( cd libogg-%{V_libogg}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    )
+    ) || exit $?
     ( cd libvorbis-%{V_libvorbis}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    )
+    ) || exit $?
 
     #   strip installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc

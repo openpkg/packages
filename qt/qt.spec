@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.1.2
-Release:      20030509
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
@@ -67,7 +67,7 @@ AutoReqProv:  no
       for i in qmotifwidget.h qmotif.h qxtwidget.h qmotifdialog.h; do
           rm -f $i
       done
-    )
+    ) || exit $?
 
 %build
     #   display a warning that this package is a beast

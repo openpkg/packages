@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      2.10c
-Release:      20020821
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.eecs.harvard.edu/pub/nr/noweb-%{version}.tgz
@@ -94,7 +94,7 @@ AutoReqProv:  no
           -e "s;$RPM_BUILD_ROOT%{l_prefix}/share/noweb;%{l_prefix}/share/noweb;g" \
           bin/nodefs bin/noroff bin/noroots bin/notangle bin/nountangle \
           bin/noweave bin/noweb bin/nuweb2noweb share/noweb/pipedocs
-    )
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

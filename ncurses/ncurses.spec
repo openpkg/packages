@@ -67,7 +67,7 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20030720
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -120,7 +120,8 @@ AutoReqProv:  no
           -e 's;gzip -dc;%{l_gzip} -dc;' \
           -e 's;patch -p1;%{l_patch} -p1;' \
           patchbase.sh
-      sh patchbase.sh )
+      sh patchbase.sh
+    ) || exit $?
     for patchfile in \
         %{expand:%(i=1; while [ $i -le %{V_patches} ]; do %{l_shtool} echo -n " %%{PATCH$i}"; i=`expr $i + 1`; done)}
     do
@@ -161,7 +162,7 @@ AutoReqProv:  no
           done
           cd ..
       done
-    )
+    ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

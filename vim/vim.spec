@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20030719
+Release:      20030723
 
 #   package options
 %option       with_x11        no
@@ -186,7 +186,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     ( cd vim%{V_vs}/src
       %{l_make} %{l_mflags} install \
-          prefix=$RPM_BUILD_ROOT%{l_prefix} )
+          prefix=$RPM_BUILD_ROOT%{l_prefix}o
+    ) || exit $?
 
     #   strip down installation hierarchy
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/vim

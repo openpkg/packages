@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      BSD
 Version:      4.68
-Release:      20030620
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://vic.cc.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
@@ -72,7 +72,7 @@ AutoReqProv:  no
     ( cd lsof_%{version}_src
       %{l_shtool} install -c -s lsof $RPM_BUILD_ROOT%{l_prefix}/bin/
       %{l_shtool} install -c lsof.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
-    )
+    ) || exit $?
     setgid=""
     case "%{l_target}" in
         *-freebsd* ) setgid="kmem" ;;

@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20030708
+Release:      20030723
 
 #   package options
 %option       with_x11     yes
@@ -124,7 +124,7 @@ AutoReqProv:  no
       %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
       %{l_make} %{l_mflags} -f src/unix-gcc.mak install DEVICE_DEVS="" \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
-    )
+    ) || exit $?
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/ghostscript/fonts
     %{l_shtool} install -c fonts/* \

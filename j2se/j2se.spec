@@ -42,7 +42,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030719
+Release:      20030723
 
 #   package options
 %option       with_native  yes
@@ -81,7 +81,6 @@ Conflicts:    j2se14
     %setup -q -c j2se -T
 
 %build
-    #   no-op
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -106,7 +105,7 @@ Conflicts:    j2se14
               echo "yes" | sh %{SOURCE j2sdk-%{V_lnx_dist}-linux-i586.bin} >/dev/null
               mv jdk%{V_lnx_fsys} j2se
               find j2se/bin -type f -print | xargs chmod u+w
-              ( cd j2se; %{l_patch} -p0 <%{SOURCE j2se.patch} )
+              ( cd j2se; %{l_patch} -p0 <%{SOURCE j2se.patch} ) || exit $?
               brandelf -t Linux \
                   `find j2se/bin/ -type f -print` \
                   >/dev/null 2>&1 || true
@@ -126,7 +125,7 @@ Conflicts:    j2se14
               exit 1
               ;;
       esac
-    )
+    ) || exit $?
 
     #   post-adjustments to installation area
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/demo 2>/dev/null || true
@@ -142,7 +141,7 @@ Conflicts:    j2se14
           serialver tnameserv; do
           ln -s ../libexec/j2se/bin/$bin .
       done
-    )
+    ) || exit $?
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \

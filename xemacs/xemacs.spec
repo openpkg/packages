@@ -24,8 +24,8 @@
 ##
 
 #   package versions
-%define       V_xemacs          21.4.13
-%define       V_sumo            2003-06-29
+%define       V_xemacs      21.4.13
+%define       V_sumo        2003-06-29
 
 #   package information
 Name:         xemacs
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20030709
+Release:      20030723
 
 #   package options
 %option       with_gtk      yes
@@ -123,7 +123,7 @@ AutoReqProv:  no
     #   install optional sumo package cluster
     ( cd $RPM_BUILD_ROOT/%{l_prefix}/lib/xemacs
       %{l_gzip} -dc %{SOURCE xemacs-sumo-%{V_sumo}.tar.gz} | %{l_tar} -xvf -
-    )
+    ) || exit $?
 %endif
 
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir

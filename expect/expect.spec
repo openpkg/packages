@@ -46,7 +46,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_expect}
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source0:      http://expect.nist.gov/expect.tar.gz
@@ -80,7 +80,7 @@ AutoReqProv:  no
           --disable-load \
           --disable-shared
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
     ( cd expect-%{V_expect}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
@@ -91,7 +91,7 @@ AutoReqProv:  no
           --disable-load \
           --disable-shared
       %{l_make} %{l_mflags -O} expect
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -103,7 +103,7 @@ AutoReqProv:  no
           expect $RPM_BUILD_ROOT%{l_prefix}/bin/
       %{l_shtool} install -c -m 644 \
           expect.man $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    )
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

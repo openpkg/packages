@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Network
 License:      BSD-style
 Version:      4.1.2
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_fsl  yes
@@ -86,19 +86,19 @@ AutoReqProv:  no
           -e 's;\(CONFIG_FILE[^"]*"\)/etc/ntp.conf;\1%{l_prefix}/etc/ntp/ntp.conf;' \
           include/ntp_config.h ntpdate/ntptime_config.c
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
     ( cd ntp-%{version}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    )
+    ) || exit $?
     ( cd ntp-doc
       %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man5
       %{l_shtool} install -c -m 644 *.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
       %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man8
       %{l_shtool} install -c -m 644 *.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
-    )
+    ) || exit $?
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/ntp
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE ntp.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/ntp/

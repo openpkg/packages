@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Commercial
 Version:      2003.1
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/perforce/perforce-%{version}.tar.bz2
@@ -74,7 +74,7 @@ AutoReqProv:  no
     ( cd c4-1.6
       %{l_make} %{l_mflags} \
           CC="%{l_cc}" CFLAGS="%{l_cflags -O}"
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -104,13 +104,13 @@ AutoReqProv:  no
           %{SOURCE p4guide.pdf} %{SOURCE p4sag.pdf} \
           %{SOURCE cmdref.pdf} %{SOURCE p4ftp.pdf} \
           $RPM_BUILD_ROOT%{l_prefix}/share/perforce/
-    )
+    ) || exit $?
     ( cd c4-1.6
       %{l_shtool} install -c -m 755 \
           c4 $RPM_BUILD_ROOT%{l_prefix}/bin/
       %{l_shtool} install -c -m 644 \
           c4.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    )
+    ) || exit $?
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.perforce} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/

@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
-Version:      20030722
-Release:      20030722
+Version:      20030723
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ARS/ARSperl-%{V_arsperl}.tgz
@@ -102,7 +102,7 @@ AutoReqProv:  no
         echo "1;"
       ) >t/config.cache
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 
     #   build and install Remedy::ARSTools (including prerequisites)
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}

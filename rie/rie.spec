@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      GPL
 Version:      1.0.6
-Release:      20030530
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.is.titech.ac.jp/pub/Rie/rie-%{version}.tar.gz
@@ -82,7 +82,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} install \
            prefix=$RPM_BUILD_ROOT%{l_prefix} \
            exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
-    )
+    ) || exit $?
     %{l_shtool} install -c -m 644 \
         rie-doc/rie-manual.ps $RPM_BUILD_ROOT%{l_prefix}/share/rie/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

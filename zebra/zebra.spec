@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      0.93b
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz
@@ -92,7 +92,8 @@ AutoReqProv:  no
     #   rebuild vtysh command list
     ( cd vtysh
       %{l_shtool} subst -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' extract.pl
-      %{l_make} %{l_mflags} rebuild )
+      %{l_make} %{l_mflags} rebuild
+    ) || exit $?
 
     #   build package
     %{l_make} %{l_mflags -O}

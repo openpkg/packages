@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      APSL
 Version:      %{V_opkg}
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/source/DSS-%{V_dss}.src.tar.gz
@@ -218,7 +218,7 @@ AutoReqProv:  no
         QTFileTools/QTSampleLister.tproj \
         QTFileTools/QTTrackInfo.tproj; \
     do
-        (cd $dir && %{l_make} %{l_mflags -O} -f Makefile.POSIX)
+        ( cd $dir && %{l_make} %{l_mflags -O} -f Makefile.POSIX ) || exit $?
     done
 
 %install
@@ -265,7 +265,7 @@ AutoReqProv:  no
         touch qtusers
         touch qtgroups
         echo 'realm Streaming Server' >qtusers
-    )
+    ) || exit $?
 
     #   install run commands
     %{l_shtool} install -c -m 755 %{l_value -s -a} \

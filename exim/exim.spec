@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
 Version:      4.20
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_fsl  yes
@@ -156,7 +156,7 @@ Conflicts:    sendmail, postfix, ssmtp
       ln -s ../bin/exim sendmail
       ln -s ../bin/exim mailq
       ln -s ../bin/exim rmail
-    )
+    ) || exit $?
 
     ( echo "#!/bin/sh"
       echo "%{l_prefix}/sbin/sendmail -bi"

@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_fsl       yes
@@ -129,7 +129,7 @@ Conflicts:    sendmail, ssmtp, exim
     %patch0 -p0
 
     #   apply pflogsumm patch
-    (cd pflogsumm-%{V_pflogsumm} && %{l_patch} -p0 <%{PATCH1})
+    ( cd pflogsumm-%{V_pflogsumm} && %{l_patch} -p0 <%{PATCH1} ) || exit $?
 
     #   apply WHOSON patch
 %if "%{with_whoson}" == "yes"
@@ -241,7 +241,8 @@ Conflicts:    sendmail, ssmtp, exim
                  relocated sample-* transport virtual \
                  main.cf master.cf main.cf.default; do
           mv $cfg sample/
-      done )
+      done
+    ) || exit $?
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
@@ -254,7 +255,8 @@ Conflicts:    sendmail, ssmtp, exim
           flush incoming private saved
       %{l_shtool} mkdir -f -p -m 730 maildrop
       %{l_shtool} mkdir -f -p -m 710 public
-      %{l_shtool} mkdir -f -p -m 755 log pid )
+      %{l_shtool} mkdir -f -p -m 755 log pid
+    ) || exit $?
 
     #   install addons
     ( cd pflogsumm-%{V_pflogsumm}
@@ -262,7 +264,8 @@ Conflicts:    sendmail, ssmtp, exim
           -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
           pflogsumm.pl $RPM_BUILD_ROOT%{l_prefix}/sbin/pflogsumm
       %{l_shtool} install -c -m 644 \
-          pflogsumm.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/ )
+          pflogsumm.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    ) || exit $?
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -272,7 +275,8 @@ Conflicts:    sendmail, ssmtp, exim
 
     #   adjust installation to avoid file name conflicts
     ( cd $RPM_BUILD_ROOT%{l_prefix}/man/man8
-      mv master.8 postfix_master.8 )
+      mv master.8 postfix_master.8
+    ) || exit $?
 
     #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
@@ -325,7 +329,7 @@ Conflicts:    sendmail, ssmtp, exim
     %{l_rc} postfix stop 2>/dev/null
     rm -f $RPM_INSTALL_PREFIX/var/postfix/log/postfix.log* >/dev/null 2>&1 || true
     #   remove generated configuration files
-    (cd $RPM_INSTALL_PREFIX/etc/postfix/; %{l_make} clean >/dev/null 2>&1 || true)
+    ( cd $RPM_INSTALL_PREFIX/etc/postfix/; %{l_make} clean >/dev/null 2>&1 || true ) || true
     #   remove generated run-time files and directories
     rm -rf $RPM_INSTALL_PREFIX/etc/postfix/prng_exch
     rm -rf $RPM_INSTALL_PREFIX/var/postfix/pid/*

@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20030614
+Release:      20030723
 
 #   package options
 %option       with_x11  no
@@ -79,13 +79,13 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/texmf
     %{l_gzip} -d -c %{SOURCE tetex-texmf-%{V_texmf}.tar.gz} |\
-        (umask 0 && cd $RPM_BUILD_ROOT%{l_prefix}/share/texmf && %{l_tar} xf -)
+        ( umask 0 && cd $RPM_BUILD_ROOT%{l_prefix}/share/texmf && %{l_tar} xf - ) || exit $?
 
     #   add XMLTeX (XML parsing via TeX)
     ( cd $RPM_BUILD_ROOT%{l_prefix}/share/texmf/tex
       %{l_prefix}/bin/unzip -x %{SOURCE base.zip}
       mv base xmltex
-    )
+    ) || exit $?
     ( echo ""
       echo "# XMLTeX (XML parsing via TeX) [does not work as expected here]"
       echo "# xmltex    latex    language.dat xmltex.ini"
@@ -126,7 +126,7 @@ AutoReqProv:  no
       %{l_prefix}/bin/unzip -x %{SOURCE passivetex.zip}
       rm -f ChangeLog Makefile README.passivetex send
       rm -rf test
-    )
+    ) || exit $?
 
     #   minor fixes to the teTeX sources
     %{l_shtool} subst -e "s;\|O_SYNC;;g" libs/libwww/HTMemLog.c
@@ -172,7 +172,7 @@ AutoReqProv:  no
           `find . -type f -print`
       eval "make all"
       %{l_shtool} subst -e 's;readlink;tetex-readlink;g' mktexlsr
-    )
+    ) || exit $?
 
     #   build the sources
     #   (we cannot use %{l_make}, because teTeX dislikes absolute paths
@@ -204,8 +204,8 @@ AutoReqProv:  no
       ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
         ln -s tex xmltex
         ln -s pdftex pdfxmltex
-      )
-    )
+      ) || exit $?
+    ) || exit $?
 
     #   create dynamically generated font directory
     %{l_shtool} mkdir -f -p -m 755 \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      BSD
 Version:      1.4.9
-Release:      20030323
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://space.mit.edu/pub/davis/slang/v1.4/slang-%{version}.tar.bz2
@@ -67,7 +67,8 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     ( cd src
-      %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix} )
+      %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
+    ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

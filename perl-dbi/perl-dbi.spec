@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030704
-Release:      20030704
+Version:      20030723
+Release:      20030723
 
 #   package options
 %option       with_dbd_mysql   no
@@ -130,7 +130,7 @@ AutoReqProv:  no
     ( cd DBD-mysql-%{V_dbd_mysql}
       #   (determines MySQL header/lib paths via mysql_config in $PATH)
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 %endif
 
 %if "%{with_dbd_pg}" == "yes"
@@ -140,7 +140,7 @@ AutoReqProv:  no
       POSTGRES_HOME=%{l_prefix}
       export POSTGRES_HOME
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 %endif
 
 %if "%{with_dbd_oracle}" == "yes"
@@ -149,7 +149,7 @@ AutoReqProv:  no
       ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
       export ORACLE_HOME
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 %endif
 
 %if "%{with_dbd_odbc}" == "yes"
@@ -159,7 +159,7 @@ AutoReqProv:  no
       DBROOT=
       export ODBCHOME DBROOT
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 %endif
 
     #   perform common epilog operations

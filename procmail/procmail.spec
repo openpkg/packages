@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      3.22
-Release:      20030721
+Release:      20030723
 
 #   package options
 %option       with_fsl  yes
@@ -98,7 +98,7 @@ AutoReqProv:  no
       done
       echo "$dirlist" |\
       %{l_make} %{l_mflags} autoconf.h CC="%{l_cc}" CFLAGS="%{l_cflags -O}"
-    )
+    ) || exit $?
     %{l_shtool} subst \
         -e 's;\(#define.*SENDMAIL[^"]*"\)[^"]*\(".*\);\1%{l_prefix}/sbin/sendmail\2;' \
         autoconf.h

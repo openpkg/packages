@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_release}
-Release:      20030604
+Release:      20030723
 
 #   package options
 %option       with_beta  yes
@@ -71,7 +71,7 @@ AutoReqProv:  no
     %setup1 -q -T -D -a 1
     ( cd bison-%{V_beta}
       %patch -p0
-    )
+    ) || exit $?
 %endif
 
 %build
@@ -82,7 +82,7 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix}
       %{l_make} -f Makefile %{l_mflags}
-    )
+    ) || exit $?
 %if "%{with_beta}" == "yes"
     ( cd bison-%{V_beta}
       CC="%{l_cc}" \
@@ -91,7 +91,7 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix}
       %{l_make} -f Makefile %{l_mflags}
-    )
+    ) || exit $?
 %endif
 
 %install
@@ -103,11 +103,11 @@ AutoReqProv:  no
          $RPM_BUILD_ROOT%{l_prefix}/bin/bison-beta
       mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison.1 \
          $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison-beta.1
-    )
+    ) || exit $?
 %endif
     ( cd bison-%{V_release}
       %{l_make} -f Makefile %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    )
+    ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias

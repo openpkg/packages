@@ -33,7 +33,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      GPL
 Version:      0.95
-Release:      20030710
+Release:      20030723
 
 #   list of sources
 Source0:      http://ipaudit.sourceforge.net/download/ipaudit-%{version}.tgz
@@ -88,13 +88,13 @@ AutoReqProv:  no
             %{l_shtool} install -c -m 755 \
                 $i $RPM_BUILD_ROOT%{l_prefix}/bin/
         done
-    )
+    ) || exit $?
     (   cd man/man1
         for i in ipaudit ipstrings total; do
             %{l_shtool} install -c -m 644 \
                 $i.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
         done
-    )
+    ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

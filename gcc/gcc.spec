@@ -39,7 +39,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_full}
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_cxx       yes
@@ -191,7 +191,8 @@ Provides:     gcc = %{version}-%{release}
 
     #   perform the standard installation procedure
     ( cd obj
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT )
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
 
     #   cleanup installation tree
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.a \
@@ -237,15 +238,18 @@ Provides:     gcc = %{version}-%{release}
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
       for file in *; do
           mv ${file} ${file}%{V_comp}
-      done )
+      done
+    ) || exit $?
     ( cd $RPM_BUILD_ROOT%{l_prefix}/info
       for file in *; do
           mv ${file} `echo ${file} | sed -e 's;^\([^.]*\)\(\..*\)$;\1%{V_comp}\2;'`
-      done )
+      done
+    ) || exit $?
     ( cd $RPM_BUILD_ROOT%{l_prefix}/man/man1
       for file in *; do
           mv ${file} `echo ${file} | sed -e 's;^\([^.]*\)\(\..*\)$;\1%{V_comp}\2;'`
-      done )
+      done
+    ) || exit $?
 %endif
 
     #   determine installation file list

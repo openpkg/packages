@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030616
-Release:      20030616
+Version:      20030723
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/BerkeleyDB/BerkeleyDB-%{V_berkeleydb}.tar.gz
@@ -76,7 +76,7 @@ AutoReqProv:  no
         echo "LIB = %{l_prefix}/lib"
       ) >config.in
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 
     #   build DB_File
     ( cd DB_File-%{V_db_file}
@@ -87,12 +87,12 @@ AutoReqProv:  no
       ) >config.in
       %{l_shtool} subst -e "s;INSTALLDIRS => .perl.,;;" Makefile.PL
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 
     #   build DB_File::Lock
     ( cd DB_File-Lock-%{V_db_file_lock}
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog

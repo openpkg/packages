@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      97
-Release:      20030113
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.first.gmd.de/gentle/gentle-%{version}.tar.gz
@@ -64,9 +64,9 @@ AutoReqProv:  no
     %{l_shtool} subst -e 's;cc;%{l_cc} %{l_cflags -O};' reflex/build
 
 %build
-    ( cd gentle && ./build )
-    ( cd lib    && ./build )
-    ( cd reflex && ./build )
+    ( cd gentle && ./build ) || exit $?
+    ( cd lib    && ./build ) || exit $?
+    ( cd reflex && ./build ) || exit $?
     ar cr libgentle.a gentle/grts.o lib/*.o
 
 %install

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.6.1
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -102,7 +102,7 @@ Conflicts:    perl < %{version}, perl > %{version}
       echo *.h sys/*.h |\
       xargs $RPM_BUILD_ROOT%{l_prefix}/bin/perl \
           $RPM_BUILD_ROOT%{l_prefix}/bin/h2ph -h -d $installarchlib
-    )
+    ) || exit $?
 
     #   post-adjustments to installation tree
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/perl%{version}

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      3.5.7
-Release:      20030715
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.remotesensing.org/pub/libtiff/tiff-v%{version}.tar.gz
@@ -78,31 +78,31 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/include/tiff \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man3
-    (cd libtiff && %{l_tar} cf - libtiff.*) |\
-    (cd $RPM_BUILD_ROOT%{l_prefix}/lib && %{l_tar} xf -)
-    (cd libtiff && %{l_tar} cf - *.h) |\
-    (cd $RPM_BUILD_ROOT%{l_prefix}/include/tiff && %{l_tar} xf -)
-    (cd tools
-     for tool in *; do
-         if [ -x $tool ]; then
-             echo $tool
-         fi
-     done
-    ) | (cd tools && xargs %{l_tar} cf -) |\
-    (cd $RPM_BUILD_ROOT%{l_prefix}/bin && %{l_tar} xf -)
-    (cd man/apps && %{l_tar} cf - *.1) |\
-    (cd $RPM_BUILD_ROOT%{l_prefix}/man/man1 && %{l_tar} xf -)
-    (cd man/lib
-     for manpage in *.3t; do
-         base=`echo $manpage | sed -e 's;\.3t$;;'`
-         mv $base.3t $base.3
-         echo $base.3
-     done
-    ) | (cd man/lib && xargs %{l_tar} cf -) |\
-    (cd $RPM_BUILD_ROOT%{l_prefix}/man/man3 && %{l_tar} xf -)
-    (cd $RPM_BUILD_ROOT%{l_prefix}/lib
-        rm -f libtiff.so* libtiff.def 2>&1 || true
-    )
+    ( cd libtiff && %{l_tar} cf - libtiff.*) |\
+        ( cd $RPM_BUILD_ROOT%{l_prefix}/lib && %{l_tar} xf - ) || exit $?
+    ( cd libtiff && %{l_tar} cf - *.h) |\
+        ( cd $RPM_BUILD_ROOT%{l_prefix}/include/tiff && %{l_tar} xf - ) || exit $?
+    ( cd tools
+      for tool in *; do
+          if [ -x $tool ]; then
+              echo $tool
+          fi
+      done
+    ) | (cd tools && xargs %{l_tar} cf - ) |\
+        ( cd $RPM_BUILD_ROOT%{l_prefix}/bin && %{l_tar} xf - ) || exit $?
+    ( cd man/apps && %{l_tar} cf - *.1) |\
+        ( cd $RPM_BUILD_ROOT%{l_prefix}/man/man1 && %{l_tar} xf -) || exit $?
+    ( cd man/lib
+      for manpage in *.3t; do
+          base=`echo $manpage | sed -e 's;\.3t$;;'`
+          mv $base.3t $base.3
+          echo $base.3
+      done
+    ) | ( cd man/lib && xargs %{l_tar} cf - ) |\
+        (cd $RPM_BUILD_ROOT%{l_prefix}/man/man3 && %{l_tar} xf -) || exit $?
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib
+      rm -f libtiff.so* libtiff.def 2>&1 || true
+    ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      0.8
-Release:      20030122
+Release:      20030723
 
 #   list of sources
 Source0:      http://accent.compilertools.net/accent-%{version}.tar.gz
@@ -58,8 +58,8 @@ AutoReqProv:  no
     %{l_shtool} subst -e 's;CC=.*;CC="%{l_cc} %{l_cflags -O} -c";' art/build
 
 %build
-    ( cd accent && ./build )
-    ( cd art    && ./build )
+    ( cd accent && ./build ) || exit $?
+    ( cd art    && ./build ) || exit $?
     ar cr libaccent.a art/art.o
 
 %install

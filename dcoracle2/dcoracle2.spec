@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Open Source
 Version:      1.2
-Release:      20030707
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.zope.org/Members/matt/dco2/DCOracle2-%{version}.tgz
@@ -61,7 +61,7 @@ AutoReqProv:  no
     ( ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
       export ORACLE_HOME
       MAKE="%{l_make}" %{l_make} %{l_mflags -O} DCOracle2/dco2.so
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -70,7 +70,7 @@ AutoReqProv:  no
     ( ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
       export ORACLE_HOME
       %{l_prefix}/bin/python setup.py install --root=$RPM_BUILD_ROOT
-    )
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030707
-Release:      20030707
+Version:      20030723
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
@@ -117,7 +117,7 @@ AutoReqProv:  no
       %{l_prefix}/bin/perl-openpkg install \
           --includedir=%{l_prefix}/include/readline \
           --libdir=%{l_prefix}/lib
-    )
+    ) || exit $?
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog

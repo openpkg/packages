@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030710
-Release:      20030710
+Version:      20030723
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz
@@ -106,7 +106,7 @@ AutoReqProv:  no
       GD_INC="%{l_cppflags freetype2 .}" \
       GD_LIBS="%{l_ldflags} -lfreetype" \
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 
     #   build and install individual modules
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}

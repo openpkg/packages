@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Communication
 License:      GPL
 Version:      1.07
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
           -e 's;chown;true;g' \
           -e 's;chgrp;true;g' \
           `find . -name Makefile.in -print`
-    )
+    ) || exit $?
 
 %build
     ( cd uucp-%{version}
@@ -78,13 +78,13 @@ AutoReqProv:  no
           --with-oldconfigdir=%{l_prefix}/etc/uucp \
           --with-user=%{l_musr}
       %{l_make} %{l_mflags}
-    )
+    ) || exit $?
     ( cd uucpd
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure
       %{l_make} %{l_mflags}
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -101,7 +101,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/uucp/log
     ( cd uucp-%{version}
       %{l_make} %{l_mflags} install install-info AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    )
+    ) || exit $?
     %{l_shtool} install -c -s -m 755 \
         uucpd/uucpd $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 640 %{l_value -s -a} \

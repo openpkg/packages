@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      LGPL
 Version:      2.0.2
-Release:      20030721
+Release:      20030723
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
@@ -124,7 +124,7 @@ AutoReqProv:  no
       %{l_gzip} -9 fonts/vga.pcf
       x11_bindir=`%{l_prefix}/etc/rc --query x11_bindir`
       $x11_bindir/mkfontdir fonts
-    )
+    ) || exit $?
 
     #   provide executable wrapper which finds the VGA font
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

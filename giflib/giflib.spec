@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      LGPL
 Version:      4.1.0
-Release:      20020405
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://prtr-13.ucsc.edu/pub/libungif/giflib-%{version}.tar.gz
@@ -73,7 +73,7 @@ AutoReqProv:  no
           --without-x \
           --disable-shared
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
     ( cd libungif-%{version}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
@@ -82,16 +82,16 @@ AutoReqProv:  no
           --without-x \
           --disable-shared
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
     ( cd giflib-%{version}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    )
+    ) || exit $?
     ( cd libungif-%{version}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    )
+    ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

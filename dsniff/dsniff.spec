@@ -49,7 +49,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD-style
 Version:      %{V_dsniff}
-Release:      20030707
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.monkey.org/~dugsong/dsniff/dsniff-%{V_dsniff}.tar.gz
@@ -90,7 +90,7 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
     ( cd libnids-%{V_libnids}
       PATH="`pwd`/../Libnet-%{V_libnet}:$PATH"
       define="LIBNET_LIL_ENDIAN"
@@ -104,7 +104,7 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O}"
     CFLAGS="$CFLAGS -I`pwd`/Libnet-%{V_libnet}/include"

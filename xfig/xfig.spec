@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20030717
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/xfig.%{version}.code_only.tar.gz
@@ -114,7 +114,7 @@ AutoReqProv:  no
           -e 's;^\(#include \)"Fig"$;\1"Fig-classic";' \
           Fig-color Fig
       rm -f Fig-color
-    )
+    ) || exit $?
 
     #   generate file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \

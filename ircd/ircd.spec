@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD
 Version:      2.10.3p3
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_fsl  yes
@@ -93,7 +93,7 @@ AutoReqProv:  no
           ircd_conf_dir=%{l_prefix}/etc/ircd \
           ircd_var_dir=%{l_prefix}/var/ircd \
           ircd_log_dir=%{l_prefix}/var/ircd
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -106,7 +106,7 @@ AutoReqProv:  no
           ircd_conf_dir=$RPM_BUILD_ROOT%{l_prefix}/etc/ircd \
           ircd_var_dir=$RPM_BUILD_ROOT%{l_prefix}/var/ircd \
           ircd_log_dir=$RPM_BUILD_ROOT%{l_prefix}/var/ircd
-    )
+    ) || exit $?
     mv $RPM_BUILD_ROOT%{l_prefix}/sbin/chkconf \
        $RPM_BUILD_ROOT%{l_prefix}/sbin/ircd-chkconf
     mv $RPM_BUILD_ROOT%{l_prefix}/etc/ircd/example.conf \

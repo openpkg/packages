@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
 Version:      %{V_mozilla}
-Release:      20030717
+Release:      20030723
 
 #   package options
 %option       with_mailnews   no
@@ -188,7 +188,7 @@ AutoReqProv:  no
 
       #   workaround run-time startup problems
       mkdir .autoreg
-    )
+    ) || exit $?
 
     #   generate manual page for startup convinience wrapper
     %{l_prefix}/bin/pod2man \
@@ -206,8 +206,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
 
     #   move files into temporary installation tree
-    (cd dist/bin && %{l_tar} -chf - . ) |\
-        (cd $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla && %{l_tar} -xf -)
+    ( cd dist/bin && %{l_tar} -chf - . ) |\
+        ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla && %{l_tar} -xf - ) || exit $?
 
     #   add startup convinience wrapper
     %{l_shtool} install -c -m 755 %{l_value -s -a} \

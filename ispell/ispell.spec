@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      BSD
 Version:      %{V_ispell}
-Release:      20030716
+Release:      20030723
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz
@@ -66,7 +66,9 @@ AutoReqProv:  no
     %patch -p0
     %{l_gzip} -d -c %{SOURCE words.gz} >$RPM_BUILD_DIR/words
     mkdir hk-deutsch
-    (cd hk-deutsch; %{l_gzip} -d -c %{SOURCE hk-deutsch.tar.gz} | %{l_tar} xf -)
+    ( cd hk-deutsch
+      %{l_gzip} -d -c %{SOURCE hk-deutsch.tar.gz} | %{l_tar} xf -
+    ) || exit $?
     %{l_bzip2} -d -c %{SOURCE igerman98-%{V_igerman98}.tar.bz2} | %{l_tar} xf -
 
 %build
@@ -105,13 +107,13 @@ AutoReqProv:  no
           alphabeta.txt roemisch.txt zusammen.txt | \
           sort -u >all.words
       ../buildhash all.words deutsch.aff deutsch.hash
-    )
+    ) || exit $?
     ( cd igerman98-%{V_igerman98}
       %{l_shtool} subst -e 's;munchlist;../munchlist;g' Makefile
       %{l_make} %{l_mflags} \
           UNSQ=cat BUILDHASH=`pwd`/../buildhash \
           german.hash 2>/dev/null
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -138,13 +140,13 @@ AutoReqProv:  no
           deutsch.aff $RPM_BUILD_ROOT%{l_prefix}/share/ispell/deutsch-old.aff
       %{l_shtool} install -c -m 644 \
           deutsch.hash $RPM_BUILD_ROOT%{l_prefix}/share/ispell/deutsch-old.hash
-    )
+    ) || exit $?
     ( cd igerman98-%{V_igerman98}
       %{l_shtool} install -c -m 644 \
           german.aff $RPM_BUILD_ROOT%{l_prefix}/share/ispell/deutsch.aff
       %{l_shtool} install -c -m 644 \
           german.hash $RPM_BUILD_ROOT%{l_prefix}/share/ispell/deutsch.hash
-    )
+    ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

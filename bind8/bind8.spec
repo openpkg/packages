@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      GPL
 Version:      8.4.1
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
@@ -96,7 +96,7 @@ Conflicts:    bind
     ( cd src
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT INSTALL_LIB=""
       strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    )
+    ) || exit $?
 
     #   strip down installation
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/mkservdb
@@ -114,7 +114,7 @@ Conflicts:    bind
           %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man$i
           %{l_shtool} install -c *.$i $RPM_BUILD_ROOT%{l_prefix}/man/man$i/
       done
-    )
+    ) || exit $?
 
     #   remove superfluous manual pages
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/mkdep.1

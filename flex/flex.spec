@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20030402
+Release:      20030723
 
 #   package options
 %option       with_beta  yes
@@ -78,7 +78,7 @@ AutoReqProv:  no
       ./configure \
           --prefix=$RPM_BUILD_ROOT%{l_prefix}
       %{l_make} %{l_mflags}
-    )
+    ) || exit $?
 %if "%{with_beta}" == "yes"
     ( cd flex-%{V_beta}
       CC="%{l_cc}" \
@@ -87,7 +87,7 @@ AutoReqProv:  no
           --prefix=%{l_prefix} \
           --disable-nls
       %{l_make} %{l_mflags}
-    )
+    ) || exit $?
 %endif
 
 %install
@@ -103,12 +103,12 @@ AutoReqProv:  no
          $RPM_BUILD_ROOT%{l_prefix}/lib/libfl-beta.a
       mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/flex.1 \
          $RPM_BUILD_ROOT%{l_prefix}/man/man1/flex-beta.1
-    )
+    ) || exit $?
 %endif
     ( cd flex-%{V_release_maj}
       %{l_make} %{l_mflags} install
       rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/flex++
-    )
+    ) || exit $?
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

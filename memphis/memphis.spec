@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      GPL
 Version:      1.6
-Release:      20020822
+Release:      20030723
 
 #   list of sources
 Source0:      http://memphis.compilertools.net/memphis-%{version}.tar.gz
@@ -61,8 +61,8 @@ AutoReqProv:  no
     %{l_shtool} subst -e 's;gcc;%{l_cc} %{l_cflags -O};' mrts/build
 
 %build
-    ( cd memphis && ./build )
-    ( cd mrts    && ./build )
+    ( cd memphis && ./build ) || exit $?
+    ( cd mrts    && ./build ) || exit $?
     ar cr libmemphis.a mrts/mrts.o
 
 %install

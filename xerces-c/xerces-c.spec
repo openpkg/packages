@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_pth           no
@@ -95,12 +95,13 @@ AutoReqProv:  no
 %if "%{with_threads}" == "yes"
       os="freebsd"
       pt="pthread"
-      case "%{l_target}" in
 %if "%{with_pth}" == "yes"
-          *-freebsd*)    os=freebsd; pt=pth     ;;
+      bsdpt=pth
 %else
-          *-freebsd*)    os=freebsd; pt=pthread ;;
+      bsdpt=pthread
 %endif
+      case "%{l_target}" in
+          *-freebsd*)    os=freebsd; pt=$bsdpt  ;;
           *-linux*)      os=linux;   pt=pthread ;;
           *-solaris*)    os=solaris; pt=pthread ;;
           *-irix*)       os=irix;    pt=sproc   ;;
@@ -119,7 +120,7 @@ AutoReqProv:  no
           *-hpux-10.*)   os=hp-10   ;;
           *-hpux-11.*)   os=hp-11   ;;
           *-aix*)        os=aix     ;;
-      esac ;
+      esac
 %endif
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \

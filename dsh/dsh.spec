@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Shell
 License:      GPL
 Version:      %{V_dsh}
-Release:      20030717
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.netfort.gr.jp/~dancer/software/downloads/dsh-%{V_dsh}.tar.gz
@@ -74,7 +74,7 @@ AutoReqProv:  no
       %{l_shtool} subst -e 's;ssize_t;int;g' -- libdshconfig.c
       %{l_make} %{l_mflags -O}
       rm -f .libs/*.la*
-    )
+    ) || exit $?
 
     #   build dsh
     %{l_shtool} subst \

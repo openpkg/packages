@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      GPL
 Version:      4.6.6
-Release:      20030620
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.linux.it/~md/software/whois_%{version}.tar.gz
@@ -57,10 +57,16 @@ AutoReqProv:  no
 
     ldflags=""
     case "%{l_target}" in
-        *-solaris* ) ldflags="-lnsl -lsocket" ;;
-        *-freebsd* ) %{l_shtool} subst -e "s;# define HAVE_GETOPT_LONG;/* # define HAVE_GETOPT_LONG */;" \
-                                       -e "s;# define ENABLE_NLS;/* # define ENABLE_NLS */;" \
-                                       -e "s;# define LOCALEDIR "/usr/local/share/locale";/* # define LOCALEDIR "/usr/local/share/locale"*/;" config.h
+        *-solaris* )
+            ldflags="-lnsl -lsocket"
+            ;;
+        *-freebsd* )
+            %{l_shtool} subst \
+                -e "s;# define HAVE_GETOPT_LONG;/* # define HAVE_GETOPT_LONG */;" \
+                -e "s;# define ENABLE_NLS;/* # define ENABLE_NLS */;" \
+                -e "s;# define LOCALEDIR "/usr/local/share/locale";/* # define LOCALEDIR "/usr/local/share/locale"*/;" \
+                config.h
+            ;;
     esac
 
     %{l_make} %{l_mflags} \

@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030709
-Release:      20030709
+Version:      20030723
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Zlib-%{V_compress_zlib}.tar.gz
@@ -83,24 +83,24 @@ AutoReqProv:  no
           -e 's;^\(INCLUDE[^=]*\)=.*;\1= %{l_prefix}/include;' \
           config.in
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
     ( cd Compress-LZO-%{V_compress_lzo}
       %{l_shtool} subst \
           -e 's:^#\($LZO_INCLUDE[^=]*\)=.*:\1= "%{l_cppflags lzo}";:' \
           -e 's:^#\($LZO_LIB[^=]*\)=.*:\1= "%{l_ldflags}";:' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
     ( cd Compress-Bzip2-%{V_compress_bzip2}
       %{l_shtool} subst \
           -e 's:^#\($Bzip2_INCLUDE[^=]*\)=.*:\1= "%{l_cppflags}";:' \
           -e 's:^#\($Bzip2_LIB[^=]*\)=.*:\1= "%{l_ldflags}";:' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
     ( cd IO-Zlib-%{V_io_zlib}
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog

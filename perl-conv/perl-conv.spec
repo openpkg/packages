@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030721
-Release:      20030721
+Version:      20030723
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
@@ -103,7 +103,7 @@ AutoReqProv:  no
           -e 's;\./configure;./configure --cache-file=./config.cache;' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE6}
 

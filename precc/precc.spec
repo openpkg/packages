@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      Open Source
 Version:      2.51e
-Release:      20030706
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
@@ -66,7 +66,7 @@ AutoReqProv:  no
       ./configure \
             --prefix=$RPM_BUILD_ROOT%{l_prefix}
       %{l_make} %{l_mflags -O} binary library
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -81,7 +81,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} \
            install-bin install-lib \
            install-inc install-doc
-    )
+    ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     mv $RPM_BUILD_ROOT%{l_prefix}/include/*.h \
        $RPM_BUILD_ROOT%{l_prefix}/include/precc/

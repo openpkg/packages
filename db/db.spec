@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20030605
+Release:      20030723
 
 #   package options
 %option       with_compat no
@@ -101,7 +101,7 @@ AutoReqProv:  no
     ( cd build_unix
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix} \
-    )
+    ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/docs
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 %if "%{with_compat}" == "no"

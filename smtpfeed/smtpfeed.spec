@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      1.18
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_fsl yes
@@ -79,7 +79,7 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
 
     #   build smtpfeed daemon
     ( cd smtpfeedd
@@ -88,7 +88,7 @@ AutoReqProv:  no
       LIBS="%{l_fsl_libs}" \
       ./configure
       %{l_make} %{l_mflags}
-    )
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -104,7 +104,7 @@ AutoReqProv:  no
           smtpfeed.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
       %{l_shtool} install -c -m 644 \
           /dev/null $RPM_BUILD_ROOT%{l_prefix}/var/smtpfeed/smtpfeed.log
-    )
+    ) || exit $?
     %{l_shtool} install -c -s -m 755 \
         smtpfeedd/smtpfeedd $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \

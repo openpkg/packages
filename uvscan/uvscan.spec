@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_datfiles}
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.nai.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
@@ -75,10 +75,10 @@ AutoReqProv:  no
     esac
     ( mkdir engine; cd engine
       %{l_gzip} -d -c $engine | %{l_tar} xf -
-    )
+    ) || exit $?
     ( mkdir datfiles; cd datfiles;
       %{l_tar} xf %{SOURCE0}
-    )
+    ) || exit $?
 
 %build
 
@@ -92,7 +92,7 @@ AutoReqProv:  no
     ( cd engine
       (echo "n"; echo "n"; echo "n"; echo "n"; echo "n") |\
       ./install-uvscan $RPM_BUILD_ROOT%{l_prefix}/libexec/uvscan/
-    )
+    ) || exit $?
     rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/uvscan/uninstall-uvscan
     mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/uvscan/uvscan.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/uvscan.1

@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      Commercial/Free-Trail
 Version:      %{V_full}
-Release:      20030722
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.sophos.com/downloads/ide/%{V_short}_ides.zip
@@ -75,7 +75,7 @@ AutoReqProv:  no
     %{l_gzip} -d -c $engine | %{l_tar} xf -
     ( mkdir ides; cd ides;
       %{l_prefix}/bin/unzip -x %{SOURCE0}
-    )
+    ) || exit $?
 
 %build
     #   no-op
@@ -96,7 +96,7 @@ AutoReqProv:  no
           -m $RPM_BUILD_ROOT%{l_prefix}/man \
           -s $RPM_BUILD_ROOT%{l_prefix}/share/sav \
           -ni -nssi -nrm
-    )
+    ) || exit $?
     for ide in ides/*.ide; do
         %{l_shtool} install -c -m 644 \
            $ide $RPM_BUILD_ROOT%{l_prefix}/share/sav/

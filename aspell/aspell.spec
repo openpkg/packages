@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20030708
+Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/aspell/aspell-%{V_aspell}.tar.gz
@@ -70,21 +70,22 @@ AutoReqProv:  no
     %setup2 -q -T -D -a 2
 
 %build
+    #   configure GNU aspell
+    cd aspell-%{V_aspell}
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
+    CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/aspell \
+        --enable-curses-include=%{l_prefix}/include \
+        --enable-curses="%{l_ldflags} -lncurses" \
+        --disable-shared
+
     #   build GNU aspell
-    ( cd aspell-%{V_aspell}
-      CC="%{l_cc}" \
-      CXX="%{l_cxx}" \
-      CFLAGS="%{l_cflags -O}" \
-      CXXFLAGS="%{l_cxxflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --sysconfdir=%{l_prefix}/etc/aspell \
-          --enable-curses-include=%{l_prefix}/include \
-          --enable-curses="%{l_ldflags} -lncurses" \
-          --disable-shared
-      %{l_make} %{l_mflags -O}
-    )
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -99,7 +100,7 @@ AutoReqProv:  no
       strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
       %{l_shtool} mkdir -f -p -m 755 \
           $RPM_BUILD_ROOT%{l_prefix}/lib/aspell
-    )
+    ) || exit $?
 
     #   prepare dictionary installation
     ( echo "ASPELL = $RPM_BUILD_ROOT%{l_prefix}/bin/aspell"
@@ -116,13 +117,13 @@ AutoReqProv:  no
     ( cd aspell-en-%{V_aspell_en}
       cat ../Makefile.head Makefile.pre >Makefile
       %{l_make} %{l_mflags} install
-    )
+    ) || exit $?
 
     #   install GNU aspell German (DE) dictionary
     ( cd aspell-de-%{V_aspell_de}
       cat ../Makefile.head Makefile.pre >Makefile
       %{l_make} %{l_mflags} install
-    )
+    ) || exit $?
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

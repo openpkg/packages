@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      1.7.9
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_fsl  yes
@@ -64,8 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c samhain-%{version}
-    %{l_gzip} -d -c samhain-%{version}.tar.gz |\
-    %{l_tar} xf -
+    %{l_gzip} -d -c samhain-%{version}.tar.gz | %{l_tar} xf -
 
 %build
     cd samhain-%{version}
@@ -101,7 +100,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} \
           install-program install-man install-data \
           DESTDIR=$RPM_BUILD_ROOT
-    )
+    ) || exit $?
     chmod -R a+r $RPM_BUILD_ROOT%{l_prefix}/man
     case "%{l_target}" in
         *-freebsd* ) rc="samhainrc.freebsd" ;;

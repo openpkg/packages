@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030721
-Release:      20030721
+Version:      20030723
+Release:      20030723
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
@@ -77,7 +77,9 @@ AutoReqProv:  no
     %setup3 -q -T -D -a 3
     %setup4 -q -T -D -a 4
     %setup5 -q -T -D -a 5
-    (cd Curses-UI-%{V_curses_ui} && %{l_patch} -p0 <%{PATCH perl-curses.patch})
+    ( cd Curses-UI-%{V_curses_ui} &&\
+      %{l_patch} -p0 <%{PATCH perl-curses.patch}
+    ) || exit $?
 
 %build
 
@@ -101,7 +103,7 @@ AutoReqProv:  no
           -e 's:my $libs;:my $libs = "%{l_ldflags} -lpanel -lmenu -lform -lncurses";:' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install PANELS MENUS FORMS
-    )
+    ) || exit $?
 
     #   build Curses::UI
     %{l_prefix}/bin/perl-openpkg install -d Curses-UI-%{V_curses_ui}
@@ -123,7 +125,7 @@ AutoReqProv:  no
           -e 's;-I/usr/local/include/cdk;%{l_cppflags cdk};' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install
-    )
+    ) || exit $?
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
