@@ -1,0 +1,103 @@
+--- kdesktop/init.cc.orig	Fri Oct 12 15:11:13 2001
++++ kdesktop/init.cc	Thu Jul 18 06:48:59 2002
+@@ -80,6 +80,9 @@
+      QFile::encodeName(locate("data", QString("kdesktop/") + fileName)).data(),
+      QFile::encodeName(dir).data() );
+     system( cmd );
++    cmd.sprintf( "chmod 644 %s/.directory", 
++		 QFile::encodeName(dir).data() );
++    system( cmd );
+   }
+ }
+ 
+@@ -106,6 +109,9 @@
+ 	cmd += "' '";
+ 	cmd += QFile::encodeName(desktopPath + desk.readName());
+ 	cmd += "'";
++	system( cmd );
++	cmd.sprintf("chmod 644 '%s'",
++		    QFile::encodeName(desktopPath + desk.readName()).data());
+ 	system( cmd );
+     }
+ }
+--- kdm/backend/xdmcp.c.orig	Wed May  8 14:21:31 2002
++++ kdm/backend/xdmcp.c	Wed Jun 26 20:14:02 2002
+@@ -1012,7 +1012,7 @@
+ 
+     sprintf (buf, "Session %ld failed for display %.260s: %s",
+ 	     (long) sessionID, name, reason);
+-    Debug ("send_failed(%\"s)\n", buf);
++    Debug ("send_failed(\"%s\")\n", buf);
+     status.length = strlen (buf);
+     status.data = (CARD8Ptr) buf;
+     header.version = XDM_PROTOCOL_VERSION;
+--- kioslave/fish/fish.cpp.orig
++++ kioslave/fish/fish.cpp  
+@@ -302,5 +302,5 @@
+ void fishProtocol::openConnection() {
+ static int open_pty_pair(int fd[2])
+ {
+-#if defined(HAVE_TERMIOS_H) && defined(HAVE_GRANTPT)
++#if defined(HAVE_TERMIOS_H) && defined(HAVE_GRANTPT) && !defined (HAVE_OPENPTY)
+ /** with kind regards to The GNU C Library
+ Reference Manual for Version 2.2.x of the GNU C Library */
+--- kcontrol/konqhtml/nsconfigwidget.ui.orig	2003-05-07 13:44:03.000000000 +0200
++++ kcontrol/konqhtml/nsconfigwidget.ui	2003-08-18 15:23:17.000000000 +0200
+@@ -2,6 +2,8 @@
+ <class>NSConfigWidget</class>
+ <author>Stefan Schimanski &lt;1Stein@gmx.de&gt;</author>
+ <include location="global">klocale.h</include>
++<include location="global">kurlrequester.h</include>
++<include location="global">klistbox.h</include>
+ <widget>
+     <class>QWidget</class>
+     <property stdset="1">
+--- kicker/applets/clock/conf.ui.orig	2002-08-13 10:05:16.000000000 +0200
++++ kicker/applets/clock/conf.ui	2003-08-18 15:24:39.000000000 +0200
+@@ -1695,6 +1695,9 @@
+ </tabstops>
+ <includes>
+     <include location="global" impldecl="in declaration">klocale.h</include>
++    <include location="global" impldecl="in declaration">kurlrequester.h</include>
++    <include location="global" impldecl="in declaration">klistview.h</include>
++    <include location="global" impldecl="in declaration">kcolorbutton.h</include>
+ </includes>
+ <layoutdefaults spacing="6" margin="11"/>
+ </UI>
+--- kpersonalizer/keyecandypagedlg.ui.orig	2003-05-07 13:44:16.000000000 +0200
++++ kpersonalizer/keyecandypagedlg.ui	2003-08-18 15:25:27.000000000 +0200
+@@ -1,5 +1,6 @@
+ <!DOCTYPE UI><UI version="3.0" stdsetdef="1">
+ <class>KEyeCandyPageDlg</class>
++<include location="global">klistview.h</include>
+ <widget class="QWidget">
+     <property name="name">
+         <cstring>KEyeCandyPageDlg</cstring>
+--- ksysguard/gui/KSGAppletSettingsWidget.ui.orig	2002-06-23 21:16:24.000000000 +0200
++++ ksysguard/gui/KSGAppletSettingsWidget.ui	2003-08-18 15:26:29.000000000 +0200
+@@ -1,6 +1,7 @@
+ <!DOCTYPE UI><UI version="3.0" stdsetdef="1">
+ <class>KSGAppletSettingsWidget</class>
+ <author>Nadeem Hasan</author>
++<include location="global">knuminput.h</include>
+ <widget class="QWidget">
+     <property name="name">
+         <cstring>KSGAppletSettingsWidget</cstring>
+--- kxkb/kcmmiscwidget.ui.orig	2003-05-07 13:44:18.000000000 +0200
++++ kxkb/kcmmiscwidget.ui	2003-08-18 15:27:07.000000000 +0200
+@@ -1,5 +1,6 @@
+ <!DOCTYPE UI><UI version="3.1" stdsetdef="1">
+ <class>KeyboardConfigWidget</class>
++<include location="global">knuminput.h</include>
+ <widget class="QWidget">
+     <property name="name">
+         <cstring>KeyboardConfigWidget</cstring>
+--- konqueror/sidebar/trees/history_module/history_dlg.ui.orig	2003-05-07 13:44:16.000000000 +0200
++++ konqueror/sidebar/trees/history_module/history_dlg.ui	2003-08-18 15:27:37.000000000 +0200
+@@ -1,5 +1,6 @@
+ <!DOCTYPE UI><UI version="3.0" stdsetdef="1">
+ <class>KonqSidebarHistoryDlg</class>
++<include location="global">knuminput.h</include>
+ <widget class="QWidget">
+     <property name="name">
+         <cstring>KonqHistoryDlg</cstring>
