@@ -1081,6 +1081,13 @@ sub chose_source ($$$$@) {
         @recs = @nrecs if @nrecs;
     }
 
+    if (scalar(@recs) > 1) {
+        @nrecs = grep {
+            $name eq $_->{name}
+        } @recs;
+        @recs = @nrecs if @nrecs;
+    }
+
     if (scalar(@recs) > 1 && !$env->{sourceonly}) {
         @nrecs = grep {
             defined $_->{'platform'}
