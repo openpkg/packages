@@ -32,14 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        CVS
 License:      GPL
-Version:      2.7.2
-Release:      20020206
+Version:      2.7.10
+Release:      20020318
 
 #   list of sources
-Source0:      ftp://alpha.gnu.org/gnu/diffutils-%{version}.tar.gz
-Source1:      diff.1
-Source2:      diff3.1
-Source3:      sdiff.1
+Source0:      ftp://alpha.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,12 +67,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -m 644 \
-        %{SOURCE diff.1} \
-        %{SOURCE diff3.1} \
-        %{SOURCE sdiff.1} \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
