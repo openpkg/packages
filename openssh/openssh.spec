@@ -159,7 +159,7 @@ AutoReqProv:  no
         *-darwin* )
             %{l_shtool} subst \
                 -e 's;LIBS="-lcrypto $LIBS";LIBS="%{l_prefix}/lib/libcrypto.a $LIBS";' \
-               configure
+                configure
             ;;
     esac
 
