@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      5.0.0RC1
-Release:      20040320
+Release:      20040403
 
 #   package options
 %option       with_calendar      no
@@ -219,7 +219,7 @@ AutoReqProv:  no
     prog php5 = {
         version   = %{version}
         url       = http://www.php.net/downloads.php
-        regex     = php-(5.\d+\.\d+(b\d+)?)\.tar\.gz
+        regex     = php-(5.\d+\.\d+((?:b|RC)\d+)?)\.tar\.gz
     }
 
 %prep

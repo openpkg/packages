@@ -38,7 +38,7 @@ Class:        JUNK
 Group:        Network
 License:      GNU
 Version:      %{V_major}%{V_patch}
-Release:      20040302
+Release:      20040403
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog bs = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/sourceforge/bigsister/
+        url       = http://prdownloads.sourceforge.net/bigsister/
         regex     = big-sister-(__VER__)\.tar\.gz
     }
 

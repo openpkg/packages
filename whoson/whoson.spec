@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      2.03
-Release:      20040221
+Release:      20040403
 
 #   package options
 %option       with_fsl  yes
@@ -71,7 +71,7 @@ AutoReqProv:  no
 %track
     prog whoson = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/sourceforge/whoson/
+        url       = http://prdownloads.sourceforge.net/whoson/
         regex     = whoson-(__VER__)\.tar\.gz
     }
 
