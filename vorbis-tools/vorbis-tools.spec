@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_whole     1.0
-%define       V_tools     1.0
+%define       V_whole     1.0.1
+%define       V_tools     1.0.1
 
 #   package information
 Name:         vorbis-tools
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      GPL
 Version:      %{V_tools}
-Release:      20030707
+Release:      20031121
 
 #   list of sources
 Source0:      http://www.vorbis.com/files/%{V_whole}/unix/vorbis-tools-%{V_tools}.tar.gz
