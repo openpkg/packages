@@ -1,0 +1,19 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.pam -- Run-Commands for PAM
+##
+
+%config
+    pam_enable="yes"
+    pam_cfgloc='@pam_cfgloc@'
+    pam_modpfx='@pam_modpfx@'
+    pam_incdir='@pam_incdir@'
+    pam_libdir='@pam_libdir@'
+
+%info
+    echo "PAM Enabled:           ${pam_enable}"
+    echo "PAM Config  Location:  ${pam_cfgloc}"
+    echo "PAM Module  Prefix:    ${pam_modpfx}"
+    echo "PAM Include Directory: ${pam_incdir}"
+    echo "PAM Library Directory: ${pam_libdir}"
+
