@@ -9,14 +9,6 @@
  enum { FP_SET, FP_GET, FP_SET_POSTFIX, FP_GET_NOPOSTFIX, FP_GET_POSTFIX}; /* get or set call for full_path() */
  enum { FP_TMPDIR, FP_DATADIR, FP_MSGDIR, FP_NONE };	  /* which dir in full_path() */
  #define FP_NR_DIRS 3					 /* this must match nr of enums */
---- db.h.orig	Sun Feb  7 20:27:00 1999
-+++ db.h	Tue Jan 14 15:02:23 2003
-@@ -9,4 +9,4 @@
- int db_open(PMaster);
- void db_close(PMaster);
- 
--#endif _SUCK_DB_H
-+#endif /* _SUCK_DB_H */
 --- rpost.c.orig	Tue Jan 14 15:05:43 2003
 +++ rpost.c	Tue Jan 14 15:05:54 2003
 @@ -27,7 +27,7 @@
