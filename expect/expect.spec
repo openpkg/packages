@@ -33,7 +33,7 @@
 #   this in sync!
 
 #   package versions
-%define       V_expect_tar  5.40.0
+%define       V_expect_tar  5.40.1
 %define       V_expect_dir  5.40
 %define       V_tcl         8.4.6
 
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_expect_tar}
-Release:      20040304
+Release:      20040406
 
 #   list of sources
 Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz
