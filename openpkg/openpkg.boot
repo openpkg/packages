@@ -252,22 +252,6 @@ export PATH
 umask 022
 unset ls rm mv cp sed grep awk >/dev/null 2>&1 || true
 
-#   find reasonable UUENCODE
-l_uuencode=''
-for t in guuencode uuencode; do
-    for p in `IFS=":"; echo . $PATH`; do
-        if [ -f "$p/$t" ]; then
-            l_uuencode="$p/$t"
-            break
-        fi
-    done
-    [ ".$l_uuencode" != . ] && break
-done
-if [ ".$l_uuencode" = . ]; then
-    echo "$0:FAILED: required UUENCODE not found"
-    exit 1
-fi
-
 #   find reasonable TAR
 l_tar=''
 for t in gtar tar; do

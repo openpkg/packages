@@ -2,6 +2,7 @@
 2003
 ====
 
+20031129 do not enforce uudecode availability as raw tarballs introduced a month ago do no longer require it
 20031127 only allow exact section command matches in rc
 20031124 upgrade to zlib 1.2.1
 20031121 rc manual page additions
