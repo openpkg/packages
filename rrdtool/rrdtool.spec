@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Database
 License:      LGPL
-Version:      1.0.35
-Release:      20020321
+Version:      1.0.37
+Release:      20020415
 
 #   list of sources
 Source0:      http://ee-staff.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
