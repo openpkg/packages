@@ -39,15 +39,15 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20021118
-%define       R_openpkg 20021118
+%define       V_openpkg 20021119
+%define       R_openpkg 20021119
 
 #   the used software versions
 %define       V_rpm     4.0.2
 %define       V_zlib    1.1.4
 %define       V_bzip2   1.0.2
 %define       V_db      3.2.9
-%define       V_curl    7.10.1
+%define       V_curl    7.10.2
 %define       V_make    3.80
 %define       V_gzip    1.3.5
 %define       V_patch   2.5.4
@@ -382,19 +382,6 @@ Provides:     OpenPKG
       (mv src/tar ..; ${l_make} clean || true; mv ../tar src/)
     )
 
-    #   build cURL tool
-    ( cd curl-%{V_curl}
-      CC="${l_cc}" \
-      ./configure \
-          --without-ssl \
-          --disable-shared \
-          --disable-thread \
-          --disable-ipv6 \
-          --without-zlib
-      ${l_make} || exit $?
-      (mv src/curl ..; ${l_make} clean || true; mv ../curl ./src)
-    )
-
     #   build BZIP2 library
     ( cd bzip2-%{V_bzip2}
       ${l_make} CC="${l_cc}" CFLAGS="-O" libbz2.a bzip2 || exit $?
@@ -404,6 +391,24 @@ Provides:     OpenPKG
     ( cd zlib-%{V_zlib}
       CC="${l_cc}" CFLAGS="-O" ./configure
       ${l_make} CC="${l_cc}" CFLAGS="-O" libz.a || exit $?
+    )
+
+    #   build cURL tool
+    ( cd curl-%{V_curl}
+      echo 'ac_cv_header_openssl_engine_h=no' >config.cache
+      CC="${l_cc}" \
+      CFLAGS="-I`pwd`/../zlib-%{V_zlib}" \
+      CPPFLAGS="-I`pwd`/../zlib-%{V_zlib}" \
+      LDFLAGS="-L`pwd`/../zlib-%{V_zlib}" \
+      ./configure \
+          --cache-file=config.cache \
+          --without-ssl \
+          --disable-shared \
+          --disable-thread \
+          --disable-ipv6 \
+          --with-zlib=`pwd`/../zlib-%{V_zlib}
+      ${l_make} || exit $?
+      (mv src/curl ..; ${l_make} clean || true; mv ../curl ./src)
     )
 
     #   build Berkeley-DB library
