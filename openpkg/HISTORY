@@ -2,7 +2,7 @@
 2003
 ====
 
-20031211 uprade to GNU tar 1.13.91
+20031211 uprade to GNU tar 1.13.91 (backed out again, because 1.13.91 is partly broken)
 20031205 fix rpmtool run-time under openpkg.boot environment
 20031129 do not enforce uudecode availability as raw tarballs introduced a month ago do no longer require it
 20031127 only allow exact section command matches in rc

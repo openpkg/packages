@@ -50,7 +50,7 @@
 %define       V_make     3.80
 %define       V_gzip     1.3.5
 %define       V_patch    2.5.9
-%define       V_tar      1.13.91
+%define       V_tar      1.13.25
 %define       V_bash     2.05b
 
 #   package information

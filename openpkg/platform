@@ -410,7 +410,7 @@ case "${UNAME}" in
         fi
         if [ ".$SP" = . ]; then
             for tagfile in x `cd /etc && \
-                /bin/ls *[_-]release *[_-]version 2>/dev/null | \
+                /bin/ls *[_-]release *[_-]version 2>/dev/null | grep -v lsb | \
                 sed -e '/redhat-release/d'; echo redhat-release`; do
                 [ ".${tagfile}" = .x ] && continue
                 [ ! -f "/etc/${tagfile}" ] && continue
