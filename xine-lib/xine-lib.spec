@@ -36,7 +36,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Video
 License:      GPL
 Version:      1
-Release:      20030509
+Release:      20030510
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-lib-%{version}-beta11.tar.gz
@@ -45,7 +45,7 @@ Patch0:       xine-lib.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, libiconv, sdl, vorbis-libs
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, libiconv, sdl, vorbis-libs, gcc
 PreReq:       OpenPKG, openpkg >= 20030103, X11, libiconv, sdl, vorbis-libs
 AutoReq:      no
 AutoReqProv:  no
