@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
-Version:      4.1
-Release:      20030503
+Version:      4.1.1
+Release:      20030821
 
 #   list of sources
 Source0:      ftp://fast.cs.utah.edu/pub/skill/skill-%{version}.tgz
