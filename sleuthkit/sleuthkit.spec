@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      1.66
-Release:      20031214
+Release:      20031218
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
@@ -64,6 +64,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;/usr/local/bin/;%{l_prefix}/bin/;' \
+        src/timeline/config-perl
 
 %build
     #   build programs
