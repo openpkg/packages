@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      0.9.0
-Release:      20040609
+Version:      1.0.1
+Release:      20041211
 
 #   list of sources
-Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpgme/gpgme-%{version}.tar.gz
+Source0:      ftp://ftp.gnupg.org/gcrypt/gpgme/gpgme-%{version}.tar.gz
 Patch0:       gpgme.patch
 
 #   build information
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog gpgme = {
         version   = %{version}
-        url       = ftp://ftp.gnupg.org/gcrypt/alpha/gpgme/
+        url       = ftp://ftp.gnupg.org/gcrypt/gpgme/
         regex     = gpgme-(__VER__)\.tar\.gz
     }
 
