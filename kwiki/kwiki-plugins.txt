@@ -30,6 +30,7 @@ Kwiki::PreformattedBlocks
 Kwiki::HtmlBlocks
 Kwiki::ShortcutLinks
 Kwiki::ForeignLinkGlyphs
+Kwiki::Cache
 
 #   Additional Wiki Interface Extensions
 #Kwiki::BreadCrumbs
@@ -47,6 +48,8 @@ Kwiki::ForeignLinkGlyphs
 #Kwiki::Infobox
 
 #   Additional Text Block Formatters
+#   (Kwiki::MindMap requires Kwiki::ConfigBlocks and GraphViz)
+#   (Kwiki::VimMode requires Vim)
 #Kwiki::ShellBlocks
 #Kwiki::PodBlocks
 #Kwiki::Formatter::Pod
@@ -77,5 +80,4 @@ Kwiki::ForeignLinkGlyphs
 #Kwiki::Notify::Mail
 #Kwiki::Archive::Cvs
 #Kwiki::LiveSearch
-#Kwiki::Cache
 

@@ -1,4 +1,8 @@
-This page describes the Wiki markup language used by Kwiki. 
+
+= Kwiki Formatting Rules
+
+This page describes the particular [http://en.wikipedia.org/wiki/Wiki Wiki] markup language used by [http://www.kwiki.org/ Kwiki]. 
+You can try it out on the dedicated KwikiSandbox page.
 
 ----
 
@@ -32,9 +36,9 @@ Like this. Another paragraph.
 
 ----
 
-*Bold text*, /italic text/, _underscore text_, and -striked through text-.
+*Bold text*, /italic text/, _underlined text_, and -striked through text-.
 
-  *Bold text*, /italic text/, _underscore text_, and -striked through text-.
+  *Bold text*, /italic text/, _underlined text_, and -striked through text-.
 
 /*Combination of bold and italics*/
 

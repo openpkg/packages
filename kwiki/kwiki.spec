@@ -90,7 +90,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050113
+Release:      20050114
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
@@ -150,6 +150,7 @@ Source53:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-ForeignLinkGlyph
 Source100:    kwiki-apache.conf
 Source101:    kwiki-plugins.txt
 Source102:    kwiki-rules.wiki
+Source103:    kwiki-sandbox.wiki
 Patch0:       kwiki.patch
 
 #   build information
@@ -580,7 +581,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/kwiki
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE kwiki-plugins.txt} %{SOURCE kwiki-rules.wiki} \
+        %{SOURCE kwiki-plugins.txt} %{SOURCE kwiki-rules.wiki} %{SOURCE kwiki-sandbox.wiki} \
         $RPM_BUILD_ROOT%{l_prefix}/share/kwiki/
 
     #   install Kwiki state directory
@@ -617,10 +618,14 @@ AutoReqProv:  no
              $RPM_INSTALL_PREFIX/var/kwiki/plugins
           cp $RPM_INSTALL_PREFIX/share/kwiki/kwiki-rules.wiki \
              $RPM_INSTALL_PREFIX/var/kwiki/database/KwikiFormattingRules
+          cp $RPM_INSTALL_PREFIX/share/kwiki/kwiki-sandbox.wiki \
+             $RPM_INSTALL_PREFIX/var/kwiki/database/KwikiSandbox
           echo "++ Generating administrator view of Kwiki in $RPM_INSTALL_PREFIX/var/kwiki/admin/"
           $RPM_INSTALL_PREFIX/bin/kwiki -quiet -new_view admin
           ( echo "+Kwiki::PagePrivacy"
           ) >>admin/plugins
+          ( echo "privacy_group: admin"
+          ) >admin/config2.yaml
           $RPM_INSTALL_PREFIX/bin/htpasswd -b -c admin/passwd admin admin
           echo "++ Finalizing Kwiki in $RPM_INSTALL_PREFIX/var/kwiki/"
           $RPM_INSTALL_PREFIX/bin/kwiki-update
