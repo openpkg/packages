@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      MIT-style
-Version:      0.9.6
+Version:      0.9.7
 Release:      20040422
 
 #   list of sources
