@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
-Version:      2.4.2
-Release:      20020217
+Version:      2.4.4
+Release:      20020430
 
 #   list of sources
 Source0:      http://www.tuxedo.org/~esr/gif2png/gif2png-%{version}.tar.gz
