@@ -1246,7 +1246,23 @@ sub chose_source ($$$$$) {
             return;
         }
     }
-    
+
+    #
+    # prefer full-source packages
+    #
+    if (scalar(@recs) > 1) {
+        @nrecs = grep {
+            ! $_->{nosource} ||
+            ! @{$_->{nosource}}
+        } @recs;
+        unless (@nrecs) {
+            @nrecs = grep {
+                $_->{href} !~ /\.nosrc.rpm$/
+            } @recs;
+        }
+        @recs = @nrecs if @nrecs;
+    }
+
     #
     # nothing left -> exit
     #
