@@ -5,7 +5,7 @@
      }
  
 -#ifdef FE_UPWARD
-+#ifdef FE_UPWARD && HAVE_FESETROUND
++#if defined(FE_UPWARD) && defined(HAVE_FESETROUND)
    /* Always round up, since we must sleep for at least the specified
       interval.  */
    fesetround (FE_UPWARD);
