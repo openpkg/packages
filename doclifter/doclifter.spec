@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
-Version:      1.2
-Release:      20031210
+Version:      1.3
+Release:      20031216
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/doclifter/doclifter-%{version}.tar.gz
