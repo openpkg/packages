@@ -66,6 +66,9 @@ AutoReqProv:  no
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
+          --with-x \
+          --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+          --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
@@ -77,6 +80,9 @@ AutoReqProv:  no
       LDFLAGS="-L`pwd`/../render-%{V_render} %{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
+          --with-x \
+          --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+          --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
