@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      1.11
-Release:      20040811
+Version:      1.12
+Release:      20040904
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/dparser/d-%{version}-src.tar.gz
