@@ -26,7 +26,7 @@
 #   package version
 %define       V_major   2
 %define       V_minor   10
-%define       V_level   2
+%define       V_level   3
 
 #   package information
 Name:         orbit2
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20040507
+Release:      20040624
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit%{V_major}/%{V_major}.%{V_minor}/ORBit%{V_major}-%{version}.tar.gz
@@ -74,8 +74,12 @@ AutoReqProv:  no
     touch *
 
 %build
+    CFLAGS="%{l_cflags -O}"
+    case "%{l_platform -t}" in
+        *-freebsd* ) CFLAGS="$CFLAGS -pthread" ;;
+    esac
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="$CFLAGS" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
