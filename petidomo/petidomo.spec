@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      4.0b1
-Release:      20040207
+Version:      4.0b5
+Release:      20040310
 
 #   package options
 %option       with_fsl  yes
@@ -44,7 +44,6 @@ Source0:      ftp://ftp.ossp.org/pkg/tool/petidomo/petidomo-%{version}.tar.gz
 Source1:      etc.petidomo.tar
 Source2:      fsl.petidomo
 Source3:      rc.petidomo
-Patch0:       petidomo.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,8 +51,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex
 PreReq:       OpenPKG, openpkg >= 20040130, MTA
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl >= 1.4.0-20040310
+PreReq:       fsl >= 1.4.0-20040310
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -75,7 +74,6 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
-    %patch -p0
 
 %build
     #   build petidomo
