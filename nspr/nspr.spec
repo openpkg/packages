@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      MPL
 Version:      4.3
-Release:      20030410
+Release:      20030601
 
 #   list of sources
 Source0:      http://download.mozilla.org/pub/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
