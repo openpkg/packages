@@ -6,12 +6,15 @@
 %config
     powerdns_enable="yes"
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     opServiceEnabled powerdns || exit 0
+    @l_prefix@/sbin/pdns_server --daemon=yes
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     opServiceEnabled powerdns || exit 0
+    @l_prefix@/bin/pdns_control quit
 
-%restart -u root
+%restart -u @l_susr@
     opServiceEnabled powerdns || exit 0
+    @l_prefix@/bin/pdns_control cycle
 
