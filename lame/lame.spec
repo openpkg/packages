@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_logic  3.93
-%define       V_real   3.93.0
+%define       V_logic  3.93.1
+%define       V_real   3.93.1
 
 #   package information
 Name:         lame
@@ -36,7 +36,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      GPL
 Version:      %{V_logic}
-Release:      20021118
+Release:      20021201
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz
