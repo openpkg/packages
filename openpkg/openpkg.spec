@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20041104
+%define       V_openpkg  20041108
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -418,6 +418,9 @@ Provides:     OpenPKG
     ${l_tar} xf `SOURCE gzip-%{V_gzip}.tar` 2>/dev/null || true
     ( cd gzip-%{V_gzip}
       echo "ac_cv_prog_cc_g=no" >config.cache
+      case $plid in
+          Darwin/* ) echo "gzip_cv_assembler=no" >>config.cache ;;
+      esac
       CC="${l_cc}" \
       ./configure \
           --cache-file=./config.cache
