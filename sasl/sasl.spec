@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.18
-Release:      20040312
+Release:      20040315
 
 #   package options
 %option       with_fsl    yes
@@ -165,6 +165,7 @@ AutoReqProv:  no
         --without-ldap \
 %endif
 %if "%{with_mysql}" == "yes"
+        --enable-sql \
         --with-mysql=%{l_prefix} \
 %else
         --without-mysql \
