@@ -26,7 +26,7 @@
 #   package version
 %define       V_major  8
 %define       V_minor  4
-%define       V_level  2
+%define       V_level  3
 
 #   package information
 Name:         tcl
@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20030304
+Release:      20030521
 
 #   package options
 %option       with_x11  no
