@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      2.0.9
-Release:      20030112
+Release:      20030113
 
 #   list of sources
 Source0:      http://www.boutell.com/gd/http/gd-%{version}.tar.gz
@@ -65,7 +65,7 @@ Provides:     GD
     ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags} -I. -I%{l_prefix}/include/libpng -I%{l_prefix}/include/freetype2" \
+    CPPFLAGS="-I%{l_prefix}/include/freetype2 %{l_cppflags} -I. -I%{l_prefix}/include/libpng" \
     LDFLAGS="%{l_ldflags} -L." \
     LIBS="-lm" \
     ./configure \
