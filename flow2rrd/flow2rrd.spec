@@ -75,7 +75,10 @@ AutoReqProv:  no
         --with-pod2man=%{l_prefix}/bin/pod2man
     %{l_make} %{l_mflags}
 
-    #   adjust RRD path in default configuration
+    #   adjust paths
+    %{l_shtool} subst \
+        -e 's;flow2rrd\.cfg;%{l_prefix}/etc/flow2rrd/flow2rrd.cfg;g' \
+        flow2rrd
     %{l_shtool} subst \
         -e 's;/var/tmp/flow2rrd.rrd;%{l_prefix}/var/flow2rrd/flow2rrd.rrd;' \
         flow2rrd.cfg
