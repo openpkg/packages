@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      GPL
-Version:      1.7.0
-Release:      20040421
+Version:      1.7.1
+Release:      20041204
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/glark/glark-%{version}.tar.gz
