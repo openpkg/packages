@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      4.0.5
-Release:      20030918
+Release:      20031001
 
 #   package options
 %option       with_fsl  yes
@@ -86,6 +86,8 @@ Conflicts:    teapop
     ./configure \
         --prefix=%{l_prefix} \
         --sbindir=%{l_prefix}/sbin \
+        --enable-cache-dir=%{l_prefix}/var/qpopper/cache \
+        --enable-spool-dir=%{l_prefix}/var/qpopper/spool \
         --disable-bulldb \
         --enable-servermode \
         --enable-standalone \
@@ -115,10 +117,15 @@ Conflicts:    teapop
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/var/qpopper \
         $RPM_BUILD_ROOT%{l_prefix}/etc/qpopper
+    %{l_shtool} mkdir -f -p -m 775 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/qpopper/cache \
+        $RPM_BUILD_ROOT%{l_prefix}/var/qpopper/spool
 
     #   install qpopper
     %{l_shtool} install -c -m 644 \
         -e 's;^# \(set home-dir-mail[^=]*=\).*;\1 ".mail/inbox";' \
+        -e 's;^# \(set cache-dir[^=]*=\).*;\1 "%{l_prefix}/var/qpopper/cache";' \
+        -e 's;^# \(set spool-dir[^=]*=\).*;\1 "%{l_prefix}/var/qpopper/spool";' \
         samples/qpopper.config $RPM_BUILD_ROOT%{l_prefix}/etc/qpopper/
     %{l_shtool} install -c -s -m 755 \
         popper/popper $RPM_BUILD_ROOT%{l_prefix}/sbin/qpopper

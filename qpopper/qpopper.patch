@@ -135,3 +135,25 @@ Index: popper/main.c
      }
  
      TRACE ( trace_file, POP_DEBUG, HERE,
+Index: pop_dropcopy.c
+--- popper/pop_dropcopy.c.orig	2003-01-02 03:39:02.000000000 +0100
++++ popper/pop_dropcopy.c	2003-10-01 17:33:31.000000000 +0200
+@@ -1231,6 +1231,10 @@
+             return pop_msg ( p, POP_FAILURE, HERE,
+                              "[SYS/TEMP] Unable to get temp drop name" );
+         
++        /*
++         *  OpenPKG: enforce usage of "spool-dir" configuration option
++         */
++#if 0
+         if ( stat ( p->temp_drop, &mybuf ) == -1 || mybuf.st_size <= 0 ) {
+             if ( genpath ( p, 
+                            p->temp_drop, 
+@@ -1239,6 +1243,7 @@
+                 return pop_msg ( p, POP_FAILURE, HERE,
+                                  "[SYS/TEMP] Unable to get temp drop name" );
+         }
++#endif
+     }
+     else {
+         /*
