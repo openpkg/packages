@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_lyx    1.3.4
+%define       V_lyx    1.3.5
 %define       V_xforms 1.0
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20040920
+Release:      20041006
 
 #   package options
 %option       with_xforms no
