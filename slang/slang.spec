@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Terminal
 License:      BSD
-Version:      1.4.4
-Release:      20020206
+Version:      1.4.5
+Release:      20020222
 
 #   list of sources
 Source0:      ftp://space.mit.edu/pub/davis/slang/v1.4/slang-%{version}.tar.bz2
