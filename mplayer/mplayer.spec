@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_mplayer     1.0pre6
+%define       V_mplayer     1.0pre6a
 %define       V_blue        1.4
-%define       V_live        2004.12.23
+%define       V_live        2004.12.29
 
 #   package information
 Name:         mplayer
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20041224
+Release:      20041229
 
 #   build options
 %option       with_gui    no
@@ -104,11 +104,6 @@ AutoReqProv:  no
         loader/wrapper.h \
         libmpdvdkit2/bsdi_ioctl.c \
         libdha/sysdep/AsmMacros_alpha.h \
-        TVout/matroxset/matroxset.c \
-        TVout/matroxset/fb.h \
-        TVout/fbset/fbset.c \
-        TVout/fbset/fb.h \
-        TVout/con2fb/con2fb.c \
         live/groupsock/*.cpp \
         live/groupsock/include/*.h \
         live/groupsock/include/*.hh \
