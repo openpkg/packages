@@ -55,7 +55,7 @@ Distribution: OpenPKG [EVAL]
 Group:        KDE
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031120
+Release:      20031122
 
 #   list of sources
 Source0:      http://www.erfrakon.de/projects/kolab/download/kolab-server-1.0/src/kolab-%{V_major}-%{version}.src.rpm

@@ -21,13 +21,13 @@
     echo "kolab_usable=\"$kolab_usable\""
     echo "kolab_active=\"$kolab_active\""
 
-%start -u @l_susr@
+%start -p 600 -u @l_rusr@
     rcService kolab enable yes || exit 0
     rcService kolab active yes && exit 0
     @l_prefix@/etc/kolab/kolab &
     sleep 5
 
-%stop -u @l_susr@
+%stop -p 600 -u @l_susr@
     rcService kolab enable yes || exit 0
     rcService kolab active no  && exit 0
     kolab_signal TERM

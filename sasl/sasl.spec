@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.15
-Release:      20031110
+Release:      20031122
 
 #   package options
 %option       with_fsl    yes
