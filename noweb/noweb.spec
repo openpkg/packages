@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      2.10c
-Release:      20030723
+Release:      20030728
 
 #   list of sources
 Source0:      ftp://ftp.eecs.harvard.edu/pub/nr/noweb-%{version}.tgz
@@ -69,7 +69,8 @@ AutoReqProv:  no
         BIN=%{l_prefix}/bin \
         MAN=%{l_prefix}/man \
         LIB=%{l_prefix}/share/noweb \
-        TEXINPUTS=%{l_prefix}/share/noweb/tex
+        TEXINPUTS=%{l_prefix}/share/noweb/tex \
+        ELISP=%{l_prefix}/share/noweb/elisp
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -86,8 +87,10 @@ AutoReqProv:  no
         BIN=$RPM_BUILD_ROOT%{l_prefix}/bin \
         MAN=$RPM_BUILD_ROOT%{l_prefix}/man \
         LIB=$RPM_BUILD_ROOT%{l_prefix}/share/noweb \
-        TEXINPUTS=$RPM_BUILD_ROOT%{l_prefix}/share/noweb/tex
+        TEXINPUTS=$RPM_BUILD_ROOT%{l_prefix}/share/noweb/tex \
+        ELISP=$RPM_BUILD_ROOT%{l_prefix}/share/noweb/elisp
     cd ..
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/noweb/elisp
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     ( cd $RPM_BUILD_ROOT%{l_prefix}
       %{l_shtool} subst \
