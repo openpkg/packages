@@ -40,7 +40,7 @@ Source1:      http://www.cpan.org/modules/by-module/CGI/CGI.pm-3.02.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-6.0.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Date/TimeDate-1.10.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Date/DateManip-5.40.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-2.19.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-2.21.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/Parse/Parse-RecDescent-1.80.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/HTML/HTML-Parser-3.25.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-0.35.tar.gz
@@ -59,7 +59,7 @@ Source20:     http://www.cpan.org/modules/by-module/Alias/Alias-2.32.tar.gz
 Source21:     http://www.cpan.org/modules/by-module/Archive/Archive-Tar-0.22.tar.gz
 Source22:     http://www.cpan.org/modules/by-module/Expect/Expect-1.11.tar.gz
 Source23:     http://www.cpan.org/modules/by-module/IPC/IPC-Shareable-0.60.tar.gz
-Source24:     http://www.cpan.org/modules/by-module/Image/Image-Size-2.93.tar.gz
+Source24:     http://www.cpan.org/modules/by-module/Image/Image-Size-2.94.tar.gz
 Source25:     http://www.cpan.org/modules/by-module/Inline/Inline-0.42.tar.gz
 Source26:     http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-0.78.tar.gz
 Source27:     http://www.cpan.org/modules/by-module/Set/Set-Scalar-1.09.tar.gz
@@ -130,7 +130,7 @@ AutoReqProv:  no
         Set-Scalar-1.09.tar.gz \
         TimeDate-1.10.tar.gz \
         DateManip-5.40.tar.gz \
-        Config-IniFiles-2.19.tar.gz \
+        Config-IniFiles-2.21.tar.gz \
         Parse-RecDescent-1.80.tar.gz \
         Net-Daemon-0.35.tar.gz \
         Net-Server-0.75.tar.gz \
@@ -145,7 +145,7 @@ AutoReqProv:  no
         MIME-Base64-2.12.tar.gz \
         libwww-perl-5.53.tar.gz \
         Image-Info-1.07.tar.gz \
-        Image-Size-2.93.tar.gz \
+        Image-Size-2.94.tar.gz \
         Alias-2.32.tar.gz \
         Archive-Tar-0.22.tar.gz \
         Expect-1.11.tar.gz \
