@@ -51,6 +51,7 @@ if [ ".$1" = ".-h" -o ".$1" = ".--help" ]; then
     echo '         [-s <shell>] [-u <min-uid>] <username>'
     echo '  group  [-c] [-d] <groupname> <min-gid> [<username> ...]'
     echo '  signal [-v] [-t] [-n] [-c] [-d <delay>] [-p <pid>] [-m <pattern>] <sig> [<sig> ...]'
+    echo '  config [-v] [-a] [-r] [-b <ext>] [-p <tagprefix>] [-t <tagname>] [-i <tagid>] <file>'
     echo ''
     exit 0
 fi
@@ -134,6 +135,20 @@ case $tool in
         opt_p=""
         opt_m=""
         ;;
+    config )
+        str_usage="[-v] [-a] [-r] [-b <ext>] [-p <tagprefix>] [-t <tagname>] [-i <tagid>] <file>"
+        arg_spec="1="
+        opt_spec="v.a.r.b:p:t:i:c:"
+        opt_v=no
+        opt_a=no
+        opt_r=no
+        opt_b=""
+        opt_p="#"
+        opt_t="OpenPKG"
+        opt_i=""
+        gen_tmpfile=yes
+        ;;
+
     -* )
         echo "$prog_name:Error: unknown option \`$tool'" 2>&1
         echo "$prog_name:Hint:  run \`$0 -h' for usage" 2>&1
@@ -1041,6 +1056,83 @@ EOT
                 fi
             fi
         done
+        ;;
+
+    config )
+        #   usage consistency
+        if [ ".$opt_a" = .no -a ".$opt_r" = .no ]; then
+            echo "$msgprefix:Error: either option -a or -r has to be specified" 1>&2
+            exit 1
+        fi
+        configfile="$1"
+
+        #   determine block markers
+        block_start="${opt_p}<${opt_t}"
+        if [ ".$opt_i" != . ]; then
+            block_start="${block_start} id=\"${opt_i}\""
+        fi
+        block_start="${block_start}>"
+        block_end="${opt_p}</${opt_t}>"
+
+        #   slash-escaped versions of block markers (for sed(3) call)
+        block_start_esc=`echo "$block_start" | sed -e 's;/;\\\\/;g'`
+        block_end_esc=`echo "$block_end" | sed -e 's;/;\\\\/;g'`
+
+        #   determine backup extension
+        case "X$opt_b" in
+            X   ) ext=".bak"    ;;
+            X.* ) ext="$opt_b"  ;;
+            X*  ) ext=".$opt_b" ;;
+        esac
+
+        #   check for block in config file
+        if [ -f $configfile ]; then
+            check=`grep "^${block_start}" $configfile`
+        else
+            touch $configfile
+            check=""
+        fi
+
+        #   add entry
+        if [ ".$opt_a" = .yes ]; then
+            if [ ".$check" != . ]; then
+                echo "$msgprefix:Error: config entry already exists" 1>&2
+                exit 1
+            fi
+            cp $configfile $configfile$ext
+            echo "${block_start}" >$tmpfile
+            cat >>$tmpfile
+            echo "${block_end}" >>$tmpfile
+            cat $tmpfile >>$configfile
+
+        #   remove entry
+        elif [ ".$opt_r" = .yes ]; then
+            if [ ".$check" = . ]; then
+                echo "$msgprefix:Error: config entry does not exist" 1>&2
+                exit 1
+            fi
+            cp $configfile $configfile$ext
+            sed -e "/^${block_start_esc}/,/^${block_end_esc}/d" \
+                <$configfile$ext >$configfile
+        fi
+
+        #   verbosity
+        if [ ".$opt_v" = .yes ]; then
+            (diff -u1 $configfile$ext $configfile >$tmpfile) 2>/dev/null
+            if [ ".`cat $tmpfile`" = . ]; then
+                (diff -C1 $configfile$ext $configfile >$tmpfile) 2>/dev/null
+                if [ ".`cat $tmpfile`" = . ]; then
+                    echo "$msgprefix:Warning: unable to show difference for config file \`$configfile'" 1>&2
+                fi
+            fi
+            echo "editing $configfile:"
+            cat $tmpfile
+        fi
+
+        #   optionally remove backup file
+        if [ ".$opt_b" = . ]; then
+            rm -f $configfile$ext
+        fi
         ;;
 esac
 
