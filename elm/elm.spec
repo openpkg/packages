@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}
-Release:      20040706
+Release:      20040707
 
 #   list of sources
 Source0:      http://www.ozone.fmi.fi/KEH/elm-%{V_base}ME+%{V_me}.tar.gz
@@ -82,6 +82,7 @@ AutoReqProv:  no
         -e 's;^\(ldflags=.\)\(.\)$;\1%{l_ldflags}\2;' \
         -e 's;\(for A in ..\) \(.-ltermlib.\);\1 -lncurses \2;' \
         -e 's;\(if $cc $ccflags\) \(-o try_term\);\1 $ldflags \2;' \
+        -e 's;\(  dflt=\)t$;\1c;' \
         Configure
     expr -P >/dev/null 2>&1 || %{l_shtool} subst -e 's;expr ;expr -- ;g' Configure
     ./Configure -b -P%{l_prefix}
