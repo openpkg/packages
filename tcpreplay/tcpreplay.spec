@@ -27,13 +27,13 @@
 Name:         tcpreplay
 Summary:      TCP Packet Replaying
 URL:          http://tcpreplay.sourceforge.net/
-Vendor:       John Doe
+Vendor:       Matt Bing, Aaron Turner
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD-style
 Version:      1.4.0
-Release:      20030508
+Release:      20030514
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
