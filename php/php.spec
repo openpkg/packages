@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      4.3.6
-Release:      20040416
+Release:      20040421
 
 #   package options
 %option       with_calendar      no
@@ -64,6 +64,7 @@ Release:      20040416
 %option       with_transsid      no
 %option       with_curl          no
 %option       with_mhash         no
+%option       with_mcrypt        no
 %option       with_wddx          no
 %option       with_gdbm          no
 %option       with_versioning    no
@@ -184,6 +185,10 @@ PreReq:       curl
 %if "%{with_mhash}" == "yes"
 BuildPreReq:  mhash
 PreReq:       mhash
+%endif
+%if "%{with_mcrypt}" == "yes"
+BuildPreReq:  libmcrypt
+PreReq:       libmcrypt
 %endif
 %if "%{with_gdbm}" == "yes"
 BuildPreReq:  gdbm, gdbm::with_ndbm = yes
@@ -368,6 +373,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mhash}" == "yes"
         --with-mhash=%{l_prefix} \
+%endif
+%if "%{with_mcrypt}" == "yes"
+        --with-mcrypt=%{l_prefix} \
 %endif
 %if "%{with_curl}" == "yes"
         --with-curl=%{l_prefix} \
