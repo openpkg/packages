@@ -467,9 +467,9 @@ Provides:     openpkg = 1.3.1-1.3.1
     #   build GNU tar tool
     ( cd tar-%{V_tar}
       echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
-      echo 'am_cv_lib_iconv=${am_cv_lib_iconv=no}' >config.cache
-      echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
-      echo 'ac_cv_prog_cc_g=no' >config.cache
+      echo 'am_cv_lib_iconv=${am_cv_lib_iconv=no}' >>config.cache
+      echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >>config.cache
+      echo 'ac_cv_prog_cc_g=no' >>config.cache
       sh $shtool subst -e 's;^rm conftest.sed;rm -f conftest.sed;' configure
       CC="${l_cc}"
       ../bash-%{V_bash}/bash \
