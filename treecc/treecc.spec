@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
-Version:      0.1.8
-Release:      20021204
+Version:      0.2.0
+Release:      20030111
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/treecc-%{version}.tar.gz
@@ -57,9 +57,7 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
