@@ -33,11 +33,12 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PHP
 Version:      4.3.2
-Release:      20030708
+Release:      20030715
 
 #   package options (analog to apache.spec)
 %option       with_calendar      no
 %option       with_mysql         no
+%option       with_pgsql         no
 %option       with_gd            no
 %option       with_db            no
 %option       with_debug         no
@@ -76,6 +77,10 @@ Release:      20030708
 %undefine     with_zlib
 %define       with_zlib          yes
 %endif
+%if "%{with_pgsql}" == "yes"
+%undefine     with_openssl
+%define       with_openssl       yes
+%endif
 
 #   list of sources
 Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
@@ -89,6 +94,10 @@ PreReq:       OpenPKG, openpkg >= 20030708
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
+%endif
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
 %endif
 %if "%{with_gd}" == "yes"
 BuildPreReq:  gd, jpeg, png
@@ -219,6 +228,11 @@ AutoReqProv:  no
         --with-mysql=%{l_prefix} \
 %else
         --without-mysql \
+%endif
+%if "%{with_pgsql}" == "yes"
+        --with-pgsql=%{l_prefix} \
+%else
+        --without-pgsql \
 %endif
 %if "%{with_gd}" == "yes"
         --with-gd=%{l_prefix} \
