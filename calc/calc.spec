@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Algorithm
 License:      GPL
 Version:      2.11.5.8
-Release:      20020405
+Release:      20020816
 
 #   list of sources
 Source0:      http://www.isthe.com/chongo/src/calc/calc-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.isthe.com/chongo/src/calc/calc-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -60,7 +60,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     chmod -R u+w .
     %{l_shtool} subst -e "s;<malloc.h>;<stdlib.h>;" *.[ch]
     %{l_make} %{l_mflags} \
