@@ -1,0 +1,26 @@
+#!/bin/sh
+
+RT=@l_prefix@/libexec/rt
+PERL=@l_prefix@/bin/perl
+
+cd $RT || exit 1
+
+eval `$PERL -I@l_prefix@/etc/rt -Mconfig -e 'print "
+    DB_TYPE=\"$RT::DatabaseType\"
+    DB_HOST=\"$RT::DatabaseHost\"
+    DB_PORT=\"$RT::DatabasePort\"
+    DB_USER=\"$RT::DatabaseUser\"
+    DB_PASS=\"$RT::DatabasePassword\"
+    DB_NAME=\"$RT::DatabaseName\"";'`
+
+DB_HOME=@l_prefix@
+DB_DBA=@rt_db_dba@
+
+version=$1
+if test x"$version" = x; then
+    echo "usage: $0 old-rt-version"
+fi
+
+# upgrade system objects
+$PERL tools/insertdata "$version"
+

@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030124
+Release:      20030127
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dispatch}.tar.gz
@@ -48,7 +48,9 @@ Source2:      http://www.cpan.org/modules/by-module/HTML/HTML-Mason-%{V_html_mas
 Source3:      http://www.fsck.com/pub/rt/release/rt-%{V_real}.tar.gz
 Source4:      rc.rt
 Source5:      rtsetup
-Source6:      rtapachectl
+Source6:      rtcleanup
+Source7:      rtupgrade
+Source8:      rtapachectl
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +59,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg
 BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text
 BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www
 PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg,
-PreReq:       MYSQL, apache, apache::with_mod_perl = yes, perl-apache
+PreReq:       MTA, MYSQL, apache, apache::with_mod_perl = yes, perl-apache
 PreReq:       perl-sys, perl-util, perl-ds, perl-text
 PreReq:       perl-dbi, perl-dbix, perl-mail, perl-www
 PreReq:       perl-dbi::with_dbd_mysql = yes
@@ -133,6 +135,9 @@ AutoReqProv:  no
           -e 's#^\(package\)#use lib "!!RT_LIB_PATH!!";\1#' \
           bin/webmux.pl
       %{l_shtool} subst \
+          -e 's#/usr/sbin/sendmail#%{l_prefix}/sbin/sendmail#' \
+          etc/config.pm
+      %{l_shtool} subst \
           -e 's;^\(PERL[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/bin/perl;g' \
           -e 's;^\(BIN_OWNER[[:blank:]]*=[[:blank:]]*\).*;\1%{l_musr};g' \
           -e 's;^\(RTGROUP[[:blank:]]*=[[:blank:]]*\).*;\1%{l_mgrp};g' \
@@ -194,13 +199,23 @@ AutoReqProv:  no
       done
     ) || exit $?
 
-    # setup script
+    # setup/cleanup/upgrade script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@rt_db_dba@;root;g' \
         %{SOURCE rtsetup} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@rt_db_dba@;root;g' \
+        %{SOURCE rtcleanup} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@rt_db_dba@;root;g' \
+        %{SOURCE rtupgrade} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     # startup script
@@ -237,7 +252,7 @@ AutoReqProv:  no
 
     # better places ?
     mv $RPM_BUILD_ROOT%{l_prefix}/etc/rt/insertdata \
-       $RPM_BUILD_ROOT%{l_prefix}/sbin/rtinsertdata
+       $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/tools/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
@@ -252,3 +267,25 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%post
+    ( echo "To complete installation of the RT package please check the"
+      echo "file '$RPM_INSTALL_PREFIX/etc/rt/config.pm'. In particular you"
+      echo "have to assign a password to the RT database user."
+      echo "If you have an old RT database you can erase it with:"
+      echo "$RPM_INSTALL_PREFIX/sbin/rtcleanup"
+      echo "If you start with a new installation of RT then run the command:"
+      echo "$RPM_INSTALL_PREFIX/sbin/rtsetup"
+      echo "Don't forget to set a administrator password with:"
+      echo "$RPM_INSTALL_PREFIX/bin/rtadmin --user=root --password='...'"
+      echo "If you upgrade from an earlier 2.x-RT-Version then run:"
+      echo "$RPM_INSTALL_PREFIX/sbin/rtupgrade old-rt-version"
+      echo "to update RTs system tables"
+    ) | %{l_rpmtool} msg -b -t notice
+
+%preun
+    if [ $1 -eq 0 ]; then
+        $RPM_INSTALL_PREFIX/etc/rc rt stop
+        rm -f $RPM_INSTALL_PREFIX/var/rt/mason-session/*
+        rm -f $RPM_INSTALL_PREFIX/var/rt/mason-data/*
+        rm -f $RPM_INSTALL_PREFIX/var/rt/log/*
+    fi

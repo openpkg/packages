@@ -5,54 +5,74 @@ PERL=@l_prefix@/bin/perl
 
 cd $RT || exit 1
 
-$PERL -L@l_prefix@/etc/rt -Mconfig 'print "
-    $DatabaseType
-    $DatabaseHost
-    $DatabasePort
-    $DatabaseUser
-    $DatabasePassword
-    $DatabaseName' |\
-    read DB_TYPE DB_HOST DB_PORT DB_USER DB_PASS DB_NAME || exit 1
+eval `$PERL -I@l_prefix@/etc/rt -Mconfig -e 'print "
+    DB_TYPE=\"$RT::DatabaseType\"
+    DB_HOST=\"$RT::DatabaseHost\"
+    DB_PORT=\"$RT::DatabasePort\"
+    DB_USER=\"$RT::DatabaseUser\"
+    DB_PASS=\"$RT::DatabasePassword\"
+    DB_NAME=\"$RT::DatabaseName\"";'`
 
+DB_HOME=@l_prefix@
 DB_DBA=@rt_db_dba@
+
+tmpfile=/tmp/rtsetup.acl.$$
 
 #
 # initdb
 #
 case "$DB_TYPE" in
     Pg)
-        $PERL tools/initdb $DB_TYPE $DB_HOME $DB_HOST $DB_PORT \
-                           $DB_DBA $DB_DATABASE create
-        $PERL tools/initdb $DB_TYPE $DB_HOME $DB_HOST $DB_PORT \
-                           $DB_DBA $DB_DATABASE insert
-        $PERL -p -i -e " s'!!DB_TYPE!!'"$(DB_TYPE)"'g;\
-                         s'!!DB_HOST!!'"$(DB_HOST)"'g;\
-                         s'!!DB_RT_PASS!!'"$(DB_RT_PASS)"'g;\
-                         s'!!DB_RT_HOST!!'"$(DB_RT_HOST)"'g;\
-                         s'!!DB_RT_USER!!'"$(DB_RT_USER)"'g;\
-                         s'!!DB_DATABASE!!'"$(DB_DATABASE)"'g;"\
-                         $RT/etc/acl.$DB_TYPE
-        tools/initacls.$DB_TYPE $DB_HOME $DB_HOST $DB_PORT \
-                           $DB_DBA "" $DB_DATABASE \
-                           $RT/etc/acl.$DB_TYPE
+        $PERL tools/initdb $DB_TYPE $DB_HOME "$DB_HOST" ""$DB_PORT"" \
+                           $DB_DBA $DB_NAME create
+        $PERL tools/initdb $DB_TYPE $DB_HOME "$DB_HOST" "$DB_PORT" \
+                           $DB_DBA $DB_NAME insert
+        $PERL -p -e " s'!!DB_TYPE!!'"$DB_TYPE"'g;\
+                      s'!!DB_HOST!!'""$DB_HOST""'g;\
+                      s'!!DB_RT_PASS!!'"$DB_PASS"'g;\
+                      s'!!DB_RT_HOST!!'""$DB_HOST""'g;\
+                      s'!!DB_RT_USER!!'"$DB_USER"'g;\
+                      s'!!DB_DATABASE!!'"$DB_NAME"'g;"\
+                      $RT/etc/acl.$DB_TYPE \
+                      > $tmpfile
+        tools/initacls.$DB_TYPE $DB_HOME "$DB_HOST" "$DB_PORT" \
+                      $DB_DBA "" $DB_NAME \
+                      $tmpfile
+        rm -f $tmpfile
         ;;
     mysql)
-        $PERL tools/initdb $DB_TYPE $DB_HOME $DB_HOST $DB_PORT \
-                           $DB_DBA $DB_DATABASE create
-        $PERL -p -i -e " s'!!DB_TYPE!!'"$(DB_TYPE)"'g;\
-                         s'!!DB_HOST!!'"$(DB_HOST)"'g;\
-                         s'!!DB_RT_PASS!!'"$(DB_RT_PASS)"'g;\
-                         s'!!DB_RT_HOST!!'"$(DB_RT_HOST)"'g;\
-                         s'!!DB_RT_USER!!'"$(DB_RT_USER)"'g;\
-                         s'!!DB_DATABASE!!'"$(DB_DATABASE)"'g;"\
-                         $RT/etc/acl.$DB_TYPE
-        tools/initacls.$DB_TYPE $DB_HOME $DB_HOST $DB_PORT \
-                           $DB_DBA "" $DB_DATABASE \
-                           $RT/etc/acl.$DB_TYPE
-        $PERL tools/initdb $DB_TYPE $DB_HOME $DB_HOST $DB_PORT \
-                           $DB_RT_USER $DB_DATABASE insert
+        $PERL tools/initdb $DB_TYPE $DB_HOME "$DB_HOST" "$DB_PORT" \
+                           $DB_DBA $DB_NAME create
+        $PERL -p -e " s'!!DB_TYPE!!'"$DB_TYPE"'g;\
+                      s'!!DB_HOST!!'""$DB_HOST""'g;\
+                      s'!!DB_RT_PASS!!'"$DB_PASS"'g;\
+                      s'!!DB_RT_HOST!!'""$DB_HOST""'g;\
+                      s'!!DB_RT_USER!!'"$DB_USER"'g;\
+                      s'!!DB_DATABASE!!'"$DB_NAME"'g;"\
+                      $RT/etc/acl.$DB_TYPE \
+                      > $tmpfile
+        tools/initacls.$DB_TYPE $DB_HOME "$DB_HOST" "$DB_PORT" \
+                      $DB_DBA "" $DB_NAME \
+                      $tmpfile
+        rm -f $tmpfile
+        $PERL tools/initdb $DB_TYPE $DB_HOME "$DB_HOST" "$DB_PORT" \
+                           $DB_USER $DB_NAME insert
         ;;
     Oracle)
+        $PERL -p -e " s'!!DB_TYPE!!'"$DB_TYPE"'g;\
+                      s'!!DB_HOST!!'""$DB_HOST""'g;\
+                      s'!!DB_RT_PASS!!'"$DB_PASS"'g;\
+                      s'!!DB_RT_HOST!!'""$DB_HOST""'g;\
+                      s'!!DB_RT_USER!!'"$DB_USER"'g;\
+                      s'!!DB_DATABASE!!'"$DB_NAME"'g;"\
+                      $RT/etc/acl.$DB_TYPE \
+                      > $tmpfile
+        tools/initacls.$DB_TYPE $DB_HOME "$DB_HOST" "$DB_PORT" \
+                      $DB_DBA "" $DB_NAME \
+                      $tmpfile
+        rm -f $tmpfile
+        $PERL tools/initdb $DB_TYPE $DB_HOME "$DB_HOST" "$DB_PORT" \
+                           $DB_USER $DB_NAME insert
         ;;
     *)
         echo "Unknown database type $DB_TYPE"
@@ -60,4 +80,6 @@ case "$DB_TYPE" in
         ;;
 esac
         
+# initialize system objects
+$PERL tools/insertdata
 

@@ -31,7 +31,8 @@
 
 %restart -u root
     opServiceEnabled rt || exit 0
-    ${rt_apachectl} restart
+    ${rt_apachectl} stop
+    ${rt_apachectl} start
 
 %daily -u root
     opServiceEnabled rt || exit 0
