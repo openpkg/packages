@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040216
+%define       V_openpkg  20040217
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -874,13 +874,21 @@ Provides:     openpkg = 1.3.1-1.3.1
        $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/rpm2cpio
     mv $RPM_BUILD_ROOT%{l_prefix}/man/man8/rpm2cpio.8 \
        $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/rpm2cpio.8
+    ( echo "#!/bin/sh"
+      echo "echo \"openpkg:WARNING: The \\\"%{l_prefix}/bin/rpm2cpio\\\" command is deprecated since OpenPKG 2.0!\" 1>&2"
+      echo "echo \"openpkg:WARNING: It will be finally removed in OpenPKG 2.1, so please start using the\" 1>&2"
+      echo "echo \"openpkg:WARNING: \\\"%{l_prefix}/bin/openpkg rpm2cpio\\\" command instead, please. Thanks.\" 1>&2"
+      echo "exec %{l_prefix}/bin/openpkg rpm2cpio \${1+\"\$@\"}"
+    ) >$RPM_BUILD_ROOT%{l_prefix}/bin/rpm2cpio
+    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/rpm2cpio
 
     #   move rpm tool to custom location
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/rpm \
        $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/rpm
     ( echo "#!/bin/sh"
       echo "echo \"openpkg:WARNING: The \\\"%{l_prefix}/bin/rpm\\\" command is deprecated since OpenPKG 2.0!\" 1>&2"
-      echo "echo \"openpkg:WARNING: Use the \\\"%{l_prefix}/bin/openpkg rpm\\\" command instead, please.\" 1>&2"
+      echo "echo \"openpkg:WARNING: It will be finally removed in OpenPKG 2.1, so already start using the\" 1>&2"
+      echo "echo \"openpkg:WARNING: \\\"%{l_prefix}/bin/openpkg rpm\\\" command instead, please. Thanks.\" 1>&2"
       echo "exec %{l_prefix}/bin/openpkg rpm \${1+\"\$@\"}"
     ) >$RPM_BUILD_ROOT%{l_prefix}/bin/rpm
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/rpm
@@ -1066,6 +1074,7 @@ Provides:     openpkg = 1.3.1-1.3.1
     %dir %{l_prefix}/bin
     %{l_prefix}/bin/openpkg
     %{l_prefix}/bin/rpm
+    %{l_prefix}/bin/rpm2cpio
     %dir %{l_prefix}/etc
     %{l_prefix}/etc/rc
     %config(noreplace) %{l_prefix}/etc/rc.conf
