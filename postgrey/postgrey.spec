@@ -34,11 +34,14 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      1.16
-Release:      20041208
+Release:      20041209
 
 #   list of sources
 Source0:      http://isg.ee.ethz.ch/tools/postgrey/pub/postgrey-%{version}.tar.gz
 Source1:      rc.postgrey
+Source2:      whitelist.clients
+Source3:      whitelist.recipients
+Patch0:       postgrey.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,6 +71,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   build manual page
@@ -99,7 +103,8 @@ AutoReqProv:  no
 
     #   install configuration files
     %{l_shtool} install -c -m 644 \
-        postgrey_whitelist_clients postgrey_whitelist_recipients \
+        %{SOURCE whitelist.clients} \
+        %{SOURCE whitelist.recipients} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/postgrey/
 
     #   install run-command script

@@ -17,7 +17,8 @@
     postgrey_log_complevel="9"
 
 %common
-    postgrey_logfile="@l_prefix@/var/postgrey/postgrey.log"
+    postgrey_wlclnt="@l_prefix@/etc/postgrey/whitelist.clients"
+    postgrey_wlrcpt="@l_prefix@/etc/postgrey/whitelist.recipients"
     postgrey_pidfile="@l_prefix@/var/postgrey/postgrey.pid"
     postgrey_socket="@l_prefix@/var/postgrey/postgrey.socket"
     postgrey_dbdir="@l_prefix@/var/postgrey"
@@ -46,6 +47,8 @@
         --delay="$postgrey_delay" \
         --max-age="$postgrey_maxage" \
         --retry-window="$postgrey_retrywin" \
+        --whitelist-clients="$postgrey_wlclnt" \
+        --whitelist-recipients="$postgrey_wlrcpt" \
         --greylist-action="$postgrey_action" \
         --greylist-text="$postgrey_text"
 

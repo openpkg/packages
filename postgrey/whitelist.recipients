@@ -1,0 +1,14 @@
+##
+##  whitelist.recipients -- postgrey(8) whitelist for mail recipients
+##
+
+#
+#   Standard Global List
+#
+postmaster@
+abuse@
+
+#
+#   Custom Local List
+#
+
