@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_api_c   1.3.5
+%define       V_api_c   1.3.6
 %define       V_api_pl  1.21
 
 #   package information
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_api_c}
-Release:      20040713
+Release:      20040809
 
 #   package options
 %option       with_perl   no
@@ -46,7 +46,6 @@ Release:      20040713
 #   list of sources
 Source0:      http://www.maxmind.com/download/geoip/api/c/GeoIP-%{V_api_c}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Geo/Geo-IP-%{V_api_pl}.tar.gz
-Patch0:       geoip.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,7 +65,6 @@ AutoReqProv:  no
 
 %track
     prog geoip = {
-        comment   = "rse: 1.3.5: undefined reference to `gethostbyname_r'"
         version   = %{version}
         url       = http://maxmind.com/download/geoip/api/c/
         regex     = GeoIP-(__VER__)\.tar\.gz
@@ -79,7 +77,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n GeoIP-%{V_api_c}
-    %patch -p0
 %if "%{with_perl}" == "yes"
     %setup -q -T -D -a 1 -n GeoIP-%{V_api_c}
 %endif
