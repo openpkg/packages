@@ -32,11 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
-Version:      1.2.2
-Release:      20020206
+Version:      1.2.3
+Release:      20020308
 
 #   list of sources
-Source0:      ftp://ftp.gimp.org/pub/gimp/v1.2/testing/gimp-%{version}.tar.bz2
+Source0:      ftp://ftp.gimp.org/pub/gimp/v1.2/v%{version}/gimp-%{version}.tar.bz2
+Patch0:       gimp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,6 +54,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc} -I%{l_prefix}/include -I%{l_prefix}/include/tiff" \
@@ -61,6 +63,9 @@ AutoReqProv:  no
     LDFLAGS="-L%{l_prefix}/lib" \
     ./configure \
         --prefix=%{l_prefix} \
+        --with-x \
+        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
         --with-gtk-prefix=%{l_prefix} \
         --with-libiconv-prefix=%{l_prefix} \
         --enable-gimpdir=.gimp \
