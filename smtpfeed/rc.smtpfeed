@@ -14,7 +14,6 @@
     smtpfeed_maxrcpt="100"
     smtpfeed_maxsize="4194304"
 
-
 %common
     smtpfeed_pidfile="@l_prefix@/var/smtpfeed/smtpfeed.pid"
     smtpfeed_args="-u -V -E -l mail"
