@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Security
 License:      BSD
 Version:      2.0
-Release:      20040408
+Release:      20040409
 
 #   list of sources
 Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog scanssh = {
-        version   = 1.60b
+        version   = %{version}
         url       = http://www.monkey.org/~provos/scanssh/
         regex     = scanssh-(__VER__)\.tar\.gz
         transform = "s/^(\\d+\\.\\d)([^\\d]+)$/${1}0${2}/; $_"
