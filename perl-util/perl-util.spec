@@ -38,6 +38,9 @@
 %define       V_class_container          0.10
 %define       V_cache_cache              1.02
 %define       V_startup                  0.103
+%define       V_test                     1.24
+%define       V_test_harness             2.28
+%define       V_class_xpath              1.1
 
 #   package information
 Name:         perl-util
@@ -48,8 +51,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030416
-Release:      20030416
+Version:      20030507
+Release:      20030507
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
@@ -66,6 +69,9 @@ Source10:     http://www.cpan.org/modules/by-module/Object/Object-Realize-Later-
 Source11:     http://www.cpan.org/modules/by-module/Class/Class-Container-%{V_class_container}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/Cache/Cache-Cache-%{V_cache_cache}.tar.gz
 Source13:     http://www.cpan.org/authors/id/M/MS/MSCHWARTZ/Startup-%{V_startup}.tar.gz
+Source14:     http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
+Source15:     http://www.cpan.org/modules/by-module/Test/Test-Harness-%{V_test_harness}.tar.gz
+Source16:     http://www.cpan.org/modules/by-module/Class/Class-XPath-%{V_class_xpath}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -91,6 +97,9 @@ AutoReqProv:  no
     - Class::Container (%{V_class_container})
     - Cache::Cache (%{V_cache_cache})
     - Startup (%{V_startup})
+    - Test (%{V_test})
+    - Test::Harness (%{V_test_harness})
+    - Class::XPath (%{V_class_xpath})
 
 %prep
     %setup0  -q -c
@@ -107,6 +116,9 @@ AutoReqProv:  no
     %setup11 -q -T -D -a 11
     %setup12 -q -T -D -a 12
     %setup13 -q -T -D -a 13
+    %setup14 -q -T -D -a 14
+    %setup15 -q -T -D -a 15
+    %setup16 -q -T -D -a 16
 
 %build
 
@@ -129,6 +141,9 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE11}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE12}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE13}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE14}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE15}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE16}
 
     #   cleanup installation files
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/replace # demo from "Startup" module
