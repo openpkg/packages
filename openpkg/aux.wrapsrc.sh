@@ -74,34 +74,12 @@ if [ ".$cgrp" = . ]; then
     cgrp="$cusr"
 fi
 
-#   determine uncompression tool
-uncompress=""
-for t in uncompress gunzip gzip; do
-    for p in `IFS=":"; echo . $PATH /bin /sbin /usr/bin /usr/sbin`; do
-        if [ -f "$p/$t" ]; then
-            uncompress="$p/$t"
-            if [ ".$t" = .gzip ]; then
-                uncompress="$uncompress -d"
-            fi
-            break
-        fi
-    done
-    if [ ".$uncompress" != . ]; then
-       break
-    fi
-done
-if [ ".$uncompress" = . ]; then
-    echo "$0:FAILED: required uncompress, gunzip or gzip tool not found"
-    exit 1
-fi
-
 #   extract the tarball
 echo "$me: extracting to $dir..."
 uudecode $me
 rm -rf $dir >/dev/null 2>&1
 mkdir $dir || exit 1
-$uncompress <$tgz |\
-(cd $dir; tar x${v}f - 2>/dev/null)
+cat $tgz | (cd $dir; tar x${v}f - 2>/dev/null)
 if [ ".$cusr" = .root ]; then
     ( cd $dir 
       chown -R -h $cusr . >/dev/null 2>&1 || true

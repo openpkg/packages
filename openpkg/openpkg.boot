@@ -142,7 +142,7 @@ if [ ".$bs" = .1 ]; then
     rm -f $tmpdir/.sh
     sed <$srcdir/aux.wrapsrc.sh >$pkgdir/$name-$version-$release.src.sh \
         -e "s;@DIR@;$name-$version-$release.src;" -e "s;@TGZ@;$name-$version-$release.src.tar.Z;"
-    (cd $tmpdir && tar cf - *) | compress |\
+    (cd $tmpdir && tar cf - *) |\
     uuencode $name-$version-$release.src.tar.Z |\
         dd bs=64000 2>/dev/null >>$pkgdir/$name-$version-$release.src.sh
     exit 0
