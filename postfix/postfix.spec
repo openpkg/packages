@@ -237,7 +237,8 @@ Conflicts:    sendmail, ssmtp, exim
     #   install addons
     %{l_shtool} install -c -m 755 \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
-        %{SOURCE4} $RPM_BUILD_ROOT%{l_prefix}/sbin/pflogsumm
+        %{SOURCE pflogsumm-%{V_pflogsumm}.pl} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/pflogsumm
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
