@@ -37,7 +37,6 @@
 %define       V_tree_bptree     1.06
 %define       V_array_window    0.4
 %define       V_array_each      0.02
-%define       V_array_sort      0.02
 
 #   package information
 Name:         perl-ds
@@ -50,7 +49,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040919
+Release:      20041002
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
@@ -65,7 +64,6 @@ Source8:      http://www.cpan.org/modules/by-module/Tree/Tree-Trie-%{V_tree_trie
 Source9:      http://www.cpan.org/modules/by-module/Tree/Tree-BPTree-%{V_tree_bptree}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Array/Array-Window-%{V_array_window}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/Array/Array-Each-%{V_array_each}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/Array/Array-Sort-%{V_array_sort}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -89,7 +87,6 @@ AutoReqProv:  no
     - Tree::BPTree (%{V_tree_bptree})
     - Array::Window (%{V_array_window})
     - Array::Each (%{V_array_each})
-    - Array::Sort (%{V_array_sort})
 
 %track
     prog perl-ds:Bit-Vector = {
@@ -153,11 +150,6 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Array/
         regex     = Array-Each-(__VER__)\.tar\.gz
     }
-    prog perl-ds:Array-Sort = {
-        version   = %{V_array_sort}
-        url       = http://www.cpan.org/modules/by-module/Array/
-        regex     = Array-Sort-(__VER__)\.tar\.gz
-    }
 
 %prep
     %setup -q -c
@@ -172,7 +164,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
-    %setup -q -T -D -a 12
 
 %build
 
@@ -191,7 +182,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE12} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
