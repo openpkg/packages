@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.7.0
-Release:      20040212
+Release:      20040214
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tinyproxy/tinyproxy-%{version}.tar.gz
@@ -45,7 +45,7 @@ Patch0:       tinyproxy.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, openssl, pcre, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, openssl, pcre, flex, bison, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, openssl, pcre
 AutoReq:      no
 AutoReqProv:  no
