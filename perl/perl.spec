@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.6.1
-Release:      20020619
+Release:      20020810
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/%{name}-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       perl.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206, gcc
 AutoReq:      no
 AutoReqProv:  no
 
