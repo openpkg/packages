@@ -11,20 +11,20 @@ Index: lib/getline.c
     (and null-terminate it). *LINEPTR is a pointer returned from malloc (or
 Index: configure
 --- configure.orig	2004-07-06 09:19:36 +0200
-+++ configure	2004-07-07 16:08:59 +0200
-@@ -3467,6 +3467,7 @@
++++ configure	2004-07-07 16:53:15 +0200
+@@ -3466,6 +3466,7 @@
+ fi
  
  
-   ac_count=0
 +  ac_max=0
+   ac_count=0
    echo $ECHO_N "0123456789$ECHO_C" >"$tmp/conftest.in"
    while :
-   do
-@@ -3567,6 +3568,7 @@
- 
- 
-   ac_count=0
+@@ -3548,6 +3549,7 @@
+ }
+ # Loop through the user's path and test for each of PROGNAME-LIST
+ as_save_IFS=$IFS; IFS=$PATH_SEPARATOR
 +  ac_max=0
-   echo $ECHO_N "0123456789$ECHO_C" >"$tmp/conftest.in"
-   while :
-   do
+ for as_dir in $PATH
+ do
+   IFS=$as_save_IFS
