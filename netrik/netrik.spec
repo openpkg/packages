@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.15.1
-Release:      20040821
+Release:      20041006
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netrik/netrik-%{version}.tar.gz
@@ -71,7 +71,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags ncurses}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-ltermcap -lgetopt" \
+    LIBS="-lgetopt" \
     %{l_bash} ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
