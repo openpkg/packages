@@ -27,7 +27,7 @@
 %define       V_base_real 3.0
 %define       V_base_comp 30
 %define       V_plvl_raw  16
-%define       V_plvl_pad  015
+%define       V_plvl_pad  016
 
 #   package information
 Name:         bash
