@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      20040503
-Release:      20040504
+Release:      20040511
 
 #   package options
 %option       with_genuine   no
@@ -67,9 +67,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Kolab is the KDE Groupware Server that provides full groupware
-    features to either KDE kolab clients or Microsoft Outlook[tm]
-    clients using third party plugins. In addition it is a robust
+    The Kolab Server is a Free Software groupware server
+    that provides groupware features to either KDE Kolab clients
+    or Microsoft Outlook[tm] clients running on Windows[tm]
+    by use of a proprietary plug-ins. In addition it is a robust
     and flexible general IMAP mail server with LDAP addressbooks.
     Kolab %{V_ei_maj}, genuine Engine and Admin Interface %{V_ei}
 
