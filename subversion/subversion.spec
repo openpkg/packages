@@ -39,7 +39,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20040702
+Release:      20040715
 
 #   package options
 %option       with_cvs2svn  no
@@ -78,7 +78,7 @@ AutoReqProv:  no
     prog subversion = {
         version   = %{V_dist}
         url       = http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=260
-        regex     = subversion-(__VER__)\.tar\.gz
+        regex     = subversion-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog subversion:tools = {
         version   = %{V_tools}
