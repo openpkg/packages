@@ -30,7 +30,7 @@
 Name:         scribus
 Summary:      Desktop Publishing Application
 URL:          http://web2.altmuehlnet.de/fschmid/
-Vendor:       John Doe
+Vendor:       Franz Schmid
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Misc
