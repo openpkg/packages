@@ -40,7 +40,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_xerces}
-Release:      20021207
+Release:      20021209
 
 #   list of sources
 Source0:      http://xml.apache.org/dist/xerces-c/stable/xerces-c-src%{Vs_xerces}.tar.gz
@@ -49,7 +49,7 @@ Patch0:       xerces-c.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, gcc, make, libtool
+BuildPreReq:  OpenPKG, gcc, make, autoconf, libtool
 PreReq:       OpenPKG
 %if "%{with_pth}" == "yes"
 BuildPreReq:  pth
@@ -90,18 +90,17 @@ AutoReqProv:  no
       esac ; \
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      CXXFLAGS="%{l_cxxflags -O}" \
       LDFLAGS="%{l_ldflags}" \
       ./runConfigure \
           -P%{l_prefix} \
           -p$os \
           -cgcc \
-          -xg++ \
+          -xc++ \
           -minmem \
           -nsocket \
           -tnative \
           -r$pt ; \
-      %{l_make} %{l_mflags -O} \
+      %{l_make} %{l_mflags} \
     )
 
 %install
