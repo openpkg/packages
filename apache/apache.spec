@@ -117,7 +117,7 @@ exit 1
 
 #   package component versions
 %define       V_apache             1.3.27
-%define       V_mod_ssl            2.8.11-1.3.27
+%define       V_mod_ssl            2.8.12-1.3.27
 %define       V_mod_perl           1.27
 %define       V_mod_php            4.2.3
 %define       V_mod_php3           3.0.18
@@ -143,7 +143,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20021009
+Release:      20021023
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/apache_%{V_apache}.tar.gz
