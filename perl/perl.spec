@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      Artistic or GPL
 Version:      5.6.1
-Release:      20011121.0
+Release:      20011123.0
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/CPAN/src/%{name}-%{version}.tar.gz
@@ -43,27 +43,27 @@ Source4:      http://www.cpan.org/modules/by-module/Date/DateManip-5.40.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-2.21.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/Parse/Parse-RecDescent-1.80.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/HTML/HTML-Parser-3.25.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-0.35.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Net/Net-Server-0.77.tar.gz
+Source8:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-0.36.tar.gz
+Source9:      http://www.cpan.org/modules/by-module/Net/Net-Server-0.81.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Net/Net-ext-0.932.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/Net/libnet-1.0704.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/URI/URI-1.17.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/Unix/Syslog-0.95.tar.gz
+Source13:     http://www.cpan.org/modules/by-module/Unix/Syslog-0.96.tar.gz
 Source14:     http://www.cpan.org/modules/by-module/Time/Time-HiRes-01.20.tar.gz
 Source15:     http://www.cpan.org/modules/by-module/MIME/MIME-tools-5.411.tar.gz 
 Source16:     http://www.cpan.org/modules/by-module/MIME/MIME-Base64-2.12.tar.gz
 Source17:     http://www.cpan.org/modules/by-module/Digest/Digest-MD5-2.16.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/WWW/libwww-perl-5.53.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/WWW/libwww-perl-5.62.tar.gz
 Source19:     http://www.cpan.org/modules/by-module/Image/Image-Info-1.08.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/Alias/Alias-2.32.tar.gz
 Source21:     http://www.cpan.org/modules/by-module/Archive/Archive-Tar-0.22.tar.gz
 Source22:     http://www.cpan.org/modules/by-module/Expect/Expect-1.12.tar.gz
 Source23:     http://www.cpan.org/modules/by-module/IPC/IPC-Shareable-0.60.tar.gz
-Source24:     http://www.cpan.org/modules/by-module/Image/Image-Size-2.94.tar.gz
+Source24:     http://www.cpan.org/modules/by-module/Image/Image-Size-2.96.tar.gz
 Source25:     http://www.cpan.org/modules/by-module/Inline/Inline-0.43.tar.gz
 Source26:     http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-0.78.tar.gz
-Source27:     http://www.cpan.org/modules/by-module/Set/Set-Scalar-1.10.tar.gz
-Source28:     http://www.cpan.org/modules/by-module/Mail/MailTools-1.40.tar.gz
+Source27:     http://www.cpan.org/modules/by-module/Set/Set-Scalar-1.16.tar.gz
+Source28:     http://www.cpan.org/modules/by-module/Mail/MailTools-1.41.tar.gz
 Source29:     http://www.cpan.org/modules/by-module/Date/Date-Calc-5.0.tar.gz
 
 #   build information
@@ -157,23 +157,23 @@ AutoReqProv:  no
     for mod in \
         CGI.pm-3.02.tar.gz \
         Bit-Vector-6.1.tar.gz \
-        Set-Scalar-1.10.tar.gz \
+        Set-Scalar-1.16.tar.gz \
         TimeDate-1.10.tar.gz \
         DateManip-5.40.tar.gz \
         Config-IniFiles-2.21.tar.gz \
         Parse-RecDescent-1.80.tar.gz \
-        Net-Daemon-0.35.tar.gz \
-        Net-Server-0.77.tar.gz \
+        Net-Daemon-0.36.tar.gz \
+        Net-Server-0.81.tar.gz \
         Net-ext-0.932.tar.gz \
         libnet-1.0704.tar.gz \
-        Syslog-0.95.tar.gz \
+        Syslog-0.96.tar.gz \
         Time-HiRes-01.20.tar.gz \
         Digest-MD5-2.16.tar.gz \
         HTML-Parser-3.25.tar.gz \
         URI-1.17.tar.gz \
         MIME-tools-5.411.tar.gz \
         MIME-Base64-2.12.tar.gz \
-        libwww-perl-5.53.tar.gz \
+        libwww-perl-5.62.tar.gz \
         Image-Info-1.08.tar.gz \
         Image-Size-2.94.tar.gz \
         Alias-2.32.tar.gz \
@@ -182,7 +182,7 @@ AutoReqProv:  no
         IPC-Shareable-0.60.tar.gz \
         Inline-0.43.tar.gz \
         Mail-Sendmail-0.78.tar.gz \
-        MailTools-1.40.tar.gz \
+        MailTools-1.41.tar.gz \
         Date-Calc-5.0.tar.gz; \
     do
         %{l_gzip} -dc $RPM_SOURCE_DIR/$mod | %{l_tar} xf -
