@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      0.31.1
-Release:      20030707
+Release:      20031029
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autotrace/autotrace-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/autotrace/autotrace-%{v
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, pstoedit
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, pstoedit
 PreReq:       OpenPKG, openpkg >= 20020206
 BuildPreReq:  imagemagick, zlib, png
 PreReq:       imagemagick, zlib, png
