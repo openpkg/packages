@@ -27,6 +27,7 @@
             pid=`cat $djbdns_var/$s.pid`
             if [ x"$pid" != x ]; then
                 kill -TERM "$pid"
+                rm $djbdns_var/$s.pid
             else
                 echo "ERROR: Invalid pid-file '$djbdns_var/$s.pid'"
             fi
