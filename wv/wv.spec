@@ -33,11 +33,12 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Converter
 License:      GPL
-Version:      1.0.2
-Release:      20041215
+Version:      1.0.3
+Release:      20050210
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
+Patch0:       wv.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +58,6 @@ AutoReqProv:  no
 
 %track
     prog wv = {
-        comment   = "tho:15.12.04: subtree oledecod missing from distribution"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/wvware/
         regex     = wv-(__VER__)\.tar\.gz
@@ -65,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
