@@ -23,17 +23,19 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: reasonable default configuration missing
+
 #   package information
 Name:         mixmaster
 Summary:      Anonymous Remailer
 URL:          http://www.mixmaster.org/
-Vendor:       John Doe
+Vendor:       Lance Cottrell & Ulf Möller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
 Version:      2.9.0
-Release:      20030131
+Release:      20030202
 
 #   list of sources
 Source0:      ftp://mixmaster.anonymizer.com/pub/source/mixmaster-%{version}.tar.gz
@@ -56,38 +58,31 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    ( cd Src;
-      cp Makefile.in Makefile
-      %{l_shtool} subst \
-        -e 's;\%INC;-I%{l_prefix}/include;' \
+    cd Src
+    cp Makefile.in Makefile
+    %{l_shtool} subst \
+        -e 's;\%INC;%{l_cppflags};' \
         -e 's;\%DEF;-DUSE_ZLIB -DUSE_PCRE -DUSE_NCURSES -DHAVE_NCURSES_H;' \
+        -e 's;\%LDFLAGS;%{l_ldflags};' \
         -e 's;\%LIBS;-lpcre -lz -lcrypto -lssl -lncurses;' \
-        -e 's;\%LDFLAGS;-L%{l_prefix}/lib;' \
         -e 's;\%MIXDIR;-DSPOOL=\\"%{l_prefix}/var/mixmaster\\";' \
+        -e 's;^\(CC =\).*;\1 %{l_cc};' \
+        -e 's;^\(OPT =\).*;\1 %{l_cflags -O};' \
         Makefile
-
-        %{l_make} %{l_mflags} \
-            CC="%{l_cc}" \
-            OPT="%{l_cflags -O}"
-    )
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/mixmaster \
         $RPM_BUILD_ROOT%{l_prefix}/var/mixmaster
     %{l_shtool} install -c -s -m 755 \
         Src/mix $RPM_BUILD_ROOT%{l_prefix}/libexec/mixmaster/
-    # FIXME mlelstv - installing two template files
-    for f in conf/*; do
-        %{l_shtool} install -c -m 644 \
-            $f $RPM_BUILD_ROOT%{l_prefix}/libexec/mixmaster/
-    done
+    %{l_shtool} install -c -m 644 \
+        conf/* $RPM_BUILD_ROOT%{l_prefix}/libexec/mixmaster/
     %{l_shtool} install -c -m 644 \
         mix.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mixmaster'
