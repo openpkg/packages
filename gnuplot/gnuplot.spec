@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      3.7.3
-Release:      20040207
+Version:      4.0.0
+Release:      20040417
 
 #   package options
 %option       with_x11 no
@@ -45,8 +45,8 @@ Source0:      ftp://ftp.gnuplot.info/pub/gnuplot/gnuplot-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, png, zlib, readline, ncurses
-PreReq:       OpenPKG, openpkg >= 20040130, png, zlib, readline, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, png, zlib, readline, ncurses, pdflib
+PreReq:       OpenPKG, openpkg >= 20040130, png, zlib, readline, ncurses, pdflib
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -76,12 +76,13 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lz" \
     ./configure \
         --prefix=%{l_prefix} \
-        --datadir=%{l_prefix}/share/gnuplot \
         --with-readline=%{l_prefix} \
         --with-png=%{l_prefix} \
-        --without-gd \
+        --with-gd=%{l_prefix} \
+        --with-pdf=%{l_prefix} \
 %if "%{with_x11}" == "yes"
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
@@ -93,10 +94,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        datadir=$RPM_BUILD_ROOT%{l_prefix}/share/gnuplot
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
