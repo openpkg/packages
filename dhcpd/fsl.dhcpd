@@ -1,0 +1,16 @@
+##
+##  fsl.dhcpd -- OSSP fsl configuration
+##
+
+ident (dhcpd.*)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/dhcpd/dhcpd.log",
+            perm=0644
+        )
+    }
+};
+
