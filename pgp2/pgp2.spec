@@ -38,13 +38,12 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20030530
+Release:      20030722
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/src/pgp%{V_strip}is.tar.gz
 Source1:      language.idx
-Patch0:       keygen.patch
-Patch1:       system.patch
+Patch0:       pgp2.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,8 +72,7 @@ AutoReqProv:  no
     #   extract distribution
     %setup -c -n pgp-%{V_long}
     %{l_tar} -xf pgp%{V_strip}ii.tar
-    %patch0 -p0
-    %patch1 -p0
+    %patch -p0
 
     #   patch distribution
     %{l_shtool} subst \
