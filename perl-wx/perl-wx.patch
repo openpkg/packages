@@ -1,0 +1,13 @@
+--- Wx-0.15/Makefile.PL.orig	Sat Jul 26 12:21:31 2003
++++ Wx-0.15/Makefile.PL	Sat Jul 26 14:22:45 2003
+@@ -33,9 +33,7 @@
+                                     'Data::Dumper'           => 0,
+                                    },
+                  PMLIBDIRS     => [ 'lib', 'build' ],
+-#                 ( $wxConfig::o_static ?
+-#                   ( WXLIB => [ 'wxxrc', 'stc' ] ) :
+-#                   () ),
++                 WX_LIB        => [ 'xrc', 'stc' ],
+                );
+ 
+ # local variables:
