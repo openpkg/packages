@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      20040615
-Release:      20040618
+Version:      20040716
+Release:      20040717
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/ALPHA/wine/development/Wine-%{version}.tar.gz
