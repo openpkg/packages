@@ -28,7 +28,7 @@
     zebra_usable="unknown"
     zebra_active="no"
     if [ -f @l_prefix@/var/zebra/zebra.pid ]; then
-        kill -0 `cat @l_prefix@/var/zebra/zebra.pid` >/dev/null 2>&1 || true
+        kill -0 `cat @l_prefix@/var/zebra/zebra.pid` >/dev/null 2>&1
         if [ $? -eq 0 ]; then
             zebra_active="yes"
         fi

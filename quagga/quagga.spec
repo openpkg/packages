@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.96.4
-Release:      20040207
+Release:      20040329
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
