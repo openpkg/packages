@@ -93,6 +93,16 @@ query URL for the given I<wordlist>.
 Expands into an AllTheWeb FTPSearch (http://www.alltheweb.com/) query URL for the given
 I<wordlist>.
 
+=item C<rfc:>I<number>
+
+Expands into a Zvon RFC retrival URL (http://zvon.org/) for the given
+RFC I<number>.
+
+=item C<whois:>I<domain>
+
+Expands into a Geektools WHOIS query (http://www.geektools.com/) query URL
+for the given I<domain>.
+
 =item C</>I<path>, I<path>
 
 Expands the absolute or relative Unix filesystem I<path> into a fully
