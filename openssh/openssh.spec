@@ -53,6 +53,7 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, openssl, zlib
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
+PreReq:       PAM
 %endif
 %if "%{with_pcre}" == "yes"
 BuildPreReq:  pcre
