@@ -27,8 +27,8 @@
 #   FIXME: ms: Missing TIFF and JPEG logic, because of faulty configure.
 
 #   package version
-%define       V_dist 1.0
-%define       V_opkg 1.0
+%define       V_dist 1.0.1
+%define       V_opkg 1.0.1
 
 #   package information
 Name:         scribus
@@ -40,7 +40,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030731
+Release:      20030811
 
 #   list of sources
 Source0:      http://scribus.planetmirror.com/scribus-%{V_dist}.tar.gz
