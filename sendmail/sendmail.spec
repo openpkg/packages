@@ -39,7 +39,7 @@ Release:      %{l_branch}.0
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{V_sendmail}.tar.gz
-Source1:      ftp://ftp.openpkg.org/DST/sendmail/fakesyslog.tar.gz
+Source1:      fakesyslog.tar.gz
 Source2:      etc.sendmail.tar
 Source3:      cf.tar
 Source4:      rc.sendmail
