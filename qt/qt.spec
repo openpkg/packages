@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.2.3
-Release:      20031115
+Release:      20031119
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -46,12 +46,13 @@ Release:      20031115
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
+Patch0:       qt.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, freetype, gcc, sed
-PreReq:       OpenPKG, openpkg >= 20030909, X11, freetype
+BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, gcc, sed, xrender, xft
+PreReq:       OpenPKG, openpkg >= 20030909, X11
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql
 PreReq:       postgresql
@@ -78,6 +79,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n qt-x11-free-%{version}
+    %patch -p1
 
     #   avoid dependencies external to OpenPKG instance
     cp -rp mkspecs mkspecs.fresh
@@ -91,6 +93,15 @@ AutoReqProv:  no
         mkspecs/netbsd-g++/qmake.conf \
         mkspecs/macx-pbuilder/qmake.conf \
         mkspecs/openbsd-g++/qmake.conf
+
+    #   correctly detect OpenPKG xrender and xft installations
+    %{l_shtool} subst \
+        -e 's;INCDIRS=";INCDIRS="%{l_prefix}/include ;g' \
+        -e 's;LIBDIRS=";LIBDIRS="%{l_prefix}/lib ;g' \
+        -e 's;freetype2/freetype/;freetype/;g' \
+        -e 's;freetype2;freetype;g' \
+        config.tests/x11/xfreetype.test \
+        config.tests/x11/xrender.test
 
     #   repair nonstandard posix thread test macro usage
     %{l_shtool} subst \
@@ -146,7 +157,7 @@ AutoReqProv:  no
         -plugindir %{l_prefix}/share/qt/plugins \
         -translationdir %{l_prefix}/share/qt/translations \
         -sysconfdir %{l_prefix}/etc/qt \
-        -release -shared -stl -sm \
+        -release -shared -stl -sm -xrender -xft \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
         -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
@@ -179,7 +190,7 @@ AutoReqProv:  no
         -plugindir %{l_prefix}/share/qt/plugins \
         -translationdir %{l_prefix}/share/qt/translations \
         -sysconfdir %{l_prefix}/etc/qt \
-        -release -shared -stl -sm \
+        -release -shared -stl -sm -xrender -xft \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
         -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
@@ -218,7 +229,7 @@ AutoReqProv:  no
         -plugindir %{l_prefix}/share/qt/plugins \
         -translationdir %{l_prefix}/share/qt/translations \
         -sysconfdir %{l_prefix}/etc/qt \
-        -release -static -stl -sm \
+        -release -static -stl -sm -xrender -xft \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
         -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
@@ -257,7 +268,7 @@ AutoReqProv:  no
         -plugindir %{l_prefix}/share/qt/plugins \
         -translationdir %{l_prefix}/share/qt/translations \
         -sysconfdir %{l_prefix}/etc/qt \
-        -release -static -stl -sm \
+        -release -static -stl -sm -xrender -xft \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
         -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
