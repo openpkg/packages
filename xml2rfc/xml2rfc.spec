@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        SGML
 License:      Open Source
-Version:      1.24
-Release:      20040508
+Version:      1.25
+Release:      20040816
 
 #   list of sources
 Source0:      http://xml.resource.org/authoring/xml2rfc-%{version}.tgz
