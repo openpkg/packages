@@ -2,6 +2,7 @@
 2003
 ====
 
+20030912 add -pipe to %{l_cflags} only if %{l_cc} is GCC and as(1) is GNU as
 20030912 remove per-package %{_sourcedir} and %{_specdir} directories on --rebuild
 20030912 allow "-bb --short-circuit" for continuing building a binary package
 20030912 unconditionally remove temporary files of generated/executed scripts
