@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_aspell     0.50.3
-%define       V_aspell_en  0.50-2
+%define       V_aspell_en  0.51-0
 %define       V_aspell_de  0.50-2
 
 #   package information
@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20021204
+Release:      20030103
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/aspell/aspell-%{V_aspell}.tar.gz
