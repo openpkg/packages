@@ -834,7 +834,9 @@ AutoReqProv:  no
     #   determine installation tree files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+%if "%{with_suexec}" == "yes"
         '%attr(4755,root,%{l_mgrp}) %{l_prefix}/sbin/suexec' \
+%endif
         '%config %{l_prefix}/etc/apache/*' \
 %if "%{with_mod_ssl}" == "yes"
         '%config %{l_prefix}/etc/apache/ssl.crl/*.crl' \
