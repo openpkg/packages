@@ -29,11 +29,11 @@ Summary:      The OpenJade Group's SGML and XML parsing tools
 URL:          http://openjade.sourceforge.net/
 Vendor:       James Clark
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      GPL
 Version:      1.5
-Release:      20021204
+Release:      20030114
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/OpenSP-%{version}.tar.gz

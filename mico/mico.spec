@@ -29,7 +29,7 @@ Summary:      CORBA Toolkit
 URL:          http://www.mico.org/
 Vendor:       The MICO Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.7

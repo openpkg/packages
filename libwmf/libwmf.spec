@@ -29,11 +29,11 @@ Summary:      Windows Metafile Format (WMF) Library
 URL:          http://wvware.sourceforge.net/libwmf.html
 Vendor:       Francis James Franklin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      LGPL
 Version:      0.2.8
-Release:      20021212
+Release:      20030114
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      ouR eXtended Virtual Terminal (RXVT)
 URL:          http://www.rxvt.org/
 Vendor:       Rob Nation et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      2.7.9
-Release:      20021015
+Release:      20030114
 
 #   list of sources
 Source0:      ftp://ftp.rxvt.org/pub/rxvt/rxvt-%{version}.tar.gz
