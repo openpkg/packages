@@ -18,21 +18,21 @@
         fi
     }
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     opServiceEnabled openssh || exit 0
     @l_prefix@/bin/sshd
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     opServiceEnabled openssh || exit 0
     openssh_signal TERM
 
-%restart -u root
+%restart -u @l_susr@
     opServiceEnabled openssh || exit 0
     openssh_signal TERM
     sleep 2
     @l_prefix@/bin/sshd
 
-%daily -u root
+%daily -u @l_susr@
     opServiceEnabled openssh || exit 0
     opTmpDirGen openssh
     opTmpDirFile openssh hint hintfile
