@@ -59,6 +59,7 @@ AutoReqProv:  no
 
 %track
     prog yodl = {
+        comment   = "ms: 1.31.18, yodl completely discontinued and removed from servers"
         version   = %{version}
         url       = ftp://ftp.lilypond.org/pub/yodl/development/
         regex     = yodl-(__VER__)\.tar\.gz
