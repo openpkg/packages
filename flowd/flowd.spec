@@ -116,8 +116,6 @@ AutoReqProv:  no
 
     #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
 
 %if "%{with_perl}" == "yes"
     #   install Perl API
