@@ -38,6 +38,8 @@ Release:      20030722
 #   package options
 %option       with_ssl      no
 %option       with_qt       no
+%option       with_gtk      no
+%option       with_tcl      no
 
 #   list of sources
 Source0:      http://www.mico.org/mico-%{version}.tar.gz
