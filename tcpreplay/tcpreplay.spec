@@ -33,19 +33,20 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      BSD-style
-Version:      2.1.1
-Release:      20040502
+Version:      2.2.0
+Release:      20040516
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
+Patch0:       tcpreplay.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libnet, libpcap
-PreReq:       libnet, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20040130, tcpdump
+PreReq:       OpenPKG, openpkg >= 20040130, tcpdump
+BuildPreReq:  libnet, libpcap, libpcapnav
+PreReq:       libnet, libpcap, libpcapnav
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     export CC="%{l_cc}"
@@ -74,7 +76,10 @@ AutoReqProv:  no
     export LDFLAGS="%{l_ldflags}"
     ./configure \
         --prefix=%{l_prefix} \
-        --with-libnet=%{l_prefix}
+        --with-libnet=%{l_prefix} \
+        --with-libpcap=%{l_prefix} \
+        --with-pcapnav-config=%{l_prefix}/bin/pcapnav-config \
+        --with-tcpdump=%{l_prefix}/bin/tcpdump
     %{l_make} %{l_mflags}
 
 %install
