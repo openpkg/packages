@@ -33,10 +33,11 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      BSD
 Version:      1.2.5
-Release:      20021003
+Release:      20030115
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
+Patch0:       png.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,6 +54,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n libpng-%{version}
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags} \
