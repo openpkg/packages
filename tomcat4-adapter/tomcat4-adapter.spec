@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
-Version:      4.1.24
-Release:      20030717
+Version:      4.1.29
+Release:      20031217
 
 #   list of sources
-Source0:      http://jakarta.apache.org/builds/jakarta-tomcat-4.0/release/v%{version}/src/jakarta-tomcat-connectors-%{version}-src.tar.gz
+Source0:      http://www.apache.org/dist/jakarta/tomcat-4/v%{version}/src/jakarta-tomcat-connectors-%{version}-src.tar.gz
 Source1:      tomcat4-adapter.conf
 Patch0:       tomcat4-adapter.patch
 
