@@ -49,8 +49,9 @@ Release:      20041119
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
 Source1:      rc.snmp
-Source2:      snmpd.conf
-Source3:      fsl.snmp
+Source2:      fsl.snmp
+Source3:      snmpd.conf
+Source4:      snmptrapd.conf
 Patch0:       snmp.patch
 
 #   build information
@@ -94,6 +95,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;\(pid_file =\) NULL;\1 "%{l_prefix}/var/snmp/snmpd.pid";' \
         agent/snmpd.c
+    %{l_shtool} subst \
+        -e 's;\(pid_file =\) NULL;\1 "%{l_prefix}/var/snmp/snmptrapd.pid";' \
+        apps/snmptrapd.c
 
     #   adjust package for RPM support in Host MIB
     #   (because OpenPKG RPM is a little bit different)
@@ -189,7 +193,7 @@ AutoReqProv:  no
 
     #   install default configuration
     %{l_shtool} install -c -m 644 \
-        %{SOURCE snmpd.conf} \
+        %{SOURCE snmpd.conf} %{SOURCE snmptrapd.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/snmp/
 
     #   strip down installation
