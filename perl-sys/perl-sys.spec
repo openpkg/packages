@@ -41,7 +41,7 @@
 %define       V_filehandle_rollback 1.05
 %define       V_filehandle_unget    0.14
 %define       V_spiffy              0.16
-%define       V_io_all              0.18
+%define       V_io_all              0.21
 %define       V_io_multiplex        1.08
 
 #   package information
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040525
+Release:      20040530
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
@@ -181,7 +181,7 @@ AutoReqProv:  no
     }
     prog perl-sys:WeakRef = {
         version   = %{V_weakref}
-        url       = http://www.cpan.org/CPAN/authors/id/L/LU/LUKKA/
+        url       = http://www.cpan.org/authors/id/L/LU/LUKKA/
         regex     = WeakRef-(__VER__)\.tar\.gz
     }
     prog perl-sys:Spiffy = {
