@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.3.7
-Release:      20040507
+Release:      20040630
 
 #   list of sources
 Source0:      ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%{version}.src.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch
+    %patch -p0
 
 %build
     opt=""
