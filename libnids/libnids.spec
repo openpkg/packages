@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
-Version:      1.16
-Release:      20020822
+Version:      1.17
+Release:      20021009
 
 #   list of sources
-Source0:      http://www.packetfactory.net/Projects/Libnids/dist/libnids-%{version}.tar.gz
+Source0:      http://www.packetfactory.net/Projects/Libnids/dist/libnids-%{version}rc1.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
