@@ -113,7 +113,7 @@ Provides:     POP
 
     #   Determining installation tree files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-        '%config %attr(0600,;%{l_susr},%{l_mgrp}) %{l_prefix}/etc/teapop/*' \
+        '%config %attr(0600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/teapop/*' \
         '%config %{l_prefix}/etc/fsl/fsl.teapop' \
         '%not %dir %{l_prefix}/etc/fsl'
 
