@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.43
-Release:      20041006
+Release:      20041209
 
 #   package options
 %option       with_auth_cram_md5  no
@@ -106,6 +106,13 @@ Conflicts:    postfix, sendmail, ssmtp
         scripts/exim_install
 
 %build
+
+    #   correctly specify missing realtime functions library
+    EXTRALIBS="%{l_ldflags} -liconv"
+    case "%{l_platform -t}" in
+        *-sunos* ) EXTRALIBS="$EXTRALIBS -lrt" ;;
+    esac
+
     #   create local compile-time configuration
     ( cat src/EDITME
       echo 'CC=%{l_cc}'
@@ -138,7 +145,7 @@ Conflicts:    postfix, sendmail, ssmtp
       #   Sieve filter
       echo 'HAVE_ICONV=YES'
       echo 'HEADERS_CHARSET=ISO-8859-1'
-      echo 'EXTRALIBS_EXIM+=%{l_ldflags} -liconv'
+      echo "EXTRALIBS_EXIM+=$EXTRALIBS"
 
       #   use Berkeley DB in native mode as DBM library
       echo 'USE_DB=yes'
