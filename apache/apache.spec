@@ -26,7 +26,7 @@
 #   the additionally used Apache modules 
 %define       mod_ssl              no
 %define       mod_perl             no
-%define       mod_php              yes
+%define       mod_php              no
 %define       mod_dav              no
 %define       mod_layout           no
 %define       mod_macro            no
@@ -55,7 +55,7 @@
 %define       V_apache             1.3.22
 %define       V_mod_ssl            2.8.5
 %define       V_mod_perl           1.26
-%define       V_mod_php            4.1.0
+%define       V_mod_php            4.1.1
 %define       V_mod_dav            1.0.2-1.3.6
 %define       V_mod_layout         3.0.3
 %define       V_mod_macro          1.1.1
