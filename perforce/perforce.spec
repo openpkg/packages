@@ -27,7 +27,7 @@
 %define       V_main_full 2003.2
 %define       V_main_dist r03.2
 %define       V_next_full 2004.1
-%define       V_next_dist r04.1
+%define       V_next_dist r04.2
 
 #   package information
 Name:         perforce
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      Commercial
 Version:      %{V_main_full}
-Release:      20040608
+Release:      20041209
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/perforce/perforce-%{V_main_full}.tar.bz2
