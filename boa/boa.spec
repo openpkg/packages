@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.94.14rc18
-Release:      20040313
+Version:      0.94.14rc19
+Release:      20040331
 
 #   list of sources
 Source0:      http://www.boa.org/boa-%{version}.tar.gz
