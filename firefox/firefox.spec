@@ -29,7 +29,7 @@ URL:          http://www.mozilla.org/products/firefox/
 Vendor:       The Mozilla Project
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Web
 License:      MPL
 Version:      1.0.2
@@ -130,9 +130,8 @@ AutoReqProv:  no
         --with-system-png=%{l_prefix} \
         --with-system-zlib=%{l_prefix} \
         --with-ft-prefix=%{l_prefix} \
-        --enable-application=browser \
         --with-user-appdir=.firefox \
-        --enable-extensions=all,-typeaheadfind \
+        --enable-extensions=default \
         --enable-jsd \
         --enable-crypto \
         --enable-chrome-format=jar \
@@ -145,6 +144,8 @@ AutoReqProv:  no
 %else
         --disable-optimize \
 %endif
+        --disable-mailnews \
+        --disable-composer \
         --disable-xft \
         --disable-freetype2 \
         --disable-xinerama \
@@ -161,6 +162,7 @@ AutoReqProv:  no
         --disable-cpp-rtti \
         --disable-xterm-updates \
         --disable-elf-dynstr-gc \
+        --disable-installer \
         --disable-profilesharing \
         --enable-single-profile \
         --with-pthreads
