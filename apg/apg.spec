@@ -50,8 +50,8 @@ AutoReqProv:  no
 %description
     Automated Password Generator is a set of tools for random
     password generation including a standalone password generator,
-    an RFC972 password generation server, and a Perl client for the
-    password generation server. These feature a built-in X9.17 random
+    an RFC972 password generation server, and a client for the password
+    generation server. These feature a built-in X9.17 random
     number generator, and 27 modes of password generation, including
     pronounceable password generation.
 
@@ -74,7 +74,7 @@ AutoReqProv:  no
         *-solaris*    ) libs="-lnsl -lsocket" ;;
         *-irix*       ) libs="-lnsl -lsocket" ; defs="-DNEED_SOCKLEN_T";;
     esac
-    %{l_make} %{l_mflags -O}  standalone \
+    %{l_make} %{l_mflags -O} all \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O} $defs" \
         CS_LIBS="$libs"
