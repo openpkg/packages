@@ -34,7 +34,7 @@ Class:        CORE
 Group:        System
 License:      MIT-style
 Version:      1.5.0
-Release:      20040920
+Release:      20041018
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -73,7 +73,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %{l_shtool} subst \
-        -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure lib_*/configure
     %patch -p0
 

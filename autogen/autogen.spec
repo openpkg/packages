@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      5.6.2
-Release:      20040629
+Release:      20041018
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
@@ -74,7 +74,7 @@ AutoReqProv:  no
         *-freebsd* ) %{l_shtool} subst -e 's/regcomp=no/regcomp=yes/g' configure ;;
     esac
     %{l_shtool} subst \
-        -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
 
 %build

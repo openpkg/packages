@@ -34,7 +34,7 @@ Class:        BASE
 Group:        SGML
 License:      MIT
 Version:      1.2.6
-Release:      20040826
+Release:      20041018
 
 #   list of sources
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n xmlsec1-%{version}
     %{l_shtool} subst \
-        -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
 
 %build

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.1.9
-Release:      20041002
+Release:      20041018
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/freetype/freetype2/freetype-%{version}.tar.gz
@@ -71,7 +71,7 @@ AutoReqProv:  no
     %setup -q
     %patch -p0
     %{l_shtool} subst \
-        -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         builds/unix/configure
 
 %build

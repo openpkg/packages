@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20041010
+Release:      20041018
 
 #   package options
 %option       with_threads  no
@@ -78,7 +78,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;\$export_dynamic_flag_spec;;g' \
         -e 's;eval echo \\\\;eval echo ;' \
-        -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
     %{l_shtool} subst \
         -e 's;/glib-2\.0;/glib2;g' \

@@ -38,7 +38,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20041002
+Release:      20041018
 
 #   package options
 %option       with_dlz            no
@@ -141,7 +141,7 @@ Conflicts:    bind8, powerdns
         configure
 %endif
     %{l_shtool} subst \
-        -e '/LINENO: error: C.. preprocessor/{N;N;N;N;s/.*/:/;}' \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
 
 %build

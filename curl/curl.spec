@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      7.12.1
-Release:      20041002
+Release:      20041018
 
 #   package options
 %option       with_ssl   yes
@@ -83,7 +83,7 @@ AutoReqProv:  no
 
 %build
     %{l_shtool} subst \
-        -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
     ( echo 'ac_cv_header_openssl_engine_h=no'
       echo 'lt_cv_prog_compiler_c_o_F77=no'
