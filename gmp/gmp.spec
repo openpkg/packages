@@ -29,11 +29,11 @@ Summary:      GNU Arbitrary Precision Arithmetic Library
 URL:          http://www.gnu.org/software/gmp/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG [PLUS]
 Group:        Algorithm
 License:      LGPL
 Version:      4.1
-Release:      20020819
+Release:      20020820
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
