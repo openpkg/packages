@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      PD
-Version:      20030116
-Release:      20030116
+Version:      20030530
+Release:      20030530
 
 #   list of sources
 Source0:      mkcatalog
@@ -64,7 +64,9 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_prefix@;%{l_prefix};' \
         %{SOURCE mkcatalog} $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/share/sgml/catalog'
 
 %files -f files
 
