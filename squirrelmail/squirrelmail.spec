@@ -27,13 +27,13 @@
 Name:         squirrelmail
 Summary:      SquirrelMail Webmail Client
 URL:          http://www.squirrelmail.org/
-Vendor:       Squirrelmail Organization
+Vendor:       Squirrelmail Developers
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      1.4.0
-Release:      20030615
+Release:      20030616
 
 #   list of sources
 Source0:      http://download.sourceforge.net/squirrelmail/squirrelmail-%{version}.tar.bz2
@@ -75,11 +75,9 @@ AutoReqProv:  no
     rm -f doc/plugins/squirrelspell/index.php
     rm -rf plugins/squirrelspell/doc
     #   fixup various files
-    echo "left_refresh=300" >>data/default_pref
-    %{l_shtool} subst \
-        -e "s;__ATTDIR__;$RPM_BUILD_ROOT%{l_prefix}/var/squirrelmail/spool/attach/;g" \
-        -e "s;__PREFSDIR__;$RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/prefs/;g" \
-        contrib/RPM/config.php.redhat
+    echo "left_refresh=300"                 >>data/default_pref
+    echo "hour_format=1"                    >>data/default_pref
+    echo "reply_citation_style=author_said" >>data/default_pref
 
 %build
 
