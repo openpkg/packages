@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.10.5
-Release:      20040713
+Release:      20040714
 
 #   package options
 %option       with_zlib    yes

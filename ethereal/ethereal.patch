@@ -1,5 +1,5 @@
---- /ltmp/thl/openpkg/ethereal-0.10.5/gtk/Makefile.in.orig	2004-07-08 00:26:54 +0200
-+++ /ltmp/thl/openpkg/ethereal-0.10.5/gtk/Makefile.in	2004-07-12 14:09:42 +0200
+--- gtk/Makefile.in.orig	2004-07-08 00:26:54 +0200
++++ gtk/Makefile.in	2004-07-12 14:09:42 +0200
 @@ -562,13 +562,6 @@
  
  .SUFFIXES:
