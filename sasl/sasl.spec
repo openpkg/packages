@@ -24,12 +24,8 @@
 ##
 
 #   package options
-%ifndef       with_fsl
-%define       with_fsl    no
-%endif
-%ifndef       with_pam
-%define       with_pam    no
-%endif
+%option       with_fsl    no
+%option       with_pam    no
 
 #   package information
 Name:         sasl
@@ -41,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.10
-Release:      20021209
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-sasl-%{version}.tar.gz
@@ -51,12 +47,16 @@ Source2:      fsl.sasl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, db >= 4.1.24, openssl, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20021230, db >= 4.1.24, openssl, gcc
+PreReq:       OpenPKG, openpkg >= 20021230
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-PreReq:       OpenPKG, openpkg >= 20020206
+%if "%{with_pam}" == "yes"
+BuildPreReq:  PAM
+PreReq:       PAM
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -69,9 +69,7 @@ AutoReqProv:  no
     negotiated, a security layer is inserted between the protocol and
     the connection.
 
-    Options:
-    --define 'with_fsl %{with_fsl}'
-    --define 'with_pam %{with_pam}'
+    %options
 
 %prep
     %setup -q -n cyrus-sasl-%{version}
@@ -86,12 +84,12 @@ AutoReqProv:  no
         -e "s;javadoc;javadoc-xxx;g" \
         configure
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
 %if "%{with_fsl}" == "yes"
-    LDFLAGS="-L%{l_prefix}/lib `%{l_prefix}/bin/fsl-config --all --ldflags`" \
+    LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/fsl-config --all --ldflags`" \
     LIBS="-ldb `%{l_prefix}/bin/fsl-config --all --libs`" \
 %else
-    LDFLAGS="-L%{l_prefix}/lib" \
+    LDFLAGS="%{l_ldflags}" \
     LIBS="-ldb" \
 %endif
     ./configure \
