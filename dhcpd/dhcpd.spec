@@ -26,7 +26,7 @@
 #   package information
 Name:         dhcpd
 Summary:      DHCP Daemon
-URL:          http://www.isc.org/products/ISC/
+URL:          http://www.isc.org/products/DHCP/
 Vendor:       Internet Software Consortium
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
