@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      1.0.6
-Release:      20040208
+Release:      20040209
 
 #   list of sources
 Source0:      http://www.zip.com.au/~erikd/libsndfile/libsndfile-%{version}.tar.gz
@@ -68,7 +68,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
