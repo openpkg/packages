@@ -37,9 +37,10 @@
 %define       V_xml_xpath_simple     0.05
 %define       V_xml_easyobj          1.12
 %define       V_xml_rss              0.97
-%define       V_xml_xupdate_libxml   0.2.4
+%define       V_xml_xupdate_libxml   0.3.0
 %define       V_html_tagset          3.03
 %define       V_html_parser          3.26
+%define       V_html_tree            3.15
 %define       V_rpc_xml              0.45
 %define       V_soap_lite            0.55
 %define       V_soap_lite_smartproxy 0.11
@@ -65,8 +66,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021030
-Release:      20021030
+Version:      20021107
+Release:      20021107
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/XML/XML-Parser-%{V_xml_parser}.tar.gz
@@ -83,12 +84,13 @@ Source10:     http://www.cpan.org/modules/by-module/XML/XML-RSS-%{V_xml_rss}.tar
 Source11:     http://www.cpan.org/modules/by-module/XML/XML-XUpdate-LibXML-%{V_xml_xupdate_libxml}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/HTML/HTML-Tagset-%{V_html_tagset}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/HTML/HTML-Parser-%{V_html_parser}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-%{V_xml_libxml}.tar.gz
-Source19:     http://www.cpan.org/modules/by-module/XML/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
+Source14:     http://www.cpan.org/modules/by-module/HTML/HTML-Tree-%{V_html_tree}.tar.gz
+Source15:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
+Source16:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
+Source17:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
+Source19:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-%{V_xml_libxml}.tar.gz
+Source20:     http://www.cpan.org/modules/by-module/XML/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -126,6 +128,7 @@ AutoReqProv:  no
     - XML::RSS (%{V_xml_rss})
     - HTML::Tagset (%{V_html_tagset})
     - HTML::Parser (%{V_html_parser})
+    - HTML::Tree (%{V_html_tree})
     - RPC::XML (%{V_rpc_xml})
     - SOAP::Lite (%{V_soap_lite})
     - SOAP::Lite::SmartProxy (%{V_soap_lite_smartproxy})
@@ -152,6 +155,7 @@ AutoReqProv:  no
     %setup17 -q -T -D -a 17
     %setup18 -q -T -D -a 18
     %setup19 -q -T -D -a 19
+    %setup20 -q -T -D -a 20
 
 %build
 
@@ -185,7 +189,7 @@ AutoReqProv:  no
     for mod in \
         %{SOURCE1}  %{SOURCE2}  %{SOURCE3}  %{SOURCE4}  %{SOURCE5}  %{SOURCE6} \
         %{SOURCE7}  %{SOURCE8}  %{SOURCE9}  %{SOURCE10} %{SOURCE11} %{SOURCE12} \
-        %{SOURCE13} %{SOURCE14} %{SOURCE15} %{SOURCE16} %{SOURCE17} \
+        %{SOURCE13} %{SOURCE14} %{SOURCE15} %{SOURCE16} %{SOURCE17} %{SOURCE18} \
     ; do
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
