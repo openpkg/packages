@@ -1,5 +1,5 @@
---- src/xercesc/runConfigure.dist	Fri Dec 27 10:26:26 2002
-+++ src/xercesc/runConfigure	Fri Dec 27 10:56:18 2002
+--- src/xercesc/runConfigure.dist	Mon Feb 10 15:30:59 2003
++++ src/xercesc/runConfigure	Mon Feb 10 15:36:55 2003
 @@ -189,6 +189,7 @@
          linkeroptions="$linkeroptions $2"; shift 2;;
  
@@ -27,9 +27,9 @@
      elif test $platform = "aix"; then
          aix_version=`./config.guess`;
          echo Found host system to be $aix_version
---- src/xercesc/util/Platforms/FreeBSD/FreeBSDPlatformUtils.cpp.dist	Tue Aug 27 09:24:36 2002
-+++ src/xercesc/util/Platforms/FreeBSD/FreeBSDPlatformUtils.cpp	Fri Dec 27 10:35:29 2002
-@@ -86,8 +86,12 @@
+--- src/xercesc/util/Platforms/FreeBSD/FreeBSDPlatformUtils.cpp.dist	Mon Feb 10 15:31:14 2003
++++ src/xercesc/util/Platforms/FreeBSD/FreeBSDPlatformUtils.cpp	Mon Feb 10 15:36:55 2003
+@@ -95,8 +95,12 @@
  // ---------------------------------------------------------------------------
  
  #if !defined(APP_NO_THREADS)
@@ -42,7 +42,7 @@
  
  #ifndef _GNU_SOURCE
      #error _GNU_SOURCE is not defined in your compile settings
-@@ -584,6 +588,14 @@
+@@ -598,6 +602,14 @@
  
  void* XMLPlatformUtils::makeMutex()
  {
@@ -57,7 +57,7 @@
      pthread_mutex_t* mutex = new pthread_mutex_t;
      pthread_mutexattr_t*  attr = new pthread_mutexattr_t;
      pthread_mutexattr_init(attr);
-@@ -595,20 +607,24 @@
+@@ -609,20 +621,24 @@
      }
      pthread_mutexattr_destroy(attr);
      delete attr;
@@ -83,7 +83,7 @@
      }
  }
  
-@@ -617,7 +633,11 @@
+@@ -631,7 +647,11 @@
  {
      if (mtxHandle != NULL)
      {
@@ -95,7 +95,7 @@
          {
              ThrowXML(XMLPlatformUtilsException,
                       XMLExcepts::Mutex_CouldNotLock);
-@@ -630,7 +650,11 @@
+@@ -644,7 +664,11 @@
  {
      if (mtxHandle != NULL)
      {

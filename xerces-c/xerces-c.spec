@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_opkg             2.1.0
-%define       V_dist             2_1_0
+%define       V_opkg             2.2.0
+%define       V_dist             2_2_0
 
 #   package information
 Name:         xerces-c
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030202
+Release:      20030211
 
 #   package options
 %option       with_pth           no
@@ -116,6 +116,8 @@ AutoReqProv:  no
 %endif
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
+      CXX="%{l_cxx}" \
+      CXXFLAGS="%{l_cxxflags -O}" \
       LDFLAGS="%{l_ldflags}" \
       ./runConfigure \
           -P%{l_prefix} \
@@ -131,6 +133,8 @@ AutoReqProv:  no
       cd $XERCESCROOT/samples
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
+      CXX="%{l_cxx}" \
+      CXXFLAGS="%{l_cxxflags -O}" \
       LDFLAGS="%{l_ldflags}" \
       ./runConfigure \
           -p$os \
@@ -142,6 +146,8 @@ AutoReqProv:  no
       cd $XERCESCROOT/tests
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
+      CXX="%{l_cxx}" \
+      CXXFLAGS="%{l_cxxflags -O}" \
       LDFLAGS="%{l_ldflags}" \
       ./runConfigure \
           -p$os \
