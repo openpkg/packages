@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
-Version:      1.4.2
-Release:      20031003
+Version:      1.5.0
+Release:      20040202
 
 #   list of sources
 Source0:      http://download.sourceforge.net/squirrelmail/squirrelmail-%{version}.tar.bz2
