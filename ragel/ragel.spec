@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      GPL
-Version:      1.3.1
-Release:      20021003
+Version:      1.3.3
+Release:      20021023
 
 #   list of sources
 Source0:      http://www.essemage.com/ragel/ragel-%{version}.tar.gz
@@ -70,6 +70,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
+    ( cd doc && %{l_make} ragel.1 )
 
 %install
     rm -rf $RPM_BUILD_ROOT
