@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}
-Release:      20040702
+Release:      20040705
 
 #   list of sources
 Source0:      http://www.ozone.fmi.fi/KEH/elm-%{V_base}ME+%{V_me}.tar.gz
@@ -46,7 +46,7 @@ Source0:      http://www.ozone.fmi.fi/KEH/elm-%{V_base}ME+%{V_me}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
