@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.1.8
-Release:      20040422
+Release:      20040525
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/freetype/freetype2/freetype-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       freetype.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, grep
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
