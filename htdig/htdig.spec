@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      GPL
 Version:      3.2.0b3
-Release:      20030114
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
@@ -72,13 +72,13 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-config-dir=%{l_prefix}/etc/htdig \
-        --with-common-dir=%{l_prefix}/web/htdig \
+        --with-common-dir=%{l_prefix}/share/htdig \
         --with-database-dir=%{l_prefix}/var/htdig \
         --with-default-config-file=%{l_prefix}/etc/htdig/htdig.conf \
         --with-cgi-bin-dir=%{l_prefix}/cgi \
-        --with-image-dir=%{l_prefix}/web/htdig/image \
+        --with-image-dir=%{l_prefix}/share/htdig/image \
         --with-image-url-prefix=/openpkg/htdig/image \
-        --with-search-dir=%{l_prefix}/web/htdig \
+        --with-search-dir=%{l_prefix}/share/htdig \
         --with-search-form=/openpkg/htdig/search.html \
         --with-zlib=%{l_prefix} \
         --with-apache=%{l_prefix}/bin/apache \
