@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Development
 License:      GPL
 Version:      %{V_latest}
-Release:      20040207
+Release:      20040429
 
 #   list of sources
 Source1:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz
@@ -48,8 +48,8 @@ Patch0:       autoconf.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, m4, perl, make
-PreReq:       OpenPKG, openpkg >= 20040130, m4, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, m4 >= 1.4, perl, make
+PreReq:       OpenPKG, openpkg >= 20040130, m4 >= 1.4, perl
 AutoReq:      no
 AutoReqProv:  no
 
