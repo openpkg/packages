@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL/Artistic
-Version:      2.62
-Release:      20040118
+Version:      2.63
+Release:      20040121
 
 #   package options
 %option       with_fsl  yes
