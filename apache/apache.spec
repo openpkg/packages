@@ -61,7 +61,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040124
+Release:      20040127
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -517,6 +517,9 @@ AutoReqProv:  no
 %if "%{with_mod_php_oci7}" == "yes" || "%{with_mod_php_oci8}" == "yes"
       ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
       export ORACLE_HOME
+      %{l_shtool} subst \
+          -e 's;OCI8_DIR/lib;OCI8_DIR/lib32;' \
+          configure
 %endif
       PROG_SENDMAIL="%{l_prefix}/sbin/sendmail"
       export PROG_SENDMAIL
@@ -597,6 +600,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_oci8}" == "yes"
           --with-oci8 \
+          --enable-sigchld \
 %endif
 %if "%{with_mod_php_gettext}" == "yes"
           --with-gettext=%{l_prefix} \
@@ -833,6 +837,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_oci7}" == "yes" || "%{with_mod_php_oci8}" == "yes"
       #   workaround Oracle inter-library depencency by explicitly linking in all libraries
+      ldflags="$ldflags `%{l_prefix}/etc/rc --query oracle_ldflags`"
       libs="$libs `%{l_prefix}/etc/rc --query oracle_libs`"
 %endif
 %if "%{with_suphp}" == "yes"
