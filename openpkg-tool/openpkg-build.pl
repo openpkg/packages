@@ -33,8 +33,8 @@ use vars qw/
     $opt_R $opt_r $opt_f $opt_u $opt_U $opt_a $opt_A
     $opt_z $opt_Z $opt_P $opt_N $opt_E $opt_i $opt_D
     $opt_p $opt_q $opt_s $opt_S $opt_X $opt_M $opt_L
-    $opt_W $opt_K $opt_e $opt_b $opt_B/;
-my $getopts = 'R:r:f:uUaAzZP:N:E:iD:p:qsSXMLWKebB';
+    $opt_W $opt_K $opt_e $opt_b $opt_B $opt_g/;
+my $getopts = 'R:r:f:uUaAzZP:N:E:iD:p:qsSXMLWKebBg';
 getopts($getopts);
 
 ##########################################################################
@@ -112,7 +112,7 @@ if (open(FH, "< $ENV{'HOME'}/.openpkg/build")) {
     close(FH);
 }
 
-die "openpkg:build:USAGE: $0 [-R rpm] [-r repository] [-f index.rdf] [-uUzZiqsSXMLWKebB] [-P priv-cmd] [-N non-priv-cmd] [-p platform] [-Dwith ...] [-Ename ...] ( [-aA] | patternlist )\n"
+die "openpkg:build:USAGE: $0 [-R rpm] [-r repository] [-f index.rdf] [-uUzZiqsSXMLWKebBg] [-P priv-cmd] [-N non-priv-cmd] [-p platform] [-Dwith ...] [-Ename ...] ( [-aA] | patternlist )\n"
     unless $#ARGV >= 0 || ($#ARGV == -1 && ($opt_a || $opt_A));
 
 ##########################################################################
@@ -1287,12 +1287,6 @@ sub target_better ($$$) {
     return 'new' unless $vmap;
 
     #
-    # always update GOALs
-    #
-    if ($target->{GOAL} && !grep { vcmp($vs, $_) <= 0; } keys %$vmap) {
-        return 'goal';
-    }
-    #
     # if -e then
     # always update if installed version is different from repository
     #
@@ -1305,6 +1299,12 @@ sub target_better ($$$) {
     #
     if ($env->{upgrade} && !grep { vcmp($vs, $_) <= 0; } keys %$vmap) {
         return 'upgrade';
+    }
+    #
+    # if -z/-Z then
+    # always update if installed version is equal or older than repository
+    if ($env->{zero} && grep { vcmp($vs, $_) >= 0; } keys %$vmap) {
+        return 'zero';
     }
 
     # keep installed target
@@ -1485,7 +1485,7 @@ sub dep2target ($$) {
 
     #
     # search installed target that matches requirement
-    # use it if we are not upgrading (no -U)
+    # use it if we are not upgrading (no -U and no -z/-Z)
     #
     if ($i && (@vers = get_versions($i, $cond))) {
         foreach (@vers) {
@@ -1493,7 +1493,7 @@ sub dep2target ($$) {
             get_with($t);
             if (target_suitable($t, $env->{with})) {
                 $tdef = $t;
-                unless ($env->{upgrade}) {
+                unless ($env->{upgrade} || $env->{zero}) {
                     return ($t, 1);
                 }
             }
@@ -1584,9 +1584,9 @@ sub make_dep ($$$$$$$) {
         } elsif (!target_suitable($t, $env->{with})) {
             target_setstatus($target,'MISMATCH',2);
             print "# rebuilding $target->{name} (parameter mismatch)\n";
-        #} elsif ($target->{GOAL}) {
-        #    target_setstatus($target,'GOAL',3);
-        #    print "# rebuilding $target->{name} (goal)\n";
+        } elsif ($env->{goals} && $target->{GOAL}) {
+            target_setstatus($target,'GOAL',3);
+            print "# rebuilding $target->{name} (goal)\n";
         } else {
             print "# $target->{name} is already installed\n";
             return;
@@ -1635,7 +1635,6 @@ sub make_dep ($$$$$$$) {
                     if ($t->{LIMBO}) {
                         print "# ATTENTION: ".vsn($t)." is in LIMBO\n";
                     }
-                    next;
                 }
 
                 # record which targets to keep in blist
@@ -2237,6 +2236,7 @@ $env = {
     quick      => $opt_q,
     status     => ($opt_s || $opt_S),
     fatal      => [],
+    goals      => $opt_g,
     sourceonly => ($opt_u ||
                    $opt_U ||
                    $opt_z ||

@@ -67,6 +67,7 @@ B<build>
 [B<-e>]
 [B<-b>]
 [B<-B>]
+[B<-G>]
 [B<-P> I<priv-cmd>]
 [B<-N> I<non-priv-cmd>]
 [B<-p> I<platform>]
@@ -302,6 +303,10 @@ B<-u> to defer all such checks until build-time.
 
 Same as -b but also check all packages for existing binary packages
 at run-time.
+
+=item B<-g>
+The generated script will rebuild all packages selected even when the
+most recent version is already installed. Dependencies are not affected.
 
 =item B<-P> I<priv-cmd>
 

@@ -129,7 +129,7 @@
 .\" ========================================================================
 .\"
 .IX Title "OPENPKG 1"
-.TH OPENPKG 1 "2003-06-13" "openpkg-tool" "OpenPKG Maintainance"
+.TH OPENPKG 1 "2003-06-20" "openpkg-tool" "OpenPKG Maintainance"
 .SH "NAME"
 \&\fBopenpkg\fR \- \fBOpenPKG\fR maintainance utility
 .SH "VERSION"
@@ -168,6 +168,7 @@ openpkg-tool XX-VERSION-XX
 [\fB\-e\fR]
 [\fB\-b\fR]
 [\fB\-B\fR]
+[\fB\-G\fR]
 [\fB\-P\fR \fIpriv-cmd\fR]
 [\fB\-N\fR \fInon-priv-cmd\fR]
 [\fB\-p\fR \fIplatform\fR]
@@ -361,8 +362,12 @@ if the package is rebuilt as a dependency. This is best to use with
 .IX Item "-B"
 Same as \-b but also check all packages for existing binary packages
 at run\-time.
+.IP "\fB\-g\fR The generated script will rebuild all packages selected even when the most recent version is already installed. Dependencies are not affected." 4
+.IX Item "-g The generated script will rebuild all packages selected even when the most recent version is already installed. Dependencies are not affected."
+.PD 0
 .IP "\fB\-P\fR \fIpriv-cmd\fR" 4
 .IX Item "-P priv-cmd"
+.PD
 Command prefix to use for install commands that require elevated
 privileges. The most common tool for this is \fIsudo\fR\|(8). If \fIpriv-cmd\fR
 starts with a dash it will be run without the dash and the command
