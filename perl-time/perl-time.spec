@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_time_date          1.12
+%define       V_time_date          1.13
 %define       V_time_hires         01.20
 %define       V_date_manip         5.40
 %define       V_date_calc          5.0
@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020605
-Release:      20020605
+Version:      20020613
+Release:      20020613
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
