@@ -30,7 +30,7 @@
 %define       V_tk_png               2.005
 %define       V_tk_canvasfig         1.014
 %define       V_tk_checkbuttongroup  0.2.1
-%define       V_tk_collapsableframe  1.1
+%define       V_tk_collapsableframe  1.2
 %define       V_tk_date              0.40
 %define       V_tk_dateentry         1.36
 %define       V_tk_executecommand    1.4
@@ -64,8 +64,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030709
-Release:      20030709
+Version:      20030719
+Release:      20030719
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
