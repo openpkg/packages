@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        DNS
 License:      GPL
 Version:      2.9.10
-Release:      20030703
+Release:      20030704
 
 #   package options
 %option       with_fsl   yes
@@ -53,21 +53,17 @@ Source3:      powerdnssetup
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030415
+PreReq:       OpenPKG, openpkg >= 20030415
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
 %if "%{with_mysql}" == "yes"
-BuildPreReq:  MYSQL
+BuildPreReq:  mysql
+PreReq:       mysql
 %endif
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql, postgresql::with_cxx = yes
-%endif
-PreReq:       OpenPKG, openpkg >= 20030415
-%if "%{with_mysql}" == "yes"
-PreReq:       MYSQL
-%endif
-%if "%{with_pgsql}" == "yes"
 PreReq:       postgresql, postgresql::with_cxx = yes
 %endif
 AutoReq:      no

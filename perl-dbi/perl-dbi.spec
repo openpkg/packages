@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030701
-Release:      20030701
+Version:      20030704
+Release:      20030704
 
 #   package options
 %option       with_dbd_mysql   no
@@ -70,8 +70,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-openpkg, perl-net
 PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-openpkg, perl-net
 %if "%{with_dbd_mysql}" == "yes"
-BuildPreReq:  MYSQL
-PreReq:       MYSQL
+BuildPreReq:  mysql
+PreReq:       mysql
 %endif
 %if "%{with_dbd_pg}" == "yes"
 BuildPreReq:  postgresql

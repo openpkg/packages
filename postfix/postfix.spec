@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030702
+Release:      20030704
 
 #   package options
 %option       with_fsl       yes
@@ -77,8 +77,8 @@ BuildPreReq:  sasl
 PreReq:       sasl
 %endif
 %if "%{with_mysql}" == "yes"
-BuildPreReq:  MYSQL
-PreReq:       MYSQL
+BuildPreReq:  mysql
+PreReq:       mysql
 %endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl

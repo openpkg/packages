@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.9
-Release:      20030629
+Release:      20030704
 
 #   package options
 %option       with_fsl      yes
@@ -70,7 +70,7 @@ BuildPreReq:  sasl, openssl
 BuildPreReq:  openldap, openssl
 %endif
 %if "%{with_mysql}" == "yes"
-BuildPreReq:  MYSQL
+BuildPreReq:  mysql
 %endif
 AutoReq:      no
 AutoReqProv:  no

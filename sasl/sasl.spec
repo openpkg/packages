@@ -66,7 +66,7 @@ PreReq:       PAM
 BuildPreReq:  openldap
 %endif
 %if "%{with_mysql}" == "yes"
-BuildPreReq:  MYSQL
+BuildPreReq:  mysql
 %endif
 AutoReq:      no
 AutoReqProv:  no

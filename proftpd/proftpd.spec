@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.8
-Release:      20030702
+Release:      20030704
 
 #   package options
 %option       with_mysql  no
@@ -60,7 +60,7 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, ncurses, getopt, make
 PreReq:       OpenPKG, openpkg >= 20030103, ncurses
 %if "%{with_mysql}" == "yes"
-BuildPreReq:  MYSQL
+BuildPreReq:  mysql
 %endif
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM

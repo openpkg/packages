@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030620
+Release:      20030704
 
 #   package options
 %option       with_berkeleydb  yes
@@ -58,8 +58,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, zlib
 PreReq:       OpenPKG, openpkg >= 20030103, zlib
 AutoReq:      no
 AutoReqProv:  no
-Provides:     MYSQL
-Conflicts:    mysql
+Provides:     mysql = %{version}-%{release}
 
 %description
     MySQL is a multi-user Relational Database Management System (RDBMS),

@@ -49,7 +49,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030630
+Release:      20030704
 
 #   package options
 %option       with_color_primary   336699
@@ -102,7 +102,7 @@ PreReq:       perl-sys, perl-util, perl-ds, perl-text, perl-apache
 PreReq:       perl-dbi, perl-dbix, perl-mail, perl-www
 PreReq:       apache, apache::with_mod_perl = yes
 %if "%{with_db_mysql}" == "yes"
-PreReq:       MYSQL, perl-dbi::with_dbd_mysql = yes
+PreReq:       mysql, perl-dbi::with_dbd_mysql = yes
 %endif
 %if "%{with_db_postgresql}" == "yes"
 PreReq:       postgresql, perl-dbi::with_dbd_pg = yes
