@@ -24,8 +24,7 @@
 ##
 
 #   package versions
-%define       V_mimedefang    2.49
-%define       V_mime_tools    5.415
+%define       V_mimedefang    2.51
 
 #   package information
 Name:         mimedefang
@@ -38,15 +37,14 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_mimedefang}
-Release:      20041129
+Release:      20050209
 
 #   package options
 %option       with_clamav    no
 
 #   list of sources
 Source0:      http://www.mimedefang.org/static/mimedefang-%{V_mimedefang}.tar.gz
-Source1:      http://www.mimedefang.org/static/MIME-tools-%{V_mime_tools}.tar.gz
-Source2:      rc.mimedefang
+Source1:      rc.mimedefang
 Patch0:       mimedefang.patch
 
 #   build information
@@ -74,22 +72,13 @@ AutoReqProv:  no
         url       = http://www.mimedefang.org/node.php?id=1
         regex     = mimedefang-(\d+\.\d+)\.tar\.gz
     }
-    prog mimedefang:MIME-tools = {
-        version   = %{V_mime_tools}
-        url       = http://www.mimedefang.org/node.php?id=1
-        regex     = MIME-tools-(.+?)\.tar\.gz
-    }
 
 %prep
     %setup -q
-    %setup -q -T -D -a 1
     %patch -p0
 
 %build
     #   configure program
-    %{l_shtool} subst \
-        -e 's,use warnings,use warnings; use lib "%{l_prefix}/lib/mimedefang",g' \
-        mimedefang.pl.in
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -127,29 +116,10 @@ AutoReqProv:  no
     #   build program
     %{l_make} %{l_mflags} install RPM_INSTALL_ROOT=$RPM_BUILD_ROOT
 
-    #   build local copy of Perl extension module
-    %{l_prefix}/bin/perl-openpkg prepare
-    %{l_prefix}/bin/perl-openpkg \
-        -l %{l_prefix}/lib/mimedefang \
-        -d MIME-tools-%{V_mime_tools} \
-        --args "LIBS=$RPM_BUILD_ROOT/%{l_prefix}/lib/mimedefang" \
-        configure build
-
 %install
     #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install RPM_INSTALL_ROOT=$RPM_BUILD_ROOT
-
-    #   install local copy of Perl extension module
-    %{l_prefix}/bin/perl-openpkg \
-        -l %{l_prefix}/lib/mimedefang \
-        -d MIME-tools-%{V_mime_tools} \
-        --args "LIBS=$RPM_BUILD_ROOT/%{l_prefix}/lib/mimedefang" \
-        install
-    %{l_prefix}/bin/perl-openpkg \
-        -l %{l_prefix}/lib/mimedefang \
-        -F perl-openpkg-files \
-        fixate cleanup
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
