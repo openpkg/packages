@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.4.0
-Release:      20040909
+Release:      20041006
 
 #   list of sources
 Source0:      http://www.ovmj.org/doodle/download/doodle-%{version}.tar.gz
@@ -45,8 +45,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libextractor, getopt
-PreReq:       libextractor, getopt
+BuildPreReq:  libextractor, getopt, gettext, libiconv
+PreReq:       libextractor, getopt, gettext, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
