@@ -32,8 +32,8 @@ Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 License:      GPL
-Version:      5.1
-Release:      20020201
+Version:      5.1.1
+Release:      20020202
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
