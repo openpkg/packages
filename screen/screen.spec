@@ -33,10 +33,11 @@ Distribution: OpenPKG [CORE]
 Group:        Terminal
 License:      GPL
 Version:      4.0.1
-Release:      20031009
+Release:      20031127
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz
+Patch0:       screen.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,6 +59,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure package
