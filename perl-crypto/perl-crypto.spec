@@ -82,12 +82,13 @@ Source18:     http://www.cpan.org/modules/by-module/Crypt/Crypt-NULL-%{V_crypt_n
 Source19:     http://www.cpan.org/modules/by-module/Crypt/Crypt-ECB-%{V_crypt_ecb}.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/Crypt/Crypt-CBC-%{V_crypt_cbc}.tar.gz
 #Source21:    http://www.cpan.org/modules/by-module/Crypt/Crypt-Random-%{V_crypt_random}.tar.gz
+#FIXME! Wenn random geht wieder rein, muss man perl-util auf ?beiden? PreReq anfesten
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-util
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-util
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
+PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no
 
