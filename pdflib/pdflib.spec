@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      4.0.3
-Release:      20021030
+Release:      20030107
 
 #   list of sources
 Source0:      http://www.pdflib.com/pdflib/download/pdflib-%{version}.tar.gz
@@ -67,6 +67,9 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_shtool} subst \
+        -e 's;installed=no;installed=yes;' \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libpdf.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
