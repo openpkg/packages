@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.8.3
-Release:      20040120
+Release:      20040131
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -73,6 +73,8 @@ AutoReqProv:  no
         -Dvendorprefix=%{l_prefix} \
         -Dinstallprefix=$RPM_BUILD_ROOT%{l_prefix} \
         -Dinstallstyle="lib/perl5" \
+        -Dman1dir=%{l_prefix}/man/man1 \
+        -Dman3dir=%{l_prefix}/man/man3 \
         -Dcc="%{l_cc}" -Doptimize="%{l_cflags -O}" \
         -Dlocincpth="%{l_prefix}/include" \
         -Dloclibpth="%{l_prefix}/lib" \
@@ -105,6 +107,14 @@ AutoReqProv:  no
     #   post-adjustments to installation tree
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/perl%{version}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
+    for name in \
+        libnetcfg perlaix perlamiga perlapollo \
+        perlbeos perlbs2000 perlcygwin perldgux perlepoc perlfreebsd perlhpux \
+        perlhurd perlirix perlmachten perlmacos perlmacosx perlmint perlmpeix \
+        perlnetware perlos2 perlos390 perlos400 perlplan9 perlqnx perlsolaris \
+        perlvmesa perlvms perlvos perlwin32; do
+        rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/$name.1
+    done
 
     #   re-adjust configuration as mentioned in Perl's INSTALL document
     $RPM_BUILD_ROOT%{l_prefix}/bin/perl -pi.orig \
