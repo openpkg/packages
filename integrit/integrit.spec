@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_major 3.01
-%define       V_minor 03
+%define       V_major 3.02
+%define       V_minor 00
 
 #   package information
 Name:         integrit
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20020826
+Release:      20020908
 
 #   list of sources
 Source0:      http://unc.dl.sourceforge.net/sourceforge/integrit/integrit-%{version}.tar.gz
