@@ -34,11 +34,11 @@ URL:          http://jabberd.jabberstudio.org/2/
 Vendor:       Jabber Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}%{V_minor}
-Release:      20041004
+Release:      20041011
 
 #   package options
 %option       with_mysql  no
@@ -101,6 +101,10 @@ AutoReqProv:  no
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags pth libidn}"
     export LDFLAGS="%{l_ldflags pth}"
+    export LIBS=""
+    case "%{l_platform -t}" in
+        *-sunos* ) LIBS="$LIBS -lsocket -lnsl" ;;
+    esac
     export JHOME=%{l_prefix}/var/jabberd
 %if "%{with_mysql}" == "yes"
     CPPFLAGS="$CPPFLAGS %{l_cppflags mysql}"
