@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20030828
+%define       V_openpkg  20030830
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -540,12 +540,13 @@ Provides:     OpenPKG
       touch config.h.in
 
       #   disable running of any Autoconf/Automake tools
-      export ACLOCAL=true
-      export AUTOCONF=true
-      export AUTOMAKE=true
-      export AUTOHEADER=true
-      export MAKEINFO=true
-      export AMTAR=true
+      ACLOCAL=true
+      AUTOCONF=true
+      AUTOMAKE=true
+      AUTOHEADER=trued
+      MAKEINFO=true
+      AMTAR=true
+      export ACLOCAL AUTOMAKE AUTOHEADER MAKEINFO AMTAR
 
       #   cheat GNU Autoconf
       ( echo 'ac_cv_path_MSGFMT=${ac_cv_path_MSGFMT=no}'
@@ -558,11 +559,12 @@ Provides:     OpenPKG
       ) >config.cache
 
       #   set build tool flags
-      export CC="${l_cc}"
-      export CPPFLAGS="-DOPENPKG -I$br/zlib-%{V_zlib} -I$br/bzip2-%{V_bzip2} -I$br/beecrypt-%{V_beecrypt}"
-      export CFLAGS="$CPPFLAGS"
-      export LDFLAGS="-L$br/zlib-%{V_zlib} -L$br/bzip2-%{V_bzip2} -L$br/beecrypt-%{V_beecrypt}"
-      export LIBS="$LDFLAGS -lz -lbz2 -lbeecrypt"
+      CC="${l_cc}"
+      CPPFLAGS="-DOPENPKG -I$br/zlib-%{V_zlib} -I$br/bzip2-%{V_bzip2} -I$br/beecrypt-%{V_beecrypt}"
+      CFLAGS="$CPPFLAGS"
+      LDFLAGS="-L$br/zlib-%{V_zlib} -L$br/bzip2-%{V_bzip2} -L$br/beecrypt-%{V_beecrypt}"
+      LIBS="$LDFLAGS -lz -lbz2 -lbeecrypt"
+      export CC CPPFLAGS CFLAGS LDFLAGS LIBS
 
       #   configure the package
       sh ./configure \
