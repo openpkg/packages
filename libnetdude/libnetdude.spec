@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      MIT-style
-Version:      0.2
-Release:      20031016
+Version:      0.3
+Release:      20031111
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/libnetdude-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       libnetdude.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libpcap, libpcapnav, glib, tcpdump
-PreReq:       OpenPKG, openpkg >= 20030103, libpcap, libpcapnav, glib, tcpdump
+BuildPreReq:  OpenPKG, openpkg >= 20030103, libpcap, libpcapnav >= 0.4, glib, tcpdump
+PreReq:       OpenPKG, openpkg >= 20030103, libpcap, libpcapnav >= 0.4, glib, tcpdump
 AutoReq:      no
 AutoReqProv:  no
 
