@@ -63,21 +63,42 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    #   build the program
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/flow2rrd \
         --with-perl=%{l_prefix}/bin/perl \
         --with-pod2man=%{l_prefix}/bin/pod2man
     %{l_make} %{l_mflags}
+
+    #   adjust RRD path in default configuration
     %{l_shtool} subst \
         -e 's;/var/tmp/flow2rrd.rrd;%{l_prefix}/var/flow2rrd/flow2rrd.rrd;' \
         flow2rrd.cfg
 
+    #   create storage wrapper for flow-capture(1)'s -R option
+    ( echo "#!/bin/sh"
+      echo "if [ \$# -ne 1 ]; then"
+      echo "    echo \"\$0:ERROR: invalid number of arguments\" 1>&2"
+      echo "    exit 1"
+      echo "fi"
+      echo "exec %{l_prefix}/bin/flow2rrd --store <\$1"
+    ) >flow2rrd-store
+
 %install
+    #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   install storage wrapper
+    %{l_shtool} install -c -m 755 \
+        flow2rrd-store $RPM_BUILD_ROOT%{l_prefix}/bin/
+
+    #   create directory of default RRD
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/flow2rrd
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/flow2rrd/flow2rrd.cfg' \
