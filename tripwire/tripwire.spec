@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Security
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20040207
+Release:      20040715
 
 #   package options
 %option       with_fsl  yes
@@ -75,7 +75,7 @@ AutoReqProv:  no
 %track
     prog tripwire = {
         version   = %{V_vendor}
-        url       = http://osdn.dl.sourceforge.net/sourceforge/tripwire/
+        url       = http://prdownloads.sourceforge.net/tripwire/
         regex     = tripwire-(__VER__)\.tar\.gz
     }
 
