@@ -23,8 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_long  2.4.STABLE7
-%define       V_short 2.4.7
+#   package version
+%define       V_maj  2
+%define       V_min  5
+%define       V_rev  1
 
 #   package information
 Name:         squid
@@ -35,13 +37,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
-Version:      %{V_short}
-Release:      20020703
+Version:      %{V_maj}.%{V_min}.%{V_rev}
+Release:      20021016
 
 #   list of sources
-Source0:      http://www.squid-cache.org/Versions/v2/2.4/squid-%{V_long}-src.tar.gz
+Source0:      http://www.squid-cache.org/Versions/v%{V_maj}/%{V_maj}.%{V_min}/squid-%{V_maj}.%{V_min}.STABLE%{V_rev}.tar.gz
 Source1:      rc.squid
-Patch0:       squid.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,8 +59,7 @@ AutoReqProv:  no
     transparent caching, etc.
 
 %prep
-    %setup -q -n squid-%{V_long}
-    %patch -p0
+    %setup -q -n squid-%{V_maj}.%{V_min}.STABLE%{V_rev}
 
 %build
     CC="%{l_cc}" \
@@ -68,6 +68,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/squid \
         --localstatedir=%{l_prefix}/var/squid \
+        --datadir=%{l_prefix}/share/squid \
         --disable-ident-lookups \
         --enable-err-language=English \
         --enable-storeio="ufs diskd null" \
@@ -89,6 +90,7 @@ AutoReqProv:  no
         -e "s;^\\(exec_prefix[^=]*=\\).*\$;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
         -e "s;^\\(sysconfdir[^=]*=\\).*\$;\\1 $RPM_BUILD_ROOT%{l_prefix}/etc/squid;" \
         -e "s;^\\(localstatedir[^=]*=\\).*\$;\\1 $RPM_BUILD_ROOT%{l_prefix}/var/squid;" \
+        -e "s;^\\(datadir[^=]*=\\).*\$;\\1 $RPM_BUILD_ROOT%{l_prefix}/share/squid;" \
         `find . -name Makefile -print`
     %{l_shtool} subst \
         -e 's;install: all install-mkdirs;install: install-mkdirs;' \
@@ -99,7 +101,6 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/RunCache
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/squid/*.default
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/squid/*.orig
-    mv $RPM_BUILD_ROOT%{l_prefix}/bin/client $RPM_BUILD_ROOT%{l_prefix}/libexec/client
 
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/squid/logs
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/squid/cache
