@@ -37,7 +37,6 @@ Release:      20030123
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
-Source1:      perl-openpkg.sh
 Patch0:       perl.patch
 
 #   build information
@@ -100,11 +99,6 @@ AutoReqProv:  no
       xargs $RPM_BUILD_ROOT%{l_prefix}/bin/perl \
           $RPM_BUILD_ROOT%{l_prefix}/bin/h2ph -h -d $installarchlib
     )
-
-    #   install OpenPKG utility for Perl module packages
-    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE perl-openpkg.sh} \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/perl-openpkg
 
     #   post-adjustments to installation tree
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/perl%{version}
