@@ -36,7 +36,7 @@ Summary:      DocBook SGML DTD and Tools
 URL:          http://www.oasis-open.org/docbook/
 Vendor:       OASIS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      BSD
 Version:      4.1
