@@ -32,11 +32,11 @@ Summary:      System Call Tracing
 URL:          http://www.liacs.nl/~wichert/strace/
 Vendor:       Rick Sladkey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      GPL
 Version:      %{V_major}
-Release:      20020529
+Release:      20020820
 
 #   list of sources
 Source0:      http://belnet.dl.sourceforge.net/sourceforge/strace/strace_%{V_major}-%{V_minor}.tar.gz
