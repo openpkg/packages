@@ -32,11 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Development
 License:      BSD-style
-Version:      1.3.19
-Release:      20030328
+Version:      1.3.20
+Release:      20031218
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
+Patch0:       swig.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n SWIG-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
