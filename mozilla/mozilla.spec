@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BRK]
 Group:        Web
 License:      MPL
-Version:      1.1a
-Release:      20020622
+Version:      1.0
+Release:      20020714
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
