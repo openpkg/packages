@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_here  20040229
-%define       V_init  2004-02-29
-%define       V_base  2004-02-29
+%define       V_here  20050202
+%define       V_init  2005-02-02
+%define       V_base  2005-02-02
 
 #   package information
 Name:         pax
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      AT&T
 Version:      %{V_here}
-Release:      20050107
+Release:      20050228
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
@@ -62,7 +62,6 @@ AutoReqProv:  no
 
 %track
     prog pax = {
-        comment   = "tho: 5.1.05: Version 2004-12-25 config looks quite broken. Build fails differently on all platforms."
         version   = %{V_base}
         url       = http://www.research.att.com/~gsf/cgi-bin/download.cgi?action=list&name=ast-base
         regex     = ast-base.([\d-]+)\..+?\.tgz
