@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      JOSL/GPL
 Version:      1.4.2
-Release:      20030701
+Release:      20030707
 
 #   list of sources
 Source0:      http://jabberd.jabberstudio.org/downloads/jabber-%{version}.tar.gz
@@ -44,8 +44,10 @@ Source1:      rc.jabberd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, pth, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20030103
 PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  pth, openssl
+PreReq:       pth, openssl
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      0.5.8
-Release:      20030626
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/pnetlib-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://www.southern-storm.com.au/download/pnetlib-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, treecc, pnet
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, treecc
 PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  pnet
+PreReq:       pnet
 AutoReq:      no
 AutoReqProv:  no
 

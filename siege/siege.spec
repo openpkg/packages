@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Benchmark
 License:      GPL
 Version:      2.56
-Release:      20030328
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://ftp.joedog.org/pub/siege/siege-%{version}.tar.gz
@@ -42,8 +42,10 @@ Patch0:       siege.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  openssl
+PreReq:       openssl
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      IBMPL
 Version:      1.18
-Release:      20030706
+Release:      20030707
 
 #   list of sources
 Source0:      http://oss.software.ibm.com/pub/jikes/%{version}/jikes-%{version}.tar.bz2
@@ -42,8 +42,10 @@ Patch0:       jikes.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
 PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  libiconv
+PreReq:       libiconv
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      2.6.4
-Release:      20030222
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://mcrypt.hellug.gr/pub/crypto/mcrypt/mcrypt-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      ftp://mcrypt.hellug.gr/pub/crypto/mcrypt/mcrypt-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, libmcrypt, mhash
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
 PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  libmcrypt, mhash
+PreReq:       libmcrypt, mhash
 AutoReq:      no
 AutoReqProv:  no
 

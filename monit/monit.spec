@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      3.2
-Release:      20030701
+Release:      20030707
 
 #   package options
 %option       with_fsl   yes
@@ -57,6 +57,7 @@ PreReq:       fsl
 %endif
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
+PreReq:       openssl
 %endif
 AutoReq:      no
 AutoReqProv:  no

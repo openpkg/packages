@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      4.6.0
-Release:      20030704
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/mc-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/mc-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, ncurses, glib, make
-PreReq:       OpenPKG, openpkg >= 20020206, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
+PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  ncurses, glib
+PreReq:       ncurses, glib
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      PD
 Version:      2.8.4
-Release:      20030630
+Release:      20030707
 
 #   package options
 %option       with_utf8            no
@@ -50,6 +50,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20030114, make
 PreReq:       OpenPKG, openpkg >= 20030114
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline
+PreReq:       readline
 %endif
 AutoReq:      no
 AutoReqProv:  no

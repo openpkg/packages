@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.9
-Release:      20030704
+Release:      20030707
 
 #   package options
 %option       with_fsl      yes
@@ -54,23 +54,29 @@ Patch0:       sendmail.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030516, m4, gcc, make, db >= 4.1.25
+BuildPreReq:  OpenPKG, openpkg >= 20030516, m4, gcc, make
 PreReq:       OpenPKG, openpkg >= 20030516, m4, make, perl, procmail
+BuildPreReq:  db >= 4.1.25
+PreReq:       db >= 4.1.25
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
 %if "%{with_tls}" == "yes"
 BuildPreReq:  openssl
+PreReq:       openssl
 %endif
 %if "%{with_sasl}" == "yes"
 BuildPreReq:  sasl, openssl
+PreReq:       sasl, openssl
 %endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl
+PreReq:       openldap, openssl
 %endif
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
+PreReq:       mysql
 %endif
 AutoReq:      no
 AutoReqProv:  no

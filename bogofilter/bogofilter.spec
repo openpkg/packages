@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      0.13.7.2
-Release:      20030704
+Release:      20030707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, flex, db
+BuildPreReq:  OpenPKG, openpkg >= 20030103, flex
 PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  db
+PreReq:       db
 AutoReq:      no
 AutoReqProv:  no
 

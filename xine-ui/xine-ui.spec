@@ -36,7 +36,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Video
 License:      GPL
 Version:      0.9.21
-Release:      20030604
+Release:      20030707
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-ui-%{version}.tar.gz
@@ -44,8 +44,10 @@ Source0:      http://download.sourceforge.net/xine/xine-ui-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, xine-lib, gcc, libiconv, gettext, ncurses, curl, png
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc
 PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  xine-lib, libiconv, gettext, ncurses, curl, png
+PreReq:       xine-lib, libiconv, gettext, ncurses, curl, png
 AutoReq:      no
 AutoReqProv:  no
 

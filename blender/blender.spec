@@ -36,7 +36,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Graphics
 License:      GPL
 Version:      2.27
-Release:      20030701
+Release:      20030707
 
 #   list of sources
 Source0:      http://download.blender.org/source/blender-%{version}.tar.bz2
@@ -44,8 +44,10 @@ Source0:      http://download.blender.org/source/blender-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, python, openssl, zlib, png, jpeg, freetype
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, python
 PreReq:       OpenPKG, openpkg >= 20030103, X11, python
+BuildPreReq:  openssl, zlib, png, jpeg, freetype
+PreReq:       openssl, zlib, png, jpeg, freetype
 AutoReq:      no
 AutoReqProv:  no
 

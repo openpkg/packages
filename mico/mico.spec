@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.10
-Release:      20030702
+Release:      20030707
 
 #   package options
 %option       with_ssl      no
@@ -51,6 +51,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
 PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
+PreReq:       openssl
 %endif
 %if "%{with_qt}" == "yes"
 BuildPreReq:  qt

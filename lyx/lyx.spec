@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20030510
+Release:      20030707
 
 #   package options
 %option       with_xforms no
@@ -51,14 +51,17 @@ Patch1:       xforms.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, perl
-BuildPreReq:  X11, tetex, gettext, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, tetex, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20030103, X11, tetex, tetex::with_x11 = yes
+BuildPreReq:  gettext, libiconv
+PreReq:       gettext, libiconv
 %if "%{with_xforms}" == "yes"
 BuildPreReq:  jpeg, tiff, xpm
+PreReq:       jpeg, tiff, xpm
 %else
 BuildPreReq:  qt
+PreReq:       qt
 %endif
-PreReq:       OpenPKG, openpkg >= 20030103, X11, tetex, tetex::with_x11 = yes
 PreReq:       gv, ghostscript, ghostscript::with_x11 = yes
 AutoReq:      no
 AutoReqProv:  no

@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030411
-Release:      20030411
+Version:      20030707
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
@@ -62,8 +62,10 @@ Source9:      http://www.cpan.org/modules/by-module/Term/Term-ReadLine-Gnu-%{V_t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, readline
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg
 PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg
+BuildPreReq:  readline
+PreReq:       readline
 AutoReq:      no
 AutoReqProv:  no
 
