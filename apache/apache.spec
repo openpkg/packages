@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040831
+Release:      20040907
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -446,7 +446,7 @@ AutoReqProv:  no
     prog apache:mod_php_hardened = {
         version   = %{V_mod_php_hardened}
         url       = http://www.hardened-php.net/download.php
-        regex     = hardened-php-%{V_mod_php}-(\d+(\.\d+)+).patch.gz
+        regex     = hardened-php-%{V_mod_php}-(\d+(\.\d+)+)\.patch\.gz
     }
     prog apache:mod_relocate = {
         version   = %{V_mod_relocate}
@@ -471,17 +471,17 @@ AutoReqProv:  no
     prog apache:suphp = {
         version   = %{V_suphp}
         url       = http://www.suphp.org/Download.html
-        regex     = suphp-(__VER__).tar.gz
+        regex     = suphp-(__VER__)\.tar\.gz
     }
     prog apache:mod_security = {
         version   = %{V_mod_security}
         url       = http://www.modsecurity.org/download/
-        regex     = mod_security-(__VER__).tar.gz
+        regex     = mod_security-(__VER__)\.tar\.gz
     }
     prog apache:mod_dosevasive = {
         version   = %{V_mod_dosevasive}
         url       = http://www.nuclearelephant.com/projects/dosevasive/
-        regex     = mod_dosevasive.(__VER__).tar.gz
+        regex     = mod_dosevasive\.(__VER__)\.tar\.gz
     }
 
 %prep
