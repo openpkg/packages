@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20040409
+Release:      20040717
 
 #   package options
 %option       with_beta  yes

@@ -1,6 +1,44 @@
+Index: filter.c
+--- filter.c.orig	2003-03-25 17:39:08 +0100
++++ filter.c	2004-07-17 16:21:59 +0200
+@@ -158,10 +158,21 @@
+ 			int     r;
+ 
+ 			/* setup streams again */
++#if 0
+ 			if ((stdin = fdopen (0, "r")) == NULL)
+ 				flexfatal (_("fdopen(0) failed"));
+ 			if ((stdout = fdopen (1, "w")) == NULL)
+ 				flexfatal (_("fdopen(1) failed"));
++#else
++			/* the above is theoretically correct, but on some
++			   platforms (FreeBSD, Solaris, etc) not possible because
++			   stdin/stdout/stderr are read-only. Unfortunately there is no
++			   standardized alternative except the cheating solution: in most
++			   Unix stdio(3) implementations a FILE is nothing more than a C
++			   structure referencing a Unix filedescriptor. Hence one can just
++			   do nothing as long as the underlying filedescriptor was already
++			   changed. */
++#endif
+ 
+ 			if ((r = chain->filter_func (chain)) == -1)
+ 				flexfatal (_("filter_func failed"));
+@@ -181,8 +192,12 @@
+ 	if (dup2 (pipes[1], 1) == -1)
+ 		flexfatal (_("dup2(pipes[1],1)"));
+ 	close (pipes[1]);
++#if 0
+ 	if ((stdout = fdopen (1, "w")) == NULL)
+ 		flexfatal (_("fdopen(1) failed"));
++#else
++	/* do just nothing (reason: see above) */
++#endif
+ 
+ 	return true;
+ }
 Index: flex.skl
---- flex.skl.orig	2003-04-01 03:51:38.000000000 +0200
-+++ flex.skl	2004-02-07 13:21:59.000000000 +0100
+--- flex.skl.orig	2003-04-01 03:51:38 +0200
++++ flex.skl	2004-07-17 16:26:35 +0200
 @@ -345,19 +345,19 @@
  %#        yyscan_t yyscanner;
  %#
@@ -47,7 +85,26 @@ Index: flex.skl
  ]])
  
  #ifndef YY_EXTRA_TYPE
-@@ -1124,9 +1126,9 @@
+@@ -900,6 +902,18 @@
+ void yyset_lineno M4_YY_PARAMS( int line_number M4_YY_PROTO_LAST_ARG );
+ ]])
+ 
++m4_ifdef( [[M4_YY_REENTRANT]],
++[[
++m4_ifdef( [[M4_YY_NO_GET_COLUMN]],,
++[[
++int yyget_column M4_YY_PARAMS( M4_YY_PROTO_ONLY_ARG );
++]])
++m4_ifdef( [[M4_YY_NO_SET_COLUMN]],,
++[[
++void yyset_column M4_YY_PARAMS( int column_no M4_YY_PROTO_LAST_ARG );
++]])
++]])
++
+ %if-bison-bridge
+ m4_ifdef( [[M4_YY_NO_GET_LVAL]],,
+ [[
+@@ -1124,9 +1138,9 @@
      m4_dnl  The bison pure parser is used. Redefine yylex to
      m4_dnl  accept the lval parameter.
  
@@ -59,7 +116,7 @@ Index: flex.skl
                 [[YYFARGS1(YYSTYPE *,yylval_param)]])
  ]])
  
-@@ -1134,9 +1136,9 @@
+@@ -1134,9 +1148,9 @@
  [[
      m4_dnl  Locations are used. yylex should also accept the ylloc parameter.
  
@@ -72,8 +129,8 @@ Index: flex.skl
  ]])
  
 Index: gen.c
---- gen.c.orig	2003-03-30 21:58:44.000000000 +0200
-+++ gen.c	2004-02-07 13:21:59.000000000 +0100
+--- gen.c.orig	2003-03-30 21:58:44 +0200
++++ gen.c	2004-07-17 16:21:59 +0200
 @@ -1812,7 +1812,6 @@
  			if (yytext_is_array) {
  				if (!reentrant){
@@ -83,8 +140,8 @@ Index: gen.c
                  }
  			}
 Index: main.c
---- main.c.orig	2003-04-01 03:51:38.000000000 +0200
-+++ main.c	2004-02-07 13:21:59.000000000 +0100
+--- main.c.orig	2003-04-01 03:51:38 +0200
++++ main.c	2004-07-17 16:21:59 +0200
 @@ -1142,7 +1142,6 @@
  			break;
  
@@ -205,72 +262,9 @@ Index: main.c
  		}
  
  		else {
-Index: scan.l
---- scan.l.orig	2003-04-01 03:51:38.000000000 +0200
-+++ scan.l	2004-02-07 13:21:59.000000000 +0100
-@@ -350,7 +350,7 @@
- 	stack		ACTION_M4_IFDEF( "M4""_YY_STACK_USED", option_sense );
- 	stdinit		do_stdinit = option_sense;
- 	stdout		use_stdout = option_sense;
--    unistd      ACTION_IFDEF("YY_NO_UNISTD_H", ! option_sense);
-+    unistd      ACTION_M4_IFDEF("M4""_YY_NO_UNISTD_H", ! option_sense);
- 	unput		ACTION_M4_IFDEF("M4""_YY_NO_UNPUT", ! option_sense);
- 	verbose		printstats = option_sense;
- 	warn		nowarn = ! option_sense;
-Index: skel.c
---- skel.c.orig	2003-04-01 18:33:08.000000000 +0200
-+++ skel.c	2004-02-07 13:23:16.000000000 +0100
-@@ -404,16 +404,16 @@
-   "%#        yyscan_t yyscanner;",
-   "%#",
-   "%# Generate traditional function defs",
--  "    m4_define( [[YYFARGS0]], [[(M4_YY_DEF_ONLY_ARG)",
-+  "    m4_define( [[YYFARGS0]], [[(M4_YY_DEF_ONLY_ARG) [[\\]]",
-   "        M4_YY_DECL_LAST_ARG]])",
--  "    m4_define( [[YYFARGS1]], [[($2 M4_YY_DEF_LAST_ARG)",
-+  "    m4_define( [[YYFARGS1]], [[($2 M4_YY_DEF_LAST_ARG) [[\\]]",
-   "        $1 $2;",
-   "        M4_YY_DECL_LAST_ARG]])",
--  "    m4_define( [[YYFARGS2]], [[($2,$4 M4_YY_DEF_LAST_ARG)",
-+  "    m4_define( [[YYFARGS2]], [[($2,$4 M4_YY_DEF_LAST_ARG) [[\\]]",
-   "        $1 $2;",
-   "        $3 $4;",
-   "        M4_YY_DECL_LAST_ARG]])",
--  "    m4_define( [[YYFARGS3]], [[($2,$4,$6 M4_YY_DEF_LAST_ARG)",
-+  "    m4_define( [[YYFARGS3]], [[($2,$4,$6 M4_YY_DEF_LAST_ARG) [[\\]]",
-   "        $1 $2;",
-   "        $3 $4;",
-   "        $5 $6;",
-@@ -787,12 +787,14 @@
-   " * down here because we want the user's section 1 to have been scanned first.",
-   " * The user has a chance to override it with an option.",
-   " */",
-+  "#ifndef YY_NO_UNISTD_H",
-   "%if-c-only",
-   "#include <unistd.h>",
-   "%endif",
-   "%if-c++-only",
-   "#include <unistd.h>",
-   "%endif",
-+  "#endif",
-   "]])",
-   "",
-   "#ifndef YY_EXTRA_TYPE",
-Index: tables.c
---- tables.c.orig	2002-11-27 15:43:24.000000000 +0100
-+++ tables.c	2004-02-07 13:21:59.000000000 +0100
-@@ -86,7 +86,7 @@
- 	th->th_magic = YYTBL_MAGIC;
- 	th->th_hsize = 14 + strlen (version_str) + 1 + strlen (name) + 1;
- 	th->th_hsize += yypad64 (th->th_hsize);
--	th->th_ssize = 0;	// Not known at this point.
-+	th->th_ssize = 0;
- 	th->th_flags = 0;
- 	th->th_version = copy_string (version_str);
- 	th->th_name = copy_string (name);
 Index: scan.c
---- scan.c.orig	2003-04-01 18:33:17.000000000 +0200
-+++ scan.c	2004-02-08 19:25:53.000000000 +0100
+--- scan.c.orig	2003-04-01 18:33:17 +0200
++++ scan.c	2004-07-17 16:21:59 +0200
 @@ -1,5 +1,6 @@
 +#line 2 "scan.c"
  
@@ -325,41 +319,119 @@ Index: scan.c
  case YY_STATE_EOF(INITIAL):
  case YY_STATE_EOF(SECT2):
  case YY_STATE_EOF(CODEBLOCK):
-Index: filter.c
---- filter.c.orig	2003-03-25 17:39:08.000000000 +0100
-+++ filter.c	2004-03-31 16:55:21.000000000 +0200
-@@ -158,10 +158,21 @@
- 			int     r;
- 
- 			/* setup streams again */
-+#if 0
- 			if ((stdin = fdopen (0, "r")) == NULL)
- 				flexfatal (_("fdopen(0) failed"));
- 			if ((stdout = fdopen (1, "w")) == NULL)
- 				flexfatal (_("fdopen(1) failed"));
-+#else
-+			/* the above is theoretically correct, but on some
-+			   platforms (FreeBSD, Solaris, etc) not possible because
-+			   stdin/stdout/stderr are read-only. Unfortunately there is no
-+			   standardized alternative except the cheating solution: in most
-+			   Unix stdio(3) implementations a FILE is nothing more than a C
-+			   structure referencing a Unix filedescriptor. Hence one can just
-+			   do nothing as long as the underlying filedescriptor was already
-+			   changed. */
-+#endif
- 
- 			if ((r = chain->filter_func (chain)) == -1)
- 				flexfatal (_("filter_func failed"));
-@@ -181,8 +192,12 @@
- 	if (dup2 (pipes[1], 1) == -1)
- 		flexfatal (_("dup2(pipes[1],1)"));
- 	close (pipes[1]);
-+#if 0
- 	if ((stdout = fdopen (1, "w")) == NULL)
- 		flexfatal (_("fdopen(1) failed"));
-+#else
-+	/* do just nothing (reason: see above) */
-+#endif
- 
- 	return true;
- }
+Index: scan.l
+--- scan.l.orig	2003-04-01 03:51:38 +0200
++++ scan.l	2004-07-17 16:21:59 +0200
+@@ -350,7 +350,7 @@
+ 	stack		ACTION_M4_IFDEF( "M4""_YY_STACK_USED", option_sense );
+ 	stdinit		do_stdinit = option_sense;
+ 	stdout		use_stdout = option_sense;
+-    unistd      ACTION_IFDEF("YY_NO_UNISTD_H", ! option_sense);
++    unistd      ACTION_M4_IFDEF("M4""_YY_NO_UNISTD_H", ! option_sense);
+ 	unput		ACTION_M4_IFDEF("M4""_YY_NO_UNPUT", ! option_sense);
+ 	verbose		printstats = option_sense;
+ 	warn		nowarn = ! option_sense;
+Index: skel.c
+--- skel.c.orig	2003-04-01 18:33:08 +0200
++++ skel.c	2004-07-17 16:27:02 +0200
+@@ -404,19 +404,19 @@
+   "%#        yyscan_t yyscanner;",
+   "%#",
+   "%# Generate traditional function defs",
+-  "    m4_define( [[YYFARGS0]], [[(M4_YY_DEF_ONLY_ARG)",
++  "    m4_define( [[YYFARGS0]], [[(M4_YY_DEF_ONLY_ARG) [[\\]]",
+   "        M4_YY_DECL_LAST_ARG]])",
+-  "    m4_define( [[YYFARGS1]], [[($2 M4_YY_DEF_LAST_ARG)",
+-  "        $1 $2;",
++  "    m4_define( [[YYFARGS1]], [[($2 M4_YY_DEF_LAST_ARG) [[\\]]",
++  "        $1 $2; [[\\]]",
+   "        M4_YY_DECL_LAST_ARG]])",
+-  "    m4_define( [[YYFARGS2]], [[($2,$4 M4_YY_DEF_LAST_ARG)",
+-  "        $1 $2;",
+-  "        $3 $4;",
++  "    m4_define( [[YYFARGS2]], [[($2,$4 M4_YY_DEF_LAST_ARG) [[\\]]",
++  "        $1 $2; [[\\]]",
++  "        $3 $4; [[\\]]",
+   "        M4_YY_DECL_LAST_ARG]])",
+-  "    m4_define( [[YYFARGS3]], [[($2,$4,$6 M4_YY_DEF_LAST_ARG)",
+-  "        $1 $2;",
+-  "        $3 $4;",
+-  "        $5 $6;",
++  "    m4_define( [[YYFARGS3]], [[($2,$4,$6 M4_YY_DEF_LAST_ARG) [[\\]]",
++  "        $1 $2; [[\\]]",
++  "        $3 $4; [[\\]]",
++  "        $5 $6; [[\\]]",
+   "        M4_YY_DECL_LAST_ARG]])",
+   "]],",
+   "[[",
+@@ -783,6 +783,7 @@
+   "",
+   "m4_ifdef( [[M4_YY_NO_UNISTD_H]],,",
+   "[[",
++  "#ifndef YY_NO_UNISTD_H",
+   "/* Special case for \"unistd.h\", since it is non-ANSI. We include it way",
+   " * down here because we want the user's section 1 to have been scanned first.",
+   " * The user has a chance to override it with an option.",
+@@ -793,6 +794,7 @@
+   "%if-c++-only",
+   "#include <unistd.h>",
+   "%endif",
++  "#endif",
+   "]])",
+   "",
+   "#ifndef YY_EXTRA_TYPE",
+@@ -959,6 +961,18 @@
+   "void yyset_lineno M4_YY_PARAMS( int line_number M4_YY_PROTO_LAST_ARG );",
+   "]])",
+   "",
++  "m4_ifdef( [[M4_YY_REENTRANT]],",
++  "[[",
++  "m4_ifdef( [[M4_YY_NO_GET_COLUMN]],,",
++  "[[",
++  "int yyget_column M4_YY_PARAMS( M4_YY_PROTO_ONLY_ARG );",
++  "]])",
++  "m4_ifdef( [[M4_YY_NO_SET_COLUMN]],,",
++  "[[",
++  "void yyset_column M4_YY_PARAMS( int column_no M4_YY_PROTO_LAST_ARG );",
++  "]])",
++  "]])",
++  "",
+   "%if-bison-bridge",
+   "m4_ifdef( [[M4_YY_NO_GET_LVAL]],,",
+   "[[",
+@@ -1327,9 +1341,9 @@
+   "    m4_dnl  The bison pure parser is used. Redefine yylex to",
+   "    m4_dnl  accept the lval parameter.",
+   "",
+-  "    m4_define( [[M4_YY_LEX_PROTO]],",
++  "    m4_define( [[M4_YY_LEX_PROTO]], [[\\]]",
+   "               [[M4_YY_PARAMS(YYSTYPE * yylval_param M4_YY_PROTO_LAST_ARG)]])",
+-  "    m4_define( [[M4_YY_LEX_DECLARATION]],",
++  "    m4_define( [[M4_YY_LEX_DECLARATION]], [[\\]]",
+   "               [[YYFARGS1(YYSTYPE *,yylval_param)]])",
+   "]])",
+   "",
+@@ -1337,9 +1351,9 @@
+   "[[",
+   "    m4_dnl  Locations are used. yylex should also accept the ylloc parameter.",
+   "",
+-  "    m4_define( [[M4_YY_LEX_PROTO]],",
++  "    m4_define( [[M4_YY_LEX_PROTO]], [[\\]]",
+   "               [[M4_YY_PARAMS(YYSTYPE * yylval_param, YYLTYPE * yylloc_param M4_YY_PROTO_LAST_ARG)]])",
+-  "    m4_define( [[M4_YY_LEX_DECLARATION]],",
++  "    m4_define( [[M4_YY_LEX_DECLARATION]], [[\\]]",
+   "               [[YYFARGS2(YYSTYPE *,yylval_param, YYLTYPE *,yylloc_param)]])",
+   "]])",
+   "",
+Index: tables.c
+--- tables.c.orig	2002-11-27 15:43:24 +0100
++++ tables.c	2004-07-17 16:21:59 +0200
+@@ -86,7 +86,7 @@
+ 	th->th_magic = YYTBL_MAGIC;
+ 	th->th_hsize = 14 + strlen (version_str) + 1 + strlen (name) + 1;
+ 	th->th_hsize += yypad64 (th->th_hsize);
+-	th->th_ssize = 0;	// Not known at this point.
++	th->th_ssize = 0;
+ 	th->th_flags = 0;
+ 	th->th_version = copy_string (version_str);
+ 	th->th_name = copy_string (name);
