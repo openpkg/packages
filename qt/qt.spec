@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.3.3
-Release:      20040811
+Release:      20040812
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -90,7 +90,7 @@ AutoReqProv:  no
     %patch -p0
 
     #   avoid dependencies external to OpenPKG instance
-    cp -rp mkspecs mkspecs.fresh
+    cp -rf mkspecs mkspecs.fresh
     %{l_shtool} subst \
         -e 's;[ \t]*/usr/local/include;;g' \
         -e 's;[ \t]*/usr/local/lib;;g' \
@@ -119,9 +119,9 @@ AutoReqProv:  no
 
 %build
     #   display a warning that this package is a beast
-    ( echo "The qt package requires about 320 MB of temporary disk space"
-      echo "and one to five hours (depending on options) to build on a"
-      echo "800 MHz system. Therefore, please be prepared and be patient."
+    ( echo "The qt package may require up to 625 Mb of temporary disk"
+      echo "space and 1 to 4 hours (depending on options) to build on"
+      echo "a 800 MHz system. Therefore, please be prepared and patient."
     ) | %{l_rpmtool} msg -b -t notice
 
     #   set HOME to a writable directory for qsettings
