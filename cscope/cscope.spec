@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      BSD
-Version:      15.4
-Release:      20030704
+Version:      15.5
+Release:      20030905
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cscope/cscope-%{version}.tar.gz
