@@ -113,8 +113,8 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -I%{l_prefix}/include/db3 -I%{l_prefix}/include" \
 %if "%{with_fsl}" == "yes"
-    LDFLAGS="`%{l_prefix}/bin/fsl-config --ldflags`" \
-    LIBS="`%{l_prefix}/bin/fsl-config --libs`" \
+    LDFLAGS="`%{l_prefix}/bin/fsl-config --ldflags --all`" \
+    LIBS="`%{l_prefix}/bin/fsl-config --libs --all`" \
 %else
     LDFLAGS="-L$fakesyslogdir -L%{l_prefix}/lib" \
     LIBS="-lfakesyslog" \
