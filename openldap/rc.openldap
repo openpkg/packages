@@ -6,7 +6,7 @@
 %config
     openldap_enable="$openpkg_rc_def"
     openldap_flags=""
-    openldap_url="ldap://127.0.0.1:389"
+    openldap_url="ldap://127.0.0.1:389/ ldaps://127.0.0.1:636/"
     openldap_log_prolog="true"
     openldap_log_epilog="true"
     openldap_log_numfiles="10"
