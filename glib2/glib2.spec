@@ -68,7 +68,8 @@ AutoReqProv:  no
         */Makefile.in \
         m4macros/glib-2.0.m4
     %{l_shtool} subst \
-        -e 's;\(g[a-z]*\)-2\.0;\12;g' \
+        -e 's;/glib-2\.0;/glib2;g' \
+        -e 's;-l\(g[a-z]*\)-2\.0;-l\12;g' \
         *-2.0.pc.in
 
 %build
