@@ -1,0 +1,30 @@
+--- src/asn1Coding.c.orig	Tue Jun 11 10:59:04 2002
++++ src/asn1Coding.c	Thu Jul 18 10:23:52 2002
+@@ -27,6 +27,7 @@
+ 
+ #include <stdio.h>
+ #include <string.h>
++#include <unistd.h>
+ #include <libtasn1.h>
+ #include <malloc.h>
+ #include <config.h>
+--- src/asn1Decoding.c.orig	Tue Jun 11 10:59:04 2002
++++ src/asn1Decoding.c	Thu Jul 18 10:23:57 2002
+@@ -27,6 +27,7 @@
+ 
+ #include <stdio.h>
+ #include <string.h>
++#include <unistd.h>
+ #include <libtasn1.h>
+ #include <malloc.h>
+ #include <config.h>
+--- src/asn1Parser.c.orig	Tue Jun 11 10:59:04 2002
++++ src/asn1Parser.c	Thu Jul 18 10:24:03 2002
+@@ -27,6 +27,7 @@
+ 
+ #include <stdio.h>
+ #include <string.h>
++#include <unistd.h>
+ #include <libtasn1.h>
+ #include <malloc.h>
+ #include <config.h>
