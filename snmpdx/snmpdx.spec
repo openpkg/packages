@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.2.8
-Release:      20040207
+Release:      20040705
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz
@@ -84,7 +84,7 @@ AutoReqProv:  no
 %post
     #   add snmpd(8) hook
     snmpdx_mibprefix=`$RPM_INSTALL_PREFIX/bin/snmptranslate \
-        -M $RPM_INSTALL_PREFIX/share/snmpdx -m snmpdx -Ib -On snmpdx`
+        -M $RPM_INSTALL_PREFIX/share/snmp/mibs:$RPM_INSTALL_PREFIX/share/snmpdx -m snmpdx -Ib -On snmpdx`
     echo "pass_persist $snmpdx_mibprefix $RPM_INSTALL_PREFIX/sbin/snmpdx" |\
     $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
         -a -s -i "$RPM_INSTALL_PREFIX:snmpdx" $RPM_INSTALL_PREFIX/etc/snmp/snmpd.conf
