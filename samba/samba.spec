@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.8a
-Release:      20030729
+Release:      20030801
 
 #   package options
 %option       with_pam  no
@@ -48,7 +48,7 @@ Source3:      rc.samba
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+PreReq:       OpenPKG, openpkg >= 20030718, perl
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_pam}" == "yes"
@@ -67,6 +67,9 @@ AutoReqProv:  no
 
 %build
     cd source
+    %{l_shtool} subst \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
+        script/findsmb.in
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O}"
     CPPFLAGS="%{l_cppflags openssl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT"
