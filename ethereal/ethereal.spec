@@ -30,11 +30,11 @@ URL:          http://www.ethereal.com/
 Vendor:       Gerald Combs
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.10.6
-Release:      20041009
+Release:      20041011
 
 #   package options
 %option       with_zlib    yes
