@@ -55,8 +55,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    chmod +w xboard.h
-    %{l_shtool} subst -e 's;gnuchessx;gnuchess xboard;1' xboard.h
+    chmod u+w xboard.h
+    %{l_shtool} subst \
+        -e 's;gnuchessx;gnuchess xboard;1' \
+        xboard.h
+    chmod u+w Makefile.in
+    %{l_shtool} subst \
+        -e 's;\(infodir\ =\ \$(prefix)\/\)share\/\(info\);\1\2;1' \
+        Makefile.in
 
 %build
     CC="%{l_cc}" \
