@@ -86,7 +86,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041020
+Release:      20041022
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
@@ -241,6 +241,7 @@ AutoReqProv:  no
         regex     = Class-MakeMethods-(__VER__)\.tar\.gz
     }
     prog perl-util:Class-MethodMaker = {
+        comment   = "tho:22.10.04: Class-MethodMaker 2.04-1 requires Module::Build"
         version   = %{V_class_methodmaker}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-MethodMaker-(__VER__)\.tar\.gz
