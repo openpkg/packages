@@ -29,13 +29,14 @@
 %start -u @l_susr@
     rcService ircd enable yes || exit 0
     rcService ircd active yes && exit 0
-    @l_prefix@/sbin/ircd
+    @l_prefix@/sbin/ircd -c
 
 %stop -u @l_susr@
     rcService ircd enable yes || exit 0
     rcService ircd active no  && exit 0
     ircd_signal TERM
     sleep 2
+    rm -f $ircd_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService ircd enable yes || exit 0

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD
 Version:      2.10.3p3
-Release:      20030724
+Release:      20030725
 
 #   package options
 %option       with_fsl  yes
@@ -117,8 +117,6 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/ircd/ircd.motd
     %{l_shtool} install -c -m 644 /dev/null \
         $RPM_BUILD_ROOT%{l_prefix}/etc/ircd/ircd.tune
-    %{l_shtool} install -c -m 644 /dev/null \
-        $RPM_BUILD_ROOT%{l_prefix}/var/ircd/ircd.log
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/irc.1
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* 2>/dev/null || true
