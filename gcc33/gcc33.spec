@@ -24,14 +24,14 @@
 ##
 
 #   package versions
-%define       V_major_dot    3.3
+%define       V_major_dot    3.3.1
 %define       V_major_comp   33
-%define       V_snap_dash    2003-05-12
-%define       V_snap_comp    20030512
+%define       V_snap_dash    2003-05-19
+%define       V_snap_comp    20030519
 
 #   package information
 Name:         gcc33
-Summary:      GNU Compiler Collection (3.3)
+Summary:      GNU Compiler Collection (%{V_major_dot})
 URL:          http://gcc.gnu.org/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      %{V_major_dot}s%{V_snap_comp}
-Release:      20030513
+Release:      20030519
 
 #   package options
 %option       with_cxx       yes
