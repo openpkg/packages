@@ -33,18 +33,19 @@ Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
 Version:      1.0
-Release:      20020821
+Release:      20030718
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/lemon/lemon.c
 Source1:      http://www.hwaci.com/sw/lemon/lempar.c
 Source2:      http://www.hwaci.com/sw/lemon/lemon.html
+Patch0:       lemon.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,7 @@ AutoReqProv:  no
 %prep
     %setup -T -c -n lemon-%{version}
     cp %{SOURCE lemon.c} lemon.c
+    %patch -p0
     %{l_shtool} subst \
         -e 's;"lempar.c";"%{l_prefix}/share/lemon/lempar.c";g' \
         lemon.c
