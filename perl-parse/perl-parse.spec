@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_config_inifiles   2.29
+%define       V_config_inifiles   2.30
 %define       V_config_general    2.09
 %define       V_config_simple     2.82
 %define       V_parse_recdescent  1.80
