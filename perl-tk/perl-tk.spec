@@ -52,7 +52,7 @@
 %define       V_tk_splashscreen      1.0
 %define       V_tk_task              1.1
 %define       V_tk_textansicolor     0.15
-%define       V_tk_treegraph         1.027
+%define       V_tk_treegraph         1.029
 %define       V_tk_workspace         1.75
 %define       V_tk_worldcanvas       1.2.7
 
@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040906
+Release:      20041016
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
