@@ -1,6 +1,6 @@
-Index: src/flow-cat.c
---- src/flow-cat.c.orig	2003-04-02 20:03:01 +0200
-+++ src/flow-cat.c	2004-12-16 13:12:06 +0100
+Index: flow-tools-0.67/src/flow-cat.c
+--- flow-tools-0.67/src/flow-cat.c.orig	2003-04-02 20:03:01 +0200
++++ flow-tools-0.67/src/flow-cat.c	2004-12-17 16:37:33 +0100
 @@ -550,7 +550,7 @@
        if (done)
          break;
@@ -10,9 +10,9 @@ Index: src/flow-cat.c
  
      }  /* FOREACH filename in dir */
  
-Index: src/flow-dscan.c
---- src/flow-dscan.c.orig	2003-11-25 11:14:27 +0100
-+++ src/flow-dscan.c	2004-12-16 13:10:55 +0100
+Index: flow-tools-0.67/src/flow-dscan.c
+--- flow-tools-0.67/src/flow-dscan.c.orig	2003-11-25 11:14:27 +0100
++++ flow-tools-0.67/src/flow-dscan.c	2004-12-17 16:37:33 +0100
 @@ -559,7 +559,7 @@
      if (ds.ager_timeout && (!(total_flows % 1000)))
        ager(&ds, total_flows32);
@@ -31,9 +31,21 @@ Index: src/flow-dscan.c
  
  } /* ager */
  
-Index: src/flow-receive.c
---- src/flow-receive.c.orig	2003-11-25 06:37:04 +0100
-+++ src/flow-receive.c	2004-12-16 13:11:19 +0100
+Index: flow-tools-0.67/src/flow-fanout.c
+--- flow-tools-0.67/src/flow-fanout.c.orig	2003-12-01 00:38:37 +0100
++++ flow-tools-0.67/src/flow-fanout.c	2004-12-17 16:37:33 +0100
+@@ -839,7 +839,7 @@
+     
+       } /* fte.buf_size */
+     
+-skip1:
++skip1: ;
+ 
+     } /* if FD_ISSET */
+ 
+Index: flow-tools-0.67/src/flow-receive.c
+--- flow-tools-0.67/src/flow-receive.c.orig	2003-11-25 06:37:04 +0100
++++ flow-tools-0.67/src/flow-receive.c	2004-12-17 16:37:33 +0100
 @@ -732,7 +732,7 @@
  
        } /* for */
@@ -43,15 +55,30 @@ Index: src/flow-receive.c
  
      } /* if FD_ISSET */
  
-Index: src/flow-fanout.c
---- src/flow-fanout.c.orig	2003-12-01 00:38:37 +0100
-+++ src/flow-fanout.c	2004-12-16 13:11:36 +0100
-@@ -839,7 +839,7 @@
-     
-       } /* fte.buf_size */
-     
--skip1:
-+skip1: ;
+Index: flowextract-2.5/grammar.y
+--- flowextract-2.5/grammar.y.orig	2003-04-28 20:22:02 +0200
++++ flowextract-2.5/grammar.y	2004-12-17 16:40:36 +0100
+@@ -25,6 +25,9 @@
+ #include "timesub.h"
+ #include "stdunix.h"
  
-     } /* if FD_ISSET */
++void yyerror(char *msg);
++unsigned long getmask(unsigned long addr);
++
+ extern int parse_error;
+ #define TCPDATA 6
+ #define UDPDATA 17
+@@ -1159,10 +1162,10 @@
+      };
+ 
+ void
+-yyerror()
++yyerror(char *msg)
+ {
+-     fprintf(stderr, "\"%s\", line %d: syntax error.\n",
+-	     getfilename(), getlinenum());
++     fprintf(stderr, "\"%s\", line %d: syntax error: %s\n",
++	     getfilename(), getlinenum(), msg);
+      parse_error = 1;
+ }
  

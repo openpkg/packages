@@ -23,6 +23,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
+%define       V_flowtools   0.67
+%define       V_flowextract 2.5
+%define       V_cflow       1.051
+
 #   package information
 Name:         flowtools
 Summary:      NetFlow Tools
@@ -33,18 +38,29 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      BSD
-Version:      0.67
-Release:      20041216
+Version:      %{V_flowtools}
+Release:      20041217
+
+#   package options
+%option       with_perl  yes
 
 #   list of sources
-Source0:      ftp://ftp.eng.oar.net/pub/flow-tools/flow-tools-%{version}.tar.gz
+Source0:      ftp://ftp.eng.oar.net/pub/flow-tools/flow-tools-%{V_flowtools}.tar.gz
+Source1:      http://security.uchicago.edu/tools/net-forensics/files/flowextract-%{V_flowextract}.cpio.gz
+Source2:      http://net.doit.wisc.edu/~plonka/Cflow/Cflow-%{V_cflow}.tar.gz
 Patch0:       flowtools.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, cpio, flex, bison
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  zlib
+PreReq:       zlib
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl, perl-openpkg
+PreReq:       perl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,31 +76,85 @@ AutoReqProv:  no
 
 %track
     prog flowtools = {
-        version   = %{version}
+        version   = %{V_flowtools}
         url       = ftp://ftp.eng.oar.net/pub/flow-tools/
         regex     = flow-tools-(\d\.\d\d)\.tar\.gz
     }
+    prog flowtools:flowextract = {
+        version   = %{V_flowextract}
+        url       = http://security.uchicago.edu/tools/net-forensics/
+        regex     = flowextract-(__VER__)\.cpio\.gz
+    }
+    prog flowtools:Cflow = {
+        version   = %{V_cflow}
+        url       = http://net.doit.wisc.edu/~plonka/Cflow/
+        regex     = Cflow-(__VER__)\.tar\.gz
+    }
 
 %prep
-    %setup -q -n flow-tools-%{version}
+    %setup -q -c
+    %{l_gzip} -d -c %{SOURCE1} | %{l_prefix}/bin/cpio -idmu
+    %setup -q -D -T -a 2
     %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --includedir=%{l_prefix}/include/flowtools \
-        --localstatedir=%{l_prefix}/var/flowtools
-    %{l_make} %{l_mflags -O}
+    ( cd flow-tools-%{V_flowtools}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --includedir=%{l_prefix}/include/flowtools \
+          --localstatedir=%{l_prefix}/var/flowtools
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
+    ( cd flowextract-%{V_flowextract}
+      %{l_make} %{l_mflags} \
+          CC="%{l_cc}" \
+          FLAGS="%{l_cflags}" \
+          INCLUDES="-I../flow-tools-%{V_flowtools}/lib" \
+          LIBS="-L../flow-tools-%{V_flowtools}/lib %{l_ldflags} -lft -lz" \
+          YACC="bison -y"
+    ) || exit $?
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg \
+        -d Cflow-%{V_cflow} \
+        -A "INC='-DOSU -I../flow-tools-%{V_flowtools}/lib'" \
+        -A "LIBS='-L../flow-tools-%{V_flowtools}/lib %{l_ldflags} -lft -lz'" \
+        configure build
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ( cd flow-tools-%{version}
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ) || exit $?
+    ( cd flowextract-%{V_flowextract}
+      %{l_shtool} install -c -s -m 755 \
+          flow-extract $RPM_BUILD_ROOT%{l_prefix}/bin/
+      %{l_shtool} install -c -m 644 \
+          flow-extract.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    ) || exit $?
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg -d Cflow-%{V_cflow} install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    ( cd Cflow-%{V_cflow}
+      %{l_prefix}/bin/pod2man flowdumper >flowdumper.1
+      %{l_shtool} install -c -m 644 \
+          flowdumper.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    ) || exit $?
+%else
+    >perl-openpkg-files
+%endif
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+%if "%{with_perl}" == "yes"
+        %{l_files_std} `cat perl-openpkg-files`
+%else
+        %{l_files_std}
+%endif
 
 %files -f files
 
