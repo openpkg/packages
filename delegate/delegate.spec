@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Net
 License:      GPL
-Version:      7.9.3
-Release:      20020405
+Version:      7.9.4
+Release:      20020508
 
 #   list of sources
-Source0:      ftp://ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.bz2
+Source0:      ftp://ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
