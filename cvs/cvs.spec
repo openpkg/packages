@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20040609
+Release:      20040715
 
 #   package options
 %option       with_fsl         yes
@@ -85,6 +85,7 @@ AutoReqProv:  no
 
 %track
     prog cvs = {
+        disabled
         comment   = "uses https:// URL now which is not supported by vcheck"
         version   = %{version}
         url       = http://ccvs.cvshome.org/servlets/ProjectDownloadList
