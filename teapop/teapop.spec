@@ -51,7 +51,7 @@ Provides:     POP
 
 %description
     Teapop is an RFC1939 and RFC2449 compliant POP3-server, which is quickly
-    gaining world-wide recognition. With its' flexible virtual domain support,
+    gaining world-wide recognition. With its flexible virtual domain support,
     Teapop distinguishes itself from other POP3-servers.
 
 %prep
