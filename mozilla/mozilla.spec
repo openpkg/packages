@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_mozilla 1.3.1
+%define       V_mozilla 1.4
 %define       V_libart  1.2.1
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
 Version:      %{V_mozilla}
-Release:      20030604
+Release:      20030701
 
 #   package options
 %option       with_mailnews   no
