@@ -27,8 +27,8 @@
 #   FIXME: rse: CGI support?
 
 #   package version
-%define       V_dist 3.2.0
-%define       V_opkg 3.2.0
+%define       V_dist 3.2.1
+%define       V_opkg 3.2.1
 
 #   package information
 Name:         dspam
@@ -41,11 +41,10 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20041023
+Release:      20041101
 
 #   list of sources
 Source0:      http://www.nuclearelephant.com/projects/dspam/sources/dspam-%{V_dist}.tar.gz
-Patch0:       dspam.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,7 +76,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n dspam-%{V_dist}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
