@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
-Version:      0.12.0
-Release:      20030214
+Version:      0.12.1
+Release:      20030220
 
 #   list of sources
 Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz
