@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.6.0
-Release:      20041026
+Version:      0.6.1
+Release:      20041226
 
 #   list of sources
 Source0:      http://www.ovmj.org/doodle/download/doodle-%{version}.tar.gz
