@@ -34,10 +34,10 @@ Class:        EVAL
 Group:        Compiler
 License:      Open Source
 Version:      19970812
-Release:      20040207
+Release:      20040829
 
 #   list of sources
-Source0:      ftp://ftp.cs.princeton.edu/pub/packages/iburg.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/iburg/iburg-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,11 +54,9 @@ AutoReqProv:  no
 
 %track
     prog iburg = {
-        disabled
-        comment   = "rse: non-versioned distribution file only"
         version   = %{version}
-        url       = ftp://ftp.cs.princeton.edu/pub/packages/
-        regex     = iburg\.tar\.gz
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/iburg/
+        regex     = iburg-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -74,14 +72,11 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/iburg
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
         iburg $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         iburg.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    %{l_shtool} install -c -m 644 \
-        *.ps $RPM_BUILD_ROOT%{l_prefix}/share/iburg/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
