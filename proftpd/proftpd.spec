@@ -132,7 +132,7 @@ AutoReqProv:  no
 
     #   write shutdown message file to OpenPKG instance, not outside
     %{l_shtool} subst \
-        -e 's;\(#define SHUTMSG_PATH.*"\)\(/etc/\)\(shutmsg\)";\1%{l_prefix}\2%{name}/\3";' \
+        -e 's;\(#define SHUTMSG_PATH.*"\)\(/etc/\)\(shutmsg\)";\1%{l_prefix}\2proftpd/\3";' \
         include/default_paths.h
 
     #   configure the ProFTPd source tree

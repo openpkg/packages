@@ -33,10 +33,10 @@ Distribution: OpenPKG [BASE]
 Group:        Algorithm
 License:      GPL
 Version:      1.06
-Release:      20020814
+Release:      20030707
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/bc/%{name}-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/bc/bc-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

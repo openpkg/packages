@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030706
+Release:      20030707
 
 #   package options
 %option       with_berkeleydb  yes
@@ -49,8 +49,8 @@ Release:      20030706
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
 Source1:      my.cnf
 Source2:      my.pwd
-Source3:      rc.%{name}
-Patch0:       %{name}.patch
+Source3:      rc.mysql
+Patch0:       mysql.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -92,10 +92,10 @@ AutoReqProv:  no
     CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --sysconfdir=%{l_prefix}/etc/%{name} \
-        --localstatedir=%{l_prefix}/var/%{name} \
-        --libexecdir=%{l_prefix}/libexec/%{name} \
-        --with-unix-socket-path=%{l_prefix}/var/%{name}/mysql.sock \
+        --sysconfdir=%{l_prefix}/etc/mysql \
+        --localstatedir=%{l_prefix}/var/mysql \
+        --libexecdir=%{l_prefix}/libexec/mysql \
+        --with-unix-socket-path=%{l_prefix}/var/mysql/mysql.sock \
         --with-mysqld-user=%{l_musr} \
         --enable-thread-safe-client \
 %if "%{with_berkeleydb}" == "yes"
@@ -126,16 +126,16 @@ AutoReqProv:  no
 
     #   move utility 'replace', msql2mysql is patched for new path
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/replace \
-       $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}/
+       $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/
 
     #   strip installation area
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/mysql-test
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/sql-bench
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/%{name}/mysql-%{V_mysql}.spec
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/%{name}/binary-configure
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/mysql-%{V_mysql}.spec
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/binary-configure
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
-    strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}/* 2>/dev/null || true
+    strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/* 2>/dev/null || true
 
     #   determine default parameters
 %if "%{with_berkeleydb}" == "yes"
@@ -154,7 +154,7 @@ AutoReqProv:  no
 %endif
 
     #   install global configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/%{name}
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_rusr@;%{l_rusr};g' \
@@ -162,10 +162,10 @@ AutoReqProv:  no
         -e "s;@l_mysql_bdb_log_buffer_size@;${l_mysql_bdb_log_buffer_size};g" \
         -e "s;@l_mysql_bdb_max_lock@;${l_mysql_bdb_max_lock};g" \
         %{SOURCE my.cnf} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/%{name}/
+        $RPM_BUILD_ROOT%{l_prefix}/etc/mysql/
     %{l_shtool} install -c -m 600 \
         %{SOURCE my.pwd} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/%{name}/
+        $RPM_BUILD_ROOT%{l_prefix}/etc/mysql/
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -174,16 +174,16 @@ AutoReqProv:  no
         -e 's;@l_rusr@;%{l_rusr};g' \
         -e 's;@l_rgrp@;%{l_rgrp};g' \
         -e "s;@l_mysqld@;${l_mysqld};g" \
-        %{SOURCE rc.%{name}} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.mysql} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   make sure the database directory exists
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/%{name}
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/mysql
 
     #   determine the package files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/%{name}/my.cnf' \
-        '%config %{l_prefix}/etc/%{name}/my.pwd'
+        '%config %{l_prefix}/etc/mysql/my.cnf' \
+        '%config %{l_prefix}/etc/mysql/my.pwd'
 
 %files -f files
 
@@ -193,14 +193,14 @@ AutoReqProv:  no
 %post
     #   create initial database
     $RPM_INSTALL_PREFIX/bin/mysql_install_db \
-        --defaults-file=$RPM_INSTALL_PREFIX/etc/%{name}/my.cnf
+        --defaults-file=$RPM_INSTALL_PREFIX/etc/mysql/my.cnf
     chown %{l_rusr}:%{l_rgrp} \
-        $RPM_INSTALL_PREFIX/etc/%{name}/my.cnf \
-        $RPM_INSTALL_PREFIX/etc/%{name}/my.pwd
-    chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/%{name}/
+        $RPM_INSTALL_PREFIX/etc/mysql/my.cnf \
+        $RPM_INSTALL_PREFIX/etc/mysql/my.pwd
+    chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mysql/
     ( echo "The MySQL package includes automated maintenance procedures"
       echo "that require administrator access to the database. For this"
       echo "to work you must keep a copy (plain text) of the administrator"
-      echo "account in '$RPM_INSTALL_PREFIX/etc/%{name}/my.pwd'."
+      echo "account in '$RPM_INSTALL_PREFIX/etc/mysql/my.pwd'."
     ) | %{l_rpmtool} msg -b -t notice
 

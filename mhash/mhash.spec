@@ -33,10 +33,10 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      LGPL
 Version:      0.8.18
-Release:      20030306
+Release:      20030707
 
 #   list of sources
-Source0:      http://dl.sourceforge.net/sourceforge/%{name}/%{name}-%{version}.tar.gz
+Source0:      http://dl.sourceforge.net/sourceforge/mhash/mhash-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

@@ -35,7 +35,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      0.3.5
-Release:      20030628
+Release:      20030707
 
 #   package options
 %option       with_fsl yes
@@ -112,7 +112,7 @@ Provides:     POP
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.%{name}} \
+        %{SOURCE fsl.teapop} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
     #   Stripping installation
@@ -123,7 +123,7 @@ Provides:     POP
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
-        '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
+        '%config %{l_prefix}/etc/fsl/fsl.teapop' \
         '%config %attr(0600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/teapop/*'
 
 %files -f files

@@ -353,7 +353,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         regex/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/regex/
 %if "%{with_pear}" == "yes"
-    ( cd $RPM_BUILD_DIR/%{name}-%{version}/pear
+    ( cd $RPM_BUILD_DIR/php-%{version}/pear
       export INSTALL_ROOT=$RPM_BUILD_ROOT
       $RPM_BUILD_ROOT%{l_prefix}/bin/php -n -dsafe_mode=0 \
         install-pear.php package-*.xml

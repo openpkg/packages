@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.9.13
-Release:      20030612
+Release:      20030707
 
 #   package options
 %option       with_zlib    no
@@ -83,8 +83,8 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --sysconfdir=%{l_prefix}/etc/%{name} \
-        --with-plugins=%{l_prefix}/libexec/%{name} \
+        --sysconfdir=%{l_prefix}/etc/ethereal \
+        --with-plugins=%{l_prefix}/libexec/ethereal \
         --with-glib-prefix=%{l_prefix} \
         --with-gtk-prefix=%{l_prefix} \
         --with-pcap=%{l_prefix} \

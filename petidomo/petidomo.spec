@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.0b1
-Release:      20030628
+Release:      20030707
 
 #   package options
 %option       with_fsl  yes
@@ -115,13 +115,13 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.%{name}} \
+        %{SOURCE fsl.petidomo} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
-        '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
+        '%config %{l_prefix}/etc/fsl/fsl.petidomo' \
         '%config %{l_prefix}/etc/petidomo/*' \
         '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/petidomo/*' \
         '%attr(6755,%{l_musr},%{l_mgrp}) %{l_prefix}/bin/petidomo'

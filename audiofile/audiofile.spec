@@ -33,10 +33,10 @@ Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      LGPL
 Version:      0.2.3
-Release:      20030423
+Release:      20030707
 
 #   list of sources
-Source0:      ftp://oss.sgi.com/projects/audiofile/download/%{name}-%{version}.tar.gz
+Source0:      ftp://oss.sgi.com/projects/audiofile/download/audiofile-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

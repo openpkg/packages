@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      0.6.7
-Release:      20030213
+Release:      20030707
 
 #   list of sources
 Source0:      http://zeus.polsl.gliwice.pl/~pborys/stable-version/pinfo-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --sysconfdir=%{l_prefix}/etc/%{name} \
+        --sysconfdir=%{l_prefix}/etc/pinfo \
         --disable-nls
     %{l_make} %{l_mflags -O}
 

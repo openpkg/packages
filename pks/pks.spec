@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      0.9.6
-Release:      20030704
+Release:      20030707
 
 #   package options
 %option       with_fsl  yes
@@ -76,9 +76,9 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --sysconfdir=%{l_prefix}/etc/%{name} \
-        --localstatedir=%{l_prefix}/var/%{name} \
-        --datadir=%{l_prefix}/share/%{name}
+        --sysconfdir=%{l_prefix}/etc/pks \
+        --localstatedir=%{l_prefix}/var/pks \
+        --datadir=%{l_prefix}/share/pks
     %{l_make} %{l_mflags} \
         LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
 
@@ -96,24 +96,24 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/db2
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/db2
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/db_*
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/var/%{name}/index.html
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/var/pks/index.html
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/pks-queue-run.sh \
         $RPM_BUILD_ROOT%{l_prefix}/bin/pks-queue-run
-    mv  $RPM_BUILD_ROOT%{l_prefix}/var/%{name}/incoming \
-        $RPM_BUILD_ROOT%{l_prefix}/var/%{name}/queue
+    mv  $RPM_BUILD_ROOT%{l_prefix}/var/pks/incoming \
+        $RPM_BUILD_ROOT%{l_prefix}/var/pks/queue
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   install HTML top-level page
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/pub/%{name}
+        $RPM_BUILD_ROOT%{l_prefix}/pub/pks
     %{l_shtool} install -c -m 644 \
-        %{SOURCE pks.html} $RPM_BUILD_ROOT%{l_prefix}/pub/%{name}/index.html
+        %{SOURCE pks.html} $RPM_BUILD_ROOT%{l_prefix}/pub/pks/index.html
 
     #   install suid wrapper for pks-mail
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/pks
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/pks-mail.sh \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}/pks-mail
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/pks/pks-mail
     %{l_shtool} install -c -s -m 755 \
         pks-mail $RPM_BUILD_ROOT%{l_prefix}/bin/
 
@@ -129,28 +129,28 @@ AutoReqProv:  no
     #   override default configuration
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE pksd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/%{name}/
+        %{SOURCE pksd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/pks/
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE pks-apache.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/%{name}/
+        %{SOURCE pks-apache.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/pks/
 
     #   OSSP fake syslog library
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.%{name}} \
+        %{SOURCE fsl.pks} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
-        '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
-        '%config %{l_prefix}/etc/%{name}/pksd.conf' \
+        '%config %{l_prefix}/etc/fsl/fsl.pks' \
+        '%config %{l_prefix}/etc/pks/pksd.conf' \
         '%attr(4755,%{l_rusr},%{l_mgrp}) %{l_prefix}/bin/pks-mail' \
-        '%dir %attr(755,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/%{name}' \
-        '%dir %attr(755,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/%{name}/db' \
-        '%dir %attr(755,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/%{name}/queue'
+        '%dir %attr(755,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/pks' \
+        '%dir %attr(755,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/pks/db' \
+        '%dir %attr(755,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/pks/queue'
 
 %files -f files
 
@@ -161,21 +161,21 @@ AutoReqProv:  no
     if [ $1 -eq 1 ]; then
         #   create initial database
         su - %{l_rusr} -c "%{l_prefix}/bin/pksclient \
-            %{l_prefix}/var/%{name}/db create" >/dev/null 2>&1
+            %{l_prefix}/var/pks/db create" >/dev/null 2>&1
         su - %{l_rusr} -c "%{l_prefix}/bin/pksclient \
-            %{l_prefix}/var/%{name}/db add %{l_prefix}/etc/openpkg/openpkg.pgp" >/dev/null 2>&1
+            %{l_prefix}/var/pks/db add %{l_prefix}/etc/openpkg/openpkg.pgp" >/dev/null 2>&1
 
         #   activate in MTA configuration
         mta_aliases_file=`%{l_prefix}/etc/rc --query mta_aliases_file`
         mta_aliases_update=`%{l_prefix}/etc/rc --query mta_aliases_update`
         if [ ".$mta_aliases_file" != . ]; then
             ( echo "pks:             pks-request"
-              echo "pks-request:     \"|%{l_prefix}/bin/pks-mail %{l_prefix}/etc/%{name}/pksd.conf\""
+              echo "pks-request:     \"|%{l_prefix}/bin/pks-mail %{l_prefix}/etc/pks/pksd.conf\""
               echo "pks-daemon:      MAILER-DAEMON"
               echo "pks-admin:       postmaster"
               echo "pgp-public-keys: pks-request"
               echo "pgp:             pks-request"
-            ) | %{l_rpmtool} config -a -i "%{l_prefix}:%{name}" $mta_aliases_file
+            ) | %{l_rpmtool} config -a -i "%{l_prefix}:pks" $mta_aliases_file
         fi
         if [ ".$mta_aliases_update" != . ]; then
             eval $mta_aliases_update
@@ -185,23 +185,23 @@ AutoReqProv:  no
 %preun
     if [ $1 -eq 0 ]; then
         #   stop perhaps still running server
-        %{l_prefix}/etc/rc %{name} stop >/dev/null 2>&1 || true
+        %{l_prefix}/etc/rc pks stop >/dev/null 2>&1 || true
 
         #   deactivate in MTA configuration
         mta_aliases_file=`%{l_prefix}/etc/rc --query mta_aliases_file`
         mta_aliases_update=`%{l_prefix}/etc/rc --query mta_aliases_update`
         if [ ".$mta_aliases_file" != . ]; then
-            %{l_rpmtool} config -r -i "%{l_prefix}:%{name}" $mta_aliases_file
+            %{l_rpmtool} config -r -i "%{l_prefix}:pks" $mta_aliases_file
         fi
         if [ ".$mta_aliases_update" != . ]; then
             eval $mta_aliases_update
         fi
 
         #   remove generated files
-        rm -f %{l_prefix}/var/%{name}/pksd.ctl >/dev/null 2>&1 || true
-        rm -f %{l_prefix}/var/%{name}/pksd.log >/dev/null 2>&1 || true
-        rm -f %{l_prefix}/var/%{name}/pks-queue-run.pid >/dev/null 2>&1 || true
-        rm -f %{l_prefix}/var/%{name}/queue/* >/dev/null 2>&1 || true
-        rm -f %{l_prefix}/var/%{name}/db/* >/dev/null 2>&1 || true
+        rm -f %{l_prefix}/var/pks/pksd.ctl >/dev/null 2>&1 || true
+        rm -f %{l_prefix}/var/pks/pksd.log >/dev/null 2>&1 || true
+        rm -f %{l_prefix}/var/pks/pks-queue-run.pid >/dev/null 2>&1 || true
+        rm -f %{l_prefix}/var/pks/queue/* >/dev/null 2>&1 || true
+        rm -f %{l_prefix}/var/pks/db/* >/dev/null 2>&1 || true
     fi
 

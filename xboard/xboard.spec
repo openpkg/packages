@@ -75,8 +75,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info/ \
-        --sysconfdir=%{l_prefix}/etc/%{name} \
-        --localstatedir=%{l_prefix}/var/%{name} \
+        --sysconfdir=%{l_prefix}/etc/xboard \
+        --localstatedir=%{l_prefix}/var/xboard \
         --oldincludedir=%{l_prefix}/include/ \
         --with-x \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
@@ -92,7 +92,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/info \
         $RPM_BUILD_ROOT%{l_prefix}/man/man6 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/%{name}
+        $RPM_BUILD_ROOT%{l_prefix}/var/xboard
     %{l_shtool} install -c -s -m 755 \
         xboard zic2xpm $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      BSD
 Version:      2.9
-Release:      20030324
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://sunsite.org.uk/packages/mirror/mirror-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
     Mirror is a batch client for mirroring FTP areas.
 
 %prep
-    %setup -q -c /%{name}-%{version}
+    %setup -q -c /mirror-%{version}
     %patch -p0
 
 %build

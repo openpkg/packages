@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      XV
 Version:      3.10a
-Release:      20030409
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.tar.gz
@@ -108,13 +108,13 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/share \
-        $RPM_BUILD_ROOT%{l_prefix}/share/%{name} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/xv \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
 
     #   install package
     %{l_make} %{l_mflags} install \
         BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
-        LIBDIR=$RPM_BUILD_ROOT%{l_prefix}/share/%{name} \
+        LIBDIR=$RPM_BUILD_ROOT%{l_prefix}/share/xv \
         MANSUF=1 MANDIR=$RPM_BUILD_ROOT%{l_prefix}/man/man1
 
     #   strip binaries

@@ -42,7 +42,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030706
+Release:      20030707
 
 #   package options
 %option       with_native  yes
@@ -51,8 +51,8 @@ Release:      20030706
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sol_dist}-solaris-sparc.sh
 Source1:      http://java.sun.com/j2se/::/j2sdk-%{V_lnx_dist}-linux-i586.bin
 Source2:      http://java.sun.com/j2se/::/jdk-%{V_bsd_dist}.tgz
-Source3:      rc.%{name}
-Source4:      %{name}.patch
+Source3:      rc.j2se
+Source4:      j2se.patch
 %NoSource     0
 %NoSource     1
 %NoSource     2
@@ -78,7 +78,7 @@ Conflicts:    j2se14
 
 %prep
     %integrity
-    %setup -q -c %{name} -T
+    %setup -q -c j2se -T
 
 %build
     #   no-op
@@ -100,25 +100,25 @@ Conflicts:    j2se14
           ix86-freebsd[45]* )
 %if "%{with_native}" == "yes"
               %{l_gzip} -d -c %{SOURCE jdk-%{V_bsd_dist}.tgz} | %{l_tar} xf -
-              mv jdk%{V_bsd_fsys} %{name}
-              rm -f %{name}/+[A-Z]*
+              mv jdk%{V_bsd_fsys} j2se
+              rm -f j2se/+[A-Z]*
 %else
               echo "yes" | sh %{SOURCE j2sdk-%{V_lnx_dist}-linux-i586.bin} >/dev/null
-              mv jdk%{V_lnx_fsys} %{name}
-              find %{name}/bin -type f -print | xargs chmod u+w
-              ( cd %{name}; %{l_patch} -p0 <%{SOURCE %{name}.patch} )
+              mv jdk%{V_lnx_fsys} j2se
+              find j2se/bin -type f -print | xargs chmod u+w
+              ( cd j2se; %{l_patch} -p0 <%{SOURCE j2se.patch} )
               brandelf -t Linux \
-                  `find %{name}/bin/ -type f -print` \
+                  `find j2se/bin/ -type f -print` \
                   >/dev/null 2>&1 || true
 %endif
               ;;
           ix86-linux2.[2-6]* )
               echo "yes" | sh $RPM_SOURCE_DIR/j2sdk-%{V_lnx_dist}-linux-i586.bin >/dev/null
-              mv jdk%{V_lnx_fsys} %{name}
+              mv jdk%{V_lnx_fsys} j2se
               ;;
           sparc64-solaris2.[6-9]* )
               echo "yes" | sh $RPM_SOURCE_DIR/j2sdk-%{V_sol_dist}-solaris-sparc.sh >/dev/null
-              mv j2sdk%{V_sol_fsys} %{name}
+              mv j2sdk%{V_sol_fsys} j2se
               ;;
           * )
               echo "Sorry, unsupported architecture '%{l_target}'" |\
@@ -129,10 +129,10 @@ Conflicts:    j2se14
     )
 
     #   post-adjustments to installation area
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}/demo 2>/dev/null || true
-    cp $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}/man/man1/* \
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/demo 2>/dev/null || true
+    cp $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/man1/* \
        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}/man 2>/dev/null || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man 2>/dev/null || true
 
     #   activate binaries
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
@@ -140,13 +140,13 @@ Conflicts:    j2se14
           javac javadoc javah javap jdb keytool native2ascii \
           oldjava oldjavac oldjdb policytool rmic rmid rmiregistry \
           serialver tnameserv; do
-          ln -s ../libexec/%{name}/bin/$bin .
+          ln -s ../libexec/j2se/bin/$bin .
       done
     )
 
     #   install run-command script
     %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE rc.%{name}} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.j2se} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

@@ -189,7 +189,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.%{name}} \
+        %{SOURCE fsl.inn} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
     #   strip binaries
@@ -204,7 +204,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
-        '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
+        '%config %{l_prefix}/etc/fsl/fsl.inn' \
         '%config %{l_prefix}/etc/inn/*' \
         '%attr(4550,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/rnews' \
         '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/inn/inndstart' \

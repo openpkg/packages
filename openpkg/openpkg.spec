@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg 20030606
+%define       V_openpkg 20030707
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -146,9 +146,9 @@ Provides:     OpenPKG
     [ ".$OPENPKG_BOOT" = .1 ] && exit 0
 
     #   switch into a temporary build area
-    rm -rf %{name}-%{version}
-    mkdir %{name}-%{version}
-    cd %{name}-%{version}
+    rm -rf openpkg-%{version}
+    mkdir openpkg-%{version}
+    cd openpkg-%{version}
     rm -f .buildenv
     touch .buildenv
 
@@ -373,7 +373,7 @@ Provides:     OpenPKG
     [ ".$OPENPKG_BOOT" = .1 ] && exit 0
 
     #   switch into a temporary build area
-    cd %{name}-%{version}
+    cd openpkg-%{version}
     . ./.buildenv
 
     #   build GNU bash tool
@@ -514,7 +514,7 @@ Provides:     OpenPKG
     [ ".$OPENPKG_BOOT" = .1 ] && exit 0
 
     #   switch into a temporary build area
-    cd %{name}-%{version}
+    cd openpkg-%{version}
     . ./.buildenv
 
     #   create installation hierarchy
@@ -873,7 +873,7 @@ Provides:     OpenPKG
 
     #   cleanup after building
     rm -rf $RPM_BUILD_ROOT
-    rm -rf %{name}-%{version}
+    rm -rf openpkg-%{version}
 
 %pre
     #   always performed for upgrades and because it doesn't harm!

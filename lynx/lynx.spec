@@ -61,7 +61,7 @@ AutoReqProv:  no
     Lynx is a text browser for the World Wide Web.
 
 %prep
-    %setup -q -n %{name}%{V_file}
+    %setup -q -n lynx%{V_file}
     %patch0 -p1
     %patch1 -p1
     %patch2 -p1

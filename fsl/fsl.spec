@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        System
 License:      MIT-style
 Version:      1.2.0
-Release:      20030701
+Release:      20030707
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -100,7 +100,7 @@ AutoReqProv:  no
         -e 's;@l_susr@;%{l_susr};g' \
         -e 's;@l_rusr@;%{l_rusr};g' \
         -e 's;@l_rgrp@;%{l_rgrp};g' \
-        %{SOURCE rc.%{name}} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.fsl} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

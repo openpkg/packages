@@ -38,12 +38,12 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030117
+Release:      20030707
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdkee-%{V_sunjava}-solsparc.sh
 Source1:      http://java.sun.com/j2se/::/j2sdkee-%{V_sunjava}-linux.tar.gz
-Source2:      rc.%{name}
+Source2:      rc.j2ee
 %NoSource     0
 %NoSource     1
 
@@ -92,20 +92,20 @@ AutoReqProv:  no
           ix86-freebsd[45]* )
               %{l_gzip} -d -c %{SOURCE j2sdkee-%{V_sunjava}-linux.tar.gz} |\
                   %{l_tar} xf -
-              mv j2sdkee%{V_filesys} %{name}
-              find %{name}/bin -type f -print | xargs chmod u+w
+              mv j2sdkee%{V_filesys} j2ee
+              find j2ee/bin -type f -print | xargs chmod u+w
               brandelf -t Linux \
-                  `find %{name}/bin/ -type f -print` \
+                  `find j2ee/bin/ -type f -print` \
                   >/dev/null 2>&1 || true
               ;;
           ix86-linux2.[2-5]* )
               %{l_gzip} -d -c %{SOURCE j2sdkee-%{V_sunjava}-linux.tar.gz} |\
                   %{l_tar} xf -
-              mv j2sdkee%{V_filesys} %{name}
+              mv j2sdkee%{V_filesys} j2ee
               ;;
           sparc64-solaris2.[6-9]* )
               echo "yes" | sh %{SOURCE j2sdkee-%{V_sunjava}-solsparc.sh} >/dev/null
-              mv j2sdkee%{V_filesys} %{name}
+              mv j2sdkee%{V_filesys} j2ee
               ;;
           * )
               echo "Sorry, unsupported architecture '%{l_target}'" 1>&2
@@ -119,13 +119,13 @@ AutoReqProv:  no
       for bin in cleanup j2ee packager \
           cloudscape j2eeadmin realmtool \
           deploytool runclient verifier; do
-          ln -s ../libexec/%{name}/bin/$bin .
+          ln -s ../libexec/j2ee/bin/$bin .
       done
     )
 
     #   install run-command script
     %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE rc.%{name}} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.j2ee} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

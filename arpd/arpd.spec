@@ -118,14 +118,14 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.%{name}} \
+        %{SOURCE fsl.arpd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/arpd' \
-        '%config %{l_prefix}/etc/fsl/fsl.%{name}'
+        '%config %{l_prefix}/etc/fsl/fsl.arpd'
 
 %files -f files
 

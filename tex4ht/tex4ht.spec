@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      LPPL
 Version:      20030119
-Release:      20030202
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.cis.ohio-state.edu/~gurari/TeX4ht/ufiles.zip
@@ -57,11 +57,11 @@ AutoReqProv:  no
     systems in general, and of the LaTeX and AMS style files in particular.
 
 %prep
-    rm -rf $RPM_BUILD_DIR/%{name}-%{version}
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_DIR/%{name}-%{version}
+    rm -rf $RPM_BUILD_DIR/tex4ht-%{version}
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_DIR/tex4ht-%{version}
 
 %build
-    cd $RPM_BUILD_DIR/%{name}-%{version}
+    cd $RPM_BUILD_DIR/tex4ht-%{version}
     %{l_prefix}/bin/unzip \
         %{SOURCE newt4ht.zip} \
         tex4ht.c t4ht.c
@@ -81,8 +81,8 @@ AutoReqProv:  no
 
     #   install binaries
     %{l_shtool} install -c -s -m 755 \
-        %{name}-%{version}/tex4ht \
-        %{name}-%{version}/t4ht \
+        tex4ht-%{version}/tex4ht \
+        tex4ht-%{version}/t4ht \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     for i in $HT_BIN_FILES; do
         ln -s ../share/texmf/tex/generic/tex4ht/$i \

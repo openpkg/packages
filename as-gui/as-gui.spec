@@ -65,12 +65,12 @@ AutoReqProv:  no
     accounting system. AS GUI is the graphical user interface client.
 
 %prep
-    %setup -q -n %{name}-%{version}
+    %setup -q -n as-gui-%{version}
 
 %build
     ./configure \
         --prefix=%{l_prefix} \
-        --datadir=%{l_prefix}/share/%{name} \
+        --datadir=%{l_prefix}/share/as-gui \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
 %if "%{with_mico}" == "yes"

@@ -40,7 +40,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}
-Release:      20030614
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.magnicomp.com/download/rdist/rdist-%{V_base}-%{V_pl}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
     executing.
 
 %prep
-    %setup -q -n %{name}-%{V_base}-%{V_pl}
+    %setup -q -n rdist-%{V_base}-%{V_pl}
 
 %build
     CC="%{l_cc}" \

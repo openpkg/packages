@@ -49,7 +49,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030704
+Release:      20030707
 
 #   package options
 %option       with_color_primary   336699
@@ -377,7 +377,7 @@ AutoReqProv:  no
         if [ ".$mta_aliases_file" != . ]; then
             ( echo "rt:         \"|%{l_prefix}/bin/rt-mailgate --action correspond --queue general --url http://127.0.0.1:8380/\""
               echo "rt-comment: \"|%{l_prefix}/bin/rt-mailgate --action comment    --queue general --url http://127.0.0.1:8380/\""
-            ) | %{l_rpmtool} config -a -i "%{l_prefix}:%{name}" $mta_aliases_file
+            ) | %{l_rpmtool} config -a -i "%{l_prefix}:rt" $mta_aliases_file
         fi
         if [ ".$mta_aliases_update" != . ]; then
             eval $mta_aliases_update
@@ -408,7 +408,7 @@ AutoReqProv:  no
         mta_aliases_file=`%{l_prefix}/etc/rc --query mta_aliases_file`
         mta_aliases_update=`%{l_prefix}/etc/rc --query mta_aliases_update`
         if [ ".$mta_aliases_file" != . ]; then
-            %{l_rpmtool} config -r -i "%{l_prefix}:%{name}" $mta_aliases_file
+            %{l_rpmtool} config -r -i "%{l_prefix}:rt" $mta_aliases_file
         fi
         if [ ".$mta_aliases_update" != . ]; then
             eval $mta_aliases_update

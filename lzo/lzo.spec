@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
 Version:      1.08
-Release:      20030117
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzo/download/lzo-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --includedir=%{l_prefix}/include/%{name} \
+        --includedir=%{l_prefix}/include/lzo \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
