@@ -2,6 +2,7 @@
 2003
 ====
 
+20030911 improve Linux detection in "platform" script
 20030909 remove one more GCC extensional feature (in RPM's file/file.h)
 20030908 upgrade "platform" script to new "OSSP platform" implementation and provide %{l_platform}
 20030907 add rpm-config(8) utility and add librpmbeecrypt.a to installation tree
