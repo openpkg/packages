@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 04
-%define       V_minor 110
+%define       V_minor 111
 
 #   package information
 Name:         zoem
