@@ -31,4 +31,4 @@
         -z${pound_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${pound_log_prolog}" \
         -E "${pound_log_epilog}" \
-        @l_prefix@/var/pound/log/pound.log
+        @l_prefix@/var/pound/pound.log

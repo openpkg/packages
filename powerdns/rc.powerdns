@@ -32,4 +32,4 @@
         -z${powerdns_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${powerdns_log_prolog}" \
         -E "${powerdns_log_epilog}" \
-        @l_prefix@/var/powerdns/log/powerdns.log
+        @l_prefix@/var/powerdns/powerdns.log

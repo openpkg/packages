@@ -19,4 +19,4 @@
         -z${petidomo_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${petidomo_log_prolog}" \
         -E "${petidomo_log_epilog}" \
-        @l_prefix@/var/petidomo/log/petidomo.log
+        @l_prefix@/var/petidomo/petidomo.log

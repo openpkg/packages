@@ -31,4 +31,4 @@
         -z${portfwd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${portfwd_log_prolog}" \
         -E "${portfwd_log_epilog}" \
-        @l_prefix@/var/portfwd/log/portfwd.log
+        @l_prefix@/var/portfwd/portfwd.log
