@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      1.2.0
-Release:      20030427
+Release:      20030702
 
 #   list of sources
 Source0:      http://www.maxmind.com/download/geoip/api/c/GeoIP-%{version}.tar.gz
@@ -58,8 +58,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="-I%{l_prefix}/include -D_XOPEN_SOURCE" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     LIBS="-lz" \
     ./configure \
         --prefix=%{l_prefix} \
