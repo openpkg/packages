@@ -132,8 +132,8 @@ AutoReqProv:  no
     l_cflags="$l_cflags -O"
     l_boot_cflags="$l_boot_cflags -O2 -fomit-frame-pointer -funroll-loops"
     case "%{l_target}" in
-        *x86-*    ) l_boot_cflags="$l_boot_cflags -mcpu=pentium3" ;;
-        *sparc64* ) l_boot_cflags="$l_boot_cflags -mtune=v9"      ;;
+        *x86-*     ) l_boot_cflags="$l_boot_cflags -mcpu=pentium3" ;;
+        *sparc64-* ) l_boot_cflags="$l_boot_cflags -mtune=v9"      ;;
     esac
     l_libcflags="$l_libcflags -O2"
     l_libcxxflags="$l_libcxxflags -O2 -fno-implicit-templates"
