@@ -3902,7 +3902,7 @@ retrieving revision 1.1.1.5
 diff -u -d -u -3 -r1.1.1.5 server.c
 --- src/server.c	19 Mar 2002 19:15:45 -0000	1.1.1.5
 +++ src/server.c	21 Apr 2002 08:28:55 -0000
-@@ -120,6 +120,14 @@
+@@ -120,6 +120,13 @@
  
  # endif /* AUTH_SERVER_SUPPORT */
  
@@ -3910,7 +3910,6 @@ diff -u -d -u -3 -r1.1.1.5 server.c
 +#include <sys/ioctl.h>
 +#include <netinet/in.h>
 +#include <arpa/inet.h>
-+#include <termio.h>
 +#include <netdb.h>
 +#endif
 +
