@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_perl                 5.8.4
 %define       V_libwww_perl          5.79
-%define       V_uri                  1.30
+%define       V_uri                  1.31
 %define       V_cgi                  3.05
 %define       V_cgi_untaint          1.00
 %define       V_cgi_auth             3.00
@@ -57,6 +57,9 @@
 %define       V_www_search_yahoo     2.396
 %define       V_www_search_lycos     2.22
 %define       V_www_search_alltheweb 1.5
+%define       V_http_daemon_ssl      1.01
+%define       V_http_proxy           0.13
+%define       V_http_recorder        0.02
 
 #   package information
 Name:         perl-www
@@ -69,7 +72,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040603
+Release:      20040608
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -104,14 +107,17 @@ Source28:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Google-%{V_ww
 Source29:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Yahoo-%{V_www_search_yahoo}.tar.gz
 Source30:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Lycos-%{V_www_search_lycos}.tar.gz
 Source31:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-AlltheWeb-%{V_www_search_alltheweb}.tar.gz
+Source32:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Daemon-SSL-%{V_http_daemon_ssl}.tar.gz
+Source33:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Proxy-%{V_http_proxy}.tar.gz
+Source34:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Recorder-%{V_http_recorder}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  perl-crypto, perl-mail, perl-xml, perl-net
-PreReq:       perl-crypto, perl-mail, perl-xml, perl-net
+BuildPreReq:  perl-crypto, perl-ssl, perl-mail, perl-xml, perl-net
+PreReq:       perl-crypto, perl-ssl, perl-mail, perl-xml, perl-net
 AutoReq:      no
 AutoReqProv:  no
 
@@ -149,6 +155,9 @@ AutoReqProv:  no
     - WWW-Search-Yahoo (%{V_www_search_yahoo})
     - WWW-Search-Lycos (%{V_www_search_lycos})
     - WWW-Search-AlltheWeb (%{V_www_search_alltheweb})
+    - HTTP::Daemon::SSL (%{V_http_daemon_ssl})
+    - HTTP::Proxy (%{V_http_proxy})
+    - HTTP::Recorder (%{V_http_recorder})
 
 %track
     prog perl-www:CGI-Application = {
@@ -311,6 +320,21 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/WWW/
         regex     = WWW-Search-AlltheWeb-(__VER__)\.tar\.gz
     }
+    prog perl-www:HTTP-Daemon-SSL = {
+        version   = %{V_http_daemon_ssl}
+        url       = http://www.cpan.org/modules/by-module/HTTP/
+        regex     = HTTP-Daemon-SSL-(__VER__)\.tar\.gz
+    }
+    prog perl-www:HTTP-Proxy = {
+        version   = %{V_http_proxy}
+        url       = http://www.cpan.org/modules/by-module/HTTP/
+        regex     = HTTP-Proxy-(__VER__)\.tar\.gz
+    }
+    prog perl-www:HTTP-Recorder = {
+        version   = %{V_http_recorder}
+        url       = http://www.cpan.org/modules/by-module/HTTP/
+        regex     = HTTP-Recorder-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -345,6 +369,9 @@ AutoReqProv:  no
     %setup -q -T -D -a 29
     %setup -q -T -D -a 30
     %setup -q -T -D -a 31
+    %setup -q -T -D -a 32
+    %setup -q -T -D -a 33
+    %setup -q -T -D -a 34
 
 %build
 
@@ -383,6 +410,9 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE29} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE30} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE31} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE32} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE33} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE34} configure build install
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
