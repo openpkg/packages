@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      LGPL
 Version:      0.24.7
-Release:      20040706
+Release:      20050306
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
@@ -64,12 +64,15 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    ( echo "ac_cv_path_KRB5_CONFIG="
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags libxml2/libxml}" \
     LDFLAGS="%{l_ldflags}" \
     XML2_CONFIG="%{l_prefix}/bin/xml2-config" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-libs=%{l_prefix}/lib \
         --with-ssl \
