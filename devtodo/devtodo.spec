@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      GPL
-Version:      0.1.17
-Release:      20040207
+Version:      0.1.18
+Release:      20040830
 
 #   list of sources
 Source0:      http://swapoff.org/files/devtodo/devtodo-%{version}.tar.gz
