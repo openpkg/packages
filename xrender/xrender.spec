@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindows
 License:      GPL
 Version:      %{V_xrender}
-Release:      20031116
+Release:      20031117
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/render-%{V_render}.tar.gz
