@@ -22,17 +22,41 @@
  #define SF_MAXDOUBLE	MAXDOUBLE
  #endif
 
-Index: lefty/Makefile.in
---- lefty/Makefile.in.orig	2004-03-02 01:20:39.000000000 +0100
-+++ lefty/Makefile.in	2004-06-07 13:49:04.000000000 +0200
-@@ -231,8 +231,8 @@
- 	$(top_builddir)/lefty/ws/x11/libfilereq/libfilereq.la \
- 	$(top_builddir)/lefty/os/unix/libos.la \
- 	@X_LIBS@ @XAW_LIBS@ -lXt @X_PRE_LIBS@ \
--	-lXaw -lXmu -lXext -lX11 @XPM_LIBS@ \
--	@SOCKET_LIBS@ @LIBS@
-+	-lXmu -lXext @XPM_LIBS@ \
-+	@SOCKET_LIBS@ @LIBS@ -lX11
+Index: lefty/common.h
+--- lefty/common.h.orig	2004-08-25 00:52:28 +0200
++++ lefty/common.h	2004-08-31 10:57:50 +0200
+@@ -62,15 +62,18 @@
+ #ifdef HAVE_STRING_H
+ #include <string.h>
+ #endif
++#ifdef HAVE_INTTYPES_H
++#include <inttypes.h>
++#endif
++#ifdef HAVE_SYS_TYPES_H
++#include <sys/types.h>
++#endif
+ #ifdef HAVE_SYS_SELECT_H
+ #include <sys/select.h>
+ #endif
+ #ifdef HAVE_LIMITS_H
+ #include <limits.h>
+ #endif
+-#ifdef HAVE_SYS_TYPES_H
+-#include <sys/types.h>
+-#endif
+ #ifdef HAVE_SYS_STAT_H
+ #include <sys/stat.h>
+ #endif
+Index: Makefile.in
+--- Makefile.in.orig	2004-08-31 00:31:22 +0200
++++ Makefile.in	2004-08-31 12:32:12 +0200
+@@ -290,8 +290,7 @@
+ html_DATA = $(html)
+ SUBDIRS = cdt agraph agutil doc pathplan graph gd dotneato \
+ 	dotty graphs lefty lneato ns \
+-	tclstubs tclhandle gdtclft tcldot tclpathplan \
+-        tkstubs tkspline tools contrib dynagraph
++	tools contrib dynagraph
  
- 
- EXTRA_DIST = $(lefty_SCRIPTS) $(lefty_SOURCES) lefty.1 colors.txt \
+ EXTRA_DIST = $(txt) $(html) graphviz.spec.in graphviz.spec \
+ 	graphviz.cvt autogen.sh config/depcomp config/config.rpath ast_common.h.in \
