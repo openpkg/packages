@@ -61,7 +61,7 @@
 %define       V_object_lexical           0.02
 %define       V_params_validate          0.76
 %define       V_startup                  0.103
-%define       V_string_divert            0.93
+%define       V_string_divert            0.94
 %define       V_test                     1.25
 %define       V_test_harness             2.46
 %define       V_test_inline              0.16
@@ -92,7 +92,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050221
+Release:      20050222
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
