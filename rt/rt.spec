@@ -37,7 +37,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030113
+Release:      20030116
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dispatch}.tar.gz
@@ -49,7 +49,7 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
 BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text
 BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www
-PreReq:       OpenPKG, openpkg >= 20020206, perl, mysql, apache
+PreReq:       OpenPKG, openpkg >= 20020206, perl, MYSQL, apache
 PreReq:       perl-sys, perl-util, perl-ds, perl-text
 PreReq:       perl-dbi, perl-dbix, perl-mail, perl-www
 AutoReq:      no
