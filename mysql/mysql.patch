@@ -1,3 +1,14 @@
+--- mysys/default.c.orig	2004-06-27 23:56:50 +0200
++++ mysys/default.c	2004-07-01 19:20:13 +0200
+@@ -48,7 +48,7 @@
+ #elif defined(__NETWARE__)
+ "sys:/etc/",
+ #else
+-"/etc/",
++"@l_prefix@/etc/mysql/",
+ #endif
+ #ifdef DATADIR
+ DATADIR,
 Index: include/Makefile.in
 --- include/Makefile.in.orig	2005-01-11 23:06:33 +0100
 +++ include/Makefile.in	2005-01-15 09:36:06 +0100
