@@ -28,8 +28,8 @@
 #   FIXME: ms:  has possible dependency to libusb (?)
 
 #   package version
-%define       V_opkg 2.33.2
-%define       V_dist 2.33-2
+%define       V_opkg 2.34.0
+%define       V_dist 2.34
 
 #   package information
 Name:         blender
@@ -42,7 +42,7 @@ Class:        JUNK
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040604
+Release:      20040806
 
 #   list of sources
 Source0:      http://download.blender.org/source/blender-%{V_dist}.tar.bz2
