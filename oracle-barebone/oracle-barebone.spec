@@ -39,7 +39,7 @@ Class:        PRIV
 Group:        Database
 License:      Commercial
 Version:      %{V_major}
-Release:      20040525
+Release:      20040818
 
 #   list of sources
 Source0:      http://www.oracle.com/::/oracle-barebone-%{V_major}.%{V_minor_lnx}.ix86-linux.cpio.bz2
@@ -135,7 +135,8 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/oracle-barebone/*'
+        '%config %{l_prefix}/libexec/oracle-barebone/network/admin/sqlnet.ora' \
+        '%config %{l_prefix}/libexec/oracle-barebone/network/admin/tnsnames.ora'
 
 %files -f files
 
