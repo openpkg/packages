@@ -2,6 +2,7 @@
 2003
 ====
 
+20030918 use assembly code in BeeCrypt only for platform where it is known to work
 20030918 add RPM internal %{_force_oldpackage} option for enforcing --oldpackage on upgrades
 20030918 introduce new rpmdb utility for administrating the RPM database on the lower level
 20030916 RPM database mutex workaround for Solaris plus the passing of option -b to patch(1)

@@ -497,18 +497,6 @@ Provides:     OpenPKG
       ${l_make} CC="${l_cc}" CFLAGS="-O" libz.a || exit $?
     ) || exit $?
 
-    #   build BeeCrypt library
-    ( cd beecrypt-%{V_beecrypt}
-      CC="${l_cc}" \
-      CFLAGS="-O" \
-      ./configure \
-        --prefix=%{l_prefix} \
-        --disable-threads \
-        --disable-shared
-      ${l_make} || exit $?
-      cp .libs/libbeecrypt.a .
-    ) || exit $?
-
     #   display verbosity header
     set +x; VERBOSE "BUILD: Build cURL (URL Fetching Tool)"
 
@@ -531,6 +519,31 @@ Provides:     OpenPKG
           --with-zlib=`pwd`/../zlib-%{V_zlib}
       ${l_make} || exit $?
       ( mv src/curl ..; ${l_make} clean || true; mv ../curl ./src ) || exit $?
+    ) || exit $?
+
+    #   display verbosity header
+    set +x; VERBOSE "BUILD: Build BeeCrypt (Cryptography Library)"
+
+    #   build BeeCrypt library
+    ( cd beecrypt-%{V_beecrypt}
+      opts=""
+      platform="`SOURCE platform`"
+      platform="`sh $platform -n -L -S '' -C '+' -F '%<ap>-%<sp>'`"
+      case "$platform" in
+          ix86-freebsd[45]* ) ;;
+          ix86-debian3.0 | ix86-redhat9 | ix86-suse8* ) ;;
+          sparc64-solaris[89] ) ;;
+          * ) opts="--with-cpu=none --with-arch=none" ;;
+      esac
+      CC="${l_cc}" \
+      CFLAGS="-O" \
+      ./configure \
+        --prefix=%{l_prefix} \
+        --disable-threads \
+        --disable-shared \
+        $opts
+      ${l_make} || exit $?
+      cp .libs/libbeecrypt.a .
     ) || exit $?
 
     #   display verbosity header
