@@ -34,10 +34,11 @@ Class:        EVAL
 Group:        Mail
 License:      GPL/BSD
 Version:      1.0.17
-Release:      20040729
+Release:      20041011
 
 #   list of sources
 Source0:      http://www.libsrs2.org/srs/libsrs2-%{version}.tar.gz
+Patch0:       libsrs2.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
