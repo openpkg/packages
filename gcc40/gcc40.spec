@@ -64,8 +64,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, texinfo
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_binutils}" == "yes"
-BuildPreReq:  binutils >= 2.13
-PreReq:       binutils >= 2.13
+BuildPreReq:  binutils >= 2.14
+PreReq:       binutils >= 2.14
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -225,7 +225,6 @@ Provides:     gcc = %{version}-%{release}
 
     #   fetch GNU platform triple
     triple=`./config.guess`
-    triple=`./config.sub ${triple}`
 
     #   perform the standard installation procedure
     ( cd obj

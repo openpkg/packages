@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20041001
+Release:      20041115
 
 #   package options
 %option       with_cxx       yes
@@ -63,8 +63,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_binutils}" == "yes"
-BuildPreReq:  binutils >= 2.13
-PreReq:       binutils >= 2.13
+BuildPreReq:  binutils >= 2.14
+PreReq:       binutils >= 2.14
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -207,7 +207,6 @@ Provides:     gcc = %{version}-%{release}
 
     #   fetch GNU platform triple
     triple=`./config.guess`
-    triple=`./config.sub ${triple}`
 
     #   perform the standard installation procedure
     ( cd obj
