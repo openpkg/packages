@@ -33,11 +33,12 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.96.4
-Release:      20030115
+Release:      20030613
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/gnu-radius-%{version}.tar.gz
 Source1:      rc.radius
+Patch0:       radius.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n gnu-radius-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
