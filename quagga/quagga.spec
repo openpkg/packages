@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.97.2
-Release:      20041023
+Version:      0.97.3
+Release:      20041109
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
