@@ -6,7 +6,7 @@ area is.
 Index: installperl
 --- installperl.orig	2003-09-02 15:40:21.000000000 +0200
 +++ installperl	2003-09-26 09:23:15.000000000 +0200
-@@ -188,6 +188,8 @@
+@@ -189,6 +189,8 @@
  my $installarchlib = "$destdir$Config{installarchlib}";
  my $installsitelib = "$destdir$Config{installsitelib}";
  my $installsitearch = "$destdir$Config{installsitearch}";
@@ -15,7 +15,7 @@ Index: installperl
  my $installman1dir = "$destdir$Config{installman1dir}";
  my $man1ext = $Config{man1ext};
  my $libperl = $Config{libperl};
-@@ -378,6 +380,8 @@
+@@ -379,6 +381,8 @@
  mkpath($installarchlib, $verbose, 0777);
  mkpath($installsitelib, $verbose, 0777) if ($installsitelib);
  mkpath($installsitearch, $verbose, 0777) if ($installsitearch);
@@ -38,7 +38,7 @@ PERL[5]LIB, site, vendor, perl, other".
 Index: perl.c
 --- perl.c.orig	2003-09-11 23:42:33.000000000 +0200
 +++ perl.c	2003-09-26 09:25:11.000000000 +0200
-@@ -3949,39 +3949,6 @@
+@@ -3978,39 +3978,6 @@
      incpush(APPLLIB_EXP, TRUE, TRUE, TRUE);
  #endif
  
@@ -78,7 +78,7 @@ Index: perl.c
  #ifdef SITEARCH_EXP
      /* sitearch is always relative to sitelib on Windows for
       * DLL-based path intuition to work correctly */
-@@ -4023,6 +3990,39 @@
+@@ -4052,6 +4019,39 @@
      incpush(PERL_VENDORLIB_STEM, FALSE, TRUE, TRUE);
  #endif
  
@@ -137,7 +137,7 @@ Port to [Open]Darwin 6.6.2:
 Index: hints/darwin.sh
 --- hints/darwin.sh.orig	2003-09-02 15:40:19.000000000 +0200
 +++ hints/darwin.sh	2003-10-28 16:40:57.000000000 +0100
-@@ -115,9 +115,6 @@
+@@ -121,9 +121,6 @@
    *-2147483648) ccflags="${ccflags} -DINT32_MIN_BROKEN -DINT64_MIN_BROKEN" ;;
  esac
  
