@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
-Version:      1.22
-Release:      20030309
+Version:      1.23
+Release:      20030928
 
 #   list of sources
 Source0:      http://www.dwheeler.com/flawfinder/flawfinder-%{version}.tar.gz
