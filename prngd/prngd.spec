@@ -32,12 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Security
 License:      PD
-Version:      0.9.23
-Release:      20020206
+Version:      0.9.24
+Release:      20020315
 
 #   list of sources
 Source0:      ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/related/prngd/prngd-%{version}.tar.gz
-Patch0:       prngd-%{version}.patch
+Patch0:       prngd.patch
 
 #   build information
 Prefix:       %{l_prefix}
