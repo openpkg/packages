@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      7.10.1
-Release:      20021011
+Release:      20021023
 
 #   list of sources
 Source0:      http://curl.haxx.se/download/curl-%{version}.tar.bz2
@@ -41,7 +41,7 @@ Source0:      http://curl.haxx.se/download/curl-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl, make, zlib
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -66,6 +66,7 @@ AutoReqProv:  no
         --cache-file=config.cache \
         --prefix=%{l_prefix} \
         --with-ssl=%{l_prefix} \
+        --with-zlib=%{l_prefix} \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
