@@ -14,13 +14,13 @@
     opServiceEnabled mico || exit 0
     #   run the object adapter daemon for dynamic object activation
     if opVarIsYes mico_micod; then
-        @l_prefix@/bin/micod ${micod_args} &
-        echo $! > @l_prefix@/var/mico/micod.pid
+        @l_prefix@/bin/micod ${mico_micod_args} &
+        echo $! >@l_prefix@/var/mico/micod.pid
     fi
     #   run the name service daemon for flexible object indexing
     if opVarIsYes mico_nsd; then
-        @l_prefix@/bin/nsd ${nsd_args} &
-        echo $! > @l_prefix@/var/mico/nsd.pid
+        @l_prefix@/bin/nsd ${mico_nsd_args} &
+        echo $! >@l_prefix@/var/mico/nsd.pid
     fi
 
 %stop -p 200 -u @l_musr@
@@ -48,13 +48,14 @@
         sleep 2
     fi
     #   run the object adapter daemon for dynamic object activation
-    @l_prefix@/bin/micod ${micod_args} &
-    echo $! > @l_prefix@/var/mico/micod.pid
+    @l_prefix@/bin/micod ${mico_micod_args} &
+    echo $! >@l_prefix@/var/mico/micod.pid
     #   first test if name service daemon is running
     if [ -f @l_prefix@/var/mico/nsd.pid ]; then
         kill -TERM `cat @l_prefix@/var/mico/nsd.pid`
         sleep 2
     fi
     #   run the name service daemon for flexible object indexing
-    @l_prefix@/bin/nsd ${nsd_args} &
-    echo $! > @l_prefix@/var/mico/nsd.pid
+    @l_prefix@/bin/nsd ${mico_nsd_args} &
+    echo $! >@l_prefix@/var/mico/nsd.pid
+
