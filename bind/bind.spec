@@ -254,12 +254,9 @@ Conflicts:    bind8, powerdns
     #   determine the installed files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %attr(600,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/bind/*.conf' \
-        '%config %attr(600,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/bind/named.db/*' \
-        '%config %attr(700,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/bind/named.db/db.root.sh' \
-        '%dir %attr(700,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/bind' \
-        '%dir %attr(700,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/bind/named.db' \
-        '%dir %attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/var/bind'
+        '%config %attr(640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bind/*.conf' \
+        '%config %{l_prefix}/etc/bind/named.db/*' \
+        '%dir %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bind'
 
 %files -f files
 
@@ -273,7 +270,8 @@ Conflicts:    bind8, powerdns
           echo "Please be patient, this takes a non-deterministic amount of time."
         ) | %{l_rpmtool} msg -b -t notice
         $RPM_INSTALL_PREFIX/sbin/rndc-confgen -a
-        chown %{l_musr}:%{l_mgrp} $RPM_INSTALL_PREFIX/etc/bind/rndc.key
+        chown %{l_musr}:%{l_rgrp} $RPM_INSTALL_PREFIX/etc/bind/rndc.key
+        chmod 640 $RPM_INSTALL_PREFIX/etc/bind/rndc.key
     fi
 
     #   after upgrade, restart service

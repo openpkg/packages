@@ -24,7 +24,7 @@
 %start -p 100 -u @l_susr@
     rcService bind enable yes || exit 0
     rcService bind active yes && exit 0
-    @l_prefix@/sbin/named ${bind_flags}
+    @l_prefix@/sbin/named -u @l_rusr@ ${bind_flags}
 
 %stop -p 100 -u @l_susr@
     rcService bind enable yes || exit 0
@@ -44,11 +44,9 @@
 
 %daily -u @l_susr@
     rcService bind enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${bind_log_numfiles} -s ${bind_log_minsize} -d \
-        -z ${bind_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+        -z ${bind_log_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
         -P "${bind_log_prolog}" \
         -E "${bind_log_epilog} && rc bind reload" \
         @l_prefix@/var/bind/named.log
