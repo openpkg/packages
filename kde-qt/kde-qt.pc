@@ -1,0 +1,10 @@
+prefix=@l_prefix@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: KDE/Qt
+Description: K Desktop Environment (Qt Toolkit)
+Version: @l_version@
+Cflags: -pthread -I${includedir}/kde/qt -I${includedir}/kde -I${includedir} -I@l_x11_incdir@ -DQT_NO_DEBUG -DQT_THREAD_SUPPORT -D_THREAD_SAFE
+Libs: -pthread -L${libdir}/kde -L${libdir} -L@l_x11_libdir@ -lqt-mt -lGL -lXmu -lXext -lXrender -lX11 -lSM -lICE -lm
