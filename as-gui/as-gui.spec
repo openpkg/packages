@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      0.7.3
-Release:      20030707
+Version:      0.7.4
+Release:      20030806
 
 #   package options
 %option       with_mico    yes
@@ -45,10 +45,8 @@ Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020206
-BuildPreReq:  qt
-PreReq:       qt
+BuildPreReq:  OpenPKG, openpkg >= 20020206, qt >= 3.2-20030806, gcc, make
+PreReq:       OpenPKG, openpkg >= 20020206, qt >= 3.2-20030806
 %if "%{with_mico}" == "yes"
 BuildPreReq:  mico
 PreReq:       mico
@@ -68,6 +66,13 @@ AutoReqProv:  no
     %setup -q -n as-gui-%{version}
 
 %build
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
+    CPPFLAGS="%{l_cppflags}" \
+    CFLAGS="%{l_cflags -O} `%{l_prefix}/bin/pkg-config --cflags qt`" \
+    CXXFLAGS="%{l_cxxflags -O} `%{l_prefix}/bin/pkg-config --cflags qt`" \
+    LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/pkg-config --libs-only-L qt`" \
+    LIBS="`%{l_prefix}/bin/pkg-config --libs-only-l qt`"
     ./configure \
         --prefix=%{l_prefix} \
         --datadir=%{l_prefix}/share/as-gui \
