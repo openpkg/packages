@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD
 Version:      20030315
-Release:      20030316
+Release:      20030409
 
 #   list of sources
 Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
@@ -73,7 +73,7 @@ AutoReqProv:  no
        $RPM_BUILD_ROOT%{l_prefix}/bin/irc
     mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/ircII.1 \
        $RPM_BUILD_ROOT%{l_prefix}/man/man1/irc.1
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     rm -f "$RPM_BUILD_ROOT%{l_prefix}/share/irc/help/!"
     rm -f "$RPM_BUILD_ROOT%{l_prefix}/share/irc/help/:"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

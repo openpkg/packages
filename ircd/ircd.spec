@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD
 Version:      2.10.3p3
-Release:      20030114
+Release:      20030409
 
 #   list of sources
 Source0:      ftp://ftp.irc.org/irc/server/irc%{version}.tgz
@@ -118,7 +118,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/ircd/ircd.log
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/irc.1
-    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* 2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/ircd/*'
