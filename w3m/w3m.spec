@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Web
 License:      BSD
-Version:      0.3.2
-Release:      20021104
+Version:      0.3.2.1
+Release:      20021126
 
 #   list of sources
 Source0:      http://belnet.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
