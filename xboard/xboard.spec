@@ -66,9 +66,10 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info/ \
         --sysconfdir=%{l_prefix}/etc/%{name} \
         --localstatedir=%{l_prefix}/var/%{name} \
-        --oldincludedir=%{l_prefix}/include \
+        --oldincludedir=%{l_prefix}/include/ \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
         --with-x \
@@ -80,10 +81,13 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin/ \
+        $RPM_BUILD_ROOT%{l_prefix}/info/ \
         $RPM_BUILD_ROOT%{l_prefix}/man/man6/ \
         $RPM_BUILD_ROOT%{l_prefix}/var/%{name}
     %{l_shtool} install -c -s -m 755 \
         xboard zic2xpm $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        xboard.info $RPM_BUILD_ROOT%{l_prefix}/info
     %{l_shtool} install -c -m 644 \
         xboard.man $RPM_BUILD_ROOT%{l_prefix}/man/man6/xboard.6
     %{l_shtool} install -c -m 644 \
