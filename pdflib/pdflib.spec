@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      PDFlib
 Version:      %{V_long}
-Release:      20040804
+Release:      20041028
 
 #   list of sources
 Source0:      http://www.pdflib.com/products/pdflib/download/%{V_comp}src/PDFlib-Lite-%{V_long}.tar.gz
@@ -47,8 +47,8 @@ Patch0:       pdflib.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, png, make
+PreReq:       OpenPKG, openpkg >= 20040130, png
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,12 +66,15 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n PDFlib-Lite-%{V_long}
+    rm -rf libs/png
     %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     INSTALL="%{l_shtool} install -c" \
+    PNGLIBINC="-I%{l_prefix}/include/libpng" \
+    PNGLIBLINK="-lpng -lz" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
