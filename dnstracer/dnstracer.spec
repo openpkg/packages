@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        DNS
 License:      BSD
 Version:      1.8
-Release:      20040709
+Release:      20041008
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dnstracer-%{version}.tar.gz
