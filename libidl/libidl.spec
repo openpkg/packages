@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 0.8
-%define       V_minor 4
+%define       V_minor 5
 
 #   package information
 Name:         libidl
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20041011
+Release:      20050210
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz
@@ -68,7 +68,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n libIDL-%{version}
     %{l_shtool} subst \
-        -e 's;/libIDL-2\.0;/libIDL;g' \
+        -e 's;/libIDL-2\.0\([^.]\);/libIDL\1;g' \
         -e 's;libIDL-2\.la;libIDL2.la;g' \
         -e 's;-lIDL-2;-lIDL2;g' \
         Makefile.in libIDL-config-2.in libIDL-2.0.pc.in
