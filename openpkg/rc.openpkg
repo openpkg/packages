@@ -25,7 +25,7 @@
 ##
 
 %config
-    openpkg_ignall="yes"
+    openpkg_runall="yes"
     openpkg_envprio="high"
 
 %env -p0
