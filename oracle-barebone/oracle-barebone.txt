@@ -99,9 +99,9 @@ HINTS:
     always into OpenPKG instaces under the same filesystem
     prefix, it could be reasonable (to avoid problems with
     the linkage of libraries) that you create a symlink from
-    <prefix>/share/oracle-barebone to /oracle/OracleHome and then use
-    <prefix>/share/oracle-barebone instead of /oracle/OracleHome in the
-    Oracle installer. This way your library dependencies use already the
-    target paths and you do not have to make sure that the applications
-    you link against the libraries know about the paths.
+    <prefix>/libexec/oracle-barebone to /oracle/OracleHome and then
+    use <prefix>/libexec/oracle-barebone instead of /oracle/OracleHome
+    in the Oracle installer. This way your library dependencies use
+    already the target paths and you do not have to make sure that the
+    applications you link against the libraries know about the paths.
 

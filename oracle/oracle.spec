@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20040401
+Release:      20040413
 
 #   package options
 %option       with_oracle_owner   none
@@ -98,6 +98,7 @@ Provides:     ORACLE
     fi
     if [ ".$l_oracle_base" = .none ]; then
         for dir in \
+            %{l_prefix}/libexec/oracle-barebone \
             %{l_prefix}/share/oracle-barebone \
             $owner_dir \
             /oracle \
