@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20020629
+Release:      20021122
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/src/pgp%{V_strip}is.tar.gz
@@ -48,8 +48,8 @@ Patch1:       system.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, tar, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021120, gcc
+PreReq:       OpenPKG, openpkg >= 20021120
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,7 +71,7 @@ AutoReqProv:  no
 %prep
     #   extract distribution
     %setup -c -n pgp-%{V_long}
-    %{l_prefix}/bin/tar -xf pgp%{V_strip}ii.tar
+    %{l_tar} -xf pgp%{V_strip}ii.tar
     %patch0 -p0
     %patch1 -p0
 

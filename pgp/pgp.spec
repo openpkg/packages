@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20021010
+Release:      20021122
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/%{V_long}/pgpsrc%{V_strip}unix.tar.gz
@@ -46,8 +46,8 @@ Patch0:       pgpsrc%{V_strip}unix.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, patch, gzip, tar
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021120
+PreReq:       OpenPKG, openpkg >= 20021120
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,12 +58,10 @@ AutoReqProv:  no
 %prep
     %setup -c -n pgp-%{V_long}
     rm -rf pgpsrc pgp-%{V_long}
-    %{l_prefix}/bin/gzip -d -c %{SOURCE pgpsrc%{V_strip}unix.tar.gz} |\
-        %{l_prefix}/bin/tar xf -
-    %{l_prefix}/bin/gzip -d -c pgpsrc%{V_strip}unix.tar.gz |\
-        %{l_prefix}/bin/tar xf -
+    %{l_gzip} -d -c %{SOURCE pgpsrc%{V_strip}unix.tar.gz} | %{l_tar} xf -
+    %{l_gzip} -d -c pgpsrc%{V_strip}unix.tar.gz | %{l_tar} xf -
     cd pgpsrc
-    %{l_prefix}/bin/patch -p0 <%{SOURCE pgpsrc%{V_strip}unix.patch}
+    %{l_patch} -p0 <%{SOURCE pgpsrc%{V_strip}unix.patch}
 
 %build
     cd pgpsrc
