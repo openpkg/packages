@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real 3.0.0-pre2
-%define       V_here 3.0.0pre2
+%define       V_real 3.0.0-pre3
+%define       V_here 3.0.0pre3
 %define       V_sdir 3.0.0
 
 #   package information
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20040713
+Release:      20040723
 
 #   package options
 %option       with_fsl  yes
