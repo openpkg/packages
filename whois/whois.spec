@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        DNS
 License:      GPL
-Version:      4.6.21
-Release:      20040826
+Version:      4.6.22
+Release:      20040911
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/w/whois/whois_%{version}.tar.gz
