@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      GPL
-Version:      1.2.8
-Release:      20040122
+Version:      1.2.9
+Release:      20040129
 
 #   list of sources
 Source0:      http://xmms.org/files/1.2.x/xmms-%{version}.tar.bz2
