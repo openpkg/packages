@@ -2,6 +2,15 @@ Index: src/fillmac.c
 diff -Nau src/fillmac.c.orig src/fillmac.c
 --- src/fillmac.c.orig	2004-11-02 13:44:05.332518385 +0100
 +++ src/fillmac.c	2004-11-02 14:19:17.771423871 +0100
+@@ -102,7 +102,7 @@
+         }
+         return -1;
+     }
+-#elif defined(SIOCGLIFNUM)
++#elif defined(SIOCGLIFNUM) && !defined(__hpux)
+     {
+         struct lifconf lifc;
+         struct lifnum lifn;
 @@ -130,13 +130,13 @@
              return -1;
          }        
