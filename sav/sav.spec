@@ -24,9 +24,9 @@
 ##
 
 #   package version
-%define       V_engine   2.19
+%define       V_engine   2.20
 %define       V_ides_maj 3
-%define       V_ides_min 81
+%define       V_ides_min 82
 
 #   package information
 Name:         sav
@@ -38,8 +38,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      Commercial/Free-Trial
-Version:      %{V_engine}.%{V_ides_maj}%{V_ides_min}
-Release:      20040523
+Version:      %{V_engine}.%{V_ides_maj}.%{V_ides_min}
+Release:      20040530
 
 #   list of sources
 Source0:      http://downloads.sophos.com/dp/full/freebsd.elf.tar.Z
