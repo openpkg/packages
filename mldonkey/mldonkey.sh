@@ -79,6 +79,8 @@ case "$cmd" in
         cmd="$cmd -mldonkey_gui \"@l_prefix@/bin/mlgui\""
         cmd="$cmd -max_hard_download_rate \"${MLD_RATE_LOW_DOWNLOAD}\""
         cmd="$cmd -max_hard_upload_rate \"${MLD_RATE_LOW_UPLOAD}\""
+        cmd="$cmd -incoming_directory \"${MLD_PATH_INCOMING}\""
+        cmd="$cmd -temp_directory \"${MLD_PATH_TEMP}\""
         if [ ".${MLD_FLAGS}" != . ]; then
             cmd="$cmd ${MLD_FLAGS}"
         fi

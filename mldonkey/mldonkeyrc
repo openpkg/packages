@@ -17,7 +17,7 @@ MLD_CHAT_ADDR="127.0.0.1"
 MLD_CHAT_PORT="4002"
 MLD_HTTP_ADDR="127.0.0.1"
 MLD_HTTP_PORT="4080"
-MLD_GIFT_ADDR="127.0.0.1" # currently not supported
+MLD_GIFT_ADDR="127.0.0.1" # currently not supported on command line
 MLD_GIFT_PORT="1213"
 
 #   server access control
@@ -37,6 +37,11 @@ MLD_ENABLE_FASTTRACK="false"
 MLD_ENABLE_DIRECTCONNECT="false"
 MLD_ENABLE_OPENFT="false"
 MLD_ENABLE_FILETP="false"
+
+#   directory paths
+MLD_PATH_INCOMING="./incoming"
+MLD_PATH_TEMP="./temp"
+MLD_PATH_SHARED="./shared" # currently not supported on command line
 
 #   arbitrary flags to pass to mlnet(1)
 MLD_FLAGS=""
