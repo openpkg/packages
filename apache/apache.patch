@@ -15,23 +15,22 @@
  
  ##
  ##  check and debug
---- apache_1.3.27/src/Configure.dist	2003-06-04 18:22:40 +0200
-+++ apache_1.3.27/src/Configure	2003-06-04 18:24:18 +0200
-@@ -1190,14 +1190,10 @@
- 	    SHLIB_SUFFIX_DEPTH=0
- 	    ;;
+--- apache_1.3.27/src/Configure.dist	2003-06-11 11:59:51.000000000 +0200
++++ apache_1.3.27/src/Configure	2003-06-11 12:00:44.000000000 +0200
+@@ -1192,12 +1192,14 @@
  	*-solaris2*)
--	    if [ "x`$CC -v 2>&1 | grep gcc`" != "x" ]; then
--	        CFLAGS_SHLIB="-fPIC"
--	    else
--	        CFLAGS_SHLIB="-KPIC"
--	    fi
+ 	    if [ "x`$CC -v 2>&1 | grep gcc`" != "x" ]; then
+ 	        CFLAGS_SHLIB="-fPIC"
++	        LDFLAGS_SHLIB="-shared"
++	        LDFLAGS_SHLIB_EXPORT="-Wl,-E"
+ 	    else
+ 	        CFLAGS_SHLIB="-KPIC"
++	        LDFLAGS_SHLIB="-G"
++	        LDFLAGS_SHLIB_EXPORT=""
+ 	    fi
 -	    LDFLAGS_SHLIB="-G"
-+	    CFLAGS_SHLIB="-fPIC"
-+	    LDFLAGS_SHLIB="-shared"
  	    LDFLAGS_MOD_SHLIB=$LDFLAGS_SHLIB
 -	    LDFLAGS_SHLIB_EXPORT=""
-+	    LDFLAGS_SHLIB_EXPORT="-Wl,-E"
  	    SHLIB_SUFFIX_DEPTH=1
  	    ;;
  	*-sunos4*)
