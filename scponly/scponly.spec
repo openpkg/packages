@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      MIT-style
-Version:      3.6
-Release:      20030309
+Version:      3.7
+Release:      20030318
 
 #   list of sources
 Source0:      http://www.sublimation.org/scponly/scponly-%{version}.tgz
