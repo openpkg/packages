@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GNU
 Version:      1.0
-Release:      20030314
+Release:      20030405
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/nagios/nagios-%{version}.tar.gz
@@ -83,7 +83,7 @@ AutoReqProv:  no
         CFGDIR=%{l_prefix}/etc/nagios \
         BINDIR=%{l__prefix}/bin \
         CGIDIR=%{l_prefix}/cgi/nagios \
-        HTMLDIR=%{l_prefix}/share/nagios \
+        HTMLDIR=%{l_prefix}/share/nagios
 
 %install
     rm -rf $RPM_BUILD_ROOT

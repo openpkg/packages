@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      BSD License
 Version:      0.5
-Release:      20030222
+Release:      20030405
 
 #   list of sources
 Source0:      http://www.citi.umich.edu/u/provos/honeyd/honeyd-%{version}.tar.gz
@@ -80,7 +80,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e "s;^\\(honeyd_LDADD.*\\)$;\\1 `%{l_prefix}/bin/fsl-config --all --ldflags --libs`;" \
         Makefile
-    %{l_make} %{l_mflags} 
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
