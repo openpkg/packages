@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      2.2.3
-Release:      20040414
+Release:      20040430
 
 #   package options
 %option       with_fsl    yes
@@ -111,10 +111,15 @@ AutoReqProv:  no
         -e 's;^\( *.LIBS..*\)\(\"\],.*\)$;\1 -ldb\2;' \
         perl/imap/Makefile.PL
 
-    #   ensure invocation of correct perl in cyradm
+    #   ensure invocation of correct perl
     %{l_shtool} subst \
         -e 's;^\(.) exec\) \(perl .*\)$;\1 %{l_prefix}/bin/\2;' \
         perl/imap/cyradm.sh
+    %{l_shtool} subst \
+        -e 's;^\(exec\) \(perl .*\)$;\1 %{l_prefix}/bin/\2;' \
+        perl/sieve/scripts/*.pl \
+        snmp/[a-z]* \
+        tools/[a-z]*
 
     #   adjust hard-coded location of sieve
     %{l_shtool} subst \
