@@ -1,0 +1,26 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.clamav -- Run-Commands
+##
+
+%config
+    clamav_enable="yes"
+
+%common
+    clamav_cfgfile="@l_prefix@/etc/clamav/clamav.conf"
+    clamav_pidfile="@l_prefix@/var/clamav/clamd.pid"
+
+%start -p 200 -u @l_rusr@
+    opServiceEnabled clamav || exit 0
+    @l_prefix@/sbin/clamd --config-file=$clamav_cfgfile
+    
+%stop -p 200 -u @l_rusr@
+    opServiceEnabled clamav || exit 0
+    if [ -f $clamav_pidfile ]; then
+        kill -TERM `cat $clamav_pidfile`
+    fi
+
+%daily -p 200 -u @l_rusr@
+    opServiceEnabled clamav || exit 0
+    @l_prefix@/bin/freshclam
+
