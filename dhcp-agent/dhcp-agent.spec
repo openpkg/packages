@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      MIT-style
-Version:      0.39
+Version:      0.40
 Release:      20030707
 
 #   list of sources
