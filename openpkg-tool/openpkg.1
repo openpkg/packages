@@ -129,12 +129,12 @@
 .\" ========================================================================
 .\"
 .IX Title "OPENPKG 1"
-.TH OPENPKG 1 "2002-11-26" "openpkg-tool" "OpenPKG Maintainance"
+.TH OPENPKG 1 "2002-11-27" "openpkg-tool" "OpenPKG Maintainance"
 .SH "NAME"
 \&\fBopenpkg\fR \- \fBOpenPKG\fR maintainance utility
 .SH "VERSION"
 .IX Header "VERSION"
-openpkg-tool \f(CW@version\fR@
+openpkg-tool XX-VERSION-XX
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 \&\fBopenpkg\fR 
@@ -174,7 +174,7 @@ automated recursive from-scratch installation and updating of existing
 .IX Header "COMMANDS"
 .Sh "\s-1OPENPKG\s0 \s-1INDEX\s0"
 .IX Subsection "OPENPKG INDEX"
-\&\fBopenpkg-index\fR creates an \s-1XML/RDF\s0 based resource index for \s-1RPM\s0
+\&\fBopenpkg index\fR creates an \s-1XML/RDF\s0 based resource index for \s-1RPM\s0
 \&\fI.spec\fR files in a source tree or from an \s-1RPM\s0 package repository. The
 index holds enough information to support an automated build process by
 \&\fBopenpkg build\fR.
@@ -189,7 +189,7 @@ The name of the resource stored in the index. The default is
 \&\fBopenpkg index\fR adds a platform attribute for binary RPMs. The
 attribute is built as \fI%{arch}\fR\f(CW\*(C`\-\*(C'\fR\fIplatform\fR\f(CW\*(C`\-\*(C'\fR\fI%{os}\fR where
 \&\fI%{arch}\fR and \fI%{os}\fR are taken from the \s-1RPM\s0 header and \fIplatform\fR is
-the value of the \fB\-p\fR option. The default value is "\f(CW\*(C`unkown\*(C'\fR". This
+the value of the \fB\-p\fR option. The default value is "\f(CW\*(C`unknown\*(C'\fR". This
 must be used to distinguish between platforms that support the same
 Architecture and \s-1OS\s0 name like various Linux distributions.
 .IP "\fB\-C\fR \fIcache.db\fR" 4
@@ -255,7 +255,7 @@ including their dependencies even when the most recent version
 is already installed.
 .IP "\fB\-Z\fR" 4
 .IX Item "-Z"
-\&\fBopenpkg build\fR ignores a installed packages, the
+\&\fBopenpkg build\fR ignores all installed packages, the
 script will rebuild all selected packages from scratch. 
 Note that this doesn't work together with the \fB\-a\fR option.
 .IP "\fB\-i\fR" 4

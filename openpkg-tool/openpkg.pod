@@ -32,7 +32,7 @@ B<openpkg> - B<OpenPKG> maintainance utility
 
 =head1 VERSION
 
-openpkg-tool @version@
+openpkg-tool XX-VERSION-XX
 
 =head1 SYNOPSIS
 

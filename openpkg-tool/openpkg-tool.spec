@@ -40,13 +40,14 @@ Source0:      openpkg.sh
 Source1:      openpkg-index.pl
 Source2:      openpkg-build.pl
 Source3:      openpkg.pod
-Source4:      Makefile
+Source4:      openpkg.1
+Source5:      Makefile
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,19 +55,8 @@ AutoReqProv:  no
     The OpenPKG tool is a helper utility for managing an OpenPKG instance.
 
 %prep
-    %setup -c -T
-    cp -f %{SOURCE0} .
-    cp -f %{SOURCE1} .
-    cp -f %{SOURCE2} .
-    cp -f %{SOURCE3} .
-    cp -f %{SOURCE4} .
 
 %build
-    %{l_shtool} subst \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@version@;%{version};g' \
-        openpkg.pod
-    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -77,16 +67,17 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@version@;%{version};g' \
-        openpkg.sh $RPM_BUILD_ROOT%{l_prefix}/bin/openpkg
+        %{SOURCE openpkg.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/openpkg
     %{l_shtool} install -c -m 644 \
-        openpkg.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        -e 's;XX-VERSION-XX;%{version};g' \
+        %{SOURCE openpkg.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        openpkg-index.pl \
+        %{SOURCE openpkg-index.pl} \
         $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        openpkg-build.pl \
+        %{SOURCE openpkg-build.pl} \
         $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
