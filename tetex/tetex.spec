@@ -38,7 +38,7 @@ Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20011201
+Release:      20020130
 
 #   list of sources
 Source0:      ftp://sunsite.informatik.rwth-aachen.de/pub/comp/tex/teTeX/1.0/distrib/sources/teTeX-src-%{V_src}.tar.gz
@@ -194,7 +194,13 @@ AutoReqProv:  no
         -- $RPM_BUILD_ROOT%{l_prefix}/man/man1/*.1
 
     #   cleanup the installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/install-info
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/makeinfo
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/texi2dvi
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/texindex
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/info*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/texinfo*
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
