@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040616
+Release:      20040622
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
@@ -73,6 +73,7 @@ AutoReqProv:  no
     Perl modules for use with parsing algorythms:
     - Config::IniFiles (%{V_config_inifiles})
     - Config::General (%{V_config_general})
+    - Config::Simple (%{V_config_simple})
     - Parse::RecDescent (%{V_parse_recdescent})
     - Parse::RecDescent::FAQ (%{V_parse_recdescent_faq})
     - Parse::RecDescent::Deparse (%{V_parse_recdescent_deparse})
@@ -121,6 +122,11 @@ AutoReqProv:  no
         version   = %{V_parse_yapp}
         url       = http://www.cpan.org/modules/by-module/Parse/
         regex     = Parse-Yapp-(__VER__)\.tar\.gz
+    }
+    prog perl-parse:Parse-Earley = {
+        version   = %{V_parse_earley}
+        url       = http://www.cpan.org/modules/by-module/Parse/
+        regex     = Parse-Earley-(__VER__)\.tar\.gz
     }
     prog perl-parse:ParseLex = {
         version   = %{V_parse_lex}

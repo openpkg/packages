@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_perl               5.8.4
 %define       V_time_date          1.1301
-%define       V_time_hires         1.38
+%define       V_time_hires         1.59
 %define       V_time_local         1.10
 %define       V_date_manip         5.42a
 %define       V_date_calc          5.3
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040508
+Release:      20040622
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
@@ -104,6 +104,11 @@ AutoReqProv:  no
         version   = %{V_time_modules}
         url       = http://www.cpan.org/modules/by-authors/id/MUIR/modules/
         regex     = Time-modules-(__VER__)\.tar\.gz
+    }
+    prog perl-time:Time-HiRes = {
+        version   = %{V_time_hires}
+        url       = http://www.cpan.org/modules/by-module/Time/
+        regex     = Time-HiRes-(__VER__)\.tar\.gz
     }
     prog perl-time:Time-Local = {
         version   = %{V_time_local}

@@ -52,7 +52,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040519
+Release:      20040622
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Apache/Apache-AuthCookie-%{V_apache_authcookie}.tar.gz
@@ -147,7 +147,7 @@ AutoReqProv:  no
         regex     = Apache-Session-(__VER__)\.tar\.gz
     }
     prog perl-apache:Apache-Session-Lazy = {
-        version   = %{V_apache_tempfile}
+        version   = %{V_apache_session_lazy}
         url       = http://www.cpan.org/modules/by-module/Apache/
         regex     = Apache-Session-Lazy-(__VER__)\.tar\.gz
     }

@@ -46,8 +46,8 @@
 %define       V_crypt_twofish      2.12
 %define       V_crypt_rot13        0.6
 %define       V_crypt_null         1.02
-%define       V_crypt_ecb          1.1
-%define       V_crypt_cbc          2.02
+%define       V_crypt_ecb          1.1-2
+%define       V_crypt_cbc          2.12
 %define       V_data_uuid          0.11
 %define       V_string_crc32       1.2
 
@@ -198,6 +198,16 @@ AutoReqProv:  no
         version   = %{V_crypt_unixcrypt}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-UnixCrypt-(__VER__)\.tar\.gz
+    }
+    prog perl-crypto:Crypt-ECB = {
+        version   = %{V_crypt_ecb}
+        url       = http://www.cpan.org/modules/by-module/Crypt/
+        regex     = Crypt-ECB-(__VER__)\.tar\.gz
+    }
+    prog perl-crypto:Crypt-CBC = {
+        version   = %{V_crypt_cbc}
+        url       = http://www.cpan.org/modules/by-module/Crypt/
+        regex     = Crypt-CBC-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Data-UUID = {
         version   = %{V_data_uuid}

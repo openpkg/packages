@@ -29,8 +29,8 @@
 %define       V_net_server            0.87
 %define       V_net_ext               1.011
 %define       V_libnet                1.18
-%define       V_net_netmask           1.9002
-%define       V_net_ftp_common        2.9
+%define       V_net_netmask           1.9011
+%define       V_net_ftp_common        5.0
 %define       V_net_snmp              4.1.2
 %define       V_net_tftp              0.16
 %define       V_net_telnet            3.03
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040508
+Release:      20040622
 
 #   package options
 %option       with_curl   no
@@ -102,26 +102,25 @@ AutoReqProv:  no
     Perl modules for use with networks:
     - Net::Daemon (%{V_net_daemon})
     - Net::FTP (%{V_libnet})
+    - Net::NNTP
+    - Net::POP3
+    - Net::SMTP
+    - Net::SNPP
+    - Net::Time
     - Net::FTP::Common (%{V_net_ftp_common})
     - Net::Gen (%{V_net_ext})
-    - Net::Inet (%{V_net_ext})
-    - Net::NNTP (%{V_libnet})
+    - Net::Inet
+    - Net::TCP
+    - Net::TCP::Server
+    - Net::UDP
+    - Net::UNIX
+    - Net::UNIX::Server
     - Net::Netmask (%{V_net_netmask})
-    - Net::POP3 (%{V_libnet})
-    - Net::SMTP (%{V_libnet})
     - Net::SNMP (%{V_net_snmp})
-    - Net::SNPP (%{V_libnet})
     - Net::Server (%{V_net_server})
-    - Net::TCP (%{V_net_ext})
-    - Net::TCP::Server (%{V_net_ext})
     - Net::TFTP (%{V_net_tftp})
     - Net::Telnet (%{V_net_telnet})
     - Net::Telnet::Cisco (%{V_net_telnet_cisco})
-    - Net::Time (%{V_libnet})
-    - Net::Time (%{V_libnet})
-    - Net::UDP (%{V_net_ext})
-    - Net::UNIX (%{V_net_ext})
-    - Net::UNIX::Server (%{V_net_ext})
     - Net::Radius (%{V_net_radius})
     - RPC::PlServer, RPC::PlClient (%{V_plrpc})
     - Net::IP (%{V_net_ip})
@@ -139,6 +138,16 @@ AutoReqProv:  no
         version   = %{V_curl_easy}
         url       = http://curl.haxx.se/libcurl/perl/
         regex     = Curl-easy-(__VER__)\.tar\.gz
+    }
+    prog perl-net:net_netmask = {
+        version   = %{V_net_netmask}
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-Netmask-(__VER__)\.tar\.gz
+    }
+    prog perl-net:net_ftp_common = {
+        version   = %{V_net_ftp_common}
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-FTP-Common-(__VER__)\.tar\.gz
     }
     prog perl-net:libnet = {
         version   = %{V_libnet}

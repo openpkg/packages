@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040508
+Release:      20040622
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
@@ -100,7 +100,7 @@ AutoReqProv:  no
         regex     = CursesForms-(__VER__)\.tar\.gz
     }
     prog perl-curses:CursesWidgets = {
-        version   = %{V_curses_forms}
+        version   = %{V_curses_widgets}
         url       = http://www.cpan.org/modules/by-module/Curses/
         regex     = CursesWidgets-(__VER__)\.tar\.gz
     }

@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_perl}
-Release:      20040508
+Release:      20040622
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ARS/ARSperl-%{V_arsperl}.tgz
@@ -68,6 +68,8 @@ AutoReqProv:  no
     from within Perl. It contains the following modules:
     - ARSperl (%{V_arsperl})
     - Remedy::ARSTools (%{V_remedy_arstools})
+    - Array::RefElem (%{V_array_refelem})
+    - Data::DumpXML (%{V_data_dumpxml})
 
     NOTICE: THIS IS A PRIVATE PACKAGE, NOT INTENDED FOR USE OUTSIDE
     THE SCOPE OF THE OPENPKG PROJECT'S DEVELOPERS. THE OPENPKG PROJECT
@@ -78,6 +80,16 @@ AutoReqProv:  no
         version   = %{V_arsperl}
         url       = http://www.cpan.org/modules/by-module/ARS/
         regex     = ARSperl-(__VER__)\.tgz
+    }
+    prog perl-ars:Array-RefElem = {
+        version   = %{V_array_refelem}
+        url       = http://www.cpan.org/modules/by-module/Array/
+        regex     = Array-RefElem-(__VER__)\.tar\.gz
+    }
+    prog perl-ars:Data-DumpXML = {
+        version   = %{V_data_dumpxml}
+        url       = http://www.cpan.org/modules/by-module/Data/
+        regex     = Data-DumpXML-(__VER__)\.tar\.gz
     }
     prog perl-ars:Remedy-ARStools = {
         version   = %{V_remedy_arstools}
