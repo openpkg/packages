@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      0.9.2
-Release:      20030709
+Release:      20030711
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQLCC/mysqlcc-%{version}-src.tar.gz
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, gcc
 PreReq:       OpenPKG, openpkg >= 20030103, X11
-BuildPreReq:  mysql, qt
-PreReq:       mysql, qt
+BuildPreReq:  mysql, qt, zlib
+PreReq:       mysql, qt, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,13 +64,24 @@ AutoReqProv:  no
         mysqlcc.pro.in
 
 %build
+    #   translate target names into qmake system types
+    case "%{l_target}" in
+        *-freebsd*) host=freebsd-g++              ;;
+        *-linux*)   host=linux-g++                ;;
+        *-solaris*) host=solaris-g++              ;;
+        *)          host=`uname | tr A-Z a-z`-g++ ;;
+    esac
+    echo "ac_cv_host=\"$host\"" >./config.cache
+
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags qt}" \
     LDFLAGS="%{l_ldflags mysql}" \
+    LIBS="-lm" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-mysql-include=%{l_prefix}/include/mysql \
         --with-mysql-lib=%{l_prefix}/lib/mysql \
