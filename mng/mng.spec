@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Graphics
 License:      LGPL
-Version:      1.0.3
-Release:      20020206
+Version:      1.0.4
+Release:      20020624
 
 #   list of sources
 Source0:      http://belnet.dl.sourceforge.net/sourceforge/libmng/libmng-%{version}.tar.gz
