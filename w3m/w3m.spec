@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      BSD
 Version:      0.4.2
-Release:      20040110
+Release:      20040120
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
@@ -82,7 +82,6 @@ AutoReqProv:  no
         --disable-external-uri-loader \
         --without-migemo \
         --disable-gopher \
-        --disable-help-cgi \
         --disable-ipv6 \
         --disable-nntp \
         --disable-dict \
@@ -104,11 +103,12 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install \
+    %{l_make} %{l_mflags} install install-helpfile \
         INSTALL="%{l_shtool} install -c" \
         DESTDIR=$RPM_BUILD_ROOT
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/ja
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/w3m/w3mhelp-funcdesc.ja.pl
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/w3m/*.ja.pl
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/w3m/*_ja.html
     rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/w3m/xface2xpm
     rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/w3m/w3mimgdisplay
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/w3m
