@@ -29,7 +29,7 @@
 %define       V_log_dispatch               2.05
 %define       V_html_mason                 1.19
 %define       V_libapreq                   1.1
-%define       V_www_mechanize              0.39
+%define       V_www_mechanize              0.40
 %define       V_mldbm                      2.01
 %define       V_html_format                2.03
 %define       V_test_inline                0.15
@@ -47,7 +47,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030419
+Release:      20030420
 
 #   package options
 %option       with_color_primary  336699
