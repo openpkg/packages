@@ -32,12 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Communication
 License:      GPL
-Version:      7.1.199
+Version:      8.0.200
 Release:      20011126.0
 
 #   list of sources
 Source0:      ftp://kermit.columbia.edu/kermit/archive/cku197.tar.gz
-Source1:      ftp://kermit.columbia.edu/kermit/test/tar/cku199.tar.gz
+Source1:      ftp://kermit.columbia.edu/kermit/test/tar/cku200b04.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
