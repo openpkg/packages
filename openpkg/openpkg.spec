@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040130
+%define       V_openpkg  20040203
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -64,8 +64,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Bootstrapping
 License:      GPL
-Version:      20040203
-Release:      20040203
+Version:      %{V_openpkg}
+Release:      %{V_openpkg}
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/openpkg/rpm-%{V_rpm}.tar.gz
