@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      LGPL
-Version:      0.94.0
-Release:      20041204
+Version:      0.94.4
+Release:      20050404
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
@@ -60,6 +60,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    touch autopackage/default.apspec.in
+    touch autopackage/Makefile.in
 
 %build
     CC="%{l_cc}" \
