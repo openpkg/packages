@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
+%define       V_base       3.4
+%define       V_portable   p1
+
 #   package options
 %ifndef       with_pam
 %define       with_pam     no
@@ -36,6 +40,9 @@
 %ifndef       with_x11
 %define       with_x11     no
 %endif
+%ifndef       with_chroot
+%define       with_chroot  no
+%endif
 
 #   package information
 Name:         openssh
@@ -46,8 +53,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD
-Version:      3.4p1
-Release:      20020706
+Version:      %{V_base}%{V_portable}
+Release:      20020716
 
 #   list of sources
 Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -59,6 +66,7 @@ Source5:      ssh-askpass
 Source6:      ssh-keyman
 Source7:      ssh-keyman.1
 Source8:      ssh-keyman.pod
+Source9:      http://chrootssh.sourceforge.net/patches/osshChroot-%{V_base}.diff
 
 #   build information
 Prefix:       %{l_prefix}
@@ -95,10 +103,15 @@ AutoReqProv:  no
 
     Options: with_pam=%{with_pam} with_pcre=%{with_pcre}
     Options: with_skey=%{with_skey} with_x11=%{with_x11}
+    Options: with_chroot=%{with_chroot}
 
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1
+%if "%{with_chroot}" == "yes"
+    cd openssh-%{version}
+    %{l_patch} -p1 <%{SOURCE osshChroot-%{V_base}.diff}
+%endif
 
 %build
     #   build faked syslog(3) library
