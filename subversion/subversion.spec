@@ -27,6 +27,7 @@
 %define       V_dist   1.1.3
 %define       V_opkg   1.1.3
 %define       V_tools  20050113
+%define       V_book   20050109
 
 #   package information
 Name:         subversion
@@ -39,7 +40,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20050115
+Release:      20050122
 
 #   package options
 %option       with_cvs2svn  no
@@ -48,7 +49,7 @@ Release:      20050115
 #   list of sources
 Source0:      http://subversion.tigris.org/tarballs/subversion-%{V_dist}.tar.gz
 Source1:      ftp://ftp.openpkg.org/sources/CPY/subversion/subversion-tools-%{V_tools}.tar.gz
-Source2:      http://svnbook.red-bean.com/en/1.1/svn-book.pdf
+Source2:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/subversion/svn-book-%{V_book}.pdf
 Source3:      rc.subversion
 
 #   build information
@@ -84,6 +85,11 @@ AutoReqProv:  no
         version   = %{V_tools}
         url       = ftp://ftp.openpkg.org/sources/CPY/subversion/
         regex     = subversion-tools-(__VER__)\.tar\.gz
+    }
+    prog subversion:book = {
+        version   = %{V_book}
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/subversion/
+        regex     = svn-book-(__VER__)\.pdf
     }
 
 %prep
@@ -130,7 +136,8 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/subversion
     %{l_shtool} install -c -m 644 \
-        %{SOURCE svn-book.pdf} $RPM_BUILD_ROOT%{l_prefix}/share/subversion/
+        %{SOURCE svn-book-%{V_book}.pdf} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/subversion/svn-book.pdf
 
     #   install Subversion Bash command completion
     %{l_shtool} mkdir -f -p -m 755 \
