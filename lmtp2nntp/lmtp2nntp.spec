@@ -26,14 +26,14 @@
 #   package information
 Name:         lmtp2nntp
 Summary:      Mail to News Gateway
-URL:          http://www.ossp.org/pkg/lmtp2nntp/
+URL:          http://www.ossp.org/pkg/tool/lmtp2nntp/
 Vendor:       Thomas Lotterer
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL
 Version:      1.2a6
-Release:      20020820
+Release:      20021128
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/lmtp2nntp/lmtp2nntp-%{version}.tar.gz
