@@ -31,11 +31,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Net
 License:      GPL
-Version:      7.5.0
-Release:      20011121.0
+Version:      7.7.0
+Release:      20011124.0
 
 #   list of sources
-Source0:      ftp://ftp.delegate.org/pub/DeleGate/alpha/delegate%{version}.tar.bz2
+Source0:      ftp://ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
