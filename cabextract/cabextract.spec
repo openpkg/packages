@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      1.0
-Release:      20040315
+Release:      20040602
 
 #   list of sources
 Source0:      http://www.kyz.uklinux.net/downloads/cabextract-%{version}.tar.gz
