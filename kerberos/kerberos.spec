@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      MIT
 Version:      1.2.8
-Release:      20030708
+Release:      20030709
 
 #   package options
 %option       with_fsl  yes
@@ -76,7 +76,6 @@ AutoReqProv:  no
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --libexecdir=%{l_prefix}/libexec/kerberos \
         --without-krb4 \
         --disable-shared
     %{l_make} %{l_mflags}
@@ -98,7 +97,7 @@ AutoReqProv:  no
     #   include catalog compiler for libcomm
     ( cd src/util/et
       %{l_shtool} install -c -m 755 \
-        compile_et $RPM_BUILD_ROOT%{l_prefix}/libexec/
+        compile_et $RPM_BUILD_ROOT%{l_prefix}/libexec/kerberos/
       %{l_shtool} install -c -m 644 \
         compile_et.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     ) || exit 1
@@ -117,7 +116,7 @@ AutoReqProv:  no
     for i in ftpd telnetd uuserver ; do
         mv \
             $RPM_BUILD_ROOT%{l_prefix}/sbin/$i \
-            $RPM_BUILD_ROOT%{l_prefix}/libexec/k$i
+            $RPM_BUILD_ROOT%{l_prefix}/libexec/kerberos/k$i
         if test -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.8 ; then
             mv \
                 $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.8 \
@@ -127,7 +126,7 @@ AutoReqProv:  no
 
     mv \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/* \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/kerberos/
     rmdir $RPM_BUILD_ROOT%{l_prefix}/sbin
 
     rmdir $RPM_BUILD_ROOT%{l_prefix}/include/asn.1
