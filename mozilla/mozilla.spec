@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BRK]
 Group:        Web
 License:      MPL
-Version:      1.0
-Release:      20020606
+Version:      1.1a
+Release:      20020622
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
@@ -42,8 +42,8 @@ Source1:      mozilla.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, make, gcc, glib, gtk, orbit
-PreReq:       OpenPKG, openpkg >= 20020206, X11, make, gcc, glib, gtk, orbit
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib, gtk, orbit, infozip, make, gcc
+PreReq:       OpenPKG, openpkg >= 20020206, X11, glib, gtk, orbit, infozip
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,7 +61,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
-    CXXFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
+    CXXFLAGS="%{l_cflags -O} -Wno-deprecated -I%{l_prefix}/include" \
     LDFLAGS="-L%{l_prefix}/lib" \
     GLIB_CONFIG="%{l_prefix}/bin/glib-config" \
     GTK_CONFIG="%{l_prefix}/bin/gtk-config" \
