@@ -38,6 +38,7 @@ Release:      %{l_branch}.0
 Source0:      ftp://ftp.kyoto.wide.ad.jp/pub/mail/smtpfeed/smtpfeed-%{version}.tar.gz
 Source1:      smtpfeedd.tar.gz
 Source2:      fakesyslog.tar.gz
+Source3:      rc.smtpfeed
 
 #   build information
 Prefix:       %{l_prefix}
