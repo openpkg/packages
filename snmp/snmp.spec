@@ -23,6 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: ms: version 5.1.1 mib modules tcpTable and udpTable are not yet complete
+#   FIXME: ms: (they only build on BSD when patched and fail completely on NetBSD)
+
 #   package information
 Name:         snmp
 Summary:      Simple Network Management Protocol (SNMP) Toolkit
@@ -33,17 +36,14 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      BSD
-Version:      5.1.1
+Version:      5.1.2
 Release:      20040810
 
 #   package options
-%option       with_fsl      yes
-%option       with_perl     no
-%option       with_mib_host no
-%option       with_mib_smux no
-
-#   version 5.1.1 mib modules tcpTable and udpTable are not yet complete
-#   (they only build on BSD when patched and fail completely on NetBSD)
+%option       with_fsl        yes
+%option       with_perl       no
+%option       with_mib_host   no
+%option       with_mib_smux   no
 %option       with_mib_tables no
 
 #   list of sources
@@ -80,7 +80,6 @@ AutoReqProv:  no
 
 %track
     prog snmp = {
-        comment   = "rse: 5.1: contains network structure fiddling which breaks under FreeBSD4"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/net-snmp/
         regex     = net-snmp-(\d+\.\d+\.\d+[a-z]?)\.tar\.gz
@@ -156,7 +155,7 @@ AutoReqProv:  no
         --with-mib-modules="$mibs" \
 %endif
 %if "%{with_mib_tables}" == "no"
-    --with-out-mib-modules="mibII/tcpTable mibII/udpTable" \
+        --with-out-mib-modules="mibII/tcpTable mibII/udpTable" \
 %endif
 %if "%{with_perl}" == "yes"
         --with-perl-modules \

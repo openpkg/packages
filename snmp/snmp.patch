@@ -1,6 +1,6 @@
 Index: agent/auto_nlist.c
---- agent/auto_nlist.c.orig	2002-05-15 14:53:01.000000000 +0200
-+++ agent/auto_nlist.c	2004-04-06 11:29:16.000000000 +0200
+--- agent/auto_nlist.c.orig	2002-05-15 14:53:01 +0200
++++ agent/auto_nlist.c	2004-08-07 20:15:11 +0200
 @@ -57,6 +57,7 @@
      }
      if (*ptr == 0) {
@@ -9,9 +9,21 @@ Index: agent/auto_nlist.c
          it = *ptr;
          it->left = 0;
          it->right = 0;
+Index: agent/mibgroup/mibII/tcp.c
+--- agent/mibgroup/mibII/tcp.c.orig	2004-06-04 09:20:03 +0200
++++ agent/mibgroup/mibII/tcp.c	2004-08-07 20:16:20 +0200
+@@ -68,7 +68,7 @@
+                  * But only define it under FreeBSD, since it
+                  *   breaks other systems (notable AIX)
+                  */
+-#if defined (freebsd4)
++#if defined (freebsd4) || defined (__NetBSD__)
+ int  hz = 1000;
+ #endif
+ 
 Index: agent/mibgroup/mibII/tcpTable.c
---- agent/mibgroup/mibII/tcpTable.c.orig	2004-03-16 00:27:45.000000000 +0100
-+++ agent/mibgroup/mibII/tcpTable.c	2004-04-06 11:02:38.000000000 +0200
+--- agent/mibgroup/mibII/tcpTable.c.orig	2004-07-21 08:26:18 +0200
++++ agent/mibgroup/mibII/tcpTable.c	2004-08-07 20:21:16 +0200
 @@ -96,6 +96,11 @@
  #define	TCPTABLE_REMOTEPORT	pcb.inp_fport
  #define	TCPTABLE_IS_LINKED_LIST
@@ -24,7 +36,7 @@ Index: agent/mibgroup/mibII/tcpTable.c
  #endif                          /* linux */
  #endif                          /* WIN32 */
  #endif                          /* solaris2 */
-@@ -717,12 +722,17 @@
+@@ -736,12 +741,17 @@
          nnew = SNMP_MALLOC_TYPEDEF(netsnmp_inpcb);
          if (!nnew)
              break;
@@ -32,20 +44,20 @@ Index: agent/mibgroup/mibII/tcpTable.c
 +        memcpy(&(nnew->pcb), &(((struct xinpcb *) xig)->xi_inp),
 +                           sizeof(struct inpcb));
 +#else
-         nnew->state = StateMap[((struct xinpcb *) xig)->xt_tp.t_state];
+         nnew->state = StateMap[((NS_ELEM *) xig)->xt_tp.t_state];
          if (nnew->state == 5 /* established */ ||
              nnew->state == 8 /*  closeWait  */ )
              tcp_estab++;
-         memcpy(&(nnew->pcb), &(((struct xinpcb *) xig)->xt_inp),
+         memcpy(&(nnew->pcb), &(((NS_ELEM *) xig)->xt_inp),
                             sizeof(struct inpcb));
 +#endif
  
  	nnew->inp_next = tcp_head;
  	tcp_head   = nnew;
 Index: agent/mibgroup/mibII/udpTable.c
---- agent/mibgroup/mibII/udpTable.c.orig	2004-03-16 00:27:45.000000000 +0100
-+++ agent/mibgroup/mibII/udpTable.c	2004-04-06 11:29:01.000000000 +0200
-@@ -597,6 +597,7 @@
+--- agent/mibgroup/mibII/udpTable.c.orig	2004-07-21 08:26:18 +0200
++++ agent/mibgroup/mibII/udpTable.c	2004-08-07 20:15:11 +0200
+@@ -616,6 +616,7 @@
       *  Unpick this into the constituent 'xinpgen' structures, and extract
       *     the 'inpcb' elements into a linked list (built in reverse)
       */
@@ -53,50 +65,10 @@ Index: agent/mibgroup/mibII/udpTable.c
      xig = (struct xinpgen *) udpcb_buf;
      xig = (struct xinpgen *) ((char *) xig + xig->xig_len);
  
-@@ -604,12 +605,13 @@
-         nnew = SNMP_MALLOC_TYPEDEF(struct inpcb);
-         if (!nnew)
-             break;
--        memcpy(nnew, ((struct xinpcb *) xig)->xi_inp, sizeof(struct inpcb));
-+        memcpy(nnew, &((struct xinpcb *) xig)->xi_inp, sizeof(struct inpcb));
- 
- 	nnew->next = udp_head;		/* XXX - ?? Check 'next' pointer */
- 	udp_head   = nnew;
-         xig = (struct xinpgen *) ((char *) xig + xig->xig_len);
-     }
-+#endif
- 
-     free(udpcb_buf);
-     if (udp_head) {
 Index: agent/mibgroup/ucd-snmp/diskio.c
---- agent/mibgroup/ucd-snmp/diskio.c.orig	2004-02-13 20:19:32.000000000 +0100
-+++ agent/mibgroup/ucd-snmp/diskio.c	2004-04-06 11:02:38.000000000 +0200
-@@ -69,7 +69,12 @@
- #endif                          /* bsdi */
- 
- #if defined (freebsd4) || defined(freebsd5)
-+#include <sys/param.h>
-+#if __FreeBSD_version >= 500101
-+#include <sys/resource.h>
-+#else
- #include <sys/dkstat.h>
-+#endif
- #include <devstat.h>
- #endif                          /* freebsd */
- 
-@@ -413,7 +418,11 @@
-     }
-     memset(stat->dinfo, 0, sizeof(struct devinfo));
- 
-+#if defined(freebsd5) && (__FreeBSD_version >= 500107)
-+    if ((devstat_getdevs(NULL, stat)) == -1) {
-+#else
-     if ((getdevs(stat)) == -1) {
-+#endif
-         fprintf(stderr, "Can't get devices:%s\n", devstat_errbuf);
-         return 1;
-     }
-@@ -462,6 +471,20 @@
+--- agent/mibgroup/ucd-snmp/diskio.c.orig	2004-06-29 13:57:08 +0200
++++ agent/mibgroup/ucd-snmp/diskio.c	2004-08-07 20:15:11 +0200
+@@ -474,6 +474,20 @@
      case DISKIO_DEVICE:
          *var_len = strlen(stat->dinfo->devices[indx].device_name);
          return (u_char *) stat->dinfo->devices[indx].device_name;
@@ -115,27 +87,27 @@ Index: agent/mibgroup/ucd-snmp/diskio.c
 +        return (u_char *) & long_ret;
 +#else
      case DISKIO_NREAD:
-         long_ret = (signed long) stat->dinfo->devices[indx].bytes_read;
-         return (u_char *) & long_ret;
-@@ -474,6 +497,7 @@
-     case DISKIO_WRITES:
+ #if defined(freebsd5) && __FreeBSD_version >= 500107
+         long_ret = (signed long) stat->dinfo->devices[indx].bytes[DEVSTAT_READ];
+@@ -502,6 +516,7 @@
          long_ret = (signed long) stat->dinfo->devices[indx].num_writes;
+ #endif
          return (u_char *) & long_ret;
 +#endif
  
      default:
          ERROR_MSG("diskio.c: don't know how to handle this request.");
 Index: agent/mibgroup/ucd-snmp/memory_solaris2.c
---- agent/mibgroup/ucd-snmp/memory_solaris2.c.orig	2004-01-29 14:53:59.000000000 +0100
-+++ agent/mibgroup/ucd-snmp/memory_solaris2.c	2004-04-06 11:02:38.000000000 +0200
+--- agent/mibgroup/ucd-snmp/memory_solaris2.c.orig	2004-01-29 14:53:59 +0100
++++ agent/mibgroup/ucd-snmp/memory_solaris2.c	2004-08-07 20:15:11 +0200
 @@ -1,3 +1,4 @@
 +#undef _FILE_OFFSET_BITS /* swapctl doesn't support 64bit off_t */
  #include <net-snmp/net-snmp-config.h>   /* local SNMP configuration details */
  #if HAVE_STRING_H
  #include <string.h>
 Index: agent/mibgroup/ucd-snmp/proc.c
---- agent/mibgroup/ucd-snmp/proc.c.orig	2004-02-17 06:40:43.000000000 +0100
-+++ agent/mibgroup/ucd-snmp/proc.c	2004-04-06 11:02:38.000000000 +0200
+--- agent/mibgroup/ucd-snmp/proc.c.orig	2004-02-17 06:40:43 +0100
++++ agent/mibgroup/ucd-snmp/proc.c	2004-08-07 20:15:11 +0200
 @@ -1,3 +1,6 @@
 +#ifdef solaris2
 +#undef _FILE_OFFSET_BITS /* solaris procfs doesn't support 64bit off_t */
@@ -143,24 +115,9 @@ Index: agent/mibgroup/ucd-snmp/proc.c
  #include <net-snmp/net-snmp-config.h>
  
  #ifdef solaris2
-Index: agent/mibgroup/ucd-snmp/vmstat_freebsd2.c
---- agent/mibgroup/ucd-snmp/vmstat_freebsd2.c.orig	2002-05-23 10:39:41.000000000 +0200
-+++ agent/mibgroup/ucd-snmp/vmstat_freebsd2.c	2004-04-06 11:02:38.000000000 +0200
-@@ -10,7 +10,11 @@
- #include <sys/param.h>
- #include <sys/time.h>
- #include <sys/proc.h>
-+#if defined(freebsd5) && __FreeBSD_version >= 500101
-+#include <sys/resource.h>
-+#else
- #include <sys/dkstat.h>
-+#endif
- #ifdef freebsd5
- #include <sys/bio.h>
- #endif
 Index: agent/mibgroup/util_funcs.c
---- agent/mibgroup/util_funcs.c.orig	2004-02-07 20:10:49.000000000 +0100
-+++ agent/mibgroup/util_funcs.c	2004-04-06 11:02:38.000000000 +0200
+--- agent/mibgroup/util_funcs.c.orig	2004-06-18 14:58:24 +0200
++++ agent/mibgroup/util_funcs.c	2004-08-07 20:15:20 +0200
 @@ -391,6 +391,9 @@
      int             fd[2][2], i, cnt;
      char            ctmp[STRMAX], *cptr1, *cptr2, argvs[STRMAX], **argv,
@@ -172,8 +129,8 @@ Index: agent/mibgroup/util_funcs.c
       * Setup our pipes 
       */
 Index: include/net-snmp/library/system.h
---- include/net-snmp/library/system.h.orig	2003-11-30 23:31:42.000000000 +0100
-+++ include/net-snmp/library/system.h	2004-04-06 11:02:38.000000000 +0200
+--- include/net-snmp/library/system.h.orig	2003-11-30 23:31:42 +0100
++++ include/net-snmp/library/system.h	2004-08-07 20:15:20 +0200
 @@ -114,7 +114,8 @@
      char           *strdup(const char *);
  #endif
@@ -185,8 +142,8 @@ Index: include/net-snmp/library/system.h
  
      int             calculate_time_diff(struct timeval *,
 Index: include/net-snmp/system/freebsd.h
---- include/net-snmp/system/freebsd.h.orig	2004-03-05 02:11:29.000000000 +0100
-+++ include/net-snmp/system/freebsd.h	2004-04-06 11:27:06.000000000 +0200
+--- include/net-snmp/system/freebsd.h.orig	2004-03-05 02:11:29 +0100
++++ include/net-snmp/system/freebsd.h	2004-08-07 20:15:20 +0200
 @@ -6,7 +6,7 @@
   * udp_inpcb list symbol 
   */
@@ -197,8 +154,8 @@ Index: include/net-snmp/system/freebsd.h
  #undef TCP_TTL_SYMBOL
  #define TCP_TTL_SYMBOL "ip_defttl"
 Index: snmplib/system.c
---- snmplib/system.c.orig	2004-02-26 06:43:26.000000000 +0100
-+++ snmplib/system.c	2004-04-06 11:02:38.000000000 +0200
+--- snmplib/system.c.orig	2004-05-20 03:02:09 +0200
++++ snmplib/system.c	2004-08-07 20:15:20 +0200
 @@ -866,7 +866,7 @@
  
  #ifndef HAVE_SETENV
@@ -208,15 +165,3 @@ Index: snmplib/system.c
  {
      char           *cp;
      int             ret;
-Index: agent/mibgroup/mibII/tcp.c
---- agent/mibgroup/mibII/tcp.c.orig	2004-02-26 15:50:37 +0100
-+++ agent/mibgroup/mibII/tcp.c	2004-06-18 13:12:22 +0200
-@@ -68,7 +68,7 @@
-                  * But only define it under FreeBSD, since it
-                  *   breaks other systems (notable AIX)
-                  */
--#if freebsd4
-+#if defined(__FreeBSD__) || defined(__NetBSD__)
- int  hz = 1000;
- #endif
- 
