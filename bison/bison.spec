@@ -31,7 +31,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL
-Version:      1.29
+Version:      1.30
 Release:      %{l_branch}.0
 
 #   list of sources
