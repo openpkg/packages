@@ -40,7 +40,7 @@
         kill -HUP `cat @l_prefix@/var/imapd/imapd.pid`
     fi
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     opServiceEnabled imapd || exit 0
 
     #   rotate logfile

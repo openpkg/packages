@@ -30,7 +30,7 @@
         rm -f @l_prefix@/var/pks/pks-queue-run.pid
     fi
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     opServiceEnabled pks || exit 0
 
     #   rotate logfile
