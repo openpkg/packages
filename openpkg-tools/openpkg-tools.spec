@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Bootstrapping
 License:      MIT
-Version:      0.8.14
-Release:      20040707
+Version:      0.8.15
+Release:      20040709
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/openpkg-tools/openpkg-tools-%{version}.tar.gz
