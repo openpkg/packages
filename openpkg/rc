@@ -1,9 +1,9 @@
 #!@l_prefix@/lib/openpkg/bash --noprofile
 ##
 ##  @l_prefix@/etc/rc -- Run-Command Handling for OpenPKG Hierarchy
-##  Copyright (c) 2000-2003 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -24,10 +24,16 @@
 ##  SUCH DAMAGE.
 ##
 
+#   provide hook for "openpkg-rc" package which contains the
+#   new OSSP rc implementation as a replacement for this script.
+if [ -f @l_prefix@/lib/openpkg/rc ]; then
+    exec @l_prefix@/lib/openpkg/rc ${1+"$@"}
+fi
+
 #   program name, version and date
 progname="rc"
-progvers="1.0.10"
-progdate="21-Feb-2003"
+progvers="1.1.0"
+progdate="09-Jul-2003"
 
 #   helper variables
 NL="
@@ -38,7 +44,8 @@ NL="
 ##
 
 #   default parameters
-verbose=0
+silent=0
+debug=0
 help=0
 print=0
 eval=0
@@ -55,8 +62,9 @@ while [ $# -gt 0 ]; do
            *) arg='' ;;
     esac
     case $opt in
-        -v|--verbose ) verbose=1     ;;
-        -h|--help    ) help=1        ;;
+        -s|--silent  ) silent=1      ;;
+        -d|--debug   ) debug=1       ;;
+        -h|--help    ) help="Usage"  ;;
         -p|--print   ) print=1       ;;
         -e|--eval    ) eval=1        ;;
         -c|--config  ) config=1      ;;
@@ -78,9 +86,14 @@ if [ ".$help" != .0 ]; then
     if [ ".$help" != ".Usage" ]; then
         echo "$progname:ERROR: $help" 1>&2
     fi
-    echo "Usage: $progname [-v|--verbose] [-h|--help]" 1>&2
+    echo "Usage: $progname [-d|--debug] [-h|--help]" 1>&2
     echo "       [-p|--print] [-e|--eval] [-c|--config] [-q|--query] [-r|--raw]" 1>&2
     echo "       <package> <command> [<command> ...]"  1>&2
+    if [ ".$help" != ".Usage" ]; then
+        exit 1
+    else
+        exit 0
+    fi
 fi
 
 #   extend run-time environment with our local tools (shtool, rpmtool, etc)
@@ -91,6 +104,7 @@ PATH="@l_prefix@/lib/openpkg:$PATH"
 #   set a reasonable temporary location
 tmpdir="/tmp"
 tmpfile="$tmpdir/rc.$$.tmp"
+logfile="$tmpdir/rc.$$.log"
 TMPDIR="$tmpdir";  export TMPDIR
 TEMPDIR="$tmpdir"; export TEMPDIR
 
@@ -157,13 +171,19 @@ if [ ".$config" = .1 ]; then
 fi
 
 #   determine script(s) to use
+if [ $# -lt 1 ]; then
+    echo "openpkg:rc:ERROR: no package and command(s) specified" 1>&2
+    exit 1
+fi
 if [ $# -lt 2 ]; then
-    echo "$0:ERROR: no package and command(s) specified" 1>&2
+    echo "openpkg:rc:ERROR: no command(s) specified for package" 1>&2
     exit 1
 fi
 scripts=`echo "$1" | sed -e 's;^.*rc\.;;'`
 shift
+isall=0
 if [ ".$scripts" = ".all" ]; then
+    isall=1
     . $rcconf
     case "$openpkg_runall" in
         [Nn][Oo] | [Ff][Aa][Ll][Ss][Ee] | [Oo][Ff][Ff] | 0 ) exit 0 ;;
@@ -171,7 +191,7 @@ if [ ".$scripts" = ".all" ]; then
     scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;"`
 else
     if [ ! -f "$rcdir/rc.$scripts" ]; then
-        echo "$0:ERROR: script \`$rcdir/rc.$scripts' not found" 1>&2
+        echo "openpkg:rc:ERROR: package \"$scripts\" not found" 1>&2
         exit 1
     fi
 fi
@@ -186,11 +206,10 @@ if [ ".$user" = . ]; then
             user="$LOGNAME"
         fi
         if [ ".$user" = . ]; then
-            echo "$0:ERROR: unable to determine current username" 1>&2
             if [ ".$user" = . ]; then
                 user="$USER"
                 if [ ".$user" = . ]; then
-                    echo "$0:ERROR: unable to determine current username" 1>&2
+                    echo "openpkg:rc:ERROR: unable to determine current username" 1>&2
                     exit 1
                 fi
             fi
@@ -208,6 +227,13 @@ for cmd in $cmds; do
     list=''
     for s_name in $scripts; do
         enable=yes
+
+        #   check for upgraded package with unresolved configuration file conflicts
+        if [ -d @l_prefix@/etc/$s_name ]; then
+            if [ ".`find @l_prefix@/etc/$s_name -print 2>/dev/null | egrep '.*\.rpm(new|orig|save)$'`" != . ]; then
+                echo "openpkg:rc:WARNING: package \"$s_name\" has unresolved configuration file conflicts" 1>&2
+            fi
+        fi
 
         #   check script options
         shebangline=`head -1 $rcdir/rc.$s_name | grep "^#!rc"`
@@ -229,7 +255,7 @@ for cmd in $cmds; do
                 case $opt in
                     -e|--enable  ) enable=yes ;;
                     -d|--disable ) enable=no  ;;
-                    *          ) echo "$0:ERROR: invalid option \`$opt' in \`$rcdir/rc.$s_name:#!rc'"; break ;;
+                    *            ) echo "openpkg:rc:WARNING: invalid option \"$opt\" in \"$rcdir/rc.$s_name:#!rc\""; break ;;
                 esac
                 shift
             done
@@ -260,12 +286,12 @@ for cmd in $cmds; do
                     -d|--disable  ) enable=no    ;;
                     -u*|--user=*  ) s_user=$arg  ;;
                     -p*|--prio=*  ) s_prio=$arg  ;;
-                    *             ) echo "$0:ERROR: invalid option \`$opt' in \`$rcdir/rc.$s_name'"; break ;;
+                    *             ) echo "openpkg:rc:WARNING: invalid option \"$opt\" in \"$rcdir/rc.$s_name:%$cmd\""; break ;;
                 esac
                 shift
             done
             if [ ".$s_user" != ".$user" -a ".$user" != ".root" ]; then
-                echo "$0:ERROR: require root privileges to run \`$rcdir/rc.$s_name:$cmd' as user \`$s_user'" 1>&2
+                echo "openpkg:rc:ERROR: $s_name:%$cmd: require root privileges to run as user \"$s_user\"" 1>&2
                 exit 1
             fi
             #   skip script if disabled
@@ -273,22 +299,58 @@ for cmd in $cmds; do
                 continue
             fi
             list="$list,$s_prio:$s_name:$s_user"
+        else
+            if [ ".$isall" = .0 ]; then
+                echo "openpkg:rc:ERROR: $s_name: command \"$cmd\" not found" 1>&2
+                exit 1
+            fi
         fi
     done
+    if [ ".$list" = . -a ".$isall" = .1 ]; then
+        echo "openpkg:rc:ERROR: command \"$cmd\" not found in any script" 1>&2
+        exit 1
+    fi
 
     #   execute/print the scripts in order
     if [ ".$print" = .1 -o ".$eval" = .1 ]; then
         rm -f $tmpfile
         touch $tmpfile
-        if [ ".$verbose" = .1 ]; then
+        if [ ".$debug" = .1 ]; then
             echo "set -x" >>$tmpfile
         fi
     fi
+    verbose_first=1
+    verbose_output=0
+    verbose_pos=0
     for entry in `echo $list | tr ',' '\012' | sort -n`; do
         test ".$entry" = . && continue
         eval `echo $entry | sed -e 's%^[0-9]*:\(.*\):\(.*\)$%s_name="\1"; s_user="\2"%'`
-        if [ ".$verbose" = .1 ]; then
-            echo "$0: executing $rcdir/rc.$s_name [%$cmd] as user $s_user" 1>&2
+        if [ ".$print" = .0 -a ".$eval" = .0 ]; then
+            if [ $verbose_pos -gt 70 ]; then
+                verbose_pos=0
+                verbose_first=1
+                echo "" 1>&2
+            fi
+            if [ ".$verbose_first" = .1 ]; then
+                verbose_first=0
+                if [ ".$silent" != .1 ]; then
+                    verbose_output=1
+                    echo . | awk '{ printf("OpenPKG: %s: ", cmd); }' cmd="$cmd" 1>&2
+                    l=`echo . | awk '{ printf("OpenPKG: %s: ", cmd); }' cmd="$cmd" | wc -c`
+                    verbose_pos=`expr $verbose_pos + $l`
+                fi
+                prefix=""
+            else
+                prefix=", "
+            fi
+            if [ ".$silent" != .1 ]; then
+                echo . | awk '{ printf("%s%s", prefix, s_name); }' prefix="$prefix" s_name="$s_name" 1>&2
+                l=`echo . | awk '{ printf("%s%s", prefix, s_name); }' prefix="$prefix" s_name="$s_name" | wc -c`
+                verbose_pos=`expr $verbose_pos + $l`
+            fi
+        fi
+        if [ ".$debug" = .1 ]; then
+            echo "openpkg:rc:DEBUG: executing \"$rcdir/rc.$s_name:%$cmd\" as user \"$s_user\"" 1>&2
         fi
         if [ ".$print" = .1 -o ".$eval" = .1 ]; then
             echo ". $rcfunc" >>$tmpfile
@@ -303,7 +365,9 @@ for cmd in $cmds; do
         fi
         rm -f $tmpfile
         touch $tmpfile
-        if [ ".$verbose" = .1 ]; then
+        rm -f $logfile
+        touch $logfile
+        if [ ".$debug" = .1 ]; then
             echo "set -x" >>$tmpfile
         fi
         echo ". $rcfunc" >>$tmpfile
@@ -314,26 +378,42 @@ for cmd in $cmds; do
         echo ". $rcconf" >>$tmpfile
         sed <$rcdir/rc.$s_name >>$tmpfile -e "1,/^%common/d" -e '/^%.*/,$d'
         sed <$rcdir/rc.$s_name >>$tmpfile -e "1,/^%$cmd/d" -e '/^%.*/,$d'
-        sh='sh'
+        sh="@l_prefix@/lib/openpkg/bash"
         if [ ".$user" != ".$s_user" ]; then
-            su - $s_user -c "PATH=\"$PATH\"; sh $tmpfile"
+            su - $s_user -c "PATH=\"$PATH\"; $sh $tmpfile" >$logfile 2>&1
             rc=$?
         else
-            sh $tmpfile
+            $sh $tmpfile >$logfile 2>&1
             rc=$?
         fi
         if [ $rc -ne 0 ]; then
-            echo "$0:WARNING: script \`$rcdir/rc.$s_name:$cmd' returned non-null ($#) return code" 1>&2
+            echo ":FAILED" 1>&2
+            echo "openpkg:rc:WARNING: $s_name:%$cmd: failed with return code $rc" 1>&2
+            if [ ".`cat $logfile`" != . ]; then
+                ( echo "+----Output:-----------------------------------------------------------"
+                  cat $logfile | sed -e 's;^;| ;'
+                  echo "+----------------------------------------------------------------------"
+                ) 1>&2
+            fi
+            verbose_first=1
+            verbose_pos=0
         fi
     done
-    if [ ".$print" = .1 ]; then
-        cat $tmpfile
-    elif [ ".$eval" = .1 ]; then
-        echo ". $tmpfile; rm -f $tmpfile 2>/dev/null || true"
+    if [ ".$print" = .1 -o ".$eval" = .1 ]; then
+        if [ ".$print" = .1 ]; then
+            cat $tmpfile
+        elif [ ".$eval" = .1 ]; then
+            echo ". $tmpfile; rm -f $tmpfile 2>/dev/null || true"
+        fi
+    else
+        if [ ".$silent" != .1 -a ".$verbose_output" = .1 ]; then
+            echo "." 1>&2
+        fi
     fi
 done
 
 #   cleanup
+rm -f $logfile >/dev/null 2>&1 || true
 if [ ".$eval" = .0 ]; then
     rm -f $tmpfile >/dev/null 2>&1 || true
 fi

@@ -2,6 +2,8 @@
 2003
 ====
 
+20030709 fully work-off rc script
+20030709 make sure l_fsl_{ldflags,libs} do not produce an error if fsl-config is not existing
 20030709 change syntax of append/prepend feature for %{l_cppflags} and %{l_ldflags} macros; fix DB autoconf checks
 20030708 provide append/prepend feature for %{l_cppflags} and %{l_ldflags} macros
 20030707 remove now officially deprecated usage of %{name} macro
