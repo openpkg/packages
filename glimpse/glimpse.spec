@@ -26,17 +26,17 @@
 #   package information
 Name:         glimpse
 Summary:      Text Indexing and Searching Toolkit
-URL:          http://www.webglimpse.net/
+URL:          http://webglimpse.net/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PRIV]
 Group:        Text
 License:      Commercial/Non-Profit
-Version:      4.16.2
-Release:      20020821
+Version:      4.17.0
+Release:      20021005
 
 #   list of sources
-Source0:      http://www.webglimpse.net/allusers/glimpse-%{version}.tar.gz
+Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
