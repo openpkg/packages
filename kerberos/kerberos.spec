@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 1.3
-%define       V_minor 5
+%define       V_minor 6
 
 #   package information
 Name:         kerberos
@@ -38,13 +38,13 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20041105
+Release:      20041222
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://web.mit.edu/kerberos/dist/krb5/%{V_major}/krb5-%{version}.tar
+Source0:      http://web.mit.edu/kerberos/dist/krb5/%{V_major}/krb5-%{version}-signed.tar
 Source1:      rc.kerberos
 Source2:      fsl.kerberos
 Source3:      krb5.conf
@@ -76,12 +76,12 @@ AutoReqProv:  no
     prog kerberos = {
         version   = %{version}
         url       = http://web.mit.edu/kerberos/dist/
-        regex     = krb5-(__VER__)\.tar
+        regex     = krb5-(__VER__)-signed\.tar
     }
 
 %prep
     %setup -q -T -c -n krb5-%{version}
-    %{l_tar} xf %{SOURCE krb5-%{version}.tar}
+    %{l_tar} xf %{SOURCE krb5-%{version}-signed.tar}
     %{l_gzip} -d -c krb5-%{version}.tar.gz | (cd .. && %{l_tar} xf -) || exit $?
     %patch -p0
     %{l_shtool} subst \
