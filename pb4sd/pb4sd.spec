@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      PD
-Version:      1.0
-Release:      20011228
+Version:      1.1
+Release:      20020102
 
 #   list of sources
 Source0:      pb4sd

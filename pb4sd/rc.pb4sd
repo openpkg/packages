@@ -32,8 +32,8 @@
 
 %stop -p 200 -u root
     opServiceEnabled pb4sd || exit 0
-    if [ -f $pb4sd_logfile ]; then
-        kill -TERM `cat ${pb4sd_logfile}`
+    if [ -f ${pb4sd_pidfile} ]; then
+        kill -TERM `cat ${pb4sd_pidfile}`
     fi
 
 %daily -u root
