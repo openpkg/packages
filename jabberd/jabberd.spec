@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}%{V_minor}
-Release:      20050218
+Release:      20050223
 
 #   package options
 %option       with_mysql  no
@@ -95,6 +95,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;exec perl;exec %{l_prefix}/bin/perl;' \
         tools/jabberd.in
+    %{l_shtool} subst \
+        -e 's;\(trimedcc=.*CC\).*\(}"\)$;\1\2;' \
+        ltmain.sh
 
 %build
     #   configure program
@@ -104,7 +107,7 @@ AutoReqProv:  no
     export LDFLAGS="%{l_ldflags pth}"
     export LIBS=""
     case "%{l_platform -t}" in
-        *-sunos* ) LIBS="$LIBS -lsocket -lnsl" ;;
+        *-sunos* ) LIBS="$LIBS -lsocket -lnsl -lrt" ;;
     esac
     export JHOME=%{l_prefix}/var/jabberd
 %if "%{with_mysql}" == "yes"
