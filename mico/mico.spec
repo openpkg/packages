@@ -40,7 +40,7 @@ Release:      20030123
 %option       with_qt       no
 
 #   list of sources
-Source0:      ftp://ftp.objectsecurity.com/pub/mico-gup-021211.tar.gz
+Source0:      http://www.mico.org/mico-%{version}.tar.gz
 Source2:      rc.mico
 Patch0:       mico.patch
 
