@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Compression
 License:      BSD
-Version:      1.1.3
-Release:      20020206
+Version:      1.1.4
+Release:      20020312
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/zlib/zlib-%{version}.tar.gz
