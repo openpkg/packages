@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.5.8
-Release:      20030804
+Release:      20030808
 
 #   list of sources
 Source0:      ftp://ftpthep.physik.uni-mainz.de/pub/gv/unix/gv-%{version}.tar.gz
@@ -83,7 +83,7 @@ AutoReqProv:  no
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
     %{l_make} includes
-    %{l_make}
+    %{l_make} CC="%{l_cc}"
 
 %install
     rm -rf $RPM_BUILD_ROOT

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      1.2.9
-Release:      20030801
+Release:      20030808
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/vnc-tight/tightvnc-%{version}_unixsrc.tar.bz2
@@ -71,7 +71,7 @@ AutoReqProv:  no
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
     %{l_make} includes
-    %{l_make}
+    %{l_make} CC="%{l_cc}"
 
 %install
     rm -rf $RPM_BUILD_ROOT
