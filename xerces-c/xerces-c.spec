@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_opkg             2.2.0
-%define       V_dist             2_2_0
+%define       V_opkg             2.3.0
+%define       V_dist             2_3_0
 
 #   package information
 Name:         xerces-c
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030408
+Release:      20030528
 
 #   package options
 %option       with_pth           no
@@ -51,7 +51,7 @@ Release:      20030408
 %endif
 
 #   list of sources
-Source0:      http://xml.apache.org/dist/xerces-c/stable/xerces-c-src%{V_dist}.tar.gz
+Source0:      http://xml.apache.org/dist/xerces-c/stable/xerces-c-src_%{V_dist}.tar.gz
 Patch0:       xerces-c.patch
 Patch1:       xerces-c-pth.patch
 
@@ -71,7 +71,7 @@ AutoReqProv:  no
     Xerces-C++ is a validating XML parser written in a portable subset of C++.
 
 %prep
-    %setup -q -n xerces-c-src%{V_dist}
+    %setup -q -n xerces-c-src_%{V_dist}
     %patch0 -p0
 %if "%{with_pth}" == "yes"
     %patch1 -p0
@@ -82,7 +82,7 @@ AutoReqProv:  no
     ( XERCESCROOT=`pwd`
       export XERCESCROOT
       %{l_shtool} subst \
-          -e 's;@l_ar@;%{l_libtool} --mode=link c++ -static -o;' \
+          -e 's;@l_ar@;%{l_libtool} --tag=CXX --mode=link c++ -static -o;' \
           obj/Makefile.in
       cd $XERCESCROOT/src/xercesc
 %if "%{with_cpp_namespace}" == "no"
