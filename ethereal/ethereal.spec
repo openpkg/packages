@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      0.10.7
-Release:      20041209
+Version:      0.10.8
+Release:      20041216
 
 #   package options
 %option       with_zlib    yes
