@@ -1,0 +1,108 @@
+##
+##  vim.spec -- OpenPKG RPM Specification 
+##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+%define       V_vl  6.0
+%define       V_vs  60
+%define       V_pl  aw
+
+#   package information
+Name:         vim
+Summary:      The Vi (Improved) Text Editor
+Group:        Editor
+URL:          http://www.vim.org/
+Vendor:       Bram Moolenaar et al.
+Packager:     rse@openpkg.org
+Distribution: OpenPKG
+License:      Charityware
+Version:      %{V_vl}%{V_pl}
+Release:      2
+
+#   list of sources
+Source0:      ftp://ftp.vim.org/pub/vim/unreleased/unix/vim-%{V_vl}%{V_pl}-src1.tar.gz
+Source1:      ftp://ftp.vim.org/pub/vim/unreleased/unix/vim-%{V_vl}%{V_pl}-src2.tar.gz
+Source2:      ftp://ftp.vim.org/pub/vim/unreleased/unix/vim-%{V_vl}%{V_pl}-rt1.tar.gz
+Source3:      ftp://ftp.vim.org/pub/vim/unreleased/unix/vim-%{V_vl}%{V_pl}-rt2.tar.gz
+Source4:      rc.vim
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 0.9-30
+PreReq:       OpenPKG, openpkg >= 0.9-30
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Vim (Vi Improved) is a text editor that is upwards compatible to the
+    classical Unix Vi. It can be used to edit any ASCII text. It is especially
+    useful for editing programs. There are a lot of enhancements above Vi:
+    multi level undo, multi windows and buffers, syntax highlighting, com-
+    mand line editing, filename completion, on-line help, visual selection,
+    etc.
+
+%prep
+    %setup0 -q -c
+    %setup1 -q -T -D -a 1
+    %setup2 -q -T -D -a 2
+    %setup3 -q -T -D -a 3
+
+%build
+    ( cd vim%{V_vs}%{V_pl}/src
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --enable-max-features \
+          --without-x \
+          --with-tlib=termcap \
+          --disable-gui
+      %{l_make} %{l_mflags -O}
+    )
+
+%install
+    ( cd vim%{V_vs}%{V_pl}/src
+      rm -rf $RPM_BUILD_ROOT
+      %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
+    )
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/vim
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/xxd
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/xxd.1
+    for link in vi ex rview rvim view; do
+        rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$link
+        ln $RPM_BUILD_ROOT%{l_prefix}/bin/vim \
+           $RPM_BUILD_ROOT%{l_prefix}/bin/$link
+        rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/$link.1
+        ln $RPM_BUILD_ROOT%{l_prefix}/man/man1/vim.1 \
+           $RPM_BUILD_ROOT%{l_prefix}/man/man1/$link.1
+    done
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 -e "s;@l_prefix@;%{l_prefix};g" \
+        %{SOURCE rc.vim} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
