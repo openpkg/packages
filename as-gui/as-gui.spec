@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      0.7.2
-Release:      20030306
+Release:      20030324
 
 #   package options
 %option       with_mico    yes
@@ -47,14 +47,14 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, qt, gcc, make
 PreReq:       OpenPKG, openpkg >= 20020206, qt
-AutoReq:      no
-AutoReqProv:  no
 %if "%{with_mico}" == "yes"
 BuildPreReq:  mico
 %endif
 %if "%{with_esoap}" == "yes"
 BuildPreReq:  easysoap
 %endif
+AutoReq:      no
+AutoReqProv:  no
 
 %description
     Accounting System (AS) is the Cable & Wireless time tracking and

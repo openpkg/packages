@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      2.0.11
-Release:      20030117
+Release:      20030324
 
 #   list of sources
 Source0:      http://www.boutell.com/gd/http/gd-%{version}.tar.gz
@@ -43,10 +43,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, png, zlib, jpeg, freetype
 PreReq:       OpenPKG, openpkg >= 20020206, png, zlib, jpeg, freetype
-Conflicts:    gd < 2, gd >= 3, gd1
 AutoReq:      no
 AutoReqProv:  no
 Provides:     GD
+Conflicts:    gd < 2, gd >= 3, gd1
 
 %description
     GD is a graphics library. It allows your code to quickly draw images

@@ -37,20 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20030305
-
-#   list of sources
-Source0:      ftp://ftp.isc.org/isc/bind9/%{version}/bind-%{V_bind}.tar.gz
-Source2:      db.root
-Source3:      db.root.sh
-Source4:      db.localhost
-Source5:      db.localhost.ipv4
-Source6:      db.localhost.ipv6
-Source7:      named.conf
-Source8:      rndc.conf
-Source9:      rc.bind
-Source10:     http://osdn.dl.sourceforge.net/bind-dlz/DLZ-%{V_dlz}.tar.gz
-Patch0:       bind.patch
+Release:      20030324
 
 #   package options
 %option       with_dlz_mysql      no
@@ -64,6 +51,19 @@ Patch0:       bind.patch
 %else
 %define       with_dlz            no
 %endif
+
+#   list of sources
+Source0:      ftp://ftp.isc.org/isc/bind9/%{version}/bind-%{V_bind}.tar.gz
+Source2:      db.root
+Source3:      db.root.sh
+Source4:      db.localhost
+Source5:      db.localhost.ipv4
+Source6:      db.localhost.ipv6
+Source7:      named.conf
+Source8:      rndc.conf
+Source9:      rc.bind
+Source10:     http://osdn.dl.sourceforge.net/bind-dlz/DLZ-%{V_dlz}.tar.gz
+Patch0:       bind.patch
 
 #   build information
 Prefix:       %{l_prefix}
