@@ -26,7 +26,7 @@
 #   package information
 Name:         nail
 Summary:      A MIME-capable Berkeley Mail
-URL:          http://nail.berlios.de/
+URL:          http://nail.sourceforge.net/
 Vendor:       BSD, Gunnar Ritter
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,10 +34,10 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      10.7
-Release:      20040320
+Release:      20040513
 
 #   list of sources
-Source0:      http://nail.berlios.de/archive/nail-%{version}.tar.bz2
+Source0:      http://osdn.dl.sourceforge.net/nail/nail-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog nail = {
         version   = %{version}
-        url       = http://nail.berlios.de/
+        url       = http://prdownloads.sourceforge.net/nail/
         regex     = nail-(__VER__)\.tar\.bz2
     }
 
