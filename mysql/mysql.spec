@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040829
+Release:      20040910
 
 #   package options
 %option       with_server    yes
@@ -60,8 +60,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  zlib, ncurses
-PreReq:       zlib, ncurses
+BuildPreReq:  zlib, readline, ncurses
+PreReq:       zlib, readline, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -102,6 +102,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags ncurses}" \
+    LDFLAGS="-L`pwd`/bdb/build_unix -L`pwd`/libmysql %{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mysql \
@@ -110,6 +111,7 @@ AutoReqProv:  no
         --with-unix-socket-path=%{l_prefix}/var/mysql/mysql.sock \
         --with-mysqld-user=%{l_musr} \
         --enable-thread-safe-client \
+        --with-comment="%{l_openpkg_release}" \
 %if "%{with_server}" != "yes"
         --without-server \
 %endif
@@ -124,6 +126,9 @@ AutoReqProv:  no
         --with-openssl-includes=%{l_prefix}/include \
         --with-openssl-libs=%{l_prefix}/lib \
 %endif
+        --without-readline \
+        --without-libedit \
+        --with-vio \
         --with-named-z-libs=no \
         --with-low-memory \
         --disable-shared \
