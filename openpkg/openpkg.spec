@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040804
+%define       V_openpkg  20040810
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1340,7 +1340,7 @@ Provides:     OpenPKG
         eval "xgid=\"\$${class}gid\""
         if [ ".$xuid" = . ]; then
             xuid=`(getent passwd; cat /etc/passwd; ypcat passwd; nidump passwd .) 2>/dev/null |\
-                  grep "^${xusr}:" | awk -F: '{ print $3; }'`
+                  grep "^${xusr}:" | awk -F: '{ print $3; }' | sed -e q`
             if [ ".$xuid" = . ]; then
                 #   seek for a reasonably uid/gid pair
                 xuid=1000
@@ -1348,11 +1348,13 @@ Provides:     OpenPKG
                 while [ ".$ok" = .0 ]; do
                     eval "u_exists=\$u_exists_$xuid"
                     if [ ".$u_exists" = . ]; then
-                        u_exists=`(getent passwd; cat /etc/passwd; ypcat passwd; nidump passwd .) 2>/dev/null | grep "^[^:]*:[^:]*:$xuid:"`
+                        u_exists=`(getent passwd; cat /etc/passwd; ypcat passwd; nidump passwd .) 2>/dev/null |\
+                                  grep "^[^:]*:[^:]*:$xuid:"`
                     fi
                     eval "g_exists=\$g_exists_$xuid"
                     if [ ".$g_exists" = . ]; then
-                        g_exists=`(getent group; cat /etc/group; ypcat group; nidump group .) 2>/dev/null | grep "^[^:]*:[^:]*:$xuid:"`
+                        g_exists=`(getent group; cat /etc/group; ypcat group; nidump group .) 2>/dev/null |\
+                                  grep "^[^:]*:[^:]*:$xuid:"`
                     fi
                     if [ ".$u_exists" = . -a ".$g_exists" = . ]; then
                         ok=1
@@ -1366,7 +1368,7 @@ Provides:     OpenPKG
         fi
         if [ ".$xgid" = . ]; then
             xgid=`(getent group; cat /etc/group; ypcat group; nidump group .) 2>/dev/null |\
-                  grep "^${xgrp}:" | awk -F: '{ print $3; }'`
+                  grep "^${xgrp}:" | awk -F: '{ print $3; }' | sed -e q`
             if [ ".$xgid" = . ]; then
                 xgid="$xuid"
             fi

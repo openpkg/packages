@@ -2,6 +2,7 @@
 2004
 ====
 
+20040810 fix uid/gid determination loops by not being confused by multiple query results
 20040804 upgrade to BeeCrypt 4.0.0 and GNU Bash 3.0
 20040725 fix a few typos in rc(8) manual page 
 20040725 remove useless "Provides" for the corresponding RELEASE version
