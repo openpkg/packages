@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20040325
+Release:      20040427
 
 #   list of sources
 Source0:      rc.x11
@@ -122,6 +122,7 @@ Provides:     X11
         /usr/[xX]11*/lib \
         /usr/[xX]386/lib \
         /usr/[xX]ree86/lib \
+        /usr/shlib \
         /lib \
         /usr/lib \
         /usr/lib/[xX] \
