@@ -29,11 +29,11 @@ Summary:      TeX-based authoring system for producing hypertext
 URL:          http://www.cis.ohio-state.edu/~gurari/TeX4ht/
 Vendor:       Eitan M. Gurari
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      LPPL
 Version:      20030119
-Release:      20030127
+Release:      20030202
 
 #   list of sources
 Source0:      http://www.cis.ohio-state.edu/~gurari/TeX4ht/ufiles.zip
