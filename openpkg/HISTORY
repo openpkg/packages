@@ -2,6 +2,9 @@
 2004
 ====
 
+20040320 upgrade to cURL 7.11.1
+20040320 bump provide for 2.0.0-2.0.0
+
 20040224 **** RELEASE AS PART OF OPENPKG 2.0.0 ***
 20040224 use ~/.openpkg/warning instead of ~/.openpkg/timestamp for warning timestamp file
 20040223 change BeeCrypt building to use no assembly code at all
