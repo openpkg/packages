@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      GPL
-Version:      2.4.18
-Release:      20040920
+Version:      2.4.19
+Release:      20041001
 
 #   list of sources
 Source0:      ftp://ftp.fvwm.org/pub/fvwm/version-2/fvwm-%{version}.tar.bz2
