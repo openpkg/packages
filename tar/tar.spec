@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Archiver
 License:      GPL
 Version:      1.13.94
-Release:      20040406
+Release:      20040410
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz
@@ -68,8 +68,11 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    ( echo 'am_cv_func_iconv=${am_cv_func_iconv=no}'
-      echo 'am_cv_lib_iconv=${am_cv_lib_iconv=no}'
+    ( echo 'am_cv_func_iconv=no'
+      echo 'am_cv_lib_iconv=no'
+      echo 'ac_cv_lib_iconv_iconv=no'
+      echo 'ac_cv_header_iconv_h=no'
+      echo 'ac_cv_type_iconv_t=no'
     ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
