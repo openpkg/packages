@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      Commercial/Free-Trail
 Version:      2.14
-Release:      20030814
+Release:      20030822
 
 #   list of sources
 Source0:      http://downloads.sophos.com/dp/full/freebsd.elf.tar.Z
