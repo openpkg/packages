@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      8.13.3
-Release:      20050210
+Version:      8.13.4
+Release:      20050328
 
 #   package options
 %option       with_fsl       yes
@@ -52,7 +52,6 @@ Source2:      cf.tar
 Source3:      fsl.sendmail
 Source4:      rc.sendmail
 Patch0:       sendmail.patch
-Patch1:       http://www.sendmail.org/patches/close_wait.p2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -103,8 +102,7 @@ Conflicts:    exim, postfix, ssmtp
     #   unpack standard tarballs
     %setup -q
     %setup -q -T -D -a 1
-    %patch -p0 -P 0
-    %patch -p0 -d sendmail -P 1
+    %patch -p0
 
     #   make install process unprivileged
     %{l_shtool} subst \
