@@ -40,6 +40,9 @@ Release:      20050107
 %option       with_auth_cram_md5  no
 %option       with_auth_plaintext no
 %option       with_ipv6           no
+%option       with_maildir        no
+%option       with_mailstore      no
+%option       with_mbx            no
 %option       with_mysql          no
 %option       with_pgsql          no
 %option       with_ssl            no
@@ -197,6 +200,17 @@ Conflicts:    postfix, sendmail, ssmtp
 %if "%{with_wrap}" == "yes"
       echo 'USE_TCP_WRAPPERS=yes'
       echo 'EXTRALIBS_EXIM+=%{l_ldflags} -lwrap'
+%endif
+
+      #   support for various appendfile transports
+%if "%{with_maildir}" == "yes"
+      echo 'SUPPORT_MAILDIR=yes'
+%endif
+%if "%{with_mailstore}" == "yes"
+      echo 'SUPPORT_MAILSTORE=yes'
+%endif
+%if "%{with_mbx}" == "yes"
+      echo 'SUPPORT_MBX=yes'
 %endif
     ) >Local/Makefile
 
