@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030218
+Release:      20030404
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-linux-i586.bin
@@ -57,6 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20030108
 AutoReq:      no
 AutoReqProv:  no
 Provides:     JDK, JRE
+Conflicts:    j2se
 
 %description
     The premier solution for rapidly developing and deploying
