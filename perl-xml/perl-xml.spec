@@ -30,7 +30,7 @@
 %define       V_xml_libxslt          1.53
 %define       V_xml_regexp           0.03
 %define       V_xml_dom              1.42
-%define       V_xml_simple           2.03
+%define       V_xml_simple           2.04
 %define       V_xml_namespacesupport 1.08
 %define       V_xml_sax              0.12
 %define       V_xml_sax_base         1.02
@@ -58,8 +58,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030402
-Release:      20030402
+Version:      20030411
+Release:      20030411
 
 #   package options
 %option       with_libxml            no
