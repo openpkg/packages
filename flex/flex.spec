@@ -43,7 +43,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20020725
+Release:      20020726
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/non-gnu/flex/flex-%{V_release}.tar.gz
@@ -114,6 +114,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} install
       rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/flex++
     )
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
