@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
-Version:      2.0.4
-Release:      20020719
+Version:      2.0.5
+Release:      20020724
 
 #   list of sources
 Source0:      ftp://ftp.FreeBSD.org/pub/FreeBSD/ports/local-distfiles/scop/cvsweb-%{version}.tar.gz
