@@ -1,0 +1,16 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.vrrpd -- Run-Commands for VRRP Daemon
+##
+
+%config
+    vrrpd_enable="yes"
+
+%start -p 200 -u root
+    opServiceEnabled vrrpd || exit 0
+    @l_prefix@/sbin/vrrpd >/dev/null 2>&1
+
+%stop -p 200 -u root
+    opServiceEnabled vrrpd || exit 0
+    /usr/bin/killall @l_prefix@/sbin/vrrpd >dev/null 2>&1
+
