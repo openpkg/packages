@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      6.2.5
-Release:      20050129
+Release:      20050309
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
@@ -76,6 +76,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;test -r $with_ssl/include/openssl/ssl.h;false;' \
         -e 's;test -r /usr/include/ssl/ssl.h;false;' \
+        -e '/^#define PID_DIR /s;\$dir;%{l_prefix}/var/fetchmail;' \
         configure
 
 %build
@@ -94,6 +95,10 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/fetchmail \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fetchmail
+
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
