@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      PD
 Version:      1.2
-Release:      20030902
+Release:      20031001
 
 #   list of sources
 Source0:      pb4sd

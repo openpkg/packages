@@ -18,9 +18,9 @@ use IO;
 
 #   logfile parsing patterns
 my $pattern = {
-    #   QPopper 4.0.x (OpenPKG)
+    #   QPopper 4.0.x with logging via OSSP fsl (OpenPKG)
     'qpopper' => 
-        '^(... .. ..:..:..) (?:<\S+>|\S+) (?:/\S+?)?q?popper\S*\[\d+\]: ' .
+        '^(... .. ..:..:..) \S+ (?:<\S+>|\S+) (?:/\S+?)?q?popper\S*\[\d+\]: ' .
         '\([^)]*\) POP login by user "[^"]+" at \([^)]+\) (\d+.\d+.\d+.\d+)$',
     #   Qpopper 3.x
     'popper3' => 
