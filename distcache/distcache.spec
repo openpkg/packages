@@ -32,11 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      LGPL
-Version:      1.4.1
-Release:      20030604
+Version:      1.4.2
+Release:      20031016
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/distcache/distcache-%{version}.tar.bz2
+Patch0:       distcache.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,6 +58,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
