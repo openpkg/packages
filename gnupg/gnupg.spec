@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      GPL
-Version:      1.0.6
-Release:      20020312
+Version:      1.0.7
+Release:      20020430
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/pub/gcrypt/gnupg/gnupg-%{version}.tar.gz
-Patch0:       gnupg-%{version}.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,7 +57,6 @@ Provides:     OPENPGP
 
 %prep
     %setup -q 
-    %patch -p0
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
@@ -70,7 +68,7 @@ Provides:     OPENPGP
         --with-included-gettext \
         --disable-dynload \
         --disable-nls
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
