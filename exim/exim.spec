@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
 Version:      3.33
-Release:      0
+Release:      1
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim-%{version}.tar.bz2
@@ -46,6 +46,7 @@ BuildPreReq:  OpenPKG, openpkg >= 0.9-33, perl, gzip, openssl, db, tar
 PreReq:       OpenPKG, openpkg >= 0.9-33, perl, gzip
 AutoReq:      no
 AutoReqProv:  no
+Provides:     MTA
 
 %description
     Exim is a message transfer agent (MTA) developed at the University
