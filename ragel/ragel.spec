@@ -26,18 +26,18 @@
 #   package information
 Name:         ragel
 Summary:      Ragel State Machine Compiler
-URL:          http://www.essemage.com/ragel/
+URL:          http://www.elude.ca/ragel/
 Vendor:       Adrian Thurston
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Compiler
 License:      GPL
-Version:      3.3
-Release:      20040308
+Version:      3.4
+Release:      20040509
 
 #   list of sources
-Source0:      http://www.essemage.com/ragel/ragel-%{version}.tar.gz
+Source0:      http://www.elude.ca/ragel/ragel-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
