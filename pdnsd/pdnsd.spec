@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      1.1.11
-Release:      20040706
+Version:      1.2
+Release:      20041016
 
 #   list of sources
 Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/pdnsd-%{version}-par.tar.gz

@@ -1,22 +1,26 @@
-Index: src/dns_query.c
---- src/dns_query.c.orig	2004-05-03 15:58:21.000000000 +0200
-+++ src/dns_query.c	2004-05-10 20:54:03.000000000 +0200
-@@ -66,6 +66,8 @@
+Index: src/conff.h
+--- src/conff.h.orig	2004-08-10 17:48:46 +0200
++++ src/conff.h	2004-10-16 10:06:30 +0200
+@@ -32,6 +32,8 @@
+ #include <config.h>
+ #include <stdio.h>
+ #include <pthread.h>
++#include <sys/types.h>
++#include <sys/socket.h>
+ #include <net/if.h>
+ #include "ipvers.h"
+ #include "list.h"
+Index: src/dns.h
+--- src/dns.h.orig	2004-10-01 16:36:02 +0200
++++ src/dns.h	2004-10-16 10:01:40 +0200
+@@ -27,8 +27,9 @@
  
- #define SOCK_ADDR(p) ((struct sockaddr *) &(p)->a)
- 
-+#undef SIN_ADDR
-+#undef SIN_LEN
- #ifdef ENABLE_IPV4
- # ifdef ENABLE_IPV6
- #  define SIN_LEN (run_ipv4?sizeof(struct sockaddr_in):sizeof(struct sockaddr_in6))
-@@ -851,7 +853,9 @@
- 				case ECONNREFUSED: /* port unreachable */
- 				case ENETDOWN:     /* network down */
- 				case EHOSTDOWN:    /* host down */
-+#ifdef ENONET
- 				case ENONET:       /* machine not on the network */
-+#endif
- 					/* Mark this server as down for a period of time */
- 					sched_server_test(PDNSD_A(st),1,0);
- 					st->needs_testing=0;
+ #include <config.h>
+ #include <arpa/inet.h>
+-#include <net/if.h>
+ #include <sys/types.h>
++#include <sys/socket.h>
++#include <net/if.h>
+ #include <inttypes.h>
+ #include "rr_types.h"
+ #include "list.h"
