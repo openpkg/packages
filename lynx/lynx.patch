@@ -1,0 +1,55 @@
+Index: WWW/Library/Implementation/makefile.in
+--- WWW/Library/Implementation/makefile.in.orig	2004-01-25 02:51:04 +0100
++++ WWW/Library/Implementation/makefile.in	2004-07-19 10:42:02 +0200
+@@ -25,11 +25,12 @@
+ INTLDIR_CPPFLAGS= @INTLDIR_CPPFLAGS@ -I$(top_srcdir)/intl
+ 
+ CPP		= @CPP@
+-CPPOPTS		= $(DEFS) $(CPPFLAGS) $(LYFLAGS) \
++CPPOPTS		= \
+ 		-I../../.. \
+ 		-I../../../src \
+ 		-I$(top_srcdir) \
+ 		-I$(top_srcdir)/src \
++		$(DEFS) $(CPPFLAGS) $(LYFLAGS) \
+ 		$(INTLDIR_CPPFLAGS) -I$(WWWINC)
+ 
+ LY_CFLAGS	= @CFLAGS@
+Index: src/chrtrans/makefile.in
+--- src/chrtrans/makefile.in.orig	2004-01-08 03:03:09 +0100
++++ src/chrtrans/makefile.in	2004-07-19 10:41:39 +0200
+@@ -31,12 +31,13 @@
+ x		= @EXEEXT@
+ o		= .@OBJEXT@
+ 
+-CPP_OPTS	= @DEFS@ @CPPFLAGS@ \
++CPP_OPTS	= \
+ 		-I$(top_builddir) \
+ 		-I$(top_srcdir)/src \
+ 		-I$(top_srcdir)/src/chrtrans \
+ 		-I$(top_srcdir)/$(WWWINC) \
+ 		-I$(top_srcdir)/ \
++		@DEFS@ @CPPFLAGS@ \
+ 		$(INTLDIR_CPPFLAGS) $(SITE_DEFS)
+ CC_OPTS		= $(CPP_OPTS) $(CFLAGS)
+ 
+Index: src/makefile.in
+--- src/makefile.in.orig	2004-01-08 03:03:09 +0100
++++ src/makefile.in	2004-07-19 10:40:37 +0200
+@@ -41,7 +41,7 @@
+ INTLLIB		= @INTLLIBS@
+ INTLDIR_CPPFLAGS= @INTLDIR_CPPFLAGS@-I$(top_srcdir)/intl
+ 
+-CPP_OPTS	= $(CPPFLAGS) $(DEFS) $(CHARSET_DEFS) \
++CPP_OPTS	= \
+ 		-DLOCALEDIR=\"$(localedir)\" \
+ 		-I. \
+ 		-I$(top_builddir) \
+@@ -50,6 +50,7 @@
+ 		-I$(top_srcdir) \
+ 		-I$(top_srcdir)/src \
+ 		-I$(top_srcdir)/$(WWWINC) \
++		$(CPPFLAGS) $(DEFS) $(CHARSET_DEFS) \
+ 		$(INTLDIR_CPPFLAGS) $(SITE_DEFS)
+ CC_OPTS		= $(CPP_OPTS) $(CFLAGS)
+ 

@@ -38,10 +38,11 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      %{V_real}
-Release:      20040205
+Release:      20040719
 
 #   list of sources
 Source0:      http://lynx.isc.org/release/lynx%{V_real}.tar.bz2
+Patch0:       lynx.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,10 +66,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n lynx%{V_file}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
