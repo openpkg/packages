@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_kde      3.2.1
-%define       V_libs     3.2.1
+%define       V_kde      3.2.3
+%define       V_libs     3.2.3
 
 #   package information
 Name:         kde-libs
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_libs}
-Release:      20040406
+Release:      20040803
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.tar.bz2
@@ -143,13 +143,17 @@ AutoReqProv:  no
         --with-extra-includes=%{l_prefix}/include \
         --with-extra-libs=%{l_prefix}/lib \
         --with-ssl-dir=%{l_prefix} \
-        --enable-pcre \
         --disable-cups \
         --disable-libfam \
         --disable-debug \
+        --enable-pcre \
         --disable-static \
         --enable-shared
 
+    #   we will have to delete the reference to the pcre lib to prevent static linkage at buildtime
+    %{l_shtool} subst \
+        -e '/^LIBPCRE/s; -lpcreposix -lpcre;;' \
+        `find . -name Makefile -type f -print`
     #   build package
     %{l_make} %{l_mflags -O}
 
