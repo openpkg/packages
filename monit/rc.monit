@@ -28,11 +28,11 @@
     echo "monit_usable=\"$monit_usable\""
     echo "monit_active=\"$monit_active\""
 
-%start -u @l_susr@
+%start -p 900 -u @l_susr@
     rcService monit enable yes || exit 0
     @l_prefix@/bin/monit >/dev/null
 
-%stop -u @l_susr@
+%stop -p 900 -u @l_susr@
     rcService monit enable yes || exit 0
     @l_prefix@/bin/monit quit
 
@@ -49,7 +49,7 @@
     rcService monit enable yes || exit 0
     shtool rotate -f \
         -n ${monit_log_numfiles} -s ${monit_log_minsize} -d \
-        -z ${monit_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${monit_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 600 \
         -P "${monit_log_prolog}" \
         -E "${monit_log_epilog} && rc monit reload" \
         @l_prefix@/var/monit/monit.log

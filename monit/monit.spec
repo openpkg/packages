@@ -76,6 +76,7 @@ AutoReqProv:  no
     }
 
 %prep
+    #   unpack and patch distribution
     %setup -q
     %patch -p0
     %{l_shtool} subst %{l_value -s -a} \
@@ -85,6 +86,7 @@ AutoReqProv:  no
         configure
 
 %build
+    #   configure program
     cppflags=""
     libs=""
     case "%{l_platform -t}" in
@@ -114,25 +116,31 @@ AutoReqProv:  no
         --without-ssl \
 %endif
         $flags
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         DESTDIR="$RPM_BUILD_ROOT" \
         INSTALL="%{l_shtool} install -c"
 
+    #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.monit} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    %{l_shtool} mkdir -f -p -m 700 \
+    #   install default configuration
+    %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/monit
     %{l_shtool} install -c -m 600 %{l_value -s -a} \
         %{SOURCE monitrc} $RPM_BUILD_ROOT%{l_prefix}/etc/monit/
 
-    %{l_shtool} mkdir -f -p -m 700 \
+    #   create empty run-time directory
+    %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/monit
 
     #   install OSSP fsl configuration
@@ -141,12 +149,12 @@ AutoReqProv:  no
         %{SOURCE fsl.monit} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.monit' \
-        '%config %attr(0600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/monit/*' \
-        '%dir    %attr(0770,%{l_musr},%{l_rgrp}) %{l_prefix}/var/monit'
+        '%config %attr(0600,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/monit/*'
 
 %files -f files
 
