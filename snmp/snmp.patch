@@ -208,3 +208,15 @@ Index: snmplib/system.c
  {
      char           *cp;
      int             ret;
+Index: agent/mibgroup/mibII/tcp.c
+--- agent/mibgroup/mibII/tcp.c.orig	2004-02-26 15:50:37 +0100
++++ agent/mibgroup/mibII/tcp.c	2004-06-18 13:12:22 +0200
+@@ -68,7 +68,7 @@
+                  * But only define it under FreeBSD, since it
+                  *   breaks other systems (notable AIX)
+                  */
+-#if freebsd4
++#if defined(__FreeBSD__) || defined(__NetBSD__)
+ int  hz = 1000;
+ #endif
+ 

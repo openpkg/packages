@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      5.1.1
-Release:      20040406
+Release:      20040618
 
 #   package options
 %option       with_fsl      yes
