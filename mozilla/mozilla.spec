@@ -25,15 +25,15 @@
 
 #   package information
 Name:         mozilla
-Summary:      Graphical Web-Browser
+Summary:      Graphical Web/Mail/News/Chat Frontend
 URL:          http://www.mozilla.org/
-Vendor:       Netscape
+Vendor:       Mozilla
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [BRK]
 Group:        Web
 License:      MPL
-Version:      0.9.8
-Release:      20020206
+Version:      0.9.9
+Release:      20020312
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
