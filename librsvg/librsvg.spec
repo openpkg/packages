@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_major   2.8
-%define       V_minor   1
+%define       V_major   2.9
+%define       V_minor   5
 
 #   package information
 Name:         librsvg
@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20041001
+Release:      20050126
 
 #   list of sources
-Source0:      http://fgo-temp.acc.umu.se/pub/gnome/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,9 +59,9 @@ AutoReqProv:  no
 %track
     prog librsvg = {
         version   = %{version}
-        url       = ftp://ftp.gnome.org/pub/GNOME/sources/librsvg/
+        url       = http://ftp.gnome.org/pub/GNOME/sources/librsvg/
         regex     = (\d+\.\d+)
-        url       = ftp://ftp.gnome.org/pub/GNOME/sources/librsvg/__NEWVER__/
+        url       = http://ftp.gnome.org/pub/GNOME/sources/librsvg/__NEWVER__/
         regex     = librsvg-(__VER__)\.tar\.bz2
     }
 
