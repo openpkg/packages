@@ -9,7 +9,7 @@
 %common
     sysmon_pidfile="@l_prefix@/var/sysmon/sysmon.pid"
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     if opServiceEnabled sysmon; then
         opTmpDirGen sysmon
         opTmpDirFile sysmon log logfile
@@ -18,7 +18,7 @@
         opTmpDirDel sysmon
     fi
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     if opServiceEnabled sysmon; then
         if [ -f $sysmon_pidfile ]; then
             kill -TERM `cat $sysmon_pidfile`
