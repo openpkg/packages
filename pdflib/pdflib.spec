@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
-Version:      4.0.3
-Release:      20030107
+Version:      5.0.0
+Release:      20030405
 
 #   list of sources
-Source0:      http://www.pdflib.com/pdflib/download/pdflib-%{version}.tar.gz
+Source0:      http://www.pdflib.com/products/pdflib/download/PDFlib-Lite-%{version}-Unix-src.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -48,12 +48,11 @@ AutoReqProv:  no
 
 %description
     PDFlib is the premier software component if you want to generate PDF
-    on your server, convert text and graphics, or implement PDF output in
-    your own products. With PDI (PDF import library) you process existing
-    PDF documents.
+    on your server, convert text and graphics, or implement PDF output
+    in your own products.
 
 %prep
-    %setup -q
+    %setup -q -n PDFlib-Lite-%{version}-Unix-src
 
 %build
     CC="%{l_cc}" \
@@ -65,12 +64,22 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/lib \
+        $RPM_BUILD_ROOT%{l_prefix}/include
     %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix}
+        prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
     %{l_shtool} subst \
         -e 's;installed=no;installed=yes;' \
         -e 's;libdir=.*;libdir="%{l_prefix}/lib";' \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libpdf.la
+    %{l_shtool} install -c -s -m 755 \
+        progs/pdflib/pdfimage \
+        progs/pdflib/pdfimpose \
+        progs/pdflib/text2pdf \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
