@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040412
+Release:      20040601
 
 #   package options
 %option       with_fsl  yes
@@ -47,6 +47,7 @@ Release:      20040412
 Source0:      ftp://kermit.columbia.edu/kermit/archives/cku%{V_minor}.tar.gz
 Source1:      rc.kermit
 Source2:      fsl.kermit
+Patch0:       kermit.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,6 +77,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
+    %patch -p0
 
 %build
     %{l_shtool} subst \
