@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20030121
+Release:      20030122
 
 #   optional support for applying the RSE patches
 %option       with_rse_patches              no
@@ -110,6 +110,7 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix} \
           --with-patch=%{l_prefix}/bin/patch \
+          --with-tmpdir=%{l_prefix}/var/cvs/tmp \
           --without-krb4 \
           --without-gssapi \
           --enable-encryption \
@@ -138,17 +139,20 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     )
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/cvs/tmp
 %if "%{with_rse_patches}" == "yes"
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/var/cvs
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_musr@;%{l_musr};g' \
         -e 's;@l_mgrp@;%{l_mgrp};g' \
         %{SOURCE rc.cvs} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
 %endif
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%attr(1777,-,-) %{l_prefix}/var/cvs/tmp'
 
 %files -f files
 
