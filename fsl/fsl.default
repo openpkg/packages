@@ -18,13 +18,13 @@ map debug   debug;
 ident default q{
     debug: 
     prefix(
-      prefix="%%b %%d %%H:%%M:%%S <%%L> [%%P]: ", 
-      timezone=local
+        prefix="%b %d %H:%M:%S <%L> [%P]: ", 
+        timezone=local
     ) -> 
     file(
-      path="@l_prefix@/var/fsl/default.log", 
-      append=1, 
-      perm=432
+        path="@l_prefix@/var/fsl/default.log", 
+        append=1, 
+        perm=432
     )
 };
 
