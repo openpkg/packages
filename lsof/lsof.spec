@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Filesystem
 License:      BSD
-Version:      4.70
-Release:      20040207
+Version:      4.71
+Release:      20040313
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
