@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_postgresql      7.4.5
+%define       V_postgresql      7.4.6
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.4.0
 %define       V_pgperl          2.0.2
