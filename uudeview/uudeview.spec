@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.5.20
-Release:      20040302
+Release:      20040312
 
 #   list of sources
 Source0:      http://www.fpx.de/fp/Software/UUDeview/download/uudeview-%{version}.tar.gz
+Patch0:       uudeview.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,6 +67,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \

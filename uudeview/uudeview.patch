@@ -1,0 +1,35 @@
+Patch to defeat uudeview "UNKNOWN" filenames.
+Problem introduced with 0.5.19
+Problem remains in 0.5.20
+
+Index: uuscan.c
+--- uulib/uuscan.c.orig	2004-03-12 11:47:13.000000000 +0100
++++ uulib/uuscan.c	2004-03-12 13:37:54.000000000 +0100
+@@ -1604,20 +1604,23 @@
+     }
+ 
+     /* skip empty lines */
+-    prevpos = ftell (datei);
++    {
++    long localprevpos;
++    localprevpos = ftell (datei);
+     if (IsLineEmpty (line)) {
+       while (!feof (datei)) {
+ 	if (_FP_fgets (line, 255, datei) == NULL)
+ 	  break;
+ 	if (UUBUSYPOLL(ftell(datei),progress.fsize)) SPCANCEL();
+ 	if (!IsLineEmpty (line)) {
+-	  fseek (datei, prevpos, SEEK_SET);
++	  fseek (datei, localprevpos, SEEK_SET);
+ 	  line[255] = '\0';
+ 	  break;
+ 	}
+-	prevpos = ftell (datei);
++	localprevpos = ftell (datei);
+       }
+     }
++    }
+ 
+     /*
+      * If we don't have all valid MIME headers yet, but the following
+
