@@ -1191,7 +1191,7 @@ EOT
                 break
             fi
 
-            #  send signal to program
+            #   send signal to program
             if [ ".$opt_p" != . ]; then
                 pids="$opt_p"
             elif [ ".$opt_m" != . ]; then
@@ -1211,7 +1211,7 @@ EOT
                 fi
             done
 
-            #  optionally send signal to childs of program
+            #   optionally send signal to childs of program
             if [ ".$opt_c" = .yes ]; then
                 for pid in $pids; do
                     cpids=`$cmd3 | sed -e "s;^[ ${TAB}]*;;" | egrep "[0-9]* $pid" |\
