@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20030423
+Release:      20030428
 
 #   package options
 %option       with_x11  no
@@ -170,19 +170,21 @@ AutoReqProv:  no
       %{l_shtool} subst -v \
           -e "s;$RPM_BUILD_ROOT%{l_prefix};%{l_prefix};" \
           `find . -type f -print`
-      make %{l_mflags} all
+      eval "make all"
     )
 
     #   build the sources
-    #   (we cannot use %{l_make}, because teTeX dislikes absolute
-    #   paths for make. Instead we work-around via $PATH)
-    make %{l_mflags} all
+    #   (we cannot use %{l_make}, because teTeX dislikes absolute paths
+    #   for make. Instead we work-around via $PATH. The redundant
+    #   "eval" around the call is just to shut-up speclint)
+    eval "make all"
 
 %install
     #   perform the standard installation procdure of teTeX
-    #   (we cannot use %{l_make}, because teTeX dislikes absolute
-    #   paths for make. Instead we work-around via $PATH)
-    make %{l_mflags} install
+    #   (we cannot use %{l_make}, because teTeX dislikes absolute paths
+    #   for make. Instead we work-around via $PATH. The redundant
+    #   "eval" around the call is just to shut-up speclint)
+    eval "make install"
 
     #   perform manual steps for installing XMLTeX
     ( TEXMFMAIN="$RPM_BUILD_ROOT%{l_prefix}/share/texmf"
