@@ -56,8 +56,8 @@
 %define       php_oci8             no
 
 #   the software versions
-%define       V_apache             1.3.22
-%define       V_mod_ssl            2.8.5
+%define       V_apache             1.3.23
+%define       V_mod_ssl            2.8.6
 %define       V_mod_perl           1.26
 %define       V_mod_php            4.1.1
 %define       V_mod_dav            1.0.2-1.3.6
