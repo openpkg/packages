@@ -25,7 +25,7 @@
 
 #   versions of individual parts
 %define       V_image_info    1.12
-%define       V_image_size    2.991
+%define       V_image_size    2.992
 
 #   package information
 Name:         perl-gfx
@@ -36,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030123
-Release:      20030123
+Version:      20030721
+Release:      20030721
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
