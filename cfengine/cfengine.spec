@@ -36,7 +36,7 @@ Version:      2.0.5pre2
 Release:      20021204
 
 #   list of sources
-Source0:      ftp://ftp.iu.hio.no/pub/cfengine/cfengine-2.0.5pre2.tar.gz
+Source0:      ftp://ftp.iu.hio.no/pub/cfengine/cfengine-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
