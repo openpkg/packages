@@ -21,3 +21,38 @@
  #endif
  
      int             calculate_time_diff(struct timeval *,
+--- agent/mibgroup/host/hr_swinst.c.dist	2003-08-08 07:59:16.000000000 +0200
++++ agent/mibgroup/host/hr_swinst.c	2003-08-08 09:35:50.000000000 +0200
+@@ -202,10 +202,10 @@
+          * XXX distinguish between rpm-2.5.x and rpm-2.9x 
+          */
+ #ifdef HAVE_RPMGETPATH
+-        rpmReadConfigFiles(NULL, NULL);
++        rpmReadConfigFiles(@OPENPKG_RPMRC@, NULL);
+         swi->swi_dbpath = rpmGetPath("%{_dbpath}", NULL);
+ #else
+-        rpmReadConfigFiles(NULL, NULL, NULL, 0);
++        rpmReadConfigFiles(@OPENPKG_RPMRC@, NULL, NULL, 0);
+         swi->swi_dbpath = rpmGetVar(RPMVAR_DBPATH);
+ #endif
+         if (swi->swi_directory != NULL)
+@@ -557,7 +557,8 @@
+         return;
+     if (rpmdbOpen("", &swi->swi_rpmdb, O_RDONLY, 0644) != 0)
+         swi->swi_index = -1;
+-    Check_HRSW_cache(swi);
++    else
++        Check_HRSW_cache(swi);
+ #else
+     if (swi->swi_directory != NULL) {
+         if (swi->swi_dp != NULL) {
+@@ -676,6 +677,9 @@
+ {
+     SWI_t          *swi = &_myswi;      /* XXX static for now */
+ 
++    if (swi->swi_index == -1)
++        return;
++
+ #ifdef HAVE_LIBRPM
+     rpmdbClose(swi->swi_rpmdb); /* or only on finishing ? */
+     swi->swi_rpmdb = NULL;

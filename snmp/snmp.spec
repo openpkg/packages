@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD
 Version:      5.0.8
-Release:      20030807
+Release:      20030808
 
 #   package options
 %option       with_fsl      yes
@@ -79,6 +79,9 @@ AutoReqProv:  no
         -e 's;-lrpm\([^a-z]\);-lrpm -lrpmio\1;g' \
         -e 's;-lrpmio\([^a-z]\);-lrpmio -lrpmpopt -lrpmbz2 -lrpmz\1;g' \
         configure
+    %{l_shtool} subst \
+        -e 's;@OPENPKG_RPMRC@;"%{l_prefix}/etc/openpkg/rpmrc";' \
+        agent/mibgroup/host/hr_swinst.c
 
 %build
     #   disable search for db library
