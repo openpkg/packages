@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
-Version:      2.0
-Release:      20020417
+Version:      2.1
+Release:      20020626
 
 #   list of sources
 Source0:      http://west.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
