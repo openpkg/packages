@@ -84,12 +84,11 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/etc/nntpcache/\(newshound\.conf\);%{l_prefix}/etc/nntpcache/\1;' \
         contrib/newshound/getconf.c
-    %{l_shtool} subst -s \
-        -e 's;^\(pidFile .*\);#\1 ;' \
-        -e 's;^\(adminEmail \).*;\1 %{l_musr}@example.com;' \
-        -e 's;^/usr/local/\(etc|var.*\);%{l_prefix}/\1;' \
-        cf/nntpcache.config-dist
-    %{l_shtool} subst -s \
+    %{l_shtool} subst \
+        -e 's;^\(string adminEmail\) .*;\1 "%{l_musr}@example.com";' \
+        -e 's;^\(bool httpServer\) .*;\1 no;' \
+        cf/nnconf.cf.in
+    %{l_shtool} subst \
         -e 's;$libexecDir/nntpcache-gdb\.sh;true;' \
         configure
     ( echo "nc_cv_UID=%{l_musr}"
