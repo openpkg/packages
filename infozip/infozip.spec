@@ -33,11 +33,11 @@ Distribution: OpenPKG [REL]
 Group:        Archiver
 License:      BSD
 Version:      2.3
-Release:      20020206
+Release:      20020315
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip23.tar.gz
-Source1:      ftp://ftp.info-zip.org/pub/infozip/src/unzip542.tar.gz
+Source1:      ftp://ftp.info-zip.org/pub/infozip/src/unzip550.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
