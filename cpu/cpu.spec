@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
-Version:      1.3.11
-Release:      20020216
+Version:      1.3.12
+Release:      20020310
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/cpu/cpu-%{version}.tar.gz
