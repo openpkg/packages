@@ -1,0 +1,12 @@
+Index: Makefile.in
+--- Makefile.in.orig	2004-08-30 20:17:02 +0200
++++ Makefile.in	2005-04-05 20:46:53 +0200
+@@ -308,7 +308,7 @@
+ 	-test -z "$(bin_PROGRAMS)" || rm -f $(bin_PROGRAMS)
+ update-mime-database$(EXEEXT): $(update_mime_database_OBJECTS) $(update_mime_database_DEPENDENCIES) 
+ 	@rm -f update-mime-database$(EXEEXT)
+-	$(LINK) $(update_mime_database_LDFLAGS) $(update_mime_database_OBJECTS) $(update_mime_database_LDADD) $(LIBS)
++	$(LINK) $(update_mime_database_LDFLAGS) $(update_mime_database_OBJECTS) $(update_mime_database_LDADD) $(LIBS) $(ALL_LIBS)
+ 
+ mostlyclean-compile:
+ 	-rm -f *.$(OBJEXT)
