@@ -76,7 +76,7 @@ Provides:     X11
         /usr/local/[xX]ree86/bin \
         /usr/athena/bin \
     ; do
-        if [ -f "$bindir/xmkmf" -o -f "$bindir/xset" ]; then
+        if [ -f "$bindir/xmkmf" ]; then
             x11_bindir="$bindir"
             break
         fi
