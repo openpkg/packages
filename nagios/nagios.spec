@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GNU
 Version:      1.1
-Release:      20031127
+Release:      20040124
 
 #   package options
 %option       with_fsl  yes
@@ -81,6 +81,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+    LIBS="-ljpeg" \
     PERLLIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
