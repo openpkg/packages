@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      4.04
-Release:      20040207
+Release:      20040210
 
 #   package options
 %option       with_fsl  yes
@@ -81,11 +81,18 @@ AutoReqProv:  no
     %patch -p1
 
 %build
+    #   FIXME: disable Pthread usage to workaround segfaults
+    #   at configure time under at least FreeBSD 5.2
+    echo "ac_cv_header_pthread_h=no" >config.cache
+    %{l_shtool} subst \
+        -e 's;-lpthread;-lnotexisting;g' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-ssl=%{l_prefix} \
         --disable-shared
