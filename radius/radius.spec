@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      1.1
-Release:      20030918
+Version:      1.2
+Release:      20031208
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
@@ -82,7 +82,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e "s;/var/log;%{l_prefix}/var/radius/log;g" \
         -e "s;/var/run;%{l_prefix}/var/radius/run;g" \
-        config.status config.cache
+        config.status
     ./config.status
     %{l_make} %{l_mflags -O}
 
