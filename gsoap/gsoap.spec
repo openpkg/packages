@@ -56,7 +56,7 @@ AutoReqProv:  no
     defined C and C++ data types.
 
 %track
-    prog easysoap = {
+    prog gsoap = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/gsoap2/
         regex     = gsoap-(__VER__)\.tar\.gz
