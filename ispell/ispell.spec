@@ -33,12 +33,12 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      BSD
 Version:      3.2.06
-Release:      20020315
+Release:      20021116
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{version}.tar.gz
 Source1:      ftp://ftp.informatik.uni-kiel.de/pub/kiel/dicts/hk-deutsch.tar.gz
-Source2:      http://lisa.goe.net/~bjacke/igerman98/dict/igerman98-20011124.tar.bz2
+Source2:      http://lisa.goe.net/~bjacke/igerman98/dict/igerman98-20021114.tar.bz2
 Source3:      ftp://ftp.openpkg.org/DST/ispell/words.gz
 Patch0:       ispell.patch
 
