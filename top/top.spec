@@ -46,8 +46,8 @@ Patch0:       top.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030927
+PreReq:       OpenPKG, openpkg >= 20030927
 AutoReq:      no
 AutoReqProv:  no
 
