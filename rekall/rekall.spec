@@ -26,8 +26,9 @@
 #   FIXME: rse: still doesn't link (feel free to fix ;-)
 
 #   package version
-%define       V_opkg 2.2.3
-%define       V_dist 2.2.3
+%define       V_opkg   2.2.3.2
+%define       V_dist   2.2.3-2
+%define       V_subdir 2.2.3
 
 #   package information
 Name:         rekall
@@ -40,7 +41,7 @@ Class:        JUNK
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20041205
+Release:      20050108
 
 #   package options
 %option       with_mysql  no
@@ -77,7 +78,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n rekall-%{V_dist}
+    %setup -q -n rekall-%{V_subdir}
 
 %build
     %{l_shtool} subst \
@@ -106,6 +107,7 @@ AutoReqProv:  no
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-gui=qt3 \
+        --without-arts \
         --with-qt-dir=%{l_prefix} \
         --with-qt-includes=%{l_prefix}/include/qt \
         --with-qt-libraries=%{l_prefix}/lib/qt \
