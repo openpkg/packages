@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_base       3.5
+%define       V_base       3.4
 %define       V_portable   p1
-%define       V_chroot     3.5
+%define       V_chroot     3.4
 
 #   package options
 %ifndef       with_pam
@@ -55,7 +55,7 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20021017
+Release:      20021111
 
 #   list of sources
 Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
