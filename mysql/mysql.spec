@@ -46,7 +46,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      3.23.52
-Release:      20020816
+Release:      20020819
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-3.23/mysql-%{version}.tar.gz
@@ -68,6 +68,11 @@ AutoReqProv:  no
     and ease of use. MySQL was originally developed because of the need for
     a SQL server that could handle very big databases with magnitude higher
     speed than what any database vendor could offer.
+
+    Options:
+    --define 'with_berkeleydb  %{with_berkeleydb}' \
+    --define 'with_innobase    %{with_innobase}' \
+    --define 'with_gemini      %{with_gemini}'
 
 %prep
     %setup -q

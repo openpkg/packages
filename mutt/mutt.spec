@@ -44,7 +44,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20020529
+Release:      20020819
 
 #   list of sources
 Source0:      ftp://ftp.mutt.org/pub/mutt/mutt-%{V_mutt}i.tar.gz
@@ -65,6 +65,10 @@ AutoReqProv:  no
     Mutt is a small but very powerful text based program for reading
     electronic mail under Unix operating systems, including support for
     color terminals, MIME, and a threaded sorting mode.
+
+    Options:
+    --define 'with_comp  %{with_comp}' \
+    --define 'with_nntp  %{with_nntp}'
 
 %prep
     %setup -q -n mutt-%{V_mutt}
