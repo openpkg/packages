@@ -27,7 +27,7 @@
 %define       V_aspell      0.50.4.1
 %define       V_aspell_en   0.51-0
 %define       V_aspell_de   0.50-2
-%define       V_aspell_perl 0.03
+%define       V_aspell_perl 0.04
 
 #   package information
 Name:         aspell
@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20031018
+Release:      20031102
 
 #   package options
 %option       with_perl  no
