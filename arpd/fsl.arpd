@@ -1,8 +1,8 @@
 ##
-##  fsl.arpd -- OSSP fsl configuration for honeyd
+##  fsl.arpd -- OSSP fsl configuration for ARP daemon
 ##
 
-ident arpdd q{
+ident (arpd)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     ) 
