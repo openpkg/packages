@@ -5,18 +5,28 @@
 
 %config
     zebra_enable="yes"
+    zebra_protocols="rip ospf bgp"
 
 %start -p 200 -u root
     opServiceEnabled zebra || exit 0
-    @l_prefix@/sbin/zebra -d
-    @l_prefix@/sbin/ripd  -d
-    @l_prefix@/sbin/ospfd -d
-    @l_prefix@/sbin/bgpd  -d
+    ( cd @l_prefix@/etc/zebra
+      @l_prefix@/sbin/zebra -d
+      for protocol in $zebra_protocols; do
+          if [ -f @l_prefix@/sbin/${protocol}d ]; then
+              @l_prefix@/sbin/${protocol}d  -d
+          fi
+      done
+      @l_prefix@/bin/vtysh -b
+    )
 
 %stop -p 200 -u root
     opServiceEnabled zebra || exit 0
-    kill -TERM `cat @l_prefix@/var/zebra/bgpd.pid`
-    kill -TERM `cat @l_prefix@/var/zebra/ospfd.pid`
-    kill -TERM `cat @l_prefix@/var/zebra/ripd.pid`
-    kill -TERM `cat @l_prefix@/var/zebra/zebra.pid`
+    if [ -f @l_prefix@/var/zebra/zebra.pid ]; then
+        kill -TERM `cat @l_prefix@/var/zebra/zebra.pid` >/dev/null 2>&1 || true
+    fi
+    for protocol in $zebra_protocols; do
+        if [ -f @l_prefix@/var/zebra/${protocol}d.pid ]; then
+            kill -TERM `cat @l_prefix@/var/zebra/${protocol}d.pid` >/dev/null 2>&1 || true
+        fi
+    done
 

@@ -1,0 +1,99 @@
+--- ripd/ripd.c
++++ ripd/ripd.c
+@@ -51,6 +51,10 @@
+ 
+ /* RIP queries. */
+ long rip_global_queries = 0;
++
++/* Should we trust netmasks or rather apply_classful_mask_ipv4()
++   in rip_output_process() ? */
++char rip_should_trust_netmasks = 0;
+ 
+ /* Prototypes. */
+ void rip_event (enum rip_event, int);
+@@ -1963,7 +1967,9 @@
+ 	      zlog_info("%s/%d before RIPv1 mask check ",
+ 			inet_ntoa (classfull.prefix), classfull.prefixlen);
+ 
+-	    apply_classful_mask_ipv4 (&classfull);
++		if (!rip_should_trust_netmasks)
++		  apply_classful_mask_ipv4 (&classfull);
++
+ 	    p = &classfull;
+ 
+ 	    if (IS_RIP_DEBUG_PACKET)
+@@ -2705,6 +2711,26 @@
+ 
+   return CMD_SUCCESS;
+ }
++
++DEFUN (rip_trust_netmasks,
++       rip_trust_netmasks_cmd,
++       "trust netmasks",
++       "Tell Zebra to trust netmasks and not to recalculate them.\n"
++       "Netmasks will be trusted.\n")
++{
++  rip_should_trust_netmasks = 1;
++  return CMD_SUCCESS;
++}
++
++DEFUN (no_rip_trust_netmasks,
++       no_rip_trust_netmasks_cmd,
++       "no trust netmasks",
++       "Tell Zebra not to trust netmasks and recalculate them.\n"
++       "Netmasks will be recalculated.\n")
++{
++  rip_should_trust_netmasks = 0;
++  return CMD_SUCCESS;
++}
+ 
+ struct route_table *rip_distance_table;
+ 
+@@ -3503,6 +3529,8 @@
+   install_element (RIP_NODE, &no_rip_distance_source_cmd);
+   install_element (RIP_NODE, &rip_distance_source_access_list_cmd);
+   install_element (RIP_NODE, &no_rip_distance_source_access_list_cmd);
++  install_element (RIP_NODE, &rip_trust_netmasks_cmd);
++  install_element (RIP_NODE, &no_rip_trust_netmasks_cmd);
+ 
+   /* Debug related init. */
+   rip_debug_init ();
+--- zebra/ioctl.c.orig	Tue Oct 23 11:31:29 2001
++++ zebra/ioctl.c	Fri Oct  4 19:45:04 2002
+@@ -349,6 +349,7 @@
+   int ret;
+   struct ifreq ifreq;
+ 
++  bzero(&ifreq, sizeof(struct ifreq));
+   ifreq_set_name (&ifreq, ifp);
+ 
+   ifreq.ifr_flags = ifp->flags;
+@@ -371,6 +372,7 @@
+   int ret;
+   struct ifreq ifreq;
+ 
++  bzero(&ifreq, sizeof(struct ifreq));
+   ifreq_set_name (&ifreq, ifp);
+ 
+   ifreq.ifr_flags = ifp->flags;
+@@ -473,6 +475,9 @@
+   mask.sin6_len = sizeof (struct sockaddr_in6);
+ #endif
+   memcpy (&addreq.ifra_prefixmask, &mask, sizeof (struct sockaddr_in6));
++
++  addreq.ifra_lifetime.ia6t_vltime = 0xffffffff;
++  addreq.ifra_lifetime.ia6t_pltime = 0xffffffff;
+   
+   addreq.ifra_lifetime.ia6t_pltime = ND6_INFINITE_LIFETIME; 
+   addreq.ifra_lifetime.ia6t_vltime = ND6_INFINITE_LIFETIME; 
+--- lib/vty.h.orig	Sun Aug 18 16:34:00 2002
++++ lib/vty.h	Wed Mar 12 11:10:05 2003
+@@ -128,7 +128,7 @@
+ };
+ 
+ /* Integrated configuration file. */
+-#define INTEGRATE_DEFAULT_CONFIG "Zebra.conf"
++#define INTEGRATE_DEFAULT_CONFIG "zebra.conf.integrate"
+ 
+ /* Small macro to determine newline is newline only or linefeed needed. */
+ #define VTY_NEWLINE  ((vty->type == VTY_TERM) ? "\r\n" : "\n")
