@@ -39,14 +39,14 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20050131
+%define       V_openpkg  20050201
 
 #   the used software versions
 %define       V_rpm      4.2.1
 %define       V_zlib     1.2.1
 %define       V_bzip2    1.0.2
 %define       V_beecrypt 4.1.2
-%define       V_curl     7.12.3
+%define       V_curl     7.13.0
 %define       V_make     3.80
 %define       V_gzip     1.3.5
 %define       V_patch    2.5.9
@@ -132,7 +132,6 @@ Source59:     uuid.8
 Source60:     uuid.pod
 Source61:     uuid.sh
 Source62:     zlib.patch
-Source63:     curl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -655,7 +654,6 @@ Provides:     OpenPKG
 
     #   build cURL tool
     ( cd curl-%{V_curl}
-      ${l_patch} -p0 <`SOURCE curl.patch`
       sh $shtool subst \
           -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
           configure
