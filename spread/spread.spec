@@ -46,7 +46,7 @@ Source1:      rc.spread
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, flex, bison, sed, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, flex, bison, sed, perl, groff
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg >= 5.8.3-20040126
@@ -123,8 +123,7 @@ AutoReqProv:  no
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} `cat perl-openpkg-files` \
-        "%config %{l_prefix}/etc/spread/*" \
-        "%attr(0644,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/spread/spread.log"
+        "%config %{l_prefix}/etc/spread/*"
 
 %files -f files
 
@@ -142,6 +141,8 @@ AutoReqProv:  no
     if [ $1 -eq 1 ]; then
         #   install bogus log file, to avoid first time run failure
         cp /dev/null $RPM_INSTALL_PREFIX/var/spread/spread.log
+        chmod 0644 $RPM_INSTALL_PREFIX/var/spread/spread.log
+        chown %{l_rusr}:%{l_mgrp} $RPM_INSTALL_PREFIX/var/spread/spread.log
     fi
     if [ $1 -eq 2 ]; then
         #   after upgrade, restore status
