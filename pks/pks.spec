@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      0.9.6
-Release:      20030723
+Release:      20030902
 
 #   package options
 %option       with_fsl  yes
@@ -72,15 +72,15 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+    LDFLAGS="%{l_fsl_ldflags}" \
+    LIBS="%{l_fsl_libs}" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/pks \
         --localstatedir=%{l_prefix}/var/pks \
         --datadir=%{l_prefix}/share/pks
-    %{l_make} %{l_mflags} \
-        LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
+    %{l_make} %{l_mflags}
 
     #   build suid wrapper for pks-mail
     %{l_cc} %{l_cflags} %{l_ldflags} '-DL_PREFIX="%{l_prefix}"' \
@@ -151,6 +151,13 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%pre
+    #   before upgrade, save status and stop service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} pks status 2>/dev/null | tee %{l_tmpfile}`
+    %{l_rc} pks stop 2>/dev/null
+    exit 0
+
 %post
     if [ $1 -eq 1 ]; then
         #   create initial database
@@ -174,28 +181,33 @@ AutoReqProv:  no
         if [ ".$aliases_update" != . ]; then
             eval $aliases_update
         fi
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restore status
+        eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
+        [ ".$pks_active" = .yes ] && %{l_rc} pks start
     fi
+    exit 0
 
 %preun
-    if [ $1 -eq 0 ]; then
-        #   stop perhaps still running server
-        $RPM_INSTALL_PREFIX/etc/rc pks stop >/dev/null 2>&1 || true
+    #   before erase, stop service
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} pks stop 2>/dev/null
 
-        #   deactivate in MTA configuration
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
-        if [ ".$aliases_file" != . ]; then
-            %{l_rpmtool} config -r -i "$RPM_INSTALL_PREFIX:pks" $aliases_file
-        fi
-        if [ ".$aliases_update" != . ]; then
-            eval $aliases_update
-        fi
-
-        #   remove generated files
-        rm -f $RPM_INSTALL_PREFIX/var/pks/pksd.ctl >/dev/null 2>&1 || true
-        rm -f $RPM_INSTALL_PREFIX/var/pks/pksd.log >/dev/null 2>&1 || true
-        rm -f $RPM_INSTALL_PREFIX/var/pks/pks-queue-run.pid >/dev/null 2>&1 || true
-        rm -f $RPM_INSTALL_PREFIX/var/pks/queue/* >/dev/null 2>&1 || true
-        rm -f $RPM_INSTALL_PREFIX/var/pks/db/* >/dev/null 2>&1 || true
+    #   deactivate in MTA configuration
+    aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
+    aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+    if [ ".$aliases_file" != . ]; then
+        %{l_rpmtool} config -r -i "$RPM_INSTALL_PREFIX:pks" $aliases_file
     fi
+    if [ ".$aliases_update" != . ]; then
+        eval $aliases_update
+    fi
+
+    #   remove generated files
+    rm -f $RPM_INSTALL_PREFIX/var/pks/pksd.ctl >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/pks/pks.log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/pks/pks-queue-run.pid >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/pks/queue/* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/pks/db/* >/dev/null 2>&1 || true
+    exit 0
 

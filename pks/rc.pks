@@ -28,6 +28,7 @@
 
 %start -u @l_rusr@
     rcService pks enable yes || exit 0
+    rcService pks active yes && exit 0
     (nohup @l_prefix@/sbin/pksd \
         @l_prefix@/etc/pks/pksd.conf \
         </dev/null >/dev/null 2>&1 &) >/dev/null 2>&1
@@ -35,16 +36,18 @@
     (nohup @l_prefix@/bin/pks-queue-run \
         @l_prefix@/etc/pks/pksd.conf \
         </dev/null >/dev/null 2>&1 &
-     echo "$!" >@l_prefix@/var/pks/pks-queue-run.pid ) >/dev/null 2>&1
+     echo "$!" >$pks_pidfile ) >/dev/null 2>&1
 
 %stop -u @l_rusr@
     rcService pks enable yes || exit 0
+    rcService pks active no && exit 0
     @l_prefix@/bin/pksdctl @l_prefix@/var/pks/pksd.ctl shutdown
     pks_signal TERM
     rm -f $pks_pidfile 2>/dev/null || true
 
 %restart -u @l_rusr@
     rcService pks enable yes || exit 0
+    rcService pks active no && exit 0
     rc pks stop
     sleep 2
     rc pks start
@@ -53,8 +56,8 @@
     rcService pks enable yes || exit 0
     shtool rotate -f \
         -n ${pks_log_numfiles} -s ${pks_log_minsize} -d \
-        -z ${pks_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${pks_log_complevel} -o @l_rusr@ -g @l_mgrp@ -m 644 \
         -P "${pks_log_prolog}" \
-        -E "${pks_log_epilog}" \
+        -E "${pks_log_epilog} && rc pks restart" \
         @l_prefix@/var/pks/pks.log
 
