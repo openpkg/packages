@@ -58,8 +58,16 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n Python-%{version}
-    %{l_shtool} subst -e 's;-O3;-O2;g' configure
-    %{l_shtool} subst -e 's;/usr/local;%{l_prefix};g' setup.py
+    %{l_shtool} subst \
+        -e 's;-O3;-O2;g' \
+        configure
+    %{l_shtool} subst \
+        -e 's;/usr/local;%{l_prefix};g' \
+        setup.py
+    %{l_shtool} subst \
+        -e 's;altinstall bininstall maninstall;altinstall maninstall;' \
+        -e 's;python$(VERSION);python;g' \
+        Makefile.pre.in
 
 %build
     CC="%{l_cc}" \
@@ -76,8 +84,7 @@ AutoReqProv:  no
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
         install
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python2.2/test
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/python2.2
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python/test
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
