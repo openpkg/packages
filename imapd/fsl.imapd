@@ -1,0 +1,28 @@
+##
+##  fsl.imapd -- OSSP fsl configuration for cyrus imapd
+##
+
+ident .*(imapd/.+) q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/imapd/log/imapd.log",
+            append=1, perm=0644
+        )
+    }
+};
+
+ident .*(pop3d/.+) q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/imapd/log/pop3d.log",
+            append=1, perm=0644
+        )
+    }
+};
+

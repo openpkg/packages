@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      2.1.12
-Release:      20030409
+Release:      20030411
 
 #   package options
 %option       with_vhost_hack  no
@@ -43,14 +43,15 @@ Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar
 Source1:      rc.imapd
 Source2:      cyrus.conf
 Source3:      imapd.conf
+Source4:      fsl.imapd
 Patch0:       imapd.patch
 Patch1:       vhosthack.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, sasl, db >= 4.1.24, openssl, make, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20020206, sasl, openssl, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20020206, sasl, db >= 4.1.24, openssl, make, perl, perl-openpkg, fsl
+PreReq:       OpenPKG, openpkg >= 20020206, sasl, openssl, perl, MTA, fsl
 AutoReq:      no
 AutoReqProv:  no
 Provides:     IMAP
@@ -107,8 +108,8 @@ Provides:     IMAP
 %endif
 
 %build
-    cflags="-I%{l_prefix}/include"
-    ldflags="-L%{l_prefix}/lib"
+    cflags="-I%{l_prefix}/include `%{l_prefix}/bin/fsl-config --all --cflags`"
+    ldflags="-L%{l_prefix}/lib `%{l_prefix}/bin/fsl-config --all --ldflags`"
     case "%{l_target}" in
         *-solaris* ) ldflags="$ldflags -lsocket -lnsl" ;;
     esac
@@ -116,6 +117,7 @@ Provides:     IMAP
     CPPFLAGS="$cflags" \
     CFLAGS="%{l_cflags -O} $cflags" \
     LDFLAGS="$ldflags" \
+    LIBS="`%{l_prefix}/bin/fsl-config --all --libs`" \
     ./configure \
         --cache-file=./cache.config \
         --prefix=%{l_prefix} \
@@ -155,6 +157,7 @@ Provides:     IMAP
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/imapd \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl \
         $RPM_BUILD_ROOT%{l_prefix}/var/imapd/spool
 
     #   offer a sane configuration
@@ -169,6 +172,10 @@ Provides:     IMAP
     %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_susr@;%{l_susr};g' -e 's;@l_sgrp@;%{l_sgrp};g' \
         %{SOURCE rc.imapd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install fsl configuration
+    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE fsl.imapd} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
     #   use mkimap to create many directories for us
     tools/mkimap imapd.conf-mkimap
@@ -188,6 +195,8 @@ Provides:     IMAP
         %{l_files_std} \
         '%config %{l_prefix}/etc/imapd/imapd.conf' \
         '%config %{l_prefix}/etc/imapd/cyrus.conf' \
+        '%config %{l_prefix}/etc/fsl/fsl.imapd' \
+        '%not %dir %{l_prefix}/etc/fsl' \
         '%dir %attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/imapd' \
         '%dir %attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/imapd/*' \
         '%dir %attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/imapd/*/*'
