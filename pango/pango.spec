@@ -24,7 +24,9 @@
 ##
 
 #   package version
-%define       V_gtk 2.0
+%define       V_pango       1.2.0
+%define       V_glib_major  2.2
+%define       V_gtk_major   2.2
 
 #   package information
 Name:         pango
@@ -35,26 +37,26 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
-Version:      1.0.5
-Release:      20021125
+Version:      %{V_pango}
+Release:      20021222
 
 #   list of sources
-Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk}/pango-%{version}.tar.gz
+Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib2, freetype
-PreReq:       OpenPKG, openpkg >= 20020206, X11, glib2
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib2 >= %{V_glib_major}, freetype, libiconv
+PreReq:       OpenPKG, openpkg >= 20020206, X11, glib2 >= %{V_glib_major}, freetype, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Pango is a library for layout and rendering of text, with an
     emphasis on internationalization. Pango can be used anywhere that
-    text layout is needed; however, most of the work on Pango-1.0 was
-    done using the GTK+ widget toolkit as a test platform. Pango forms
-    the core of text and font handling for GTK+-2.0.
+    text layout is needed; however, most of the work on Pango was done
+    using the Gtk+ widget toolkit as a test platform. Pango forms the
+    core of text and font handling for Gtk+.
 
     Options: none
 
@@ -82,7 +84,9 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
 
