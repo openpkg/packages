@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog flowtools = {
         version   = %{version}
         url       = ftp://ftp.eng.oar.net/pub/flow-tools/
-        regex     = flow-tools-(__VER__)\.tar\.gz
+        regex     = flow-tools-(\d\.\d\d)\.tar\.gz
     }
 
 %prep
