@@ -26,8 +26,8 @@
 #   FIXME: ms: Has JUNK status, because it locks up during a fcntl(2) on FreeBSD.
 
 #   package version
-%define       V_dist 1.0RC1
-%define       V_opkg 1.0rc1
+%define       V_dist 1.0
+%define       V_opkg 1.0
 
 #   package information
 Name:         scribus
@@ -39,10 +39,10 @@ Distribution: OpenPKG [JUNK]
 Group:        Misc
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030712
+Release:      20030715
 
 #   list of sources
-Source0:      http://web2.altmuehlnet.de/fschmid/scribus-%{V_dist}.tar.gz
+Source0:      http://scribus.planetmirror.com/scribus-%{V_dist}.tar.gz
 Patch0:       scribus.patch
 
 #   build information
@@ -67,7 +67,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n scribus-%{V_dist}
-    %patch -p1
+    %patch -p0
     %{l_shtool} subst \
         -e 's; ! -f $libstdcpp;;g' \
         configure
