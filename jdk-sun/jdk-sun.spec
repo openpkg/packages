@@ -22,13 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_release 1.3
-
-%if "%{V_release}" == "1.3"
+#   package versions
 %define       V_sunjava 1_3_1_04
 %define       V_filesys 1.3.1_04
 %define       V_openpkg 1.3.1.04
-%endif
 
 #   package information
 Name:         jdk-sun
@@ -40,7 +37,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20020703
+Release:      20020714
 
 #   list of sources
 Source0:      j2sdk-%{V_sunjava}-linux-i586.bin
@@ -51,7 +48,7 @@ Source3:      jdk-sun.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, patch
+BuildPreReq:  OpenPKG, openpkg >= 20020206
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -107,7 +104,7 @@ Provides:     JDK
     (   cd $RPM_BUILD_ROOT%{l_prefix}/libexec/jdk-sun
         case "%{l_target}" in
             ix86-freebsd4* )
-                %{l_prefix}/bin/patch -p0 <%{SOURCE jdk-sun.patch}
+                %{l_patch} -p0 <%{SOURCE jdk-sun.patch}
             ;;
         esac
     )
