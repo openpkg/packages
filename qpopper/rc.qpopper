@@ -1,0 +1,22 @@
+#!@l_prefix@/lib/rpm/bash @l_prefix@/etc/rc
+##
+##  rc.qpopper -- Run-Commands for QPopper Daemon
+##
+
+%config
+    qpopper_enable="yes"
+
+%start -p 200 -u root
+    opServiceEnabled qpopper || exit 0
+    @l_prefix@/sbin/qpopper -f @l_prefix@/etc/qpopper/qpopper.config
+
+%stop -p 200 -u root
+    opServiceEnabled qpopper || exit 0
+    kill -TERM `cat @l_prefix@/var/qpopper/qpopper.pid`
+
+%restart -u root
+    opServiceEnabled qpopper || exit 0
+    kill -TERM `cat @l_prefix@/var/qpopper/qpopper.pid`
+    sleep 2
+    @l_prefix@/sbin/qpopper -f @l_prefix@/etc/qpopper/qpopper.config
+
