@@ -36,8 +36,9 @@
 %define       V_patch8  20030222
 %define       V_patch9  20030301
 %define       V_patch10 20030308
-%define       V_patchL  %{V_patch10}
-%define       V_patches 10
+%define       V_patch11 20030315
+%define       V_patchL  %{V_patch11}
+%define       V_patches 11
 
 #   package information
 Name:         ncurses
@@ -64,6 +65,7 @@ Patch7:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V
 Patch8:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch8}.patch.gz
 Patch9:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch9}.patch.gz
 Patch10:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch10}.patch.gz
+Patch11:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch11}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
