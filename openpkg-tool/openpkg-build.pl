@@ -514,6 +514,7 @@ sub get_index ($$$) {
                 @bprereq   = ();
                 @provides  = ();
                 @conflicts = ();
+                %options   = ();
             }
 
             if (!(defined $href) && /<Repository.*?href="([^"]*)"/) {
