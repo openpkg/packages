@@ -44,7 +44,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      PD
 Version:      2.7.0
-Release:      20020825
+Release:      20020826
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/sqlite/sqlite-%{version}.tar.gz
@@ -77,6 +77,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n sqlite
+    chmod a+x install-sh
 
 %build
     CC="%{l_cc}"
