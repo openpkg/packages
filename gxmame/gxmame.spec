@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
-Version:      0.33
-Release:      20031026
+Version:      0.34
+Release:      20031216
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gxmame/gxmame-%{version}.tar.gz
-Patch0:       gxmame.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +55,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
