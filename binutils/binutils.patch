@@ -13,3 +13,44 @@
    switch (bfd_get_arch (abfd))
      {
      case bfd_arch_unknown:
+--- bfd/elflink.h.dist	2003-06-19 09:57:30.000000000 +0200
++++ bfd/elflink.h	2003-06-19 10:02:26.000000000 +0200
+@@ -8692,7 +8692,10 @@
+ 	  if (_bfd_elf_discard_section_eh_frame (abfd, info, eh,
+ 						 elf_reloc_symbol_deleted_p,
+ 						 &cookie))
++      {
+ 	    ret = TRUE;
++        elf_section_data (eh)->relocs = cookie.rels;
++      }
+ 
+ 	  if (cookie.rels != NULL
+ 	      && elf_section_data (eh)->relocs != cookie.rels)
+--- bfd/elf-eh-frame.c.dist	2003-06-19 09:57:34.000000000 +0200
++++ bfd/elf-eh-frame.c	2003-06-19 10:01:22.000000000 +0200
+@@ -254,6 +254,7 @@
+   unsigned int make_relative, make_lsda_relative;
+   bfd_size_type new_size;
+   unsigned int ptr_size;
++  Elf_Internal_Rela *rel;
+ 
+   if (sec->_raw_size == 0)
+     {
+@@ -577,7 +578,8 @@
+ 	    goto free_no_table;
+ 
+ 	  ENSURE_NO_RELOCS (buf);
+-	  if (GET_RELOC (buf) == NULL)
++	  rel = GET_RELOC (buf);
++	  if (rel == NULL)
+ 	    /* This should not happen.  */
+ 	    goto free_no_table;
+ 	  if ((*reloc_symbol_deleted_p) (buf - ehbuf, cookie))
+@@ -586,6 +588,7 @@
+ 		 be deleted.  */
+ 	      new_size -= hdr.length + 4;
+ 	      sec_info->entry[sec_info->count].removed = 1;
++          memset (rel, 0, sizeof(*rel));
+ 	    }
+ 	  else
+ 	    {
