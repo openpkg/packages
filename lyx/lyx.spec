@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20040220
+Release:      20040608
 
 #   package options
 %option       with_xforms no
@@ -79,12 +79,9 @@ AutoReqProv:  no
         regex     = lyx-(__VER__)\.tar\.gz
     }
     prog lyx:xforms = {
-        comment   = "rse: savannah.nongnu.org partly down"
         version   = %{V_xforms}
-        url       = http://savannah.nongnu.org/download/xforms/stable.pkg/
-        regex     = (1\.\d+(\.\d+)?)
-        url       = http://savannah.nongnu.org/download/xforms/stable.pkg/__NEWVER__/
-        regex     = xforms-(__VER__)\.tar\.gz
+        url       = http://savannah.nongnu.org/download/xforms/
+        regex     = xforms-(\d+\.\d+|1\.[1-9]\.\d+)\.tar\.gz
     }
 
 %prep
@@ -112,12 +109,12 @@ AutoReqProv:  no
 %if "%{with_xforms}" == "yes"
     ( cd xforms-%{V_xforms}
       %{l_shtool} subst %{l_value -s -a} \
-        Imakefile */Imakefile
+          Imakefile */Imakefile
       PATH=$x11_bin:$PATH
       imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11_lib/X11/config
-      %{l_make} Makefiles
-      %{l_make} includes
-      %{l_make} depend
+      %{l_make} %{l_mflags} Makefiles
+      %{l_make} %{l_mflags} includes
+      %{l_make} %{l_mflags} depend
       %{l_make} %{l_mflags}
     ) || exit 1
 %endif
@@ -158,6 +155,9 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
+%if "%{with_xforms}" != "yes"
+    rm -rf $RPM_BUILD_ROOT
+%endif
     ( cd lyx-%{V_lyx}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
       strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
