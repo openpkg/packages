@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      0.11.51
-Release:      20041014
+Release:      20041015
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gentoo/gentoo-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/gentoo/gentoo-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gtk, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gtk, X11, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, gtk, X11
 AutoReq:      no
 AutoReqProv:  no

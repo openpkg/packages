@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      LGPL/BSD
 Version:      1.0.4
-Release:      20041011
+Release:      20041015
 
 #   list of sources
 Source0:      http://www.libspf2.org/spf/libspf2-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      http://www.libspf2.org/spf/libspf2-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
