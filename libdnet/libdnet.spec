@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      MIT-style
-Version:      1.9
-Release:      20050215
+Version:      1.10
+Release:      20050226
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
