@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_here 20020624
-%define       V_real 020624
+%define       V_here 20020625
+%define       V_real 020625
 
 #   package information
 Name:         tidy
