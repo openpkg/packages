@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_pango       1.2.4
+%define       V_pango       1.2.5
 %define       V_glib_major  2.2
 %define       V_gtk_major   2.2
 
