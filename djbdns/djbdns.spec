@@ -36,7 +36,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
 Version:      %{V_djbdns}
-Release:      20030329
+Release:      20030408
 
 #   list of sources
 Source0:      http://cr.yp.to/djbdns/djbdns-%{V_djbdns}.tar.gz
@@ -87,20 +87,20 @@ AutoReqProv:  no
         rbldns-data tinydns-data tinydns-edit tinydns-get ; do
         %{l_shtool} install -c -s -m 755 \
             $f \
-            $RPM_BUILD_ROOT%{l_prefix}/bin
+            $RPM_BUILD_ROOT%{l_prefix}/bin/
     done
     for f in \
         dnstracesort ; do
             %{l_shtool} install -c -m 755 \
                 $f \
-                $RPM_BUILD_ROOT%{l_prefix}/bin
+                $RPM_BUILD_ROOT%{l_prefix}/bin/
     done
     for f in \
         axfrdns-conf dnscache-conf pickdns-conf rbldns-conf \
         tinydns-conf walldns-conf ; do
         %{l_shtool} install -c -s -m 755 \
             $f \
-            $RPM_BUILD_ROOT%{l_prefix}/sbin
+            $RPM_BUILD_ROOT%{l_prefix}/sbin/
     done
     for f in \
         axfrdns dnscache pickdns rbldns tinydns walldns ; do
@@ -122,18 +122,18 @@ AutoReqProv:  no
         -e 's;@l_rusr@;%{l_rusr};g' \
         -e 's;@l_rgrp@;%{l_rgrp};g' \
         %{SOURCE rc.djbdns} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_rusr@;%{l_rusr};g' \
         -e 's;@l_rgrp@;%{l_rgrp};g' \
         %{SOURCE djbdnssetup} \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 755 \
         -e 's;@l_ruid@;%{l_ruid};g' \
         -e 's;@l_rgid@;%{l_rgid};g' \
         %{SOURCE djbdnsrunsvc} \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/djbdns/bin
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/djbdns/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%attr(0700,%{l_susr},%{l_sgrp}) %{l_prefix}/sbin/djbdnssetup'
