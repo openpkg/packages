@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20040218
+Release:      20040614
 
 #   list of sources
 Source0:      pamtool
@@ -107,7 +107,7 @@ Provides:     PAM
         /usr/local/lib \
         /opt/lib \
     ; do
-        for ext in a so sl; do
+        for ext in a so sl so.0; do
             if [ -f "$libdir/libpam.$ext" ]; then
                 pam_libdir="$libdir"
                 break
