@@ -44,7 +44,7 @@
 %define       V_mod_auth_pam       1.1.1
 %define       V_mod_auth_ldap      2.4.2
 %define       V_mod_auth_radius    1.5.7
-%define       V_mod_auth_mysql     2.8.1
+%define       V_mod_auth_mysql     2.9.0
 %define       V_mod_gzip           1.3.19.1a
 %define       V_mod_fastcgi        2.4.2
 %define       V_mod_throttle       312
@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20050207
+Release:      20050227
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -927,7 +927,7 @@ AutoReqProv:  no
 %if "%{with_mod_auth_mysql}" == "yes"
     %{l_shtool} install -c -m 644 \
         -e 's;^[ 	]*MYSQL_LIB=.*$;;' \
-        mod_auth_mysql-%{V_mod_auth_mysql}/mod_auth_mysql.c \
+        mod_auth_mysql.c \
         apache_%{V_apache}/src/modules/extra/
 %endif
     #   optionally prepare mod_gzip
