@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030704
+Release:      20030706
 
 #   package options
 %option       with_berkeleydb  yes
@@ -123,6 +123,7 @@ Provides:     mysql = %{version}-%{release}
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mysql \
         --localstatedir=%{l_prefix}/var/mysql \
+        --libexecdir=%{l_prefix}/libexec/mysql \
         --with-unix-socket-path=%{l_prefix}/var/mysql/mysql.sock \
         --with-mysqld-user=%{l_musr} \
         --enable-thread-safe-client \
@@ -165,8 +166,8 @@ Provides:     mysql = %{version}-%{release}
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/mysql-%{version}.spec
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/binary-configure
-    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/*     2>/dev/null || true
-    strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/* 2>/dev/null || true
+    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+    strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/* 2>/dev/null || true
 
     #   determine default parameters
 %if "%{with_berkeleydb}" == "yes"
