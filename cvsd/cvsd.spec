@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SCM
 License:      GPL
 Version:      0.9.17
-Release:      20030217
+Release:      20030328
 
 #   list of sources
 Source0:      http://tiefighter.et.tudelft.nl/~arthur/cvsd/cvsd-%{version}.tar.gz
@@ -95,6 +95,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/cvsd
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_susr@;%{l_susr};g' \
         -e 's;@l_musr@;%{l_musr};g' \
         -e 's;@l_mgrp@;%{l_mgrp};g' \
         %{SOURCE rc.cvsd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
