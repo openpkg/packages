@@ -107,6 +107,7 @@ Release:      20030210
 %option       with_mod_php_transsid   no
 %option       with_mod_php_curl       no
 %option       with_mod_php_mhash      no
+%option       with_mod_php_wddx       no
 
 #   package options (optional PHP3 specific settings; requires "with_mod_php3")
 %option       with_mod_php3_ftp       no
@@ -504,6 +505,9 @@ AutoReqProv:  no
           --with-dom=%{l_prefix} \
           --with-dom-xslt=%{l_prefix} \
           --with-dom-exslt=%{l_prefix} \
+%endif
+%if "%{with_mod_php_dom}" == "yes"
+          --enable-wddx \
 %endif
 %if "%{with_mod_php_bc}" == "yes"
           --enable-bcmath \
