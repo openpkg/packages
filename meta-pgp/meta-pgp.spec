@@ -63,6 +63,9 @@ AutoReqProv:  no
     essential packages for working with PGP are available on a
     particular platform.
 
+    It references the following packages:
+    gnupg, pgp, pgp2, pgpdump, gpa*, pks*
+
 %prep
 
 %build
