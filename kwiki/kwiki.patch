@@ -174,47 +174,9 @@ Index: Kwiki-ForeignLinkGlyphs-0.01/lib/Kwiki/ForeignLinkGlyphs.pm
 +iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGAQMAAADaAn0LAAAABlBMVEX/////AADrWueTAAAAAXRS
 +TlMAQObYZgAAAAFiS0dEAIgFHUgAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfVAQ4RAjhU
 +SGrkAAAAFElEQVQI12OwYZBhsGEoYUhgSAAACQQByefTiF8AAAAASUVORK5CYII=
-Index: Kwiki-Notify-Mail-0.02/lib/Kwiki/Notify/Mail.pm
---- Kwiki-Notify-Mail-0.02/lib/Kwiki/Notify/Mail.pm.orig	2004-09-01 02:11:53 +0200
-+++ Kwiki-Notify-Mail-0.02/lib/Kwiki/Notify/Mail.pm	2005-01-14 18:08:08 +0100
-@@ -14,30 +14,30 @@
- const config_file => 'notify_mail.yaml';
- 
- sub debug {
--    my $debug = $self->config->notify_mail_debug || 0;
-+    my $debug = $self->hub->config->notify_mail_debug || 0;
-     return $debug;
- }
- 
- sub register {
-     my $registry = shift;
--    $registry->add(page_hook_store => 'notify');
-+    $registry->add(hook => 'page:store', post => 'notify');
- }
- 
- sub notify {
-     my $meta_data = $self->hub->edit->pages->current->metadata;
--    my $site_title = $self->config->site_title;
-+    my $site_title = $self->hub->config->site_title;
- 
-     my $edited_by   = $meta_data->{edit_by}                || 'unknown name';
-     my $page_name   = $meta_data->{id}                     || 'unknown page';
--    my $to          = $self->config->notify_mail_to        || 'unknown@unknown';
--    my $from        = $self->config->notify_mail_from      || 'unknown';
--    my $subject     = sprintf($self->config->notify_mail_subject,
-+    my $to          = $self->hub->config->notify_mail_to        || 'unknown@unknown';
-+    my $from        = $self->hub->config->notify_mail_from      || 'unknown';
-+    my $subject     = sprintf($self->hub->config->notify_mail_subject,
- 			      $site_title,
- 			      $page_name,
- 			      $edited_by)   || 'unknown';
-     my $body        = "$site_title page $page_name edited by $edited_by\n";
- 
--    $self->mail_it($to,$from,$subject,$body);
-+    $self->hub->load_class('notify')->mail_it($to,$from,$subject,$body);
-     return $self;
- }
- 
+Index: Kwiki-Notify-Mail-0.03/lib/Kwiki/Notify/Mail.pm
+--- Kwiki-Notify-Mail-0.03/lib/Kwiki/Notify/Mail.pm.orig	2004-09-01 02:11:53 +0200
++++ Kwiki-Notify-Mail-0.03/lib/Kwiki/Notify/Mail.pm	2005-01-14 18:08:08 +0100
 @@ -58,7 +58,7 @@
  	$msg->print(\*TEMPFILE);
  	close TEMPFILE;

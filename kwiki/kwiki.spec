@@ -44,7 +44,7 @@
 %define       V_kwiki_image                 0.01
 %define       V_kwiki_mindmap               0.08
 %define       V_kwiki_newpage               0.12
-%define       V_kwiki_notify_mail           0.02
+%define       V_kwiki_notify_mail           0.03
 %define       V_kwiki_pageinclude           0.01
 %define       V_kwiki_paragraphblocks       0.12
 %define       V_kwiki_preformattedblocks    0.11
@@ -73,7 +73,7 @@
 %define       V_kwiki_pageprivacy           0.10
 %define       V_kwiki_navigationtoolbar     0.02
 %define       V_kwiki_configblocks          0.01
-%define       V_kwiki_infobox               0.01
+%define       V_kwiki_infobox               0.02
 %define       V_kwiki_theme_columnlayout    0.08
 %define       V_kwiki_theme_hlb             0.01
 %define       V_kwiki_theme_tabnav          0.01
@@ -90,7 +90,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050121
+Release:      20050127
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
