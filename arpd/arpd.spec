@@ -23,9 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: On FreeBSD arpd is not starting
+#   FIXME: On FreeBSD arpd is not starting (broken kevent used by libevent)
 #   FIXME: Log is not written
 #   FIXME: MSvB: Logging problem is possibly fixed by recent fsl additions
+#   FIXME: mlelstv: junk because of too many problems
 
 #   package information
 Name:         arpd
@@ -33,7 +34,7 @@ Summary:      Address Resolution Protocol (ARP) Reply Daemon
 URL:          http://www.citi.umich.edu/u/provos/honeyd/
 Vendor:       Niels Provos, Dug Song
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      GNU
 Version:      0.2

@@ -13,6 +13,21 @@
     arpd_log_minsize="1M"
     arpd_log_complevel="9"
 
+%common
+    arpd_pidfile="@l_prefix@/var/arpd/arpd.pid"
+    arpd_signal () {
+        [ -f $arpd_pidfile ] && kill -$1 `cat $arpd_pidfile`
+    }
+
+%status -p 200 -u @l_susr@ -o
+    arpd_usable="unknown"
+    arpd_active="no"
+    rcService arpd enable yes && \
+        arpd_signal 0 && arpd_active="yes"
+    echo "arpd_enable=\"$arpd_enable\""
+    echo "arpd_usable=\"$arpd_usable\""
+    echo "arpd_active=\"$arpd_active\""
+
 %start -p 200 -u @l_susr@
     rcService arpd enable yes || exit 0
     opts=""
@@ -21,19 +36,22 @@
     fi
     if [ ".$arpd_listen" != . ]; then
         opts="$opts $arpd_listen"
+    fi
     @l_prefix@/sbin/arpd $opts >/dev/null 2>&1
 
 %stop -p 200 -u @l_susr@
     rcService arpd enable yes || exit 0
-    if [ -f @l_prefix@/var/arpd/arpd.pid ]; then
-        kill -TERM `cat @l_prefix@/var/arpd/arpd.pid`
-    fi
+    arpd_signal TERM
+
+%restart -p 200 -u @l_susr@
+    rcService arpd enable yes || exit 0
+    rc arpd start
+    sleep 2
+    rc arpd stop
 
 %reload -u @l_susr@
     rcService arpd enable yes || exit 0
-    if [ -f @l_prefix@/var/arpd/arpd.pid ]; then
-        kill -HUP `cat @l_prefix@/var/arpd/arpd.pid`
-    fi
+    arpd_signal HUP
 
 %daily -u @l_susr@
     rcService arpd enable yes || exit 0
