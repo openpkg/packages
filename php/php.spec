@@ -281,6 +281,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/etc/php \
+        $RPM_BUILD_ROOT%{l_prefix}/include/php/main \
+        $RPM_BUILD_ROOT%{l_prefix}/include/php/Zend \
+        $RPM_BUILD_ROOT%{l_prefix}/include/php/TSRM \
         $RPM_BUILD_ROOT%{l_prefix}/include/php/regex
     %{l_shtool} install -c -s -m 755 sapi/cli/php $RPM_BUILD_ROOT%{l_prefix}/cgi/
     ln $RPM_BUILD_ROOT%{l_prefix}/cgi/php \
@@ -290,13 +293,15 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 /dev/null \
         $RPM_BUILD_ROOT%{l_prefix}/etc/php/php.ini
     %{l_shtool} install -c -m 644 \
-        *.h \
-        include/*.h \
-        main/*.h \
-        Zend/*.h \
-        TSRM/*.h \
-        regex/*.h \
-        $RPM_BUILD_ROOT%{l_prefix}/include/php
+        *.h include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php
+    %{l_shtool} install -c -m 644 \
+        main/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/main
+    %{l_shtool} install -c -m 644 \
+        Zend/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/Zend
+    %{l_shtool} install -c -m 644 \
+        TSRM/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/TSRM
+    %{l_shtool} install -c -m 644 \
+        regex/*.h $RPM_BUILD_ROOT%{l_prefix}/include/php/regex
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%config %{l_prefix}/etc/php/php.ini'
 
