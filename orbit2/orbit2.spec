@@ -26,7 +26,7 @@
 #   package version
 %define       V_major   2
 %define       V_minor   9
-%define       V_level   6
+%define       V_level   7
 
 #   package information
 Name:         orbit2
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20040203
+Release:      20040205
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit%{V_major}/%{V_major}.%{V_minor}/ORBit%{V_major}-%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog orbit2 = {
-        version   = 2.9.6
+        version   = %{version}
         url       = ftp://ftp.gnome.org/pub/GNOME/sources/ORBit2/
         regex     = (\d+\.\d+(\.\d+)*)\b
         url       = ftp://ftp.gnome.org/pub/GNOME/sources/ORBit2/__NEWVER__/
