@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      2.1.1
-Release:      20040203
+Release:      20040207
 
 #   list of sources
 Source0:      http://spruce.sourceforge.net/gmime/sources/gmime-%{version}.tar.gz
@@ -54,8 +54,10 @@ AutoReqProv:  no
 
 %track
     prog gmime = {
-        version   = 2.1.1
+        version   = %{version}
         url       = http://spruce.sourceforge.net/gmime/sources/
+        regex     = (v\d+\.\d+)
+        url       = http://spruce.sourceforge.net/gmime/sources/__NEWVER__/
         regex     = gmime-(__VER__)\.tar\.gz
     }
 
