@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_major   4.0
-%define       V_minor   22
+%define       V_major   4.1
+%define       V_minor   8
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -40,13 +40,14 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20041215
+Release:      20041217
 
 #   package options
 %option       with_server    yes
 %option       with_bdb       yes
 %option       with_innodb    no
 %option       with_ssl       no
+%option       with_ndb       no
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
@@ -58,7 +59,7 @@ Patch0:       mysql.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  zlib, readline, ncurses
 PreReq:       zlib, readline, ncurses
@@ -75,7 +76,7 @@ AutoReqProv:  no
 
 %track
     prog mysql = {
-        version   = %{V_major}.%{V_minor}
+        version   = %{V_mysql}
         url       = http://dev.mysql.com/downloads/mysql/%{V_major}.html
         regex     = mysql-(__VER__)\.tar\.gz
     }
@@ -126,6 +127,10 @@ AutoReqProv:  no
         --with-openssl-includes=%{l_prefix}/include \
         --with-openssl-libs=%{l_prefix}/lib \
 %endif
+%if "%{with_ndb}" == "yes"
+        --with-ndbcluster \
+        --with-ndb-shm \
+%endif
         --without-readline \
         --without-libedit \
         --with-vio \
@@ -160,6 +165,7 @@ AutoReqProv:  no
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/mysql-%{V_mysql}.spec
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/binary-configure
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/make_win_src_distribution
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/make_win_binary_distribution
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/comp_err
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/* 2>/dev/null || true

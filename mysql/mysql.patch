@@ -1,7 +1,29 @@
---- scripts/mysql_install_db.sh.dist	Wed Jan 29 12:29:21 2003
-+++ scripts/mysql_install_db.sh	Wed Feb  5 09:56:12 2003
-@@ -138,9 +138,8 @@
- then
+Index: mysys/default.c
+--- mysys/default.c.orig	2004-06-27 23:56:50 +0200
++++ mysys/default.c	2004-07-01 19:20:13 +0200
+@@ -48,7 +48,7 @@
+ #elif defined(__NETWARE__)
+ "sys:/etc/",
+ #else
+-"/etc/",
++"@l_prefix@/etc/mysql/",
+ #endif
+ #ifdef DATADIR
+ DATADIR,
+Index: scripts/msql2mysql.sh
+--- scripts/msql2mysql.sh.orig	2004-06-27 23:57:02 +0200
++++ scripts/msql2mysql.sh	2004-07-01 19:20:13 +0200
+@@ -13,4 +13,4 @@
+ # described in the License.  Among other things, the License requires that
+ # the copyright notice and this notice be preserved on all copies.
+ 
+-@bindir@/replace msqlConnect mysql_connect msqlListDBs  mysql_list_dbs msqlNumRows mysql_num_rows msqlFetchRow mysql_fetch_row msqlFetchField mysql_fetch_field msqlFreeResult mysql_free_result msqlListFields mysql_list_fields msqlListTables mysql_list_tables msqlErrMsg 'mysql_error(mysql)' msqlStoreResult mysql_store_result msqlQuery mysql_query msqlField mysql_field msqlSelect mysql_select msqlSelectDB mysql_select_db msqlNumFields mysql_num_fields msqlClose mysql_close msqlDataSeek mysql_data_seek m_field MYSQL_FIELD m_result MYSQL_RES m_row MYSQL_ROW msql mysql mSQL mySQL MSQL MYSQL msqlCreateDB mysql_create_db msqlDropDB mysql_drop_db msqlFieldSeek mysql_field_seek -- $*
++@libexecdir@/replace msqlConnect mysql_connect msqlListDBs  mysql_list_dbs msqlNumRows mysql_num_rows msqlFetchRow mysql_fetch_row msqlFetchField mysql_fetch_field msqlFreeResult mysql_free_result msqlListFields mysql_list_fields msqlListTables mysql_list_tables msqlErrMsg 'mysql_error(mysql)' msqlStoreResult mysql_store_result msqlQuery mysql_query msqlField mysql_field msqlSelect mysql_select msqlSelectDB mysql_select_db msqlNumFields mysql_num_fields msqlClose mysql_close msqlDataSeek mysql_data_seek m_field MYSQL_FIELD m_result MYSQL_RES m_row MYSQL_ROW msql mysql mSQL mySQL MSQL MYSQL msqlCreateDB mysql_create_db msqlDropDB mysql_drop_db msqlFieldSeek mysql_field_seek -- $*
+Index: scripts/mysql_install_db.sh
+--- scripts/mysql_install_db.sh.orig	2004-06-27 23:56:51 +0200
++++ scripts/mysql_install_db.sh	2004-07-01 19:20:13 +0200
+@@ -186,9 +186,8 @@
+ 
    if test ! -d $ldata; then mkdir $ldata; chmod 700 $ldata ; fi
    if test ! -d $ldata/mysql; then mkdir $ldata/mysql;  chmod 700 $ldata/mysql ; fi
 -  if test ! -d $ldata/test; then mkdir $ldata/test;  chmod 700 $ldata/test ; fi
@@ -9,31 +31,10 @@
 -    chown $user $ldata $ldata/mysql $ldata/test;
 +    chown $user $ldata $ldata/mysql
    fi
- fi
  
-@@ -178,8 +177,6 @@
-   c_d="$c_d )"
-   c_d="$c_d comment='Database privileges';"
-   
--  i_d="INSERT INTO db VALUES ('%','test','','Y','Y','Y','Y','Y','Y','N','Y','Y','Y','Y','Y');
--  INSERT INTO db VALUES ('%','test\_%','','Y','Y','Y','Y','Y','Y','N','Y','Y','Y','Y','Y');"
- fi
- 
- if test ! -f $mdata/host.frm
-@@ -250,10 +247,7 @@
-   INSERT INTO user VALUES ('$hostname','root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0);
-   
-   REPLACE INTO user VALUES ('localhost','root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0);
--  REPLACE INTO user VALUES ('$hostname','root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0);
--  
--  INSERT INTO user (host,user) values ('localhost','');
--  INSERT INTO user (host,user) values ('$hostname','');"
-+  REPLACE INTO user VALUES ('$hostname','root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0);"
- fi
- 
- if test ! -f $mdata/func.frm
-@@ -351,10 +345,7 @@
-   if test "$IN_RPM" -eq 0
+ if test ! -f $mdata/db.frm
+@@ -262,10 +261,7 @@
+   if test "$in_rpm" = "0"
    then
      echo "You can start the MySQL daemon with:"
 -    echo "cd @prefix@ ; $bindir/mysqld_safe &"
@@ -44,88 +45,48 @@
      echo
    fi
    echo "Please report any problems with the @scriptdir@/mysqlbug script!"
---- scripts/msql2mysql.sh.dist	Tue Feb 11 09:50:29 2003
-+++ scripts/msql2mysql.sh	Tue Feb 11 09:53:08 2003
-@@ -13,4 +13,4 @@
- # described in the License.  Among other things, the License requires that
- # the copyright notice and this notice be preserved on all copies.
+Index: scripts/mysql_create_system_tables.sh
+--- scripts/mysql_create_system_tables.sh.orig	2004-06-27 23:57:01 +0200
++++ scripts/mysql_create_system_tables.sh	2004-07-01 19:23:36 +0200
+@@ -70,9 +70,6 @@
+   c_d="$c_d KEY User (User)"
+   c_d="$c_d )"
+   c_d="$c_d comment='Database privileges';"
+-  
+-  i_d="INSERT INTO db VALUES ('%','test','','Y','Y','Y','Y','Y','Y','N','Y','Y','Y','Y','Y');
+-  INSERT INTO db VALUES ('%','test\_%','','Y','Y','Y','Y','Y','Y','N','Y','Y','Y','Y','Y');"
+ fi
  
--@bindir@/replace msqlConnect mysql_connect msqlListDBs  mysql_list_dbs msqlNumRows mysql_num_rows msqlFetchRow mysql_fetch_row msqlFetchField mysql_fetch_field msqlFreeResult mysql_free_result msqlListFields mysql_list_fields msqlListTables mysql_list_tables msqlErrMsg 'mysql_error(mysql)' msqlStoreResult mysql_store_result msqlQuery mysql_query msqlField mysql_field msqlSelect mysql_select msqlSelectDB mysql_select_db msqlNumFields mysql_num_fields msqlClose mysql_close msqlDataSeek mysql_data_seek m_field MYSQL_FIELD m_result MYSQL_RES m_row MYSQL_ROW msql mysql mSQL mySQL MSQL MYSQL msqlCreateDB mysql_create_db msqlDropDB mysql_drop_db msqlFieldSeek mysql_field_seek -- $*
-+@libexecdir@/replace msqlConnect mysql_connect msqlListDBs  mysql_list_dbs msqlNumRows mysql_num_rows msqlFetchRow mysql_fetch_row msqlFetchField mysql_fetch_field msqlFreeResult mysql_free_result msqlListFields mysql_list_fields msqlListTables mysql_list_tables msqlErrMsg 'mysql_error(mysql)' msqlStoreResult mysql_store_result msqlQuery mysql_query msqlField mysql_field msqlSelect mysql_select msqlSelectDB mysql_select_db msqlNumFields mysql_num_fields msqlClose mysql_close msqlDataSeek mysql_data_seek m_field MYSQL_FIELD m_result MYSQL_RES m_row MYSQL_ROW msql mysql mSQL mySQL MSQL MYSQL msqlCreateDB mysql_create_db msqlDropDB mysql_drop_db msqlFieldSeek mysql_field_seek -- $*
---- mysys/default.c.dist	Wed Jan 29 12:29:20 2003
-+++ mysys/default.c	Wed Feb  5 09:58:40 2003
-@@ -49,7 +49,7 @@
- #elif defined(__NETWARE__)
- "sys:/etc/",
- #else
--"/etc/",
-+"@l_prefix@/etc/mysql/",
- #endif
- #ifdef DATADIR
- DATADIR,
---- config.h.in.orig	2004-12-09 12:21:30.331530371 +0100
-+++ config.h.in	2004-12-09 12:21:33.941576868 +0100
-@@ -628,6 +628,9 @@
- /* Define to 1 if you have the `setupterm' function. */
- #undef HAVE_SETUPTERM
- 
-+/* Define to 1 if you have the <signal.h> header file. */
-+#undef HAVE_SIGNAL_H
-+
- /* Define to 1 if you have the `sighold' function. */
- #undef HAVE_SIGHOLD
- 
---- include/my_pthread.h.orig	2004-10-28 02:48:34.000000000 +0200
-+++ include/my_pthread.h	2004-12-09 12:23:37.673149500 +0100
-@@ -229,7 +229,6 @@
- 
- #ifdef HAVE_rts_threads
- #define sigwait org_sigwait
--#include <signal.h>
- #undef sigwait
- #endif
- #undef _REENTRANT			/* Fix if _REENTRANT is in pthread.h */
-@@ -240,6 +239,9 @@
- #ifdef HAVE_THR_SETCONCURRENCY
- #include <thread.h>			/* Probably solaris */
- #endif
-+#ifdef HAVE_SIGNAL_H
-+#include <signal.h>
-+#endif
- #ifdef HAVE_SCHED_H
- #include <sched.h>
- #endif
---- configure.in.orig	2004-10-28 02:48:38.000000000 +0200
-+++ configure.in	2004-12-09 12:26:09.585078188 +0100
-@@ -735,7 +735,7 @@
- AC_HEADER_STDC
- AC_HEADER_SYS_WAIT
- AC_CHECK_HEADERS(fcntl.h float.h floatingpoint.h ieeefp.h limits.h \
-- memory.h pwd.h select.h \
-+ memory.h pwd.h select.h signal.h \
-  stdlib.h stddef.h \
-  strings.h string.h synch.h sys/mman.h sys/socket.h netinet/in.h arpa/inet.h \
-  sys/timeb.h sys/types.h sys/un.h sys/vadvise.h sys/wait.h term.h \
---- configure.orig	2004-10-28 02:48:59.000000000 +0200
-+++ configure	2004-12-09 12:22:45.602487633 +0100
-@@ -21408,7 +21408,7 @@
- 
- 
- for ac_header in fcntl.h float.h floatingpoint.h ieeefp.h limits.h \
-- memory.h pwd.h select.h \
-+ memory.h pwd.h select.h signal.h \
-  stdlib.h stddef.h \
-  strings.h string.h synch.h sys/mman.h sys/socket.h netinet/in.h arpa/inet.h \
-  sys/timeb.h sys/types.h sys/un.h sys/vadvise.h sys/wait.h term.h \
+ if test ! -f $mdata/host.frm
+@@ -147,17 +144,13 @@
+   then
+     i_u="INSERT INTO user VALUES ('localhost','root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0);
+     INSERT INTO user VALUES ('$hostname','root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0);
+-    REPLACE INTO user VALUES ('127.0.0.1','root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0);
+-    INSERT INTO user (host,user) values ('localhost','');
+-    INSERT INTO user (host,user) values ('$hostname','');"
++    REPLACE INTO user VALUES ('127.0.0.1','root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0);"
+   else
+     i_u="INSERT INTO user VALUES ('localhost','root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0);"
+     if test "$windows" = "0"
+     then
+       i_u="$i_u
+-           INSERT INTO user VALUES ('$hostname','root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0);
+-           INSERT INTO user (host,user) values ('$hostname','');
+-           INSERT INTO user (host,user) values ('localhost','');"
++           INSERT INTO user VALUES ('$hostname','root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0);"
+     else
+       i_u="$i_u
+ 	   INSERT INTO user VALUES ('%','root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0);
 Index: include/Makefile.in
---- include/Makefile.in.orig	2004-10-28 02:48:55 +0200
-+++ include/Makefile.in	2004-12-14 14:27:28 +0100
-@@ -281,14 +281,14 @@
- 		  	my_semaphore.h my_pthread.h my_no_pthread.h raid.h \
+--- include/Makefile.in.orig	2004-12-14 13:41:12 +0100
++++ include/Makefile.in	2004-12-17 09:48:10 +0100
+@@ -324,14 +324,14 @@
  			errmsg.h my_global.h my_net.h my_alloc.h \
- 			my_getopt.h sslopt-longopts.h my_dir.h \
--			sslopt-vars.h sslopt-case.h $(BUILT_SOURCES)
-+			sslopt-vars.h sslopt-case.h my_aes.h rijndael.h $(BUILT_SOURCES)
+ 			my_getopt.h sslopt-longopts.h my_dir.h typelib.h \
+ 			sslopt-vars.h sslopt-case.h sql_common.h keycache.h \
+-			sql_state.h mysql_time.h $(BUILT_SOURCES)
++			sql_state.h mysql_time.h my_aes.h rijndael.h $(BUILT_SOURCES)
  
  noinst_HEADERS = config-win.h config-os2.h config-netware.h \
  			nisam.h heap.h merge.h my_bitmap.h\
@@ -135,8 +96,8 @@ Index: include/Makefile.in
 -			my_aes.h my_tree.h hash.h thr_alarm.h \
 +			my_nosys.h my_alarm.h queues.h sha1.h \
 +			my_tree.h hash.h thr_alarm.h \
- 			thr_lock.h t_ctype.h violite.h md5.h mysql_version.h.in
- 
+ 			thr_lock.h t_ctype.h violite.h md5.h \
+ 			mysql_version.h.in my_handler.h my_time.h
  
 Index: scripts/mysql_config.sh
 --- scripts/mysql_config.sh.orig	2004-10-28 02:48:36 +0200

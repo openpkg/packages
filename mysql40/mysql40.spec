@@ -1,5 +1,5 @@
 ##
-##  mysql3.spec -- OpenPKG RPM Specification
+##  mysql40.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
@@ -24,41 +24,44 @@
 ##
 
 #   package version
-%define       V_major   3.23
-%define       V_minor   58
+%define       V_major   4.0
+%define       V_minor   22
+%define       V_mysql   %{V_major}.%{V_minor}
+%define       V_opkg    %{V_major}.%{V_minor}
 
 #   package information
-Name:         mysql3
+Name:         mysql40
 Summary:      Fast Relational Database Management System
-URL:          http://www.mysql.com/
+URL:          http://www.mysql.com/products/mysql/
 Vendor:       MySQL AB
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Database
 License:      GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20041207
+Version:      %{V_opkg}
+Release:      20041217
 
 #   package options
-%option       with_bdb         yes
-%option       with_innodb      no
-%option       with_gemini      no
+%option       with_server    yes
+%option       with_bdb       yes
+%option       with_innodb    no
+%option       with_ssl       no
 
 #   list of sources
-Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{version}.tar.gz
+Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
 Source1:      my.cnf
 Source2:      my.pwd
-Source3:      rc.mysql3
-Patch0:       mysql3.patch
+Source3:      rc.mysql
+Patch0:       mysql40.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  zlib
-PreReq:       zlib
+BuildPreReq:  zlib, readline, ncurses
+PreReq:       zlib, readline, ncurses
 AutoReq:      no
 AutoReqProv:  no
 Provides:     mysql = %{version}-%{release}
@@ -71,42 +74,25 @@ Provides:     mysql = %{version}-%{release}
     a SQL server that could handle very big databases with magnitude higher
     speed than what any database vendor could offer.
 
-    NOTICE: This package contains the old and already deprecated MySQL
-    3.x version. Please use the "mysql" package, containing the current
-    stable MySQL 4.x version.
+    NOTICE: This package contains the old and previous MySQL 4.0
+    version. Please use the "mysql" package, containing the current
+    stable MySQL 4.1 version.
 
 %track
-    prog mysql3:mysql = {
-        version   = %{version}
-        url       = http://www.mysql.com/downloads/mysql-3.23.html
-        regex     = (3\.23\.\d+)
+    prog mysql40 = {
+        version   = %{V_mysql}
+        url       = http://dev.mysql.com/downloads/mysql/%{V_major}.html
+        regex     = mysql-(4\.0\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n mysql-%{version}
+    %setup -q -n mysql-%{V_mysql}
     %patch -p0
-    #   fix broken conftest
-    %{l_shtool} subst \
-        -e 's; close(file); fclose(file);g' \
-        configure
 
 %build
     #   patch file search path
     %{l_shtool} subst %{l_value -s -a} \
         mysys/default.c
-
-    #   patch socklen_t for Sol6
-    case "%{l_platform -t}" in
-        *-sunos5.6* )
-            %{l_shtool} subst \
-                -e 's;socklen_t;size_t;g' \
-                acinclude.m4 aclocal.m4 configure include/global.h \
-                include/my_global.h libmysql/acinclude.m4
-            %{l_shtool} subst \
-                -e 's;socklen_t;size_socket;g' \
-                sql/mini_client.cc sql/mysqld.cc
-        ;;
-    esac
 
     #   determine additional configure options
     case "%{l_platform -t}" in
@@ -120,6 +106,8 @@ Provides:     mysql = %{version}-%{release}
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags ncurses}" \
+    LDFLAGS="-L`pwd`/bdb/build_unix -L`pwd`/libmysql %{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mysql \
@@ -128,21 +116,31 @@ Provides:     mysql = %{version}-%{release}
         --with-unix-socket-path=%{l_prefix}/var/mysql/mysql.sock \
         --with-mysqld-user=%{l_musr} \
         --enable-thread-safe-client \
+        --with-comment="%{l_openpkg_release}" \
+%if "%{with_server}" != "yes"
+        --without-server \
+%endif
 %if "%{with_bdb}" == "yes"
         --with-berkeley-db \
 %endif
-%if "%{with_innodb}" == "yes"
-        --with-innodb \
+%if "%{with_innodb}" == "no"
+        --without-innodb \
 %endif
-%if "%{with_gemini}" == "yes"
-        --with-gemini \
+%if "%{with_ssl}" == "yes"
+        --with-openssl \
+        --with-openssl-includes=%{l_prefix}/include \
+        --with-openssl-libs=%{l_prefix}/lib \
 %endif
+        --without-readline \
+        --without-libedit \
+        --with-vio \
+        --with-named-z-libs=no \
         --with-low-memory \
         --disable-shared \
         $opt
 
     #   build source tree
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -156,16 +154,19 @@ Provides:     mysql = %{version}-%{release}
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
         DESTDIR=$RPM_BUILD_ROOT
 
-    #   KLUDGE: my_dir.h is not installed!
-    %{l_shtool} install -c -m 644 \
-        include/my_dir.h $RPM_BUILD_ROOT%{l_prefix}/include/mysql/
+    #   move utility 'replace', msql2mysql is patched for new path
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/replace \
+       $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/
 
     #   strip installation area
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/mysql-test
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/sql-bench
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/mysql-%{version}.spec
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/mysql-%{V_mysql}.spec
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/binary-configure
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/make_win_src_distribution
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/make_win_binary_distribution
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/comp_err
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/* 2>/dev/null || true
 
@@ -179,7 +180,7 @@ Provides:     mysql = %{version}-%{release}
     l_mysql_bdb_log_buffer_size=0
     l_mysql_bdb_max_lock=0
 %endif
-%if "%{with_bdb}" == "yes" || "%{with_innodb}" == "yes" || "%{with_gemini}" == "yes"
+%if "%{with_bdb}" == "yes" || "%{with_innodb}" == "yes"
     l_mysqld=mysqld
 %else
     l_mysqld=mysqld-max
@@ -201,17 +202,30 @@ Provides:     mysql = %{version}-%{release}
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e "s;@l_mysqld@;${l_mysqld};g" \
-        %{SOURCE rc.mysql3} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.mysql} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   make sure the database directory exists
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/mysql
 
+    #   directory for temporary tables
+    %{l_shtool} mkdir -f -p -m 700 $RPM_BUILD_ROOT%{l_prefix}/var/mysql/tmp
+
+    #   optional client-only installation
+%if "%{with_server}" != "yes"
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin/*
+%endif
+
     #   determine the package files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+%if "%{with_server}" == "yes"
         %{l_files_std} \
         '%config %attr(644,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/mysql/my.cnf' \
         '%config %attr(600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/mysql/my.pwd' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql/tmp'
+%else
+        %{l_files_std}
+%endif
 
 %files -f files
 
@@ -219,36 +233,55 @@ Provides:     mysql = %{version}-%{release}
     rm -rf $RPM_BUILD_ROOT
 
 %pre
+%if "%{with_server}" == "yes"
     #   before upgrade, save status and stop service
     [ $1 -eq 2 ] || exit 0
-    eval `%{l_rc} mysql3 status 2>/dev/null | tee %{l_tmpfile}`
-    %{l_rc} mysql3 stop 2>/dev/null
+    eval `%{l_rc} mysql status 2>/dev/null | tee %{l_tmpfile}`
+    %{l_rc} mysql stop 2>/dev/null
+%endif
     exit 0
 
 %post
+%if "%{with_server}" == "yes"
     if [ $1 -eq 1 ]; then
-    #   after install, create initial database
-    $RPM_INSTALL_PREFIX/bin/mysql_install_db \
-        --defaults-file=$RPM_INSTALL_PREFIX/etc/mysql/my.cnf
-    chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mysql/*
-    ( echo "The MySQL package includes automated maintenance procedures"
-      echo "that require administrator access to the database. For this"
-      echo "to work you must keep a copy (plain text) of the administrator"
-      echo "account in '$RPM_INSTALL_PREFIX/etc/mysql/my.pwd'."
-    ) | %{l_rpmtool} msg -b -t notice
+        #   after install, create initial database
+        $RPM_INSTALL_PREFIX/bin/mysql_install_db \
+            --defaults-file=$RPM_INSTALL_PREFIX/etc/mysql/my.cnf >/dev/null 2>&1
+        chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mysql/*
+        ( echo "An initial MySQL DB was created. The owner of the database"
+          echo "is the DB user 'root'. Its initial password is empty."
+          echo "After starting MySQL with..."
+          echo ""
+          echo "  \$ $RPM_INSTALL_PREFIX/etc/rc mysql start"
+          echo ""
+          echo "...you should change the password as soon as possible with:"
+          echo ""
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/mysqladmin \\ "
+          echo "    -u root password '<new-password>'"
+          echo ""
+          echo "Additionally, because the MySQL package includes automated"
+          echo "maintenance procedures that require administrator access to"
+          echo "the database, you must maintain a (plain text) copy of the"
+          echo "administrator account name and password:"
+          echo ""
+          echo "  \$ vi $RPM_INSTALL_PREFIX/etc/mysql/my.pwd"
+        ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
         #   after upgrade, restore status
         { eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}; true; } >/dev/null 2>&1
-        [ ".$mysql_active" = .yes ] && %{l_rc} mysql3 start
+        [ ".$mysql_active" = .yes ] && %{l_rc} mysql start
     fi
+%endif
     exit 0
 
 %preun
+%if "%{with_server}" == "yes"
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
-    %{l_rc} mysql3 stop 2>/dev/null
+    %{l_rc} mysql stop 2>/dev/null
     rm -f $RPM_INSTALL_PREFIX/var/mysql/*.log* >/dev/null 2>&1 || true
     rm -f $RPM_INSTALL_PREFIX/var/mysql/*.err* >/dev/null 2>&1 || true
+%endif
     exit 0
 
