@@ -1,7 +1,8 @@
 ##
 ##  @l_prefix@/etc/openpkg/rpmrc -- RPM configuration for @l_prefix@ hierarchy
-##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
-##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  The purpose of this configuration file is to override the
 ##  "macrofiles" directive in the default RPM configuration in order

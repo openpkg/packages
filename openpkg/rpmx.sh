@@ -1,7 +1,7 @@
 #!/bin/sh
 ##
 ##  rpmx.sh -- RPM eXtension (Shell Wrapper)
-##  Copyright (c) 2001 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2001-2002 Ralf S. Engelschall <rse@engelschall.com>
 ##
 
 #   root directory of RPM hierarchy

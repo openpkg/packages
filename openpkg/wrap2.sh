@@ -1,8 +1,10 @@
 #!/bin/sh
 ##
 ##  Shell-based package for OpenPKG binary bootstrap installation
-##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
-##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
+##
 ##
 
 #   defaults

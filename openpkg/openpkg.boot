@@ -1,8 +1,9 @@
 #!/bin/sh
 ##
 ##  openpkg.boot -- OpenPKG bootstrap procedure (look Ma, without hands ;)
-##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
-##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com> 
+##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
 ##
 
 #   This is a very tricky procedure for building the OpenPKG bootstrap
