@@ -34,8 +34,8 @@
     ( nohup @l_prefix@/bin/bttrack \
           --port $bittorrent_port \
           --dfile $bittorrent_datafile \
-          >>$bittorrent_logfile \
-          </dev/null 2>/dev/null &
+          --logfile $bittorrent_logfile \
+          </dev/null >/dev/null 2>&1 &
       echo $! >$bittorrent_pidfile
     ) >/dev/null 2>&1
 
