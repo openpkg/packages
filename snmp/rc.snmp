@@ -5,6 +5,11 @@
 
 %config
     snmp_enable="yes"
+    snmp_log_prolog="true"
+    snmp_log_epilog="true"
+    snmp_log_numfiles="10"
+    snmp_log_minsize="1M"
+    snmp_log_complevel="9"
 
 %common
     snmp_signal () {
@@ -16,7 +21,7 @@
 %start -p 200 -u @l_susr@
     opServiceEnabled snmp || exit 0
     if [ -f @l_prefix@/etc/snmp/snmpd.conf ]; then
-        @l_prefix@/sbin/snmpd -P @l_prefix@/var/snmp/snmpd.pid
+        @l_prefix@/sbin/snmpd -s -P @l_prefix@/var/snmp/snmpd.pid
     fi
 
 %stop -p 200 -u @l_susr@
@@ -28,6 +33,16 @@
     snmp_signal TERM
     sleep 2
     if [ -f @l_prefix@/etc/snmp/snmpd.conf ]; then
-        @l_prefix@/sbin/snmpd -P @l_prefix@/var/snmp/snmpd.pid
+        @l_prefix@/sbin/snmpd -s -P @l_prefix@/var/snmp/snmpd.pid
     fi
 
+%daily -u @l_susr@
+    opServiceEnabled snmp || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${snmp_log_numfiles} -s${snmp_log_minsize} -d \
+        -z${snmp_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${snmp_log_prolog}" \
+        -E "${snmp_log_epilog}" \
+        @l_prefix@/var/snmp/snmp.log
