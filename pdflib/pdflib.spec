@@ -76,7 +76,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     INSTALL="%{l_shtool} install -c" \
     PNGLIBINC="-I%{l_prefix}/include/libpng" \
-    PNGLIBLINK="-lpng -lz" \
+    PNGLIBLINK="-lpng" \
     JPEGLIBINC="-I%{l_prefix}/include" \
     JPEGLIBLINK="-ljpeg" \
     FLATELIBINC="-I%{l_prefix}/include" \
