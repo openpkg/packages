@@ -1,5 +1,5 @@
 ##
-##  rpm-4.0.2.patch.bugfix -- Annotated patch file
+##  rpm-4.1.2.patch.bugfix -- Annotated patch file
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>
@@ -27,52 +27,36 @@
 | passing the pointer and not the underlying character.
 +---------------------------------------------------------------------------
 Index: rpmio/macro.c
---- rpmio/macro.c	2001/01/19 01:47:25	1.1.1.2
-+++ rpmio/macro.c	2001/09/20 09:58:20	1.6
-@@ -746,7 +746,7 @@
-  * @return		address to continue parsing
+--- rpmio/macro.c.dist	2003-08-12 09:57:01.000000000 +0200
++++ rpmio/macro.c	2003-08-12 10:01:48.000000000 +0200
+@@ -879,7 +879,7 @@
   */
+ /*@-bounds@*/
  /*@dependent@*/ static const char *
--grabArgs(MacroBuf *mb, const MacroEntry *me, const char *se, char lastc)
-+grabArgs(MacroBuf *mb, const MacroEntry *me, const char *se, char *lastc)
+-grabArgs(MacroBuf mb, const MacroEntry me, /*@returned@*/ const char * se, char lastc)
++grabArgs(MacroBuf mb, const MacroEntry me, /*@returned@*/ const char * se, char *lastc)
+ 	/*@globals rpmGlobalMacroContext @*/
+ 	/*@modifies mb, rpmGlobalMacroContext @*/
  {
-     char buf[BUFSIZ], *b, *be;
-     char aname[16];
-@@ -764,7 +764,7 @@
+@@ -900,7 +900,7 @@
  
      /* Copy args into buf until lastc */
      *be++ = ' ';
 -    while ((c = *se++) != '\0' && c != lastc) {
 +    while ((c = *se++) != '\0' && (se-1) != lastc) {
+ /*@-globs@*/
  	if (!isblank(c)) {
  	    *be++ = c;
- 	    continue;
-@@ -801,7 +801,7 @@
-     /* Build argv array */
-     argv = (const char **) alloca((argc + 1) * sizeof(char *));
-     be[-1] = ' ';	/*  be - 1 == b + strlen(b) == buf + strlen(buf)  */
--    buf[0] = '\0';
-+    be[0] = '\0';
-     b = buf;
-     for (c = 0; c < argc; c++) {
- 	argv[c] = b;
-@@ -814,6 +814,15 @@
-     opts = me->opts;
- 
-     /* Define option macros. */
-+#ifdef __GLIBC__
-+    /* set to value of 0 instead of 1, because internally GNU libc
-+       increases it to 1 implicitly, but additionally performs the
-+       necessary full initialization. Without this the option parsing
-+       will horribly break under Linux and various circumstances. */
-+    optind = 0;
+@@ -968,6 +968,8 @@
+     /*@-mods@*/
+     optind = 0;		/* XXX but posix != glibc */
+     /*@=mods@*/
 +#else
 +    optind = 1;
-+#endif
-     while((c = getopt(argc, (char **)argv, opts)) != -1) {
- 	if (c == '?' || (o = strchr(opts, c)) == NULL) {
- 	    rpmError(RPMERR_BADSPEC, _("Unknown option %c in %s(%s)\n"),
-@@ -991,7 +1000,7 @@
+ #endif
+ 
+     opts = me->opts;
+@@ -1168,7 +1170,7 @@
      int c;
      int rc = 0;
      int negate;
@@ -81,7 +65,7 @@ Index: rpmio/macro.c
      int chkexist;
  
      if (++mb->depth > max_macro_depth) {
-@@ -1024,7 +1033,7 @@
+@@ -1202,7 +1204,7 @@
  	if (mb->depth > 1)	/* XXX full expansion for outermost level */
  		t = mb->t;	/* save expansion pointer for printExpand */
  	negate = 0;
@@ -90,38 +74,56 @@ Index: rpmio/macro.c
  	chkexist = 0;
  	switch ((c = *s)) {
  	default:		/* %name substitution */
-@@ -1058,7 +1067,8 @@
- 		fe = se;
+@@ -1237,7 +1239,8 @@
  		/* For "%name " macros ... */
+ /*@-globs@*/
  		if ((c = *fe) && isblank(c))
 -			grab = '\n';
-+                        if ((grab = strchr(fe, '\n')) == NULL)
-+                            grab = strchr(fe, '\0');
- 		break;
++			if ((grab = strchr(fe,'\n')) == NULL)
++                grab = strchr(fe, '\0');
+ /*@=globs@*/
+ 		/*@switchbreak@*/ break;
  	case '(':		/* %(...) shell escape */
- 		if ((se = matchchar(s, c, ')')) == NULL) {
-@@ -1104,7 +1114,7 @@
+@@ -1284,7 +1287,7 @@
  			ge = se - 1;
- 			break;
+ 			/*@innerbreak@*/ break;
  		case ' ':
 -			grab = se[-1];
 +			grab = se-1;
- 			break;
+ 			/*@innerbreak@*/ break;
  		default:
- 			break;
+ 			/*@innerbreak@*/ break;
+@@ -1438,7 +1441,7 @@
+ 
+ 	/* Setup args for "%name " macros with opts */
+ 	if (me && me->opts != NULL) {
+-		if (grab != '\0') {
++		if (grab != NULL) {
+ 			se = grabArgs(mb, me, fe, grab);
+ 		} else {
+ 			addMacro(mb->mc, "**", NULL, "", mb->depth);
 +---------------------------------------------------------------------------
 | Make sure that spawned childs (%xxxx scripts) do not have
 | a *copy* of the STDOUT filedescriptor of the RPM caller open.
 +---------------------------------------------------------------------------
---- lib/uninstall.c.orig	Mon Jan 22 16:59:13 2001
-+++ lib/uninstall.c	Tue Jul 29 10:16:33 2003
-@@ -389,6 +389,9 @@
- 		Fclose (ts->scriptFd);
+--- lib/psm.c.dist	2003-06-05 14:43:18.000000000 +0200
++++ lib/psm.c	2003-08-20 18:44:24.000000000 +0200
+@@ -940,6 +940,8 @@
+ 	    if (sfdno > STDERR_FILENO) {
+ 		xx = Fclose (scriptFd);
  	    }
++	} else {
++	    xx = Fclose(out);
  	}
-+        else {
-+            Fclose(out);
-+        }
  
  	{   const char *ipath = rpmExpand("PATH=%{_install_script_path}", NULL);
- 	    const char *path = SCRIPT_PATH;
+@@ -2027,7 +2029,8 @@
+     case PSM_CHROOT_IN:
+     {	const char * rootDir = rpmtsRootDir(ts);
+ 	/* Change root directory if requested and not already done. */
+-	if (rootDir != NULL && !rpmtsChrootDone(ts) && !psm->chrootDone) {
++	if (rootDir != NULL && !(rootDir[0] == '/' && rootDir[1] == '\0')
++        && !rpmtsChrootDone(ts) && !psm->chrootDone) {
+ 	    static int _loaded = 0;
+ 
+ 	    /*
