@@ -5,6 +5,11 @@
 
 %config
     samhain_enable="yes"
+    samhain_log_prolog="true"
+    samhain_log_epilog="true"
+    samhain_log_numfiles="10"
+    samhain_log_minsize="1M"
+    samhain_log_complevel="9"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled samhain || exit 0
@@ -16,3 +21,13 @@
         kill -TERM `cat @l_prefix@/var/samhain/samhain.pid`
     fi
 
+%daily -u @l_susr@
+    opServiceEnabled samhain || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${samhain_log_numfiles} -s${samhain_log_minsize} -d \
+        -z${samhain_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${samhain_log_prolog}" \
+        -E "${samhain_log_epilog}" \
+        @l_prefix@/var/samhain/samhain.log
