@@ -34,7 +34,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Language
 License:      BSD License
-Version:      0.6
+Version:      0.6a
 Release:      20030722
 
 #   package options
