@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Networking
 License:      GPL
-Version:      0.96.2
-Release:      20020324
+Version:      0.96.3
+Release:      20020606
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/gnu-radius-%{version}.tar.gz
