@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_version  4.3.21
+%define       V_version  4.3.27
 %define       V_revision 0
 
 #   package information
@@ -38,14 +38,14 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20041113
+Release:      20041225
 
 #   package options
 %option       with_compat no
 %option       with_cxx    no
 
 #   list of sources
-Source0:      http://www.sleepycat.com/update/snapshot/db-%{V_version}.tar.gz
+Source0:      ftp://sleepycat1.inetu.net/releases/db-%{V_version}.tar.gz
 Patch0:       db.patch
 
 #   build information
