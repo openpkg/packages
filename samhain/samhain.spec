@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      1.8.7a
-Release:      20040504
+Version:      1.8.8
+Release:      20040527
 
 #   package options
 %option       with_fsl  yes
@@ -63,6 +63,13 @@ AutoReqProv:  no
     detect modifications, and allows you to trace: what changes have
     occured in your system, when these changes have occured, and who
     was logged into the system at the respective time.
+
+%track
+    prog samhain = {
+        version   = %{version}
+        url       = http://la-samhna.de/samhain/s_download.html
+        regex     = Version.(__VER__)
+    }
 
 %prep
     %setup -q -c samhain-%{version}
