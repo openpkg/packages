@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
-#   ms: JUNK because of core dumps on FreeBSD. The real problem might be the
-#       package xine-lib instead, but I'm not sure.
+#   FIXME: ms: JUNK because of core dumps on FreeBSD. The real problem might be the...
+#   FIXME: ms: ...package xine-lib instead, but I'm not sure.
 
 #   package information
 Name:         xine-ui
@@ -36,7 +36,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Video
 License:      GPL
 Version:      0.9.21
-Release:      20030518
+Release:      20030604
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-ui-%{version}.tar.gz
