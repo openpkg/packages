@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.7
-Release:      20021231
+Release:      20030111
 
 #   list of sources
 Source0:      ftp://ftp.openssl.org/source/openssl-%{version}.tar.gz
@@ -73,14 +73,14 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install INSTALL_PREFIX=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/openssl >/dev/null 2>&1 || true
-    ( cd $RPM_BUILD_ROOT
-      rm -f .%{l_prefix}/bin/c_rehash
-      rm -rf .%{l_prefix}/etc/openssl/private
-      rm -rf .%{l_prefix}/etc/openssl/certs
-      rm -rf .%{l_prefix}/etc/openssl/misc
-      rm -rf .%{l_prefix}/etc/openssl/lib
-      mv .%{l_prefix}/etc/openssl/man .%{l_prefix}/man
-      cd .%{l_prefix}/man
+    ( cd $RPM_BUILD_ROOT%{l_prefix}
+      rm -f bin/c_rehash
+      rm -rf etc/openssl/private
+      rm -rf etc/openssl/certs
+      rm -rf etc/openssl/misc
+      rm -rf etc/openssl/lib
+      mv etc/openssl/man man
+      cd man
       for dir in man[1-9]; do
           for file in `cd $dir; echo *`; do
               mv $dir/$file $dir/openssl_$file
