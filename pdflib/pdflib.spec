@@ -25,15 +25,15 @@
 
 #   package information
 Name:         pdflib
-Summary:      A library for generating PDF on the fly
+Summary:      Library for Generating PDF Documents
 URL:          http://www.pdflib.com/
 Vendor:       PDFlib GmbH
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Graphics
-License:      GPL
+License:      PDFlib
 Version:      5.0.1
-Release:      20030529
+Release:      20030611
 
 #   list of sources
 Source0:      http://www.pdflib.com/products/pdflib/download/PDFlib-Lite-%{version}-Unix-src.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.pdflib.com/products/pdflib/download/PDFlib-Lite-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -57,6 +57,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    INSTALL="%{l_shtool} install -c" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
@@ -67,7 +68,11 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
-        $RPM_BUILD_ROOT%{l_prefix}/include
+        $RPM_BUILD_ROOT%{l_prefix}/include \
+        $RPM_BUILD_ROOT%{l_prefix}/share/pdflib
+    %{l_shtool} subst \
+        -e 's;\($(LIBTOOL)\) \($(INSTALL_DATA)\);\1 --mode=install \2;' \
+        libs/pdflib/Makefile
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
@@ -79,7 +84,10 @@ AutoReqProv:  no
         progs/pdflib/pdfimage \
         progs/pdflib/pdfimpose \
         progs/pdflib/text2pdf \
-       $RPM_BUILD_ROOT%{l_prefix}/bin/
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        doc/pdflib/PDFlib-manual.pdf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/pdflib/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
