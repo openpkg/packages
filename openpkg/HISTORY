@@ -2,6 +2,8 @@
 2004
 ====
 
+20041220 add "tool override" support for Debian-based Ubuntu Linux distribution
+
 20041211 fix system start/stop transfer script for FreeBSD 5 (II)
 20041210 fix system start/stop transfer script for FreeBSD 5
 20041125 port RPM to NetBSD 2.0 (pre-release)

@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20041211
+%define       V_openpkg  20041220
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1961,7 +1961,7 @@ Provides:     OpenPKG
     #   command from GNU Texinfo. ATTENTION: THIS SHOULD BE REPLACED
     #   ASAP WITH A MORE GENERIC BUILD COMMAND OVERRIDE SOLUTION!
     case "`cat %{l_prefix}/etc/openpkg/platform`" in
-        *-*-debian* )
+        *-*-debian* | *-*-ubuntu* )
             if [ ! -d %{l_prefix}/lib/openpkg/override ]; then
                 mkdir %{l_prefix}/lib/openpkg/override >/dev/null 2>&1 || true
             fi
