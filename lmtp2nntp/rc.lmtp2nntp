@@ -31,6 +31,21 @@
     cmd_stop="$cmd_stop --kill"
     cmd_stop="$cmd_stop --include=$lmtp2nntp_run_cfg"
 
+    #   standard daemon signal probe
+    lmtp2nntp_pidfile="@l_prefix@/var/lmtp2nntp/lmtp2nntp.pid"
+    lmtp2nntp_signal () {
+        [ -f $lmtp2nntp_pidfile ] && kill -$1 `cat $lmtp2nntp_pidfile`
+    }
+
+%status -p 200 -u @l_susr@ -o
+    lmtp2nntp_usable="unknown"
+    lmtp2nntp_active="no"
+    rcService lmtp2nntp enable yes && \
+        lmtp2nntp_signal 0 && lmtp2nntp_active="yes"
+    echo "lmtp2nntp_enable=\"$lmtp2nntp_enable\""
+    echo "lmtp2nntp_usable=\"$lmtp2nntp_usable\""
+    echo "lmtp2nntp_active=\"$lmtp2nntp_active\""
+
 %start -p 200 -u @l_susr@
     rcService lmtp2nntp enable yes || exit 0
     eval $cmd_start
