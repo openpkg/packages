@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.8.0
-Release:      20040527
+Version:      0.8.1
+Release:      20040624
 
 #   list of sources
 Source0:      http://www.air.rzeszow.pl/smbc/smbc/%{version}/smbc-%{version}.tgz
-Patch0:       smbc.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,8 +64,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n smbc
-    %patch -p0
+    %setup -q
 
 %build
     CC="%{l_cc}" \
