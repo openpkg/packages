@@ -34,23 +34,26 @@ Summary:      Java 2 Platform, Standard Edition (J2SE) 1.4
 URL:          http://java.sun.com/j2se/
 Vendor:       Sun Microsystems, Inc.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PRIV]
+Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20021110
+Release:      20030108
 
 #   list of sources
 Source0:      j2sdk-%{V_sunjava}-linux-i586.bin
 Source1:      j2sdk-%{V_sunjava}-solaris-sparc.sh
 Source2:      j2sdk-%{V_sunjava}-solaris-sparcv9.sh
 Source3:      rc.j2se14
+%NoSource     0
+%NoSource     1
+%NoSource     2
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020714
-PreReq:       OpenPKG, openpkg >= 20020714
+BuildPreReq:  OpenPKG, openpkg >= 20030108
+PreReq:       OpenPKG, openpkg >= 20030108
 AutoReq:      no
 AutoReqProv:  no
 Provides:     JDK, JRE
@@ -63,6 +66,7 @@ Provides:     JDK, JRE
     programming language.
 
 %prep
+    %integrity
     %setup -q -c j2se14 -T
 
 %build
