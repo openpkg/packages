@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.3
 %define       V_vs  63
-%define       V_pl  28
+%define       V_pl  29
 
 #   package information
 Name:         vim
@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20040920
+Release:      20041006
 
 #   package options
 %option       with_x11        no
