@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Graphics
 License:      Povray
-Version:      3.50c
-Release:      20040207
+Version:      3.6.1
+Release:      20040807
 
 #   list of sources
-Source0:      ftp://ftp.povray.org/pub/povray/Official/Unix/povuni_s.tgz
+Source0:      ftp://ftp.povray.org/pub/povray/Official/Unix/povray-%{version}.tar.bz2
 Patch0:       povray.patch
 
 #   build information
@@ -55,11 +55,9 @@ AutoReqProv:  no
 
 %track
     prog povray = {
-        disabled
-        comment   = "rse: non-versioned tarball available only"
         version   = %{version}
         url       = ftp://ftp.povray.org/pub/povray/Official/Unix/
-        regex     = povuni_s.tgz
+        regex     = povray-(__VER__)\.tar\.bz2
     }
 
 %prep
@@ -73,9 +71,9 @@ AutoReqProv:  no
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags tiff} -I`%{l_prefix}/etc/rc --query x11_incdir`" \
     LDFLAGS="%{l_ldflags} -L`%{l_prefix}/etc/rc --query x11_libdir`" \
+    COMPILED_BY="The OpenPKG Project <http://www.openpkg.org/>" \
     ./configure \
         --prefix=%{l_prefix} \
-        --sysconfdir=%{l_prefix}/etc/povray \
         --with-x \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`
@@ -85,6 +83,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/.povray
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/povray/*'
