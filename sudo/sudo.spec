@@ -97,7 +97,7 @@ AutoReqProv:  no
 %endif
         --with-sudoers-mode=0400 \
         --with-sudoers-uid=%{l_suid} \
-        --with-sudoers-gid=%{l_muid} \
+        --with-sudoers-gid=%{l_mgid} \
         --with-sendmail=$true \
         --with-ignore-dot \
 %if "%{with_pam}" == "yes"
@@ -115,17 +115,14 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/sudo
     %{l_shtool} subst \
-        -e "s;-m 4111;-m 4511;" \
-        -e "s;-m 0111;-m 0511;" \
+        -e "s;-M 4111;-M 4511;" \
+        -e "s;-M 0111;-M 0511;" \
+        -e "s;-[OG] [^ ]*;;g" \
         Makefile
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/sudo \
-        install_uid=%{l_suid} \
-        install_gid=%{l_sgid} \
-        sudoers_uid=%{l_muid} \
-        sudoers_gid=%{l_mgid}
+        sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/sudo
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
