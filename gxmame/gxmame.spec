@@ -34,16 +34,17 @@ Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      0.34b
-Release:      20041006
+Release:      20041106
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gxmame/gxmame-%{version}.tar.gz
+Patch0:       gxmame.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, xmame >= 0.74.1
+PreReq:       OpenPKG, openpkg >= 20040130, xmame >= 0.87
 BuildPreReq:  X11, gtk2
 PreReq:       X11, gtk2
 AutoReq:      no
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
