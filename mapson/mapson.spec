@@ -34,10 +34,14 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      3.0
-Release:      20040622
+Release:      20040630
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
+Source1:      setenv.h
+Source2:      setenv.c
+Source3:      unsetenv.h
+Source4:      unsetenv.c
 Patch0:       mapson.patch
 
 #   build information
@@ -63,6 +67,11 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    mkdir libsetenv libunsetenv
+    cp -f %{SOURCE setenv.c} libsetenv/
+    cp -f %{SOURCE setenv.h} libsetenv/
+    cp -f %{SOURCE unsetenv.c} libunsetenv/
+    cp -f %{SOURCE unsetenv.h} libunsetenv/
 
 %build
     CC="%{l_cc}" \
