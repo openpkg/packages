@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      Apache Software License
-Version:      1.5.2
-Release:      20030309
+Version:      1.5.3
+Release:      20030409
 
 #   list of sources
 Source0:      http://www.apache.org/dist/ant/binaries/apache-ant-%{version}-bin.tar.bz2
