@@ -26,7 +26,7 @@
 #   package information
 Name:         editline
 Summary:      Line Editing Library
-URL:          http://www.editline.org/
+URL:          http://http.us.debian.org/debian/pool/main/e/editline/
 Vendor:       Rich Salz
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      1.12
-Release:      20040207
+Release:      20041011
 
 #   list of sources
 Source0:      http://http.us.debian.org/debian/pool/main/e/editline/editline_%{version}.orig.tar.gz
