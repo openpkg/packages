@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      GPL
-Version:      4.0.2
-Release:      20020206
+Version:      4.0.3
+Release:      20020620
 
 #   list of sources
 Source0:      http://www.pdflib.com/pdflib/download/pdflib-%{version}.tar.gz
