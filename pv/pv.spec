@@ -33,10 +33,11 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      0.6.4
-Release:      20040116
+Release:      20040124
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pipeviewer/pv-%{version}.tar.gz
+Patch0:       pv.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
