@@ -158,6 +158,7 @@
 #   override package signature verification details
 %_signature              gpg
 %_gpg_path               %{l_prefix}/etc/rpm
+%_gpg_name               The OpenPKG Project <openpkg@openpkg.org>
 
 #   the default repository list
 %l_repo_cache            %{l_root_rpm}/PKG/
@@ -165,8 +166,8 @@
 %l_repo_1                -
 %l_repo_2                -
 %l_repo_3                -
-%l_repo_4                http://www.openpkg.org/pkg/
-%l_repo_5                ftp://ftp.openpkg.org/current/
+%l_repo_4                ftp://ftp.openpkg.org/current/SRC/
+%l_repo_5                -
 %l_repo_6                -
 %l_repo_7                -
 %l_repo_8                -
