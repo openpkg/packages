@@ -489,6 +489,8 @@ Provides:     OpenPKG
         echo 'ac_cv_path_GMSGFMT=${ac_cv_path_GMSGFMT=no}'
         echo "ac_cv_path_MKDIR=%{l_prefix}/lib/openpkg/shtool mkdir -f -p -m 755}"
         echo "ac_cv_path___MKDIR=%{l_prefix}/lib/openpkg/shtool mkdir -f -p -m 755}"
+        echo "ac_cv_path___PYTHON=true"
+        echo "ac_cv_path___DOXYGEN=true"
       ) >config.cache
       case `sh ./config.guess` in
           *-*-linux* ) nlsopt="--disable-nls" ;;
@@ -505,6 +507,8 @@ Provides:     OpenPKG
           --disable-shared \
           --disable-db1 \
           --with-glob \
+          --without-python \
+          --without-apidocs \
           $nlsopt
       ${l_make} \
           EXTRA_LIBS="-L$br/db-%{V_db}/build_unix -ldbXXX -L$br/zlib-%{V_zlib} -lz -L$br/bzip2-%{V_bzip2} -lbz2"
