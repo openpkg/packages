@@ -1,7 +1,7 @@
 Index: lib/getline.c
 --- lib/getline.c.orig	2003-08-26 11:11:17.000000000 +0200
 +++ lib/getline.c	2003-10-23 22:19:20.000000000 +0200
-@@ -18,6 +18,7 @@
+@@ -23,6 +23,7 @@
  
  #include <limits.h>
  #include <errno.h>
@@ -9,14 +9,3 @@ Index: lib/getline.c
  
  /* Read up to (and including) a '\n' from STREAM into *LINEPTR
     (and null-terminate it). *LINEPTR is a pointer returned from malloc (or
-Index: configure
---- configure.orig	2004-07-06 09:19:36 +0200
-+++ configure	2004-07-07 16:53:15 +0200
-@@ -3548,6 +3549,7 @@
- }
- # Loop through the user's path and test for each of PROGNAME-LIST
- as_save_IFS=$IFS; IFS=$PATH_SEPARATOR
-+  ac_max=0
- for as_dir in $PATH
- do
-   IFS=$as_save_IFS
