@@ -28,13 +28,10 @@
 %define       V_convert_asn1             0.18
 %define       V_convert_ber              1.3101
 %define       V_convert_ebcdic           0.06
-%define       V_convert_scalar           0.1e
+%define       V_convert_scalar           1.01
 %define       V_convert_units            0.43
 %define       V_convert_uulib            1.03
 %define       V_convert_tnef             0.17
-
-#   FIXME: thl: tarball directory structure does not match tarball name
-%define       V_src_3_FIXME              Convert-Scalar-0.1
 
 #   package information
 Name:         perl-conv
@@ -47,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040422
+Release:      20040424
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
@@ -126,11 +123,11 @@ AutoReqProv:  no
 
 %install
     %{l_prefix}/bin/perl-openpkg prepare
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{V_src_3_FIXME}  configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE4}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE3} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE4} configure build install
 
     ( cd Convert-UUlib-%{V_convert_uulib}
       echo "ac_cv_header_malloc_h=no" >uulib/config.cache
