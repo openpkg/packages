@@ -1,0 +1,15 @@
+--- Input/mpg123/fileinfo.c.orig	Thu Jan 30 09:30:08 2003
++++ Input/mpg123/fileinfo.c	Thu Jan 30 09:30:23 2003
+@@ -130,9 +130,9 @@
+ 	va_list args;
+ 	gchar tempstr[MAX_STR_LEN];
+ 
+-	va_start(args, str);
+-	g_vsnprintf(tempstr, MAX_STR_LEN, str, args);
+-	va_end(args);
++	//va_start(args, str);
++	//g_vsnprintf(tempstr, MAX_STR_LEN, str, args);
++	//va_end(args);
+ 
+ 	gtk_label_set_text(GTK_LABEL(label), tempstr);
+ }
