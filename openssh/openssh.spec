@@ -47,7 +47,7 @@ Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD
 Version:      3.4p1
-Release:      20020626
+Release:      20020627
 
 #   list of sources
 Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -237,7 +237,8 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/openssh/*'
+        '%config %{l_prefix}/etc/openssh/*' \
+        '%dir %attr(700,root,root) %{l_prefix}/var/openssh'
 
 %files -f files
 
