@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
-Version:      2.5.12
-Release:      20020904
+Version:      2.5.13
+Release:      20021022
 
 #   list of sources
 Source0:      http://www.mhonarc.org/tar/MHonArc%{version}.tar.bz2
