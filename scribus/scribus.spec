@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      1.1.4
-Release:      20040209
+Version:      1.1.5
+Release:      20040227
 
 #   package options
 %option       with_python  no
@@ -77,6 +77,15 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;$(prefix);$(DESTDIR)$(prefix);' \
+        scribus/Makefile.in \
+        scribus/dicts/Makefile.in \
+        scribus/icons/Makefile.in \
+        scribus/libpdf/Makefile.in \
+        scribus/libpostscript/Makefile.in \
+        scribus/profiles/Makefile.in \
+        scribus/qm/Makefile.in
     %{l_shtool} subst \
         -e 's; ! -f $libstdcpp;;g' \
         configure
