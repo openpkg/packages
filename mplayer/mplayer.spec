@@ -128,7 +128,7 @@ AutoReqProv:  no
         ;;
     esac
 
-    %{l_make} %{l_mflags -O} ARCH_LIB="$ARCH_LIB"
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
