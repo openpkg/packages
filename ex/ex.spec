@@ -25,7 +25,7 @@
 #   package information
 Name:         ex
 Summary:      Exception Handling Library
-URL:          http://www.ossp.org/pkg/ex/
+URL:          http://www.ossp.org/pkg/lib/ex/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
