@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        FTP
 License:      GPL
-Version:      0.11.2
-Release:      20020206
+Version:      0.12
+Release:      20020918
 
 #   list of sources
 Source0:      http://ftp.giga.or.at/pub/nih/cftp/cftp-%{version}.tar.gz
