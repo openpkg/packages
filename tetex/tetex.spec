@@ -25,8 +25,8 @@
 
 #   package versions
 %define       V_base    2.0
-%define       V_src     2.0
-%define       V_texmf   2.0
+%define       V_src     2.0.1
+%define       V_texmf   2.0.1
 
 #   package information
 Name:         tetex
@@ -38,14 +38,14 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20030203
+Release:      20030216
 
 #   package options
 %option       with_x11  no
 
 #   list of sources
-Source0:      ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-src-%{V_src}.tar.gz
-Source1:      ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-texmf-%{V_texmf}.tar.gz
+Source0:      ftp://cam.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-src-%{V_src}.tar.gz
+Source1:      ftp://cam.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-texmf-%{V_texmf}.tar.gz
 Source2:      http://www.tei-c.org.uk/Software/passivetex/passivetex.zip
 Source3:      ftp://ftp.tex.ac.uk/tex-archive/macros/xmltex/base.zip
 
