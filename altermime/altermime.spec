@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      0.3.4
-Release:      20040310
+Version:      0.3.5
+Release:      20040918
 
 #   list of sources
 Source0:      http://www.pldaniels.com/altermime/altermime-%{version}.tar.gz
