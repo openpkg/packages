@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      LGPL
-Version:      1.1.44
-Release:      20031031
+Version:      1.1.90
+Release:      20031115
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/libgcrypt-%{version}.tar.gz
