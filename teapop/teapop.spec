@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      0.3.7
-Release:      20030723
+Release:      20030819
 
 #   package options
 %option       with_fsl yes
@@ -120,7 +120,8 @@ Conflicts:    qpopper
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.teapop' \
-        '%config %attr(0600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/teapop/*'
+        '%config %attr(0600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/teapop/*' \
+        '%dir %attr(0755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/teapop'
 
 %files -f files
 
