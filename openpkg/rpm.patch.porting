@@ -653,3 +653,27 @@ Index: system.h
  # define GETMNTENT_ONE 0
  # define GETMNTENT_TWO 0
  # if HAVE_SYS_MNTCTL_H
++---------------------------------------------------------------------------
+| Drop GCC inline attribute when not compiling with GCC
++---------------------------------------------------------------------------
+Index: system.h
+--- system.h.dist	2003-08-27 10:29:28.000000000 +0200
++++ system.h	2003-08-27 11:19:01.000000000 +0200
+@@ -599,11 +599,16 @@
+ 
+ #if defined(__LCLINT__)
+ #define FILE_RCSID(id)
+-#else
++#elif defined(__GNUC__)
+ #define FILE_RCSID(id) \
+ static inline const char *rcsid(const char *p) { \
+         return rcsid(p = id); \
+ }
++#else
++#define FILE_RCSID(id) \
++static const char *rcsid(const char *p) { \
++        return rcsid(p = id); \
++}
+ #endif
+ 
+ #endif	/* H_SYSTEM */
