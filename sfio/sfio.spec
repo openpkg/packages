@@ -29,11 +29,11 @@ Summary:      Simple/Stream Fast I/O Library
 URL:          http://www.research.att.com/sw/tools/sfio/
 Vendor:       David Korn & Kiem-Phong Vo
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [EVAL]
 Group:        System
 License:      BSD
-Version:      2000
-Release:      20020206
+Version:      2002
+Release:      20020820
 
 #   list of sources
 Source0:      http://www.research.att.com/tmp/reuse/pkg?????????/sfio_%{version}.src.unix_tar.tar
@@ -56,12 +56,11 @@ AutoReqProv:  no
     %setup -q -c -n sfio-%{version}
 
 %build
-    PATH="`pwd`/bin:$PATH"; export PATH
     cd src/lib/sfio
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
-        install_ut
+        install
 
 %install
     rm -rf $RPM_BUILD_ROOT
