@@ -31,7 +31,7 @@
 %define       V_ipc_shareable     0.60
 %define       V_file_tail         0.98
 %define       V_freezethaw        0.43
-%define       V_authen_sasl       2.03
+%define       V_authen_sasl       2.04
 %define       V_archive_zip       1.05
 
 #   package information
@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030505
-Release:      20030505
+Version:      20030520
+Release:      20030520
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
