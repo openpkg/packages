@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.2.0
-Release:      20030723
+Release:      20030729
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
@@ -61,13 +61,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n qt-x11-free-%{version}
-
-    #   tidy up dirty vendor tarball
-    ( cd include
-      for i in qmotifwidget.h qmotif.h qxtwidget.h qmotifdialog.h; do
-          rm -f $i
-      done
-    ) || exit $?
 
 %build
     #   display a warning that this package is a beast
@@ -99,6 +92,7 @@ AutoReqProv:  no
         -datadir %{l_prefix}/share/qt/data \
         -release -static -stl -sm -qt-zlib \
         -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
+        -qt-sql-psql -qt-sql-odbc -qt-sql-mysql \
         -no-nis -no-cups -no-nas-sound -no-xinerama \
         -no-xrender -no-xft -no-tablet -no-xkb \
         -no-thread
@@ -117,6 +111,7 @@ AutoReqProv:  no
         -datadir %{l_prefix}/share/qt/data \
         -release -static -stl -sm -qt-zlib \
         -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
+        -qt-sql-psql -qt-sql-odbc -qt-sql-mysql \
         -no-nis -no-cups -no-nas-sound -no-xinerama \
         -no-xrender -no-xft -no-tablet -no-xkb \
         -thread
