@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20020819
+Release:      20021004
 
 #   list of sources
 Source0:      ftp://sunsite.informatik.rwth-aachen.de/pub/comp/tex/teTeX/1.0/distrib/sources/teTeX-src-%{V_src}.tar.gz
@@ -53,7 +53,7 @@ Source3:      ftp://ftp.tex.ac.uk/tex-archive/macros/xmltex/base.zip
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gzip, infozip, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, infozip, flex, bison
 PreReq:       OpenPKG, openpkg >= 20020206
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
@@ -72,7 +72,7 @@ AutoReqProv:  no
     Rahtz' PassiveTeX (XML-FO rendering engine).
 
     Options:
-    --define 'with_x11  %{with_x11}'
+    --define 'with_x11 %{with_x11}'
 
 %prep
     %setup -q -n teTeX-%{V_base}
