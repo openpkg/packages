@@ -40,13 +40,13 @@ Class:        JUNK
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20040207
+Release:      20041021
 
 #   package options
 %option       with_threads  no
 
 #   list of sources
-Source0:      http://xml.apache.org/dist/xalan-c/Xalan-C_%{V_dist}-src.tar.gz
+Source0:      http://www.apache.org/dist/xml/xalan-c/Xalan-C_%{V_dist}-src.tar.gz
 Patch0:       xalan-c.patch
 
 #   build information
@@ -73,7 +73,7 @@ AutoReqProv:  no
 %track
     prog xalan-c = {
         version   = %{V_dist}
-        url       = http://xml.apache.org/dist/xalan-c/
+        url       = http://www.apache.org/dist/xml/xalan-c/
         regex     = \bXalan-C_(__VER__)-src\.tar\.gz
     }
 
