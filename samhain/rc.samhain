@@ -47,7 +47,7 @@
     rcService samhain active no && exit 0
     samhain_signal TERM
     samhain_wait
-    rm $samhain_pidfile
+    rm -f $samhain_pidfile
 
 %restart -u @l_susr@
     rcService samhain enable yes || exit 0
