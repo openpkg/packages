@@ -24,9 +24,7 @@
 ##
 
 #   package options
-%ifndef       with_pam
-%define       with_pam    no
-%endif
+%option       with_pam    no
 
 #   package information
 Name:         sudo
@@ -38,7 +36,7 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      1.6.6
-Release:      20020916
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz
@@ -46,8 +44,8 @@ Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, MTA
-PreReq:       OpenPKG, openpkg >= 20020206, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20021230, MTA
+PreReq:       OpenPKG, openpkg >= 20021230, MTA
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
@@ -60,8 +58,7 @@ AutoReqProv:  no
     users (or groups of users) the ability to run some (or all) commands
     as root or another user while logging the commands and arguments.
 
-    Options: 
-    --define 'with_pam %{with_pam}'
+    %options
 
 %prep
     %setup -q

@@ -29,9 +29,7 @@
 %define       V_level  1
 
 #   package options
-%ifndef       with_x11
-%define       with_x11 %{l_test -p x11}
-%endif
+%option       with_x11 %{l_test -p x11}
 
 #   package information
 Name:         tcl
@@ -43,7 +41,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20021023
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://ftp.scriptics.com/pub/tcl/tcl%{V_major}_%{V_minor}/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
@@ -52,8 +50,8 @@ Source1:      ftp://ftp.scriptics.com/pub/tcl/tcl%{V_major}_%{V_minor}/tk%{V_maj
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021230
+PreReq:       OpenPKG, openpkg >= 20021230
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -65,8 +63,7 @@ AutoReqProv:  no
     The Tool Command Language (TCL), optionally including the
     popular TCL Widget Toolkit (Tk).
 
-    Options: 
-    --define 'with_x11 %{with_x11}'
+    %options
 
 %prep
     %setup0 -q -c -n tcl-%{V_major}.%{V_minor}.%{V_level}

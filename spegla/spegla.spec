@@ -24,9 +24,7 @@
 ##
 
 #   package options
-%ifndef       with_ipv6
-%define       with_ipv6  no
-%endif
+%option       with_ipv6  no
 
 #   package information
 Name:         spegla
@@ -38,7 +36,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD
 Version:      1.1p4
-Release:      20020619
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://subzero.campus.luth.se/pub/spegla/spegla-%{version}.tar.gz
@@ -51,16 +49,15 @@ Patch1:       http://www.imasy.or.jp/~ume/ipv6/spegla-1.1p4-ipv6-20020129.diff.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021230
+PreReq:       OpenPKG, openpkg >= 20021230
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Spegla is fast mirroring tool for the File Transfer Protocol (FTP).
 
-    Options:
-    --define 'with_ipv6  %{with_ipv6}'
+    %options
 
 %prep
     %setup -q

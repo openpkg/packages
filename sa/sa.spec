@@ -23,9 +23,7 @@
 ##
 
 #   package options
-%ifndef       with_ex
-%define       with_ex  no
-%endif
+%option       with_ex  no
 
 #   package information
 Name:         sa
@@ -37,7 +35,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      MIT/X11-style
 Version:      1.0.2
-Release:      20021216
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/sa/sa-%{version}.tar.gz
@@ -45,8 +43,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/sa/sa-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021230
+PreReq:       OpenPKG, openpkg >= 20021230
 %if "%{with_ex}" == "yes"
 BuildPreReq:  ex
 PreReq:       ex
@@ -62,8 +60,7 @@ AutoReqProv:  no
     (local, IPv4, and IPv6), type abstraction, I/O timeouts, I/O stream
     buffering and convenience I/O functions.
 
-    Options: 
-    --define 'with_ex %{with_ex}'
+    %options
 
 %prep
     %setup -q

@@ -29,9 +29,7 @@
 %define       V_pl  267
 
 #   package options
-%ifndef       with_x11
-%define       with_x11  no
-%endif
+%option       with_x11  no
 
 #   package information
 Name:         vim
@@ -43,7 +41,7 @@ Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20021228
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src1.tar.gz
@@ -124,8 +122,8 @@ Patch267:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.267
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020714
-PreReq:       OpenPKG, openpkg >= 20020714
+BuildPreReq:  OpenPKG, openpkg >= 20021230
+PreReq:       OpenPKG, openpkg >= 20021230
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, gtk
 PreReq:       X11, gtk
@@ -141,8 +139,7 @@ AutoReqProv:  no
     multi windows and buffers, syntax highlighting, com- mand line editing,
     filename completion, on-line help, and visual selection.
 
-    Options:
-    --define 'with_x11 %{with_x11}'
+    %options
 
 %prep
     %setup0 -q -c
