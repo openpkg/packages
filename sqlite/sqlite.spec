@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Database
 License:      PD
-Version:      2.4.11
+Version:      2.4.12
 Release:      20020510
 
 #   list of sources
