@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Archiver
 License:      GPL
 Version:      1.13.25
-Release:      20030114
+Release:      20030409
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz
@@ -84,7 +84,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Communication
 License:      GPL
 Version:      1.06.1
-Release:      20030328
+Release:      20030409
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
@@ -117,8 +117,8 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 /dev/null \
         $RPM_BUILD_ROOT%{l_prefix}/var/uucp/log/uucp.debug
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
-    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* 2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/uucp/*'

@@ -36,7 +36,7 @@ Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20020405
+Release:      20030409
 
 #   list of sources
 Source0:      ftp://ftp.dcs.ed.ac.uk/pub/ajcd/psutils-%{V_real}.tar.gz
@@ -80,7 +80,7 @@ AutoReqProv:  no
         SCRIPTDIR="$RPM_BUILD_ROOT%{l_prefix}/bin" \
         INCLUDEDIR="$RPM_BUILD_ROOT%{l_prefix}/share/psutils" \
         install
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      2.1.12
-Release:      20030408
+Release:      20030409
 
 #   package options
 %option       with_vhost_hack  no
@@ -103,7 +103,7 @@ Provides:     IMAP
 
 %if "%{with_vhost_hack}" == "yes"
     #   allow @ in LMTP mailbox names
-    %{l_patch} -p0 < %{SOURCE vhosthack.patch}
+    %{l_patch} -p0 <%{SOURCE vhosthack.patch}
 %endif
 
 %build

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Shell
 License:      BSD-style
 Version:      4.0.6
-Release:      20020913
+Release:      20030409
 
 #   list of sources
 Source0:      ftp://ftp.zsh.org/pub/zsh/zsh-%{version}.tar.bz2
@@ -75,7 +75,7 @@ AutoReqProv:  no
     done
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/zsh-*
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

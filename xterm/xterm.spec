@@ -39,7 +39,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      X11
 Version:      %{V_whole}
-Release:      20030323
+Release:      20030409
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
@@ -70,7 +70,7 @@ AutoReqProv:  no
     ( cd xterm-%{V_xterm}
       case "%{l_target}" in
           *-solaris* )
-          echo "ac_cv_func_XkbBell=no" > config.cache
+          echo "ac_cv_func_XkbBell=no" >config.cache
           ;;
       esac
       CC="%{l_cc}" \

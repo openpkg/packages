@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
 Version:      %{V_inn}
-Release:      20030408
+Release:      20030409
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/inn/inn-%{V_inn}.tar.gz
@@ -218,8 +218,8 @@ AutoReqProv:  no
     )
 
     #   strip binaries
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*         2> /dev/null || true
-    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/* 2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*         2>/dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/* 2>/dev/null || true
 
     #   determine file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      XV
 Version:      3.10a
-Release:      20030117
+Release:      20030409
 
 #   list of sources
 Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.tar.gz
@@ -71,7 +71,7 @@ AutoReqProv:  no
     %patch1 -p0
     %patch2 -p0
     %patch3 -p1
-    %{l_patch} -p1 < xvpng.diff
+    %{l_patch} -p1 <xvpng.diff
 
     #   use our own gunzip command
     %{l_shtool} subst \
