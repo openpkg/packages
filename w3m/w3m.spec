@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE. 
 ##  
 
-%define       V_real 0.2.3.1
-%define       V_here 0.2.3.1
+%define       V_real 0.2.3.2
+%define       V_here 0.2.3.2
 
 #   package information
 Name:         w3m
