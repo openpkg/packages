@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_sunjava 1_5_0
-%define       V_filesys 1.5.0
-%define       V_openpkg 1.5.0
+%define       V_sunjava 1_5_0_01
+%define       V_filesys 1.5.0_01
+%define       V_openpkg 1.5.0.01
 %define       V_sunsupp 1_5_0
 
 #   package information
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20040930
+Release:      20041223
 
 #   package options
 %option       with_demo     no
@@ -134,6 +134,7 @@ Conflicts:    j2se
     #   unpack vendor distribution
     (   umask 022
         cd $RPM_BUILD_ROOT%{l_prefix}/libexec
+        HOME=$RPM_BUILD_ROOT%{l_prefix}/libexec/j2se15
         case "%{l_platform -t}" in
             i?86-linux2.[2-6]* | i?86-freebsd[45]* )
                 echo "yes" | sh $pkgfile \
