@@ -45,10 +45,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20030324, gcc
 PreReq:       OpenPKG, openpkg >= 20030324
 AutoReq:      no
 AutoReqProv:  no
-#    * nessus-libraries-x.x.tar.gz
-#    * libnasl-x.x.tar.gz
-#    * nessus-core.x.x.tar.gz
-#    * nessus-plugins.x.x.tar.gz libnasl
+
 %description
     Libraries for nessus
 
@@ -72,5 +69,5 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-#    rm -rf $RPM_BUILD_ROOT
+    rm -rf $RPM_BUILD_ROOT
 
