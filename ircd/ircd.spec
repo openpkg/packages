@@ -33,13 +33,14 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD
 Version:      2.10.3p3
-Release:      20020320
+Release:      20030114
 
 #   list of sources
 Source0:      ftp://ftp.irc.org/irc/server/irc%{version}.tgz
 Source1:      rc.ircd
 Source2:      ircd.conf
 Patch0:       irc%{version}.patch
+Patch1:       ircd.freebsd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,8 +58,13 @@ AutoReqProv:  no
     relaying to other server sites.
 
 %prep
-    %setup -q -n irc%{version}
-    %patch -p0
+    %setup0 -q -n irc%{version}
+    %patch0 -p0
+    case "%{l_target}" in
+        *-freebsd* )
+        %patch1 -p1
+        ;;
+    esac
 
 %build
     CC="%{l_cc}" \
