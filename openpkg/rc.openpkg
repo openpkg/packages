@@ -19,12 +19,14 @@
 %info -o
     @l_prefix@/bin/openpkg uuid info
 
-%start
+%start -p0
     rcService openpkg enable yes || exit 0
-    @l_prefix@/bin/openpkg uuid update >/dev/null 2>&1 || true
+    #   update UUID information (in background to not slow down boot sequences)
+    (nohup @l_prefix@/bin/openpkg uuid update </dev/null >/dev/null 2>&1 &) >/dev/null 2>&1
 
-%daily
+%daily -p0
     rcService openpkg enable yes || exit 0
+    #   update UUID information
     @l_prefix@/bin/openpkg uuid update >/dev/null 2>&1 || true
 
 %env -p0
