@@ -34,13 +34,13 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      1.12
-Release:      20040706
+Release:      20040829
 
 #   package options
 %option       with_fsl     yes
 
 #   list of sources
-Source0:      ftp://ftp.cc.umanitoba.ca/src/drac.tar.Z
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/drac/drac-%{version}.tar.Z
 Source1:      rc.drac
 Source2:      fsl.drac
 Source3:      drac.h
@@ -73,11 +73,9 @@ AutoReqProv:  no
 
 %track
     prog drac = {
-        disabled
-        comment   = "unversioned distribution tarball only"
         version   = %{version}
-        url       = ftp://ftp.cc.umanitoba.ca/src/
-        regex     = drac\.tar\.Z
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/drac/
+        regex     = drac-(__VER__)\.tar\.Z
     }
 
 %prep
