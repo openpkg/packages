@@ -133,6 +133,11 @@ for url in "$@"; do
                 url=`echo "$url" | sed -e 's;^whois:;;'`
                 url="http://www.geektools.com/cgi-bin/proxy.cgi?query=$url"
                 ;;
+            jargon:* )
+                #   expand UMEC Jargon File query
+                url=`echo "$url" | sed -e 's;^jargon:;;' | tr ' ' '+'`
+                url="http://www.tf.hut.fi/cgi-bin/jargon?search=$url"
+                ;;
             /* ) 
                 #   expand absolute filename into file URL
                 url="file://$url"
