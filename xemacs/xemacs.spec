@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20030402
+Release:      20030404
 
 #   package options
 %option       with_sumo     yes
@@ -49,7 +49,7 @@ Source1:      ftp://ftp.xemacs.org/pub/xemacs/packages/xemacs-sumo-%{V_sumo}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, ncurses, gtk, jpeg, png, zlib, tiff, db, xpm, make, tar, bzip2
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, ncurses, gtk, jpeg, png, zlib, tiff, db, xpm, make
 PreReq:       OpenPKG, openpkg >= 20030103, X11, ncurses
 AutoReq:      no
 AutoReqProv:  no
