@@ -1,5 +1,5 @@
---- Wx-0.17/Makefile.PL.orig	Sat Aug 23 15:02:46 2003
-+++ Wx-0.17/Makefile.PL	Wed Aug 27 09:58:32 2003
+--- Makefile.PL.orig	Sat Aug 23 15:02:46 2003
++++ Makefile.PL	Wed Aug 27 09:58:32 2003
 @@ -34,9 +34,7 @@
                                     },
                   PMLIBDIRS     => [ 'lib', 'build' ],
