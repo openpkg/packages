@@ -36,6 +36,7 @@
     rcService prngd enable yes || exit 0
     rcService prngd active no  && exit 0
     @l_prefix@/sbin/prngd -k -p $prngd_pidfile -m 660 $prngd_socket
+    rm -f $prngd_socket 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService prngd enable yes || exit 0
