@@ -1,3 +1,12 @@
+NCurses determines the presence of the <stdbool.h> header during its
+own build time but the result is used in a public header <curses.h>.
+It cannot be assumed that the application building against this public
+header <curses.h> also uses the same compiler NCurses was built with.
+Hence the public header <curses.h> has to perform an own in-place check
+for <stdbool.h>. This way NCurses can be build with OpenPKG's GCC 3.x
+while an application could build against the provided <curses.h> with an
+arbitrary C compiler (usually a non-GCC 3.x vendor compiler!).
+
 Index: include/curses.h.in
 --- include/curses.h.in.orig	2004-02-22 09:36:58.000000000 +0100
 +++ include/curses.h.in	2004-02-22 09:37:14.000000000 +0100
@@ -6,7 +15,7 @@ Index: include/curses.h.in
   */
  #ifndef NCURSES_ENABLE_STDBOOL_H
 -#define NCURSES_ENABLE_STDBOOL_H @cf_cv_header_stdbool_h@
-+#if defined(__STDC__) && (__STDC_VERSION__ >= 199901L)
++#if defined(__STDC__) && (__STDC_VERSION__ >= 199901L) && !defined(__osf__)
 +#define NCURSES_ENABLE_STDBOOL_H 1
 +#else
 +#define NCURSES_ENABLE_STDBOOL_H 0
