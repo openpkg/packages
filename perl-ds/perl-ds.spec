@@ -27,7 +27,7 @@
 %define       V_perl            5.8.3
 %define       V_bit_vector      6.3
 %define       V_set_scalar      1.19
-%define       V_io_string       1.04
+%define       V_io_string       1.05
 %define       V_io_stringy      2.109
 %define       V_tie_ixhash      1.21
 
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040329
+Release:      20040401
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
