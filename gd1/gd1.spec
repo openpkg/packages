@@ -22,9 +22,6 @@
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
 ##  SUCH DAMAGE.
 ##
-# FIXME thl error includes malloc/stdlib solution but
-# FIXME thl 1.) is it safe to replace malloc.h with stdlib.h for *every* platform?
-# FIXME thl 2.) is there a specific reason why calc does it in %prep and styx does it in %build?
 
 #   package information
 Name:         gd1
@@ -36,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      GPL
 Version:      1.8.4
-Release:      20020731
+Release:      20030114
 
 #   list of sources
 Source0:      http://www.boutell.com/gd/http/gd-%{version}.tar.gz
@@ -69,6 +66,9 @@ Provides:     GD
     %{l_shtool} subst \
         -e 's;^\(#define DEFAULT_FONTPATH\).*$;\1 "%{l_prefix}/share/fonts/truetype";' \
         gd.h
+    %{l_shtool} subst \
+        -e "s;<malloc.h>;<stdlib.h>;" \
+        *.[ch]
 
 %build
     %{l_make} %{l_mflags} \
