@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      MIT-style
-Version:      0.3.0
-Release:      20050204
+Version:      0.4.0
+Release:      20050309
 
 #   package options
 %option       with_pdf   yes
@@ -102,6 +102,10 @@ AutoReqProv:  no
 %if "%{with_x11}" == "yes"
     CPPFLAGS="$CPPFLAGS -I`%{l_rc} --query x11_incdir`"
     LDFLAGS="$LDFLAGS -L`%{l_rc} --query x11_libdir`"
+%endif
+    export LIBS=""
+%if "%{with_png}" == "yes"
+    LIBS="$LIBS -lpng -lz"
 %endif
     ./configure \
         --prefix=%{l_prefix} \
