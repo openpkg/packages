@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20050206
+Release:      20050301
 
 #   package options
 %option       with_bc                   no
@@ -91,7 +91,7 @@ Release:      20050206
 %undefine     with_gd
 %define       with_gd            yes
 %endif
-%if "%{with_mysql}" == "yes" || "%{with_gd}" == "yes" || "%{with_dom}" == "yes"
+%if "%{with_mysql}" == "yes" || "%{with_gd}" == "yes" || "%{with_pdflib}" == "yes" || "%{with_dom}" == "yes"
 %undefine     with_zlib
 %define       with_zlib          yes
 %endif
@@ -128,8 +128,8 @@ BuildPreReq:  db
 PreReq:       db
 %endif
 %if "%{with_pdflib}" == "yes"
-BuildPreReq:  pdflib
-PreReq:       pdflib
+BuildPreReq:  pdflib, jpeg, png
+PreReq:       pdflib, jpeg, png
 %endif
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
@@ -272,7 +272,7 @@ AutoReqProv:  no
 %if "%{with_gdbm}" == "yes"
     libs="$libs -lndbm -lgdbm"
 %endif
-%if "%{with_gd}" == "yes" && "%{with_pdflib}" != "yes"
+%if "%{with_gd}" == "yes" || "%{with_pdflib}" == "yes"
     libs="$libs -lpng -lz"
 %endif
 %if "%{with_gettext}" == "yes"
@@ -328,10 +328,8 @@ AutoReqProv:  no
 %endif
 %if "%{with_gd}" == "yes"
         --with-gd=%{l_prefix} \
-%if "%{with_pdflib}" != "yes"
         --with-jpeg-dir=%{l_prefix} \
         --with-png-dir=%{l_prefix} \
-%endif
 %endif
 %if "%{with_freetype}" == "yes"
         --enable-gd-imgstrttf \
@@ -355,6 +353,8 @@ AutoReqProv:  no
 %endif
 %if "%{with_pdflib}" == "yes"
         --with-pdflib=%{l_prefix} \
+        --with-jpeg-dir=%{l_prefix} \
+        --with-png-dir=%{l_prefix} \
 %endif
 %if "%{with_ssl}" == "yes" || "%{with_openldap}" == "yes"
         --with-openssl=%{l_prefix} \
