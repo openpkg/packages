@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.3.13
-Release:      20040203
+Release:      20040206
 
 #   list of sources
 Source0:      http://www.xinetd.org/xinetd-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog xinetd = {
-        version   = 2.3.13
+        version   = %{version}
         url       = http://www.xinetd.org/
         regex     = xinetd-(__VER__)\.tar\.gz
     }
