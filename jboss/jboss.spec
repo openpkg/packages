@@ -34,7 +34,10 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      3.2.6
-Release:      20041125
+Release:      20041207
+
+#   package options
+%option       with_compat no
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/jboss/jboss-%{version}-src.tar.bz2
@@ -45,7 +48,7 @@ Source2:      jboss.sh
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 2.0.0, JDK, j2se14 >= 1.4.2, ant >= 1.5
-PreReq:       OpenPKG, openpkg >= 2.0.0, JDK, j2se14 >= 1.4.2
+PreReq:       OpenPKG, openpkg >= 2.0.0, JDK, j2se14 >= 1.4.2, netcat
 AutoReq:      no
 AutoReqProv:  no
 
@@ -77,7 +80,6 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/jboss \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/jboss \
-        $RPM_BUILD_ROOT%{l_prefix}/var/jboss/tmp \
         $RPM_BUILD_ROOT%{l_prefix}/var/jboss/server
 
     #   copy whole hierarchy to libexec
@@ -89,12 +91,14 @@ AutoReqProv:  no
     cp -r \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/jboss/server/default/* \
         $RPM_BUILD_ROOT%{l_prefix}/var/jboss/server/
+%if "%{with_compat}" == "no"
     mv  $RPM_BUILD_ROOT%{l_prefix}/var/jboss/server/conf/* \
         $RPM_BUILD_ROOT%{l_prefix}/etc/jboss/
     rmdir \
         $RPM_BUILD_ROOT%{l_prefix}/var/jboss/server/conf
     ln -s %{l_prefix}/etc/jboss \
         $RPM_BUILD_ROOT%{l_prefix}/var/jboss/server/conf
+%endif
 
     #   install rc script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -107,8 +111,29 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*/*/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*/*/*/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*/*/*/*/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*/*/*/*/*/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*/*/*/*/*/*/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*/*/*/*/*/*/*/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*/*/*/*/*/*/*/*/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*/*/*/*/*/*/*/*/*/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*/*/*/*/*/*/*/*/*/*/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*/*/*/*/*/*/*/*/*/*/*/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*/*/*/*/*/*/*/*/*/*/*/*/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/jboss/*/*/*/*/*/*/*/*/*/*/*/*/*/*' \
+%if "%{with_compat}" == "no"
         '%config %{l_prefix}/etc/jboss/*' \
-        '%config %{l_prefix}/etc/jboss/xmdesc/*'
+        '%config %{l_prefix}/etc/jboss/*/*' \
+%else
+        '%config %{l_prefix}/var/jboss/server/conf/*' \
+        '%config %{l_prefix}/var/jboss/server/conf/*/*' \
+%endif
+        '%config %{l_prefix}/var/jboss/server/deploy/*.xml'
 
 %files -f files
 
@@ -118,11 +143,16 @@ AutoReqProv:  no
 %post
     if [ $1 -eq 1 ]; then
         #   display final hint after initial installation
-        ( echo "JBoss is successfully installed. After starting JBoss with"
+        ( echo "JBoss is successfully installed and configured with its"
+          echo "'default' configuration in"
+          echo "    $RPM_INSTALL_PREFIX/var/jboss/server/"
+          echo "After starting JBoss with"
           echo "    \$ $RPM_INSTALL_PREFIX/etc/rc jboss start"
-          echo "and should connect to its Web interface under"
+          echo "you may connect to its Web management interface under"
           echo "    http://127.0.0.1:8080/web-console"
-          echo "further configure the JBoss application server."
+          echo "in order to further configure the JBoss application server."
+          echo "JBoss configuration files are located in the directory"
+          echo "    $RPM_INSTALL_PREFIX/var/jboss/server/conf/"
         ) | %{l_rpmtool} msg -b -t notice
     fi
 
