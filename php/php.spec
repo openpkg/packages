@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PHP
 Version:      4.3.2
-Release:      20030725
+Release:      20030728
 
 #   package options (analog to apache.spec)
 %option       with_calendar      no
