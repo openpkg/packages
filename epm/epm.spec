@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
-Version:      3.5.1
-Release:      20030305
+Version:      3.6
+Release:      20030326
 
 #   list of sources
 Source0:      ftp://ftp.easysw.com/pub/epm/epm-%{version}-source.tar.bz2
@@ -62,21 +62,26 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --with-docdir=%{l_prefix}/share/epm \
+        --with-software=%{l_prefix}/var/epm/software
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -p -m 0755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/epm \
+        $RPM_BUILD_ROOT%{l_prefix}/var/epm/software
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
-    mv $RPM_BUILD_ROOT%{l_prefix}/share/doc/epm \
-       $RPM_BUILD_ROOT%{l_prefix}/share/epm
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/share/doc
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        datadir=$RPM_BUILD_ROOT%{l_prefix}/share \
+        docdir=$RPM_BUILD_ROOT%{l_prefix}/share/epm
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/epm/[A-Z]*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/cat* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+        '%attr(1777,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/epm/software'
 
 %files -f files
 
