@@ -27,7 +27,7 @@
 
 #   package version
 %define       V_base  0.8.0
-%define       V_snap  20030804
+%define       V_snap  20030805
 
 #   package information
 Name:         pgadmin
@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      Artistic
 Version:      %{V_base}.%{V_snap}
-Release:      20030804
+Release:      20030805
 
 #   list of sources
 Source0:      http://www.pgadmin.org/snapshots/src/pgadmin3-src-%{V_snap}.tar.gz
