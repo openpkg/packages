@@ -27,7 +27,7 @@
 %define       V_digest_sha1        2.02
 %define       V_digest_md2         2.01
 %define       V_digest_md4         1.1
-%define       V_digest_md5         2.20
+%define       V_digest_md5         2.21
 %define       V_digest_hmac        1.01
 %define       V_crypt_ripemd160    0.04
 %define       V_crypt_enigma       1.3
