@@ -37,18 +37,22 @@ Vendor:       Árpád Gereöffy et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Video
-License:      GPL
+License:      GPL and others
 Version:      0.90
 Release:      20030508
+
+#   build options
+%option       with_win32  yes
 
 #   list of sources
 Source0:      ftp://ftp.mplayerhq.hu/MPlayer/releases/MPlayer-%{version}.tar.bz2
 Source1:      ftp://ftp1.mplayerhq.hu/MPlayer/releases/fonts/font-arial-iso-8859-1.tar.bz2
+Source2:      ftp://ftp.mplayerhq.hu/MPlayer/releases/win32codecs.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo
 PreReq:       OpenPKG, openpkg >= 20030103, X11, zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs
 AutoReq:      no
 AutoReqProv:  no
@@ -73,6 +77,12 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --confdir=%{l_prefix}/etc/mplayer/ \
+%if "%{with_win32}" == "yes"
+        --with-win32libdir=%{l_prefix}/libexec/mplayer/win32codecs \
+        --enable-win32 \
+%else
+        --disable-win32 \
+%endif
         --enable-largefiles \
         --enable-streaming \
         --enable-xvid \
@@ -84,10 +94,11 @@ AutoReqProv:  no
         --enable-sdl \
         --enable-x11 \
         --enable-vesa \
+        --enable-liblzo \
         --enable-runtime-cpudetection \
         --with-x11incdir=`%{l_prefix}/etc/rc --query x11_incdir` \
         --with-x11libdir=`%{l_prefix}/etc/rc --query x11_libdir` \
-        --with-extraincdir=%{l_prefix}/include/ \
+        --with-extraincdir=%{l_prefix}/include/:%{l_prefix}/include/lzo \
         --with-extralibdir=%{l_prefix}/lib/ \
         --with-sdl-config=%{l_prefix}/bin/sdl-config \
         --with-freetype-config=%{l_prefix}/bin/freetype-config \
@@ -115,10 +126,8 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         DOCS/mplayer.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    (
-        cd $RPM_BUILD_ROOT%{l_prefix}/man/man1
-        ln -sf mplayer.1 mencoder.1
-    )
+    %{l_shtool} mkln -sf \
+        mplayer.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/mencoder.1
 
     #   install codecs configuration
     %{l_shtool} install -c -m 644 \
@@ -129,8 +138,17 @@ AutoReqProv:  no
     %{l_bzip2} -dc %{SOURCE font-arial-iso-8859-1.tar.bz2} | %{l_tar} -xvf -
     cp -f font-arial-24-iso-8859-1/* $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/font/
 
+%if "%{with_win32}" == "yes"
+    #   install win32 codecs
+    ( %{l_shtool} mkdir -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/libexec/mplayer
+      cd $RPM_BUILD_ROOT%{l_prefix}/libexec/mplayer
+      %{l_bzip2} -dc %{SOURCE win32codecs.tar.bz2} | %{l_tar} -xvf -
+    )
+%endif
+
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+        '%config %{l_prefix}/etc/mplayer/*'
 
 %files -f files
 
