@@ -33,7 +33,7 @@ Distribution: OpenPKG [PRIV]
 Group:        Converter
 License:      Commercial
 Version:      4.2.2.1
-Release:      20020923
+Release:      20021122
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/maintenance/client/v4r2/Linux86/v4221/IP22508_1.tar
@@ -46,8 +46,8 @@ Source5:      rc.tsmc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020416, tar, gzip
-PreReq:       OpenPKG, openpkg >= 20020416
+BuildPreReq:  OpenPKG, openpkg >= 20021120
+PreReq:       OpenPKG, openpkg >= 20021120
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,13 +63,12 @@ AutoReqProv:  no
     #   unpack the corresponding binary only
     case "%{l_target}" in
         *-freebsd* | *-linux* )
-            %{l_prefix}/bin/tar xf %{SOURCE IP22508_1.tar}
+            %{l_tar} xf %{SOURCE IP22508_1.tar}
             %{l_prefix}/bin/rpm2cpio TIVsm-BA.i386.rpm | cpio -idmu
             mv opt/tivoli/tsm/client root
             ;;
         *-solaris* )
-            %{l_prefix}/bin/gzip -d -c %{SOURCE IP22502_1.tar.Z} |\
-            %{l_prefix}/bin/tar xf -
+            %{l_gzip} -d -c %{SOURCE IP22502_1.tar.Z} | %{l_tar} xf -
             pkgtrans `pwd`/TIVsmCba.pkg `pwd` TIVsmCba
             mv TIVsmCba/reloc root
             ;;

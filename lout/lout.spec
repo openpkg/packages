@@ -42,8 +42,8 @@ Source1:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.user.ps.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, zlib, gzip
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021120, zlib
+PreReq:       OpenPKG, openpkg >= 20021120
 AutoReq:      no
 AutoReqProv:  no
 
@@ -95,7 +95,7 @@ AutoReqProv:  no
         %{l_shtool} install -c -m 644 \
             doc/$doc/outfile.ps \
             $RPM_BUILD_ROOT%{l_prefix}/share/lout/doc/$doc.ps
-        %{l_prefix}/bin/gzip -9 \
+        %{l_gzip} -9 \
             $RPM_BUILD_ROOT%{l_prefix}/share/lout/doc/$doc.ps
     done
     %{l_shtool} install -c -m 644 \

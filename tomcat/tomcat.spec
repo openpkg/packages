@@ -32,7 +32,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.2.4
-Release:      20020206
+Release:      20021122
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version}/bin/jakarta-tomcat-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source2:      tomcat.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, tar, patch
-PreReq:       OpenPKG, openpkg >= 20020206, JDK
+BuildPreReq:  OpenPKG, openpkg >= 20021120
+PreReq:       OpenPKG, openpkg >= 20021120, JDK
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,17 +68,16 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/log
 
     #   unpack vendor distribution and relocate to final location
-    %{l_prefix}/bin/tar -cf - --exclude lib/test \
+    %{l_tar} -cf - --exclude lib/test \
         bin/*.sh bin/ant bin/antRun conf lib src webapps |\
     (   umask 022; \
         cd $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/; \
-        %{l_prefix}/bin/tar -xf - )
+        %{l_tar} -xf - )
 
     #   patch vendor distribution
     (   cd $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat
         cat %{SOURCE tomcat.patch} |\
-        sed -e 's;@l_prefix@;%{l_prefix};g' |\
-        %{l_prefix}/bin/patch -p0
+        sed -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0
     )
 
     #   make scripts executable
