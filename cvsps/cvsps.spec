@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      GPL
-Version:      2.0b5
-Release:      20030319
+Version:      2.0b6
+Release:      20030320
 
 #   list of sources
 Source0:      http://www.cobite.com/cvsps/cvsps-%{version}.tar.gz
