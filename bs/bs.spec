@@ -37,10 +37,10 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      GNU
 Version:      %{V_major}%{V_patch}
-Release:      20030328
+Release:      20030406
 
 #   list of sources
-Source0:      http://osdn.dl.sorceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
 Source1:      rc.bs
 Source2:      bsapache.conf
 Source3:      bsapachectl
