@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      LGPL
-Version:      0.8.17
-Release:      20030114
+Version:      0.8.18
+Release:      20030306
 
 #   list of sources
 Source0:      http://dl.sourceforge.net/sourceforge/%{name}/%{name}-%{version}.tar.gz
