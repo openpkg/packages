@@ -27,12 +27,8 @@
 %define       V_mutt      1.4
 
 #   build options
-%ifndef       with_comp
-%define       with_comp   no
-%endif
-%ifndef       with_nntp
-%define       with_nntp   no
-%endif
+%option       with_comp   no
+%option       with_nntp   no
 
 #   package information
 Name:         mutt
@@ -44,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20020826
+Release:      20021230
 
 #   list of sources
 Source0:      ftp://ftp.mutt.org/mutt/mutt-%{V_mutt}i.tar.gz
@@ -56,8 +52,8 @@ Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020222, make, openssl, slang
-PreReq:       OpenPKG, openpkg >= 20020222
+BuildPreReq:  OpenPKG, openpkg >= 20021230, make, openssl, slang
+PreReq:       OpenPKG, openpkg >= 20021230
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,9 +62,7 @@ AutoReqProv:  no
     electronic mail under Unix operating systems, including support for
     color terminals, MIME, and a threaded sorting mode.
 
-    Options:
-    --define 'with_comp  %{with_comp}'
-    --define 'with_nntp  %{with_nntp}'
+    %options -p9
 
 %prep
     %setup -q -n mutt-%{V_mutt}
