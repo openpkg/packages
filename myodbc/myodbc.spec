@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      2.50.39
-Release:      20020301
+Release:      20020822
 
 #   list of sources
 Source0:      http://www.mysql.com/Downloads/MyODBC/MyODBC-%{version}.tar.gz
@@ -55,6 +55,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    LDFLAGS="-lm" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/myodbc \
