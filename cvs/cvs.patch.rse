@@ -575,10 +575,10 @@ diff -u -d -r1.1.1.5 checkin.c
 Index: src/client.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/client.c,v
-retrieving revision 1.1.1.15
-diff -u -d -r1.1.1.15 client.c
---- src/client.c	16 May 2004 00:39:25 -0000	1.1.1.15
-+++ src/client.c	19 May 2004 18:33:37 -0000
+retrieving revision 1.1.1.16
+diff -u -d -r1.1.1.16 client.c
+--- src/client.c	19 May 2004 21:39:47 -0000	1.1.1.16
++++ src/client.c	9 Jun 2004 20:51:01 -0000
 @@ -67,6 +67,9 @@
  int status (int argc, char **argv);
  int tag (int argc, char **argv);
@@ -637,10 +637,10 @@ diff -u -d -r1.1.1.15 client.c
 Index: src/commit.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/commit.c,v
-retrieving revision 1.1.1.16
-diff -u -d -r1.1.1.16 commit.c
---- src/commit.c	11 May 2004 18:22:29 -0000	1.1.1.16
-+++ src/commit.c	19 May 2004 18:33:38 -0000
+retrieving revision 1.1.1.17
+diff -u -d -r1.1.1.17 commit.c
+--- src/commit.c	9 Jun 2004 14:52:37 -0000	1.1.1.17
++++ src/commit.c	9 Jun 2004 20:51:01 -0000
 @@ -298,6 +298,9 @@
      data->type = status;
      data->tag = xstrdup (vers->tag);
@@ -651,7 +651,7 @@ diff -u -d -r1.1.1.16 commit.c
  
      node->type = UPDATE;
      node->delproc = update_delproc;
-@@ -976,7 +979,16 @@
+@@ -981,7 +984,16 @@
  		  xmalloc (sizeof (struct logfile_info)));
  	    li->type = status;
  	    li->tag = xstrdup (vers->tag);
@@ -668,7 +668,7 @@ diff -u -d -r1.1.1.16 commit.c
  	    li->rev_new = NULL;
  	    p->data = li;
  	    (void) addnode (ulist, p);
-@@ -2294,6 +2306,10 @@
+@@ -2299,6 +2311,10 @@
  	free (li->rev_old);
      if (li->rev_new)
  	free (li->rev_new);
@@ -752,10 +752,10 @@ diff -u -d -r1.1.1.9 create_adm.c
 Index: src/cvs.h
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/cvs.h,v
-retrieving revision 1.1.1.15
-diff -u -d -r1.1.1.15 cvs.h
---- src/cvs.h	16 May 2004 00:39:25 -0000	1.1.1.15
-+++ src/cvs.h	19 May 2004 18:33:38 -0000
+retrieving revision 1.1.1.16
+diff -u -d -r1.1.1.16 cvs.h
+--- src/cvs.h	9 Jun 2004 14:52:38 -0000	1.1.1.16
++++ src/cvs.h	9 Jun 2004 20:51:01 -0000
 @@ -7,6 +7,45 @@
   */
  
@@ -802,7 +802,7 @@ diff -u -d -r1.1.1.15 cvs.h
   * basic information used in all source files
   *
   */
-@@ -165,6 +204,33 @@
+@@ -166,6 +205,33 @@
  #define CVSROOTADM_WRITERS	"writers"
  #define CVSROOTADM_PASSWD	"passwd"
  #define CVSROOTADM_CONFIG	"config"
@@ -836,7 +836,7 @@ diff -u -d -r1.1.1.15 cvs.h
  
  #define CVSNULLREPOS		"Emptydir"	/* an empty directory */
  
-@@ -446,6 +512,27 @@
+@@ -449,6 +515,27 @@
  void root_allow_free (void);
  int root_allow_ok (char *);
  
@@ -864,7 +864,7 @@ diff -u -d -r1.1.1.15 cvs.h
  char *previous_rev (RCSNode *rcs, const char *rev);
  char *gca (const char *rev1, const char *rev2);
  void check_numeric (const char *, int, char **);
-@@ -607,6 +694,10 @@
+@@ -612,6 +699,10 @@
  void expand_wild (int argc, char **argv, 
                    int *pargc, char ***pargv);
  
@@ -875,7 +875,7 @@ diff -u -d -r1.1.1.15 cvs.h
  #ifdef SERVER_SUPPORT
  int cvs_casecmp (const char *, const char *);
  #endif
-@@ -855,6 +946,9 @@
+@@ -860,6 +951,9 @@
  				   NULL for add or import */
    char *rev_new;		/* rev number after a commit/modify,
  				   add, or import, NULL for remove */
@@ -885,7 +885,7 @@ diff -u -d -r1.1.1.15 cvs.h
  };
  
  /* Wrappers.  */
-@@ -895,6 +989,13 @@
+@@ -900,6 +994,13 @@
  int unedit (int argc, char **argv);
  int editors (int argc, char **argv);
  int watchers (int argc, char **argv);
@@ -899,7 +899,7 @@ diff -u -d -r1.1.1.15 cvs.h
  int annotate (int argc, char **argv);
  int add (int argc, char **argv);
  int admin (int argc, char **argv);
-@@ -924,8 +1025,11 @@
+@@ -929,8 +1030,11 @@
  int cvsstatus (int argc, char **argv);
  int cvstag (int argc, char **argv);
  int version (int argc, char **argv);
@@ -1431,10 +1431,10 @@ diff -u -d -r1.1.1.7 hash.c
 Index: src/history.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/history.c,v
-retrieving revision 1.1.1.10
-diff -u -d -r1.1.1.10 history.c
---- src/history.c	22 Mar 2004 17:26:45 -0000	1.1.1.10
-+++ src/history.c	14 Apr 2004 17:52:41 -0000
+retrieving revision 1.1.1.11
+diff -u -d -r1.1.1.11 history.c
+--- src/history.c	9 Jun 2004 14:52:38 -0000	1.1.1.11
++++ src/history.c	9 Jun 2004 20:51:01 -0000
 @@ -237,6 +237,9 @@
  static char *tz_name = "+0000";
  
@@ -1445,7 +1445,7 @@ diff -u -d -r1.1.1.10 history.c
  
  /* -r, -t, or -b options, malloc'd.  These are "" if the option in
     question is not specified or is overridden by another option.  The
-@@ -668,6 +671,10 @@
+@@ -671,6 +674,10 @@
  
      if (histfile)
  	fname = xstrdup (histfile);
@@ -1456,7 +1456,7 @@ diff -u -d -r1.1.1.10 history.c
      else
      {
  	fname = xmalloc (strlen (current_parsed_root->directory) + sizeof (CVSROOTADM)
-@@ -717,10 +724,18 @@
+@@ -720,10 +727,18 @@
  	return;
      if ( strchr(logHistory, type) == NULL )	
  	return;
@@ -2030,10 +2030,10 @@ diff -u -d -r1.1.1.10 logmsg.c
 Index: src/main.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/main.c,v
-retrieving revision 1.1.1.14
-diff -u -d -r1.1.1.14 main.c
---- src/main.c	16 May 2004 00:39:26 -0000	1.1.1.14
-+++ src/main.c	4 Jun 2004 19:07:16 -0000
+retrieving revision 1.1.1.15
+diff -u -d -r1.1.1.15 main.c
+--- src/main.c	29 May 2004 04:49:51 -0000	1.1.1.15
++++ src/main.c	9 Jun 2004 20:51:02 -0000
 @@ -54,6 +54,11 @@
  
  mode_t cvsumask = UMASK_DFLT;
@@ -3524,10 +3524,10 @@ diff -u -d -r1.1.1.13 root.c
 Index: src/sanity.sh
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/sanity.sh,v
-retrieving revision 1.1.1.15
-diff -u -d -r1.1.1.15 sanity.sh
---- src/sanity.sh	16 May 2004 00:39:26 -0000	1.1.1.15
-+++ src/sanity.sh	19 May 2004 18:33:42 -0000
+retrieving revision 1.1.1.16
+diff -u -d -r1.1.1.16 sanity.sh
+--- src/sanity.sh	9 Jun 2004 14:52:38 -0000	1.1.1.16
++++ src/sanity.sh	9 Jun 2004 20:51:07 -0000
 @@ -391,6 +391,7 @@
  # "debugger"
  #set -x
@@ -3536,7 +3536,7 @@ diff -u -d -r1.1.1.15 sanity.sh
  echo 'This test should produce no other output than this message, and a final "OK".'
  echo '(Note that the test can take an hour or more to run and periodically stops'
  echo 'for as long as one minute.  Do not assume there is a problem just because'
-@@ -10846,10 +10847,12 @@
+@@ -10887,10 +10888,12 @@
  	  ############################################################
  	  # Check out the whole repository
  	  mkdir 1; cd 1
@@ -3550,7 +3550,7 @@ diff -u -d -r1.1.1.15 sanity.sh
  U CVSROOT/loginfo
  U CVSROOT/modules
  U CVSROOT/notify
-@@ -10867,10 +10870,12 @@
+@@ -10908,10 +10911,12 @@
  	  ############################################################
  	  # Check out CVSROOT
  	  mkdir 1; cd 1
@@ -3564,7 +3564,7 @@ diff -u -d -r1.1.1.15 sanity.sh
  U CVSROOT/loginfo
  U CVSROOT/modules
  U CVSROOT/notify
-@@ -10891,10 +10896,12 @@
+@@ -10932,10 +10937,12 @@
  	  mkdir 1; cd 1
  	  dotest modules-3 "${testcvs} -q co somedir" ''
  	  cd somedir
@@ -3578,7 +3578,7 @@ diff -u -d -r1.1.1.15 sanity.sh
  U CVSROOT/loginfo
  U CVSROOT/modules
  U CVSROOT/notify
-@@ -22061,7 +22068,7 @@
+@@ -22110,7 +22117,7 @@
  add a line on trunk after trunktag"
  	  # But diff thinks that HEAD is "br1".  Case (b) from cvs.texinfo.
  	  # Probably people are relying on it.
@@ -3590,10 +3590,10 @@ diff -u -d -r1.1.1.15 sanity.sh
 Index: src/server.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/server.c,v
-retrieving revision 1.1.1.16
-diff -u -d -r1.1.1.16 server.c
---- src/server.c	18 May 2004 14:21:53 -0000	1.1.1.16
-+++ src/server.c	4 Jun 2004 19:01:35 -0000
+retrieving revision 1.1.1.17
+diff -u -d -r1.1.1.17 server.c
+--- src/server.c	9 Jun 2004 14:52:39 -0000	1.1.1.17
++++ src/server.c	9 Jun 2004 20:51:08 -0000
 @@ -112,6 +112,16 @@
  
  # endif /* AUTH_SERVER_SUPPORT */
@@ -3635,7 +3635,7 @@ diff -u -d -r1.1.1.16 server.c
      if (status == 0)
      {
  	if (!outside_root (repos))
-@@ -3958,6 +3978,17 @@
+@@ -4014,6 +4034,17 @@
  }
  
  /* See server.h for description.  */
@@ -3653,7 +3653,7 @@ diff -u -d -r1.1.1.16 server.c
  
  void
  server_modtime (struct file_info *finfo, Vers_TS *vers_ts)
-@@ -4704,6 +4735,9 @@
+@@ -4760,6 +4791,9 @@
    REQ_LINE("expand-modules", serve_expand_modules, 0),
    REQ_LINE("ci", serve_ci, RQ_ESSENTIAL),
    REQ_LINE("co", serve_co, RQ_ESSENTIAL),
@@ -3663,7 +3663,7 @@ diff -u -d -r1.1.1.16 server.c
    REQ_LINE("update", serve_update, RQ_ESSENTIAL),
    REQ_LINE("diff", serve_diff, 0),
    REQ_LINE("log", serve_log, 0),
-@@ -5403,8 +5437,13 @@
+@@ -5459,8 +5493,13 @@
      {
  	char *env;
  
@@ -3677,7 +3677,7 @@ diff -u -d -r1.1.1.16 server.c
  	(void) putenv (env);
  
  	env = xmalloc (sizeof "USER=" + strlen (username));
-@@ -5940,6 +5979,10 @@
+@@ -5996,6 +6035,10 @@
  	|| !strip_trailing_newlines (password))
  	error (1, 0, "Maximum line length exceeded during authentication.");
  
@@ -3688,7 +3688,7 @@ diff -u -d -r1.1.1.16 server.c
      /* ... and make sure the protocol ends on the right foot. */
      /* See above comment about error handling.  */
      getnline( &tmp, &tmp_allocated, PATH_MAX, stdin );
-@@ -6669,3 +6712,519 @@
+@@ -6745,3 +6788,519 @@
  	    cvs_output (text, 0);
      }
  }
@@ -4211,11 +4211,11 @@ diff -u -d -r1.1.1.16 server.c
 Index: src/subr.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/subr.c,v
-retrieving revision 1.1.1.13
-diff -u -d -r1.1.1.13 subr.c
---- src/subr.c	13 May 2004 14:11:22 -0000	1.1.1.13
-+++ src/subr.c	19 May 2004 18:33:43 -0000
-@@ -235,6 +235,22 @@
+retrieving revision 1.1.1.14
+diff -u -d -r1.1.1.14 subr.c
+--- src/subr.c	9 Jun 2004 14:52:39 -0000	1.1.1.14
++++ src/subr.c	9 Jun 2004 20:51:08 -0000
+@@ -250,6 +250,22 @@
      uid_t uid;
  #endif
  
@@ -4238,7 +4238,7 @@ diff -u -d -r1.1.1.13 subr.c
      /* If there is a CVS username, return it.  */
  #ifdef AUTH_SERVER_SUPPORT
      if (CVS_Username != NULL)
-@@ -763,6 +779,73 @@
+@@ -778,6 +794,73 @@
      return backup_name;
  }
  
