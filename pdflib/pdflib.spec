@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      PDFlib
-Version:      5.0.1
-Release:      20030611
+Version:      5.0.2
+Release:      20030918
 
 #   list of sources
 Source0:      http://www.pdflib.com/products/pdflib/download/PDFlib-Lite-%{version}-Unix-src.tar.gz
@@ -75,7 +75,8 @@ AutoReqProv:  no
         libs/pdflib/Makefile
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        INSTALL="%{l_shtool} install -c"
     %{l_shtool} subst \
         -e 's;installed=no;installed=yes;' \
         -e 's;libdir=.*;libdir="%{l_prefix}/lib";' \
