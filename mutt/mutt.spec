@@ -44,7 +44,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20020819
+Release:      20020823
 
 #   list of sources
 Source0:      ftp://ftp.mutt.org/pub/mutt/mutt-%{V_mutt}i.tar.gz
@@ -81,6 +81,8 @@ AutoReqProv:  no
 
 %build
     #   configure for particular platform
+    echo 'am_cv_func_iconv=no' >config.cache
+    echo 'ac_cv_header_iconv_h=no' >>config.cache
     options=''
     case "%{l_target}" in
         *-freebsd* ) options="--enable-flock --disable-fcntl" ;;
@@ -89,6 +91,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="-DICONV_CONST=const" \
     ./configure \
+        --cache-file=config.cache \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mutt \
         --with-docdir=%{l_prefix}/share/mutt \
