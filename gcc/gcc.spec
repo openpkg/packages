@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_major 3.1
-%define       V_short 3.1
-%define       V_long  3.1
+%define       V_major 3.1.1
+%define       V_short 3.1.1
+%define       V_long  3.1.1
 
 #   package options
 %ifndef       with_cxx
@@ -46,7 +46,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
 Version:      %{V_short}
-Release:      20020628
+Release:      20020727
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_long}/gcc-%{V_long}.tar.bz2
