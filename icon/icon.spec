@@ -37,10 +37,11 @@ Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
 Version:      %{V_here}
-Release:      20030417
+Release:      20030728
 
 #   list of sources
 Source0:      ftp://ftp.cs.arizona.edu/icon/packages/unix/icon.v%{V_real}src.tgz
+Patch0:       icon.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,12 +60,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n icon.v%{V_real}src
+    %patch -p0
 
 %build
     case "%{l_target}" in
-        *-freebsd* ) name="freebsd" ;;
-        *-linux*   ) name="linux"   ;;
-        *-solaris* ) name="sun_gcc" ;;
+        *-freebsd*      ) name="freebsd"       ;;
+        *-linux*        ) name="linux"         ;;
+        ix86-solaris*   ) name="intel_solaris" ;;
+        sparc*-solaris* ) name="sun_gcc"       ;;
         * ) echo "platform %{l_target} not supported" 1>&2; exit 1 ;;
     esac
     %{l_make} %{l_mflags} Configure name=$name
