@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20041006
+Release:      20050315
 
 #   package options
 %option       with_xforms no
@@ -98,9 +98,6 @@ AutoReqProv:  no
         -e 's;\([ \t]*\)PC[ \t]*,;\1LYX_PC,;g' \
         -e 's;\([ \t]*\)SP[ \t]*,;\1LYX_SP,;g' \
         src/lyxlength.h
-    %{l_shtool} subst \
-        -e 's;\(test -f xfonts/PSres.upr.*\);\1 || true;g' \
-        lib/Makefile.in
 
 %build
     x11_bin=`%{l_rc} --query x11_bindir`
