@@ -72,7 +72,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT \
-        DOCUMENT_DIR=$RPM_BUILD_ROOT%{l_prefix}/share/cdk
+        DOCUMENT_DIR=$RPM_BUILD_ROOT%{l_prefix}/share/cdk \
+        || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/cdk
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
