@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
-Version:      1.0.0
-Release:      20020613
+Version:      1.0.1
+Release:      20020615
 
 #   list of sources
 Source0:      http://spruce.sourceforge.net/gmime/sources/gmime-%{version}.tar.gz
