@@ -29,7 +29,7 @@
 
 #   package information
 Name:         pgp2
-Summary:      Preety Good Privacy
+Summary:      Prety Good Privacy
 URL:          http://www.pgpi.org/
 Vendor:       Philip Zimmerman
 Packager:     The OpenPKG Project
