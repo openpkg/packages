@@ -46,6 +46,7 @@ Release:      20040723
 
 #   list of sources
 Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{V_real}.tar.gz
+Source1:      rc.freeradius
 Patch0:       freeradius.patch
 
 #   build information
@@ -136,6 +137,12 @@ AutoReqProv:  no
         -e 's;^#user = nobody;user = %{l_rusr};' \
         -e 's;^#group = nobody;group = %{l_rgrp};' \
         $RPM_BUILD_ROOT%{l_prefix}/etc/freeradius/radiusd.conf
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.freeradius} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
