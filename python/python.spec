@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      2.2.3
-Release:      20030714
+Release:      20030716
 
 #   list of sources
 Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tgz
@@ -60,6 +60,7 @@ AutoReqProv:  no
     %setup -q -n Python-%{version}
     %{l_shtool} subst \
         -e 's;-O3;-O2;g' \
+        -e 's;\(SunOS.*case \)\$CC\( in\);\1gcc\2;' \
         configure
     %{l_shtool} subst \
         -e 's;/usr/local;%{l_prefix};g' \
@@ -85,7 +86,7 @@ AutoReqProv:  no
     CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
