@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20030129
+Release:      20030411
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tripwire/tripwire-%{V_vendor}.tar.gz
@@ -114,9 +114,9 @@ AutoReqProv:  no
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/tripwire
     %{l_shtool} mkdir -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/man/man4 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/man/man5 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/man/man8
+        $RPM_BUILD_ROOT%{l_prefix}/man/man4 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man5 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/tripwire
 
@@ -131,12 +131,12 @@ AutoReqProv:  no
         policy/policyguide.txt \
         $RPM_BUILD_ROOT%{l_prefix}/etc/tripwire/policyguide
     %{l_shtool} install -c -m 644 \
-            -e 's;@l_prefix@;%{l_prefix};g' \
-            %{SOURCE tw.cfg} \
-            $RPM_BUILD_ROOT%{l_prefix}/etc/tripwire
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE tw.cfg} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/tripwire/
     for f in man/man[458]/*.[458]; do
         %{l_shtool} install -c -m 644 \
-            $f $RPM_BUILD_ROOT%{l_prefix}/share/$f
+            $f $RPM_BUILD_ROOT%{l_prefix}/$f
     done
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
