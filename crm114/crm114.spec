@@ -24,9 +24,9 @@
 ##
 
 #   package version
-%define       V_dist 20040328
-%define       V_opkg 20040328
-%define       V_name BlameStPatrick
+%define       V_dist 20040419
+%define       V_opkg 20040419
+%define       V_name BlameEasterBunny
 
 #   package information
 Name:         crm114
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040403
+Release:      20040420
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}-%{V_name}.src.tar.gz
@@ -78,7 +78,7 @@ AutoReqProv:  no
         -e 's;-static;;' \
         Makefile
     %{l_make} %{l_mflags} \
-        CC="%{l_cc}" CFLAGS="%{l_cflags -O} -I. %{l_cppflags}"
+        CC="%{l_cc}" CFLAGS="%{l_cflags -O} -I. %{l_cppflags}" LIBS="-lm"
     cat INTRO.txt QUICKREF.txt FAQ.txt >crm114.1
 
 %install
