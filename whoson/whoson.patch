@@ -1,3 +1,4 @@
+Index: Makefile.in
 --- Makefile.in.dist	Tue Apr 15 14:50:22 2003
 +++ Makefile.in	Tue Apr 15 14:50:58 2003
 @@ -698,10 +698,10 @@
@@ -25,6 +26,7 @@
  			sleep(1);
  			return 0;
  		} else if (child < 0) {
+Index: whoson.conf
 --- whoson.conf.dist	Tue Apr 15 15:16:43 2003
 +++ whoson.conf	Tue Apr 15 16:51:52 2003
 @@ -13,13 +13,13 @@
@@ -88,3 +90,16 @@
 +	cachesize=100000		    # max. number of entries to keep
  
  # end of config
+Index: WHOSON/Makefile.PL.in
+--- WHOSON/Makefile.PL.in.orig	2004-05-08 23:49:45.000000000 +0200
++++ WHOSON/Makefile.PL.in	2004-05-08 23:51:41.000000000 +0200
+@@ -6,7 +6,7 @@
+ WriteMakefile(
+     'NAME'	=> 'WHOSON',
+     'VERSION_FROM' => 'WHOSON.pm',
+-    'LIBS'	=> ['-L@libdir@ -lwhoson'],
++    'LIBS'	=> ['-L../.libs -lwhoson'],
+     'DEFINE'	=> '',
+-    'INC'	=> '-I@includedir@',
++    'INC'	=> '-I..',
+ );

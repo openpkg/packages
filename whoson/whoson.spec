@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      2.03
-Release:      20040403
+Release:      20040508
 
 #   package options
 %option       with_fsl  yes
@@ -82,7 +82,6 @@ AutoReqProv:  no
 %build
     %{l_shtool} subst %{l_value -s -a} \
         whoson.conf
-
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -94,13 +93,16 @@ AutoReqProv:  no
         --enable-static \
         --disable-shared
     %{l_make} %{l_mflags}
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d WHOSON configure build
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
 
 %if "%{with_perl}" == "yes"
-    %{l_prefix}/bin/perl-openpkg prepare
-    %{l_prefix}/bin/perl-openpkg -d WHOSON configure build install
+    %{l_prefix}/bin/perl-openpkg -d WHOSON install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
 %else
     >perl-openpkg-files
