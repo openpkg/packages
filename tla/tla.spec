@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      GPL
 Version:      1.1
-Release:      20031216
+Release:      20040124
 
 #   list of sources
 Source0:      http://regexps.srparish.net/src/tla/tla-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://regexps.srparish.net/src/tla/tla-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, diffutils, patch, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030103, diffutils, patch
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,7 +67,10 @@ AutoReqProv:  no
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ../configure \
-        --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --with-gnu-diff=%{l_prefix}/bin/diff \
+          --with-gnu-diff3=%{l_prefix}/bin/diff3 \
+          --with-gnu-patch=%{l_prefix}/bin/patch
       %{l_make} %{l_mflags}
     ) || exit $?
 
