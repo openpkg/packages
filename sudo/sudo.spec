@@ -34,7 +34,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      1.6.7p5
-Release:      20040207
+Release:      20040722
 
 #   package options
 %option       with_fsl    yes
@@ -96,7 +96,7 @@ AutoReqProv:  no
         --with-logging=file \
 %endif
         --with-sudoers-mode=0400 \
-        --with-sudoers-uid=0 \
+        --with-sudoers-uid=%{l_suid} \
         --with-sudoers-gid=%{l_muid} \
         --with-sendmail=$true \
         --with-ignore-dot \
@@ -122,10 +122,10 @@ AutoReqProv:  no
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
         sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/sudo \
-        install_uid=`%{l_shtool} echo -e %u` \
-        install_gid=`%{l_shtool} echo -e %g` \
-        sudoers_uid=`%{l_shtool} echo -e %u` \
-        sudoers_gid=`%{l_shtool} echo -e %g`
+        install_uid=%{l_suid} \
+        install_gid=%{l_sgid} \
+        sudoers_uid=%{l_muid} \
+        sudoers_gid=%{l_mgid}
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
