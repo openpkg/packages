@@ -1,0 +1,2253 @@
+$DGB = {
+  'uucp-1.06.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'openssl-0.9.6b-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'make'
+  ],
+  'txt2man-1.4.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'bash',
+    'gawk'
+  ],
+  'ssmtp-2.39.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make'
+  ],
+  'grep-2.4.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'fileutils-4.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'prngd-0.9.23-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gcc'
+  ],
+  'imagemagick-5.4.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'tin-1.5.9-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'ncurses',
+    'make'
+  ],
+  'petidomo-4.0b1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'bison',
+    'flex'
+  ],
+  'patch-2.5.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'db-3.3.11-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'emacs-21.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'amd-6.0.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'flex'
+  ],
+  'wget-1.7.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'shiela-0.9.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'shtool-1.5.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'libpcap-0.6.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'bison',
+    'flex'
+  ],
+  'curl-7.9.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'openssl'
+  ],
+  'glimpse-4.13.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'less-358-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'ncurses'
+  ],
+  'autogen-5.2.11-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'guile',
+    'texinfo'
+  ],
+  'groff-1.17.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'xterm-1.59-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'smtpfeed-1.16-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'gcc-3.0.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make'
+  ],
+  'cpio-2.4.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'txt2pdf-5.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'zlib-1.1.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'sgml-1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'iozone-3.67-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gcc',
+    'make'
+  ],
+  'tiff-3.5.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'm4-1.4o-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make',
+    'perl'
+  ],
+  'orbit-0.5.12-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'glib',
+    'make',
+    'bison',
+    'flex',
+    'gettext'
+  ],
+  'heise-2.1.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'infozip'
+  ],
+  'gtk-1.2.10-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'glib'
+  ],
+  'scanssh-1.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'openssl',
+    'libpcap'
+  ],
+  'rrdtool-1.0.33-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'recode-3.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mm-1.1.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'libiconv-1.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'gzip-1.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'cftp-0.11.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'openssh-3.0.1p1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011107.0',
+    'perl',
+    'openssl',
+    'zlib',
+    'pcre'
+  ],
+  'imlib-1.9.10-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gtk'
+  ],
+  'gnupg-1.0.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'siege-2.09-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'openssl'
+  ],
+  'strace-4.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'ncurses-5.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'patch'
+  ],
+  'iselect-1.2.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'slang'
+  ],
+  'textutils-2.0.14-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'qpopper-4.0.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'MTA',
+    'openssl'
+  ],
+  'procmail-3.22-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'a2ps-4.13-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'psutils'
+  ],
+  'dhcpd-3.0.1rc4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'zebra-0.92a-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'tetex-1.0.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make',
+    'gzip',
+    'infozip'
+  ],
+  'tcl-8.3.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'perl-ssl-1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'openssl'
+  ],
+  'nmap-2.54b29-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'pgp-6.5.8-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'whois-4.5.8-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'libtool-1.4.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'guile-1.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'bc-1.06-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'cvs-1.11.0.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'patch'
+  ],
+  'findutils-4.1.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'flawfinder-0.19-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'file-3.37-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'figlet-2.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'rfc-3.2.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'make-3.79.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'lftp-2.4.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make',
+    'gcc'
+  ],
+  'texinfo-4.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'whatmask-1.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gcc',
+    'make'
+  ],
+  'stunnel-3.21c-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'openssl'
+  ],
+  'imapd-2.0.16-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'sasl',
+    'db',
+    'openssl',
+    'make'
+  ],
+  'proftpd-1.2.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mozilla-0.9.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make',
+    'gcc',
+    'glib',
+    'gtk',
+    'orbit'
+  ],
+  'mng-1.0.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'zlib',
+    'jpeg'
+  ],
+  'kermit-7.1.199-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'delegate-7.5.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mirror-2.9-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'magicpoint-1.09a-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'flex',
+    'bison',
+    'make'
+  ],
+  'mutt-1.3.23.1i-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make',
+    'openssl',
+    'slang',
+    'libiconv'
+  ],
+  'sudo-1.6.3p7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'vim-6.0.92-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'perl-gd-1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'gd'
+  ],
+  'ircii-20010612-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'jpeg-6b-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'nano-1.0.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'slang'
+  ],
+  'mkisofs-1.13-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make'
+  ],
+  'rc-1.6c4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'bash-2.05a-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'jitterbug-1.6.2.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'zlib'
+  ],
+  'graphviz-1.7.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'freetype',
+    'png',
+    'jpeg'
+  ],
+  'suck-4.3.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'slang-1.4.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'binutils-2.11.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make'
+  ],
+  'links-0.96-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'openssl'
+  ],
+  'axyftp-0.5.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gtk'
+  ],
+  'sgmlfmt-1.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'inn-2.3.2.20011114-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make',
+    'perl',
+    'db',
+    'openssl'
+  ],
+  'sharutils-4.2.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'its4-1.1.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gcc'
+  ],
+  'str-0.9.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'cvsweb-1.112.1.82-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'samba-2.2.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'openssl'
+  ],
+  'libxslt-1.0.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make',
+    'libxml'
+  ],
+  'dmalloc-4.8.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'qt-2.3.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'jpeg',
+    'png',
+    'zlib'
+  ],
+  'freetype-2.0.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'pureftpd-1.0.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'analog-5.03-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make'
+  ],
+  'termutils-2.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'xmake-1.05-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'portsentry-1.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'pth-1.4.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'lmtp2nntp-1.1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mtools-3.9.8-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'texinfo'
+  ],
+  'gimp-1.2.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make',
+    'libiconv',
+    'gtk',
+    'tiff',
+    'jpeg'
+  ],
+  'txt2regex-0.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'ntp-4.1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'w3m-0.2.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'ncurses',
+    'openssl',
+    'make'
+  ],
+  'rsync-2.4.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'python-2.2b2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'shellutils-2.0.11-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'libxml-2.4.10-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make',
+    'zlib',
+    'libiconv'
+  ],
+  'fetchmail-5.9.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'openssl',
+    'make',
+    'flex'
+  ],
+  'logsurfer-1.5a-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'ncftp-3.0.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'boxes-1.0.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gcc',
+    'make'
+  ],
+  'ispell-3.2.06-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'bison'
+  ],
+  'xdelta-1.1.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'glib'
+  ],
+  'png-1.2.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'zlib'
+  ],
+  'docbook-4.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'infozip',
+    'sgml'
+  ],
+  'c2man-2.0.42-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'flex',
+    'bison'
+  ],
+  'gettext-0.10.40-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make'
+  ],
+  'htdig-3.2.0b3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'grepmail-4.60-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'ruby-1.6.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'openldap-2.0.18-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'openssl',
+    'db'
+  ],
+  'bison-1.30-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make'
+  ],
+  'netcat-1.10-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'diffutils-2.7.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'texinfo'
+  ],
+  'rcs-5.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'diffutils'
+  ],
+  'postfix-20010228.8-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl >= 5.6.1-10',
+    'db',
+    'pcre'
+  ],
+  'limo-0.3.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'sitecopy-0.10.15-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'openssl',
+    'make'
+  ],
+  'lsof-4.58-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'autoconf-2.52-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'm4'
+  ],
+  'ircd-2.10.3p3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'zlib'
+  ],
+  'nntpcache-2.3.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'zsh-4.0.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'par-1.52-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'sfio-1999.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'openpkg-0.9-20011107.0' => undef,
+  'instant-1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'snmp-4.2.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'openssl',
+    'zlib',
+    'db'
+  ],
+  'uudeview-0.5.13-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'sed-3.02.80-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'html2latex-1.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'openjade-1.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gcc2',
+    'perl'
+  ],
+  'gawk-3.1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'myodbc-2.50.37-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'mysql',
+    'unixodbc'
+  ],
+  'gated-3.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'flex',
+    'bison'
+  ],
+  'units-1.74-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'sasl-1.5.27-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'db',
+    'openssl'
+  ],
+  'mc-4.5.55-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'glib',
+    'ncurses'
+  ],
+  'ghostscript-6.50-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'gup-0.5.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'lynx-2.8.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'slang',
+    'zlib',
+    'openssl'
+  ],
+  'apache-1.3.22-20011121.0' => [
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'automake-1.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'hexer-0.1.4c-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'zope-2.4.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'unixodbc-2.0.8-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make',
+    'gcc'
+  ],
+  'mysql-3.23.44-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gcc'
+  ],
+  'tcpdump-3.6.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'libpcap',
+    'openssl'
+  ],
+  'epm-3.2.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'bzip2-1.0.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'lrzsz-0.12.20-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mpg123-0.59r-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'exim-3.33-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'gzip',
+    'openssl',
+    'db',
+    'tar'
+  ],
+  'psutils-1.17-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'calc-2.11.4t2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make'
+  ],
+  'php-4.0.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'tar-1.13.25-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'xmame-0.55.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gcc',
+    'make',
+    'zlib'
+  ],
+  'pcre-3.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make'
+  ],
+  'mpack-1.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'ups-3.36-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'flex'
+  ],
+  'pdksh-5.2.14-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mailgrep-0.5.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'wml-2.0.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'screen-3.9.10-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'dcron-2.3.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'perl-5.6.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gcc',
+    'gzip'
+  ],
+  'antiword-0.32-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'openpkg-0.9-20011121.0' => undef,
+  'skey-1.1.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'make'
+  ],
+  'pinfo-0.6.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'lame-3.89-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'infozip-2.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'nail-9.27-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'MTA'
+  ],
+  'flex-20011101-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'bison'
+  ],
+  'minicom-1.83.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gettext',
+    'lrzsz'
+  ],
+  'majordomo-1.94.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'gcc'
+  ],
+  'tcsh-6.11-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'bind-8.2.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'indent-2.2.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mkgallery-1.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'sendmail-8.11.6-20011121.0' => [
+    'openpkg >= 0.9-24',
+    'm4',
+    'make',
+    'db',
+    'openssl',
+    'sfio',
+    'patch'
+  ],
+  'squid-2.4.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'gd-2.0.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'png',
+    'zlib',
+    'jpeg',
+    'freetype'
+  ],
+  'apg-2.0.0a3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'glib-1.2.10-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ]
+};
+$DGI = {
+  'uucp-1.06.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'openssl-0.9.6b-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'txt2man-1.4.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'bash',
+    'gawk'
+  ],
+  'ssmtp-2.39.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'grep-2.4.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'fileutils-4.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'prngd-0.9.23-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'imagemagick-5.4.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'tin-1.5.9-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'ncurses'
+  ],
+  'petidomo-4.0b1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'MTA'
+  ],
+  'patch-2.5.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'db-3.3.11-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'emacs-21.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'amd-6.0.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'wget-1.7.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'shiela-0.9.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'shtool-1.5.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'libpcap-0.6.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'curl-7.9.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'glimpse-4.13.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'less-358-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'ncurses'
+  ],
+  'autogen-5.2.11-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'guile'
+  ],
+  'groff-1.17.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'xterm-1.59-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'smtpfeed-1.16-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'gcc-3.0.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'cpio-2.4.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'txt2pdf-5.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'zlib-1.1.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'sgml-1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'iozone-3.67-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'tiff-3.5.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'm4-1.4o-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'orbit-0.5.12-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'glib'
+  ],
+  'heise-2.1.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'gtk-1.2.10-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'glib'
+  ],
+  'scanssh-1.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'rrdtool-1.0.33-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'recode-3.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mm-1.1.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'libiconv-1.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'gzip-1.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'cftp-0.11.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'openssh-3.0.1p1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011107.0'
+  ],
+  'imlib-1.9.10-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gtk'
+  ],
+  'gnupg-1.0.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'siege-2.09-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'strace-4.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'ncurses-5.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'iselect-1.2.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'textutils-2.0.14-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'qpopper-4.0.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'MTA',
+    'openssl'
+  ],
+  'procmail-3.22-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'a2ps-4.13-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'psutils'
+  ],
+  'dhcpd-3.0.1rc4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'zebra-0.92a-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'tetex-1.0.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'tcl-8.3.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'perl-ssl-1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'openssl'
+  ],
+  'nmap-2.54b29-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'pgp-6.5.8-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'whois-4.5.8-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'libtool-1.4.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'guile-1.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'bc-1.06-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'cvs-1.11.0.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'patch'
+  ],
+  'findutils-4.1.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'flawfinder-0.19-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'python'
+  ],
+  'file-3.37-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'figlet-2.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'rfc-3.2.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'make-3.79.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'lftp-2.4.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'texinfo-4.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'whatmask-1.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'stunnel-3.21c-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'imapd-2.0.16-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'sasl',
+    'db',
+    'openssl'
+  ],
+  'proftpd-1.2.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mozilla-0.9.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'make',
+    'gcc',
+    'glib',
+    'gtk',
+    'orbit'
+  ],
+  'mng-1.0.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'zlib',
+    'jpeg'
+  ],
+  'kermit-7.1.199-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'delegate-7.5.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mirror-2.9-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'magicpoint-1.09a-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mutt-1.3.23.1i-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'sudo-1.6.3p7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'vim-6.0.92-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'perl-gd-1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'gd'
+  ],
+  'ircii-20010612-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'jpeg-6b-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'nano-1.0.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mkisofs-1.13-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'rc-1.6c4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'bash-2.05a-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'jitterbug-1.6.2.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'MTA',
+    'apache',
+    'gzip'
+  ],
+  'graphviz-1.7.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'freetype',
+    'png',
+    'jpeg'
+  ],
+  'suck-4.3.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'slang-1.4.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'binutils-2.11.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'links-0.96-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'axyftp-0.5.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'gtk'
+  ],
+  'sgmlfmt-1.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'sgml',
+    'openjade',
+    'instant',
+    'groff'
+  ],
+  'inn-2.3.2.20011114-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'MTA'
+  ],
+  'sharutils-4.2.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'its4-1.1.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'str-0.9.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'cvsweb-1.112.1.82-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'rcs',
+    'perl',
+    'cvs',
+    'gzip',
+    'tar',
+    'infozip'
+  ],
+  'samba-2.2.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'libxslt-1.0.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'libxml'
+  ],
+  'dmalloc-4.8.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'qt-2.3.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'freetype-2.0.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'pureftpd-1.0.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'analog-5.03-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'termutils-2.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'xmake-1.05-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'portsentry-1.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'pth-1.4.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'lmtp2nntp-1.1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mtools-3.9.8-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'gimp-1.2.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'libiconv',
+    'gtk',
+    'tiff',
+    'jpeg'
+  ],
+  'txt2regex-0.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'bash'
+  ],
+  'ntp-4.1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'w3m-0.2.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'ncurses'
+  ],
+  'rsync-2.4.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'rsync-usr'
+  ],
+  'python-2.2b2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'shellutils-2.0.11-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'libxml-2.4.10-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'zlib',
+    'libiconv'
+  ],
+  'fetchmail-5.9.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'logsurfer-1.5a-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'ncftp-3.0.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'boxes-1.0.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'ispell-3.2.06-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'xdelta-1.1.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'glib'
+  ],
+  'png-1.2.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'zlib'
+  ],
+  'docbook-4.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'sgml'
+  ],
+  'c2man-2.0.42-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'gettext-0.10.40-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'htdig-3.2.0b3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'grepmail-4.60-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'ruby-1.6.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'openldap-2.0.18-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'bison-1.30-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'netcat-1.10-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'diffutils-2.7.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'rcs-5.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'diffutils'
+  ],
+  'postfix-20010228.8-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl >= 5.6.1-10'
+  ],
+  'limo-0.3.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'sitecopy-0.10.15-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'lsof-4.58-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'autoconf-2.52-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'm4'
+  ],
+  'ircd-2.10.3p3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'nntpcache-2.3.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'zsh-4.0.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'par-1.52-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'sfio-1999.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'openpkg-0.9-20011107.0' => undef,
+  'instant-1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'openjade'
+  ],
+  'snmp-4.2.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'uudeview-0.5.13-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'sed-3.02.80-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'html2latex-1.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'openjade-1.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'gawk-3.1.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'myodbc-2.50.37-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'gated-3.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'units-1.74-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'sasl-1.5.27-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mc-4.5.55-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'ghostscript-6.50-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'gup-0.5.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'MTA',
+    'inn'
+  ],
+  'lynx-2.8.4-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'apache-1.3.22-20011121.0' => [
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'automake-1.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'hexer-0.1.4c-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'zope-2.4.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'unixodbc-2.0.8-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mysql-3.23.44-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'tcpdump-3.6.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'epm-3.2.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'bzip2-1.0.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'lrzsz-0.12.20-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mpg123-0.59r-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'exim-3.33-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'gzip'
+  ],
+  'psutils-1.17-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'calc-2.11.4t2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'php-4.0.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'tar-1.13.25-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'xmame-0.55.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'pcre-3.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mpack-1.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'ups-3.36-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'pdksh-5.2.14-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mailgrep-0.5.0-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'wml-2.0.7-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl'
+  ],
+  'screen-3.9.10-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'dcron-2.3.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'MTA',
+    'vim'
+  ],
+  'perl-5.6.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'antiword-0.32-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'openpkg-0.9-20011121.0' => undef,
+  'skey-1.1.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'pinfo-0.6.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'lame-3.89-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'infozip-2.3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'nail-9.27-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'MTA'
+  ],
+  'flex-20011101-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'minicom-1.83.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'lrzsz'
+  ],
+  'majordomo-1.94.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'perl',
+    'bash'
+  ],
+  'tcsh-6.11-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'bind-8.2.5-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'indent-2.2.6-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'mkgallery-1.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'bash',
+    'imagemagick'
+  ],
+  'sendmail-8.11.6-20011121.0' => [
+    'openpkg >= 0.9-24',
+    'm4',
+    'make',
+    'perl',
+    'procmail'
+  ],
+  'squid-2.4.2-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'gd-2.0.1-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0',
+    'png',
+    'zlib',
+    'jpeg',
+    'freetype'
+  ],
+  'apg-2.0.0a3-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ],
+  'glib-1.2.10-20011121.0' => [
+    'OpenPKG',
+    'openpkg >= 0.9-20011025.0'
+  ]
+};
+$PGV = {
+  'openpgp' => [
+    'gnupg'
+  ],
+  'MTA' => [
+    'exim',
+    'postfix',
+    'sendmail',
+    'ssmtp'
+  ],
+  'OpenPKG' => [
+    'openpkg',
+    'openpkg'
+  ]
+};
+$PMV = {
+  'orbit' => '0.5.12-20011121.0',
+  'petidomo' => '4.0b1-20011121.0',
+  'ruby' => '1.6.5-20011121.0',
+  'ncurses' => '5.2-20011121.0',
+  'qt' => '2.3.1-20011121.0',
+  'png' => '1.2.0-20011121.0',
+  'bc' => '1.06-20011121.0',
+  'openjade' => '1.3-20011121.0',
+  'jpeg' => '6b-20011121.0',
+  'emacs' => '21.1-20011121.0',
+  'portsentry' => '1.1-20011121.0',
+  'txt2pdf' => '5.2-20011121.0',
+  'kermit' => '7.1.199-20011121.0',
+  'siege' => '2.09-20011121.0',
+  'postfix' => '20010228.8-20011121.0',
+  'imagemagick' => '5.4.1-20011121.0',
+  'limo' => '0.3.2-20011121.0',
+  'amd' => '6.0.7-20011121.0',
+  'slang' => '1.4.4-20011121.0',
+  'rc' => '1.6c4-20011121.0',
+  'mpg123' => '0.59r-20011121.0',
+  'bison' => '1.30-20011121.0',
+  'make' => '3.79.1-20011121.0',
+  'netcat' => '1.10-20011121.0',
+  'openssh' => '3.0.1p1-20011121.0',
+  'gnupg' => '1.0.6-20011121.0',
+  'docbook' => '4.1-20011121.0',
+  'flawfinder' => '0.19-20011121.0',
+  'apache' => '1.3.22-20011121.0',
+  'openssl' => '0.9.6b-20011121.0',
+  'gettext' => '0.10.40-20011121.0',
+  'pgp' => '6.5.8-20011121.0',
+  'rcs' => '5.7-20011121.0',
+  'tiff' => '3.5.6-20011121.0',
+  'iselect' => '1.2.0-20011121.0',
+  'pureftpd' => '1.0.1-20011121.0',
+  'magicpoint' => '1.09a-20011121.0',
+  'mpack' => '1.5-20011121.0',
+  'txt2regex' => '0.6-20011121.0',
+  'gimp' => '1.2.2-20011121.0',
+  'fetchmail' => '5.9.5-20011121.0',
+  'xterm' => '1.59-20011121.0',
+  'ircii' => '20010612-20011121.0',
+  'perl-ssl' => '1.0-20011121.0',
+  'sgml' => '1.0-20011121.0',
+  'perl' => '5.6.1-20011121.0',
+  'openldap' => '2.0.18-20011121.0',
+  'zsh' => '4.0.4-20011121.0',
+  'lftp' => '2.4.6-20011121.0',
+  'guile' => '1.4-20011121.0',
+  'w3m' => '0.2.1-20011121.0',
+  'prngd' => '0.9.23-20011121.0',
+  'ncftp' => '3.0.4-20011121.0',
+  'skey' => '1.1.5-20011121.0',
+  'uucp' => '1.06.1-20011121.0',
+  'tcpdump' => '3.6.2-20011121.0',
+  'zope' => '2.4.2-20011121.0',
+  'm4' => '1.4o-20011121.0',
+  'mng' => '1.0.3-20011121.0',
+  'nail' => '9.27-20011121.0',
+  'its4' => '1.1.1-20011121.0',
+  'inn' => '2.3.2.20011114-20011121.0',
+  'db' => '3.3.11-20011121.0',
+  'php' => '4.0.6-20011121.0',
+  'mkgallery' => '1.1-20011121.0',
+  'shellutils' => '2.0.11-20011121.0',
+  'lynx' => '2.8.4-20011121.0',
+  'graphviz' => '1.7.7-20011121.0',
+  'nmap' => '2.54b29-20011121.0',
+  'minicom' => '1.83.1-20011121.0',
+  'gcc' => '3.0.2-20011121.0',
+  'rsync' => '2.4.6-20011121.0',
+  'lmtp2nntp' => '1.1.0-20011121.0',
+  'grepmail' => '4.60-20011121.0',
+  'tcsh' => '6.11-20011121.0',
+  'ntp' => '4.1.0-20011121.0',
+  'analog' => '5.03-20011121.0',
+  'openpkg' => '0.9-20011121.0',
+  'a2ps' => '4.13-20011121.0',
+  'curl' => '7.9.1-20011121.0',
+  'smtpfeed' => '1.16-20011121.0',
+  'mirror' => '2.9-20011121.0',
+  'libpcap' => '0.6.2-20011121.0',
+  'bind' => '8.2.5-20011121.0',
+  'glib' => '1.2.10-20011121.0',
+  'links' => '0.96-20011121.0',
+  'boxes' => '1.0.1-20011121.0',
+  'par' => '1.52-20011121.0',
+  'samba' => '2.2.2-20011121.0',
+  'squid' => '2.4.2-20011121.0',
+  'tar' => '1.13.25-20011121.0',
+  'majordomo' => '1.94.5-20011121.0',
+  'antiword' => '0.32-20011121.0',
+  'ispell' => '3.2.06-20011121.0',
+  'mutt' => '1.3.23.1i-20011121.0',
+  'binutils' => '2.11.2-20011121.0',
+  'gawk' => '3.1.0-20011121.0',
+  'tin' => '1.5.9-20011121.0',
+  'perl-gd' => '1.0-20011121.0',
+  'grep' => '2.4.2-20011121.0',
+  'mc' => '4.5.55-20011121.0',
+  'sfio' => '1999.4-20011121.0',
+  'c2man' => '2.0.42-20011121.0',
+  'glimpse' => '4.13.1-20011121.0',
+  'findutils' => '4.1.7-20011121.0',
+  'sasl' => '1.5.27-20011121.0',
+  'calc' => '2.11.4t2-20011121.0',
+  'suck' => '4.3.0-20011121.0',
+  'shiela' => '0.9.1-20011121.0',
+  'automake' => '1.5-20011121.0',
+  'apg' => '2.0.0a3-20011121.0',
+  'logsurfer' => '1.5a-20011121.0',
+  'mm' => '1.1.3-20011121.0',
+  'ghostscript' => '6.50-20011121.0',
+  'rfc' => '3.2.2-20011121.0',
+  'screen' => '3.9.10-20011121.0',
+  'instant' => '1.0-20011121.0',
+  'python' => '2.2b2-20011121.0',
+  'epm' => '3.2.1-20011121.0',
+  'freetype' => '2.0.5-20011121.0',
+  'gated' => '3.6-20011121.0',
+  'gtk' => '1.2.10-20011121.0',
+  'whois' => '4.5.8-20011121.0',
+  'imlib' => '1.9.10-20011121.0',
+  'heise' => '2.1.7-20011121.0',
+  'flex' => '20011101-20011121.0',
+  'jitterbug' => '1.6.2.2-20011121.0',
+  'zlib' => '1.1.3-20011121.0',
+  'fileutils' => '4.1-20011121.0',
+  'recode' => '3.6-20011121.0',
+  'nntpcache' => '2.3.3-20011121.0',
+  'xmake' => '1.05-20011121.0',
+  'textutils' => '2.0.14-20011121.0',
+  'dcron' => '2.3.3-20011121.0',
+  'ssmtp' => '2.39.1-20011121.0',
+  'ups' => '3.36-20011121.0',
+  'str' => '0.9.6-20011121.0',
+  'shtool' => '1.5.4-20011121.0',
+  'sudo' => '1.6.3p7-20011121.0',
+  'sed' => '3.02.80-20011121.0',
+  'axyftp' => '0.5.1-20011121.0',
+  'hexer' => '0.1.4c-20011121.0',
+  'mtools' => '3.9.8-20011121.0',
+  'sharutils' => '4.2.1-20011121.0',
+  'autoconf' => '2.52-20011121.0',
+  'whatmask' => '1.1-20011121.0',
+  'file' => '3.37-20011121.0',
+  'indent' => '2.2.6-20011121.0',
+  'tcl' => '8.3.4-20011121.0',
+  'html2latex' => '1.1-20011121.0',
+  'termutils' => '2.0-20011121.0',
+  'stunnel' => '3.21c-20011121.0',
+  'tetex' => '1.0.7-20011121.0',
+  'pcre' => '3.5-20011121.0',
+  'diffutils' => '2.7.2-20011121.0',
+  'gd' => '2.0.1-20011121.0',
+  'imapd' => '2.0.16-20011121.0',
+  'gup' => '0.5.7-20011121.0',
+  'sendmail' => '8.11.6-20011121.0',
+  'uudeview' => '0.5.13-20011121.0',
+  'wml' => '2.0.7-20011121.0',
+  'sitecopy' => '0.10.15-20011121.0',
+  'htdig' => '3.2.0b3-20011121.0',
+  'units' => '1.74-20011121.0',
+  'exim' => '3.33-20011121.0',
+  'zebra' => '0.92a-20011121.0',
+  'psutils' => '1.17-20011121.0',
+  'libtool' => '1.4.2-20011121.0',
+  'wget' => '1.7.1-20011121.0',
+  'sgmlfmt' => '1.7-20011121.0',
+  'pdksh' => '5.2.14-20011121.0',
+  'unixodbc' => '2.0.8-20011121.0',
+  'pinfo' => '0.6.3-20011121.0',
+  'mkisofs' => '1.13-20011121.0',
+  'texinfo' => '4.0-20011121.0',
+  'infozip' => '2.3-20011121.0',
+  'strace' => '4.4-20011121.0',
+  'dhcpd' => '3.0.1rc4-20011121.0',
+  'pth' => '1.4.0-20011121.0',
+  'cvs' => '1.11.0.1-20011121.0',
+  'cftp' => '0.11.1-20011121.0',
+  'patch' => '2.5.4-20011121.0',
+  'mailgrep' => '0.5.0-20011121.0',
+  'autogen' => '5.2.11-20011121.0',
+  'groff' => '1.17.2-20011121.0',
+  'lsof' => '4.58-20011121.0',
+  'less' => '358-20011121.0',
+  'xmame' => '0.55.2-20011121.0',
+  'delegate' => '7.5.0-20011121.0',
+  'dmalloc' => '4.8.2-20011121.0',
+  'xdelta' => '1.1.3-20011121.0',
+  'ircd' => '2.10.3p3-20011121.0',
+  'libxslt' => '1.0.7-20011121.0',
+  'lrzsz' => '0.12.20-20011121.0',
+  'rrdtool' => '1.0.33-20011121.0',
+  'qpopper' => '4.0.3-20011121.0',
+  'bzip2' => '1.0.1-20011121.0',
+  'libxml' => '2.4.10-20011121.0',
+  'cvsweb' => '1.112.1.82-20011121.0',
+  'cpio' => '2.4.2-20011121.0',
+  'vim' => '6.0.92-20011121.0',
+  'nano' => '1.0.6-20011121.0',
+  'txt2man' => '1.4.3-20011121.0',
+  'scanssh' => '1.6-20011121.0',
+  'iozone' => '3.67-20011121.0',
+  'libiconv' => '1.7-20011121.0',
+  'mysql' => '3.23.44-20011121.0',
+  'procmail' => '3.22-20011121.0',
+  'mozilla' => '0.9.5-20011121.0',
+  'gzip' => '1.3-20011121.0',
+  'figlet' => '2.2-20011121.0',
+  'snmp' => '4.2.1-20011121.0',
+  'bash' => '2.05a-20011121.0',
+  'myodbc' => '2.50.37-20011121.0',
+  'proftpd' => '1.2.4-20011121.0',
+  'lame' => '3.89-20011121.0'
+};
+1;
