@@ -157,7 +157,7 @@ sub conditional ($$) {
 my($RPM,$CURL,$PROG);
 
 $RPM = $opt_R || $env{''}->{'R'} || '@l_prefix@/bin/rpm';
-$RPM = (`which $RPM` =~ m{^(/.*)})[0];
+$RPM = (`which $RPM` =~ m{^(/.*)})[0] if ($RPM !~ m|^/|);
 die "FATAL: cannot locate rpm in path\n" unless $RPM =~ m{^/};
 
 # augment command line parameters
