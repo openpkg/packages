@@ -26,20 +26,20 @@
 #   package information
 Name:         ondir
 Summary:      Execute Commands On Directory Change
-URL:          http://ondir.sourceforge.net/
+URL:          http://swapoff.org/OnDir
 Vendor:       Alec Thomas
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
 Version:      0.2.2
-Release:      20031223
+Release:      20040201
 
 #   package options
 %option       with_localrc  no
 
 #   list of sources
-Source0:      http://ondir.sourceforge.net/?%{version}/ondir-%{version}.tar.gz
+Source0:      http://swapoff.org/files/ondir/ondir-%{version}.tar.gz
 Source1:      ondir.conf
 
 #   build information

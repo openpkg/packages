@@ -1,5 +1,6 @@
---- man/texinfo2man.c.orig	Thu Jan 17 20:28:51 2002
-+++ man/texinfo2man.c	Mon Jan 13 14:00:29 2003
+Index: man/texinfo2man.c
+--- man/texinfo2man.c.orig	2002-01-17 20:28:51.000000000 +0100
++++ man/texinfo2man.c	2004-02-01 09:59:30.000000000 +0100
 @@ -1,5 +1,5 @@
  #include <stdio.h>
 -#include <malloc.h>
@@ -7,3 +8,27 @@
  #include <string.h>
  #include <ctype.h>
  
+Index: src/globs.c
+--- src/globs.c.orig	2002-03-15 08:48:45.000000000 +0100
++++ src/globs.c	2004-02-01 10:04:14.000000000 +0100
+@@ -19,9 +19,6 @@
+ #include "indent.h"
+ #include "globs.h"
+ 
+-#ifdef HAVE_MALLOC_H
+-#include <malloc.h>
+-#endif
+ #include <stdlib.h>
+ #include <errno.h>
+ 
+Index: src/wildexp.c
+--- src/wildexp.c.orig	2002-02-26 21:38:27.000000000 +0100
++++ src/wildexp.c	2004-02-01 10:04:37.000000000 +0100
+@@ -24,7 +24,6 @@
+ #include <string.h>
+ #include <stdlib.h>
+ #include <direct.h>
+-#include <malloc.h>
+ #include <ctype.h>
+ 
+ #include "sys.h"

@@ -26,14 +26,14 @@
 #   package information
 Name:         indent
 Summary:      C/C++ Source Code Re-Formatting
-URL:          http://home.hccnet.nl/d.ingamells/beautify.html
+URL:          http://www.gnu.org/software/indent/indent.html
 Vendor:       UCB, FSF et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
-Version:      2.2.8a
-Release:      20030731
+Version:      2.2.9
+Release:      20040201
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz
@@ -69,7 +69,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --disable-nls
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
