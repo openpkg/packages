@@ -49,9 +49,9 @@ AutoReqProv:  no
 
 %description
     The GNU Scientific Library (GSL) is a numerical library for C and
-    The C++ programmers. library provides a wide range of mathematical
-    The routines such as random number generators, special functions and
-    The least-squares fitting. There are over 1000 functions in total.
+    C++ programmers. The library provides a wide range of mathematical
+    routines such as random number generators, special functions and
+    least-squares fitting. There are over 1000 functions in total.
 
     The complete range of subject areas covered by the library
     includes, Complex Numbers, Roots of Polynomials, Special Functions,
