@@ -29,11 +29,11 @@ Summary:      Tom Lord's Arch revision control system
 URL:          http://regexps.srparish.net/www/
 Vendor:       Tom Lord
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      GPL
 Version:      1.1pre8
-Release:      20031024
+Release:      20031031
 
 #   list of sources
 Source0:      http://regexps.srparish.net/src/tla/tla-%{version}.tar.gz

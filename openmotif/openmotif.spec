@@ -33,11 +33,11 @@ Summary:      Open Motif Toolkit
 URL:          http://www.openmotif.org/
 Vendor:       The Open Group, et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      Open Group Public License
 Version:      %{V_long}
-Release:      20031024
+Release:      20031031
 
 #   list of sources
 Source0:      ftp://ftp.uk.linux.org/pub/linux/openmotif/%{V_short}/src/openMotif-%{V_long}.tar.gz
