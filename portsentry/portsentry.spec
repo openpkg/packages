@@ -36,7 +36,7 @@ Version:      1.1
 Release:      20020206
 
 #   list of sources
-Source0:      http://www.psionic.com/tools/portsentry-%{version}.tar.gz
+Source0:      http://www.psionic.com/downloads/portsentry-%{version}.tar.gz
 Source1:      rc.portsentry
 
 #   build information
