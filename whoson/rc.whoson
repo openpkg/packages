@@ -16,7 +16,7 @@
 
 %start -p 200 -u @l_susr@
     opServiceEnabled whoson || exit 0
-	@l_prefix@/sbin/whosond >$whoson_pidfile
+    @l_prefix@/sbin/whosond >$whoson_pidfile
     exit 0
 
 %stop -p 200 -u @l_susr@
@@ -30,7 +30,7 @@
     kill -TERM `cat $whoson_pidfile`
     sleep 2
     rm -f $whoson_pidfile
-	@l_prefix@/sbin/whosond >$whoson_pidfile
+    @l_prefix@/sbin/whosond >$whoson_pidfile
     exit 0
 
 %daily -u @l_susr@

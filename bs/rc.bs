@@ -49,7 +49,7 @@
     fi
     if [ -f @l_prefix@/var/bs/run/apache.pid ]; then
         ${bs_apachectl} stop
-		rm @l_prefix@/var/bs/run/apache.pid
+        rm @l_prefix@/var/bs/run/apache.pid
     fi
 
 %restart -u @l_rusr@
