@@ -39,7 +39,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20050123
+Release:      20050126
 
 #   package options
 %option       with_cvs2svn  no
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  diffutils, libxml, db, openssl, zlib
 PreReq:       diffutils, libxml, db, openssl, zlib
 %if "%{with_cvs2svn}" == "yes"
-PreReq:       cvs, python
+PreReq:       rcs, python
 %endif
 %if "%{with_svn2cvs}" == "yes"
 BuildPreReq:  perl
