@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
-Version:      5.09
-Release:      20030801
+Version:      5.092
+Release:      20031024
 
 #   list of sources
 Source0:      http://www.maplefish.com/todd/aft-%{version}.tar.gz
