@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20020806
-%define       R_openpkg 20020806
+%define       V_openpkg 20020807
+%define       R_openpkg 20020807
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -377,6 +377,7 @@ Provides:     OpenPKG
       echo 'am_cv_lib_iconv=${am_cv_lib_iconv=no}' >config.cache
       echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
       CC="${l_cc}"
+      ../bash-%{V_bash}/bash \
       ./configure \
           --config-cache \
           --prefix=%{l_prefix} \
