@@ -1,0 +1,23 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.scponly -- Run-Commands
+##
+
+%config
+    scponly_enable="yes"
+    scponly_log_prolog="true"
+    scponly_log_epilog="true"
+    scponly_log_numfiles="10"
+    scponly_log_minsize="1M"
+    scponly_log_complevel="9"
+
+%daily -u @l_susr@
+    opServiceEnabled scponly || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${scponly_log_numfiles} -s${scponly_log_minsize} -d \
+        -z${scponly_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${scponly_log_prolog}" \
+        -E "${scponly_log_epilog}" \
+        @l_prefix@/var/scponly/scponly.log

@@ -1,0 +1,15 @@
+##
+##  fsl.scponly -- OSSP fsl configuration
+##
+
+ident (scponly)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/scponly/scponly.log",
+            append=1, perm=0644
+        )
+    }
+};
