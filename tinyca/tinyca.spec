@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      GPL
-Version:      0.4.9
-Release:      20030707
+Version:      0.5.0
+Release:      20030822
 
 #   list of sources
 Source0:      http://tinyca.sm-zone.net/tinyca-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      http://tinyca.sm-zone.net/tinyca-%{version}.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, X11, perl, perl-tk, openssl
+PreReq:       OpenPKG, openpkg >= 20020206, X11, perl, perl-gtk, perl-gtk::with_gtk1 = yes, openssl
 AutoReq:      no
 AutoReqProv:  no
 
