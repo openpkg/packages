@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      Shareware
-Version:      6.7
-Release:      20030909
+Version:      7.0
+Release:      20031018
 
 #   list of sources
 Source0:      http://www.sanface.com/archive/txt2pdf-%{version}.tar.gz
@@ -51,7 +51,7 @@ AutoReqProv:  no
     convert all text files to PDF format.
 
 %prep
-    %setup -q -n txt2pdf-%{version}
+    %setup -q
 
 %build
 
@@ -69,7 +69,9 @@ AutoReqProv:  no
         txt2pdf.cfg $RPM_BUILD_ROOT%{l_prefix}/etc/txt2pdf/
     %{l_shtool} install -c -m 644 \
         colour.cfg $RPM_BUILD_ROOT%{l_prefix}/etc/txt2pdf/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/txt2pdf/*'
 
 %files -f files
 
