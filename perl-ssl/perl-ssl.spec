@@ -36,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020410
-Release:      20020410
+Version:      20020514
+Release:      20020514
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net}.tar.gz
@@ -58,7 +58,6 @@ AutoReqProv:  no
 
 %prep
     %setup0 -q -c -n %{name}-%{version}
-    %setup1 -q -T -D -a 1
 
 %build
 
