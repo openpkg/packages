@@ -40,7 +40,6 @@ Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{versio
 Source1:      apt.conf
 Source2:      rpmpriorities
 Patch0:       apt.patch
-Patch1:       apt.patch.porting
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,16 +60,11 @@ AutoReqProv:  no
     %setup -q
     %patch -p0 -P 0
 
-    #   platform specific patching
+    #   replace hard-coded paths with OpenPKG ones
     l_rpmlibs=""
     case "%{l_platform -t}" in
-        *sunos* )
-            %patch -p0 -P 1
-            l_rpmlibs="${l_rpmlibs} -lsocket"
-            ;;
+        *sunos* ) l_rpmlibs="${l_rpmlibs} -lsocket" ;;
     esac
-
-    #   replace hard-coded paths with OpenPKG ones
     find . -type f ! -name "*.orig" -print | \
     xargs %{l_shtool} subst \
         %{l_value -s l_prefix} \
@@ -84,8 +78,12 @@ AutoReqProv:  no
 
 %build
     #   configure package
+    defines="-DOLD_FLATSCHEME"
+    case "%{l_platform -t}" in
+        *sunos* ) defines="$defines -DOPENPKG_SOLARIS" ;;
+    esac
     CC="%{l_cc}" \
-    CPPFLAGS="%{l_cppflags} `%{l_prefix}/bin/rpm-config --cppflags` -DOLD_FLATSCHEME" \
+    CPPFLAGS="%{l_cppflags} `%{l_prefix}/bin/rpm-config --cppflags` $defines" \
     CFLAGS="%{l_cflags} `%{l_prefix}/bin/rpm-config --cflags`" \
     LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/rpm-config --ldflags`" \
     ./configure \
