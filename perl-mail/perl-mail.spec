@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_base64            2.12
 %define       V_sendmail          0.78
-%define       V_mailtools         1.47
+%define       V_mailtools         1.48
 %define       V_mimetools         5.411
 %define       V_mimelite          2.117
 
@@ -39,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020707
-Release:      20020707
+Version:      20020808
+Release:      20020808
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-Base64-%{V_base64}.tar.gz
