@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      GPL
 Version:      3.3.1
-Release:      20030804
+Release:      20030822
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz
@@ -76,7 +76,7 @@ AutoReqProv:  no
         --with-x \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
-        --without-athena \
+        --with-athena \
         --with-xpm-includes=%{l_prefix} \
         --with-motif-includes=%{l_prefix} \
         --with-motif-libraries=%{l_prefix} \
