@@ -31,6 +31,9 @@
     cmd_stop="$cmd_stop --kill"
     cmd_stop="$cmd_stop --include=$lmtp2nntp_run_cfg"
 
+    #   determine UNIX-domain (PF_LOCAL) socket path being used, if any
+    lmtp2nntp_pflocalpath=`sed <$lmtp2nntp_run_cfg -n -e 's;^bind [^/]*\(/.*\):.*$;\1;p'`
+
     #   standard daemon signal probe
     lmtp2nntp_pidfile="@l_prefix@/var/lmtp2nntp/lmtp2nntp.pid"
     lmtp2nntp_signal () {
@@ -48,32 +51,32 @@
 
 %start -p 400 -u @l_susr@
     rcService lmtp2nntp enable yes || exit 0
+    rcService lmtp2nntp active yes && exit 0
     eval $cmd_start
+    sleep 2
 
 %stop -p 400 -u @l_susr@
     rcService lmtp2nntp enable yes || exit 0
+    rcService lmtp2nntp active no  && exit 0
     eval $cmd_stop
+    sleep 2
+    if [ ".$lmtp2nntp_pflocalpath" != . ]; then
+        [ -S $lmtp2nntp_pflocalpath ] && rm -f $lmtp2nntp_pflocalpath
+    fi
 
 %restart -p 400 -u @l_susr@
     rcService lmtp2nntp enable yes || exit 0
-    $cmd_stop
-    sleep 1
-    $cmd_start
+    rcService lmtp2nntp active no  && exit 0
+    rc lmtp2nntp stop start
 
 %daily -u @l_susr@
     rcService lmtp2nntp enable yes || exit 0
-    rcTmp -i -p lmtp2nntp
-    hintfile=`rcTmp -f -n hint`
-    lmtp2nntp_log_epilog="echo 'epilog' >$hintfile; $lmtp2nntp_log_epilog"
+
+    #   rotate logfile
     shtool rotate -f \
         -n ${lmtp2nntp_log_numfiles} -s ${lmtp2nntp_log_minsize} -d \
-        -z ${lmtp2nntp_log_complevel} -o @l_musr@ -o @l_mgrp@ -m 644 \
-        -P "$lmtp2nntp_log_prolog" -E "$lmtp2nntp_log_epilog" \
+        -z ${lmtp2nntp_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+        -P "${lmtp2nntp_log_prolog}" \
+        -E "${lmtp2nntp_log_epilog} && rc lmtp2nntp restart" \
         @l_prefix@/var/lmtp2nntp/lmtp2nntp.log
-    if [ ".`cat $hintfile`" = ".epilog" ]; then
-        $cmd_stop
-        sleep 1
-        $cmd_start
-    fi
-    rcTmp -k
 
