@@ -48,6 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20020206, perl, gzip
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
+Conflicts:    sendmail, postfix, ssmtp
 
 %description
     Exim is a message transfer agent (MTA) developed at the University

@@ -47,7 +47,7 @@ PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
-Conflicts:    sendmail
+Conflicts:    sendmail, exim, postfix
 
 %description
     This is sSMTP, a program that replaces sendmail on workstations

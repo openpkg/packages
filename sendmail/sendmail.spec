@@ -28,7 +28,6 @@
 # 2 User, group ids in %files must be reviewed
 # 3 Fix sys_nerr on Linux platforms
 # 4 Test alot (also with smtpfeed)
-# 5 RSE: I don't think SFIO is still required
 #
 # Bugs:
 # 1 All mitgelieferte config files use 8.11.6 options
@@ -53,7 +52,7 @@ Distribution: OpenPKG [BRK]
 Group:        Mail
 License:      BSD
 Version:      8.12.5
-Release:      20020810
+Release:      20020812
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{version}.tar.gz
@@ -66,8 +65,8 @@ Source5:      rc.sendmail
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, m4, make, db, openssl, sfio
-PreReq:       OpenPKG, openpkg >= 20020206, m4, make, perl, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20020206, m4, make, db, openssl
+PreReq:       OpenPKG, openpkg >= 20020206, m4, make, perl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -75,16 +74,12 @@ PreReq:       fsl
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
-Conflicts:    ssmtp
+Conflicts:    ssmtp, exim, postfix
 
 %description
-    Sendmail is the most popular Mail Transfer Agent (MTA).
-
-    Local specifics in this OpenPKG version:
-    o Sendmail uses two process pools (incoming and outgoing)
-    o Sendmail logs directly to the filesystem and not via syslog(3)
-    o Sendmail delivers local mail via Procmail to ~<user>/.mail/inbox
-    o Sendmail by default supports STARTTLS
+    Sendmail is the most popular Mail Transfer Agent (MTA). This copy contains
+    features specific to the OpenPKG distribution including fsl(3) logging
+    rather than syslog(3) and STARTTLS support by default.
 
 %prep
     #   unpack standard tarballs
@@ -151,13 +146,10 @@ Conflicts:    ssmtp
           echo "define(\`confFORCE_RMAIL', \`yes')dnl"
           echo "APPENDDEF(\`confENVDEF', \`-D_PATH_SENDMAILCF=\\\"%{l_prefix}/etc/sendmail/sendmail.cf\\\"')dnl"
           echo "APPENDDEF(\`confENVDEF', \`-D_PATH_SENDMAILPID=\\\"%{l_prefix}/var/sendmail/sendmail.pid\\\"')dnl"
-          echo "APPENDDEF(\`confENVDEF', \`-DSFIO')dnl"
           echo "APPENDDEF(\`confINCDIRS', \`-I%{l_prefix}/include')dnl"
           echo "APPENDDEF(\`confLIBDIRS', \`-L%{l_prefix}/lib')dnl"
           echo "APPENDDEF(\`confLIBS', \`-ldb')dnl"
           echo "define(\`confSTDIO_TYPE', \`portable')dnl"
-          echo "APPENDDEF(\`confINCDIRS', \`-I%{l_prefix}/include/sfio')dnl"
-          echo "APPENDDEF(\`confLIBS', \`-lsfio')dnl"
           echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DSTARTTLS')dnl"
           echo "APPENDDEF(\`conf_sendmail_LIBS', \`-lssl -lcrypto')dnl"
       ) >devtools/Site/site.config.m4
