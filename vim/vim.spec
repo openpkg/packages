@@ -25,6 +25,7 @@
 
 %define       V_vl  6.1
 %define       V_vs  61
+%define       V_pl  11
 
 #   package information
 Name:         vim
@@ -35,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Editor
 License:      Charityware
-Version:      %{V_vl}
-Release:      20020326
+Version:      %{V_vl}.%{V_pl}
+Release:      20020409
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src1.tar.gz
@@ -44,11 +45,22 @@ Source1:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src2.tar.gz
 Source2:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-rt1.tar.gz
 Source3:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-rt2.tar.gz
 Source6:      rc.vim
+Patch1:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.001
+Patch2:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.002
+Patch3:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.003
+Patch4:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.004
+Patch5:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.005
+Patch6:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.006
+Patch7:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.007
+Patch8:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.008
+Patch9:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.009
+Patch10:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.010
+Patch11:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.011
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gzip, patch
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -66,6 +78,12 @@ AutoReqProv:  no
     %setup1 -q -T -D -a 1
     %setup2 -q -T -D -a 2
     %setup3 -q -T -D -a 3
+    i=0
+    while [ $i -le 11 ]; do
+        cat $RPM_SOURCE_DIR/%{V_vl}.`echo $i | awk '{ printf("%03d", $0); }'` |\
+        %{l_prefix}/bin/patch -p0 -E -t -s >/dev/null 2>&1 || true
+        i=`expr $i + 1`
+    done
 
 %build
     ( cd vim%{V_vs}/src
