@@ -67,7 +67,8 @@ Release:      20021215
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-3.23/mysql-%{version}.tar.gz
 Source1:      my.cnf
-Source2:      rc.mysql
+Source2:      my.pwd
+Source3:      rc.mysql
 Patch0:       mysql.patch
 Patch1:       mysql-initdb.patch
 
