@@ -1,0 +1,108 @@
+##
+##  pdnsd.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package version
+%define       V_major 1.1.8b1
+%define       V_minor par8
+
+#   package information
+Name:         pdnsd
+Summary:      Proxy DNS Daemon
+URL:          http://www.phys.uu.nl/~rombouts/pdnsd/
+Vendor:       Thomas Moestl
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EVAL]
+Group:        DNS
+License:      GPL
+Version:      %{V_major}%{V_minor}
+Release:      20040108
+
+#   list of sources
+Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/pdnsd-%{V_major}-%{V_minor}.tar.gz
+Source1:      rc.pdnsd
+Source2:      fsl.pdnsd
+Source3:      pdnsd.conf
+Patch0:       pdnsd.patch
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20030103
+PreReq:       OpenPKG, openpkg >= 20030103
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    PDNSD is a proxy DNS server with permanent caching (the cache
+    contents are written to hard disk on exit) that is designed to
+    cope with unreachable or down DNS servers (for example in dial-in
+    networking).
+
+%prep
+    %setup -q -n pdnsd-%{V_major}
+    %patch -p0
+
+%build
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/pdnsd \
+        --with-cachedir=%{l_prefix}/var/pdnsd \
+        --with-default-id=%{l_ruid}
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/pdnsd/pdnsd.conf.sample
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl \
+        $RPM_BUILD_ROOT%{l_prefix}/share/pdnsd
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.pdnsd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE fsl.pdnsd} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE pdnsd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/pdnsd/
+    %{l_shtool} install -c -m 644 \
+        doc/txt/*.txt $RPM_BUILD_ROOT%{l_prefix}/share/pdnsd/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.pdnsd' \
+        '%config %attr(644,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/pdnsd/*' \
+        '%doc %{l_prefix}/share/pdnsd/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/pdnsd'
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
