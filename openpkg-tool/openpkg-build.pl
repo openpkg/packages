@@ -1254,7 +1254,12 @@ sub print_list1 ($$$@$) {
             if ($_->{PROXY}) {
                 $ppkg = find_proxy($_,$bpkg) or
                 die "FATAL: proxy package ",vsn($_)," does not exist\n";
-                $cmd1 = "$RPM_NPRIV$opt --makeproxy -o $bpkg $ppkg";
+                #
+                # rpm doesn't support additional parameters to the
+                # mkproxy script
+                # $cmd1 = "$RPM_NPRIV$opt --makeproxy $ppkg -- -o $bpkg";
+                #
+                $cmd1 = "( cd $c->{rpmdir} && $RPM_NPRIV$opt --makeproxy $ppkg )";
             } elsif (defined $_->{platform}) {
                 $cmd1 = "$CURL -q -s -o $bpkg $spkg";
             } else {
