@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
-Version:      0.13.1
-Release:      20031218
+Version:      0.14
+Release:      20040129
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
@@ -63,6 +63,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-libiconv-prefix=%{l_prefix} \
         --with-included-gettext \
+        --disable-csharp \
         --disable-shared
     %{l_make} %{l_mflags}
 
