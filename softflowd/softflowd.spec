@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      0.9.6
-Release:      20041215
+Release:      20041216
 
 #   package options
 %option       with_fsl  yes
@@ -126,4 +126,18 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} softflowd status 2>/dev/null`
+    [ ".$softflowd_active" = .yes ] && %{l_rc} softflowd restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} softflowd stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/softflowd/* >/dev/null 2>&1 || true
+    exit 0
 
