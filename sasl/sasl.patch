@@ -16,3 +16,49 @@
  	if (sock) break;
  	
  	cur_host = db_host;
+--- saslauthd/lak.c.dist	Wed Mar 12 11:39:22 2003
++++ saslauthd/lak.c	Wed Mar 12 11:39:22 2003
+@@ -532,8 +532,6 @@
+ 		return;
+ 
+ 	if (lak->ld != NULL) {
+-		if (lak->conf->cache_ttl)
+-			ldap_destroy_cache(lak->ld);
+ 		ldap_unbind_s(lak->ld);
+ 	}
+ 
+@@ -642,16 +640,6 @@
+ 		syslog(LOG_WARNING|LOG_AUTH, "Unable to set LDAP_OPT_RESTART.");
+ 	}
+ 
+-	/*
+-	 * Set up client-side caching
+-	 */
+-	if (lak->conf->cache_ttl) {
+-		rc = ldap_enable_cache(lak->ld, lak->conf->cache_ttl, lak->conf->cache_mem);
+-		if (rc != LDAP_SUCCESS) {
+-			syslog(LOG_WARNING|LOG_AUTH, "Unable to enable cache -- continuing (%s)", ldap_err2string(rc));
+-		}
+-	}
+-
+ 	return LAK_OK;
+ }
+ 
+@@ -667,8 +655,6 @@
+ 
+ 	if (lak->bind_status == LAK_NOT_BOUND) {
+ 		if (lak->ld != NULL) {
+-			if (lak->conf->cache_ttl)
+-				ldap_destroy_cache(lak->ld);
+ 			ldap_unbind_s(lak->ld);
+ 			lak->ld = NULL;
+ 		}
+@@ -683,8 +669,6 @@
+ 			lak->bind_status = LAK_NOT_BOUND;
+ 
+ 			if (lak->ld != NULL) {
+-				if (lak->conf->cache_ttl)
+-					ldap_destroy_cache(lak->ld);
+ 				ldap_unbind_s(lak->ld);
+ 
+ 				lak->ld = NULL;
