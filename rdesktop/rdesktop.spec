@@ -24,8 +24,8 @@
 ##  
 
 %define       V_major      1.1.0
-%define       V_patch_here 19.8.4
-%define       V_patch_real 19-8-4
+%define       V_patch_here 19.8.5
+%define       V_patch_real 19-8-5
 
 #   package information
 Name:         rdesktop
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EXP]
 Group:        Terminal
 License:      GPL
 Version:      %{V_major}.%{V_patch_here}
-Release:      20020404
+Release:      20020420
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/rdesktop/rdesktop-%{V_major}.tar.gz
