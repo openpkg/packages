@@ -90,7 +90,7 @@ AutoReqProv:  no
     %patch -p0
 
     #   avoid dependencies external to OpenPKG instance
-    cp -rf mkspecs mkspecs.fresh
+    cp -r mkspecs mkspecs.fresh
     %{l_shtool} subst \
         -e 's;[ \t]*/usr/local/include;;g' \
         -e 's;[ \t]*/usr/local/lib;;g' \
