@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_arc     5.21j
+%define       V_nomarch 1.3
+
 #   package information
 Name:         arc
 Summary:      Archiver for MS-DOS ARC Format Files
@@ -33,11 +37,12 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      5.21j
+Version:      %{V_arc}
 Release:      20040528
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/arc/arc-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/arc/arc-%{V_arc}.tar.gz
+Source1:      ftp://ftp.ibiblio.org/pub/Linux/utils/compress/nomarch-%{V_nomarch}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,34 +61,55 @@ AutoReqProv:  no
 
 %track
     prog arc = {
-        version   = %{version}
+        version   = %{V_arc}
         url       = http://prdownloads.sourceforge.net/arc/
         regex     = arc-(__VER__)\.tar\.gz
     }
+    prog arc:nomarch = {
+        version   = %{V_nomarch}
+        url       = ftp://ftp.ibiblio.org/pub/Linux/utils/compress/
+        regex     = nomarch-(__VER__)\.tar\.gz
+    }
 
 %prep
-    %setup -q
+    %setup -q -c
+    %setup -q -T -D -a 1
 
 %build
-    mflags=""
-    case "%{l_platform -t}" in
-        *-*bsd*   ) mflags="SYSTEM='-DBSD=1'" ;;
-        *-*linux* ) mflags="SYSTEM='-DSYSV=1'" ;;
-        *-*sunos* ) mflags="SYSTEM='-DSYSV=1 -DNEED_ALPHASORT' LIBS='-L/usr/ucblib -lucb'" ;;
-    esac
-    eval %{l_make} %{l_mflags -O} \
-        CC=\"%{l_cc} %{l_cflags -O}\" \
-        $mflags
+    ( cd arc-%{V_arc}
+      mflags=""
+      case "%{l_platform -t}" in
+          *-*bsd*   ) mflags="SYSTEM='-DBSD=1'" ;;
+          *-*linux* ) mflags="SYSTEM='-DSYSV=1'" ;;
+          *-*sunos* ) mflags="SYSTEM='-DSYSV=1 -DNEED_ALPHASORT' LIBS='-L/usr/ucblib -lucb'" ;;
+      esac
+      eval %{l_make} %{l_mflags -O} \
+          CC=\"%{l_cc} %{l_cflags -O}\" \
+          $mflags
+    ) || exit $?
+    ( cd nomarch-%{V_nomarch}
+      %{l_make} %{l_mflags -O} \
+          CC="%{l_cc}" \
+          CFLAGS="%{l_cflags -O}"
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -s -m 755 \
-        arc marc $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        arc.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    ( cd arc-%{V_arc}
+      %{l_shtool} install -c -s -m 755 \
+          arc marc $RPM_BUILD_ROOT%{l_prefix}/bin/
+      %{l_shtool} install -c -m 644 \
+          arc.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    ) || exit $?
+    ( cd nomarch-%{V_nomarch}
+      %{l_shtool} install -c -s -m 755 \
+          nomarch $RPM_BUILD_ROOT%{l_prefix}/bin/
+      %{l_shtool} install -c -m 644 \
+          nomarch.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
