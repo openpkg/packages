@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Utility
 License:      GPL
-Version:      2.15
-Release:      20040528
+Version:      2.14
+Release:      20040529
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
