@@ -29,8 +29,8 @@
 %endif
 
 #   package version
-%define       V_major 5.4.9
-%define       V_minor 1
+%define       V_major 5.5.1
+%define       V_minor 0
 %if "%{V_minor}" == "0"
 %define       V_dist  %{V_major}
 %else
@@ -47,7 +47,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20020918
+Release:      20021014
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.tar.gz
@@ -80,6 +80,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's/\([ ]*tagnames=.*echo.*tagnames,[FC][7X][7X].*\)/ if [ ".$tagnames" = . ]; then \1; fi/' \
         -e 's/\/magick -lMagick/\/magick\/.libs -lMagick/' \
+        -e 's/^\(MagickLibSubdir="\)[^"]*\("\)/\1imagemagick\2/' \
         configure
 
 %build
@@ -105,9 +106,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
     %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        pkgdocdir=$RPM_BUILD_ROOT%{l_prefix}/share/ImageMagick/
+        AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
 %if "%{with_perl}" == "yes"
       ( cd PerlMagick
