@@ -1,6 +1,6 @@
 Index: doc/nessusd.8.in
 --- doc/nessusd.8.in.orig	2003-08-14 20:22:46.000000000 +0200
-+++ doc/nessusd.8.in	2003-10-03 15:14:48.000000000 +0200
++++ doc/nessusd.8.in	2003-10-03 18:57:30.000000000 +0200
 @@ -169,7 +169,7 @@
  .SH USERS MANAGEMENT
  
@@ -19,3 +19,42 @@ Index: doc/nessusd.8.in
  
  
  To remove a given user, use the command nessus-rmuser(8).
+Index: nessus-mkcert.in
+--- nessus-mkcert.in.orig	2003-04-07 12:48:46.000000000 +0200
++++ nessus-mkcert.in	2003-10-03 18:57:53.000000000 +0200
+@@ -395,35 +395,13 @@
+ 
+ chmod a+r $CACERT $SRVCERT #cln $CLNCERT
+ 
+-
+-CF=@sysconfdir@/nessus/nessusd.conf
+-egrep -v '^ *(pem_password|cert_file|key_file|ca_file|force_pubkey_auth) *=' "$CF" > "$CF.tmp"
+-echo "#
+-# Added by nessus-mkcert
+-#
+-cert_file=$SRVCERT
+-key_file=$SRVKEY
+-ca_file=$CACERT
+-# If you decide to protect your private key with a password, 
+-# uncomment and change next line
+-# pem_password=password
+-# If you want to force the use of a client certificate, uncomment next line
+-# force_pubkey_auth = yes" >> "$CF.tmp"
+-
+-
+-
+-
+ test -z "$QUIET" && header
+ 
+ if [ -s "$CACERT" -a -s "$CAKEY" -a -s "$SRVCERT" -a -s "$SRVKEY" ];
+  then
+  test -z "$QUIET" && echo "Congratulations. Your server certificate was properly created."
+  
+- mv -f "$CF.tmp" "$CF"
+  test -z "$QUIET" && { 
+- echo
+- echo "$CF updated
+- "
+ 
+  #cln echo "Your client certificates are in $BASEDIR
+  #cln You will have to copy them by hand
