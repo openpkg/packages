@@ -1,0 +1,24 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.dhcp-agent -- Run-Commands
+##
+
+%config
+    dhcp_agent_enable="yes"
+    dhcp_agent_log_prolog="true"
+    dhcp_agent_log_epilog="true"
+    dhcp_agent_log_numfiles="10"
+    dhcp_agent_log_minsize="1M"
+    dhcp_agent_log_complevel="9"
+
+%daily -u @l_susr@
+    opServiceEnabled dhcp_agent || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${dhcp_agent_log_numfiles} -s${dhcp_agent_log_minsize} -d \
+        -z${dhcp_agent_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${dhcp_agent_log_prolog}" \
+        -E "${dhcp_agent_log_epilog}" \
+        @l_prefix@/var/dhcp-agent/dhcp-agent.log
+

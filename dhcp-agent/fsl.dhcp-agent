@@ -1,0 +1,16 @@
+##
+##  fsl.dhcp-agent -- OSSP fsl configuration
+##
+
+ident (dhcp-agent.*)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/dhcp-agent/dhcp-agent.log",
+            append=1, perm=0644
+        )
+    }
+};
+
