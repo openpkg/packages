@@ -62,8 +62,8 @@ Source9:      http://www.cpan.org/modules/by-module/Image/Image-Timeline-%{V_ima
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, perl, perl-openpkg, gd >= 2.0.7
-PreReq:       OpenPKG, openpkg >= 20030708, perl, perl-openpkg, gd >= 2.0.7
+BuildPreReq:  OpenPKG, openpkg >= 20030709, perl, perl-openpkg, gd >= 2.0.7
+PreReq:       OpenPKG, openpkg >= 20030709, perl, perl-openpkg, gd >= 2.0.7
 AutoReq:      no
 AutoReqProv:  no
 
@@ -103,7 +103,7 @@ AutoReqProv:  no
     #   build and install GD glue module
     ( cd GD-%{V_gd}
       (echo "y"; echo "y") |\
-      GD_INC="%{l_cppflags . -freetype2}" \
+      GD_INC="%{l_cppflags freetype2 .}" \
       GD_LIBS="%{l_ldflags} -lfreetype" \
       %{l_prefix}/bin/perl-openpkg install
     )

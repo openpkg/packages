@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20030708
+Release:      20030709
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/xfig.%{version}.code_only.tar.gz
@@ -43,8 +43,8 @@ Patch0:       xfig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030708, X11, transfig
+BuildPreReq:  OpenPKG, openpkg >= 20030709, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030709, X11, transfig
 BuildPreReq:  zlib, jpeg, png, xpm, xaw3d
 PreReq:       zlib, jpeg, png, xpm, xaw3d
 AutoReq:      no
@@ -70,15 +70,15 @@ AutoReqProv:  no
         -e 's;^XCOMM \(XAPPLOADDIR =\) .*$;\1 %{l_prefix}/etc/X11/app-defaults;' \
         -e 's;^\(XFIGLIBDIR =\) .*$;\1 %{l_prefix}/lib/X11/xfig;' \
         -e 's;^\(PNGLIBDIR =\) .*$;\1 %{l_prefix}/lib;' \
-        -e 's;^\(PNGINC =\) .*$;\1 %{l_cppflags . -libpng};' \
+        -e 's;^\(PNGINC =\) .*$;\1 %{l_cppflags libpng .};' \
         -e 's;^\(JPEGLIBDIR =\) .*$;\1 %{l_prefix}/lib;' \
         -e 's;^\(JPEGINC =\) .*$;\1 %{l_cppflags};' \
         -e 's;^XCOMM \(#define USEXPM\)$;\1;' \
         -e 's;^XCOMM \(#define USEXPM_ICON\)$;\1;' \
         -e 's;^\(XPMLIBDIR =\) .*$;\1 %{l_prefix}/lib;' \
-        -e 's;^\(XPMINC =\) .*$;\1 %{l_cppflags . -X11};' \
+        -e 's;^\(XPMINC =\) .*$;\1 %{l_cppflags X11 .};' \
         -e 's;^XCOMM \(#define XAW3D\)$;\1;' \
-        -e 's;^\(XAW3DINC =\) .*$;\1 %{l_cppflags . -X11/Xaw3d};' \
+        -e 's;^\(XAW3DINC =\) .*$;\1 %{l_cppflags X11/Xaw3d .};' \
         -e 's;^\(#define I18N\)$;XCOMM \1;' \
         -e 's;^XCOMM \(USEINLINE = .*\)$;\1;' \
         Imakefile

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      2.0.15
-Release:      20030708
+Release:      20030709
 
 #   list of sources
 Source0:      http://www.boutell.com/gd/http/gd-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.boutell.com/gd/http/gd-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, png, zlib, jpeg, freetype
-PreReq:       OpenPKG, openpkg >= 20030708, png, zlib, jpeg, freetype
+BuildPreReq:  OpenPKG, openpkg >= 20030709, png, zlib, jpeg, freetype
+PreReq:       OpenPKG, openpkg >= 20030709, png, zlib, jpeg, freetype
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,7 +63,7 @@ AutoReqProv:  no
     ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags +libpng -freetype2}" \
+    CPPFLAGS="%{l_cppflags freetype2 . libpng}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lm" \
     ./configure \

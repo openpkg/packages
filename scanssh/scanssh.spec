@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Security
 License:      BSD
 Version:      1.6b
-Release:      20030708
+Release:      20030709
 
 #   list of sources
 Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20030709
+PreReq:       OpenPKG, openpkg >= 20030709
 BuildPreReq:  openssl, libpcap
 PreReq:       openssl, libpcap
 AutoReq:      no
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags . -openssl}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags openssl .}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lcrypto" \
     ./configure \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.9
-Release:      20030708
+Release:      20030709
 
 #   package options
 %option       with_fsl      yes
@@ -54,8 +54,8 @@ Patch0:       sendmail.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, m4, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030708, m4, make, perl, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20030709, m4, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030709, m4, make, perl, procmail
 BuildPreReq:  db >= 4.1.25
 PreReq:       db >= 4.1.25
 %if "%{with_fsl}" == "yes"
@@ -176,7 +176,7 @@ Conflicts:    ssmtp, exim, postfix
 %endif
 %if "%{with_sasl}" == "yes"
           echo "APPENDDEF(\`confENVDEF', \`-DSASL=1')dnl"
-          echo "APPENDDEF(\`confINCDIRS', \`%{l_cppflags . -sasl')dnl}"
+          echo "APPENDDEF(\`confINCDIRS', \`%{l_cppflags sasl .}')dnl"
           echo "APPENDDEF(\`confLIBS', \`-lsasl2 -lcrypto')dnl"
 %endif
 %if "%{with_milter}" == "yes"
@@ -190,8 +190,8 @@ Conflicts:    ssmtp, exim, postfix
 %endif
 %if "%{with_mysql}" == "yes"
           echo "APPENDDEF(\`confMAPDEF',\`-DMYSQLMAP')dnl"
-          echo "APPENDDEF(\`confINCDIRS',\`%{l_cppflags . -mysql')dnl}"
-          echo "APPENDDEF(\`confLIBS',\`%{l_ldflags . -mysql} -lmysqlclient -lz -lm')dnl"
+          echo "APPENDDEF(\`confINCDIRS',\`%{l_cppflags mysql .}')dnl"
+          echo "APPENDDEF(\`confLIBS',\`%{l_ldflags mysql .} -lmysqlclient -lz -lm')dnl"
 %endif
       ) >devtools/Site/site.config.m4
 
