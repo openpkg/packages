@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Algorithm
 License:      GPL
-Version:      4.3
-Release:      20031212
+Version:      4.4
+Release:      20040117
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/glpk/glpk-%{version}.tar.gz
