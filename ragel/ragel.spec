@@ -32,11 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      GPL
-Version:      1.2.2
-Release:      20020716
+Version:      1.3.0
+Release:      20020905
 
 #   list of sources
 Source0:      http://www.essemage.com/ragel/ragel-%{version}.tar.gz
+Patch0:       ragel.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p1
 
 %build
     CC="%{l_cc}" \
