@@ -34,13 +34,14 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.6.6
-Release:      20040529
+Release:      20040629
 
 #   package options
 %option       with_threads no
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/pnet-%{version}.tar.gz
+Patch0:       pnet.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,6 +73,11 @@ Conflicts:    pth::with_pthread = yes
 
 %prep
     %setup -q
+    case "%{l_platform -t}" in
+        sun4u-sunos* )
+            %patch -p0
+        ;;
+    esac
 
 %build
     CC="%{l_cc}" \
