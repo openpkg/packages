@@ -1,5 +1,57 @@
---- zlib/infcodes.c.orig	Tue Mar 12 02:14:58 2002
-+++ zlib/infcodes.c	Sun Apr 21 21:19:46 2002
+--- main.c	Tue Jan 28 06:05:53 2003
++++ main.c	Tue Jan 28 10:00:40 2003
+@@ -208,7 +208,7 @@
+ 		if (!cmd)
+ 			cmd = getenv(RSYNC_RSH_ENV);
+ 		if (!cmd)
+-			cmd = RSYNC_RSH;
++			cmd = RSYNC_SSH;
+ 		cmd = strdup(cmd);
+ 		if (!cmd) 
+ 			goto oom;
+--- options.c	Tue Jan 28 04:11:57 2003
++++ options.c	Tue Jan 28 10:01:13 2003
+@@ -230,7 +230,7 @@
+   rprintf(F,"     --no-whole-file         turn off --whole-file\n");
+   rprintf(F," -x, --one-file-system       don't cross filesystem boundaries\n");
+   rprintf(F," -B, --block-size=SIZE       checksum blocking size (default %d)\n",BLOCK_SIZE);  
+-  rprintf(F," -e, --rsh=COMMAND           specify the remote shell\n");
++  rprintf(F," -e, --rsh=COMMAND           specify rsh replacement (default %s)\n", RSYNC_SSH);
+   rprintf(F,"     --rsync-path=PATH       specify path to rsync on the remote machine\n");
+   rprintf(F," -C, --cvs-exclude           auto ignore files in the same way CVS does\n");
+   rprintf(F,"     --existing              only update files that already exist\n");
+--- rsync.h	Sun Jan 26 21:11:16 2003
++++ rsync.h	Tue Jan 28 10:00:40 2003
+@@ -101,6 +101,7 @@
+ #ifdef HAVE_SYS_PARAM_H
+ #include <sys/param.h>
+ #endif
++#define RSYNC_SSH "ssh"
+ 
+ #ifdef HAVE_STDLIB_H
+ #include <stdlib.h>
+@@ -114,7 +115,7 @@
+ #include <string.h>
+ #endif
+ 
+-#ifdef HAVE_MALLOC_H
++#if defined(HAVE_MALLINFO) && defined(HAVE_MALLOC_H)
+ #include <malloc.h>
+ #endif
+ 
+@@ -182,10 +183,6 @@
+ 
+ #ifdef HAVE_GLOB_H
+ #include <glob.h>
+-#endif
+-
+-#ifdef HAVE_MALLOC_H
+-#  include <malloc.h>
+ #endif
+ 
+ /* these are needed for the uid/gid mapping code */
+--- zlib/infcodes.c	Tue Mar 12 02:14:58 2002
++++ zlib/infcodes.c	Tue Jan 28 10:00:40 2003
 @@ -197,8 +197,18 @@
        c->mode = COPY;
      case COPY:          /* o: copying bytes in window, waiting for space */
@@ -19,43 +71,3 @@
        while (c->len)
        {
          NEEDOUT
---- rsync.h.orig	Mon Mar 25 08:29:43 2002
-+++ rsync.h	Tue Apr 23 13:49:06 2002
-@@ -113,7 +113,7 @@
- #include <string.h>
- #endif
- 
--#ifdef HAVE_MALLOC_H
-+#if defined(HAVE_MALLINFO) && defined(HAVE_MALLOC_H)
- #include <malloc.h>
- #endif
- 
-@@ -181,10 +181,6 @@
- 
- #ifdef HAVE_GLOB_H
- #include <glob.h>
--#endif
--
--#ifdef HAVE_MALLOC_H
--#  include <malloc.h>
- #endif
- 
- /* these are needed for the uid/gid mapping code */
---- main.c.orig	Tue Sep  5 19:46:43 2000
-+++ main.c	Sat Apr  7 23:32:25 2001
-@@ -134 +134 @@
--			cmd = RSYNC_RSH;
-+			cmd = RSYNC_SSH;
---- options.c.orig	Thu Mar  8 03:31:32 2001
-+++ options.c	Thu Mar  8 03:31:32 2001
-@@ -141 +141 @@
--  rprintf(F," -e, --rsh=COMMAND           specify rsh replacement\n");
-+  rprintf(F," -e, --rsh=COMMAND           specify rsh replacement (default %s)\n", RSYNC_SSH);
---- rsync.h.orig	Sat Aug 19 06:10:39 2000
-+++ rsync.h	Sat Apr  7 23:31:00 2001
-@@ -75,4 +75,5 @@
- #define RSYNC_RSH "rsh"
- #endif
-+#define RSYNC_SSH "ssh"
- 
- #include <sys/types.h>
