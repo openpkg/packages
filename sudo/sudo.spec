@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      1.6.6
-Release:      20020425
+Release:      20020828
 
 #   list of sources
 Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz
@@ -105,9 +105,9 @@ AutoReqProv:  no
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
         sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/sudo \
         install_uid=`%{l_shtool} echo -e %u` \
-        install_gid=`%{l_shtool} echo -e %u` \
+        install_gid=`%{l_shtool} echo -e %g` \
         sudoers_uid=`%{l_shtool} echo -e %u` \
-        sudoers_gid=`%{l_shtool} echo -e %u`
+        sudoers_gid=`%{l_shtool} echo -e %g`
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%attr(4111,root,%{l_mgrp}) %{l_prefix}/bin/sudo' \
