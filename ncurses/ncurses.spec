@@ -29,7 +29,8 @@
 %define       V_patch2  20020511
 %define       V_patch3  20020518
 %define       V_patch4  20020525
-%define       V_patchL  %{V_patch4}
+%define       V_patch5  20020601
+%define       V_patchL  %{V_patch5}
 
 #   package information
 Name:         ncurses
@@ -41,7 +42,7 @@ Distribution: OpenPKG [REL]
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20020526
+Release:      20020602
 
 #   list of sources
 Source0:      ftp://dickey.his.com/ncurses/ncurses-%{V_base}.tar.gz
@@ -50,6 +51,7 @@ Patch1:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch
 Patch2:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
 Patch3:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
 Patch4:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch4}.patch.gz
+Patch5:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch5}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
