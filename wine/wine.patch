@@ -10,3 +10,14 @@
  	then								\
  		echo "*************************************************" ; \
  		echo "*************************************************" ; \
+--- dlls/msi/Makefile.in.orig	Wed Aug 13 03:27:48 2003
++++ dlls/msi/Makefile.in	Fri Aug 15 10:50:59 2003
+@@ -29,6 +29,8 @@
+ 
+ @MAKE_DLL_RULES@
+ 
++tokenize.c: y.tab.h
++
+ y.tab.c y.tab.h: sql.y
+ 	$(YACC) -d -t $(SRCDIR)/sql.y
+ 
