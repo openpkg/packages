@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Language
 License:      GPL
 Version:      %{V_new}
-Release:      20041221
+Release:      20050103
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
@@ -79,10 +79,6 @@ AutoReqProv:  no
     %setup -q -c -n bison-%{V_new}
     %patch -p0 -d bison-%{V_new}
     %setup -q -T -D -a 1
-    %{l_shtool} subst \
-        -e 's;\(.*\)getopt$U.$(OBJEXT) *\(.*\);\1\2;' \
-        -e 's;\(.*\)getopt1$U.$(OBJEXT) *\(.*\);\1\2;' \
-        bison-%{V_old}/lib/Makefile.in
 
 %build
     ( cd bison-%{V_new}
