@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gnu.org/gnu/xboard/xboard-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, perl
-PreReq:       OpenPKG, openpkg >= 20030103, X11, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11
+PreReq:       OpenPKG, openpkg >= 20030103, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -84,12 +84,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/%{name}
     %{l_shtool} install -c -s -m 755 \
         xboard zic2xpm $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 755 \
-        cmail pxboard $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         xboard.man $RPM_BUILD_ROOT%{l_prefix}/man/man6/xboard.6
-    %{l_shtool} install -c -m 644 \
-        cmail.man $RPM_BUILD_ROOT%{l_prefix}/man/man6/cmail.6
     %{l_shtool} install -c -m 644 \
         zic2xpm.man $RPM_BUILD_ROOT%{l_prefix}/man/man6/zic2xpm.6
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
