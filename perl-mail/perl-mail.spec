@@ -24,10 +24,10 @@
 ##  
 
 #   versions of individual parts
-%define       V_mimetools         5.411
 %define       V_base64            2.12
 %define       V_sendmail          0.78
 %define       V_mailtools         1.44
+%define       V_mimetools         5.411
 
 #   package information
 Name:         perl-mail
@@ -38,25 +38,44 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020515
-Release:      20020515
+Version:      20020516
+Release:      20020516
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mimetools}.tar.gz 
-Source1:      http://www.cpan.org/modules/by-module/MIME/MIME-Base64-%{V_base64}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-%{V_sendmail}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
+Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-Base64-%{V_base64}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-%{V_sendmail}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
+Source3:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mimetools}.tar.gz 
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-ds
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-ds
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Perl modules for use with email:
+    - MIME::Base64 (%{V_base64})
+    - Mail::Sendmail (%{V_sendmail})
+    - Mail::Address (%{V_mailtools})
+    - Mail::Cap (%{V_mailtools})
+    - Mail::Field (%{V_mailtools})
+    - Mail::Filter (%{V_mailtools})
+    - Mail::Header (%{V_mailtools})
+    - Mail::Internet (%{V_mailtools})
+    - Mail::Mailer (%{V_mailtools})
+    - Mail::Send (%{V_mailtools})
+    - Mail::Util (%{V_mailtools})
+    - Mail::Field::AddrList (%{V_mailtools})
+    - Mail::Field::Date (%{V_mailtools})
+    - Mail::Mailer::mail (%{V_mailtools})
+    - Mail::Mailer::qmail (%{V_mailtools})
+    - Mail::Mailer::rfc822 (%{V_mailtools})
+    - Mail::Mailer::sendmail (%{V_mailtools})
+    - Mail::Mailer::smtp (%{V_mailtools})
+    - Mail::Mailer::test (%{V_mailtools})
     - MIME::Body (%{V_mimetools})
     - MIME::Entity (%{V_mimetools})
     - MIME::Head (%{V_mimetools})
@@ -77,25 +96,6 @@ AutoReqProv:  no
     - MIME::Parser::Filer (%{V_mimetools})
     - MIME::Parser::Reader (%{V_mimetools})
     - MIME::Parser::Results (%{V_mimetools})
-    - MIME::Base64 (%{V_base64})
-    - Mail::Sendmail (%{V_sendmail})
-    - Mail::Address (%{V_mailtools})
-    - Mail::Cap (%{V_mailtools})
-    - Mail::Field (%{V_mailtools})
-    - Mail::Filter (%{V_mailtools})
-    - Mail::Header (%{V_mailtools})
-    - Mail::Internet (%{V_mailtools})
-    - Mail::Mailer (%{V_mailtools})
-    - Mail::Send (%{V_mailtools})
-    - Mail::Util (%{V_mailtools})
-    - Mail::Field::AddrList (%{V_mailtools})
-    - Mail::Field::Date (%{V_mailtools})
-    - Mail::Mailer::mail (%{V_mailtools})
-    - Mail::Mailer::qmail (%{V_mailtools})
-    - Mail::Mailer::rfc822 (%{V_mailtools})
-    - Mail::Mailer::sendmail (%{V_mailtools})
-    - Mail::Mailer::smtp (%{V_mailtools})
-    - Mail::Mailer::test (%{V_mailtools})
 
 %prep
     %setup0 -q -c -n %{name}-%{version}
