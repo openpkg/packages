@@ -26,6 +26,7 @@
 #   package version
 %define       V_real 2.05b
 %define       V_comp 205b
+%define       V_plvl 7
 
 #   package information
 Name:         bash
@@ -37,8 +38,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Shell
 License:      GPL
-Version:      %{V_real}
-Release:      20040207
+Version:      %{V_real}.%{V_plvl}
+Release:      20040327
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_real}.tar.gz
@@ -83,17 +84,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
-    %patch -p0 -P 1
-    %patch -p0 -P 2
-    %patch -p0 -P 3
-    %patch -p0 -P 4
-    %patch -p0 -P 5
-    %patch -p0 -P 6
-    %patch -p0 -P 7
+    %patch -p0 -P 0 1 2 3 4 5 6 7
     %{l_shtool} subst \
         -e 's;@l_openpkg_release@;%{l_openpkg_release};' \
         version.c
+    %{l_shtool} subst \
+        -e 's;\(PATCHLEVEL\) 0;\1 %{V_plvl};' \
+        patchlevel.h
 
 %build
     #   configure package
