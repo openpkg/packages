@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Security
 License:      GPL
 Version:      0.9
-Release:      20030703
+Release:      20030707
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,10 @@ Patch0:       aide.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, bison, flex, mhash, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20030415, bison, flex
+BuildPreReq:  mhash, zlib
 PreReq:       OpenPKG, openpkg >= 20030415
+PreReq:       mhash, zlib
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
