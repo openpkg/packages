@@ -100,6 +100,17 @@ diff -Nau krb5-1.3.1.orig/src/appl/gssftp/ftp/ftp_var.h krb5-1.3.1/src/appl/gssf
  #endif
  
  /*
+diff -Naur krb5-1.3.1.orig/src/appl/gssftp/configure.in krb5-1.3.1/src/appl/gssftp/configure.in
+--- krb5-1.3.1.orig/src/appl/gssftp/configure.in	Fri Jun  6 01:54:14 2003
++++ krb5-1.3.1/src/appl/gssftp/configure.in	Tue Jan 27 19:19:35 2004
+@@ -21,6 +21,7 @@
+ AC_CHECK_FUNCS(getcwd getdtablesize getusershell seteuid setreuid setresuid strerror getenv)
+ AC_CHECK_LIB(crypt,crypt) dnl 
+ AC_CHECK_LIB(util,logwtmp) dnl
++AC_CHECK_TYPE(sig_t,[AC_DEFINE([HAVE_SIG_T])],,[#include <signal.h>]) dnl
+ dnl 
+ dnl copied from appl/bsd/configure.in
+ dnl
 diff -Naur krb5-1.3.1.orig/src/appl/gssftp/configure krb5-1.3.1/src/appl/gssftp/configure
 --- krb5-1.3.1.orig/src/appl/gssftp/configure	2004-01-27 14:52:16.496284102 +0100
 +++ krb5-1.3.1/src/appl/gssftp/configure	2004-01-27 16:56:28.499089951 +0100
