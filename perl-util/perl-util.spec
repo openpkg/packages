@@ -27,7 +27,7 @@
 %define       V_alias             2.32
 %define       V_class_loader      2.02
 %define       V_class_makemethods 1.004
-%define       V_class_methodmaker 1.05
+%define       V_class_methodmaker 1.06
 
 #   package information
 Name:         perl-util
@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020521
-Release:      20020521
+Version:      20020603
+Release:      20020603
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
