@@ -360,7 +360,10 @@ sed <`SOURCE rpmmacros` >$tmpdir/rpm.3 \
     -e "s;^\\(%_sourcedir *\\).*;\\1 $distdir;" \
     -e "s;^\\(%_builddir *\\).*;\\1 $tmpdir;" \
     -e "s;^\\(%_tmppath *\\).*;\\1 $tmpdir;" \
-    -e "s;^\\(%_buildshell *\\).*;\\1 /bin/sh;"
+    -e "s;^\\(%_buildshell *\\).*;\\1 /bin/sh;" \
+    -e "s;@l_build_path@;/bin:/sbin:/usr/bin:/usr/sbin;g" \
+    -e "s;@l_build_ldlp@;/usr/lib;g" \
+    -e "s;@l_build_ulim@;:;g"
 
 #   use an own $HOME/.popt in order to make sure the "rpm"
 #   tool is able to execute its sub-tools "rpm<x>".
