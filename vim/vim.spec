@@ -24,7 +24,7 @@
 
 %define       V_vl  6.0
 %define       V_vs  60
-%define       V_pl  44
+%define       V_pl  63
 
 #   package information
 Name:         vim
@@ -88,6 +88,26 @@ Patch40:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.041
 Patch41:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.042
 Patch42:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.043
 Patch43:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.044
+Patch44:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.045
+Patch45:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.046
+Patch46:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.047
+Patch47:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.048
+Patch48:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.049
+Patch49:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.050
+Patch50:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.051
+Patch51:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.052
+Patch52:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.053
+Patch53:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.054
+Patch54:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.055
+Patch55:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.056
+Patch56:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.057
+Patch57:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.058
+Patch58:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.059
+Patch59:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.060
+Patch60:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.061
+Patch61:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.062
+Patch62:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.063
+Patch63:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.064
 
 #   build information
 Prefix:       %{l_prefix}
@@ -155,6 +175,26 @@ AutoReqProv:  no
     %patch41 -p0
     %patch42 -p0
     %patch43 -p0
+    %patch44 -p0
+    %patch45 -p0
+    %patch46 -p0
+    #%patch47 -p0
+    %patch48 -p0
+    %patch49 -p0
+    %patch50 -p0
+    %patch51 -p0
+    #%patch52 -p0
+    %patch53 -p0
+    %patch54 -p0
+    %patch55 -p0
+    %patch56 -p0
+    %patch57 -p0
+    %patch58 -p0
+    %patch59 -p0
+    %patch60 -p0
+    %patch61 -p0
+    %patch62 -p0
+    #%patch63 -p0
 
 %build
     ( cd vim%{V_vs}/src
