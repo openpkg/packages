@@ -31,7 +31,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Archiver
 License:      GPL
-Version:      1.13.22
+Version:      1.13.25
 Release:      %{l_branch}.0
 
 #   list of sources
