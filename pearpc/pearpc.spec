@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      0.2.0
-Release:      20040724
+Release:      20040726
 
 #   package options
 %option       with_x11  yes
@@ -107,6 +107,12 @@ AutoReqProv:  no
     #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   install video driver
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/pearpc
+    %{l_shtool} install -c -m 644 \
+        video.x $RPM_BUILD_ROOT%{l_prefix}/share/pearpc/
 
     #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
