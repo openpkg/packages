@@ -99,7 +99,7 @@
 %define       V_mod_fastcgi        2.2.12
 %define       V_mod_throttle       312
 %define       V_mod_access_referer 1.0.2
-%define       V_mod_roaming        1.0.2
+%define       V_mod_roaming        2.0.0
 %define       V_mod_relocate       1.0
 
 #   package information
@@ -112,24 +112,24 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20020425
+Release:      20020508
 
 #   list of sources
-Source0:      http://httpd.apache.org/dist/httpd/apache_%{V_apache}.tar.gz
+Source0:      http://www.apache.org/dist/httpd/apache_%{V_apache}.tar.gz
 Source1:      http://www.modssl.org/source/mod_ssl-%{V_mod_ssl}.tar.gz
 Source2:      http://perl.apache.org/dist/mod_perl-%{V_mod_perl}.tar.gz
 Source3:      http://www.php.net/distributions/php-%{V_mod_php}.tar.gz
 Source4:      http://www.webdav.org/mod_dav/mod_dav-%{V_mod_dav}.tar.gz
 Source5:      http://software.tangent.org/download/mod_layout-%{V_mod_layout}.tar.gz
 Source6:      http://www.cri.ensmp.fr/~coelho/mod_macro/mod_macro-%{V_mod_macro}.tar.gz
-Source7:      http://pam.sourceforge.net/mod_auth_pam/mod_auth_pam.tar.gz
+Source7:      http://pam.sourceforge.net/mod_auth_pam/dist/mod_auth_pam.tar.gz
 Source8:      http://www.remotecommunications.com/apache/mod_gzip/src/%{V_mod_gzip}/mod_gzip.c
 Source9:      http://www.ivw.de/???/src.apapi.FIN%{V_mod_zmod}.tar.gz
 Source10:     http://www.fastcgi.com/dist/mod_fastcgi-%{V_mod_fastcgi}.tar.gz
 Source11:     http://www.snert.com/Software/mod_throttle/mod_throttle%{V_mod_throttle}.tgz
 Source12:     http://download.sourceforge.net/accessreferer/mod_access_referer-%{V_mod_access_referer}.tar.gz
 Source13:     http://www.klomp.org/mod_roaming/mod_roaming-%{V_mod_roaming}.tar.gz
-Source14:     http://www.tangent.org/mod_relocate/mod_relocate-%{V_mod_relocate}.tar.gz
+Source14:     http://software.tangent.org/download/mod_relocate-%{V_mod_relocate}.tar.gz
 Source20:     apache.conf
 Source21:     apache.base
 Source22:     apache.vhost
