@@ -40,6 +40,7 @@
 %define       V_cgi_minimal          1.13
 %define       V_cgi_safe             1.24
 %define       V_cgi_session          3.95
+%define       V_cgi_paramcomposite   0.011
 %define       V_fcgi                 0.67
 %define       V_rpc_xml              0.54
 %define       V_soap_lite            0.60a
@@ -73,7 +74,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041005
+Release:      20041009
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -91,27 +92,28 @@ Source11:     http://www.cpan.org/modules/by-module/CGI/CGI-FormMagick-%{V_cgi_f
 Source12:     http://www.cpan.org/modules/by-module/CGI/CGI-Minimal-%{V_cgi_minimal}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/CGI/CGI-Safe-%{V_cgi_safe}.tar.gz
 Source14:     http://www.cpan.org/modules/by-module/CGI/CGI-Session-%{V_cgi_session}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/FCGI/FCGI-%{V_fcgi}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
-Source19:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
-Source20:     http://www.cpan.org/modules/by-module/Net/Net-Google-%{V_net_google}.tar.gz
-Source21:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-%{V_www_mechanize}.tar.gz
-Source22:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Cached-%{V_www_mechanize_cached}.tar.gz
-Source23:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-FormFiller-%{V_www_mechanize_formfi}.tar.gz
-Source24:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Shell-%{V_www_mechanize_shell}.tar.gz
-Source25:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Sleepy-%{V_www_mechanize_sleepy}.tar.gz
-Source26:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Timed-%{V_www_mechanize_timed}.tar.gz
-Source27:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-%{V_www_search}.tar.gz
-Source28:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Google-%{V_www_search_google}.tar.gz
-Source29:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Yahoo-%{V_www_search_yahoo}.tar.gz
-Source30:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Lycos-%{V_www_search_lycos}.tar.gz
-Source31:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-AlltheWeb-%{V_www_search_alltheweb}.tar.gz
-Source32:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Daemon-SSL-%{V_http_daemon_ssl}.tar.gz
-Source33:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Proxy-%{V_http_proxy}.tar.gz
-Source34:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Recorder-%{V_http_recorder}.tar.gz
-Source35:     http://www.cpan.org/modules/by-module/WDDX/WDDX-%{V_wddx}.tar.gz
+Source15:     http://www.cpan.org/modules/by-module/CGI/CGI-ParamComposite-%{V_cgi_paramcomposite}.tar.gz
+Source16:     http://www.cpan.org/modules/by-module/FCGI/FCGI-%{V_fcgi}.tar.gz
+Source17:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
+Source19:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
+Source20:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
+Source21:     http://www.cpan.org/modules/by-module/Net/Net-Google-%{V_net_google}.tar.gz
+Source22:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-%{V_www_mechanize}.tar.gz
+Source23:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Cached-%{V_www_mechanize_cached}.tar.gz
+Source24:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-FormFiller-%{V_www_mechanize_formfi}.tar.gz
+Source25:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Shell-%{V_www_mechanize_shell}.tar.gz
+Source26:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Sleepy-%{V_www_mechanize_sleepy}.tar.gz
+Source27:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Timed-%{V_www_mechanize_timed}.tar.gz
+Source28:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-%{V_www_search}.tar.gz
+Source29:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Google-%{V_www_search_google}.tar.gz
+Source30:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Yahoo-%{V_www_search_yahoo}.tar.gz
+Source31:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Lycos-%{V_www_search_lycos}.tar.gz
+Source32:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-AlltheWeb-%{V_www_search_alltheweb}.tar.gz
+Source33:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Daemon-SSL-%{V_http_daemon_ssl}.tar.gz
+Source34:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Proxy-%{V_http_proxy}.tar.gz
+Source35:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Recorder-%{V_http_recorder}.tar.gz
+Source36:     http://www.cpan.org/modules/by-module/WDDX/WDDX-%{V_wddx}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -140,6 +142,7 @@ AutoReqProv:  no
     - CGI::Echo (%{V_cgi_echo})
     - CGI::Lite (%{V_cgi_lite})
     - CGI::Panel (%{V_cgi_panel})
+    - CGI::ParamComposite (%{V_cgi_paramcomposite})
     - FCGI (%{V_fcgi})
     - RPC::XML (%{V_rpc_xml})
     - SOAP::Lite (%{V_soap_lite})
@@ -222,6 +225,11 @@ AutoReqProv:  no
         version   = %{V_cgi_untaint}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-Untaint-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-ParamComposite = {
+        version   = %{V_cgi_paramcomposite}
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-ParamComposite-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI.pm = {
         version   = %{V_cgi}
@@ -381,6 +389,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 33
     %setup -q -T -D -a 34
     %setup -q -T -D -a 35
+    %setup -q -T -D -a 36
 
 %build
 
@@ -423,6 +432,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE33} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE34} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE35} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE36} configure build install
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
