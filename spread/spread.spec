@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD-style
-Version:      3.17.0
-Release:      20021117
+Version:      3.17.1
+Release:      20030722
 
 #   list of sources
-Source0:      spread-src-%{version}.tar.gz
+Source0:      http://www.cnds.jhu.edu/download/download_spread.cgi::/spread-src-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
