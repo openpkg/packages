@@ -44,7 +44,7 @@ Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk}/pango-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib2
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib2, freetype
 PreReq:       OpenPKG, openpkg >= 20020206, X11, glib2
 AutoReq:      no
 AutoReqProv:  no
