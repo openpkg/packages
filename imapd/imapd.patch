@@ -41,7 +41,7 @@ Index: perl/sieve/lib/isieve.c
 +++ perl/sieve/lib/isieve.c	2004-02-02 20:01:21.000000000 +0100
 @@ -41,9 +41,7 @@
  
- /* $Id: imapd.patch,v 1.11 2004/03/28 21:48:01 thl Exp $ */
+ /* $Id: imapd.patch,v 1.12 2004/11/13 14:53:34 rse Exp $ */
  
 -#ifdef HAVE_CONFIG_H
 -#include <config.h>
@@ -104,13 +104,3 @@ Index: lib/cyrusdb_berkeley.c
  {
      syslog(LOG_WARNING, "DBERROR %s: %s", db_prfx, buffer);
  }
-@@ -143,9 +143,6 @@
- 	dbenv->set_verbose(dbenv, DB_VERB_DEADLOCK, 1);
- 	dbenv->set_verbose(dbenv, DB_VERB_WAITSFOR, 1);
-     }
--    if (CONFIG_DB_VERBOSE > 1) {
--	dbenv->set_verbose(dbenv, DB_VERB_CHKPOINT, 1);
--    }
- 
-     dbenv->set_errcall(dbenv, db_err);
-     snprintf(errpfx, sizeof(errpfx), "db%d", DB_VERSION_MAJOR);
