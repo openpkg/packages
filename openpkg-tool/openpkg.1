@@ -129,7 +129,7 @@
 .\" ========================================================================
 .\"
 .IX Title "OPENPKG 1"
-.TH OPENPKG 1 "2003-04-25" "openpkg-tool" "OpenPKG Maintainance"
+.TH OPENPKG 1 "2003-06-13" "openpkg-tool" "OpenPKG Maintainance"
 .SH "NAME"
 \&\fBopenpkg\fR \- \fBOpenPKG\fR maintainance utility
 .SH "VERSION"
@@ -166,6 +166,8 @@ openpkg-tool XX-VERSION-XX
 [\fB\-X\fR]
 [\fB\-K\fR]
 [\fB\-e\fR]
+[\fB\-b\fR]
+[\fB\-B\fR]
 [\fB\-P\fR \fIpriv-cmd\fR]
 [\fB\-N\fR \fInon-priv-cmd\fR]
 [\fB\-p\fR \fIplatform\fR]
@@ -350,6 +352,15 @@ Keep packages that were installed temporarily during the build process.
 .IX Item "-e"
 Rebuild exact version from repository even when you have installed
 a newer version from another repository.
+.IP "\fB\-b\fR" 4
+.IX Item "-b"
+Wrap rebuild commands with build-time check for existing binary packages
+if the package is rebuilt as a dependency. This is best to use with
+\&\fB\-u\fR to defer all such checks until build\-time.
+.IP "\fB\-B\fR" 4
+.IX Item "-B"
+Same as \-b but also check all packages for existing binary packages
+at run\-time.
 .IP "\fB\-P\fR \fIpriv-cmd\fR" 4
 .IX Item "-P priv-cmd"
 Command prefix to use for install commands that require elevated

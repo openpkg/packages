@@ -65,6 +65,8 @@ B<build>
 [B<-X>]
 [B<-K>]
 [B<-e>]
+[B<-b>]
+[B<-B>]
 [B<-P> I<priv-cmd>]
 [B<-N> I<non-priv-cmd>]
 [B<-p> I<platform>]
@@ -289,6 +291,17 @@ Keep packages that were installed temporarily during the build process.
 
 Rebuild exact version from repository even when you have installed
 a newer version from another repository.
+
+=item B<-b>
+
+Wrap rebuild commands with build-time check for existing binary packages
+if the package is rebuilt as a dependency. This is best to use with
+B<-u> to defer all such checks until build-time.
+
+=item B<-B>
+
+Same as -b but also check all packages for existing binary packages
+at run-time.
 
 =item B<-P> I<priv-cmd>
 

@@ -33,8 +33,8 @@ use vars qw/
     $opt_R $opt_r $opt_f $opt_u $opt_U $opt_a $opt_A
     $opt_z $opt_Z $opt_P $opt_N $opt_E $opt_i $opt_D
     $opt_p $opt_q $opt_s $opt_S $opt_X $opt_M $opt_L
-    $opt_W $opt_K $opt_e/;
-my $getopts = 'R:r:f:uUaAzZP:N:E:iD:p:qsSXMLWKe';
+    $opt_W $opt_K $opt_e $opt_b $opt_B/;
+my $getopts = 'R:r:f:uUaAzZP:N:E:iD:p:qsSXMLWKebB';
 getopts($getopts);
 
 ##########################################################################
@@ -112,7 +112,7 @@ if (open(FH, "< $ENV{'HOME'}/.openpkg/build")) {
     close(FH);
 }
 
-die "openpkg:build:USAGE: $0 [-R rpm] [-r repository] [-f index.rdf] [-uUzZiqsSXMLWKe] [-P priv-cmd] [-N non-priv-cmd] [-p platform] [-Dwith ...] [-Ename ...] ( [-aA] | patternlist )\n"
+die "openpkg:build:USAGE: $0 [-R rpm] [-r repository] [-f index.rdf] [-uUzZiqsSXMLWKebB] [-P priv-cmd] [-N non-priv-cmd] [-p platform] [-Dwith ...] [-Ename ...] ( [-aA] | patternlist )\n"
     unless $#ARGV >= 0 || ($#ARGV == -1 && ($opt_a || $opt_A));
 
 ##########################################################################
@@ -1979,9 +1979,11 @@ sub make_defines ($$$$) {
 # uncond -> always do the --rebuild
 # with   -> parameter set passed to build tool
 # ignore -> generate script that does not stop on error
+# usebin -> build-time check to skip rebuild when binary exists
+# allbin -> usebin also for goals
 #
-sub print_list1 ($$$@$) {
-    my($list,$c,$uncond,$with,$ignore) = @_;
+sub print_list1 ($$$$$$$) {
+    my($list,$c,$uncond,$with,$ignore,$usebin,$allbin) = @_;
     my($spkg,$bpkg,$ppkg);
     my($mywith, $opt);
     my($cmd1, $cmd2, $mark);
@@ -2031,6 +2033,15 @@ sub print_list1 ($$$@$) {
             } else {
                 $cmd1 = npriv("$RPM$opt --rebuild $spkg");
             }
+        }
+        #
+        # wrap build command with build-time check for existing
+        # binary target
+        #
+        if (defined $cmd1 &&
+            ( $allbin || ($usebin && !$_->{GOAL}) )
+            ) {
+            $cmd1 = "if test ! -f $bpkg ; then $cmd1 ; fi";
         }
 
         #
@@ -2253,7 +2264,9 @@ if ($opt_L) {
                     $config,
                     $opt_a || $opt_u || $opt_U,
                     $env->{with},
-                    $opt_i);
+                    $opt_i,
+                    $opt_b,
+                    $opt_B);
         print_list2($bonly,$config) unless $opt_K;
     }
 }
