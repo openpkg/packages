@@ -1,0 +1,23 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.nsd -- Run-Commands for NSD
+##
+
+%config
+    nsd_enable="yes"
+
+%start -p 100 -u @l_susr@
+    if opServiceEnabled nsd; then
+        @l_prefix@/sbin/nsdc start
+    fi
+
+%stop -p 200 -u @l_susr@
+    if opServiceEnabled nsd; then
+        @l_prefix@/sbin/nsdc stop
+    fi
+
+%reload -p 200 -u @l_susr@
+    if opServiceEnabled nsd; then
+        @l_prefix@/sbin/nsdc reload
+    fi
+

@@ -1,0 +1,16 @@
+##
+##  fsl.nsd -- OSSP fsl configuration for NSD
+##
+
+ident (nsd)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/nsd/nsd.log",
+            append=1, perm=0644
+        )
+    }
+};
+
