@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      Commercial
 Version:      5.1.5.14
-Release:      20030224
+Release:      20030226
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/v515/TIVsm-BA.i386.rpm
@@ -145,7 +145,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/tsmc/*' \
-        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/dsmtca'
+        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/libexec/tsmc/dsmtca'
 
 %files -f files
 
