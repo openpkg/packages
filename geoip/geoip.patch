@@ -1,0 +1,20 @@
+--- libGeoIP/GeoIPUpdate.c.orig	Mon Oct 28 06:06:13 2002
++++ libGeoIP/GeoIPUpdate.c	Tue Oct 29 08:57:03 2002
+@@ -28,6 +28,7 @@
+ #include "zlib.h"
+ #include "time.h"
+ #include <netdb.h>
++#include <stdio.h>
+ #include <sys/file.h>
+ 
+ /*
+@@ -73,7 +74,8 @@
+ 	char *uncompr = NULL, *compr;
+ 	unsigned long comprLen;
+ 	FILE * comp_fh, * cur_db_fh;
+-	gzFile gz_fh, gi_fh;
++	gzFile gz_fh;
++    FILE *gi_fh;
+ 	char * file_path_gz;
+ 	MD5_CTX context;
+ 	unsigned char buffer[1024], digest[16];
