@@ -32,7 +32,6 @@
 %define       V_html_mason                 1.25
 %define       V_mldbm                      2.01
 %define       V_html_format                2.03
-%define       V_test_inline                0.15
 %define       V_locale_maketext_lexicon    0.33
 %define       V_locale_maketext_fuzzy      0.02
 %define       V_regexp_common              2.113
@@ -48,7 +47,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20031213
+Release:      20031219
 
 #   package options
 %option       with_color_primary   336699
@@ -72,20 +71,19 @@ Source0:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dis
 Source1:      http://www.cpan.org/modules/by-module/HTML/HTML-Mason-%{V_html_mason}.tar.gz
 Source2:      http://www.cpan.org/modules/by-authors/id/C/CH/CHAMAS/MLDBM-%{V_mldbm}.tar.gz
 Source3:      http://www.cpan.org/modules/by-authors/id/S/SB/SBURKE/HTML-Format-%{V_html_format}.tar.gz
-Source4:      http://www.cpan.org/modules/by-authors/id/M/MS/MSCHWERN/Test-Inline-%{V_test_inline}.tar.gz
-Source5:      http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/Locale-Maketext-Lexicon-%{V_locale_maketext_lexicon}.tar.gz
-Source6:      http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/Locale-Maketext-Fuzzy-%{V_locale_maketext_fuzzy}.tar.gz
-Source7:      http://www.cpan.org/modules/by-authors/id/A/AB/ABIGAIL/Regexp-Common-%{V_regexp_common}.tar.gz
-Source8:      http://www.cpan.org/modules/by-authors/id/D/DC/DCLINTON/Cache-Cache-%{V_cache_cache}.tar.gz
-Source9:      http://bestpractical.com/pub/rt/release/rt-%{V_real}.tar.gz
-Source10:     rc.rt
-Source11:     rtsetup
-Source12:     rtcleanup
-Source13:     rtupgrade
-Source14:     rtapachectl
-Source15:     rtapache.conf
-Source16:     config.layout
-Source17:     rt-mailgate.sh
+Source4:      http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/Locale-Maketext-Lexicon-%{V_locale_maketext_lexicon}.tar.gz
+Source5:      http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/Locale-Maketext-Fuzzy-%{V_locale_maketext_fuzzy}.tar.gz
+Source6:      http://www.cpan.org/modules/by-authors/id/A/AB/ABIGAIL/Regexp-Common-%{V_regexp_common}.tar.gz
+Source7:      http://www.cpan.org/modules/by-authors/id/D/DC/DCLINTON/Cache-Cache-%{V_cache_cache}.tar.gz
+Source8:      http://bestpractical.com/pub/rt/release/rt-%{V_real}.tar.gz
+Source9:      rc.rt
+Source10:     rtsetup
+Source11:     rtcleanup
+Source12:     rtupgrade
+Source13:     rtapachectl
+Source14:     rtapache.conf
+Source15:     config.layout
+Source16:     rt-mailgate.sh
 Patch0:       rt.patch
 
 #   build information
@@ -211,9 +209,6 @@ AutoReqProv:  no
         -p ${RPM_BUILD_ROOT}$rt
     %{l_prefix}/bin/perl-openpkg install \
         -d HTML-Format-%{V_html_format} \
-        -p ${RPM_BUILD_ROOT}$rt
-    %{l_prefix}/bin/perl-openpkg install \
-        -d Test-Inline-%{V_test_inline} \
         -p ${RPM_BUILD_ROOT}$rt
     %{l_prefix}/bin/perl-openpkg install \
         -d Locale-Maketext-Lexicon-%{V_locale_maketext_lexicon} \
