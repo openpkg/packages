@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_logic  3.140
-%define       V_real   3_140
+%define       V_logic  3.141
+%define       V_real   3_141
 
 #   package information
 Name:         iozone
