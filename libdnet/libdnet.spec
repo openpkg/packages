@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      MIT-style
 Version:      1.5
-Release:      20020820
+Release:      20020821
 
 #   list of sources
 Source0:      http://telia.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://telia.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{vers
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, bison, flex
+BuildPreReq:  OpenPKG, openpkg >= 20020206, bison, flex, make
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
