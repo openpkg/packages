@@ -97,3 +97,88 @@
  
  /* Small macro to determine newline is newline only or linefeed needed. */
  #define VTY_NEWLINE  ((vty->type == VTY_TERM) ? "\r\n" : "\n")
+Index: bgpd/bgp_aspath.c
+--- bgpd/bgp_aspath.c	19 Jun 2002 09:04:48 -0000	1.63
++++ bgpd/bgp_aspath.c	23 Oct 2002 09:24:47 -0000	1.64
+@@ -1117,13 +1117,16 @@
+ {
+   unsigned int key = 0;
+   int length;
+-  caddr_t pnt;
++  unsigned short *pnt;
+ 
+-  length = aspath->length;
+-  pnt = aspath->data;
++  length = aspath->length / 2;
++  pnt = (unsigned short *) aspath->data;
+ 
+   while (length)
+-    key += pnt[--length];
++    {
++      key += *pnt++;
++      length--;
++    }
+ 
+   return key;
+ }
+Index: bgpd/bgp_packet.c
+--- bgpd/bgp_packet.c	21 Aug 2002 03:44:34 -0000	1.163
++++ bgpd/bgp_packet.c	19 Mar 2003 11:11:11 -0000	1.165
+@@ -238,7 +238,6 @@
+       bgp_packet_set_size (s);
+       packet = bgp_packet_dup (s);
+       bgp_packet_add (peer, packet);
+-      BGP_WRITE_ON (peer->t_write, bgp_write, peer->fd);
+       stream_reset (s);
+       return packet;
+     }
+Index: bgpd/bgp_route.c
+--- bgpd/bgp_route.c	21 Aug 2002 03:44:34 -0000	1.402
++++ bgpd/bgp_route.c	28 Feb 2003 22:24:45 -0000	1.404
+@@ -620,7 +620,10 @@
+   if (transparent || reflect
+       || (CHECK_FLAG (peer->af_flags[afi][safi], PEER_FLAG_NEXTHOP_UNCHANGED)
+ 	  && ((p->family == AF_INET && attr->nexthop.s_addr)
+-	      || (p->family == AF_INET6 && ri->peer != bgp->peer_self))))
++#ifdef HAVE_IPV6
++	      || (p->family == AF_INET6 && ri->peer != bgp->peer_self)
++#endif /* HAVE_IPV6 */
++	      )))
+     {
+       /* NEXT-HOP Unchanged. */
+     }
+@@ -2859,7 +2862,7 @@
+     if ((aggregate = rn->info) != NULL && rn->p.prefixlen < p->prefixlen)
+       {
+ 	bgp_aggregate_delete (bgp, &rn->p, afi, safi, aggregate);
+-	bgp_aggregate_route (bgp, &rn->p, ri, safi, safi, NULL, aggregate);
++	bgp_aggregate_route (bgp, &rn->p, ri, afi, safi, NULL, aggregate);
+       }
+   bgp_unlock_node (child);
+ }
+@@ -2886,7 +2889,7 @@
+     if ((aggregate = rn->info) != NULL && rn->p.prefixlen < p->prefixlen)
+       {
+ 	bgp_aggregate_delete (bgp, &rn->p, afi, safi, aggregate);
+-	bgp_aggregate_route (bgp, &rn->p, NULL, safi, safi, del, aggregate);
++	bgp_aggregate_route (bgp, &rn->p, NULL, afi, safi, del, aggregate);
+       }
+   bgp_unlock_node (child);
+ }
+Index: bgpd/bgpd.c
+--- bgpd/bgpd.c	18 Aug 2002 14:10:29 -0000	1.342
++++ bgpd/bgpd.c	6 Feb 2003 15:47:50 -0000	1.345
+@@ -797,6 +797,13 @@
+   type = peer_sort (peer);
+   peer->as = as;
+ 
++  if (bgp_config_check (peer->bgp, BGP_CONFIG_CONFEDERATION)
++      && ! bgp_confederation_peers_check (peer->bgp, as)
++      && peer->bgp->as != as)
++    peer->local_as = peer->bgp->confed_id;
++  else
++    peer->local_as = peer->bgp->as;
++
+   /* Advertisement-interval reset */
+   if (peer_sort (peer) == BGP_PEER_IBGP)
+     peer->v_routeadv = BGP_DEFAULT_IBGP_ROUTEADV;

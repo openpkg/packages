@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      0.93b
-Release:      20030408
+Release:      20030410
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz
@@ -48,7 +48,7 @@ Patch0:       zebra.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, readline
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, readline, perl
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -88,6 +88,7 @@ AutoReqProv:  no
         --without-libpam
 
     #   build package
+    (cd vtysh && %{l_make} %{l_mflags} rebuild)
     %{l_make} %{l_mflags -O}
 
 %install
