@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL/Artistic
-Version:      5.6.1
-Release:      20021002
+Version:      5.8.0
+Release:      20021116
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/%{name}-%{version}.tar.gz
-Patch0:       perl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,59 +54,23 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch0 -p0
     chmod -R u+w .
-    #   Support both "ld: Software Generation Utilities" and "ld:
-    #   Solaris Link Editors" in the internal outputs of the Solaris
-    #   2.8 ld (latest patch-cluster as of February 2002 with patch
-    #   #109147-14 or newer), because Perl's Configure else thinks the
-    #   Solaris ld is GNU ld and horribly horses up...
-    %{l_shtool} subst -e 's;ld: Software Generation Utilities;ld: So;g' hints/solaris_2.sh
-
-    #   Remove bind, db, gdbm and iconv from optional library checks
-    %{l_shtool} subst -e 's;\(.*for thislib in $libswanted.*\);libswanted=`echo " $libswanted " | sed -e "s/ bind / /g" -e "s/ db / /g" -e "s/ gdbm / /g" -e "s/ iconv / /g"`\; \1;' Configure 
 
 %build
-    #   Eval hack for obsolete Linux versions (like Debian 2.2) with too old
-    #   binutils where our GCC 3.0 makes trouble on Perl loading DSO based modules.
-    #   In order to avoid having to require the user to update to binutils 2.11,
-    #   we have to force Perl to use the system-supplied compiler... :-(
-    cc="%{l_cc}"
-    cflags="%{l_cflags -O}"
-    case "%{l_target}" in
-        *-linux* )
-            v=unknown
-            if [ -f /etc/debian_version ]; then
-                v=`/usr/bin/dpkg -l binutils | grep binutils | awk '{ print $3; }'`
-            elif [ -f /etc/redhat-release ]; then
-                v=`/bin/rpm -q --qf '%{VERSION}' binutils`
-            elif [ -f /etc/SuSE-release ]; then
-                v=`/bin/rpm -q --qf '%{VERSION}' binutils`
-            else
-                v=`(ld --version | grep "^GNU ld " | sed -e 's;^GNU ld ;;') 2>/dev/null`
-            fi
-            case "$v" in
-                2.1[1-9].* ) ;;
-                * ) cc=`%{l_shtool} path -p/bin:/usr/bin:$PATH cc`; cflags="-O" ;;
-            esac
-            ;;
-        *-irix* )
-            #   fix problem in <netinet/tcp.h>
-            ccflags="-DBYTE_ORDER=4321 -DBIG_ENDIAN=4321"
-            ;;
-    esac
+    #   Remove bind, db, gdbm and iconv from optional library checks
+    %{l_shtool} subst -e 's;\(.*for thislib in $libswanted.*\);libswanted=`echo " $libswanted " | sed -e "s/ bind / /g" -e "s/ db / /g" -e "s/ gdbm / /g" -e "s/ iconv / /g"`\; \1;' Configure 
 
     #   configure the Perl package
     ./Configure \
         -d -e -s \
         -Dprefix=%{l_prefix} \
         -Dinstallprefix=$RPM_BUILD_ROOT%{l_prefix} \
-        -Dcc="$cc" -Doptimize="$cflags" \
+        -Dcc="%{l_cc}" -Doptimize="%{l_cflags -O}" \
         -Dlocincpth="%{l_prefix}/include" \
         -Dldflags="-L%{l_prefix}/lib" \
         -Dlibpth="%{l_prefix}/lib /lib /usr/lib /usr/ccs/lib" \
         -Uinstallusrbinperl \
-        -Ui_db
+        -Ui_malloc -Ui_iconv -Ui_db
 
     #   build the Perl package
     %{l_make} %{l_mflags -O} -f Makefile
