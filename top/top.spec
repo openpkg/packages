@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist  3.5beta12.10
-%define       V_opkg  3.5b12.10
+%define       V_dist  3.6alpha8
+%define       V_opkg  3.6alpha8
 
 #   package information
 Name:         top
@@ -38,11 +38,10 @@ Class:        EVAL
 Group:        System
 License:      Freely Redistributable
 Version:      %{V_opkg}
-Release:      20041022
+Release:      20041028
 
 #   list of sources
 Source0:      ftp://ftp.groupsys.com/pub/top/top-%{V_dist}.tar.gz
-Patch0:       top.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,14 +64,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n top-%{V_dist}
-    %patch -p0
 
 %build
     #   configure program
     case "%{l_platform -t}" in
-        *-freebsd[45]* ) module="freebsd4" ;;
+        *-freebsd[45]* ) module="freebsd" ;;
         *-linux2*      ) module="linux"    ;;
-        *-sunos5*      ) module="sunos57"  ;;
+        *-sunos4*      ) module="sunos4"  ;;
+        *-sunos5*      ) module="sunos5"  ;;
         * ) echo "platform \"%{l_platform -t}\" not supported" 1>&2; exit 1 ;;
     esac
     cdefs="%{l_cflags -O}"
@@ -102,7 +101,7 @@ AutoReqProv:  no
       echo "set cdefs = '$cdefs'"
       echo "set ColourDef = 'yes'"
     ) >.defaults
-    ./Configure </dev/null
+    ./configure </dev/null
 
     #   build program
     %{l_make} %{l_mflags}
