@@ -31,8 +31,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
-Version:      2.50.37
-Release:      20011121.0
+Version:      2.50.39
+Release:      20011124.0
 
 #   list of sources
 Source0:      http://www.mysql.com/Downloads/MyODBC/MyODBC-%{version}.tar.gz
