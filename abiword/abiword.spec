@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      2.1.5
-Release:      20040811
+Version:      2.1.6
+Release:      20040825
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz
@@ -106,17 +106,17 @@ AutoReqProv:  no
         abi/configure
     %{l_shtool} subst \
         -e 's;\((pkgdatadir)\/\)AbiWord;\1abiword;' \
-        ./abi/src/af/xap/unix/GNUmakefile.in \
-        ./abi/src/wp/ap/unix/GNUmakefile.in \
-        ./abi/GNUmakefile.in
+        abi/src/af/xap/unix/GNUmakefile.in \
+        abi/src/wp/ap/unix/GNUmakefile.in \
+        abi/GNUmakefile.in
     %{l_shtool} subst \
-        -e 's;AbiWord.*\(/scripts\);abiword\1;' \
+        -e 's;AbiWord.*\(\/scripts\);abiword\1;' \
         abi/src/af/util/xp/ut_PerlBindings.cpp
     %{l_shtool} subst \
         -e 's;\(AP_PREF_DEFAULT_SpellDirectory.*\)dictionary;\1abiword/dictionary;' \
         abi/src/wp/ap/xp/ap_Prefs_SchemeIds.h
     %{l_shtool} subst \
-        -e 's;\(/dictionary/\);/abiword\1;' \
+        -e 's;\(\/dictionary\/\);/abiword\1;' \
         abi/src/other/spell/xp/barbarisms.cpp \
         abi/src/other/spell/xp/ispell_checker.cpp
     %{l_shtool} subst \
@@ -165,6 +165,8 @@ AutoReqProv:  no
     cd build
 
     #   finally configure
+    ( echo 'enable_dlopen=no'
+    ) >config.cache
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -175,6 +177,7 @@ AutoReqProv:  no
     PKG_CONFIG_PATH=%{l_prefix}/lib/pkgconfig:$l_x11_pkgdir \
     ../abi/configure \
         --prefix=%{l_prefix} \
+        --cache-file=./config.cache \
         --with-x \
         --x-includes=$l_x11_incdir \
         --x-libraries=$l_x11_libdir \
