@@ -48,8 +48,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030404
-Release:      20030404
+Version:      20030422
+Release:      20030422
 
 #   package options
 %option       with_curl   no
@@ -69,6 +69,7 @@ Source10:     http://www.cpan.org/modules/by-module/Net/Net-Telnet-Cisco-%{V_net
 Source11:     http://www.cpan.org/modules/by-module/RPC/PlRPC-%{V_plrpc}.tar.gz
 Source12:     http://curl.haxx.se/libcurl/perl/Curl-easy-%{V_curl_easy}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/Net/Net-IMAP-Simple-%{V_net_imap_simple}.tar.gz
+Patch0:       perl-net.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -127,6 +128,7 @@ AutoReqProv:  no
     %setup11 -q -T -D -a 11
     %setup12 -q -T -D -a 12
     %setup13 -q -T -D -a 13
+    %patch0 -p0
 
 %build
 
