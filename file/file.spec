@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Filesystem
 License:      BSD
-Version:      4.09
-Release:      20040407
+Version:      4.10
+Release:      20040725
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/file/file-%{version}.tar.gz
-Patch0:       file.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,22 +62,18 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
-    %{l_shtool} subst \
-        -e 's;ACLOCAL=aclocal;ACLOCAL=true;' \
-        -e 's;AUTOCONF=autoconf;AUTOCONF=true;' \
-        -e 's;AUTOMAKE=automake;AUTOMAKE=true;' \
-        -e 's;AUTOHEADER=autoheader;AUTOHEADER=true;' \
-        configure
+    ACLOCAL=true \
+    AUTOCONF=true \
+    AUTOMAKE=true \
+    AUTOHEADER=true \
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --datadir=%{l_prefix}/share/file \
         --disable-shared \
         --disable-nls
     %{l_make} %{l_mflags}
