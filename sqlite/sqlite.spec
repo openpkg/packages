@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} -DNDEBUG=1" \
     ./configure \
         --prefix=%{l_prefix} \
 %if "%{with_utf8}" == "yes"
