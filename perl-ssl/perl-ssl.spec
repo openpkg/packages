@@ -41,7 +41,7 @@ Release:      20020410
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net}.tar.gz
-Source1: http://www.cpan.org/modules/by-module/Crypt/Crypt-SSLeay-%{V_crypt}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/Crypt/Crypt-SSLeay-%{V_crypt}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
