@@ -33,7 +33,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 License:      GPL
 Version:      5.2
-Release:      20020430
+Release:      20020708
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
@@ -69,6 +69,9 @@ AutoReqProv:  no
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/configure.info*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/standards.info*
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
