@@ -11,30 +11,39 @@
     monit_log_minsize="1M"
     monit_log_complevel="9"
 
+%common
+    monit_pidfile="@l_prefix@/var/monit/monit.pid"
+    monit_signal () {
+        [ -f $monit_pidfile ] && kill -$1 `cat $monit_pidfile`
+    }
+
+%status -u @l_susr@ -o
+    monit_usable="no"
+    monit_active="no"
+    rcService monit enable yes && \
+        @l_prefix@/bin/monit -t && monit_usable="yes"
+    rcService monit enable yes && \
+        monit_signal 0 && monit_active="yes"
+    echo "monit_enable=\"$monit_enable\""
+    echo "monit_usable=\"$monit_usable\""
+    echo "monit_active=\"$monit_active\""
+
 %start -u @l_susr@
     rcService monit enable yes || exit 0
-    @l_prefix@/bin/monit
+    @l_prefix@/bin/monit >/dev/null
 
 %stop -u @l_susr@
     rcService monit enable yes || exit 0
-    if [ -f @l_prefix@/var/monit/monit.pid ]; then
-        kill -TERM `cat @l_prefix@/var/monit/monit.pid`
-        rm -f @l_prefix@/var/monit/monit.pid
-    fi
+    @l_prefix@/bin/monit quit
 
 %restart -u @l_susr@
     rcService monit enable yes || exit 0
-    if [ -f @l_prefix@/var/monit/monit.pid ]; then
-        kill -TERM `cat @l_prefix@/var/monit/monit.pid`
-        rm -f @l_prefix@/var/monit/monit.pid
-    fi
-    @l_prefix@/bin/monit
+    @l_prefix@/bin/monit quit
+    @l_prefix@/bin/monit >/dev/null
 
 %reload -u @l_susr@
     rcService monit enable yes || exit 0
-    if [ -f @l_prefix@/var/monit/monit.pid ]; then
-        kill -HUP `cat @l_prefix@/var/monit/monit.pid`
-    fi
+    @l_prefix@/bin/monit restart
 
 %daily -u @l_susr@
     rcService monit enable yes || exit 0

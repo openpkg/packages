@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      3.2
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_fsl   yes
@@ -120,7 +120,6 @@ AutoReqProv:  no
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.monit' \
         '%config %attr(0600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/monit/*' \
-        '%dir    %attr(0700,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/monit' \
         '%dir    %attr(0770,%{l_musr},%{l_rgrp}) %{l_prefix}/var/monit'
 
 %files -f files
