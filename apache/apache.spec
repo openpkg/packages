@@ -143,7 +143,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20021120
+Release:      20021122
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/apache_%{V_apache}.tar.gz
@@ -166,6 +166,7 @@ Source20:     apache.conf
 Source21:     apache.base
 Source22:     apache.vhost
 Source23:     rc.apache
+Patch0:       apache-php-db4.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -327,6 +328,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php}" == "yes"
     %setup3 -q -T -D -a 3
+    %patch0 -p0
 %endif
 %if "%{with_mod_dav}" == "yes"
     %setup4 -q -T -D -a 4
