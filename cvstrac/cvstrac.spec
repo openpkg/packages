@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_real 1_0_8
-%define       V_here 1.0.8
-
 #   package information
 Name:         cvstrac
 Summary:      Bug Tracking System for CVS
@@ -36,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
-Version:      %{V_here}
-Release:      20020722
+Version:      1.0.9
+Release:      20020803
 
 #   list of sources
-Source0:      http://www.hwaci.com/sw/cvstrac/cvstrac-%{V_real}.tar.gz
+Source0:      http://www.hwaci.com/sw/cvstrac/cvstrac-%{version}.tar.gz
 Source1:      cvstrac.cgi
 
 #   build information
@@ -58,7 +54,7 @@ AutoReqProv:  no
     changes and bugs without unnecessary restrictions.
 
 %prep
-    %setup -q -n cvstrac
+    %setup -q
 
 %build
     %{l_make} %{l_mflags} -f main.mk \
