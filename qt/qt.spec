@@ -371,7 +371,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_shared}" == "yes"
     %{l_shtool} install -c -m 644 \
-        dyn/lib*.so* dyn/lib*.sl* dyn/*.prl dyn/*.pc $RPM_BUILD_ROOT%{l_prefix}/lib/qtdyn/
+        dyn/lib*.s[ol]* dyn/*.prl dyn/*.pc $RPM_BUILD_ROOT%{l_prefix}/lib/qtdyn/
 %endif
 %if "%{with_tools}" == "yes"
     %{l_shtool} install -c -m 644 \
