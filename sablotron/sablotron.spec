@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        SGML
 License:      MPL 1.1
-Version:      1.0.1
-Release:      20040207
+Version:      1.0.2
+Release:      20050103
 
 #   list of sources
-Source0:      http://download-2.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz
+Source0:      http://download-1.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
