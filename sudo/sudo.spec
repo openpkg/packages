@@ -26,14 +26,14 @@
 #   package information
 Name:         sudo
 Summary:      Flexible Switch User Command
-URL:          http://www.courtesan.com/sudo/
+URL:          http://www.sudo.ws/
 Vendor:       Todd Miller
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
-Version:      1.6.4p1
-Release:      20020115
+Version:      1.6.5
+Release:      20020117
 
 #   list of sources
 Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz
