@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
-Version:      2.1.14
-Release:      20030307
+Version:      2.1.15
+Release:      20030310
 
 #   list of sources
 Source0:      ftp://ftp.openldap.org/pub/openldap/openldap-release/openldap-%{version}.tgz
