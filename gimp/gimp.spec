@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libiconv, gtk2, glib2, tiff, jpeg, png, mng, xpm, zlib, libwmf, gettext, libiconv, fontconfig, pango, freetype
-PreReq:       libiconv, gtk2, glib2, tiff, jpeg, png, mng, xpm, zlib, libwmf, gettext, libiconv, fontconfig, pango, freetype
+BuildPreReq:  libiconv, gtk2, glib2, tiff, jpeg, png, mng, xpm, zlib, libwmf, gettext, libiconv, fontconfig, pango, freetype, aalib
+PreReq:       libiconv, gtk2, glib2, tiff, jpeg, png, mng, xpm, zlib, libwmf, gettext, libiconv, fontconfig, pango, freetype, aalib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -88,8 +88,8 @@ AutoReqProv:  no
         --with-libjpeg \
         --with-libpng \
         --with-libmng \
+        --with-aa \
         --without-libexif \
-        --without-aa \
         --disable-print \
         --disable-static \
         --enable-shared
