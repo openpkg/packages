@@ -38,10 +38,10 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20030724
+Release:      20030729
 
 #   package options
-%option       with_beta  yes
+%option       with_beta  no
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/non-gnu/flex/flex-%{V_release}.tar.gz
