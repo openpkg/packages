@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20040207
+Release:      20040212
 
 #   package options
 %option       with_xforms no
@@ -51,8 +51,8 @@ Patch0:       lyx.patch.xforms
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, tetex, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20040130, X11, tetex, tetex::with_x11 = yes
+BuildPreReq:  OpenPKG, openpkg >= 20040212, X11, tetex, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20040212, X11, tetex, tetex::with_x11 = yes
 BuildPreReq:  gettext, libiconv
 PreReq:       gettext, libiconv
 %if "%{with_xforms}" == "yes"
@@ -91,9 +91,7 @@ AutoReqProv:  no
     %setup -q
 %if "%{with_xforms}" == "yes"
     %setup -q -T -D -a 1
-    ( cd xforms-%{V_xforms}
-      %patch -p0
-    ) || exit 1
+    %patch -p0 -d xforms-%{V_xforms}
 %endif
     %{l_shtool} subst \
         -e 's;\(LyXLength::\)\(PC[^_a-zA-Z0-9]\);\1LYX_\2;g' \

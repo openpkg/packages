@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20040209
+Release:      20040212
 
 #   package options
 %option       with_beta  yes
@@ -52,8 +52,8 @@ Patch0:       flex.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040212, bison, make
+PreReq:       OpenPKG, openpkg >= 20040212
 AutoReq:      no
 AutoReqProv:  no
 
@@ -83,10 +83,8 @@ AutoReqProv:  no
     %setup -q -c
 %if "%{with_beta}" == "yes"
     %setup -q -T -D -a 1
-    ( cd flex-%{V_beta}
-      %patch -p0
-      sleep 1; touch scan.c
-    ) || exit $?
+    %patch -p0 -d flex-%{V_beta}
+    sleep 1; touch flex-%{V_beta}/scan.c
 %endif
 
 %build

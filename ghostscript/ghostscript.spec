@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20040207
+Release:      20040212
 
 #   package options
 %option       with_x11     yes
@@ -61,8 +61,8 @@ Patch0:       ghostscript.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040212, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040212
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -109,9 +109,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
     %setup -q -T -D -a 5
-    ( cd ghostscript-%{version}
-      %patch -p0
-    ) || exit $?
+    %patch -p0 -d ghostscript-%{version}
     mv jpeg-%{V_jpeg}  ghostscript-%{version}/jpeg
     mv libpng-%{V_png} ghostscript-%{version}/libpng
     mv zlib-%{V_zlib}  ghostscript-%{version}/zlib

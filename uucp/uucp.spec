@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      1.07
-Release:      20040209
+Release:      20040212
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
@@ -46,8 +46,8 @@ Patch0:       uucp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040212
+PreReq:       OpenPKG, openpkg >= 20040212
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,13 +67,11 @@ AutoReqProv:  no
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-    ( cd uucp-%{version}
-      %patch -p0
-      %{l_shtool} subst \
-          -e 's;chown;true;g' \
-          -e 's;chgrp;true;g' \
-          `find . -name Makefile.in -print`
-    ) || exit $?
+    %patch -p0 -d uucp-%{version}
+    %{l_shtool} subst \
+        -e 's;chown;true;g' \
+        -e 's;chgrp;true;g' \
+        `find uucp-%{version} -name Makefile.in -print`
 
 %build
     ( cd uucp-%{version}
