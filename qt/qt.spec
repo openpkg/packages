@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.2.1
-Release:      20030910
+Release:      20030912
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -304,11 +304,13 @@ AutoReqProv:  no
     #   copy binaries, headers, and then libraries to their target
     %{l_shtool} install -c -s -m 755 \
         bin/qmake bin/moc bin/uic \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 %if "%{with_tools}" == "yes"
+    %{l_shtool} install -c -s -m 755 \
         bin/linguist bin/lrelease bin/lupdate \
         bin/assistant bin/qtconfig bin/designer \
-%endif
         $RPM_BUILD_ROOT%{l_prefix}/bin/
+%endif
 
     #   copy mkspecs directory for later portable use of qmake
     cp -rp mkspecs.fresh $RPM_BUILD_ROOT%{l_prefix}/share/qt/mkspecs
