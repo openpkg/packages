@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
-Version:      2.5
-Release:      20020823
+Version:      2.5.1
+Release:      20030201
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
