@@ -16,6 +16,7 @@ my @list = (qw(
     !rdbms/jlib/
     !rdbms/admin/
     !rdbms/install/
+    network
     network/mesg/
     network/admin/
     network/lib/
