@@ -117,8 +117,7 @@ AutoReqProv:  no
     #   build faked syslog(3) library
     fakesyslogdir="`pwd`/fakesyslog"
     ( cd fakesyslog
-     # CC="%{l_cc}" \
-	  CC="/cw/bin/gcc" \
+      CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
           --with-logfile=%{l_prefix}/var/openssh/sshd.log
