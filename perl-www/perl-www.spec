@@ -25,7 +25,7 @@
 
 #   versions of individual parts
 %define       V_libwww_perl       5.64
-%define       V_cgi               2.80
+%define       V_cgi               2.81
 %define       V_uri               1.18
 
 #   package information
@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020311
-Release:      20020311
+Version:      20020412
+Release:      20020412
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/WWW/libwww-perl-%{V_libwww_perl}.tar.gz
