@@ -24,7 +24,7 @@
 
 %define       V_vl  6.0
 %define       V_vs  60
-%define       V_pl  11
+%define       V_pl  18
 
 #   package information
 Name:         vim
@@ -55,6 +55,13 @@ Patch7:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.008
 Patch8:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.009
 Patch9:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.010
 Patch10:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.011
+Patch11:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.012
+Patch12:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.013
+Patch13:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.014
+Patch14:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.015
+Patch15:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.016
+Patch16:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.017
+Patch17:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.018
 
 #   build information
 Prefix:       %{l_prefix}
@@ -89,6 +96,13 @@ AutoReqProv:  no
     %patch8  -p0
     %patch9  -p0
     %patch10 -p0
+    #%patch11 -p0 (changes to .po file which does not exists)
+    %patch12 -p0
+    %patch13 -p0
+    %patch14 -p0
+    %patch15 -p0
+    %patch16 -p0
+    %patch17 -p0
 
 %build
     ( cd vim%{V_vs}/src
