@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      BSD
 Version:      1.1.5
-Release:      20040207
+Release:      20041022
 
 #   list of sources
 Source0:      http://www.sparc.spb.su/Skey/skey-%{version}.tar.bz2
@@ -52,6 +52,7 @@ AutoReqProv:  no
 
 %track
     prog skey = {
+        comment   = "tho:22.10.04: Server refuses connection"
         version   = %{version}
         url       = http://www.sparc.spb.su/Skey/
         regex     = skey-(__VER__)\.tar\.bz2
