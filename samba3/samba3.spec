@@ -34,11 +34,13 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      3.0.4
-Release:      20040509
+Release:      20040628
 
 #   package options
 %option       with_pam  no
 %option       with_swat no
+%option       with_ldap no
+%option       with_smbmount no
 
 #   list of sources
 Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.gz
@@ -56,6 +58,10 @@ PreReq:       openssl
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
+%endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap
+PreReq:       openldap
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -94,18 +100,30 @@ Provides:     samba
     export CPPFLAGS
     ./configure \
         --prefix=%{l_prefix} \
+        --libexecdir=%{l_prefix}/libexec/samba \
         --localstatedir=%{l_prefix}/var/samba/run \
         --sysconfdir=%{l_prefix}/etc/samba \
-        --with-privatedir=%{l_prefix}/var/samba/run \
-        --with-sambaconfdir=%{l_prefix}/etc/samba \
-        --with-lockdir=%{l_prefix}/var/samba/run \
-        --with-swatdir=%{l_prefix}/share/samba \
+        --with-libdir=%{l_prefix}/lib/samba \
+        --with-privatedir=%{l_prefix}/etc/samba \
         --with-codepagedir=%{l_prefix}/share/samba \
+        --with-configdir=%{l_prefix}/etc/samba \
+        --with-lockdir=%{l_prefix}/var/samba/run/locks \
+        --with-piddir=%{l_prefix}/var/samba/run \
+        --with-privatedir=%{l_prefix}/var/samba/run \
+        --with-privatedir=%{l_prefix}/var/samba/run/private \
+        --with-swatdir=%{l_prefix}/share/samba \
+        --with-acl-support \
         --with-ssl \
         --with-sslinc=%{l_prefix}/include \
         --with-included-popt \
 %if "%{with_pam}" == "yes"
         --with-pam \
+%endif
+%if "%{with_ldap}" == "yes"
+        --with-ldap \
+%endif
+%if "%{with_smbmount}" == "yes"
+        --with-smbmount \
 %endif
         --with-vfs
     %{l_make} %{l_mflags}
