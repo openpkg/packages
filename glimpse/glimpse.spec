@@ -29,11 +29,11 @@ Summary:      Text Indexing and Searching Toolkit
 URL:          http://webglimpse.net/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        Text
 License:      Non-Profit
 Version:      4.17.4
-Release:      20030904
+Release:      20040126
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz

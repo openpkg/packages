@@ -29,11 +29,11 @@ Summary:      Package Configuration Tool
 URL:          http://www.freedesktop.org/software/pkgconfig/
 Vendor:       Free Desktop Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
 Version:      0.15.0
-Release:      20031107
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.freedesktop.org/software/pkgconfig/releases/pkgconfig-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Patch Utilities
 URL:          http://cyberelk.net/tim/patchutils/
 Vendor:       Tim Waugh
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
 Version:      0.2.26
-Release:      20040113
+Release:      20040126
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.bz2

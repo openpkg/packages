@@ -29,11 +29,11 @@ Summary:      The One True Awk
 URL:          http://cm.bell-labs.com/who/bwk/
 Vendor:       Brian Kernighan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        Language
 License:      BSD
 Version:      20030731
-Release:      20030903
+Release:      20040126
 
 #   list of sources
 Source0:      http://cm.bell-labs.com/who/bwk/awk.tar.gz

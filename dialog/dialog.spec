@@ -33,11 +33,11 @@ Summary:      Curses Dialog Scripting Tool
 URL:          http://invisible-island.net/dialog/dialog.html
 Vendor:       Savio Lam
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20031208
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://invisible-island.net/dialog/dialog-%{V_maj}-%{V_min}.tgz

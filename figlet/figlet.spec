@@ -33,11 +33,11 @@ Summary:      ASCII Figure Fonts
 URL:          http://st-www.cs.uiuc.edu/~chai/figlet.html
 Vendor:       John Cowan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        Text
 License:      BSD
 Version:      %{V_here}
-Release:      20030330
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.plig.org/pub/figlet/program/unix/figlet%{V_orig}.tar.gz
