@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      3.9.9
-Release:      20040207
+Release:      20040303
 
 #   list of sources
 Source0:      http://mtools.linux.lu/mtools-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog mtools = {
         version   = %{version}
-        url       = http://mtools.linux.lu/
+        url       = http://mtools.linux.lu/download.html
         regex     = mtools-(__VER__)\.tar\.gz
     }
 
