@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD-style
 Version:      1.150
-Release:      20040705
+Release:      20040708
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/webadmin/webmin-%{version}.tar.gz
@@ -71,6 +71,11 @@ AutoReqProv:  no
         -e 's;^.*\(\$perl \-e.*\$port\);# Do not check the server port: \1;g' \
         -e 's/\(.*\)echo "ERROR: The Webmin install script must be run as root.*/\1fi; if false; then/g' \
         setup.sh
+    for badfname in `find . -name '*\**' -print`;
+    do
+        gudfname=`echo "${badfname}" | %{l_shtool} subst -e 's;\*;=;'`
+        mv "${badfname}" ${gudfname}
+    done
 
 %build
 
