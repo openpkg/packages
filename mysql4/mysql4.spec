@@ -40,7 +40,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030120
+Release:      20030205
 
 #   package options
 %option       with_berkeleydb  yes
