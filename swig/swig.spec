@@ -43,6 +43,7 @@ Release:      20050305
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/swig/swig-%{V_new}.tar.gz
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/swig/swig-%{V_old}.tar.gz
+Patch0:       swig.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,6 +71,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -D -T -a 1
+    %patch -p0
 
 %build
     ( cd SWIG-%{V_old}
