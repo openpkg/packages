@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 3.51
+%define       V_minor 07
+
 #   package information
 Name:         myodbc
 Summary:      MySQL Interface to UnixODBC
@@ -33,8 +37,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      3.51.06
-Release:      20040207
+Version:      %{V_major}.%{V_minor}
+Release:      20040506
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/MyODBC-%{version}.tar.gz
@@ -60,7 +64,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n MyODBC-%{version}
+    %setup -q -n myodbc-%{V_major}
 
 %build
     CC="%{l_cc}" \
@@ -70,9 +74,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/myodbc \
         --libdir=%{l_prefix}/lib/myodbc \
-        --with-mysql-libs=%{l_prefix}/lib/mysql \
-        --with-mysql-includes=%{l_prefix}/include/mysql \
-        --with-unixODBC \
+        --with-mysql-path=%{l_prefix} \
+        --with-unixODBC=%{l_prefix} \
         --with-unixODBC-libs=%{l_prefix}/lib \
         --with-unixODBC-includes=%{l_prefix}/include \
         --enable-shared \
