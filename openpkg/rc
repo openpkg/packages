@@ -185,7 +185,13 @@ isall=0
 if [ ".$scripts" = ".all" ]; then
     isall=1
     . $rcconf
-    case "$openpkg_runall" in
+    if [ ".$openpkg_runall" != . ]; then
+        echo "openpkg:rc:WARNING: variable \"openpkg_runall\" was renamed to \"openpkg_rc_all\"." 1>&2
+        echo "openpkg:rc:WARNING: value of deprecated variable \"openpkg_runall\" taken over for compatibility." 1>&2
+        echo "openpkg:rc:WARNING: please update your local configuration in \"$rcconf\"." 1>&2
+        openpkg_rc_all="$openpkg_runall"
+    fi
+    case "$openpkg_rc_all" in
         [Nn][Oo] | [Ff][Aa][Ll][Ss][Ee] | [Oo][Ff][Ff] | 0 ) exit 0 ;;
     esac
     scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;"`
@@ -354,7 +360,8 @@ for cmd in $cmds; do
         fi
         if [ ".$print" = .1 -o ".$eval" = .1 ]; then
             echo ". $rcfunc" >>$tmpfile
-            l_scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;"`
+            l_scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;" | egrep -v '^openpkg$' | sort`
+            l_scripts="openpkg $l_scripts"
             for l_name in $l_scripts; do
                 sed <$rcdir/rc.$l_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
             done

@@ -25,45 +25,49 @@
 ##
 
 %config
-    openpkg_runall="yes"
+    openpkg_rc_def="yes"
+    openpkg_rc_all="$openpkg_rc_def"
+    openpkg_enable="$openpkg_rc_def"
     openpkg_envprio="high"
 
 %env -p0
-    #   determine append (low prio) or prepend (high prio) mode
-    opt_prepend=""
-    if [ ".$openpkg_envprio" = ".high" ]; then
-        opt_prepend="-p"
+    if opServiceEnable openpkg; then
+        #   determine append (low prio) or prepend (high prio) mode
+        opt_prepend=""
+        if [ ".$openpkg_envprio" = ".high" ]; then
+            opt_prepend="-p"
+        fi
+
+        #   make sure the software package executables are found
+        export PATH
+        opPathAdd -e PATH \
+                  /bin /sbin /usr/bin /usr/sbin
+        opPathAdd ${opt_prepend} PATH \
+                  @l_prefix@/bin @l_prefix@/sbin \
+                  @l_prefix@/local/bin @l_prefix@/local/sbin
+
+        #   make sure the software package manual pages are found
+        export MANPATH
+        opPathAdd -e MANPATH \
+                  /usr/man /usr/share/man
+        opPathAdd ${opt_prepend} MANPATH \
+                  @l_prefix@/man @l_prefix@/local/man
+
+        #   make sure the software package info pages are found
+        export INFOPATH
+        opPathAdd -e INFOPATH \
+                  /usr/info /usr/share/info
+        opPathAdd ${opt_prepend} INFOPATH \
+                  @l_prefix@/info @l_prefix@/local/info
+
+        #   make sure the software package libraries are found
+        export LD_LIBRARY_PATH
+        opPathAdd -e LD_LIBRARY_PATH \
+                  /lib /usr/lib
+        opPathAdd ${opt_prepend} LD_LIBRARY_PATH \
+                  @l_prefix@/lib @l_prefix@/local/lib
+
+        #   cleanup environment
+        unset opt_prepend
     fi
-
-    #   make sure the software package executables are found
-    export PATH
-    opPathAdd -e PATH \
-              /bin /sbin /usr/bin /usr/sbin
-    opPathAdd ${opt_prepend} PATH \
-              @l_prefix@/bin @l_prefix@/sbin \
-              @l_prefix@/local/bin @l_prefix@/local/sbin
-
-    #   make sure the software package manual pages are found
-    export MANPATH
-    opPathAdd -e MANPATH \
-              /usr/man /usr/share/man
-    opPathAdd ${opt_prepend} MANPATH \
-              @l_prefix@/man @l_prefix@/local/man
-
-    #   make sure the software package info pages are found
-    export INFOPATH
-    opPathAdd -e INFOPATH \
-              /usr/info /usr/share/info
-    opPathAdd ${opt_prepend} INFOPATH \
-              @l_prefix@/info @l_prefix@/local/info
-
-    #   make sure the software package libraries are found
-    export LD_LIBRARY_PATH
-    opPathAdd -e LD_LIBRARY_PATH \
-              /lib /usr/lib
-    opPathAdd ${opt_prepend} LD_LIBRARY_PATH \
-              @l_prefix@/lib @l_prefix@/local/lib
-
-    #   cleanup environment
-    unset opt_prepend
 
