@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
 Version:      3.33
-Release:      20030105
+Release:      20030111
 
 #   list of sources
 Source0:      http://home.t-online.de/home/helga.glunz/wglunz/pstoedit/pstoedit-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://home.t-online.de/home/helga.glunz/wglunz/pstoedit/pstoedit-
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, png, zlib
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, ghostscript, gcc, png, zlib
+PreReq:       OpenPKG, openpkg >= 20020206, ghostscript
 AutoReq:      no
 AutoReqProv:  no
 
