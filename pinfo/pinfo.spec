@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
-Version:      0.6.5p2
-Release:      20020315
+Version:      0.6.5p3
+Release:      20020506
 
 #   list of sources
 Source0:      http://zeus.polsl.gliwice.pl/~pborys/stable-version/pinfo-%{version}.tar.gz
