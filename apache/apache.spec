@@ -981,7 +981,8 @@ AutoReqProv:  no
       libs="$libs -lndbm -lgdbm"
 %endif
 %if "%{with_mod_php_oci7}" == "yes" || "%{with_mod_php_oci8}" == "yes"
-      #   workaround Oracle inter-library depencency by explicitly linking in all libraries
+      #   workaround Oracle inter-library depencency by explicitly
+      #   linking in all libraries
       ldflags="$ldflags `%{l_prefix}/etc/rc --query oracle_ldflags`"
       libs="$libs `%{l_prefix}/etc/rc --query oracle_libs`"
 %endif
@@ -1049,10 +1050,10 @@ AutoReqProv:  no
           --activate-module=src/modules/extra/mod_auth_pam.o \
 %endif
 %if "%{with_mod_auth_ldap}" == "yes"
-          --activate-module=src/modules/extra/mod_auth_ldap.c \
+          --activate-module=src/modules/extra/mod_auth_ldap.o \
 %endif
 %if "%{with_mod_auth_mysql}" == "yes"
-          --activate-module=src/modules/extra/mod_auth_mysql.c \
+          --activate-module=src/modules/extra/mod_auth_mysql.o \
 %endif
 %if "%{with_mod_gzip}" == "yes"
           --activate-module=src/modules/extra/mod_gzip.o \
