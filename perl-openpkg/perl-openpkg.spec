@@ -48,8 +48,9 @@ AutoReqProv:  no
 
 %description
     perl-openpkg is a small OpenPKG-specific packaging utility which
-    simplifies the build procedures in the various OpenPKG perl-xxx
-    packages. It is intended for internal use by OpenPKG packages only.
+    simplifies the build procedures in the various OpenPKG packages
+    which include Perl modules. It is intended for internal use by those
+    OpenPKG packages only.
 
 %prep
     %setup -T -c
@@ -59,7 +60,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/pod2man \
         --quotes=none \
         --section=1 --center='OpenPKG Perl Module Build Utility' \
-        --release="`date '+%Y-%m-%d'`" --date='%{l_openpkg_release}' \
+        --release="%{release}" --date='%{l_openpkg_release}' \
         perl-openpkg.pl >perl-openpkg.1
 
 %install
