@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      Freely distributable
 Version:      8.11.0
-Release:      20050221
+Release:      20050223
 
 #   list of sources
 Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.gz
@@ -44,7 +44,7 @@ Source2:      delegated.cf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
