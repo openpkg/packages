@@ -45,16 +45,17 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/libwmf-%{V_libwm
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, make, gcc, libtool, zlib, jpeg, png, freetype, gd, ghostscript = %{V_ghostscript}, libxml
-PreReq:       OpenPKG, openpkg >= 20020206, X11, ghostscript = %{V_ghostscript}
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript = %{V_ghostscript}
+PreReq:       OpenPKG, openpkg >= 20020206, X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript = %{V_ghostscript}
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Libwmf is a library for reading vector images in Microsoft's native Windows
-    Metafile Format (WMF) and for either displaying them in, e.g., an X window
-    or converting them to more standard/open file formats such as, e.g., the
-    W3C's XML-based Scaleable Vector Graphic (SVG) format.
+    Libwmf is a library for reading vector images in Microsoft's native
+    Windows Metafile Format (WMF) and for either displaying them in,
+    e.g., an X window or converting them to more standard/open file
+    formats such as, e.g., the W3C's XML-based Scaleable Vector Graphic
+    (SVG) format.
 
 %prep
     %setup -q
@@ -62,6 +63,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-docdir=%{l_prefix}/share/libwmf \
@@ -84,6 +87,11 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/libwmf/html
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/libwmf/caolan
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/libwmf/*.html
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/libwmf/*.gif
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/libwmf/*.png
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
