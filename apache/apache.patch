@@ -1,0 +1,17 @@
+--- apache_1.3.27/configure.orig	Tue May 21 14:24:59 2002
++++ apache_1.3.27/configure	Mon Feb 10 11:08:40 2003
+@@ -1216,10 +1216,10 @@
+ ##   or we cannot support the case where the relative
+ ##   path is just the emtpy one, i.e. ""]
+ ##
+-runtimedir_relative=`echo $runtimedir | sed -e "s:^$prefix/*::" -e 's:\(.\)$:\1/:'`
+-logfiledir_relative=`echo $logfiledir | sed -e "s:^$prefix/*::" -e 's:\(.\)$:\1/:'`
+-sysconfdir_relative=`echo $sysconfdir | sed -e "s:^$prefix/*::" -e 's:\(.\)$:\1/:'`
+-libexecdir_relative=`echo $libexecdir | sed -e "s:^$prefix/*::" -e 's:\(.\)$:\1/:'`
++runtimedir_relative="$runtimedir/"
++logfiledir_relative="$logfiledir/"
++sysconfdir_relative="$sysconfdir/"
++libexecdir_relative="$libexecdir/"
+ 
+ ##
+ ##  check and debug

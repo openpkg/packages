@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030207
+Release:      20030210
 
 #   package options (additionally used Apache modules; can be enabled without thinking)
 %option       with_mod_ssl            no
@@ -169,6 +169,7 @@ Source21:     apache.base
 Source22:     apache.vhost
 Source23:     apache.pl
 Source24:     rc.apache
+Patch0:       apache.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -284,6 +285,7 @@ AutoReqProv:  no
 %prep
     #   unpack Apache distribution
     %setup0 -q -c
+    %patch -p0
 
     #   unpack optional extension modules
 %if "%{with_mod_ssl}" == "yes"
