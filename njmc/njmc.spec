@@ -33,11 +33,12 @@ Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      GPL
 Version:      0.5
-Release:      20020717
+Release:      20030614
 
 #   list of sources
 Source0:      http://www.eecs.harvard.edu/~nr/toolkit/base.tar.gz
 Source1:      http://www.eecs.harvard.edu/~nr/toolkit/base-specs.tar.gz
+Patch0:       njmc.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,6 +59,7 @@ AutoReqProv:  no
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1
+    %patch0 -p0
 
 %build
     cd base
