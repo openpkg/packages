@@ -1,6 +1,19 @@
+Index: src/stdpre.h
+--- src/stdpre.h.orig	2003-12-01 19:19:24.000000000 +0100
++++ src/stdpre.h	2003-12-10 20:56:46.000000000 +0100
+@@ -311,6 +311,9 @@
+    typedef u_int64_t               uint64_t;
+ #  define STDINT_TYPES_DEFINED
+ # endif
++#ifdef __FreeBSD__
++#  define STDINT_TYPES_DEFINED
++#endif
+    /* other archs may want to add defines here, 
+       or use the fallbacks in std.h */
+ #endif /* STDINT_H */
 Index: src/zlib.mak
 --- src/zlib.mak.orig	2002-05-09 18:29:16.000000000 +0200
-+++ src/zlib.mak	2003-11-24 11:32:29.000000000 +0100
++++ src/zlib.mak	2003-12-10 20:28:10.000000000 +0100
 @@ -84,7 +84,7 @@
  $(ZGEN)zlibe_1.dev : $(TOP_MAKEFILES) $(ZLIB_MAK) $(ECHOGS_XE)
  	$(SETMOD) $(ZGEN)zlibe_1 -lib $(ZLIB_NAME)
