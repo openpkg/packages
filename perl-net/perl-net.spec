@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050103
+Release:      20050129
 
 #   package options
 %option       with_curl   no
@@ -232,6 +232,7 @@ AutoReqProv:  no
         regex     = Net-IP-(__VER__)\.tar\.gz
     }
     prog perl-net:Net-Packet = {
+        comment   = "rse: Net::Packet 2.00 requires additional modules"
         version   = %{V_net_packet}
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-Packet-(__VER__)\.tar\.gz
