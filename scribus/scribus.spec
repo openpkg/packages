@@ -26,17 +26,17 @@
 #   package information
 Name:         scribus
 Summary:      Desktop Publishing Application
-URL:          http://web2.altmuehlnet.de/fschmid/
+URL:          http://www.scribus.org.uk/
 Vendor:       Franz Schmid
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      1.1.0
-Release:      20030917
+Version:      1.1.1
+Release:      20031004
 
 #   list of sources
-Source0:      http://scribus.planetmirror.com/scribus-%{version}.tar.gz
+Source0:      http://web2.altmuehlnet.de/fschmid/scribus-%{version}.tar.gz
 Patch0:       scribus.patch
 
 #   build information
