@@ -3,6 +3,9 @@
 ##  rc.uucp -- Run-Commands for UUCP Daemon
 ##
 
+%config
+    uucp_enable="yes"
+
 %common
     uucp_pidfile="@l_prefix@/var/uucp/run/uucpd.pid"
     uucp_start () {
@@ -19,12 +22,15 @@
     }
 
 %start -p 200 -u root
+    opServiceEnabled uucp || exit 0
     uucp_start
 
 %stop -p 200 -u root
+    opServiceEnabled uucp || exit 0
     uucp_stop
 
 %restart -u root
+    opServiceEnabled uucp || exit 0
     uucp_stop
     uucp_start
 

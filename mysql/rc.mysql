@@ -3,16 +3,22 @@
 ##  rc.mysql -- Run-Command for MySQL Database
 ##
 
+%config
+    mysql_enable="yes"
+
 %start -p 200 -u root
+    opServiceEnabled mysql || exit 0
     @l_prefix@/bin/safe_mysqld >/dev/null 2>&1 &
 
 %stop -p 200 -u root
+    opServiceEnabled mysql || exit 0
     #   standard (but would require admin password!)
     #@l_prefix@/bin/mysqladmin shutdown
     #   alternative (does not require admin password)
     kill -TERM `cat @l_prefix@/var/mysql/\`hostname\`.pid`
 
 %restart -u root
+    opServiceEnabled mysql || exit 0
     kill -TERM `cat @l_prefix@/var/mysql/\`hostname\`.pid`
     sleep 2
     @l_prefix@/bin/safe_mysqld >/dev/null 2>&1 &
