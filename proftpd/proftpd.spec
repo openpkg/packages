@@ -44,7 +44,7 @@ Source1:      proftpd.conf
 Source2:      proftpd.msg.goaway
 Source3:      proftpd.msg.login
 Source4:      rc.proftpd
-Patch0:       proftpd-sizet.patch
+Patch0:       proftpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
