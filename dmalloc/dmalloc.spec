@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Development
 License:      GPL
-Version:      5.2.0
-Release:      20030611
+Version:      5.2.1
+Release:      20030709
 
 #   list of sources
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz
