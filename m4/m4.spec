@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Language
 License:      GPL
-Version:      1.4.1
-Release:      20040702
+Version:      1.4.2
+Release:      20040821
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/m4/m4-%{version}.tar.gz
