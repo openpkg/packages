@@ -107,7 +107,7 @@ AutoReqProv:  no
         %{SOURCE rc.openldap} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/openldap/ldap*'
+        '%config %{l_prefix}/etc/openldap/*.conf'
 
 %files -f files
 
