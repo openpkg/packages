@@ -42,6 +42,7 @@ Source2:      bgpd.conf
 Source3:      ospfd.conf
 Source4:      ripd.conf
 Source5:      zebra.conf
+Source6:      vtysh.conf
 Patch0:       zebra.patch
 
 #   build information
