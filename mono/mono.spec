@@ -60,6 +60,7 @@ AutoReqProv:  no
 
 %track
     prog mono = {
+        comment   = "ms: 1.3 monoburg Fatal error 'Spinlock called when not threaded.'"
         version   = %{version}
         url       = http://www.go-mono.com/download.html
         regex     = mono-(__VER__)\.tar\.gz
