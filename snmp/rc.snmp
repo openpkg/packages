@@ -1,0 +1,33 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.snmp -- Run-Commands for OpenSSH Daemon
+##
+
+%config
+    snmp_enable="yes"
+
+%common
+    snmp_signal () {
+        if [ -f "@l_prefix@/var/snmp/snmpd.pid" ]; then
+            kill -$1 `cat @l_prefix@/var/snmp/snmpd.pid`
+        fi
+    }
+
+%start -p 200 -u @l_susr@
+    opServiceEnabled snmp || exit 0
+    if [ -f @l_prefix@/etc/snmp/snmpd.conf ]; then
+        @l_prefix@/sbin/snmpd -P @l_prefix@/var/snmp/snmpd.pid
+    fi
+
+%stop -p 200 -u @l_susr@
+    opServiceEnabled snmp || exit 0
+    snmp_signal TERM
+
+%restart -u @l_susr@
+    opServiceEnabled snmp || exit 0
+    snmp_signal TERM
+    sleep 2
+    if [ -f @l_prefix@/etc/snmp/snmpd.conf ]; then
+        @l_prefix@/sbin/snmpd -P @l_prefix@/var/snmp/snmpd.pid
+    fi
+
