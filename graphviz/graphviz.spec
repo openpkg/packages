@@ -26,17 +26,17 @@
 #   package information
 Name:         graphviz
 Summary:      Graph Visualization Tool
-URL:          http://www.research.att.com/sw/tools/graphviz/
+URL:          http://www.graphviz.org/
 Vendor:       AT&T
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BRK]
+Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      GPL
-Version:      1.8.3
-Release:      20020402
+Version:      1.8.6
+Release:      20020525
 
 #   list of sources
-Source0:      http://www.research.att.com/sw/tools/graphviz/dist/graphviz-%{version}.tgz
+Source0:      http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,15 +71,16 @@ AutoReqProv:  no
         --with-pnglibdir=%{l_prefix}/lib \
         --with-jpegincludedir=%{l_prefix}/include \
         --with-jpeglibdir=%{l_prefix}/lib \
+        --without-tcl \
+        --without-tk \
         --disable-shared \
         --enable-static
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
