@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      LGPL
-Version:      2.14
-Release:      20040117
+Version:      2.20
+Release:      20040118
 
 #   list of sources
 Source0:      http://www.nothingisreal.com/gpp/gpp-%{version}.tar.bz2
@@ -52,7 +52,7 @@ AutoReqProv:  no
     of any programming language makes it much more versatile than cpp,
     while its syntax is lighter and more flexible than that of m4. gpp
     targets all common preprocessing tasks where cpp is not suitable
-    and where sophisticated features are not needed. gcc's syntax is
+    and where sophisticated features are not needed. gpp's syntax is
     customizable, allowing it to efficiently process both text files
     and source code in a variety of languages. Its handling of
     comments and strings is especially advanced.
