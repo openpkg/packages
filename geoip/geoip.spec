@@ -32,17 +32,18 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Network
 License:      GPL
-Version:      0.2.1
-Release:      20020704
+Version:      0.2.2
+Release:      20020719
 
 #   list of sources
 Source0:      http://maxmind.com/download/geoip/api/c/GeoIP-%{version}.tar.gz
+Patch0:       geoip.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, zlib
+PreReq:       OpenPKG, openpkg >= 20020206, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,10 +55,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n GeoIP-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="-I%{l_prefix}/include -D_XOPEN_SOURCE" \
+    LDFLAGS="-L%{l_prefix}/lib" \
+    LIBS="-lz" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
