@@ -47,7 +47,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20021022
+Release:      20021025
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.tar.gz
@@ -134,6 +134,7 @@ AutoReqProv:  no
       rm -f share/ImageMagick/*.txt
       rm -f share/ImageMagick/*.html
       rm -rf share/ImageMagick/images
+      rm -f lib/libMagick.la
     )
 
 %if "%{with_perl}" != "yes"
