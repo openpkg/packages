@@ -21,3 +21,14 @@
  	fprintf(out,"extern void mxi_prterrm(char*,int,char*,char*);\n");
  	fprintf(out,"static char mxi_errmstr[] = \"0th parameter is of wrong sort\";\n");
  	fprintf(out,"void comp_errm(char *filenm, int ln, char *fctnm, int parno){\n");
+--- etc/fixdist.dist	2003-06-18 11:37:57.000000000 +0200
++++ etc/fixdist	2003-06-18 11:38:10.000000000 +0200
+@@ -65,7 +65,7 @@
+     	todir=".";
+     	tofile=$2;
+     	for (i=0; (p=index(tofile, "/")) != 0; ) {
+-    		todir=todir "/" substr(tofile, 0, p-1);
++    		todir=todir "/" substr(tofile, 1, p-1);
+     		tofile=substr(tofile, p+1, length(tofile)-p);
+     		frompath="../" frompath;
+     		i=p;
