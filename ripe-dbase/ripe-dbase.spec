@@ -23,8 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: whois database data periodic updating from RIPE NCC (NRTM)
-
 #   package information
 Name:         ripe-dbase
 Summary:      RIPE NCC Whois Server
@@ -32,11 +30,11 @@ URL:          http://www.ripe.net/ripencc/pub-services/db/
 Vendor:       RIPE NCC
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20040319
+Release:      20040322
 
 #   package options
 %option       with_extobjs  no
