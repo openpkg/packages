@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Net
 License:      GPL
-Version:      7.7.0
-Release:      20020206
+Version:      7.9.2
+Release:      20020318
 
 #   list of sources
 Source0:      ftp://ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.bz2
