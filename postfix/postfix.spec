@@ -49,7 +49,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20020911
+Release:      20021014
 
 #   list of sources
 Source0:      ftp://ftp.porcupine.org/mirrors/postfix-release/official/postfix-%{V_postfix}.tar.gz
@@ -59,6 +59,7 @@ Source3:      etc.tar
 Source4:      http://jimsun.linxnet.com/downloads/pflogsumm-%{V_pflogsumm}.pl
 Source5:      rc.postfix
 Source6:      postfix-sasl2.patch
+Patch0:      postfix-db4.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -103,6 +104,7 @@ Conflicts:    sendmail, ssmtp, exim
 
 %prep
     %setup0 -q -c -a 0
+    %patch0 -p0
 %if "%{with_tls}" == "yes"
     %setup1 -q -T -D -a 1
 %endif
