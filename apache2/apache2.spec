@@ -33,11 +33,12 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      ASF
 Version:      2.0.46
-Release:      20030530
+Release:      20030703
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
 Source1:      rc.apache2
+Patch0:       apache2.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,6 +67,7 @@ Conflicts:    apache
 
 %prep
     %setup -q -n httpd-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
