@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      LGPL
-Version:      2.0.2
-Release:      20030924
+Version:      2.0.3
+Release:      20031102
 
 #   list of sources
 Source0:      http://lcamtuf.coredump.cx/p0f.tgz
