@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_digest             1.05
 %define       V_digest_sha1        2.07
-%define       V_digest_sha         4.2.2
+%define       V_digest_sha         4.3.0
 %define       V_digest_md2         2.03
 %define       V_digest_md4         1.3
 %define       V_digest_md5         2.33
@@ -60,8 +60,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040205
-Release:      20040205
+Version:      20040207
+Release:      20040207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-%{V_digest}.tar.gz
@@ -129,117 +129,117 @@ AutoReqProv:  no
 
 %track
     prog perl-crypto:Crypt-Blowfish = {
-        version   = 2.09
+        version   = %{V_crypt_blowfish}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-Blowfish-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-DES = {
-        version   = 2.03
+        version   = %{V_crypt_des}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-DES-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-DES_EDE3 = {
-        version   = 0.01
+        version   = %{V_crypt_des_ede3}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-DES_EDE3-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-Enigma = {
-        version   = 1.3
+        version   = %{V_crypt_enigma}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-Enigma-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-GOST = {
-        version   = 1.00
+        version   = %{V_crypt_ghost}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-GOST-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-NULL = {
-        version   = 1.02
+        version   = %{V_crypt_null}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-NULL-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-PasswdMD5 = {
-        version   = 1.2
+        version   = %{V_string_crc32}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-PasswdMD5-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-RC4 = {
-        version   = 2.02
+        version   = %{V_crypt_cbc}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-RC4-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-RC5 = {
-        version   = 2.00
+        version   = %{V_crypt_rc5}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-RC5-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-RC6 = {
-        version   = 1.0
+        version   = %{V_crypt_rc6}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-RC6-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-RIPEMD160 = {
-        version   = 0.04
+        version   = %{V_crypt_rot13}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-RIPEMD160-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-Rot13 = {
-        version   = 0.04
+        version   = %{V_crypt_rot13}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-Rot13-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-Twofish = {
-        version   = 2.12
+        version   = %{V_crypt_twofish}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-Twofish-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-UnixCrypt = {
-        version   = 1.0
+        version   = %{V_crypt_rc6}
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-UnixCrypt-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Data-UUID = {
-        version   = 0.11
+        version   = %{V_data_uuid}
         url       = http://www.cpan.org/modules/by-module/Data/
         regex     = Data-UUID-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Digest = {
-        version   = 1.05
+        version   = %{V_digest}
         url       = http://www.cpan.org/modules/by-module/Digest/
         regex     = Digest-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Digest-HMAC = {
-        version   = 1.01
+        version   = %{V_digest_hmac}
         url       = http://www.cpan.org/modules/by-module/Digest/
         regex     = Digest-HMAC-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Digest-MD2 = {
-        version   = 2.03
+        version   = %{V_crypt_des}
         url       = http://www.cpan.org/modules/by-module/Digest/
         regex     = Digest-MD2-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Digest-MD4 = {
-        version   = 1.3
+        version   = %{V_crypt_enigma}
         url       = http://www.cpan.org/modules/by-module/Digest/
         regex     = Digest-MD4-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Digest-MD5 = {
-        version   = 2.33
+        version   = %{V_digest_md5}
         url       = http://www.cpan.org/modules/by-module/Digest/
         regex     = Digest-MD5-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Digest-SHA = {
-        version   = 4.2.2
+        version   = %{V_digest_sha}
         url       = http://www.cpan.org/modules/by-module/Digest/
         regex     = Digest-SHA-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Digest-SHA1 = {
-        version   = 2.07
+        version   = %{V_digest_sha1}
         url       = http://www.cpan.org/modules/by-module/Digest/
         regex     = Digest-SHA1-(__VER__)\.tar\.gz
     }
     prog perl-crypto:String-CRC32 = {
-        version   = 1.2
+        version   = %{V_string_crc32}
         url       = http://www.cpan.org/modules/by-module/String/
         regex     = String-CRC32-(__VER__)\.tar\.gz
     }
