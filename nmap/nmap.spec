@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      3.55
-Release:      20040713
+Release:      20040820
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz
@@ -43,20 +43,22 @@ Patch0:       nmap.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, flex, bison, getopt, openssl
-PreReq:       OpenPKG, openpkg >= 20040130, getopt
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, bison, flex
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  libpcap, openssl, getopt
+PreReq:       libpcap, openssl, getopt
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Nmap is a utility for network exploration or security auditing. It
-    supports ping scanning (determine which hosts are up), many port
-    scanning techniques (determine what services the hosts are
-    offering), and TCP/IP fingerprinting (remote host operating system
-    identification). Nmap also offers flexible target and port
-    specification, decoy/stealth scanning, sunRPC scanning, and more.
-    Most UNIX and Windows platforms are supported in both GUI and
-    command-line modes. Several popular handheld devices are also
+    Nmap is a utility for network exploration or security auditing.
+    It supports ping scanning (determine which hosts are up), many
+    port scanning techniques (determine what services the hosts are
+    offering), and TCP/IP fingerprinting (remote host operating
+    system identification). Nmap also offers flexible target and
+    port specification, decoy/stealth scanning, sunRPC scanning, and
+    more. Most UNIX and Windows platforms are supported in both GUI
+    and command-line modes. Several popular handheld devices are also
     supported, including the Sharp Zaurus and the iPAQ.
 
 %track
@@ -75,7 +77,7 @@ AutoReqProv:  no
         configure */configure
     %{l_shtool} subst \
         -e 's;\(socklen_t int\);\1 size_t;g' \
-        aclocal.m \
+        aclocal.m4 \
         configure
 
 %build
@@ -93,6 +95,8 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --with-libpcap=%{l_prefix} \
+        --with-openssl=%{l_prefix} \
         --without-nmapfe
     %{l_make} %{l_mflags}
 
