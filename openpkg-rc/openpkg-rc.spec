@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Utility
 License:      GPL
 Version:      0.7.3
-Release:      20030711
+Release:      20030714
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/rc/rc-%{version}.tar.gz
@@ -71,7 +71,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man5 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8
     %{l_shtool} install -s -c -m 755 \
-        rc $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/
+        rc $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rcng
     %{l_shtool} install -c -m 644 \
         %{SOURCE rc.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.fixme
     %{l_shtool} install -c -m 644 \
