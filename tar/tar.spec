@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Archiver
 License:      GPL
 Version:      1.13.94
-Release:      20040410
+Release:      20040510
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz
