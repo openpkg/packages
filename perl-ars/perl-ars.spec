@@ -37,7 +37,7 @@ Vendor:       Perl Community
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PRIV]
 Group:        Language
-License:      GPL/Artistic
+License:      Commercial
 Version:      20021129
 Release:      20021129
 
