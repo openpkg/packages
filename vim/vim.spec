@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20031006
+Release:      20031007
 
 #   package options
 %option       with_x11        no
@@ -53,6 +53,7 @@ Source1:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src2.tar.gz
 Source2:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-rt1.tar.gz
 Source3:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-rt2.tar.gz
 Source4:      rc.vim
+Patch0:       vim.patch
 Patch1:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.001
 Patch2:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.002
 Patch3:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.003
@@ -195,6 +196,7 @@ AutoReqProv:  no
     %setup1 -q -T -D -a 1
     %setup2 -q -T -D -a 2
     %setup3 -q -T -D -a 3
+    %patch0 -p0
 
     #   apply initial jumbo patches
     #   %{l_gzip} -d -c $RPM_SOURCE_DIR/%{V_vl}.1-100.gz |\
