@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Archiver
 License:      LGPL
 Version:      2.5
-Release:      20040207
+Release:      20041006
 
 #   list of sources
 Source0:      http://members.brabant.chello.nl/~k.holtman/afio-%{version}.tgz
@@ -43,7 +43,7 @@ Patch0:       afio.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
