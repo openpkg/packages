@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      4.0
-Release:      20050209
+Release:      20050212
 
 #   package options
 %option       with_fsl     yes
@@ -87,8 +87,6 @@ AutoReqProv:  no
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --enable-rsync-compat \
-        --enable-unison-compat \
-        --enable-svn-compat \
 %if "%{with_chroot}" == "yes"
         --enable-chrooted-binary \
 %endif
