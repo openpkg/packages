@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package information
 %define       V_major  1.30
 %define       V_vendor %{V_major}.r3.17
 %define       V_opkg   %{V_major}.3.17
@@ -37,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030131
+Release:      20030202
 
 #   list of sources
 Source0:      ftp://ftp.cs.uni-sb.de/pub/graphics/vcg/vcg.%{V_vendor}.tgz
@@ -45,25 +46,29 @@ Source0:      ftp://ftp.cs.uni-sb.de/pub/graphics/vcg/vcg.%{V_vendor}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, x11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030103, X11
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    vcg is the most badly packaged program in the OpenPKG world.
+    The VCG tool reads a textual and readable specification of a graph
+    and visualizes the graph. If not all positions of nodes are fixed,
+    the tool layouts the graph using several heuristics as reducing
+    the number of crossings, minimizing the size of edges, centering
+    of nodes. The specification language of the VCG tool is nearly
+    compatible to GRL, the language of the Edge tool, but contains many
+    extensions. The VCG tool allows folding of dynamically or statically
+    specified regions of the graph.
 
 %prep
     %setup -q -n vcg.%{V_major}
 
 %build
+    cp preconf/globals.h src/globals.h
+    cp tMakefile.tpl tMakefile
     x11lib=`%{l_prefix}/etc/rc --query x11_libdir`
     x11inc=`%{l_prefix}/etc/rc --query x11_incdir`
-
-    # FIXME -- mlelstv
-    # use vendor parser/lexer instead of running current
-    # incompatible version of bison/flex
-    cp tMakefile.tpl tMakefile
     %{l_shtool} subst \
         -e 's;BINPATHNAME;%{l_prefix}/bin;' \
         -e 's;MANPATHNAME;%{l_prefix}/man/man1;' \
@@ -79,32 +84,42 @@ AutoReqProv:  no
         -e 's;FLEXNAME;false %{l_flex};' \
         -e 's;BISONNAME;false %{l_bison} -y -d;' \
         -e 's;MAKENAME;%{l_make} %{l_mflags};' \
-        -e 's;SEDNAME;%{l_sed};' \
+        -e 's;SEDNAME;sed;' \
         -e 's;TOUCHNAME;touch;' \
+        -e 's;MVNAME;mv;' \
+        -e 's;LNNAME;ln -s;' \
+        -e 's;RMNAME;rm -f;' \
         -e 's;parsegen;false parsegen-dummy;' \
         tMakefile
-
-    cp preconf/globals.h src/globals.h
-
-    %{l_make} -f tMakefile
+    chmod u+w src/*.[ch] src/preconf/*.[ch]
+    %{l_shtool} subst \
+        -e 's;<malloc\.h>;<stdlib.h>;g' \
+        src/*.[ch] src/preconf/*.[ch]
+    %{l_make} %{l_mflags} -f tMakefile
 
 %install
     rm -rf $RPM_BUILD_ROOT
-
-    %{l_shtool} mkdir -p -m 755 \
+    %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    for f in \
-        demo/pbmrot90 demo/pbmshift demo/pbm2hp demo/vcgdemomaker \
-        src/vcg ; do
-        %{l_shtool} install -c -s -m 755 \
-            $f $RPM_BUILD_ROOT%{l_prefix}/bin/
-    done
-    for f in \
-        pbmrot90 pbmshift pbm2hp vcgdemomaker vcg ; do
-        %{l_shtool} install -c -m 644 \
-            man/$f.man $RPM_BUILD_ROOT%{l_prefix}/man/man1/$f.1
-    done
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/vcg
+    %{l_shtool} install -c -s -m 755 \
+        src/vcg demo/vcgdemomaker \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        man/vcg.man \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/vcg.1
+    %{l_shtool} install -c -m 644 \
+        man/vcgdemomaker.man \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/vcgdemomaker.1
+    %{l_gzip} -9 doc/visual.ps
+    %{l_shtool} install -c -m 644 \
+        doc/visual.ps.gz \
+        $RPM_BUILD_ROOT%{l_prefix}/share/vcg/
+    ln $RPM_BUILD_ROOT%{l_prefix}/bin/vcg \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/xvcg
+    ln $RPM_BUILD_ROOT%{l_prefix}/man/man1/vcg.1 \
+       $RPM_BUILD_ROOT%{l_prefix}/man/man1/xvcg.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
