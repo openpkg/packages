@@ -24,11 +24,11 @@
 ##
 
 #   versions of individual parts
-%define       V_term_readkey       2.20
+%define       V_term_readkey       2.21
 %define       V_term_inkey         1.02
 %define       V_term_size          0.2
 %define       V_term_query         2.0
-%define       V_term_readline_gnu  1.12
+%define       V_term_readline_gnu  1.13
 %define       V_term_readline_perl 1.0203
 %define       V_io_tty             1.02
 
@@ -41,8 +41,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020525
-Release:      20020525
+Version:      20020728
+Release:      20020728
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
