@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      4.18
-Release:      20040610
+Release:      20040625
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
@@ -86,9 +86,18 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lintl -liconv" \
     PERL="%{l_prefix}/bin/perl" \
-    ./configure \
+    ./configure -C \
         --prefix=%{l_prefix} \
         --disable-nls
+    %{l_shtool} subst \
+        -e 's;^.*\(HAVE_DCE_UUID_H\).*$;/* #undef \1 */;' \
+        -e 's;^.*\(HAVE_UUID_GENERATE\).*$;/* #undef \1 */;' \
+        -e 's;^.*\(HAVE_UUID_HASH\).*$;/* #undef \1 */;' \
+        -e 's;^.*\(HAVE_UUID_UUID_H\).*$;/* #undef \1 */;' \
+        -e 's;^.*\(HAVE_LINUX_UUID\).*$;/* #undef \1 */;' \
+        -e 's;^.*\(LINUX_UUID_FILENAME\).*$;/* #undef \1 */;' \
+        -e 's;^.*\(LINUX_UUID_SIZE\).*$;/* #undef \1 */;' \
+        common/config.h
     %{l_make} %{l_mflags}
 
 %install
