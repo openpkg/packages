@@ -1,5 +1,5 @@
 ##
-##  gd-perl.spec -- OpenPKG RPM Specification
+##  perl-gd.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
 ##
@@ -36,8 +36,8 @@
 %define       V_imagetimeline  0.05
 
 #   package information
-Name:         gd-perl
-Summary:      GD Perl Modules
+Name:         perl-gd
+Summary:      Perl Modules for use with GD
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
