@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Network
 License:      Open Source
-Version:      4.8.1
-Release:      20040207
+Version:      4.8.2
+Release:      20040803
 
 #   package options
 %option       with_x11 no
