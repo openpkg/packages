@@ -39,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020515
-Release:      20020515
+Version:      20020516
+Release:      20020516
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
@@ -132,6 +132,9 @@ AutoReqProv:  no
       $make $makeargs all
       $make $makeargs install
     )
+
+    #   hack out the Date::Calc doc conflicts
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man3/Carp::Clan.3
 
     #   strip down installation tree
     find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
