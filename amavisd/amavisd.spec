@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040706
+Release:      20040715
 
 #   package options
 %option       with_milter no
@@ -74,7 +74,7 @@ AutoReqProv:  no
     prog amavisd = {
         version   = %{V_major}-%{V_minor}
         url       = http://www.ijs.si/software/amavisd/
-        regex     = amavisd-new-(%{V_major}-p\d+)\.tar\.gz
+        regex     = amavisd-new-(%{V_major}(-p\d+)?)\.tar\.gz
     }
 
 %prep

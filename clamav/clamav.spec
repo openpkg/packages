@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      0.74
-Release:      20040706
+Release:      20040715
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog clamav = {
         version   = %{version}
-        url       = http://osdn.dl.sourceforge.net/clamav/
+        url       = http://prdownloads.sourceforge.net/clamav/
         regex     = clamav-(__VER__(-rc)?)\.tar\.gz
     }
 
