@@ -27,7 +27,7 @@
 %define       V_apache_authcookie        3.04
 %define       V_apache_authcookiedbi     1.19
 %define       V_apache_admin_config      0.91
-%define       V_apache_dbi               0.89
+%define       V_apache_dbi               0.91
 %define       V_apache_filter            1.022
 %define       V_apache_htpasswd          1.5.5
 %define       V_apache_proxyrewrite      0.17
@@ -47,8 +47,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030204
-Release:      20030204
+Version:      20030219
+Release:      20030219
 
 #   package options
 #   FIMXE: alternative *brain-dead* behavior in Apache-AuthCookie's login
