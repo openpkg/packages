@@ -23,6 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: thl: flushed work, still does not build
+
 #   package version
 %define       V_opkg             2.3.0
 %define       V_dist             2_3_0
@@ -33,11 +35,11 @@ Summary:      Validating XML parser
 URL:          http://xml.apache.org/xerces-c/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030528
+Release:      20030531
 
 #   package options
 %option       with_pth           no
