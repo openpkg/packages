@@ -28,7 +28,7 @@
 %define       V_compress_zlib        1.33
 %define       V_compress_lzo         1.08
 %define       V_compress_bzip2       1.00
-%define       V_io_zlib              1.01
+%define       V_io_zlib              1.02
 
 #   package information
 Name:         perl-comp
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040720
+Release:      20040818
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Zlib-%{V_compress_zlib}.tar.gz
