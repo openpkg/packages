@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      2.2.3
-Release:      20020824
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz
@@ -60,6 +60,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/unixodbc \
         --disable-gui \
+        --disable-shared \
         --enable-threads
     %{l_make} %{l_mflags -O}
 
