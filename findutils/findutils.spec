@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      4.1.7
-Release:      20030328
+Release:      20030408
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils-%{version}.tar.gz
@@ -73,8 +73,8 @@ AutoReqProv:  no
         -e 's;@l_susr@;%{l_susr};g' -e 's;@l_sgrp@;%{l_sgrp};g' \
         %{SOURCE rc.findutils} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
-    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/* 2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

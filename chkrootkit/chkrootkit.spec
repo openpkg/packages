@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      0.40
-Release:      20030404
+Release:      20030408
 
 #   list of sources
 Source0:      ftp://ftp.pangeia.com.br/pub/seg/pac/chkrootkit-%{version}.tar.gz
@@ -83,7 +83,7 @@ AutoReqProv:  no
     ( echo "#!/bin/sh"
       echo "cd %{l_prefix}/libexec/chkrootkit"
       echo "exec ./chkrootkit \${1+\"$@\"}"
-    ) > $RPM_BUILD_ROOT%{l_prefix}/bin/chkrootkit
+    ) >$RPM_BUILD_ROOT%{l_prefix}/bin/chkrootkit
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/chkrootkit
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

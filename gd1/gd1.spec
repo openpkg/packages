@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      GPL
 Version:      1.8.4
-Release:      20030324
+Release:      20030408
 
 #   list of sources
 Source0:      http://www.boutell.com/gd/http/gd-%{version}.tar.gz
@@ -90,8 +90,8 @@ Conflicts:    gd >= 2
         INSTALL_LIB=$RPM_BUILD_ROOT%{l_prefix}/lib \
         INSTALL_INCLUDE=$RPM_BUILD_ROOT%{l_prefix}/include
     %{l_shtool} install -c -m 644 \
-        libgd.a $RPM_BUILD_ROOT%{l_prefix}/lib
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
+        libgd.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
