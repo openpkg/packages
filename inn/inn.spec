@@ -37,18 +37,19 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
 Version:      %{V_inn}
-Release:      20020911
+Release:      20021010
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/inn/inn-%{V_inn}.tar.gz
 Source1:      http://www.bofh.it/~md/cleanfeed/cleanfeed-%{V_cleanfeed}.tgz
 Source2:      rc.inn
 Source3:      fsl.inn
+Patch0:       inn-db4.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, fsl, make, perl, db3, openssl, bison, flex
+BuildPreReq:  OpenPKG, openpkg >= 20020206, fsl, make, perl, db, openssl, bison, flex
 PreReq:       OpenPKG, openpkg >= 20020206, fsl, perl, perl-crypto, MTA
 AutoReq:      no
 AutoReqProv:  no
@@ -61,6 +62,7 @@ AutoReqProv:  no
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1
+    %patch0 -p0
 
 %build
     #   build inn
@@ -74,16 +76,12 @@ AutoReqProv:  no
         -e "s;^\\(pathbin:.*\\)@prefix@.*;\\1@prefix@/libexec/inn;" \
         samples/inn.conf.in
     %{l_shtool} subst \
-        -e "s;BERKELEY_DB_DIR/include;BERKELEY_DB_DIR/include/db3;" \
-        -e "s;-ldb;-ldb3;" \
-        configure
-    %{l_shtool} subst \
         -e 's;\(ExtUtils::Embed.*ldopts.*tail -1\);\1 | sed -e "s/ -lc/ /";' \
         configure
 
     #   configure the source tree
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include/db3 -I%{l_prefix}/include" \
+    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
     LDFLAGS="`%{l_prefix}/bin/fsl-config --ldflags --all`" \
     LIBS="`%{l_prefix}/bin/fsl-config --libs --all`" \
     ./configure \
