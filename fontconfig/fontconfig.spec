@@ -30,10 +30,10 @@ URL:          http://fontconfig.org/
 Vendor:       Keith Packard
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
-Group:        X11
+Group:        XWindow
 License:      GPL
 Version:      2.2.1
-Release:      20030610
+Release:      20030731
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz

@@ -35,10 +35,10 @@ URL:          http://gcc.gnu.org/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
-Group:        Language
+Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20030723
+Release:      20030731
 
 #   package options
 %option       with_cxx       yes

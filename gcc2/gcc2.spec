@@ -30,10 +30,10 @@ URL:          http://gcc.gnu.org/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        Language
+Group:        Compiler
 License:      GPL
 Version:      2.95.3
-Release:      20030723
+Release:      20030731
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2

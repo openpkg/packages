@@ -30,10 +30,10 @@ URL:          ftp://ftp.ossp.org/pkg/lib/getopt/
 Vendor:       FSF/OSSP
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
-Group:        Library
+Group:        System
 License:      LGPL
 Version:      20030307
-Release:      20030609
+Release:      20030731
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/getopt/getopt-%{version}.tar.gz

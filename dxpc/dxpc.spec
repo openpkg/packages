@@ -30,10 +30,10 @@ URL:          http://www.vigor.nu/dxpc/
 Vendor:       Zachary Vonler
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
-Group:        X11
+Group:        XWindow
 License:      BSD-style
 Version:      3.8.2
-Release:      20030707
+Release:      20030731
 
 #   list of sources
 Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tar.gz

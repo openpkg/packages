@@ -30,10 +30,10 @@ URL:          http://www.polhode.com/pccts.html
 Vendor:       Terence J. Parr
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
-Group:        Converter
+Group:        Language
 License:      GPL
 Version:      1.33mr33
-Release:      20030718
+Release:      20030731
 
 #   list of sources
 Source0:      http://www.polhode.com/pccts133mr.zip

@@ -30,10 +30,10 @@ URL:          http://www.oberhumer.com/opensource/lzo/
 Vendor:       Markus F.X.J. Oberhumer
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
-Group:        Converter
+Group:        Compression
 License:      GPL
 Version:      1.08
-Release:      20030707
+Release:      20030731
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzo/download/lzo-%{version}.tar.gz

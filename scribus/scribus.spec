@@ -37,7 +37,7 @@ URL:          http://web2.altmuehlnet.de/fschmid/
 Vendor:       Franz Schmid
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
-Group:        Misc
+Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
 Release:      20030731

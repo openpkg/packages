@@ -30,10 +30,10 @@ URL:          http://cm.bell-labs.com/who/bwk/
 Vendor:       Brian Kernighan
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
-Group:        Misc
+Group:        Language
 License:      BSD
 Version:      20030314
-Release:      20030724
+Release:      20030731
 
 #   list of sources
 Source0:      http://cm.bell-labs.com/who/bwk/awk.tar.gz

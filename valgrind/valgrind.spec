@@ -32,10 +32,10 @@ URL:          http://developer.kde.org/~sewardj/
 Vendor:       Julian Seward
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
-Group:        Debugger
+Group:        Development
 License:      Development
 Version:      20030725
-Release:      20030727
+Release:      20030731
 
 #   list of sources
 Source0:      http://developer.kde.org/~sewardj/valgrind-%{version}.tar.bz2

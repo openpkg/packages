@@ -34,10 +34,10 @@ URL:          http://www.latex2html.org/
 Vendor:       Nikos Drakos
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
-Group:        Text
+Group:        Converter
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030721
+Release:      20030731
 
 #   list of sources
 Source0:      http://saftsack.fs.uni-bayreuth.de/~latex2ht/current/latex2html-%{V_dist}.tar.gz

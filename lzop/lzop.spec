@@ -30,10 +30,10 @@ URL:          http://www.oberhumer.com/opensource/lzop/
 Vendor:       Markus F.X.J. Oberhumer
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
-Group:        Converter
+Group:        Compression
 License:      GPL
 Version:      1.01
-Release:      20030707
+Release:      20030731
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzop/download/lzop-%{version}.tar.gz

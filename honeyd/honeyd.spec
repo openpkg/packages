@@ -32,10 +32,10 @@ URL:          http://www.citi.umich.edu/u/provos/honeyd/
 Vendor:       Niels Provos
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
-Group:        Language
+Group:        Security
 License:      BSD License
 Version:      0.6a
-Release:      20030722
+Release:      20030731
 
 #   package options
 %option       with_fsl  yes

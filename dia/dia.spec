@@ -30,10 +30,10 @@ URL:          http://www.lysator.liu.se/~alla/dia/
 Vendor:       GNOME
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        Misc
+Group:        Graphics
 License:      GPL
 Version:      0.91
-Release:      20030708
+Release:      20030731
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{version}/dia-%{version}.tar.gz

@@ -30,10 +30,10 @@ URL:          http://txt2html.sourceforge.net/
 Vendor:       Seth Golub & Kathryn Andersen
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
-Group:        Text
+Group:        Converter
 License:      GPL/Artistic
 Version:      2.03
-Release:      20030716
+Release:      20030731
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/txt2html/txt2html-%{version}.tar.gz

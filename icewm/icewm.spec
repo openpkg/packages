@@ -30,10 +30,10 @@ URL:          http://www.icewm.org/
 Vendor:       M. Macek & M. Hasselmann
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        X11
+Group:        XWindow
 License:      GPL
 Version:      1.2.9
-Release:      20030722
+Release:      20030731
 
 #   package options
 %option       with_iconv   no

@@ -30,10 +30,10 @@ URL:          http://www.kernel.org/pub/software/network/tftp/
 Vendor:       H. Peter Anvin
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
-Group:        Networtk
+Group:        Networt
 License:      GPL
 Version:      0.34
-Release:      20030728
+Release:      20030731
 
 #   package options
 %option       with_fsl  yes

@@ -30,10 +30,10 @@ URL:          http://home.hccnet.nl/d.ingamells/beautify.html
 Vendor:       UCB, FSF et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
-Group:        Language
+Group:        Converter
 License:      GPL
 Version:      2.2.8a
-Release:      20030707
+Release:      20030731
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz
