@@ -86,7 +86,7 @@ eval `sh aux.usrgrp.sh \
 name="openpkg"
 spec="$name.spec"
 version=`grep V_openpkg $spec | head -1 | awk '{ printf("%s", $3); }'`
-release=`grep R_openpkg $spec | head -1 | awk '{ printf("%s", $3); }'`
+release="$version"
 
 ##
 ##  display headline

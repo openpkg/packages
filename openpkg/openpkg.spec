@@ -38,9 +38,8 @@
 #   o any make(1)
 #   o any cc(1)
 
-#   the package version and release
-%define       V_openpkg 20030319
-%define       R_openpkg 20030319
+#   the package version/release
+%define       V_openpkg 20030324
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -64,7 +63,7 @@ Distribution: OpenPKG [CORE]
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_openpkg}
-Release:      %{R_openpkg}
+Release:      %{V_openpkg}
 
 #   list of sources
 Source0:      README
@@ -1223,9 +1222,8 @@ Provides:     OpenPKG
                 fi
 
                 #   make sure hierarchy is activated in /etc/hostconfig
-                #   FIXME cs - simple and bad code here without any detection
-                #              of exisiting entries
-                echo "OPENPKG_${name}=-YES-" >> /etc/hostconfig
+                #   FIXME: cs: simple and bad code here without any detection of existing entries
+                echo "OPENPKG_${name}=-YES-" >>/etc/hostconfig
 
                 #   install transfer script
                 if [ ! -f ${darwin_rc_dir}/${name} ]; then
