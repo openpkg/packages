@@ -108,7 +108,7 @@
  $user => ""
  $pass => undef
 --- lib/RT/Ticket_Overlay.pm.dist	Wed Apr 16 10:27:42 2003
-+++ lib/RT/Ticket_Overlay.pm	Wed Apr 16 10:36:38 2003
++++ lib/RT/Ticket_Overlay.pm	Thu Apr 17 12:41:16 2003
 @@ -1726,6 +1726,7 @@
  Returns true if the specified principal (or the one corresponding to the
  specified address) is a member of the group Type for this ticket.
@@ -117,7 +117,25 @@
  =cut
  
  sub IsWatcher {
-@@ -3046,10 +3047,14 @@
+@@ -2995,7 +2996,16 @@
+     my $NewOwner = shift;
+     my $Type     = shift || "Give";
+ 
+-    unless ( $self->CurrentUserHasRight('ModifyTicket') ) {
++    # we want to allow to take over tickets from Nobody even
++    # when we currently are not allowed to modify the ticket
++    # but might own it.
++    # it is also ok to assign it to a third user as we could
++    # get to the same result by first owning the ticket ourselves
++    # and then give it away to the third user.
++    # -- mlelstv
++    unless ( $self->CurrentUserHasRight('ModifyTicket')
++             or ( $self->CurrentUserHasRight('OwnTicket') and 
++                  $self->OwnerObj->Id == $RT::Nobody->Id ) ) {
+         return ( 0, $self->loc("Permission Denied") );
+     }
+ 
+@@ -3046,10 +3056,14 @@
      # Delete the owner in the owner group, then add a new one
      # TODO: is this safe? it's not how we really want the API to work 
      # for most things, but it's fast.
@@ -135,7 +153,7 @@
      }
  
      my ( $add_id, $add_msg ) = $self->OwnerGroup->_AddMember(
-@@ -3057,7 +3062,7 @@
+@@ -3057,7 +3071,7 @@
                                         InsideTransaction => 1 );
      unless ($add_id) {
          $RT::Handle->Rollback();
@@ -144,7 +162,7 @@
      }
     
      # We call set twice with slightly different arguments, so 
-@@ -3073,7 +3078,13 @@
+@@ -3073,7 +3087,13 @@
  
      unless ($val) {
          $RT::Handle->Rollback;
