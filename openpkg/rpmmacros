@@ -131,7 +131,6 @@
 %_bzip2bin               %{l_prefix}/lib/openpkg/bzip2
 %_patchbin               %{l_prefix}/lib/openpkg/patch
 %_tarbin                 %{l_prefix}/lib/openpkg/tar
-%_buildshell             %{l_prefix}/lib/openpkg/bash
 
 #   provide fixed paths to tools (additional)
 %l_rpmtool               %{l_prefix}/sbin/rpmtool
@@ -192,4 +191,40 @@
 #   two macro-processor add-ons (should be part of forthcoming RPM releases)
 %ifdef()                 %if %{expand:%%{?%{1}:1}%%{!?%{1}:0}}
 %ifndef()                %if %{expand:%%{?%{1}:0}%%{!?%{1}:1}}
+
+#   sane build environment
+%l_build_path            %{l_prefix}/bin:@l_build_path@
+%l_build_ldlp            %{l_prefix}/lib:@l_build_ldlp@
+%l_build_ulim            @l_build_ulim@
+%l_build_shell_cmd       %{l_prefix}/lib/openpkg/bash
+%l_build_shell_opt       --norc --noprofile --posix
+%_buildshell             env -i %{l_build_shell_cmd} %{l_build_shell_opt}
+%___build_pre \
+HOME="%{l_prefix}"\
+SHELL="%{l_build_shell_cmd}"\
+TERM="%(echo $TERM)"\
+TMPDIR="%{_tmppath}"\
+TEMPDIR="%{_tmppath}"\
+USER="%(echo $USER)"\
+LOGNAME="%(echo $LOGNAME)"\
+PATH="%{l_build_path}"\
+LD_LIBRARY_PATH="%{l_build_ldlp}"\
+export HOME SHELL TMPDIR TEMPDIR USER LOGNAME PATH LD_LIBRARY_PATH\
+RPM_SOURCE_DIR=\"%{u2p:%{_sourcedir}}\"\
+RPM_BUILD_DIR=\"%{u2p:%{_builddir}}\"\
+RPM_OPT_FLAGS=\"%{optflags}\"\
+RPM_ARCH=\"%{_arch}\"\
+RPM_OS=\"%{_os}\"\
+RPM_DOC_DIR=\"%{_docdir}\"\
+RPM_PACKAGE_NAME=\"%{name}\"\
+RPM_PACKAGE_VERSION=\"%{version}\"\
+RPM_PACKAGE_RELEASE=\"%{release}\"\
+export RPM_SOURCE_DIR RPM_BUILD_DIR RPM_OPT_FLAGS RPM_ARCH RPM_OS RPM_DOC_DIR\
+export RPM_PACKAGE_NAME RPM_PACKAGE_VERSION RPM_PACKAGE_RELEASE\
+%{?buildroot:RPM_BUILD_ROOT=\"%{u2p:%{buildroot}}\"\
+export RPM_BUILD_ROOT}\
+%{l_build_ulim}\
+umask 022\
+%{verbose:set -x}%{!verbose:exec >/dev/null}\
+cd %{u2p:%{_builddir}}
 

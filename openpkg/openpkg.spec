@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20020327
-%define       R_openpkg 20020327
+%define       V_openpkg 20020402
+%define       R_openpkg 20020402
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -233,6 +233,34 @@ Provides:     OpenPKG
         fi
     fi
     echo "loc=\"$loc\"; export loc" >>.buildenv
+
+    #   determine platform id
+    s=`(uname -s) 2>/dev/null` || s='Unknown'
+    r=`(uname -r) 2>/dev/null` || r='0.0'
+    plid="${s}/${r}"
+
+    #   determine platform-specific build environment
+    case $plid in
+        FreeBSD/* ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
+        Linux/*   ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
+        SunOS/*   ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin:/usr/ccs/bin" ;;
+        *         ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
+    esac
+    case $plid in
+        FreeBSD/* ) l_build_ldlp="/usr/lib" ;;
+        Linux/*   ) l_build_ldlp="/lib:/usr/lib" ;;
+        SunOS/*   ) l_build_ldlp="/usr/lib:/usr/ccs/lib" ;;
+        *         ) l_build_ldlp="/usr/lib" ;;
+    esac
+    case $plid in
+        FreeBSD/4* ) l_build_ulim="ulimit -H -S -f 131072 -d 131072 -m 131072 -s 32768 -u 64" ;;
+        Linux/2*   ) l_build_ulim="ulimit -H -S -f 131072 -d 131072 -m 131072 -v 131072 -s 32768 -u 64" ;;
+        SunOS/5.8* ) l_build_ulim="ulimit -H -S -f 131072 -d 131072 -s 32768" ;;
+        *          ) l_build_ulim=":" ;;
+    esac
+    echo "l_build_path=\"$l_build_path\"; export l_build_path" >>.buildenv
+    echo "l_build_ldlp=\"$l_build_ldlp\"; export l_build_ldlp" >>.buildenv
+    echo "l_build_ulim=\"$l_build_ulim\"; export l_build_ulim" >>.buildenv
   
     #   bootstrap GNU zip tool
     ${l_tar} xf `SOURCE gzip-%{V_gzip}.tar` 2>/dev/null
@@ -311,8 +339,11 @@ Provides:     OpenPKG
     #   build GNU tar tool
     ( cd tar-%{V_tar}
       echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
+      echo 'am_cv_lib_iconv=${am_cv_lib_iconv=no}' >config.cache
+      echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
       CC="${l_cc}" 
       ./configure \
+          --config-cache \
           --prefix=%{l_prefix} \
           --disable-nls
       ${l_make}
@@ -582,6 +613,9 @@ Provides:     OpenPKG
         <`SOURCE rpmrc` \
         >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/rpmrc
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
+        -e "s;@l_build_path@;$l_build_path;g" \
+        -e "s;@l_build_ldlp@;$l_build_ldlp;g" \
+        -e "s;@l_build_ulim@;$l_build_ulim;g" \
         -e "s:@LOC@:$loc:g" \
         -e "s:@SUSR@:$susr:g" \
         -e "s:@SGRP@:$sgrp:g" \
