@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.2.1
-Release:      20030904
+Release:      20030906
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -146,7 +146,7 @@ AutoReqProv:  no
         -plugindir %{l_prefix}/share/qt/plugins \
         -translationdir %{l_prefix}/share/qt/translations \
         -sysconfdir %{l_prefix}/etc/qt \
-        -release -static -shared -stl -sm \
+        -release -shared -stl -sm \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
         -I$QTDIR/include %{l_cppflags freetype2} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
@@ -158,9 +158,6 @@ AutoReqProv:  no
         MAKE="%{l_make} %{l_mflags -O}" \
         LD_LIBRARY_PATH=$QTDIR/lib \
         sub-src sub-plugins
-
-    #   keep only static library pkg-config build definitions
-    rm lib/qt.pc
 
 %if "%{with_threads}" == "yes"
     #   run configure a second time to get threaded libs as well
@@ -182,7 +179,7 @@ AutoReqProv:  no
         -plugindir %{l_prefix}/share/qt/plugins \
         -translationdir %{l_prefix}/share/qt/translations \
         -sysconfdir %{l_prefix}/etc/qt \
-        -release -static -shared -stl -sm \
+        -release -shared -stl -sm \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
         -I$QTDIR/include %{l_cppflags freetype2} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
@@ -194,10 +191,14 @@ AutoReqProv:  no
         MAKE="%{l_make} %{l_mflags -O}" \
         LD_LIBRARY_PATH=$QTDIR/lib \
         sub-src sub-plugins
-
-    #   keep only static library pkg-config build definitions
-    rm lib/qt-mt.pc
 %endif
+
+    #   already install our shared libs, and clear out the rest
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/qtdyn
+    %{l_tar} cf - lib/*.so* lib/*.prl lib/*.pc | %{l_tar} xf - \
+        -C $RPM_BUILD_ROOT%{l_prefix}/lib/qtdyn/
+    rm -f lib/*
 %endif
 
     #   start of static lib build
@@ -235,7 +236,6 @@ AutoReqProv:  no
     ( cd tools/designer
       %{l_make} %{l_mflags -O} \
           MAKE="%{l_make} %{l_mflags -O}" \
-          LD_LIBRARY_PATH=$QTDIR/lib \
           sub-uic
     ) || exit $?
 %endif
@@ -279,7 +279,6 @@ AutoReqProv:  no
     ( cd tools/designer
       %{l_make} %{l_mflags -O} \
           MAKE="%{l_make} %{l_mflags -O}" \
-          LD_LIBRARY_PATH=$QTDIR/lib \
           sub-uic
     ) || exit $?
 %endif
@@ -298,9 +297,6 @@ AutoReqProv:  no
     #   make directory structure
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-%if "%{with_shared}" == "yes"
-        $RPM_BUILD_ROOT%{l_prefix}/lib/qtdyn \
-%endif
 %if "%{with_tools}" == "yes"
         $RPM_BUILD_ROOT%{l_prefix}/share/qt/templates \
         $RPM_BUILD_ROOT%{l_prefix}/share/qt/phrasebooks \
@@ -339,10 +335,6 @@ AutoReqProv:  no
         lib/*.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
     %{l_shtool} install -c -m 644 \
         lib/*.a lib/*.prl $RPM_BUILD_ROOT%{l_prefix}/lib/
-%if "%{with_shared}" == "yes"
-    %{l_tar} cf - lib/*.so* lib/*.prl | %{l_tar} xf - \
-        -C $RPM_BUILD_ROOT%{l_prefix}/lib/qtdyn/
-%endif
 %if "%{with_tools}" == "yes"
     %{l_shtool} install -c -m 644 \
         tools/designer/templates/*.ui $RPM_BUILD_ROOT%{l_prefix}/share/qt/templates/
