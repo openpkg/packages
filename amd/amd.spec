@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      6.0.9
-Release:      20030801
+Release:      20030909
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       amd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030718, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030909, flex, bison
+PreReq:       OpenPKG, openpkg >= 20030909, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,12 +71,12 @@ AutoReqProv:  no
     %patch -p1
 
 %build
-    case "%{l_target}" in
-    *-netbsd* )
-        %{l_shtool} subst \
-            -e 's;\(!defined(__FreeBSD__)\);(\1 || !defined(__NetBSD__));g' \
-            hlfsd/stubs.c
-        ;;
+    case "%{l_platform -p}" in
+        *-netbsd* )
+            %{l_shtool} subst \
+                -e 's;\(!defined(__FreeBSD__)\);(\1 || !defined(__NetBSD__));g' \
+                hlfsd/stubs.c
+            ;;
     esac
 
     #   disable system LDAP support because it makes trouble (at least under Solaris 9)
