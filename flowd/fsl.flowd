@@ -1,0 +1,16 @@
+##
+##  fsl.flowd -- OSSP fsl configuration
+##
+
+ident (flowd|flowd-reader)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/flowd/flowd.log",
+            perm=0664
+        )
+    }
+};
+

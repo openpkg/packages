@@ -1,0 +1,33 @@
+Index: configure
+--- configure.orig	2004-11-03 10:01:39 +0100
++++ configure	2004-12-16 11:09:09 +0100
+@@ -7619,7 +7619,7 @@
+    { (exit 1); exit 1; }; }
+ fi
+ 
+-piddir="${localstatedir}/run"
++piddir="${localstatedir}"
+ 
+ 	test "x$prefix" = xNONE && prefix="$ac_default_prefix"
+ 	test "x$exec_prefix" = xNONE && exec_prefix='${prefix}'
+Index: flowd.conf.5.in
+--- flowd.conf.5.in.orig	2004-10-31 07:19:30 +0100
++++ flowd.conf.5.in	2004-12-16 12:07:48 +0100
+@@ -142,7 +142,7 @@
+ .Ed
+ .Pp
+ The default is to create a PID file in
+-.Pa @PIDPATH@/run/flowd.pid
++.Pa @PIDPATH@/flowd.pid
+ .El
+ .Sh STORAGE FIELD SELECTION
+ After filtering,
+@@ -298,6 +298,8 @@
+ .It Ar proto <protocol>
+ This rule only applies for flows whose protocol matches that specified.
+ Protocols may be specified by name (tcp, udp, icmp, etc) or by number.
++.It Ar tos <number>
++This rule only applies for flows whose IP Type-of-Service (ToS) field matches that specified.
+ .El
+ .Pp
+ This is an example of the filtering language in action:
