@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Language
 License:      GPL
-Version:      0.6.4
-Release:      20040313
+Version:      0.6.6
+Release:      20040529
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/pnetlib-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      http://www.southern-storm.com.au/download/pnetlib-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, treecc, pnet >= 0.6.4
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, treecc, pnet >= 0.6.6
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  pnet
 PreReq:       pnet
