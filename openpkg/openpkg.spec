@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20041225
+%define       V_openpkg  20050110
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -144,16 +144,15 @@ Provides:     OpenPKG
     This is the bootstrap package for the RPM-based Unix Software
     Package Hierarchy OpenPKG. The RedHat Package Manager (RPM) is a
     sophisticated and portable package manager for Unix platforms,
-    which supports the automated building, installation, management and
-    deinstallation of Unix software. Originally RPM is designed and
-    implemented for us with the RedHat Linux operating system where
-    it manages every file on the whole system. In OpenPKG RPM is used
-    only for managing all files in a particular filesystem hierarchy
-    dedicated to the installation of third-party software packages
-    provided by the OpenPKG project.
+    which supports automated building, installation, management and
+    deinstallation of Unix software. RPM was originally designed and
+    implemented for the RedHat Linux operating system where it manages
+    every file on the whole system. OpenPKG uses RPM only for managing
+    the files in a particular filesystem hierarchy dedicated to the
+    installation of third-party software packages provided by the
+    OpenPKG project.
 
-    Internally the OpenPKG bootstrap package is based on the
-    following particular vendor products:
+    The OpenPKG bootstrap package includes the following software:
         RedHat RPM %{V_rpm}, ZLib %{V_zlib}, GNU Bzip2 %{V_bzip2},
         GNU Gzip %{V_gzip}, GNU Tar %{V_tar}, GNU Patch %{V_patch},
         GNU Make %{V_make}, GNU Bash %{V_bash}, cURL %{V_curl},
