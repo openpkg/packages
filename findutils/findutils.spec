@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
-Version:      4.1.7
-Release:      20030408
+Version:      4.1.20
+Release:      20030529
 
 #   list of sources
-Source0:      ftp://alpha.gnu.org/gnu/findutils-%{version}.tar.gz
+Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
 Source1:      rc.findutils
 
 #   build information
@@ -54,13 +54,19 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CC="%{l_cc}"
+    CFLAGS="%{l_cflags -O}"
+    CPPFLAGS=""
+    case "%{l_target}" in
+        *-freebsd* ) CPPFLAGS="-DHAVE_F_FSTYPENAME_IN_STATFS" ;;
+    esac
+    export CC CFLAGS CPPFLAGS
     ./configure \
         --prefix=%{l_prefix} \
+        --libexecdir=%{l_prefix}/libexec/findutils \
         --localstatedir=%{l_prefix}/var/findutils \
         --disable-nls
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -74,7 +80,7 @@ AutoReqProv:  no
         %{SOURCE rc.findutils} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
-    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/* 2>/dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/findutils/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
