@@ -513,8 +513,8 @@ sub get_revdep ($$) {
     foreach $pkg (keys %dep) {
         $rev{$pkg} = [
             sort {
-                $dep{$a->{name}}{$b->{name}} ||
-                -$dep{$b->{name}}{$a->{name}} ||
+                $dep{$b->{name}}{$a->{name}} ||
+                -$dep{$a->{name}}{$b->{name}} ||
                 $a->{name} cmp $b->{name}
             } @{$dlist{$pkg}}
         ];
