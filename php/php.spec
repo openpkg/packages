@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20040716
+Release:      20040725
 
 #   package options
 %option       with_bc                   no
@@ -256,7 +256,7 @@ AutoReqProv:  no
 %if "%{with_hardened}" == "yes"
     %patch -p1 -P 0
 %endif
-    %patch -p1 -P 1
+    %patch -p0 -P 1
     %{l_shtool} subst \
         %{l_value -s l_prefix l_rpm l_rpmtool} \
         scripts/phpize.in
