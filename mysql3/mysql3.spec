@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030918
+Release:      20031007
 
 #   package options
 %option       with_berkeleydb  yes
