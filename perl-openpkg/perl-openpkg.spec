@@ -25,15 +25,15 @@
 
 #   package information
 Name:         perl-openpkg
-Summary:      Perl Packaging Utility
+Summary:      Perl Packaging Utility for OpenPKG
 URL:          -
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PD
-Version:      20030515
-Release:      20030717
+Version:      20030718
+Release:      20030718
 
 #   list of sources
 Source0:      perl-openpkg.sh
@@ -49,7 +49,7 @@ AutoReqProv:  no
 %description
     perl-openpkg is a small OpenPKG-specific packaging utility which
     simplifies the build procedures in the various OpenPKG perl-xxx
-    packages.
+    packages. It is intended for internal use by OpenPKG packages only.
 
 %prep
     %setup -T -c
