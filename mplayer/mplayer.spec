@@ -26,6 +26,7 @@
 #   package versions
 %define       V_mplayer     0.91
 %define       V_blue        1.0
+%define       V_live        2003.08.07
 
 #   package information
 Name:         mplayer
@@ -49,7 +50,9 @@ Source1:      ftp://ftp.mplayerhq.hu/MPlayer/releases/fonts/font-arial-iso-8859-
 Source2:      ftp://ftp.mplayerhq.hu/MPlayer/releases/codecs/win32codecs.tar.bz2
 Source3:      ftp://ftp.mplayerhq.hu/MPlayer/releases/codecs/qt5dlls.tar.bz2
 Source4:      ftp://ftp.mplayerhq.hu/MPlayer/Skin/Blue-%{V_blue}.tar.bz2
+Source5:      http://www.live.com/liveMedia/public/live.%{V_live}.tar.gz
 Patch0:       mplayer.patch
+Patch1:       live.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,10 +76,25 @@ AutoReqProv:  no
     status display (OSD), which is also used for displaying subtitles.
 
 %prep
-    %setup -q -n MPlayer-%{V_mplayer}
-    %patch -p0
+    %setup0 -q -n MPlayer-%{V_mplayer}
+    %setup1 -q -n MPlayer-%{V_mplayer} -T -D -a 5
+    %patch0 -p0
+    %patch1 -p0
 
 %build
+    #   translate target names into qmake system types
+    case "%{l_target}" in *-solaris*) host=solaris ;;
+        *-linux*)   host=linux ;;
+        *-freebsd*) host=freebsd ;;
+        *)          host=`uname | tr A-Z a-z`-g++ ;;
+    esac
+
+    #   build live streaming libs first
+    ( cd live
+      ./genMakefiles $host
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
+
     #   configure programs
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
@@ -87,6 +105,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --confdir=%{l_prefix}/etc/mplayer/ \
+        --with-codecsdir=%{l_prefix}/libexec/mplayer/nativecodecs/ \
 %if "%{with_gui}" == "yes"
         --enable-gui \
         --with-glib-config=%{l_prefix}/bin/glib-config \
@@ -103,6 +122,8 @@ AutoReqProv:  no
 %endif
         --enable-largefiles \
         --enable-streaming \
+        --enable-live \
+        --with-livelibdir=`pwd`/live \
         --enable-xvid \
         --enable-freetype \
         --enable-vorbis \
@@ -146,7 +167,8 @@ AutoReqProv:  no
 %if "%{with_gui}" == "yes"
         $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/Skin \
 %endif
-        $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/font
+        $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/font \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/mplayer/nativecodecs
 
     #   install binaries
     %{l_shtool} install -s -c -m 755 \
@@ -186,7 +208,8 @@ AutoReqProv:  no
 
     #   install fonts for OSD and subtitles
     %{l_bzip2} -dc %{SOURCE font-arial-iso-8859-1.tar.bz2} | %{l_tar} -xvf -
-    cp -f font-arial-24-iso-8859-1/* $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/font/
+    cp -f font-arial-iso-8859-1/font-arial-24-iso-8859-1/* \
+        $RPM_BUILD_ROOT%{l_prefix}/share/mplayer/font/
 
 %if "%{with_win32}" == "yes"
     #   install win32 and quicktime codecs
