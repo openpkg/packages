@@ -37,13 +37,13 @@ Release:      20030204
 
 #   list of sources
 Source0:      http://mars.elcom.nitech.ac.jp/security/AiCA-%{version}.tar.gz
-NoSource:     0
+%NoSource     0
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030108
+PreReq:       OpenPKG, openpkg >= 20030108
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +54,7 @@ AutoReqProv:  no
     Nagoya Institute of Technology in Japan (http://mars.elcom.nitech.ac.jp/)
 
 %prep
+    %integrity
     %setup -q -n AiCA
 
 %build
