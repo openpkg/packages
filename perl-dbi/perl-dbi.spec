@@ -25,23 +25,28 @@
 
 #   versions of individual parts
 %define       V_dbi            1.23
-%define       V_dbd_oracle     1.12
+%define       V_sql_statement  1.004 
+%define       V_dbd_anydata    0.05
+%define       V_dbd_sprite     0.34
+%define       V_dbd_sqlite     0.15
 %define       V_dbd_mysql      2.1017
+%define       V_dbd_pg         1.13
+%define       V_dbd_oracle     1.12
 
-#   optional support for installing mysql and oracle dependent modules
-%ifndef       with_dbd_oracle
-%define       with_dbd_oracle no
-%endif
-%ifndef       var_oracle_home
-%define       var_oracle_home 0NUL0FIXME0
-%endif
+#   package options
 %ifndef       with_dbd_mysql
-%define       with_dbd_mysql no
+%define       with_dbd_mysql   no
+%endif
+%ifndef       with_dbd_pg
+%define       with_dbd_pg      no
+%endif
+%ifndef       with_dbd_oracle
+%define       with_dbd_oracle  no
 %endif
 
 #   package information
 Name:         perl-dbi
-Summary:      Perl Modules for use with Berkeley-DB
+Summary:      Perl Modules for use with DBI API
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
@@ -53,48 +58,61 @@ Release:      20020526
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBI/DBI-%{V_dbi}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracle}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/DBD/DBD-mysql-%{V_dbd_mysql}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/SQL/SQL-Statement-%{V_sql_statement}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/DBD/DBD-AnyData-%{V_dbd_anydata}.tar.gz  
+Source3:      http://www.cpan.org/modules/by-module/DBD/DBD-Sprite-%{V_dbd_sprite}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/DBD/DBD-SQLite-%{V_dbd_sqlite}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/DBD/DBD-mysql-%{V_dbd_mysql}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/DBD/DBD-Pg-%{V_dbd_pg}.tar.gz 
+Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracle}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
 PreReq:       OpenPKG, openpkg >= 20020206, perl
+%if "%{with_dbd_mysql}" == "yes"
+BuildPreReq:  mysql
+PreReq:       mysql
+%endif
+%if "%{with_dbd_pg}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Various modules for using the Berkeley-DB library from within Perl:
+    Various modules for using the DBI API of Perl:
     - DBI (%{V_dbi})
-%if "%{with_dbd_oracle}" == "yes"
-    - DBD::oracle (%{V_dbd_oracle})
-%endif
-%if "%{with_dbd_mysql}" == "yes"
-    - DBD::mysql (%{V_dbd_mysql})
-%endif
+    - SQL::Statement (%{V_sql_statement})
+    - DBD::AnyData (%{V_dbd_anydata})
+    - DBD::Sprite (%{V_dbd_csv})
+    - DBD::SQLite (%{V_dbd_sqlite})
+    - DBD::mysql (%{V_dbd_mysql}) [with_dbd_mysql=%{V_with_dbd_mysql}]
+    - DBD::Pg (%{V_dbd_pg}) [with_dbd_pg=%{V_with_dbd_pg}]
+    - DBD::Oracle (%{V_dbd_oracle}) [with_dbd_oracle=%{V_with_dbd_oracle}]
 
 %prep
     %setup0  -q -c -n %{name}-%{version}
-%if "%{with_dbd_oracle}" == "yes"
     %setup1  -q -T -D -a 1
-%endif
-%if "%{with_dbd_mysql}" == "yes"
     %setup2  -q -T -D -a 2
+    %setup3  -q -T -D -a 3
+    %setup4  -q -T -D -a 4
+%if "%{with_dbd_mysql}" == "yes"
+    %setup5  -q -T -D -a 5
+%endif
+%if "%{with_dbd_pg}" == "yes"
+    %setup6  -q -T -D -a 6
+%endif
+%if "%{with_dbd_oracle}" == "yes"
+    %setup7  -q -T -D -a 7
 %endif
 
 %build
+    #   no-op
 
 %install
-# FIXME FIXME This doesn't work at all, and I don't know why (don't ask) FIXME FIXME
-# This should be a nested if test, but it seems that nesting is not allowed.
-#%if (("%{with_dbd_oracle}" == "yes") -a ("%{var_oracle_home}" == "0NUL0FIXME0"))
-#    echo "  You forgot to set the OpenPKG variable called var_oracle_home."
-#    echo "  Type the same line you just used along with --define \"var_oracle_home <dir>\""
-#    echo "  Without this, DBD::Oracle cannot install. Aborting..."
-#    exit 1
-#%endif
-
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/lib/perl5
 
@@ -128,20 +146,61 @@ AutoReqProv:  no
       $make $makeargs install
     )
 
-%if "%{with_dbd_oracle}" == "yes"
-    #   build DBD::oracle
-    ORACLE_HOME=%{var_oracle_home}
-    export ORACLE_HOME
-    ( cd DBD-Oracle-%{V_dbd_oracle}
+    #   build SQL::Statement
+    ( cd SQL-Statement-%{V_sql_statement}
+      $perl Makefile.PL $perlargs
+      $make $makeargs all
+      $make $makeargs install
+    )
+
+    #   build DBD::AnyData
+    ( cd DBD-AnyData-%{V_dbd_anydata}
+      $perl Makefile.PL $perlargs
+      $make $makeargs all
+      $make $makeargs install
+    )
+
+    #   build DBD::Sprite
+    ( cd DBD-Sprite-%{V_dbd_sprite}
+      $perl Makefile.PL $perlargs
+      $make $makeargs all
+      $make $makeargs install
+    )
+
+    #   build DBD::SQLite
+    ( cd DBD-SQLite-%{V_dbd_sqlite}
+      #   (contains a copy of SQLite, so does not depend on "sqlite" package)
+      $perl Makefile.PL $perlargs
+      $make $makeargs all
+      $make $makeargs install
+    )
+
+%if "%{with_dbd_mysql}" == "yes"
+    #   build DBD::mysql
+    ( cd DBD-mysql-%{V_dbd_mysql}
+      #   (determines MySQL header/lib paths via mysql_config in $PATH)
       $perl Makefile.PL $perlargs
       $make $makeargs all
       $make $makeargs install
     )
 %endif
 
-%if "%{with_dbd_mysql}" == "yes"
-    #   build DBD::mysql
-    ( cd DBD-mysql-%{V_dbd_mysql}
+%if "%{with_dbd_pg}" == "yes"
+    #   build DBD::Pg
+    ( cd DBD-Pg-%{V_dbd_pg}
+      POSTGRES_HOME=%{l_prefix}
+      export POSTGRES_HOME
+      $perl Makefile.PL $perlargs
+      $make $makeargs all
+      $make $makeargs install
+    )
+%endif
+
+%if "%{with_dbd_oracle}" == "yes"
+    #   build DBD::oracle
+    ( cd DBD-Oracle-%{V_dbd_oracle}
+      ORACLE_HOME=${ORACLE_HOME-%{l_prefix}}
+      export ORACLE_HOME
       $perl Makefile.PL $perlargs
       $make $makeargs all
       $make $makeargs install
