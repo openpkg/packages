@@ -30,7 +30,7 @@ URL:          http://www.irc.org/~irc/server/
 Vendor:       Jarkko Oikarinen
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        IRC
+Group:        Network
 License:      BSD
 Version:      2.10.3p3
 Release:      20020320

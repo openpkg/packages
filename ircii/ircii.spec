@@ -30,7 +30,7 @@ URL:          http://www.irchelp.org/irchelp/ircii/
 Vendor:       Michael Sandrof, Matthew Green
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        IRC
+Group:        Network
 License:      BSD
 Version:      20020403
 Release:      20020404
