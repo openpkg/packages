@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030710
+Release:      20030711
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-linux-i586.bin
@@ -98,6 +98,7 @@ Conflicts:    j2se
     #   create installation tree
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/libexec \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
@@ -164,12 +165,13 @@ Conflicts:    j2se
     #   link developer binaries
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
       for bin in appletviewer extcheck idlj jar jarsigner java \
-          java-rmi.cgi javac javadoc javah javap jdb keytool native2ascii \
+          javac javadoc javah javap jdb keytool native2ascii \
           orbd policytool rmic rmid rmiregistry serialver servertool \
           tnameserv; do
           ln -s ../libexec/j2se14/bin/$bin .
-      done
-    )
+      done )
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/cgi
+      ln -s ../libexec/j2se14/java-rmi.cgi java-rmi.cgi )
 
     #   install run-command script
     %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
