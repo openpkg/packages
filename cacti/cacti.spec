@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      0.8.6
-Release:      20040914
+Release:      20040926
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz
@@ -67,7 +67,7 @@ AutoReqProv:  no
 %track
     prog cacti = {
         version   = %{version}
-        url       = http://www.cacti.net/downloads/cacti/download_cacti.php
+        url       = http://www.cacti.net/downloads/
         regex     = cacti-(__VER__)\.tar\.gz
     }
 
