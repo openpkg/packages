@@ -26,7 +26,7 @@
 #   package versions
 %define       V_mplayer     1.0pre3
 %define       V_blue        1.0
-%define       V_live        2004.01.10
+%define       V_live        2004.01.19
 
 #   package information
 Name:         mplayer
@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20040111
+Release:      20040120
 
 #   build options
 %option       with_gui    no
@@ -81,7 +81,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;u_int\([0-9]*\)_t;uint\1_t;g' \
         drivers/radeon/radeonfb.c \
-        etc/cygwin_inttypes.h \
         loader/module.c \
         loader/wrapper.h \
         libmpdvdkit2/bsdi_ioctl.c \
