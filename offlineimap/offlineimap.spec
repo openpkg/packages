@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      4.0.6
-Release:      20040726
+Version:      4.0.8
+Release:      20041116
 
 #   list of sources
 Source0:      http://gopher.quux.org:70/devel/offlineimap/offlineimap_%{version}.tar.gz
