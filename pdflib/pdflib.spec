@@ -38,10 +38,11 @@ Class:        BASE
 Group:        Graphics
 License:      PDFlib
 Version:      %{V_long}
-Release:      20040207
+Release:      20040212
 
 #   list of sources
 Source0:      http://www.pdflib.com/products/pdflib/download/%{V_comp}src/PDFlib-Lite-%{V_long}-Unix-src.tar.gz
+Patch0:       pdflib.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n PDFlib-Lite-%{V_long}-Unix-src
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
