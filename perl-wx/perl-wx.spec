@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_wx                  0.15
+%define       V_wx                  0.16
 %define       V_wx_perl_treechecker 1.07
 %define       V_wx_widgetmaker      0.01
 
@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030726
-Release:      20030726
+Version:      20030827
+Release:      20030827
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Wx/Wx-%{V_wx}.tar.gz
