@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      GPL
 Version:      1.5.15
-Release:      20021115
+Release:      20030113
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/v1.5/tin-%{version}.tar.bz2
@@ -66,7 +66,7 @@ AutoReqProv:  no
         --with-nntp-default-server=news \
         --with-mime-default-charset=US-ASCII \
         --disable-mime-strict-charset \
-        --with-screen=curses \
+        --with-screen=ncurses \
         --enable-forgery \
         --disable-pgp-gpg \
         --with-gpg=%{l_prefix}/bin/gpg \
