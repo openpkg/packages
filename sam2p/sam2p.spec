@@ -33,17 +33,20 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      0.42
-Release:      20030206
+Release:      20030811
 
 #   list of sources
 Source0:      http://www.inf.bme.hu/~pts/sam2p-%{version}.tar.gz
+Source1:      Makedep
 Patch0:       sam2p.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, ghostscript, jpeg, gzip, infozip, make, gcc, perl, bash
-PreReq:       OpenPKG, openpkg >= 20030103, ghostscript, jpeg, gzip, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20030103, ghostscript, make, gcc, perl, bash
+PreReq:       OpenPKG, openpkg >= 20030103, ghostscript
+BuildPreReq:  jpeg, gzip, infozip
+PreReq:       jpeg, gzip, infozip
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,6 +78,11 @@ AutoReqProv:  no
         --enable-zip \
         --enable-fax \
         --enable-gif
+
+    #   the ccdep script run by configure relies on specific behaviour
+    #   of gcc2, as a workaround we provide a static file
+    cp %{SOURCE Makedep} .
+
     %{l_make} %{l_mflags -O}
 
 %install
