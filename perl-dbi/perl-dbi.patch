@@ -73,8 +73,8 @@ Index: MANIFEST
 -vdbemem.c
 -where.c
 Index: Makefile.PL
---- Makefile.PL.orig	2004-08-01 06:36:27 +0200
-+++ Makefile.PL	2004-08-01 20:17:27 +0200
+--- Makefile.PL.orig	2004-08-23 16:46:22 +0200
++++ Makefile.PL	2004-08-24 09:54:46 +0200
 @@ -5,34 +5,6 @@
  use ExtUtils::MakeMaker;
  use Config;
@@ -108,19 +108,19 @@ Index: Makefile.PL
 -    }
 -};
  
- WriteMakefile(
-     'NAME'          => 'DBD::SQLite',
-@@ -40,7 +12,9 @@
+ my $nlid = $DBI::VERSION > 1.42 ? '' : '-Dno_last_insert_id';
+ 
+@@ -41,8 +13,9 @@
+     'VERSION_FROM'  => 'lib/DBD/SQLite.pm', # finds $VERSION
      'PREREQ_PM'     => {DBI => 1.21}, # e.g., Module::Name => 1.1
      'OBJECT'        => '$(O_FILES)',
-     'INC'           => '-I$(DBI_INSTARCH_DIR)',
--    'OPTIMIZE'      => "-O6 -DNDEBUG=1 -DSQLITE_PTR_SZ=$Config{ptrsize}",
+-    'INC'           => '-I$(DBI_INSTARCH_DIR)',
+     'OPTIMIZE'      => "-O2",
 +    'INC'           => '-I@l_prefix@/include -I$(DBI_INSTARCH_DIR)',
 +    'LIBS'          => ['-L@l_prefix@/lib -lsqlite3'],
-+    'OPTIMIZE'      => "-O2",
+     'DEFINE'        => "-DNDEBUG=1 -DSQLITE_PTR_SZ=$Config{ptrsize} $nlid",
      'clean'         => { FILES => 'SQLite.xsi config.h' },
      'PL_FILES'      => {},
- );
 Index: dbdimp.h
 --- dbdimp.h.orig	2004-08-01 06:36:19 +0200
 +++ dbdimp.h	2004-08-01 20:16:30 +0200
