@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040206
+%define       V_openpkg  20040208
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -205,6 +205,11 @@ Provides:     openpkg = 1.3.1-1.3.1
         version   = %{V_zlib}
         url       = http://www.gzip.org/zlib/
         regex     = zlib-(__VER__)\.tar\.gz
+    }
+    prog openpkg:uuid = {
+        version   = %{V_uuid}
+        url       = ftp://ftp.ossp.org/pkg/lib/uuid/
+        regex     = uuid-(__VER__)\.tar\.gz
     }
 
 %prep
