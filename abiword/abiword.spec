@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.0.1.2
-%define       V_dist 2.0.1-2
+%define       V_opkg 2.0.2
+%define       V_dist 2.0.2
 
 #   package information
 Name:         abiword
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031118
+Release:      20031211
 
 #   list of sources
 Source0:      http://download.sourceforge.net/sourceforge/abiword/abiword-%{V_dist}.tar.gz
