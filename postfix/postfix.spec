@@ -23,11 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: SSL/TLS support broken until updated patch for 2.1.0 is released
-
 #   package versions
 %define       V_postfix      2.1.0
-%define       V_tls          0.8.16-2.0.18-0.9.7c
+%define       V_tls          0.8.18-2.1.0-0.9.7d
 %define       V_pflogsumm    1.1.0
 %define       V_whoson       2.0.0.2
 
@@ -42,7 +40,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20040423
+Release:      20040428
 
 #   package options
 %option       with_fsl       yes
