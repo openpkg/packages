@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   package options
 %option       with_mta      no
@@ -61,13 +61,6 @@ Conflicts:    exim, postfix, sendmail, ssmtp
 
 %install
     rm -rf $RPM_BUILD_ROOT
-
-%if "%{with_mta}" == "no"
-    #   sanity check
-    echo "no system functionality selected for import." |\
-        %{l_rpmtool} msg -b -t error 1>&2
-    exit 1
-%endif
 
 %if "%{with_mta}" == "yes"
     #   with_mta tries with_mta_path when absolute or hunts for with_mta_path in well known places
