@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_glib       2.2.1
-%define       V_gtk_major  2.2
+%define       V_glib2_major  2.2
+%define       V_glib2_minor  1
 
 #   package information
 Name:         glib2
@@ -36,14 +36,14 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Algorithm
 License:      GPL
-Version:      %{V_glib}
-Release:      20030203
+Version:      %{V_glib2_major}.%{V_glib2_minor}
+Release:      20030508
 
 #   package options
 %option       with_threads  no
 
 #   list of sources
-Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/glib-%{V_glib}.tar.gz
+Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_glib2_major}/glib-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +61,15 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n glib-%{version}
+    %{l_shtool} subst \
+        -e 's;/glib-2\.0;/glib2;g' \
+        -e 's;lib\(g[a-z]*\)-2\.0;lib\12;g' \
+        Makefile.in \
+        */Makefile.in \
+        m4macros/glib-2.0.m4
+    %{l_shtool} subst \
+        -e 's;\(g[a-z]*\)-2\.0;\12;g' \
+        *-2.0.pc.in
 
 %build
     CC="%{l_cc}" \
@@ -87,6 +96,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/glib-2.0
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
+
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/share/aclocal' \
