@@ -29,7 +29,7 @@
 
 #   package information
 Name:         fping
-Summary:      ICMP ECHO_REQUEST tool for batch operations
+Summary:      ICMP Host Pinging Tool
 URL:          http://www.fping.com/
 Vendor:       Thomas Dzubin
 Packager:     The OpenPKG Project
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      Open Source
 Version:      %{V_here}
-Release:      20040618
+Release:      20040801
 
 #   list of sources
 Source0:      http://www.fping.com/download/fping-%{V_real}.tar.gz
@@ -61,10 +61,8 @@ AutoReqProv:  no
     host in a round-robin fashion. If a host replies, it is noted and
     removed from the list of hosts to check. If a host does not respond
     within a certain time limit and/or retry limit it will be considered
-    unreachable.
-
-    Unlike ping(8), fping is meant to be used in scripts and its output
-    is easy to parse.
+    unreachable. Unlike ping(8), fping is meant to be used in scripts
+    and its output is easy to parse.
 
 %track
     prog fping = {
