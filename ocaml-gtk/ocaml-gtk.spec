@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_gtk2  2.2.0
+%define       V_gtk2  2.4.0
 %define       V_gtk1  1.2.6
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_gtk2}
-Release:      20040528
+Release:      20040715
 
 #   package options
 %option       with_gtk1  yes
