@@ -25,7 +25,7 @@
 #   package information
 Name:         graphviz
 Summary:      Graph Visualization Tool
-Group:        Graphic
+Group:        Graphics
 URL:          http://www.research.att.com/sw/tools/graphviz/
 Vendor:       AT&T
 Packager:     rse@openpkg.org

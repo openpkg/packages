@@ -25,7 +25,7 @@
 #   package information
 Name:         zope
 Summary:      Content Management System and Application Server
-Group:        WWW
+Group:        Web
 URL:          http://www.zope.org/
 Vendor:       Zope Corporation
 Packager:     rse@openpkg.org
