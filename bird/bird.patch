@@ -1,0 +1,11 @@
+Index: sysdep/unix/krt.c
+--- sysdep/unix/krt.c.orig	2004-06-07 14:54:26 +0200
++++ sysdep/unix/krt.c	2004-06-07 20:14:47 +0200
+@@ -643,6 +643,7 @@
+ 	  return;
+ 	}
+ #endif
++      break;
+     }
+   rte_free(e);
+ }
