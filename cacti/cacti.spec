@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
-Version:      0.8.3a
-Release:      20030830
+Version:      0.8.4
+Release:      20031117
 
 #   list of sources
 Source0:      http://www.raxnet.net/downloads/cacti-%{version}.tar.gz
@@ -105,13 +105,6 @@ AutoReqProv:  no
     ( cd $RPM_BUILD_ROOT%{l_prefix}/share/cacti
       rm -f LICENSE README
       rm -rf cactid
-      ( mv include/adodb/drivers/adodb-mysql* .
-        rm -rf include/adodb/drivers/*
-        mv adodb-mysql* include/adodb/drivers/
-        mv include/adodb/datadict/datadict-mssql* .
-        rm -rf include/adodb/datadict/*
-        mv datadict-mssql* include/adodb/datadict/
-      ) || exit $?
       rm -f rra/.placeholder
       rm -f log/rrd.log
     ) || exit $?
