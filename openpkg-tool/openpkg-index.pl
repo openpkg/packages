@@ -53,10 +53,10 @@ sub e ($) {
     my($i);
 
     $s =~ s/\n+$//sg;
-    $s =~ s/\s+$//mg;
+    $s =~ s/[^\S\n]+$//mg;
 
     $i = undef;
-    while ($s =~ /^(\s+)/mg) {
+    while ($s =~ /^([^\S\n]+)/mg) {
         $i = $1 if !defined $i || length($1) < length($i);
     }
 
@@ -126,12 +126,43 @@ sub upn ($) {
 #
 # deduce external variables from description
 #
-sub find_options ($$) {
-    my($spec, $descr) = @_;
+# before openpkg-20021230
+#
+sub find_options ($) {
+    my($descr) = @_;
     my $evar = {};
-    $descr =~ s/--define\s*'(\S+)\s*\%\{\1\}'/$evar->{$1} = '%{'.$1.'}', ''/sge; # before openpkg-20021230
-    $spec =~ s/^%option\s+(\S+)\s+\S+/$evar->{$1} = '%{'.$1.'}', ''/mge;         # after  openpkg-20021230
+    $descr =~ s/--define\s*'(\S+)\s*\%\{\1\}'/$evar->{$1} = '%{'.$1.'}', ''/sge;
     return $evar;
+}
+
+#
+# clean up %options macro from description
+#
+sub clean_options ($$) {
+    my($descr,$evar) = @_;
+    my($p);
+
+    $descr =~ s/\s*\%options.*\n//;
+    $descr =~ s/\n*$/\n/s;
+
+    if (%$evar) {
+
+        $p = 0;
+        foreach (keys %$evar) {
+            $p = length($_) if length($_) > $p;
+        }
+
+        $descr .= "\n" . join '', map {
+            sprintf(
+                "    %%option  %s  %s\n",
+                $_.' 'x($p-length($_)),
+                $evar->{$_}
+            )
+        } sort keys %$evar;
+
+    }
+
+    return $descr;
 }
 
 #
@@ -148,8 +179,8 @@ sub find_options ($$) {
 # repeated attributes are coalesced into a list
 #
 sub package2data ($$) {
-    my($s,$evar) = @_;
-    my(%var);
+    my($s,$ovar) = @_;
+    my(%evar,%var);
     my(@term, $term);
     my(%attr);
     my($l, $v, $cond, $d, $p);
@@ -165,13 +196,24 @@ sub package2data ($$) {
     $s =~ s/^#\{\!\?([^:]*):\s*(.*?)\s*\}\s*$/#ifndef $1\n$2\n#endif/mg;
 
     #
+    # map option macro
+    #
+    $s =~ s/^#option\s+(\S+)\s*(.*?)\s*$/#ifndef $1\n#define $1 $2\n#endif/mg;
+
+    #
+    # use option variables for interpolation
+    #
+    %evar = %$ovar;
+
+    #
     # guess more external parameters by scanning for "default" sections.
     #
     $re = '^\#ifndef\s+[\w\_]+\s*\n((?:\#define\s+[\w\_]+\s.*\n)+)\#endif\n';
     @defs = $s =~ /$re/gm;
     foreach (@defs) {
         while (/^\#define\s+([\w\_]+)\s(.*?)\s*$/mg) {
-            $evar->{$1} = '%{'.$1.'}';
+            $ovar->{$1} = $2;
+            $evar{$1} = '%{'.$1.'}';
         }
     }
     $s =~ s/$re//gm;
@@ -182,9 +224,10 @@ sub package2data ($$) {
     $re = '%{(with\_[\w\_]+)}';
     @defs = $s =~ /$re/gm;
     foreach (@defs) {
-        $evar->{$1} = '%{'.$1.'}';
+        next if exists $ovar->{$1};
+        $ovar->{$1} = '%{'.$1.'}';
+        $evar{$1} = '%{'.$1.'}';
     }
-
 
     #
     # extract all conditional sections
@@ -210,8 +253,8 @@ sub package2data ($$) {
                     warn "WARNING: unknown token '$5':\n< $l\n> $v\n";
                 } elsif (defined $2) {
                     $term .= " $2 ";
-                } elsif (exists $evar->{$3}) {
-                    $term .= ($4 eq 'no' ? '! ' : '').vsub($evar,'%{'.$3.'}');
+                } elsif (exists $evar{$3}) {
+                    $term .= ($4 eq 'no' ? '! ' : '').vsub(\%evar,'%{'.$3.'}');
                 } else {
                     warn "WARNING: unknown conditional '$2':\n< $l\n> $v\n";
                 }
@@ -252,11 +295,11 @@ sub package2data ($$) {
             # define internal variables
             # -> store for subsequent substitution
             #
-            if (exists $evar->{$1}) {
+            if (exists $evar{$1}) {
                 if ($2 eq 'yes') {
-                    $evar->{$1} = "( \%\{$1\} || ( $cond ) )";
+                    $evar{$1} = "( \%\{$1\} || ( $cond ) )";
                 } elsif ($2 eq 'no') {
-                    $evar->{$1} = "( %\{$1\} && ! ( $cond ) )";
+                    $evar{$1} = "( %\{$1\} && ! ( $cond ) )";
                 } else {
                     warn "WARNING: logic too complex for '$1':\n< $l\n> $v\n";
                 }
@@ -306,10 +349,18 @@ sub spec2data ($) {
         }
     }
 
-    $o = find_options($spec, $map{'description'});
-    $a = package2data($map{'*'}, $o);
     if (exists $map{'description'}) {
-        $a->{'Description'} = { '' => [ $map{'description'} ] };
+        $o = find_options($map{'description'});
+
+        $a = package2data($map{'*'}, $o );
+
+        $a->{'Options'} = { '' => $o };
+
+        $a->{'Description'} = { '' => [
+            clean_options($map{'description'}, $o)
+        ] };
+    } else {
+        $a = package2data($map{'*'}, {});
     }
 
     return $a;
@@ -399,6 +450,8 @@ sub xml_tag ($$$;$) {
 # $i denotes the depth of indentation, inner tags are indented
 # 2 or 4 more character positions.
 #
+# each element of the bag is listed
+#
 sub xml_bag ($$$;$) {
     my($i,$a,$k,$tag) = @_;
     my($out,$cond,$upn);
@@ -408,6 +461,7 @@ sub xml_bag ($$$;$) {
     $i = ' ' x $i;
 
     foreach $cond (sort keys %{$a->{$k}}) {
+        next unless @{$a->{$k}->{$cond}};
         $upn = e(upn($cond));
         $out .= $i.
                 ($cond ne '' ? "<$tag cond=\"$upn\">\n" : "<$tag>\n").
@@ -417,6 +471,48 @@ sub xml_bag ($$$;$) {
                      @{$a->{$k}->{$cond}}).
                 "$i  </rdf:bag>\n".
                 "$i</$tag>\n";
+    }
+
+    return $out;
+}
+
+#
+# send out @{$a->{$k}} as a rdf:bag
+# $k is the name of the outer tag unless overriden by $tag
+# $i denotes the depth of indentation, inner tags are indented
+# 2 or 4 more character positions.
+#
+# each element of the bag is a name value pair
+#
+sub xml_vals ($$$$$) {
+    my($i,$a,$k,$tags,$tag) = @_;
+    my($out,$cond,$upn,$map);
+    return "" unless exists $a->{$k};
+    $out = '';
+    $i = ' ' x $i;
+
+    foreach $cond (sort keys %{$a->{$k}}) {
+        $map = $a->{$k}->{$cond};
+        next unless %$map;
+        $upn = e(upn($cond));
+        $out .= $i.
+                ($cond ne '' ? "<$tags cond=\"$upn\">\n" : "<$tags>\n").
+                "$i  <rdf:bag>\n".
+                join('',
+                     map {
+                         "$i    <rdf:li>".
+                         ( ( $map->{$_} =~ /^\%\{/ )
+                            ? "<$tag ID=\"".e($_)."\"/>"
+                            : "<$tag ID=\"".e($_)."\">".
+                              e($map->{$_}).
+                              "</$tag>"
+                         ).
+                         "</rdf:li>\n"
+                     }
+                     keys %$map
+                ).
+                "$i  </rdf:bag>\n".
+                "$i</$tags>\n";
     }
 
     return $out;
@@ -526,6 +622,7 @@ EOFEOF
         xml_tag(6, $a, 'SigMD5'),
         xml_tag(6, $a, 'SigPGP'),
         xml_tag(6, $a, 'SigGPG'),
+        xml_vals(6, $a, 'Options', 'Options', 'Option'),
         xml_bag(6, $a, 'BuildPreReq'),
         xml_bag(6, $a, 'PreReq'),
         xml_bag(6, $a, 'Provides'),

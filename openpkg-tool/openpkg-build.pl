@@ -153,6 +153,25 @@ sub with_list ($$) {
     return \@out;
 }
 
+sub make_hash ($$$) {
+    my($bags,$tag,$with) = @_;
+    my($bag,$li);
+    my(%out,$el);
+
+    foreach $bag (@$bags) {
+        next unless conditional($bag->{'cond'}, $with);
+        foreach $li (@{$bag->{'rdf:bag'}}) {
+            foreach (@{$li->{'rdf:li'}}) {
+                next unless exists $_->{$tag};
+                $el = $_->{$tag}->[0];
+                $out{$el->{'ID'}} = $el->{'content'};
+            }
+        }
+    }
+
+    return \%out;
+}
+
 ##########################################################################
 
 my($RPM,$RPM_PRIV,$RPM_NPRIV,$CURL,$PROG);
@@ -353,6 +372,9 @@ sub get_revdep ($) {
     return \%rev;
 }
 
+#
+# parse option from rpm output
+#
 sub parse_options ($) {
     my($l) = @_;
     $l = join("\n", @$l) if ref $l;
@@ -363,6 +385,11 @@ sub parse_options ($) {
     return $with;
 }
 
+#
+# copy options from new to old
+# where option already exists in old or option key
+# matches regular expression
+#
 sub override_options ($$$) {
     my($old, $new, $reg) = @_;
 
@@ -464,6 +491,7 @@ sub get_index ($$$) {
         my($href,$release,$desc);
         my(@prereq,@bprereq);
         my(@provides,@conflicts);
+        my(%options);
         my($platform,$prefix);
         my($rec);
         my($tag,$cond,$body);
@@ -495,7 +523,16 @@ sub get_index ($$$) {
 
             next unless defined $href;
 
-            ($tag,$cond,$body) = /<(\/?[\w:]+)\s*(?:cond="([^"]+)")?>([^<]*)/;
+            ($tag,$cond,$body) = /
+                <
+                ([\w:]+)
+                \s*
+                (?:cond="([^"]+)")?
+                >
+                (.*?)
+                <\/\1>
+                $
+                /mx;
 
             $useit = conditional($cond,$with);
 
@@ -505,6 +542,10 @@ sub get_index ($$$) {
                 $section = undef;
             } elsif ($section eq 'description') {
                 $desc .= $_;
+            } elsif ($tag eq 'Options') {
+                $section = 'options' if $useit;
+            } elsif ($tag eq '/Options') {
+                $section = undef;
             } elsif ($tag eq 'PreReq') {
                 $section = 'prereq' if $useit;
             } elsif ($tag eq '/PreReq') {
@@ -532,7 +573,11 @@ sub get_index ($$$) {
             } elsif ($tag eq 'Prefixes') {
                 $prefix = $body;
             } elsif ($tag eq 'rdf:li') {
-                if ($section eq 'prereq') {
+                if ($section eq 'options') {
+                    if ($body =~ /<.*?ID="([^"]+)".*?>\s*([^<]+?)\s*</) {
+                        $options{$1} = $2;
+                    }
+                } elsif ($section eq 'prereq') {
                     push(@prereq, $body);
                 } elsif ($section eq 'bprereq') {
                     push(@bprereq, $body);
@@ -577,7 +622,11 @@ sub get_index ($$$) {
                         platform  => $platform,
                         prefix    => $prefix
                     };
-                    $rec->{OPTIONS} = parse_options($rec->{desc});
+
+                    $rec->{OPTIONS} =
+                        %options
+                        ? \%options
+                        : parse_options($rec->{desc});
 
                     foreach (@provides) {
                         push(@{$map{$_->{name}}->{vs($_)}}, $rec);
@@ -640,7 +689,11 @@ sub get_index ($$$) {
                 conflicts => with_list($_->{'Conflicts'}, $with),
                 desc     => xel($_->{'Description'})
             };
-            $rec->{OPTIONS} = parse_options($rec->{desc});
+
+            $rec->{OPTIONS} =
+                exists $_->{'Options'}
+                ? make_hash($_->{'Options'}, 'Option', $with)
+                : parse_options($rec->{desc});
 
             foreach (@provides) {
                 push(@{$map{$_->{name}}->{vs($_)}}, $rec);
