@@ -120,7 +120,7 @@ AutoReqProv:  no
 %if "%{with_sumo}" == "yes"
     #   install optional sumo package cluster
     ( cd $RPM_BUILD_ROOT/%{l_prefix}/lib/xemacs
-      %{l_gzip} -dc %{SOURCE xemacs-sumo-%{V_sumo}.tar.bz2} | %{l_tar} -xvf -
+      %{l_gzip} -dc %{SOURCE xemacs-sumo-%{V_sumo}.tar.gz} | %{l_tar} -xvf -
     )
 %endif
 
