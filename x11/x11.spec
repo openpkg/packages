@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Meta
 License:      PD
-Version:      20030408
-Release:      20030717
+Version:      20030728
+Release:      20030728
 
 #   list of sources
 Source0:      rc.x11
