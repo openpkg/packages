@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      4.17
-Release:      20040608
+Release:      20040609
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
@@ -72,6 +72,10 @@ AutoReqProv:  no
         -e 's/chgrp /true /g' \
         -e 's/\(\&\& *\)chmod /\1true /g' \
         Makefile.in
+    ( echo "ac_cv_lib_uuid_uuid_load=yes"
+      echo "ac_cv_lib_uuid_uuid_generate=no"
+      echo "ac_cv_lib_uuid_uuid_hash=no"
+    ) >config.cache
 
 %build
     AEGIS_UID="%{l_muid}" \
