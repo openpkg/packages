@@ -1,6 +1,6 @@
---- gtk/Makefile.in.orig	2004-03-29 10:48:43.000000000 +0200
-+++ gtk/Makefile.in	2004-03-29 10:50:09.000000000 +0200
-@@ -515,11 +515,6 @@
+--- /ltmp/thl/openpkg/ethereal-0.10.5/gtk/Makefile.in.orig	2004-07-08 00:26:54 +0200
++++ /ltmp/thl/openpkg/ethereal-0.10.5/gtk/Makefile.in	2004-07-12 14:09:42 +0200
+@@ -562,13 +562,6 @@
  
  .SUFFIXES:
  .SUFFIXES: .c .lo .o .obj
@@ -9,10 +9,12 @@
 -	  $(AUTOMAKE) --gnu  gtk/Makefile
 -Makefile:  $(srcdir)/Makefile.in  $(top_builddir)/config.status
 -	cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@ $(am__depfiles_maybe)
+-doxygen.cfg: $(top_builddir)/config.status doxygen.cfg.in
+-	cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@
  
  AR = ar
  
-@@ -717,7 +717,7 @@
+@@ -775,7 +768,7 @@
  	done
  check-am: all-am
  check: check-am

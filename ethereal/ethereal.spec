@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.10.4
-Release:      20040514
+Version:      0.10.5
+Release:      20040713
 
 #   package options
 %option       with_zlib    yes
