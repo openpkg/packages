@@ -29,7 +29,7 @@
 %define       V_expect            1.15
 %define       V_share             0.60
 %define       V_tail              0.98
-
+%define       V_storable          1.0.14
 
 #   package information
 Name:         perl-sys
@@ -49,12 +49,13 @@ Source1:      http://www.cpan.org/modules/by-module/Archive/Archive-Tar-%{V_tar}
 Source2:      http://www.cpan.org/modules/by-module/Expect/Expect-%{V_expect}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/IPC/IPC-Shareable-%{V_share}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/File/File-Tail-%{V_tail}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/Storable/Storable-%{V_storable}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-time
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-time, perl-term
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-time, perl-term
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,6 +66,7 @@ AutoReqProv:  no
     - Expect (%{V_expect})
     - IPC::Shareable (%{V_share})
     - File::Tail (%{V_tail})
+    - Storable (%{V_storable})
 
 %prep
     %setup0 -q -c -n %{name}-%{version}
@@ -72,6 +74,7 @@ AutoReqProv:  no
     %setup2 -q -T -D -a 2
     %setup3 -q -T -D -a 3
     %setup4 -q -T -D -a 4
+    %setup5 -q -T -D -a 5
 
 %build
 
@@ -93,7 +96,7 @@ AutoReqProv:  no
     chmod a+x $perl
 
     # uncompress and build modules
-    for mod in %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4}; do
+    for mod in %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5}; do
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
         chmod -R u+rw .
