@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      1.6.2.3
-Release:      20030717
+Release:      20030721
 
 #   list of sources
 Source0:      ossp-jitterbug-%{version}.tar.gz
@@ -77,18 +77,9 @@ AutoReqProv:  no
     ( cd config
       l_hostname=`%{l_shtool} echo -e %h`
       l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
-      %{l_shtool} subst -v \
+      %{l_shtool} subst -v %{l_value -s -a} \
           -e "s;@l_hostname@;$l_hostname;g" \
           -e "s;@l_domainname@;$l_domainname;g" \
-          -e 's;@l_prefix@;%{l_prefix};g' \
-          -e 's;@l_musr@;%{l_musr};g' \
-          -e 's;@l_muid@;%{l_muid};g' \
-          -e 's;@l_mgrp@;%{l_mgrp};g' \
-          -e 's;@l_mgid@;%{l_mgid};g' \
-          -e 's;@l_nusr@;%{l_nusr};g' \
-          -e 's;@l_nuid@;%{l_nuid};g' \
-          -e 's;@l_ngrp@;%{l_ngrp};g' \
-          -e 's;@l_ngid@;%{l_ngid};g' \
           `find . -type f -print`
       rm -rf */*.orig */.[a-z]*.orig >/dev/null 2>&1 || true
       %{l_shtool} mkdir -f -p -m 755 \

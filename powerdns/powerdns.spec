@@ -140,8 +140,7 @@ Conflicts:    bind, bind8
     #   setup config file
     mv  $RPM_BUILD_ROOT%{l_prefix}/etc/powerdns/pdns.conf-dist \
         $RPM_BUILD_ROOT%{l_prefix}/etc/powerdns/pdns.conf
-    %{l_shtool} subst \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} subst %{l_value -s -a} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/powerdns/pdns.conf
 
     #   install run-command script

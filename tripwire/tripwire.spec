@@ -104,8 +104,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;!(IS_SOLARIS && IS_IX86);0;' \
         tripwire/smtpmailmessage.cpp
-    %{l_shtool} subst \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} subst %{l_value -s -a} \
         core/stdcore.h
     %{l_shtool} subst \
         -e 's;<malloc\.h>;<stdlib.h>;g' \

@@ -72,10 +72,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    %{l_shtool} subst \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+    %{l_shtool} subst %{l_value -s -a} \
         whoson.conf
 
     CC="%{l_cc}" \

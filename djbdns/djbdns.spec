@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
 Version:      %{V_djbdns}
-Release:      20030719
+Release:      20030721
 
 #   list of sources
 Source0:      http://cr.yp.to/djbdns/djbdns-%{V_djbdns}.tar.gz
@@ -123,9 +123,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE djbdnssetup} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_ruid@;%{l_ruid};g' \
-        -e 's;@l_rgid@;%{l_rgid};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE djbdnsrunsvc} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/djbdns/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

@@ -70,8 +70,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} subst %{l_value -s -a} \
         files.c monit.1
     %{l_shtool} subst \
         -e 's;piddir=;dummy=;' \

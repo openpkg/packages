@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      APSL
 Version:      %{V_opkg}
-Release:      20030719
+Release:      20030721
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/source/DSS-%{V_dss}.src.tar.gz
@@ -117,8 +117,7 @@ AutoReqProv:  no
         -e 's;^#!/.*/perl;#! %{l_prefix}/bin/perl;' \
         WebAdmin/WebAdminHtml/*.pl \
         WebAdmin/WebAdminHtml/*.cgi
-    %{l_shtool} subst \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} subst %{l_value -s -a} \
         qtaccess
 
     %{l_shtool} echo \

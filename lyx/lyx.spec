@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20030710
+Release:      20030721
 
 #   package options
 %option       with_xforms no
@@ -88,8 +88,7 @@ AutoReqProv:  no
     x11_lib=`%{l_prefix}/etc/rc --query x11_libdir`
 %if "%{with_xforms}" == "yes"
     ( cd xforms-%{V_xforms}
-      %{l_shtool} subst \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+      %{l_shtool} subst %{l_value -s -a} \
         Imakefile */Imakefile
       PATH=$x11_bin:$PATH
       imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11_lib/X11/config

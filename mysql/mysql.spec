@@ -74,8 +74,7 @@ AutoReqProv:  no
 
 %build
     #   patch file search path
-    %{l_shtool} subst \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} subst %{l_value -s -a} \
         mysys/default.c
 
     #   determine additional configure options
@@ -115,8 +114,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
     #   patch init script
-    %{l_shtool} subst \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} subst %{l_value -s -a} \
         scripts/mysql_install_db.sh
 
     #   perform standard installation procedure
