@@ -32,19 +32,18 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      PD
-Version:      4.3.3
-Release:      20030123
+Version:      4.4.0
+Release:      20030512
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/jargon/jargon-%{version}.tar.gz
-Source1:      http://www.tf.hut.fi/~krisku/soft/jarg.c
-Source2:      jargon.sh
+Source1:      jargon.sh
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20021218
-PreReq:       OpenPKG, openpkg >= 20021218, w3m
+PreReq:       OpenPKG, openpkg >= 20021218, w3m, gawk
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,30 +54,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    cp %{SOURCE jarg.c} .
-    %{l_gzip} -d -c jarg[0-9]*.gz >jargon.txt
 
 %build
-    #   pre-build jargon tool for local index generation
-    %{l_shtool} subst \
-        -e 's;/usr/local/lib/jarg\.idx;jargon.idx;' \
-        jarg.c
-    %{l_cc} %{l_cflags -O} %{l_cppflags} \
-        -o jarg jarg.c %{l_ldflags}
-
-    #   create index file
-    txt="`pwd`/jargon.txt"
-    ./jarg -i $txt
-    %{l_shtool} subst \
-        -e "s;^$txt=;%{l_prefix}/share/jargon/jargon.txt=;" \
-        jargon.idx
-
-    #   build jargon tool for remote final searching
-    %{l_shtool} subst \
-        -e 's;jargon\.idx;%{l_prefix}/share/jargon/jargon.idx;' \
-        jarg.c
-    %{l_cc} %{l_cflags -O} %{l_cppflags} \
-        -o jarg jarg.c %{l_ldflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -87,14 +64,20 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/jargon \
         $RPM_BUILD_ROOT%{l_prefix}/share/jargon
+
+    cp -r * $RPM_BUILD_ROOT%{l_prefix}/share/jargon
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/jargon/html/*-frame.html
+    mv $RPM_BUILD_ROOT%{l_prefix}/share/jargon/html/U/UN\*X.html \
+       $RPM_BUILD_ROOT%{l_prefix}/share/jargon/html/U/UN_X.html
+
+    %{l_shtool} subst \
+        -e 's/UN\*X\.html/UN_X.html/g;' \
+        $RPM_BUILD_ROOT%{l_prefix}/share/jargon/html/U.html
+
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_awk@;%{l_awk};g' \
         %{SOURCE jargon.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/jargon
-    %{l_shtool} install -c -s -m 755 \
-        jarg $RPM_BUILD_ROOT%{l_prefix}/libexec/jargon/
-    %{l_shtool} install -c -m 644 \
-        jargon.idx jargon.txt jargon.html \
-        $RPM_BUILD_ROOT%{l_prefix}/share/jargon/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
