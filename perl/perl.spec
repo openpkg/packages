@@ -32,12 +32,12 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      Artistic or GPL
 Version:      5.6.1
-Release:      13
+Release:      14
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/CPAN/src/%{name}-%{version}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/CGI/CGI.pm-3.02.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-6.0.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-6.1.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Date/TimeDate-1.10.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Date/DateManip-5.40.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-2.21.tar.gz
@@ -156,7 +156,7 @@ AutoReqProv:  no
     cd $RPM_BUILD_DIR/%{name}-%{version}-modules
     for mod in \
         CGI.pm-3.02.tar.gz \
-        Bit-Vector-6.0.tar.gz \
+        Bit-Vector-6.1.tar.gz \
         Set-Scalar-1.10.tar.gz \
         TimeDate-1.10.tar.gz \
         DateManip-5.40.tar.gz \
