@@ -31,8 +31,8 @@ Vendor:       Free Software Foundation
 Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      GPL
-Version:      1.28
-Release:      2
+Version:      1.29
+Release:      0
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{version}.tar.gz
