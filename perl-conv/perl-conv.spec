@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050304
+Release:      20050323
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
@@ -95,6 +95,8 @@ AutoReqProv:  no
         regex     = Convert-Scalar-(__VER__)\.tar\.gz
     }
     prog perl-conv:Convert-Units = {
+        disabled
+        comment   = "rse: was removed from CPAN?"
         version   = %{V_convert_units}
         url       = http://www.cpan.org/modules/by-module/Convert/
         regex     = Convert-Units-(__VER__)\.tar\.gz
