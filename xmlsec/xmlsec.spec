@@ -34,10 +34,11 @@ Class:        BASE
 Group:        SGML
 License:      MIT
 Version:      1.2.5
-Release:      20040415
+Release:      20040604
 
 #   list of sources
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz
+Patch0:       xmlsec.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n xmlsec1-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
