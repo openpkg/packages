@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Security
 License:      GPL
-Version:      2.0.10
-Release:      20040706
+Version:      2.1.0
+Release:      20040707
 
 #   package options
 %option       with_fsl  yes
