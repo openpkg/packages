@@ -1510,9 +1510,12 @@ sub name_only_with ($$) {
 # check wether installed package matches
 # build options
 #
-sub target_suitable ($$) {
-    my($target, $with) = @_;
-    my($iwith);
+# if default = 1 then options which are not
+# required must be identical to the DEFOPTS.
+#
+sub target_suitable ($$$) {
+    my($target, $with, $default) = @_;
+    my($iwith,$dwith);
     my($k,$v);
 
     if ($target->{GOAL}) {
@@ -1522,9 +1525,12 @@ sub target_suitable ($$) {
     }
 
     $iwith = $target->{OPTIONS};
-    while (($k,$v) = each %$with) {
-        if (exists $iwith->{$k}) {
+    $dwith = $target->{DEFOPTS};
+    while (($k,$v) = each %$iwith) {
+        if (exists $with->{$k}) {
             return 0 if $iwith->{$k} ne $with->{$k};
+        } elsif ($default) {
+            return 0 if $iwith->{$k} ne $dwith->{$k};
         }
     }
 
@@ -1651,7 +1657,7 @@ sub dep2target ($$) {
             $t = $i->{$_}->[0];
             next unless $t && 
             get_with($t);
-            if (target_suitable($t, $env->{with})) {
+            if (target_suitable($t, $env->{with}, 0)) {
                 $tdef = $t;
                 unless ($env->{upgrade} || $env->{zero}) {
                     return ($t, 1);
@@ -1742,7 +1748,7 @@ sub make_dep ($$$$$$$) {
         } elsif ($why = target_better($env, $target, $env->{installed})) {
             target_setstatus($target,'UPDATE',3);
             print "# rebuilding $target->{name} ($why)\n";
-        } elsif (!target_suitable($t, $env->{with})) {
+        } elsif (!target_suitable($t, $env->{with}, 0)) {
             target_setstatus($target,'MISMATCH',2);
             print "# rebuilding $target->{name} (parameter mismatch)\n";
         } elsif ($env->{goals} && $target->{GOAL}) {
@@ -2175,7 +2181,7 @@ sub print_list1 ($$$$$$$) {
         #
         $cmd1 = undef;
         if ($uncond || $_->{REBUILD} || !-f $bpkg ||
-            !target_suitable(binary_target($_, $bpkg), $with)) {
+            !target_suitable(binary_target($_, $bpkg), $with, 1)) {
 
             $opt = make_defines($_->{OPTIONS}, $with,
                                 $_->{DEFOPTS}, $c);
