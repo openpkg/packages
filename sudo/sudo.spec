@@ -25,7 +25,7 @@
 
 #   package options
 %ifndef       with_pam
-%define       with_pam    yes
+%define       with_pam    no
 %endif
 
 #   package information
