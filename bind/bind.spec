@@ -36,7 +36,7 @@ Version:      9.2.0
 Release:      20020226
 
 #   list of sources
-Source0:      ftp://ftp.isc.org/isc/bind/%{version}/bind-%{version}.tar.gz
+Source0:      ftp://ftp.isc.org/isc/bind9/%{version}/bind-%{version}.tar.gz
 Source2:      db.root
 Source3:      db.root.sh
 Source4:      db.localhost
