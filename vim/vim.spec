@@ -25,7 +25,7 @@
 
 %define       V_vl  6.0
 %define       V_vs  60
-%define       V_pl  208
+%define       V_pl  261
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Distribution: OpenPKG [REL]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20020209
+Release:      20020222
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src1.tar.gz
@@ -253,6 +253,60 @@ Patch204:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.205
 Patch205:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.206
 Patch206:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.207
 Patch207:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.208
+Patch208:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.209
+Patch209:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.210
+Patch210:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.211
+Patch211:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.212
+Patch212:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.213
+Patch213:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.214
+Patch214:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.215
+Patch215:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.216
+Patch216:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.217
+Patch217:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.218
+Patch218:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.219
+Patch219:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.220
+Patch220:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.221
+Patch221:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.222
+Patch222:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.223
+Patch223:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.224
+Patch224:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.225
+Patch225:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.226
+Patch226:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.227
+Patch227:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.228
+Patch228:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.229
+Patch229:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.230
+Patch230:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.231
+Patch231:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.232
+Patch232:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.233
+Patch233:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.234
+Patch234:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.235
+Patch235:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.236
+Patch236:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.237
+Patch237:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.238
+Patch238:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.239
+Patch239:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.240
+Patch240:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.241
+Patch241:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.242
+Patch242:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.243
+Patch243:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.244
+Patch244:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.245
+Patch245:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.246
+Patch246:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.247
+Patch247:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.248
+Patch248:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.249
+Patch249:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.250
+Patch250:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.251
+Patch251:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.252
+Patch252:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.253
+Patch253:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.254
+Patch254:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.255
+Patch255:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.256
+Patch256:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.257
+Patch257:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.258
+Patch258:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.259
+Patch259:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.260
+Patch260:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.261
+Patch261:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.262
 
 #   build information
 Prefix:       %{l_prefix}
@@ -484,6 +538,60 @@ AutoReqProv:  no
     %patch205 -p0
     #%patch206 -p0
     %patch207 -p0
+    %patch208 -p0
+    %patch209 -p0
+    %patch210 -p0
+    %patch211 -p0
+    %patch212 -p0
+    %patch213 -p0
+    %patch214 -p0
+    %patch215 -p0
+    %patch216 -p0
+    %patch217 -p0
+    %patch218 -p0
+    %patch219 -p0
+    %patch220 -p0
+    %patch221 -p0
+    %patch222 -p0
+    %patch223 -p0
+    %patch224 -p0
+    %patch225 -p0
+    #%patch226 -p0
+    %patch227 -p0
+    %patch228 -p0
+    %patch229 -p0
+    %patch230 -p0
+    %patch231 -p0
+    %patch232 -p0
+    %patch233 -p0
+    %patch234 -p0
+    %patch235 -p0
+    %patch236 -p0
+    %patch237 -p0
+    %patch238 -p0
+    %patch239 -p0
+    %patch240 -p0
+    %patch241 -p0
+    %patch242 -p0
+    %patch243 -p0
+    %patch244 -p0
+    %patch245 -p0
+    %patch246 -p0
+    %patch247 -p0
+    %patch248 -p0
+    #%patch249 -p0
+    #%patch250 -p0
+    %patch251 -p0
+    %patch252 -p0
+    #%patch253 -p0
+    #%patch254 -p0
+    #%patch255 -p0
+    %patch256 -p0
+    %patch257 -p0
+    %patch258 -p0
+    #%patch259 -p0
+    %patch260 -p0
+    #%patch261 -p0
     #   prevent execution of autoconf
     touch src/auto/configure
 
