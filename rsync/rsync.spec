@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      2.6.3
-Release:      20041001
+Release:      20050102
 
 #   package options
 %option       with_timelimit  no
@@ -85,6 +85,9 @@ AutoReqProv:  no
 %if "%{with_chmod}" == "yes"
     %{l_patch} -p0 <patches/chmod-option.diff
 %endif
+    case "%{l_platform -p}" in
+        *-*bsd* ) %{l_patch} -p0 <patches/mkfifo.diff ;;
+    esac
 
 %build
     #   configure vendor sources
