@@ -34,7 +34,7 @@ Summary:      Alternative FTP Server
 URL:          http://www.pureftpd.org/
 Vendor:       A.Gulbrandsen, Frank DENIS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.1.0

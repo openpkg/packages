@@ -29,7 +29,7 @@ Summary:      GNU Image Manipulation Program
 URL:          http://www.gimp.org/
 Vendor:       Peter Mattis, Spencer Kimball
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      1.2.2

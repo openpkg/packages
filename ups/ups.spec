@@ -29,7 +29,7 @@ Summary:      Debugger for C/C++
 URL:          http://www.concerto.demon.co.uk/UPS/
 Vendor:       Ian Edwards
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BRK]
+Distribution: OpenPKG [JUNK]
 Group:        Development
 License:      GPL
 Version:      3.37

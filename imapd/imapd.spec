@@ -28,7 +28,7 @@ Summary:      Cyrus IMAP Server
 URL:          http://asg.web.cmu.edu/cyrus/imapd/
 Vendor:       Carnegie Mellon University
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      2.1.5

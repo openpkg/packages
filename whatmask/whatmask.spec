@@ -29,7 +29,7 @@ Summary:      Subnet Mask Calculation Tool
 URL:          http://www.laffeycomputer.com/whatmask.html
 Vendor:       Joe Laffey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      1.1

@@ -29,7 +29,7 @@ Summary:      Tag Image File Format (TIFF) Image Library
 URL:          http://www.libtiff.org/
 Vendor:       SGI
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      3.5.7

@@ -29,7 +29,7 @@ Summary:      A TrueType Font (TTF) Rendering Library
 URL:          http://www.freetype.org/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      2.1.2

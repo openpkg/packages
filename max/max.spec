@@ -29,7 +29,7 @@ Summary:      Attributation Analyzer Generator
 URL:          http://www2.informatik.tu-muenchen.de/forschung/logpu/logpu.html
 Vendor:       TU München
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      TUM Open-Source
 Version:      7.4.2

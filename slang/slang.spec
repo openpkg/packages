@@ -29,7 +29,7 @@ Summary:      Display/Screen Management Library
 URL:          http://www.s-lang.org/
 Vendor:       John E. Davis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      BSD
 Version:      1.4.5

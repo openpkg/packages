@@ -29,7 +29,7 @@ Summary:      Dillon's cron
 URL:          http://www.ibiblio.org/pub/Linux/system/daemons/cron/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BRK]
+Distribution: OpenPKG [JUNK]
 Group:        System
 License:      GPL
 Version:      2.3.3

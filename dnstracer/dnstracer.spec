@@ -29,7 +29,7 @@ Summary:      DNS Delegation Tracer
 URL:          http://www.mavetju.org/unix/general.php
 Vendor:       Edwin Groothuis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      BSD
 Version:      1.6

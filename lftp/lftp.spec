@@ -29,7 +29,7 @@ Summary:      Interactive Client for FTP and HTTP protocol
 URL:          http://lftp.yar.ru/
 Vendor:       Alexander V. Lukyanov
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      2.6.1a

@@ -34,7 +34,7 @@ Summary:      FTP Mirroring Tool
 URL:          ftp://subzero.campus.luth.se/pub/spegla/
 Vendor:       Jens A Nilsson
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD
 Version:      1.1p4

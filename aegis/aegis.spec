@@ -29,7 +29,7 @@ Summary:      Software Configuration Management System
 URL:          http://aegis.sourceforge.net/
 Vendor:       Peter Miller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      4.7

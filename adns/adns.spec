@@ -29,7 +29,7 @@ Summary:      Asynchronous DNS Client Library
 URL:          http://www.chiark.greenend.org.uk/~ian/adns/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      GPL
 Version:      1.0

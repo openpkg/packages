@@ -29,7 +29,7 @@ Summary:      Kerberos Network Authentication System
 URL:          http://web.mit.edu/kerberos/www/
 Vendor:       MIT
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      MIT
 Version:      1.2.5

@@ -42,7 +42,7 @@ Summary:      Fast Relational Database Management System
 URL:          http://www.mysql.com/
 Vendor:       MySQL AB
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      3.23.51

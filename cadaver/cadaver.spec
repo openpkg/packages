@@ -29,7 +29,7 @@ Summary:      Command-Line WebDAV client
 URL:          http://www.webdav.org/cadaver/
 Vendor:       Joe Orton
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
 Version:      0.20.4

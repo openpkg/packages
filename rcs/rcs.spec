@@ -29,7 +29,7 @@ Summary:      Revision Control System
 URL:          http://www.gnu.org/software/rcs/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        SCM
 License:      GPL
 Version:      5.7

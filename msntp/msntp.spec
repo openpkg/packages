@@ -29,7 +29,7 @@ Summary:      Simple Network Time Protocol Server/Client
 URL:          http://www.hpcf.cam.ac.uk/export/
 Vendor:       Nick Maclaren
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      OSS-style
 Version:      1.6

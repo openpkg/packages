@@ -29,7 +29,7 @@ Summary:      De-/Compression with GZIP Algorithm
 URL:          http://www.gzip.org/
 Vendor:       Jean-loup Gailly, Mark Adler
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Compression
 License:      GPL
 Version:      1.3.3

@@ -29,7 +29,7 @@ Summary:      Port Scanning Detection Daemon
 URL:          http://www.psionic.com/products/portsentry.html
 Vendor:       Psionic Software, Inc
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Security
 License:      Open Source
 Version:      1.1

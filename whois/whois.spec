@@ -29,7 +29,7 @@ Summary:      WHOIS Client
 URL:          http://www.linux.it/~md/software/
 Vendor:       Marco d'Itri
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      GPL
 Version:      4.5.29

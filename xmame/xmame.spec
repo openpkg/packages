@@ -29,7 +29,7 @@ Summary:      Multi Arcade Machine Emulator (MAME)
 URL:          http://www.mame.net/
 Vendor:       Nicola Salmoria
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
 Version:      0.60.1

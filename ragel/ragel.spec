@@ -29,7 +29,7 @@ Summary:      Ragel State Machine Compiler
 URL:          http://www.essemage.com/ragel/
 Vendor:       Adrian Thurston
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      GPL
 Version:      1.2.2

@@ -29,7 +29,7 @@ Summary:      The Gtk Toolkit Library
 URL:          http://www.gtk.org/
 Vendor:       The Gtk Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      1.2.10

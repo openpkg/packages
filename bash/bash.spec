@@ -29,7 +29,7 @@ Summary:      Bourne-Again Shell
 URL:          http://cnswww.cns.cwru.edu/~chet/bash/bashtop.html
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Shell
 License:      GPL
 Version:      2.05b

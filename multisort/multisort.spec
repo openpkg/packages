@@ -29,7 +29,7 @@ Summary:      Tool to merge multiple httpd log files together, ordered by date
 URL:          http://www.xach.com/multisort/
 Vendor:       Zachary Beane
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
 Version:      1.1

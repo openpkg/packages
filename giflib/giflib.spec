@@ -29,7 +29,7 @@ Summary:      Graphics Interchange Format Library
 URL:          http://prtr-13.ucsc.edu/~badger/software/libungif/
 Vendor:       Gershon Elbor, Eric S. Raymond, Toshio Kuratomi
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      LGPL
 Version:      4.1.0

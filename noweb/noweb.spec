@@ -29,7 +29,7 @@ Summary:      Literate Programming Tool
 URL:          http://www.eecs.harvard.edu/~nr/noweb/
 Vendor:       Norman Ramsey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
 Version:      2.10c

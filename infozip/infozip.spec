@@ -34,7 +34,7 @@ Summary:      Un-/Packing Tools for [PK]ZIP Files
 URL:          http://www.info-zip.org/pub/infozip/
 Vendor:       Samuel H. Smith, Greg Roelofs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Archiver
 License:      BSD
 Version:      20020419

@@ -33,7 +33,7 @@ Summary:      Icon Programming Language
 URL:          http://www.cs.arizona.edu/icon/
 Vendor:       Univerity Of Arizona
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      %{V_here}

@@ -38,7 +38,7 @@ Summary:      The TeX Typesetting System
 URL:          http://www.tug.org/teTeX/
 Vendor:       Thomas Esser et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}

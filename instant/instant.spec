@@ -29,7 +29,7 @@ Summary:      Manipulate ESIS tree from parsed SGML instance
 URL:          -
 Vendor:       Open Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      BSD
 Version:      1.0

@@ -29,7 +29,7 @@ Summary:      Objective Caml
 URL:          http://caml.inria.fr/
 Vendor:       INRIA
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      LGPL+QPL
 Version:      3.05

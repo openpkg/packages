@@ -29,7 +29,7 @@ Summary:      Mail to HTML Conversion Tool
 URL:          http://www.mhonarc.org/
 Vendor:       Earl Hood
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      2.5.11

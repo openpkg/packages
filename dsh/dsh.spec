@@ -29,7 +29,7 @@ Summary:      Dancer's Distributed shell
 URL:          http://www.netfort.gr.jp/~dancer/software/dsh.html
 Vendor:       Junichi Uekawa
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BRK]
+Distribution: OpenPKG [JUNK]
 Group:        Shell
 License:      GPL
 Version:      0.0.17

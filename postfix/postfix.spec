@@ -48,7 +48,7 @@ Summary:      Mail Transfer Agent (MTA)
 URL:          http://www.postfix.org/
 Vendor:       Wietse Venema
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}

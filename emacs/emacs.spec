@@ -37,7 +37,7 @@ Summary:      The GNU EMACS Text Editor
 URL:          http://www.gnu.org/software/emacs/
 Vendor:       Richard Stallmann et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
 Version:      21.2

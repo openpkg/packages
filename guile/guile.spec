@@ -29,7 +29,7 @@ Summary:      GNU Scheme-based Extension Language
 URL:          http://www.gnu.org/software/guile/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
 Version:      1.4.1

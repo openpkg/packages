@@ -29,7 +29,7 @@ Summary:      Automatic Makefile Generation Tools
 URL:          http://sources.redhat.com/automake/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Development
 License:      GPL
 Version:      1.6.3

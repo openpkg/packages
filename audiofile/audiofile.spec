@@ -29,7 +29,7 @@ Summary:      Library to handle various audio file formats
 URL:          http://oss.sgi.com/projects/audiofile/
 Vendor:       SGI
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      LGPL
 Version:      0.2.3

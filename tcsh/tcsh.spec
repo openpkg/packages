@@ -29,7 +29,7 @@ Summary:      TENEX C-Shell
 URL:          http://www.tcsh.org/
 Vendor:       Christos Zoulas, William Joy et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Shell
 License:      BSD
 Version:      6.12.00

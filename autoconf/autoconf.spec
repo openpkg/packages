@@ -31,7 +31,7 @@ Summary:      GNU Source Autoconfiguration
 URL:          http://www.gnu.org/software/autoconf/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
 Version:      %{V_latest}

@@ -29,7 +29,7 @@ Summary:      Cryptography and SSL/TLS Toolkit
 URL:          http://www.openssl.org/
 Vendor:       The OpenSSL Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.6g

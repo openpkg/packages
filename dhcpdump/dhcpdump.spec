@@ -29,7 +29,7 @@ Summary:      DHCP Packet Dumper
 URL:          http://www.mavetju.org/unix/general.php
 Vendor:       Edwin Groothuis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD
 Version:      1.4

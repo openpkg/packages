@@ -29,7 +29,7 @@ Summary:      News User Agent
 URL:          http://www.tin.org/
 Vendor:       Ian Lea et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        News
 License:      GPL
 Version:      1.5.13

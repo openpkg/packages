@@ -34,7 +34,7 @@ Summary:      Professional FTP Daemon
 URL:          http://www.proftpd.net/
 Vendor:       The ProFTPD Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.5

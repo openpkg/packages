@@ -29,7 +29,7 @@ Summary:      Infinite-Lookahead Compiler-Compiler for Context-Dependent Grammar
 URL:          http://www.afm.sbu.ac.uk/precc/
 Vendor:       P. Breuer & J. Bowen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      Open Source
 Version:      2.51e

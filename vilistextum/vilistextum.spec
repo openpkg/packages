@@ -29,7 +29,7 @@ Summary:      HTML to Text Conversion Tool
 URL:          http://www.mysunrise.ch/users/bhaak/vilistextum/
 Vendor:       Patric Müller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      2.6.2

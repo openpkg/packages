@@ -29,7 +29,7 @@ Summary:      Stream Editor
 URL:          http://www.gnu.org/software/sed/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      3.02.80

@@ -60,7 +60,7 @@ Summary:      OpenPKG Bootstrap
 URL:          http://www.openpkg.org/
 Vendor:       OpenPKG
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_openpkg}

@@ -29,7 +29,7 @@ Summary:      Recursive text replacement utility
 URL:          http://www.laffeycomputer.com/rpl.html
 Vendor:       Francois Pinard
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      copyrighted freeware
 Version:      1.4.0

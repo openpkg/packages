@@ -29,7 +29,7 @@ Summary:      LALR(1) Parser Generator
 URL:          http://www.hwaci.com/sw/lemon/
 Vendor:       D. Richard Hipp
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      1.0

@@ -29,7 +29,7 @@ Summary:      Flexible web log rotation tool
 URL:          http://www.cronolog.org/
 Vendor:       Andrew Ford
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      1.6.2

@@ -28,7 +28,7 @@ Summary:      Apache Jakarta Tomcat
 URL:          http://jakarta.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.2.4

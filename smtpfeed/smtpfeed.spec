@@ -29,7 +29,7 @@ Summary:      LMTP Mailer for Mass Delivery via SMTP
 URL:          http://www.kyoto.wide.ad.jp/smtpfeed/
 Vendor:       Motonori Nakamura
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      1.18

@@ -29,7 +29,7 @@ Summary:      Interactive Spell Checker
 URL:          http://fmg-www.cs.ucla.edu/geoff/ispell.html
 Vendor:       R.E. Gorin, Pace Willisson, Geoff Kuenning
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Text
 License:      BSD
 Version:      3.2.06

@@ -29,7 +29,7 @@ Summary:      Binary Difference Tool
 URL:          http://sourceforge.net/projects/xdelta/
 Vendor:       Joshua P. MacDonald
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        SCM
 License:      GPL
 Version:      1.1.3

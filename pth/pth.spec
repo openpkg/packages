@@ -29,7 +29,7 @@ Summary:      GNU Portable Threads
 URL:          http://www.gnu.org/software/pth/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        System
 License:      GPL
 Version:      1.4.1

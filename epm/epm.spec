@@ -33,7 +33,7 @@ Summary:      ESP Package Manager
 URL:          http://www.easysw.com/epm/
 Vendor:       Easy Software Products
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}

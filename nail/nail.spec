@@ -29,7 +29,7 @@ Summary:      A MIME-capable Berkeley Mail
 URL:          http://omnibus.ruf.uni-freiburg.de/~gritter/
 Vendor:       BSD, Gunnar Ritter
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      BSD
 Version:      9.31

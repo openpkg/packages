@@ -32,7 +32,7 @@ Summary:      Request Tracker
 URL:          http://www.fsck.com/projects/rt/
 Vendor:       Fsck
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BRK]
+Distribution: OpenPKG [JUNK]
 Group:        Database
 License:      GPL
 Version:      %{V_here}

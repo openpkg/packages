@@ -29,7 +29,7 @@ Summary:      GNU Shell Archive Utilities
 URL:          http://www.gnu.org/software/sharutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Archiver
 License:      GPL
 Version:      4.2.1

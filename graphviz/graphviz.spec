@@ -29,7 +29,7 @@ Summary:      Graph Visualization Tool
 URL:          http://www.graphviz.org/
 Vendor:       AT&T
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      1.8.9

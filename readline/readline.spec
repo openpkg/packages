@@ -29,7 +29,7 @@ Summary:      Terminal Line Editing Library
 URL:          http://www.gnu.org/software/readline/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
 Version:      4.3

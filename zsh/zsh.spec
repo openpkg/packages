@@ -29,7 +29,7 @@ Summary:      Z-Shell
 URL:          http://www.zsh.org/
 Vendor:       Paul Falstad
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Shell
 License:      BSD-style
 Version:      4.0.5

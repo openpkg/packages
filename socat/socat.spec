@@ -33,7 +33,7 @@ Summary:      Socket Client
 URL:          http://www.dest-unreach.org/socat/
 Vendor:       Gerhard Rieger
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}

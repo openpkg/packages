@@ -29,7 +29,7 @@ Summary:      Berkeley Internet Name Domain (BIND)
 URL:          http://www.isc.org/products/BIND/
 Vendor:       Internet Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      9.2.1

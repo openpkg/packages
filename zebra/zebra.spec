@@ -29,7 +29,7 @@ Summary:      Internet Routing Daemon
 URL:          http://www.zebra.org/
 Vendor:       Kunihiro Ishiguro
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      0.93a

@@ -32,7 +32,7 @@ Summary:      GP/PARI number-theory library
 URL:          http://www.parigp-home.de/
 Vendor:       Henri Cohen et al
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}

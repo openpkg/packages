@@ -29,7 +29,7 @@ Summary:      Bug Tracking System for CVS
 URL:          http://www.hwaci.com/sw/cvstrac/
 Vendor:       D. Richard Hipp
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      1.0.9

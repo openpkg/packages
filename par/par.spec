@@ -32,7 +32,7 @@ Summary:      Paragraph Formatter
 URL:          http://www.nicemice.net/par/
 Vendor:       Adam M. Costello
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Text
 License:      PD/BSD-style
 Version:      %{V_real}

@@ -29,7 +29,7 @@ Summary:      thumbnail image generator
 URL:          http://mkgallery.sourceforge.net/index.html
 Vendor:       Adriano Freitas
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
 Version:      1.1

@@ -29,7 +29,7 @@ Summary:      Extensible Markup Language (XML) Parsing Library
 URL:          http://xmlsoft.org/
 Vendor:       Daniel Veillard
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        SGML
 License:      LGPL
 Version:      2.4.23

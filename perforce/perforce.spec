@@ -29,7 +29,7 @@ Summary:      The Perforce SCM System
 URL:          http://www.perforce.com/
 Vendor:       Perforce Software
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Commercial
 Version:      2002.1

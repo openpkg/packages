@@ -29,7 +29,7 @@ Summary:      Yacc-compatible LALR(1) Parser Generator
 URL:          http://www.gnu.org/software/bison/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      1.35

@@ -29,7 +29,7 @@ Summary:      Network Time Protocol (NTP) Daemon
 URL:          http://www.ntp.org/
 Vendor:       David L. Mills
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Network
 License:      BSD-style
 Version:      4.1.1a

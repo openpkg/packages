@@ -29,7 +29,7 @@ Summary:      Unix ODBC Toolkit
 URL:          http://www.unixodbc.org/
 Vendor:       Peter Harvey, Nick Gorham
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      2.2.2

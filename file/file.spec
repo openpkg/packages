@@ -29,7 +29,7 @@ Summary:      Automatic File Content Type Recognition Tool
 URL:          ftp://ftp.astron.com/pub/file/
 Vendor:       Christos Zoulas
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      BSD
 Version:      3.39

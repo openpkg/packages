@@ -32,7 +32,7 @@ Summary:      LaTeX to HTML Converter
 URL:          http://para.inria.fr/~maranget/hevea/
 Vendor:       Luc Maranget
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      QPL
 Version:      %{V_opkg}

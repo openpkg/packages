@@ -32,7 +32,7 @@ Summary:      XSLT Processor
 URL:          http://xml.apache.org/xalan-j/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      Apache
 Version:      %{V_here}

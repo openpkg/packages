@@ -32,7 +32,7 @@ Summary:      Character Set Conversion Tool
 URL:          http://www.squid-cache.org/
 Vendor:       The Squid Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      %{V_short}

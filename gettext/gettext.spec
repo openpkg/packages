@@ -29,7 +29,7 @@ Summary:      GNU National Language Support (NLS) Toolkit
 URL:          http://www.gnu.org/software/gettext/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
 Version:      0.11.5

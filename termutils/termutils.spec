@@ -29,7 +29,7 @@ Summary:      GNU Terminal Utilities
 URL:          http://www.gnu.org/software/termutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      2.0

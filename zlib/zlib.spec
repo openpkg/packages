@@ -29,7 +29,7 @@ Summary:      Compression Library
 URL:          http://www.info-zip.org/pub/infozip/zlib/
 Vendor:       Jean-loup Gailly, Mark Adler
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Compression
 License:      BSD
 Version:      1.1.4

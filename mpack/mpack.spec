@@ -29,7 +29,7 @@ Summary:      MIME Packing/Unpacking Tool
 URL:          ftp://ftp.andrew.cmu.edu/pub/mpack/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
 Version:      1.5

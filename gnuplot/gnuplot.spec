@@ -29,7 +29,7 @@ Summary:      Plotting System
 URL:          http://www.gnuplot.info/
 Vendor:       Thomas Williams, Colin Kelley
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      3.7.1

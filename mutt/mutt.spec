@@ -40,7 +40,7 @@ Summary:      Mail User Agent
 URL:          http://www.mutt.org/
 Vendor:       Michael Elkins
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i

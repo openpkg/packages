@@ -29,7 +29,7 @@ Summary:      Joint Photographic Experts Group (JPEG) Image Library
 URL:          http://www.ijg.org/
 Vendor:       IJG
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      6b

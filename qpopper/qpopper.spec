@@ -34,7 +34,7 @@ Summary:      POP3 Daemon
 URL:          http://www.eudora.com/qpopper/
 Vendor:       Qualcom
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      4.0.4

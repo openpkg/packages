@@ -29,7 +29,7 @@ Summary:      Access Control and Logging Facility for CVS Repositories
 URL:          http://www.ossp.org/pkg/shiela/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      GPL
 Version:      0.9.1

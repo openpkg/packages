@@ -33,7 +33,7 @@ Summary:      Routing Daemon
 URL:          http://www.gated.org/
 Vendor:       Merit GateD Consortium
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      %{V_here}

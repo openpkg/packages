@@ -29,7 +29,7 @@ Summary:      Scripting Language Interface Compiler for C/C++
 URL:          http://www.swig.org/
 Vendor:       D.M. Beazley
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Development
 License:      BSD-style
 Version:      1.3.14

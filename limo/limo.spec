@@ -29,7 +29,7 @@ Summary:      Alternative List ls(1) Command
 URL:          http://www.joat.ca/limo.html
 Vendor:       Fraser McCrossan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      0.3.2

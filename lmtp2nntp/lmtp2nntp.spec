@@ -29,7 +29,7 @@ Summary:      Mail to News Gateway
 URL:          http://www.ossp.org/pkg/lmtp2nntp/
 Vendor:       Thomas Lotterer
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL
 Version:      1.2a5

@@ -29,7 +29,7 @@ Summary:      Text to Manual Page Conversion Tool
 URL:          http://mvertes.free.fr/
 Vendor:       Marc Vertes
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.4.5

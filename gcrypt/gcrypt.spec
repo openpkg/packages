@@ -29,7 +29,7 @@ Summary:      Cryptography Library
 URL:          ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/
 Vendor:       Werner Koch et al
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      LGPL
 Version:      1.1.8

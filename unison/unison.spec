@@ -29,7 +29,7 @@ Summary:      File Synchronizer
 URL:          http://www.cis.upenn.edu/~bcpierce/unison/
 Vendor:       Benjamin Pierce et al
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      2.9.1

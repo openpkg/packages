@@ -29,7 +29,7 @@ Summary:      Slideset Presentation Tool
 URL:          http://www.mew.org/mgp/
 Vendor:       WIDE Project
 Packager:     rse@openpkg.org
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      1.09a

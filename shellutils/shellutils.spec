@@ -29,7 +29,7 @@ Summary:      GNU Shell Utilities
 URL:          http://www.gnu.org/software/sh-utils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      2.0.15

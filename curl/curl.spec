@@ -29,7 +29,7 @@ Summary:      Batch Client for HTTP, HTTPS, FTP, LDAP and DICT protocol
 URL:          http://curl.haxx.se/
 Vendor:       Daniel Stenberg
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      7.9.8

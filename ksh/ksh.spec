@@ -33,7 +33,7 @@ Summary:      The Original AT&T Korn Shell
 URL:          http://www.kornshell.com/
 Vendor:       David G. Korn, AT&T Bell Labs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Shell
 License:      AT&T
 Version:      %{V_pkg}

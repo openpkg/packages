@@ -29,7 +29,7 @@ Summary:      Mailing List Manager
 URL:          http://www.greatcircle.com/majordomo/
 Vendor:       Great Circle Associates
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BRK]
+Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5

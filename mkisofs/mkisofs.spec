@@ -31,7 +31,7 @@ Summary:      ISO 9660 Filesystem Image Generation Tool
 URL:          http://www.fokus.gmd.de/research/cc/glone/employees/joerg.schilling/private/mkisofs.html
 Vendor:       Joerg Schilling
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      %{V_mkisofs}

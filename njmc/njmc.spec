@@ -29,7 +29,7 @@ Summary:      New Jersey Machine-Code Toolkit
 URL:          http://www.eecs.harvard.edu/~nr/toolkit/
 Vendor:       M. Fernández & N. Ramsey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      GPL
 Version:      0.5

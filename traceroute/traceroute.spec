@@ -29,7 +29,7 @@ Summary:      IP Route Tracing Tool
 URL:          ftp://ftp.ee.lbl.gov/
 Vendor:       LBL
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD
 Version:      1.4a12

@@ -29,7 +29,7 @@ Summary:      Compiler Cache
 URL:          http://ccache.samba.org/
 Vendor:       Andrew Tridgell
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      1.9

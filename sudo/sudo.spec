@@ -34,7 +34,7 @@ Summary:      Flexible Switch User Command
 URL:          http://www.sudo.ws/
 Vendor:       Todd Miller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      1.6.6

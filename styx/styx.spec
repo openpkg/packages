@@ -29,7 +29,7 @@ Summary:      Scanner & Parser Generator
 URL:          http://www.speculate.de/styx/
 Vendor:       Lars Dölle, Heike Manns
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      GPL
 Version:      1.5

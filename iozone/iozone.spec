@@ -32,7 +32,7 @@ Summary:      Filesystem Benchmark
 URL:          http://www.iozone.org/
 Vendor:       William D. Norcott
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Benchmark
 License:      Open Source
 Version:      %{V_logic}

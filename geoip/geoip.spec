@@ -29,7 +29,7 @@ Summary:      Geographic IP Resolution
 URL:          http://maxmind.com/geoip/
 Vendor:       MaxMind
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      1.0.0

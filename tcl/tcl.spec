@@ -39,7 +39,7 @@ Summary:      Tool Command Language (TCL)
 URL:          http://tcl.activestate.com/
 Vendor:       John Ousterhout
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}

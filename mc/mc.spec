@@ -29,7 +29,7 @@ Summary:      Midnight Commander
 URL:          http://www.gnome.org/mc/
 Vendor:       The GNOME Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Terminal
 License:      GPL
 Version:      4.5.55

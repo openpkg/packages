@@ -38,7 +38,7 @@ Summary:      InterNetNews Usenet Server
 URL:          http://www.isc.org/products/INN/
 Vendor:       Internet Software Consortium
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
 Version:      %{V_inn}

@@ -29,7 +29,7 @@ Summary:      Bug Tracking System (OSSP Version)
 URL:          http://jitterbug.samba.org/
 Vendor:       Andrew Tridgell
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      1.6.2.3

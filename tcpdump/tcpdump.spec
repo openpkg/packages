@@ -29,7 +29,7 @@ Summary:      Network Packet Dumping Tool
 URL:          http://www.tcpdump.org/
 Vendor:       The Tcpdump Group
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      3.7.1

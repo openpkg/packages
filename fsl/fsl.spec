@@ -29,7 +29,7 @@ Summary:      Fake/Flexible Syslog Library
 URL:          http://www.ossp.org/pkg/lib/fsl/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [PLUS]
 Group:        System
 License:      MIT-style
 Version:      1.0.1

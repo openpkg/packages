@@ -29,7 +29,7 @@ Summary:      Disk Information Utility
 URL:          http://www.gentoo.com/di/
 Vendor:       Brad Lanam
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        System
 License:      MIT-style
 Version:      3.6

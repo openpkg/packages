@@ -35,7 +35,7 @@ Summary:      Perl Modules for general utility usage
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
 Version:      20020613

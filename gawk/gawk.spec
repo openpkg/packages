@@ -29,7 +29,7 @@ Summary:      Pattern Scanning and Processing Language
 URL:          http://www.gnu.org/software/gawk/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      3.1.1

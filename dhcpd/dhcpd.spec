@@ -29,7 +29,7 @@ Summary:      DHCP Daemon
 URL:          http://www.isc.org/products/ISC/
 Vendor:       Internet Software Consortium
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.1rc9

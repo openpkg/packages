@@ -33,7 +33,7 @@ Summary:      Term Processor
 URL:          http://fmt.cs.utwente.nl/kimwitu/
 Vendor:       Axel Belinfante
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      %{V_here}

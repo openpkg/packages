@@ -33,7 +33,7 @@ Summary:      Backtracking Berkeley Yacc
 URL:          http://www.siber.com/btyacc/
 Vendor:       BSD
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      BSD
 Version:      %{V_here}

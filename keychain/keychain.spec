@@ -29,7 +29,7 @@ Summary:      SSH Agent Key Management
 URL:          http://www.gentoo.org/projects/keychain/
 Vendor:       Daniel Robbins
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      1.9

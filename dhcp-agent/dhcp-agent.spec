@@ -29,7 +29,7 @@ Summary:      DHCP Client Suite
 URL:          http://dhcp-agent.sourceforge.net/
 Vendor:       Thamer Alharbash
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      MIT-style
 Version:      0.37

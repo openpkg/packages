@@ -35,7 +35,7 @@ Summary:      Terminal Capability and Display Library
 URL:          http://www.gnu.org/software/ncurses/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}

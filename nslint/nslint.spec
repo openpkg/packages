@@ -29,7 +29,7 @@ Summary:      DNS Zonefile Linting
 URL:          ftp://ftp.ee.lbl.gov/
 Vendor:       Craig Leres
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      MIT-style
 Version:      2.1a3

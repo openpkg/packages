@@ -39,7 +39,7 @@ Summary:      The Vi (Improved) Text Editor
 URL:          http://www.vim.org/
 Vendor:       Bram Moolenaar et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}

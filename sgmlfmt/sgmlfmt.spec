@@ -29,7 +29,7 @@ Summary:      Translate DocBook and LinuxDoc SGML
 URL:          -
 Vendor:       John R. Fieber
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      BSD
 Version:      1.7

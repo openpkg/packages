@@ -29,7 +29,7 @@ Summary:      Simple SMTP MTA
 URL:          ftp://metalab.unc.edu/pub/Linux/system/mail/mta/
 Vendor:       Matt Ryan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      2.48

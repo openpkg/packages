@@ -29,7 +29,7 @@ Summary:      Batch Client for FTP Mirroring
 URL:          http://sunsite.org.uk/packages/mirror/
 Vendor:       Lee McLoughlin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      BSD
 Version:      2.9

@@ -29,7 +29,7 @@ Summary:      X/Y/Z-Modem File Transfer Implementation
 URL:          http://www.ohse.de/uwe/software/lrzsz.html
 Vendor:       Uwe Ohse
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Communication
 License:      GPL
 Version:      0.12.20

@@ -29,7 +29,7 @@ Summary:      Mail Folder Processing Tool
 URL:          http://www.obsidian.co.za/mailgrep/
 Vendor:       Paul Sheer
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL
 Version:      0.5.0

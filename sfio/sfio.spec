@@ -29,7 +29,7 @@ Summary:      Simple/Stream Fast I/O Library
 URL:          http://www.research.att.com/sw/tools/sfio/
 Vendor:       David Korn & Kiem-Phong Vo
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        System
 License:      BSD
 Version:      2000

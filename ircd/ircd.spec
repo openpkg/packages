@@ -29,7 +29,7 @@ Summary:      IRCnet Internet Relay Chat (IRC) Server
 URL:          http://www.irc.org/~irc/server/
 Vendor:       Jarkko Oikarinen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD
 Version:      2.10.3p3

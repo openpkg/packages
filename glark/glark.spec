@@ -29,7 +29,7 @@ Summary:      Grep-Like File Searcher
 URL:          http://www.glark.org/
 Vendor:       Jeff Pace
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
 Version:      1.5.4

@@ -29,7 +29,7 @@ Summary:      SGML DTD Framework
 URL:          http://www.sgml.com/
 Vendor:       Unknown
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      PD
 Version:      1.0

@@ -29,7 +29,7 @@ Summary:      Tools for network auditing and penetration testing
 URL:          http://www.monkey.org/~dugsong/dsniff/
 Vendor:       Dug Song
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD-style
 Version:      2.3

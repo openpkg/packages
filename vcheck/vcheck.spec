@@ -29,7 +29,7 @@ Summary:      Version Checker
 URL:          http://www.tu-ilmenau.de/~gomar/stuff/vcheck/
 Vendor:       Marco Götze
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      Artistic
 Version:      1.2.1

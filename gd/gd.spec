@@ -29,7 +29,7 @@ Summary:      Fast Graphics Generation Library
 URL:          http://www.boutell.com/gd/
 Vendor:       Thomas Boutell
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      2.0.1

@@ -29,7 +29,7 @@ Summary:      Debug Memory Allocator Library
 URL:          http://dmalloc.com/
 Vendor:       Gray Watson
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Development
 License:      GPL
 Version:      4.8.2

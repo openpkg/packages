@@ -28,7 +28,7 @@ Summary:      The GNU Make
 URL:          http://www.gnu.org/software/make/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
 Version:      3.79.1

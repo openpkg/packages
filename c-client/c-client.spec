@@ -33,7 +33,7 @@ Summary:      The c-client library
 URL:          http://www.washington.edu/imap/
 Vendor:       University of Washington
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}

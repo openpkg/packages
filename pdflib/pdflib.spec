@@ -29,7 +29,7 @@ Summary:      A library for generating PDF on the fly
 URL:          http://www.pdflib.com/
 Vendor:       PDFlib GmbH
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      4.0.3

@@ -29,7 +29,7 @@ Summary:      Real-Time Logfile Parsing Tool
 URL:          http://www.cert.dfn.de/eng/logsurf/
 Vendor:       Wolfgang Ley, Uwe Ellermann
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Security
 License:      MIT
 Version:      1.5a

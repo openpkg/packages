@@ -33,7 +33,7 @@ Summary:      Windows 2000 and Terminal Services RDP client.
 URL:          http://www.rdesktop.org/
 Vendor:       Matt Chapman
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
 Version:      %{V_major}.%{V_patch_here}

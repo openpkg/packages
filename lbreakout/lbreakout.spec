@@ -29,7 +29,7 @@ Summary:      Breakout-Style Aracade Game
 URL:          http://lgames.sourceforge.net/
 Vendor:       Michael Speck
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
 Version:      2.2.2

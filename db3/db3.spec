@@ -29,7 +29,7 @@ Summary:      Berkeley-DB Library (v3)
 URL:          http://www.sleepycat.com/
 Vendor:       Keith Bostic
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      3.3.11

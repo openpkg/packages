@@ -35,7 +35,7 @@ Summary:      McAfee VirusScan
 URL:          http://www.mcafee-at-home.com/
 Vendor:       Network Associates, Inc (NAI)
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [PRIV]
 Group:        Filesystem
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_datfiles}

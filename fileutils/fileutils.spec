@@ -29,7 +29,7 @@ Summary:      GNU File Utilities
 URL:          http://www.gnu.org/software/fileutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      4.1.11

@@ -33,7 +33,7 @@ Summary:      Perl Modules for use with graphics
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
 Version:      20020705

@@ -32,7 +32,7 @@ Summary:      Acrobat Reader
 URL:          http://www.adobe.com/products/acrobat/
 Vendor:       Adobe
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      Commercial
 Version:      %{V_real}

@@ -29,7 +29,7 @@ Summary:      GNU Text Utilities
 URL:          http://www.gnu.org/software/textutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      2.1

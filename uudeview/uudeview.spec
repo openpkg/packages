@@ -29,7 +29,7 @@ Summary:      UU Encode/Decoding Tool
 URL:          http://www.fpx.de/fp/Software/UUDeview/
 Vendor:       Frank Pilhofer
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
 Version:      0.5.18

@@ -29,7 +29,7 @@ Summary:      Arbitrary Precision Calculator Language
 URL:          http://www.gnu.org/software/bc/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Algorithm
 License:      GPL
 Version:      1.06

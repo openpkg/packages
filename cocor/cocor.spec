@@ -33,7 +33,7 @@ Summary:      LL(1) Recursive-Descent Compiler-Compiler
 URL:          http://cs.ru.ac.za/homes/cspt/cocor.htm
 Vendor:       Hanspeter Mössenböck, Frankie Arzu
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      Open Source
 Version:      %{V_here}

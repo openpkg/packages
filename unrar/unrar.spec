@@ -32,7 +32,7 @@ Summary:      Extracting Tool for RAR Format Files
 URL:          ftp://ftp.elf.stuba.sk/pub/pc/pack/
 Vendor:       Eugene Roshal
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Archiver
 License:      freely distributable
 Version:      %{V_real}

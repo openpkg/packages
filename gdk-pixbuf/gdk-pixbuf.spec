@@ -29,7 +29,7 @@ Summary:      Gtk Pixel Buffer Library
 URL:          ftp://ftp.gnome.org/pub/GNOME/unstable/sources/gdk-pixbuf/
 Vendor:       The Gnome Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      0.18.0

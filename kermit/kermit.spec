@@ -29,7 +29,7 @@ Summary:      The KERMIT Communication Package
 URL:          http://www.kermit-project.org/
 Vendor:       Columbia Univerity
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Communication
 License:      GPL
 Version:      8.0.201

@@ -28,7 +28,7 @@ Summary:      Macro Processing Language
 URL:          http://www.seindal.dk/rene/gnu/
 Vendor:       Rene Seindal
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      1.4o

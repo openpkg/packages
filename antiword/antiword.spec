@@ -29,7 +29,7 @@ Summary:      Microsoft Word to ASCII/PostScript converter
 URL:          http://www.winfield.demon.nl/index.html
 Vendor:       Adri van Os
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
 Version:      0.33

@@ -29,7 +29,7 @@ Summary:      List Open Files
 URL:          ftp://vic.cc.purdue.edu/pub/tools/unix/lsof/
 Vendor:       Victor A. Abell
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      BSD
 Version:      4.64

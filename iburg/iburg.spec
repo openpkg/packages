@@ -29,7 +29,7 @@ Summary:      Tree Parser Generator for Code Generation
 URL:          http://www.cs.princeton.edu/software/iburg/
 Vendor:       C.W. Fraser, D.R. Hanson, and T.A. Proebsting
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      Open Source
 Version:      19970812

@@ -33,7 +33,7 @@ Summary:      Filesystem Integrity Scanner
 URL:          http://integrit.sourceforge.net/
 Vendor:       Ed L Cashin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}

@@ -29,7 +29,7 @@ Summary:      MP3 Decoder/Player
 URL:          http://www.mpg123.org/
 Vendor:       Michael Hipp
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      GPL
 Version:      0.59r

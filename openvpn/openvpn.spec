@@ -29,7 +29,7 @@ Summary:      Vritual Private Network Facility
 URL:          http://openvpn.sourceforge.net/
 Vendor:       James Yonan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      1.3.1

@@ -29,7 +29,7 @@ Summary:      C/C++ Source Code Re-Formatting
 URL:          http://home.hccnet.nl/d.ingamells/beautify.html
 Vendor:       UCB, FSF et al
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      2.2.8a

@@ -29,7 +29,7 @@ Summary:      Unit Conversion Tool
 URL:          http://www.gnu.org/software/units/
 Vendor:       Adrian Mariano
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.80

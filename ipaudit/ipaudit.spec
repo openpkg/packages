@@ -29,7 +29,7 @@ Summary:      Network activity monitor
 URL:          http://ipaudit.sourceforge.net/
 Vendor:       Jonathan Rifkin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BRK]
+Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      GPL
 Version:      0.95

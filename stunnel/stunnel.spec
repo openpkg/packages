@@ -29,7 +29,7 @@ Summary:      SSL/TLS Tunneling Tool
 URL:          http://www.stunnel.org/
 Vendor:       Michal Trojnara
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      3.22

@@ -29,7 +29,7 @@ Summary:      XML Stylesheet Language (XSL) Transformation Library
 URL:          http://xmlsoft.org/XSLT/
 Vendor:       Daniel Veillard
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        SGML
 License:      LGPL
 Version:      1.0.19

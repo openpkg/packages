@@ -29,7 +29,7 @@ Summary:      Interactive Client for FTP protocol
 URL:          http://www.ncftp.com/
 Vendor:       Mike Gleason
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      3.1.4

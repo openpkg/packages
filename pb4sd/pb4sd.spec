@@ -29,7 +29,7 @@ Summary:      POP-before-SMTP Daemon
 URL:          -
 Vendor:       Cable & Wireless DE
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      PD
 Version:      1.2

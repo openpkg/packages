@@ -29,7 +29,7 @@ Summary:      Apache Webserver (V2)
 URL:          http://httpd.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      ASF
 Version:      2.0.40

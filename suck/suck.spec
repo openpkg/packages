@@ -29,7 +29,7 @@ Summary:      Suck-In Usenet News
 URL:          http://www.sucknews.org/
 Vendor:       Tim Smith et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      4.3.0

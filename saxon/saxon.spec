@@ -32,7 +32,7 @@ Summary:      XSLT Processor
 URL:          http://saxon.sourceforge.net/
 Vendor:       Michael H. Kay
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      MPL
 Version:      %{V_here}

@@ -29,7 +29,7 @@ Summary:      Library Building Tool
 URL:          http://www.gnu.org/software/libtool/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
 Version:      1.4.2

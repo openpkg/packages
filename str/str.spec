@@ -29,7 +29,7 @@ Summary:      String Library
 URL:          http://www.ossp.org/pkg/lib/str/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      MIT/BSD-style
 Version:      0.9.7

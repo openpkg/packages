@@ -29,7 +29,7 @@ Summary:      The Gtk Utility Library
 URL:          http://www.gtk.org/
 Vendor:       The Gtk Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [EVAL]
 Group:        Algorithm
 License:      GPL
 Version:      2.0.6

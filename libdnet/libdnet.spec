@@ -29,7 +29,7 @@ Summary:      Network Client Library
 URL:          http://libdnet.sourceforge.net/
 Vendor:       Dug Song
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      MIT-style
 Version:      1.4

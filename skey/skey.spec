@@ -29,7 +29,7 @@ Summary:      S/Key One Time Password (OTP) Facility
 URL:          http://www.sparc.spb.su/Skey/
 Vendor:       OpenBSD
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      1.1.5

@@ -29,7 +29,7 @@ Summary:      CVS Repository Web-Browsing
 URL:          http://www.freebsd.org/projects/cvsweb.html
 Vendor:       Bill Fenner, Henner Zeller, Akinori MUSHA
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      BSD
 Version:      2.0.5

@@ -29,7 +29,7 @@ Summary:      The Lout Documentation System
 URL:          http://snark.ptc.spbu.ru/~uwe/lout/
 Vendor:       Jeffrey Kingston
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      3.25

@@ -28,7 +28,7 @@ Summary:      IP subnet calculator
 URL:          http://www.routemeister.net/projects/sipcalc/
 Vendor:       Simon Ekstrand
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      1.1.1

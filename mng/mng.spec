@@ -29,7 +29,7 @@ Summary:      PNG Animated Image Library
 URL:          http://www.libmng.com/
 Vendor:       Gerard Juyn
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      LGPL
 Version:      1.0.4

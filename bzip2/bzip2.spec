@@ -32,7 +32,7 @@ Summary:      De-/Compression with BZIP2 Algorithm
 URL:          http://sources.redhat.com/bzip2/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Compression
 License:      GPL
 Version:      %{V_long}

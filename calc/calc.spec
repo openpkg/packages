@@ -29,7 +29,7 @@ Summary:      C-Style Arbitrary Precision Calculator
 URL:          http://www.isthe.com/chongo/tech/comp/calc/
 Vendor:       David I. Bell et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Algorithm
 License:      GPL
 Version:      2.11.5.8

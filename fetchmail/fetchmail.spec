@@ -29,7 +29,7 @@ Summary:      Batch client for POP and IMAP protocols
 URL:          http://www.tuxedo.org/~esr/fetchmail/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      5.9.13

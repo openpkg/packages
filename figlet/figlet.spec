@@ -32,7 +32,7 @@ Summary:      ASCII Figure Fonts
 URL:          http://st-www.cs.uiuc.edu/~chai/figlet.html
 Vendor:       John Cowan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      BSD
 Version:      %{V_here}

@@ -29,7 +29,7 @@ Summary:      Graphical FTP Client
 URL:          http://www.wxftp.seul.org/
 Vendor:       Alexander Yukhimets
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        FTP
 License:      Artistic
 Version:      0.5.1

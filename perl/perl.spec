@@ -29,7 +29,7 @@ Summary:      Practical Extraction and Reporting Language
 URL:          http://www.perl.com/
 Vendor:       The Perl Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.6.1

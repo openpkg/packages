@@ -29,7 +29,7 @@ Summary:      Text File Pager
 URL:          http://www.greenwoodsoftware.com/less/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      376

@@ -29,7 +29,7 @@ Summary:      Request For Comment (RFC) Retrival Tool
 URL:          http://www.dewn.com/rfc/
 Vendor:       Derrick Daugherty
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      PD
 Version:      3.2.3

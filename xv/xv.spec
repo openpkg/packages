@@ -29,7 +29,7 @@ Summary:      X Window System Graphics Viewer
 URL:          http://www.trilon.com/xv/
 Vendor:       John Bradley
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      XV
 Version:      3.10a

@@ -29,7 +29,7 @@ Summary:      Flexible Logging Library
 URL:          http://www.ossp.org/pkg/lib/l2/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        System
 License:      MIT-style
 Version:      0.9.0

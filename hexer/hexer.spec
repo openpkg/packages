@@ -29,7 +29,7 @@ Summary:      Vi-style Hexadecimal Binary Editor
 URL:          -
 Vendor:       Sascha Demetrio
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Editor
 License:      BSD
 Version:      0.1.4c

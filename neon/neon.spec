@@ -29,7 +29,7 @@ Summary:      HTTP and WebDAV client library
 URL:          http://www.webdav.org/neon/
 Vendor:       Joe Orton
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      LGPL
 Version:      0.22.0

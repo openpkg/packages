@@ -29,7 +29,7 @@ Summary:      Cryptography Tool
 URL:          http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/
 Vendor:       Peter Selinger
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
 Version:      1.2

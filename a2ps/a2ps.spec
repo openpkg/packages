@@ -33,7 +33,7 @@ Summary:      Any to Postscript Conversion Tool
 URL:          http://www.inf.enst.fr/~demaille/a2ps/
 Vendor:       Akim Demaille
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
 Version:      %{V_major}%{V_minor}

@@ -28,7 +28,7 @@ Summary:      Shared Memory Allocation Library
 URL:          http://www.ossp.org/pkg/lib/mm/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      1.2.1

@@ -29,7 +29,7 @@ Summary:      Network Packet Assembly Library
 URL:          http://www.packetfactory.net/Projects/Libnet/
 Vendor:       Rafal Wojtczuk
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD-style
 Version:      1.1.0

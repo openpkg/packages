@@ -29,7 +29,7 @@ Summary:      Batch Client for HTTP and FTP protocol
 URL:          http://sunsite.dk/wget/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      1.8.2

@@ -33,7 +33,7 @@ Summary:      SOPHOS Anti-Virus
 URL:          http://www.sophos.com/
 Vendor:       SOPHOS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [PRIV]
 Group:        Filesystem
 License:      Commercial/Free-Trail
 Version:      %{V_full}

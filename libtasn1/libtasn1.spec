@@ -29,7 +29,7 @@ Summary:      ASN.1 Encoding/Decoding Library
 URL:          ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/
 Vendor:       Fabio Fiorina
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      LGPL
 Version:      0.1.1

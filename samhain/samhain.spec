@@ -29,7 +29,7 @@ Summary:      File Integrity and Intrusion Detection System
 URL:          http://la-samhna.de/samhain/
 Vendor:       Samhain Labs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
 Version:      1.5.5

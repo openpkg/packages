@@ -29,7 +29,7 @@ Summary:      Un-/Packing of TAR Archive Files
 URL:          http://www.gnu.org/software/tar/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Archiver
 License:      GPL
 Version:      1.13.25

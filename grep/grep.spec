@@ -29,7 +29,7 @@ Summary:      Global Regular Expression Print
 URL:          http://www.gnu.org/software/grep/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      2.5

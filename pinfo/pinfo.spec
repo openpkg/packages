@@ -29,7 +29,7 @@ Summary:      Texinfo Info Page Viewer
 URL:          http://zeus.polsl.gliwice.pl/~pborys/
 Vendor:       Przemek Borys
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      0.6.6p1

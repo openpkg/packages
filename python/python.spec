@@ -29,7 +29,7 @@ Summary:      The Python Programming Language
 URL:          http://www.python.org/
 Vendor:       Guido van Rossum
 Packager:     rse@openpkg.org
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      2.2.1

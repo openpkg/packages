@@ -29,7 +29,7 @@ Summary:      ToDo List Manager
 URL:          http://devtodo.sourceforge.net/
 Vendor:       Alec Thomas
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
 Version:      0.1.14

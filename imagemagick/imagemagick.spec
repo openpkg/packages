@@ -38,7 +38,7 @@ Summary:      Graphic Image Conversion Tool
 URL:          http://www.imagemagick.org/
 Vendor:       John Cristy
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}

@@ -29,7 +29,7 @@ Summary:      Website META Language
 URL:          http://thewml.org/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      2.0.8

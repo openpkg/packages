@@ -29,7 +29,7 @@ Summary:      TCP/IP Swiss Army Knife
 URL:          http://www.atstake.com/research/tools/#network_utilities
 Vendor:       @stake Research
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Network
 License:      no restrictions
 Version:      1.10

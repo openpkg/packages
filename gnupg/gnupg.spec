@@ -29,7 +29,7 @@ Summary:      GNU Privacy Guard
 URL:          http://www.gnupg.org/
 Vendor:       Werner Koch
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Cryptography
 License:      GPL
 Version:      1.0.7

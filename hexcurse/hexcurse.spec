@@ -29,7 +29,7 @@ Summary:      Binary Hexadecimal Editor
 URL:          http://jewfish.net/description.php?title=HexCurse
 Vendor:       Jewfish.net
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      1.54

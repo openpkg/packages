@@ -29,7 +29,7 @@ Summary:      The mapSoN Spam Filter
 URL:          http://mapson.sourceforge.net/
 Vendor:       Peter Simons
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      2.1

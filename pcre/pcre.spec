@@ -29,7 +29,7 @@ Summary:      Perl Compatible Regular Expressions
 URL:          http://www.pcre.org/
 Vendor:       Philip Hazel
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Text
 License:      LGPL
 Version:      3.9

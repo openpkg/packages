@@ -29,7 +29,7 @@ Summary:      Character Translation Library
 URL:          http://www.gnu.org/software/libiconv/
 Vendor:       Bruno Haible
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      LGPL
 Version:      1.8

@@ -29,7 +29,7 @@ Summary:      Graphical Web/Mail/News/Chat Frontend
 URL:          http://www.mozilla.org/
 Vendor:       Mozilla
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BRK]
+Distribution: OpenPKG [JUNK]
 Group:        Web
 License:      MPL
 Version:      1.0

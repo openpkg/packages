@@ -29,7 +29,7 @@ Summary:      XSLT, DOM and XPath processor
 URL:          http://www.gingerall.com/charlie/ga/xml/p_sab.xml
 Vendor:       Ginger Alliance
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      Mozilla Public License 1.1
 Version:      0.95

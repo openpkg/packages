@@ -50,7 +50,7 @@ Summary:      Secure Shell (SSH)
 URL:          http://www.openssh.com/
 Vendor:       The OpenBSD Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}

@@ -29,7 +29,7 @@ Summary:      Draw Boxes around Text
 URL:          http://boxes.thomasjensen.com/
 Vendor:       Thomas Jensen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      1.0.1

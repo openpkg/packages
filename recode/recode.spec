@@ -29,7 +29,7 @@ Summary:      Character Set Conversion Tool
 URL:          http://www.gnu.org/software/recode/
 Vendor:       Francois Pinard
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
 Version:      3.6

@@ -29,7 +29,7 @@ Summary:      Website Logfile Analysing and Reporting
 URL:          http://www.analog.cx/
 Vendor:       Stephen Turner
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      5.24

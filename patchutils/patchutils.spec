@@ -29,7 +29,7 @@ Summary:      Patch Utilities
 URL:          http://cyberelk.net/tim/patchutils/
 Vendor:       Tim Waugh
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      0.2.15
