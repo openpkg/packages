@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Archiver
 License:      GPL
-Version:      1.13.25
-Release:      20031007
+Version:      1.13.91
+Release:      20031211
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz
