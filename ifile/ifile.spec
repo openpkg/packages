@@ -34,10 +34,10 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      1.3.3
-Release:      20040207
+Release:      20040303
 
 #   list of sources
-Source0:      http://savannah.nongnu.org/download/ifile/default.pkg/%{version}/ifile-%{version}.tar.gz
+Source0:      http://www.nongnu.org/ifile/ifile-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,9 +54,8 @@ AutoReqProv:  no
 
 %track
     prog ifile = {
-        comment   = "rse: savannah.nongnu.org is partly down"
         version   = %{version}
-        url       = http://savannah.nongnu.org/files/?group=ifile
+        url       = http://www.nongnu.org/ifile/
         regex     = ifile-(__VER__)\.tar\.gz
     }
 
