@@ -418,6 +418,17 @@ AutoReqProv:  no
       rm -f $RPM_BUILD_ROOT%{l_prefix}/share/postgresql/xxid.v73.sql
       mv $RPM_BUILD_ROOT%{l_prefix}/share/postgresql/xxid.v74.sql \
          $RPM_BUILD_ROOT%{l_prefix}/share/postgresql/xxid.sql
+      ( echo "#   Slony-1 configuration for replication engine slon(1)"
+        echo "SLON_CLUSTER_NAME=\"example\""
+        echo "SLON_CONNECT_DBNAME=\"example\""
+        echo "SLON_CONNECT_USER=\"postgresql\""
+        echo "SLON_CONNECT_PASS=\"postgresql\""
+        echo "SLON_CONNECT_HOST=\"localhost\""
+        echo "SLON_SYNC_INTERVAL=\"10000\""
+        echo "SLON_SYNC_TIMEOUT=\"60000\""
+        echo "SLON_SYNC_GROUPSIZE=\"6\""
+        echo "SLON_SYNC_LOGLEVEL=\"1\""
+      ) >$RPM_BUILD_ROOT%{l_prefix}/etc/postgresql/slony1.conf
     ) || exit $?
 %endif
 
