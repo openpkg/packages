@@ -1,0 +1,56 @@
+This is the Oracle Barebone distribution,
+containing the Oracle 9i 9.2.0.1 Client C API. 
+It is a stripped down installation file set of 
+a standard Oracle 9i Client Run-Time installation.
+
+The following procedure was used to create this:
+
+1. Download from http://www.oracle.com/ (or currently directly on
+   http://otn.oracle.com/software/products/oracle9i/) the Oracle 9i
+   9.2.0.1 Distribution CPIO Archives:
+
+   553239173 May 10  2003 lnx_920_disk1.cpio.gz
+   588798999 May 10  2003 lnx_920_disk2.cpio.gz
+   442087410 May 10  2003 lnx_920_disk3.cpio.gz
+   583760199 May 10  2003 solaris64_9.2.0.1.0.Disk1.cpio.gz
+   603564525 May 10  2003 solaris64_9.2.0.1.0.Disk2.cpio.gz
+   334966194 May 10  2003 solaris64_9.2.0.1.0.Disk3.cpio.gz
+
+   Actually on Linux/ix86 only Disk 1 is required while
+   on Solaris/sparc64 only Disk 1 and Disk 2 is required.
+
+2. On the target machine, create an "oracle" user and group plus an
+   empty directory /oracle which is owned by this user/group. Then copy
+   the CPIO archives into /oracle/src and unpack them into the subdirs
+   /oracle/src/Disk[123].
+
+3. After making sure that you have X11 run-time environment available on
+   both the target machine and your desktop, go to the /oracle/src/Disk1
+   on the target machine and run the commands:
+   
+   $ DISPLAY=desktop:0
+   $ export DISPLAY
+   $ sh runInstaller
+
+   Then follow the dialogs and use "/oracle/oraInventory", the name
+   "OracleHome" and the path "/oracle/OracleHome" when asked for the
+   inventory path and the Oracle home name and directory. Then request
+   the "Oracle 9i Client" product and use type "Run-Time" first. Then
+   install through "Custom" type also the "Oracle Call Interface" and
+   "Oracle Programmer" parts.
+   
+4. After all this you have around 200-300MB under /oracle/OracleHome
+   now. Copy the companion oracle-barebone.pl file into
+   /oracle/OracleHome and run the command:
+
+   #   on Linux:
+   $ perl oracle-barebone.pl 9.2.0.1 ix86-linux
+
+   #   on Solaris:
+   $ perl oracle-barebone.pl 9.2.0.1 sparc64-solaris
+
+   As a result you get CPIO archives like this one:
+
+   11440049 Dec 18 20:43 oracle-barebone-9.2.0.1.ix86-linux.cpio.bz2
+   15694520 Dec 18 20:46 oracle-barebone-9.2.0.1.sparc64-solaris.cpio.bz2
+
