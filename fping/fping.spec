@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      Open Source
 Version:      %{V_here}
-Release:      20040207
+Release:      20040618
 
 #   list of sources
 Source0:      http://www.fping.com/download/fping-%{V_real}.tar.gz
@@ -86,7 +86,13 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8
+    %{l_shtool} install -c -m 755 \
+        fping $RPM_BUILD_ROOT%{l_prefix}/sbin/
+    %{l_shtool} install -c -m 644 \
+        fping.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%attr(4711,%{l_susr},%{l_sgrp}) %{l_prefix}/sbin/fping'
 
