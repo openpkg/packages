@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      LGPL
 Version:      0.2.3
-Release:      20030115
+Release:      20030423
 
 #   list of sources
 Source0:      ftp://oss.sgi.com/projects/audiofile/download/%{name}-%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-	    --disable-shared
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      2.1.0
-Release:      20020916
+Release:      20030423
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz
@@ -60,8 +60,8 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-	libs=""
-	defs=""
+    libs=""
+    defs=""
     case "%{l_target}" in
         *-freebsd*    ) libs=""               ;;
         *-linux*      ) libs="-lnsl"          ;;

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      5.08b
-Release:      20030405
+Release:      20030423
 
 #   list of sources
 Source0:      http://www.maplefish.com/todd/aft-%{version}.tar.gz
@@ -62,10 +62,10 @@ AutoReqProv:  no
 
 %build
     %{l_shtool} subst \
-	    -e 's;$(docdir)/backends;$(datadir)/@PACKAGE@/backends;g' \
-	    -e 's;$(docdir)/examples;$(datadir)/@PACKAGE@/doc;g' \
-	    -e 's;$(datadir)/doc/@PACKAGE@;$(datadir)/@PACKAGE@/doc;g' \
-		Makefile.in
+        -e 's;$(docdir)/backends;$(datadir)/@PACKAGE@/backends;g' \
+        -e 's;$(docdir)/examples;$(datadir)/@PACKAGE@/doc;g' \
+        -e 's;$(datadir)/doc/@PACKAGE@;$(datadir)/@PACKAGE@/doc;g' \
+        Makefile.in
     ./configure \
         --prefix=%{l_prefix}
 
