@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD
-Version:      2.10.3p4
-Release:      20031012
+Version:      2.10.3p5
+Release:      20031013
 
 #   package options
 %option       with_fsl  yes
