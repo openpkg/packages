@@ -29,11 +29,11 @@ Summary:      WHOSON daemon for POP before SMTP
 URL:          http://whoson.sourceforge.net/
 Vendor:       Eugene Crosser
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL
 Version:      2.02a
-Release:      20030722
+Release:      20030728
 
 #   package options
 %option       with_fsl  yes
