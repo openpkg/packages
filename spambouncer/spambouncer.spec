@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.7.20031001
-Release:      20040203
+Version:      1.8.20040204
+Release:      20040209
 
 #   list of sources
 Source0:      http://www.spambouncer.org/sb.tar.Z
