@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Net
 License:      GPL
-Version:      7.9.4
-Release:      20020508
+Version:      7.9.6
+Release:      20020614
 
 #   list of sources
 Source0:      ftp://ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %build
     ( %{l_shtool} echo -e "ADMIN = %u@%h%d"
       echo "CC = %{l_cc}"
-      echo "CFLAGS = %{l_cflags}"
+      echo "CFLAGS = %{l_cflags -O}"
     ) >src/DELEGATE_CONF
     %{l_make} %{l_mflags -O}
 
