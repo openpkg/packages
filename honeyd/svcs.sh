@@ -1,4 +1,4 @@
-#!/bin/sh
+#! /bin/sh
 ##
 ##  honeyd.service -- small honeyd(8) service faking script
 ##  Copyright (c) 2003 The OpenPKG Project <http://www.openpkg.org/>
@@ -14,10 +14,9 @@ shift
 
 case $service in
     http )
-        while read line; do
-	        if [ ".$line" = . ]; then
-		        break
-	        fi
+        line="true"
+        while $line; do
+            read line
         done
         echo "HTTP/1.1 404 Not Found"
         echo "Date: `date`"

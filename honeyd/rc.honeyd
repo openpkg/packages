@@ -10,12 +10,15 @@
     honeyd_log_numfiles="10"
     honeyd_log_minsize="1M"
     honeyd_log_complevel="9"
-    honeyd_ip_network="127.0.0.0/24"
+    honeyd_ip_network="192.168.100.0/24"
+    honeyd_hw_iface=""
 
 %common
     honeyd_pidfile="@l_prefix@/var/honeyd/honeyd.pid"
     honeyd_cfgfile="@l_prefix@/etc/honeyd/honeyd.conf"
     honeyd_prnfile="@l_prefix@/share/honeyd/nmap.prints"
+    honeyd_xpbfile="@l_prefix@/share/honeyd/xprobe2.conf"
+    honeyd_assfile="@l_prefix@/share/honeyd/nmap.assoc"
     honeyd_signal () {
         [ -f $honeyd_pidfile ] && kill -$1 `cat $honeyd_pidfile`
     }
@@ -34,8 +37,17 @@
 %start -u @l_susr@
     rcService honeyd enable yes || exit 0
     rcService honeyd active yes && exit 0
-    cd @l_prefix@/share/honeyd
-    @l_prefix@/sbin/honeyd -f $honeyd_cfgfile -p $honeyd_prnfile $honeyd_ip_network >/dev/null 2>&1
+    if [ ".$honeyd_hw_iface" != . ]; then
+        arpd_interface="-i $honeyd_hw_iface"
+    fi
+    @l_prefix@/bin/honeyd \
+        -p $honeyd_prnfile \
+        -x $honeyd_xpbfile \
+        -a $honeyd_assfile \
+        -f $honeyd_cfgfile \
+        $honeyd_interface \
+        $honeyd_ip_network \
+        >/dev/null 2>&1
 
 %stop -u @l_susr@
     rcService honeyd enable yes || exit 0
@@ -60,7 +72,7 @@
     #   rotate logfile
     shtool rotate -f \
         -n ${honeyd_log_numfiles} -s ${honeyd_log_minsize} -d \
-        -z ${honeyd_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${honeyd_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${honeyd_log_prolog}" \
         -E "${honeyd_log_epilog} && rc honeyd restart" \
         @l_prefix@/var/honeyd/honeyd.log

@@ -55,6 +55,28 @@ diff -Naur honeyd-0.6a.orig/honeyd_overload.c honeyd-0.6a/honeyd_overload.c
  	return (fd);
  }
 +#endif /* !sun */
+diff -Naur honeyd-0.6a.orig/command.c honeyd-0.6a/command.c
+--- honeyd-0.6a.orig/command.c	2003-06-26 07:34:18.000000000 +0200
++++ honeyd-0.6a/command.c	2003-09-24 20:54:20.208451644 +0200
+@@ -65,6 +65,9 @@
+ #include "tcp.h"
+ #include "udp.h"
+ #include "fdpass.h"
++#ifndef HAVE_SETENV
++#include "setenv.h"
++#endif
+ 
+ ssize_t atomicio(ssize_t (*)(), int, void *, size_t);
+ 
+@@ -458,7 +461,7 @@
+ 	else
+ 		cb = &cb_udp;
+ 
+-        if (socketpair(AF_LOCAL, hdr->type, 0, pair) == -1) {
++        if (socketpair(AF_UNIX, hdr->type, 0, pair) == -1) {
+                 warn("socketpair");
+                 return (-1);
+         }
 diff -Naur honeyd-0.6a.orig/util.c honeyd-0.6a/util.c
 --- honeyd-0.6a.orig/util.c	2003-06-12 04:31:52.000000000 +0200
 +++ honeyd-0.6a/util.c	2003-09-24 21:10:53.916758139 +0200
@@ -118,28 +140,6 @@ diff -Naur honeyd-0.6a.orig/honeyd.c honeyd-0.6a/honeyd.c
  	fclose(fp);
  	
  	chmod(PIDFILE, 0644);
-diff -Naur honeyd-0.6a.orig/command.c honeyd-0.6a/command.c
---- honeyd-0.6a.orig/command.c	2003-06-26 07:34:18.000000000 +0200
-+++ honeyd-0.6a/command.c	2003-09-24 20:54:20.208451644 +0200
-@@ -65,6 +65,9 @@
- #include "tcp.h"
- #include "udp.h"
- #include "fdpass.h"
-+#ifndef HAVE_SETENV
-+#include "setenv.h"
-+#endif
- 
- ssize_t atomicio(ssize_t (*)(), int, void *, size_t);
- 
-@@ -458,7 +461,7 @@
- 	else
- 		cb = &cb_udp;
- 
--        if (socketpair(AF_LOCAL, hdr->type, 0, pair) == -1) {
-+        if (socketpair(AF_UNIX, hdr->type, 0, pair) == -1) {
-                 warn("socketpair");
-                 return (-1);
-         }
 diff -Naur honeyd-0.6a.orig/arp.c honeyd-0.6a/arp.c
 --- honeyd-0.6a.orig/arp.c	2003-07-10 10:19:38.000000000 +0200
 +++ honeyd-0.6a/arp.c	2003-09-24 20:18:04.000000000 +0200
@@ -252,6 +252,26 @@ diff -Naur honeyd-0.6a.orig/configure honeyd-0.6a/configure
  do
  as_ac_var=`echo "ac_cv_func_$ac_func" | $as_tr_sh`
  echo "$as_me:$LINENO: checking for $ac_func" >&5
+@@ -10097,6 +10097,8 @@
+ rm -f conftest*
+ 
+ 
++SAVED_CFLAGS=$CFLAGS
++SAVED_LIBS=$LIBS
+ CFLAGS=$DNETINC
+ LIBS=$DNETLIB
+ 
+@@ -10155,8 +10157,8 @@
+ rm -f core core.* *.core gmon.out bb.out conftest$ac_exeext conftest.$ac_objext conftest.$ac_ext
+ fi
+ 
+-CFLAGS=""
+-LIBS=""
++CFLAGS="$SAVED_CFLAGS"
++LIBS="$SAVED_LIBS"
+ 
+ echo "$as_me:$LINENO: checking for struct sockaddr_storage" >&5
+ echo $ECHO_N "checking for struct sockaddr_storage... $ECHO_C" >&6
 diff -Naur honeyd-0.6a.orig/gre.c honeyd-0.6a/gre.c
 --- honeyd-0.6a.orig/gre.c	2003-06-26 17:51:52.000000000 +0200
 +++ honeyd-0.6a/gre.c	2003-09-24 20:18:04.000000000 +0200

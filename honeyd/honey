@@ -1,0 +1,8 @@
+#! /bin/sh
+##
+##  honey -- Java GUI launcher
+##  Copyright (c) 2003 The OpenPKG Project <http://www.openpkg.org/>
+##
+
+@l_prefix@/bin/java -cp @l_prefix@/lib/honeyd/javagui HostFrame
+
