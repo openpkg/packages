@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 1.17
+%define       V_minor rc1
+
 #   package information
 Name:         libnids
 Summary:      Network Intrusion Detection System Library
@@ -32,11 +36,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      1.17
-Release:      20030128
+Version:      %{V_major}%{V_minor}
+Release:      20030609
 
 #   list of sources
-Source0:      http://www.packetfactory.net/projects/libnids/dist/libnids-%{version}rc1.tar.gz
+Source0:      http://www.packetfactory.net/projects/libnids/dist/libnids-%{version}.tar.gz
+Patch0:       libnids.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +58,8 @@ AutoReqProv:  no
     detection.
 
 %prep
-    %setup -q
+    %setup -q -n libnids-%{V_major}
+    %patch -p0
 
 %build
     define="LIBNET_LIL_ENDIAN"
