@@ -73,6 +73,7 @@ B<build>
 [B<-p> I<platform>]
 [B<-D>I<var>=I<val> ...]
 [B<-E> I<name> ...]
+[B<-H> I<name> ...]
 ([B<-a>] [B<-A>] | I<patternlist>)
 
 =head1 DESCRIPTION
@@ -345,6 +346,11 @@ then it applies only to the specified package. E.g. B<-D>I<gcc::with_binutils>.
 Ignore a package with the specified I<name>. This can be used to avoid
 upgrading to a broken package in the repository. There can be multiple
 B<-E> options.
+
+=item B<-H> I<name>
+
+Hint about packages that should be preferred when more than one fits
+a requirement. There can be multiple B<-E> options.
 
 =item B<-a>
 

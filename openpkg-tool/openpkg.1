@@ -129,7 +129,7 @@
 .\" ========================================================================
 .\"
 .IX Title "OPENPKG 1"
-.TH OPENPKG 1 "2003-06-20" "openpkg-tool" "OpenPKG Maintainance"
+.TH OPENPKG 1 "2003-06-25" "openpkg-tool" "OpenPKG Maintainance"
 .SH "NAME"
 \&\fBopenpkg\fR \- \fBOpenPKG\fR maintainance utility
 .SH "VERSION"
@@ -174,6 +174,7 @@ openpkg-tool XX-VERSION-XX
 [\fB\-p\fR \fIplatform\fR]
 [\fB\-D\fR\fIvar\fR=\fIval\fR ...]
 [\fB\-E\fR \fIname\fR ...]
+[\fB\-H\fR \fIname\fR ...]
 ([\fB\-a\fR] [\fB\-A\fR] | \fIpatternlist\fR)
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
@@ -399,6 +400,10 @@ then it applies only to the specified package. E.g. \fB\-D\fR\fIgcc::with_binuti
 Ignore a package with the specified \fIname\fR. This can be used to avoid
 upgrading to a broken package in the repository. There can be multiple
 \&\fB\-E\fR options.
+.IP "\fB\-H\fR \fIname\fR" 4
+.IX Item "-H name"
+Hint about packages that should be preferred when more than one fits
+a requirement. There can be multiple \fB\-E\fR options.
 .IP "\fB\-a\fR" 4
 .IX Item "-a"
 Select all installed packages. Do not specify a pattern list together
