@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 6.0.8
-%define       V_minor 2
+%define       V_minor 3
 %define       V_dist1 %{V_major}
 %define       V_dist2 %{V_major}-%{V_minor}
 %define       V_dist  %{V_dist2}
