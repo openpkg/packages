@@ -42,13 +42,14 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20021204
+Release:      20021216
 
 #   list of sources
 Source0:      ftp://sunsite.informatik.rwth-aachen.de/pub/comp/tex/teTeX/1.0/distrib/sources/teTeX-src-%{V_src}.tar.gz
 Source1:      ftp://sunsite.informatik.rwth-aachen.de/pub/comp/tex/teTeX/1.0/distrib/sources/teTeX-texmf-%{V_texmf}.tar.gz
 Source2:      http://www.tei-c.org.uk/Software/passivetex/passivetex.zip
 Source3:      ftp://ftp.tex.ac.uk/tex-archive/macros/xmltex/base.zip
+Patch0:       tetex.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,6 +77,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n teTeX-%{V_base}
+    %patch -p0
+
     #   teTeX requires the texmf stuff to be already in place
     #   for building and installing the source parts.
     rm -rf $RPM_BUILD_ROOT
