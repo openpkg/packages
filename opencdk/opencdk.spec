@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
 Version:      0.5.1
-Release:      20030629
+Release:      20030710
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/opencdk/opencdk-%{version}.tar.bz2
@@ -53,6 +53,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;<malloc\.h>;<stdlib.h>;g' \
+        src/*.c
 
 %build
     CC="%{l_cc}" \
