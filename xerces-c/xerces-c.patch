@@ -271,13 +271,14 @@
  endif
 --- samples/runConfigure.dist	2003-07-03 17:00:52.000000000 +0200
 +++ samples/runConfigure	2003-07-03 17:02:56.000000000 +0200
-@@ -415,6 +415,72 @@
+@@ -415,6 +415,73 @@
  fi
  
  #
 +# Check for the type of net accessor
 +#
 +
++netaccessor=socket
 +NETACCESSOR=Socket               # By default use socket (does HTTP URL's)
 +if test $netaccessor ; then
 +case $netaccessor in
@@ -355,13 +356,14 @@
  echo
 --- tests/runConfigure.dist	2003-07-03 17:47:41.000000000 +0200
 +++ tests/runConfigure	2003-07-03 17:48:03.000000000 +0200
-@@ -415,6 +415,72 @@
+@@ -415,6 +415,73 @@
  fi
  
  #
 +# Check for the type of net accessor
 +#
 +
++netaccessor=socket
 +NETACCESSOR=Socket               # By default use socket (does HTTP URL's)
 +if test $netaccessor ; then
 +case $netaccessor in
