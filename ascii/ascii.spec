@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
 Version:      3.6
-Release:      20040112
+Release:      20040124
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/ascii/ascii-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.catb.org/~esr/ascii/ascii-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
