@@ -42,7 +42,7 @@ Distribution: OpenPKG [REL]
 Group:        News
 License:      ISC
 Version:      %{V_inn}
-Release:      20020724
+Release:      20020725
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/inn/inn-%{V_inn}.tar.gz
@@ -107,6 +107,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e "s;BERKELEY_DB_DIR/include;BERKELEY_DB_DIR/include/db3;" \
         -e "s;-ldb;-ldb3;" \
+        configure
+    %{l_shtool} subst \
+        -e 's;\(ExtUtils::Embed.*ldopts.*tail -1\);\1 | sed -e "s/ -lc/ /";' \
         configure
 
     #   configure the source tree
