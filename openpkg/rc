@@ -379,7 +379,8 @@ for cmd in $cmds; do
             echo "set -x" >>$tmpfile
         fi
         echo ". $rcfunc" >>$tmpfile
-        l_scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;"`
+        l_scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;" | egrep -v '^openpkg$' | sort`
+        l_scripts="openpkg $l_scripts"
         for l_name in $l_scripts; do
             sed <$rcdir/rc.$l_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
         done
