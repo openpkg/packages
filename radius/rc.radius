@@ -6,11 +6,11 @@
 %config
     radius_enable="yes"
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     opServiceEnabled radius || exit 0
     @l_prefix@/sbin/radctl start 
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     opServiceEnabled radius || exit 0
     @l_prefix@/sbin/radctl stop 
 

@@ -38,7 +38,7 @@
         -z${inn_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
         -P "${inn_log_prolog}" \
         -E "${inn_log_epilog}" \
-        @l_prefix@/var/FOO/log/*.log
+        @l_prefix@/var/inn/log/*.log
 
 %quarterly -u @l_rusr@
     opServiceEnabled inn || exit 0

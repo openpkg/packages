@@ -6,11 +6,11 @@
 %config
     samhain_enable="yes"
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     opServiceEnabled samhain || exit 0
     @l_prefix@/sbin/samhain -t check -D
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     opServiceEnabled samhain || exit 0
     if [ -f @l_prefix@/var/samhain/samhain.pid ]; then
         kill -TERM `cat @l_prefix@/var/samhain/samhain.pid`

@@ -6,12 +6,12 @@
 %config
     pound_enable="yes"
 
-%start -p 100 -u root
+%start -p 100 -u @l_susr@
     if opServiceEnabled pound; then
         @l_prefix@/sbin/pound
     fi
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     if opServiceEnabled pound; then
         kill -TERM `cat @l_prefix@/var/pound/pound.pid`
         sleep 1

@@ -6,7 +6,7 @@
 %config
     spegla_enable="no"
 
-%hourly -u root
+%hourly -u @l_susr@
     opServiceEnabled spegla || exit 0
     @l_prefix@/bin/spegla-mirror
 
