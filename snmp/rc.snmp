@@ -4,7 +4,7 @@
 ##
 
 %config
-    snmp_enable="yes"
+    snmp_enable="$openpkg_rc_def"
     snmp_log_prolog="true"
     snmp_log_epilog="true"
     snmp_log_numfiles="10"

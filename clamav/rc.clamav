@@ -4,7 +4,7 @@
 ##
 
 %config
-    clamav_enable="yes"
+    clamav_enable="$openpkg_rc_def"
 
 %common
     clamav_cfgfile="@l_prefix@/etc/clamav/clamav.conf"

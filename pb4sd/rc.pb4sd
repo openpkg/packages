@@ -4,7 +4,7 @@
 ##
 
 %config
-    pb4sd_enable="yes"
+    pb4sd_enable="$openpkg_rc_def"
     pb4sd_dbfile="@l_prefix@/var/pb4sd/pb4sd.db"
     pb4sd_logfile="@l_prefix@/var/pb4sd/pb4sd.log"
     pb4sd_pidfile="@l_prefix@/var/pb4sd/pb4sd.pid"

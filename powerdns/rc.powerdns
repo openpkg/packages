@@ -4,7 +4,7 @@
 ##
 
 %config
-    powerdns_enable="yes"
+    powerdns_enable="$openpkg_rc_def"
     powerdns_log_prolog="true"
     powerdns_log_epilog="true"
     powerdns_log_numfiles="10"

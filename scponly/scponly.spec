@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      MIT-style
 Version:      3.8
-Release:      20030708
+Release:      20030710
 
 #   package options
 %option       with_fsl  yes
@@ -46,8 +46,8 @@ Source2:      fsl.scponly
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030415, openssh
+BuildPreReq:  OpenPKG, openpkg >= 20030710, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030710, openssh
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

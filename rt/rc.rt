@@ -4,7 +4,7 @@
 ##
 
 %config
-    rt_enable="yes"
+    rt_enable="$openpkg_rc_def"
     rt_log_files="@l_prefix@/var/rt/log/access.log"
     rt_log_rotsteps="10"
     rt_log_rotminsize="10M"

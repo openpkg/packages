@@ -4,7 +4,7 @@
 ##
 
 %config
-    cfengine_enable="yes"
+    cfengine_enable="$openpkg_rc_def"
     cfengine_log_prolog="true"
     cfengine_log_epilog="true"
     cfengine_log_numfiles="10"

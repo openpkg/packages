@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      2.0.7
-Release:      20030708
+Release:      20030710
 
 #   package options
 %option       with_fsl  yes
@@ -46,8 +46,8 @@ Source2:      fsl.cfengine
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, db, openssl, bison, flex
-PreReq:       OpenPKG, openpkg >= 20030415, db, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20030710, db, openssl, bison, flex
+PreReq:       OpenPKG, openpkg >= 20030710, db, openssl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

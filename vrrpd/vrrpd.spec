@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Networking
 License:      BSD
 Version:      0.8.7
-Release:      20030708
+Release:      20030710
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +49,8 @@ Source3:      fsl.vrrpd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415
-PreReq:       OpenPKG, openpkg >= 20030415
+BuildPreReq:  OpenPKG, openpkg >= 20030710
+PreReq:       OpenPKG, openpkg >= 20030710
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

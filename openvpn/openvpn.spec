@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      1.4.1
-Release:      20030708
+Release:      20030710
 
 #   package options
 %option       with_fsl  yes
@@ -46,8 +46,8 @@ Source2:      fsl.openvpn
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415
-PreReq:       OpenPKG, openpkg >= 20030415
+BuildPreReq:  OpenPKG, openpkg >= 20030710
+PreReq:       OpenPKG, openpkg >= 20030710
 BuildPreReq:  openssl, lzo >= 1.08-20021122
 PreReq:       openssl, lzo >= 1.08-20021122
 %if "%{with_fsl}" == "yes"

@@ -4,7 +4,7 @@
 ##
 
 %config
-    mico_enable="no"
+    mico_enable="$openpkg_rc_def"
     mico_micod="no"
     mico_nsd="no"
     mico_nsd_args="-ORBGIOPVersion 1.2 -ORBIIOPVersion 1.2 -ORBIIOPAddr inet:`uname -n`:8914"

@@ -4,7 +4,7 @@
 ##
 
 %config
-    apache2_enable="yes"
+    apache2_enable="$openpkg_rc_def"
     apache2_log_files="@l_prefix@/var/apache2/log/access.log"
     apache2_log_rotsteps="10"
     apache2_log_rotminsize="10M"

@@ -4,7 +4,7 @@
 ##
 
 %config
-    sudo_enable="yes"
+    sudo_enable="$openpkg_rc_def"
     sudo_log_prolog="true"
     sudo_log_epilog="true"
     sudo_log_numfiles="10"

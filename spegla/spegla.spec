@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD
 Version:      1.1p4
-Release:      20030324
+Release:      20030710
 
 #   package options
 %option       with_ipv6  no
@@ -49,8 +49,8 @@ Patch1:       http://www.imasy.or.jp/~ume/ipv6/spegla-1.1p4-ipv6-20020129.diff.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030710
+PreReq:       OpenPKG, openpkg >= 20030710
 AutoReq:      no
 AutoReqProv:  no
 

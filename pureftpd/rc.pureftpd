@@ -4,7 +4,7 @@
 ##
 
 %config
-    pureftpd_enable="yes"
+    pureftpd_enable="$openpkg_rc_def"
     pureftpd_log_prolog="true"
     pureftpd_log_epilog="true"
     pureftpd_log_numfiles="10"

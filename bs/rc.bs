@@ -4,7 +4,7 @@
 ##
 
 %config
-    bs_enable="yes"
+    bs_enable="$openpkg_rc_def"
     bs_apachectl="@l_prefix@/libexec/bs/tools/bsapachectl"
 
 %start -p 200 -u @l_rusr@

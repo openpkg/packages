@@ -4,7 +4,7 @@
 ##
 
 %config
-    prngd_enable="yes"
+    prngd_enable="$openpkg_rc_def"
     prngd_log_prolog="true"
     prngd_log_epilog="true"
     prngd_log_numfiles="10"

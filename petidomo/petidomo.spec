@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.0b1
-Release:      20030709
+Release:      20030710
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,8 @@ Source3:      rc.petidomo
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, bison, flex
-PreReq:       OpenPKG, openpkg >= 20030415, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030710, bison, flex
+PreReq:       OpenPKG, openpkg >= 20030710, MTA
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

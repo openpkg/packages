@@ -4,7 +4,7 @@
 ##
 
 %config
-    arpd_enable="yes"
+    arpd_enable="$openpkg_rc_def"
     arpd_interface=""
     arpd_listen=""
     arpd_log_prolog="true"

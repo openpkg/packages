@@ -4,7 +4,7 @@
 ##
 
 %config
-    openldap_enable="yes"
+    openldap_enable="$openpkg_rc_def"
     openldap_log_prolog="true"
     openldap_log_epilog="true"
     openldap_log_numfiles="10"

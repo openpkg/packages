@@ -40,7 +40,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}
-Release:      20030708
+Release:      20030710
 
 #   package options
 %option       with_fsl  yes
@@ -53,8 +53,8 @@ Source2:      fsl.rdist
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, make, gcc, bison
-PreReq:       OpenPKG, openpkg >= 20030415
+BuildPreReq:  OpenPKG, openpkg >= 20030710, make, gcc, bison
+PreReq:       OpenPKG, openpkg >= 20030710
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      Commercial
 Version:      5.1.6.2
-Release:      20030705
+Release:      20030710
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/v516/TIVsm-BA.i386.rpm
@@ -48,8 +48,8 @@ Source5:      rc.tsmc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030108
-PreReq:       OpenPKG, openpkg >= 20030108
+BuildPreReq:  OpenPKG, openpkg >= 20030710
+PreReq:       OpenPKG, openpkg >= 20030710
 AutoReq:      no
 AutoReqProv:  no
 

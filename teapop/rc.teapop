@@ -4,7 +4,7 @@
 ##
 
 %config
-    teapop_enable="yes"
+    teapop_enable="$openpkg_rc_def"
     teapop_log_prolog="true"
     teapop_log_epilog="true"
     teapop_log_numfiles="10"

@@ -4,7 +4,7 @@
 ##
 
 %config
-    jabberd_enable="yes"
+    jabberd_enable="$openpkg_rc_def"
 
 %start -p 100 -u @l_nusr@
     opServiceEnabled jabberd || exit 0

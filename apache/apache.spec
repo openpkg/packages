@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030709
+Release:      20030710
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -191,8 +191,8 @@ Patch1:       php.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030710
+PreReq:       OpenPKG, openpkg >= 20030710
 %if "%{with_mod_ssl}" == "yes"
 BuildPreReq:  openssl, mm
 PreReq:       openssl, mm

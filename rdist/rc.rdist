@@ -4,7 +4,7 @@
 ##
 
 %config
-    rdist_enable="yes"
+    rdist_enable="$openpkg_rc_def"
     rdist_log_prolog="true"
     rdist_log_epilog="true"
     rdist_log_numfiles="10"

@@ -4,7 +4,7 @@
 ##
 
 %config
-    uucp_enable="yes"
+    uucp_enable="$openpkg_rc_def"
 
 %common
     uucp_pidfile="@l_prefix@/var/uucp/run/uucpd.pid"

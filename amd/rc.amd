@@ -4,7 +4,7 @@
 ##
 
 %config
-    amd_enable="yes"
+    amd_enable="$openpkg_rc_def"
     amd_log_prolog="true"
     amd_log_epilog="true"
     amd_log_numfiles="10"

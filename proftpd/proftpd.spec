@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.8
-Release:      20030709
+Release:      20030710
 
 #   package options
 %option       with_mysql  no
@@ -57,8 +57,8 @@ Patch0:       proftpd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030710, make
+PreReq:       OpenPKG, openpkg >= 20030710
 BuildPreReq:  ncurses, getopt
 PreReq:       ncurses, getopt
 %if "%{with_mysql}" == "yes"

@@ -4,7 +4,7 @@
 ##
 
 %config
-    aide_enable="yes"
+    aide_enable="$openpkg_rc_def"
     aide_log_prolog="true"
     aide_log_epilog="true"
     aide_log_numfiles="10"

@@ -7,7 +7,7 @@
     MTA_name="postfix"
     MTA_aliases_file="@l_prefix@/etc/postfix/aliases"
     MTA_aliases_update="cd @l_prefix@/etc/postfix && @l_prefix@/sbin/postalias aliases"
-    postfix_enable="yes"
+    postfix_enable="$openpkg_rc_def"
     postfix_log_prolog="true"
     postfix_log_epilog="true"
     postfix_log_numfiles="10"

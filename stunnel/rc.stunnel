@@ -4,7 +4,7 @@
 ##
 
 %config
-    stunnel_enable="yes"
+    stunnel_enable="$openpkg_rc_def"
     stunnel_log_prolog="true"
     stunnel_log_epilog="true"
     stunnel_log_numfiles="10"

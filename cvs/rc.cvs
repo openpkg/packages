@@ -4,7 +4,7 @@
 ##
 
 %config
-    cvs_enable="no"
+    cvs_enable="$openpkg_rc_def"
     cvs_gflags=""
     cvs_lflags=""
     cvs_listen="127.0.0.1:2401"

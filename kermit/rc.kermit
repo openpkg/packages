@@ -4,7 +4,7 @@
 ##
 
 %config
-    kermit_enable="yes"
+    kermit_enable="$openpkg_rc_def"
     kermit_log_prolog="true"
     kermit_log_epilog="true"
     kermit_log_numfiles="10"

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Commercial
 Version:      2003.1
-Release:      20030709
+Release:      20030710
 
 #   list of sources
 Source0:      perforce-%{version}.tar.bz2
@@ -50,8 +50,8 @@ Source8:      rc.perforce
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030108
-PreReq:       OpenPKG, openpkg >= 20030108
+BuildPreReq:  OpenPKG, openpkg >= 20030710
+PreReq:       OpenPKG, openpkg >= 20030710
 AutoReq:      no
 AutoReqProv:  no
 

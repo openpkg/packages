@@ -4,7 +4,7 @@
 ##
 
 %config
-    nsd_enable="yes"
+    nsd_enable="$openpkg_rc_def"
     nsd_log_prolog="true"
     nsd_log_epilog="true"
     nsd_log_numfiles="10"

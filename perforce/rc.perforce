@@ -4,7 +4,7 @@
 ##
 
 %config
-    perforce_enable="yes"
+    perforce_enable="$openpkg_rc_def"
     perforce_port="localhost:1666"
     perforce_rootdir="@l_prefix@/var/perforce/p4d.depot"
     perforce_journal="@l_prefix@/var/perforce/p4d.journal"

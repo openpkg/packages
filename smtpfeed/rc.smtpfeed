@@ -4,7 +4,7 @@
 ##
 
 %config
-    smtpfeed_enable="no"
+    smtpfeed_enable="$openpkg_rc_def"
     smtpfeed_flags="-u -V"
     smtpfeed_bind_local="127.0.0.1:2525"
     smtpfeed_bind_remote="0.0.0.0"

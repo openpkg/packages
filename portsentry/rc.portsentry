@@ -4,7 +4,7 @@
 ##
 
 %config
-    portsentry_enable="yes"
+    portsentry_enable="$openpkg_rc_def"
     portsentry_log_prolog="true"
     portsentry_log_epilog="true"
     portsentry_log_numfiles="10"

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      0.9.6
-Release:      20030709
+Release:      20030710
 
 #   package options
 %option       with_fsl  yes
@@ -50,8 +50,8 @@ Source6:      pks-apache.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415
-PreReq:       OpenPKG, openpkg >= 20030415, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030710
+PreReq:       OpenPKG, openpkg >= 20030710, MTA
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

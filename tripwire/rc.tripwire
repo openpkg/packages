@@ -4,7 +4,7 @@
 ##
 
 %config
-    tripwire_enable="yes"
+    tripwire_enable="$openpkg_rc_def"
     tripwire_log_prolog="true"
     tripwire_log_epilog="true"
     tripwire_log_numfiles="10"

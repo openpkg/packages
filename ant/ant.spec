@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20030709
+Release:      20030710
 
 #   list of sources
 Source0:      http://www.apache.org/dist/ant/binaries/apache-ant-%{V_real}-bin.tar.bz2
@@ -47,8 +47,8 @@ Source2:      rc.ant
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, JRE
+BuildPreReq:  OpenPKG, openpkg >= 20030710
+PreReq:       OpenPKG, openpkg >= 20030710, JRE
 AutoReq:      no
 AutoReqProv:  no
 

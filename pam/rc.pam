@@ -4,7 +4,7 @@
 ##
 
 %config
-    pam_enable="yes"
+    pam_enable="$openpkg_rc_def"
     pam_cfgloc='@pam_cfgloc@'
     pam_modpfx='@pam_modpfx@'
     pam_incdir='@pam_incdir@'

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      MIT-style
 Version:      0.40
-Release:      20030709
+Release:      20030710
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,8 @@ Patch0:       dhcp-agent.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, gcc
-PreReq:       OpenPKG, openpkg >= 20030415
+BuildPreReq:  OpenPKG, openpkg >= 20030710, gcc
+PreReq:       OpenPKG, openpkg >= 20030710
 BuildPreReq:  libdnet, libpcap, guile
 PreReq:       libdnet, libpcap, guile
 %if "%{with_fsl}" == "yes"

@@ -4,7 +4,7 @@
 ##
 
 %config
-    vrrpd_enable="yes"
+    vrrpd_enable="$openpkg_rc_def"
     vrrpd_log_prolog="true"
     vrrpd_log_epilog="true"
     vrrpd_log_numfiles="10"

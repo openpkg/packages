@@ -4,7 +4,7 @@
 ##
 
 %config
-    nntpcache_enable="yes"
+    nntpcache_enable="$openpkg_rc_def"
     nntpcache_log_prolog="true"
     nntpcache_log_epilog="true"
     nntpcache_log_numfiles="10"

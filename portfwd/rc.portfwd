@@ -4,7 +4,7 @@
 ##
 
 %config
-    portfwd_enable="yes"
+    portfwd_enable="$openpkg_rc_def"
     portfwd_flags=""
     portfwd_log_prolog="true"
     portfwd_log_epilog="true"

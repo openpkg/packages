@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      1.0
-Release:      20030708
+Release:      20030710
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      rc.radius
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, make, flex, bison, m4, gcc
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20030710, make, flex, bison, m4, gcc
+PreReq:       OpenPKG, openpkg >= 20030710
 AutoReq:      no
 AutoReqProv:  no
 

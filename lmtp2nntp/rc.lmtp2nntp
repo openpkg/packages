@@ -5,7 +5,7 @@
 
 %config
     #   public (user-adjustable) options
-    lmtp2nntp_enable="yes"
+    lmtp2nntp_enable="$openpkg_rc_def"
     lmtp2nntp_nicelevel="20"
     lmtp2nntp_log_level="info"
     lmtp2nntp_log_prolog="true"

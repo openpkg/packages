@@ -4,7 +4,7 @@
 ##
 
 %config
-    dcron_enable="yes"
+    dcron_enable="$openpkg_rc_def"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled dcron || exit 0

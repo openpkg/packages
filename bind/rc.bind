@@ -4,7 +4,7 @@
 ##
 
 %config
-    bind_enable="yes"
+    bind_enable="$openpkg_rc_def"
     bind_flags=""
     bind_log_numfiles="5"
     bind_log_minsize="512K"

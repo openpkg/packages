@@ -4,7 +4,7 @@
 ##
 
 %config
-    heise_enable="yes"
+    heise_enable="$openpkg_rc_def"
     heise_idx_numfiles="10"
     heise_idx_complevel="9"
     heise_url="ftp://ftp.heise.de/pub/ct/register/register.zip"

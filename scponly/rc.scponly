@@ -4,7 +4,7 @@
 ##
 
 %config
-    scponly_enable="yes"
+    scponly_enable="$openpkg_rc_def"
     scponly_log_prolog="true"
     scponly_log_epilog="true"
     scponly_log_numfiles="10"

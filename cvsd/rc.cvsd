@@ -4,7 +4,7 @@
 ##
 
 %config
-    cvsd_enable="yes"
+    cvsd_enable="$openpkg_rc_def"
     cvsd_log_prolog="true"
     cvsd_log_epilog="true"
     cvsd_log_numfiles="10"

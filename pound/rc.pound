@@ -4,7 +4,7 @@
 ##
 
 %config
-    pound_enable="yes"
+    pound_enable="$openpkg_rc_def"
     pound_log_prolog="true"
     pound_log_epilog="true"
     pound_log_numfiles="10"

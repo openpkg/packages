@@ -4,7 +4,7 @@
 ##
 
 %config
-    djbdns_enable="yes"
+    djbdns_enable="$openpkg_rc_def"
     djbdns_runsvc="@l_prefix@/libexec/djbdns/bin/djbdnsrunsvc"
     djbdns_bin="@l_prefix@/libexec/djbdns/bin"
     djbdns_var="@l_prefix@/var/djbdns"

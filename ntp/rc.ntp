@@ -4,7 +4,7 @@
 ##
 
 %config
-    ntp_enable="yes"
+    ntp_enable="$openpkg_rc_def"
     ntp_daemon="yes"
     ntp_log_prolog="true"
     ntp_log_epilog="true"

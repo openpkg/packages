@@ -4,7 +4,7 @@
 ##
 
 %config
-    rsync_enable="yes"
+    rsync_enable="$openpkg_rc_def"
     rsync_flags=""
     rsync_nicelevel="10"
     rsync_log_numfiles="5"

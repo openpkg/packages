@@ -4,7 +4,7 @@
 ##
 
 %config
-    proftpd_enable="yes"
+    proftpd_enable="$openpkg_rc_def"
     proftpd_acc_file="@l_prefix@/var/proftpd/proftpd.access.log"
     proftpd_acc_prolog="true"
     proftpd_acc_epilog="true"

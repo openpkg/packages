@@ -4,7 +4,7 @@
 ##
 
 %config
-    j2ee_enable="yes"
+    j2ee_enable="$openpkg_rc_def"
     j2ee_home="@l_prefix@/libexec/j2ee"
 
 %env

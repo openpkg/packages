@@ -27,7 +27,7 @@
     MTA_name="sendmail"
     MTA_aliases_file="@l_prefix@/etc/sendmail/t.aliases"
     MTA_aliases_update="cd @l_prefix@/etc/sendmail && make t.aliases.db"
-    sendmail_enable="yes"
+    sendmail_enable="$openpkg_rc_def"
     sendmail_flags_in="-bd"
     sendmail_flags_out="-q60s"
     sendmail_flags_msp="-Ac -q60s"

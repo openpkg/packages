@@ -4,7 +4,7 @@
 ##
 
 %config
-    dhcp_agent_enable="yes"
+    dhcp_agent_enable="$openpkg_rc_def"
     dhcp_agent_log_prolog="true"
     dhcp_agent_log_epilog="true"
     dhcp_agent_log_numfiles="10"

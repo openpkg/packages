@@ -4,7 +4,7 @@
 ##
 
 %config
-    radius_enable="yes"
+    radius_enable="$openpkg_rc_def"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled radius || exit 0

@@ -4,7 +4,7 @@
 ##
 
 %config
-    cups_enable="yes"
+    cups_enable="$openpkg_rc_def"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled cups || exit 0

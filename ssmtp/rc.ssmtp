@@ -4,7 +4,7 @@
 ##
 
 %config
-    ssmtp_enable="yes"
+    ssmtp_enable="$openpkg_rc_def"
     ssmtp_log_prolog="true"
     ssmtp_log_epilog="true"
     ssmtp_log_numfiles="10"

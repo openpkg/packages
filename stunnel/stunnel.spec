@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      4.04
-Release:      20030708
+Release:      20030710
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +48,8 @@ Patch0:       http://www.stunnel.org/patches/patches/blinding-4.x_bri.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030415
+BuildPreReq:  OpenPKG, openpkg >= 20030710, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030710
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_fsl}" == "yes"

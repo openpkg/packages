@@ -4,8 +4,8 @@
 ##
 
 %config
-    inn_enable="yes"
-    inn_nntpsend_enable="no"
+    inn_enable="$openpkg_rc_def"
+    inn_nntpsend_enable="$openpkg_rc_def"
 
 %start -p 200 -u @l_rusr@
     opServiceEnabled inn || exit 0

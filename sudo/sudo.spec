@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      1.6.7p5
-Release:      20030708
+Release:      20030710
 
 #   package options
 %option       with_fsl    yes
@@ -47,8 +47,8 @@ Source2:      fsl.sudo
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, MTA
-PreReq:       OpenPKG, openpkg >= 20030415, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030710, MTA
+PreReq:       OpenPKG, openpkg >= 20030710, MTA
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

@@ -4,7 +4,7 @@
 ##
 
 %config
-    postgresql_enable="yes"
+    postgresql_enable="$openpkg_rc_def"
     postgresql_flags=""
     postgresql_datadir="@l_prefix@/var/postgresql/db"
     postgresql_shut_mode="smart"

@@ -4,7 +4,7 @@
 ##
 
 %config
-    pks_enable="yes"
+    pks_enable="$openpkg_rc_def"
     pks_log_prolog="true"
     pks_log_epilog="true"
     pks_log_numfiles="10"

@@ -4,7 +4,7 @@
 ##
 
 %config
-    whoson_enable="yes"
+    whoson_enable="$openpkg_rc_def"
     whoson_log_prolog="true"
     whoson_log_epilog="true"
     whoson_log_numfiles="10"

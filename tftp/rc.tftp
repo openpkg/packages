@@ -4,7 +4,7 @@
 ##
 
 %config
-    tftp_enable="yes"
+    tftp_enable="$openpkg_rc_def"
     tftp_listen="127.0.0.1:69"
     tftp_flags=""
     tftp_rootdir="@l_prefix@/pub"

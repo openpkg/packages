@@ -4,7 +4,7 @@
 ##
 
 %config
-    openssh_enable="yes"
+    openssh_enable="$openpkg_rc_def"
     openssh_log_prolog="true"
     openssh_log_epilog="true"
     openssh_log_numfiles="10"

@@ -4,7 +4,7 @@
 ##
 
 %config
-    squid_enable="yes"
+    squid_enable="$openpkg_rc_def"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled squid || exit 0

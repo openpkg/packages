@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030709
+Release:      20030710
 
 #   package options
 %option       with_fsl       yes
@@ -63,8 +63,8 @@ Patch2:       ftp://victor.teaser.fr/pub/lwa/postfix/postfix-%{V_whoson}-whoson.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030709, perl
-PreReq:       OpenPKG, openpkg >= 20030709, perl, procmail, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20030710, perl
+PreReq:       OpenPKG, openpkg >= 20030710, perl, procmail, perl-time
 BuildPreReq:  pcre, db
 PreReq:       pcre, db
 %if "%{with_fsl}" == "yes"

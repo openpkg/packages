@@ -4,7 +4,7 @@
 ##
 
 %config
-    openvpn_enable="yes"
+    openvpn_enable="$openpkg_rc_def"
     openvpn_log_prolog="true"
     openvpn_log_epilog="true"
     openvpn_log_numfiles="10"

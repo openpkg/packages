@@ -4,7 +4,7 @@
 ##
 
 %config
-    gated_enable="yes"
+    gated_enable="$openpkg_rc_def"
     gated_log_prolog="true"
     gated_log_epilog="true"
     gated_log_numfiles="10"

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL/Artistic
 Version:      2.55
-Release:      20030709
+Release:      20030710
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,8 @@ Source3:      fsl.spamassassin
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, perl, perl-xml, perl-openpkg, make
-PreReq:       OpenPKG, openpkg >= 20030415, perl, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20030710, perl, perl-xml, perl-openpkg, make
+PreReq:       OpenPKG, openpkg >= 20030710, perl, perl-xml
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

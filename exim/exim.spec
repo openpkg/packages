@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.20
-Release:      20030709
+Release:      20030710
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,8 @@ Source3:      fsl.exim
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, perl, gzip, tar
-PreReq:       OpenPKG, openpkg >= 20030708, perl, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20030710, perl, gzip, tar
+PreReq:       OpenPKG, openpkg >= 20030710, perl, gzip
 BuildPreReq:  openssl, db >= 4.1.24
 PreReq:       openssl, db >= 4.1.24
 %if "%{with_fsl}" == "yes"

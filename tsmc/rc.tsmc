@@ -4,7 +4,7 @@
 ##
 
 %config
-    tsmc_enable="yes"
+    tsmc_enable="$openpkg_rc_def"
 
 %common
     tsmc_pidfile="@l_prefix@/var/tsmc/dsmc.sched.pid"

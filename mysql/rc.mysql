@@ -4,7 +4,7 @@
 ##
 
 %config
-    mysql_enable="yes"
+    mysql_enable="$openpkg_rc_def"
     mysql_pwd_file=@l_prefix@/etc/mysql/my.pwd
     mysql_cnf_file=@l_prefix@/etc/mysql/my.cnf
     mysql_log_prolog="true"

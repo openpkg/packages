@@ -4,7 +4,7 @@
 ##
 
 %config
-    tomcat4_enable="yes"
+    tomcat4_enable="$openpkg_rc_def"
     tomcat4_home="@l_prefix@/libexec/tomcat"
 
 %start -p 200 -u @l_rusr@

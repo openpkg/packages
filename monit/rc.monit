@@ -4,7 +4,7 @@
 ##
 
 %config
-    monit_enable="yes"
+    monit_enable="$openpkg_rc_def"
     monit_log_prolog="true"
     monit_log_epilog="true"
     monit_log_numfiles="10"

@@ -4,7 +4,7 @@
 ##
 
 %config
-    fsl_enable="yes"
+    fsl_enable="$openpkg_rc_def"
     fsl_log_prolog="true"
     fsl_log_epilog="true"
     fsl_log_numfiles="10"

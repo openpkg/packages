@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL/LGPL with exceptions
 Version:      1.1.19
-Release:      20030707
+Release:      20030710
 
 #   package options
 %option       with_openssl   no
@@ -47,8 +47,8 @@ Patch0:       cups.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030710, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030710
 BuildPreReq:  zlib, jpeg, png, tiff
 PreReq:       zlib, jpeg, png, tiff
 %if "%{with_openssl}" == "yes"

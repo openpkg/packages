@@ -4,7 +4,7 @@
 ##
 
 %config
-    ant_enable="yes"
+    ant_enable="$openpkg_rc_def"
     ant_home="@l_prefix@"
 
 %env -p 999

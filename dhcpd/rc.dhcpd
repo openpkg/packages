@@ -4,7 +4,7 @@
 ##
 
 %config
-    dhcpd_enable="yes"
+    dhcpd_enable="$openpkg_rc_def"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled dhcpd || exit 0

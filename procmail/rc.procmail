@@ -4,7 +4,7 @@
 ##
 
 %config
-    procmail_enable="yes"
+    procmail_enable="$openpkg_rc_def"
     procmail_log_epilog="true"
     procmail_log_numfiles="10"
     procmail_log_minsize="1M"

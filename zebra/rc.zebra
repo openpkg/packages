@@ -4,7 +4,7 @@
 ##
 
 %config
-    zebra_enable="yes"
+    zebra_enable="$openpkg_rc_def"
     zebra_protocols="rip ospf bgp"
 
 %common

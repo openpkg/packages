@@ -7,7 +7,7 @@
     MTA_name="exim"
     MTA_aliases_file="@l_prefix@/etc/exim/aliases"
     MTA_aliases_update="true"
-    exim_enable="yes"
+    exim_enable="$openpkg_rc_def"
     exim_flags="-bd -q30m"
     exim_log_prolog="true"
     exim_log_epilog="true"

@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
 Version:      %{V_vl}
-Release:      20021211
+Release:      20030710
 
 #   list of sources
 Source0:      ftp://ftp.heise.de/pub/ct/register/regpl%{V_vs}.zip
@@ -47,8 +47,8 @@ Source2:      heise.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, infozip
-PreReq:       OpenPKG, openpkg >= 20020206, infozip, perl, curl, shtool
+BuildPreReq:  OpenPKG, openpkg >= 20030710, infozip
+PreReq:       OpenPKG, openpkg >= 20030710, infozip, perl, curl, shtool
 AutoReq:      no
 AutoReqProv:  no
 

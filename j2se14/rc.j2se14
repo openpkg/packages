@@ -4,7 +4,7 @@
 ##
 
 %config
-    j2se14_enable="yes"
+    j2se14_enable="$openpkg_rc_def"
     j2se14_home="@l_prefix@/libexec/j2se14"
     JRE_home=$j2se14_home
     JDK_home=$j2se14_home

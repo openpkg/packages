@@ -4,7 +4,7 @@
 ##
 
 %config
-    sysmon_enable="yes"
+    sysmon_enable="$openpkg_rc_def"
     sysmon_log_prolog="true"
     sysmon_log_epilog="true"
     sysmon_log_numfiles="10"

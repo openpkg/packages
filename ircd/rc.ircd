@@ -4,7 +4,7 @@
 ##
 
 %config
-    ircd_enable="yes"
+    ircd_enable="$openpkg_rc_def"
     ircd_log_prolog="true"
     ircd_log_epilog="true"
     ircd_log_numfiles="10"

@@ -4,7 +4,7 @@
 ##
 
 %config
-    imapd_enable="yes"
+    imapd_enable="$openpkg_rc_def"
     imapd_log_prolog="true"
     imapd_log_epilog="true"
     imapd_log_numfiles="10"

@@ -4,7 +4,7 @@
 ##
 
 %config
-    qpopper_enable="yes"
+    qpopper_enable="$openpkg_rc_def"
     qpopper_bind="127.0.0.1:110"
     qpopper_log_prolog="true"
     qpopper_log_epilog="true"

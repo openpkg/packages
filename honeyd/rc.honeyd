@@ -4,7 +4,7 @@
 ##
 
 %config
-    honeyd_enable="yes"
+    honeyd_enable="$openpkg_rc_def"
     honeyd_log_prolog="true"
     honeyd_log_epilog="true"
     honeyd_log_numfiles="10"

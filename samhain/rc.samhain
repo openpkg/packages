@@ -4,7 +4,7 @@
 ##
 
 %config
-    samhain_enable="yes"
+    samhain_enable="$openpkg_rc_def"
     samhain_log_prolog="true"
     samhain_log_epilog="true"
     samhain_log_numfiles="10"

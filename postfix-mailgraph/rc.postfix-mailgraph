@@ -4,7 +4,7 @@
 ##
 
 %config
-    postfix_mailgraph_enable="yes"
+    postfix_mailgraph_enable="$openpkg_rc_def"
 
 %start -p 100 -u @l_susr@
     opServiceEnabled postfix_mailgraph || exit 0

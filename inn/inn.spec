@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
 Version:      2.4.0
-Release:      20030708
+Release:      20030710
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,8 @@ Patch0:       inn.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, gzip, make, perl, bison, flex
-PreReq:       OpenPKG, openpkg >= 20030415, gzip, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030710, gzip, make, perl, bison, flex
+PreReq:       OpenPKG, openpkg >= 20030710, gzip, perl, MTA
 BuildPreReq:  db, openssl
 PreReq:       db, openssl
 %if "%{with_fsl}" == "yes"
