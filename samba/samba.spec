@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Filesystem
 License:      GPL
-Version:      3.0.4
+Version:      3.0.5
 Release:      20040722
 
 #   package options
