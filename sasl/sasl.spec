@@ -109,7 +109,6 @@ AutoReqProv:  no
 %endif
         --disable-shared \
         --enable-static \
-        --with-staticsasl \
         --disable-java \
         --disable-sample \
         --disable-krb4 \
