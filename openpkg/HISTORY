@@ -2,6 +2,8 @@
 2004
 ====
 
+20040406 upgraded to GNU tar 1.13.94
+
 20040405 **** RELEASE AS PART OF OPENPKG 2.0.1 ***
 20040405 fix "openpkg man" command for embedded POD manual page rendering
 20040403 fix tracking of GNU tar
