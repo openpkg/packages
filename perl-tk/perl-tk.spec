@@ -45,7 +45,7 @@
 %define       V_tk_progressbarmac    1.2
 %define       V_tk_multi             1.004
 %define       V_tk_objecthandler     0.03
-%define       V_tk_pathentry         2.21
+%define       V_tk_pathentry         2.23
 %define       V_tk_popentry          0.06
 %define       V_tk_radiobuttongroup  0.2.2
 %define       V_tk_rotcanvas         1.2
@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040804
+Release:      20040906
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
