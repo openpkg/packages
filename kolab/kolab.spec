@@ -40,8 +40,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      20040216
-Release:      20040216
+Version:      20040217
+Release:      20040217
 
 #   package options
 %option       with_genuine   no
@@ -54,8 +54,8 @@ Source2:      rc.kolab
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, openldap >= 2.2.5-20040212, postfix, imapd, sasl, apache, proftpd, perl, perl-ldap
+BuildPreReq:  OpenPKG, openpkg >= 20040216
+PreReq:       OpenPKG, openpkg >= 20040216, openldap >= 2.2.5-20040212, postfix, imapd, sasl, apache, proftpd, perl, perl-ldap
 PreReq:       sasl >= 2.1.15-20031122, sasl::with_ldap = yes, sasl::with_login = yes
 PreReq:       proftpd >= 1.2.9-20031031, proftpd::with_ldap = yes
 PreReq:       gdbm >= 1.8.3-20030213, gdbm::with_ndbm = yes
@@ -95,7 +95,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c -T
     %{l_bzip2} -c -d %{SOURCE1} | %{l_tar} xf -
-    rpm2cpio <%{SOURCE0} | cpio -iv kolab-%{V_ei_maj}.tar.gz
+    %{l_rpm2cpio} <%{SOURCE0} | cpio -iv kolab-%{V_ei_maj}.tar.gz
 %if "%{with_genuine}" == "no"
     %{l_gzip} -c -d kolab-%{V_ei_maj}.tar.gz | %{l_tar} xf - admin/
     mv cfkolab-%{V_cf}/* .
