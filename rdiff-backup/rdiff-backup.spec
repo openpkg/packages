@@ -34,10 +34,10 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.13.4
-Release:      20040207
+Release:      20041109
 
 #   list of sources
-Source0:      http://rdiff-backup.stanford.edu/rdiff-backup-%{version}.tar.gz
+Source0:      http://http://www.nongnu.org/rdiff-backup/rdiff-backup-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog rdiff-backup = {
         version   = %{version}
-        url       = http://rdiff-backup.stanford.edu/
+        url       = http://www.nongnu.org/rdiff-backup/
         regex     = rdiff-backup-(__VER__)\.tar\.gz
     }
 
