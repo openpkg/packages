@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      GPL
-Version:      1.11
-Release:      20040726
+Version:      1.12
+Release:      20040803
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/doclifter/doclifter-%{version}.tar.gz
