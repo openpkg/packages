@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      Apache
-Version:      0.9.3
-Release:      20030707
+Version:      0.9.4
+Release:      20030926
 
 #   list of sources
-Source0:      http://www.apache.org/dist/apr/testing/apr-%{version}.tar.gz
+Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
