@@ -33,7 +33,7 @@
 %define       V_chart          2.2
 %define       V_chartthreed    0.01
 %define       V_chartplot      0.11
-%define       V_imagetimeline  0.05
+%define       V_imagetimeline  0.07
 
 #   package information
 Name:         perl-gd
@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030701
-Release:      20030708
+Version:      20030709
+Release:      20030709
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz
