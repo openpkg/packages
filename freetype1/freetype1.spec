@@ -41,8 +41,8 @@ Source0:      ftp://ftp.freetype.org/freetype/freetype1/freetype-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, X11
+PreReq:       OpenPKG, openpkg >= 20020206, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,6 +59,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
         --disable-shared \
+        --includedir=/usr/X11R6/include \
         --disable-nls
     %{l_make} %{l_mflags}
 
