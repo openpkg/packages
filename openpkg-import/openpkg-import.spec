@@ -32,11 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
-Version:      20031006
-Release:      20031006
+Version:      20031027
+Release:      20031027
 
 #   package options
-%option       with_mta no
+%option       with_mta      no
+%option       with_mta_path sendmail
 
 #   build information
 Prefix:       %{l_prefix}
@@ -45,7 +46,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20030908
 PreReq:       OpenPKG, openpkg >= 20030908
 AutoReq:      no
 AutoReqProv:  no
-%if "%{with_mta}" != "no"
+%if "%{with_mta}" == "yes"
 Provides:     MTA
 Conflicts:    exim, postfix, sendmail, ssmtp
 %endif
@@ -68,14 +69,22 @@ Conflicts:    exim, postfix, sendmail, ssmtp
     exit 1
 %endif
 
-%if "%{with_mta}" != "no"
-    #   with_MTA hunts for sendmail
-    sendmail="%{with_mta}"
-    if [ ".$sendmail" = .yes ]; then
-        sendmail=`%{l_shtool} path -p/bin:/usr/bin:/sbin:/usr/sbin:/usr/lib sendmail`
+%if "%{with_mta}" == "yes"
+    #   with_mta tries with_mta_path when absolute or hunts for with_mta_path in well known places
+    sendmail="%{with_mta_path}"
+    set -x
+    case "$sendmail" in
+        /* ) break ;;
+        *  ) sendmail=`%{l_shtool} path -p/bin:/usr/bin:/sbin:/usr/sbin:/usr/lib $sendmail || true` ;;
+    esac
+    set -x
+    if [ ".$sendmail" = . ]; then
+        echo "mta \"%{with_mta_path}\" requested but not found." |\
+            %{l_rpmtool} msg -b -t error 1>&2
+        exit 1
     fi
     if [ ! -x "$sendmail" ]; then
-        echo "MTA requested; sendmail hunted; no executable found." |\
+        echo "mta \"%{with_mta_path}\" requested but \"$sendmail\" not executable." |\
             %{l_rpmtool} msg -b -t error 1>&2
         exit 1
     fi
