@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.20
-Release:      20050317
+Release:      20050321
 
 #   package options
 %option       with_fsl    yes
@@ -111,8 +111,7 @@ AutoReqProv:  no
 %build
     #   disable some unwanted configure checks
     %{l_shtool} subst \
-        -e 's;^ *for dbname in ;for dbname in db ;' \
-        -e 's;db_open;dbm_open;' \
+        -e 's;\(SASL_DB_UTILS="saslpasswd2 sasldblistusers2\);\1 dbconverter-2;' \
         -e "s;javac;javac-xxx;g" \
         -e "s;javah;javah-xxx;g" \
         -e "s;javadoc;javadoc-xxx;g" \
@@ -232,6 +231,7 @@ AutoReqProv:  no
     #   post adjustment: build utils against static library
     %{l_shtool} subst \
         -e 's;\(\$(CCLD)\);\1 -static;' \
+        -e 's;\(noinst.*=\) *dbconverter.*;\1;' \
         utils/Makefile
 
     #   post adjustment: fix OpenLDAP support
