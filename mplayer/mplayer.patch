@@ -9,3 +9,16 @@
  #CFLAGS=-I. -I.. -O $(WARN_FLAGS) -g #-fno-omit-frame-pointer
  
  all: libloader.a
+Index: libmpdemux/demux_rtp.cpp
+--- libmpdemux/demux_rtp.cpp.orig	2004-10-27 10:44:25 +0200
++++ libmpdemux/demux_rtp.cpp	2004-10-27 10:45:13 +0200
+@@ -407,7 +407,8 @@
+   delete rtpState->sdpDescription;
+   delete rtpState;
+ 
+-  delete env; delete scheduler;
++  env->reclaim();
++  delete scheduler;
+ }
+ 
+ ////////// Extra routines that help implement the above interface functions:
