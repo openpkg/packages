@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      BSD
 Version:      1.0
-Release:      20030614
+Release:      20030709
 
 #   list of sources
 Source0:      instant-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 %build
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}" \
+        CFLAGS="%{l_cflags -O} -I." \
         TRANSPEC_DIR=%{l_prefix}/share/sgml/transpec
 
 %install
