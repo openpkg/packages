@@ -38,6 +38,7 @@ Release:      20041212
 
 #   list of sources
 Source0:      http://www.winfield.demon.nl/linux/antiword-%{version}.tar.gz
+Patch0:       antiword.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,32 +60,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
-    %{l_shtool} subst \
-        -e 's;".antiword";"antiword";g' \
-        antiword.h
-    %{l_shtool} subst \
-        -e 's;const char.*szHome;const char *szHome = "%{l_prefix}/share";g' \
-        fonts_u.c options.c
-    %{l_shtool} subst \
-        -e 's;szHome = szGetHomeDirectory()\;;;g' \
-        fonts_u.c options.c
-    case "%{l_platform -t}" in
-        *-freebsd4* )
-                %{l_shtool} subst \
-                    -e 's;\(^#if defined(__STDC_ISO_10646__)\);\1 || defined(__FreeBSD__);' \
-                    main_u.c
-            ;;
-        *-freebsd5* | *-netbsd* | *-linux2* | sun4*-sunos5* )
-                %{l_shtool} subst \
-                    -e 's;\(^#if defined(__STDC_ISO_10646__)\);\1 || defined(__FreeBSD__) || defined(__NetBSD__)\n#include<wchar.h>;' \
-                    *.[ch]
-                ;;
-            * ) echo "Platform %{l_platform -t} not supported" | %{l_rpmtool} msg -b
-                exit 1
-                ;;
-    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     %{l_make} %{l_mflags -O} antiword
