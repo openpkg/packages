@@ -60,32 +60,6 @@ AutoReqProv:  no
     of the Domain Name System, including a Domain Name System server
     (named)
 
-%package      sys
-Summary:      Berkeley Internet Name Domain (BIND) Daemon
-Group:        DNS
-Conflicts:    bind < 8.2.4-4
-AutoReq:      no
-AutoReqProv:  no
-%description  sys
-    Berkeley Internet Name Domain (BIND) is an implementation of
-    the Domain Name System (DNS) protocols and provides an openly
-    redistributable reference implementation of the major components
-    of the Domain Name System, including a Domain Name System server
-    (named) 
-
-%package      usr
-Summary:      Berkeley Internet Name Domain (BIND) Client Utilities
-Group:        DNS
-Conflicts:    bind < 8.2.4-4
-AutoReq:      no
-AutoReqProv:  no
-%description  usr
-    Berkeley Internet Name Domain (BIND) is an implementation of
-    the Domain Name System (DNS) protocols and provides an openly
-    redistributable reference implementation of the major components
-    of the Domain Name System, including a suite of client utilities
-    for verifying the proper operation of the DNS server.
-
 %prep
     %setup0 -q -c -n bind-%{version}
     %setup1 -q -T -D -a 1
@@ -181,11 +155,8 @@ AutoReqProv:  no
         %{l_files_std} \
         '%config %{l_prefix}/etc/bind/named.conf' \
         '%config %{l_prefix}/etc/bind/named.db/*'
-    egrep -v "/(bin|man1)/"                  files >files-sys
-    egrep -v "/(etc|libexec|sbin|man8|var)/" files >files-usr
 
-%files sys -f files-sys
-%files usr -f files-usr
+%files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
