@@ -32,10 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      0.91.19
-Release:      20030722
+Version:      0.91.20
+Release:      20031010
 
 #   package options
+%option       with_snmp no
 %option       with_fsl  yes
 
 #   list of sources
@@ -51,6 +52,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20030718, MTA, flex
 PreReq:       OpenPKG, openpkg >= 20030718, MTA
 BuildPreReq:  ncurses, openssl
 PreReq:       ncurses, openssl
+%if "%{with_snmp}" == "yes"
+BuildPreReq:  snmp
+PreReq:       snmp
+%endif
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -67,25 +72,43 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    #   force pidfile path
+    #   fix SNMP support
+%if "%{with_snmp}" == "yes"
+    %{l_shtool} subst \
+        -e 's;<ucd-snmp/ucd-snmp;<net-snmp/net-snmp;g' \
+        -e 's;RECEIVED_MESSAGE;NETSNMP_CALLBACK_OP_RECEIVED_MESSAGE;g' \
+        src/snmp.c
+    %{l_shtool} subst -e 's;-lsnmp;-lnetsnmp;g' configure
+%else
+    %{l_shtool} subst -e 's;test "$USABLE_SNMP" = "yes";false;g' configure
+%endif
+
+    #   configure program
     %{l_shtool} subst \
         -e 's;\(#define PIDFILE\).*;\1 "%{l_prefix}/var/sysmon/sysmond.pid";' \
         src/config.h
-    #   force use of ncurses
     echo "ac_cv_lib_curses_refresh=no" >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags ncurses}" \
+    CPPFLAGS="%{l_cppflags ncurses}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+%if "%{with_snmp}" == "yes"
+    LIBS="%{l_fsl_libs} `%{l_prefix}/bin/net-snmp-config --libs`" \
+%else
     LIBS="%{l_fsl_libs}" \
+%endif
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix}
+
+    #   build program
     %{l_make} %{l_mflags -O} \
         CPPFLAGS="%{l_cppflags ncurses}" \
         LDFLAGS="%{l_ldflags}"
 
 %install
+    #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/sysmon \
