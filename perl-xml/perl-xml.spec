@@ -80,7 +80,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041105
+Release:      20041110
 
 #   package options
 %option       with_libxml            no
@@ -125,7 +125,7 @@ Source23:     http://www.cpan.org/modules/by-module/HTML/HTML-Table-%{V_html_tab
 Source24:     http://www.cpan.org/modules/by-module/HTML/HTML-TagReader-%{V_html_tagreader}.tar.gz
 Source25:     http://www.cpan.org/modules/by-module/HTML/HTML-SimpleParse-%{V_html_simpleparse}.tar.gz
 Source26:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-Common-%{V_xml_libxml_common}.tar.gz
-Source27:     http://www.cpan.org/authors/id/P/PH/PHISH//XML-LibXML-%{V_xml_libxml}.tar.gz
+Source27:     http://www.cpan.org/authors/id/P/PH/PHISH/XML-LibXML-%{V_xml_libxml}.tar.gz
 Source28:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-Iterator-%{V_xml_libxml_iterator}.tar.gz
 Source29:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-XPathContext-%{V_xml_libxml_xpathcontext}.tar.gz
 Source30:     http://www.cpan.org/modules/by-module/XML/XML-XUpdate-LibXML-%{V_xml_xupdate_libxml}.tar.gz
@@ -141,6 +141,7 @@ Source39:     http://www.cpan.org/modules/by-module/HTML/HTML-Template-%{V_html_
 Source40:     http://www.cpan.org/modules/by-module/HTML/HTML-Template-Extension-%{V_html_template_extension}.tar.gz
 Source41:     http://www.cpan.org/modules/by-module/XML/XML-Stream-%{V_xml_stream}.tar.gz
 Source42:     http://www.cpan.org/modules/by-module/XML/XML-DT-%{V_xml_dt}.tar.gz
+Patch0:       perl-xml.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -479,6 +480,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 40
     %setup -q -T -D -a 41
     %setup -q -T -D -a 42
+    %patch -p0 -d XML-LibXML-%{V_xml_libxml}
 
 %build
 

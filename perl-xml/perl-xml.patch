@@ -1,0 +1,12 @@
+Index: LibXML.xs
+--- LibXML.xs.orig	2004-03-25 00:06:14 +0100
++++ LibXML.xs	2004-11-10 16:43:46 +0100
+@@ -622,7 +622,7 @@
+     HV* real_obj = NULL;
+     SV** item    = NULL;
+     SV*  item2   = NULL;
+-    /* xmlInitParser(); */ /* useless call */
++    xmlInitParser();
+     xmlGetWarningsDefaultValue = 0;
+ 
+     if ( self != NULL ) {
