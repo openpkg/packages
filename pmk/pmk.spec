@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Development
 License:      BSD
-Version:      0.7.13
-Release:      20040213
+Version:      0.8
+Release:      20040216
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/pmk/pmk-snap-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/pmk/pmk-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,11 +60,11 @@ AutoReqProv:  no
     prog pmk = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/pmk/
-        regex     = pmk-snap-(__VER__)\.tar\.gz
+        regex     = pmk-(?:snap-)?(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n pmk-current
+    %setup -q
 
 %build
     CC="%{l_cc}" \
