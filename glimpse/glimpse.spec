@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      Non-Profit
 Version:      4.17.2
-Release:      20030114
+Release:      20030731
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
@@ -55,6 +55,10 @@ AutoReqProv:  no
 %prep
     %setup -q
     %{l_shtool} subst -e 's;^\(INDEXLIBS=\);#\1;' configure
+    %{l_shtool} subst \
+        -e 's;__STRICT_ANSI__;__STDC__;g' \
+        libtemplate/util/log.c \
+        libtemplate/include/util.h
 
 %build
     CC="%{l_cc} %{l_cflags -O} %{l_cppflags} %{l_ldflags}" \
