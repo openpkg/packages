@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      3.2.3
-Release:      20040701
+Release:      20040702
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
@@ -44,8 +44,8 @@ Patch0:       kde-qt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, png, mng, jpeg, zlib
-PreReq:       OpenPKG, openpkg >= 20040130, X11, png, mng, jpeg, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -144,8 +144,7 @@ AutoReqProv:  no
         -docdir %{l_prefix}/share/kde/qt/doc \
         -datadir %{l_prefix}/share/kde/qt/data \
         -release -shared -stl -sm \
-        -system-zlib -system-libpng \
-        -system-libjpeg -system-libmng -qt-gif \
+        -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
         -no-nis -no-cups -no-nas-sound -no-xinerama \
         -xrender -no-xft -no-tablet -no-xkb \
         -disable-opengl -enable-sql \
