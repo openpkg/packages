@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Converter
 License:      GPL
-Version:      1.0.0
-Release:      20040207
+Version:      1.0.2
+Release:      20040808
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
