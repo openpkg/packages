@@ -53,7 +53,7 @@ Release:      20050221
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs%{V_comp}/ghostscript-%{V_real}.tar.bz2
 Source1:      ftp://ftp.uu.net/graphics/jpeg/jpegsrc.v%{V_jpeg}.tar.gz
 Source2:      http://osdn.dl.sourceforge.net/sourceforge/libpng/libpng-%{V_png}.tar.gz
-Source3:      http://www.gzip.org/zlib/zlib-%{V_zlib}.tar.gz
+Source3:      http://www.zlib.net/zlib-%{V_zlib}.tar.gz
 Source4:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/fonts/ghostscript-fonts-std-%{V_font_std}.tar.gz
 Source5:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/fonts/ghostscript-fonts-other-%{V_font_other}.tar.gz
 Patch0:       ghostscript.patch
@@ -98,7 +98,7 @@ AutoReqProv:  no
     }
     prog ghostscript:zlib = {
         version   = %{V_zlib}
-        url       = http://www.gzip.org/zlib/
+        url       = http://www.zlib.net/
         regex     = zlib-(__VER__)\.tar\.gz
     }
 
