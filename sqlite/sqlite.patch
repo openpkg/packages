@@ -1,0 +1,15 @@
+Index: configure
+--- configure.orig	2004-06-03 13:36:27.000000000 +0200
++++ configure	2004-06-03 13:39:37.000000000 +0200
+@@ -20450,7 +20450,10 @@
+   TARGET_HAVE_READLINE=0
+ fi
+ 
+-
++if [ "$ac_cv_lib_readline_readline" = "no" ]
++then
++    TARGET_HAVE_READLINE=0
++fi
+ 
+ #########
+ # Figure out whether or not we have a "usleep()" function.

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      2.8.13
-Release:      20040308
+Release:      20040603
 
 #   package options
 %option       with_utf8            no
@@ -43,6 +43,7 @@ Release:      20040308
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/sqlite/sqlite-%{version}.tar.gz
+Patch0:       sqlite.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,6 +78,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n sqlite
     chmod a+x install-sh
+    %patch -p0
 
 %build
     CC="%{l_cc}"
