@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.96.5
-Release:      20040505
+Release:      20040621
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
@@ -85,6 +85,19 @@ Conflicts:    zebra
                 bgpd/bgp_routemap.c
             ;;
     esac
+    %{l_shtool} subst \
+         -e '/^#include <net\/ethernet.h>/s;;#include "compat_ethernet.h";' \
+         isisd/*.c
+    ( echo "#if defined(__NetBSD__)"
+      echo "#  include<net/ethertypes.h>"
+      echo "#  include<net/if_ether.h>"
+      echo "#  include<net/bpf.h>"
+      echo "#elif defined(__sun) && defined(__SVR4)"
+      echo "#  include<sys/ethernet.h>"
+      echo "#else"
+      echo "#  include<net/ethernet.h>"
+      echo "#endif"
+    ) >isisd/compat_ethernet.h
 
 %build
     #   configure package
