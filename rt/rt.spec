@@ -29,13 +29,13 @@
 %define       V_log_dispatch               2.04
 %define       V_html_mason                 1.19
 %define       V_libapreq                   1.1
-%define       V_www_mechanize              0.38
+%define       V_www_mechanize              0.39
 %define       V_mldbm                      2.01
 %define       V_html_format                2.03
 %define       V_test_inline                0.15
 %define       V_locale_maketext_lexicon    0.16
 %define       V_locale_maketext_fuzzy      0.02
-%define       V_regexp_common              2.112
+%define       V_regexp_common              2.113
 
 #   package information
 Name:         rt
@@ -47,7 +47,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030402
+Release:      20030403
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dispatch}.tar.gz
