@@ -74,12 +74,12 @@ AutoReqProv:  no
 %endif
 
 %build
-    #   build package
+    #   configure package
     %{l_prefix}/bin/perl-openpkg prepare
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="%{l_fsl_libs}" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
+    export LIBS="%{l_fsl_libs}"
     %{l_prefix}/bin/perl-openpkg configure \
         -l %{l_prefix}/lib/spamassassin \
         -A DESTDIR="$RPM_BUILD_ROOT" \
@@ -88,6 +88,10 @@ AutoReqProv:  no
         -A LOCALRULESDIR="%{l_prefix}/etc/spamassassin" \
         -A DATADIR="%{l_prefix}/share/spamassassin" \
         -A PERL_BIN="%{l_prefix}/bin/perl"
+    %{l_make} %{l_mflags} spamd/binaries.mk
+
+    #   build package
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
