@@ -29,11 +29,11 @@ Summary:      Dillon's cron
 URL:          http://www.ibiblio.org/pub/Linux/system/daemons/cron/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      2.3.3
-Release:      20020529
+Release:      20030202
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/system/daemons/cron/dcron-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/var/spool/cron/crontabs;%{l_prefix}/var/dcron/crontabs;' \
         -e 's;/usr/lib/sendmail;%{l_prefix}/sbin/sendmail;' \
-        -e 's;/usr/bin/vi;%{l_prefix}/bin/vi;' \
+        -e 's;/usr/bin/vi;%{l_prefix}/bin/vim;' \
         -e 's;/var/run/dcron.pid;%{l_prefix}/var/dcron/dcron.pid;' \
         defs.h
     %{l_make} %{l_mflags -O} \
@@ -87,9 +87,8 @@ AutoReqProv:  no
         %{l_files_std} \
         '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/crontab'
 
-
 %files -f files
 
 %clean
-  rm -rf $RPM_BUILD_ROOT
+    rm -rf $RPM_BUILD_ROOT
 
