@@ -34,10 +34,11 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      0.5.0
-Release:      20040728
+Release:      20050206
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/cgdb/cgdb-%{version}.tar.gz
+Patch0:       cgdb.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
