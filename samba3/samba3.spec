@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      3.0.1
-Release:      20040207
+Version:      3.0.2
+Release:      20040209
 
 #   package options
 %option       with_pam  no
