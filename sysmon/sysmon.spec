@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.91.20
-Release:      20040207
+Release:      20040617
 
 #   package options
 %option       with_snmp no
@@ -45,6 +45,7 @@ Source0:      ftp://puck.nether.net/pub/jared/sysmon-%{version}.tar.gz
 Source1:      sysmon.conf
 Source2:      rc.sysmon
 Source3:      fsl.sysmon
+Patch0:       sysmon.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -78,6 +79,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   fix SNMP support
