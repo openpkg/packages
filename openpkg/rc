@@ -331,12 +331,13 @@ for cmd in $cmds; do
         if [ ".$debug" = .1 ]; then
             echo "set -x" >>$tmpfile
         fi
-        echo ". $rcconf" >>$tmpfile
+        echo ". $rcfunc" >>$tmpfile
         l_scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;" | egrep -v '^openpkg$' | sort`
         l_scripts="openpkg $l_scripts"
         for l_name in $l_scripts; do
             sed <$rcdir/rc.$l_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
         done
+        echo ". $rcconf" >>$tmpfile
     fi
     verbose_first=1
     verbose_output=0
