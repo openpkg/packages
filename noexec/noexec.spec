@@ -57,7 +57,9 @@ AutoReqProv:  no
 %build
     %{l_shtool} subst \
         -e 's;/usr/lib;%{l_prefix}/libexec/noexec;' \
-        src/noexec_macro.h
+        src/noexec_macro.h \
+        src/noexec.8 \
+        src/noexec.1
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
