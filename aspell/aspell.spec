@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20050125
+Release:      20050209
 
 #   package options
 %option       with_perl  no
