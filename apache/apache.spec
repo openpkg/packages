@@ -43,6 +43,7 @@
 %define       V_mod_macro          1.1.2
 %define       V_mod_auth_pam       1.1.1
 %define       V_mod_auth_ldap      2.4.2
+%define       V_mod_auth_mysql     20030510
 %define       V_mod_gzip           1.3.19.1a
 %define       V_mod_fastcgi        2.4.2
 %define       V_mod_throttle       312
@@ -61,7 +62,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20031217
+Release:      20031229
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -84,6 +85,7 @@ Release:      20031217
 
 #   package options (additionally used Apache modules; you have to know what you do)
 %option       with_mod_auth_ldap        no
+%option       with_mod_auth_mysql       no
 %option       with_mod_auth_pam         no
 %option       with_mod_gzip             no
 %option       with_mod_fastcgi          no
@@ -202,6 +204,7 @@ Source13:     http://software.tangent.org/download/mod_relocate-%{V_mod_relocate
 Source14:     http://www.php.net/distributions/php-%{V_mod_php3}.tar.gz
 Source15:     http://www.muquit.com/muquit/software/mod_auth_ldap/mod_auth_ldap.tar.gz
 Source16:     http://www.suphp.org/download/suphp-%{V_suphp}.tar.gz
+Source17:     http://osdn.dl.sourceforge.net/sourceforge/modauthmysql/mod_auth_mysql.tgz
 Source20:     apache.conf
 Source21:     apache.base
 Source22:     apache.vhost
@@ -352,6 +355,10 @@ PreReq:       zlib
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
 %endif
+%if "%{with_mod_auth_mysql}" == "yes"
+BuildPreReq:  mysql
+PreReq:       mysql
+%endif
 %if "%{with_mod_auth_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
@@ -428,6 +435,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_auth_ldap}" == "yes"
     %setup15 -q -T -D -a 15
+%endif
+%if "%{with_mod_auth_mysql}" == "yes"
+    %setup17 -q -T -D -a 17
 %endif
 %if "%{with_suphp}" == "yes"
     %setup16 -q -T -D -a 16
@@ -792,6 +802,13 @@ AutoReqProv:  no
     ) || exit $?
 %endif
 
+    #   optionally prepare mod_auth_mysql
+%if "%{with_mod_auth_mysql}" == "yes"
+    %{l_shtool} install -c -m 644 \
+        -e 's;^[ 	]*MYSQL_LIB=.*$;;' \
+        mod_auth_mysql/mod_auth_mysql.c \
+        apache_%{V_apache}/src/modules/extra/
+%endif
     #   optionally prepare mod_gzip
 %if "%{with_mod_gzip}" == "yes"
     cp %{SOURCE mod_gzip.c} apache_%{V_apache}/src/modules/extra/
@@ -880,6 +897,11 @@ AutoReqProv:  no
               ;;
       esac
 %endif
+%if "%{with_mod_auth_mysql}" == "yes"
+      cflags="$cflags %{l_cppflags} -DAPACHE1"
+      ldflags="$ldflags %{l_ldflags mysql}"
+      libs="$libs -lmysqlclient"
+%endif
 %if "%{with_gdbm_ndbm}" == "yes"
       cflags="$cflags %{l_cppflags}"
       ldflags="$ldflags %{l_ldflags}"
@@ -953,6 +975,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_auth_ldap}" == "yes"
           --activate-module=src/modules/extra/mod_auth_ldap.c \
+%endif
+%if "%{with_mod_auth_mysql}" == "yes"
+          --activate-module=src/modules/extra/mod_auth_mysql.c \
 %endif
 %if "%{with_mod_gzip}" == "yes"
           --activate-module=src/modules/extra/mod_gzip.o \
