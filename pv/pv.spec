@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      0.5.3
-Release:      20030505
+Release:      20030702
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pipeviewer/pv-%{version}.tar.gz
@@ -64,7 +64,6 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --disable-lfs \
         --disable-nls
     %{l_make} %{l_mflags}
 
