@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: mlelstv: JUNK because no apache config
+#   FIXME: mlelstv: JUNK because know to be of little value
 
 #   package information
 Name:         poweradmin
@@ -35,16 +35,20 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      QPL
 Version:      1.2.4
-Release:      20030305
+Release:      20030307
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
+Source1:      poweradmin.conf
+Patch0:       poweradmin.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103, apache, apache::with_php = yes
+PreReq:       OpenPKG, openpkg >= 20030103
+PreReq:       apache, apache::with_mod_php = yes, apache::with_mod_php_mysql = yes
+PreReq:       php, php::with_pear = yes, php::with_mysql = yes
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,31 +62,52 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
 
 %install
     rm -rf $RPM_BUILD_ROOT
 
+    dir=$RPM_BUILD_ROOT%{l_prefix}/libexec/poweradmin
+
     %{l_shtool} mkdir -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/poweradmin/inc \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/poweradmin/images \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/poweradmin/style \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/poweradmin \
+        $dir/bin/ \
+        $dir/htdocs/inc \
+        $dir/htdocs/images \
+        $dir/htdocs/style \
         $RPM_BUILD_ROOT%{l_prefix}/share/poweradmin
+
     %{l_shtool} install -c -m 644 \
-        inc/*.php \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/poweradmin/inc
+        *.php $dir/htdocs/
     %{l_shtool} install -c -m 644 \
-        images/* \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/poweradmin/images
+        inc/*.php $dir/htdocs/inc/
     %{l_shtool} install -c -m 644 \
-        style/*.php \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/poweradmin/style
+        images/* $dir/htdocs/images
+    %{l_shtool} install -c -m 644 \
+        style/*.php $dir/htdocs/style
     %{l_shtool} install -c -m 644 \
         docs/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/poweradmin
+    %{l_shtool} install -c -m 644 \
+        migrator.php-pa $dir/bin/migrator.php
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE poweradmin.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/poweradmin/
 
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    # move install script out of htdocs
+    mv $dir/htdocs/install.php $dir/bin/
+
+    # move config file to etc/
+    mv \
+        $dir/htdocs/inc/config-block.inc.php \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/poweradmin/config.inc.php
+    ln -s \
+        %{l_prefix}/etc/poweradmin/config.inc.php \
+        $dir/htdocs/inc/
+
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+        '%config %{l_prefix}/etc/*'
 
 %files -f files
 
