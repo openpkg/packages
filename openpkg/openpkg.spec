@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20020605
-%define       R_openpkg 20020605
+%define       V_openpkg 20020614
+%define       R_openpkg 20020614
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -1015,7 +1015,7 @@ Provides:     OpenPKG
                 elif [ -f /etc/SuSE-release ]; then
                     sroot=/sbin/init.d
                     lroot=/sbin/init.d/rc%d.d
-                elif [ -f /etc/redhat-release ]; then
+                elif [ -f /etc/redhat-release -o -f /etc/mandrake-release ]; then
                     sroot=/etc/rc.d/init.d
                     lroot=/etc/rc.d/rc%d.d
                 else
@@ -1323,7 +1323,7 @@ Provides:     OpenPKG
                 elif [ -f /etc/SuSE-release ]; then
                     sroot=/sbin/init.d
                     lroot=/sbin/init.d/rc%d.d
-                elif [ -f /etc/redhat-release ]; then
+                elif [ -f /etc/redhat-release -o -f /etc/mandrake-release ]; then
                     sroot=/etc/rc.d/init.d
                     lroot=/etc/rc.d/rc%d.d
                 else
