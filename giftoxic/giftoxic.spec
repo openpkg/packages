@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.0.10
-Release:      20040520
+Release:      20041001
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/giftoxic/giFToxic-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  glib, gtk, gdk-pixbuf, gettext, libiconv
-PreReq:       glib, gtk, gdk-pixbuf, gettext, libiconv
+BuildPreReq:  glib, gtk, gdk-pixbuf, gettext, libiconv, getopt
+PreReq:       glib, gtk, gdk-pixbuf, gettext, libiconv, getopt
 AutoReq:      no
 AutoReqProv:  no
 
