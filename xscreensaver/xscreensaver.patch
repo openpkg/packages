@@ -1,0 +1,20 @@
+--- hacks/apple2-main.c.orig	2004-05-26 11:36:06.000000000 +0200
++++ hacks/apple2-main.c	2004-05-26 11:36:44.000000000 +0200
+@@ -30,6 +30,7 @@
+ # ifdef HAVE_UTIL_H
+ #  include <util.h>
+ # endif
++# include<termios.h>
+ #endif /* HAVE_FORKPTY */
+ 
+ #undef countof
+--- hacks/phosphor.c.orig	2004-05-26 11:36:59.000000000 +0200
++++ hacks/phosphor.c	2004-05-26 11:37:12.000000000 +0200
+@@ -33,6 +33,7 @@
+ # ifdef HAVE_UTIL_H
+ #  include <util.h>
+ # endif
++# include<termios.h>
+ #endif /* HAVE_FORKPTY */
+ 
+ extern XtAppContext app;
