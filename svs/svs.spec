@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Converter
 License:      MIT-style
-Version:      1.0.1
-Release:      20050113
+Version:      1.0.2
+Release:      20050206
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/svs/svs-%{version}.tar.gz
