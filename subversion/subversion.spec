@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist   1.0.0-beta1
+%define       V_opkg   1.0.0b1
+
 #   package information
 Name:         subversion
 Summary:      Source Revision Control System
@@ -33,14 +37,14 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        SCM
 License:      Apache/BSD
-Version:      0.37.0
-Release:      20040207
+Version:      %{V_opkg}
+Release:      20040221
 
 #   package options
 %option       with_cvs2svn  no
 
 #   list of sources
-Source0:      http://subversion.tigris.org/tarballs/subversion-%{version}.tar.gz
+Source0:      http://subversion.tigris.org/tarballs/subversion-%{V_dist}.tar.gz
 Source1:      http://svnbook.red-bean.com/book.pdf
 Source2:      rc.subversion
 
@@ -65,13 +69,13 @@ AutoReqProv:  no
 
 %track
     prog subversion = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=260
         regex     = subversion-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n subversion-%{V_dist}
 
 %build
     #   configure package
