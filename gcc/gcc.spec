@@ -39,7 +39,7 @@ Distribution: OpenPKG [CORE]
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20030925
+Release:      20030927
 
 #   package options
 %option       with_cxx       yes
@@ -95,8 +95,11 @@ Provides:     gcc = %{version}-%{release}
       %{l_patch} -p1 <protector.dif ) || exit $?
 %endif
     %{l_shtool} subst -v -s \
-        -e "s;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g" \
+        -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
         gcc/configure
+    %{l_shtool} subst -v -s \
+        -e 's;@l_openpkg_release@;%{l_openpkg_release -F "OpenPKG-%s"};' \
+        gcc/version.c
 
 %build
     #   create build sub-directory
