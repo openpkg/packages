@@ -61,7 +61,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20031128
+Release:      20031217
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -688,7 +688,7 @@ AutoReqProv:  no
           -e "s;^\\(PEAR_INSTALLDIR = \\)\\(%{l_prefix}\\);\\1$RPM_BUILD_ROOT\\2;" \
           config_vars.mk
       %{l_make} %{l_mflags} install \
-          prefix=$RPM_BUILD_ROOT%{l_prefix}
+          INSTALL_ROOT=$RPM_BUILD_ROOT
     ) || exit $?
 %endif
 
