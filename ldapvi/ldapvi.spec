@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      1.0
-Release:      20040102
+Release:      20040124
 
 #   list of sources
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, openldap, openssl, pkgconfig, glib2
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, openldap, openssl, pkgconfig, glib2, popt
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
