@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      5.1.2
-Release:      20040810
+Release:      20040901
 
 #   package options
 %option       with_fsl        yes
@@ -90,6 +90,11 @@ AutoReqProv:  no
     %setup -q -n net-snmp-%{version}
     %patch -p0
 
+    #   provide a default PID file location
+    %{l_shtool} subst \
+        -e 's;\(pid_file =\) NULL;\1 "%{l_prefix}/var/snmp/snmpd.pid";' \
+        agent/snmpd.c
+
     #   adjust package for RPM support in Host MIB
     #   (because OpenPKG RPM is a little bit different)
     %{l_shtool} subst \
@@ -100,9 +105,6 @@ AutoReqProv:  no
         -e 's;-lrpm\([^a-z]\);-lrpm -lrpmio\1;g' \
         -e 's;-lrpmio\([^a-z]\);-lrpmio -lrpmpopt -lrpmbz2 -lrpmz\1;g' \
         configure
-    %{l_shtool} subst \
-        -e 's;@OPENPKG_RPMRC@;"%{l_prefix}/etc/openpkg/rpmrc";' \
-        agent/mibgroup/host/hr_swinst.c
 
     #   adjust package for not requiring --enable-shared for --with-perl-modules
     #   (because it technically working also with static libraries on most platforms)

@@ -31,7 +31,7 @@
 %start -u @l_susr@
     rcService snmp enable yes || exit 0
     rcService snmp active yes && exit 0
-    @l_prefix@/sbin/snmpd -s -P $snmp_pidfile
+    @l_prefix@/sbin/snmpd -s
 
 %stop -u @l_susr@
     rcService snmp enable yes || exit 0
