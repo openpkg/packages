@@ -79,7 +79,7 @@ AutoReqProv:  no
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
     export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
-    export LIBS="%{l_fsl_libs}"
+    export LIBS="%{l_ldflags} %{l_fsl_ldflags} %{l_fsl_libs}"
     %{l_prefix}/bin/perl-openpkg configure \
         -l %{l_prefix}/lib/spamassassin \
         -A DESTDIR="$RPM_BUILD_ROOT" \
