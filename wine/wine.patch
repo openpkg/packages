@@ -10,14 +10,13 @@
  	then								\
  		echo "*************************************************" ; \
  		echo "*************************************************" ; \
---- dlls/msi/Makefile.in.orig	Wed Aug 13 03:27:48 2003
-+++ dlls/msi/Makefile.in	Fri Aug 15 10:50:59 2003
-@@ -26,6 +26,8 @@
+--- programs/winetest/util.c.orig	2004-04-13 16:43:43.000000000 +0200
++++ programs/winetest/util.c	2004-04-13 16:43:47.000000000 +0200
+@@ -19,7 +19,6 @@
+  *
+  */
+ #include <windows.h>
+-#include <unistd.h>
+ #include <errno.h>
  
- @MAKE_DLL_RULES@
- 
-+tokenize.c: y.tab.h
-+
- y.tab.c y.tab.h: sql.y
- 	$(YACC) -d -t $(SRCDIR)/sql.y
- 
+ #include "winetest.h"
