@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_long 5.0.3
-%define       V_comp 503
+%define       V_long 6.0.0
+%define       V_comp 600
 
 #   package information
 Name:         pdflib
@@ -38,10 +38,10 @@ Class:        BASE
 Group:        Graphics
 License:      PDFlib
 Version:      %{V_long}
-Release:      20040429
+Release:      20040625
 
 #   list of sources
-Source0:      http://www.pdflib.com/products/pdflib/download/%{V_comp}src/PDFlib-Lite-%{V_long}-Unix-src.tar.gz
+Source0:      http://www.pdflib.com/products/pdflib/download/%{V_comp}src/PDFlib-Lite-%{V_long}.tar.gz
 Patch0:       pdflib.patch
 
 #   build information
@@ -61,11 +61,11 @@ AutoReqProv:  no
     prog pdflib = {
         version   = %{version}
         url       = http://www.pdflib.com/products/pdflib/download-source.html
-        regex     = PDFlib-Lite-(__VER__)-Unix-src\.tar\.gz
+        regex     = PDFlib-Lite-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n PDFlib-Lite-%{V_long}-Unix-src
+    %setup -q -n PDFlib-Lite-%{V_long}
     %patch -p0
 
 %build
