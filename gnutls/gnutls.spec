@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
-Version:      0.8.2
+Version:      0.8.3
 Release:      20030304
 
 #   list of sources
