@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.10
-Release:      20021230
+Release:      20021231
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-sasl-%{version}.tar.gz
@@ -112,6 +112,7 @@ AutoReqProv:  no
         --disable-krb4 \
         --disable-gssapi \
         --disable-otp \
+        --without-des \
         --without-opie
     %{l_make} %{l_mflags}
 
