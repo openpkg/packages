@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_ides_maj 3
-%define       V_ides_min 91
+%define       V_ides_min 92
 
 #   package information
 Name:         sav
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      Commercial/Free-Trial
 Version:      %{V_ides_maj}.%{V_ides_min}
-Release:      20050305
+Release:      20050327
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{version}-freebsd.elf.tar.Z
