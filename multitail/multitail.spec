@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
-Version:      2.8.2
-Release:      20030614
+Version:      2.8.3
+Release:      20030626
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
