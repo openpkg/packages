@@ -23,20 +23,17 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: ms: Has JUNK status, it locks up during a fcntl(2) on FreeBSD.
-#   FIXME: ms: Missing TIFF and JPEG logic, because of faulty configure.
-
 #   package information
 Name:         scribus
 Summary:      Desktop Publishing Application
 URL:          http://web2.altmuehlnet.de/fschmid/
 Vendor:       Franz Schmid
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      1.0.1
-Release:      20030813
+Release:      20030820
 
 #   list of sources
 Source0:      http://scribus.planetmirror.com/scribus-%{version}.tar.gz
@@ -68,6 +65,10 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's; ! -f $libstdcpp;;g' \
         configure
+    %{l_shtool} subst \
+        -e 's;u_int\([0-9]*\)_t;uint\1_t;g' \
+        scribus/*.cpp \
+        scribus/*.h
 
 %build
     CC="%{l_cc}" \
