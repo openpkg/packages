@@ -24,8 +24,8 @@
 ##
 
 #   package versions
-%define       V_zip_here   2.3
-%define       V_zip_real   23
+%define       V_zip_here   2.31
+%define       V_zip_real   231
 %define       V_unzip_here 5.52
 %define       V_unzip_real 552
 
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Archiver
 License:      BSD
 Version:      %{V_zip_here}.%{V_unzip_here}
-Release:      20050228
+Release:      20050311
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip%{V_zip_real}.tar.gz
@@ -101,6 +101,7 @@ AutoReqProv:  no
     ( cd zip-%{V_zip_here}
       %{l_make} %{l_mflags} -f unix/Makefile install \
           prefix=$RPM_BUILD_ROOT%{l_prefix} \
+          INSTALL="%{l_shtool} install -c" \
           INSTALL_D="%{l_shtool} mkdir -f -p -m 755"
     ) || exit $?
     ( cd unzip-%{V_unzip_here}
