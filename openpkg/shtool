@@ -6,7 +6,7 @@
 ##  See http://www.gnu.org/software/shtool/ for more information.
 ##  See ftp://ftp.gnu.org/gnu/shtool/ for latest version.
 ##
-##  Version:  2.0b0 (04-Apr-2003)
+##  Version:  2.0b0 (29-Apr-2003)
 ##  Contents: all available modules
 ##
 
@@ -65,7 +65,7 @@ if [ $# -eq 0 ]; then
     exit 1
 fi
 if [ ".$1" = ".-h" -o ".$1" = ".--help" ]; then
-    echo "This is GNU shtool, version 2.0b0 (04-Apr-2003)"
+    echo "This is GNU shtool, version 2.0b0 (29-Apr-2003)"
     echo "Copyright (c) 1994-2003 Ralf S. Engelschall <rse@engelschall.com>"
     echo "Report bugs to <bug-shtool@gnu.org>"
     echo ''
@@ -128,7 +128,7 @@ if [ ".$1" = ".-h" -o ".$1" = ".--help" ]; then
     exit 0
 fi
 if [ ".$1" = ".-v" -o ".$1" = ."--version" ]; then
-    echo "GNU shtool 2.0b0 (04-Apr-2003)"
+    echo "GNU shtool 2.0b0 (29-Apr-2003)"
     exit 0
 fi
 if [ ".$1" = ".-r" -o ".$1" = ."--recreate" ]; then
@@ -1911,7 +1911,7 @@ rotate )
         #   optionally take logfile size into account
         if [ ".$opt_s" != . ]; then
             #   determine size of logfile
-            set -- `/bin/ls -l "$ldir/$file" | sed -e "s;$ldir/$file;;" |\
+            set -- `env -i /bin/ls -l "$ldir/$file" | sed -e "s;$ldir/$file;;" |\
                     sed -e 's; -> .*$;;' -e 's;[ 	][ 	]*; ;g'`
             n=`expr $# - 3`
             eval "size=\`echo \${$n}\`"
@@ -2828,7 +2828,7 @@ slo )
     
             #    search the file
             OIFS3="$IFS"; IFS="$DIFS"
-            for file in '' `cd $dir && /bin/ls lib${lib}.* 2>/dev/null`; do
+            for file in '' `cd $dir && env -i /bin/ls lib${lib}.* 2>/dev/null`; do
                  [ ".$file" = . ] && continue
                  case $file in
                      *.so|*.so.[0-9]*|*.sl|*.sl.[0-9]* )
