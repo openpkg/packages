@@ -40,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030307
+Release:      20030330
 
 #   package options
 %option       with_cxx      no
@@ -109,6 +109,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags} -DOPENSSL_DISABLE_OLD_DES_SUPPORT" \
     LDFLAGS="%{l_ldflags}" \
+    TAR="%{l_tar}" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
