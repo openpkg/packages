@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
-Version:      0.32
-Release:      20020206
+Version:      0.33
+Release:      20020711
 
 #   list of sources
 Source0:      http://www.winfield.demon.nl/linux/antiword-%{version}.tar.gz
@@ -50,7 +50,7 @@ AutoReqProv:  no
     Converts Microsoft Word documents to plain ASCII or PostScript documents.
 
 %prep
-    %setup -q -n antiword.%{version}
+    %setup -q
 
 %build
     %{l_shtool} subst \
