@@ -43,7 +43,7 @@
 %define       V_kwiki_icons_crystal         0.12
 %define       V_kwiki_icons_gnome           0.14
 %define       V_kwiki_image                 0.01
-%define       V_kwiki_mindmap               0.08
+%define       V_kwiki_mindmap               0.09
 %define       V_kwiki_newpage               0.12
 %define       V_kwiki_notify_mail           0.03
 %define       V_kwiki_pageinclude           0.01
@@ -90,7 +90,7 @@ URL:          http://www.kwiki.org/
 Vendor:       Brian Ingerson et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
