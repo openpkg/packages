@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Utility
 License:      GPL
 Version:      2.15
-Release:      20041125
+Release:      20050107
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
