@@ -62,8 +62,9 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags} -I%{l_prefix}/include/libxml2/libxml" \
     LDFLAGS="%{l_ldflags}" \
+    XML_CONFIG="%{l_prefix}/bin/xml2-config" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
