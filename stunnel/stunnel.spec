@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      GPL
-Version:      4.04
-Release:      20040210
+Version:      4.05
+Release:      20040214
 
 #   package options
 %option       with_fsl  yes
@@ -105,6 +105,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/stunnel
     %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/stunnel.*.8
     mv $RPM_BUILD_ROOT%{l_prefix}/etc/stunnel/stunnel.conf-sample \
        $RPM_BUILD_ROOT%{l_prefix}/etc/stunnel/stunnel.conf
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
@@ -113,10 +114,12 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE rc.stunnel} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.stunnel} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.stunnel} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
