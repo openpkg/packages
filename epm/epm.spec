@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
-Version:      3.6
-Release:      20030326
+Version:      3.7
+Release:      20031223
 
 #   list of sources
 Source0:      ftp://ftp.easysw.com/pub/epm/epm-%{version}-source.tar.bz2
