@@ -7,18 +7,26 @@
     tomcat_enable="yes"
     tomcat_home="@l_prefix@/libexec/tomcat"
 
-%start -p 100 -u root
+%start -p 200 -u @l_rusr@
     if opServiceEnabled tomcat; then
         JAVA_HOME="$jdk_home"; export JAVA_HOME
         TOMCAT_HOME="$tomcat_home"; export TOMCAT_HOME
-        @l_prefix@/libexec/tomcat/bin/tomcat.sh start
+        $TOMCAT_HOME/bin/tomcat.sh start
     fi
 
-%stop -p 100 -u root
+%restart -p 200 -u @l_rusr@
     if opServiceEnabled tomcat; then
         JAVA_HOME="$jdk_home"; export JAVA_HOME
         TOMCAT_HOME="$tomcat_home"; export TOMCAT_HOME
-        @l_prefix@/libexec/tomcat/bin/tomcat.sh stop
+        $TOMCAT_HOME/bin/tomcat.sh stop
+        $TOMCAT_HOME/bin/tomcat.sh start
+    fi
+
+%stop -p 200 -u @l_rusr@
+    if opServiceEnabled tomcat; then
+        JAVA_HOME="$jdk_home"; export JAVA_HOME
+        TOMCAT_HOME="$tomcat_home"; export TOMCAT_HOME
+        $TOMCAT_HOME/bin/tomcat.sh stop
     fi
 
 %env

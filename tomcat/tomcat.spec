@@ -29,11 +29,11 @@ Summary:      Apache Jakarta Tomcat
 URL:          http://jakarta.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.3.1a
-Release:      20030203
+Release:      20030218
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version}/bin/jakarta-tomcat-%{version}.tar.gz
@@ -66,7 +66,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat \
         $RPM_BUILD_ROOT%{l_prefix}/share/tomcat/doc \
-        $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/log
+        $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/work
 
     #   unpack vendor distribution and relocate to final location
     %{l_tar} -cf - --exclude lib/test \
@@ -81,19 +82,61 @@ AutoReqProv:  no
         sed -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0
     )
 
+    #   move conf to var
+    mv $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/conf \
+       $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/conf
+
+    #   move webapps to var
+    mv $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/webapps \
+       $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/webapps
+
+    #   provide symlinks for conf,webapps,work,logs to var
+    ln -s \
+        %{l_prefix}/var/tomcat/conf \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/conf
+    ln -s \
+        %{l_prefix}/var/tomcat/webapps \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/webapps
+    ln -s \
+        %{l_prefix}/var/tomcat/log \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/logs
+    ln -s \
+        %{l_prefix}/var/tomcat/work \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/work
+
     #   make scripts executable
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/bin/*
 
     #   install run-command script
-    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE rc.tomcat} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_rusr@;%{l_rusr};g' \
+        %{SOURCE rc.tomcat} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/tomcat/*'
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/log' \
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/work' \
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/conf' \
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/webapps'
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   remove log files
+        rm -f  $RPM_INSTALL_PREFIX/var/tomcat/log/*
+        rm -rf $RPM_INSTALL_PREFIX/var/tomcat/work/*
+        rm -rf $RPM_INSTALL_PREFIX/var/tomcat/conf/*.id
+        #   remove "deployed" webapps
+        for i in $RPM_INSTALL_PREFIX/var/tomcat/webapps/*; do
+            if test -d $i ; then
+                rm -rf $i
+            fi
+        done
+    fi
 
