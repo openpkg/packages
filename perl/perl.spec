@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Language
 License:      GPL/Artistic
 Version:      5.8.5
-Release:      20041115
+Release:      20041124
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -146,6 +146,10 @@ AutoReqProv:  no
 
     #   strip binary files
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+
+    #   resolve file conflicts (with perl-locale)
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/enc2xs \
+          $RPM_BUILD_ROOT%{l_prefix}/bin/piconv
 
     #   determine installed files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
