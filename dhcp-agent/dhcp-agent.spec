@@ -29,11 +29,11 @@ Summary:      DHCP Client Suite
 URL:          http://dhcp-agent.sourceforge.net/
 Vendor:       Thamer Alharbash
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      MIT-style
 Version:      0.37
-Release:      20020624
+Release:      20020821
 
 #   list of sources
 Source0:      http://telia.dl.sourceforge.net/sourceforge/dhcp-agent/dhcp-agent-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://telia.dl.sourceforge.net/sourceforge/dhcp-agent/dhcp-agent-
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libdnet, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, libdnet, libpcap
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
