@@ -24,27 +24,33 @@
 ##
 
 #   package version
-%define       V_real  5.0
-%define       V_comp  50
-%define       V_patch 0
+%define       V_base_real 5.0
+%define       V_base_comp 50
+%define       V_plvl_raw  5
+%define       V_plvl_pad  005
 
 #   package information
 Name:         readline
 Summary:      Terminal Line Editing Library
-URL:          http://www.gnu.org/software/readline/
+URL:          http://cnswww.cns.cwru.edu/~chet/readline/rltop.html
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        BASE
 Group:        Converter
 License:      GPL
-Version:      %{V_real}.%{V_patch}
-Release:      20041002
+Version:      %{V_base_real}.%{V_plvl_raw}
+Release:      20041207
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/readline/readline-%{V_real}.tar.gz
+Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
 Source1:      readline.pc
 Patch0:       readline.patch
+Patch1:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-001
+Patch2:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-002
+Patch3:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-003
+Patch4:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-004
+Patch5:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-005
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,21 +65,19 @@ AutoReqProv:  no
 
 %track
     prog readline = {
-        version   = %{V_real}
-        url       = ftp://ftp.gnu.org/gnu/readline/
+        version   = %{V_base_real}
+        url       = ftp://ftp.cwru.edu/pub/bash/
         regex     = readline-(__VER__)\.tar\.gz
     }
     prog readline:patches = {
-        version   = %{V_comp}-00%{V_patch}
-        url       = ftp://ftp.gnu.org/gnu/readline/
-        regex     = readline-(__VER__)-patches
-        url       = ftp://ftp.gnu.org/gnu/readline/readline-__NEWVER__-patches/
-        regex     = readline(__VER__)
+        version   = %{V_base_comp}-%{V_plvl_pad}
+        url       = ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/
+        regex     = readline(\S+-\d+)
     }
 
 %prep
-    %setup -q -n readline-%{V_real}
-    %patch -p0
+    %setup -q -n readline-%{V_base_real}
+    %patch -p0 -P 0 1 2 3 4 5
 
     #   fix incorrect versioning
     %{l_shtool} subst \
