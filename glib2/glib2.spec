@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_glib       2.2.0
+%define       V_glib       2.2.1
 %define       V_gtk_major  2.2
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib}
-Release:      20030131
+Release:      20030203
 
 #   package options
 %option       with_threads  no
