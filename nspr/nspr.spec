@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      MPL
-Version:      4.3
-Release:      20040203
+Version:      4.4.1
+Release:      20040204
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog nspr = {
-        version   = 4.3
+        version   = %{version}
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/nspr/releases/
         regex     = v(__VER__)
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/nspr/releases/v__NEWVER__/src/
