@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20041230
+Release:      20041231
 
 #   package options
 %option       with_x11  no

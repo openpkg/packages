@@ -5,7 +5,7 @@ Index: texk/web2c/omegafonts/pl.l
  
  %}
  
-+%pointer
++%array
 +
  /* For Solaris's lex, to increase tables sizes --RP */
  /* Space before number keeps ancient flex happy. */
