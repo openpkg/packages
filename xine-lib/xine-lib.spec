@@ -26,8 +26,8 @@
 #   FIXME: ms: still slightly broken due to video drivers/plugins failures?!
 
 #   package version
-%define       V_dist   1-rc4
-%define       V_opkg   1rc4
+%define       V_dist   1-rc4a
+%define       V_opkg   1rc4a
 
 #   package information
 Name:         xine-lib
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040429
+Release:      20040513
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-lib-%{V_dist}.tar.gz
