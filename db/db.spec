@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_version  4.1.24
+%define       V_revision 6
+
 #   package information
 Name:         db
 Summary:      Berkeley-DB Library
@@ -31,12 +35,18 @@ Vendor:       Keith Bostic
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Database
-License:      GPL
-Version:      4.1.24
+License:      BSD
+Version:      %{V_version}.%{V_revision}
 Release:      20020916
 
 #   list of sources
-Source0:      http://www.sleepycat.com/update/snapshot/db-%{version}.tar.gz
+Source0:      http://www.sleepycat.com/update/snapshot/db-%{V_version}.tar.gz
+Patch0:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.1
+Patch1:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.2
+Patch2:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.3
+Patch3:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.4
+Patch4:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.5
+Patch5:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.6
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,6 +67,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch0 -p0
+    %patch1 -p0
+    %patch2 -p0
+    %patch3 -p0
+    %patch4 -p0
+    %patch5 -p0
 
 %build
     cd build_unix
