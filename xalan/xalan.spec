@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_here 2.4.0
-%define       V_real 2_4_0
+%define       V_here 2.4.1
+%define       V_real 2_4_1
 
 #   package information
 Name:         xalan
@@ -36,7 +36,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      Apache
 Version:      %{V_here}
-Release:      20020904
+Release:      20021101
 
 #   list of sources
 Source0:      http://xml.apache.org/dist/xalan-j/xalan-j_%{V_real}-bin.tar.gz
