@@ -5,6 +5,9 @@
 
 %config
     uucp_enable="$openpkg_rc_def"
+    uucp_flags="-l"
+    uucp_bind="127.0.0.1"
+    uucp_port="540"
     uucp_log_prolog="true"
     uucp_log_epilog="true"
     uucp_log_numfiles="10"
@@ -17,7 +20,8 @@
         [ -f $uucp_pidfile ] && kill -$1 `cat $uucp_pidfile`
     }
     uucp_start () {
-        ( @l_prefix@/sbin/uucpd uucp @l_prefix@/sbin/uucico -l \
+        ( @l_prefix@/sbin/uucpd ${uucp_bind}${uucp_bind:+:}${uucp_port:-540} \
+          @l_prefix@/sbin/uucico ${uucp_flags} \
           </dev/null >/dev/null 2>&1 &
           echo "$!" >$uucp_pidfile
         ) </dev/null >/dev/null 2>&1
