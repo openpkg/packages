@@ -36,7 +36,7 @@
 %define       V_crypt_des          2.03
 %define       V_crypt_des_ede3     0.01
 %define       V_crypt_rc4          2.02
-%define       V_crypt_rc5          1.01
+%define       V_crypt_rc5          2.00
 %define       V_crypt_rc6          1.0
 %define       V_crypt_ghost        1.00
 %define       V_crypt_blowfish     2.09
@@ -57,8 +57,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021030
-Release:      20021030
+Version:      20021106
+Release:      20021106
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-SHA1-%{V_digest_sha1}.tar.gz
