@@ -36,7 +36,7 @@ Distribution: OpenPKG [EVAL]
 Group:        DNS
 License:      GPL
 Version:      1.0.2
-Release:      20030227
+Release:      20030413
 
 #   list of sources
 Source0:      http://www.nlnetlabs.nl/downloads/nsd/nsd-%{version}.tar.gz
@@ -45,6 +45,7 @@ Source2:      nsd.zones
 Source3:      nsdc.conf
 Source4:      example.com
 Source5:      fsl.nsd
+Patch0:       nsd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   build programs
