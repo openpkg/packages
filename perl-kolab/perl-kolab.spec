@@ -42,11 +42,11 @@ Summary:      Perl Modules for use with the Kolab server
 URL:          http://kolab.kde.org
 Vendor:       Code Fusion
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL/Artistic
-Version:      20040128
-Release:      20040128
+Version:      20040129
+Release:      20040129
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STEPHANB/Kolab-%{V_kolab}.tar.gz
