@@ -20,7 +20,7 @@
     lmtp2nntp_run_cfg="@l_prefix@/etc/lmtp2nntp/lmtp2nntp.conf"
 
     #   determine start command
-    cmd_start="nice -n $rsync_nicelevel"
+    cmd_start="nice -n $lmtp2nntp_nicelevel"
     cmd_start="$cmd_start $lmtp2nntp_run_cmd"
     cmd_start="$cmd_start --daemonize"
     cmd_start="$cmd_start --include=$lmtp2nntp_run_cfg"
