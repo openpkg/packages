@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        X11
 License:      X11
 Version:      6.8.1
-Release:      20040918
+Release:      20041207
 
 #   package options
 %option       with_static  yes
@@ -80,8 +80,8 @@ AutoReqProv:  no
 %track
     prog xorg = {
         version   = %{version}
-        url       = http://freedesktop.org/~xorg/
-        regex     = Release.(__VER__)
+        url       = ftp://www.x.org/pub/
+        regex     = X11R(__VER__)
     }
 
 %prep
