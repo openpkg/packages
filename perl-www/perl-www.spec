@@ -41,7 +41,7 @@
 %define       V_cgi_safe             1.24
 %define       V_cgi_session          3.95
 %define       V_cgi_session_sqlite   1.0
-%define       V_cgi_session_id_uuid  0.01
+%define       V_cgi_session_id_uuid  0.02
 %define       V_cgi_paramcomposite   0.02
 %define       V_cgi_gurumeditation   0.05
 %define       V_fcgi                 0.67
@@ -77,7 +77,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050301
+Release:      20050303
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
