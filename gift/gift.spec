@@ -34,11 +34,10 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.11.8.1
-Release:      20041128
+Release:      20050204
 
 #   package options
-%option       with_imagemagick  yes
-%option       with_vorbis       yes
+%option       with_vorbis  yes
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gift/gift-%{version}.tar.bz2
@@ -51,10 +50,6 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  file
 PreReq:       file
-%if "%{with_imagemagick}" == "yes"
-BuildPreReq:  imagemagick
-PreReq:       imagemagick
-%endif
 %if "%{with_vorbis}" == "yes"
 BuildPreReq:  vorbis-libs
 PreReq:       vorbis-libs
@@ -89,17 +84,14 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --enable-libmagic \
-%if "%{with_imagemagick}" == "yes"
-        --enable-imagemagick \
-        --with-Magick=%{l_prefix} \
-%else
-        --disable-imagemagick \
-%endif
 %if "%{with_vorbis}" == "yes"
         --enable-libvorbis \
+        --enable-libogg \
         --with-vorbis=%{l_prefix} \
+        --with-ogg=%{l_prefix} \
 %else
         --disable-libvorbis \
+        --disable-ogg \
 %endif
         --disable-shared
 
