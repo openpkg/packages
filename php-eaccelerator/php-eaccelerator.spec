@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      0.9.2a
-Release:      20041228
+Release:      20041229
 
 #   package options
 %option       with_apache  yes
@@ -158,6 +158,11 @@ AutoReqProv:  no
         fi
 %endif
     fi
+
+%preun
+    #   before erase, remove log files
+    [ $1 -eq 0 ] || exit 0
+    rm -f $RPM_INSTALL_PREFIX/var/php-eaccelerator/* >/dev/null 2>&1 || true
 
 %postun
     if [ ".$1" = .0 ]; then
