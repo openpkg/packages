@@ -40,7 +40,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020117
+Version:      20020226
 Release:      20020226
 
 #   list of sources
