@@ -36,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020515
-Release:      20020515
+Version:      20020516
+Release:      20020516
 
 #   list of sources
 Source0: http://www.cpan.org/modules/by-module/HTML/HTML-Tagset-%{V_html_tagset}.tar.gz
@@ -54,8 +54,13 @@ AutoReqProv:  no
 
 %description
     Perl modules for use with XML:
-    - HTML::Tagset (%{V_html_tagset})
-    - HTML::Parser (%{V_html_parser})
+    - HTML::Tagset     (%{V_html_tagset})
+    - HTML::Parser     (%{V_html_parser})
+    - HTML::Entities   (%{V_html_parser})
+    - HTML::HeadParser (%{V_html_parser})
+    - HTML::LinkExtor  (%{V_html_parser})
+    - HTML::PullParser (%{V_html_parser})
+    - HTML::TokParser  (%{V_html_parser})
 
 %prep
     %setup0 -q -c -n %{name}-%{version}
