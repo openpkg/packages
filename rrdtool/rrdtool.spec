@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.0.49
-Release:      20040808
+Release:      20041219
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
@@ -68,6 +68,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    rm -f perl-shared/ntmake.pl
 
 %build
     #   configure package
@@ -110,6 +111,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/html
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/examples
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/rrdtutorial.es.1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
 
     #   post-process Perl part
