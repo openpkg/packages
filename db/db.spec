@@ -66,7 +66,7 @@ AutoReqProv:  no
     logging and shared memory caching subsystems.
 
 %prep
-    %setup -q
+    %setup -q -n db-%{V_version}
     %patch0 -p0
     %patch1 -p0
     %patch2 -p0
