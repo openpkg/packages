@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Shell
 License:      unknown
 Version:      5.2.14
-Release:      20040207
+Release:      20041109
 
 #   list of sources
 Source0:      ftp://ftp.cs.mun.ca/pub/pdksh/pdksh-%{version}.tar.gz
@@ -68,6 +68,9 @@ Conflicts:    ksh
     %setup -q
 
 %build
+    %{l_shtool} subst -s \
+        -e '1s;/bin/sh;%{l_bash};' \
+        siglist.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
