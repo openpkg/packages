@@ -88,7 +88,7 @@ AutoReqProv:  no
 
       #   perform common epilog operations
       %{l_prefix}/bin/perl-openpkg epilog
-    )
+    ) || exit $?
 
     ( cd rt-%{V_real}
       %{l_shtool} subst \
@@ -129,7 +129,7 @@ AutoReqProv:  no
           -e 's;mkdir -p;%{l_shtool} mkdir -p;g' \
           Makefile
       %{l_make} %{l_mflags}
-    )
+    ) || exit $?
 
 %install
     mkdir -p $RPM_BUILD_ROOT%{l_prefix}/cgi/rt
@@ -140,7 +140,7 @@ AutoReqProv:  no
       PERL5LIB=${RPM_BUILD_ROOT}%{l_prefix}/share/rt \
       %{l_make} %{l_mflags} dirs upgrade instruct \
         DESTDIR=$RPM_BUILD_ROOT
-    )
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%{l_prefix}/share/rt'

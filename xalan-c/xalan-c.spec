@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030111
+Release:      20030113
 
 #   package options
 %option       with_threads  no
@@ -136,7 +136,7 @@ AutoReqProv:  no
       ./configure \
         --prefix=%{l_prefix}
       %{l_make} %{l_mflags -O} PLATFORM="$pf"
-    )
+    ) <| exit $?
 
 %install
     %{l_shtool} mkdir -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
@@ -161,7 +161,7 @@ AutoReqProv:  no
           %{l_shtool} install -c -m 644 \
               $f $RPM_BUILD_ROOT%{l_prefix}/include/xalan/
       done
-    )
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
