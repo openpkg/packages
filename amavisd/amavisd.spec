@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040715
+Release:      20040730
 
 #   package options
 %option       with_milter no
@@ -129,6 +129,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/amavisd \
         $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/tests \
         $RPM_BUILD_ROOT%{l_prefix}/var/amavisd \
+        $RPM_BUILD_ROOT%{l_prefix}/var/amavisd/db \
         $RPM_BUILD_ROOT%{l_prefix}/var/amavisd/virusmails
 
     %{l_shtool} install -c -m 755 \
@@ -158,6 +159,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%config %{l_prefix}/etc/amavisd/amavisd.conf' \
         '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/amavisd' \
+        '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/amavisd/db' \
         '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/amavisd/virusmails'
 
 %files -f files
