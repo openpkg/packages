@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_arts}
-Release:      20041026
+Release:      20041029
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/arts-%{V_arts}.tar.bz2
@@ -63,7 +63,6 @@ AutoReqProv:  no
 
 %track
     prog kde-arts = {
-        comment   = "tho: 23.08.04: version 1.4 is from the kde 3.3 tree"
         version   = %{version}
         url       = ftp://ftp.kde.org/pub/kde/stable/
         regex     = (\d+\.\d+(\.\d+)?)
