@@ -28,6 +28,7 @@
 # 2 User, group ids in %files must be reviewed
 # 3 Fix sys_nerr on Linux platforms
 # 4 Test alot (also with smtpfeed)
+# 5 RSE: I don't think SFIO is still required
 #
 # Bugs:
 # 1 All mitgelieferte config files use 8.11.6 options
@@ -52,7 +53,7 @@ Distribution: OpenPKG [BRK]
 Group:        Mail
 License:      BSD
 Version:      8.12.5
-Release:      20020809
+Release:      20020810
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{version}.tar.gz
