@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      Commercial/Free-Trial
 Version:      %{V_engine}+%{V_ides}
-Release:      20040126
+Release:      20040127
 
 #   list of sources
 Source0:      http://downloads.sophos.com/dp/full/freebsd.elf.tar.Z
@@ -146,6 +146,11 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/sav/data/vdl.dat
     %{l_shtool} install -c -m 644 \
         sav-install/vdl*.vdb \
+        $RPM_BUILD_ROOT%{l_prefix}/var/sav/data/
+
+    #   install message catalog
+    %{l_shtool} install -c -m 644 \
+        sav-install/swpmess.dat \
         $RPM_BUILD_ROOT%{l_prefix}/var/sav/data/
 
     #   determine installation files
