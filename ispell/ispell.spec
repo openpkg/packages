@@ -44,7 +44,7 @@ Patch0:       ispell.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33, bison
 PreReq:       OpenPKG, openpkg >= 0.9-33
 AutoReq:      no
 AutoReqProv:  no
@@ -66,6 +66,7 @@ AutoReqProv:  no
 
 
 %build
+    PATH="%{l_prefix}/bin:$PATH"; export PATH
     ( echo "#define MINIMENU"
       echo "#undef  NO8BIT"
       echo "#define MASKBITS 64"
@@ -76,6 +77,7 @@ AutoReqProv:  no
       echo "#define MAN1DIR    \"%{l_prefix}/man/man1\""
       echo "#define MAN4DIR    \"%{l_prefix}/man/man4\""
       echo "#define WORDS      \"$RPM_BUILD_DIR/words\""
+      echo "#define YACC       \"%{l_prefix}/bin/bison -y\""
       #echo "#define LANGUAGES \"{american,MASTERDICTS=american.med+,HASHFILES=americanmed+.hash,EXTRADICT=$RPM_BUILD_DIR/words}\""
     ) >local.h
     %{l_make} %{l_mflags}
