@@ -24,12 +24,12 @@
 ##  
 
 #   involved versions
-%define       V_postfix   1.1.3
-%define       V_tls       0.8.3-1.1.3-0.9.6c
-%define       V_pflogsumm 1.0.3
+%define       V_postfix   1.1.4
+%define       V_tls       0.8.4-1.1.4-0.9.6c
+%define       V_pflogsumm 1.0.4
 
 #   build options
-%define       with_tls    no
+%define       with_tls    yes
 
 #   package information
 Name:         postfix
