@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20030516
+Release:      20030702
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tripwire/tripwire-%{V_vendor}.tar.gz
@@ -96,6 +96,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;@l_prefix@;%{l_prefix};g' \
         core/stdcore.h
+    %{l_shtool} subst \
+        -e 's;<malloc\.h>;<stdlib.h>;g' \
+        `find . -type f -print`
     %{l_make} %{l_mflags -O} release \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
