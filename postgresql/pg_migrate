@@ -28,6 +28,8 @@
 l_prefix="@l_prefix@"
 l_rusr="@l_rusr@"
 l_rgrp="@l_rgrp@"
+l_pguser="@l_pguser@"
+l_pgpass="@l_pgpass@"
 
 #   establish sane environment
 LC_CTYPE=C
@@ -77,7 +79,7 @@ case $cmd in
 
         echo "++ dumping all databases into $l_prefix/var/postgresql/db.dump.sql.bz2"
         $l_prefix/bin/pg_dumpall \
-            -U postgresql -Spostgresql -o -Xuse-set-session-authorization |\
+            -U $l_pguser -S$l_pgpass -o -Xuse-set-session-authorization |\
             $l_prefix/lib/openpkg/bzip2 -9 \
                 >$l_prefix/var/postgresql/db.dump.sql.bz2
         chown ${l_rusr}:${l_rgrp} $l_prefix/var/postgresql/db.dump.sql.bz2
@@ -134,8 +136,8 @@ case $cmd in
 
         su - ${l_rusr} -c \
             "LC_CTYPE=C; export LC_CTYPE; umask 022; \
-            (echo 'postgresql'; echo 'postgresql') |\
-            $l_prefix/bin/pg_initdb -U postgresql -W -D $l_prefix/var/postgresql/db" 2>&1 |\
+            (echo $l_pguser; echo $l_pgpass) |\
+            $l_prefix/bin/pg_initdb -U $l_pguser -W -D $l_prefix/var/postgresql/db" 2>&1 |\
                 $l_prefix/lib/openpkg/shtool prop \
                     -p "++ creating new database data"
 
@@ -163,7 +165,7 @@ case $cmd in
         echo "++ restoring all databases from $l_prefix/var/postgresql/db.dump.sql.bz2"
         $l_prefix/lib/openpkg/bzip2 -c -d \
             $l_prefix/var/postgresql/db.dump.sql.bz2 |\
-                $l_prefix/bin/psql -U postgresql -d template1 2>&1 |\
+                $l_prefix/bin/psql -U $l_pguser -d template1 2>&1 |\
                     tee $l_prefix/var/postgresql/db.log |\
                         $l_prefix/lib/openpkg/shtool prop \
                             -p "++ restoring data (see $l_prefix/var/postgresql/db.log)"

@@ -40,12 +40,13 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030204
+Release:      20030205
 
 #   package options
 %option       with_cxx      no
 %option       with_perl     no
 %option       with_odbc     no
+%option       with_compat   no
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql}/postgresql-%{V_postgresql}.tar.gz
@@ -207,10 +208,15 @@ AutoReqProv:  no
     for prog in \
         createdb createlang createuser dropdb droplang \
         dropuser initdb initlocation ipcclean vacuumdb; do
-        mv $RPM_BUILD_ROOT%{l_prefix}/bin/$prog \
-           $RPM_BUILD_ROOT%{l_prefix}/bin/pg_$prog
-        mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/$prog.1 \
-           $RPM_BUILD_ROOT%{l_prefix}/man/man1/pg_$prog.1
+%if "%{with_compat}" == "yes"
+        cmd="ln"
+%else
+        cmd="mv"
+%endif
+        $cmd $RPM_BUILD_ROOT%{l_prefix}/bin/$prog \
+             $RPM_BUILD_ROOT%{l_prefix}/bin/pg_$prog
+        $cmd $RPM_BUILD_ROOT%{l_prefix}/man/man1/$prog.1 \
+             $RPM_BUILD_ROOT%{l_prefix}/man/man1/pg_$prog.1
     done
     ( cd $RPM_BUILD_ROOT%{l_prefix}/man/man7
       for man in *.7; do
@@ -224,10 +230,19 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/postgresql/run
 
     #   install migration utility
+%if "%{with_compat}" == "yes"
+    l_pguser="postgres"
+    l_pgpass="postgres"
+%else
+    l_pguser="postgresql"
+    l_pgpass="postgresql"
+%endif
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_rusr@;%{l_rusr};g' \
         -e 's;@l_rgrp@;%{l_rgrp};g' \
+        -e "s;@l_pguser@;${l_pguser};g" \
+        -e "s;@l_pgpass@;${l_pgpass};g" \
         %{SOURCE pg_migrate} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
@@ -321,11 +336,18 @@ AutoReqProv:  no
 %post
     if [ $1 -eq 1 ]; then
         #   create initial database
+%if "%{with_compat}" == "yes"
+        l_pguser="postgres"
+        l_pgpass="postgres"
+%else
+        l_pguser="postgresql"
+        l_pgpass="postgresql"
+%endif
         su - %{l_rusr} -c \
             "LC_CTYPE=C; export LC_CTYPE; umask 022; \
-            (echo 'postgresql'; echo 'postgresql') |\
+            (echo $l_pguser; echo $l_pgpass) |\
             $RPM_INSTALL_PREFIX/bin/pg_initdb \
-                -U postgresql -W -D $RPM_INSTALL_PREFIX/var/postgresql/db" 2>&1 |\
+                -U $l_pguser -W -D $RPM_INSTALL_PREFIX/var/postgresql/db" 2>&1 |\
         $RPM_INSTALL_PREFIX/lib/openpkg/shtool prop \
             -p "Creating initial PostgreSQL DB in $RPM_INSTALL_PREFIX/var/postgresql/db"
 
@@ -345,11 +367,11 @@ AutoReqProv:  no
         #   display information about next steps
         ( echo "An initial PostgreSQL DB was created with the two standard"
           echo "databases 'template0' and 'template1'. The owner of both"
-          echo "is the DB user 'postgresql'. Its initial password is 'postgresql'."
+          echo "is the DB user '$l_pguser'. Its initial password is '$l_pgpass'."
           echo "After starting PostgreSQL you should change this as quick as"
           echo "possible with the following command:"
-          echo "\$ $RPM_INSTALL_PREFIX/bin/psql -U postgresql -d template1 \\"
-          echo "  -c \"ALTER USER postgresql WITH PASSWORD '<new-password>'\""
+          echo "\$ $RPM_INSTALL_PREFIX/bin/psql -U $l_pguser -d template1 \\"
+          echo "  -c \"ALTER USER $l_pguser WITH PASSWORD '<new-password>'\""
         ) | %{l_rpmtool} msg -b -t notice
 
         #   optionally link into unixODBC
