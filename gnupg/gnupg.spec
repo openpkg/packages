@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Cryptography
 License:      GPL
-Version:      1.2.0
-Release:      20020925
+Version:      1.2.1
+Release:      20021025
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gnupg/gnupg-%{version}.tar.gz
