@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030103
+Release:      20030110
 
 #   package options
 %option       with_tls       no
@@ -52,6 +52,7 @@ Source2:      http://jimsun.linxnet.com/downloads/pflogsumm-%{V_pflogsumm}.tar.g
 Source3:      etc.tar
 Source4:      fsl.postfix
 Source5:      rc.postfix
+Patch0:       pflogsumm.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -101,6 +102,9 @@ Conflicts:    sendmail, ssmtp, exim
 %if "%{with_tls}" == "yes"
     %{l_patch} -p1 <pfixtls-%{V_tls}/pfixtls.diff
 %endif
+
+    #   apply pflogsumm patch
+    ( cd pflogsumm-%{V_pflogsumm}; %{l_patch} -p0 <%{SOURCE pflogsumm.patch} )
 
 %build
     #   configure Postfix (hard-core part I)
