@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Bootstrapping
 License:      MIT
-Version:      0.8.1
+Version:      0.8.2
 Release:      20040409
 
 #   list of sources
