@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20050203
+Release:      20050225
 
 #   package options
 %option       with_demo     no
@@ -107,12 +107,12 @@ Conflicts:    j2se
             pkgfile="%{SOURCE j2sdk-%{V_sunjava}-linux-i586.bin}"
             pkgdir="j2sdk%{V_filesys}"
             ;;
-        sun4u-sunos5.[6-9]* )
+        sun4u-sunos5.[6-9]* | sun4u-sunos5.10 )
             pkgfile="%{SOURCE j2sdk-%{V_sunjava}-solaris-sparc.sh}"
             suppfile="%{SOURCE j2sdk-%{V_sunjava}-solaris-sparcv9.sh}"
             pkgdir="j2sdk%{V_filesys}"
             ;;
-        i?86-sunos5.[6-9]* )
+        i?86-sunos5.[6-9]* | i?86-sunos5.10 )
             pkgfile="%{SOURCE j2sdk-%{V_sunjava}-solaris-i586.sh}"
             pkgdir="j2sdk%{V_filesys}"
             ;;
