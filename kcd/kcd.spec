@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      7.6.1
-Release:      20040330
+Version:      7.7.0
+Release:      20040802
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/kcd/kcd-%{version}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %{l_shtool} subst \
-        -e 's;^\(etcdir2 *= *\).*;@sysconfdir@;' \
+        -e 's;^\(etcdir2.*= *\).*;\1@sysconfdir@;' \
         Makefile.in
 
 %build
