@@ -24,16 +24,17 @@
 ##
 
 #   versions of individual parts
-%define       V_mime_tools        5.411
-%define       V_mime_lite         3.01
-%define       V_mime_base64       2.20
-%define       V_mime_explode      0.25
-%define       V_mime_types        1.07
-%define       V_mailtools         1.59
-%define       V_mail_box          2.047
-%define       V_mail_mboxparser   0.39
-%define       V_mail_sendmail     0.79
-%define       V_mail_sender       0.8.06
+%define       V_mime_tools              5.411
+%define       V_mime_lite               3.01
+%define       V_mime_base64             2.20
+%define       V_mime_explode            0.25
+%define       V_mime_types              1.07
+%define       V_mailtools               1.59
+%define       V_mail_box                2.047
+%define       V_mail_mboxparser         0.39
+%define       V_mail_mbox_messageparser 1.00
+%define       V_mail_sendmail           0.79
+%define       V_mail_sender             0.8.06
 
 #   package information
 Name:         perl-mail
@@ -44,8 +45,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030813
-Release:      20030813
+Version:      20030814
+Release:      20030814
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mime_tools}.tar.gz
@@ -56,8 +57,9 @@ Source4:      http://www.cpan.org/modules/by-module/MIME/MIME-Types-%{V_mime_typ
 Source5:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/Mail/Mail-Box-%{V_mail_box}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/Mail/Mail-MboxParser-%{V_mail_mboxparser}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-%{V_mail_sendmail}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Mail/Mail-Sender-%{V_mail_sender}.tar.gz
+Source8:      http://www.cpan.org/modules/by-module/Mail/Mail-Mbox-MessageParser-%{V_mail_mbox_messageparser}.tar.gz
+Source9:      http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-%{V_mail_sendmail}.tar.gz
+Source10:     http://www.cpan.org/modules/by-module/Mail/Mail-Sender-%{V_mail_sender}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,6 +75,7 @@ AutoReqProv:  no
     - Mail::Sendmail (%{V_mail_sendmail})
     - Mail::Sender (%{V_mail_sender})
     - Mail::Box (%{V_mail_box})
+    - Mail::Mbox::MessageParser (%{V_mail_mbox_messageparser})
     - Mail::XXX (%{V_mailtools})
     - MIME::XXX (%{V_mime_tools})
     - MIME::Lite (%{V_mime_lite})
@@ -80,16 +83,17 @@ AutoReqProv:  no
     - MIME::Explode (%{V_mime_explode})
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
-    %setup2 -q -T -D -a 2
-    %setup3 -q -T -D -a 3
-    %setup4 -q -T -D -a 4
-    %setup5 -q -T -D -a 5
-    %setup6 -q -T -D -a 6
-    %setup7 -q -T -D -a 7
-    %setup8 -q -T -D -a 8
-    %setup9 -q -T -D -a 9
+    %setup0  -q -c
+    %setup1  -q -T -D -a 1
+    %setup2  -q -T -D -a 2
+    %setup3  -q -T -D -a 3
+    %setup4  -q -T -D -a 4
+    %setup5  -q -T -D -a 5
+    %setup6  -q -T -D -a 6
+    %setup7  -q -T -D -a 7
+    %setup8  -q -T -D -a 8
+    %setup9  -q -T -D -a 9
+    %setup10 -q -T -D -a 10
     %{l_shtool} subst \
         -e 's/\(has_readkey\) =[^;]*/\1 = 0/' \
         Mail-Box-*/Makefile.PL
@@ -111,6 +115,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE7}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE9}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE10}
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
