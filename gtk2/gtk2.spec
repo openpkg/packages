@@ -40,7 +40,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20031008
+Release:      20031116
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
@@ -48,12 +48,12 @@ Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021218, glib2 >= %{V_glib_major}
+BuildPreReq:  OpenPKG, openpkg >= 20021218
+PreReq:       OpenPKG, openpkg >= 20021218
 BuildPreReq:  X11, png, jpeg, tiff, gettext, make
-BuildPreReq:  pango >= %{V_pango_major}, atk >= %{V_atk_major}
-PreReq:       OpenPKG, openpkg >= 20021218, glib2 >= %{V_glib_major}
 PreReq:       X11, png, jpeg, tiff, gettext
-PreReq:       pango >= %{V_pango_major}, atk >= %{V_atk_major}
+BuildPreReq:  glib2 >= %{V_glib_major}, pango >= %{V_pango_major}, atk >= %{V_atk_major}
+PreReq:       glib2 >= %{V_glib_major}, pango >= %{V_pango_major}, atk >= %{V_atk_major}
 AutoReq:      no
 AutoReqProv:  no
 
@@ -122,6 +122,7 @@ AutoReqProv:  no
         po/Makefile.in.in
 
 %build
+    #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags tiff}" \
@@ -144,13 +145,15 @@ AutoReqProv:  no
         --disable-rebuilds \
         --enable-shared \
         --enable-static
+
+    #   build package
     %{l_make} %{l_mflags}
 
 %install
+    #   install package
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/gtk2
-
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
     #   provide config file
@@ -159,24 +162,24 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/gtk2/gtk.immodules
 
     #   use generic library name
-    mv \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/libgtk-x11-2.0.a \
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libgtk-x11-2.0.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libgtk2.a
-    mv \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/libgdk-x11-2.0.a \
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libgdk-x11-2.0.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libgdk2.a
 
     #   clean up installation area
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/themes
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk*/demos
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so.*
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/gtk2/immodules/*
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/*-[0-9][0-9.]*
-
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk2
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.so
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.so.*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/gtk2/immodules/*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/*-[0-9][0-9.]*
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/share/aclocal' \
