@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Networking
 License:      GPL
-Version:      0.95
-Release:      20011213
+Version:      0.96
+Release:      20020103
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/gnu-radius-%{version}.tar.gz
@@ -88,7 +88,7 @@ AutoReqProv:  no
     %{l_rpmtool} subst \
         "s;%{l_prefix}/etc;$RPM_BUILD_ROOT%{l_prefix}/etc;g" \
         "s;%{l_prefix}/var;$RPM_BUILD_ROOT%{l_prefix}/var;g" \
-        -- Makefile
+        -- `find . -name Makefile -print`
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
