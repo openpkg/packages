@@ -1,7 +1,7 @@
 Index: doc/Makefile.in
 --- doc/Makefile.in.orig	2004-04-09 23:16:46.000000000 +0200
 +++ doc/Makefile.in	2004-04-14 10:04:19.000000000 +0200
-@@ -70,7 +70,7 @@
+@@ -73,7 +73,7 @@
  docDATA_INSTALL = $(INSTALL_DATA)
  htmlDATA_INSTALL = $(INSTALL_DATA)
  psDATA_INSTALL = $(INSTALL_DATA)
@@ -10,7 +10,7 @@ Index: doc/Makefile.in
  DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
  ACLOCAL = @ACLOCAL@
  AMDEP_FALSE = @AMDEP_FALSE@
-@@ -667,7 +667,7 @@
+@@ -666,7 +666,7 @@
  uninstall: uninstall-am
  
  install-am: all-am
