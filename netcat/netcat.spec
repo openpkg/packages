@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      no restrictions
 Version:      1.10
-Release:      20040602
+Release:      20041018
 
 #   list of sources
 Source0:      http://www.atstake.com/research/tools/nc110.tgz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog netcat = {
         version   = 110
-        url       = http://www.atstake.com/research/tools/network_utilities/
+        url       = http://www.securityfocus.com/tools/137
         regex     = nc(__VER__)\.tgz
     }
 
