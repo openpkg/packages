@@ -52,7 +52,7 @@
 %define       V_kwiki_shortcutlinks         0.02
 %define       V_kwiki_toolbar_list          0.01
 %define       V_kwiki_username              0.14
-%define       V_kwiki_userpreferences       0.12
+%define       V_kwiki_userpreferences       0.13
 %define       V_kwiki_vimmode               0.04
 %define       V_kwiki_authoronlypageediting 0.01
 %define       V_kwiki_breadcrumbs           0.12
