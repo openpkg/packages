@@ -26,14 +26,14 @@
 #   package information
 Name:         pcal
 Summary:      Postscript Calendar
-URL:          http://www.sunpoint.net/~pcal//
+URL:          http://www.sunpoint.net/~pcal/
 Vendor:       Andrew Rogers et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      Open Source
 Version:      4.7.1
-Release:      20030820
+Release:      20030823
 
 #   list of sources
 Source0:      http://www.sunpoint.net/~pcal/pcal-%{version}.tar.gz
