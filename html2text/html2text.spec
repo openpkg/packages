@@ -25,7 +25,7 @@
 
 #   package information
 Name:         html2text
-Summary:      HTML to plain text document converter
+Summary:      Advanced HTML to text document converter
 URL:          http://userpage.fu-berlin.de/~mbayer/tools/html2text.html
 Vendor:       Arno Unkrig
 Packager:     The OpenPKG Project
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/www/converters/html2text-%{ve
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, gzip
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
@@ -65,14 +65,22 @@ AutoReqProv:  no
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix}
+    ./configure
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_prefix}/bin/gunzip html2text.1.gz html2textrc.5.gz
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man5
+    %{l_shtool} install -c -m 755 \
+        html2text $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        html2text.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_shtool} install -c -m 644 \
+        html2textrc.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
