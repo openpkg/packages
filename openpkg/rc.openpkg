@@ -31,7 +31,7 @@
     openpkg_envprio="high"
 
 %env -p0
-    if opServiceEnable openpkg; then
+    if opServiceEnabled openpkg; then
         #   determine append (low prio) or prepend (high prio) mode
         opt_prepend=""
         if [ ".$openpkg_envprio" = ".high" ]; then
