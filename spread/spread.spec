@@ -33,7 +33,10 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD-style
 Version:      3.17.1
-Release:      20030801
+Release:      20030831
+
+#   package options
+%option       with_perl   no
 
 #   list of sources
 Source0:      http://www.cnds.jhu.edu/download/download_spread.cgi::/spread-src-%{version}.tar.gz
@@ -75,10 +78,33 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+%if "%{with_perl}" == "yes"
+    ( cd perl/Spread
+      %{l_prefix}/bin/perl-openpkg prolog
+      %{l_prefix}/bin/perl-openpkg install
+      %{l_prefix}/bin/perl-openpkg epilog
+    ) || exit $?
+%endif
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/spread
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so* >/dev/null 2>&1 || true
+%if "%{with_perl}" == "yes"
+    eval `%{l_prefix}/bin/perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/lib/perl' \
+        '%not %dir %{l_prefix}/lib/perl/*' \
+        "%not %dir $installarchlib" \
+        "%not %dir $installprivlib" \
+        "%not %dir $installsitearch" \
+        "%not %dir $installsitelib" \
+        "%not %dir $installarchlib/auto" \
+        "%not %dir $installprivlib/auto" \
+        "%not %dir $installsitearch/auto" \
+        "%not %dir $installsitelib/auto"
+%else
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+%endif
 
 %files -f files
 
