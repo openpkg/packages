@@ -2,7 +2,7 @@
 ##  fsl.openldap -- OSSP fsl configuration
 ##
 
-ident (slap.*)/.+ q{
+ident (slap.*|slurp.*)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )

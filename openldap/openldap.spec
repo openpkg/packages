@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      2.1.23
-Release:      20031013
+Release:      20031114
 
 #   package options
 %option       with_fsl  yes
