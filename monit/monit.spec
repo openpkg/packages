@@ -1,0 +1,126 @@
+##
+##  monit.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2003 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         monit
+Summary:      Service monitoring daemon
+URL:          http://www.tildeslash.com/monit/
+Vendor:       Jan-Henrik Haukeland and other contributors
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EVAL]
+Group:        System
+License:      GPL
+Version:      3.2
+Release:      20030507
+
+#   package options
+%option       with_ssl   no
+
+#   list of sources
+Source0:      http://www.tildeslash.com/monit/dist/monit-%{version}.tar.gz
+Source1:      rc.monit
+Source2:      fsl.monit
+Patch0:       monit.patch
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, bison, flex, fsl
+PreReq:       OpenPKG, openpkg >= 20030103
+%if "%{with_ssl}" == "yes"
+BuildPreReq:  openssl
+%endif
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Monit is a utility for monitoring and managing daemons or similar
+    programs running on a Unix system. It will start specified programs
+    if they are not running and restart programs not responding.
+
+%prep
+    %setup -q
+    %patch0 -p0
+    %{l_shtool} subst \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        configure \
+        files.c \
+        monit.1
+
+%build
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O} `%{l_prefix}/bin/fsl-config --all --cflags`" \
+    CPPFLAGS="%{l_cppflags} `%{l_prefix}/bin/fsl-config --all --cflags`" \
+    LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/fsl-config --all --ldflags`" \
+    LIBS="`%{l_prefix}/bin/fsl-config --all --libs`" \
+    ./configure \
+        --prefix=%{l_prefix} \
+%if "%{with_ssl}" == "yes"
+        --with-ssl-dir=%{l_prefix}
+%else
+        --without-ssl
+%endif
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} subst -s \
+        -e "s;^\(DESTDIR[ 	]*=\).*$;\1 $RPM_BUILD_ROOT;" \
+        Makefile
+    %{l_make} %{l_mflags} install
+
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_susr@;%{l_susr};g' \
+        %{SOURCE rc.monit} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE fsl.monit} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
+    %{l_shtool} mkdir -f -p -m 700 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/monit
+    %{l_shtool} install -c -m 600 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE monitrc} $RPM_BUILD_ROOT%{l_prefix}/etc/monit/
+
+    %{l_shtool} mkdir -f -p -m 700 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/monit/log
+
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+        '%config %attr(0600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/monit/*' \
+        '%dir    %attr(0700,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/monit' \
+        '%dir    %attr(0700,%{l_susr},%{l_mgrp}) %{l_prefix}/var/monit' \
+        '%config %{l_prefix}/etc/fsl/fsl.monit' \
+        '%not %dir %{l_prefix}/etc/fsl'
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
