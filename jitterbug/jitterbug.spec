@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      1.6.2.3
-Release:      20020625
+Release:      20030408
 
 #   list of sources
 Source0:      ossp-jitterbug-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      config.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, zlib
-PreReq:       OpenPKG, openpkg >= 20020206, MTA, apache, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20030103, zlib
+PreReq:       OpenPKG, openpkg >= 20030103, MTA, apache, gzip
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,13 +57,13 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/jitterbug
     %{l_shtool} subst \
-        -e 's;^\(LIBS *=.*\)$;\1 -L%{l_prefix}/lib -lz;' \
+        -e 's;^\(LIBS *=.*\)$;\1 %{l_ldflags} -lz;' \
         Makefile
     %{l_make} %{l_mflags -O}
 
@@ -71,7 +71,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    tar xvf %{SOURCE config.tar}
+    %{l_tar} xvf %{SOURCE config.tar}
     ( cd config
       l_hostname=`%{l_shtool} echo -e %h`
       l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
