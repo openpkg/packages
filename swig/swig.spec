@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Development
 License:      BSD-style
-Version:      1.3.16
-Release:      20021015
+Version:      1.3.17
+Release:      20021123
 
 #   list of sources
 Source0:      http://belnet.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
