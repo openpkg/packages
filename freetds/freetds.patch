@@ -1,0 +1,36 @@
+Index: configure
+--- configure.orig	2004-01-15 04:24:40.000000000 +0100
++++ configure	2004-02-14 19:51:13.000000000 +0100
+@@ -4595,7 +4595,7 @@
+ echo "$as_me:$LINENO: result: $ac_cv_lib_readline_readline" >&5
+ echo "${ECHO_T}$ac_cv_lib_readline_readline" >&6
+ if test $ac_cv_lib_readline_readline = yes; then
+-  LIBS="$LIBS -lreadline"
++  LIBS="-lreadline $LIBS"
+ 
+ cat >>confdefs.h <<\_ACEOF
+ #define HAVE_READLINE 1
+Index: src/apps/Makefile.in
+--- src/apps/Makefile.in.orig	2004-01-15 04:24:37.000000000 +0100
++++ src/apps/Makefile.in	2004-02-14 19:51:13.000000000 +0100
+@@ -181,7 +181,7 @@
+ LTCOMPILE = $(LIBTOOL) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) \
+ 	$(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
+ CCLD = $(CC)
+-LINK = $(LIBTOOL) --mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) \
++LINK = $(LIBTOOL) --mode=link $(CCLD) -static $(AM_CFLAGS) $(CFLAGS) \
+ 	$(AM_LDFLAGS) $(LDFLAGS) -o $@
+ DIST_SOURCES = $(freebcp_SOURCES) tsql.c
+ DIST_COMMON = Makefile.am Makefile.in
+Index: src/pool/Makefile.in
+--- src/pool/Makefile.in.orig	2004-01-15 04:24:38.000000000 +0100
++++ src/pool/Makefile.in	2004-02-14 19:51:13.000000000 +0100
+@@ -182,7 +182,7 @@
+ LTCOMPILE = $(LIBTOOL) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) \
+ 	$(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
+ CCLD = $(CC)
+-LINK = $(LIBTOOL) --mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) \
++LINK = $(LIBTOOL) --mode=link $(CCLD) -static $(AM_CFLAGS) $(CFLAGS) \
+ 	$(AM_LDFLAGS) $(LDFLAGS) -o $@
+ DIST_SOURCES = $(tdspool_SOURCES)
+ DIST_COMMON = README Makefile.am Makefile.in TODO
