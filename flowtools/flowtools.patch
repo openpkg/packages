@@ -144,8 +144,16 @@ Index: flow-tools-0.67/src/flow-dscan.c
  
 Index: flow-tools-0.67/src/flow-fanout.c
 --- flow-tools-0.67/src/flow-fanout.c.orig	2003-12-01 00:38:37 +0100
-+++ flow-tools-0.67/src/flow-fanout.c	2004-12-24 22:07:56 +0100
-@@ -486,7 +486,7 @@
++++ flow-tools-0.67/src/flow-fanout.c	2004-12-25 13:32:08 +0100
+@@ -412,6 +412,7 @@
+   /* default UDP listen port is FT_PORT */
+   ftnet.dst_port = (ftpi.dst_port) ? ftpi.dst_port : FT_PORT;
+   
++  ftnet.loc_addr.sin_family = AF_INET;
+   ftnet.loc_addr.sin_addr.s_addr = htonl(ftpi.loc_ip);
+   ftnet.loc_addr.sin_port = htons(ftnet.dst_port);
+ 
+@@ -486,7 +487,7 @@
      /* unicast bind -- multicast support */
      if (bind(ftnet.fd, (struct sockaddr*)&ftnet.loc_addr,
        sizeof(ftnet.loc_addr)) < 0)
@@ -154,7 +162,7 @@ Index: flow-tools-0.67/src/flow-fanout.c
  
    } /* not multicast group */
  
-@@ -499,7 +499,7 @@
+@@ -499,7 +500,7 @@
    /* unicast bind -- no multicast support */
    if (bind(ftnet.fd, (struct sockaddr*)&ftnet.loc_addr,
      sizeof(ftnet.loc_addr)) < 0)
@@ -163,7 +171,7 @@ Index: flow-tools-0.67/src/flow-fanout.c
  
  #endif /* IP_ADD_MEMBERSHIP */
  
-@@ -839,7 +839,7 @@
+@@ -839,7 +840,7 @@
      
        } /* fte.buf_size */
      
