@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      MIT
-Version:      1.2.2
-Release:      20031112
+Version:      1.2.3
+Release:      20040107
 
 #   list of sources
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz
