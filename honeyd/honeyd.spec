@@ -32,15 +32,14 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      BSD License
-Version:      0.5
-Release:      20030405
+Version:      0.5a
+Release:      20030505
 
 #   list of sources
-Source0:      http://www.citi.umich.edu/u/provos/honeyd/honeyd-%{version}.tar.gz
+Source0:      http://niels.xtdnet.nl/honeyd/honeyd-%{version}.tar.gz
 Source1:      rc.honeyd
 Source2:      honeyd.conf
 Patch0:       honeyd.patch
-Patch1:       http://www.citi.umich.edu/u/provos/honeyd/patches/%{version}/001-ipfrag.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,8 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch0 -p0
-    %patch1 -p0
+    %patch -p0
 
 %build
     %{l_shtool} subst \
