@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      0.13.4
-Release:      20040519
+Version:      0.14.1
+Release:      20040912
 
 #   list of sources
 Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz
-Patch0:       sitecopy.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +61,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
