@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Development
 License:      GPL
-Version:      1.5.10
-Release:      20040919
+Version:      1.5.12
+Release:      20050205
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz
