@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      GPL
-Version:      1.19
-Release:      20040207
+Version:      1.19.1
+Release:      20040513
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
