@@ -1,11 +1,7 @@
-;
-;   db.root -- BIND "hint" file
-;   [automatically created on Wed Feb  6 13:52:40 CET 2002 by db.root.sh]
-;
-;   Notice: Although this file officially is only used to initially load
-;   the cache of the BIND nameserver, it is actually used to specify the
-;   root nameservers only.
-;
+;;
+;;  db.root -- Internet Root Nameservers
+;;  DO NOT EDIT, IT WAS AUTOMATICALLY CREATED ON 2002-02-26 BY db.root.sh!
+;;
 
 .                    99999999  IN  NS  A.ROOT-SERVERS.NET.
 .                    99999999  IN  NS  B.ROOT-SERVERS.NET.

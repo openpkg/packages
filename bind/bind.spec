@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        DNS
 License:      ISC
 Version:      9.2.0
-Release:      20020206
+Release:      20020226
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/%{version}/bind-%{version}.tar.gz
