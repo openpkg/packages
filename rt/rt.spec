@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_real 2-0-13
-%define       V_here 2.0.13
+%define       V_real 2-0-14
+%define       V_here 2.0.14
 
 #   package information
 Name:         rt
@@ -36,7 +36,7 @@ Distribution: OpenPKG [BRK]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20020206
+Release:      20020720
 
 #   list of sources
 Source0:      http://www.fsck.com/pub/rt/release/rt-%{V_real}.tar.gz
