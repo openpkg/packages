@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.7
-Release:      20030130
+Release:      20030204
 
 #   package options
 %option       with_tls      no
@@ -53,7 +53,7 @@ Patch0:       http://www.sendmail.org/~ca/email/patches/proto.m4.8.649.2.14
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, m4, fsl, tar, gcc, make, db >= 4.1.25
-PreReq:       OpenPKG, openpkg >= 20030103, m4, fsl, make, perl
+PreReq:       OpenPKG, openpkg >= 20030103, m4, fsl, make, perl, procmail
 %if "%{with_tls}" == "yes"
 BuildPreReq:  openssl
 %endif
