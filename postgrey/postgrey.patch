@@ -1,6 +1,6 @@
 Index: postgrey
---- postgrey.orig	2004-09-08 22:25:50 +0200
-+++ postgrey	2004-12-08 16:35:48 +0100
+--- postgrey.orig	2005-03-07 11:16:22 +0100
++++ postgrey	2005-03-11 17:41:50 +0100
 @@ -32,6 +32,7 @@
          if(open(CLIENTS, $f)) {
              while(<CLIENTS>) {
@@ -17,3 +17,12 @@ Index: postgrey
                  my ($user, $domain) = split(/\@/, $_, 2);
                  if(/^\/(\S+)\/$/) {
                      # regular expression
+@@ -775,8 +777,6 @@
+ 
+ =back
+ 
+-=back
+-
+ =head2 SEE ALSO
+ 
+ See L<http://www.greylisting.org/> for a description of what
