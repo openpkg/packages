@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040913
+Release:      20041001
 
 #   list of sources
 Source0:      http://fgo-temp.acc.umu.se/pub/gnome/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libxml, libart, glib2, gtk2, pango
-PreReq:       libxml, libart, glib2, gtk2, pango
+BuildPreReq:  libxml, libart, glib2, gtk2, pango, popt
+PreReq:       libxml, libart, glib2, gtk2, pango, popt
 AutoReq:      no
 AutoReqProv:  no
 
