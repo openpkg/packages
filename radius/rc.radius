@@ -8,9 +8,9 @@
 
 %start -p 200 -u @l_susr@
     opServiceEnabled radius || exit 0
-    @l_prefix@/sbin/radctl start 
+    @l_prefix@/sbin/radctl start
 
 %stop -p 200 -u @l_susr@
     opServiceEnabled radius || exit 0
-    @l_prefix@/sbin/radctl stop 
+    @l_prefix@/sbin/radctl stop
 

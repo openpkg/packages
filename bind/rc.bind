@@ -38,6 +38,6 @@
             -n${bind_log_numfiles} -s${bind_log_minsize} \
             -d -z${bind_log_complevel} -o@l_musr@ -g@l_mgrp@ -m644 \
             -E '@l_prefix@/sbin/rndc reload' \
-            @l_prefix@/var/bind/named.log 
+            @l_prefix@/var/bind/named.log
     fi
 

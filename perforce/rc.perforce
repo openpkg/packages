@@ -12,7 +12,7 @@
 
 %start -p 100 -u @l_susr@
     if opServiceEnabled perforce; then
-        cmd="@l_prefix@/sbin/p4d" 
+        cmd="@l_prefix@/sbin/p4d"
         cmd="$cmd -q -d -z"
         cmd="$cmd -p ${perforce_port}"
         cmd="$cmd -r ${perforce_rootdir}"

@@ -29,7 +29,7 @@
     openpkg_envprio="high"
 
 %env -p0
-    #   determine append (low prio) or prepend (high prio) mode 
+    #   determine append (low prio) or prepend (high prio) mode
     opt_prepend=""
     if [ ".$openpkg_envprio" = ".high" ]; then
         opt_prepend="-p"

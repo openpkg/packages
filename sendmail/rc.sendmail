@@ -20,7 +20,7 @@
 ##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 ##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-##  SUCH DAMAGE. 
+##  SUCH DAMAGE.
 ##
 
 %config
@@ -41,7 +41,7 @@
     sendmail_log_minsize="1M"
     sendmail_log_complevel="9"
 
-%common 
+%common
     sendmail_start () {
         if opServiceEnabled sendmail; then
             @l_prefix@/sbin/sendmail $sendmail_flags_in $sendmail_flags \

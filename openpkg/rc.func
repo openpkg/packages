@@ -112,7 +112,7 @@ opVarIsYes () {
     _var="${1}"
     eval "_val=\"\$${_var}\""
     case "${_val}" in
-        [Yy][Ee][Ss] | [Tt][Rr][Uu][Ee] | [Oo][Nn] | 1 ) 
+        [Yy][Ee][Ss] | [Tt][Rr][Uu][Ee] | [Oo][Nn] | 1 )
             unset _var _val
             return 0
             ;;
