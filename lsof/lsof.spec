@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      BSD
-Version:      4.65
-Release:      20021012
+Version:      4.66
+Release:      20021222
 
 #   list of sources
 Source0:      ftp://vic.cc.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
@@ -47,8 +47,8 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-   List Open Files (lsof) shows all currently open file descriptors of all
-   processes.
+    List Open Files (lsof) shows all currently open file descriptors of
+    processes.
 
     Options: none
 
