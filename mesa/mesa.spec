@@ -32,17 +32,18 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      LGPL
-Version:      5.0.1
-Release:      20030816
+Version:      5.0.2
+Release:      20030917
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaLib-%{version}.tar.bz2
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaDemos-%{version}.tar.bz2
+Patch0:       mesa.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc, make, autoconf
 PreReq:       OpenPKG, openpkg >= 20030103, X11
 AutoReq:      no
 AutoReqProv:  no
@@ -56,8 +57,10 @@ AutoReqProv:  no
 %prep
     %setup0 -q -n Mesa-%{version}
     %setup1 -q -n Mesa-%{version} -T -D -b 1
+    %patch -p0
 
 %build
+    %{l_prefix}/bin/autoconf
     %{l_shtool} subst \
         -e 's;-malign-;-falign-;g' \
         configure
@@ -72,6 +75,7 @@ AutoReqProv:  no
         --sysconfdir=%{l_prefix}/etc/mesa \
         --with-pic \
         --with-x \
+        --disable-x86 \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
         --disable-shared \
