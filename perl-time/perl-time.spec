@@ -31,7 +31,7 @@
 %define       V_date_manip         5.42a
 %define       V_date_calc          5.4
 %define       V_class_date         1.1.7
-%define       V_benchmark_timer    0.5
+%define       V_benchmark_timer    0.7.0
 %define       V_time_modules       2003.1126
 
 #   package information
@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041003
+Release:      20041116
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
@@ -62,8 +62,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  perl-ds
-PreReq:       perl-ds
+BuildPreReq:  perl-ds, perl-stats
+PreReq:       perl-ds, perl-stats
 AutoReq:      no
 AutoReqProv:  no
 
@@ -80,7 +80,6 @@ AutoReqProv:  no
 
 %track
     prog perl-time:Benchmark-Timer = {
-        comment   = "tho: 22.09.04: Benchmark-Timer > 1.6 needs Statistics::PointEstimation"
         version   = %{V_benchmark_timer}
         url       = http://www.cpan.org/modules/by-module/Benchmark/
         regex     = Benchmark-Timer-(__VER__)\.tar\.gz
