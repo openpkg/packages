@@ -26,17 +26,17 @@
 #   package information
 Name:         pinfo
 Summary:      Texinfo Info Page Viewer
-URL:          http://zeus.polsl.gliwice.pl/~pborys/
+URL:          http://dione.ids.pl/~pborys/software/pinfo/
 Vendor:       Przemek Borys
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      0.6.7
-Release:      20030707
+Release:      20030810
 
 #   list of sources
-Source0:      http://zeus.polsl.gliwice.pl/~pborys/stable-version/pinfo-%{version}.tar.gz
+Source0:      http://dione.ids.pl/~pborys/software/pinfo/pinfo-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
