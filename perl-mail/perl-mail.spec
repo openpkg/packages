@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_mime_tools        5.411
 %define       V_mime_lite         2.117
-%define       V_mime_base64       2.14
+%define       V_mime_base64       2.15
 %define       V_mime_explode      0.15
 %define       V_mime_types        1.005
 %define       V_mailtools         1.53
@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030102
-Release:      20030102
+Version:      20030104
+Release:      20030104
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mime_tools}.tar.gz
