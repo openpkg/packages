@@ -29,7 +29,7 @@ f="$0"
 help=0
 verbose=0
 prefix='@l_prefix@'
-t='@TGZ@'
+tgz='@TGZ@'
 susr='@SUSR@'
 sgrp='@SGRP@'
 musr='@MUSR@'
@@ -117,9 +117,9 @@ done
 
 #   extract installation files
 uudecode $f
-$uncompress <$t |\
+$uncompress <$tgz |\
 (cd $prefix; tar x${v}f -)
-rm -f $t >/dev/null 2>&1
+rm -f $tgz >/dev/null 2>&1
 if [ ".$cusr" = .root ]; then
     ( cd $prefix || exit 1
       chown -R -h $musr . >/dev/null 2>&1 || true
