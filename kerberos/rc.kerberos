@@ -80,7 +80,7 @@
         ${kerberos_kdc_log}
     shtool rotate -f \
         -n ${kerberos_admin_numfiles} -s ${kerberos_admin_minsize} -d \
-        -z ${kerberos_admin_complevel} -o @s_rusr@ -g @m_rgrp@ -m 644 \
+        -z ${kerberos_admin_complevel} -o @s_susr@ -g @m_mgrp@ -m 644 \
         -P "${kerberos_admin_prolog}" \
         -E "${kerberos_admin_epilog} && echo 1 >$hintfile" \
         ${kerberos_admin_log}
