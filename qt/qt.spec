@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.2.2
-Release:      20031016
+Release:      20031107
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -148,7 +148,7 @@ AutoReqProv:  no
         -sysconfdir %{l_prefix}/etc/qt \
         -release -shared -stl -sm \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
-        -I$QTDIR/include %{l_cppflags freetype2} -I${l_x11_incdir} \
+        -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
         -R$rflags \
         -no-thread
@@ -181,7 +181,7 @@ AutoReqProv:  no
         -sysconfdir %{l_prefix}/etc/qt \
         -release -shared -stl -sm \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
-        -I$QTDIR/include %{l_cppflags freetype2} -I${l_x11_incdir} \
+        -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
         -R$rflags \
         -thread
@@ -220,7 +220,7 @@ AutoReqProv:  no
         -sysconfdir %{l_prefix}/etc/qt \
         -release -static -stl -sm \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
-        -I$QTDIR/include %{l_cppflags freetype2} -I${l_x11_incdir} \
+        -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
         -no-thread
 
@@ -259,7 +259,7 @@ AutoReqProv:  no
         -sysconfdir %{l_prefix}/etc/qt \
         -release -static -stl -sm \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
-        -I$QTDIR/include %{l_cppflags freetype2} -I${l_x11_incdir} \
+        -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
         -thread
 

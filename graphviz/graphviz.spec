@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      1.10
-Release:      20030917
+Release:      20031107
 
 #   package options
 %option       with_x11   yes
@@ -73,7 +73,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-extraincludedir=%{l_prefix}/include \
         --with-extralibdir=%{l_prefix}/lib \
-        --with-freetypeincludedir=%{l_prefix}/include/freetype2 \
+        --with-freetypeincludedir=%{l_prefix}/include \
         --with-freetypelibdir=%{l_prefix}/lib \
         --with-pngincludedir=%{l_prefix}/include \
         --with-pnglibdir=%{l_prefix}/lib \
