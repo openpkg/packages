@@ -49,8 +49,8 @@ Patch0:       qpopper.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, MTA, openssl
-PreReq:       OpenPKG, openpkg >= 20040130, MTA, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, MTA, openssl, gdbm
+PreReq:       OpenPKG, openpkg >= 20040130, MTA, openssl, gdbm
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
