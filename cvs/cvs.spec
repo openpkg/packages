@@ -33,11 +33,11 @@ Summary:      Concurrent Versions Systems (CVS)
 URL:          http://www.cvshome.org/
 Vendor:       B. Berliner, D.D. Zuhn, J. Polk
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG [CORE]
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20030103
+Release:      20030114
 
 #   optional support for applying the RSE patches
 %option       with_rse_patches              no
