@@ -59,7 +59,6 @@ AutoReqProv:  no
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
         --disable-shared \
-        --includedir=/usr/X11R6/include \
         --disable-nls
     %{l_make} %{l_mflags}
 
