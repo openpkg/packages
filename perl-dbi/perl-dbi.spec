@@ -27,7 +27,7 @@
 %define       V_dbi            1.34
 %define       V_sql_statement  1.005
 %define       V_dbd_anydata    0.05
-%define       V_dbd_sprite     0.43
+%define       V_dbd_sprite     0.44
 %define       V_dbd_sqlite     0.24
 %define       V_dbd_mysql      2.1025
 %define       V_dbd_pg         1.21
