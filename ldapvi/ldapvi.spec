@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      1.1
-Release:      20040210
+Release:      20040211
 
 #   list of sources
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
@@ -61,6 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst -e 's;-lcurses;-lncurses;g' configure
 
 %build
     %{l_shtool} subst \
