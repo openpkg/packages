@@ -28,7 +28,7 @@
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.4.4
 %define       V_pgperl          2.0.2
-%define       V_psqlodbc        08.00.0100
+%define       V_psqlodbc        08.00.0101
 %define       V_slony1          1.0.5
 %define       V_pgpool          2.5.1
 
@@ -43,7 +43,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20050302
+Release:      20050305
 
 #   package options
 %option       with_server   yes
