@@ -33,11 +33,12 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Converter
 License:      GPL
-Version:      1.5
-Release:      20040207
+Version:      1.6
+Release:      20040508
 
 #   list of sources
-Source0:      ftp://ftp.andrew.cmu.edu/pub/mpack/mpack-%{version}-src.tar.Z
+Source0:      ftp://ftp.andrew.cmu.edu/pub/mpack/mpack-%{version}.tar.gz
+Patch0:       mpack.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,23 +55,29 @@ AutoReqProv:  no
     prog mpack = {
         version   = %{version}
         url       = ftp://ftp.andrew.cmu.edu/pub/mpack/
-        regex     = mpack-(__VER__)-src\.tar\.Z
+        regex     = mpack-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n mpack
+    %setup -q
+    %patch -p0
 
 %build
-    %{l_make} %{l_mflags -O} CC="%{l_cc}" OPT="%{l_cflags -O}"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix}
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -s -m 755 mpack $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -s -m 755 munpack $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 unixpk.man $RPM_BUILD_ROOT%{l_prefix}/man/man1/mpack.1
-    %{l_shtool} install -c -m 644 unixunpk.man $RPM_BUILD_ROOT%{l_prefix}/man/man1/munpack.1
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -s -m 755 \
+        mpack munpack $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        mpack.1 munpack.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
