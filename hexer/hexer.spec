@@ -33,11 +33,11 @@ Distribution: OpenPKG [REL]
 Group:        Editor
 License:      BSD
 Version:      0.1.4c
-Release:      20020318
+Release:      20020405
 
 #   list of sources
 Source0:      ftp://ftp.netsw.org/system/tools/fileutils/edit/hexer-%{version}.tar.gz
-Patch0:       hexer-%{version}.patch
+Patch0:       hexer.patch
 
 #   build information
 Prefix:       %{l_prefix}
