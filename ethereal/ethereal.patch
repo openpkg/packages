@@ -70,3 +70,18 @@
  	@PCRE_LIBS@			\
  	@GLIB_LIBS@ -lm			\
  	@PCAP_LIBS@ @SOCKET_LIBS@ @NSL_LIBS@ @ADNS_LIBS@
+Index: configure
+--- configure.orig	2004-10-09 13:34:16 +0200
++++ configure	2004-10-09 13:35:01 +0200
+@@ -15190,6 +15190,11 @@
+ 
+ 	if test "x$want_ssl" = "xyes"; then
+ 	    LIBS="-lcrypto"
++case "$host_os" in
++  solaris*)
++    LIBS="$LIBS -lsocket -lnsl"
++  ;;
++esac
+             cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
