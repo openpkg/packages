@@ -32,14 +32,14 @@ Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      BSD
 Version:      4.1
-Release:      6
+Release:      7
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/4.1.2/docbkx412.zip
 Source1:      http://www.oasis-open.org/docbook/sgml/4.1/docbk41.zip
 Source2:      http://fallout.campusview.indiana.edu/ports/distfiles/isoENTS.zip
-Source3:      http://prdownloads.sourceforge.net/docbook/docbook-xsl-1.44.tar.gz
-Source4:      http://prdownloads.sourceforge.net/docbook/docbook-dsssl-1.72.tar.gz
+Source3:      http://prdownloads.sourceforge.net/docbook/docbook-xsl-1.45.tar.gz
+Source4:      http://prdownloads.sourceforge.net/docbook/docbook-dsssl-1.73.tar.gz
 Source5:      isoENTS.catalog
 Source6:      docbk41.catalog
 
