@@ -114,12 +114,6 @@ AutoReqProv:  no
 %install
     #   install program
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/dhcpd \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man5 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/dhcpd
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
     #   install default configuration
@@ -131,9 +125,6 @@ AutoReqProv:  no
     chmod a-x $RPM_BUILD_ROOT%{l_prefix}/man/man*/*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/dhclient-script
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/dhclient-script.8
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_shtool} install -c -m 644 /dev/null \
         $RPM_BUILD_ROOT%{l_prefix}/var/dhcpd/dhcpd.leases
