@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
-Version:      0.96.2
-Release:      20031001
+Version:      0.96.3
+Release:      20031008
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
@@ -67,6 +67,13 @@ Conflicts:    zebra
 
 %prep
     %setup -q
+    case "%{l_platform -t}" in
+        *-freebsd* )
+            %{l_shtool} subst \
+                -e 's;UINT32_MAX;UINT_MAX;' \
+                bgpd/bgp_routemap.c
+            ;;
+    esac
 
 %build
     #   configure package
