@@ -28,7 +28,7 @@
 %define       V_ei_min 8
 %define       V_ei_eng %{V_ei_maj}
 %define       V_ei_adm 1.0.14
-%define       V_cf     1.0.3
+%define       V_cf     1.0.4
 
 #   package information
 Name:         kolab
@@ -40,8 +40,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      20040213
-Release:      20040213
+Version:      20040216
+Release:      20040216
 
 #   package options
 %option       with_genuine   no
