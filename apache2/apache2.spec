@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      ASF
-Version:      2.0.51
-Release:      20040923
+Version:      2.0.52
+Release:      20040928
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -52,7 +52,6 @@ Release:      20040923
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
 Source1:      rc.apache2
 Patch0:       apache2.patch
-Patch1:       http://www.apache.org/dist/httpd/patches/apply_to_%{version}/CAN-2004-0811.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -102,8 +101,7 @@ Conflicts:    apache
 
 %prep
     %setup -q -n httpd-%{version}
-    %patch -p0 -P 0
-    %patch -p1 -P 1
+    %patch -p0
 
 %build
     #   configure package
