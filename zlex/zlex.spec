@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      1.02
-Release:      20030723
+Release:      20030827
 
 #   list of sources
 Source0:      http://www.cs.binghamton.edu/~zdu/dist/zlex-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       zlex.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, texinfo
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
@@ -60,6 +60,9 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;^all:.*;all: $(PROGRAM).info;' \
+        libz/doc/Makefile.in
     echo "zz_cv_cc_tok_cat=yes" >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
