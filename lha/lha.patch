@@ -101,7 +101,7 @@ Index: src/lha.h
  #include <sys/types.h>
  #include <sys/file.h>
  #include <sys/stat.h>
-+#include <malloc.h>
++#include <stdlib.h>
  
  #include <signal.h>
  
