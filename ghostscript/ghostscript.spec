@@ -24,8 +24,8 @@
 ##
 
 #   package versions
-%define       V_real       8.00
-%define       V_mini       800
+%define       V_real       8.10
+%define       V_mini       810
 %define       V_font       6.0
 %define       V_jpeg       6b
 %define       V_png        1.2.5
@@ -41,7 +41,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20030428
+Release:      20030522
 
 #   package options
 %option       with_x11     yes
