@@ -39,6 +39,7 @@ Release:      20030131
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{V_major}.tar.gz
+Patch0:       rdesktop.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n rdesktop-%{V_major}
+    %patch -p0
 
 %build
     ./configure \

@@ -1,0 +1,16 @@
+--- tcp.c.dist	Fri Jan 31 11:35:49 2003
++++ tcp.c	Fri Jan 31 11:38:48 2003
+@@ -26,6 +26,13 @@
+ #include <netinet/tcp.h>	/* TCP_NODELAY */
+ #include <arpa/inet.h>		/* inet_addr */
+ #include <errno.h>		/* errno */
++
++#ifdef __svr4__
++#ifndef INADDR_NONE
++#define INADDR_NONE   (-1)
++#endif
++#endif
++
+ #include "rdesktop.h"
+ 
+ static int sock;
