@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Compression
 License:      GPL
-Version:      1.3.3
-Release:      20020314
+Version:      1.3.4
+Release:      20020926
 
 #   list of sources
-Source0:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{version}.tar
+Source0:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
