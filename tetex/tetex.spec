@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20030103
+Release:      20030113
 
 #   package options
 %option       with_x11  %{l_test -p x11}
@@ -53,7 +53,7 @@ Patch0:       tetex.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, infozip, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, infozip, flex, bison
 PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
