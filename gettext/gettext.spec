@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
-Version:      0.12
-Release:      20030527
+Version:      0.12.1
+Release:      20030528
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
-Patch0:       gettext.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,7 +51,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1
 
 %build
     CC="%{l_cc}" \
