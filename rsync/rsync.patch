@@ -85,3 +85,34 @@ Index: options.c
  	if (inplace) {
  #if HAVE_FTRUNCATE
  		if (partial_dir) {
+Index: compat.c
+--- compat.c.orig	2004-07-22 01:59:22 +0200
++++ compat.c	2005-03-04 11:02:28 +0100
+@@ -60,8 +60,8 @@
+ 		exit_cleanup(RERR_PROTOCOL);
+ 	}
+ 	if (remote_protocol < OLD_PROTOCOL_VERSION) {
+-		rprintf(FINFO,"%s is very old version of rsync, upgrade recommended.\n",
+-			am_server? "Client" : "Server");
++		rprintf(FINFO,"%s is very old version (protocol %d) of rsync, upgrade recommended.\n",
++			am_server? "Client" : "Server", remote_protocol);
+ 	}
+ 	if (protocol_version < MIN_PROTOCOL_VERSION) {
+ 		rprintf(FERROR, "--protocol must be at least %d on the %s.\n",
+Index: rsync.h
+--- rsync.h.orig	2004-09-22 06:10:10 +0200
++++ rsync.h	2005-03-04 11:00:58 +0100
+@@ -81,8 +81,13 @@
+  * unlikely to begin by sending a byte between MIN_PROTOCL_VERSION and
+  * MAX_PROTOCOL_VERSION. */
+ 
++#ifdef RSYNC_ANTIQUED_PROTOCOLS
+ #define MIN_PROTOCOL_VERSION 20
+ #define OLD_PROTOCOL_VERSION 25
++#else
++#define MIN_PROTOCOL_VERSION 25
++#define OLD_PROTOCOL_VERSION 27
++#endif
+ #define MAX_PROTOCOL_VERSION 40
+ 
+ #define RSYNC_PORT 873

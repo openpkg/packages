@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      2.6.3
-Release:      20050103
+Release:      20050304
 
 #   package options
 %option       with_lastmatch  yes
