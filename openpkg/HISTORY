@@ -2,6 +2,7 @@
 2003
 ====
 
+20031212 upgrade to GNU tar 1.13.92 (second attempt)
 20031213 replaced unreleased OSSP platform script with latest GNU shtool (which includes OSSP platform)
 20031211 add support for RedHat WS/ES/AS and Fedora to %{l_platform} via latest OSSP platform
 20031211 uprade to GNU tar 1.13.91 (backed out again, because 1.13.91 is partly broken)
