@@ -16,7 +16,6 @@ HISTFILESIZE=100
 
 #   various additional variables
 export TMPDIR=/tmp
-export TEMPDIR=$TMPDIR
 export BLOCKSIZE=1024
 
 #   suck in the whole Bourne-Shell 

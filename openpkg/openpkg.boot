@@ -218,9 +218,7 @@ sh ./aux.prereq.sh source || exit $?
 ##
 
 #   find reasonable temporary directory
-tmpdir="/tmp"
-test ".$TMPDIR"  != . && tmpdir="$TMPDIR"
-test ".$TEMPDIR" != . && tmpdir="$TEMPDIR"
+tmpdir="${TMPDIR-/tmp}"
 
 #   find reasonable safe program path
 test ".$PATH" = . && PATH="/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin"

@@ -2,6 +2,8 @@
 2003
 ====
 
+20031014 fix filesystem space checking (aux.prereq.sh)
+20031014 get rid of TEMPDIR (we use more canonical TMPDIR now only)
 20031010 provide %{_rpmdb_private} macro and --db-private for operating the RPM DB in DB_PRIVATE mode.
 20031010 working off the aux.prereq.sh script for adjusted platform checks and additional disk space checks
 20031008 make sure RPM does not pick up headers of a vendor BeeCrypt package under RedHat Linux

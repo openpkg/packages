@@ -342,12 +342,11 @@ HOME="%{l_prefix}"\
 SHELL="%{l_build_shell_cmd}"\
 TERM="%(echo $TERM)"\
 TMPDIR="%{_tmppath}"\
-TEMPDIR="%{_tmppath}"\
 USER="%(echo $USER)"\
 LOGNAME="%(echo $LOGNAME)"\
 PATH="%{l_build_path}"\
 LD_LIBRARY_PATH="%{l_build_ldlp}"\
-export HOME SHELL TMPDIR TEMPDIR USER LOGNAME PATH LD_LIBRARY_PATH\
+export HOME SHELL TMPDIR USER LOGNAME PATH LD_LIBRARY_PATH\
 RPM_SOURCE_DIR=\"%{u2p:%{_sourcedir}}\"\
 RPM_BUILD_DIR=\"%{u2p:%{_builddir}}\"\
 RPM_OPT_FLAGS=\"%{optflags}\"\

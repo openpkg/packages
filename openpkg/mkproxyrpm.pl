@@ -40,7 +40,7 @@ my $verbose = 0;
 my $debug   = 0;
 my $help    = 0;
 my $rpm     = 'rpm';
-my $tmpdir  = ($ENV{TMPDIR} || $ENV{TEMPDIR} || "/tmp") . "/$progname";
+my $tmpdir  = ($ENV{TMPDIR} || "/tmp") . "/$progname";
 my $output  = '.';
 my $input   = '-';
 my $prefix  = '';
@@ -440,7 +440,7 @@ instance where the proxy package will be installed later.
 =item B<--tmpdir>=I<DIR>
 
 Set a particular temporary directory. The default is determined from
-C<$TMPDIR>, C<$TEMPDIR> or C</tmp> (in that order).
+C<$TMPDIR>, or C</tmp> (in that order).
 
 =item B<--output>=I<DIR>|I<FILE>|C<->
 
