@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.5.2
-Release:      20040422
+Version:      1.5.3
+Release:      20040604
 
 #   list of sources
 Source0:      http://home.kcore.de/~kiza/software/snownews/download/snownews-%{version}.tar.gz
@@ -61,18 +61,19 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    ./configure
     %{l_shtool} subst \
-        -e 's;^\(MAKE=\).*$;\1%{l_make};' \
         -e 's;^\(CC=\).*$;\1%{l_cc};' \
+        -e 's;^\(MAKE=\).*$;\1%{l_make};' \
         -e 's;^\(CFLAGS=\)\(.*\)$;\1%{l_cflags} -DOS=\\"$(shell uname)\\" `%{l_prefix}/bin/xml2-config --cflags`;' \
-        -e 's;^\(LDFLAGS=\)\(.*\)$;\1%{l_ldflags} -lncurses `%{l_prefix}/bin/xml2-config --libs`;' \
+        -e 's;^\(LDFLAGS=\)\(.*\)$;\1%{l_ldflags} -lncurses `%{l_prefix}/bin/xml2-config --libs` -lintl -liconv;' \
         -e 's;^\(INSTALL=\).*$;\1%{l_shtool} install;' \
         -e 's;^\(PREFIX=\).*$;\1%{l_prefix};' \
         -e 's;^\(LANGS=\).*$;\1;' \
         -e 's;^\(LOCALES=\).*$;\1;' \
         -e 's;\($(CC)\) \($(LDFLAGS)\) \($(OBJFILES)\);\1 \3 \2;' \
         -e 's;^\([ 	]*cat $(MAN).*\| sed s#PREFIX#\)\$(PREFIX)\(#.*\)$;\1%{l_prefix}\2;' \
-        Makefile
+        Makefile platform_settings
     %{l_shtool} subst \
         -e 's;\((String)\)s;\1;g' \
         config.h
