@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20030915
+%define       V_openpkg  20030916
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1601,7 +1601,9 @@ Provides:     OpenPKG
         ( #   wait until RPM has released the database
           i=0
           while [ $i -lt 10 ]; do
-              %{l_prefix}/bin/rpm -q openpkg >/dev/null 2>&1 && break
+              if %{l_prefix}/bin/rpm -q openpkg; then
+                  break
+              fi
               sleep 1
               i=`expr $i + 1`
           done
@@ -1631,9 +1633,9 @@ Provides:     OpenPKG
                         echo "HEADER=END"
                         echo "DATA=END"
                       ) | %{l_prefix}/lib/openpkg/rpmdb_load \
-                          %{l_prefix}/RPM/DB/$db_file
+                          %{l_prefix}/RPM/DB/$db_file || true
                   else
-                      touch %{l_prefix}/RPM/DB/$db_file
+                      touch %{l_prefix}/RPM/DB/$db_file || true
                   fi
               fi
           done
