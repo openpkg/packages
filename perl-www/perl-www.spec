@@ -33,6 +33,7 @@
 %define       V_cgi_minimal       1.09
 %define       V_cgi_safe          1.24
 %define       V_cgi_session       3.11
+%define       V_fcgi              0.67
 
 #   package information
 Name:         perl-www
@@ -43,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030103
-Release:      20030103
+Version:      20030117
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -56,6 +57,7 @@ Source5:      http://www.cpan.org/modules/by-module/CGI/CGI-FormMagick-%{V_cgi_f
 Source6:      http://www.cpan.org/modules/by-module/CGI/CGI-Minimal-%{V_cgi_minimal}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/CGI/CGI-Safe-%{V_cgi_safe}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/CGI/CGI-Session-%{V_cgi_session}.tar.gz
+Source9:      http://www.cpan.org/modules/by-module/FCGI/FCGI-%{V_fcgi}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,6 +78,7 @@ AutoReqProv:  no
     - CGI::Minimal (%{V_cgi_minimal})
     - CGI::Safe (%{V_cgi_safe})
     - CGI::Session (%{V_cgi_session})
+    - FCGI (%{V_fcgi})
 
 %prep
     %setup0 -q -c
@@ -87,10 +90,7 @@ AutoReqProv:  no
     %setup6 -q -T -D -a 6
     %setup7 -q -T -D -a 7
     %setup8 -q -T -D -a 8
-    #   FIXME: necessary for CGI::Session 3.8
-    %{l_shtool} subst \
-        -e 's/use strict;//' \
-        CGI-Session-%{V_cgi_session}/Makefile.PL
+    %setup9 -q -T -D -a 9
 
 %build
 
@@ -108,6 +108,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE6}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE7}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE9}
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
