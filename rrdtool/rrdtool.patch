@@ -45,3 +45,34 @@ Index: pngerror.c
     }
  }
  
+Index: src/rrd_graph.c
+--- src/rrd_graph.c.orig	2004-04-06 23:38:14.000000000 +0200
++++ src/rrd_graph.c	2004-05-13 10:17:49.000000000 +0200
+@@ -2966,7 +2966,7 @@
+ 
+ 	
+ 	opt = getopt_long(argc, argv, 
+-			  "s:e:x:y:v:w:h:iu:l:rb:oc:t:f:a:zgjFYAMXL:S:RB:O:U:",
++			  "s:e:x:y:v:w:h:iu:l:rb:oc:t:f:a:zgjFYNAMX:L:S:RB:O:U:",
+ 			  long_options, &option_index);
+ 
+ 	if (opt == EOF)
+Index: src/rrd_tool.c
+--- src/rrd_tool.c.orig	2004-04-06 23:38:15.000000000 +0200
++++ src/rrd_tool.c	2004-05-13 10:17:49.000000000 +0200
+@@ -340,12 +340,12 @@
+ 	    datai=data;
+ 	    printf("          ");
+ 	    for (i = 0; i<ds_cnt;i++)
+-	        printf(" %20s",ds_namv[i]);
++	        printf(" %20s ",ds_namv[i]);
+ 	    printf ("\n\n");
+ 	    for (i = start; i <= end; i += step){
+-	        printf("%10lu:", i);
++	        printf("%10lu: ", i);
+ 	        for (ii = 0; ii < ds_cnt; ii++)
+-		    printf(" %0.10e", *(datai++));
++		    printf(" %0.10e ", *(datai++));
+ 	        printf("\n");
+ 	    }
+ 	    for (i=0;i<ds_cnt;i++)

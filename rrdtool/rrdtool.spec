@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.0.48
-Release:      20040429
+Release:      20040513
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
