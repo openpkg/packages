@@ -38,10 +38,10 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20030113
+Release:      20030115
 
 #   package options
-%option       with_x11  %{l_test -p x11}
+%option       with_x11  no
 
 #   list of sources
 Source0:      ftp://sunsite.informatik.rwth-aachen.de/pub/comp/tex/teTeX/1.0/distrib/sources/teTeX-src-%{V_src}.tar.gz
