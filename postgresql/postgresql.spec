@@ -26,7 +26,7 @@
 #   package versions
 %define       V_postgresql      7.3.2
 %define       V_libpqpp         4.0
-%define       V_libpqxx         1.4.5
+%define       V_libpqxx         1.5.0
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        7.2.5
 
@@ -40,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030227
+Release:      20030301
 
 #   package options
 %option       with_cxx      no
