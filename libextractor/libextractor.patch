@@ -1,6 +1,6 @@
 Index: src/main/Makefile.in
---- src/main/Makefile.in.orig	2004-10-18 01:22:14 +0200
-+++ src/main/Makefile.in	2004-10-18 09:34:31 +0200
+--- src/main/Makefile.in.orig	2004-11-13 19:25:52 +0100
++++ src/main/Makefile.in	2004-11-16 10:51:42 +0100
 @@ -68,6 +68,7 @@
  	getopt1.$(OBJEXT)
  extract_OBJECTS = $(am_extract_OBJECTS)
@@ -9,9 +9,29 @@ Index: src/main/Makefile.in
  DEFAULT_INCLUDES = -I. -I$(srcdir) -I$(top_builddir)/src/include
  depcomp = $(SHELL) $(top_srcdir)/depcomp
  am__depfiles_maybe = depfiles
+Index: src/plugins/ole2/Makefile.in
+--- src/plugins/ole2/Makefile.in.orig	2004-11-13 19:25:54 +0100
++++ src/plugins/ole2/Makefile.in	2004-11-16 10:52:57 +0100
+@@ -225,14 +225,14 @@
+   libextractor_ole2.la
+ 
+ AM_CFLAGS = $(GLIB_CFLAGS)
+-@MINGW_TRUE@WINFLAGS = -lgobject-2.0 $(GLIB_LIBS)
++@MINGW_TRUE@WINFLAGS = -lgobject2 $(GLIB_LIBS)
+ libextractor_ole2_la_LIBADD = \
+   $(LIBADD) $(WINFLAGS) \
+   $(top_builddir)/src/main/libextractor.la
+ 
+ # Ok, linking this one is complicated, see Mantis #787.
+ libextractor_ole2_la_LDFLAGS = \
+-  -Wl,-Bstatic -Wl,-lgobject-2.0 -Wl,-lglib-2.0 -Wl,-Bdynamic \
++  -Wl,-Bstatic -Wl,-lgobject2 -Wl,-lglib2 -Wl,-Bdynamic \
+   -Wl,-Bsymbolic -avoid-version -module
+ 
+ # Note that we're NOT using PLUGINFLAGS here to avoid -export-dynamic!
 Index: src/plugins/printable/Makefile.in
---- src/plugins/printable/Makefile.in.orig	2004-10-18 01:22:16 +0200
-+++ src/plugins/printable/Makefile.in	2004-10-18 09:34:31 +0200
+--- src/plugins/printable/Makefile.in.orig	2004-11-13 19:25:55 +0100
++++ src/plugins/printable/Makefile.in	2004-11-16 10:51:42 +0100
 @@ -444,7 +444,7 @@
  	done
  dictionary-builder$(EXEEXT): $(dictionary_builder_OBJECTS) $(dictionary_builder_DEPENDENCIES) 
@@ -21,15 +41,3 @@ Index: src/plugins/printable/Makefile.in
  
  mostlyclean-compile:
  	-rm -f *.$(OBJEXT)
-Index: src/plugins/ole2/Makefile.in
---- src/plugins/ole2/Makefile.in.orig	2004-10-18 01:22:15 +0200
-+++ src/plugins/ole2/Makefile.in	2004-10-18 09:42:24 +0200
-@@ -226,7 +226,7 @@
- 
- AM_CFLAGS = $(GLIB_CFLAGS)
- libextractor_ole2_la_LIBADD = \
--  $(GLIB_LIBS) @EXT_LIB_PATH@ $(LIBADD) @EXT_LIBS@ -lgobject-2.0 \
-+  $(GLIB_LIBS) @EXT_LIB_PATH@ $(LIBADD) @EXT_LIBS@ -lgobject2 \
-   $(top_builddir)/src/main/libextractor.la
- 
- libextractor_ole2_la_LDFLAGS = \

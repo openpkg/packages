@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.3.10
-Release:      20041024
+Version:      0.3.11
+Release:      20041116
 
 #   list of sources
 Source0:      http://ovmj.org/libextractor/download/libextractor-%{version}.tar.gz
