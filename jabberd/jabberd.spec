@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}%{V_minor}
-Release:      20041011
+Release:      20041013
 
 #   package options
 %option       with_mysql  no
@@ -119,6 +119,7 @@ AutoReqProv:  no
         --enable-idn \
         --enable-fs \
         --enable-db \
+        --enable-pipe \
 %if "%{with_mysql}" == "yes"
         --enable-mysql \
 %else
