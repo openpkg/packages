@@ -38,7 +38,8 @@ Release:      20030818
 #   package options
 %option       with_fsl      yes
 %option       with_perl     no
-%option       with_host_mib no
+%option       with_mib_host no
+%option       with_mib_smux no
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
@@ -112,6 +113,15 @@ AutoReqProv:  no
       echo "ac_cv_lib_db_3_0_db_create=no"
     ) >config.cache
 
+    #   determine additional MIBs to include
+    mibs=""
+%if "%{with_mib_host}" == "yes"
+    mibs="$mibs host"
+%endif
+%if "%{with_mib_smux}" == "yes"
+    mibs="$mibs smux"
+%endif
+
     #   configure package
     ./configure \
         --cache-file=./config.cache \
@@ -124,8 +134,8 @@ AutoReqProv:  no
         --with-openssl=%{l_prefix} \
         --enable-silent-libtool \
         --disable-shared \
-%if "%{with_host_mib}" == "yes"
-        --with-mib-modules="host" \
+%if "%{with_mib_host}" == "yes" || "%{with_mib_smux}" == "yes"
+        --with-mib-modules="$mibs" \
 %endif
 %if "%{with_perl}" == "yes"
         --with-perl-modules \
