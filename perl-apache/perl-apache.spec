@@ -47,8 +47,13 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030125
-Release:      20030125
+Version:      20030131
+Release:      20030131
+
+#   package options
+#   FIMXE: alternative *brain-dead* behavior in Apache-AuthCookie's login
+#          sub-routine. This options is only provided as a temporary fix!
+%option       with_authcookie_alt   no
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Apache/Apache-AuthCookie-%{V_apache_authcookie}.tar.gz
@@ -64,6 +69,7 @@ Source9:      http://www.cpan.org/modules/by-module/Apache/Apache-Session-Lazy-%
 Source10:     http://www.cpan.org/modules/by-module/Apache/Apache-Session-SQLite-%{V_apache_session_sqlite}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/Apache/Apache-Session-SharedMem-%{V_apache_session_sharedmem}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/Apache/Apache-TempFile-%{V_apache_tempfile}.tar.gz
+Patch0:       Apache-AuthCookie.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -103,6 +109,9 @@ AutoReqProv:  no
     %setup10 -q -T -D -a 10
     %setup11 -q -T -D -a 11
     %setup12 -q -T -D -a 12
+%if "%{with_authcookie_alt}" == "yes"
+    %patch0 -p0
+%endif
 
 %build
 
