@@ -234,7 +234,14 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/info.1
 
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/share/texmf/dvips/config/config.ps' \
+        '%config %{l_prefix}/share/texmf/metafont/misc/modes.mf' \
+        '%config %{l_prefix}/share/texmf/pdftex/config/pdftex.cfg' \
+        '%config %{l_prefix}/share/texmf/web2c/mf.base' \
+        '%config %{l_prefix}/share/texmf/web2c/mktex.cnf' \
+        '%config %{l_prefix}/share/texmf/xdvi/XDvi'
 
 %files -f files
 
