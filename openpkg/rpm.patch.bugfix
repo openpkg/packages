@@ -109,3 +109,19 @@ Index: rpmio/macro.c
  			break;
  		default:
  			break;
++---------------------------------------------------------------------------
+| Make sure that spawned childs (%xxxx scripts) do not have
+| a *copy* of the STDOUT filedescriptor of the RPM caller open.
++---------------------------------------------------------------------------
+--- lib/uninstall.c.orig	Mon Jan 22 16:59:13 2001
++++ lib/uninstall.c	Tue Jul 29 10:16:33 2003
+@@ -389,6 +389,9 @@
+ 		Fclose (ts->scriptFd);
+ 	    }
+ 	}
++        else {
++            Fclose(out);
++        }
+ 
+ 	{   const char *ipath = rpmExpand("PATH=%{_install_script_path}", NULL);
+ 	    const char *path = SCRIPT_PATH;

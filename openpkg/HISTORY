@@ -2,6 +2,7 @@
 2003
 ====
 
+20030729 fixed nasty filedescriptor leakage in RPM on script execution
 20030728 upgraded to cURL 7.10.6
 20030728 rc: stop processing 'start' and 'restart' scripts if .rpmsave files exists
 20030727 rc: do not export TMPDIR at all, it causes problems for applications once the directory is gone
