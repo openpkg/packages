@@ -38,8 +38,10 @@
 %define       V_xml_rss              0.97
 %define       V_html_tagset          3.03
 %define       V_html_parser          3.26
-%define       V_soap_lite            0.55
 %define       V_rpc_xml              0.44
+%define       V_soap_lite            0.55
+%define       V_soap_lite_smartproxy 0.11
+%define       V_soap_payload         1.02
 
 #   package information
 Name:         perl-xml
@@ -50,8 +52,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020918
-Release:      20020918
+Version:      20020928
+Release:      20020928
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/XML/XML-Parser-%{V_xml_parser}.tar.gz
@@ -67,9 +69,11 @@ Source9:      http://www.cpan.org/modules/by-module/XML/XML-RSS-%{V_xml_rss}.tar
 Source10:     http://www.cpan.org/modules/by-module/HTML/HTML-Tagset-%{V_html_tagset}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/HTML/HTML-Parser-%{V_html_parser}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-%{V_xml_libxml}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/XML/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
+Source13:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
+Source14:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
+Source15:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
+Source16:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-%{V_xml_libxml}.tar.gz
+Source17:     http://www.cpan.org/modules/by-module/XML/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -95,8 +99,10 @@ AutoReqProv:  no
     - XML::RSS (%{V_xml_rss})
     - HTML::Tagset (%{V_html_tagset})
     - HTML::Parser (%{V_html_parser})
-    - SOAP::Lite (%{V_soap_lite})
     - RPC::XML (%{V_rpc_xml})
+    - SOAP::Lite (%{V_soap_lite})
+    - SOAP::Lite::SmartProxy (%{V_soap_lite_smartproxy})
+    - SOAP::payload (%{V_soap_payload})
 
 %prep
     %setup0  -q -c -n %{name}-%{version}
@@ -115,6 +121,8 @@ AutoReqProv:  no
     %setup13 -q -T -D -a 13
     %setup14 -q -T -D -a 14
     %setup15 -q -T -D -a 15
+    %setup16 -q -T -D -a 16
+    %setup17 -q -T -D -a 17
 
 %build
 
@@ -146,8 +154,9 @@ AutoReqProv:  no
 
     #   build standard modules
     for mod in \
-        %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4}  %{SOURCE5}  %{SOURCE6} \
-        %{SOURCE7} %{SOURCE8} %{SOURCE9} %{SOURCE10} %{SOURCE11} %{SOURCE12} %{SOURCE13} \
+        %{SOURCE1}  %{SOURCE2}  %{SOURCE3} %{SOURCE4}  %{SOURCE5}  %{SOURCE6} \
+        %{SOURCE7}  %{SOURCE8}  %{SOURCE9} %{SOURCE10} %{SOURCE11} %{SOURCE12} \
+        %{SOURCE13} %{SOURCE14} %{SOURCE15} \
     ; do
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
@@ -176,7 +185,6 @@ AutoReqProv:  no
           PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl </dev/null
       %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl all
       %{l_make} %{l_mflags} PERL=$perl FULLPERL=$perl install
-    
     )
 
     #   clean up
