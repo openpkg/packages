@@ -54,6 +54,7 @@ AutoReqProv:  no
 
 %track
     prog pgadmin = {
+        comment   = "ms: 1.2.0 configure stops, announcing missing 'stc package'"
         version   = %{version}
         url       = ftp://ftp.de.postgresql.org/mirror/postgresql/pgadmin3/release/
         regex     = v(__VER__)
