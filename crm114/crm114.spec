@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist 20040816
-%define       V_opkg 20040816
+%define       V_dist 20040820
+%define       V_opkg 20040820
 %define       V_name BlameClockworkOrange
 
 #   package information
@@ -39,11 +39,10 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040817
+Release:      20040820
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.%{V_name}.src.tar.gz
-Patch0:       crm114.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,7 +71,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n crm114-%{V_dist}.%{V_name}.src
-    %patch -p0
 
 %build
     %{l_shtool} subst \
