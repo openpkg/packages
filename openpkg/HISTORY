@@ -2,6 +2,7 @@
 2004
 ====
 
+20040213 upgraded to OSSP uuid 0.9.7
 20040212 added support to RPM's %patch macro for passing through patch(1) "-d" option
 20040212 upgraded to the latest GNU shtool 2.0b0 snapshot version
 20040211 upgraded to OSSP uuid 0.9.6
