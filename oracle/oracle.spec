@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Meta
 License:      PD
-Version:      20030210
-Release:      20030210
+Version:      20030408
+Release:      20030408
 
 #   package options
 %option       with_oracle_owner   none
@@ -226,7 +226,7 @@ Provides:     ORACLE
 
     #   install rc file
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e "s;@l_oracle_owner@;${l_oracle_owner};g" \
