@@ -6,7 +6,7 @@
 %config
     j2se_enable="yes"
     j2se_home="@l_prefix@/libexec/j2se"
-    # generic variables for JDK/JRE packages
+    #   generic variables for JDK/JRE packages
     jre_home=$j2se_home
     jdk_home=$j2se_home
     java_home=$j2se_home
