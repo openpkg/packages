@@ -6,7 +6,6 @@
 %config
     #   public (user-adjustable) options
     lmtp2nntp_enable="yes"
-
     lmtp2nntp_log_level="info"
     lmtp2nntp_log_prolog="true"
     lmtp2nntp_log_epilog="true"
@@ -52,7 +51,7 @@
         -n ${lmtp2nntp_log_numfiles} -s ${lmtp2nntp_log_minsize} -d \
         -z ${lmtp2nntp_log_complevel} -o @l_musr@ -o @l_mgrp@ -m 644 \
         -P "$lmtp2nntp_log_prolog" -E "$lmtp2nntp_log_epilog" \
-        $lmtp2nntp_logfile
+        @l_prefix@/var/lmtp2nntp/lmtp2nntp.log
     if [ ".`cat $hintfile`" = ".epilog" ]; then
         $cmd_stop
         sleep 1
