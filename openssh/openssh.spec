@@ -26,7 +26,7 @@
 #   package versions
 %define       V_base        3.9
 %define       V_portable    p1
-%define       V_watchdog    3.8p1
+%define       V_watchdog    3.9p1
 %define       V_ldap_base   3.7.1p2
 %define       V_ldap_vers1  v2.01
 %define       V_ldap_vers2  v201
@@ -42,7 +42,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20040830
+Release:      20040912
 
 #   package options
 %option       with_fsl          yes
