@@ -362,12 +362,12 @@ AutoReqProv:  no
 %post
     if [ $1 -eq 1 ]; then
         #   activate in MTA configuration
-        aliases_file=`%{l_prefix}/etc/rc --query MTA_aliases_file`
-        aliases_update=`%{l_prefix}/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
+        aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
-            ( echo "rt:         \"|%{l_prefix}/bin/rt-mailgate --action correspond --queue general --url http://127.0.0.1:8380/\""
-              echo "rt-comment: \"|%{l_prefix}/bin/rt-mailgate --action comment    --queue general --url http://127.0.0.1:8380/\""
-            ) | %{l_rpmtool} config -a -i "%{l_prefix}:rt" $aliases_file
+            ( echo "rt:         \"|$RPM_INSTALL_PREFIX/bin/rt-mailgate --action correspond --queue general --url http://127.0.0.1:8380/\""
+              echo "rt-comment: \"|$RPM_INSTALL_PREFIX/bin/rt-mailgate --action comment    --queue general --url http://127.0.0.1:8380/\""
+            ) | %{l_rpmtool} config -a -i "$RPM_INSTALL_PREFIX:rt" $aliases_file
         fi
         if [ ".$aliases_update" != . ]; then
             eval $aliases_update
@@ -395,10 +395,10 @@ AutoReqProv:  no
         $RPM_INSTALL_PREFIX/etc/rc rt stop
 
         #   deactivate in MTA configuration
-        aliases_file=`%{l_prefix}/etc/rc --query MTA_aliases_file`
-        aliases_update=`%{l_prefix}/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
+        aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
-            %{l_rpmtool} config -r -i "%{l_prefix}:rt" $aliases_file
+            %{l_rpmtool} config -r -i "$RPM_INSTALL_PREFIX:rt" $aliases_file
         fi
         if [ ".$aliases_update" != . ]; then
             eval $aliases_update

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      LGPL
 Version:      2.0.2
-Release:      20030612
+Release:      20030721
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
@@ -167,7 +167,7 @@ AutoReqProv:  no
         ( echo "Hint: This Bochs package has a FreeDOS image pre-installed"
           echo "In order to run it as a regular user, you either have to"
           echo "change the permissions and/or the ownership of the image file"
-          echo "%{l_prefix}/share/bochs/img/freedos.img manually."
+          echo "$RPM_INSTALL_PREFIX/share/bochs/img/freedos.img manually."
         ) | %{l_rpmtool} msg -b -t notice
     fi
 

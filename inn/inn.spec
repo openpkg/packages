@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
 Version:      2.4.0
-Release:      20030719
+Release:      20030721
 
 #   package options
 %option       with_fsl  yes
@@ -243,6 +243,6 @@ AutoReqProv:  no
 %post
     if [ $1 -eq 1 ]; then
         #   create history db as restricted user
-        su - %{l_rusr} -c "%{l_prefix}/libexec/inn/makedbz -i -o"
+        su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/libexec/inn/makedbz -i -o"
     fi
 

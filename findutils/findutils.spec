@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      4.1.20
-Release:      20030719
+Release:      20030721
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
@@ -88,5 +88,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %preun
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/var/findutils/locatedb >/dev/null 2>&1 || true
+    if [ $1 -eq 0 ]; then
+        rm -f $RPM_INSTALL_PREFIX/var/findutils/locatedb >/dev/null 2>&1 || true
+    fi
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      LPPL
 Version:      20030119
-Release:      20030717
+Release:      20030721
 
 #   list of sources
 Source0:      http://www.cis.ohio-state.edu/~gurari/TeX4ht/ufiles.zip
@@ -139,12 +139,6 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
-    echo "Running mktexlsr to rebuild teTeX ls-R database..." |\
-        %{l_rpmtool} msg -t notice
-    %{l_prefix}/bin/mktexlsr 2>&1 >/dev/null || true
-
-%postun
-    echo "Running mktexlsr to rebuild teTeX ls-R database..." |\
-        %{l_rpmtool} msg -t notice
-    %{l_prefix}/bin/mktexlsr 2>&1 >/dev/null || true
+    echo "Running mktexlsr to rebuild teTeX ls-R database..." | %{l_rpmtool} msg -t notice
+    $RPM_INSTALL_PREFIX/bin/mktexlsr 2>&1 >/dev/null || true
 

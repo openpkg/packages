@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030704
+Release:      20030721
 
 #   list of sources
 Source0:      http://saftsack.fs.uni-bayreuth.de/~latex2ht/current/latex2html-%{V_dist}.tar.gz
@@ -105,12 +105,11 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
-    echo "Running mktexlsr to rebuild teTeX ls-R database..." |\
-        %{l_rpmtool} msg -t notice
-    %{l_prefix}/bin/mktexlsr
+    echo "Running mktexlsr to rebuild teTeX ls-R database..." | %{l_rpmtool} msg -t notice
+    $RPM_INSTALL_PREFIX/bin/mktexlsr
 
-%postun
-    echo "Running mktexlsr to rebuild teTeX ls-R database..." |\
-        %{l_rpmtool} msg -t notice
-    %{l_prefix}/bin/mktexlsr
+%preun
+    if [ $1 -eq 0 ]; then
+        rm -f $RPM_INSTALL_PREFIX/share/texmf/ls-R >/dev/null 2>&1 || true
+    fi
 

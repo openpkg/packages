@@ -160,5 +160,5 @@ AutoReqProv:  no
 
 %post
     #   update database
-    %{l_prefix}/sbin/nsdc rebuild
+    $RPM_INSTALL_PREFIX/sbin/nsdc rebuild
 

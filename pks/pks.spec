@@ -154,22 +154,22 @@ AutoReqProv:  no
 %post
     if [ $1 -eq 1 ]; then
         #   create initial database
-        su - %{l_rusr} -c "%{l_prefix}/bin/pksclient \
-            %{l_prefix}/var/pks/db create" >/dev/null 2>&1
-        su - %{l_rusr} -c "%{l_prefix}/bin/pksclient \
-            %{l_prefix}/var/pks/db add %{l_prefix}/etc/openpkg/openpkg.pgp" >/dev/null 2>&1
+        su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/bin/pksclient \
+            $RPM_INSTALL_PREFIX/var/pks/db create" >/dev/null 2>&1
+        su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/bin/pksclient \
+            $RPM_INSTALL_PREFIX/var/pks/db add $RPM_INSTALL_PREFIX/etc/openpkg/openpkg.pgp" >/dev/null 2>&1
 
         #   activate in MTA configuration
-        aliases_file=`%{l_prefix}/etc/rc --query MTA_aliases_file`
-        aliases_update=`%{l_prefix}/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
+        aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             ( echo "pks:             pks-request"
-              echo "pks-request:     \"|%{l_prefix}/bin/pks-mail %{l_prefix}/etc/pks/pksd.conf\""
+              echo "pks-request:     \"|$RPM_INSTALL_PREFIX/bin/pks-mail $RPM_INSTALL_PREFIX/etc/pks/pksd.conf\""
               echo "pks-daemon:      MAILER-DAEMON"
               echo "pks-admin:       postmaster"
               echo "pgp-public-keys: pks-request"
               echo "pgp:             pks-request"
-            ) | %{l_rpmtool} config -a -i "%{l_prefix}:pks" $aliases_file
+            ) | %{l_rpmtool} config -a -i "$RPM_INSTALL_PREFIX:pks" $aliases_file
         fi
         if [ ".$aliases_update" != . ]; then
             eval $aliases_update
@@ -179,23 +179,23 @@ AutoReqProv:  no
 %preun
     if [ $1 -eq 0 ]; then
         #   stop perhaps still running server
-        %{l_prefix}/etc/rc pks stop >/dev/null 2>&1 || true
+        $RPM_INSTALL_PREFIX/etc/rc pks stop >/dev/null 2>&1 || true
 
         #   deactivate in MTA configuration
-        aliases_file=`%{l_prefix}/etc/rc --query MTA_aliases_file`
-        aliases_update=`%{l_prefix}/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
+        aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
-            %{l_rpmtool} config -r -i "%{l_prefix}:pks" $aliases_file
+            %{l_rpmtool} config -r -i "$RPM_INSTALL_PREFIX:pks" $aliases_file
         fi
         if [ ".$aliases_update" != . ]; then
             eval $aliases_update
         fi
 
         #   remove generated files
-        rm -f %{l_prefix}/var/pks/pksd.ctl >/dev/null 2>&1 || true
-        rm -f %{l_prefix}/var/pks/pksd.log >/dev/null 2>&1 || true
-        rm -f %{l_prefix}/var/pks/pks-queue-run.pid >/dev/null 2>&1 || true
-        rm -f %{l_prefix}/var/pks/queue/* >/dev/null 2>&1 || true
-        rm -f %{l_prefix}/var/pks/db/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/pks/pksd.ctl >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/pks/pksd.log >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/pks/pks-queue-run.pid >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/pks/queue/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/pks/db/* >/dev/null 2>&1 || true
     fi
 
