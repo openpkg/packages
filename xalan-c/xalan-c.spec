@@ -23,9 +23,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME mlelstv - does not build with newer xerces-c
+
 #   package version
-%define       V_opkg    1.4
-%define       V_dist    1_4
+%define       V_opkg    1.5
+%define       V_dist    1_5
 
 #   package information
 Name:         xalan-c
@@ -33,11 +35,11 @@ Summary:      XSLT processor
 URL:          http://xml.apache.org/xalan-c/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030408
+Release:      20030602
 
 #   package options
 %option       with_threads  no
@@ -49,8 +51,10 @@ Patch0:       xalan-c.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 1.2.0, autoconf, libtool, gcc >= 3.2.2, make, xerces-c >= 2.1.0
+BuildPreReq:  OpenPKG, openpkg >= 1.2.0, autoconf, gcc >= 3.2.2, make
+BuildPreReq:  xerces-c >= 2.1.0, xerces-c::with_cpp_namespace = no
 PreReq:       OpenPKG, openpkg >= 1.2.0, xerces-c >= 2.1.0
+PreReq:       xerces-c::with_cpp_namespace = no
 %if "%{with_threads}" == "yes"
 BuildPreReq:  xerces-c::with_threads = yes
 PreReq:       xerces-c::with_threads = yes
@@ -71,12 +75,13 @@ AutoReqProv:  no
 
 %build
     rm -rf $RPM_BUILD_ROOT
-    ( XALANCROOT=`pwd` ;
+    ( XALANCROOT=`pwd`/c ;
       XERCESCROOT=%{l_prefix} ;
       export XALANCROOT XERCESCROOT ;
       cd c/src ;
       %{l_shtool} subst \
-          -e 's;@l_ar@;%{l_libtool} --mode=link c++ -static -o;' \
+          -e 's;@l_ar@;ar cru;' \
+          -e 's;@l_ranlib@;ranlib;' \
           Makefile.in ;
       pf=LINUX;
       cf="";
