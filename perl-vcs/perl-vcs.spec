@@ -41,11 +41,11 @@ URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040508
+Release:      20040716
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Algorithm/Algorithm-Diff-%{V_algorithm_diff}.tar.gz
