@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      PD
-Version:      20030614
-Release:      20030614
+Version:      20030707
+Release:      20030707
 
 #   list of sources
 Source0:      mkcatalog
@@ -88,3 +88,4 @@ AutoReqProv:  no
         rm -f %{l_prefix}/share/sgml/catalog
         rm -f %{l_prefix}/share/sgml/catalog.xml
     fi
+
