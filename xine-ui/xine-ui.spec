@@ -75,7 +75,7 @@ AutoReqProv:  no
         --with-curses \
         --with-curl-prefix=%{l_prefix} \
         --with-png-prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} CPPFLAGS="%{l_cppflags ncurses}"
 
 %install
     rm -rf $RPM_BUILD_ROOT
