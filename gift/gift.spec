@@ -42,6 +42,7 @@ Release:      20040521
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gift/gift-%{version}.tar.bz2
+Source1:      gift.sh
 Patch0:       gift.patch
 
 #   build information
@@ -81,6 +82,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -101,12 +103,23 @@ AutoReqProv:  no
         --disable-libvorbis \
 %endif
         --disable-shared
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   post-adjust installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   install daemon control script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE gift.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/gift
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/lib/pkgconfig'
