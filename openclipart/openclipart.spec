@@ -25,7 +25,7 @@
 
 #   package information
 Name:         openclipart
-Summary:      Collection of reusable clipart
+Summary:      Collection of Reusable Clipart
 URL:          http://www.openclipart.org/
 Vendor:       The Open Clipart Library Project
 Packager:     The OpenPKG Project
