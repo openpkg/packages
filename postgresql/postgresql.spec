@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_postgresql  7.3
+%define       V_postgresql  7.3.1
 %define       V_libpqxx     4.0
 
 #   package options
@@ -51,7 +51,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20021219
+Release:      20021222
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql}/postgresql-%{V_postgresql}.tar.gz
