@@ -25,7 +25,7 @@
 
 #   versions of individual parts
 %define       V_perl               5.8.4
-%define       V_digest             1.06
+%define       V_digest             1.07
 %define       V_digest_sha1        2.10
 %define       V_digest_sha         4.3.1
 %define       V_digest_md2         2.03
@@ -62,7 +62,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040422
+Release:      20040425
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-%{V_digest}.tar.gz
