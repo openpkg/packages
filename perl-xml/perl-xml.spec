@@ -30,12 +30,14 @@
 %define       V_xml_simple           1.08
 %define       V_xml_namespacesupport 1.08
 %define       V_xml_sax              0.11
+%define       V_xml_sax_base         1.02
 %define       V_xml_xslt             0.40
 %define       V_xml_twig             3.08
 %define       V_xml_xpath            1.12
 %define       V_xml_xpath_simple     0.05
 %define       V_xml_easyobj          1.12
 %define       V_xml_rss              0.97
+%define       V_xml_xupdate_libxml   0.2.3
 %define       V_html_tagset          3.03
 %define       V_html_parser          3.26
 %define       V_rpc_xml              0.44
@@ -63,28 +65,30 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021003
-Release:      20021003
+Version:      20021016
+Release:      20021016
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/XML/XML-Parser-%{V_xml_parser}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/XML/XML-Simple-%{V_xml_simple}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/XML/XML-NamespaceSupport-%{V_xml_namespacesupport}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/XML/XML-SAX-%{V_xml_sax}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/XML/XML-XSLT-%{V_xml_xslt}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/XML/XML-Twig-%{V_xml_twig}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/XML/XML-XPath-%{V_xml_xpath}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/XML/XML-XPath-Simple-%{V_xml_xpath_simple}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/XML/XML-EasyOBJ-%{V_xml_easyobj}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/XML/XML-RSS-%{V_xml_rss}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/HTML/HTML-Tagset-%{V_html_tagset}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/HTML/HTML-Parser-%{V_html_parser}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-%{V_xml_libxml}.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/XML/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/XML/XML-SAX-Base-%{V_xml_sax_base}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/XML/XML-XSLT-%{V_xml_xslt}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/XML/XML-Twig-%{V_xml_twig}.tar.gz
+Source7:      http://www.cpan.org/modules/by-module/XML/XML-XPath-%{V_xml_xpath}.tar.gz
+Source8:      http://www.cpan.org/modules/by-module/XML/XML-XPath-Simple-%{V_xml_xpath_simple}.tar.gz
+Source9:      http://www.cpan.org/modules/by-module/XML/XML-EasyOBJ-%{V_xml_easyobj}.tar.gz
+Source10:     http://www.cpan.org/modules/by-module/XML/XML-RSS-%{V_xml_rss}.tar.gz
+Source11:     http://www.cpan.org/modules/by-module/XML/XML-XUpdate-LibXML-%{V_xml_xupdate_libxml}.tar.gz
+Source12:     http://www.cpan.org/modules/by-module/HTML/HTML-Tagset-%{V_html_tagset}.tar.gz
+Source13:     http://www.cpan.org/modules/by-module/HTML/HTML-Parser-%{V_html_parser}.tar.gz
+Source14:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
+Source15:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
+Source16:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
+Source17:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-%{V_xml_libxml}.tar.gz
+Source19:     http://www.cpan.org/modules/by-module/XML/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -105,6 +109,7 @@ AutoReqProv:  no
     - XML::Parser (%{V_xml_parser})
 %if "%{with_libxml}" == "yes"
     - XML::LibXML (%{V_xml_libxml})
+    - XML::XUpdate::LibXML (%{V_xml_xupdate_libxml})
 %endif
 %if "%{with_libxslt}" == "yes"
     - XML::LibXSLT (%{V_xml_libxslt})
@@ -112,6 +117,7 @@ AutoReqProv:  no
     - XML::Simple (%{V_xml_simple})
     - XML::NamespaceSupport (%{V_xml_namespacesupport})
     - XML::SAX (%{V_xml_sax})
+    - XML::SAX::Base (%{V_xml_sax_base})
     - XML::XSLT (%{V_xml_xslt})
     - XML::Twig (%{V_xml_twig})
     - XML::XPath (%{V_xml_xpath})
@@ -144,6 +150,8 @@ AutoReqProv:  no
     %setup15 -q -T -D -a 15
     %setup16 -q -T -D -a 16
     %setup17 -q -T -D -a 17
+    %setup18 -q -T -D -a 18
+    %setup19 -q -T -D -a 19
 
 %build
 
@@ -175,9 +183,9 @@ AutoReqProv:  no
 
     #   build standard modules
     for mod in \
-        %{SOURCE1}  %{SOURCE2}  %{SOURCE3} %{SOURCE4}  %{SOURCE5}  %{SOURCE6} \
-        %{SOURCE7}  %{SOURCE8}  %{SOURCE9} %{SOURCE10} %{SOURCE11} %{SOURCE12} \
-        %{SOURCE13} %{SOURCE14} %{SOURCE15} \
+        %{SOURCE1}  %{SOURCE2}  %{SOURCE3}  %{SOURCE4}  %{SOURCE5}  %{SOURCE6} \
+        %{SOURCE7}  %{SOURCE8}  %{SOURCE9}  %{SOURCE10} %{SOURCE11} %{SOURCE12} \
+        %{SOURCE13} %{SOURCE14} %{SOURCE15} %{SOURCE16} %{SOURCE17} \
     ; do
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
