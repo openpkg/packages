@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      Open Source
 Version:      1.3.3
-Release:      20040918
+Release:      20041006
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/ctorrent/ctorrent-%{version}.tar.gz
@@ -55,7 +55,6 @@ AutoReqProv:  no
 
 %track
     prog ctorrent = {
-        comment   = "tho: 25.08.04: the 1.3.3 GZIP archive is broken"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/ctorrent/
         regex     = ctorrent-(__VER__)\.tar\.gz
@@ -63,9 +62,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;-lcrypt;-lcrypto;' \
-        configure
 
 %build
     CC="%{l_cc}" \
