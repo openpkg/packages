@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real 3.0.0-pre3
-%define       V_here 3.0.0pre3
+%define       V_real 3.0.0-pre4
+%define       V_here 3.0.0pre4
 %define       V_sdir 3.0.0
 
 #   package information
@@ -39,13 +39,13 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20040723
+Release:      20040806
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://old.spamassassin.org/devel/Mail-SpamAssassin-%{V_real}.tar.gz
+Source0:      http://spamassassin.apache.org/released/Mail-SpamAssassin-%{V_real}.tar.gz
 Source1:      rc.spamassassin
 Source2:      local.cf
 Source3:      fsl.spamassassin
