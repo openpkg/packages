@@ -1,0 +1,16 @@
+##
+##  fsl.drac -- OSSP fsl configuration
+##
+
+ident (dracd)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/drac/drac.log",
+            perm=0644
+        )
+    }
+};
+
