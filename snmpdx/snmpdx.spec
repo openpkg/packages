@@ -34,10 +34,11 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.2.10
-Release:      20040730
+Release:      20040816
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz
+Source1:      rc.snmpdx
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,17 +66,31 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    #   configure program
     ./configure \
         --prefix=%{l_prefix} \
         --with-openpkg=%{l_prefix} \
         --with-snmp=%{l_prefix} \
         --with-perl=%{l_prefix}/bin/perl
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.snmpdx} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/snmpdx/snmpdx.cfg'
 
 %files -f files
 

@@ -14,8 +14,6 @@
 
 %daily -u @l_susr@
     rcService snmpdx enable yes || exit 0
-
-    #   rotate logfile, with foreign 'rc snmp restart'
     shtool rotate -f \
         -n ${snmpdx_log_numfiles} -s ${snmpdx_log_minsize} -d \
         -z ${snmpdx_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
