@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Terminal
 License:      GPL
 Version:      1.2.0
-Release:      20030214
+Release:      20030707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{version}.tar.gz
@@ -42,8 +42,10 @@ Patch0:       rdesktop.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, make, gcc, X11, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20021230, X11, make, gcc
 PreReq:       OpenPKG, openpkg >= 20021230, X11
+BuildPreReq:  openssl
+PreReq:       openssl
 AutoReq:      no
 AutoReqProv:  no
 

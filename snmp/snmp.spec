@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD
 Version:      5.0.8
-Release:      20030704
+Release:      20030707
 
 #   package options
 %option       with_fsl      yes
@@ -48,8 +48,10 @@ Source3:      fsl.snmp
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030428, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20030428
 PreReq:       OpenPKG, openpkg >= 20030428
+BuildPreReq:  openssl
+PreReq:       openssl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

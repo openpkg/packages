@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.8
-Release:      20030704
+Release:      20030707
 
 #   package options
 %option       with_mysql  no
@@ -57,10 +57,13 @@ Patch0:       proftpd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, ncurses, getopt, make
-PreReq:       OpenPKG, openpkg >= 20030103, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make
+PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  ncurses, getopt
+PreReq:       ncurses, getopt
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
+PreReq:       mysql
 %endif
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
@@ -68,10 +71,11 @@ PreReq:       PAM
 %endif
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql, openssl
+PreReq:       postgresql, openssl
 %endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl
-PreReq:       openldap
+PreReq:       openldap, openssl
 %endif
 AutoReq:      no
 AutoReqProv:  no

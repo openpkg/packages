@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      2.6.3
-Release:      20030312
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.mysunrise.ch/users/bhaak/vilistextum/vilistextum-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://www.mysunrise.ch/users/bhaak/vilistextum/vilistextum-%{vers
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libiconv, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  libiconv
+PreReq:       libiconv
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      MPL 1.1
 Version:      0.98
-Release:      20030409
+Release:      20030707
 
 #   list of sources
 Source0:      http://download-2.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://download-2.gingerall.cz/download/sablot/Sablot-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, expat, gcc, make, perl, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc, make, perl, perl-xml
 PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  expat
+PreReq:       expat
 AutoReq:      no
 AutoReqProv:  no
 

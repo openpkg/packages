@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      0.2.12
-Release:      20030702
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://ftp.ibr.cs.tu-bs.de/pub/local/scli/scli-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      ftp://ftp.ibr.cs.tu-bs.de/pub/local/scli/scli-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, ncurses, glib, libxml, readline, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
+PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  ncurses, glib, libxml, readline
+PreReq:       ncurses, glib, libxml, readline
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      OSI
 Version:      0.9.1
-Release:      20030114
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://ftp.codefactory.se/pub/RoadRunner/source/roadrunner/roadrunner-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      ftp://ftp.codefactory.se/pub/RoadRunner/source/roadrunner/roadrunn
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, glib2, libxml, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20020206
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  glib2, libxml, libiconv
+PreReq:       glib2, libxml, libiconv
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      1.2.8
-Release:      20030307
+Release:      20030707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/vnc-tight/tightvnc-%{version}_unixsrc.tar.bz2
@@ -41,8 +41,10 @@ Source0:      http://osdn.dl.sourceforge.net/vnc-tight/tightvnc-%{version}_unixs
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, zlib, jpeg
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make
 PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  zlib, jpeg
+PreReq:       zlib, jpeg
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      GPL
 Version:      1998
-Release:      20030114
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.joerg-pommnitz.de/TrueType/ttmkfdir.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://www.joerg-pommnitz.de/TrueType/ttmkfdir.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, freetype1
+BuildPreReq:  OpenPKG, openpkg >= 20020206
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  freetype1
+PreReq:       freetype1
 AutoReq:      no
 AutoReqProv:  no
 

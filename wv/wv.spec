@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
 Version:      0.7.6
-Release:      20030704
+Release:      20030707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, make, gcc, zlib, png, libwmf, imagemagick, glib, libxml, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, make, gcc
 PreReq:       OpenPKG, openpkg >= 20020206, tetex
+BuildPreReq:  imagemagick, zlib, png, libwmf, glib, libxml, libiconv
+PreReq:       imagemagick, zlib, png, libwmf, glib, libxml, libiconv
 AutoReq:      no
 AutoReqProv:  no
 

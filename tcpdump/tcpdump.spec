@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      3.7.2
-Release:      20030304
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libpcap, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20020206
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  libpcap, openssl
+PreReq:       libpcap, openssl
 AutoReq:      no
 AutoReqProv:  no
 

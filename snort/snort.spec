@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      2.0.0
-Release:      20030704
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.snort.org/dl/snort-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://www.snort.org/dl/snort-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libpcap, libnet
+BuildPreReq:  OpenPKG, openpkg >= 20030103
 PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  libpcap, libnet
+PreReq:       libpcap, libnet
 AutoReq:      no
 AutoReqProv:  no
 

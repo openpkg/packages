@@ -40,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030701
+Release:      20030707
 
 #   package options
 %option       with_cxx      no
@@ -61,8 +61,10 @@ Patch0:       postgresql.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, readline, flex, bison, zlib, openssl, getopt
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, flex, bison
 PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  readline, zlib, openssl, getopt
+PreReq:       readline, zlib, openssl, getopt
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl, perl-openpkg

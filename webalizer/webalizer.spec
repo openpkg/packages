@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      GPL
 Version:      %{V_here}
-Release:      20030603
+Release:      20030707
 
 #   package options
 %option       with_dns       no
@@ -48,8 +48,10 @@ Source0:      ftp://ftp.mrunix.net/pub/webalizer/webalizer-%{V_real}-src.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gd, png, zlib, db >= 4.1.24
+BuildPreReq:  OpenPKG, openpkg >= 20020206
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  gd, png, zlib, db >= 4.1.24
+PreReq:       gd, png, zlib, db >= 4.1.24
 AutoReq:      no
 AutoReqProv:  no
 
