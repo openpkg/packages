@@ -36,6 +36,7 @@ Host *
     EscapeChar                         ~
     ForwardAgent                       yes
     ForwardX11                         no
+    ForwardX11Trusted                  no
     GatewayPorts                       no
     KeepAlive                          no
     LogLevel                           INFO
