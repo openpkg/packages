@@ -23,9 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_pkg   20020317
-%define       V_ksh   2002-03-17
-%define       V_init  2002-03-17
+%define       V_pkg   20020614
+%define       V_ksh   2002-06-14
+%define       V_init  2002-06-14
 
 #   package information
 Name:         ksh
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EXP]
 Group:        Shell
 License:      AT&T
 Version:      %{V_pkg}
-Release:      20020416
+Release:      20020614
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
