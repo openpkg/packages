@@ -2,6 +2,7 @@
 2004
 ====
 
+20040409 worked-off <prefix>/bin/openpkg frontend in order to provide better tool chain processing
 20040408 fixed internal OPENPKG_TOOLS variable processing in <prefix>/bin/openpkg frontend
 20040408 added workaround to BeeCrypt build to make sure /dev/audio and /dev/dsp are not used
 20040407 upgraded to GNU shtool 2.0b2
