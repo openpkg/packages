@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
-Version:      1.3.99a
-Release:      20030310
+Version:      1.3.100
+Release:      20030517
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.gz
@@ -69,7 +69,8 @@ AutoReqProv:  no
     LIBS="-lldap -llber -lssl -lcrypto $libs" \
     ./configure \
         --prefix=%{l_prefix} \
-        --sysconfdir=%{l_prefix}/etc/cpu
+        --sysconfdir=%{l_prefix}/etc/cpu \
+        --disable-shared
     %{l_make} %{l_mflags}
 
 %install
