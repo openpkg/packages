@@ -83,7 +83,7 @@ Source2:      http://perl.apache.org/dist/mod_perl-%{V_mod_perl}.tar.gz
 # %endif
 # %if "%{mod_php}" == "yes"
 Source3:      http://www.php.net/distributions/php-%{V_mod_php}.tar.gz
-Patch0:       ftp://ftp.openpkg.org/DST/php/php-%{V_mod_php}.patch
+Patch0:       php-%{V_mod_php}.patch
 # %endif
 # %if "%{mod_dav}" == "yes"
 Source4:      http://www.webdav.org/mod_dav/mod_dav-%{V_mod_dav}.tar.gz

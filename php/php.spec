@@ -37,7 +37,7 @@ Release:      20011201.0
 
 #   list of sources
 Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
-Patch0:       ftp://ftp.openpkg.org/DST/php-%{version}.patch
+Patch0:       php-%{version}.patch
 
 #   build information
 Prefix:       %{l_prefix}
