@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        FTP
 License:      GPL
-Version:      1.2.4
-Release:      20020529
+Version:      1.2.5
+Release:      20020610
 
 #   list of sources
 Source0:      ftp://ftp.proftpd.net/distrib/source/proftpd-%{version}.tar.bz2
@@ -46,7 +46,6 @@ Source1:      proftpd.conf
 Source2:      proftpd.msg.goaway
 Source3:      proftpd.msg.login
 Source4:      rc.proftpd
-Patch0:       proftpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -80,7 +79,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   make non-standard "rundir" the same as standard "sysconfdir"
@@ -131,7 +129,7 @@ AutoReqProv:  no
 
     #   install more stuff manually
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/share/proftpd
-    %{l_shtool} install -c -m 644 doc/FAQ-config.html \
+    %{l_shtool} install -c -m 644 doc/faq.html \
         $RPM_BUILD_ROOT%{l_prefix}/share/proftpd/faq.html
     %{l_shtool} install -c -m 644 doc/Configuration.html \
         $RPM_BUILD_ROOT%{l_prefix}/share/proftpd/cfg.html
