@@ -68,7 +68,7 @@ Release:      %{V_openpkg}
 #   list of sources
 Source0:      README
 Source1:      openpkg.boot
-Source2:      ftp://ftp.rpm.org/pub/rpm/dist/rpm-%{V_rpm}.x/rpm-%{V_rpm}.tar.gz
+Source2:      ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.0.x/rpm-%{V_rpm}.tar.gz
 Source3:      rpm.patch.bugfix
 Source4:      rpm.patch.feature
 Source5:      rpm.patch.porting
