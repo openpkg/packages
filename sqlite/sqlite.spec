@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_v2  2.8.16
-%define       V_v3  3.1.2
+%define       V_v3  3.1.3
 
 #   package information
 Name:         sqlite
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v2}
-Release:      20050215
+Release:      20050220
 
 #   package options
 %option       with_utf8            no
@@ -96,7 +96,6 @@ AutoReqProv:  no
     %patch -p0 -d sqlite-%{V_v2} -P 0
 %if "%{with_v3}" == "yes"
     %setup -q -D -T -a 1
-    mv sqlite sqlite-%{V_v3}
     %patch -p0 -d sqlite-%{V_v3} -P 1
 %endif
     for v in %{V_v2} \
