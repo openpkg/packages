@@ -46,9 +46,10 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040722
+Release:      20040723
 
 #   package options
+%option       with_dbd_sqlite  yes
 %option       with_dbd_mysql   no
 %option       with_dbd_pgsql   no
 %option       with_dbd_oracle  no
@@ -97,7 +98,7 @@ AutoReqProv:  no
     - SQL::Statement (%{V_sql_statement})
     - DBD::AnyData (%{V_dbd_anydata})
     - DBD::Sprite (%{V_dbd_sprite})
-    - DBD::SQLite (%{V_dbd_sqlite})
+    - DBD::SQLite (%{V_dbd_sqlite}) [%{with_dbd_sqlite}]
     - DBD::mysql (%{V_dbd_mysql}) [%{with_dbd_mysql}]
     - DBD::Pg (%{V_dbd_pgsql}) [%{with_dbd_pgsql}]
     - DBD::Oracle (%{V_dbd_oracle}) [%{with_dbd_oracle}]
@@ -168,18 +169,26 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg prepare
 
     #   build and install individual modules
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE3}  configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE4}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE3} configure build install
+
+%if "%{with_dbd_sqlite}" == "yes"
+    #   build DBD::SQLite
+    ( cd DBD-SQLite-%{V_dbd_sqlite}
+      #   allow it to build with older versions of perl-dbi installed
+      %{l_shtool} subst -s -e '/^eval/,/^}/d' Makefile.PL
+      %{l_prefix}/bin/perl-openpkg configure build install
+    ) || exit $?
+%endif
 
 %if "%{with_dbd_mysql}" == "yes"
     #   build DBD::mysql
     ( cd DBD-mysql-%{V_dbd_mysql}
       #   (determines MySQL header/lib paths via mysql_config in $PATH)
+      %{l_prefix}/bin/perl-openpkg configure build install
     ) || exit $?
-    %{l_prefix}/bin/perl-openpkg -d DBD-mysql-%{V_dbd_mysql} configure build install
 %endif
 
 %if "%{with_dbd_pgsql}" == "yes"
@@ -191,8 +200,8 @@ AutoReqProv:  no
           Makefile.PL
       POSTGRES_HOME=%{l_prefix}
       export POSTGRES_HOME
+      %{l_prefix}/bin/perl-openpkg configure build install
     ) || exit $?
-    %{l_prefix}/bin/perl-openpkg -d DBD-Pg-%{V_dbd_pgsql} configure build install
 %endif
 
 %if "%{with_dbd_oracle}" == "yes"
@@ -224,10 +233,11 @@ AutoReqProv:  no
       ODBCHOME="%{l_prefix}"
       DBROOT=
       export ODBCHOME DBROOT
+      %{l_prefix}/bin/perl-openpkg configure build install
     ) || exit $?
-    %{l_prefix}/bin/perl-openpkg -d DBD-ODBC-%{V_dbd_odbc} configure build install
 %endif
 
+    #   determine installation files
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
