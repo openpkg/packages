@@ -23,17 +23,19 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME mlelstv - JUNK because of neon API changes
+
 #   package information
 Name:         cadaver
 Summary:      Command-Line WebDAV client
 URL:          http://www.webdav.org/cadaver/
 Vendor:       Joe Orton
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Web
 License:      GPL
 Version:      0.21.0
-Release:      20030214
+Release:      20030628
 
 #   list of sources
 Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz
@@ -41,8 +43,10 @@ Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, ncurses, libxml, neon, zlib, openssl, libiconv, readline
-PreReq:       OpenPKG, openpkg >= 20021230, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20021230
+BuildPreReq:  ncurses, libxml, neon, zlib, openssl, libiconv, readline
+PreReq:       OpenPKG, openpkg >= 20021230
+PreReq:       ncurses, libxml, neon, zlib, openssl, libiconv, readline
 AutoReq:      no
 AutoReqProv:  no
 
