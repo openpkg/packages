@@ -74,8 +74,8 @@ Patch0:       perl-net.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030114, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20030114, perl, perl-openpkg
+BuildPreReq:  OpenPKG, openpkg >= 20030114, perl, perl-openpkg, perl-crypto
+PreReq:       OpenPKG, openpkg >= 20030114, perl, perl-openpkg, perl-crypto
 %if "%{with_curl}" == "yes"
 BuildPreReq:  curl
 PreReq:       curl
