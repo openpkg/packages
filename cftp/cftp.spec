@@ -26,7 +26,7 @@
 Name:         cftp
 Summary:      Interactive Full-Screen FTP Client
 URL:          http://ftp.giga.or.at/pub/nih/cftp/
-Vendor:       ?
+Vendor:       D. Baron, T. Klausner
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        FTP
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} 
 
