@@ -34,8 +34,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
-Version:      2.9.0
-Release:      20030707
+Version:      2.9.1
+Release:      20031109
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
