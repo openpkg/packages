@@ -32,12 +32,11 @@ Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 License:      GPL
-Version:      5.1.1
-Release:      20020206
+Version:      5.2
+Release:      20020430
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
-Patch0:       gdb.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +53,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q 
-    %patch -p0 
 
 %build
     CC="%{l_cc}" \
