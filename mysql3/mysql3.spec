@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030801
+Release:      20030804
 
 #   package options
 %option       with_berkeleydb  yes
@@ -111,9 +111,6 @@ Provides:     mysql = %{version}-%{release}
         *-linux*   ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
         *-solaris* ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
     esac
-
-    #   only use system default path
-    unset LD_LIBRARY_PATH || true
 
     #   configure source tree
     CC="%{l_cc}" \
