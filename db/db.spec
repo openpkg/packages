@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_version  4.1.24
-%define       V_revision 8
+%define       V_version  4.1.25
+%define       V_revision 0
 
 #   package information
 Name:         db
@@ -37,18 +37,10 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20021119
+Release:      20021226
 
 #   list of sources
 Source0:      http://www.sleepycat.com/update/snapshot/db-%{V_version}.tar.gz
-Patch0:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.1
-Patch1:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.2
-Patch2:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.3
-Patch3:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.4
-Patch4:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.5
-Patch5:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.6
-Patch6:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.7
-Patch7:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.8
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,14 +63,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n db-%{V_version}
-    %patch0 -p0
-    %patch1 -p0
-    %patch2 -p0
-    %patch3 -p0
-    %patch4 -p0
-    %patch5 -p0
-    %patch6 -p0
-    %patch7 -p0
 
 %build
     cd build_unix
