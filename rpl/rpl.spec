@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      copyrighted freeware
 Version:      1.3.0b3
-Release:      20020206
+Release:      20020531
 
 #   list of sources
 Source0:      http://downloads.laffeycomputer.com/current_builds/rpl-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        $RPM_BUILD_ROOT%{l_prefix}/bin/ \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -s -m 755 \
         bin/rpl $RPM_BUILD_ROOT%{l_prefix}/bin/
