@@ -23,6 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
+#   ms: JUNK because of core dumps on FreeBSD. The real problem might be the
+#       package xine-lib instead, but I'm not sure.
+
 #   package information
 Name:         xine-ui
 Summary:      Media Player User Interface
