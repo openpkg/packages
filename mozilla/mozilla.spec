@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
 Version:      1.5
-Release:      20031017
+Release:      20031107
 
 #   package options
 %option       with_optimize   yes

@@ -94,7 +94,7 @@ for url in "$@"; do
             auto:* )
                 url=`echo "$url" | sed -e 's;^auto:;;'`
                 case "$url" in
-                    http://* | https://* | ftp://* ) ;;
+                    http://* | https://* | ftp://* | file://* ) ;;
                     www.* ) url="http://$url" ;;
                     ftp.* ) url="ftp://$url" ;;
                     *.tar.gz | *.tgz ) url="ftpsearch:$url" ;;
@@ -105,7 +105,7 @@ for url in "$@"; do
                 ;;
         esac
         case "$url" in
-            http://* | https://* | ftp://* )
+            http://* | https://* | ftp://* | file://* )
                 : # URL is already fully qualified
                 ;;
             google:* ) 
