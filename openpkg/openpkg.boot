@@ -452,6 +452,10 @@ files=`cat $spec |\
        sed -e '1,/%files/d' -e '/%clean/,$d' |\
        grep -v '^ *$' | grep -v '%defattr' |\
        sed -e 's;%config *;;' -e 's;%dir *;;' -e 's;%{l_prefix}/;;' -e 's;^ *;;' -e "s;%{V_rpm};${V_rpm};"`
+for dbfile in Basenames Conflictname Group Name Packages Providename \
+    Requirename Triggername; do
+    files="$files RPM/DB/$dbfile"
+done
 ( cd $RPM_BUILD_ROOT$prefix;
   $RPM_BUILD_ROOT$prefix/lib/openpkg/tar --no-recursion -cf - $files) |\
 compress | uuencode openpkg-$v.$t.tar.Z >>$dstdir/openpkg-$v.$t.sh
