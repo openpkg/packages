@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_cflow       2.0
-%define       V_cflow2vcg   0.4
+%define       V_cflow2vcg   0.5
 
 #   package information
 Name:         cflow
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      PD
 Version:      %{V_cflow}
-Release:      20030427
+Release:      20030502
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/devel/lang/c/cflow-%{V_cflow}.tar.gz
