@@ -77,7 +77,7 @@ AutoReqProv:  no
         --with-zlib=%{l_prefix} \
         --with-apache=%{l_prefix}/bin/apache \
         --disable-shared 
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
