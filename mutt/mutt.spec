@@ -173,7 +173,6 @@ Conflicts:    mutt15
         --enable-buffy-size \
         --disable-warnings \
         --disable-iconv \
-        --without-wc-funcs \
         --disable-nls \
         $options
 
