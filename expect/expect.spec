@@ -34,7 +34,7 @@
 
 #   package versions
 %define       V_expect  5.38
-%define       V_tcl     8.4.1
+%define       V_tcl     8.4.2
 
 #   package information
 Name:         expect
@@ -46,7 +46,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_expect}
-Release:      20021023
+Release:      20030304
 
 #   list of sources
 Source0:      http://expect.nist.gov/expect.tar.gz
