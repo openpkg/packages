@@ -44,3 +44,14 @@
  
  void string::error(const char* msg) const
  {
+--- ddd/ddd.C	2003-03-07 14:22:43.210793779 +0100
++++ ddd/ddd.C	2003-03-07 14:21:56.827359051 +0100
+@@ -872,7 +872,7 @@
+ //-----------------------------------------------------------------------------
+ 
+ struct RecentItems {
+-    enum RecentItem { R1, R2, R3, R4, R5, R6, R7, R8, R9 };
++    enum RecentItem { Re1, Re2, Re3, Re4, Re5, Re6, Re7, Re8, Re9 };
+ };
+ 
+ #define RECENT_MENU \
