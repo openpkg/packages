@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_memcached       1.1.11
-%define       V_libmemcache     1.2.2
+%define       V_libmemcache     1.2.3
 %define       V_cache_memcached 1.14
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      1.1.11
-Release:      20050121
+Release:      20050124
 
 #   list of sources
 Source0:      http://www.danga.com/memcached/dist/memcached-%{V_memcached}.tar.gz
