@@ -549,8 +549,10 @@ Provides:     OpenPKG
       export ACLOCAL AUTOMAKE AUTOHEADER MAKEINFO AMTAR
 
       #   cheat GNU Autoconf
-      ( echo 'ac_cv_path_MSGFMT=${ac_cv_path_MSGFMT=no}'
-        echo 'ac_cv_path_GMSGFMT=${ac_cv_path_GMSGFMT=no}'
+      ( echo 'ac_cv_path_MSGFMT=:'
+        echo 'ac_cv_path_GMSGFMT=:'
+        echo 'ac_cv_path_XGETTEXT=:'
+        echo 'ac_cv_path_MSGMERGE=:'
         echo "ac_cv_path_MKDIR='%{l_prefix}/lib/openpkg/shtool mkdir -f -p -m 755'"
         echo "ac_cv_path___MKDIR='%{l_prefix}/lib/openpkg/shtool mkdir -f -p -m 755'"
         echo "ac_cv_path___PYTHON=true"
@@ -570,12 +572,12 @@ Provides:     OpenPKG
       sh ./configure \
           --cache-file=./config.cache \
           --prefix=%{l_prefix} \
-          --disable-shared \
-          --disable-rpath \
           --with-db \
           --with-glob \
           --without-python \
           --without-apidocs \
+          --disable-shared \
+          --disable-rpath \
           --disable-nls
 
       #   build the package
