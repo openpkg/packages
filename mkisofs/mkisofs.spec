@@ -24,7 +24,7 @@
 ##
 
 %define       V_mkisofs  1.15
-%define       V_cdrtools 2.0
+%define       V_cdrtools 2.00.3
 
 #   package information
 Name:         mkisofs
@@ -36,7 +36,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      %{V_mkisofs}
-Release:      20021225
+Release:      20030529
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{V_cdrtools}.tar.gz
