@@ -30,7 +30,7 @@ URL:          http://www.gnu.org/software/gmp/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        Math
+Group:        Algorithm
 License:      LGPL
 Version:      4.1
 Release:      20020524

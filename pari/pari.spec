@@ -33,7 +33,7 @@ URL:          http://www.parigp-home.de/
 Vendor:       Henri Cohen et al
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        Math
+Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
 Release:      20020701
