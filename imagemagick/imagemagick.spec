@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      GPL
-Version:      5.4.0
-Release:      20011201
+Version:      5.4.1
+Release:      20011206
 
 #   list of sources
-Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{version}-5.tar.gz
+Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{version}-1.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
