@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Net
 License:      GPL
 Version:      3.6
-Release:      20011121.0
+Release:      20011124.0
 
 #   list of sources
 Source0:      ftp://ftp.gated.merit.edu/net-research/gated/gated-3-6.tar.gz
@@ -45,7 +45,7 @@ Patch0:       gated-3-6.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, gcc, flex, bison
 PreReq:       OpenPKG, openpkg >= 0.9-20011025.0
 AutoReq:      no
 AutoReqProv:  no
