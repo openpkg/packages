@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      MIT/X11-style
-Version:      1.2.3
-Release:      20050124
+Version:      1.2.4
+Release:      20050129
 
 #   package options
 %option       with_ex  no
