@@ -23,6 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: C++ code broken under GCC 3.4 -- please help out and fix!
+
 #   package information
 Name:         sam2p
 Summary:      Bitmap Image to PDF/PS Conversion
@@ -33,11 +35,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.42
-Release:      20040207
+Version:      0.43
+Release:      20040920
 
 #   list of sources
-Source0:      http://www.inf.bme.hu/~pts/sam2p-%{version}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sam2p/sam2p-%{version}.tar.gz
 Source1:      Makedep
 Patch0:       sam2p.patch
 
@@ -63,15 +65,13 @@ AutoReqProv:  no
 
 %track
     prog sam2p = {
-        disabled
-        comment   = "rse: author does not provide access to versioned distribution files"
         version   = %{version}
-        url       = http://www.inf.bme.hu/~pts/sam2p/
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sam2p/
         regex     = sam2p-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -c
     %patch -p0
 
 %build
