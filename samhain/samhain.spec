@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
-Version:      1.3.5
+Version:      1.4.2
 Release:      20011221
 
 #   list of sources
