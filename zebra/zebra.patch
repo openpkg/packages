@@ -1,5 +1,246 @@
---- ripd/ripd.c
-+++ ripd/ripd.c
+Index: lib/vty.h
+--- lib/vty.h.orig	2002-08-18 16:34:00.000000000 +0200
++++ lib/vty.h	2003-11-13 20:03:55.000000000 +0100
+@@ -128,7 +128,7 @@
+ };
+ 
+ /* Integrated configuration file. */
+-#define INTEGRATE_DEFAULT_CONFIG "Zebra.conf"
++#define INTEGRATE_DEFAULT_CONFIG "zebra.conf.integrate"
+ 
+ /* Small macro to determine newline is newline only or linefeed needed. */
+ #define VTY_NEWLINE  ((vty->type == VTY_TERM) ? "\r\n" : "\n")
+Index: lib/vty.c
+--- lib/vty.c.orig	2003-11-13 20:03:55.000000000 +0100
++++ lib/vty.c	2003-11-13 20:04:59.000000000 +0100
+@@ -1138,13 +1138,16 @@
+       break;
+     case SE: 
+       {
+-	char *buffer = (char *)vty->sb_buffer->head->data;
+-	int length = vty->sb_buffer->length;
++	char *buffer;
++	int length;
+ 
+-	if (buffer == NULL)
++	if (!vty->iac_sb_in_progress)
+ 	  return 0;
+ 
+-	if (!vty->iac_sb_in_progress)
++	buffer = (char *)vty->sb_buffer->head->data;
++	length = vty->sb_buffer->length;
++
++	if (buffer == NULL)
+ 	  return 0;
+ 
+ 	if (buffer[0] == '\0')
+Index: zebra/ioctl.c
+--- zebra/ioctl.c.orig	2001-10-23 10:31:29.000000000 +0200
++++ zebra/ioctl.c	2003-11-13 20:03:55.000000000 +0100
+@@ -349,6 +349,7 @@
+   int ret;
+   struct ifreq ifreq;
+ 
++  bzero(&ifreq, sizeof(struct ifreq));
+   ifreq_set_name (&ifreq, ifp);
+ 
+   ifreq.ifr_flags = ifp->flags;
+@@ -371,6 +372,7 @@
+   int ret;
+   struct ifreq ifreq;
+ 
++  bzero(&ifreq, sizeof(struct ifreq));
+   ifreq_set_name (&ifreq, ifp);
+ 
+   ifreq.ifr_flags = ifp->flags;
+@@ -473,6 +475,9 @@
+   mask.sin6_len = sizeof (struct sockaddr_in6);
+ #endif
+   memcpy (&addreq.ifra_prefixmask, &mask, sizeof (struct sockaddr_in6));
++
++  addreq.ifra_lifetime.ia6t_vltime = 0xffffffff;
++  addreq.ifra_lifetime.ia6t_pltime = 0xffffffff;
+   
+   addreq.ifra_lifetime.ia6t_pltime = ND6_INFINITE_LIFETIME; 
+   addreq.ifra_lifetime.ia6t_vltime = ND6_INFINITE_LIFETIME; 
+Index: zebra/rt_netlink.c
+--- zebra/rt_netlink.c.orig	2002-09-10 11:01:35.000000000 +0200
++++ zebra/rt_netlink.c	2003-11-13 20:04:35.000000000 +0100
+@@ -46,9 +46,8 @@
+   int seq;
+   struct sockaddr_nl snl;
+   char *name;
+-} netlink =	{ -1, 0, {0}, "netlink-listen" },	/* kernel messages */
+-  netlink_cmd = { -1, 0, {0}, "netlink-cmd" },          /* command channel */
+-  netlink_addr = {-1, 0, {0}, "netlink-addr" };		/* address channel */
++} netlink_sock ={ -1, 0, {0}, "netlink-listen" },	/* kernel messages */
++  netlink_cmd = { -1, 0, {0}, "netlink-cmd" };          /* command channel */
+ 
+ struct message nlmsg_str[] =
+ {
+@@ -206,6 +205,13 @@
+ 	  return -1;
+ 	}
+ 
++      /* JF: Ignore messages that aren't from the kernel */
++      if ( snl.nl_pid != 0 )
++        {
++          zlog ( NULL, LOG_ERR, "Ignoring message from pid %u", snl.nl_pid );
++        continue;
++      }
++
+       for (h = (struct nlmsghdr *) buf; NLMSG_OK (h, status); 
+ 	   h = NLMSG_NEXT (h, status))
+ 	{
+@@ -1108,7 +1114,7 @@
+   snl.nl_family = AF_NETLINK;
+ 
+   /* Talk to netlink socket. */
+-  ret = netlink_talk (&req.n, &netlink);
++  ret = netlink_talk (&req.n, &netlink_sock);
+   if (ret < 0)
+     return -1;
+ 
+@@ -1342,7 +1348,7 @@
+   if (family == AF_INET)
+     nl = &netlink_cmd;
+   else
+-    nl = &netlink;
++    nl = &netlink_sock;
+ 
+   /* Talk to netlink socket. */
+   return netlink_talk (&req.n, nl);
+@@ -1456,8 +1462,8 @@
+   int sock;
+ 
+   sock = THREAD_FD (thread);
+-  ret = netlink_parse_info (netlink_information_fetch, &netlink);
+-  thread_add_read (master, kernel_read, NULL, netlink.sock);
++  ret = netlink_parse_info (netlink_information_fetch, &netlink_sock);
++  thread_add_read (master, kernel_read, NULL, netlink_sock.sock);
+ 
+   return 0;
+ }
+@@ -1473,10 +1479,10 @@
+ #ifdef HAVE_IPV6
+   groups |= RTMGRP_IPV6_ROUTE|RTMGRP_IPV6_IFADDR;
+ #endif /* HAVE_IPV6 */
+-  netlink_socket (&netlink, groups);
++  netlink_socket (&netlink_sock, groups);
+   netlink_socket (&netlink_cmd, 0);
+ 
+   /* Register kernel socket. */
+-  if (netlink.sock > 0)
+-    thread_add_read (master, kernel_read, NULL, netlink.sock);
++  if (netlink_sock.sock > 0)
++    thread_add_read (master, kernel_read, NULL, netlink_sock.sock);
+ }
+Index: bgpd/bgp_aspath.c
+--- bgpd/bgp_aspath.c.orig	2002-06-19 10:58:03.000000000 +0200
++++ bgpd/bgp_aspath.c	2003-11-13 20:09:33.000000000 +0100
+@@ -1117,13 +1117,16 @@
+ {
+   unsigned int key = 0;
+   int length;
+-  caddr_t pnt;
++  unsigned short *pnt;
+ 
+-  length = aspath->length;
+-  pnt = aspath->data;
++  length = aspath->length / 2;
++  pnt = (unsigned short *) aspath->data;
+ 
+   while (length)
+-    key += pnt[--length];
++    {
++      key += *pnt++;
++      length--;
++    }
+ 
+   return key;
+ }
+@@ -1143,7 +1146,7 @@
+ void
+ aspath_init ()
+ {
+-  ashash = hash_create (aspath_key_make, aspath_cmp);
++  ashash = hash_create_size (131072, aspath_key_make, aspath_cmp);
+ }
+ 
+ /* return and as path value */
+@@ -1167,7 +1170,7 @@
+ 
+   as = (struct aspath *) backet->data;
+ 
+-  vty_out (vty, "[%p:%d] (%ld) ", backet, backet->key, as->refcnt);
++  vty_out (vty, "[%p:%u] (%ld) ", backet, backet->key, as->refcnt);
+   vty_out (vty, "%s%s", as->str, VTY_NEWLINE);
+ }
+ 
+Index: bgpd/bgp_packet.c
+--- bgpd/bgp_packet.c.orig	2002-08-20 17:31:54.000000000 +0200
++++ bgpd/bgp_packet.c	2003-11-13 20:03:55.000000000 +0100
+@@ -238,7 +238,6 @@
+       bgp_packet_set_size (s);
+       packet = bgp_packet_dup (s);
+       bgp_packet_add (peer, packet);
+-      BGP_WRITE_ON (peer->t_write, bgp_write, peer->fd);
+       stream_reset (s);
+       return packet;
+     }
+Index: bgpd/bgp_route.c
+--- bgpd/bgp_route.c.orig	2002-08-20 17:06:41.000000000 +0200
++++ bgpd/bgp_route.c	2003-11-13 20:03:55.000000000 +0100
+@@ -620,7 +620,10 @@
+   if (transparent || reflect
+       || (CHECK_FLAG (peer->af_flags[afi][safi], PEER_FLAG_NEXTHOP_UNCHANGED)
+ 	  && ((p->family == AF_INET && attr->nexthop.s_addr)
+-	      || (p->family == AF_INET6 && ri->peer != bgp->peer_self))))
++#ifdef HAVE_IPV6
++	      || (p->family == AF_INET6 && ri->peer != bgp->peer_self)
++#endif /* HAVE_IPV6 */
++	      )))
+     {
+       /* NEXT-HOP Unchanged. */
+     }
+@@ -2859,7 +2862,7 @@
+     if ((aggregate = rn->info) != NULL && rn->p.prefixlen < p->prefixlen)
+       {
+ 	bgp_aggregate_delete (bgp, &rn->p, afi, safi, aggregate);
+-	bgp_aggregate_route (bgp, &rn->p, ri, safi, safi, NULL, aggregate);
++	bgp_aggregate_route (bgp, &rn->p, ri, afi, safi, NULL, aggregate);
+       }
+   bgp_unlock_node (child);
+ }
+@@ -2886,7 +2889,7 @@
+     if ((aggregate = rn->info) != NULL && rn->p.prefixlen < p->prefixlen)
+       {
+ 	bgp_aggregate_delete (bgp, &rn->p, afi, safi, aggregate);
+-	bgp_aggregate_route (bgp, &rn->p, NULL, safi, safi, del, aggregate);
++	bgp_aggregate_route (bgp, &rn->p, NULL, afi, safi, del, aggregate);
+       }
+   bgp_unlock_node (child);
+ }
+Index: bgpd/bgpd.c
+--- bgpd/bgpd.c.orig	2002-08-21 05:53:35.000000000 +0200
++++ bgpd/bgpd.c	2003-11-13 20:03:55.000000000 +0100
+@@ -797,6 +797,13 @@
+   type = peer_sort (peer);
+   peer->as = as;
+ 
++  if (bgp_config_check (peer->bgp, BGP_CONFIG_CONFEDERATION)
++      && ! bgp_confederation_peers_check (peer->bgp, as)
++      && peer->bgp->as != as)
++    peer->local_as = peer->bgp->confed_id;
++  else
++    peer->local_as = peer->bgp->as;
++
+   /* Advertisement-interval reset */
+   if (peer_sort (peer) == BGP_PEER_IBGP)
+     peer->v_routeadv = BGP_DEFAULT_IBGP_ROUTEADV;
+Index: ripd/ripd.c
+--- ripd/ripd.c.orig	2002-07-01 02:57:22.000000000 +0200
++++ ripd/ripd.c	2003-11-13 20:03:55.000000000 +0100
 @@ -51,6 +51,10 @@
  
  /* RIP queries. */
@@ -58,174 +299,64 @@
  
    /* Debug related init. */
    rip_debug_init ();
---- zebra/ioctl.c.orig	Tue Oct 23 11:31:29 2001
-+++ zebra/ioctl.c	Fri Oct  4 19:45:04 2002
-@@ -349,6 +349,7 @@
-   int ret;
-   struct ifreq ifreq;
- 
-+  bzero(&ifreq, sizeof(struct ifreq));
-   ifreq_set_name (&ifreq, ifp);
- 
-   ifreq.ifr_flags = ifp->flags;
-@@ -371,6 +372,7 @@
-   int ret;
-   struct ifreq ifreq;
- 
-+  bzero(&ifreq, sizeof(struct ifreq));
-   ifreq_set_name (&ifreq, ifp);
- 
-   ifreq.ifr_flags = ifp->flags;
-@@ -473,6 +475,9 @@
-   mask.sin6_len = sizeof (struct sockaddr_in6);
- #endif
-   memcpy (&addreq.ifra_prefixmask, &mask, sizeof (struct sockaddr_in6));
-+
-+  addreq.ifra_lifetime.ia6t_vltime = 0xffffffff;
-+  addreq.ifra_lifetime.ia6t_pltime = 0xffffffff;
-   
-   addreq.ifra_lifetime.ia6t_pltime = ND6_INFINITE_LIFETIME; 
-   addreq.ifra_lifetime.ia6t_vltime = ND6_INFINITE_LIFETIME; 
---- lib/vty.h.orig	Sun Aug 18 16:34:00 2002
-+++ lib/vty.h	Wed Mar 12 11:10:05 2003
-@@ -128,7 +128,7 @@
- };
- 
- /* Integrated configuration file. */
--#define INTEGRATE_DEFAULT_CONFIG "Zebra.conf"
-+#define INTEGRATE_DEFAULT_CONFIG "zebra.conf.integrate"
- 
- /* Small macro to determine newline is newline only or linefeed needed. */
- #define VTY_NEWLINE  ((vty->type == VTY_TERM) ? "\r\n" : "\n")
-Index: bgpd/bgp_aspath.c
---- bgpd/bgp_aspath.c	19 Jun 2002 09:04:48 -0000	1.63
-+++ bgpd/bgp_aspath.c	23 Oct 2002 09:24:47 -0000	1.64
-@@ -1117,13 +1117,16 @@
- {
-   unsigned int key = 0;
-   int length;
--  caddr_t pnt;
-+  unsigned short *pnt;
- 
--  length = aspath->length;
--  pnt = aspath->data;
-+  length = aspath->length / 2;
-+  pnt = (unsigned short *) aspath->data;
- 
-   while (length)
--    key += pnt[--length];
-+    {
-+      key += *pnt++;
-+      length--;
-+    }
- 
-   return key;
- }
-Index: bgpd/bgp_packet.c
---- bgpd/bgp_packet.c	21 Aug 2002 03:44:34 -0000	1.163
-+++ bgpd/bgp_packet.c	19 Mar 2003 11:11:11 -0000	1.165
-@@ -238,7 +238,6 @@
-       bgp_packet_set_size (s);
-       packet = bgp_packet_dup (s);
-       bgp_packet_add (peer, packet);
--      BGP_WRITE_ON (peer->t_write, bgp_write, peer->fd);
-       stream_reset (s);
-       return packet;
-     }
-Index: bgpd/bgp_route.c
---- bgpd/bgp_route.c	21 Aug 2002 03:44:34 -0000	1.402
-+++ bgpd/bgp_route.c	28 Feb 2003 22:24:45 -0000	1.404
-@@ -620,7 +620,10 @@
-   if (transparent || reflect
-       || (CHECK_FLAG (peer->af_flags[afi][safi], PEER_FLAG_NEXTHOP_UNCHANGED)
- 	  && ((p->family == AF_INET && attr->nexthop.s_addr)
--	      || (p->family == AF_INET6 && ri->peer != bgp->peer_self))))
-+#ifdef HAVE_IPV6
-+	      || (p->family == AF_INET6 && ri->peer != bgp->peer_self)
-+#endif /* HAVE_IPV6 */
-+	      )))
-     {
-       /* NEXT-HOP Unchanged. */
-     }
-@@ -2859,7 +2862,7 @@
-     if ((aggregate = rn->info) != NULL && rn->p.prefixlen < p->prefixlen)
-       {
- 	bgp_aggregate_delete (bgp, &rn->p, afi, safi, aggregate);
--	bgp_aggregate_route (bgp, &rn->p, ri, safi, safi, NULL, aggregate);
-+	bgp_aggregate_route (bgp, &rn->p, ri, afi, safi, NULL, aggregate);
-       }
-   bgp_unlock_node (child);
- }
-@@ -2886,7 +2889,7 @@
-     if ((aggregate = rn->info) != NULL && rn->p.prefixlen < p->prefixlen)
-       {
- 	bgp_aggregate_delete (bgp, &rn->p, afi, safi, aggregate);
--	bgp_aggregate_route (bgp, &rn->p, NULL, safi, safi, del, aggregate);
-+	bgp_aggregate_route (bgp, &rn->p, NULL, afi, safi, del, aggregate);
-       }
-   bgp_unlock_node (child);
- }
-Index: bgpd/bgpd.c
---- bgpd/bgpd.c	18 Aug 2002 14:10:29 -0000	1.342
-+++ bgpd/bgpd.c	6 Feb 2003 15:47:50 -0000	1.345
-@@ -797,6 +797,13 @@
-   type = peer_sort (peer);
-   peer->as = as;
- 
-+  if (bgp_config_check (peer->bgp, BGP_CONFIG_CONFEDERATION)
-+      && ! bgp_confederation_peers_check (peer->bgp, as)
-+      && peer->bgp->as != as)
-+    peer->local_as = peer->bgp->confed_id;
-+  else
-+    peer->local_as = peer->bgp->as;
-+
-   /* Advertisement-interval reset */
-   if (peer_sort (peer) == BGP_PEER_IBGP)
-     peer->v_routeadv = BGP_DEFAULT_IBGP_ROUTEADV;
 Index: ospfd/ospf_packet.c
---- ospfd/ospf_packet.c.orig	Thu Jul  4 05:06:41 2002
-+++ ospfd/ospf_packet.c	Fri Mar 28 00:05:26 2003
-@@ -276,7 +276,7 @@
+--- ospfd/ospf_packet.c.orig	2003-11-13 20:05:23.000000000 +0100
++++ ospfd/ospf_packet.c	2003-11-13 20:05:41.000000000 +0100
+@@ -312,6 +312,7 @@
+   struct md5_ctx ctx;
+   void *ibuf;
+   unsigned long oldputp;
++  u_int32_t t;
+   struct crypt_key *ck;
+   char *auth_key;
  
-   /* check crypto seqnum. */
-   nbr = ospf_nbr_lookup_by_routerid (oi->nbrs, &ospfh->router_id);
--  if (nbr && ntohl(nbr->crypt_seqnum) >= ntohl(ospfh->u.crypt.crypt_seqnum))
-+  if (nbr && ntohl(nbr->crypt_seqnum) > ntohl(ospfh->u.crypt.crypt_seqnum))
-     return 0;
-       
-   /* Generate a digest for the ospf packet - their digest + our digest. */
-
-On systems which do not HAVE_IPV6 or where configure was run with
---disable-ipv6 zebra 0.93b ignores the hostname specified with the -A
-option and only recognizes the port specified with the -P option. This
-happens with FreeBSD as mentioned by Mike Tancsa in his posting
-http://marc.theaimsgroup.com/?l=zebra&m=105118701805977 on the zebra
-mailing list but the issue is not limited to this OS. This patch enables
-the specification of hostname on systems which HAVE_GETADDRINFO
-regardless of the IP version. This fixes the problem on FreeBSD and
-possibly other OSs. Tested on FreeBSD 4.8, RedHat 9 and Solaris 9.
-2003-07-24 thomas@lotterer.net
-
---- lib/vty.c.orig	2002-08-18 16:49:50.000000000 +0200
-+++ lib/vty.c	2003-07-24 21:41:24.000000000 +0200
-@@ -1700,7 +1700,7 @@
-   return 0;
- }
+@@ -323,7 +324,9 @@
  
--#if defined(HAVE_IPV6) && !defined(NRL)
-+#if (defined(HAVE_IPV6) && !defined(NRL)) || defined (HAVE_GETADDRINFO)
- void
- vty_serv_sock_addrinfo (const char *hostname, unsigned short port)
- {
-@@ -1972,7 +1972,11 @@
-       vty_serv_sock_addrinfo (hostname, port);
- #endif /* NRL*/
- #else /* ! HAVE_IPV6 */
-+#ifdef HAVE_GETADDRINFO
-+      vty_serv_sock_addrinfo (hostname, port);
-+#else /* ! HAVE_GETADDRINFO */
-       vty_serv_sock_family (port, AF_INET);
-+#endif /* HAVE_GETADDRINFO */
- #endif /* HAVE_IPV6 */
+   /* We do this here so when we dup a packet, we don't have to
+      waste CPU rewriting other headers. */
+-  ospfh->u.crypt.crypt_seqnum = htonl (oi->crypt_seqnum++);
++  t = (time(NULL) & 0xFFFFFFFF);
++  oi->crypt_seqnum = ( t > oi->crypt_seqnum ? t : oi->crypt_seqnum++);
++  ospfh->u.crypt.crypt_seqnum = htonl (oi->crypt_seqnum); 
+ 
+   /* Get MD5 Authentication key from auth_key list. */
+   if (list_isempty (OSPF_IF_PARAM (oi, auth_crypt)))
+Index: ospfd/ospf_interface.c
+--- ospfd/ospf_interface.c.orig	2002-07-04 07:06:40.000000000 +0200
++++ ospfd/ospf_interface.c	2003-11-13 20:05:52.000000000 +0100
+@@ -429,6 +429,8 @@
+      if (oi->on_write_q)
+        {
+ 	 listnode_delete (ospf_top->oi_write_q, oi);
++         if (list_isempty(ospf_top->oi_write_q))
++           OSPF_TIMER_OFF (ospf_top->t_write);
+ 	 oi->on_write_q = 0;
+        }
      }
- 
+Index: ospfd/ospf_vty.c
+--- ospfd/ospf_vty.c.orig	2002-07-12 13:42:02.000000000 +0200
++++ ospfd/ospf_vty.c	2003-11-13 20:06:05.000000000 +0100
+@@ -3764,9 +3764,9 @@
+ #ifdef HAVE_OPAQUE_LSA
+   else if (strncmp (argv[0], "opaque-l", 8) == 0)
+     type = OSPF_OPAQUE_LINK_LSA;
+-  else if (strncmp (argv[0], "opaque-a", 8) == 0)
++  else if (strncmp (argv[0], "opaque-ar", 9) == 0)
+     type = OSPF_OPAQUE_AREA_LSA;
+-  else if (strncmp (argv[0], "opaque-e", 8) == 0)
++  else if (strncmp (argv[0], "opaque-as", 9) == 0)
+     type = OSPF_OPAQUE_AS_LSA;
+ #endif /* HAVE_OPAQUE_LSA */
+   else
+@@ -3888,9 +3888,9 @@
+ #ifdef HAVE_OPAQUE_LSA
+   else if (strncmp (argv[0], "opaque-l", 8) == 0)
+     type = OSPF_OPAQUE_LINK_LSA;
+-  else if (strncmp (argv[0], "opaque-a", 8) == 0)
++  else if (strncmp (argv[0], "opaque-ar", 9) == 0)
+     type = OSPF_OPAQUE_AREA_LSA;
+-  else if (strncmp (argv[0], "opaque-e", 8) == 0)
++  else if (strncmp (argv[0], "opaque-as", 9) == 0)
+     type = OSPF_OPAQUE_AS_LSA;
+ #endif /* HAVE_OPAQUE_LSA */
+   else
