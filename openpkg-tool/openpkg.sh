@@ -1,6 +1,6 @@
 #!@openpkg_tool_prefix@/lib/openpkg/bash
 ##
-##  openpkg.sh -- OpenPKG maintainance utility (frontend)
+##  openpkg.sh -- OpenPKG Maintenance Tool (frontend)
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>

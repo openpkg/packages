@@ -1,5 +1,5 @@
 ##
-##  openpkg-index.pl -- create index from spec files
+##  openpkg-index.pl -- OpenPKG Maintenance Tool (backend for indexing)
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>

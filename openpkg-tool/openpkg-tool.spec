@@ -25,15 +25,15 @@
 
 #   package information
 Name:         openpkg-tool
-Summary:      OpenPKG Tool
+Summary:      OpenPKG Maintenance Tool
 URL:          http://www.openpkg.org/
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Bootstrapping
 License:      GPL
-Version:      20030723
-Release:      20030723
+Version:      20030728
+Release:      20030728
 
 #   list of sources
 Source0:      openpkg.sh
@@ -52,7 +52,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    The OpenPKG tool is a helper utility for managing an OpenPKG instance.
+    The OpenPKG tool is a frontend for maintaining an OpenPKG instance.
+    It currently provides indexing of RPM files ("openpkg index") and
+    automated recursive from-scratch installation and updating of
+    existing RPM packages ("openpkg build").
 
 %prep
 
