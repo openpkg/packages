@@ -24,8 +24,9 @@
 ##
 
 #   package version
-%define       V_mutt         1.5.7
-%define       V_sidebar      20050203
+%define       V_mutt                  1.5.8
+%define       V_mutt_patches          1.5.7
+%define       V_mutt_patches_sidebar  20050203
 
 #   package information
 Name:         mutt15
@@ -38,7 +39,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20050207
+Release:      20050213
 
 #   build options
 %option       with_comp      no
@@ -51,19 +52,19 @@ Release:      20050207
 Source0:      ftp://ftp.mutt.org/mutt/devel/mutt-%{V_mutt}i.tar.gz
 Source1:      mailcap
 Source2:      muttrc
-Patch0:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.rr.compressed.gz
-Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.nntp.gz
-Patch2:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.initials.gz
-Patch3:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.quote.gz
-Patch4:       http://thomer.com/mutt/patch-%{V_mutt}i.sidebar.%{V_sidebar}.txt
+Patch0:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.rr.compressed.gz
+Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.nntp.gz
+Patch2:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.initials.gz
+Patch3:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.quote.gz
+Patch4:       http://thomer.com/mutt/patch-%{V_mutt_patches}i.sidebar.%{V_mutt_patches_sidebar}.txt
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  openssl, slang
-PreReq:       openssl, slang
+BuildPreReq:  openssl, slang, libidn
+PreReq:       openssl, slang, libidn
 AutoReq:      no
 AutoReqProv:  no
 Provides:     mutt
@@ -82,35 +83,35 @@ Provides:     mutt
         regex     = mutt-(__VER__i)\.tar\.gz
     }
     prog mutt15:patch_rr_compressed = {
-        version   = %{V_mutt}
+        version   = %{V_mutt_patches}
         url       = ftp://ftp.mutt.org.ua/pub/mutt/
         regex     = mutt-(1\.5(\.\d+)+)
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.rr\.compressed\.gz
     }
     prog mutt15:patch_vvv_initials = {
-        version   = %{V_mutt}
+        version   = %{V_mutt_patches}
         url       = ftp://ftp.mutt.org.ua/pub/mutt/
         regex     = mutt-(1\.5(\.\d+)+)
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.vvv\.initials\.gz
     }
     prog mutt15:patch_vvv_nntp = {
-        version   = %{V_mutt}
+        version   = %{V_mutt_patches}
         url       = ftp://ftp.mutt.org.ua/pub/mutt/
         regex     = mutt-(1\.5(\.\d+)+)
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.vvv\.nntp\.gz
     }
     prog mutt15:patch_vvv_quote = {
-        version   = %{V_mutt}
+        version   = %{V_mutt_patches}
         url       = ftp://ftp.mutt.org.ua/pub/mutt/
         regex     = mutt-(1\.5(\.\d+)+)
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.vvv\.quote\.gz
     }
     prog mutt15:patch_sidebar = {
-        version   = %{V_sidebar}
+        version   = %{V_mutt_patches_sidebar}
         url       = http://thomer.com/mutt/
         regex     = patch-%{V_mutt}i.sidebar.(__VER__).txt
     }
@@ -150,7 +151,7 @@ Provides:     mutt
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags libidn .}" \
     LDFLAGS="-Limap %{l_ldflags}" \
     ./configure \
         --cache-file=./config.cache \
