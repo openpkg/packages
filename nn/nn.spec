@@ -34,10 +34,11 @@ Class:        BASE
 Group:        News
 License:      BSD-style
 Version:      6.6.5
-Release:      20040207
+Release:      20040601
 
 #   list of sources
 Source0:      ftp://ftp.nndev.org/pub/nn-6.6/nn-%{version}.tar.Z
+Patch0:       nn.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,6 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     S="template"; M="template"
