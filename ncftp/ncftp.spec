@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      3.1.8
-Release:      20050223
+Release:      20050224
 
 #   list of sources
 Source0:      ftp://ftp.ncftp.com/ncftp/ncftp-%{version}-src.tar.gz
@@ -66,6 +66,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --disable-ccdv \
+        --disable-precomp \
         --disable-ncurses
     %{l_make} %{l_mflags -O}
 
