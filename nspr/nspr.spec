@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      MPL
-Version:      4.2.2
-Release:      20030114
+Version:      4.3
+Release:      20030410
 
 #   list of sources
 Source0:      http://download.mozilla.org/pub/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
