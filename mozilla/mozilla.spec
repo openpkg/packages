@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
-Version:      1.4.1
-Release:      20031013
+Version:      1.5
+Release:      20031017
 
 #   package options
 %option       with_optimize   yes
@@ -41,7 +41,7 @@ Release:      20031013
 %option       with_composer   no
 
 #   list of sources
-Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-%{version}.tar.bz2
+Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
 Source1:      ftp://ftp.openpkg.org/sources/CPY/mozilla/mozilla-1.4-libart.tar.bz2
 Source2:      mozilla.sh
 Source3:      mozilla.pod
@@ -75,7 +75,7 @@ AutoReqProv:  no
     %setup -q -n mozilla -D -T -a 1
 
     #   patch source distribution
-    %patch -p0
+    %patch -p1
 
     #   strip down source distribution (save disk space)
     find . -type d -name "CVS" -print | xargs rm -rf
