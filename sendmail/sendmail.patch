@@ -29,11 +29,10 @@
  }
  
  #endif /* NDBM */
--/*
++
++
+ /*
 -**  NEWDB (Hash and BTree) Modules
-+
-+
-+/*
 +* MySQL map class for Sendmail 8.12.x
 +* 
 +* (c) 2001 Igmar Palsenberg
@@ -251,7 +250,7 @@
 +		  case 'S':		/* No idea */
 +			map->map_spacesub = value[0];
 +			break;
- 
++
 +		  case 'D':		/* No idea, I need updated docs :( */
 +			map->map_mflags |= MF_DEFER;
 +			break;
@@ -296,7 +295,7 @@
 +	p = cs;	
 +
 +	memset(conn, '\0', sizeof(struct mysql_conn));
-+
+ 
 +	while (p) {
 +		p = parse_delim_arg(p, '=', &key, &value);
 +		if (!p)
@@ -472,11 +471,10 @@
  /*
  **  BT_MAP_OPEN, HASH_MAP_OPEN -- database open primitives.
  **
-
 --- include/sm/conf.h.orig	2004-02-11 13:58:36.443953000 +0100
 +++ include/sm/conf.h	2004-02-11 15:15:07.077087000 +0100
-@@ -446,7 +446,7 @@
- #    define HASURANDOMDEV	1	/* /dev/[u]random added in S9 */
+@@ -448,7 +448,7 @@
+ #    define HASFDWALK		1	/* fdwalk(3c) added in S9 */
  #   endif /* SOLARIS >= 20900 || (SOLARIS < 10000 && SOLARIS >= 209) */
  #   if SOLARIS >= 21000 || (SOLARIS < 10000 && SOLARIS >= 210)
 -#    define HASUNSETENV 1       /* unsetenv() added in S10 */
@@ -484,4 +482,3 @@
  #   endif /* SOLARIS >= 21000 || (SOLARIS < 10000 && SOLARIS >= 210) */
  #   ifndef HASGETUSERSHELL
  #    define HASGETUSERSHELL 0	/* getusershell(3) causes core dumps pre-2.7 */
-
