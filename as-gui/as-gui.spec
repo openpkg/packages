@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      0.6.6
-Release:      20030130
+Version:      0.6.7
+Release:      20030131
 
 #   package options
 %option       with_mico    no
