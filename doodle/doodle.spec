@@ -26,7 +26,7 @@
 #   package information
 Name:         doodle
 Summary:      Filesystem Searching Tool
-URL:          http://www.ovmj.org/doodle/
+URL:          http://gnunet.org/doodle/
 Vendor:       Christian Grothoff
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,10 +34,10 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.6.2
-Release:      20050106
+Release:      20050207
 
 #   list of sources
-Source0:      http://www.ovmj.org/doodle/download/doodle-%{version}.tar.gz
+Source0:      http://gnunet.org/doodle/download/doodle-%{version}.tar.gz
 Patch0:       doodle.patch
 
 #   build information
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog doodle = {
         version   = %{version}
-        url       = http://www.ovmj.org/doodle/
+        url       = http://gnunet.org/doodle/download/
         regex     = doodle-(__VER__)\.tar\.gz
     }
 
