@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
-Version:      1.16
-Release:      20020206
+Version:      1.17
+Release:      20020223
 
 #   list of sources
 Source0:      ftp://ftp.kyoto.wide.ad.jp/pub/mail/smtpfeed/smtpfeed-%{version}.tar.gz
@@ -74,6 +74,7 @@ AutoReqProv:  no
 
     #   build SMTPfeed
     ( cd smtpfeed-%{version}
+      chmod u+w version.c
       %{l_shtool} subst \
           -e 's;smtpfeed 1.[0-9]*;smtpfeed %{version};' \
           version.c
