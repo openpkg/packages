@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      Open Source
-Version:      1.3.2
-Release:      20040825
+Version:      1.3.3
+Release:      20040918
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/ctorrent/ctorrent-%{version}.tar.gz
