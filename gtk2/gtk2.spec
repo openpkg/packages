@@ -158,6 +158,11 @@ AutoReqProv:  no
         /dev/null \
         $RPM_BUILD_ROOT%{l_prefix}/etc/gtk2/gtk.immodules
 
+    #   use generic library name
+    mv \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libgtk-x11-2.0.a \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libgtk2.a
+
     #   clean up installation area
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/themes
