@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      %{V_nagios}
-Release:      20041006
+Release:      20041028
 
 #   package options
 %option       with_eperl  yes
@@ -128,6 +128,7 @@ AutoReqProv:  no
       CFLAGS="%{l_cflags -O}" \
       LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
       PATH_TO_PING="%{l_prefix}/bin/gping" \
+      PING_PACKETS_FIRST="yes" \
       PATH_TO_SSH="%{l_prefix}/bin/ssh" \
       ./configure \
           --prefix=%{l_prefix}/libexec/nagios \
