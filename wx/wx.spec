@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      2.5.4
-Release:      20050225
+Version:      2.5.5
+Release:      20050404
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
@@ -86,11 +86,12 @@ AutoReqProv:  no
         --with-libjpeg \
         --with-libtiff \
         --with-zlib \
+        --enable-xrc \
         --disable-shared
 
     #   build package
     %{l_make} %{l_mflags -O}
-    for contrib in xrc stc; do
+    for contrib in stc; do
         ( cd contrib/src/$contrib
           %{l_make} %{l_mflags -O}
         ) || exit $?
@@ -100,7 +101,7 @@ AutoReqProv:  no
     #   install package
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    for contrib in xrc stc; do
+    for contrib in stc; do
         ( cd contrib/src/$contrib
           %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
         ) || exit $?
