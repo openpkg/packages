@@ -116,9 +116,9 @@ AutoReqProv:  no
 
     #   rearrange X11 application defaults
     ( cd $RPM_BUILD_ROOT%{l_prefix}/etc/X11/app-defaults
-      %{l_shtool} install -m 644 \
+      %{l_shtool} install -c -m 644 \
           Fig Fig-classic
-      %{l_shtool} install -m 644 \
+      %{l_shtool} install -c -m 644 \
           -e 's;^\(#include \)"Fig"$;\1"Fig-classic";' \
           Fig-color Fig
       rm -f Fig-color
