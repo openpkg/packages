@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD License
-Version:      0.6
-Release:      20030218
+Version:      0.7
+Release:      20030415
 
 #   list of sources
-Source0:      http://monkey.org/~provos/libevent/libevent-%{version}.tar.gz
+Source0:      http://monkey.org/~provos/libevent-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,8 +63,6 @@ AutoReqProv:  no
         -e 's;\(MAKEINFO\)=.*;\1=true;' \
         -e 's;\(AMTAR\)=.*;\1=true;' \
         configure
-    %{l_shtool} move \
-        compat/sys/time.h compat/sys/time.h.mist
 
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
