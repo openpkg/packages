@@ -11,3 +11,15 @@ Index: fsl.c
  #include <syslog.h>
  
  /* third party (linked in) */
+Index: lib_l2/l2_ut_sa.c
+--- lib_l2/l2_ut_sa.c.orig	2005-02-02 11:40:33 +0100
++++ lib_l2/l2_ut_sa.c	2005-03-08 10:14:53 +0100
+@@ -653,7 +653,7 @@
+             sf = AF_INET6;
+         }
+ #endif
+-        else if ((he = SA_SC_CALL_1(sa, gethostbyname, cpHost)) != NULL) {
++        else if ((he = gethostbyname(cpHost)) != NULL) {
+             if (he->h_addrtype == AF_INET) {
+                 sa4.sin_family = AF_INET;
+                 sa4.sin_port = htons(nPort);
