@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      0.29.0
-Release:      20040706
+Release:      20040912
 
 #   list of sources
 Source0:      http://www.student.lu.se/~nbi98oli/src/atool-%{version}.tar.gz
@@ -57,6 +57,7 @@ AutoReqProv:  no
 
 %track
     prog atool = {
+        comment   = "rse: homepage disappeared, new one still not known"
         version   = %{version}
         url       = http://www.student.lu.se/~nbi98oli/src/
         regex     = atool-(__VER__)\.tar\.gz
