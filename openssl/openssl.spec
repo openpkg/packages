@@ -64,6 +64,7 @@ AutoReqProv:  no
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
     %{l_prefix}/bin/perl util/perlpath.pl %{l_prefix}/bin/perl
+    PERL=%{l_prefix}/bin/perl \
     ./config \
         --prefix=%{l_prefix} \
         --openssldir=%{l_prefix}/etc/openssl \
