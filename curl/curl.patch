@@ -18,7 +18,7 @@
      --cflags)
 -       	#echo -I@includedir@
 -        echo ""
-+       	echo "-I@includedir@/curl -I@includedir@"
++       	echo "-I@includedir@"
         	;;
  
      --libs)
