@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20040317
+Release:      20040318
 
 #   package options
 %option       with_extobjs  no
@@ -193,6 +193,7 @@ AutoReqProv:  no
           echo "4. Modify the native RIPE datastructures to accommodate the"
           echo "   extra objects (which you selected by using with_extobjs):"
           echo "      \$ $RPM_INSTALL_PREFIX/sbin/ripe-dbase-modify"
+          echo ""
           echo "5. Finally start the WHOIS server by running:"
           echo "     \$ $RPM_INSTALL_PREFIX/etc/rc ripe-dbase start"
 %else
