@@ -491,6 +491,7 @@ sub get_installed () {
     @list = ();
     foreach (@l) {
         ($name,$version,$release,$req) = /^(\S+)\s+(\S+)\s+(\S+)\s*(.*?)\s*$/;
+        $release =~ s/\+PROXY$//;
         while ($req =~ /\.(\S+)\s+\.(\S*)\s+\.(\S*)/g) {
             $p = parse_depends("$1 $2 $3");
             next if $p->{name} =~ /^rpmlib\(/;
