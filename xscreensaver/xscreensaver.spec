@@ -33,14 +33,15 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      4.15
-Release:      20040227
+Version:      4.16
+Release:      20040526
 
 #   package options
 %option       with_pam  no
 
 #   list of sources
 Source0:      http://www.jwz.org/xscreensaver/xscreensaver-%{version}.tar.gz
+Patch0:       xscreensaver.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -77,6 +79,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
+        --without-randr-ext \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
 %if "%{with_pam}" == "yes"
