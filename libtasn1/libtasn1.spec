@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      LGPL
-Version:      0.2.4
-Release:      20030327
+Version:      0.2.5
+Release:      20030807
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/libtasn1-%{version}.tar.gz
-Patch0:       libtasn1.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +52,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
