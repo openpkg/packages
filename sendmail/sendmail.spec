@@ -93,10 +93,6 @@ Conflicts:    ssmtp, exim, postfix
           -e 's;\(Version\[\][^"]*\)"[^"]*";\1"%{version}+";' \
           sendmail/version.c
 
-      #   add linker flag defs for fsl(3)
-      LDFLAGS="`%{l_prefix}/bin/fsl-config --ldflags --all`"
-      LIBS="`%{l_prefix}/bin/fsl-config --libs --all`"
-
       #   configure Sendmail
       (   echo "define(\`confMAPDEF', \`-DMAP_REGEX')dnl"
           echo "define(\`confSBINOWN', \`%{l_musr}')dnl"
