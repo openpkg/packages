@@ -125,7 +125,8 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/syslog-ng \
-        $RPM_BUILD_ROOT%{l_prefix}/share/syslog-ng
+        $RPM_BUILD_ROOT%{l_prefix}/share/syslog-ng \
+        $RPM_BUILD_ROOT%{l_prefix}/var/syslog-ng
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.syslog-ng} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
