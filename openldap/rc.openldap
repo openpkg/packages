@@ -11,17 +11,32 @@
     openldap_log_minsize="1M"
     openldap_log_complevel="9"
 
+%common
+    openldap_pidfile="@l_prefix@/var/openldap/slapd.pid"
+    openldap_signal () {
+        [ -f $openldap_pidfile ] && kill -$1 `cat $openldap_pidfile`
+    }
+
+%status -p 200 -u @l_susr@ -o
+    openldap_usable="unknown"
+    openldap_active="no"
+    opService openldap enable yes && \
+        openldap_signal 0 && openldap_active="yes"
+    echo "openldap_enable=\"$openldap_enable\""
+    echo "openldap_usable=\"$openldap_usable\""
+    echo "openldap_active=\"$openldap_active\""
+
 %start -p 200 -u @l_susr@
     opService openldap enable yes || exit 0
     @l_prefix@/libexec/openldap/slapd
 
 %stop -p 200 -u @l_susr@
     opService openldap enable yes || exit 0
-    kill -INT `cat @l_prefix@/var/openldap/slapd.pid`
+    openldap_signal INT
 
 %restart -u @l_susr@
     opService openldap enable yes || exit 0
-    kill -INT `cat @l_prefix@/var/openldap/slapd.pid`
+    openldap_signal INT
     sleep 2
     @l_prefix@/libexec/openldap/slapd
 

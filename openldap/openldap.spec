@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      2.1.22
-Release:      20030717
+Release:      20030718
 
 #   package options
 %option       with_fsl  yes
@@ -117,6 +117,11 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install DESTDIR="$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*.default
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*/*.default
+
+    #   remove CVS information from config file
+    %{l_shtool} subst \
+        -e '/\$OpenLDAP: .*slapd\.conf,v/d' \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/slapd.conf
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
