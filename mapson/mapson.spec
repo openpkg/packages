@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_dist 3.0-beta-3
-%define       V_opkg 3.0b3
-
 #   package information
 Name:         mapson
 Summary:      The mapSoN Spam Filter
@@ -37,11 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      %{V_opkg}
-Release:      20040405
+Version:      3.0
+Release:      20040622
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/mapson/mapson-%{V_dist}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
 Patch0:       mapson.patch
 
 #   build information
@@ -59,13 +55,13 @@ AutoReqProv:  no
 
 %track
     prog mapson = {
-        version   = %{V_dist}
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/mapson/
         regex     = mapson-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n mapson-%{V_dist}
+    %setup -q
     %patch -p0
 
 %build
