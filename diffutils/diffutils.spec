@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        CVS
 License:      GPL
-Version:      2.7.10
-Release:      20020318
+Version:      2.8
+Release:      20020324
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz
