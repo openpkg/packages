@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
-Version:      1.34
-Release:      20020313
+Version:      1.35
+Release:      20020326
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{version}.tar.gz
