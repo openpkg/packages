@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
-Version:      1.2.9
-Release:      20030731
+Version:      1.2.10
+Release:      20030814
 
 #   package options
 %option       with_iconv   no
@@ -63,6 +63,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;\(#warning.*\)$;/* \1 */;' \
+        src/*.cc src/*.h
 
 %build
     case "%{l_target}" in
@@ -102,6 +105,7 @@ AutoReqProv:  no
         --disable-gradients \
         --disable-antialiasing \
 %endif
+        --enable-corefonts \
         --disable-nls \
         --disable-xinerama
     %{l_make} %{l_mflags -O}

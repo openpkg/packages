@@ -480,3 +480,15 @@
  class YFrameWindow;
  class WindowListItem;
  
+--- src/decorate.cc.orig	Mon Aug 11 20:22:16 2003
++++ src/decorate.cc	Thu Aug 14 15:48:23 2003
+@@ -293,7 +293,9 @@
+                           ShapeBounding, 0, 0, None, ShapeSet);
+     }
+ #endif
++#ifdef CONFIG_SHAPE
+     setShape();
++#endif
+ }
+ 
+ void YFrameWindow::configure(const YRect &r, const bool resized) {
