@@ -23,7 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: debug whois database data initial loading from RIPE NCC
 #   FIXME: rse: whois database data periodic updating from RIPE NCC
 
 #   package information
@@ -36,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20031222
+Release:      20031223
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/ripe/dbase/software/ripe-dbase-%{version}.tar.gz
@@ -147,8 +146,8 @@ AutoReqProv:  no
           echo "      \$ $RPM_INSTALL_PREFIX/sbin/ripe-dbase-setup"
           echo ""
           echo "3b. To begin using the WHOIS server with actual RIPE data, do the"
-          echo "following. This step can take many hours due to downloading"
-          echo "ripe.db.gz (~60 Mb) and make_db data importing:"
+          echo "    following. This step may take ten (!) hours due to downloading"
+          echo "    ripe.db.gz (~60 Mb) and make_db data importing:"
           echo "      \$ cd $RPM_INSTALL_PREFIX/var/ripe-dbase/tmp/load/RIPE"
           echo "      \$ ftp ftp.ripe.net:ripe/dbase"
           echo "      \$ mget RIPE.CURRENTSERIAL ripe.db.gz"

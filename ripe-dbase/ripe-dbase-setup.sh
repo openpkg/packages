@@ -24,5 +24,3 @@ EOF
 #   create the default RIPADMIN database schema
 @l_prefix@/bin/mysql --user=root --password=$password <@l_prefix@/libexec/ripe-dbase/SQL/create.RIPADMIN.sql
 
-# FIXME: Probably suck RIPE objects vie FTP or their special protocol here
-
