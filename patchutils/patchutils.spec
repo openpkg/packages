@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.2.26
-Release:      20040207
+Release:      20040213
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.bz2
@@ -80,6 +80,9 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    %{l_shtool} subst \
+        -e 's;/bin/bash;%{l_bash};g' \
+        editdiff.in espdiff.in
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     PERL="%{l_prefix}/bin/perl" \
