@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      0.7.5
-Release:      20040207
+Release:      20040728
 
 #   package options
 %option       with_mico    yes
@@ -49,11 +49,14 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, X11
 PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  qt >= 3.2.3-20031120, pkgconfig, make
+PreReq:       qt >= 3.2.3-20031120
 %if "%{with_mico}" == "yes"
 BuildPreReq:  mico
+PreReq:       mico
 %endif
 %if "%{with_esoap}" == "yes"
 BuildPreReq:  easysoap
+PreReq:       easysoap
 %endif
 AutoReq:      no
 AutoReqProv:  no
