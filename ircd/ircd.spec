@@ -33,14 +33,14 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      BSD
-Version:      2.11.0b21
-Release:      20041215
+Version:      2.11.0
+Release:      20050221
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.irc.org/irc/server/BETA/irc%{version}.tgz
+Source0:      ftp://ftp.irc.org/irc/server/irc%{version}.tgz
 Source1:      rc.ircd
 Source2:      ircd.conf
 Source3:      fsl.ircd
