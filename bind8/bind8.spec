@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      GPL
-Version:      8.3.3
-Release:      20021114
+Version:      8.3.4
+Release:      20021117
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
@@ -45,7 +45,6 @@ Source5:      db.127.0.0
 Source6:      named.conf
 Source7:      rc.bind
 Patch0:       bind.patch
-Patch1:       http://www.isc.org/products/BIND/patches/bind833.diff
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,8 +66,6 @@ Conflicts:    bind
     %setup0 -q -c -n bind8-%{version}
     %setup1 -q -T -D -a 1
     %patch0 -p0
-    cd src
-    %patch1 -p0
 
 %build
     cd src
