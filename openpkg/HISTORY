@@ -2,6 +2,7 @@
 2004
 ====
 
+20040607 upgrade to latest GNU shtool snapshot to fix platform detection under NetBSD 1.6.2-STABLE
 20040604 revise the stderr processing of run-command processor in case of -d/--debug
 20040604 add -k/--keep option to run-command processor for debug purposes
 20040604 add GNU bash 2.05b vendor patches 001-007
