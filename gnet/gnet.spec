@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      LGPL
-Version:      2.0.4
-Release:      20040210
+Version:      2.0.5
+Release:      20040302
 
 #   package options
 %option       with_threads no
