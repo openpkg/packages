@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030704
+Release:      20030706
 
 #   package options
 %option       with_berkeleydb  yes
@@ -126,7 +126,7 @@ AutoReqProv:  no
 
     #   move utility 'replace', msql2mysql is patched for new path
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/replace \
-       $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}
+       $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}/
 
     #   strip installation area
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/mysql-test
