@@ -23,8 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: ms: JUNK because of core dumps on FreeBSD. The real problem might be the...
-#   FIXME: ms: ...package xine-lib instead, but I'm not sure.
+#   FIXME: ms: JUNK due to video drivers/plugins failures (xine-lib instead?)
 
 #   package information
 Name:         xine-ui

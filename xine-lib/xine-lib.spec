@@ -23,8 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: ms: JUNK because of core dumps on FreeBSD. The real problem might be the..
-#   FIXME: ms: ...package xine-ui instead, but I'm not sure.
+#   FIXME: ms: JUNK due to video drivers/plugins failures (xine-ui instead?)
 
 #   package version
 %define       V_dist   1-rc0a
@@ -40,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Video
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030811
+Release:      20030901
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-lib-%{V_dist}.tar.gz
