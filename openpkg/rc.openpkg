@@ -44,7 +44,7 @@
               @l_prefix@/local/bin @l_prefix@/local/sbin
 
     #   make sure the software package manual pages are found
-    export MANPATH; 
+    export MANPATH
     opPathAdd -e MANPATH \
               /usr/man /usr/share/man
     opPathAdd ${opt_prepend} MANPATH \
