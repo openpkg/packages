@@ -32,7 +32,7 @@
     rm -f $whoson_pidfile
 	@l_prefix@/sbin/whosond
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     opServiceEnabled whoson || exit 0
 
     #   rotate logfile
