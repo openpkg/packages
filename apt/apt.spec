@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_base 0.5.15
-%define       V_rev  5
+%define       V_rev  6
 
 #   package information
 Name:         apt
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20040312
+Release:      20040509
 
 #   list of sources
 Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{V_base}cnc%{V_rev}.tar.bz2
