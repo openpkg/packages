@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        SGML
 License:      LGPL
-Version:      2.4.29
+Version:      2.4.30
 Release:      20021212
 
 #   list of sources
