@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD-style
-Version:      1.1.0
-Release:      20030721
+Version:      1.1.1
+Release:      20031126
 
 #   list of sources
 Source0:      http://www.packetfactory.net/libnet/dist/libnet-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
     applications can be whipped up with little effort.
 
 %prep
-    %setup -q -n Libnet-latest
+    %setup -q -n libnet
     %patch -p0
 
 %build
