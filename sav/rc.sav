@@ -5,9 +5,9 @@
 
 %config
     sav_enable="$openpkg_rc_def"
-    sav_ides="http://www.sophos.com/downloads/ide/"
+    sav_ides="http://downloads.sophos.com/downloads/ide/"
 
-%daily -u @l_susr@
+%hourly -u @l_susr@
     rcService sav enable yes || exit 0
 
     #   determine information
@@ -20,7 +20,9 @@
     #   download and unpack latest IDEs
     umask 077
     cd ${sav_datadir} || exit 1
+    rm -f ${sav_zipfile} >/dev/null 2>&1 || true
     @l_prefix@/bin/curl -s -o ${sav_zipfile} ${sav_ides}/${sav_zipfile} || exit 1
+    rm -rf ${sav_tmpdir} >/dev/null 2>&1 || true
     mkdir ${sav_tmpdir}
     (cd ${sav_tmpdir} && @l_prefix@/bin/unzip -jo ../${sav_zipfile}) || exit 1
 
