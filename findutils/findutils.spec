@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      4.2.16
-Release:      20050205
+Release:      20050206
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
@@ -43,7 +43,7 @@ Source1:      rc.findutils
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130, coreutils
 AutoReq:      no
 AutoReqProv:  no
