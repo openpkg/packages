@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      MIT
 Version:      %{V_major}.%{V_minor}
-Release:      20040410
+Release:      20040604
 
 #   package options
 %option       with_fsl  yes
@@ -51,6 +51,7 @@ Source3:      krb5.conf
 Source4:      kdc.conf
 Source5:      krb5quick.ps
 Patch0:       kerberos.patch
+Patch1:       http://web.mit.edu/kerberos/advisories/2004-001-an_to_ln_patch.txt
 
 #   build information
 Prefix:       %{l_prefix}
@@ -83,7 +84,10 @@ AutoReqProv:  no
     %setup -q -T -c -n krb5-%{version}
     %{l_tar} xf %{SOURCE krb5-%{version}.tar}
     %{l_gzip} -d -c krb5-%{version}.tar.gz | (cd .. && %{l_tar} xf -) || exit $?
-    %patch -p0
+    %patch -p0 -P 0
+    ( cd src/lib/krb5/os
+      %patch -p0 -P 1
+    ) || exit $?
     %{l_shtool} subst \
         -e 's;/etc/krb5.conf:@SYSCONFDIR/krb5.conf;@SYSCONFDIR/kerberos/krb5.conf;g' \
         -e 's;FILE:/etc/krb5.keytab;FILE:@SYSCONFDIR/kerberos/krb5.keytab;g' \
