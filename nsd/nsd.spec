@@ -36,7 +36,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        DNS
 License:      GPL
-Version:      1.1.0
+Version:      1.2.0
 Release:      20030710
 
 #   package option
