@@ -41,8 +41,8 @@ Source0:      ftp://ftp.iu.hio.no/pub/cfengine/cfengine-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, db
-PreReq:       OpenPKG, openpkg >= 20020206, db
+BuildPreReq:  OpenPKG, openpkg >= 20020206, db, openssl
+PreReq:       OpenPKG, openpkg >= 20020206, db, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +56,8 @@ AutoReqProv:  no
     strengths with your own scripts. You can also use it as a netwide
     front-end for `cron'.
 
+    Options: None
+
 %prep
     %setup -q
 
@@ -63,7 +65,10 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --with-berkeleydb=%{l_prefix} \
+        --with-openssl=%{l_prefix} \
+        --with-workdir=%{l_prefix}/var/cfengine
     %{l_make} %{l_mflags -O}
 
 %install
