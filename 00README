@@ -17,19 +17,23 @@
       http://cvsweb.netbsd.org/bsdweb.cgi/pkgsrc/
 
    o  Debian GNU/Linux
+      http://packages.qa.debian.org/
       http://packages.debian.org/unstable/
 
+   o  Mandrake Linux
+      http://cvs.mandrakesoft.com/cgi-bin/cvsweb.cgi/SPECS/
+
+   o  Gentoo Linux
+      http://www.gentoo.org/cgi-bin/viewcvs.cgi/
+
    o  SuSE Linux
-      ftp://ftp.suse.com/pub/suse/i386/8.1/suse/src/
+      ftp://ftp.suse.com/pub/suse/i386/current/suse/src/
 
    o  RedHat Linux
       ftp://ftp.redhat.com/pub/redhat/linux/rawhide/SRPMS/SRPMS/
 
    o  Connectiva Linux
       ftp://ftp.conectiva.com/pub/conectiva/snapshot/SRPMS/
-
-   o  Mandrake Linux
-      http://cvs.mandrakesoft.com/cgi-bin/cvsweb.cgi/SPECS/
 
    o  TurboLinux
       ftp://ftp.turbolinux.com/pub/TurboLinux/TurboLinux/ia32/Server/8/source/SRPMS/
