@@ -30,7 +30,7 @@
 %define       V_apache_admin_config      0.91
 %define       V_apache_dbi               0.94
 %define       V_apache_filter            1.022
-%define       V_apache_htpasswd          1.5.7
+%define       V_apache_htpasswd          1.5.8
 %define       V_apache_proxyrewrite      0.17
 %define       V_apache_ssi               2.17
 %define       V_apache_session           1.54
@@ -52,7 +52,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040824
+Release:      20041024
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Apache/Apache-AuthCookie-%{V_apache_authcookie}.tar.gz
