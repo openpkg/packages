@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      TUM Open-Source
 Version:      7.4.2
-Release:      20030618
+Release:      20030709
 
 #   list of sources
 Source0:      http://www2.informatik.tu-muenchen.de/pub/sw/max-%{version}.tar.gz
@@ -73,6 +73,10 @@ AutoReqProv:  no
     echo "install:" >>doc/Makefile
     %{l_make} %{l_mflags} install
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/max
+    mv  $RPM_BUILD_ROOT%{l_prefix}/xad/TBrowser \
+        $RPM_BUILD_ROOT%{l_prefix}/share/max/TBrowser
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
