@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_here}
-Release:      20040207
+Release:      20041021
 
 #   list of sources
-Source0:      http://xml.apache.org/dist/xalan-j/xalan-j_%{V_real}-bin.tar.gz
+Source0:      http://www.apache.org/dist/xml/xalan-j/binaries/xalan-j_%{V_real}-bin.tar.gz
 Source1:      xalan.sh
 
 #   build information
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog xalan = {
         version   = %{V_real}
-        url       = http://xml.apache.org/dist/xalan-j/
+        url       = http://www.apache.org/dist/xml/xalan-j/binaries/
         regex     = xalan-j_([\d_]+)-bin\.tar\.gz
     }
 
