@@ -57,19 +57,18 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    # force use of ncurses
+    #   force use of ncurses
     echo "ac_cv_lib_curses_refresh=no" >config.cache
-
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="-I%{l_prefix}/include -I%{l_prefix}/include/ncurses" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CPPFLAGS="%{l_cppflags ncurses}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix}
-    CPPFLAGS="-I%{l_prefix}/include -I%{l_prefix}/include/ncurses" \
-    LDFLAGS="-L%{l_prefix}/lib" \
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} \
+        CPPFLAGS="%{l_cppflags ncurses}" \
+        LDFLAGS="%{l_ldflags}"
 
 %install
     rm -rf $RPM_BUILD_ROOT
