@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.20
-Release:      20041209
+Release:      20050317
 
 #   package options
 %option       with_fsl    yes
@@ -112,6 +112,7 @@ AutoReqProv:  no
     #   disable some unwanted configure checks
     %{l_shtool} subst \
         -e 's;^ *for dbname in ;for dbname in db ;' \
+        -e 's;db_open;dbm_open;' \
         -e "s;javac;javac-xxx;g" \
         -e "s;javah;javah-xxx;g" \
         -e "s;javadoc;javadoc-xxx;g" \
@@ -143,6 +144,9 @@ AutoReqProv:  no
 %if "%{with_mysql}" == "yes"
     libs="$libs -lz -lm"
 %endif
+    case "%{l_platform -t}" in
+        *-sunos* ) libs="$libs -lrt" ;;
+    esac
 
     #   configure package
     CC="%{l_cc}" \
