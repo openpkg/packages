@@ -34,11 +34,11 @@ URL:          http://www.libidl.org/
 Vendor:       Andrew T. Veliath
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040817
+Release:      20041011
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz
