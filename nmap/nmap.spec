@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      3.30
-Release:      20030629
+Release:      20030728
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz
@@ -64,10 +64,14 @@ AutoReqProv:  no
         configure */configure
 
 %build
+    cppflags=""
+    case "%{l_target}" in
+        *-solaris2.6 ) cppflags="-D_XPG4_2" ;;
+    esac
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CFLAGS="%{l_cflags -O} $cppflags" \
+    CXXFLAGS="%{l_cxxflags -O} $cppflags" \
     ./configure \
         --prefix=%{l_prefix} \
         --without-nmapfe
