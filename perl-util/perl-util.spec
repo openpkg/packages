@@ -80,6 +80,7 @@
 %define       V_memoize                  1.01
 %define       V_path_class               0.08
 %define       V_anydata                  0.10
+%define       V_ootools                  1.79
 
 #   package information
 Name:         perl-util
@@ -92,7 +93,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050222
+Release:      20050303
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
@@ -150,6 +151,7 @@ Source51:     http://www.cpan.org/modules/by-module/Data/Data-Compare-%{V_data_c
 Source52:     http://www.cpan.org/modules/by-module/Data/Data-Dumper-Simple-%{V_data_dumper_simple}.tar.gz
 Source53:     http://www.cpan.org/authors/id/K/KW/KWILLIAMS/Path-Class-%{V_path_class}.tar.gz
 Source54:     http://www.cpan.org/modules/by-module/AnyData/AnyData-%{V_anydata}.tar.gz
+Source55:     http://www.cpan.org/authors/id/D/DO/DOMIZIO/OOTools-%{V_ootools}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -216,6 +218,7 @@ AutoReqProv:  no
     - Memoize (%{V_memoize})
     - Path::Class (%{V_path_class})
     - AnyData (%{V_anydata})
+    - OOTools (%{V_ootools})
 
 %track
     prog perl-util:Alias = {
@@ -493,6 +496,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/AnyData/
         regex     = AnyData-(__VER__)\.tar\.gz
     }
+    prog perl-util:OOTools = {
+        version   = %{V_ootools}
+        url       = http://www.cpan.org/authors/id/D/DO/DOMIZIO/
+        regex     = OOTools-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -550,6 +558,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 52
     %setup -q -T -D -a 53
     %setup -q -T -D -a 54
+    %setup -q -T -D -a 55
 
 %build
 
@@ -611,6 +620,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE52} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE53} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE54} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE55} configure build install
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/replace
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/prove
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
