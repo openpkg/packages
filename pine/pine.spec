@@ -37,7 +37,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      Free but restricted
 Version:      %{V_here}
-Release:      20030916
+Release:      20030919
 
 #   package options
 %option       with_ssl  no
@@ -50,8 +50,8 @@ Source2:      pine.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030729, MTA, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030729, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030909, MTA, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030909, MTA
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl

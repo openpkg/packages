@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      5.32
-Release:      20030909
+Release:      20030919
 
 #   list of sources
 Source0:      http://www.analog.cx/analog-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.analog.cx/analog-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020909, make
-PreReq:       OpenPKG, openpkg >= 20020909
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 

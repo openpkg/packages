@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      MIT
 Version:      5.0
-Release:      20030913
+Release:      20030919
 
 #   list of sources
 Source0:      http://www.lua.org/ftp/lua-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.lua.org/ftp/lua-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
