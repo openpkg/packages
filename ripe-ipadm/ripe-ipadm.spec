@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      Commercial
-Version:      0.6.3
+Version:      0.6.6
 Release:      20040507
 
 #   list of sources
@@ -77,8 +77,8 @@ AutoReqProv:  no
         sysconfdir=%{l_prefix}/etc/ripe-ipadm \
         localstatedir=%{l_prefix}/var/ripe-ipadm
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        '%config %{l_prefix}/etc/ripe-ipadm/*' \
-        %{l_files_std}
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/ripe-ipadm/*'
 
 %files -f files
 
