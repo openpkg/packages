@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      0.6.5
-Release:      20040207
+Release:      20040218
 
 #   list of sources
 Source0:      http://as.is.eu.cw.com/source/as-cui-%{version}.tar.gz
@@ -43,7 +43,7 @@ Source0:      http://as.is.eu.cw.com/source/as-cui-%{version}.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-curses >= 20021125, perl-xml, perl-parse >= 20021016, perl-crypto >= 20021030
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-curses >= 5.8.3, perl-xml, perl-parse >= 5.8.3, perl-crypto >= 5.8.3
 AutoReq:      no
 AutoReqProv:  no
 

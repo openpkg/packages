@@ -65,8 +65,8 @@ BuildPreReq:  gtk, perl-xml
 PreReq:       gtk, perl-xml
 %endif
 %if "%{with_gtk2}" == "yes"
-BuildPreReq:  perl-xml >= 20030920, glib2::with_threads = no, gtk2, pango, atk
-PreReq:       perl-xml >= 20030920, glib2::with_threads = no, gtk2, pango, atk
+BuildPreReq:  perl-xml >= %{V_perl}-20030920, glib2::with_threads = no, gtk2, pango, atk
+PreReq:       perl-xml >= %{V_perl}-20030920, glib2::with_threads = no, gtk2, pango, atk
 %endif
 AutoReq:      no
 AutoReqProv:  no

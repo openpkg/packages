@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      RIPE NCC
 Version:      3.72
-Release:      20040207
+Release:      20040218
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/tools/asused-%{version}.tar.gz
@@ -43,7 +43,7 @@ Source1:      asused.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 5.8.3-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no

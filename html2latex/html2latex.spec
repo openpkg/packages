@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.1
-Release:      20040207
+Release:      20040218
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/html2latex/html2latex-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/html2latex/html2latex-%
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-xml >= 20021107
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-xml >= 20021107
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= 5.8.3, perl-xml >= 5.8.3
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= 5.8.3, perl-xml >= 5.8.3
 AutoReq:      no
 AutoReqProv:  no
 

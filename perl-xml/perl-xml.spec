@@ -127,8 +127,8 @@ Source33:     http://www.cpan.org/modules/by-module/XML/XML-GDOME-%{V_xml_gdome}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-util >= 20031202
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-util >= 20031202
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-util >= %{V_perl}-20031202
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, perl-util >= %{V_perl}-20031202
 BuildPreReq:  expat
 PreReq:       expat
 %if "%{with_libxml}" == "yes"

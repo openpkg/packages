@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      5.23
-Release:      20040209
+Release:      20040218
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-mail >= 20030814, perl-sys >= 20031216
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-mail >= 20030814, perl-sys >= 20031216
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= 5.8.3, perl-mail >= 5.8.3, perl-sys >= 5.8.3
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= 5.8.3, perl-mail >= 5.8.3, perl-sys >= 5.8.3
 AutoReq:      no
 AutoReqProv:  no
 
