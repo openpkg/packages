@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040929
+Release:      20041006
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/ccide/ccide-%{V_major}-%{V_minor}.tar.gz
@@ -47,7 +47,7 @@ Patch0:       ccide.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, m4, flex
+BuildPreReq:  OpenPKG, openpkg >= 20040130, m4, flex, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, m4
 AutoReq:      no
 AutoReqProv:  no
