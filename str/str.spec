@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      MIT/BSD-style
-Version:      0.9.8
-Release:      20040207
+Version:      0.9.9
+Release:      20040423
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/str/str-%{version}.tar.gz
