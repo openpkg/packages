@@ -39,7 +39,7 @@ Version:      %{V_here}
 Release:      20020822
 
 #   list of sources
-Source0:      http://belnet.dl.sourceforge.net/sourceforge/saxon/saxon%{V_real}.zip
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/saxon/saxon%{V_real}.zip
 Source1:      saxon.sh
 
 #   build information

@@ -39,7 +39,7 @@ Version:      %{V_logic}
 Release:      20021118
 
 #   list of sources
-Source0:      http://belnet.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

@@ -36,7 +36,7 @@ Version:      2.3.6
 Release:      20021022
 
 #   list of sources
-Source0:      http://belnet.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

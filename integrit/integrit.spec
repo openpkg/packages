@@ -40,7 +40,7 @@ Version:      %{V_major}.%{V_minor}
 Release:      20020927
 
 #   list of sources
-Source0:      http://unc.dl.sourceforge.net/sourceforge/integrit/integrit-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/integrit/integrit-%{version}.tar.gz
 Source1:      integrit.conf
 Patch0:       integrit.patch
 

@@ -36,7 +36,7 @@ Version:      1.0.4
 Release:      20020624
 
 #   list of sources
-Source0:      http://belnet.dl.sourceforge.net/sourceforge/libmng/libmng-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/libmng/libmng-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

@@ -40,7 +40,7 @@ Version:      %{V_major}.%{V_patch_here}
 Release:      20020517
 
 #   list of sources
-Source0:      http://belnet.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{V_major}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{V_major}.tar.gz
 Patch0:       http://bibl4.oru.se/projects/rdesktop/rdesktop-unified-patch%{V_patch_real}.bz2
 
 #   build information

@@ -36,7 +36,7 @@ Version:      0.37
 Release:      20020822
 
 #   list of sources
-Source0:      http://telia.dl.sourceforge.net/sourceforge/dhcp-agent/dhcp-agent-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/dhcp-agent/dhcp-agent-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

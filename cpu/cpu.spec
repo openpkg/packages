@@ -36,7 +36,7 @@ Version:      1.3.13
 Release:      20020525
 
 #   list of sources
-Source0:      http://belnet.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

@@ -36,7 +36,7 @@ Version:      2.1
 Release:      20020626
 
 #   list of sources
-Source0:      http://west.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
 Patch0:       mapson.patch
 
 #   build information

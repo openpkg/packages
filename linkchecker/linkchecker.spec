@@ -40,8 +40,8 @@ Version:      %{V_linkchecker}
 Release:      20021128
 
 #   list of sources
-Source0:      http://telia.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz
-Source1:      http://telia.dl.sourceforge.net/sourceforge/pydns/pydns-%{V_pydns}.tgz
+Source0:      http://osdn.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz
+Source1:      http://osdn.dl.sourceforge.net/sourceforge/pydns/pydns-%{V_pydns}.tgz
 
 #   build information
 Prefix:       %{l_prefix}

@@ -36,7 +36,7 @@ Version:      1.3.17
 Release:      20021123
 
 #   list of sources
-Source0:      http://belnet.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

@@ -36,7 +36,7 @@ Version:      0.26rc3
 Release:      20021112
 
 #   list of sources
-Source0:      http://telia.dl.sourceforge.net/sourceforge/portfwd/portfwd-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/portfwd/portfwd-%{version}.tar.gz
 Source1:      portfwd.cfg
 Source2:      rc.portfwd
 Source3:      fsl.portfwd

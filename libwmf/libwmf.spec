@@ -36,7 +36,7 @@ Version:      0.2.7
 Release:      20021115
 
 #   list of sources
-Source0:      http://telia.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

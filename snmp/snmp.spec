@@ -36,7 +36,7 @@ Version:      5.0.6
 Release:      20021022
 
 #   list of sources
-Source0:      http://telia.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

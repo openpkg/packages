@@ -36,7 +36,7 @@ Version:      1.5.5
 Release:      20021025
 
 #   list of sources
-Source0:      http://telia.dl.sourceforge.net/sourceforge/glark/glark-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/glark/glark-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

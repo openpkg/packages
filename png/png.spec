@@ -36,7 +36,7 @@ Version:      1.2.5
 Release:      20021003
 
 #   list of sources
-Source0:      http://belnet.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

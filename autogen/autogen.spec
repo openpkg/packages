@@ -35,7 +35,7 @@ Version:      5.4.7
 Release:      20021015
 
 #   list of sources
-Source0:      http://belnet.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
 Patch0:       autogen.patch
 
 #   build information

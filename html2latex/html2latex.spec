@@ -36,7 +36,7 @@ Version:      1.1
 Release:      20021107
 
 #   list of sources
-Source0:      http://belnet.dl.sourceforge.net/sourceforge/html2latex/html2latex-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/html2latex/html2latex-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

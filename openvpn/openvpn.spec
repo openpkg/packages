@@ -36,7 +36,7 @@ Version:      1.3.2
 Release:      20021122
 
 #   list of sources
-Source0:      http://belnet.dl.sourceforge.net/sourceforge/openvpn/openvpn-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/openvpn/openvpn-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
