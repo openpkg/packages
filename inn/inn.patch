@@ -57,3 +57,30 @@
  
  #endif /* USE_BERKELEY_DB */
 
+Index: frontends/ovdb_stat.c
+--- frontends/ovdb_stat.c.orig	2004-01-07 23:47:19 +0100
++++ frontends/ovdb_stat.c	2004-11-13 13:55:17 +0100
+@@ -586,7 +586,10 @@
+ {
+     DB_BTREE_STAT *sp;
+ 
+-#if DB_VERSION_MAJOR >= 4 || (DB_VERSION_MAJOR >= 3 && DB_VERSION_MINOR >= 3)
++#if DB_VERSION_MAJOR > 4 || (DB_VERSION_MAJOR >= 4 && DB_VERSION_MINOR >= 3)
++    if(db->stat(db, NULL, &sp, 0))
++	return 1;
++#elif DB_VERSION_MAJOR >= 4 || (DB_VERSION_MAJOR >= 3 && DB_VERSION_MINOR >= 3)
+     if(db->stat(db, &sp, 0))
+ 	return 1;
+ #else
+@@ -646,7 +649,10 @@
+ #else
+     DB_HASH_STAT *sp;
+ 
+-#if DB_VERSION_MAJOR == 3 && DB_VERSION_MINOR <= 2
++#if DB_VERSION_MAJOR > 4 || (DB_VERSION_MAJOR == 4 && DB_VERSION_MINOR >= 3)
++    if(db->stat(db, NULL, &sp, 0))
++	return 1;
++#elif DB_VERSION_MAJOR == 3 && DB_VERSION_MINOR <= 2
+     if(db->stat(db, &sp, NULL, 0))
+ 	return 1;
+ #else

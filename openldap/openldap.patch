@@ -64,3 +64,27 @@ Index: /ltmp/thl/openpkg/openldap-2.2.17/servers/slapd/daemon.c
  
  #include "ldap_rq.h"
  
+Index: servers/slapd/back-bdb/error.c
+--- servers/slapd/back-bdb/error.c.orig	2004-01-01 19:16:36 +0100
++++ servers/slapd/back-bdb/error.c	2004-11-13 14:03:28 +0100
+@@ -22,7 +22,7 @@
+ #include "slap.h"
+ #include "back-bdb.h"
+ 
+-void bdb_errcall( const char *pfx, char * msg )
++void bdb_errcall( const DB_ENV *dbenv, const char *pfx, const char * msg )
+ {
+ #ifdef HAVE_EBCDIC
+ 	if ( msg[0] > 0x7f )
+Index: servers/slapd/back-bdb/proto-bdb.h
+--- servers/slapd/back-bdb/proto-bdb.h.orig	2004-07-16 21:51:43 +0200
++++ servers/slapd/back-bdb/proto-bdb.h	2004-11-13 14:03:46 +0100
+@@ -139,7 +139,7 @@
+  */
+ #define bdb_errcall					BDB_SYMBOL(errcall)
+ 
+-void bdb_errcall( const char *pfx, char * msg );
++void bdb_errcall( const DB_ENV *dbenv, const char *pfx, const char * msg );
+ 
+ #ifdef HAVE_EBCDIC
+ #define ebcdic_dberror				BDB_SYMBOL(ebcdic_dberror)

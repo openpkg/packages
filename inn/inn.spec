@@ -34,7 +34,7 @@ Class:        BASE
 Group:        News
 License:      ISC
 Version:      2.4.1
-Release:      20040604
+Release:      20041113
 
 #   package options
 %option       with_fsl  yes
@@ -50,8 +50,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gzip, make, perl, bison, flex
 PreReq:       OpenPKG, openpkg >= 20040130, gcc, gzip, perl, MTA
-BuildPreReq:  db, openssl
-PreReq:       db, openssl
+BuildPreReq:  db >= 4.3, openssl
+PreReq:       db >= 4.3, openssl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
