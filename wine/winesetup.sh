@@ -37,7 +37,7 @@ if [ ! -f "$HOME/.wine/config" ]; then
     sed -e 's;Drive E;Drive T;' \
         -e 's;Drive F;Drive U;' \
         -e 's;Drive Z;Drive R;' \
-        -e '/^\[Drive C\]/,/^$/s/"\/c"/"${HOME}\/.wine\/c_drive"/' \
+        -e '/^\[Drive C\]/,/^$/s/"\/c"/"%HOME%\/.wine\/c_drive"/' \
         -e '/^\[Drive R\]/,/^$/s/"hd"/"network"/' \
         -e '/^\[wine\]/,/^$/s/e:/t:/g' \
         -e '/^\[wine\]/,/^$/s/f:/u:/g' \
