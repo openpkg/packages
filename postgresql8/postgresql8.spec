@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}b%{V_postgresql_beta}
-Release:      20041208
+Release:      20041209
 
 #   package options
 %option       with_server   yes
@@ -181,10 +181,10 @@ Provides:     postgresql = %{version}
     CFLAGS="%{l_cflags -O}" \
 %endif
 %if "%{with_tcl}" == "yes"
-    CPPFLAGS="%{l_cppflags tcl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT" \
+    CPPFLAGS="%{l_cppflags readline tcl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT" \
     LDFLAGS="%{l_ldflags} -L`%{l_rc} --query x11_libdir`" \
 %else
-    CPPFLAGS="%{l_cppflags} -DOPENSSL_DISABLE_OLD_DES_SUPPORT" \
+    CPPFLAGS="%{l_cppflags readline} -DOPENSSL_DISABLE_OLD_DES_SUPPORT" \
     LDFLAGS="%{l_ldflags}" \
 %endif
     TAR="%{l_tar}" \
