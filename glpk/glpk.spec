@@ -30,11 +30,11 @@ URL:          http://www.gnu.org/software/glpk/glpk.html
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      4.4
-Release:      20040207
+Release:      20040702
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/glpk/glpk-%{version}.tar.gz

@@ -30,11 +30,11 @@ URL:          http://nasm.sourceforge.net/
 Vendor:       J. Hall & S. Tatham et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Compiler
 License:      LGPL
 Version:      0.98.38
-Release:      20040517
+Release:      20040702
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/nasm/nasm-%{version}.tar.bz2
