@@ -23,13 +23,16 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: replace sudo stuff
+#   FIXME: provide default config
+
 #   package information
 Name:         honeyd
 Summary:      Creates a Virtual Host on Network
 URL:          http://www.citi.umich.edu/u/provos/honeyd/
 Vendor:       Niels Provos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Language
 License:      BSD License
 Version:      0.5
