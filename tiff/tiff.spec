@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      3.5.7
-Release:      20030428
+Release:      20030715
 
 #   list of sources
 Source0:      ftp://ftp.remotesensing.org/pub/libtiff/tiff-v%{version}.tar.gz
@@ -43,6 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  jpeg, zlib
+PreReq:       jpeg, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,6 +59,14 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        --with-DSO=no \
+        --with-LIBGL=no \
+        --with-LIBIMAGE=no \
+        --with-JPEG=yes \
+        --with-ZIP=yes \
+        --with-DIRS_LIBINC="%{l_prefix}/include" \
+        --with-DIRS-JPEGLIB="%{l_prefix}/lib" \
+        --with-DIRS-GZLIB="%{l_prefix}/lib" \
         --noninteractive
     %{l_make} %{l_mflags -O}
 
