@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      APSL
 Version:      %{V_opkg}
-Release:      20030606
+Release:      20030610
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/source/DSS-%{V_dss}.src.tar.gz
@@ -93,8 +93,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;[ \t]$;;g' \
         -e 's;\t;    ;g' \
-        qtusers \
-        qtgroups \
         streamingserver.xml \
         relayconfig.xml-Sample \
         streamingadminserver.conf
@@ -253,8 +251,6 @@ AutoReqProv:  no
 
     #   install configuration files
     %{l_shtool} install -c -m 644 \
-        qtusers \
-        qtgroups \
         streamingserver.xml \
         relayconfig.xml-Sample \
         WebAdmin/streamingadminserver.conf \
@@ -263,6 +259,8 @@ AutoReqProv:  no
         cd $RPM_BUILD_ROOT%{l_prefix}/etc/dss/
         mv -f relayconfig.xml-Sample relayconfig.xml
         mv -f streamingadminserver.conf streamingadmin.conf
+        touch qtusers
+        touch qtgroups
     )
 
     #   install run commands
@@ -291,4 +289,12 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   write a default admin username and password to qtusers
+        username='ghandi'; password='india'
+        $RPM_INSTALL_PREFIX/bin/qtpasswd -p $password $username
+
+    #   add the new admin username to {l_prefix}/etc/dss/qtgroupsusers
+        echo admin: $username >$RPM_INSTALL_PREFIX/etc/dss/qtgroups
 
