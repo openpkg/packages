@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      LGPL
-Version:      0.23.0
+Version:      0.23.1
 Release:      20020826
 
 #   list of sources
