@@ -1,0 +1,16 @@
+##
+##  fsl.cfengine -- OSSP fsl configuration
+##
+
+ident (cfagent|cfenvd|cfexecd|cfkey|cfrun|cfservd)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/cfengine/cfengine.log",
+            append=1, perm=0644
+        )
+    }
+};
+

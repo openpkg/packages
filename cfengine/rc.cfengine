@@ -1,0 +1,24 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.cfengine -- Run-Commands
+##
+
+%config
+    cfengine_enable="yes"
+    cfengine_log_prolog="true"
+    cfengine_log_epilog="true"
+    cfengine_log_numfiles="10"
+    cfengine_log_minsize="1M"
+    cfengine_log_complevel="9"
+
+%daily -u @l_susr@
+    opServiceEnabled cfengine || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${cfengine_log_numfiles} -s${cfengine_log_minsize} -d \
+        -z${cfengine_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${cfengine_log_prolog}" \
+        -E "${cfengine_log_epilog}" \
+        @l_prefix@/var/cfengine/cfengine.log
+
