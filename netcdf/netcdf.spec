@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog netcdf = {
         version   = %{version}
         url       = ftp://ftp.unidata.ucar.edu/pub/netcdf/
-        regex     = netcdf-(__VER__)\.tar\.gz
+        regex     = netcdf-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
