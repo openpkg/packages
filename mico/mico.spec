@@ -31,9 +31,9 @@ Vendor:       The MICO Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
-License:      GPL
+License:      LGPL/GPL
 Version:      2.3.7
-Release:      20030103
+Release:      20030107
 
 #   package options
 %option       with_ssl      no
