@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20030708
+Release:      20030719
 
 #   package options
 %option       with_x11  no
@@ -77,7 +77,7 @@ AutoReqProv:  no
           --includedir=%{l_prefix}/include/tcl \
           --disable-shared
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
 
     #   build Tk (optional)
 %if "%{with_x11}" == "yes"
@@ -88,12 +88,12 @@ AutoReqProv:  no
           --prefix=%{l_prefix} \
           --includedir=%{l_prefix}/include/tcl \
           --disable-shared \
-          --with-tcl=../../tcl%{V_major}.%{V_minor}.%{V_level}/unix
+          --with-tcl=../../tcl%{V_major}.%{V_minor}.%{V_level}/unix \
           --with-x \
           --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
           --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`
       %{l_make} %{l_mflags -O}
-    )
+    ) || exit $?
 %endif
 
 %install
@@ -101,8 +101,12 @@ AutoReqProv:  no
 
     #   install Tcl
     ( cd tcl%{V_major}.%{V_minor}.%{V_level}/unix
+      %{l_shtool} subst \
+          -e 's;-L[^ ]*;-L%{l_prefix}/lib;g' \
+          -e "s;\\(TCL_BUILD_STUB_LIB_PATH=\\).*;\\1'%{l_prefix}/lib/libtclstub%{V_major}.%{V_minor}\${TCL_DBGX}.a';" \
+          tclConfig.sh
       %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
-    )
+    ) || exit $?
     ( cd $RPM_BUILD_ROOT%{l_prefix}
       mv bin/tclsh%{V_major}.%{V_minor} bin/tclsh
       ln lib/libtcl%{V_major}.%{V_minor}.a lib/libtcl.a
@@ -119,16 +123,17 @@ AutoReqProv:  no
               mv $mp Tcl_$mp
           fi
       done
-    )
-    %{l_shtool} subst \
-        -e "s;-L${RPM_BUILD_DIR};-L;" \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/tclConfig.sh
+    ) || exit $?
 
     #   install Tk (optional)
 %if "%{with_x11}" == "yes"
     ( cd tk%{V_major}.%{V_minor}.%{V_level}/unix
+      %{l_shtool} subst \
+          -e 's;-L[^ ]*;-L%{l_prefix}/lib;g' \
+          -e "s;\\(TK_BUILD_STUB_LIB_PATH=\\).*;\\1'%{l_prefix}/lib/libtkstub%{V_major}.%{V_minor}.a';" \
+          tkConfig.sh
       %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
-    )
+    ) || exit $?
     ( cd $RPM_BUILD_ROOT%{l_prefix}
       mv bin/wish%{V_major}.%{V_minor} bin/wish
       ln lib/libtk%{V_major}.%{V_minor}.a lib/libtk.a
@@ -146,7 +151,7 @@ AutoReqProv:  no
               mv $mp Tk_$mp
           fi
       done
-    )
+    ) || exit $?
 %endif
 
     #   post-process installation
