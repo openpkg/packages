@@ -34,9 +34,10 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      2.6.3
-Release:      20050102
+Release:      20050103
 
 #   package options
+%option       with_lastmatch  yes
 %option       with_timelimit  no
 %option       with_writeonly  no
 %option       with_chmod      no
@@ -46,6 +47,7 @@ Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
 Source1:      rsync.conf
 Source2:      rc.rsync
 Patch0:       rsync.patch
+Patch1:       rsync.patch.lastmatch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -75,7 +77,10 @@ AutoReqProv:  no
 %prep
     #   unpack vendor sources
     %setup -q
-    %patch -p0
+    %patch -p0 -P 0
+%if "%{with_lastmatch}" == "yes"
+    %patch -p0 -P 1
+%endif
 %if "%{with_timelimit}" == "yes"
     %{l_patch} -p0 <patches/time-limit.diff
 %endif
