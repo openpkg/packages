@@ -23,6 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
+# ms: JUNK because of core dumps on FreeBSD. The real problem might be the
+#     package xine-ui instead, but I'm not sure.
+
 #   package information
 Name:         xine-lib
 Summary:      Media Player Library
@@ -33,10 +36,11 @@ Distribution: OpenPKG [JUNK]
 Group:        Video
 License:      GPL
 Version:      1
-Release:      20030410
+Release:      20030508
 
 #   list of sources
-Source0:      http://download.sourceforge.net/xine/xine-lib-%{version}-beta10.tar.gz
+Source0:      http://download.sourceforge.net/xine/xine-lib-%{version}-beta11.tar.gz
+Patch0:       xine-lib.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,7 +59,8 @@ AutoReqProv:  no
     uncommon formats, too.
 
 %prep
-    %setup -q -n xine-lib-1-beta10
+    %setup -q -n xine-lib-1-beta11
+    %patch -p1
 
 %build
     CC="%{l_cc}" \
