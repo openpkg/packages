@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      2.1a
-Release:      20050319
+Release:      20050320
 
 #   list of sources
 Source0:      ftp://ftp.belwue.de/pub/unix/sendfile/sendfile-%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog sendfile = {
         version   = %{version}
         url       = ftp://ftp.belwue.de/pub/unix/sendfile/
-        regex     = sendfile-(__VER__)\.tar\.gz
+        regex     = sendfile-(\d+\.\d+[a-z]?)\.tar\.gz
     }
 
 %prep
