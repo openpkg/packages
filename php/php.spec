@@ -25,7 +25,7 @@
 
 #   package component versions
 %define       V_php                     4.3.9
-%define       V_php_hardened            4.3.8-0.2.2
+%define       V_php_hardened            4.3.9-0.2.3
 
 #   package information
 Name:         php
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20040924
+Release:      20041026
 
 #   package options
 %option       with_bc                   no
