@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT-style
 Version:      2.25b
-Release:      20040507
+Release:      20041007
 
 #   package options
 %option       with_fsl  yes
@@ -49,7 +49,7 @@ Patch0:       thttpd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
