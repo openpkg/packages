@@ -26,7 +26,7 @@
 #   FIXME: mlelstv: JUNK because Qt does not yet build
 
 #   package versions
-%define       V_lyx    1.3.0
+%define       V_lyx    1.3.1
 %define       V_xforms 1.0
 
 #   package information
@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Print
 License:      GPL2
 Version:      %{V_lyx}
-Release:      20030305
+Release:      20030320
 
 #   list of sources
 Source0:      ftp://ftp.lyx.org/pub/lyx/stable/lyx-%{V_lyx}.tar.gz
