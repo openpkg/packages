@@ -27,11 +27,11 @@ RhostsRSAAuthentication  no
 StrictModes              yes
 IgnoreRhosts             yes
 KeepAlive                yes
-X11Forwarding            no
 GatewayPorts             no
-Compression              no
+X11Forwarding            @l_cfg_x11forwarding@
+Compression              @l_cfg_compression@
 
-UsePrivilegeSeparation   yes
+UsePrivilegeSeparation   @l_cfg_useprivsep@
 LoginGraceTime           600
 MaxStartups              10:30:60
 PermitRootLogin          yes

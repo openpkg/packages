@@ -33,6 +33,9 @@
 %ifndef       with_skey
 %define       with_skey    no
 %endif
+%ifndef       with_x11
+%define       with_x11     no
+%endif
 
 #   package information
 Name:         openssh
@@ -43,8 +46,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD
-Version:      3.3p1
-Release:      20020625
+Version:      3.4p1
+Release:      20020626
 
 #   list of sources
 Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -61,6 +64,7 @@ Source8:      ssh-keyman.pod
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, openssl, zlib
+PreReq:       OpenPKG, openpkg >= 20020206
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
@@ -71,7 +75,10 @@ BuildPreReq:  pcre
 %if "%{with_skey}" == "yes"
 BuildPreReq:  skey
 %endif
-PreReq:       OpenPKG, openpkg >= 20020206
+%if "%{with_x11}" == "yes"
+BuildPreReq:  X11
+PreReq:       X11
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -86,7 +93,8 @@ AutoReqProv:  no
     terms of security and features, as well as removing all patented
     algorithms to separate libraries (OpenSSL).
 
-    Options: with_pam=%{with_pam} with_pcre=%{with_pcre} with_skey=%{with_skey}
+    Options: with_pam=%{with_pam} with_pcre=%{with_pcre}
+    Options: with_skey=%{with_skey} with_x11=%{with_x11}
 
 %prep
     %setup0 -q -c
@@ -136,6 +144,9 @@ AutoReqProv:  no
           --with-pam \
 %else
           --without-pam \
+%endif
+%if "%{with_x11}" == "yes"
+          --with-xauth="`%{l_prefix}/etc/rc --query x11_bindir`/xauth" \
 %endif
           --with-md5-passwords \
           --with-zlib=%{l_prefix} \
@@ -187,9 +198,38 @@ AutoReqProv:  no
         -e 's;@l_musr@;%{l_musr};g' -e 's;@l_mgrp@;%{l_mgrp};g' \
         %{SOURCE rc.openssh} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
+    #   determine best variant for ssh server configuration 
+    l_cfg_useprivsep=yes
+    #   (privsep broken on old Linux at all)
+    case "%{l_target}" in
+        *-linux2.0* ) l_cfg_useprivsep=no ;; 
+    esac
+%if "%{with_pam}" == "yes"
+    #   (PAM broken with privsep on non-Linux)
+    case "%{l_target}" in
+        *-linux* ) ;;
+        * ) l_cfg_useprivsep=no ;;
+    esac
+%endif
+    l_cfg_compression=yes
+    if [ ".$l_cfg_useprivsep" = .yes ]; then
+        #   (compression broken with privsep on old Linux)
+        case "%{l_target}" in
+            *-linux2.2* ) l_cfg_compression=no ;;
+        esac
+    fi
+%if "%{with_x11}" == "yes"
+    l_cfg_x11forwarding=yes
+%else
+    l_cfg_x11forwarding=no
+%endif
+
     #   install reasonable ssh server and client configuration files
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
+        -e "s;@l_cfg_useprivsep@;${l_cfg_useprivsep};" \
+        -e "s;@l_cfg_compression@;${l_cfg_compression};" \
+        -e "s;@l_cfg_x11forwarding@;${l_cfg_x11forwarding};" \
         %{SOURCE sshd_config} $RPM_BUILD_ROOT%{l_prefix}/etc/openssh/
     %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE ssh_config} $RPM_BUILD_ROOT%{l_prefix}/etc/openssh/
