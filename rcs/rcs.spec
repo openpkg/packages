@@ -59,7 +59,6 @@ AutoReqProv:  no
 %build
     chmod u+w src/conf.sh
     %{l_shtool} subst -e 's/\(.*superuser permissions.*\)/\1; : \\/' src/conf.sh 
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \

@@ -57,7 +57,6 @@ AutoReqProv:  no
     %setup -q -c -n kermit-%{version}
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     %{l_shtool} subst \
         -e 's;-g -O;-g;g' \
         -e 's;ln -s;ln;g' \

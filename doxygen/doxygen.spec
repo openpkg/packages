@@ -53,7 +53,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -70,7 +69,6 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     %{l_make} %{l_mflags} install \
         INSTALL=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

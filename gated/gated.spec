@@ -66,8 +66,6 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"
-    export PATH
     ( echo 'ac_cv_dir_PIDDIR=${ac_cv_dir_PIDDIR=%{l_prefix}/var/gated}'
       echo 'ac_cv_dir_DUMPDIR=${ac_cv_dir_DUMPDIR=%{l_prefix}/var/gated}'
       echo 'ac_cv_dir_SBINDIR=${ac_cv_dir_SBINDIR=%{l_prefix}/sbin}'

@@ -55,7 +55,6 @@ Provides:     IMAP
     %patch -p0
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     cflags="-I%{l_prefix}/include"
     ldflags="-L%{l_prefix}/lib"
     case "%{l_target}" in

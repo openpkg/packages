@@ -68,7 +68,6 @@ Conflicts:    bind
     %patch0 -p0
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     cd src
 
     #   make sure BIND accepts our overriding parameters later
@@ -101,7 +100,6 @@ Conflicts:    bind
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
 
     #   install the standard stuff
     ( cd src

@@ -53,7 +53,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \

@@ -64,7 +64,6 @@ AutoReqProv:  no
     %{l_patch} -p0 <%{SOURCE autoconf-%{V_old}.patch}
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     ( cd autoconf-%{V_old}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \

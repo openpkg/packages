@@ -53,7 +53,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     echo 'ac_cv_path_SENDMAIL=${ac_cv_path_SENDMAIL=false}' >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \

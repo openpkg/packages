@@ -60,7 +60,6 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \

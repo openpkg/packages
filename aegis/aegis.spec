@@ -57,7 +57,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc} -I%{l_prefix}/include -L%{l_prefix}/lib" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \

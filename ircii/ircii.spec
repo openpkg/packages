@@ -53,8 +53,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}:$PATH"
-    export PATH
     libs=""
     case "%{l_target}" in
         *-solaris* ) libs="-lsocket -lnsl" ;;

@@ -56,7 +56,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     echo "ac_cv_func_setlocale=${ac_cv_func_setlocale='no'}" >config.cache
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \

@@ -61,7 +61,6 @@ AutoReqProv:  no
     %setup -q -n a2ps-%{V_major}
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \

@@ -56,7 +56,6 @@ AutoReqProv:  no
     %setup -q -c %{V_here}
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     ./Configure -d -e -s \
         -Dcc="%{l_cc}" \
         -Doptimize="%{l_cflags -O}" \

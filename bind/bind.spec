@@ -64,7 +64,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
@@ -81,7 +80,6 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
 
     #   perform standard install procedure
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT

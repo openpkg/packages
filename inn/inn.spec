@@ -79,10 +79,6 @@ AutoReqProv:  no
 %endif
 
 %build
-    #   make sure INN finds our own files
-    PATH="%{l_prefix}/bin:$PATH"
-    export PATH
-
     #   build faked syslog(3) library
 %if "%{with_fsl}" != "yes"
     fakesyslogdir="`pwd`/fakesyslog"

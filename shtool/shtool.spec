@@ -59,7 +59,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}

@@ -56,7 +56,6 @@ AutoReqProv:  no
     %setup -q -n mozilla
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     LD_LIBRARY_PATH="%{l_prefix}/lib:/usr/lib:$LD_LIBRARY_PATH"; export LD_LIBRARY_PATH
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \

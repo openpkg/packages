@@ -42,8 +42,8 @@ Patch0:       binutils.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020826, make
+PreReq:       OpenPKG, openpkg >= 20020826
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,7 +68,6 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    PATH="%{l_prefix}/bin:%{l_prefix}/sbin:$PATH"; export PATH
     CC="%{l_cc}"; export CC
     CFLAGS="%{l_cflags -O}"; export CFLAGS
     case "%{l_target}" in

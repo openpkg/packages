@@ -66,7 +66,6 @@ AutoReqProv:  no
     esac
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
@@ -76,7 +75,6 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir

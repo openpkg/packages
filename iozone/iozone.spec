@@ -60,7 +60,6 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     cd src/current
     platform="generic"
     case "%{l_target}" in

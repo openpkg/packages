@@ -59,7 +59,6 @@ AutoReqProv:  no
     %{l_shtool} subst -e 's;-traditional;;' src/regexp/Makefile
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     %{l_make} %{l_mflags}
 
 %install

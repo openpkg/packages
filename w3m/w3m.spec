@@ -57,7 +57,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     ( echo "# Configuration at `hostname`"
       echo "def_bindir='%{l_prefix}/bin'"
       echo "def_libdir='%{l_prefix}/libexec/w3m'"

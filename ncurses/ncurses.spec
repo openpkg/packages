@@ -65,8 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n ncurses-%{V_base}
-    ( PATH="%{l_prefix}/bin:$PATH"; export PATH;
-      %{l_gzip} -d -c %{PATCH0} >patchbase.sh
+    ( %{l_gzip} -d -c %{PATCH0} >patchbase.sh
       %{l_shtool} subst \
           -e 's;gzip -dc;%{l_gzip} -dc;' \
           -e 's;patch -p1;%{l_patch} -p1;' \

@@ -136,10 +136,6 @@ AutoReqProv:  no
     %{l_shtool} subst -e "s;strnstr;my_strnstr;g" libs/libwww/HTReader.c
 
 %build
-    #   we cannot use %{l_make}, because teTeX dislikes absolute
-    #   paths for make. Instead we work-around via $PATH.
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
-
     #   configure the system by using the (wrong) paths to the temporary
     #   installation area, followed by by a step for fixing the paths
     #   (to the correct values) inside the kpathsea library (which
@@ -181,13 +177,14 @@ AutoReqProv:  no
     )
 
     #   build the sources
+    #   (we cannot use %{l_make}, because teTeX dislikes absolute
+    #    paths for make. Instead we work-around via $PATH)
     make %{l_mflags} all
 
 %install
-    #   again same $PATH trick as above.
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
-
     #   perform the standard installation procdure of teTeX
+    #   (we cannot use %{l_make}, because teTeX dislikes absolute
+    #    paths for make. Instead we work-around via $PATH)
     make %{l_mflags} install
 
     #   perform manual steps for installing XMLTeX

@@ -62,7 +62,6 @@ AutoReqProv:  no
     %{l_shtool} subst -e 's;-m486;-march=i486;g' Configure
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     %{l_prefix}/bin/perl util/perlpath.pl %{l_prefix}/bin/perl
     PERL=%{l_prefix}/bin/perl \
     ./config \
@@ -73,7 +72,6 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     %{l_make} %{l_mflags} install INSTALL_PREFIX=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/openssl >/dev/null 2>&1 || true
     ( cd $RPM_BUILD_ROOT

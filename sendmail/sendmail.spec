@@ -93,10 +93,6 @@ Conflicts:    ssmtp, exim, postfix
     )
 
 %build
-    #   make sure sendmail finds its own files
-    PATH="%{l_prefix}/bin:$PATH"
-    export PATH
-
     #   build faked syslog(3) library
 %if "%{with_fsl}" != "yes"
     fakesyslogdir="`pwd`/fakesyslog"
@@ -168,7 +164,6 @@ Conflicts:    ssmtp, exim, postfix
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
 
     #   manually create filesystem hierarchy, because Sendmail's
     #   install target doesn't properly create it itself.

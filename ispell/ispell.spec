@@ -67,7 +67,6 @@ AutoReqProv:  no
 
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     ( echo "#define MINIMENU"
       echo "#undef  NO8BIT"
       echo "#define MASKBITS 64"
@@ -102,7 +101,6 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man \

@@ -53,7 +53,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     case "%{l_target}" in
         *-freebsd*   ) os="freebsd"     ;;
         *-solaris*   ) os="solaris"     ;;

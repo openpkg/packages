@@ -71,7 +71,6 @@ AutoReqProv:  no
     %patch -p1
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     #   disable system LDAP support because it makes trouble (at least under Solaris 9)
     ( echo "ac_cv_func_ldap_open=\${ac_cv_func_ldap_open='no'}"
       echo "ac_cv_header_ldap_h=\${ac_cv_header_ldap_h='no'}"

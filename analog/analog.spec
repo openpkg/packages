@@ -56,7 +56,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     cd src
     libs="-lm"
     case "%{l_target}" in

@@ -73,7 +73,6 @@ AutoReqProv:  no
 
 %build
     #   configure program
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \

@@ -80,7 +80,6 @@ AutoReqProv:  no
     %patch0 -p1
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     #   determine additional configure options
     case "%{l_target}" in
         *-freebsd* ) opt="--with-client-ldflags=-all-static --with-mysqld-ldflags=-all-static" ;;

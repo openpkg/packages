@@ -43,8 +43,8 @@ Source2:      rc.sysmon
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl, flex, ncurses, MTA
-PreReq:       OpenPKG, openpkg >= 20020206, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20020826, openssl, flex, ncurses, MTA
+PreReq:       OpenPKG, openpkg >= 20020826, MTA
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,7 +57,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}/bin:%{l_prefix}/sbin:$PATH"; export PATH
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="-I%{l_prefix}/include" \

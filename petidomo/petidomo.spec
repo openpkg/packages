@@ -69,8 +69,6 @@ AutoReqProv:  no
       %{l_make} %{l_mflags}
     )
     ( cd petidomo-%{version}
-      PATH="%{l_prefix}/bin:$PATH"
-      export PATH
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       LDFLAGS="-L$fakesyslogdir -lfakesyslog" \

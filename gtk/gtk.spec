@@ -53,7 +53,6 @@ AutoReqProv:  no
     %setup -q -n gtk+-%{version}
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     %{l_shtool} subst -e "s;/gtk-1.2;/gtk;g" \
         gtk-config.in gdk.pc.in gdk/Makefile.in gtk/Makefile.in
     CC="%{l_cc}" \

@@ -57,7 +57,6 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     ( echo 'CC           = %{l_cc}'
       echo 'CFLAGS       = %{l_cflags -O}'
       echo 'USERBINDIR   = %{l_prefix}/bin'

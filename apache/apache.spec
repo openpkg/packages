@@ -364,7 +364,6 @@ AutoReqProv:  no
 
 %build
     #   prepare environment
-    PATH="%{l_prefix}/bin:%{l_prefix}/sbin:$PATH"; export PATH
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
 
