@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.2.90
-Release:      20040207
+Release:      20040211
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/fontconfig-%{version}.tar.gz
@@ -65,6 +65,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    echo 'ac_cv_prog_HASDOCBOOK=${ac_cv_prog_HASDOCBOOK=no}' >config.cache
 
 %build
     x11inc=`%{l_prefix}/etc/rc --query x11_incdir`
