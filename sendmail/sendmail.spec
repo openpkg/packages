@@ -27,6 +27,12 @@
 # 1 User, group ids in %files must be reviewed
 # 2 default config files use 8.11.6 options
 
+#   build options
+%{!?with_tls:                %define  with_tls               yes}
+%{!?with_sasl:               %define  with_sasl               no}
+%{!?with_milter:             %define  with_milter             no}
+%{!?with_ldap:               %define  with_ldap               no}
+
 #   package information
 Name:         sendmail
 Summary:      Mail Transfer Agent
@@ -37,7 +43,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      8.12.6
-Release:      20021205
+Release:      20021210
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{version}.tar.gz
@@ -47,13 +53,24 @@ Source3:      fsl.sendmail
 Source4:      rc.sendmail
 Patch0:       http://www.sendmail.org/patches/smrsh-20020924.patch
 Patch1:       http://www.sendmail.org/patches/proto.m4.8.649.2.13
-Patch2:       sendmail-db4.patch
+Patch2:       http://www.sendmail.org/~ca/email/patches/recipient.c.8.330.2.1
+Patch3:       http://www.sendmail.org/~ca/email/patches/proto.m4.8.646
+Patch4:       sendmail-db4.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, m4, fsl, tar, gcc, make, db >= 4.1.24, openssl
-PreReq:       OpenPKG, openpkg >= 20020206, m4, fsl, make, perl
+BuildPreReq:  OpenPKG, openpkg, m4, fsl, tar, gcc, make, db
+PreReq:       OpenPKG, openpkg, m4, fsl, make, perl
+%if "%{with_tls}" == "yes"
+BuildPreReq:  openssl
+%endif
+%if "%{with_sasl}" == "yes"
+BuildPreReq:  sasl, openssl
+%endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap, openssl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
@@ -64,17 +81,29 @@ Conflicts:    ssmtp, exim, postfix
     features specific to the OpenPKG distribution including fsl(3) logging
     rather than syslog(3) and STARTTLS support by default.
 
+    Options:
+    --define 'with_tls                  %{with_tls}'
+    --define 'with_sasl                 %{with_sasl}'
+    --define 'with_milter               %{with_milter}'
+    --define 'with_ldap                 %{with_ldap}'
+
 %prep
     #   unpack standard tarballs
     %setup0 -q -c
     %setup1 -q -T -D -a 1
-    ( cd sendmail-%{version}/smrsh ;
+    ( cd sendmail-%{version}/smrsh
       %patch0 -p0
     )
     ( cd sendmail-%{version}/cf/m4
       %patch1 -p0
     )
-    %patch2 -p0
+    ( cd sendmail-%{version}/sendmail
+      %patch2 -p0
+    )
+    ( cd sendmail-%{version}/cf/m4
+      %patch3 -p0
+    )
+    %patch4 -p0
 
     #   add own M4 stuff to Sendmail configuration set
     ( cd sendmail-%{version}
@@ -126,9 +155,25 @@ Conflicts:    ssmtp, exim, postfix
           echo "APPENDDEF(\`confLIBDIRS', \`-L%{l_prefix}/lib')dnl"
           echo "APPENDDEF(\`confLIBS', \`-lfsl -ldb')dnl"
           echo "define(\`confSTDIO_TYPE', \`portable')dnl"
+          echo "APPENDDEF(\`confENVDEF', \`-DDNSMAP')dnl"
+%if "%{with_tls}" == "yes"
           echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DSTARTTLS')dnl"
-          echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DDNEWDB')dnl"
           echo "APPENDDEF(\`conf_sendmail_LIBS', \`-lssl -lcrypto')dnl"
+%endif
+%if "%{with_sasl}" == "yes"
+          echo "APPENDDEF(\`confENVDEF', \`-DSASL=1')dnl"
+          echo "APPENDDEF(\`confINCDIRS', \`-I%{l_prefix}/include/sasl')dnl"
+          echo "APPENDDEF(\`confLIBS', \`-lsasl2 -lcrypto')dnl"
+%endif
+%if "%{with_milter}" == "yes"
+          echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DMILTER')dnl"
+          echo "APPENDDEF(\`conf_libmilter_ENVDEF', \`-D_FFR_MILTER_ROOT_UNSAFE')dnl"
+%endif
+%if "%{with_ldap}" == "yes"
+          echo "APPENDDEF(\`confMAPDEF', \`-DLDAPMAP')dnl"
+          echo "APPENDDEF(\`confENVDEF', \`-DSM_CONF_LDAP_MEMFREE=1')dnl"
+          echo "APPENDDEF(\`confLIBS', \`-lldap -llber -lssl -lcrypto')dnl"
+%endif
       ) >devtools/Site/site.config.m4
 
       #   build Sendmail package
@@ -244,7 +289,8 @@ Conflicts:    ssmtp, exim, postfix
     #   create important files which have to be present from the beginning
     %{l_shtool} mkdir -f -p -m 700 \
         $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/mqueue \
-        $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/mqueue/.hoststat \
+        $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/mqueue/.hoststat
+    %{l_shtool} mkdir -f -p -m 770 \
         $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/clientmqueue \
         $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/clientmqueue/.hoststat
     touch $RPM_BUILD_ROOT%{l_prefix}/var/sendmail/sendmail.in.pid
