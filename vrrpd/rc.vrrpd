@@ -50,6 +50,6 @@
         -n ${vrrpd_log_numfiles} -s ${vrrpd_log_minsize} -d \
         -z ${vrrpd_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${vrrpd_log_prolog}" \
-        -E "${vrrpd_log_epilog} && rc vrrpd restart" \
+        -E "${vrrpd_log_epilog}; rc vrrpd restart" \
         @l_prefix@/var/vrrpd/vrrpd.log
 

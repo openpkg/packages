@@ -55,6 +55,6 @@
         -n ${syslog_ng_log_numfiles} -s ${syslog_ng_log_minsize} -d \
         -z ${syslog_ng_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${syslog_ng_log_prolog}" \
-        -E "${syslog_ng_log_epilog} && rc syslog-ng restart" \
+        -E "${syslog_ng_log_epilog}; rc syslog-ng restart" \
         @l_prefix@/var/syslog-ng/syslog-ng.log ${syslog_ng_additional_logs}
 

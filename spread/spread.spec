@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD-style
 Version:      3.17.2
-Release:      20040508
+Release:      20040706
 
 #   package options
 %option       with_perl   no

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      2.0.10
-Release:      20040207
+Release:      20040706
 
 #   package options
 %option       with_fsl  yes

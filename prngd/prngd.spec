@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Security
 License:      PD
 Version:      0.9.28
-Release:      20040517
+Release:      20040706
 
 #   package options
 %option       with_fsl  yes

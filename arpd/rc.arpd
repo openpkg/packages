@@ -64,6 +64,6 @@
         -n ${arpd_log_numfiles} -s ${arpd_log_minsize} -d \
         -z ${arpd_log_complevel} -o @l_susr@ -g @l_rgrp@ -m 644 \
         -P "${arpd_log_prolog}" \
-        -E "${arpd_log_epilog} && rc arpd restart" \
+        -E "${arpd_log_epilog}; rc arpd restart" \
         @l_prefix@/var/arpd/arpd.log
 

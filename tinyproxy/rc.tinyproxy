@@ -50,6 +50,6 @@
         -n ${tinyproxy_log_numfiles} -s ${tinyproxy_log_minsize} -d \
         -z ${tinyproxy_log_complevel} -m 664 -o @l_nusr@ -g @l_ngrp@ \
         -P "${tinyproxy_log_prolog}" \
-        -E "${tinyproxy_log_epilog} && rc tinyproxy restart" \
+        -E "${tinyproxy_log_epilog}; rc tinyproxy restart" \
         $tinyproxy_logfile
 

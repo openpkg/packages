@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Network
 License:      BSD
 Version:      0.8.7
-Release:      20040207
+Release:      20040706
 
 #   package options
 %option       with_fsl  yes

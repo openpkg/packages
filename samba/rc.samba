@@ -64,6 +64,6 @@
         -n ${samba_log_numfiles} -s ${samba_log_minsize} -d \
         -z ${samba_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${samba_log_prolog}" \
-        -E "${samba_log_epilog} && rc samba restart" \
+        -E "${samba_log_epilog}; rc samba restart" \
         @l_prefix@/var/samba/run/log.[sn]mbd
 

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        News
 License:      BSD
 Version:      3.0.1
-Release:      20040207
+Release:      20040706
 
 #   package options
 %option       with_fsl  yes

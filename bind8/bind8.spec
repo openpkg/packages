@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      8.4.4
-Release:      20040209
+Release:      20040706
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz

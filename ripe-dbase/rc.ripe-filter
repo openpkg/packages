@@ -61,12 +61,12 @@
         -n ${ripe_filter_out_numfiles} -s ${ripe_filter_out_minsize} -d \
         -z ${ripe_filter_out_complevel} -m 644 -o @l_susr@ -g @l_sgrp@ \
         -P "${ripe_filter_out_prolog}" \
-        -E "${ripe_filter_out_epilog} && rc ripe_dbase restart" \
+        -E "${ripe_filter_out_epilog}; rc ripe_dbase restart" \
         @l_prefix@/var/ripe-dbase/log/filtout.log
     shtool rotate -f \
         -n ${ripe_filter_err_numfiles} -s ${ripe_filter_err_minsize} -d \
         -z ${ripe_filter_err_complevel} -m 644 -o @l_susr@ -g @l_sgrp@ \
         -P "${ripe_filter_err_prolog}" \
-        -E "${ripe_filter_err_epilog} && rc ripe_dbase restart" \
+        -E "${ripe_filter_err_epilog}; rc ripe_dbase restart" \
         @l_prefix@/var/ripe-dbase/log/filterr.log
 

@@ -48,6 +48,6 @@
         -n ${openssh_log_numfiles} -s ${openssh_log_minsize} -d \
         -z ${openssh_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${openssh_log_prolog}" \
-        -E "${openssh_log_epilog} && rc openssh restart" \
+        -E "${openssh_log_epilog}; rc openssh restart" \
         @l_prefix@/var/openssh/openssh.log
 

@@ -87,7 +87,7 @@
         -n ${ntp_log_numfiles} -s ${ntp_log_minsize} -d \
         -z ${ntp_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${ntp_log_prolog}" \
-        -E "${ntp_log_epilog} && rc ntp restart" \
+        -E "${ntp_log_epilog}; rc ntp restart" \
         @l_prefix@/var/ntp/ntp.log
     exit 0
 

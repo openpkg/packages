@@ -65,6 +65,6 @@
         -n ${pb4sd_log_numfiles} -s ${pb4sd_log_minsize} -d \
         -z ${pb4sd_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${pb4sd_log_prolog}" \
-        -E "${pb4sd_log_epilog} && rc pb4sd restart" \
+        -E "${pb4sd_log_epilog}; rc pb4sd restart" \
         ${pb4sd_logfile}
 

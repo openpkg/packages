@@ -62,6 +62,6 @@
         -n ${tftp_log_numfiles} -s ${tftp_log_minsize} -d \
         -z ${tftp_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${tftp_log_prolog}" \
-        -E "${tftp_log_epilog} && rc tftp restart" \
+        -E "${tftp_log_epilog}; rc tftp restart" \
         @l_prefix@/var/tftp/tftp.log
 

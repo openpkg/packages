@@ -89,6 +89,6 @@
         -n ${mimedefang_log_numfiles} -s ${mimedefang_log_minsize} -d \
         -z ${mimedefang_log_complevel} -o @l_rusr@ -g @l_rusr@ -m 644 \
         -P "${mimedefang_log_prolog}" \
-        -E "${mimedefang_log_epilog} && rc mimedefang restart" \
+        -E "${mimedefang_log_epilog}; rc mimedefang restart" \
         $mimedefang_log_file
 

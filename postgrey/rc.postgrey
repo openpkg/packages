@@ -60,6 +60,6 @@
         -n ${postgrey_log_numfiles} -s ${postgrey_log_minsize} -d \
         -z ${postgrey_log_complevel} -o @l_rusr@ -g @l_mgrp@ -m 644 \
         -P "${postgrey_log_prolog}" \
-        -E "${postgrey_log_epilog} && rc postgrey restart" \
+        -E "${postgrey_log_epilog}; rc postgrey restart" \
         $postgrey_logfile
 

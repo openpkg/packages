@@ -54,7 +54,6 @@
         -n ${rdist_log_numfiles} -s ${rdist_log_minsize} -d \
         -z ${rdist_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${rdist_log_prolog}" \
-        -E "${rdist_log_epilog} && rc rdist restart" \
-        -E "${rdist_log_epilog}" \
+        -E "${rdist_log_epilog}; rc rdist restart" \
         @l_prefix@/var/rdist/rdist.log
 

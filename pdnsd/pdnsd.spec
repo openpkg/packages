@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      1.1.11
-Release:      20040510
+Release:      20040706
 
 #   list of sources
 Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/pdnsd-%{version}-par.tar.gz

@@ -20,6 +20,6 @@
         -n ${snmpdx_log_numfiles} -s ${snmpdx_log_minsize} -d \
         -z ${snmpdx_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${snmpdx_log_prolog}" \
-        -E "${snmpdx_log_epilog} && rc snmp restart" \
+        -E "${snmpdx_log_epilog}; rc snmp restart" \
         ${snmpdx_log_file}
 

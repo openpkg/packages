@@ -56,6 +56,6 @@
         -n ${ircd_log_numfiles} -s ${ircd_log_minsize} -d \
         -z ${ircd_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${ircd_log_prolog}" \
-        -E "${ircd_log_epilog} && rc ircd restart" \
+        -E "${ircd_log_epilog}; rc ircd restart" \
         @l_prefix@/var/ircd/ircd.log
 

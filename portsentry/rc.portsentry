@@ -58,6 +58,6 @@
         -n ${portsentry_log_numfiles} -s ${portsentry_log_minsize} -d \
         -z ${portsentry_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${portsentry_log_prolog}" \
-        -E "${portsentry_log_epilog} && rc portsentry restart" \
+        -E "${portsentry_log_epilog}; rc portsentry restart" \
         @l_prefix@/var/portsentry/portsentry.log
 

@@ -65,6 +65,6 @@
         -n ${distcc_log_numfiles} -s ${distcc_log_minsize} -d \
         -z ${distcc_log_complevel} -m 664 -o @l_susr@ -g @l_mgrp@ \
         -P "${distcc_log_prolog}" \
-        -E "${distcc_log_epilog} && rc distcc restart" \
+        -E "${distcc_log_epilog}; rc distcc restart" \
         $distcc_logfile
 

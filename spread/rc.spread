@@ -53,6 +53,6 @@
         -n ${spread_log_numfiles} -s ${spread_log_minsize} -d \
         -z ${spread_log_complevel} -o @l_rusr@ -g @l_mgrp@ -m 644 \
         -P "${spread_log_prolog}" \
-        -E "${spread_log_epilog} && rc spread restart" \
+        -E "${spread_log_epilog}; rc spread restart" \
         @l_prefix@/var/spread/spread.log
 

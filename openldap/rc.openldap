@@ -74,6 +74,6 @@
         -n ${openldap_log_numfiles} -s ${openldap_log_minsize} -d \
         -z ${openldap_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${openldap_log_prolog}" \
-        -E "${openldap_log_epilog} && rc openldap restart" \
+        -E "${openldap_log_epilog}; rc openldap restart" \
         @l_prefix@/var/openldap/openldap.log
 

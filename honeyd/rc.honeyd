@@ -74,6 +74,6 @@
         -n ${honeyd_log_numfiles} -s ${honeyd_log_minsize} -d \
         -z ${honeyd_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${honeyd_log_prolog}" \
-        -E "${honeyd_log_epilog} && rc honeyd restart" \
+        -E "${honeyd_log_epilog}; rc honeyd restart" \
         @l_prefix@/var/honeyd/honeyd.log
 

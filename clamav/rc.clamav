@@ -61,13 +61,13 @@
         -n ${clamav_log_numfiles} -s ${clamav_log_minsize} -d \
         -z ${clamav_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${clamav_log_prolog}" \
-        -E "${clamav_log_epilog} && rc clamav restart" \
+        -E "${clamav_log_epilog}; rc clamav restart" \
         @l_prefix@/var/clamav/clamd.log
     shtool rotate -f \
         -n ${clamav_log_numfiles} -s ${clamav_log_minsize} -d \
         -z ${clamav_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${clamav_log_prolog}" \
-        -E "${clamav_log_epilog} && rc clamav restart" \
+        -E "${clamav_log_epilog}; rc clamav restart" \
         @l_prefix@/var/clamav/freshclam.log
 
 %weekly -u @l_rusr@

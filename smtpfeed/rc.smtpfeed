@@ -82,6 +82,6 @@
         -n ${smtpfeed_log_numfiles} -s ${smtpfeed_log_minsize} -d \
         -z ${smtpfeed_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${smtpfeed_log_prolog}" \
-        -E "${smtpfeed_log_epilog} && rc smtpfeed restart" \
+        -E "${smtpfeed_log_epilog}; rc smtpfeed restart" \
         @l_prefix@/var/smtpfeed/smtpfeed.log
 

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.18
-Release:      20040518
+Release:      20040706
 
 #   package options
 %option       with_fsl    yes

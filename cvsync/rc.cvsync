@@ -57,6 +57,6 @@
         -n ${cvsync_log_numfiles} -s ${cvsync_log_minsize} -d \
         -z ${cvsync_log_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
         -P "${cvsync_log_prolog}" \
-        -E "${cvsync_log_epilog} && rc cvsync restart" \
+        -E "${cvsync_log_epilog}; rc cvsync restart" \
         ${cvsync_logfile}
 

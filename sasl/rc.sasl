@@ -53,6 +53,6 @@
         -n ${sasl_log_numfiles} -s ${sasl_log_minsize} -d \
         -z ${sasl_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${sasl_log_prolog}" \
-        -E "${sasl_log_epilog} && rc sasl restart" \
+        -E "${sasl_log_epilog}; rc sasl restart" \
         @l_prefix@/var/sasl/log/saslauthd.log
 

@@ -47,6 +47,6 @@
         -n ${bind8_log_numfiles} -s ${bind8_log_minsize} -d \
         -z ${bind8_log_complevel} -o @l_susr@ -o @l_mgrp@ -m 644 \
         -P "${bind8_log_prolog}" \
-        -E "${bind8_log_epilog} && rc bind8 restart" \
+        -E "${bind8_log_epilog}; rc bind8 restart" \
         @l_prefix@/var/bind/named.log
 

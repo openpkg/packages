@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      OSS-style
 Version:      1.6
-Release:      20040209
+Release:      20040706
 
 #   package options
 %option       with_fsl    yes

@@ -55,6 +55,6 @@
         -n ${nessus_log_numfiles} -s ${nessus_log_minsize} -d \
         -z ${nessus_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${nessus_log_prolog}" \
-        -E "${nessus_log_epilog} && rc nessus restart" \
+        -E "${nessus_log_epilog}; rc nessus restart" \
         @l_prefix@/var/nessus/logs/nessusd.log
 

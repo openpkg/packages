@@ -61,7 +61,7 @@
         -n ${uucp_log_numfiles} -s ${uucp_log_minsize} -d \
         -z ${uucp_log_complevel} -m 644 -o @l_musr@ -g @l_mgrp@ \
         -P "${uucp_log_prolog}" \
-        -E "${uucp_log_epilog} && rc uucp restart" \
+        -E "${uucp_log_epilog}; rc uucp restart" \
         @l_prefix@/var/uucp/log/uucp.debug \
         @l_prefix@/var/uucp/log/uucp.log \
         @l_prefix@/var/uucp/log/uucp.stat

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.0.19
-Release:      20040621
+Release:      20040706
 
 #   package options
 %option       with_fsl        yes

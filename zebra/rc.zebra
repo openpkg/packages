@@ -93,6 +93,6 @@
         -n ${zebra_log_numfiles} -s ${zebra_log_minsize} -d \
         -z ${zebra_log_complevel} -m 640 -o @l_susr@ -g @l_mgrp@ \
         -P "${zebra_log_prolog}" \
-        -E "${zebra_log_epilog} && rc zebra restart" \
+        -E "${zebra_log_epilog}; rc zebra restart" \
         @l_prefix@/var/zebra/zebra.log
 

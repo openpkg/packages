@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040705
+Release:      20040706
 
 #   package options
 %option       with_milter no

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      4.0.5
-Release:      20040207
+Release:      20040706
 
 #   package options
 %option       with_fsl  yes

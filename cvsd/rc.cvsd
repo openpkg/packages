@@ -68,6 +68,6 @@
         -n ${cvsd_log_numfiles} -s ${cvsd_log_minsize} -d \
         -z ${cvsd_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${cvsd_log_prolog}" \
-        -E "${cvsd_log_epilog} && rc cvsd restart" \
+        -E "${cvsd_log_epilog}; rc cvsd restart" \
         @l_prefix@/var/cvsd/cvsd.log
 

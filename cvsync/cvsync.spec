@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        SCM
 License:      BSD
 Version:      0.24.16
-Release:      20040621
+Release:      20040706
 
 #   list of sources
 Source0:      ftp://ftp.cvsync.org/pub/cvsync/cvsync-%{version}.tar.gz

@@ -64,6 +64,6 @@
         -n ${samhain_log_numfiles} -s ${samhain_log_minsize} -d \
         -z ${samhain_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${samhain_log_prolog}" \
-        -E "${samhain_log_epilog} && rc samhain restart" \
+        -E "${samhain_log_epilog}; rc samhain restart" \
         @l_prefix@/var/samhain/samhain.log
 

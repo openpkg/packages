@@ -53,6 +53,6 @@
         -n ${msntp_log_numfiles} -s ${msntp_log_minsize} -d \
         -z ${msntp_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${msntp_log_prolog}" \
-        -E "${msntp_log_epilog} && rc msntp restart" \
+        -E "${msntp_log_epilog}; rc msntp restart" \
         @l_prefix@/var/msntp/msntp.log
 

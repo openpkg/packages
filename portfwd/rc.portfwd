@@ -52,6 +52,6 @@
         -n ${portfwd_log_numfiles} -s ${portfwd_log_minsize} -d \
         -z ${portfwd_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${portfwd_log_prolog}" \
-        -E "${portfwd_log_epilog} && rc portfwd restart" \
+        -E "${portfwd_log_epilog}; rc portfwd restart" \
         @l_prefix@/var/portfwd/portfwd.log
 

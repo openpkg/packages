@@ -72,7 +72,7 @@
         -n ${rsync_log_numfiles} -s ${rsync_log_minsize} -d \
         -z ${rsync_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${rsync_log_prolog}" \
-        -E "${rsync_log_epilog} && rc rsync restart" \
+        -E "${rsync_log_epilog}; rc rsync restart" \
         $rsync_logfile
 
 %env

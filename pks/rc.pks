@@ -58,6 +58,6 @@
         -n ${pks_log_numfiles} -s ${pks_log_minsize} -d \
         -z ${pks_log_complevel} -o @l_rusr@ -g @l_mgrp@ -m 644 \
         -P "${pks_log_prolog}" \
-        -E "${pks_log_epilog} && rc pks restart" \
+        -E "${pks_log_epilog}; rc pks restart" \
         @l_prefix@/var/pks/pks.log
 

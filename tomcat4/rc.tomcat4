@@ -58,7 +58,7 @@
         -n ${tomcat4_log_numfiles} -s ${tomcat4_log_minsize} -d \
         -z ${tomcat4_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${tomcat4_log_prolog}" \
-        -E "${tomcat4_log_epilog} && rc tomcat4 restart" \
+        -E "${tomcat4_log_epilog}; rc tomcat4 restart" \
         @l_prefix@/var/tomcat/log/catalina.out
 
 %env

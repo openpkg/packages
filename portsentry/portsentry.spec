@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Security
 License:      Open Source
 Version:      1.2
-Release:      20040705
+Release:      20040706
 
 #   package options
 %option       with_fsl  yes

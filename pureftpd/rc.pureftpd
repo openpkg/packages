@@ -66,6 +66,6 @@
         -n ${pureftpd_log_numfiles} -s ${pureftpd_log_minsize} -d \
         -z ${pureftpd_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${pureftpd_log_prolog}" \
-        -E "${pureftpd_log_epilog} && rc pureftpd restart" \
+        -E "${pureftpd_log_epilog}; rc pureftpd restart" \
         @l_prefix@/var/pureftpd/pureftpd.log
 

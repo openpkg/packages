@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.14
-Release:      20040502
+Release:      20040706
 
 #   package option
 %option       with_x11 no

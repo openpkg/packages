@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      0.37
-Release:      20040702
+Release:      20040706
 
 #   package options
 %option       with_fsl  yes
