@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC/BSD
-Version:      3.0.1rc11
-Release:      20030726
+Version:      3.0.1rc12
+Release:      20030830
 
 #   package options
 %option       with_fsl  yes
@@ -43,7 +43,6 @@ Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{version}.tar.gz
 Source1:      dhcpd.conf
 Source2:      rc.dhcpd
 Source3:      fsl.dhcpd
-Patch0:       dhcpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +61,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n dhcp-%{version}
-    %patch -p0
 
 %build
     ( echo 'CC           = %{l_cc}'
