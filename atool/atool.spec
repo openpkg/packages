@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Archiver
 License:      GPL
 Version:      0.26.0
-Release:      20030523
+Release:      20030801
 
 #   list of sources
 Source0:      http://www.student.lu.se/~nbi98oli/src/atool-%{version}.tar.gz
@@ -68,7 +68,8 @@ AutoReqProv:  no
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
         atool $RPM_BUILD_ROOT%{l_prefix}/bin/
     for bin in aunpack apack als acat adiff; do
-        ln atool $RPM_BUILD_ROOT%{l_prefix}/bin/$bin
+        ln  $RPM_BUILD_ROOT%{l_prefix}/bin/atool \
+            $RPM_BUILD_ROOT%{l_prefix}/bin/$bin
     done
     %{l_shtool} install -c -m 644 \
         atool.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
