@@ -34,10 +34,10 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      3.7
-Release:      20040207
+Release:      20040812
 
 #   list of sources
-Source0:      ftp://ftp.easysw.com/pub/epm/epm-%{version}-source.tar.bz2
+Source0:      ftp://ftp.easysw.com/pub/epm/%{version}/epm-%{version}-source.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,6 +60,8 @@ AutoReqProv:  no
     prog epm = {
         version   = %{version}
         url       = ftp://ftp.easysw.com/pub/epm/
+        regex     = (__VER__)
+        url       = ftp://ftp.easysw.com/pub/epm/__NEWVER__/
         regex     = epm-(\d+\.\d+(\.\d+)*)-source\.tar\.bz2
     }
 
