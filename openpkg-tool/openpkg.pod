@@ -75,7 +75,7 @@ B<build>
 =head1 DESCRIPTION
 
 B<openpkg> is a frontend utility for maintaining an B<OpenPKG> instance.
-It currenty provides indexing of RPM files (B<openpkg index>) and
+It currently provides indexing of RPM files (B<openpkg index>) and
 automated recursive from-scratch installation and updating of existing
 RPM packages (B<openpkg build>).
 
@@ -312,12 +312,15 @@ are matched.
 
 =item B<-D>I<var>=I<val>
 
-Specify configuration options for all selected packages. This can be
-either B<-D>C<with_>I<xxx>C<=>I<yyy> or just B<-D>C<with_>I<xxx>, the
-latter is equivalent to a B<-D>C<with_>I<xxx>C<=>C<yes>. The parameters
+Specify configuration options for selected packages. This can be
+either B<-D>I<with_xxx>=I<yyy> or just B<-D>I<with_xxx>, the
+latter is equivalent to a B<-D>I<with_xxx>=I<yes>. The parameters
 are matched against selected packages that are already installed. If
-they do indicate a change the package is rebuild. There can be multiple
+they do indicate a change, the package is rebuild. There can be multiple
 B<-D> options.
+
+If the option name is prefixed with a package name followed by two colons
+then it applies only to the specified package. E.g. B<-D>I<gcc::with_binutils>.
 
 =item B<-E> I<name>
 
