@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      9.2.1
-Release:      20021025
+Release:      20021029
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{version}/bind-%{version}.tar.gz
@@ -48,8 +48,8 @@ Source8:      rc.bind
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, openssl
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021002, make, openssl
+PreReq:       OpenPKG, openpkg >= 20021002
 AutoReq:      no
 AutoReqProv:  no
 
@@ -142,6 +142,9 @@ AutoReqProv:  no
 %post
     if [ $1 -eq 1 ]; then
         #   generate local rndc key
+        ( echo "Generating RSA key for RNDC operation in $RPM_INSTALL_PREFIX/etc/bind/rndc.key."
+          echo "Please be patient, RSA key generation takes a non-deterministic amount of time."
+        ) | %{l_rpmtool} msg -b -t notice
         $RPM_INSTALL_PREFIX/sbin/rndc-confgen -a
         chown %{l_musr}:%{l_mgrp} $RPM_INSTALL_PREFIX/etc/bind/rndc.key
     elif [ $1 -gt 1 ]; then
