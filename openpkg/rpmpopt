@@ -84,7 +84,7 @@ rpm alias --test -q --qf '%{TEST}\n' \
 
 #   RPM adjustment: "rpm --setperms ..."
 rpm alias --setperms -q --qf \
-    '[\[ -L %{FILENAMES:shescape} \] || chmod %7.7{FILEMODES:octal} %{FILENAMES:shescape}\n]' \
+    '[\[ -h %{FILENAMES:shescape} \] || chmod %7.7{FILEMODES:octal} %{FILENAMES:shescape}\n]' \
     --pipe "grep -v '(none)' | sed 's/chmod .../chmod /' | @l_prefix@/lib/openpkg/bash" \
     --POPTdesc=$"set permissions of files in a package"
 
