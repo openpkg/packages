@@ -27,14 +27,14 @@
 Name:         wx
 Summary:      Cross-Platform GUI Library
 URL:          http://www.wxwidgets.org/
-Vendor:       wxWindows Team
+Vendor:       wxWidgets Team
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      2.4.2
-Release:      20040223
+Release:      20040425
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
@@ -48,7 +48,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    wxWindows is a cross-platform graphical user interface (GUI) library
+    wxWidgets is a cross-platform graphical user interface (GUI) library
     which gives a single, easy-to-use API for writing GUI applications
     on multiple platforms. This package is wxGTK, the Unix/X11/Gtk+
     based version of wxWindows.
