@@ -114,6 +114,7 @@ AutoReqProv:  no
 
     #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/sbin/uninstall-nessus
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/nessus/includes.h
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   determine installation files
