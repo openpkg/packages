@@ -1,0 +1,36 @@
+;
+;   db.root -- BIND "hint" file
+;   [automatically created on Wed Jan 17 10:27:26 CET 2001 by db.root.sh]
+;
+;   Notice: Although this file officially is only used to initially load
+;   the cache of the BIND nameserver, it is actually used to specify the
+;   root nameservers only.
+;
+
+.                    99999999  IN  NS  A.ROOT-SERVERS.NET.
+.                    99999999  IN  NS  B.ROOT-SERVERS.NET.
+.                    99999999  IN  NS  C.ROOT-SERVERS.NET.
+.                    99999999  IN  NS  D.ROOT-SERVERS.NET.
+.                    99999999  IN  NS  E.ROOT-SERVERS.NET.
+.                    99999999  IN  NS  F.ROOT-SERVERS.NET.
+.                    99999999  IN  NS  G.ROOT-SERVERS.NET.
+.                    99999999  IN  NS  H.ROOT-SERVERS.NET.
+.                    99999999  IN  NS  I.ROOT-SERVERS.NET.
+.                    99999999  IN  NS  J.ROOT-SERVERS.NET.
+.                    99999999  IN  NS  K.ROOT-SERVERS.NET.
+.                    99999999  IN  NS  L.ROOT-SERVERS.NET.
+.                    99999999  IN  NS  M.ROOT-SERVERS.NET.
+A.ROOT-SERVERS.NET.  99999999  IN  A   198.41.0.4
+B.ROOT-SERVERS.NET.  99999999  IN  A   128.9.0.107
+C.ROOT-SERVERS.NET.  99999999  IN  A   192.33.4.12
+D.ROOT-SERVERS.NET.  99999999  IN  A   128.8.10.90
+E.ROOT-SERVERS.NET.  99999999  IN  A   192.203.230.10
+F.ROOT-SERVERS.NET.  99999999  IN  A   192.5.5.241
+G.ROOT-SERVERS.NET.  99999999  IN  A   192.112.36.4
+H.ROOT-SERVERS.NET.  99999999  IN  A   128.63.2.53
+I.ROOT-SERVERS.NET.  99999999  IN  A   192.36.148.17
+J.ROOT-SERVERS.NET.  99999999  IN  A   198.41.0.10
+K.ROOT-SERVERS.NET.  99999999  IN  A   193.0.14.129
+L.ROOT-SERVERS.NET.  99999999  IN  A   198.32.64.12
+M.ROOT-SERVERS.NET.  99999999  IN  A   202.12.27.33
+

@@ -1,0 +1,79 @@
+##
+##  curl.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE. 
+##  
+
+#   package information
+Name:         curl
+Summary:      Batch Client for HTTP, HTTPS, FTP, LDAP and DICT protocol
+Group:        Web
+URL:          http://curl.haxx.se/
+Vendor:       Daniel Stenberg
+Packager:     rse@openpkg.org
+Distribution: OpenPKG
+License:      GPL
+Version:      7.8.1
+Release:      2
+
+#   list of sources
+Source0:      http://curl.haxx.se/download/curl-%{version}.tar.bz2
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 0.9-30, openssl
+PreReq:       OpenPKG, openpkg >= 0.9-30
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Curl is the tool for transferring files with URL syntax, supporting FTP,
+    HTTP, HTTPS, GOPHER, TELNET, DICT, FILE and LDAP. Curl supports HTTPS
+    certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP form based upload,
+    proxies, cookies, user+password authentication, file transfer resume and a
+    busload of other useful tricks.
+
+%prep
+    %setup -q
+
+%build
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
+    CPPFLAGS="-I%{l_prefix}/include" \
+    LDFLAGS="-L%{l_prefix}/lib" \
+    ./configure \
+        --prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        --with-ssl=%{l_prefix} \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+

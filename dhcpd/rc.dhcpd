@@ -1,0 +1,19 @@
+#!@l_prefix@/lib/rpm/bash @l_prefix@/etc/rc
+##
+##  rc.dhcpd -- Run-Commands for DHCP Daemon
+##
+
+%start -p 200 -u root
+    @l_prefix@/sbin/dhcpd >/dev/null 2>&1
+
+%stop -p 200 -u root
+    kill -TERM `cat @l_prefix@/var/dhcpd/dhcpd.pid`
+
+%restart -u root
+    kill -TERM `cat @l_prefix@/var/dhcpd/dhcpd.pid`
+    sleep 2
+    @l_prefix@/sbin/dhcpd >/dev/null 2>&1
+
+%reload -u root
+    kill -HUP `cat @l_prefix@/var/dhcpd/dhcpd.pid`
+

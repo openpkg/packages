@@ -1,0 +1,92 @@
+##
+##  infozip.spec -- OpenPKG RPM Specification 
+##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         infozip
+Summary:      Un-/Packing Tools for [PK]ZIP Files
+Group:        Archiver
+URL:          http://www.info-zip.org/pub/infozip/
+Vendor:       Samuel H. Smith, Greg Roelofs
+Packager:     rse@openpkg.org
+Distribution: OpenPKG
+License:      BSD
+Version:      2.3
+Release:      1
+
+#   list of sources
+Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip23.tar.gz
+Source1:      ftp://ftp.info-zip.org/pub/infozip/src/unzip542.tar.gz
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 0.9-30
+PreReq:       OpenPKG, openpkg >= 0.9-30
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Info-ZIP provides free, portable, high-quality versions of the Zip
+    and UnZip compressor-archiver utilities that are compatible with the
+    DOS-based PKZIP by PKWARE, Inc.
+
+%prep
+    %setup0 -q -c
+    %setup1 -q -T -D -a 1
+
+%build
+    ( cd zip-2.3
+      %{l_make} %{l_mflags} -f unix/Makefile generic
+    )
+    ( cd unzip-5.42
+      os=generic
+      case "%{l_target}" in
+          *-linux*   ) os=linux_noasm ;;
+          *-solaris* ) os=solaris     ;;
+          *-freebsd* ) os=freebsd     ;;
+      esac
+      %{l_make} %{l_mflags} -f unix/Makefile $os
+    )
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
+    ( cd zip-2.3
+      %{l_make} %{l_mflags} -f unix/Makefile install \
+          prefix=$RPM_BUILD_ROOT%{l_prefix} \
+          INSTALL_D="%{l_shtool} mkdir -f -p -m 755"
+    )
+    ( cd unzip-5.42
+      %{l_make} %{l_mflags} -f unix/Makefile install \
+          prefix=$RPM_BUILD_ROOT%{l_prefix} \
+          INSTALL_D="%{l_shtool} mkdir -f -p -m 755"
+    )
+    chmod -R u+w $RPM_BUILD_ROOT%{_prefix}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+

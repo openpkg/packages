@@ -1,0 +1,92 @@
+##
+##  calc.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE. 
+##  
+
+#   package information
+Name:         calc
+Summary:      C-Style Arbitrary Precision Calculator
+Group:        Algorithm
+URL:          http://www.isthe.com/chongo/tech/comp/calc/
+Vendor:       David I. Bell et al.
+Packager:     rse@openpkg.org
+Distribution: OpenPKG
+License:      GPL
+Version:      2.11.4t2
+Release:      1
+
+#   list of sources
+Source0:      ftp://ftp.gnu.org/gnu/bc/%{name}-%{version}.tar.gz
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 0.9-30
+PreReq:       OpenPKG, openpkg >= 0.9-30
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Calc is an interactive calculator which provides for easy large
+    numeric calculations, but which also can be easily programmed
+    for difficult or long calculations. It can accept a command line
+    argument, in which case it executes that single command and exits.
+    Otherwise, it enters interactive mode. In this mode, it accepts
+    commands one at a time, processes them, and displays the answers.
+    In the simplest case, commands are simply expressions which are
+    evaluated.
+
+%prep
+    %setup -q
+
+%build
+    chmod -R u+w .
+    %{l_rpmtool} subst "s;<malloc.h>;<stdlib.h>;" -- *.[ch]
+    %{l_make} %{l_mflags} \
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}" \
+        BINDIR=%{l_prefix}/bin \
+        TOPDIR=%{l_prefix}/lib \
+        INCDIR=%{l_prefix}/include \
+        MANDIR=%{l_prefix}/man/man1
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/lib \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 
+    %{l_make} %{l_mflags} install \
+        BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
+        TOPDIR=$RPM_BUILD_ROOT%{l_prefix}/lib \
+        INCDIR=$RPM_BUILD_ROOT%{l_prefix}/include \
+        MANDIR=$RPM_BUILD_ROOT%{l_prefix}/man/man1
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/calc/test*
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin/cscript
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
