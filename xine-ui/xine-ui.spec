@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Video
 License:      GPL
-Version:      0.9.23
-Release:      20040407
+Version:      0.99.1
+Release:      20040420
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-ui-%{version}.tar.gz
@@ -45,8 +45,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, sed
 PreReq:       OpenPKG, openpkg >= 20040130, X11
-BuildPreReq:  xine-lib, libiconv, gettext, ncurses, curl, png
-PreReq:       xine-lib, libiconv, gettext, ncurses, curl, png
+BuildPreReq:  xine-lib, libiconv, gettext, readline, ncurses, curl, png
+PreReq:       xine-lib, libiconv, gettext, readline, ncurses, curl, png
 AutoReq:      no
 AutoReqProv:  no
 
@@ -94,6 +94,7 @@ AutoReqProv:  no
         --with-xine-prefix=%{l_prefix} \
         --with-curses \
         --disable-mbs \
+        --with-readline=%{l_prefix} \
         --with-curl-prefix=%{l_prefix} \
         --with-png-prefix=%{l_prefix}
     %{l_make} %{l_mflags -O} CPPFLAGS="%{l_cppflags ncurses}"
