@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      0.5.8
-Release:      20030707
+Release:      20030711
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/pnetlib-%{version}.tar.gz
@@ -67,6 +67,14 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/libexec/pnetlib
+    for prog in csunit jsrun; do
+        mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog.exe \
+            $RPM_BUILD_ROOT%{l_prefix}/libexec/pnetlib/
+        %{l_shtool} subst \
+            -e "s;^$prog\.exe;%{l_prefix}/libexec/pnetlib/$prog.exe;" \
+            $RPM_BUILD_ROOT%{l_prefix}/bin/$prog
+    done
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
