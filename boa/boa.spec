@@ -34,12 +34,13 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      0.94.14rc20
-Release:      20041207
+Release:      20050217
 
 #   list of sources
 Source0:      http://www.boa.org/boa-%{version}.tar.gz
 Source1:      boa.conf
-Source2:      rc.boa
+Source2:      boa.mime
+Source3:      rc.boa
 Patch0:       boa.patch
 
 #   build information
@@ -103,11 +104,12 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE boa.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/boa/
     %{l_shtool} install -c -m 644 \
-        /dev/null $RPM_BUILD_ROOT%{l_prefix}/etc/boa/mime.types
+        %{SOURCE boa.mime} $RPM_BUILD_ROOT%{l_prefix}/etc/boa/mime.types
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.boa} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/boa/*' \
         '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/boa'
 
 %files -f files
