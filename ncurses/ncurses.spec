@@ -23,14 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_base    5.2
-%define       V_patch0  20020901
-%define       V_patch1  20020907
-%define       V_patch2  20020914
-%define       V_patch3  20020921
-%define       V_patch4  20020928
-%define       V_patch5  20021005
-%define       V_patchL  %{V_patch5}
+%define       V_base    5.3
+#%define      V_patch1  2002xxxx
+#%define      V_patchL  %{V_patch1}
 
 #   package information
 Name:         ncurses
@@ -41,17 +36,14 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
-Version:      %{V_base}.%{V_patchL}
-Release:      20021005
+Version:      %{V_base}
+#Version:     %{V_base}.%{V_patchL}
+Release:      20021013
 
 #   list of sources
-Source0:      ftp://dickey.his.com/ncurses/ncurses-%{V_base}.tar.gz
-Patch0:       ftp://dickey.his.com/ncurses/%{V_base}/patch-%{V_base}-%{V_patch0}.sh.gz
-Patch1:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
-Patch2:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
-Patch3:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
-Patch4:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch4}.patch.gz
-Patch5:       ftp://dickey.his.com/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch5}.patch.gz
+Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
+#Patch0:      ftp://invisible-island.net/ncurses/%{V_base}/patch-%{V_base}-%{V_patch0}.sh.gz
+#Patch1:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,16 +59,16 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n ncurses-%{V_base}
-    ( %{l_gzip} -d -c %{PATCH0} >patchbase.sh
-      %{l_shtool} subst \
-          -e 's;gzip -dc;%{l_gzip} -dc;' \
-          -e 's;patch -p1;%{l_patch} -p1;' \
-          patchbase.sh
-      sh patchbase.sh
-    )
-    for patch in %{PATCH1} %{PATCH2} %{PATCH3} %{PATCH4} %{PATCH5}; do
-        %{l_gzip} -d -c $patch | %{l_patch} -p1 || true
-    done
+    #( %{l_gzip} -d -c %{PATCH0} >patchbase.sh
+    #  %{l_shtool} subst \
+    #      -e 's;gzip -dc;%{l_gzip} -dc;' \
+    #      -e 's;patch -p1;%{l_patch} -p1;' \
+    #      patchbase.sh
+    #  sh patchbase.sh
+    #)
+    #for patch in %{PATCH1} %{PATCH2} %{PATCH3} %{PATCH4} %{PATCH5}; do
+    #    %{l_gzip} -d -c $patch | %{l_patch} -p1 || true
+    #done
 
 %build
     CC="%{l_cc}" \
@@ -100,8 +92,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} subst -e "s;ln -s;ln;g" man/edit_man.sh
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    (
-      cd $RPM_BUILD_ROOT%{l_prefix}/man
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/man
       for dir in man1 man3; do
           cd $dir
           for file in *.[13][a-z]*; do
