@@ -27,7 +27,7 @@
 
 #   package version
 %define       V_main   1.0PR
-%define       V_subdir 0.10
+%define       V_subdir 0.10.1
 
 #   package information
 Name:         firefox
@@ -39,14 +39,14 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      MPL
-Version:      %{V_main}
-Release:      20040920
+Version:      %{V_subdir}
+Release:      20041003
 
 #   package options
 %option       with_optimize   yes
 
 #   list of sources
-Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/firefox/releases/%{V_subdir}/firefox-%{version}-source.tar.bz2
+Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/firefox/releases/%{V_subdir}/firefox-%{V_main}-source.tar.bz2
 Source1:      ftp://ftp.openpkg.org/sources/CPY/mozilla/mozilla-1.7.2-libart.tar.bz2
 Source2:      firefox.sh
 Source3:      firefox.pod
@@ -71,7 +71,7 @@ AutoReqProv:  no
 
 %track
     prog firefox = {
-        version   = %{version}
+        version   = %{V_main}
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/firefox/releases/
         regex     = (__VER__)
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/firefox/releases/__NEWVER__/
