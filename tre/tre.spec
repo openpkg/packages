@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      GPL
-Version:      0.7.1
-Release:      20041122
+Version:      0.7.2
+Release:      20041211
 
 #   package options
 %option       with_agrep  no
