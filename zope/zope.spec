@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_major  2.7.3
+%define       V_major  2.7.4
 %define       V_minor  0
 
 #   package information
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Web
 License:      Zope Public License
 Version:      %{V_major}.%{V_minor}
-Release:      20041207
+Release:      20050116
 
 #   list of sources
 Source0:      http://zope.org/Products/Zope/%{V_major}/Zope-%{V_major}-%{V_minor}.tgz
@@ -67,9 +67,9 @@ AutoReqProv:  no
 
 %track
     prog zope = {
-        version   = %{V_major}-%{V_minor}
-        url       = http://zope.org/Products/Zope/
-        regex     = Zope-(\d+\.\d+\.\d+(-\d+)?)\.tgz
+        version   = %{V_major}
+        url       = http://zope.org/Products/
+        regex     = Download\s+Zope\s+(\d+\.\d+\.\d+(-\d+)?)<
     }
 
 %prep
