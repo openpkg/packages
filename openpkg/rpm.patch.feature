@@ -1,7 +1,7 @@
 ##
 ##  rpm-4.0.2.patch.feature -- Annotated patch file
-##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
-##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse.com>
+##  Copyright (c) 2000-2003 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  This file assembles changes to existing RPM source files between
 ##  the original RedHat RPM and the OpenPKG RPM variant. It can be

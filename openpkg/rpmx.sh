@@ -1,4 +1,4 @@
-#!/bin/sh
+#!@l_prefix@/lib/openpkg/bash
 ##
 ##  rpmx.sh -- RPM eXtension (Shell Wrapper)
 ##  Copyright (c) 2001-2003 Ralf S. Engelschall <rse@engelschall.com>

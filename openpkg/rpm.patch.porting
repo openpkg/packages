@@ -1,7 +1,7 @@
 ##
 ##  rpm-4.0.2.patch.porting -- Annotated patch file
-##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
-##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse.com>
+##  Copyright (c) 2000-2003 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  This file assembles changes to existing RPM source files between
 ##  the original RedHat RPM and the OpenPKG RPM variant. It can be
@@ -307,3 +307,22 @@ Index: misc/glob.h
  # if defined __GNUC__ && __GNUC__ >= 2
  typedef __SIZE_TYPE__ __size_t;
  #  ifdef _XOPEN_SOURCE
++---------------------------------------------------------------------------
+| Fix for Power Macs running MacOS X
++---------------------------------------------------------------------------
+Index: lib/rpmrc.c
+--- lib/rpmrc.c	Sat Mar 15 17:32:40 2003
++++ lib/rpmrc.c	Sat Mar 15 17:35:44 2003
+@@ -949,6 +949,12 @@
+                 }
+                 strcat(un.sysname, cpR);
+             }
++            /* fix up machine hardware name containing white-space as it
++             * happens to be on Power Macs running MacOS X
++             */
++            if (!strncmp(un.machine, "Power Macintosh", 15)) {
++                sprintf(un.machine, "powerpc");
++            }
+         }
+ #else /* OPENPKG */
+ #if !defined(__linux__)

@@ -35,7 +35,7 @@ if [ $# -eq 0 ]; then
 fi
 if [ ".$1" = ".-h" -o ".$1" = ".--help" ]; then
     echo "This is $prog_name, version $prog_vers ($prog_date)"
-    echo "Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>"
+    echo "Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>"
     echo ''
     echo "Usage: $prog_name [<options>] [<cmd-name> [<cmd-options>] [<cmd-args>]]" 
     echo ''
@@ -297,6 +297,9 @@ DIFS=" ${TAB}${NL}"
 platform_machine=`(uname -m) 2>/dev/null` ||\
 platform_machine=`(uname -p) 2>/dev/null` ||\
 platform_machine='unknown'
+if [ ".$platform_machine" = ".Power Macintosh" ]; then      
+    platform_machine=`(uname -p) 2>/dev/null`
+fi
 platform_release=`(uname -r) 2>/dev/null` ||\
 platform_release='unknown'
 platform_system=`(uname -s) 2>/dev/null` ||\
@@ -382,6 +385,18 @@ case $tool in
                                 if [ $n -gt 1 ]; then
                                     n=`expr $n \* 2`
                                     mflags="$mflags -j$n"
+                                fi
+                            fi
+                        fi
+                        ;;
+                    *:Darwin:*:* )
+                        n=`/usr/sbin/sysctl hw.ncpu | awk '{ print $3; }'`
+                        if [ ".$n" != . ]; then
+                            if [ $n -gt 1 ]; then
+                                n=`expr $n \* 2`
+                                mflags="$mflags -j$n"
+                                if [ ".$isgmake" = .no ]; then
+                                    mflags="$mflags -B"
                                 fi
                             fi
                         fi
@@ -792,7 +807,14 @@ EOT
 
         #   add user
         if [ ".$opt_a" = .yes ]; then
-            exists=`grep "^$user:" /etc/passwd`
+            case "$platform" in
+                *:Darwin:*:* )
+                    exists=`(cat /etc/passwd; nidump passwd .) 2>/dev/null | grep "^$user:"`
+                    ;;
+                * )
+                    exists=`grep "^$user:" /etc/passwd`
+                    ;;
+            esac
             if [ ".$exists" != . ]; then
                 echo "$msgprefix:Error: user $user already exists" 1>&2
                 exit 1
@@ -802,8 +824,16 @@ EOT
             uid=$opt_u
             ok=0
             while [ ".$ok" = .0 ]; do
-                u_exists=`grep "^[^:]*:[^:]*:$uid:" /etc/passwd`
-                g_exists=`grep "^[^:]*:[^:]*:$uid:" /etc/group`
+                case "$platform" in
+                    *:Darwin:*:* )
+                        u_exists=`(cat /etc/passwd; nidump passwd .) 2>/dev/null | grep "^[^:]*:[^:]*:$uid:"`
+                        g_exists=`(cat /etc/group;  nidump group  .) 2>/dev/null | grep "^[^:]*:[^:]*:$uid:"`
+                        ;;
+                    * )
+                        u_exists=`grep "^[^:]*:[^:]*:$uid:" /etc/passwd`
+                        g_exists=`grep "^[^:]*:[^:]*:$uid:" /etc/group`
+                        ;;
+                esac
                 if [ ".$u_exists" = . -a ".$g_exists" = . ]; then
                     ok=1
                     break
@@ -836,14 +866,39 @@ EOT
                     echo "${user}:*:${uid}:${uid}:${opt_n}:${opt_d}:${opt_s}" >>/etc/passwd
                     (PATH="$PATH:/usr/sbin"; pwconv)
                     ;;
+                *:Darwin:*:* )
+                    niutil -create     . "/users/${user}"
+                    niutil -createprop . "/users/${user}" passwd   "*"
+                    niutil -createprop . "/users/${user}" uid      "${uid}"
+                    niutil -createprop . "/users/${user}" gid      "${uid}"
+                    niutil -createprop . "/users/${user}" realname "${opt_n}"
+                    niutil -createprop . "/users/${user}" home     "${opt_d}"
+                    niutil -createprop . "/users/${user}" shell    "${opt_s}"
+                    ;;
             esac
 
             #   add corresponding entry to group database
-            echo "${user}:*:${uid}:${user}" >>/etc/group
+            case "$platform" in
+                *:Darwin:*:* )
+                    niutil -create     . "/groups/${user}"
+                    niutil -createprop . "/groups/${user}" gid   "${uid}"
+                    niutil -createprop . "/groups/${user}" users "${user}"
+                    ;;
+                * )
+                    echo "${user}:*:${uid}:${user}" >>/etc/group
+                    ;;
+            esac
  
         #   remove user
         elif [ ".$opt_r" = .yes ]; then
-            exists=`grep "^$user:" /etc/passwd`
+            case "$platform" in
+                *:Darwin:*:* )
+                    exists=`(cat /etc/passwd; nidump passwd .) 2>/dev/null | grep "^$user:"`
+                    ;;
+                * )
+                    exists=`grep "^$user:" /etc/passwd`
+                    ;;
+            esac
             if [ ".$exists" = . ]; then
                 echo "$msgprefix:Error: user $user does not exist" 1>&2
                 exit 1
@@ -880,12 +935,22 @@ EOT
                     (PATH="$PATH:/usr/sbin"; pwconv)
                     rm -f /etc/passwd.old
                     ;;
+                *:Darwin:*:* )
+                    niutil -destroy . "/users/${user}"
+                    ;;
             esac
 
             #   remove corresponding entry from group database
-            cp /etc/group /etc/group.old
-            grep -v "^${user}:" /etc/group.old >/etc/group
-            rm -f /etc/group.old
+            case "$platform" in
+                *:Darwin:*:* )
+                    niutil -destroy . "/groups/${user}"
+                    ;;
+                * )
+                    cp /etc/group /etc/group.old
+                    grep -v "^${user}:" /etc/group.old >/etc/group
+                    rm -f /etc/group.old
+                    ;;
+            esac
         fi
         ;;
  
@@ -902,7 +967,14 @@ EOT
 
         #   add group
         if [ ".$opt_a" = .yes ]; then
-            exists=`grep "^$group:" /etc/group`
+            case "$platform" in
+                *:Darwin:*:* )
+                    exists=`(cat /etc/group; nidump group .) 2>/dev/null | grep "^$user:"`
+                    ;;
+                * )
+                    exists=`grep "^$group:" /etc/group`
+                    ;;
+            esac
             if [ ".$exists" != . ]; then
                 echo "$msgprefix:Error: group $group already exists" 1>&2
                 exit 1
@@ -912,7 +984,14 @@ EOT
             gid=$opt_g
             ok=0
             while [ ".$ok" = .0 ]; do
-                exists=`grep "^[^:]*:[^:]*:$gid:" /etc/group`
+                case "$platform" in
+                    *:Darwin:*:* )
+                        exists=`(cat /etc/group; nidump group .) 2>/dev/null | grep "^[^:]*:[^:]*:$gid:"`
+                        ;;
+                    * )
+                        exists=`grep "^[^:]*:[^:]*:$gid:" /etc/group`
+                        ;;
+                esac
                 if [ ".$exists" = . ]; then
                     ok=1
                     break
@@ -920,21 +999,44 @@ EOT
                 gid=`expr $gid + 1`
             done
 
-            #   add entry to group database
-            echo "${group}:*:${gid}:$*" >>/etc/group
+            #   add corresponding entry to group database
+            case "$platform" in
+                *:Darwin:*:* )
+                    niutil -create     . "/groups/${group}"
+                    niutil -createprop . "/groups/${group}" gid   "${gid}"
+                    niutil -createprop . "/groups/${group}" users "${group}"
+                    ;;
+                * )
+                    echo "${group}:*:${gid}:$*" >>/etc/group
+                    ;;
+            esac
 
         #   remove group
         elif [ ".$opt_r" = .yes ]; then
-            exists=`grep "^$group:" /etc/group`
+            case "$platform" in
+                *:Darwin:*:* )
+                    exists=`(cat /etc/group; nidump group .) 2>/dev/null | grep "^$group:"`
+                    ;;
+                * )
+                    exists=`grep "^$group:" /etc/group`
+                    ;;
+            esac
             if [ ".$exists" = . ]; then
                 echo "$msgprefix:Error: group $group does not exist" 1>&2
                 exit 1
             fi
 
             #   remove entry from group database
-            cp /etc/group /etc/group.old
-            grep -v "^${group}:" /etc/group.old >/etc/group
-            rm -f /etc/group.old
+            case "$platform" in
+                *:Darwin:*:* )
+                    niutil -destroy . "/groups/${group}"
+                    ;;
+                * )
+                    cp /etc/group /etc/group.old
+                    grep -v "^${group}:" /etc/group.old >/etc/group
+                    rm -f /etc/group.old
+                    ;;
+            esac
         fi
         ;;
 
@@ -974,6 +1076,11 @@ EOT
                 cmd2="ps -ef -o pid,args" 
                 cmd3="ps -ef -o pid,ppid" 
                 ;;
+            *:Darwin:*:* )
+                cmd0="ps -ax -opid"
+                cmd1="ps -ax -ocommand"
+                cmd2="ps -ax -opid,command"
+                cmd3="ps -ax -opid,ppid"
         esac
         #   try all signals in order   
         i=$#

@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20030310
-%define       R_openpkg 20030310
+%define       V_openpkg 20030317
+%define       R_openpkg 20030317
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -262,18 +262,21 @@ Provides:     OpenPKG
         FreeBSD/* ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
         Linux/*   ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
         SunOS/*   ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin:/usr/ccs/bin" ;;
+        Darwin/*  ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
         *         ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
     esac
     case $plid in
         FreeBSD/* ) l_build_ldlp="/usr/lib" ;;
         Linux/*   ) l_build_ldlp="/lib:/usr/lib" ;;
         SunOS/*   ) l_build_ldlp="/usr/lib:/usr/ccs/lib" ;;
+        Darwin/*  ) l_build_ldlp="/usr/lib" ;;
         *         ) l_build_ldlp="/usr/lib" ;;
     esac
     case $plid in
         FreeBSD/4* ) l_build_ulim="ulimit -H -S -f 262144 -d 262144 -m 262144 -s 65536 -u 128" ;;
         Linux/2*   ) l_build_ulim="ulimit -H -S -f 262144 -d 262144 -m 262144 -v 262144 -s 65536 -u 128" ;;
         SunOS/5.8* ) l_build_ulim="ulimit -H -S -f 262144 -d 262144 -s 65536" ;;
+        Darwin/*   ) l_build_ulim=":" ;;
         *          ) l_build_ulim=":" ;;
     esac
     echo "l_build_path=\"$l_build_path\"; export l_build_path" >>.buildenv
@@ -672,7 +675,7 @@ Provides:     OpenPKG
     #   and adjust RPM configuration files
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/rpm \
        $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpm
-    ( echo "#!/bin/sh";
+    ( echo "#!%{l_prefix}/lib/openpkg/bash";
       echo "exec %{l_prefix}/lib/openpkg/rpm --rcfile %{l_prefix}/etc/openpkg/rpmrc \${1+\"\$@\"}"
     ) >$RPM_BUILD_ROOT%{l_prefix}/bin/rpm
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/rpm
@@ -881,7 +884,7 @@ Provides:     OpenPKG
         eval "xuid=\"\$${class}uid\""
         eval "xgid=\"\$${class}gid\""
         if [ ".$xuid" = . ]; then
-            xuid=`(getent passwd; cat /etc/passwd; ypcat passwd) 2>/dev/null |\
+            xuid=`(getent passwd; cat /etc/passwd; ypcat passwd; nidump passwd .) 2>/dev/null |\
                   grep "^${xusr}:" | awk -F: '{ print $3; }'`
             if [ ".$xuid" = . ]; then
                 #   seek for a reasonably uid/gid pair
@@ -890,11 +893,11 @@ Provides:     OpenPKG
                 while [ ".$ok" = .0 ]; do
                     eval "u_exists=\$u_exists_$xuid"
                     if [ ".$u_exists" = . ]; then
-                        u_exists=`(getent passwd; cat /etc/passwd; ypcat passwd) 2>/dev/null | grep "^[^:]*:[^:]*:$xuid:"`
+                        u_exists=`(getent passwd; cat /etc/passwd; ypcat passwd; nidump passwd .) 2>/dev/null | grep "^[^:]*:[^:]*:$xuid:"`
                     fi
                     eval "g_exists=\$g_exists_$xuid"
                     if [ ".$g_exists" = . ]; then
-                        g_exists=`(getent group; cat /etc/group; ypcat group) 2>/dev/null | grep "^[^:]*:[^:]*:$xuid:"`
+                        g_exists=`(getent group; cat /etc/group; ypcat group; nidump group .) 2>/dev/null | grep "^[^:]*:[^:]*:$xuid:"`
                     fi
                     if [ ".$u_exists" = . -a ".$g_exists" = . ]; then
                         ok=1
@@ -907,7 +910,7 @@ Provides:     OpenPKG
             fi
         fi
         if [ ".$xgid" = . ]; then
-            xgid=`(getent group; cat /etc/group; ypcat group) 2>/dev/null |\
+            xgid=`(getent group; cat /etc/group; ypcat group; nidump group .) 2>/dev/null |\
                   grep "^${xgrp}:" | awk -F: '{ print $3; }'`
             if [ ".$xgid" = . ]; then
                 xgid="$xuid"
@@ -944,7 +947,7 @@ Provides:     OpenPKG
         class="$1"; usr="$2"; uid="$3"; grp="$4"; gid="$5"
 
         #   check whether user already exists
-        exists=`(getent passwd; cat /etc/passwd; ypcat passwd) 2>/dev/null | grep "^$usr:"`
+        exists=`(getent passwd; cat /etc/passwd; ypcat passwd; nidump passwd .) 2>/dev/null | grep "^$usr:"`
         if [ ".$exists" = . ]; then
             if [ ".$cusr" != ".root" ]; then
                 echo "openpkg:WARNING: skipping creation of OpenPKG $class user $usr" 1>&2
@@ -978,27 +981,52 @@ Provides:     OpenPKG
                         entry="${usr}:*:${uid}:${gid}:${realname}:${prefix}:${shell}"
                         update=":"
                         ;;
+                    Darwin/* )
+                        #   intentionally do nothing here
+                        ;;
                 esac
-                cp $file $file.bak && \
-                (grep -v '^+:' $file.bak; echo $entry; grep '^+:' $file.bak) >$file
-                rm -f $file.bak >/dev/null 2>&1
-                eval $update
+                case "$plid" in
+                    Darwin/* )
+                        niutil -create     . "/users/${usr}"
+                        niutil -createprop . "/users/${usr}" passwd   "*"
+                        niutil -createprop . "/users/${usr}" uid      "${uid}"
+                        niutil -createprop . "/users/${usr}" gid      "${gid}"
+                        niutil -createprop . "/users/${usr}" realname "${realname}"
+                        niutil -createprop . "/users/${usr}" home     "${prefix}"
+                        niutil -createprop . "/users/${usr}" shell    "${shell}"
+                        ;;
+                    * )
+                        cp $file $file.bak && \
+                        (grep -v '^+:' $file.bak; echo $entry; grep '^+:' $file.bak) >$file
+                        rm -f $file.bak >/dev/null 2>&1
+                        eval $update
+                        ;;
+                esac
             fi
         fi
 
         #   check whether group already exists
-        exists=`(getent group; cat /etc/group; ypcat group) 2>/dev/null | grep "^$grp:"`
+        exists=`(getent group; cat /etc/group; ypcat group; nidump group .) 2>/dev/null | grep "^$grp:"`
         if [ ".$exists" = . ]; then
             if [ ".$cusr" != ".root" ]; then
                 echo "openpkg:WARNING: skipping creation of OpenPKG $class group $grp" 1>&2
                 echo "openpkg:WARNING: (would require root-privileges)" 1>&2
             else
-                #   add entry to group database
-                file=/etc/group
-                entry="${grp}:*:${gid}:${usr}"
-                cp $file $file.bak && \
-                (grep -v '^+:' $file.bak; echo $entry; grep '^+:' $file.bak) >$file
-                rm -f $file.bak >/dev/null 2>&1
+                case "$plid" in
+                    Darwin/* )
+                        niutil -create     . "/groups/${grp}"
+                        niutil -createprop . "/groups/${grp}" gid   "${gid}"
+                        niutil -createprop . "/groups/${grp}" users "${usr}"
+                        ;;
+                    * )
+                        #   add entry to group database
+                        file=/etc/group
+                        entry="${grp}:*:${gid}:${usr}"
+                        cp $file $file.bak && \
+                        (grep -v '^+:' $file.bak; echo $entry; grep '^+:' $file.bak) >$file
+                        rm -f $file.bak >/dev/null 2>&1
+                    ;;
+                esac
             fi
         fi
     done
@@ -1188,6 +1216,57 @@ Provides:     OpenPKG
                     )
                 fi
                 ;;
+            Darwin/* )
+                darwin_rc_dir="/System/Library/StartupItems/${name}"
+                if [ ! -d ${darwin_rc_dir} ]; then
+                    mkdir ${darwin_rc_dir}
+                fi
+
+                #   make sure hierarchy is activated in /etc/hostconfig
+                #   FIXME cs - simple and bad code here without any detection
+                #              of exisiting entries
+                echo "OPENPKG_${name}=-YES-" >> /etc/hostconfig
+
+                #   install transfer script
+                if [ ! -f ${darwin_rc_dir}/${name} ]; then
+                    rm -f ${darwin_rc_dir}/${name} >/dev/null 2>&1
+                    ( echo "#!/bin/sh"
+                      echo "#"
+                      echo "#   /System/Library/StartupItems/${name}/${name}"
+                      echo "#       -- startup transfer script for OpenPKG ${prefix} hierarchy"
+                      echo "#"
+                      echo ""
+                      echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
+                      echo ""
+                      echo ". /etc/rc.common"
+                      echo ""
+                      echo "if [ "${OPENPKG_${name}:=-NO-}" = "-YES-" ]; then"
+                      echo "    ConsoleMessage \"OpenPKG ${prefix} hierarchy\""
+                      echo "    ${prefix}/etc/rc all start"
+                      echo "fi"
+                    ) >${darwin_rc_dir}/${name}
+                    chmod 755 ${darwin_rc_dir}/${name}
+                fi
+                #   install startup parameter list
+                if [ ! -f ${darwin_rc_dir}/StartupParameters.plist ]; then
+                    rm -f ${darwin_rc_dir}/StartupParameters.plist >/dev/null 2>&1
+                    (
+                      echo "{"
+                      echo "  Description     = \"OpenPKG ${prefix} hierarchy\";"
+                      echo "  Provides        = (\"OpenPKG ${prefix}\");"
+                      echo "  Requires        = (\"Disks\", \"Network Configuration\", \"Resolver\");"
+                      echo "  Uses            = (\"Cron\");"
+                      echo "  OrderPreference = \"Last\";"
+                      echo "  Messages ="
+                      echo "  {"
+                      echo "    start = \"Starting OpenPKG ${prefix} hierarchy\";"
+                      echo "    stop  = \"Stopping OpenPKG ${prefix} hierarchy\";"
+                      echo "  };"
+                      echo "}"
+                    ) >${darwin_rc_dir}/StartupParameters.plist
+                    chmod 644 ${darwin_rc_dir}/StartupParameters.plist
+                fi
+                ;;
         esac
     fi
 
@@ -1197,7 +1276,7 @@ Provides:     OpenPKG
         echo "openpkg:WARNING: (would require root-privileges)" 1>&2
     else
         case "$plid" in
-            FreeBSD/* | Linux/* )
+            FreeBSD/* | Linux/* | Darwin/* )
                 exists=`grep "$prefix/etc/rc" /etc/crontab`
                 if [ ".$exists" = . ]; then
                     (   echo "# <OpenPKG prefix=$prefix pkg=openpkg>"
@@ -1310,7 +1389,7 @@ Provides:     OpenPKG
         class="$1"; usr="$2"; uid="$3"; grp="$4"; gid="$5"
 
         #   check whether user already exists
-        exists=`(getent passwd; cat /etc/passwd; ypcat passwd) 2>/dev/null | grep "^$usr:"`
+        exists=`(getent passwd; cat /etc/passwd; ypcat passwd; nidump passwd .) 2>/dev/null | grep "^$usr:"`
         if [ ".$exists" != . ]; then
             if [ ".$cusr" != ".root" ]; then
                 echo "openpkg:WARNING: skipping deletion of OpenPKG $class user $usr" 1>&2
@@ -1339,12 +1418,15 @@ Provides:     OpenPKG
                         cp /etc/passwd /etc/passwd.bak && \
                         grep -v "^${usr}:" /etc/passwd.bak >/etc/passwd
                         ;;
+                    Darwin/* )
+                        niutil -destroy . "/users/${usr}"
+                        ;;
                 esac
             fi
         fi
 
         #   check whether group already exists
-        exists=`(getent group; cat /etc/group; ypcat group) 2>/dev/null | grep "^$grp:"`
+        exists=`(getent group; cat /etc/group; ypcat group; nidump group .) 2>/dev/null | grep "^$grp:"`
         if [ ".$exists" = . ]; then
             if [ ".$cusr" != ".root" ]; then
                 echo "openpkg:WARNING: skipping deletion of OpenPKG $class group $grp" 1>&2
@@ -1353,9 +1435,16 @@ Provides:     OpenPKG
                 echo "openpkg:WARNING: skipping deletion of OpenPKG $class group $grp" 1>&2
                 echo "openpkg:WARNING: (would remove system standard group)" 1>&2
             else
-                #   delete group entry
-                cp /etc/group /etc/group.bak && \
-                grep -v "^${grp}:" /etc/group.bak >/etc/group
+                case "$plid" in
+                    Darwin/* )
+                        niutil -destroy . "/groups/${grp}"
+                        ;;
+                    * )
+                        #   delete group entry
+                        cp /etc/group /etc/group.bak && \
+                        grep -v "^${grp}:" /etc/group.bak >/etc/group
+                        ;;
+                esac
             fi
         fi
     done
@@ -1429,6 +1518,11 @@ Provides:     OpenPKG
                 rm -f /etc/rc2.d/S900${name} >/dev/null 2>&1
                 rm -f /etc/rc1.d/K100${name} >/dev/null 2>&1
                 ;;
+            Darwin/* )
+                cp /etc/hostconfig /etc/hostconfig.bak && \
+                grep -v "^OPENPKG_${name}=" /etc/hostconfig.bak >/etc/hostconfig
+                rm -rf /System/Library/StartupItems/${name} >/dev/null 2>&1
+                ;;
         esac
     fi
 
@@ -1438,7 +1532,7 @@ Provides:     OpenPKG
         echo "openpkg:WARNING: (would require root-privileges)" 1>&2
     else
         case "$plid" in
-            FreeBSD/* | Linux/* )
+            FreeBSD/* | Linux/* | Darwin/* )
                 exists=`grep "<OpenPKG prefix=$prefix pkg=openpkg>" /etc/crontab`
                 if [ ".$exists" != . ]; then
                     p=`echo $prefix | sed -e 's;/;\\\\/;g'`
