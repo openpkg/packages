@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
-Version:      9.2.1
+Version:      9.2.2
 Release:      20030304
 
 #   list of sources
