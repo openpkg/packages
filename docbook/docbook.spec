@@ -44,7 +44,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      BSD
 Version:      4.2
-Release:      20030929
+Release:      20031003
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml}/docbook-xml-%{V_dtd_xml}.zip
@@ -179,7 +179,8 @@ AutoReqProv:  no
     ) || exit $?
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std}
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/share/sgml'
 
 %files -f files
 
