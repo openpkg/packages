@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      0.2.3
-Release:      20050112
+Release:      20050323
 
 #   package options
 %option       with_qt       no
@@ -72,7 +72,7 @@ AutoReqProv:  no
 %track
     prog libodbcplus = {
         version   = %{version}
-        url       = http://osdn.dl.sourceforge.net/libodbcxx/
+        url       = http://prdownloads.sourceforge.net/libodbcxx/
         regex     = libodbc\+\+-(__VER__)\.tar\.gz
     }
 
