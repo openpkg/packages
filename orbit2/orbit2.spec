@@ -26,7 +26,7 @@
 #   package version
 %define       V_major   2
 %define       V_minor   9
-%define       V_level   3
+%define       V_level   6
 
 #   package information
 Name:         orbit2
@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20040109
+Release:      20040116
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit%{V_major}/%{V_major}.%{V_minor}/ORBit%{V_major}-%{version}.tar.gz
