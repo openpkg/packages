@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.63
-Release:      20040816
+Version:      0.64
+Release:      20040817
 
 #   package options
 %option       with_x11   no
