@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Development
 License:      BSD-style
 Version:      %{V_new}
-Release:      20050305
+Release:      20050306
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/swig/swig-%{V_new}.tar.gz
@@ -86,6 +86,7 @@ AutoReqProv:  no
           --without-x
       echo "**** EXPECT VARIOUS BUILD FAILURES INSIDE SWIG EXAMPLES! IT IS OK! ****"
       %{l_make} %{l_mflags}
+      %{l_make} %{l_mflags} runtime
     ) || exit $?
     ( cd SWIG-%{V_new}
       CC="%{l_cc}" \
@@ -103,10 +104,8 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib
     ( cd SWIG-%{V_old}
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+      %{l_make} %{l_mflags} install install-runtime DESTDIR=$RPM_BUILD_ROOT
       mv $RPM_BUILD_ROOT%{l_prefix}/bin/swig \
          $RPM_BUILD_ROOT%{l_prefix}/bin/swig-old
     ) || exit $?
