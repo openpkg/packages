@@ -30,11 +30,11 @@ URL:          http://asg.web.cmu.edu/cyrus/imapd/
 Vendor:       Carnegie Mellon University
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.2.6
-Release:      20040620
+Release:      20040701
 
 #   package options
 %option       with_fsl    yes
