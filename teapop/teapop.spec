@@ -33,7 +33,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      BSD
 Version:      0.3.5
-Release:      20021122
+Release:      20021127
 
 #   list of sources
 Source0:      http://www.toontown.org/pub/teapop/teapop-%{version}.tar.gz
@@ -114,7 +114,7 @@ Provides:     POP
 
     #   Determining installation tree files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-        '%config %attr(0700,root,%{l_mgrp}) %{l_prefix}/etc/teapop/*' \
+        '%config %attr(0600,root,%{l_mgrp}) %{l_prefix}/etc/teapop/*' \
         '%config %{l_prefix}/etc/fsl/fsl.teapop' \
         '%not %dir %{l_prefix}/etc/fsl'
 
