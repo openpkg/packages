@@ -33,16 +33,17 @@ Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
 Version:      0.33
-Release:      20030814
+Release:      20031010
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gxmame/gxmame-%{version}.tar.gz
+Patch0:       gxmame.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+PreReq:       OpenPKG, openpkg >= 20030103, xmame >= 0.74.1
 BuildPreReq:  X11, gtk, gdk-pixbuf >= 0.22.0-20030721
 PreReq:       X11, gtk, gdk-pixbuf >= 0.22.0-20030721
 AutoReq:      no
@@ -55,6 +56,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
