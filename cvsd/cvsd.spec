@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        SCM
 License:      GPL
-Version:      0.9.20
-Release:      20030918
+Version:      1.0.0
+Release:      20030929
 
 #   package options
 %option       with_fsl  yes
