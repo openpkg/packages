@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_xemacs      21.4.16
-%define       V_sumo        2004-08-18
+%define       V_sumo        2005-01-18
 
 #   package information
 Name:         xemacs
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20041212
+Release:      20050119
 
 #   package options
 %option       with_gtk      yes
@@ -47,6 +47,7 @@ Release:      20041212
 #   list of sources
 Source0:      ftp://ftp.xemacs.org/pub/xemacs/stable/xemacs-%{V_xemacs}.tar.gz
 Source1:      ftp://ftp.xemacs.org/pub/xemacs/packages/xemacs-sumo-%{V_sumo}.tar.gz
+Patch0:       xemacs.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -82,6 +83,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure package
