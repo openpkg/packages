@@ -54,6 +54,14 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, qt, python
 PreReq:       OpenPKG, openpkg >= 20040130, X11, qt, python
+%if "%{with_mysql}" == "yes"
+BuildPreReq:  mysql
+PreReq:       mysql
+%endif
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
