@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
-Version:      0.14.0
-Release:      20030723
+Version:      0.14.0.1
+Release:      20030724
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.gz
