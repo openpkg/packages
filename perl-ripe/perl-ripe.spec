@@ -35,7 +35,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
-License:      RIPE
+License:      RIPE NCC
 Version:      1.03
 Release:      20040323
 
