@@ -35,6 +35,9 @@ License:      GPL
 Version:      0.52
 Release:      20030130
 
+#   package options
+%option       with_x11   no
+
 #   list of sources
 Source0:      ftp://ftp.bitwizard.nl/mtr/mtr-%{version}.tar.gz
 Patch0:       mtr.patch
@@ -42,30 +45,35 @@ Patch0:       mtr.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gtk
-PreReq:       OpenPKG, openpkg >= 20030103, gtk
+BuildPreReq:  OpenPKG, openpkg >= 20030103, ncurses
+PreReq:       OpenPKG, openpkg >= 20030103, ncurses
+%if "%{with_x11}" == "yes"
+BuildPreReq:  X11, gtk
+PreReq:       X11, gtk
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-     mtr combines the functionality of the 'traceroute' and 'ping' programs
-     in a single network diagnostic tool.
+    mtr combines the functionality of the traceroute(8) and ping(8)
+    programs in a single network diagnostic tool.
 
 %prep
     %setup -q
-    %patch0 -p0
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-gtk-prefix=%{l_prefix} \
-        --with-gtk-exec-prefix=%{l_prefix}
+%if "%{with_x11}" == "yes"
+        --with-gtk-prefix=%{l_prefix}
+%else
+        --without-gtk
+%endif
     %{l_make} %{l_mflags -O}
 
 %install
