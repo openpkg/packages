@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      1.4.0
-Release:      20030616
+Release:      20030625
 
 #   list of sources
 Source0:      http://download.sourceforge.net/squirrelmail/squirrelmail-%{version}.tar.bz2
@@ -105,6 +105,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/
     #   install the squirrelmail configuration perl script
     %{l_shtool} install -c -m 755 \
+        -e 's;chdir($dir);chdir("%{l_prefix}/etc/squirrelmail");g' \
+        -e 's;\.\./plugins;%{l_prefix}/share/squirrelmail/plugins;g' \
+        -e 's;\.\./themes;%{l_prefix}/share/squirrelmail/themes;g' \
+        -e 's;config/config_local.php;config_local.php;g' \
         config/conf.pl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/squirrelconf
     #   install main index file to view in client browser
