@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        System
 License:      MIT-style
 Version:      1.3.0
-Release:      20031006
+Release:      20031020
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -46,7 +46,7 @@ Source2:      fsl.fsl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20030718
 PreReq:       OpenPKG, openpkg >= 20030718
 AutoReq:      no
 AutoReqProv:  no
