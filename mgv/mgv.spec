@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GNU
 Version:      3.1.5
-Release:      20040920
+Release:      20041007
 
 #   list of sources
 Source0:      http://www.trends.net/~mu/mgv-%{version}.tar.gz

@@ -120,3 +120,58 @@
  		< mgv.man > mgv.1 || (rm -f mgv.1; exit 1)
  
  @MU_MAINTAINER_TRUE@res.m4: doc/mgv.sgml-in
+Index: process.c
+--- process.c.orig	1998-09-01 22:49:39 +0200
++++ process.c	2004-10-07 21:19:24 +0200
+@@ -28,6 +28,7 @@
+ #include <stdio.h>
+ #include <unistd.h>
+ #include <X11/Intrinsic.h>
++#include <Xm/Xm.h>
+ #include <Xm/XmStrDefs.h>
+ 
+ #include <wlib/wlib.h>
+Index: scroll.c
+--- scroll.c.orig	1998-09-01 22:49:39 +0200
++++ scroll.c	2004-10-07 21:19:33 +0200
+@@ -26,6 +26,7 @@
+ #include <assert.h>
+ #include <string.h>
+ #include <X11/IntrinsicP.h>
++#include <Xm/Xm.h>
+ #include <Xm/XmStrDefs.h>
+ 
+ #include <wlib/stdlib.h>
+Index: wlib/icons.c
+--- wlib/icons.c.orig	1998-08-24 00:26:25 +0200
++++ wlib/icons.c	2004-10-07 21:18:30 +0200
+@@ -28,6 +28,7 @@
+ #include <assert.h>
+ #include <limits.h>
+ #include <X11/Intrinsic.h>
++#include <Xm/Xm.h>
+ #include <Xm/XmStrDefs.h>
+ #include <X11/Shell.h>
+ 
+Index: wlib/xbm.c
+--- wlib/xbm.c.orig	1998-08-23 08:29:23 +0200
++++ wlib/xbm.c	2004-10-07 21:18:54 +0200
+@@ -26,6 +26,7 @@
+ 
+ #include <X11/Xlib.h>
+ #include <X11/Intrinsic.h>
++#include <Xm/Xm.h>
+ #include <Xm/XmStrDefs.h>
+ 
+ #include <wlib/wlibP.h>
+Index: wlib/xpm.c
+--- wlib/xpm.c.orig	1998-09-11 04:41:48 +0200
++++ wlib/xpm.c	2004-10-07 21:19:08 +0200
+@@ -28,6 +28,7 @@
+ #include <X11/Xlib.h>
+ #include <X11/Intrinsic.h>
+ #include <X11/Shell.h>
++#include <Xm/Xm.h>
+ #include <Xm/XmStrDefs.h>
+ #if defined(HAVE_XPM) && HAVE_XPM
+ #	if defined(HAVE_X11_XPM_H) && HAVE_X11_XPM_H
