@@ -10,13 +10,3 @@
  	then								\
  		echo "*************************************************" ; \
  		echo "*************************************************" ; \
---- programs/winetest/util.c.orig	2004-04-13 16:43:43.000000000 +0200
-+++ programs/winetest/util.c	2004-04-13 16:43:47.000000000 +0200
-@@ -19,7 +19,6 @@
-  *
-  */
- #include <windows.h>
--#include <unistd.h>
- #include <errno.h>
- 
- #include "winetest.h"
