@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.2.10
-Release:      20040905
+Release:      20040920
 
 #   package options
 %option       with_ifsession  no
@@ -167,8 +167,8 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
 %if "%{with_pam}" == "yes"
-    CPPFLAGS="%{l_cppflags ncurses} -I`%{l_prefix}/etc/rc --query pam_incdir`" \
-    LDFLAGS="%{l_ldflags} -L`%{l_prefix}/etc/rc --query pam_libdir`" \
+    CPPFLAGS="%{l_cppflags ncurses} -I`%{l_rc} --query pam_incdir`" \
+    LDFLAGS="%{l_ldflags} -L`%{l_rc} --query pam_libdir`" \
 %else
     CPPFLAGS="%{l_cppflags ncurses}" \
     LDFLAGS="%{l_ldflags}" \

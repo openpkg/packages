@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      3.2.3
-Release:      20040804
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
@@ -127,8 +127,8 @@ AutoReqProv:  no
         -e 's;-L;-R;g'`
 
     #   calculate X11 paths in advance
-    l_x11_incdir=`%{l_prefix}/etc/rc --query x11_incdir`
-    l_x11_libdir=`%{l_prefix}/etc/rc --query x11_libdir`
+    l_x11_incdir=`%{l_rc} --query x11_incdir`
+    l_x11_libdir=`%{l_rc} --query x11_libdir`
 
     #   special trolltech configuration
     CC="%{l_cc}" \
@@ -208,8 +208,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/include/kde/qt/private/
 
     #   install pkg-config specification
-    l_x11_incdir=`%{l_prefix}/etc/rc --query x11_incdir`
-    l_x11_libdir=`%{l_prefix}/etc/rc --query x11_libdir`
+    l_x11_incdir=`%{l_rc} --query x11_incdir`
+    l_x11_libdir=`%{l_rc} --query x11_libdir`
     %{l_shtool} install -c -m 644 \
         %{l_value -s l_prefix} \
         -e "s;@l_version@;%{version};g" \

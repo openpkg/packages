@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      3.3.9
-Release:      20040625
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz
@@ -82,8 +82,8 @@ AutoReqProv:  no
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-athena \
         --with-xpm-includes=%{l_prefix} \
         --with-motif-includes=%{l_prefix} \

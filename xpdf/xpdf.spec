@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      3.00
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{version}.tar.gz
@@ -75,8 +75,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/xpdf \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-appdef-dir=%{l_prefix}/share/xpdf \
         --with-Xpm-includes=%{l_prefix}/include \
         --with-Xpm-library=%{l_prefix}/lib \

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      4.18
-Release:      20040815
+Release:      20040920
 
 #   package options
 %option       with_pam  no
@@ -80,8 +80,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-x \
         --without-randr-ext \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
 %if "%{with_pam}" == "yes"
        --with-pam
 %else

@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.7
-Release:      20040913
+Release:      20040920
 
 #   package options
 %option       with_pam  no
@@ -96,8 +96,8 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags openssl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT"
     LDFLAGS="%{l_ldflags}"
 %if "%{with_pam}" == "yes"
-    CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`"
-    LDFLAGS="$LDFLAGS -L`%{l_prefix}/etc/rc --query pam_libdir`"
+    CPPFLAGS="$CPPFLAGS -I`%{l_rc} --query pam_incdir`"
+    LDFLAGS="$LDFLAGS -L`%{l_rc} --query pam_libdir`"
 %endif
     options=""
     case "%{l_platform -t}" in

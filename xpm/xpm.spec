@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      X11
 Version:      3.4k
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      http://koala.ilog.fr/ftp/pub/xpm/xpm-%{version}.tar.gz
@@ -76,10 +76,10 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^XCOMM \(#define SharedLibXpm NO\);\1;' \
         lib/Imakefile
-    PATH="$PATH:`%{l_prefix}/etc/rc --query x11_bindir`"
+    PATH="$PATH:`%{l_rc} --query x11_bindir`"
 
     #   xmkmf -a
-    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    x11config=`%{l_rc} --query x11_libdir`/X11/config
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
     %{l_make} includes

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.7.3
-Release:      20040915
+Release:      20040920
 
 #   package options
 %option       with_optimize   yes
@@ -100,8 +100,8 @@ AutoReqProv:  no
 
 %build
     #   determine X11 paths
-    x11_libdir=`%{l_prefix}/etc/rc --query x11_libdir`
-    x11_incdir=`%{l_prefix}/etc/rc --query x11_incdir`
+    x11_libdir=`%{l_rc} --query x11_libdir`
+    x11_incdir=`%{l_rc} --query x11_incdir`
 
     #   determine build flags
     CC="%{l_cc}"
@@ -126,8 +126,8 @@ AutoReqProv:  no
         --libdir=%{l_prefix}/lib/mozilla \
         --includedir=%{l_prefix}/include/mozilla \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --enable-default-toolkit=gtk \
         --enable-toolkit-gtk \
         --disable-toolkit-qt \

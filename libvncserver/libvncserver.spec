@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        X11
 License:      GPL
 Version:      0.6
-Release:      20040828
+Release:      20040920
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libvncserver/LibVNCServer-%{version}.tar.gz
@@ -71,8 +71,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir`
     %{l_make} %{l_mflags -O}
 
 %install

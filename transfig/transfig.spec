@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/transfig.%{version}.tar.gz
@@ -86,8 +86,8 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^XCOMM \(USELATEX2E = .*\)$;\1;' \
         transfig/Imakefile
-    PATH="$PATH:`%{l_prefix}/etc/rc --query x11_bindir`"
-    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    PATH="$PATH:`%{l_rc} --query x11_bindir`"
+    x11config=`%{l_rc} --query x11_libdir`/X11/config
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
     %{l_make} includes

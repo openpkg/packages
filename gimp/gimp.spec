@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040806
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v%{V_major}/gimp-%{version}.tar.bz2
@@ -82,8 +82,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-gimpdir=.gimp \
         --with-html-dir=%{l_prefix}/share/gimp/doc \
         --with-libtiff \

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/xfig.%{version}.code_only.tar.gz
@@ -71,7 +71,7 @@ AutoReqProv:  no
 
 %build
     #   configure package
-    X11BINDIR=`%{l_prefix}/etc/rc --query x11_bindir`
+    X11BINDIR=`%{l_rc} --query x11_bindir`
     %{l_shtool} subst \
         -e 's;^XCOMM \(BINDIR =\).*$;\1 %{l_prefix}/libexec/xfig;' \
         -e "s;^XCOMM \\(MKDIRHIER =\\).*\$;\\1 $X11BINDIR/mkdirhier;" \
@@ -91,8 +91,8 @@ AutoReqProv:  no
         -e 's;^XCOMM \(USEINLINE = .*\)$;\1;' \
         Imakefile
     echo "DESTDIR = \"$RPM_BUILD_ROOT\"" >>Imakefile
-    PATH="$PATH:`%{l_prefix}/etc/rc --query x11_bindir`"
-    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    PATH="$PATH:`%{l_rc} --query x11_bindir`"
+    x11config=`%{l_rc} --query x11_libdir`/X11/config
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
     %{l_make} includes

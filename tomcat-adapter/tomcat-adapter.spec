@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.2.4
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version}/src/jakarta-tomcat-%{version}-src.tar.gz
@@ -76,7 +76,7 @@ AutoReqProv:  no
     esac
 
     #   create installation tree
-    j=`%{l_prefix}/etc/rc --query JDK_home`
+    j=`%{l_rc} --query JDK_home`
     cd src/native/apache1.3
     %{l_prefix}/sbin/apxs \
         $opts \

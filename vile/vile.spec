@@ -47,7 +47,7 @@ Class:        EVAL
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
-Release:      20040810
+Release:      20040920
 
 #   package options
 %option       with_x11   no
@@ -99,7 +99,7 @@ AutoReqProv:  no
 
 %build
 %if "%{with_x11}" == "yes"
-    PATH="`%{l_prefix}/etc/rc --query x11_bindir`:$PATH"
+    PATH="`%{l_rc} --query x11_bindir`:$PATH"
 %endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -112,8 +112,8 @@ AutoReqProv:  no
         --with-ncurses \
 %if "%{with_x11}" == "yes"
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir`
 %else
         --without-x
 %endif

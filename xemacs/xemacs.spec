@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20040821
+Release:      20040920
 
 #   package options
 %option       with_gtk      yes
@@ -102,8 +102,8 @@ AutoReqProv:  no
         --without-gtk \
 %endif
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --package-path="$PACKAGE_PATH" \
         --site-includes=%{l_prefix}/include \
         --site-libraries=%{l_prefix}/lib \

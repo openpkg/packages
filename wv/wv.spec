@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Converter
 License:      GPL
 Version:      1.0.2
-Release:      20040808
+Release:      20040920
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
@@ -75,8 +75,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-exporter \
         --with-zlib=%{l_prefix} \
         --with-png=%{l_prefix} \

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.65
-Release:      20040826
+Release:      20040920
 
 #   package options
 %option       with_x11   no
@@ -85,8 +85,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
 %if "%{with_x11}" == "yes"
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-gtk-prefix=%{l_prefix}
 %else
         --without-x \

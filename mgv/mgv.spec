@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GNU
 Version:      3.1.5
-Release:      20040706
+Release:      20040920
 
 #   list of sources
 Source0:      http://www.trends.net/~mu/mgv-%{version}.tar.gz
@@ -74,8 +74,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --bindir=%{l_prefix}/libexec/mgv \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-motif-includes=%{l_prefix}/include \
         --with-motif-libraries=%{l_prefix}/lib \
         --enable-optimize \

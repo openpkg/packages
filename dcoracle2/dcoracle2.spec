@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      Open Source
 Version:      1.2
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      http://www.zope.org/Members/matt/dco2/DCOracle2-%{version}.tgz
@@ -66,7 +66,7 @@ AutoReqProv:  no
         Makefile
 
 %build
-    ( ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
+    ( ORACLE_HOME="`%{l_rc} --query oracle_home`"
       export ORACLE_HOME
       MAKE="%{l_make}" %{l_make} %{l_mflags -O} DCOracle2/dco2.so
     ) || exit $?
@@ -75,7 +75,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}
-    ( ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
+    ( ORACLE_HOME="`%{l_rc} --query oracle_home`"
       export ORACLE_HOME
       %{l_prefix}/bin/python setup.py install --root=$RPM_BUILD_ROOT
     ) || exit $?

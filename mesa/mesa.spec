@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      5.0.2
-Release:      20040406
+Release:      20040920
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaLib-%{version}.tar.bz2
@@ -91,8 +91,8 @@ AutoReqProv:  no
         --with-pic \
         --with-x \
         --disable-x86 \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --disable-shared \
         --enable-static
     %{l_make} %{l_mflags}

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      0.99.2
-Release:      20040728
+Release:      20040920
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/xine/xine-ui-%{version}.tar.gz
@@ -87,8 +87,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --enable-static --disable-shared \
         --with-libiconv-prefix=%{l_prefix} \
         --with-xine-prefix=%{l_prefix} \

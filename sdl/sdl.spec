@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      LGPL
 Version:      1.2.7
-Release:      20040223
+Release:      20040920
 
 #   list of sources
 Source0:      http://www.libsdl.org/release/SDL-%{version}.tar.gz
@@ -71,8 +71,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --disable-shared
     %{l_make} %{l_mflags -O}
 

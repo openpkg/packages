@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.2.9
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/vnc-tight/tightvnc-%{version}_unixsrc.tar.bz2
@@ -75,8 +75,8 @@ AutoReqProv:  no
         -e 's;-I/usr/include;;' \
         vncviewer/Imakefile
     rm -f Makefile */Makefile
-    PATH="$PATH:`%{l_prefix}/etc/rc --query x11_bindir`"
-    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    PATH="$PATH:`%{l_rc} --query x11_bindir`"
+    x11config=`%{l_rc} --query x11_libdir`/X11/config
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
     %{l_make} includes

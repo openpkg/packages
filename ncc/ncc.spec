@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.9
-Release:      20040910
+Release:      20040920
 
 #   list of sources
 Source0:      http://students.ceid.upatras.gr/~sxanth/ncc/ncc-%{version}.tar.gz
@@ -70,8 +70,8 @@ AutoReqProv:  no
         config.h
 
 %build
-    x11_incdir=`%{l_prefix}/etc/rc --query x11_incdir`
-    x11_libdir=`%{l_prefix}/etc/rc --query x11_libdir`
+    x11_incdir=`%{l_rc} --query x11_incdir`
+    x11_libdir=`%{l_rc} --query x11_libdir`
     %{l_make} %{l_mflags} \
         CC="%{l_cxx} -I$x11_incdir -L$x11_libdir" \
         LCFLAGS="%{l_cxxflags -O}"

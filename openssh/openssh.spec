@@ -42,7 +42,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20040912
+Release:      20040920
 
 #   package options
 %option       with_fsl          yes
@@ -167,8 +167,8 @@ AutoReqProv:  no
     cflags="$cflags -DUSE_ALIAS"
 %endif
 %if "%{with_pam}" == "yes"
-    cflags="$cflags -I`%{l_prefix}/etc/rc --query pam_incdir`"
-    ldflags="$ldflags -L`%{l_prefix}/etc/rc --query pam_libdir`"
+    cflags="$cflags -I`%{l_rc} --query pam_incdir`"
+    ldflags="$ldflags -L`%{l_rc} --query pam_libdir`"
 %endif
 %if "%{with_ldap}" == "yes"
     cflags="$cflags -DWITH_LDAP_PUBKEY"
@@ -197,7 +197,7 @@ AutoReqProv:  no
         --without-pam \
 %endif
 %if "%{with_x11}" == "yes"
-        --with-xauth="`%{l_prefix}/etc/rc --query x11_bindir`/xauth" \
+        --with-xauth="`%{l_rc} --query x11_bindir`/xauth" \
 %endif
 %if "%{with_wrap}" == "yes"
         --with-tcp-wrappers=%{l_prefix} \

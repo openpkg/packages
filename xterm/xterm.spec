@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        XWindow
 License:      X11
 Version:      %{V_xterm}
-Release:      20040816
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
@@ -103,8 +103,8 @@ AutoReqProv:  no
           --cache-file=./config.cache \
           --prefix=%{l_prefix} \
           --with-x \
-          --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-          --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+          --x-includes=`%{l_rc} --query x11_incdir` \
+          --x-libraries=`%{l_rc} --query x11_libdir` \
           --disable-tek4014 \
           --disable-vt52 \
           --disable-active-icon \

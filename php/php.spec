@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20040911
+Release:      20040920
 
 #   package options
 %option       with_bc                   no
@@ -287,9 +287,9 @@ AutoReqProv:  no
     libs="$libs -ldb"
 %endif
 %if "%{with_oci7}" == "yes" || "%{with_oci8}" == "yes"
-    ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
+    ORACLE_HOME="`%{l_rc} --query oracle_home`"
     export ORACLE_HOME
-    oracle_libdir="`%{l_prefix}/etc/rc --query oracle_libdir`"
+    oracle_libdir="`%{l_rc} --query oracle_libdir`"
     case "$oracle_libdir" in
         */lib32 )
             %{l_shtool} subst \

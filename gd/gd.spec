@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.28
-Release:      20040722
+Release:      20040920
 
 #   package options
 %option       with_xpm  no
@@ -90,8 +90,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
 %if "%{with_xpm}" == "yes"
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-xpm=%{l_prefix} \
 %else
         --without-x \

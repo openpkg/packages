@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20040916
+Release:      20040920
 
 #   package options
 %option       with_x11  no
@@ -175,8 +175,8 @@ AutoReqProv:  no
         --with-x \
         --with-x11 \
         --with-x11win \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
 %else
         --without-xdvik \
         --without-oxdvik \

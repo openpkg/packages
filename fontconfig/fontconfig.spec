@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.2.90
-Release:      20040211
+Release:      20040920
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/fontconfig-%{version}.tar.gz
@@ -68,8 +68,8 @@ AutoReqProv:  no
     echo 'ac_cv_prog_HASDOCBOOK=${ac_cv_prog_HASDOCBOOK=no}' >config.cache
 
 %build
-    x11inc=`%{l_prefix}/etc/rc --query x11_incdir`
-    x11lib=`%{l_prefix}/etc/rc --query x11_libdir`
+    x11inc=`%{l_rc} --query x11_incdir`
+    x11lib=`%{l_rc} --query x11_libdir`
 
     #   make configure look only in our path
     %{l_shtool} subst \

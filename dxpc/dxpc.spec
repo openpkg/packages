@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      BSD-style
 Version:      3.8.2
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tar.gz
@@ -76,8 +76,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-lzo-lib=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir`
     %{l_make} %{l_mflags -O}
 
 %install

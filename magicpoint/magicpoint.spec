@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      1.11a
-Release:      20040917
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz
@@ -86,10 +86,10 @@ AutoReqProv:  no
         --disable-vflib \
         --disable-nls \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`
-    PATH="`%{l_prefix}/etc/rc --query x11_bindir`:$PATH"
-    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir`
+    PATH="`%{l_rc} --query x11_bindir`:$PATH"
+    x11config=`%{l_rc} --query x11_libdir`/X11/config
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC" MAKE=%{l_make}
     %{l_make} includes MAKE=%{l_make}

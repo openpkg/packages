@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_espgs}
-Release:      20040715
+Release:      20040920
 
 #   package options
 %option       with_cups no
@@ -105,8 +105,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-fontpath=%{l_prefix}/share/ghostscript/fonts \
 %if "%{with_cups}" == "yes"
         --enable-cups \

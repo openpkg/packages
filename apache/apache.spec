@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040911
+Release:      20040920
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -573,7 +573,7 @@ AutoReqProv:  no
 %if "%{with_mod_owa}" == "yes"
     %setup -q -T -D -a 20
     sed <%{PATCH apache.patch.modowa} \
-        -e "s;@l_oracle_cflags@;`%{l_prefix}/etc/rc --query oracle_cflags`;g" |\
+        -e "s;@l_oracle_cflags@;`%{l_rc} --query oracle_cflags`;g" |\
         %{l_patch} -p0
 %endif
 
@@ -687,9 +687,9 @@ AutoReqProv:  no
       LIBS="$LIBS -ldb"
 %endif
 %if "%{with_mod_php_oci7}" == "yes" || "%{with_mod_php_oci8}" == "yes"
-      ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
+      ORACLE_HOME="`%{l_rc} --query oracle_home`"
       export ORACLE_HOME
-      oracle_libdir="`%{l_prefix}/etc/rc --query oracle_libdir`"
+      oracle_libdir="`%{l_rc} --query oracle_libdir`"
       case "$oracle_libdir" in
           */lib32 )
               %{l_shtool} subst \
@@ -1023,11 +1023,11 @@ AutoReqProv:  no
       ldflags=""
       libs=""
 %if "%{with_mod_auth_pam}" == "yes"
-      pam_incdir=`%{l_prefix}/etc/rc --query pam_incdir`
+      pam_incdir=`%{l_rc} --query pam_incdir`
       if [ ".$pam_incdir" != "./usr/include" -a ".$pam_incdir" != "./include" ]; then
           cflags="$cflags -I$pam_incdir"
       fi
-      pam_libdir=`%{l_prefix}/etc/rc --query pam_libdir`
+      pam_libdir=`%{l_rc} --query pam_libdir`
       if [ ".$pam_libdir" != "./usr/lib" -a ".$pam_libdir" != "./lib" ]; then
           ldflags="$ldflags -L$pam_libdir"
       fi
@@ -1048,9 +1048,9 @@ AutoReqProv:  no
       libs="$libs `mysql_config --libs`"
 %endif
 %if "%{with_mod_owa}" == "yes"
-      cflags="$cflags `%{l_prefix}/etc/rc --query oracle_cflags`"
-      ldflags="$ldflags `%{l_prefix}/etc/rc --query oracle_ldflags`"
-      libs="$libs `%{l_prefix}/etc/rc --query oracle_libs`"
+      cflags="$cflags `%{l_rc} --query oracle_cflags`"
+      ldflags="$ldflags `%{l_rc} --query oracle_ldflags`"
+      libs="$libs `%{l_rc} --query oracle_libs`"
 %endif
 %if "%{with_gdbm_ndbm}" == "yes"
       cflags="$cflags %{l_cppflags}"
@@ -1060,8 +1060,8 @@ AutoReqProv:  no
 %if "%{with_mod_php_oci7}" == "yes" || "%{with_mod_php_oci8}" == "yes"
       #   workaround Oracle inter-library depencency by explicitly
       #   linking in all libraries
-      ldflags="$ldflags `%{l_prefix}/etc/rc --query oracle_ldflags`"
-      libs="$libs `%{l_prefix}/etc/rc --query oracle_libs`"
+      ldflags="$ldflags `%{l_rc} --query oracle_ldflags`"
+      libs="$libs `%{l_rc} --query oracle_libs`"
 %endif
 %if "%{with_mod_php}" == "yes" && "%{with_mod_php_imap}" == "yes"
       libs="$libs -limap -lmodphp4 -limap"

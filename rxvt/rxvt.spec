@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.7.10
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.rxvt.org/pub/rxvt/rxvt-%{version}.tar.gz
@@ -68,8 +68,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --enable-menubar \
         --enable-transparency \
         --enable-xim

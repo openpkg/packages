@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      %{V_opkg}
-Release:      20040706
+Release:      20040920
 
 #   package options
 %option       with_fsl     yes
@@ -117,8 +117,8 @@ AutoReqProv:  no
     LIBS="$LIBS %{l_fsl_libs}"
 %endif
 %if "%{with_pam}" == "yes"
-    CFLAGS="$CFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`"
-    LDFLAGS="$LDFLAGS -L`%{l_prefix}/etc/rc --query pam_libdir`"
+    CFLAGS="$CFLAGS -I`%{l_rc} --query pam_incdir`"
+    LDFLAGS="$LDFLAGS -L`%{l_rc} --query pam_libdir`"
 %endif
 %if "%{with_pgsql}" == "yes"
     LIBS="$LIBS -lssl -lcrypto"

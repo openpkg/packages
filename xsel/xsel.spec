@@ -64,9 +64,9 @@ AutoReqProv:  no
 
 %build
     %{l_cc} \
-        %{l_cflags -O} -I`%{l_prefix}/etc/rc --query x11_incdir` \
+        %{l_cflags -O} -I`%{l_rc} --query x11_incdir` \
         -o xsel xsel.c \
-        %{l_ldflags} -L`%{l_prefix}/etc/rc --query x11_libdir` \
+        %{l_ldflags} -L`%{l_rc} --query x11_libdir` \
         -lX11 -lXt -lXmu -lXaw
 
 %install

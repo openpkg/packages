@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      1.5
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/Xaw3d-%{version}.tar.gz
@@ -73,9 +73,9 @@ AutoReqProv:  no
     cd xc/lib/Xaw3d/
     %{l_shtool} mkdir -f -p -m 755 X11/Xaw3d
     ( cd X11/Xaw3d; ln -s ../../*.h . ) || exit $?
-    PATH=$PATH:`%{l_prefix}/etc/rc --query x11_bindir`
+    PATH=$PATH:`%{l_rc} --query x11_bindir`
     #   xmkmf -a
-    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    x11config=`%{l_rc} --query x11_libdir`/X11/config
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
     %{l_make} includes

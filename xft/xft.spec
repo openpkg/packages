@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.1.2
-Release:      20040621
+Release:      20040920
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/xft-%{version}.tar.gz
@@ -67,13 +67,13 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags} -I`%{l_prefix}/etc/rc --query x11_incdir`" \
-    LDFLAGS="%{l_ldflags} -L`%{l_prefix}/etc/rc --query x11_libdir`" \
+    CPPFLAGS="%{l_cppflags} -I`%{l_rc} --query x11_incdir`" \
+    LDFLAGS="%{l_ldflags} -L`%{l_rc} --query x11_libdir`" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --disable-shared
     %{l_make} %{l_mflags -O}
 

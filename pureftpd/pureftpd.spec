@@ -105,8 +105,8 @@ AutoReqProv:  no
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
 %if "%{with_pam}" == "yes"
-    CPPFLAGS="-I`%{l_prefix}/etc/rc --query pam_incdir`" \
-    LDFLAGS="-L`%{l_prefix}/etc/rc --query pam_libdir` ${LDFLAGS}" \
+    CPPFLAGS="-I`%{l_rc} --query pam_incdir`" \
+    LDFLAGS="-L`%{l_rc} --query pam_libdir` ${LDFLAGS}" \
 %endif
 %if "%{with_ldap}" == "yes"
     LIBS="${LIBS} -lldap -llber -lssl -lcrypto" \

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      XV
 Version:      3.10a
-Release:      20040209
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.tar.gz
@@ -104,8 +104,8 @@ AutoReqProv:  no
 %build
     #   build package
     CCOPTS="-O"
-    CCOPTS="$CCOPTS -I`%{l_prefix}/etc/rc --query x11_incdir`"
-    CCOPTS="$CCOPTS -L`%{l_prefix}/etc/rc --query x11_libdir`"
+    CCOPTS="$CCOPTS -I`%{l_rc} --query x11_incdir`"
+    CCOPTS="$CCOPTS -L`%{l_rc} --query x11_libdir`"
     JPEGLIB=%{l_prefix}/lib/libjpeg.a
     %{l_make} %{l_mflags} CCOPTS="$CCOPTS"
 
@@ -121,8 +121,8 @@ AutoReqProv:  no
 
     #   install package
     CCOPTS="-O"
-    CCOPTS="$CCOPTS -I`%{l_prefix}/etc/rc --query x11_incdir`"
-    CCOPTS="$CCOPTS -L`%{l_prefix}/etc/rc --query x11_libdir`"
+    CCOPTS="$CCOPTS -I`%{l_rc} --query x11_incdir`"
+    CCOPTS="$CCOPTS -L`%{l_rc} --query x11_libdir`"
     JPEGLIB=%{l_prefix}/lib/libjpeg.a
     %{l_make} %{l_mflags} install \
         CCOPTS="$CCOPTS" \

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.3.3
-Release:      20040820
+Release:      20040920
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -142,8 +142,8 @@ AutoReqProv:  no
         -e 's;-L;-R;g'`
 
     #   calculate X11 paths in advance
-    l_x11_incdir=`%{l_prefix}/etc/rc --query x11_incdir`
-    l_x11_libdir=`%{l_prefix}/etc/rc --query x11_libdir`
+    l_x11_incdir=`%{l_rc} --query x11_incdir`
+    l_x11_libdir=`%{l_rc} --query x11_libdir`
 
 %if "%{with_shared}" == "yes"
     #   special trolltech configuration
@@ -301,7 +301,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
     #   calculate X11 lib directory in advance
-    l_x11_libdir=`%{l_prefix}/etc/rc --query x11_libdir`
+    l_x11_libdir=`%{l_rc} --query x11_libdir`
 
     #   make directory structure
     %{l_shtool} mkdir -f -p -m 755 \

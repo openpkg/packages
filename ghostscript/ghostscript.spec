@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20040912
+Release:      20040920
 
 #   package options
 %option       with_x11     yes
@@ -124,11 +124,11 @@ AutoReqProv:  no
     esac
     cd ghostscript-%{version}
 %if "%{with_x11}" == "yes"
-    x11_inc="-I`%{l_prefix}/etc/rc --query x11_incdir`"
-    x11_lib="-L`%{l_prefix}/etc/rc --query x11_libdir`"
+    x11_inc="-I`%{l_rc} --query x11_incdir`"
+    x11_lib="-L`%{l_rc} --query x11_libdir`"
     x11_ext=""
-    [ -f `%{l_prefix}/etc/rc --query x11_libdir`/libSM.a ]  && x11_ext="$x11_ext -lSM"
-    [ -f `%{l_prefix}/etc/rc --query x11_libdir`/libICE.a ] && x11_ext="$x11_ext -lICE"
+    [ -f `%{l_rc} --query x11_libdir`/libSM.a ]  && x11_ext="$x11_ext -lSM"
+    [ -f `%{l_rc} --query x11_libdir`/libICE.a ] && x11_ext="$x11_ext -lICE"
 %else
     x11_inc=""
     x11_lib=""

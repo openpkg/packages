@@ -141,8 +141,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
 %if "%{with_x11}" == "yes"
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
 %if "%{with_xaw3d}" == "yes"
         --with-toolkit-scroll-bars \
 %else

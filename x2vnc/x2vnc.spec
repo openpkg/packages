@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        X11
 License:      GPL
 Version:      1.6.1
-Release:      20040828
+Release:      20040920
 
 #   list of sources
 Source0:      http://fredrik.hubbe.net/x2vnc/x2vnc-%{version}.tar.gz
@@ -74,8 +74,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir`
 
     #   build package
     %{l_make} %{l_mflags -O}

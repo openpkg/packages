@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      1.16
-Release:      20040915
+Release:      20040920
 
 #   package options
 %option       with_x11   yes
@@ -91,8 +91,8 @@ AutoReqProv:  no
         --without-wish \
 %if "%{with_x11}" == "yes"
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
 %else
         --without-x \
 %endif

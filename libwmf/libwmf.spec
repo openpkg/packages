@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      0.2.8.3
-Release:      20040505
+Release:      20040920
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz
@@ -76,8 +76,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-docdir=%{l_prefix}/share/libwmf \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-zlib=%{l_prefix} \
         --with-jpeg=%{l_prefix} \
         --with-png=%{l_prefix} \

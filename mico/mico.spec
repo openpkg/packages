@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.11
-Release:      20040630
+Release:      20040920
 
 #   package options
 %option       with_ssl      no
@@ -135,8 +135,8 @@ AutoReqProv:  no
 %endif
 %if "%{with_x11}" == "yes"
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
 %else
         --without-x \
 %endif

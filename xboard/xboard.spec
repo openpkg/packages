@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      4.2.7
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/xboard/xboard-%{version}.tar.gz
@@ -87,8 +87,8 @@ AutoReqProv:  no
         --localstatedir=%{l_prefix}/var/xboard \
         --oldincludedir=%{l_prefix}/include/ \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-Xaw3d \
         --enable-xpm \
         --disable-sigint

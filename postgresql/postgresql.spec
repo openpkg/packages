@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20040918
+Release:      20040920
 
 #   package options
 %option       with_server   yes
@@ -180,7 +180,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_tcl}" == "yes"
     CPPFLAGS="%{l_cppflags tcl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT" \
-    LDFLAGS="%{l_ldflags} -L`%{l_prefix}/etc/rc --query x11_libdir`" \
+    LDFLAGS="%{l_ldflags} -L`%{l_rc} --query x11_libdir`" \
 %else
     CPPFLAGS="%{l_cppflags} -DOPENSSL_DISABLE_OLD_DES_SUPPORT" \
     LDFLAGS="%{l_ldflags}" \

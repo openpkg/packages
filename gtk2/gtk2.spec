@@ -41,7 +41,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20040826
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
@@ -137,8 +137,8 @@ AutoReqProv:  no
 
 %build
     #   set x11 paths
-    xinc=`%{l_prefix}/etc/rc --query x11_incdir`
-    xlib=`%{l_prefix}/etc/rc --query x11_libdir`
+    xinc=`%{l_rc} --query x11_incdir`
+    xlib=`%{l_rc} --query x11_libdir`
 
     #   configure package
     CC="%{l_cc}" \

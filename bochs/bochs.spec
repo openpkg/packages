@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Misc
 License:      LGPL
 Version:      2.1.1
-Release:      20040609
+Release:      20040920
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
@@ -93,8 +93,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-x11 \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --enable-cpu-level=5 \
         --enable-all-optimizations \
         --enable-cdrom \
@@ -130,7 +130,7 @@ AutoReqProv:  no
       mkdir fonts
       mv vga.pcf fonts/
       %{l_gzip} -9 fonts/vga.pcf
-      x11_bindir=`%{l_prefix}/etc/rc --query x11_bindir`
+      x11_bindir=`%{l_rc} --query x11_bindir`
       $x11_bindir/mkfontdir fonts
     ) || exit $?
 

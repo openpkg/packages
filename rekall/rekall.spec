@@ -40,7 +40,7 @@ Class:        JUNK
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040715
+Release:      20040920
 
 #   package options
 %option       with_mysql  no
@@ -103,8 +103,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --includedir=%{l_prefix}/include \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-gui=qt3 \
         --with-qt-dir=%{l_prefix} \
         --with-qt-includes=%{l_prefix}/include/qt \

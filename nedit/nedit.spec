@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.nedit.org/pub/NEdit/v%{V_major}_%{V_minor}/nedit-%{version}-source.tar.bz2
@@ -77,8 +77,8 @@ AutoReqProv:  no
     CC="%{l_cc}"
     AR="ar"
     ARFLAGS="-urs"
-    CFLAGS="%{l_cppflags} %{l_cflags} -I`%{l_prefix}/etc/rc --query x11_incdir`"
-    LIBS="%{l_ldflags} -L`%{l_prefix}/etc/rc --query x11_libdir`"
+    CFLAGS="%{l_cppflags} %{l_cflags} -I`%{l_rc} --query x11_incdir`"
+    LIBS="%{l_ldflags} -L`%{l_rc} --query x11_libdir`"
     LIBS="$LIBS -Wl,-Bstatic -lXm"
     LIBS="$LIBS -Wl,-Bdynamic -lXmu -lXp -lXpm -lXext -lXt -lSM -lICE -lX11 -lm"
     case "%{l_platform -t}" in

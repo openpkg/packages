@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      2.1.7
-Release:      20040909
+Release:      20040920
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz
@@ -155,9 +155,9 @@ AutoReqProv:  no
 
 %build
     #   calculate X11 paths in advance
-    l_x11_incdir=`%{l_prefix}/etc/rc --query x11_incdir`
-    l_x11_libdir=`%{l_prefix}/etc/rc --query x11_libdir`
-    l_x11_pkgdir=`%{l_prefix}/etc/rc --query x11_libdir | \
+    l_x11_incdir=`%{l_rc} --query x11_incdir`
+    l_x11_libdir=`%{l_rc} --query x11_libdir`
+    l_x11_pkgdir=`%{l_rc} --query x11_libdir | \
         %{l_shtool} subst -e 's;\(.*\)/[^/]*;\1/libdata/pkgconfig;'`
 
     #   move to a dedicated build directory

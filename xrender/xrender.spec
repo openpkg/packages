@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_xrender}
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/render-%{V_render}.tar.gz
@@ -80,8 +80,8 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix} \
           --with-x \
-          --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-          --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+          --x-includes=`%{l_rc} --query x11_incdir` \
+          --x-libraries=`%{l_rc} --query x11_libdir` \
           --disable-shared
       %{l_make} %{l_mflags -O}
       %{l_shtool} mkdir -f -p -m 755 X11/extensions
@@ -96,8 +96,8 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix} \
           --with-x \
-          --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-          --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+          --x-includes=`%{l_rc} --query x11_incdir` \
+          --x-libraries=`%{l_rc} --query x11_libdir` \
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?

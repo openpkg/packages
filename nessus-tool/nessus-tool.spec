@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      2.1.3
-Release:      20040918
+Release:      20040920
 
 #   package options
 %option       with_fsl  yes
@@ -105,8 +105,8 @@ AutoReqProv:  no
           --enable-unix-socket=%{l_prefix}/var/nessus/nessusd.socket \
           --disable-syslog \
           --with-x \
-          --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-          --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+          --x-includes=`%{l_rc} --query x11_incdir` \
+          --x-libraries=`%{l_rc} --query x11_libdir` \
           --enable-save-sessions \
           --enable-save-kb \
           --enable-release

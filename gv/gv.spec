@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.5.8
-Release:      20040702
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftpthep.physik.uni-mainz.de/pub/gv/unix/gv-%{version}.tar.gz
@@ -85,9 +85,9 @@ AutoReqProv:  no
         source/Imakefile
 
     #   generate Makefiles and build gv
-    PATH=$PATH:`%{l_prefix}/etc/rc --query x11_bindir`
+    PATH=$PATH:`%{l_rc} --query x11_bindir`
     #   xmkmf -a
-    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    x11config=`%{l_rc} --query x11_libdir`/X11/config
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
     %{l_make} includes

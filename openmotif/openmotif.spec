@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      Open Group Public License
 Version:      %{V_long}
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.uk.linux.org/pub/linux/openmotif/%{V_short}/src/openMotif-%{V_long}.tar.gz
@@ -88,8 +88,8 @@ Conflicts:    lesstif
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --enable-static \
         --disable-shared
     %{l_make} %{l_mflags}

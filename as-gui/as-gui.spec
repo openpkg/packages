@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      0.7.7
-Release:      20040824
+Release:      20040920
 
 #   package options
 %option       with_mico    yes
@@ -83,8 +83,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --datadir=%{l_prefix}/share/as-gui \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
 %if "%{with_mico}" == "yes"
         --with-mico=%{l_prefix} \
 %endif

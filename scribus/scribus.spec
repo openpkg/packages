@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      1.2
-Release:      20040911
+Release:      20040920
 
 #   list of sources
 Source0:      http://web2.altmuehlnet.de/fschmid/scribus-%{version}.tar.gz
@@ -116,8 +116,8 @@ AutoReqProv:  no
         --enable-shared \
         --disable-static \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`\
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir`\
         --with-qt-dir=%{l_prefix} \
         --with-qt-includes=%{l_prefix}/include/qt/ \
         --with-qt-libraries=%{l_prefix}/lib/
@@ -153,8 +153,8 @@ AutoReqProv:  no
         --disable-shared \
         --enable-static \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`\
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir`\
         --with-qt-dir=%{l_prefix} \
         --with-qt-includes=%{l_prefix}/include/qt/ \
         --with-qt-libraries=%{l_prefix}/lib/

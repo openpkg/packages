@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      4.1.20
-Release:      20040604
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %{l_shtool} subst \
-        -e 's;| sort ;| %{l_prefix}/bin/gsort -T `%{l_prefix}/etc/rc --query findutils_tmpdir` ;g' \
+        -e 's;| sort ;| %{l_prefix}/bin/gsort -T `%{l_rc} --query findutils_tmpdir` ;g' \
         locate/updatedb.sh
     %patch -p0
 

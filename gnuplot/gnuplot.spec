@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      4.0.0
-Release:      20040812
+Release:      20040920
 
 #   package options
 %option       with_x11 no
@@ -84,8 +84,8 @@ AutoReqProv:  no
         --with-gd=%{l_prefix} \
         --without-pdf \
 %if "%{with_x11}" == "yes"
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-x
 %else
         --without-x

@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20040727
+Release:      20040920
 
 #   package options
 %option       with_x11  no
@@ -103,8 +103,8 @@ AutoReqProv:  no
           --disable-shared \
           --with-tcl=../../tcl%{V_major}.%{V_minor}.%{V_level}/unix \
           --with-x \
-          --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-          --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`
+          --x-includes=`%{l_rc} --query x11_incdir` \
+          --x-libraries=`%{l_rc} --query x11_libdir`
       %{l_make} %{l_mflags -O}
     ) || exit $?
 %endif

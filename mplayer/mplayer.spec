@@ -169,8 +169,8 @@ AutoReqProv:  no
         --enable-liblzo \
         --enable-x11 \
         --enable-smb \
-        --with-x11incdir=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --with-x11libdir=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --with-x11incdir=`%{l_rc} --query x11_incdir` \
+        --with-x11libdir=`%{l_rc} --query x11_libdir` \
         --with-extraincdir=%{l_prefix}/include/:%{l_prefix}/include/lzo \
         --with-extralibdir=%{l_prefix}/lib/ \
         --with-sdl-config=%{l_prefix}/bin/sdl-config \

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        X11
 License:      X11
 Version:      1.27
-Release:      20040828
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.digital.com/pub/Digital/SRC/x2x/x2x-%{version}.tar.gz
@@ -72,10 +72,10 @@ AutoReqProv:  no
 
 %build
     #   enable X11 applications
-    PATH="$PATH:`%{l_prefix}/etc/rc --query x11_bindir`"
+    PATH="$PATH:`%{l_rc} --query x11_bindir`"
 
     #   emulate "xmkmf -a"
-    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    x11config=`%{l_rc} --query x11_libdir`/X11/config
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
 

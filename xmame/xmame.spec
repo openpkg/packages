@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      0.86
-Release:      20040826
+Release:      20040920
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
@@ -83,8 +83,8 @@ AutoReqProv:  no
         *-linux*   ) os="linux";   cpu="i386" ;;
         *-sunos*   ) os="solaris"; cpu="risc" ;;
     esac
-    x11_inc=`%{l_prefix}/etc/rc --query x11_incdir`
-    x11_lib=`%{l_prefix}/etc/rc --query x11_libdir`
+    x11_inc=`%{l_rc} --query x11_incdir`
+    x11_lib=`%{l_rc} --query x11_libdir`
     %{l_make} %{l_mflags} \
         -f makefile.unix \
         CC="%{l_cc}" \

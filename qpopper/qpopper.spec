@@ -86,9 +86,9 @@ Conflicts:    teapop
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
 %if "%{with_pam}" == "yes"
-    CFLAGS="$CFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`" \
-    CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`" \
-    LDFLAGS="$LDFLAGS -L`%{l_prefix}/etc/rc --query pam_libdir`" \
+    CFLAGS="$CFLAGS -I`%{l_rc} --query pam_incdir`" \
+    CPPFLAGS="$CPPFLAGS -I`%{l_rc} --query pam_incdir`" \
+    LDFLAGS="$LDFLAGS -L`%{l_rc} --query pam_libdir`" \
 %endif
     OS_DEFS="-DPIDFILE=\\\"%{l_prefix}/var/qpopper/qpopper.pid\\\"" \
     ./configure \

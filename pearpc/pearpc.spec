@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      0.3.1
-Release:      20040910
+Release:      20040920
 
 #   package options
 %option       with_x11  yes
@@ -93,8 +93,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --enable-gui=$gui \
         --enable-cpu=$cpu \
         --enable-release \

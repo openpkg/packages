@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040918
+Release:      20040920
 
 #   package options
 %option       with_dbd_sqlite  no
@@ -219,7 +219,7 @@ AutoReqProv:  no
 %if "%{with_dbd_oracle}" == "yes"
     #   build DBD::oracle
     ( cd DBD-Oracle-%{V_dbd_oracle}
-      ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
+      ORACLE_HOME="`%{l_rc} --query oracle_home`"
       export ORACLE_HOME
       case "%{l_platform -t}" in
           i?86-linux* )

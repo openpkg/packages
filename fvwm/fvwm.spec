@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.4.18
-Release:      20040621
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.fvwm.org/pub/fvwm/version-2/fvwm-%{version}.tar.bz2
@@ -69,9 +69,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;\(FVWM_MODULESUBDIR=/\${PACKAGE}\)/${VERSION};\1;' \
         configure
-    x11_bindir=`%{l_prefix}/etc/rc --query x11_bindir`
-    x11_incdir=`%{l_prefix}/etc/rc --query x11_incdir`
-    x11_libdir=`%{l_prefix}/etc/rc --query x11_libdir`
+    x11_bindir=`%{l_rc} --query x11_bindir`
+    x11_incdir=`%{l_rc} --query x11_incdir`
+    x11_libdir=`%{l_rc} --query x11_libdir`
     PATH=${x11_bindir}:${PATH}
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -I$x11_incdir" \

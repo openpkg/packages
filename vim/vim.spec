@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20040919
+Release:      20040920
 
 #   package options
 %option       with_x11        no
@@ -184,8 +184,8 @@ AutoReqProv:  no
         --with-modified-by='%{l_openpkg_release}' \
 %if "%{with_x11}" == "yes"
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --enable-gui=gtk \
         --with-gtk-prefix=%{l_prefix} \
         --disable-gtktest \

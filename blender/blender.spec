@@ -42,7 +42,7 @@ Class:        JUNK
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040806
+Release:      20040920
 
 #   list of sources
 Source0:      http://download.blender.org/source/blender-%{V_dist}.tar.bz2
@@ -76,8 +76,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc} -pthread" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags SDL python .} -I`%{l_prefix}/etc/rc --query x11_incdir`" \
-    LDFLAGS="%{l_ldflags python/config .} -L`%{l_prefix}/etc/rc --query x11_libdir`" \
+    CPPFLAGS="%{l_cppflags SDL python .} -I`%{l_rc} --query x11_incdir`" \
+    LDFLAGS="%{l_ldflags python/config .} -L`%{l_rc} --query x11_libdir`" \
     LIBS="-lSDL -lm" \
     ./configure \
         --prefix=%{l_prefix} \

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      2.5
-Release:      20040808
+Release:      20040920
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{version}.tar.gz
@@ -82,8 +82,8 @@ AutoReqProv:  no
         --with-doc-path=%{l_prefix}/share/lbreakout/doc \
         --with-highscore-path=%{l_prefix}/var/lbreakout \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-sdl-prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
 

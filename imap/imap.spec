@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20040716
+Release:      20040920
 
 #   package options
 %option       with_ssl      yes
@@ -92,8 +92,8 @@ Conflicts:    imaputils
         *        ) pamtype=pam ;;
     esac
     mflags="$mflags PASSWDTYPE=$pamtype"
-    cflags="$cflags -I`%{l_prefix}/etc/rc --query pam_incdir`"
-    ldflags="$ldflags -L`%{l_prefix}/etc/rc --query pam_libdir`"
+    cflags="$cflags -I`%{l_rc} --query pam_incdir`"
+    ldflags="$ldflags -L`%{l_rc} --query pam_libdir`"
 %endif
 %if "%{with_mbxdef}" == "yes"
     mflags="$mflags CREATEPROTO=mbxproto"

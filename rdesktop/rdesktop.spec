@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      1.3.1
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{version}.tar.gz
@@ -71,7 +71,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
         --with-openssl=%{l_prefix} \
-        --with-x=`%{l_prefix}/etc/rc --query x11_libdir`/..
+        --with-x=`%{l_rc} --query x11_libdir`/..
     %{l_make} %{l_mflags} \
         CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
         KEYMAP_PATH=%{l_prefix}/share/rdesktop/keymaps/

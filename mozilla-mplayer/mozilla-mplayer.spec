@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      2.66
-Release:      20040917
+Release:      20040920
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{version}.tar.gz
@@ -78,10 +78,10 @@ AutoReqProv:  no
     export LIBS="%{l_ldflags}"
 
     #   determine additional X11 build flags
-    CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/etc/rc --query x11_incdir`"
-    CFLAGS="$CFLAGS -I`%{l_prefix}/etc/rc --query x11_incdir`"
-    LDFLAGS="$LDFLAGS -L`%{l_prefix}/etc/rc --query x11_libdir`"
-    LIBS="$LIBS -L`%{l_prefix}/etc/rc --query x11_libdir`"
+    CPPFLAGS="$CPPFLAGS -I`%{l_rc} --query x11_incdir`"
+    CFLAGS="$CFLAGS -I`%{l_rc} --query x11_incdir`"
+    LDFLAGS="$LDFLAGS -L`%{l_rc} --query x11_libdir`"
+    LIBS="$LIBS -L`%{l_rc} --query x11_libdir`"
 
     #   determine additional Mozilla build flags
     CPPFLAGS="$CPPFLAGS `pkg-config mozilla-plugin --cflags-only-I`"
@@ -94,8 +94,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --disable-gtk2 \
         --enable-gtk1 \
         --with-gecko-sdk=%{l_prefix}/lib/mozilla

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_arts}
-Release:      20040823
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/arts-%{V_arts}.tar.bz2
@@ -83,7 +83,7 @@ AutoReqProv:  no
     export CPPFLAGS="`%{l_prefix}/bin/pkg-config --cflags-only-I kde-qt` %{l_cppflags}"
     export LDFLAGS="`%{l_prefix}/bin/pkg-config --libs-only-L kde-qt` %{l_ldflags}"
     #   export LIBS="`%{l_prefix}/bin/pkg-config --libs-only-l --libs-only-other kde-qt`"
-    export PATH="%{l_prefix}/libexec/kde:`%{l_prefix}/etc/rc --query x11_bindir`:$PATH"
+    export PATH="%{l_prefix}/libexec/kde:`%{l_rc} --query x11_bindir`:$PATH"
     export LD_LIBRARY_PATH="%{l_prefix}/lib/kde:${LD_LIBRARY_PATH-/usr/lib}"
     export MOC="%{l_prefix}/libexec/kde/moc"
     export UIC_PATH="%{l_prefix}/libexec/kde/uic"
@@ -120,8 +120,8 @@ AutoReqProv:  no
         --datadir=%{l_prefix}/share/kde \
         --localstatedir=%{l_prefix}/var/kde \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-qt-dir=%{l_prefix} \
         --with-qt-includes=%{l_prefix}/include/kde/qt \
         --with-qt-libraries=%{l_prefix}/lib/kde \

@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040207
+Release:      20040920
 
 #   list of sources
 Source0:      ftp://ftp.cs.uni-sb.de/pub/graphics/vcg/vcg.%{V_vendor}.tgz
@@ -75,8 +75,8 @@ AutoReqProv:  no
 %build
     cp preconf/globals.h src/globals.h
     cp tMakefile.tpl tMakefile
-    x11lib=`%{l_prefix}/etc/rc --query x11_libdir`
-    x11inc=`%{l_prefix}/etc/rc --query x11_incdir`
+    x11lib=`%{l_rc} --query x11_libdir`
+    x11inc=`%{l_rc} --query x11_incdir`
     %{l_shtool} subst \
         -e 's;BINPATHNAME;%{l_prefix}/bin;' \
         -e 's;MANPATHNAME;%{l_prefix}/man/man1;' \

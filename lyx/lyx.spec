@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20040608
+Release:      20040920
 
 #   package options
 %option       with_xforms no
@@ -103,9 +103,9 @@ AutoReqProv:  no
         lib/Makefile.in
 
 %build
-    x11_bin=`%{l_prefix}/etc/rc --query x11_bindir`
-    x11_inc=`%{l_prefix}/etc/rc --query x11_incdir`
-    x11_lib=`%{l_prefix}/etc/rc --query x11_libdir`
+    x11_bin=`%{l_rc} --query x11_bindir`
+    x11_inc=`%{l_rc} --query x11_incdir`
+    x11_lib=`%{l_rc} --query x11_libdir`
 %if "%{with_xforms}" == "yes"
     ( cd xforms-%{V_xforms}
       %{l_shtool} subst %{l_value -s -a} \
