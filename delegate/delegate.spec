@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Net
 License:      GPL
 Version:      7.9.3
-Release:      20020503
+Release:      20020405
 
 #   list of sources
 Source0:      ftp://ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.bz2
