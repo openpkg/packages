@@ -42,8 +42,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030130
-Release:      20030130
+Version:      20030131
+Release:      20030131
 
 #   package options
 %option       with_dbd_mysql   no
@@ -124,6 +124,7 @@ AutoReqProv:  no
 %if "%{with_dbd_pg}" == "yes"
     #   build DBD::Pg
     ( cd DBD-Pg-%{V_dbd_pg}
+      %{l_shtool} subst -e 's;-lpq;-lpq -lssl -lcrypto -lcrypt;' Makefile.PL
       POSTGRES_HOME=%{l_prefix}
       export POSTGRES_HOME
       %{l_prefix}/bin/perl-openpkg install
