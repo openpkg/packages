@@ -33,7 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      2.0.4
-Release:      20031106
+Release:      20031117
+
+#   package options
+%option       with_mysql  no
+%option       with_pgsql  no
 
 #   list of sources
 Source0:      http://www.snort.org/dl/snort-%{version}.tar.gz
@@ -45,6 +49,14 @@ BuildPreReq:  OpenPKG, openpkg >= 20030103, make
 PreReq:       OpenPKG, openpkg >= 20030103
 BuildPreReq:  libpcap, libnet
 PreReq:       libpcap, libnet
+%if "%{with_mysql}" == "yes"
+BuildPreReq:  mysql
+PreReq:       mysql
+%endif
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -69,9 +81,22 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+%if "%{with_pgsql}" == "yes"
+    LIBS="-lpq -lcrypt -lssl -lcrypto" \
+%endif
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/snort \
+%if "%{with_mysql}" == "yes"
+        --with-mysql=%{l_prefix} \
+%else
+        --without-mysql \
+%endif
+%if "%{with_pgsql}" == "yes"
+        --with-postgresql=%{l_prefix} \
+%else
+        --without-postgresql \
+%endif
         --with-libpcap-includes=%{l_prefix}/include \
         --with-libpcap-libraries=%{l_prefix}/lib \
         --with-libnet-includes=%{l_prefix}/include \
