@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      GPL
 Version:      1.2.5
-Release:      20030709
+Release:      20030710
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v1.2/v%{version}/gimp-%{version}.tar.bz2
@@ -82,11 +82,19 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.so*
-    for prog in gimp gimp-config gimp-remote gimptool; do
-        rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$prog
-        mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog-[0-9].[0-9]* \
-            $RPM_BUILD_ROOT%{l_prefix}/bin/$prog
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man5/gimprc.5
+    mv gimprc-1.2.5 gimprc.5
+    for verfile in gimp gimp-remote gimptool; do
+        rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$verfile
+        mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$verfile-[0-9].[0-9]* \
+            $RPM_BUILD_ROOT%{l_prefix}/bin/$verfile
+        rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/$verfile.1
+        mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/$verfile-[0-9].[0-9]*.1 \
+            $RPM_BUILD_ROOT%{l_prefix}/man/man1/$verfile.1
     done
+    %{l_shtool} mkln -f -s \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/gimptool \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/gimp-config
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
