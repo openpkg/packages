@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      MIT-style
-Version:      0.9.0
-Release:      20020822
+Version:      0.9.1
+Release:      20021011
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/l2/l2-%{version}.tar.gz
