@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_convert_asn1             0.16
+%define       V_convert_asn1             0.17
 %define       V_convert_ber              1.3101
 %define       V_convert_ebcdic           0.06
 %define       V_convert_scalar           0.1e
@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030422
-Release:      20030422
+Version:      20030513
+Release:      20030513
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
