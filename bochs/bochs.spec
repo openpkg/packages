@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      LGPL
 Version:      2.0.2
-Release:      20030128
+Release:      20030129
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source1:      http://osdn.dl.sourceforge.net/sourceforge/bochs/fdos-10meg.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021218, X11, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20021218, X11, gcc, gzip
 PreReq:       OpenPKG, openpkg >= 20021218, X11
 AutoReq:      no
 AutoReqProv:  no
