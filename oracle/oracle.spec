@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Meta
 License:      PD
-Version:      20031231
-Release:      20031231
+Version:      20040127
+Release:      20040127
 
 #   package options
 %option       with_oracle_owner   none
@@ -226,6 +226,9 @@ Provides:     ORACLE
         l_oracle_cflags="$l_oracle_cflags -I$l_oracle_incdir_public"
     fi
     l_oracle_ldflags="-L$l_oracle_libdir"
+    if [ -d "${l_oracle_libdir}32" ]; then
+        l_oracle_ldflags="-L${l_oracle_libdir}32 $l_oracle_ldflags"
+    fi
     l_oracle_libs="-lclntsh"
     if [ -f "$l_oracle_libdir/libwtc9.so" ]; then
         l_oracle_libs="$l_oracle_libs -lwtc9"
