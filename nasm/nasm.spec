@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Compiler
 License:      LGPL
 Version:      0.98.39
-Release:      20050120
+Release:      20050221
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/nasm/nasm-%{version}.tar.bz2
@@ -42,7 +42,7 @@ Source0:      http://osdn.dl.sourceforge.net/nasm/nasm-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
