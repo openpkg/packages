@@ -76,11 +76,12 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     INSTALL="%{l_shtool} install -c" \
     PNGLIBINC="%{l_cppflags libpng .}" \
-    PNGLIBLINK="%{l_ldflags} -lpng" \
+    PNGLIBLINK="-lpng" \
     JPEGLIBINC="%{l_cppflags}" \
-    JPEGLIBLINK="%{l_ldflags} -ljpeg" \
+    JPEGLIBLINK="-ljpeg" \
     FLATELIBINC="%{l_cppflags}" \
-    FLATELIBLINK="%{l_ldflags} -lz" \
+    FLATELIBLINK="-lz" \
+    LDFLAGS="%{l_ldflags libpng libjpeg libz}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
