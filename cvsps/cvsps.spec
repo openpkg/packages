@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      GPL
-Version:      2.0b2
+Version:      2.0b4
 Release:      20030318
 
 #   list of sources

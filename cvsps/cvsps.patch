@@ -2,7 +2,7 @@
 +++ Makefile	2003-03-13 18:06:37.000000000 +0100
 @@ -1,9 +1,8 @@
  MAJOR=2
- MINOR=0b2
+ MINOR=0b4
 -CC?=gcc
 -CFLAGS?=-g -O2 -Wall 
 -CFLAGS+=-I. -DVERSION=\"$(MAJOR).$(MINOR)\"
