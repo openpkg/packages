@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.2.3
-Release:      20031119
+Release:      20031120
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -51,7 +51,7 @@ Patch0:       qt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, gcc, sed, xrender, xft
+BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, gcc, sed, xft
 PreReq:       OpenPKG, openpkg >= 20030909, X11
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql
