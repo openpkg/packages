@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      2.4.6
-Release:      20030123
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, png, zlib, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  png, zlib
+PreReq:       png, zlib
 AutoReq:      no
 AutoReqProv:  no
 

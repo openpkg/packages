@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      6.2.2
-Release:      20030301
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://www.catb.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl, make, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, flex, bison
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  openssl
+PreReq:       openssl
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.20
-Release:      20030624
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/exim-%{version}.tar.bz2
@@ -43,8 +43,10 @@ Source2:      rc.exim
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gzip, openssl, db >= 4.1.24, tar
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gzip, tar
 PreReq:       OpenPKG, openpkg >= 20020206, perl, gzip
+BuildPreReq:  openssl, db >= 4.1.24
+PreReq:       openssl, db >= 4.1.24
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA

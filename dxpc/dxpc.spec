@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        X11
 License:      BSD-style
 Version:      3.8.2
-Release:      20030114
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, X11, gcc, lzo >= 1.08-20021122
+BuildPreReq:  OpenPKG, openpkg >= 20021204, X11, gcc
 PreReq:       OpenPKG, openpkg >= 20021204, X11
+BuildPreReq:  lzo >= 1.08-20021122
+PreReq:       lzo >= 1.08-20021122
 AutoReq:      no
 AutoReqProv:  no
 

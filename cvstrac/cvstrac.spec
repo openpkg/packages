@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      1.1.2
-Release:      20030706
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/cvstrac/cvstrac-%{version}.tar.gz
@@ -43,8 +43,10 @@ Patch0:       cvstrac.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020416, make, gcc, sqlite >= 2.8.4
+BuildPreReq:  OpenPKG, openpkg >= 20020416, make, gcc
 PreReq:       OpenPKG, openpkg >= 20020416, cvs, rcs
+BuildPreReq:  sqlite >= 2.8.4
+PreReq:       sqlite >= 2.8.4
 AutoReq:      no
 AutoReqProv:  no
 

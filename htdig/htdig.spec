@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      GPL
 Version:      3.2.0b3
-Release:      20030613
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
@@ -43,8 +43,10 @@ Patch0:       htdig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, make, flex, zlib, gcc, perl
+BuildPreReq:  OpenPKG, openpkg >= 20021204, gcc, make, flex, perl
 PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  zlib
+PreReq:       zlib
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      2.5.1
-Release:      20030409
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libiconv, pcre, gcc, make, bison, gettext
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make, bison
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  libiconv, pcre, gettext
+PreReq:       libiconv, pcre, gettext
 AutoReq:      no
 AutoReqProv:  no
 

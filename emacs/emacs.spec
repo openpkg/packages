@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
 Version:      21.3
-Release:      20030423
+Release:      20030707
 
 #   package options
 %option       with_x11       no
@@ -60,9 +60,11 @@ BuildPreReq:  X11
 PreReq:       X11
 %if "%{with_jpeg}" == "yes"
 BuildPreReq:  jpeg
+PreReq:       jpeg
 %endif
 %if "%{with_png}" == "yes"
 BuildPreReq:  png, zlib
+PreReq:       png, zlib
 %endif
 %endif
 AutoReq:      no

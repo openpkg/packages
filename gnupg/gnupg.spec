@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Cryptography
 License:      GPL
 Version:      1.2.2
-Release:      20030501
+Release:      20030707
 
 #   package options
 %option       with_idea  no
@@ -45,8 +45,10 @@ Source1:      ftp://ftp.gnupg.dk/pub/contrib-dk/idea.c.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  zlib
+PreReq:       zlib
 AutoReq:      no
 AutoReqProv:  no
 Provides:     OPENPGP

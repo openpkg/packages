@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.3.100
-Release:      20030517
+Release:      20030707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, openldap, openssl, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc
 PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  openldap, openssl
+PreReq:       openldap, openssl
 AutoReq:      no
 AutoReqProv:  no
 

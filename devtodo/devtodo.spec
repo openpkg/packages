@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      0.1.17
-Release:      20030612
+Release:      20030707
 
 #   list of sources
 Source0:      http://devtodo.sourceforge.net/?%{version}/devtodo-%{version}.tar.gz
@@ -43,8 +43,10 @@ Patch0:       devtodo.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, ncurses, make, gcc, readline
-PreReq:       OpenPKG, openpkg >= 20021204, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20021204, make, gcc
+PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  ncurses, readline
+PreReq:       ncurses, readline
 AutoReq:      no
 AutoReqProv:  no
 
