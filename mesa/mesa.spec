@@ -60,13 +60,13 @@ AutoReqProv:  no
         comment   = "rse: 6.0.1 is still not GCC 3.3 clean, so wait"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mesa3d/
-        regex     = MesaDemos-(\d+\.[02468](\.\d+)+)\.tar\.bz2
+        regex     = MesaDemos-(5\.[02468]\.[0-9]|6\.[02468]\.[2-9])\.tar\.bz2
     }
     prog mesa:MesaLib = {
         comment   = "rse: 6.0.1 is still not GCC 3.3 clean, so wait"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mesa3d/
-        regex     = MesaLib-(\d+\.[02468](\.\d+)+)\.tar\.bz2
+        regex     = MesaLib-(5\.[02468]\.[0-9]|6\.[02468]\.[2-9])\.tar\.bz2
     }
 
 %prep
