@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist 3.0-beta-3
+%define       V_opkg 3.0b3
+
 #   package information
 Name:         mapson
 Summary:      The mapSoN Spam Filter
@@ -33,17 +37,16 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      2.4
-Release:      20040207
+Version:      %{V_opkg}
+Release:      20040229
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
-Patch0:       mapson.patch
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/mapson/mapson-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, getopt, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, MTA
 AutoReq:      no
 AutoReqProv:  no
@@ -55,20 +58,22 @@ AutoReqProv:  no
 
 %track
     prog mapson = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/mapson/
         regex     = mapson-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
-    %patch -p0
+    %setup -q -n mapson-%{V_dist}
 
 %build
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
     CXXFLAGS="%{l_cxxflags -O}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lgetopt" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mapson \
