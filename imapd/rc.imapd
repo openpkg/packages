@@ -63,16 +63,15 @@
     rcService imapd enable yes || exit 0
     rcService imapd active no && exit 0
     imapd_signal TERM
-    rm $imapd_pidfile
+    rm -f $imapd_pidfile >/dev/null 2>&1 || true
 
 %restart -u @l_susr@
     rcService imapd enable yes || exit 0
     rcService imapd active no && exit 0
     imapd_signal TERM
-    rm $imapd_pidfile
+    rc imapd stop
     sleep 2
-    @l_prefix@/bin/cyrmaster &
-    echo $! >$imapd_pidfile
+    rc imapd start
 
 %reload -u @l_susr@
     rcService imapd enable yes || exit 0
