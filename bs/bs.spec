@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 0.98
-%define       V_patch b5
+%define       V_patch b6
 
 #   package information
 Name:         bs
@@ -37,7 +37,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      GNU
 Version:      %{V_major}%{V_patch}
-Release:      20030822
+Release:      20030901
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
