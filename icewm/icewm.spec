@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.2.14
-Release:      20040715
+Release:      20040811
 
 #   package options
 %option       with_iconv   no
@@ -63,6 +63,7 @@ AutoReqProv:  no
 
 %track
     prog icewm = {
+        comment   = "tho 11.8.04: Version 1.2.15 depends on libXrandr, that's not available on all platforms"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/icewm/
         regex     = icewm-(\d+\.\d+\.\d+)\.tar\.gz
