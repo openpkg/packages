@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      2.0.5
-Release:      20031121
+Version:      2.1.0
+Release:      20031219
 
 #   package options
 %option       with_mysql  no
@@ -41,6 +41,7 @@ Release:      20031121
 
 #   list of sources
 Source0:      http://www.snort.org/dl/snort-%{version}.tar.gz
+Patch0:       snort.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -75,6 +76,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
