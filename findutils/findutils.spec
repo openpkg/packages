@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      4.1.20
-Release:      20030918
+Release:      20030925
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
@@ -43,7 +43,7 @@ Source1:      rc.findutils
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+PreReq:       OpenPKG, openpkg >= 20030909, coreutils
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +52,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;| sort ;| %{l_prefix}/bin/gsort -T `%{l_prefix}/etc/rc --query findutils_tmpdir` ;g' \
+        locate/updatedb.sh
 
 %build
     CC="%{l_cc}"

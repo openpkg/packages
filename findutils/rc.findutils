@@ -5,8 +5,22 @@
 
 %config
     findutils_enable="$openpkg_rc_def"
+    findutils_tmpdir="/tmp"
+    findutils_localpaths="/"
+    findutils_netpaths=""
+    findutils_prunepaths="/tmp /usr/tmp /var/tmp /afs"
+    findutils_prunefs="nfs NFS proc"
+    findutils_localuser="@l_susr@"
+    findutils_netuser="@l_susr@"
 
 %daily -u @l_susr@
     rcService findutils enable yes || exit 0
-    @l_prefix@/bin/updatedb 2>&1 >/dev/null
+    @l_prefix@/bin/updatedb \
+        --localpaths="${findutils_localpaths}" \
+        --netpaths="${findutils_netpaths}" \
+        --prunepaths="${findutils_prunepaths}" \
+        --prunefs="${findutils_prunefs}" \
+        --localuser="${findutils_localuser}" \
+        --netuser="${findutils_netuser}" \
+        >/dev/null 2>&1
 
