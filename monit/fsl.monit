@@ -1,5 +1,5 @@
 ##
-##  fsl.monit -- OSSP fsl configuration for Monit
+##  fsl.monit -- OSSP fsl configuration
 ##
 
 ident (monit)/.+ q{

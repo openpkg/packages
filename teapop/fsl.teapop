@@ -1,5 +1,5 @@
 ##
-##  fsl.teapop -- OSSP fsl configuration for Teapop POP3-Server
+##  fsl.teapop -- OSSP fsl configuration
 ##
 
 ident (teapop)/.+ q{

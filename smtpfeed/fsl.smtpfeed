@@ -1,5 +1,5 @@
 ##
-##  fsl.smtpfeed -- OSSP fsl configuration for SMTPFeed
+##  fsl.smtpfeed -- OSSP fsl configuration
 ##
 
 ident (smtpfeed)/.+ q{

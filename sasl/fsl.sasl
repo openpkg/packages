@@ -1,5 +1,5 @@
 ##
-##  fsl.sasl -- OSSP fsl configuration for Cyrus SASL
+##  fsl.sasl -- OSSP fsl configuration
 ##
 
 ident (saslauthd)/.+ q{

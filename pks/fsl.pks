@@ -1,5 +1,5 @@
 ##
-##  fsl.pks -- OSSP fsl configuration for PKS
+##  fsl.pks -- OSSP fsl configuration
 ##
 
 ident (pksd)/.+ q{

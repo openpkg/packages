@@ -1,5 +1,5 @@
 ##
-##  fsl.portfwd -- OSSP fsl configuration for portfwd
+##  fsl.portfwd -- OSSP fsl configuration
 ##
 
 ident portfwd/.+ q{

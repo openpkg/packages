@@ -1,5 +1,5 @@
 ##
-##  fsl.petidomo -- OSSP fsl configuration for petidomo
+##  fsl.petidomo -- OSSP fsl configuration
 ##
 
 ident (petidomo)/.+ q{

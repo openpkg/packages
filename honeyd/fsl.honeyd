@@ -1,5 +1,5 @@
 ##
-##  fsl.honeyd -- OSSP fsl configuration for honeyd
+##  fsl.honeyd -- OSSP fsl configuration
 ##
 
 ident honeyd q{

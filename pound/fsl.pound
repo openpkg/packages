@@ -1,5 +1,5 @@
 ##
-##  fsl.pound -- OSSP fsl configuration for Pound
+##  fsl.pound -- OSSP fsl configuration
 ##
 
 ident (pound)/.+ q{

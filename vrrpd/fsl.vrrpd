@@ -1,5 +1,5 @@
 ##
-##  fsl.vrrpd -- OSSP fsl configuration for VRRP daemon
+##  fsl.vrrpd -- OSSP fsl configuration
 ##
 
 ident (vrrpd)/.+ q{

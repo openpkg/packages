@@ -1,5 +1,5 @@
 ##
-##  fsl.arpd -- OSSP fsl configuration for ARP daemon
+##  fsl.arpd -- OSSP fsl configuration
 ##
 
 ident (arpd)/.+ q{

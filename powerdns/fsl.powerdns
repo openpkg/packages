@@ -1,5 +1,5 @@
 ##
-##  fsl.powerdns -- OSSP fsl configuration for PowerDNS DNS-Server
+##  fsl.powerdns -- OSSP fsl configuration
 ##
 
 ident (powerdns)/.+ q{

@@ -1,5 +1,5 @@
 ##
-##  fsl.qpopper -- OSSP fsl configuration for qpopper
+##  fsl.qpopper -- OSSP fsl configuration
 ##
 
 ident .*(qpopper)/.+ q{

@@ -1,5 +1,5 @@
 ##
-##  fsl.sendmail -- OSSP fsl configuration for sendmail
+##  fsl.sendmail -- OSSP fsl configuration
 ##
 
 ident (.+)/mail q{

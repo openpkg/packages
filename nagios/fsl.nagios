@@ -1,5 +1,5 @@
 ##
-##  fsl.nagios -- OSSP fsl configuration for Nagios
+##  fsl.nagios -- OSSP fsl configuration
 ##
 
 ident (nagios)/.+ q{

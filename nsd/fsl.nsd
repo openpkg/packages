@@ -1,5 +1,5 @@
 ##
-##  fsl.nsd -- OSSP fsl configuration for NSD
+##  fsl.nsd -- OSSP fsl configuration
 ##
 
 ident (nsd)/.+ q{

@@ -1,5 +1,5 @@
 ##
-##  fsl.imapd -- OSSP fsl configuration for cyrus imapd
+##  fsl.imapd -- OSSP fsl configuration
 ##
 
 ident (imapd)/.+ q{

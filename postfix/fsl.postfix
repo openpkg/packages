@@ -1,5 +1,5 @@
 ##
-##  fsl.postfix -- OSSP fsl configuration for Postfix
+##  fsl.postfix -- OSSP fsl configuration
 ##
 
 ident (postfix/.+)/.+ q{

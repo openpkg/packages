@@ -1,5 +1,5 @@
 ##
-##  fsl.sasl -- OSSP fsl configuration for Cyrus SASL
+##  fsl.whoson -- OSSP fsl configuration
 ##
 
 ident (whosond)/.+ q{
