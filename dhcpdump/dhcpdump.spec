@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      1.6
-Release:      20040207
+Release:      20040208
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dhcpdump-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      http://www.mavetju.org/download/dhcpdump-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
