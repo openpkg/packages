@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20050325
+Release:      20050330
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -934,7 +934,7 @@ AutoReqProv:  no
 %if "%{with_mod_auth_mysql}" == "yes"
     %{l_shtool} install -c -m 644 \
         -e 's;^[ 	]*MYSQL_LIB=.*$;;' \
-        mod_auth_mysql.c \
+        mod_auth_mysql-%{V_mod_auth_mysql}/mod_auth_mysql.c \
         apache_%{V_apache}/src/modules/extra/
 %endif
 
