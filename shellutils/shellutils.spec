@@ -33,10 +33,11 @@ Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      2.0.15
-Release:      20020809
+Release:      20020820
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/fetish/sh-utils-%{version}.tar.gz
+Patch0:       shellutils.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,6 +55,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n sh-utils-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
