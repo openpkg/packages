@@ -5,19 +5,51 @@
 
 %config
     dhcp_agent_enable="$openpkg_rc_def"
+    dhcp_agent_interface=""
     dhcp_agent_log_prolog="true"
     dhcp_agent_log_epilog="true"
     dhcp_agent_log_numfiles="10"
     dhcp_agent_log_minsize="1M"
     dhcp_agent_log_complevel="9"
 
-%start
-    rcService dhcp_agent enable yes || exit 0
-    #   FIXME: missing operation
+%common
+    dhcp_agent_pidfile="@l_prefix@/var/dhcp-agent/dhcp-client/$dhcp_agent_interface.pid"
+    dhcp_agent_signal () {
+        [ -f $dhcp_agent_pidfile ] && kill -$1 `cat $dhcp_agent_pidfile`
+    }
 
-%stop
+%status -u @l_susr@ -o
+    dhcp_agent_usable="no"
+    dhcp_agent_active="no"
+    rcService dhcp_agent enable yes && \
+        [ ".$dhcp_agent_interface" != . ] && dhcp_agent_usable="yes"
+    rcService dhcp_agent enable yes && \
+        rcVarIsYes dhcp_agent_usable && \
+        dhcp_agent_signal 0 && dhcp_agent_active="yes"
+    echo "dhcp_agent_enable=\"$dhcp_agent_enable\""
+    echo "dhcp_agent_usable=\"$dhcp_agent_usable\""
+    echo "dhcp_agent_active=\"$dhcp_agent_active\""
+
+%start -p 90 -u @l_susr@
     rcService dhcp_agent enable yes || exit 0
-    #   FIXME: missing operation
+    rcVarIsYes dhcp_agent_usable && \
+    @l_prefix@/sbin/dhcp-client 2>/dev/null -i $dhcp_agent_interface
+
+%stop -p 90 -u @l_susr@
+    rcService dhcp_agent enable yes || exit 0
+    rcVarIsYes dhcp_agent_usable && \
+    @l_prefix@/sbin/dhcp-client 2>/dev/null -k -i $dhcp_agent_interface
+
+%restart -p 90 -u @l_susr@
+    rcService dhcp_agent enable yes || exit 0
+    rc dhcp-agent stop
+    sleep 2
+    rc dhcp-agent start
+
+%reload -p 90 -u @l_susr@
+    rcService dhcp_agent enable yes || exit 0
+    rcVarIsYes dhcp_agent_usable && \
+    @l_prefix@/sbin/dhcp-client 2>/dev/null -c -i $dhcp_agent_interface
 
 %daily -u @l_susr@
     rcService dhcp_agent enable yes || exit 0

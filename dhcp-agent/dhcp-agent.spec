@@ -23,17 +23,19 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: mlelstv -- fails to configure interfaces on FreeBSD
+
 #   package information
 Name:         dhcp-agent
 Summary:      DHCP Client Suite
 URL:          http://dhcp-agent.sourceforge.net/
 Vendor:       Thamer Alharbash
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Converter
 License:      MIT-style
 Version:      0.41
-Release:      20030721
+Release:      20030722
 
 #   package options
 %option       with_fsl  yes
@@ -107,10 +109,14 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/dhcp-agent
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
+    #   drop underdocumented underimplemented server
+    rm -rf  $RPM_BUILD_ROOT%{l_prefix}/etc/dhcp-agent/dhcp-server
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/dhcp-agent/dhcp-server
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/sbin/dhcp-server
+
     #   post-adjust installation
-    mv  $RPM_BUILD_ROOT%{l_prefix}/etc/dhcp-agent/dhcp-server/lease.conf.example \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/dhcp-agent/dhcp-server/lease.conf
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/dhclient-server
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
