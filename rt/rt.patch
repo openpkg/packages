@@ -1,6 +1,14 @@
---- lib/RT/User_Overlay.pm.dist	Wed Apr 16 10:27:51 2003
-+++ lib/RT/User_Overlay.pm	Wed Apr 16 10:39:22 2003
-@@ -271,7 +271,7 @@
+--- lib/RT/User_Overlay.pm.dist	2003-05-15 12:35:15.000000000 +0200
++++ lib/RT/User_Overlay.pm	2003-05-15 12:36:26.000000000 +0200
+@@ -203,7 +203,6 @@
+         @_    # get the real argumentlist
+     );
+ 
+-
+     $args{'EmailAddress'} = $self->CanonicalizeEmailAddress($args{'EmailAddress'});
+ 
+     #Check the ACL
+@@ -274,7 +273,7 @@
  
      #If the create failed.
      unless ($id) {
@@ -9,18 +17,9 @@
  
          return ( 0, $self->loc('Could not create user') );
      }
-@@ -598,7 +598,7 @@
-     # coming from a subdomain as coming from second level domain
-     # foo.com
-     if ($RT::CanonicalizeEmailAddressMatch && $RT::CanonicalizeEmailAddressReplace ) {
--        $email =~ s/\$RT::CanonicalizeEmailAddressMatch/$RT::CanonicalizeEmailAddressReplace/gi;
-+        $email =~ s/$RT::CanonicalizeEmailAddressMatch/$RT::CanonicalizeEmailAddressReplace/gi;
-     }
-     return ($email);
- }
---- html/Ticket/Elements/ShowMessageStanza.dist	Wed Apr 16 10:25:57 2003
-+++ html/Ticket/Elements/ShowMessageStanza	Wed Apr 16 10:26:24 2003
-@@ -22,21 +22,22 @@
+--- html/Ticket/Elements/ShowMessageStanza.dist	2003-05-15 12:30:24.000000000 +0200
++++ html/Ticket/Elements/ShowMessageStanza	2003-05-15 12:31:11.000000000 +0200
+@@ -22,22 +22,23 @@
  %# 
  %# END LICENSE BLOCK
  <%perl>
@@ -28,12 +27,14 @@
 -    if ( ref $stanza eq "ARRAY" ) {
 -        $m->comp( 'ShowMessageStanza',
 -                  Depth   => $Depth + 1,
+-                  Transaction => $Transaction,
 -                  Message => $stanza );
 +  { my $msg = '';
 +    foreach my $stanza (@$Message) {
 +        if ( ref $stanza eq "ARRAY" ) {
 +            $m->comp( 'ShowMessageStanza',
 +                      Depth   => $Depth + 1,
++                      Transaction => $Transaction,
 +                      Message => $stanza );
 +        }
 +        elsif ( ref $stanza eq "HASH" ) {
@@ -56,20 +57,8 @@
  % }
  <%INIT>
  use URI::URL;
---- etc/RT_Config.pm.dist	Mon Apr  7 12:02:13 2003
-+++ etc/RT_Config.pm	Mon Apr  7 12:03:09 2003
-@@ -262,7 +262,8 @@
- 
- # $RTLogoURL points to the URL of the RT logo displayed in the web UI
- 
--Set($LogoURL , $WebImagesURL . "rt.jpg");
-+Set($LogoURL , $WebImagesURL . "/bplogo.gif");
-+Set($LogoLink , "http://bestpractical.com/");
- 
- # if TrustHTMLAttachments is not defined, we will display them
- # as text. This prevents malicious HTML and javascript from being
---- html/Elements/Header.dist	Wed Apr 16 10:23:42 2003
-+++ html/Elements/Header	Wed Apr 16 10:24:13 2003
+--- html/Elements/Header.dist	2003-04-16 10:23:42.000000000 +0200
++++ html/Elements/Header	2003-04-16 10:24:13.000000000 +0200
 @@ -40,9 +40,10 @@
  "
  % }
@@ -90,8 +79,8 @@
  <%INIT>
  
  $r->header_out('Pragma' => 'no-cache');
---- html/Elements/Login.dist	Wed Apr 16 10:23:47 2003
-+++ html/Elements/Login	Wed Apr 16 10:25:06 2003
+--- html/Elements/Login.dist	2003-04-16 10:23:47.000000000 +0200
++++ html/Elements/Login	2003-04-16 10:25:06.000000000 +0200
 @@ -86,12 +86,13 @@
  If you've forgotten your username or password, RT can <A
  href="/NoAuth/Reminder.html">send you a reminder</a>.
@@ -107,73 +96,3 @@
  <%ARGS>
  $user => ""
  $pass => undef
---- lib/RT/Ticket_Overlay.pm.dist	Wed Apr 16 10:27:42 2003
-+++ lib/RT/Ticket_Overlay.pm	Thu Apr 17 12:41:16 2003
-@@ -1726,6 +1726,7 @@
- Returns true if the specified principal (or the one corresponding to the
- specified address) is a member of the group Type for this ticket.
- 
-+
- =cut
- 
- sub IsWatcher {
-@@ -2995,7 +2996,16 @@
-     my $NewOwner = shift;
-     my $Type     = shift || "Give";
- 
--    unless ( $self->CurrentUserHasRight('ModifyTicket') ) {
-+    # we want to allow to take over tickets from Nobody even
-+    # when we currently are not allowed to modify the ticket
-+    # but might own it.
-+    # it is also ok to assign it to a third user as we could
-+    # get to the same result by first owning the ticket ourselves
-+    # and then give it away to the third user.
-+    # -- mlelstv
-+    unless ( $self->CurrentUserHasRight('ModifyTicket')
-+             or ( $self->CurrentUserHasRight('OwnTicket') and 
-+                  $self->OwnerObj->Id == $RT::Nobody->Id ) ) {
-         return ( 0, $self->loc("Permission Denied") );
-     }
- 
-@@ -3046,10 +3056,14 @@
-     # Delete the owner in the owner group, then add a new one
-     # TODO: is this safe? it's not how we really want the API to work 
-     # for most things, but it's fast.
--    my ($del_id, $del_msg) = $self->OwnerGroup->MembersObj->First->Delete();
--    unless ($del_id) {
-+    #
-+    # it is neither safe nor working -- mlelstv
-+    # -> find old owner, add new owner, modify ticket, remove old owner
-+
-+    my ( $old_owner ) = $self->OwnerGroup->MembersObj->First;
-+    unless ($old_owner) {
-         $RT::Handle->Rollback();
--        return(0, $self->loc("Could not change owner. "). $del_msg);
-+        return(0, $self->loc("Could not find owner. "));
-     }
- 
-     my ( $add_id, $add_msg ) = $self->OwnerGroup->_AddMember(
-@@ -3057,7 +3071,7 @@
-                                        InsideTransaction => 1 );
-     unless ($add_id) {
-         $RT::Handle->Rollback();
--        return(0, $self->loc("Could not change owner. "). $add_msg);
-+        return(0, $self->loc("Could not add owner. "). $add_msg);
-     }
-    
-     # We call set twice with slightly different arguments, so 
-@@ -3073,7 +3087,13 @@
- 
-     unless ($val) {
-         $RT::Handle->Rollback;
--        return(0, $self->loc("Could not change owner. "). $msg);
-+        return(0, $self->loc("Could not set owner. "). $msg);
-+    }
-+
-+    my ($del_id, $del_msg) = $old_owner->Delete();
-+    unless ($del_id) {
-+        $RT::Handle->Rollback();
-+        return(0, $self->loc("Could not remove owner. "). $del_msg);
-     }
- 
-     $RT::Handle->Commit();
