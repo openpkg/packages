@@ -11,6 +11,8 @@ o multiple call results in different outputs (perhaps Perl 5.8.x hash
 o "mutt15" provides "mutt". if "mutt15" is installed, openpkg-tool tries
   to upgrade to "mutt".
 
+o incorrect UPDATE behaviour: tries to downgrade to older versions PR303
+
 CANDO
 =====
 
