@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      LGPL
-Version:      20030724
-Release:      20030725
+Version:      20040124
+Release:      20040124
 
 #   list of sources
 Source0:      libffi.tar.gz
