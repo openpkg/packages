@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
-Version:      3.6.0
-Release:      20031006
+Version:      3.6.1
+Release:      20031227
 
 #   list of sources
 Source0:      ftp://ftp.remotesensing.org/pub/libtiff/tiff-v%{version}.tar.gz
