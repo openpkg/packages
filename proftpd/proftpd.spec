@@ -26,7 +26,7 @@
 #   package information
 Name:         proftpd
 Summary:      Professional FTP Daemon
-URL:          http://www.proftpd.net/
+URL:          http://www.proftpd.org/
 Vendor:       The ProFTPD Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.2.10
-Release:      20040920
+Release:      20041207
 
 #   package options
 %option       with_ifsession  no
@@ -49,11 +49,12 @@ Release:      20040920
 %endif
 
 #   list of sources
-Source0:      ftp://ftp.proftpd.net/distrib/source/proftpd-%{version}.tar.bz2
+Source0:      ftp://ftp.proftpd.org/distrib/source/proftpd-%{version}.tar.bz2
 Source1:      proftpd.conf
 Source2:      proftpd.msg.goaway
 Source3:      proftpd.msg.login
 Source4:      rc.proftpd
+Patch0:       proftpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -101,12 +102,14 @@ AutoReqProv:  no
 %track
     prog proftpd = {
         version   = %{version}
-        url       = ftp://ftp.proftpd.net/distrib/source/
+        url       = ftp://ftp.proftpd.org/distrib/source/
         regex     = proftpd-(__VER__)\.tar\.bz2
     }
 
 %prep
     %setup -q
+    %patch -p0
+
     #   utils also require link with getopt
     %{l_shtool} subst \
         -e 's;\(\$(BUILD_FTPCOUNT_OBJS).*\);\1 %{l_ldflags} -lgetopt;g' \

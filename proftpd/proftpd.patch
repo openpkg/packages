@@ -1,0 +1,93 @@
+Index: modules/mod_auth.c
+--- modules/mod_auth.c.orig	2004-05-19 23:44:26 +0200
++++ modules/mod_auth.c	2004-12-07 12:53:10 +0100
+@@ -612,7 +612,7 @@
+       buf[sizeof(buf)-1] = '\0';
+       CHOP(buf);
+ 
+-      if (!strcmp(shell, buf)) {
++      if (shell && !strcmp(shell, buf)) {
+         res = TRUE;
+         break;
+       }
+Index: modules/mod_log.c
+--- modules/mod_log.c.orig	2004-01-29 23:20:52 +0100
++++ modules/mod_log.c	2004-12-07 13:00:26 +0100
+@@ -791,8 +791,8 @@
+           end_time.tv_sec--;
+         }
+ 
+-        snprintf(argp, sizeof(arg), "%ld.%03ld", (time_t) end_time.tv_sec,
+-          (time_t) (end_time.tv_usec / 1000));
++        snprintf(argp, sizeof(arg), "%ld.%03ld", (long) end_time.tv_sec,
++          (long) (end_time.tv_usec / 1000));
+ 
+       } else
+         sstrncpy(argp, "-", sizeof(arg));
+
+-----------------------------------------------------------------------------
+
+Fix timeout problems.
+See http://bugs.proftpd.org/show_bug.cgi?id=2516
+
+Index: include/timers.h
+--- include/timers.h.orig	2003-02-12 09:49:14 +0100
++++ include/timers.h	2004-12-07 12:53:10 +0100
+@@ -49,5 +49,6 @@
+ int timer_sleep(int);
+ void handle_alarm(void);
+ void set_sig_alarm(void);
++void timers_init(void);
+ 
+ #endif /* __TIMERS_H */
+Index: src/main.c
+--- src/main.c.orig	2004-08-08 00:22:42 +0200
++++ src/main.c	2004-12-07 12:53:10 +0100
+@@ -1317,6 +1317,9 @@
+   else
+     pr_log_debug(DEBUG2, "FTP session requested from unknown class");
+ 
++  /* Prepare the Timers API. */
++  timers_init();
++
+   /* Inform all the modules that we are now a child */
+   pr_log_debug(DEBUG7, "performing module session initializations");
+ 
+Index: src/timers.c
+--- src/timers.c.orig	2004-07-15 02:07:00 +0200
++++ src/timers.c	2004-12-07 12:53:10 +0100
+@@ -41,13 +41,12 @@
+ static int alarms_blocked = 0,alarm_pending = 0;
+ static xaset_t *timers = NULL;
+ static xaset_t *recycled = NULL;
++static xaset_t *free_timers = NULL;
+ static int _indispatch = 0;
+ static int dynamic_timerno = 1024;
+ static unsigned int nalarms = 0;
+ static time_t _alarmed_time = 0;
+ 
+-xaset_t *free_timers = NULL;
+-
+ static int timer_cmp(timer_t *t1, timer_t *t2) {
+   if (t1->count < t2->count)
+     return -1;
+@@ -383,3 +382,19 @@
+ 
+   return 0;
+ }
++
++void timers_init(void) {
++
++  /* Reset some of the key static variables. */
++  _current_timeout = 0;
++  _total_time = 0;
++  nalarms = 0;
++  _alarmed_time = 0;
++
++  /* Don't inherit the parent's timer lists. */
++  timers = NULL;
++  recycled = NULL;
++  free_timers = NULL;
++
++ return;
++}
