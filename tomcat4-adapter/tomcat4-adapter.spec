@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      4.1.30
-Release:      20040415
+Release:      20040907
 
 #   package options
 %option       with_mod_webapp yes
@@ -82,6 +82,9 @@ AutoReqProv:  no
     #   optionally build mod_webapp connector
 %if "%{with_mod_webapp}" == "yes"
     ( cd webapp
+      %{l_shtool} subst \
+          -e 's;\-l\$(APR_LIB);`%{l_prefix}/bin/apr\-1\-config  --link-ld --libs`;g' \
+          apache-1.3/Makefile.in
       ./support/buildconf.sh
       ./configure \
           --prefix=%{l_prefix} \
