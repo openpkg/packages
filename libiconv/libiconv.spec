@@ -67,6 +67,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
