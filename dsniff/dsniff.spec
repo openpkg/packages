@@ -30,7 +30,7 @@ URL:          http://www.monkey.org/~dugsong/dsniff/
 Vendor:       Dug Song
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        Converter
+Group:        Net
 License:      BSD-style
 Version:      2.3
 Release:      20020205
