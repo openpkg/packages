@@ -37,8 +37,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Graphics
 License:      GPL
-Version:      2.32
-Release:      20040204
+Version:      2.33
+Release:      20040502
 
 #   list of sources
 Source0:      http://download.blender.org/source/blender-%{version}.tar.bz2
