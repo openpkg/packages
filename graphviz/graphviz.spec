@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      1.8.9
-Release:      20020814
+Release:      20020819
 
 #   list of sources
 Source0:      http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       graphviz.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, freetype, png, jpeg, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, freetype, png, jpeg, gcc, make, flex
 PreReq:       OpenPKG, openpkg >= 20020206, freetype, png, jpeg
 AutoReq:      no
 AutoReqProv:  no
