@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        System
 License:      GPL
-Version:      2.0.2
-Release:      20040912
+Version:      2.0.3
+Release:      20041203
 
 #   package options
 %option       with_optimize no
