@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.10
-Release:      20030723
+Release:      20030730
 
 #   package options
 %option       with_ssl      no
@@ -59,6 +59,14 @@ PreReq:       openssl
 BuildPreReq:  qt
 PreReq:       qt
 %endif
+%if "%{with_gtk}" == "yes"
+BuildPreReq:  gtk
+PreReq:       gtk
+%endif
+%if "%{with_tcl}" == "yes"
+BuildPreReq:  tcl
+PreReq:       tcl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -83,10 +91,19 @@ AutoReqProv:  no
     CXX="%{l_cxx}"
     CFLAGS="%{l_cflags -O}"
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated"
-%if "%{with_qt}" == "yes"
-    CXXFLAGS="$CXXFLAGS %{l_cppflags qt}"
-%endif
     CPPFLAGS="%{l_cppflags}"
+%if "%{with_ssl}" == "yes"
+    CPPFLAGS="$CPPFLAGS -I%{l_prefix}/include/openssl}"
+%endif
+%if "%{with_qt}" == "yes"
+    CPPFLAGS="$CPPFLAGS -I%{l_prefix}/include/qt}"
+%endif
+%if "%{with_gtk}" == "yes"
+    CPPFLAGS="$CPPFLAGS -I%{l_prefix}/include/gtk}"
+%endif
+%if "%{with_tcl}" == "yes"
+    CPPFLAGS="$CPPFLAGS -I%{l_prefix}/include/tcl}"
+%endif
     LDFLAGS="%{l_ldflags}"
     JAVAC=no
     export CC CXX CFLAGS CXXFLAGS CPPFLAGS LDFLAGS JAVAC
@@ -94,15 +111,23 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
 %if "%{with_ssl}" == "yes"
         --with-ssl=%{l_prefix} \
+%else
+        --with-ssl=no \
 %endif
 %if "%{with_qt}" == "yes"
         --with-qt=%{l_prefix} \
+%else
+        --with-qt=no \
 %endif
 %if "%{with_gtk}" == "yes"
         --with-gtk=%{l_prefix} \
+%else
+        --with-gtk=no \
 %endif
 %if "%{with_tcl}" == "yes"
         --with-tcl=%{l_prefix} \
+%else
+        --with-tcl=no \
 %endif
         --disable-mini-stl \
         --disable-shared
