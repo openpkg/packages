@@ -23,6 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: ms - Configuration files are not marked, due to their mass
+#   quantities.
+
 #   package information
 Name:         webmin
 Summary:      Web Interface for Unix System Administration
@@ -33,8 +36,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      BSD-style
-Version:      1.150
-Release:      20040729
+Version:      1.160
+Release:      20041109
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/webadmin/webmin-%{version}.tar.gz
@@ -59,7 +62,7 @@ AutoReqProv:  no
 %track
     prog webmin = {
         version   = %{version}
-        url       = ftp://ftp.webmin.org/pub/webmin/
+        url       = http://osdn.dl.sourceforge.net/sourceforge/webadmin/
         regex     = webmin-(__VER__)\.tar\.gz
     }
 
@@ -81,6 +84,12 @@ AutoReqProv:  no
 %build
 
 %install
+    case "%{l_platform -t}" in
+        *-sunos*   ) os="1"              ;;
+        *-freebsd* ) os="42"  ;;
+        *-linux*   ) os="6"    ;;
+        * ) echo "platform %{l_platform -t} not supported" 2>&1; exit 1 ;;
+    esac
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
@@ -92,6 +101,7 @@ AutoReqProv:  no
     var_dir=$RPM_BUILD_ROOT%{l_prefix}/var/webmin
     upgrading=0
     perl=%{l_prefix}/bin/perl
+    os_type=$os
     port=8080
     login='admin'
     password='admin'
@@ -100,8 +110,8 @@ AutoReqProv:  no
     atboot=0
     nostart=1
     nochown=1
-    export config_dir var_dir upgrading perl port login \
-        password password2 ssl atboot nostart nochown
+    export config_dir var_dir upgrading os_type perl port \
+        login password password2 ssl atboot nostart nochown
     ./setup.sh $install_dir 2>&1 >/dev/null
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/webmin/uninstall.sh
     %{l_shtool} subst \
@@ -113,13 +123,15 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config `find %{l_prefix}/etc/webmin/ -type d -exec find {} \;`' \
+        '%config %{l_prefix}/etc/webmin/*/config' \
+        '%config %{l_prefix}/etc/webmin/*/admin.acl' \
         '%config %{l_prefix}/etc/webmin/admin.acl' \
         '%config %{l_prefix}/etc/webmin/config' \
         '%config %{l_prefix}/etc/webmin/miniserv.conf' \
         '%config %{l_prefix}/etc/webmin/miniserv.pem' \
         '%config %{l_prefix}/etc/webmin/miniserv.users' \
         '%config %{l_prefix}/etc/webmin/webmin.acl'
+#        '%config `find %{l_prefix}/etc/webmin/ -type d -exec find {} \; | %{l_shtool} subst -e "s;$RPM_BUILD_ROOT;;"`' \
 
 %files -f files
 
