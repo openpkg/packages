@@ -1,6 +1,7 @@
---- popper/main.c.orig	Wed Apr  4 02:23:26 2001
-+++ popper/main.c	Fri Dec 28 11:18:39 2001
-@@ -472,6 +472,22 @@
+Index: popper/main.c
+--- popper/main.c.orig	2003-01-02 03:39:02.000000000 +0100
++++ popper/main.c	2003-09-18 21:13:57.000000000 +0200
+@@ -477,6 +477,22 @@
  
  #endif /* not _DEBUG */
  
@@ -23,3 +24,24 @@
      /*
       * Set up the socket on which we listen
       */
+@@ -510,17 +526,9 @@
+     rslt = bind ( sockfd, (struct sockaddr *) &serv_addr, sizeof(serv_addr) );
+     if ( rslt < 0 )
+     {
+-        if ( errno == EADDRINUSE )
+-        {
+-            fprintf ( stderr, "%s:%d in use\n",
+-                      inet_ntoa ( serv_addr.sin_addr ),
+-                      ntohs     ( serv_addr.sin_port ) );
+-            return 1;
+-        }
+-        else
+-            err_dump ( HERE, "Can't bind local address %s:%d",
+-                       inet_ntoa ( serv_addr.sin_addr ),
+-                       ntohs     ( serv_addr.sin_port ) );
++        err_dump ( HERE, "Can't bind local address %s:%d",
++                   inet_ntoa ( serv_addr.sin_addr ),
++                   ntohs     ( serv_addr.sin_port ) );
+     }
+ 
+     TRACE ( trace_file, POP_DEBUG, HERE,
