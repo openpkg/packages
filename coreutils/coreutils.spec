@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      5.0.1
-Release:      20030723
+Release:      20030725
 
 #   package options
 %option       with_legacy  no
@@ -92,6 +92,12 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f "$RPM_BUILD_ROOT%{l_prefix}/bin/g["
+    #   rename gpr utility to avoid conflict with graphviz
+    #   legacyname becomes nupr
+    mv "$RPM_BUILD_ROOT%{l_prefix}/bin/gpr" \
+       "$RPM_BUILD_ROOT%{l_prefix}/bin/gnupr" 2>/dev/null || true
+    mv "$RPM_BUILD_ROOT%{l_prefix}/man/man1/gpr.1" \
+       "$RPM_BUILD_ROOT%{l_prefix}/man/man1/gnupr.1" 2>/dev/null || true
 %if "%{with_legacy}" == "yes"
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
       for i in g*; do
