@@ -23,19 +23,17 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: ms: JUNK due to video drivers/plugins failures (xine-lib instead?)
-
 #   package information
 Name:         xine-ui
 Summary:      Media Player User Interface
 URL:          http://www.xinehq.de/
 Vendor:       Guenter Bartsch et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL
 Version:      0.9.22
-Release:      20030901
+Release:      20031010
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-ui-%{version}.tar.gz
