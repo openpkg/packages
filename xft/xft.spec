@@ -32,19 +32,20 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      GPL
-Version:      2.1.2
-Release:      20040920
+Version:      2.1.6
+Release:      20050405
 
 #   list of sources
-Source0:      http://freedesktop.org/software/fontconfig/releases/xft-%{version}.tar.gz
+Source0:      http://freedesktop.org/~ajax/xlibs-release/libXft-%{version}.tar.bz2
+Patch0:       xft.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, fontconfig >= 2.2.90
-BuildPreReq:  freetype >= 2.1.7, pkgconfig, xrender, expat
-PreReq:       OpenPKG, openpkg >= 20040130, X11, fontconfig >= 2.2.90
-PreReq:       freetype >= 2.1.7, pkgconfig, xrender, expat
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  X11, fontconfig >= 2.2.90, freetype >= 2.1.7, pkgconfig, xrender, expat
+PreReq:       X11, fontconfig >= 2.2.90, freetype >= 2.1.7, pkgconfig, xrender, expat
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,12 +57,13 @@ AutoReqProv:  no
 %track
     prog xft = {
         version   = %{version}
-        url       = http://freedesktop.org/software/fontconfig/releases/
-        regex     = xft-(__VER__)\.tar\.gz
+        url       = http://freedesktop.org/~ajax/xlibs-release/
+        regex     = libXft-(__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
-    %setup -q
+    %setup -q -n libXft-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
