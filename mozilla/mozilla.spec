@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      MPL
-Version:      1.5.1
-Release:      20031223
+Version:      1.6
+Release:      20040116
 
 #   package options
 %option       with_optimize   yes
