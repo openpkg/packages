@@ -26,8 +26,8 @@
 #   package information
 Name:         ddd
 Summary:      GNU Data Display Debugger
-URL:          http://www.ddd.org/
-Vendor:       Dorothea LÜTKEHAUS, Andreas ZELLER
+URL:          http://www.gnu.org/software/ddd/
+Vendor:       Dorothea Lütkehaus, Andreas Zeller
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Development
@@ -48,24 +48,30 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    GNU DDD is a graphical front-end for command-line debuggers such
-    as GDB, DBX, WDB, Ladebug, JDB, XDB, the Perl debugger, or the
-    Python debugger. Besides 'usual' front-end features such as
-    viewing source texts, DDD has become famous through its
-    interactive graphical data display, where data structures
-    are displayed as graphs.
+    GNU DDD is a graphical front-end for command-line debuggers such as
+    GDB, DBX, WDB, Ladebug, JDB, XDB, the Perl debugger, or the Python
+    debugger. Besides 'usual' front-end features such as viewing source
+    texts, DDD has become famous through its interactive graphical data
+    display, where data structures are displayed as graphs.
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;$(pkgdatadir)-@VERSION@;$(pkgdatadir);g' \
+        -e 's;$(pkgdatadir)-$(VERSION);$(pkgdatadir);g' \
+        `find . -type f -name Makefile.in -print`
+    echo "ice_cv_have_iostate=yes" >config.cache
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
@@ -73,22 +79,14 @@ AutoReqProv:  no
         --with-motif-includes=%{l_prefix} \
         --with-motif-libraries=%{l_prefix} \
         --with-readline-libraries=%{l_prefix}
-    %{l_patch} -p1 <%{SOURCE ddd.patch}
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/ddd-%{version}/ddd \
-        $RPM_BUILD_ROOT%{l_prefix}/share/ddd-%{version}/themes \
-        $RPM_BUILD_ROOT%{l_prefix}/share/ddd-%{version}/vsllib
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/info
-    rm $RPM_BUILD_ROOT%{l_prefix}/share/ddd-%{version}/COPYING
-    rm $RPM_BUILD_ROOT%{l_prefix}/share/ddd-%{version}/NEWS
-    mv $RPM_BUILD_ROOT%{l_prefix}/share/ddd-%{version} $RPM_BUILD_ROOT%{l_prefix}/share/ddd
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm $RPM_BUILD_ROOT%{l_prefix}/share/ddd/COPYING
+    rm $RPM_BUILD_ROOT%{l_prefix}/share/ddd/NEWS
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
