@@ -40,7 +40,7 @@ Distribution: OpenPKG [JUNK]
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20030519
+Release:      20030520
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
@@ -162,6 +162,9 @@ AutoReqProv:  no
     mv \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libgtk-x11-2.0.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libgtk2.a
+    mv \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libgdk-x11-2.0.a \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libgdk2.a
 
     #   clean up installation area
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
