@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package versions
-%define       V_libwmf       0.2.8
-%define       V_ghostscript  8.00
-
 #   package information
 Name:         libwmf
 Summary:      Windows Metafile Format (WMF) conversion library
@@ -36,17 +32,17 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      LGPL
-Version:      %{V_libwmf}
-Release:      20030617
+Version:      0.2.8.1
+Release:      20031124
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/libwmf-%{V_libwmf}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= %{V_ghostscript}
-PreReq:       OpenPKG, openpkg >= 20020206, X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= %{V_ghostscript}
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
+PreReq:       OpenPKG, openpkg >= 20020206, X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
 AutoReq:      no
 AutoReqProv:  no
 
@@ -79,7 +75,7 @@ AutoReqProv:  no
         --with-png=%{l_prefix} \
         --with-freetype=%{l_prefix} \
         --with-sys-gd=%{l_prefix} \
-        --with-gsfontmap=%{l_prefix}/share/ghostscript/%{V_ghostscript}/lib/Fontmap \
+        --with-gsfontmap=`echo %{l_prefix}/share/ghostscript/[0-9.]*/lib/Fontmap` \
         --with-gsfontdir=%{l_prefix}/share/ghostscript/fonts \
         --with-libxml2=%{l_prefix} \
         --enable-static \
