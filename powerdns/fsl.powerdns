@@ -8,7 +8,7 @@ ident (pdns)/.+ q{
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/powerdns/pdns.log",
+            path="@l_prefix@/var/powerdns/log/pdns.log",
             perm=0660, jitter=1, monitor=3600
         )
     }
@@ -20,7 +20,7 @@ ident (bindbe)/.+ q{
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/powerdns/bindbe.log",
+            path="@l_prefix@/var/powerdns/log/bindbe.log",
             perm=0660, jitter=1, monitor=3600
         )
     }
@@ -32,7 +32,7 @@ ident (bind2be)/.+ q{
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/powerdns/bind2be.log",
+            path="@l_prefix@/var/powerdns/log/bind2be.log",
             perm=0660, jitter=1, monitor=3600
         )
     }
@@ -44,7 +44,7 @@ ident (randbe)/.+ q{
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/powerdns/randbe.log",
+            path="@l_prefix@/var/powerdns/log/randbe.log",
             perm=0660, jitter=1, monitor=3600
         )
     }
@@ -56,7 +56,7 @@ ident (gsqlbe)/.+ q{
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/powerdns/gsqlbe.log",
+            path="@l_prefix@/var/powerdns/log/gsqlbe.log",
             perm=0660, jitter=1, monitor=3600
         )
     }

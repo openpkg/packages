@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        DNS
 License:      GPL
 Version:      2.9.11
-Release:      20031009
+Release:      20031010
 
 #   package options
 %option       with_fsl   yes
@@ -138,7 +138,6 @@ Conflicts:    bind, bind8
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/powerdns
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/*  >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
@@ -157,7 +156,7 @@ Conflicts:    bind, bind8
         -e 's;# \(daemon=\)no;\1yes;' \
         -e 's;# \(launch=\);\1bind;' \
         -e 's;# \(local-address=\)0.0.0.0;\1127.0.0.1;' \
-        -e 's;# \(logfile=\)pdns.log;\1%{l_prefix}/var/powerdns/pdns.log;' \
+        -e 's;# \(logfile=\)pdns.log;\1%{l_prefix}/var/powerdns/log/pdns.log;' \
         -e 's;# \(setgid=\);\1%{l_mgid};' \
         -e 's;# \(setuid=\);\1%{l_muid};' \
         -e 's;# \(socket-dir=\)/var/run;\1%{l_prefix}/var/powerdns;' \
@@ -179,12 +178,17 @@ Conflicts:    bind, bind8
         %{SOURCE fsl.powerdns} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
+    #   create an empty var and log directory
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/powerdns/log
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.powerdns' \
         '%dir %attr(0775,%{l_susr},%{l_mgrp}) %{l_prefix}/var/powerdns' \
+        '%dir %attr(0775,%{l_susr},%{l_mgrp}) %{l_prefix}/var/powerdns/log' \
         '%dir %attr(0700,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/powerdns' \
         '%config %attr(0600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/powerdns/*'
 
@@ -204,6 +208,6 @@ Conflicts:    bind, bind8
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} powerdns stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/powerdns/*.log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/powerdns/log/* >/dev/null 2>&1 || true
     exit 0
 
