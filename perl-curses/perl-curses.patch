@@ -35,10 +35,10 @@ diff -N CHANGES.RSE
 Index: lib/Curses/UI.pm
 ===================================================================
 RCS file: /u/rse/wrk/cui/cvs/cui/lib/Curses/UI.pm,v
-retrieving revision 1.1.1.3
-diff -u -d -u -d -r1.1.1.3 UI.pm
---- lib/Curses/UI.pm	29 Mar 2003 10:41:56 -0000	1.1.1.3
-+++ lib/Curses/UI.pm	21 Apr 2003 08:57:23 -0000
+retrieving revision 1.1.1.4
+diff -u -d -u -d -r1.1.1.4 UI.pm
+--- lib/Curses/UI.pm	27 Apr 2003 18:42:07 -0000	1.1.1.4
++++ lib/Curses/UI.pm	27 Apr 2003 18:43:05 -0000
 @@ -67,6 +67,8 @@
  	-debug         => undef, # Turn on debugging mode?
  	-language      => undef, # Which language to use?
@@ -534,15 +534,15 @@ diff -u -d -u -d -r1.1.1.3 Widget.pm
 Index: examples/demo-widgets
 ===================================================================
 RCS file: /u/rse/wrk/cui/cvs/cui/examples/demo-widgets,v
-retrieving revision 1.1.1.2
-diff -u -d -u -d -r1.1.1.2 demo-widgets
---- examples/demo-widgets	29 Mar 2003 10:41:58 -0000	1.1.1.2
-+++ examples/demo-widgets	12 Apr 2003 19:07:10 -0000
-@@ -1,6 +1,11 @@
+retrieving revision 1.1.1.3
+diff -u -d -u -d -r1.1.1.3 demo-widgets
+--- examples/demo-widgets	27 Apr 2003 18:42:10 -0000	1.1.1.3
++++ examples/demo-widgets	27 Apr 2003 18:43:05 -0000
+@@ -1,5 +1,11 @@
 -#!/usr/bin/perl -w
 +#!/usr/lpkg/bin/perl -w
  use strict;
- use File::Temp qw( :POSIX );
++use File::Temp qw( :POSIX );
 +use lib "../lib";
 +
 +#   make KEY_BTAB (shift-tab) working in XTerm
@@ -551,7 +551,7 @@ diff -u -d -u -d -r1.1.1.2 demo-widgets
  
  my $debug = 0;
  if (@ARGV and $ARGV[0] eq '-d') {
-@@ -22,7 +27,10 @@
+@@ -19,7 +25,10 @@
  my $cui = new Curses::UI ( 
      -clear_on_exit => 1, 
      -debug => $debug,
@@ -562,7 +562,7 @@ diff -u -d -u -d -r1.1.1.2 demo-widgets
  
  # Demo index
  my $current_demo = 1;
-@@ -150,9 +158,10 @@
+@@ -147,9 +156,10 @@
  
  $w{1}->add(undef,'Label',-text=>"dim font",-y=>5,-dim=>1 );
  $w{1}->add(undef,'Label',-text=>"bold font",-y=>7,-bold=>1 );
