@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist   2.7.0f
+%define       V_subdir 2.7
+
 #   package information
 Name:         gsoap
 Summary:      Generator Tools for Web Service and Client in C and C++
@@ -33,11 +37,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      gSOAP and GPL
-Version:      2.7
-Release:      20040914
+Version:      %{V_dist}
+Release:      20050307
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/gsoap2/gsoap-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/gsoap2/gsoap-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +67,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -n gsoap-%{V_subdir}
 
 %build
     CC="%{l_cc}" \
