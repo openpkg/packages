@@ -26,7 +26,7 @@
 #   package versions
 %define       V_main              4.1
 %define       V_giflib            4.1.0
-%define       V_libungif          4.1.1
+%define       V_libungif          4.1.2
 
 #   package information
 Name:         giflib
@@ -39,11 +39,11 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_main}
-Release:      20040302
+Release:      20040305
 
 #   list of sources
 Source0:      ftp://prtr-13.ucsc.edu/pub/libungif/giflib-%{V_giflib}.tar.gz
-Source1:      ftp://ftp.sourceforge.net/libungif/libungif-%{V_libungif}.tar.gz
+Source1:      http://osdn.dl.sourceforge.net/sourceforge/libungif/libungif-%{V_libungif}.tar.gz
 Source2:      ftp://ftp.gnu.org/gnu/libtool/libtool-1.3.5.tar.gz
 
 #   build information
@@ -71,7 +71,7 @@ AutoReqProv:  no
     }
     prog giflib:libungif = {
         version   = %{V_libungif}
-        url       = ftp://ftp.sourceforge.net/libungif/
+        url       = http://prdownloads.sourceforge.net/libungif/
         regex     = libungif-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
