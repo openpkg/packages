@@ -97,21 +97,25 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}"
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated"
     CPPFLAGS="%{l_cppflags}"
-%if "%{with_ssl}" == "yes"
-    CPPFLAGS="$CPPFLAGS -I%{l_prefix}/include/openssl"
-%endif
 %if "%{with_qt}" == "yes"
     CFLAGS="$CFLAGS `%{l_prefix}/bin/pkg-config --cflags-only-other qt`"
     CXXFLAGS="$CXXFLAGS `%{l_prefix}/bin/pkg-config --cflags-only-other qt`"
     CPPFLAGS="$CPPFLAGS `%{l_prefix}/bin/pkg-config --cflags-only-I qt`"
     LDFLAGS="$LDFLAGS `%{l_prefix}/bin/pkg-config --libs-only-L qt`"
 %endif
+    includedir=""
+%if "%{with_ssl}" == "yes"
+    includedir="$includedir %{l_prefix}/include/openssl"
+%endif
 %if "%{with_gtk}" == "yes"
-    CPPFLAGS="$CPPFLAGS -I%{l_prefix}/include/gtk"
+    includedir="$includedir %{l_prefix}/include/gtk"
 %endif
 %if "%{with_tcl}" == "yes"
-    CPPFLAGS="$CPPFLAGS -I%{l_prefix}/include/tcl"
+    includedir="$includedir %{l_prefix}/include/tcl"
 %endif
+    for dir in $includedir; do
+        CPPFLAGS="$CPPFLAGS -I$dir"
+    done
     LDFLAGS="%{l_ldflags}"
     JAVAC=no
     export CC CXX CFLAGS CXXFLAGS CPPFLAGS LDFLAGS JAVAC
