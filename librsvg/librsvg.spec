@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_major   2.7
-%define       V_minor   2
+%define       V_major   2.8
+%define       V_minor   0
 
 #   package information
 Name:         librsvg
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040609
+Release:      20040906
 
 #   list of sources
 Source0:      http://fgo-temp.acc.umu.se/pub/gnome/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
@@ -67,6 +67,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;^\(SUBDIRS =.*\) moz-plugin\(.*\)$;\1\2;' \
+        Makefile.in
 
 %build
     CC="%{l_cc}" \
