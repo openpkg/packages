@@ -12,5 +12,5 @@ ident (postfix/.+)/.+ q{
             append=1, perm=0644
         )
     }
-}
+};
 

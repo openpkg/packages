@@ -10,5 +10,5 @@ ident (sasl.*)/.+ q{
     -> {
         debug:    file(path="/sw/var/sasl/log/sasl.debug", append=1, perm=0600);
     }
-}
+};
 

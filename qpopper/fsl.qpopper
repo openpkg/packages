@@ -12,5 +12,5 @@ ident (qpopper)/.+ q{
             append=1, perm=0644
         )
     }
-}
+};
 

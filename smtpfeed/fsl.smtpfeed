@@ -12,5 +12,5 @@ ident (smtpfeed)/.+ q{
             append=1, perm=0644
         )
     }
-}
+};
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      0.26rc3
-Release:      20020922
+Release:      20021112
 
 #   list of sources
 Source0:      http://telia.dl.sourceforge.net/sourceforge/portfwd/portfwd-%{version}.tar.gz
