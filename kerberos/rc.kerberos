@@ -76,19 +76,19 @@
         -n ${kerberos_kdc_numfiles} -s ${kerberos_kdc_minsize} -d \
         -z ${kerberos_kdc_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${kerberos_kdc_prolog}" \
-        -E "${kerberos_kdc_epilog} && echo 1 >$hintfile" \
+        -E "${kerberos_kdc_epilog}; echo 1 >$hintfile" \
         ${kerberos_kdc_log}
     shtool rotate -f \
         -n ${kerberos_admin_numfiles} -s ${kerberos_admin_minsize} -d \
         -z ${kerberos_admin_complevel} -o @s_susr@ -g @m_mgrp@ -m 644 \
         -P "${kerberos_admin_prolog}" \
-        -E "${kerberos_admin_epilog} && echo 1 >$hintfile" \
+        -E "${kerberos_admin_epilog}; echo 1 >$hintfile" \
         ${kerberos_admin_log}
     shtool rotate -f \
         -n ${kerberos_def_numfiles} -s ${kerberos_def_minsize} -d \
         -z ${kerberos_def_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${kerberos_def_prolog}" \
-        -E "${kerberos_def_epilog} && echo 1 >$hintfile" \
+        -E "${kerberos_def_epilog}; echo 1 >$hintfile" \
         ${kerberos_def_log}
     if [ -s $hintfile ]; then
         rc kerberos restart

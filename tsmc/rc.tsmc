@@ -64,13 +64,13 @@
         -n ${tsmc_sched_numfiles} -s ${tsmc_sched_minsize} -d \
         -z ${tsmc_sched_complevel} -o @l_susr@ -g @l_sgrp@ -m 644 \
         -P "${tsmc_sched_prolog}" \
-        -E "${tsmc_sched_epilog} && echo 1 >$hintfile" \
+        -E "${tsmc_sched_epilog}; echo 1 >$hintfile" \
         ${tsmc_sched_file}
     shtool rotate -f \
         -n ${tsmc_error_numfiles} -s ${tsmc_error_minsize} -d \
         -z ${tsmc_error_complevel} -o @l_susr@ -g @l_sgrp@ -m 644 \
         -P "${tsmc_error_prolog}" \
-        -E "${tsmc_error_epilog} && echo 1 >$hintfile" \
+        -E "${tsmc_error_epilog}; echo 1 >$hintfile" \
         ${tsmc_error_file}
     if [ -s $hintfile ]; then
         rc tsmc restart

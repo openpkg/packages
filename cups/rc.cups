@@ -65,19 +65,19 @@
         -n ${cups_access_numfiles} -s ${cups_access_minsize} -d \
         -z ${cups_access_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${cups_access_prolog}" \
-        -E "${cups_access_epilog} && echo 1 >$hintfile" \
+        -E "${cups_access_epilog}; echo 1 >$hintfile" \
         ${cups_access_file}
     shtool rotate -f \
         -n ${cups_error_numfiles} -s ${cups_error_minsize} -d \
         -z ${cups_error_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${cups_error_prolog}" \
-        -E "${cups_error_epilog} && echo 1 >$hintfile" \
+        -E "${cups_error_epilog}; echo 1 >$hintfile" \
         ${cups_error_file}
     shtool rotate -f \
         -n ${cups_page_numfiles} -s ${cups_page_minsize} -d \
         -z ${cups_page_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${cups_page_prolog}" \
-        -E "${cups_page_epilog} && echo 1 >$hintfile" \
+        -E "${cups_page_epilog}; echo 1 >$hintfile" \
         ${cups_page_file}
     if [ -s $hintfile ]; then
         rc cups restart

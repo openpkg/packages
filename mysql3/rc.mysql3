@@ -77,19 +77,19 @@
         -n ${mysql3_common_numfiles} -s ${mysql3_common_minsize} -d \
         -z ${mysql3_common_complevel} -m 660 -o @l_rusr@ -g @l_rgrp@ \
         -P "${mysql3_common_prolog}" \
-        -E "${mysql3_common_epilog} && echo 1 >$hintfile" \
+        -E "${mysql3_common_epilog}; echo 1 >$hintfile" \
         ${mysql3_common_log}
     shtool rotate -f \
         -n ${mysql3_update_numfiles} -s ${mysql3_update_minsize} -d \
         -z ${mysql3_update_complevel} -m 660 -o @l_rusr@ -g @l_rgrp@ \
         -P "${mysql3_update_prolog}" \
-        -E "${mysql3_update_epilog} && echo 1 >$hintfile" \
+        -E "${mysql3_update_epilog}; echo 1 >$hintfile" \
         ${mysql3_update_log}
     shtool rotate -f \
         -n ${mysql3_err_numfiles} -s ${mysql3_err_minsize} -d \
         -z ${mysql3_err_complevel} -m 660 -o @l_rusr@ -g @l_rgrp@ \
         -P "${mysql3_err_prolog}" \
-        -E "${mysql3_err_epilog} && echo 1 >$hintfile" \
+        -E "${mysql3_err_epilog}; echo 1 >$hintfile" \
         ${mysql3_err_log}
     if [ -s $hintfile ]; then
         rc mysql3 restart

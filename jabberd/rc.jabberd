@@ -65,13 +65,13 @@
         -n ${jabberd_error_numfiles} -s ${jabberd_error_minsize} -d \
         -z ${jabberd_error_complevel} -o @l_nusr@ -g @l_ngrp@ -m 644 \
         -P "${jabberd_error_prolog}" \
-        -E "${jabberd_error_epilog} && echo 1 >$hintfile" \
+        -E "${jabberd_error_epilog}; echo 1 >$hintfile" \
         ${jabberd_error_file}
     shtool rotate -f \
         -n ${jabberd_record_numfiles} -s ${jabberd_record_minsize} -d \
         -z ${jabberd_record_complevel} -o @l_nusr@ -g @l_ngrp@ -m 644 \
         -P "${jabberd_record_prolog}" \
-        -E "${jabberd_record_epilog} && echo 1 >$hintfile" \
+        -E "${jabberd_record_epilog}; echo 1 >$hintfile" \
         ${jabberd_record_file}
     if [ -s $hintfile ]; then
         rc jabberd restart

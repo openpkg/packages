@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20040730
 
 #   list of sources
 Source0:      http://jabberd.jabberstudio.org/%{V_major}/dist/jabberd-%{version}.tar.gz

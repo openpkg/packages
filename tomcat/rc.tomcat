@@ -84,31 +84,31 @@
         -n ${tomcat_examples_numfiles} -s ${tomcat_examples_minsize} -d \
         -z ${tomcat_examples_complevel} -o @l_susr@ -g @l_rgrp@ -m 644 \
         -P "${tomcat_examples_prolog}" \
-        -E "${tomcat_examples_epilog} && echo 1 >$hintfile" \
+        -E "${tomcat_examples_epilog}; echo 1 >$hintfile" \
         ${tomcat_examples_file}
     shtool rotate -f \
         -n ${tomcat_jasper_numfiles} -s ${tomcat_jasper_minsize} -d \
         -z ${tomcat_jasper_complevel} -o @l_susr@ -g @l_rgrp@ -m 644 \
         -P "${tomcat_jasper_prolog}" \
-        -E "${tomcat_jasper_epilog} && echo 1 >$hintfile" \
+        -E "${tomcat_jasper_epilog}; echo 1 >$hintfile" \
         ${tomcat_jasper_file}
     shtool rotate -f \
         -n ${tomcat_servlet_numfiles} -s ${tomcat_servlet_minsize} -d \
         -z ${tomcat_servlet_complevel} -o @l_susr@ -g @l_rgrp@ -m 644 \
         -P "${tomcat_servlet_prolog}" \
-        -E "${tomcat_servlet_epilog} && echo 1 >$hintfile" \
+        -E "${tomcat_servlet_epilog}; echo 1 >$hintfile" \
         ${tomcat_servlet_file}
     shtool rotate -f \
         -n ${tomcat_servexample_numfiles} -s ${tomcat_servexample_minsize} -d \
         -z ${tomcat_servexample_complevel} -o @l_susr@ -g @l_rgrp@ -m 644 \
         -P "${tomcat_servexample_prolog}" \
-        -E "${tomcat_servexample_epilog} && echo 1 >$hintfile" \
+        -E "${tomcat_servexample_epilog}; echo 1 >$hintfile" \
         ${tomcat_servexample_file}
     shtool rotate -f \
         -n ${tomcat_tomcat_numfiles} -s ${tomcat_tomcat_minsize} -d \
         -z ${tomcat_tomcat_complevel} -o @l_susr@ -g @l_rgrp@ -m 644 \
         -P "${tomcat_tomcat_prolog}" \
-        -E "${tomcat_tomcat_epilog} && echo 1 >$hintfile" \
+        -E "${tomcat_tomcat_epilog}; echo 1 >$hintfile" \
         ${tomcat_tomcat_file}
     if [ -s $hintfile ]; then
         rc tomcat restart

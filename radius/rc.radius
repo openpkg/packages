@@ -83,31 +83,31 @@
         -n ${radius_debug_numfiles} -s ${radius_debug_minsize} -d \
         -z ${radius_debug_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${radius_debug_prolog}" \
-        -E "${radius_debug_epilog} && echo 1 >$hintfile" \
+        -E "${radius_debug_epilog}; echo 1 >$hintfile" \
         ${radius_debug_file}
     shtool rotate -f \
         -n ${radius_info_numfiles} -s ${radius_info_minsize} -d \
         -z ${radius_info_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${radius_info_prolog}" \
-        -E "${radius_info_epilog} && echo 1 >$hintfile" \
+        -E "${radius_info_epilog}; echo 1 >$hintfile" \
         ${radius_info_file}
     shtool rotate -f \
         -n ${radius_main_numfiles} -s ${radius_main_minsize} -d \
         -z ${radius_main_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${radius_main_prolog}" \
-        -E "${radius_main_epilog} && echo 1 >$hintfile" \
+        -E "${radius_main_epilog}; echo 1 >$hintfile" \
         ${radius_main_file}
     shtool rotate -f \
         -n ${radius_stat_numfiles} -s ${radius_stat_minsize} -d \
         -z ${radius_stat_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${radius_stat_prolog}" \
-        -E "${radius_stat_epilog} && echo 1 >$hintfile" \
+        -E "${radius_stat_epilog}; echo 1 >$hintfile" \
         ${radius_stat_file}
     shtool rotate -f \
         -n ${radius_stderr_numfiles} -s ${radius_stderr_minsize} -d \
         -z ${radius_stderr_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${radius_stderr_prolog}" \
-        -E "${radius_stderr_epilog} && echo 1 >$hintfile" \
+        -E "${radius_stderr_epilog}; echo 1 >$hintfile" \
         ${radius_stderr_file}
     if [ -s $hintfile ]; then
         rc radius restart

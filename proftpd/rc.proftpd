@@ -75,25 +75,25 @@
         -n ${proftpd_acc_numfiles} -s ${proftpd_acc_minsize} -d \
         -z ${proftpd_acc_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${proftpd_acc_prolog}" \
-        -E "${proftpd_acc_epilog} && echo 1 >$hintfile" \
+        -E "${proftpd_acc_epilog}; echo 1 >$hintfile" \
         ${proftpd_acc_file}
     shtool rotate -f \
         -n ${proftpd_auth_numfiles} -s ${proftpd_auth_minsize} -d \
         -z ${proftpd_auth_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${proftpd_auth_prolog}" \
-        -E "${proftpd_auth_epilog} && echo 1 >$hintfile" \
+        -E "${proftpd_auth_epilog}; echo 1 >$hintfile" \
         ${proftpd_auth_file}
     shtool rotate -f \
         -n ${proftpd_sys_numfiles} -s ${proftpd_sys_minsize} -d \
         -z ${proftpd_sys_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${proftpd_sys_prolog}" \
-        -E "${proftpd_sys_epilog} && echo 1 >$hintfile" \
+        -E "${proftpd_sys_epilog}; echo 1 >$hintfile" \
         ${proftpd_sys_file}
     shtool rotate -f \
         -n ${proftpd_xfer_numfiles} -s ${proftpd_xfer_minsize} -d \
         -z ${proftpd_xfer_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${proftpd_xfer_prolog}" \
-        -E "${proftpd_xfer_epilog} && echo 1 >$hintfile" \
+        -E "${proftpd_xfer_epilog}; echo 1 >$hintfile" \
         ${proftpd_xfer_file}
     if [ -s $hintfile ]; then
         rc proftpd restart
