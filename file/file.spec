@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      BSD
 Version:      3.39
-Release:      20020722
+Release:      20020814
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/file/file-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.astron.com/pub/file/file-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
