@@ -39,9 +39,10 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030620
+Release:      20030623
 
 #   package options
+%option       with_fsl       yes
 %option       with_tls       no
 %option       with_sasl      no
 %option       with_mysql     no
@@ -62,8 +63,12 @@ Patch2:       ftp://victor.teaser.fr/pub/lwa/postfix/postfix-%{V_whoson}-whoson.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, fsl, pcre, db
-PreReq:       OpenPKG, openpkg >= 20030103, perl, fsl, procmail, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20030415, perl, pcre, db
+PreReq:       OpenPKG, openpkg >= 20030415, perl, procmail, perl-time
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 %if "%{with_tls}" == "yes"
 BuildPreReq:  openssl
 %endif
@@ -171,7 +176,7 @@ Conflicts:    sendmail, ssmtp, exim
     CCARGS="$CCARGS -DHAS_LDAP"
     AUXLIBS="$AUXLIBS -lldap -llber -lssl -lcrypto"
 %endif
-    AUXLIBS="$AUXLIBS `%{l_prefix}/bin/fsl-config --all --ldflags --libs`"
+    AUXLIBS="$AUXLIBS %{l_fsl_ldflags} %{l_fsl_libs}"
     %{l_make} %{l_mflags} makefiles \
         CC="%{l_cc}" CCARGS="$CCARGS" AUXLIBS="$AUXLIBS"
 
@@ -272,24 +277,23 @@ Conflicts:    sendmail, ssmtp, exim
         -e 's;@l_mgrp@;%{l_mgrp};g' \
         %{SOURCE rc.postfix} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   OSSP fsl support
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.postfix} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
-
     #   adjust installation to avoid file name conflicts
     ( cd $RPM_BUILD_ROOT%{l_prefix}/man/man8
       mv master.8 postfix_master.8 )
 
+    #   OSSP fake syslog library
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE fsl.%{name}} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
     #   generate file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(-,root,%{l_mgrp}) %{l_prefix}/etc/postfix' \
-        '%config %{l_prefix}/etc/fsl/fsl.postfix' \
         '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
+        '%attr(-,root,%{l_mgrp}) %{l_prefix}/etc/postfix' \
         '%config %attr(-,root,%{l_mgrp}) %{l_prefix}/etc/postfix/*' \
         '%attr(-,root,%{l_mgrp}) %{l_prefix}/libexec/postfix/*' \
         '%attr(2755,%{l_musr},%{l_rgrp}) %{l_prefix}/sbin/{postdrop,postqueue}' \

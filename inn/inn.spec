@@ -33,7 +33,10 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
 Version:      2.4.0
-Release:      20030527
+Release:      20030623
+
+#   package options
+%option       with_fsl  yes
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/inn/inn-%{version}.tar.gz
@@ -44,8 +47,12 @@ Patch0:       inn.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, fsl, gzip, make, perl, db, openssl, bison, flex
-PreReq:       OpenPKG, openpkg >= 20020206, fsl, gzip, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030415, gzip, make, perl, db, openssl, bison, flex
+PreReq:       OpenPKG, openpkg >= 20030415, gzip, perl, MTA
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -73,8 +80,8 @@ AutoReqProv:  no
     #   configure the source tree
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
-    LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/fsl-config --ldflags --all`" \
-    LIBS="`%{l_prefix}/bin/fsl-config --libs --all`" \
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+    LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
         --bindir=%{l_prefix}/libexec/inn \
@@ -176,11 +183,11 @@ AutoReqProv:  no
         %{SOURCE rc.inn} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   OSSP fsl support
+    #   OSSP fake syslog library
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.inn} \
+        %{SOURCE fsl.%{name}} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
     #   strip binaries
@@ -194,9 +201,9 @@ AutoReqProv:  no
     #   determine file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/inn/*' \
-        '%config %{l_prefix}/etc/fsl/fsl.inn' \
         '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
+        '%config %{l_prefix}/etc/inn/*' \
         '%attr(4550,root,%{l_mgrp}) %{l_prefix}/bin/rnews' \
         '%attr(4755,root,%{l_mgrp}) %{l_prefix}/libexec/inn/inndstart' \
         '%attr(4755,root,%{l_mgrp}) %{l_prefix}/libexec/inn/startinnfeed' \

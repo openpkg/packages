@@ -25,6 +25,7 @@
 
 #   FIXME rse: optional AXFR support via BIND8 named-xfer?
 #   FIXME rse: optional libwrap support via {tcp,socket}_wrappers for AXFR
+#   FIXME thl: libwrap can be (mis-)used for fsl, but the right side of the assignment must never be empty. this requires an "if"
 
 #   package information
 Name:         nsd
@@ -36,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        DNS
 License:      GPL
 Version:      1.1.0b
-Release:      20030416
+Release:      20030623
 
 #   package option
 %option       with_fsl  yes
@@ -52,8 +53,12 @@ Source5:      fsl.nsd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, fsl, make
-PreReq:       OpenPKG, openpkg >= 20030415, fsl
+BuildPreReq:  OpenPKG, openpkg >= 20030415, make
+PreReq:       OpenPKG, openpkg >= 20030415
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -82,7 +87,9 @@ AutoReqProv:  no
         --with-dbfile=%{l_prefix}/var/nsd/nsd.db \
         --with-user="%{l_ruid}.%{l_rgid}" \
         --with-namedxfer=%{l_prefix}/libexec/bind/named-xfer \
+%if "%{with_fsl}" == "yes"
         --with-libwrap="%{l_fsl_ldflags} %{l_fsl_libs}" \
+%endif
         --enable-bind8-stats \
         --disable-shared \
         --disable-nls
@@ -96,7 +103,6 @@ AutoReqProv:  no
     #   pre-create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl \
         $RPM_BUILD_ROOT%{l_prefix}/etc/nsd/nsd.db \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
@@ -133,10 +139,12 @@ AutoReqProv:  no
         -e 's;@l_susr@;%{l_susr};g' \
         %{SOURCE rc.nsd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   install fsl configuration file
+    #   OSSP fake syslog library
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.nsd} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+        %{SOURCE fsl.%{name}} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
     #   strip installation
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
@@ -144,9 +152,10 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
         '%config %{l_prefix}/etc/nsd/*' \
         '%not %dir %{l_prefix}/etc/rc.d' \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nsd'
 
 %files -f files

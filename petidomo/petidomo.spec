@@ -33,7 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.0b1
-Release:      20030530
+Release:      20030623
+
+#   package options
+%option       with_fsl  yes
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/petidomo/petidomo-%{version}.tar.gz
@@ -43,8 +46,12 @@ Source2:      fsl.petidomo
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, fsl, bison, flex
-PreReq:       OpenPKG, openpkg >= 20020206, fsl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030415, bison, flex
+PreReq:       OpenPKG, openpkg >= 20030415, MTA
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,8 +71,8 @@ AutoReqProv:  no
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags}" \
       CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/fsl-config --all --ldflags`" \
-      LIBS="`%{l_prefix}/bin/fsl-config --all --libs`" \
+      LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+      LIBS="%{l_fsl_libs}" \
       ./configure \
           --prefix=%{l_prefix} \
           --sysconfdir=%{l_prefix}/etc/petidomo
@@ -82,12 +89,9 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/petidomo
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/petidomo \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+        $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo
     %{l_shtool} install -c -m 644 \
         /dev/null $RPM_BUILD_ROOT%{l_prefix}/var/petidomo/petidomo.log
-    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.petidomo} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
     ( cd etc.petidomo
       l_hostname=`%{l_shtool} echo -e '%h%d'`
       %{l_shtool} install -c -m - \
@@ -95,12 +99,20 @@ AutoReqProv:  no
           -e 's;@l_prefix@;%{l_prefix};g' \
           * $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo/
     )
+
+    #   OSSP fake syslog library
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE fsl.%{name}} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
         '%config %{l_prefix}/etc/petidomo/*' \
-        '%attr(6755,%{l_musr},%{l_mgrp}) %{l_prefix}/bin/petidomo' \
-        '%config %{l_prefix}/etc/fsl/fsl.petidomo' \
-        '%not %dir %{l_prefix}/etc/fsl'
+        '%attr(6755,%{l_musr},%{l_mgrp}) %{l_prefix}/bin/petidomo'
 
 %files -f files
 
