@@ -23,10 +23,11 @@
         kill -TERM `cat @l_prefix@/var/monit/monit.pid`
         rm -f @l_prefix@/var/monit/monit.pid
     fi
-    @l_prefix@/bin/monit -d ${monit_interval}
+    @l_prefix@/bin/monit
 
 %reload -u @l_susr@
     opServiceEnabled monit || exit 0
     if [ -f @l_prefix@/var/monit/monit.pid ]; then
         kill -HUP `cat @l_prefix@/var/monit/monit.pid`
     fi
+

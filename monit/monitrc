@@ -16,7 +16,7 @@ ssl disable
 set mailserver 127.0.0.1
 set mail-format { from: monit@localhost }
 
-#   log via syslog (fsl) by default
+#   log via syslog (OSSP fsl) by default
 set logfile syslog
 
 #   example for MySQL 4, see also http://www.tildeslash.com/monit/examples.html
