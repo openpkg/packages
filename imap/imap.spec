@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real 2004.RC9
-%define       V_here 2004rc9
+%define       V_real 2004
+%define       V_here 2004
 
 #   package information
 Name:         imap
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20040428
+Release:      20040513
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
