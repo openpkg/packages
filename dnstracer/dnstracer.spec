@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      BSD
-Version:      1.6
-Release:      20020821
+Version:      1.7
+Release:      20030214
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dnstracer-%{version}.tar.gz
