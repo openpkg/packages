@@ -1,0 +1,16 @@
+##
+##  fsl.diogene87 -- OSSP fsl configuration
+##
+
+ident (dio87d|dio87c)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/diogene87/log/diogene87.log",
+            perm=0664
+        )
+    }
+};
+
