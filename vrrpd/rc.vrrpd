@@ -12,5 +12,5 @@
 
 %stop -p 200 -u root
     opServiceEnabled vrrpd || exit 0
-    /usr/bin/killall @l_prefix@/sbin/vrrpd >dev/null 2>&1
+    /usr/bin/killall @l_prefix@/sbin/vrrpd >/dev/null 2>&1
 
