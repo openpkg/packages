@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_here 20030418
-%define       V_real 030418
+%define       V_here 20030419
+%define       V_real 030419
 
 #   package information
 Name:         tidy
