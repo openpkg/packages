@@ -10,21 +10,30 @@
     bind_log_minsize="512K"
     bind_log_complevel="9"
 
+%status -p 100 -u @l_susr@ -o
+    bind_usable="no"
+    bind_active="no"
+    @l_prefix@/sbin/named-checkconf >/dev/null && bind_usable="yes"
+    @l_prefix@/sbin/rndc status >/dev/null 2>&1 && bind_active="yes"
+    echo "bind_enable=\"$bind_enable\""
+    echo "bind_usable=\"$bind_usable\""
+    echo "bind_active=\"$bind_active\""
+
 %start -p 100 -u @l_susr@
     opService bind enable yes || exit 0
     @l_prefix@/sbin/named ${bind_flags}
 
-%stop -p 200 -u @l_susr@
+%stop -p 100 -u @l_susr@
     opService bind enable yes || exit 0
     @l_prefix@/sbin/rndc stop
 
-%restart -u @l_susr@
+%restart -p 100 -u @l_susr@
     opService bind enable yes || exit 0
     @l_prefix@/sbin/rndc stop
     sleep 1
     @l_prefix@/sbin/named ${bind_flags}
 
-%reload -u @l_susr@
+%reload -p 100 -u @l_susr@
     opService bind enable yes || exit 0
     @l_prefix@/sbin/rndc reload
 
