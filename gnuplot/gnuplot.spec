@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      3.7.3
-Release:      20030708
+Release:      20030928
 
 #   package options
 %option       with_x11 no
@@ -90,7 +90,7 @@ AutoReqProv:  no
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
         datadir=$RPM_BUILD_ROOT%{l_prefix}/share/gnuplot
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    rm -rf $RPM_BUILD_ROOT/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
