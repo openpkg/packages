@@ -74,7 +74,7 @@ AutoReqProv:  no
     prog amavisd = {
         version   = %{V_major}-%{V_minor}
         url       = http://www.ijs.si/software/amavisd/
-        regex     = amavisd-new-(__VER__)\.tar\.gz
+        regex     = amavisd-new-(%{V_major}-p\d+)\.tar\.gz
     }
 
 %prep
