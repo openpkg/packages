@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_gtk         2.6.0
+%define       V_gtk         2.6.1
 %define       V_gtk_major   2.6
 %define       V_glib_major  2.6
 %define       V_pango_major 1.8
@@ -41,7 +41,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20041227
+Release:      20050110
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
@@ -51,7 +51,7 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  X11, png, jpeg, tiff, gettext, pkgconfig >= 0.14.0, make
+BuildPreReq:  X11, png, jpeg, tiff, gettext, pkgconfig >= 0.14.0, make, gcc
 PreReq:       X11, png, jpeg, tiff, gettext, pkgconfig >= 0.14.0
 BuildPreReq:  glib2 >= %{V_glib_major}, pango >= %{V_pango_major}, atk >= %{V_atk_major}
 PreReq:       glib2 >= %{V_glib_major}, pango >= %{V_pango_major}, atk >= %{V_atk_major}
@@ -148,7 +148,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags tiff} -I$xinc" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags} -lstdc++" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
