@@ -109,7 +109,7 @@ if [ ".$bs" = .1 ]; then
     else
        dstdir=.
     fi
-    tmpdir="/tmp/$me.$$"
+    tmpdir="/tmp/$me.$$.d"
     if [ -d ../PKG/SRC ]; then
        pkgdir=../PKG/SRC
     elif [ -d ../PKG ]; then
@@ -129,13 +129,22 @@ if [ ".$bs" = .1 ]; then
     echo "   $pkgdir/$name-$version-$release.src.sh"
     rm -rf $tmpdir
     mkdir $tmpdir
-    (cd $dstdir && tar cf - *) | (cd $tmpdir && tar xf -)
-    (cd $srcdir && tar cf - *) | (cd $tmpdir && tar xf -)
+    ( echo "dstdir=$dstdir"
+      echo "srcdir=$srcdir"
+      echo "tmpdir=$tmpdir"
+      grep '^%define' $spec | sed -e 's:^%define *\([^ ]*\) *\(.*\):\1="\2":'
+      grep '^Source' $spec  | sed -e 's;^Source[0-9]*: *;;' -e 's;^.*/;$dstdir/;' \
+                                  -e 's;^\([^/]*\)$;$srcdir/\1;' -e 's;%;$;g' \
+                                  -e 's;^\(.*\)$;cp \1 $tmpdir/;'
+      echo "cp -p $spec $tmpdir/"
+    ) >$tmpdir/.sh
+    sh $tmpdir/.sh
+    rm -f $tmpdir/.sh
     sed <$srcdir/aux.wrapsrc.sh >$pkgdir/$name-$version-$release.src.sh \
         -e "s;@DIR@;$name-$version-$release.src;" -e "s;@TGZ@;$name-$version-$release.src.tar.Z;"
     (cd $tmpdir && tar cf - *) | compress |\
-    uuencode $name-$version-$release.src.tar.Z \
-        | dd bs=64000 2>/dev/null >>$pkgdir/$name-$version-$release.src.sh
+    uuencode $name-$version-$release.src.tar.Z |\
+        dd bs=64000 2>/dev/null >>$pkgdir/$name-$version-$release.src.sh
     exit 0
 fi
 

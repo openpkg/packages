@@ -109,14 +109,26 @@ arch_compat:        9000/778:   hppa    noarch
 
 #   Linux
 buildostranslate:   Linux2.0:   linux2.0
+buildostranslate:   Linux2.1:   linux2.1
 buildostranslate:   Linux2.2:   linux2.2
+buildostranslate:   Linux2.3:   linux2.3
 buildostranslate:   Linux2.4:   linux2.4
+buildostranslate:   Linux2.5:   linux2.5
+buildostranslate:   Linux2.6:   linux2.6
 os_canon:           linux2.0:   linux2.0 1
+os_canon:           linux2.1:   linux2.1 1
 os_canon:           linux2.2:   linux2.2 1
+os_canon:           linux2.3:   linux2.3 1
 os_canon:           linux2.4:   linux2.4 1
+os_canon:           linux2.5:   linux2.5 1
+os_canon:           linux2.6:   linux2.6 1
 os_compat:          Linux2.0:   linux2.0
-os_compat:          Linux2.2:   linux2.2 linux2.0 
-os_compat:          Linux2.4:   linux2.4 linux2.2 linux2.0 
+os_compat:          Linux2.1:   linux2.1 linux2.0
+os_compat:          Linux2.2:   linux2.2 linux2.1 linux2.0 
+os_compat:          Linux2.3:   linux2.3 linux2.2 linux2.1 linux2.0 
+os_compat:          Linux2.4:   linux2.4 linux2.3 linux2.2 linux2.1 linux2.0 
+os_compat:          Linux2.5:   linux2.5 linux2.4 linux2.3 linux2.2 linux2.1 linux2.0 
+os_compat:          Linux2.6:   linux2.6 linux2.5 linux2.4 linux2.3 linux2.2 linux2.1 linux2.0 
 
 #   Solaris
 buildostranslate:   SunOS5.0:   solaris2.0
@@ -158,6 +170,8 @@ buildostranslate:   FreeBSD4.3: freebsd4.3
 buildostranslate:   FreeBSD4.4: freebsd4.4
 buildostranslate:   FreeBSD4.5: freebsd4.5
 buildostranslate:   FreeBSD4.6: freebsd4.6
+buildostranslate:   FreeBSD4.7: freebsd4.7
+buildostranslate:   FreeBSD4.8: freebsd4.8
 buildostranslate:   FreeBSD5.0: freebsd5.0
 os_canon:           freebsd4.0: freebsd4.0 8
 os_canon:           freebsd4.1: freebsd4.1 8
@@ -166,6 +180,8 @@ os_canon:           freebsd4.3: freebsd4.3 8
 os_canon:           freebsd4.4: freebsd4.4 8
 os_canon:           freebsd4.5: freebsd4.5 8
 os_canon:           freebsd4.6: freebsd4.6 8
+os_canon:           freebsd4.7: freebsd4.7 8
+os_canon:           freebsd4.8: freebsd4.8 8
 os_compat:          FreeBSD4.0: freebsd4.0 linux2.0 linux2.2
 os_compat:          FreeBSD4.1: freebsd4.1 freebsd4.0 linux2.0 linux2.2
 os_compat:          FreeBSD4.2: freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
@@ -173,6 +189,8 @@ os_compat:          FreeBSD4.3: freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 linu
 os_compat:          FreeBSD4.4: freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
 os_compat:          FreeBSD4.5: freebsd4.5 freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
 os_compat:          FreeBSD4.6: freebsd4.6 freebsd4.5 freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
+os_compat:          FreeBSD4.7: freebsd4.7 freebsd4.6 freebsd4.5 freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
+os_compat:          FreeBSD4.8: freebsd4.8 freebsd4.7 freebsd4.6 freebsd4.5 freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
 os_compat:          FreeBSD5.0: freebsd5.0 freebsd4.6 freebsd4.5 freebsd4.4 freebsd4.3 freebsd4.2 freebsd4.1 freebsd4.0 linux2.0 linux2.2
 
 #   Tru64
