@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Misc
 License:      BSD
-Version:      1.23
-Release:      20040603
+Version:      1.24
+Release:      20041014
 
 #   list of sources
 Source0:      http://www.rbt.ca/autodoc/binaries/postgresql_autodoc-%{version}.tar.gz
