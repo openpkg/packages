@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Archiver
 License:      Open Source
 Version:      3.10.21
-Release:      20050116
+Release:      20050124
 
 #   list of sources
 Source0:      http://testcase.newmail.ru/files/arj-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       arj.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, autoconf
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
