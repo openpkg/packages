@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      2.1.12
-Release:      20030224
+Release:      20030227
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
@@ -45,7 +45,7 @@ Patch0:       imapd.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, sasl, db >= 4.1.24, openssl, make, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20020206, sasl, openssl, MTA
+PreReq:       OpenPKG, openpkg >= 20020206, sasl, openssl, perl, MTA
 AutoReq:      no
 AutoReqProv:  no
 Provides:     IMAP
@@ -61,6 +61,9 @@ Provides:     IMAP
 %prep
     %setup -q -n cyrus-imapd-%{version}
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;^\(.) exec\) \(perl .*\)$;\1 %{l_prefix}/bin/\2;' \
+        perl/imap/cyradm.sh
 
 %build
     %{l_shtool} subst -e 's;db-4.1;db;g' configure
