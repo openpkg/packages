@@ -27,7 +27,7 @@
 %define       V_engine       4.1.6
 %define       V_engine_dist1 4.16
 %define       V_engine_dist2 416
-%define       V_datfiles     4240
+%define       V_datfiles     4241
 
 #   package information
 Name:         uvscan
@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_datfiles}
-Release:      20030108
+Release:      20030109
 
 #   list of sources
 Source0:      ftp://ftp.nai.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
