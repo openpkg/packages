@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Security
 License:      BSD
 Version:      2.0
-Release:      20040622
+Release:      20041007
 
 #   list of sources
 Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz
@@ -67,6 +67,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;LIBS=$EVENTLIB;LIBS="$LIBS $EVENTLIB";' \
+        configure
 
 %build
     CC="%{l_cc}" \
