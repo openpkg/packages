@@ -23,9 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_major      1.1.0
-%define       V_patch_here 19.9.0
-%define       V_patch_real 19-9-0
+%define       V_major      1.2.0
 
 #   package information
 Name:         rdesktop
@@ -36,13 +34,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Terminal
 License:      GPL
-Version:      %{V_major}.%{V_patch_here}
-Release:      20030115
+Version:      %{V_major}
+Release:      20030131
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{V_major}.tar.gz
-Patch0:       http://bibl4.oru.se/projects/rdesktop/rdesktop-unified-patch%{V_patch_real}.bz2
-Patch1:       rdesktop.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,19 +56,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n rdesktop-%{V_major}
-    %patch0 -p2
-    %patch1 -p0
 
 %build
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
         --with-openssl=%{l_prefix} \
-        --with-ssl-includes=%{l_prefix}/include/openssl \
-        --with-ssl-libs=%{l_prefix}/lib \
-        --with-gui=xwin \
-        --with-gui-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --with-gui-libs=`%{l_prefix}/etc/rc --query x11_libdir`
-    %{l_make} %{l_mflags} all \
+        --with-x=`%{l_prefix}/etc/rc --query x11_libdir`/..
+    %{l_make} %{l_mflags} \
         CC="%{l_cc} %{l_cflags -O} %{l_cppflags}"
 
 %install
@@ -83,7 +73,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -s -m 755 \
         rdesktop $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        rdesktop.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        doc/rdesktop.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
