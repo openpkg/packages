@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 1.3
-%define       V_minor 5
+%define       V_minor 6
 
 #   package information
 Name:         nano
@@ -38,11 +38,10 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050206
+Release:      20050321
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_major}/nano-%{version}.tar.gz
-Patch0:       nano.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,7 +66,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
