@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
-Version:      0.6.4
-Release:      20020206
+Version:      0.6.5
+Release:      20020226
 
 #   list of sources
 Source0:      http://zeus.polsl.gliwice.pl/~pborys/stable-version/pinfo-%{version}.tar.gz
-Source1:      config.guess
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +53,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q 
-    cp %{SOURCE config.guess} .
 
 %build
     CC="%{l_cc}" \
