@@ -39,13 +39,13 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20040922
+Release:      20040926
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://spamassassin.apache.org/released/Mail-SpamAssassin-%{V_real}.tar.gz
+Source0:      http://www.apache.org/dist/spamassassin/Mail-SpamAssassin-%{V_real}.tar.gz
 Source1:      rc.spamassassin
 Source2:      local.cf
 Source3:      fsl.spamassassin
@@ -74,7 +74,7 @@ AutoReqProv:  no
 %track
     prog spamassassin = {
         version   = %{V_real}
-        url       = http://spamassassin.apache.org/downloads.html
+        url       = http://www.apache.org/dist/spamassassin/
         regex     = Mail-SpamAssassin-(__VER__)\.tar\.gz
     }
 
