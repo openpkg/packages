@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      1.2.3
-Release:      20040928
+Release:      20041007
 
 #   list of sources
 Source0:      http://www.linux-ha.org/download/heartbeat-%{version}.tar.gz
@@ -126,7 +126,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/heartbeat
     for prog in \
         apphbd ha_config hb_standby hb_takeover checkpointd recoverymgrd \
-        heartbeat ipfail meatclient stonith cl_status ccm ccm_testclient send_arp; do
+        heartbeat ipfail meatclient stonith cl_status ccm ccm_testclient; do
         if [ -f $RPM_BUILD_ROOT%{l_prefix}/bin/$prog ]; then
             mv $RPM_BUILD_ROOT%{l_prefix}/bin/$prog \
                $RPM_BUILD_ROOT%{l_prefix}/libexec/heartbeat/$prog
