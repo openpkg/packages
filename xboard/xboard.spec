@@ -96,7 +96,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -s -m 755 \
         xboard zic2xpm $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        xboard.info $RPM_BUILD_ROOT%{l_prefix}/info
+        xboard.info $RPM_BUILD_ROOT%{l_prefix}/info/
     %{l_shtool} install -c -m 644 \
         xboard.man $RPM_BUILD_ROOT%{l_prefix}/man/man6/xboard.6
     %{l_shtool} install -c -m 644 \

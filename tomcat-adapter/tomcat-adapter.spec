@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.2.4
-Release:      20030218
+Release:      20030408
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version}/src/jakarta-tomcat-%{version}-src.tar.gz
@@ -93,7 +93,7 @@ AutoReqProv:  no
     #   install DSO
     %{l_shtool} install -c -m 755 \
         src/native/apache1.3/mod_jk.so \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat-adapter
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat-adapter/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

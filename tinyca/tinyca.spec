@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      GPL
 Version:      0.4.4
-Release:      20030115
+Release:      20030408
 
 #   list of sources
 Source0:      http://tinyca.sm-zone.net/tinyca-%{version}.tar.gz
@@ -70,7 +70,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         templates/* $RPM_BUILD_ROOT%{l_prefix}/etc/%{name}/
     %{l_shtool} install -c -m 644 \
-        lib/*.pm $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}
+        lib/*.pm $RPM_BUILD_ROOT%{l_prefix}/libexec/%{name}/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

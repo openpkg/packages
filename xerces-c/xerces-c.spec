@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030218
+Release:      20030408
 
 #   package options
 %option       with_pth           no
@@ -174,7 +174,7 @@ AutoReqProv:  no
       for i in *; do
           if [ -f $i ]; then
               %{l_shtool} install -s -c -m 755 \
-                  $i $RPM_BUILD_ROOT%{l_prefix}/libexec/xerces-c
+                  $i $RPM_BUILD_ROOT%{l_prefix}/libexec/xerces-c/
           fi
       done
     ) || exit $?

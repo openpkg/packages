@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.1.2
-Release:      20030306
+Release:      20030408
 
 #   package options
 %option       with_xft    no
@@ -82,7 +82,7 @@ AutoReqProv:  no
     case "%{l_target}" in
         *-freebsd* ) oscomp="freebsd-g++"
                      %{l_shtool} subst \
-                         -e 's/defined(_POSIX_THREAD_SAFE_FUNCTIONS)/_POSIX_THREAD_SAFE_FUNCTIONS - 0 > 0/g' \
+                         -e 's/defined(_POSIX_THREAD_SAFE_FUNCTIONS)/_POSIX_THREAD_SAFE_FUNCTIONS - 0 >0/g' \
                          src/dialogs/qfiledialog.cpp src/kernel/qfont_x11.cpp \
                          src/tools/qdatetime.cpp src/tools/qdir_unix.cpp
                      ;;
@@ -173,7 +173,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         tools/designer/designer/images/* $RPM_BUILD_ROOT%{l_prefix}/share/qt/images/
     %{l_shtool} install -c -m 644 \
-        lib/*.a lib/*.prl $RPM_BUILD_ROOT%{l_prefix}/lib
+        lib/*.a lib/*.prl $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
         doc/man/man3/*.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
     %{l_shtool} install -c -m 644 \

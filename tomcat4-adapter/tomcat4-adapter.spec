@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      4.1.24
-Release:      20030322
+Release:      20030408
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat-4.0/release/v%{version}/src/jakarta-tomcat-connectors-%{version}-src.tar.gz
@@ -86,7 +86,7 @@ AutoReqProv:  no
     #   install DSO
     %{l_shtool} install -c -m 755 \
         webapp/build/mod_webapp.so \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat4-adapter
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat4-adapter/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
