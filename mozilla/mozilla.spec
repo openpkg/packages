@@ -29,15 +29,16 @@ Summary:      Graphical Web/Mail/News/Chat Frontend
 URL:          http://www.mozilla.org/
 Vendor:       Mozilla
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
 Version:      1.2
-Release:      20021128
+Release:      20021201
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
 Source1:      mozilla.sh
+Patch0:       mozilla.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,9 +55,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n mozilla
+    %patch -p0
 
 %build
-    LD_LIBRARY_PATH="%{l_prefix}/lib:/usr/lib:$LD_LIBRARY_PATH"; export LD_LIBRARY_PATH
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
@@ -68,40 +69,48 @@ AutoReqProv:  no
     LIBIDL_CONFIG="%{l_prefix}/bin/libIDL-config" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-jpeg=%{l_prefix} \
-        --with-png=%{l_prefix} \
-        --with-zlib=%{l_prefix} \
-        --enable-toolkit=gtk \
+        --libdir=%{l_prefix}/lib/mozilla \
+        --includedir=%{l_prefix}/include/mozilla \
         --with-x \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
-        --with-gtk \
+        --enable-toolkit-gtk \
+        --enable-default-toolkit=gtk \
         --with-gtk-prefix=%{l_prefix} \
         --with-glib-prefix=%{l_prefix} \
         --with-libIDL-prefix=%{l_prefix} \
-        --enable-shared \
-        --enable-double-buffer \
-        --enable-x11-shm \
+        --with-system-jpeg=%{l_prefix} \
+        --with-system-png=%{l_prefix} \
+        --with-system-zlib=%{l_prefix} \
+        --enable-jsd \
+        --enable-crypto \
+        --enable-xinerama \
+        --enable-strip \
+        --enable-chrome-format=jar \
+        --enable-static \
+        --disable-shared \
+        --disable-mailnews \
+        --disable-composer \
+        --disable-svg \
+        --disable-ldap \
+        --disable-freetype2 \
+        --disable-accessibility \
+        --disable-tests \
+        --disable-debug \
         --disable-dtd-debug \
+        --disable-pedantic \
+        --disable-auto-deps \
+        --disable-md \
         --disable-cpp-exceptions \
         --disable-cpp-rtti \
-        --disable-md \
-        --disable-pedantic \
+        --disable-optimize \
         --disable-xterm-updates \
-        --enable-editor \
-        --enable-mailnews \
-        --enable-crypto \
-        --disable-ldap \
-        --disable-debug \
-        --disable-tests \
         --with-pthreads
     %{l_make} %{l_mflags}
     ( cd dist/bin
       LD_LIBRARY_PATH=.; export LD_LIBRARY_PATH
       MOZILLA_FIVE_HOME=.; export MOZILLA_FIVE_HOME
       ./regxpcom
-      echo "skin,install,select,classic/1.0" >>chrome/installed-chrome.txt
-      echo "locale,install,select,en-US"     >>chrome/installed-chrome.txt
       ./regchrome
       touch chrome/user-skins.rdf chrome/user-locales.rdf
       find . -type d -depth -print | xargs rmdir >/dev/null 2>&1 || true
@@ -113,11 +122,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla
 	(cd dist/bin && %{l_tar} -chf - . ) |\
-	(cd $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla && %{l_tar} -xf -)
-    strip $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla/* >/dev/null 2>&1 || true
+	    (cd $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla && %{l_tar} -xf -)
     %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE mozilla.sh} \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/mozilla
+        %{SOURCE mozilla.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/mozilla
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
