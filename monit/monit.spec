@@ -79,12 +79,12 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0 -P 0
+    %patch -p0 -P 1
     %{l_shtool} subst %{l_value -s -a} \
         files.c monit.1
     %{l_shtool} subst \
         -e 's;piddir=;dummy=;g' \
         configure
-    %patch -p0 -P 1
 
 %build
     cppflags=""
