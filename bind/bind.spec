@@ -38,7 +38,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20040207
+Release:      20040217
 
 #   package options
 %option       with_dlz_mysql      no
@@ -135,6 +135,7 @@ Conflicts:    bind8, powerdns
         -e '/-lmysqlclient/s;-lz\([ "]\);\1;g' \
         -e '/-lmysqlclient/s;-lcrypt\([ "]\);\1;g' \
         -e '/-lmysqlclient/s;-lm\([ "]\);\1;g' \
+        -e 's;\(use_dlz_bdb/lib/lib..d.\)\.so;\1.a;g' \
         -e 's;\(-lpq\);\1 -lssl -lcrypto -lcrypt;g' \
         -e 's;\(\$use_dlz_postgres/include\);\1/postgresql;g' \
         configure
