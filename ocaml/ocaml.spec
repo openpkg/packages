@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 3.07
+%define       V_minor pl2
+
 #   package information
 Name:         ocaml
 Summary:      Objective Caml
@@ -32,11 +36,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      LGPL+QPL
-Version:      3.07
-Release:      20030929
+Version:      %{V_major}%{V_minor}
+Release:      20031217
 
 #   list of sources
-Source0:      http://caml.inria.fr/distrib/ocaml-%{version}/ocaml-%{version}.tar.gz
+Source0:      http://caml.inria.fr/distrib/ocaml-%{V_major}/ocaml-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,7 +56,7 @@ AutoReqProv:  no
     implementations of Caml.
 
 %prep
-    %setup -q
+    %setup -q -n ocaml-%{V_major}
 
 %build
     ./configure \
