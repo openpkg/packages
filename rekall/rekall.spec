@@ -26,8 +26,8 @@
 #   FIXME: rse: still doesn't link (feel free to fix ;-)
 
 #   package version
-%define       V_opkg 2.2.1
-%define       V_dist 2.2.1
+%define       V_opkg 2.2.3
+%define       V_dist 2.2.3
 
 #   package information
 Name:         rekall
@@ -40,7 +40,7 @@ Class:        JUNK
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20041002
+Release:      20041205
 
 #   package options
 %option       with_mysql  no
