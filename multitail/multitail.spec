@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      3.0.6
-Release:      20040207
+Version:      3.1.0
+Release:      20040217
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -66,7 +66,7 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    libs="-lncurses"
+    libs="-lncurses -lm"
     case "%{l_platform -t}" in
         *-freebsd* | *-linux* ) libs="$libs -lutil" ;;
     esac
