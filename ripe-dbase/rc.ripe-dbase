@@ -31,10 +31,7 @@
 %start -u @l_susr@
     rcService ripe_dbase enable yes || exit 0
     rcService ripe_dbase active yes && exit 0
-    @l_prefix@/bin/whoisd_start \
-        --config=${ripe_dbase_cfgfile} --pid-file=${ripe_dbase_pidfile} \
-        --basedir=${ripe_dbase_basedir} --crashes=${ripe_dbase_crashes} \
-        --notify=${ripe_dbase_notify} --library_path=${ripe_dbase_librarypath} &
+    nohup @l_prefix@/bin/whois_rip -p ${ripe_dbase_pidfile} -c ${ripe_dbase_cfgfile}
 
 %stop -u @l_susr@
     rcService ripe_dbase enable yes || exit 0
@@ -46,11 +43,6 @@
     rcService ripe_dbase enable yes || exit 0
     rcService ripe_dbase active no  && exit 0
     rc ripe-dbase stop start
-
-%reload -u @l_susr@
-    rcService ripe_dbase enable yes || exit 0
-    rcService ripe_dbase active no  && exit 0
-    ripe_dbase_signal HUP
 
 %daily -u @l_susr@
     rcService ripe_dbase enable yes || exit 0
