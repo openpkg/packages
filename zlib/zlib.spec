@@ -26,18 +26,18 @@
 #   package information
 Name:         zlib
 Summary:      Compression Library
-URL:          http://www.gzip.org/zlib/
+URL:          http://www.zlib.net/
 Vendor:       Jean-loup Gailly, Mark Adler
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        CORE
 Group:        Compression
 License:      BSD
-Version:      1.2.1
-Release:      20040825
+Version:      1.2.2
+Release:      20041206
 
 #   list of sources
-Source0:      http://www.gzip.org/zlib/zlib-%{version}.tar.gz
+Source0:      http://www.zlib.net/zlib-%{version}.tar.gz
 Patch0:       zlib.patch
 
 #   build information
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog zlib = {
         version   = %{version}
-        url       = http://www.gzip.org/zlib/
+        url       = http://www.zlib.net/
         regex     = zlib-(__VER__)\.tar\.gz
     }
 
