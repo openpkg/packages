@@ -1,0 +1,39 @@
+Index: src/ops.c
+--- src/ops.c.orig	2004-06-21 18:58:40.000000000 +0200
++++ src/ops.c	2005-02-16 22:44:19.257105775 +0100
+@@ -52,7 +52,7 @@
+ 
+ static  double precision_g     =  1e-8;
+ 
+-long roundl (double f) { return (long) floor(f + 0.5) ; }
++long my_roundl (double f) { return (long) floor(f + 0.5) ; }
+ 
+ #define I_BANG_1     "{any}"
+ #define J_BANG_1     "strip curlies, put any"
+@@ -2014,7 +2014,7 @@
+    ;  else
+       {  double eps = g - floor(g+0.5)
+       ;  if (eps * SIGN(eps) <= precision_g && g*SIGN(g) <= LONG_MAX)
+-         yamtxt = mcxTingInteger(NULL,  roundl(g))
++         yamtxt = mcxTingInteger(NULL,  my_roundl(g))
+       ;  else
+          yamtxt = mcxTingDouble(NULL, g, 10)
+    ;  }
+@@ -2097,7 +2097,7 @@
+    ;  eps = f3 - floor(f3+0.5)
+ 
+    ;  if (eps * SIGN(eps) <= precision_g && f3*SIGN(f3) <= LONG_MAX)
+-      f3txt = mcxTingInteger(NULL,  roundl(f3))
++      f3txt = mcxTingInteger(NULL,  my_roundl(f3))
+    ;  else
+       f3txt = mcxTingDouble(NULL, f3, 10)
+ 
+@@ -2187,7 +2187,7 @@
+    ;  else
+       {  double eps = fval - floor(fval+0.5)
+       ;  if (eps * SIGN(eps) <= precision_g && fval*SIGN(fval) <= LONG_MAX)
+-         valtxt = mcxTingInteger(NULL, roundl(fval))
++         valtxt = mcxTingInteger(NULL, my_roundl(fval))
+       ;  else
+          valtxt = mcxTingDouble(NULL, fval, 10)
+    ;  }
