@@ -33,13 +33,12 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Utility
 License:      GPL
-Version:      4.2.5
-Release:      20041205
+Version:      4.2.10
+Release:      20041206
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
 Source1:      rc.findutils
-Patch0:       findutils.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +53,6 @@ AutoReqProv:  no
 
 %track
     prog findutils = {
-        comment   = "rse: 4.2.6-4.2.9 requires getmntent(2) which is not available under FreeBSD"
         version   = %{version}
         url       = ftp://alpha.gnu.org/gnu/findutils/
         regex     = findutils-(__VER__)\.tar\.gz
@@ -65,7 +63,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;| sort ;| %{l_prefix}/bin/gsort -T `%{l_rc} --query findutils_tmpdir` ;g' \
         locate/updatedb.sh
-    %patch -p0
 
 %build
     CC="%{l_cc}"
