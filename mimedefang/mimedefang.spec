@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_mimedefang}
-Release:      20040527
+Release:      20040704
 
 #   package options
 %option       with_clamav    no
@@ -47,6 +47,7 @@ Release:      20040527
 Source0:      http://www.mimedefang.org/static/mimedefang-%{V_mimedefang}.tar.gz
 Source1:      http://www.mimedefang.org/static/MIME-tools-%{V_mime_tools}.tar.gz
 Source2:      rc.mimedefang
+Patch0:       mimedefang.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -82,6 +83,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %setup -q -T -D -a 1
+    %patch -p0
 
 %build
     #   configure program
