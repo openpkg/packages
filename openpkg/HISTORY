@@ -2,6 +2,7 @@
 2004
 ====
 
+20040218 upgraded to GNU shtool 2.0b1
 20040217 added -t|--tar option to *.sh scripts for convenient extracting embedded tarball
 20040217 provide <prefix>/bin/rpm2cpio for convenience reasons
 20040216 change filesystem layout for final OpenPKG 2.0 namespace clean layout
