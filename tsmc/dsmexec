@@ -3,7 +3,9 @@
 ##  TSM Run-Time Executable Wrapper Script
 ##
 
-prog="`echo $0 | sed -e 's;.*/\([^/]*\)$;\1;'`"
+
+prog="dsmc"
+
 prefix="@l_prefix@"
 
 if [ ! -f "$prefix/libexec/tsmc/$prog" ]; then
@@ -11,26 +13,17 @@ if [ ! -f "$prefix/libexec/tsmc/$prog" ]; then
     exit 1
 fi
 
-DSM_CONFIG="$prefix/libexec/tsmc/dsm.opt"
-export DSM_CONFIG
 
 DSM_DIR="$prefix/libexec/tsmc"
 export DSM_DIR
 
-LD_LIBRARY_PATH=""
-for dir in /lib /usr/lib /usr/ccs/lib; do
-    if [ -d $dir ]; then
-        if [ ".$LD_LIBRARY_PATH" = . ]; then
-            LD_LIBRARY_PATH="$dir"
-        else
-            LD_LIBRARY_PATH="$dir:${LD_LIBRARY_PATH}"
-        fi
-    fi
-done
-if [ -d "$prefix/libexec/tsmc/lib" ]; then
-    LD_LIBRARY_PATH="$prefix/libexec/tsmc/lib:${LD_LIBRARY_PATH}"
-fi
-export LD_LIBRARY_PATH
+
+DSM_CONFIG="$prefix/libexec/tsmc/dsm.opt"
+export DSM_CONFIG
+
+
+LANG="en_US"
+export LANG
 
 exec $prefix/libexec/tsmc/$prog "$@"
 

@@ -8,7 +8,7 @@ ServerName tsm.example.com
    TCPServerAddress    192.168.0.1
    TCPPort             1500
    TCPNoDelay          yes
-   PasswordAccess      prompt
+   PasswordAccess      generate
    NodeName            foo.example.com
 
    SchedLogName        @l_prefix@/var/tsmc/dsm.sched.log
@@ -17,11 +17,7 @@ ServerName tsm.example.com
    ErrorLogRetention   14 D
 
    SchedMode           prompted
-   ResourceUtilization 4
-   ChangingRetries     3
-   MaxCmdRetries       3
-   RetryPeriod         15
-   MemoryEff           yes
+   ResourceUtilization @resutil@
 
 *  VirtualMountPoint   @l_prefix@
 *  Domain              @l_prefix@
