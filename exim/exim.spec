@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.20
-Release:      20030708
+Release:      20030709
 
 #   package options
 %option       with_fsl  yes
@@ -76,29 +76,29 @@ Conflicts:    sendmail, postfix, ssmtp
 
 %build
     cp src/EDITME Local/Makefile
-    ( echo "CC=%{l_cc}"
-      echo "CFLAGS=%{l_cflags -O}"
-      echo "LDFLAGS=%{l_fsl_ldflags}"
-      echo "LIBS=%{l_fsl_libs}"
-      echo "EXIM_UID=%{l_muid}"
-      echo "EXIM_GID=%{l_mgid}"
-      echo "EXIM_USER=%{l_nusr}"
-      echo "EXIM_GROUP=%{l_ngrp}"
-      echo "LOG_FILE_PATH=%{l_prefix}/var/exim/log/%s.log"
-      echo "PID_FILE_PATH=%{l_prefix}/var/exim/run/%s.pid"
-      echo "SPOOL_DIRECTORY=%{l_prefix}/var/exim/spool"
-      echo "INFO_DIRECTORY=%{l_prefix}/info"
-      echo "SUPPORT_MOVE_FROZEN_MESSAGES=yes"
-      echo "SUPPORT_TLS=yes"
-      echo "TLS_INCLUDE=%{l_cppflags}"
-      echo "TLS_LIBS=%{l_ldflags} -lssl -lcrypto"
-      echo "TRANSPORT_LMTP=yes"
-      echo "INCLUDE=%{l_cppflags}"
-      echo "DBMLIB=%{l_ldflags} -ldb"
-      echo "USE_DB=yes"
-      echo "PERL_COMMAND=%{l_prefix}/bin/perl"
-      echo "CHOWN_COMMAND=true"
-      echo "NO_SYMLINK=yes"
+    ( echo 'CC=%{l_cc}'
+      echo 'CFLAGS=%{l_cflags -O}'
+      echo 'LDFLAGS=%{l_fsl_ldflags}'
+      echo 'LIBS+=%{l_fsl_libs}'
+      echo 'EXIM_UID=%{l_muid}'
+      echo 'EXIM_GID=%{l_mgid}'
+      echo 'EXIM_USER=%{l_nusr}'
+      echo 'EXIM_GROUP=%{l_ngrp}'
+      echo 'LOG_FILE_PATH=%{l_prefix}/var/exim/log/%s.log'
+      echo 'PID_FILE_PATH=%{l_prefix}/var/exim/run/%s.pid'
+      echo 'SPOOL_DIRECTORY=%{l_prefix}/var/exim/spool'
+      echo 'INFO_DIRECTORY=%{l_prefix}/info'
+      echo 'SUPPORT_MOVE_FROZEN_MESSAGES=yes'
+      echo 'SUPPORT_TLS=yes'
+      echo 'TLS_INCLUDE=%{l_cppflags}'
+      echo 'TLS_LIBS=%{l_ldflags} -lssl -lcrypto'
+      echo 'TRANSPORT_LMTP=yes'
+      echo 'INCLUDE=%{l_cppflags}'
+      echo 'DBMLIB=%{l_ldflags} -ldb'
+      echo 'USE_DB=yes'
+      echo 'PERL_COMMAND=%{l_prefix}/bin/perl'
+      echo 'CHOWN_COMMAND=true'
+      echo 'NO_SYMLINK=yes'
     ) >>Local/Makefile
     %{l_shtool} subst \
         -e 's;^\(BIN_DIRECTORY=\).*;\1%{l_prefix}/bin;' \
