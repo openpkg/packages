@@ -29,7 +29,7 @@
 %define       V_html_simpleparse        0.12
 %define       V_html_table              2.02
 %define       V_html_tagreader          1.08
-%define       V_html_tagset             3.03
+%define       V_html_tagset             3.04
 %define       V_html_tree               3.18
 %define       V_html_template           2.7
 %define       V_html_template_extension 0.24
@@ -80,7 +80,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041229
+Release:      20041230
 
 #   package options
 %option       with_libxml            no
