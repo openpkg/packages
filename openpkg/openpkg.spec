@@ -861,6 +861,7 @@ Provides:     openpkg = 1.3.1-1.3.1
           -e "s:@l_cppflags@:$l_cppflags:g" \
           -e "s:@l_ldflags@:$l_ldflags:g" \
           -e "s:@l_libs@:$l_libs:g" \
+          -e "s:@l_version@:%{V_rpm}:g" \
           <`SOURCE rpm-config.sh` \
           >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/rpm-config
     ) || exit $?

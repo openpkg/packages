@@ -2,6 +2,7 @@
 2004
 ====
 
+20040220 fix "openpkg rpm-config --version" output
 20040220 cleanup displayed messages and do not display error message on failed commands
 20040218 upgraded to GNU shtool 2.0b1
 20040217 added -t|--tar option to *.sh scripts for convenient extracting embedded tarball
