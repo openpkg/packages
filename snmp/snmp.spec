@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD
-Version:      5.0.3
-Release:      20020821
+Version:      5.0.4
+Release:      20020919
 
 #   list of sources
 Source0:      http://telia.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
