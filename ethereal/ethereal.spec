@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.10.6
-Release:      20041007
+Release:      20041008
 
 #   package options
 %option       with_zlib    yes
@@ -93,6 +93,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst -e 's;LIBS="-lcrypto";LIBS="-lcrypto -lsocket -lnsl";' configure
 
 %build
     CC="%{l_cc}" \
