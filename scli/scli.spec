@@ -30,7 +30,7 @@ URL:          http://www.ibr.cs.tu-bs.de/projects/scli/
 Vendor:       TU Braunschweig
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        Misc
+Group:        Network
 License:      GPL
 Version:      0.2.12
 Release:      20020904
