@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
 Version:      3.22
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.procmail.org/pub/procmail/procmail-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      procmailrc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 
@@ -107,7 +107,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%attr(6755,root,mail)       %{l_prefix}/bin/procmail' \
-        '%attr(2755,%{l_fsgrp},mail) %{l_prefix}/bin/lockfile' \
+        '%attr(2755,%{l_mgrp},mail) %{l_prefix}/bin/lockfile' \
 
 %files -f files
 

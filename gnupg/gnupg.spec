@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      GPL
 Version:      1.0.6
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/pub/gcrypt/gnupg/gnupg-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       gnupg-%{version}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, make
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 Provides:     openpgp
@@ -78,7 +78,7 @@ Provides:     openpgp
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,root,%{l_fsgrp}) %{l_prefix}/bin/gpg'
+        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/gpg'
 
 %files -f files
 

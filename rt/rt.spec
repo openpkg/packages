@@ -36,7 +36,7 @@ Distribution: OpenPKG [BRK]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20020109
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.fsck.com/pub/rt/release/rt-%{V_real}.tar.gz
@@ -44,8 +44,8 @@ Source0:      http://www.fsck.com/pub/rt/release/rt-%{V_real}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227, perl, mysql, apache
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206, perl, mysql, apache
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,10 +62,10 @@ AutoReqProv:  no
 %build
     %{l_rpmtool} subst \
         's;^\(PERL *= *\).*;\1%{l_prefix}/bin/perl;g' \
-        's;^\(BIN_OWNER *= *\).*;\1%{l_fsusr};g' \
-        's;^\(RTGROUP *= *\).*;\1%{l_fsgrp};g' \
-        's;^\(LIBS_OWNER *= *\).*;\1%{l_fsusr};g' \
-        's;^\(LIBS_GROUP *= *\).*;\1%{l_fsgrp};g' \
+        's;^\(BIN_OWNER *= *\).*;\1%{l_musr};g' \
+        's;^\(RTGROUP *= *\).*;\1%{l_mgrp};g' \
+        's;^\(LIBS_OWNER *= *\).*;\1%{l_musr};g' \
+        's;^\(LIBS_GROUP *= *\).*;\1%{l_mgrp};g' \
         's;^\(RT_PATH *= *\).*;\1%{l_prefix}/share/rt;g' \
         's;^\(RT_LIB_PATH *= *\).*;\1%{l_prefix}/share/rt;g' \
         's;^\(RT_ETC_PATH *= *\).*;\1%{l_prefix}/etc/rt;g' \
@@ -88,8 +88,8 @@ AutoReqProv:  no
         's;^\(DB_DATABASE *= *\).*;\1RT;g' \
         's;^\(DB_RT_USER *= *\).*;\1RT;g' \
         's;^\(DB_RT_PASS *= *\).*;\1XXX;g' \
-        's;^\(WEB_USER *= *\).*;\1%{l_npusr};g' \
-        's;^\(WEB_GROUP *= *\).*;\1%{l_npgrp};g' \
+        's;^\(WEB_USER *= *\).*;\1%{l_nusr};g' \
+        's;^\(WEB_GROUP *= *\).*;\1%{l_ngrp};g' \
         's;chown;true;g' \
         's;chgrp;true;g' \
         's;mkdir -p;%{l_shtool} mkdir -p;g' \

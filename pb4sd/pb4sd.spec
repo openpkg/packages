@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      PD
 Version:      1.2
-Release:      20020102
+Release:      20020206
 
 #   list of sources
 Source0:      pb4sd
@@ -42,8 +42,8 @@ Source1:      rc.pb4sd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, perl, perl-db
-PreReq:       OpenPKG, openpkg >= 20011227, perl, perl-db, POP
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-db
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-db, POP
 AutoReq:      no
 AutoReqProv:  no
 

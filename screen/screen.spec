@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Terminal
 License:      GPL
 Version:      3.9.10
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 
@@ -81,7 +81,7 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,root,%{l_fsgrp}) %{l_prefix}/bin/screen' \
+        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/screen' \
         '%config %{l_prefix}/etc/screen/screenrc'
 
 %files -f files

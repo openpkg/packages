@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      BSD
 Version:      %{V_sendmail}
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{V_sendmail}.tar.gz
@@ -50,8 +50,8 @@ Patch1:       sendmail.%{V_sendmail}.patch.autonomous
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  openpkg >= 20011126.0, m4, make, db, openssl, sfio, patch
-PreReq:       openpkg >= 20011126.0, m4, make, perl, procmail
+BuildPreReq:  openpkg >= 20020206.0, m4, make, db, openssl, sfio, patch
+PreReq:       openpkg >= 20020206.0, m4, make, perl, procmail
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
@@ -107,12 +107,12 @@ Provides:     MTA
 
       #   configure Sendmail
       (   echo "define(\`confMAPDEF', \`-DMAP_REGEX')dnl"
-          echo "define(\`confSBINOWN', \`%{l_fsusr}')dnl"
-          echo "define(\`confSBINGRP', \`%{l_fsgrp}')dnl"
-          echo "define(\`confUBINOWN', \`%{l_fsusr}')dnl"
-          echo "define(\`confUBINGRP', \`%{l_fsgrp}')dnl"
-          echo "define(\`confMANOWN', \`%{l_fsusr}')dnl"
-          echo "define(\`confMANGRP', \`%{l_fsgrp}')dnl"
+          echo "define(\`confSBINOWN', \`%{l_musr}')dnl"
+          echo "define(\`confSBINGRP', \`%{l_mgrp}')dnl"
+          echo "define(\`confUBINOWN', \`%{l_musr}')dnl"
+          echo "define(\`confUBINGRP', \`%{l_mgrp}')dnl"
+          echo "define(\`confMANOWN', \`%{l_musr}')dnl"
+          echo "define(\`confMANGRP', \`%{l_mgrp}')dnl"
           echo "define(\`confEBINDIR', \`%{l_prefix}/libexec/sendmail')dnl"
           echo "define(\`confHFDIR', \`%{l_prefix}/etc/sendmail')dnl"
           echo "define(\`confHFFILE', \`sendmail.help')dnl"
@@ -219,8 +219,8 @@ Provides:     MTA
       esac
       %{l_shtool} install -c -m 644 \
           -e 's;@l_prefix@;%{l_prefix};g' \
-          -e 's;@l_fsusr@;%{l_fsusr};g' \
-          -e 's;@l_fsgrp@;%{l_fsgrp};g' \
+          -e 's;@l_musr@;%{l_musr};g' \
+          -e 's;@l_mgrp@;%{l_mgrp};g' \
           -e "s;@l_hostname@;${l_hostname};g" \
           -e "s;@l_domainname@;${l_domainname};g" \
           -e "s;@l_ostype@;${l_ostype};g" \
@@ -231,8 +231,8 @@ Provides:     MTA
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_fsusr@;%{l_fsusr};g' \
-        -e 's;@l_fsgrp@;%{l_fsgrp};g' \
+        -e 's;@l_musr@;%{l_musr};g' \
+        -e 's;@l_mgrp@;%{l_mgrp};g' \
         %{SOURCE rc.sendmail} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   create important files which have to be present from the beginning
@@ -251,18 +251,18 @@ Provides:     MTA
     #   determine file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,root,%{l_fsgrp})        %{l_prefix}/sbin/sendmail' \
-        '%attr(4755,root,%{l_fsgrp})        %{l_prefix}/bin/hoststat' \
-        '%attr(4755,root,%{l_fsgrp})        %{l_prefix}/bin/mailq' \
-        '%attr(4755,root,%{l_fsgrp})        %{l_prefix}/bin/newaliases' \
-        '%attr(4755,root,%{l_fsgrp})        %{l_prefix}/bin/purgestat' \
+        '%attr(4755,root,%{l_mgrp})        %{l_prefix}/sbin/sendmail' \
+        '%attr(4755,root,%{l_mgrp})        %{l_prefix}/bin/hoststat' \
+        '%attr(4755,root,%{l_mgrp})        %{l_prefix}/bin/mailq' \
+        '%attr(4755,root,%{l_mgrp})        %{l_prefix}/bin/newaliases' \
+        '%attr(4755,root,%{l_mgrp})        %{l_prefix}/bin/purgestat' \
         '%config                            %{l_prefix}/etc/sendmail/*' \
-        '%config %attr(644,root,%{l_fsgrp}) %{l_prefix}/etc/sendmail/ca.crt' \
-        '%config %attr(644,root,%{l_fsgrp}) %{l_prefix}/etc/sendmail/sendmail.crt' \
-        '%config %attr(600,root,%{l_fsgrp}) %{l_prefix}/etc/sendmail/sendmail.key' \
-        '%attr(700,root,%{l_fsgrp})         %{l_prefix}/var/sendmail/mqueue' \
-        '%attr(644,root,%{l_fsgrp})         %{l_prefix}/var/sendmail/sendmail.log' \
-        '%attr(644,root,%{l_fsgrp})         %{l_prefix}/var/sendmail/sendmail.*.pid'
+        '%config %attr(644,root,%{l_mgrp}) %{l_prefix}/etc/sendmail/ca.crt' \
+        '%config %attr(644,root,%{l_mgrp}) %{l_prefix}/etc/sendmail/sendmail.crt' \
+        '%config %attr(600,root,%{l_mgrp}) %{l_prefix}/etc/sendmail/sendmail.key' \
+        '%attr(700,root,%{l_mgrp})         %{l_prefix}/var/sendmail/mqueue' \
+        '%attr(644,root,%{l_mgrp})         %{l_prefix}/var/sendmail/sendmail.log' \
+        '%attr(644,root,%{l_mgrp})         %{l_prefix}/var/sendmail/sendmail.*.pid'
 
 %files -f files
 

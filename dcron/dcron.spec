@@ -33,7 +33,7 @@ Distribution: OpenPKG [BRK]
 Group:        System
 License:      GPL
 Version:      2.3.3
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/system/daemons/cron/dcron-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       dcron-%{version}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227, MTA, vim
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206, MTA, vim
 AutoReq:      no
 AutoReqProv:  no
 
@@ -85,7 +85,7 @@ AutoReqProv:  no
         %{SOURCE rc.dcron} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,root,%{l_fsgrp}) %{l_prefix}/bin/crontab'
+        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/crontab'
 
 
 %files -f files

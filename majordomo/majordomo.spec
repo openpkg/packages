@@ -33,7 +33,7 @@ Distribution: OpenPKG [BRK]
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{versio
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20011227, perl, bash
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20020206, perl, bash
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,8 +57,8 @@ AutoReqProv:  no
         's;^\(PERL =\).*;\1 %{l_prefix}/bin/perl;' \
         's;^\(CC =\).*;\1 %{l_prefix}/bin/gcc;' \
         's;^\(W_HOME =\).*;\1 %{l_prefix};' \
-        's;^\(W_USER =\).*;\1 %{l_fsuid};' \
-        's;^\(W_GROUP =\).*;\1 %{l_fsgid};' \
+        's;^\(W_USER =\).*;\1 %{l_muid};' \
+        's;^\(W_GROUP =\).*;\1 %{l_mgid};' \
         's;^\(W_SHELL =\).*;\1 %{l_prefix}/bin/bash;' \
         's;^\(TMPDIR =\).*;\1 %{l_prefix}/var/majordomo/tmp;' \
         -- Makefile

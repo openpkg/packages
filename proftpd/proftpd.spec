@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        FTP
 License:      GPL
 Version:      1.2.4
-Release:      20011222
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.proftpd.net/distrib/proftpd-%{version}.tar.bz2
@@ -46,8 +46,8 @@ Patch0:       proftpd-%{version}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, make
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 
@@ -122,8 +122,8 @@ AutoReqProv:  no
     #   extended installation with own stuff
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_npusr@;%{l_npusr};g' \
-        -e 's;@l_npgrp@;%{l_npgrp};g' \
+        -e 's;@l_nusr@;%{l_nusr};g' \
+        -e 's;@l_ngrp@;%{l_ngrp};g' \
         %{SOURCE proftpd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/proftpd/
     %{l_shtool} install -c -m 644 \
         %{SOURCE proftpd.msg.goaway} \

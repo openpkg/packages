@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
 Version:      1.6.5p1
-Release:      20020117
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, MTA
-PreReq:       OpenPKG, openpkg >= 20011227, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20020206, MTA
+PreReq:       OpenPKG, openpkg >= 20020206, MTA
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,7 +64,7 @@ AutoReqProv:  no
         --with-logging=file \
         --with-sudoers-mode=0400 \
         --with-sudoers-uid=0 \
-        --with-sudoers-gid=%{l_fsuid} \
+        --with-sudoers-gid=%{l_muid} \
         --with-sendmail=%{l_prefix}/sbin/sendmail \
         --with-ignore-dot \
         --with-pam \
@@ -93,9 +93,9 @@ AutoReqProv:  no
         sudoers_gid=`%{l_shtool} echo -e %u`
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4111,root,%{l_fsgrp}) %{l_prefix}/bin/sudo' \
-        '%attr(0111,root,%{l_fsgrp}) %{l_prefix}/sbin/visudo' \
-        '%config %attr(0400,root,%{l_fsgrp}) %{l_prefix}/etc/sudo/sudoers'
+        '%attr(4111,root,%{l_mgrp}) %{l_prefix}/bin/sudo' \
+        '%attr(0111,root,%{l_mgrp}) %{l_prefix}/sbin/visudo' \
+        '%config %attr(0400,root,%{l_mgrp}) %{l_prefix}/etc/sudo/sudoers'
 
 %files -f files
 

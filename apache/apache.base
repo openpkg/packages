@@ -13,8 +13,8 @@ ServerRoot             @l_prefix@
 ServerAdmin            root@@l_hostname@.@l_domainname@
 ServerName             @l_hostname@.@l_domainname@
 ServerTokens           Prod
-User                   @l_npusr@
-Group                  @l_npgrp@
+User                   @l_nusr@
+Group                  @l_ngrp@
 Port                   80
 
 #   runtime files

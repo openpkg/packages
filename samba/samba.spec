@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.3
-Release:      20020203
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.samba.org/pub/samba/samba-%{version}.tar.gz
@@ -44,8 +44,8 @@ Source3:      rc.samba
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, openssl
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 
@@ -124,8 +124,8 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/samba/*' \
-        '%attr(1777,%{l_fsusr},%{l_fsgrp}) %{l_prefix}/var/samba/spool' \
-        '%attr(1777,%{l_fsusr},%{l_fsgrp}) %{l_prefix}/var/samba/profiles'
+        '%attr(1777,%{l_musr},%{l_mgrp}) %{l_prefix}/var/samba/spool' \
+        '%attr(1777,%{l_musr},%{l_mgrp}) %{l_prefix}/var/samba/profiles'
 
 %files -f files
 

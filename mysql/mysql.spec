@@ -37,7 +37,7 @@ Distribution: OpenPKG [REL]
 Group:        Database
 License:      GPL
 Version:      3.23.47
-Release:      20020118
+Release:      20020206
 
 #   list of sources
 Source0:      http://download.sourceforge.net/mysql/mysql-%{version}.tar.gz
@@ -47,8 +47,8 @@ Source2:      rc.mysql
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, gcc
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 
@@ -82,7 +82,7 @@ AutoReqProv:  no
         --sysconfdir=%{l_prefix}/etc/mysql \
         --localstatedir=%{l_prefix}/var/mysql \
         --with-unix-socket-path=%{l_prefix}/var/mysql/mysql.sock \
-        --with-mysqld-user=%{l_fsusr} \
+        --with-mysqld-user=%{l_musr} \
         --enable-thread-safe-client \
 %if "%{berkeleydb}" == "yes"
         --with-berkeley-db \
@@ -125,7 +125,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_fsusr@;%{l_fsusr};g' \
+        -e 's;@l_musr@;%{l_musr};g' \
         %{SOURCE my.cnf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mysql/
 
@@ -149,5 +149,5 @@ AutoReqProv:  no
 
 %post
     $RPM_INSTALL_PREFIX/bin/mysql_install_db
-    chown -R %{l_fsusr}:%{l_fsgrp} $RPM_INSTALL_PREFIX/var/mysql/
+    chown -R %{l_musr}:%{l_mgrp} $RPM_INSTALL_PREFIX/var/mysql/
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
 Version:      1.6.2.2
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/jitterbug/ossp-jitterbug-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      config.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, zlib
-PreReq:       OpenPKG, openpkg >= 20011227, MTA, apache, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20020206, zlib
+PreReq:       OpenPKG, openpkg >= 20020206, MTA, apache, gzip
 AutoReq:      no
 AutoReqProv:  no
 
@@ -79,14 +79,14 @@ AutoReqProv:  no
           "s;@l_hostname@;$l_hostname;g" \
           "s;@l_domainname@;$l_domainname;g" \
           's;@l_prefix@;%{l_prefix};g' \
-          's;@l_fsusr@;%{l_fsusr};g' \
-          's;@l_fsuid@;%{l_fsuid};g' \
-          's;@l_fsgrp@;%{l_fsgrp};g' \
-          's;@l_fsgid@;%{l_fsgid};g' \
-          's;@l_npusr@;%{l_npusr};g' \
-          's;@l_npuid@;%{l_npuid};g' \
-          's;@l_npgrp@;%{l_npgrp};g' \
-          's;@l_npgid@;%{l_npgid};g' \
+          's;@l_musr@;%{l_musr};g' \
+          's;@l_muid@;%{l_muid};g' \
+          's;@l_mgrp@;%{l_mgrp};g' \
+          's;@l_mgid@;%{l_mgid};g' \
+          's;@l_nusr@;%{l_nusr};g' \
+          's;@l_nuid@;%{l_nuid};g' \
+          's;@l_ngrp@;%{l_ngrp};g' \
+          's;@l_ngid@;%{l_ngid};g' \
           -- `find . -type f -print`
       rm -rf */*.orig */.[a-z]*.orig >/dev/null 2>&1 || true
       %{l_shtool} mkdir -f -p -m 755 \
@@ -100,7 +100,7 @@ AutoReqProv:  no
     )
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(04755,root,%{l_fsgrp}) %{l_prefix}/bin/jitterbug-*'
+        '%attr(04755,root,%{l_mgrp}) %{l_prefix}/bin/jitterbug-*'
 
 %files -f files
 

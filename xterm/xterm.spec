@@ -37,7 +37,7 @@ Distribution: OpenPKG [EXP]
 Group:        X11
 License:      X11
 Version:      %{V_whole}
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://dickey.his.com/xterm/xterm-%{V_xterm}.tgz
@@ -46,8 +46,8 @@ Source1:      http://prdownloads.sourceforge.net/clts/xtermset-%{V_xtermset}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 
@@ -93,7 +93,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/aclocal
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,root,%{l_fsgrp}) %{l_prefix}/bin/xterm'
+        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/xterm'
 
 %files -f files
 

@@ -7,15 +7,15 @@
     inn_enable="yes"
     inn_nntpsend_enable="no"
 
-%start -p 200 -u @l_fsusr@
+%start -p 200 -u @l_musr@
     opServiceEnabled inn || exit 0
     @l_prefix@/libexec/inn/rc.news
 
-%stop -p 200 -u @l_fsusr@
+%stop -p 200 -u @l_musr@
     opServiceEnabled inn || exit 0
     @l_prefix@/libexec/inn/rc.news stop
 
-%restart -u @l_fsusr@
+%restart -u @l_musr@
     opServiceEnabled inn || exit 0
     @l_prefix@/libexec/inn/rc.news stop
     sleep 2
@@ -25,7 +25,7 @@
     opServiceEnabled inn || exit 0
     @l_prefix@/bin/ctlinnd reload all rc.inn:reload
 
-%daily -u @l_fsusr@
+%daily -u @l_musr@
     opServiceEnabled inn || exit 0
     @l_prefix@/libexec/inn/news.daily expireover lowmark delayrm
 

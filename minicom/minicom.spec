@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Communication
 License:      BSD
 Version:      1.83.1
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.clinet.fi/~walker/minicom-%{version}.src.tar.gz
@@ -41,8 +41,8 @@ Patch0:       minicom-%{version}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, gettext, lrzsz, make
-PreReq:       OpenPKG, openpkg >= 20011227, lrzsz
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gettext, lrzsz, make
+PreReq:       OpenPKG, openpkg >= 20020206, lrzsz
 AutoReq:      no
 AutoReqProv:  no
 
@@ -93,7 +93,7 @@ AutoReqProv:  no
         tables/* $RPM_BUILD_ROOT%{l_prefix}/share/minicom/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,root,%{l_fsgrp}) %{l_prefix}/bin/minicom'
+        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/minicom'
 
 %files -f files
 

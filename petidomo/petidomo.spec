@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
 Version:      4.0b1
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/petidomo/petidomo-%{version}.tar.gz
@@ -43,8 +43,8 @@ Source2:      ftp://ftp.openpkg.org/DST/petidomo/fakesyslog.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, bison, flex
-PreReq:       OpenPKG, openpkg >= 20011227, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20020206, bison, flex
+PreReq:       OpenPKG, openpkg >= 20020206, MTA
 AutoReq:      no
 AutoReqProv:  no
 
@@ -103,7 +103,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/petidomo/*' \
-        '%attr(6755,%{l_fsusr},%{l_fsgrp}) %{l_prefix}/bin/petidomo'
+        '%attr(6755,%{l_musr},%{l_mgrp}) %{l_prefix}/bin/petidomo'
 
 %files -f files
 

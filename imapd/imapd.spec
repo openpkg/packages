@@ -41,8 +41,8 @@ Patch0:       imapd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, sasl, db, openssl, make
-PreReq:       OpenPKG, openpkg >= 20011227, sasl, db, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, sasl, db, openssl, make
+PreReq:       OpenPKG, openpkg >= 20020206, sasl, db, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -76,8 +76,8 @@ AutoReqProv:  no
         --without-perl \
         --disable-sieve \
         --with-cyrus-prefix=%{l_prefix} \
-        --with-cyrus-user=%{l_fsusr} \
-        --with-cyrus-group=%{l_fsgrp}
+        --with-cyrus-user=%{l_musr} \
+        --with-cyrus-group=%{l_mgrp}
     %{l_make} %{l_mflags}
 
 %install

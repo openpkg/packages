@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Filesystem
 License:      BSD
 Version:      4.58
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://vic.cc.purdue.edu/pub/tools/unix/lsof/lsof_%{version}_W.tar.gz
@@ -42,8 +42,8 @@ Source1:      ftp://ftp.openpkg.org/DST/lsof/lsof.sparc64-solaris2.8.bin
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 
@@ -94,7 +94,7 @@ AutoReqProv:  no
     esac
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        "%attr(2755,%{l_fsusr},$setgid) %{l_prefix}/bin/lsof"
+        "%attr(2755,%{l_musr},$setgid) %{l_prefix}/bin/lsof"
 
 %files -f files
 

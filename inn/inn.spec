@@ -41,7 +41,7 @@ Version:      %{V_release}
 %else
 Version:      %{V_release}.%{V_stable}
 %endif
-Release:      20020203
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/DST/inn/fakesyslog.tar.gz
@@ -52,8 +52,8 @@ Source3:      rc.inn
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020203, make, perl, db, openssl, bison, flex
-PreReq:       OpenPKG, openpkg >= 20020203, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, perl, db, openssl, bison, flex
+PreReq:       OpenPKG, openpkg >= 20020206, perl, MTA
 AutoReq:      no
 AutoReqProv:  no
 
@@ -118,9 +118,9 @@ AutoReqProv:  no
         --with-tmp-path=%{l_prefix}/var/inn/tmp \
         --with-openssl=%{l_prefix} \
         --with-berkeleydb=%{l_prefix} \
-        --with-news-user=%{l_fsusr} \
-        --with-news-group=%{l_fsusr} \
-        --with-news-master=%{l_fsusr} \
+        --with-news-user=%{l_musr} \
+        --with-news-group=%{l_musr} \
+        --with-news-master=%{l_musr} \
         --with-sendmail=%{l_prefix}/sbin/sendmail \
         --enable-uucp-rnews \
         --with-perl
@@ -213,8 +213,8 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_fsusr@;%{l_fsusr};g' \
-        -e 's;@l_fsgrp@;%{l_fsgrp};g' \
+        -e 's;@l_musr@;%{l_musr};g' \
+        -e 's;@l_mgrp@;%{l_mgrp};g' \
         %{SOURCE rc.inn} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
@@ -226,9 +226,9 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -o../files -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/inn/*' \
-        '%attr(4550,root,%{l_fsgrp}) %{l_prefix}/bin/rnews' \
-        '%attr(4755,root,%{l_fsgrp}) %{l_prefix}/libexec/inn/inndstart' \
-        '%attr(4755,root,%{l_fsgrp}) %{l_prefix}/libexec/inn/startinnfeed' \
+        '%attr(4550,root,%{l_mgrp}) %{l_prefix}/bin/rnews' \
+        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/libexec/inn/inndstart' \
+        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/libexec/inn/startinnfeed' \
         '%config %{l_prefix}/var/inn/db/*'
 
 %files -f files

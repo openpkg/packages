@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
 Version:      3.34
-Release:      20011221
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim3/exim-%{version}.tar.bz2
@@ -43,8 +43,8 @@ Source2:      rc.exim
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, perl, gzip, openssl, db, tar
-PreReq:       OpenPKG, openpkg >= 20011227, perl, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gzip, openssl, db, tar
+PreReq:       OpenPKG, openpkg >= 20020206, perl, gzip
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
@@ -68,8 +68,8 @@ Provides:     MTA
     cp src/EDITME Local/Makefile
     ( echo "CC=%{l_cc}"
       echo "CFLAGS=%{l_cflags -O}"
-      echo "EXIM_UID=%{l_fsuid}"
-      echo "EXIM_GID=%{l_fsgid}"
+      echo "EXIM_UID=%{l_muid}"
+      echo "EXIM_GID=%{l_mgid}"
       echo "LOG_FILE_PATH=%{l_prefix}/var/exim/log/%s.log"
       echo "PID_FILE_PATH=%{l_prefix}/var/exim/run/%s.pid"
       echo "SPOOL_DIRECTORY=%{l_prefix}/var/exim/spool"
@@ -145,7 +145,7 @@ Provides:     MTA
         %{SOURCE rc.exim} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
          %{l_files_std} \
-         '%attr(4755,root,%{l_fsgrp}) %{l_prefix}/bin/exim'
+         '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/exim'
 
 %files -f files
 

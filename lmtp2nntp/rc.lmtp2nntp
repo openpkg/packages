@@ -33,7 +33,7 @@
 %common
     #   private (not-adjustable) options
     lmtp2nntp_run_cmd="@l_prefix@/sbin/lmtp2nntp"
-    lmtp2nntp_run_uid="@l_fsusr@"
+    lmtp2nntp_run_uid="@l_musr@"
     lmtp2nntp_log_file="@l_prefix@/var/lmtp2nntp/lmtp2nntp.log"
     lmtp2nntp_pid_file="@l_prefix@/var/lmtp2nntp/lmtp2nntp.pid"
 
@@ -93,7 +93,7 @@
     lmtp2nntp_log_epilog="echo 'epilog' >$hintfile; $lmtp2nntp_log_epilog"
     shtool rotate -f \
         -n ${lmtp2nntp_log_numfiles} -s ${lmtp2nntp_log_minsize} -d \
-        -z ${lmtp2nntp_log_complevel} -o @l_fsusr@ -o @l_fsgrp@ -m 644 \
+        -z ${lmtp2nntp_log_complevel} -o @l_musr@ -o @l_mgrp@ -m 644 \
         -P "$lmtp2nntp_log_prolog" -E "$lmtp2nntp_log_epilog" \
         $lmtp2nntp_logfile
     if [ ".`cat $hintfile`" = ".epilog" ]; then

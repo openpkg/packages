@@ -82,7 +82,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD-style
 Version:      %{V_apache}
-Release:      20020201
+Release:      20020206
 
 #   list of sources
 Source0:      http://httpd.apache.org/dist/httpd/apache_%{V_apache}.tar.gz
@@ -136,8 +136,8 @@ Source23:     rc.apache
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  openpkg >= 20011126.0
-PreReq:       openpkg >= 20011126.0
+BuildPreReq:  openpkg >= 20020206.0
+PreReq:       openpkg >= 20020206.0
 %if "%{mod_ssl}" == "yes"
 BuildPreReq:  openssl, mm
 %endif
@@ -470,7 +470,7 @@ AutoReqProv:  no
           --datadir=%{l_prefix}/share/apache \
           --localstatedir=%{l_prefix}/var/apache \
           --enable-suexec \
-          --suexec-caller=%{l_fsusr} \
+          --suexec-caller=%{l_musr} \
           --suexec-userdir=.www \
           --enable-module=most \
           --with-perl=%{l_prefix}/bin/perl \
@@ -548,8 +548,8 @@ AutoReqProv:  no
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e "s;@l_hostname@;$l_hostname;g" \
         -e "s;@l_domainname@;$l_domainname;g" \
-        -e 's;@l_npusr@;%{l_npusr};g' \
-        -e 's;@l_npgrp@;%{l_npgrp};g' \
+        -e 's;@l_nusr@;%{l_nusr};g' \
+        -e 's;@l_ngrp@;%{l_ngrp};g' \
         %{SOURCE apache.base} \
         %{SOURCE apache.conf} \
         %{SOURCE apache.vhost} \
@@ -559,7 +559,7 @@ AutoReqProv:  no
 
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g'    \
-        -e 's;@l_fsusr@;%{l_fsusr};g' -e 's;@l_fsgrp@;%{l_fsgrp};g'  \
+        -e 's;@l_musr@;%{l_musr};g' -e 's;@l_mgrp@;%{l_mgrp};g'  \
         %{SOURCE rc.apache} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/*  2> /dev/null || true
@@ -567,9 +567,9 @@ AutoReqProv:  no
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,root,%{l_fsgrp}) %{l_prefix}/sbin/suexec' \
+        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/sbin/suexec' \
         '%config %{l_prefix}/etc/apache/*' \
-        '%config %attr(444,%{l_fsusr},%{l_fsgrp}) %{l_prefix}/etc/apache/apache.base'
+        '%config %attr(444,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/apache/apache.base'
 
 %files -f files
 

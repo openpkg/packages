@@ -36,7 +36,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      GPL
 Version:      %{V_short}
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      http://www.squid-cache.org/Versions/v2/2.4/squid-%{V_long}-src.tar.gz
@@ -46,8 +46,8 @@ Patch0:       squid-%{V_long}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 
@@ -104,9 +104,9 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/squid/logs
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/squid/cache
     %{l_rpmtool} subst \
-        's;^# \(cache_mgr\).*;\1 %{l_fsusr};' \
-        's;^# \(cache_effective_user\).*;\1 %{l_fsusr};' \
-        's;^# \(cache_effective_group\).*;\1 %{l_fsgrp};' \
+        's;^# \(cache_mgr\).*;\1 %{l_musr};' \
+        's;^# \(cache_effective_user\).*;\1 %{l_musr};' \
+        's;^# \(cache_effective_group\).*;\1 %{l_mgrp};' \
         -- $RPM_BUILD_ROOT%{l_prefix}/etc/squid/squid.conf
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/squid/squid.conf.orig
 

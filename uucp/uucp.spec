@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Communication
 License:      GPL
 Version:      1.06.1
-Release:      20011201
+Release:      20020206
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
@@ -45,8 +45,8 @@ Patch0:       uucp-%{version}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227
-PreReq:       OpenPKG, openpkg >= 20011227
+BuildPreReq:  OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,7 +65,7 @@ AutoReqProv:  no
     ( cd uucp-%{version}
       %{l_rpmtool} subst \
           's;chown;true;g' \
-          's;owner = uucp;owner = %{l_fsusr};' \
+          's;owner = uucp;owner = %{l_musr};' \
           's;\(sbindir = $(exec_prefix)\)/lib/uucp;\1/sbin;' \
           's;/conf/uucp;/etc/uucp;' \
           -- Makefile.in

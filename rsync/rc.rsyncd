@@ -36,7 +36,7 @@
     if opServiceEnabled rsyncd; then
         shtool rotate -f \
             -n${rsyncd_log_numfiles} -s${rsyncd_log_minsize} \
-            -d -z${rsyncd_log_complevel} -o@l_fsusr@ -g@l_fsgrp@ -m644 \
+            -d -z${rsyncd_log_complevel} -o@l_musr@ -g@l_mgrp@ -m644 \
             -E "kill -HUP `cat @l_prefix@/var/rsync/rsyncd.pid`" \
             @l_prefix@/var/rsync/rsyncd.log 
     fi
