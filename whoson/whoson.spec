@@ -33,9 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      2.02a
-Release:      20030415
+Release:      20030623
 
 #   package options
+%option       with_fsl  yes
 %option       with_perl no
 
 #   list of sources
@@ -47,8 +48,12 @@ Patch0:       whoson.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, fsl
-PreReq:       OpenPKG, openpkg >= 20030103, fsl
+BuildPreReq:  OpenPKG, openpkg >= 20030415
+PreReq:       OpenPKG, openpkg >= 20030415
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl, perl-openpkg
@@ -76,8 +81,8 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/fsl-config --all --ldflags`" \
-    LIBS="`%{l_prefix}/bin/fsl-config --all --libs`" \
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+    LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix="%{l_prefix}" \
         --with-config="%{l_prefix}/etc/whoson/whoson.conf" \
@@ -98,7 +103,6 @@ AutoReqProv:  no
 
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl \
         $RPM_BUILD_ROOT%{l_prefix}/etc/whoson \
         $RPM_BUILD_ROOT%{l_prefix}/var/whoson/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/whoson/log \
@@ -117,13 +121,18 @@ AutoReqProv:  no
         %{SOURCE rc.whoson} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   add fsl configuration
-    %{l_shtool} install -c -m 755 \
+    #   OSSP fake syslog library
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.whoson} \
+        %{SOURCE fsl.%{name}} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
         '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/whoson' \
         '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/whoson/run' \
         '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/whoson/log' \

@@ -33,9 +33,10 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      4.0.5
-Release:      20030530
+Release:      20030623
 
 #   package options
+%option       with_fsl  yes
 %option       with_pam  no
 
 #   list of sources
@@ -47,8 +48,12 @@ Patch0:       qpopper.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, MTA, openssl, fsl
-PreReq:       OpenPKG, openpkg >= 20030103, MTA, openssl, fsl
+BuildPreReq:  OpenPKG, openpkg >= 20030415, MTA, openssl
+PreReq:       OpenPKG, openpkg >= 20030415, MTA, openssl
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
@@ -69,8 +74,8 @@ Provides:     POP
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/fsl-config --all --ldflags`" \
-    LIBS="`%{l_prefix}/bin/fsl-config --all --libs`" \
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+    LIBS="%{l_fsl_libs}" \
 %if "%{with_pam}" == "yes"
     CFLAGS="$CFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`" \
     CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`" \
@@ -105,8 +110,7 @@ Provides:     POP
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/var/qpopper \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/qpopper \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+        $RPM_BUILD_ROOT%{l_prefix}/etc/qpopper
 
     #   install qpopper
     %{l_shtool} install -c -m 644 \
@@ -126,13 +130,20 @@ Provides:     POP
         -e 's;@l_musr@;%{l_musr};g' \
         -e 's;@l_mgrp@;%{l_mgrp};g' \
         %{SOURCE rc.qpopper} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.qpopper} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-        '%config %{l_prefix}/etc/qpopper/qpopper.config' \
-        '%config %{l_prefix}/etc/fsl/fsl.qpopper' \
-        '%not %dir %{l_prefix}/etc/fsl'
+    #   OSSP fake syslog library
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE fsl.%{name}} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
+        '%config %{l_prefix}/etc/qpopper/qpopper.config'
 
 %files -f files
 

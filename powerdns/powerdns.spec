@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        DNS
 License:      GPL
 Version:      2.9.8
-Release:      20030614
+Release:      20030623
 
 #   package options
 %option       with_fsl   yes
@@ -52,9 +52,10 @@ Source3:      powerdnssetup
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20030415
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  MYSQL
@@ -62,10 +63,7 @@ BuildPreReq:  MYSQL
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql, postgresql::with_cxx = yes
 %endif
-PreReq:       OpenPKG, openpkg >= 20021204
-%if "%{with_fsl}" == "yes"
-PreReq:       fsl
-%endif
+PreReq:       OpenPKG, openpkg >= 20030415
 %if "%{with_mysql}" == "yes"
 PreReq:       MYSQL
 %endif
@@ -105,19 +103,13 @@ Conflicts:    bind, bind8
     MODULES="$MODULES gpgsql"
 %endif
     MODULES=`echo "$MODULES" | sed 's;^ ;;'`
-    lf="%{l_ldflags}"
-    li=""
-%if "%{with_fsl}" == "yes"
-    lf="$lf `%{l_prefix}/bin/fsl-config --all --ldflags --libs`"
-    li="$li `%{l_prefix}/bin/fsl-config --all --libs`"
-%endif
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O} -DDLLIMPORT=" \
     CPPFLAGS="%{l_cppflags} -DDLLIMPORT=" \
-    LDFLAGS="$lf" \
-    LIBS="$li" \
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
+    LIBS="%{l_fsl_libs}"
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/powerdns \
@@ -170,18 +162,22 @@ Conflicts:    bind, bind8
     %{l_shtool} install -c -m 755 \
         %{SOURCE powerdnssetup} $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
-    #   Creating fsl directory
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.powerdns} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+    #   OSSP fake syslog library
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE fsl.%{name}} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/*  >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-        '%config %attr(0600,root,%{l_mgrp}) %{l_prefix}/etc/powerdns/*' \
-        '%config %{l_prefix}/etc/fsl/fsl.powerdns' \
-        '%not %dir %{l_prefix}/etc/fsl'
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
+        '%config %attr(0600,root,%{l_mgrp}) %{l_prefix}/etc/powerdns/*'
 
 %files -f files
 

@@ -33,9 +33,10 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.13
-Release:      20030530
+Release:      20030623
 
 #   package options
+%option       with_fsl    yes
 %option       with_pam    no
 %option       with_login  no
 %option       with_ldap   no
@@ -51,8 +52,12 @@ Patch0:       sasl.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, db >= 4.1.24, fsl, gcc, openssl
-PreReq:       OpenPKG, openpkg >= 20030103, db >= 4.1.24, fsl
+BuildPreReq:  OpenPKG, openpkg >= 20030415, db >= 4.1.24, gcc, openssl
+PreReq:       OpenPKG, openpkg >= 20030415, db >= 4.1.24
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
@@ -103,8 +108,8 @@ AutoReqProv:  no
 
     #   determine build flags
     cflags="%{l_cflags -O} %{l_cppflags}"
-    ldflags="%{l_ldflags} `%{l_prefix}/bin/fsl-config --all --ldflags`"
-    libs="-ldb `%{l_prefix}/bin/fsl-config --all --libs`"
+    ldflags="%{l_ldflags} %{l_fsl_ldflags}"
+    libs="-ldb %{l_fsl_libs}"
 %if "%{with_ldap}" == "yes"
     cflags="$cflags -DAUTH_LDAP"
 %endif
@@ -247,19 +252,18 @@ AutoReqProv:  no
         %{SOURCE rc.sasl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   install OSSP fsl configuration
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    #   OSSP fake syslog library
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE fsl.sasl} \
+        %{SOURCE fsl.%{name}} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/fsl/fsl.sasl' \
         '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
         '%config %{l_prefix}/etc/sasl/saslauthd.conf' \
         '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl' \
         '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl/saslauthd' \
