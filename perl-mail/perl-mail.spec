@@ -34,7 +34,7 @@
 %define       V_mail_mboxparser         0.40
 %define       V_mail_mbox_messageparser 1.11
 %define       V_mail_sendmail           0.79
-%define       V_mail_sender             0.8.06
+%define       V_mail_sender             0.8.08
 
 #   package information
 Name:         perl-mail
@@ -45,8 +45,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030827
-Release:      20030827
+Version:      20030901
+Release:      20030901
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mime_tools}.tar.gz
