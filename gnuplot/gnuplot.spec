@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
-Version:      3.7.1
-Release:      20020311
+Version:      3.7.3
+Release:      20030117
 
 #   list of sources
 Source0:      ftp://ftp.gnuplot.info/pub/gnuplot/gnuplot-%{version}.tar.gz
