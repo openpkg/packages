@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_here 20030123
-%define       V_real 030123
+%define       V_here 20030201
+%define       V_real 030201
 
 #   package information
 Name:         tidy
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_here}
-Release:      20030124
+Release:      20030202
 
 #   list of sources
 Source0:      http://tidy.sourceforge.net/src/tidy_src_%{V_real}.tgz
