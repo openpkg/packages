@@ -23,8 +23,14 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_major 5.4.7
-%define       V_minor 4
+#   package version
+%define       V_major 5.4.8
+%define       V_minor 0
+%if "%{V_minor}" != "0"
+%define       V_dist  %{V_major}-%{V_minor}
+%else
+%define       V_dist  %{V_major}
+%endif
 
 #   package information
 Name:         imagemagick
@@ -36,10 +42,10 @@ Distribution: OpenPKG [REL]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20020711
+Release:      20020813
 
 #   list of sources
-Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_major}-%{V_minor}.tar.gz
+Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
