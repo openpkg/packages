@@ -51,7 +51,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_sqmail}
-Release:      20050322
+Release:      20050323
 
 #   package options
 %option       with_plugins  no
@@ -101,16 +101,14 @@ AutoReqProv:  no
 
 %track
     prog squirrelmail = {
-        comment   = "ms: 1.5.x is the development trunk, so do not update past 1.4.x"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/squirrelmail/
-        regex     = squirrelmail-(__VER__)\.tar\.bz2
+        regex     = squirrelmail-(\d+\.[4]\.\d+)\.tar\.bz2
     }
     prog squirrelmail:locales = {
-        comment   = "ms: 1.5.x is the development trunk, so do not update past 1.4.x"
         version   = %{V_sqmail}-%{V_locale}
         url       = http://prdownloads.sourceforge.net/squirrelmail/
-        regex     = all_locales-(__VER__)\.tar\.bz2
+        regex     = all_locales-(\d+\.[4]\.\d+-\d+)\.tar\.bz2
     }
     prog squirrelmail:compat = {
         version   = %{V_plugin_compat}
@@ -130,12 +128,12 @@ AutoReqProv:  no
     prog squirrelmail:avelsieve = {
         version   = %{V_plugin_avelsieve}
         url       = http://email.uoa.gr/download/squirrelmail/avelsieve/
-        regex     = avelsieve-(__VER__)\.tar\.gz
+        regex     = avelsieve-(\d+\.[0-8]\.\d+)\.tar\.gz
     }
     prog squirrelmail:saslpwd = {
         version   = %{V_plugin_saslpwd}
         url       = http://www.squirrelmail.org/plugins/
-        regex     = chg_sasl_passwd-(__VER__)\.tar\.gz
+        regex     = chg_sasl_passwd-(\d+\.\d+\.\d+-\d+\.\d+)\.tar\.gz
     }
     prog squirrelmail:checkquota = {
         version   = %{V_plugin_checkquota}
@@ -150,7 +148,7 @@ AutoReqProv:  no
     prog squirrelmail:gnupg = {
         version   = %{V_plugin_gnupg}
         url       = http://www.squirrelmail.org/plugins/
-        regex     = gpg.(__VER__)\.tar\.gz
+        regex     = gpg.(\d+\.\d+\.\d+-\d+\.\d+\.\d+)\.tar\.gz
     }
     prog squirrelmail:ldif = {
         version   = %{V_plugin_ldif}
