@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      %{V_real}.%{V_patch}
-Release:      20040211
+Release:      20040604
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/readline/readline-%{V_real}.tar.gz
@@ -48,6 +48,7 @@ Patch1:       ftp://ftp.gnu.org/gnu/readline/readline-%{V_real}-patches/readline
 Patch2:       ftp://ftp.gnu.org/gnu/readline/readline-%{V_real}-patches/readline%{V_comp}-003
 Patch3:       ftp://ftp.gnu.org/gnu/readline/readline-%{V_real}-patches/readline%{V_comp}-004
 Patch4:       ftp://ftp.gnu.org/gnu/readline/readline-%{V_real}-patches/readline%{V_comp}-005
+Patch5:       readline.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,7 +77,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n readline-%{V_real}
-    %patch -p0 -P 0 1 2 3 4
+    %patch -p0 -P 0 1 2 3 4 5
 
 %build
     CC="%{l_cc}" \
