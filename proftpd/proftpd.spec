@@ -247,16 +247,21 @@ AutoReqProv:  no
     fi
 %endif
 
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} proftpd status 2>/dev/null`
+    [ ".$proftpd_active" = .yes ] && %{l_rc} proftpd restart
+    exit 0
+
 %preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} proftpd stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/proftpd/*.log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/proftpd/*.pid  >/dev/null 2>&1 || true
 %if "%{with_pam}" == "yes"
     #   remove PAM configuration entry
-    if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=proftpd
-    fi
+    $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=proftpd
 %endif
-    if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/etc/rc proftpd stop
-        rm -f $RPM_INSTALL_PREFIX/var/proftpd/*.log
-        rm -f $RPM_INSTALL_PREFIX/var/proftpd/*.pid
-    fi
+    exit 0
 
