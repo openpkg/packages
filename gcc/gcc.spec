@@ -22,9 +22,9 @@
 ##  SUCH DAMAGE. 
 ##  
 
-%define       V_major 3.0.1
-%define       V_short 3.0.1
-%define       V_long  3.0.1
+%define       V_major 3.0.2
+%define       V_short 3.0.2
+%define       V_long  3.0.2
 
 #   package information
 Name:         gcc
