@@ -123,7 +123,7 @@ PATH="@l_prefix@/lib/openpkg:$PATH"
 i=0
 while [ $i -lt 10 ]; do
    tmpdir="${TMPDIR:-/tmp}/rc-`date '+%Y%m%d%H%M%S'`-$$"
-   (umask 077; mkdir $tmpdir) && break
+   (umask 022; mkdir $tmpdir >/dev/null 2>&1) && break
    i=`expr $i + 1`
    sleep 1
 done
