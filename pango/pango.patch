@@ -99,18 +99,3 @@ Index: pangoxft.pc.in
  Libs: -L${libdir} -lpangoxft-@PANGO_API_VERSION@ @PKGCONFIG_XFT_LIBS@
 -Cflags: -I${includedir}/pango-1.0 @XFT_CFLAGS@
 +Cflags: -I${includedir}/pango-1.0 -I${includedir} @XFT_CFLAGS@
-Index: configure
---- configure.orig	2004-12-16 17:44:47 +0100
-+++ configure	2004-12-24 19:26:00 +0100
-@@ -21926,9 +21926,9 @@
- indic_modules="indic-fc"
- syriac_modules="syriac-fc"
- thai_modules="thai-fc"
--tibetan_modules="tibetan_fc"
-+tibetan_modules="tibetan-fc"
- 
--all_modules="$arabic_modules,$basic_modules,$hangul_modules,$hebrew_modules,$indic_modules,$syriac_modules,$thai_modules,tibetan_modules"
-+all_modules="$arabic_modules,$basic_modules,$hangul_modules,$hebrew_modules,$indic_modules,$syriac_modules,$thai_modules,$tibetan_modules"
- 
- included_modules=""
- if test "x$with_included_modules" != xno || test "x$with_included_modules" = x ; then
