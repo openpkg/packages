@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
-Version:      1.2.7
-Release:      20030222
+Version:      1.2.8
+Release:      20030304
 
 #   package options
 %option       with_pam  no
@@ -44,7 +44,6 @@ Source1:      proftpd.conf
 Source2:      proftpd.msg.goaway
 Source3:      proftpd.msg.login
 Source4:      rc.proftpd
-Patch0:       proftpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,7 +75,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch0 -p0
 
 %build
     #   make non-standard "rundir" the same as standard "sysconfdir"
