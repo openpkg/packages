@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      3.0.4
-Release:      20040608
+Release:      20040716
 
 #   list of sources
 Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.gz
@@ -71,8 +71,6 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-libsmbclient \
-        --with-ssl \
-        --with-sslinc=%{l_prefix}/include \
         --without-pam
     %{l_make} %{l_mflags} \
         include/proto.h \
