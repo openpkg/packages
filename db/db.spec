@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20040630
+Release:      20041018
 
 #   package options
 %option       with_compat no
@@ -86,6 +86,7 @@ AutoReqProv:  no
     %patch -p0 -P 2
     %{l_shtool} subst \
         -e 's;\($(ar) cr .*\);\1 _udivdi3.o _muldi3.o _clz.o;' \
+        -e 's;install_utilities install_docs;install_utilities;' \
         dist/Makefile.in
 
 %build
@@ -129,7 +130,6 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix} \
     ) || exit $?
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/docs
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libdb-[0-9]*.a
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 %if "%{with_compat}" == "no"
