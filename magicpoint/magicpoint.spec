@@ -79,9 +79,9 @@ AutoReqProv:  no
     PATH="`%{l_prefix}/etc/rc --query x11_bindir`:$PATH"
     x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
-    %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
-    %{l_make} includes
-    %{l_make}
+    %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC" MAKE=%{l_make}
+    %{l_make} includes MAKE=%{l_make}
+    %{l_make} %{l_mflags} MAKE=%{l_make}
 
 %install
     rm -rf $RPM_BUILD_ROOT
