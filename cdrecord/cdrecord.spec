@@ -33,10 +33,11 @@ Distribution: OpenPKG [EVAL]
 Group:        Disk
 License:      GPL
 Version:      2.0
-Release:      20030515
+Release:      20030516
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{version}.tar.gz
+Patch0:       cdrecord.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,10 +53,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n cdrtools-%{version}
-    chmod 644 libscg/scsiopen.c
-    %{l_shtool} subst \
-        -e '273s;slen,;slen, "%s",;' \
-        libscg/scsiopen.c
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \
