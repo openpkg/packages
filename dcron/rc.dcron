@@ -23,10 +23,19 @@
 
 %start -u @l_susr@
     rcService dcron enable yes || exit 0
+    rcService dcron active yes && exit 0
     @l_prefix@/sbin/crond
 
 %stop -u @l_susr@
     rcService dcron enable yes || exit 0
+    rcService dcron active no && exit 0
     dcron_signal TERM
     rm -f @l_prefix@/var/dcron/dcron.pid 2>/dev/null || true
+
+%restart -u @l_susr@
+    rcService dcron enable yes || exit 0
+    rcService dcron active no && exit 0
+    rc dcron stop
+    sleep 2
+    rc dcron start
 
