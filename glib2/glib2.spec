@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_glib2_major  2.2
-%define       V_glib2_minor  2
+%define       V_glib2_minor  3
 
 #   package information
 Name:         glib2
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20030731
+Release:      20030827
 
 #   package options
 %option       with_threads  no
