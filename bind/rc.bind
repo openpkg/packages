@@ -5,13 +5,14 @@
 
 %config
     bind_enable="yes"
+    bind_flags=""
     bind_log_numfiles="5"
     bind_log_minsize="512K"
     bind_log_complevel="9"
 
 %start -p 100 -u @l_susr@
     if opServiceEnabled bind; then
-        @l_prefix@/sbin/named
+        @l_prefix@/sbin/named ${bind_flags}
     fi
 
 %stop -p 200 -u @l_susr@
@@ -23,7 +24,7 @@
     if opServiceEnabled bind; then
         @l_prefix@/sbin/rndc stop
         sleep 1
-        @l_prefix@/sbin/named
+        @l_prefix@/sbin/named ${bind_flags}
     fi
 
 %reload -u @l_susr@
