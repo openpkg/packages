@@ -30,11 +30,11 @@ URL:          http://gqview.sourceforge.net/
 Vendor:       John Ellis
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      1.4.3
-Release:      20040501
+Release:      20040702
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gqview/gqview-%{version}.tar.gz

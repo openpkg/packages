@@ -30,11 +30,11 @@ URL:          http://wwwthep.physik.uni-mainz.de/~plass/gv/
 Vendor:       Johannes Plass
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.5.8
-Release:      20040207
+Release:      20040702
 
 #   list of sources
 Source0:      ftp://ftpthep.physik.uni-mainz.de/pub/gv/unix/gv-%{version}.tar.gz
