@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Archiver
 License:      freely distributable
-Version:      3.3.1
-Release:      20031123
+Version:      3.3.2
+Release:      20031208
 
 #   list of sources
 Source0:      http://files10.rarlab.com/rar/unrarsrc-%{version}.tar.gz
