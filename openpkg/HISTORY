@@ -2,6 +2,8 @@
 2003
 ====
 
+20030927 add new macro %{l_openpkg_release} for expanding the release id
+20030922 remove stale temporary files in /etc
 20030918 use assembly code in BeeCrypt only for platform where it is known to work
 20030918 add RPM internal %{_force_oldpackage} option for enforcing --oldpackage on upgrades
 20030918 introduce new rpmdb utility for administrating the RPM database on the lower level
