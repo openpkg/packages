@@ -11,6 +11,15 @@
     squid_log_minsize="1M"
     squid_log_complevel="9"
 
+%status -p 200 -u @l_susr@ -o
+    squid_usable="unknown"
+    squid_active="no"
+    opService squid enable yes && \
+        @l_prefix@/sbin/squid -k check 2>/dev/null && squid_active="yes"
+    echo "squid_enable=\"$squid_enable\""
+    echo "squid_usable=\"$squid_usable\""
+    echo "squid_active=\"$squid_active\""
+
 %start -p 200 -u @l_susr@
     opService squid enable yes || exit 0
     @l_prefix@/sbin/squid -D -s
