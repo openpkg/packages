@@ -3,6 +3,7 @@
 ====
 
 20050223 **** RELEASE AS PART OF OPENPKG 2.3.0 ***
+20050223 fix %clean procedure to correctly remove build area
 20050223 apply cURL 7.13.0 security fixes
 20050221 upgrade to ZLib 1.2.2 (excluded in 2.2.3)
 20050209 workaround PIC/DSO related problems under FreeBSD on amd64/ia64 by enforcing -fPIC (excluded in 2.2.3)

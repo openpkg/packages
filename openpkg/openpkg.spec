@@ -1299,8 +1299,11 @@ Provides:     OpenPKG
     #   skip in bootstrap phase 2 (see openpkg.boot)
     [ ".$OPENPKG_BOOT" = .1 ] && exit 0
 
-    #   cleanup after building
-    rm -rf $RPM_BUILD_ROOT
+    #   cleanup build area
+    rm -rf openpkg-%{version} >/dev/null 2>&1 || true
+
+    #   cleanup installation area
+    rm -rf $RPM_BUILD_ROOT >/dev/null 2>&1 || true
 
 %pre
     #   always performed for upgrades and because it doesn't harm!
