@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_real 2004.RC1
-%define       V_here 2004.RC1
+%define       V_here 2004rc1
 
 #   package information
 Name:         imap
