@@ -121,3 +121,14 @@
  
  void socket_close(int fd); 
  
+--- src/vector.hpp.dist	2002-09-06 20:04:04.000000000 +0200
++++ src/vector.hpp	2004-06-21 17:57:30.000000000 +0200
+@@ -51,8 +51,6 @@
+   T *begin_ptr() const;
+   T *past_end_ptr() const;
+   static T *next_ptr(T *i);
+-
+-  friend std::ostream& operator << <T> (std::ostream& out, const vector& v);
+ };
+ 
+ template <class T>
