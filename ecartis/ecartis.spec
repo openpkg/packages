@@ -23,9 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_main            1.0.0
-%define       V_snap            20030814
-%define       V_here            %{V_main}.%{V_snap}
+#   package version
+%define       V_main    1.0.0
+%define       V_snap    20030814
+%define       V_here    %{V_main}.%{V_snap}
 
 #   package information
 Name:         ecartis
@@ -33,7 +34,7 @@ Summary:      Ecartis Mailing List Manager
 URL:          http://www.ecartis.org/
 Vendor:       Noderunner Computing
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      %{V_here}
@@ -87,7 +88,7 @@ AutoReqProv:  no
     ( cd src
       #   we call 'make' twice intentionally since the dependencies described
       #   in the Makefile are not sufficient and one could end up in a broken
-      #   or incomplete build - sigh
+      #   or incomplete build -- sigh
       %{l_make} %{l_mflags} make_modules
       %{l_make} %{l_mflags} ecartis
     ) || exit $?
@@ -135,15 +136,14 @@ AutoReqProv:  no
     ln -s ../../etc/ecartis/banned \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ecartis/banned
 
+    #   install additional files
     %{l_shtool} install -c -m 644 \
         ecartis.hlp \
         spam-regexp.sample \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ecartis/
-
     %{l_shtool} install -c -m 644 \
         scripts/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ecartis/scripts/
-
     %{l_shtool} install -c -m 644 \
         templates/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ecartis/templates/
