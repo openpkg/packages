@@ -36,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Graphics
 License:      GPL
-Version:      2.31
-Release:      20031202
+Version:      2.31a
+Release:      20031204
 
 #   list of sources
 Source0:      http://download.blender.org/source/blender-%{version}.tar.bz2
