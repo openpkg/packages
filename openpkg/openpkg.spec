@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg 20030410
+%define       V_openpkg 20030414
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -412,7 +412,7 @@ Provides:     OpenPKG
       CPPFLAGS="-I`pwd`/../zlib-%{V_zlib}" \
       LDFLAGS="-L`pwd`/../zlib-%{V_zlib}" \
       ./configure \
-          --cache-file=config.cache \
+          --cache-file=./config.cache \
           --without-ssl \
           --disable-shared \
           --disable-thread \
