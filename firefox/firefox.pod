@@ -43,7 +43,7 @@ B<firefox>
 The B<firefox> command is small startup control utility for the
 B<Mozilla Firefox> browser (http://www.mozilla.org/). It makes sure that
 no more than one B<Mozilla Firefox> instance is running at the same time
-and allows you to conviniently load URLs from the command line into new
+and allows you to conveniently load URLs from the command line into new
 browser windows, new browser tabs or into the currently open browser
 view.
 

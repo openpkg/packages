@@ -76,7 +76,7 @@ complete -A helptopic help
 complete -a unalias
 complete -A binding bind
 
-#   convinient root privilege switching
+#   convenient root privilege switching
 root () {
     if [ $# -eq 0 -o ".$1" = ".-i" ]; then
         ssh -t -x root@localhost cd $PWD \&\& exec ${SHELL-/bin/sh}

@@ -43,7 +43,7 @@ B<mozilla>
 The B<mozilla> command is small startup control utility for the
 B<Mozilla> browser (http://www.mozilla.org/). It makes sure that no more
 than one B<Mozilla> instance is running at the same time and allows
-you to conviniently load URLs from the command line into new browser
+you to conveniently load URLs from the command line into new browser
 windows, new browser tabs or into the currently open browser view.
 
 The following command line options are recognized:

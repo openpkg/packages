@@ -52,7 +52,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Libedit is terminal library for convinient command line editing.
+    Libedit is terminal library for convenient command line editing.
     It optionally includes a GNU readline compatible API.
 
 %track

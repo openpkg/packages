@@ -64,7 +64,7 @@ AutoReqProv:  no
 
     Channels are implemented by channel handlers which can be even
     customer supplied for creating own channels which seamlessly integrate
-    into the framework. For convinience reasons, OSSP l2 already ships
+    into the framework. For convenience reasons, OSSP l2 already ships
     with pre-implemented filtering (noop, filter, prefix, buffer) and
     output (null, fd, file, pipe, socket, syslog, smtp) channels which
     already cover mostly all use cases of logging.

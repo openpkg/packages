@@ -219,7 +219,7 @@ diff -N src/README.RSE
 +    [Origin: Ralf S. Engelschall]
 +
 +  RSE_PATCH_HANDLE:
-+    This adds a convinient `-h<handle>' option to `cvs diff'. `<handle>'
++    This adds a convenient `-h<handle>' option to `cvs diff'. `<handle>'
 +    is a string of the format `[!]YYMMDDhhmmssoo' (YY=year, MM=month,
 +    DD=day, hh=hour, mm=minute, ss=second, oo=offset) which internally
 +    is expanded into two `-D' options. The first date is the equivalent
@@ -3974,10 +3974,10 @@ diff -u -d -r1.1.1.13 server.c
 +    int len;
 +    int ns;
 +
-+    /* make sure we are running with root priviledges, because
++    /* make sure we are running with root privileges, because
 +       we need it later for chroot, switch_to_user, etc. */
 +    if (geteuid() != 0)
-+        error(1, 0, "root priviledges required for pserver operation");
++        error(1, 0, "root privileges required for pserver operation");
 +
 +    /* process "cvs pserverd" command options */
 +    optind = 0;

@@ -548,7 +548,7 @@ Index: build/parsePreamble.c
 | Instead we expand a variable to allow us to direct RPM to our tools.
 | Additionally, pass option "-b" to patch(1) so it creates original
 | files not only if a non-standard (not ".orig") suffix is used.
-| Finally, add support for the GNU patch "-d" option for convinient
+| Finally, add support for the GNU patch "-d" option for convenient
 | changing into a subdirectory.
 | Remove "unzip" support, because in OpenPKG there are less than
 | a dozend packages requiring unpacking of .zip files. For these
@@ -1175,8 +1175,8 @@ Index: macros.in
  #/*! \page config_macros Default configuration: @RPMCONFIGDIR@/macros
  # \verbatim
  #
--# $Id: macros.in,v 1.138.2.1 2003/07/02 19:14:06 jbj Exp $
-+# $Id: macros.in,v 1.2 2004/01/22 21:42:09 rse Exp $
+-# $Id: rpm.patch.feature,v 1.46 2004/02/12 16:52:03 rse Exp $
++# $Id: rpm.patch.feature,v 1.46 2004/02/12 16:52:03 rse Exp $
  #
  # This is a global RPM configuration file. All changes made here will
  # be lost when the rpm package is upgraded. Any per-system configuration

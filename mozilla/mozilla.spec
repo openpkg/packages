@@ -201,7 +201,7 @@ AutoReqProv:  no
       mkdir .autoreg >/dev/null 2>&1 || true
     ) || exit $?
 
-    #   generate manual page for startup convinience wrapper
+    #   generate manual page for startup convenience wrapper
     %{l_prefix}/bin/pod2man \
         --section=1 --quotes=none \
         --release="Mozilla %{version}" --center="%{packager}" \
@@ -220,7 +220,7 @@ AutoReqProv:  no
     ( cd dist/bin && %{l_tar} -chf - . ) |\
         ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla && %{l_tar} -xf - ) || exit $?
 
-    #   add startup convinience wrapper
+    #   add startup convenience wrapper
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE mozilla.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/mozilla
     %{l_shtool} install -c -m 644 \

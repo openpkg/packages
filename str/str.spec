@@ -52,7 +52,7 @@ AutoReqProv:  no
     provides functions for handling, matching, parsing, searching and
     formatting of ISO-C strings. So it can be considered as a superset
     of POSIX string(3), but its main intention is to provide a more
-    convinient and compact API plus a more generalized functionality.
+    convenient and compact API plus a more generalized functionality.
 
 %track
     prog str = {

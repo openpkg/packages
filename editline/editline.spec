@@ -49,7 +49,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Editline is a C library for convinient command line editing.
+    Editline is a C library for convenient command line editing.
 
 %track
     prog editline = {
