@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
 Version:      3.33
-Release:      20011121.0
+Release:      20011123.0
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim-%{version}.tar.bz2
@@ -79,7 +79,7 @@ Provides:     MTA
       echo "TLS_LIBS=-L%{l_prefix}/lib -lssl -lcrypto"
       echo "TRANSPORT_LMTP=yes"
       echo "INCLUDE=-I%{l_prefix}/include"
-      echo "DBMLIB=-ldb"
+      echo "DBMLIB=-L%{l_prefix}/lib -ldb"
       echo "USE_DB=yes"
       echo "PERL_COMMAND=%{l_prefix}/bin/perl"
       echo "CHOWN_COMMAND=true"
