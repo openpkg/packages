@@ -35,8 +35,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        DNS
 License:      GPL
-Version:      1.2.4
-Release:      20040207
+Version:      2.0.0
+Release:      20040213
 
 #   package option
 %option       with_fsl  yes
@@ -109,7 +109,9 @@ AutoReqProv:  no
         --with-user="%{l_ruid}.%{l_rgid}" \
         --with-namedxfer=%{l_prefix}/libexec/bind/named-xfer \
         --enable-bind8-stats \
+        --enable-dnssec \
         --disable-shared \
+        --disable-ipv6 \
 %if "%{with_wrap}" == "yes"
         --with-libwrap=%{l_prefix} \
 %else
