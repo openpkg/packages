@@ -5,6 +5,7 @@
 
 %config
     qpopper_enable="yes"
+    qpopper_bind="127.0.0.1:110"
     qpopper_log_prolog="true"
     qpopper_log_epilog="true"
     qpopper_log_numfiles="10"
@@ -15,7 +16,7 @@
 
 %start -p 200 -u root
     opServiceEnabled qpopper || exit 0
-    @l_prefix@/sbin/qpopper -f @l_prefix@/etc/qpopper/qpopper.config
+    @l_prefix@/sbin/qpopper ${qpopper_bind} -S -f @l_prefix@/etc/qpopper/qpopper.config
 
 %stop -p 200 -u root
     opServiceEnabled qpopper || exit 0
@@ -31,7 +32,7 @@
         rm -f @l_prefix@/var/qpopper/qpopper.pid >/dev/null 2>&1 || true
         sleep 2
     fi
-    @l_prefix@/sbin/qpopper -f @l_prefix@/etc/qpopper/qpopper.config
+    @l_prefix@/sbin/qpopper ${qpopper_bind} -S -f @l_prefix@/etc/qpopper/qpopper.config
 
 %daily -u root
     opServiceEnabled qpopper || exit 0
