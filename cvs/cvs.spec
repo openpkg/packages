@@ -45,7 +45,7 @@ Distribution: OpenPKG [REL]
 Group:        CVS
 License:      GPL
 Version:      %{V_cvs}
-Release:      20020421
+Release:      20020714
 
 #   list of sources
 Source0:      http://www.cvshome.org/files/19/10/cvs-%{V_cvs}.tar.gz
@@ -57,8 +57,8 @@ Source4:      rc.cvs
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020222, perl, patch
-PreReq:       OpenPKG, openpkg >= 20020222, perl, patch
+BuildPreReq:  OpenPKG, openpkg >= 20020714, perl, patch
+PreReq:       OpenPKG, openpkg >= 20020714, perl, patch
 AutoReq:      no
 AutoReqProv:  no
 
@@ -92,7 +92,7 @@ AutoReqProv:  no
     ( cd cvs-%{V_cvs}
       cat %{SOURCE cvs.patches.rse} |\
       sed -e 's;\(#define RSE_PATCH_CVSUSER_CALLER "\)cvs\("\);\1%{with_rse_patch_cvsuser_caller}\2;' |\
-      %{l_prefix}/bin/patch -p0
+      %{l_patch} -p0
     )
 %endif
 
