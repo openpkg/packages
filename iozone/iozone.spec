@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_logic  3.117
-%define       V_real   3_117
+%define       V_logic  3.118
+%define       V_real   3_118
 
 #   package information
 Name:         iozone
@@ -36,7 +36,7 @@ Distribution: OpenPKG [REL]
 Group:        Benchmark
 License:      Open Source
 Version:      %{V_logic}
-Release:      20020726
+Release:      20020801
 
 #   list of sources
 Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar
