@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      LGPL
-Version:      2.13
-Release:      20031231
+Version:      2.14
+Release:      20040117
 
 #   list of sources
 Source0:      http://www.nothingisreal.com/gpp/gpp-%{version}.tar.bz2
