@@ -42,7 +42,7 @@ Source0:      http://mkgallery.sourceforge.net/mkgallery-%{version}.tgz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206 bash imagemagick
+PreReq:       OpenPKG, openpkg >= 20020206, bash, imagemagick
 AutoReq:      no
 AutoReqProv:  no
 
