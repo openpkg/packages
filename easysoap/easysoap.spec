@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      0.6.1
-Release:      20040513
+Release:      20040818
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz
@@ -62,7 +62,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n EasySoap++-%{version}
-    %patch -p1
+    %{l_shtool} subst \
+        -e 's;\(SUBDIRS *= *include src\).*;\1;' \
+        Makefile.in
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
