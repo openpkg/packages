@@ -26,12 +26,12 @@
 %define       branch      stable
 
 #   the currently used versions
-%define       V_here      20010228.7
-%define       V_real      20010228-pl07
+%define       V_here      20010228.8
+%define       V_real      20010228-pl08
 %define       V_ipv6      20010228pl04-v6-20010913a
-%define       V_tls       0.7.12-20010228-pl06-0.9.6b
+%define       V_tls       0.7.13-20010228-pl08-0.9.6b
 %define       V_pflogsumm 1.0.3
-%define       V_unstable  20011105
+%define       V_unstable  20011115
 
 #   build options
 #   (attention: ipv6 and tls at the same time conflicts!)
