@@ -81,3 +81,16 @@ Index: Configure
  "FreeBSD",      "gcc:-DTERMIOS -DL_ENDIAN -fomit-frame-pointer -O3 -m486 -Wall::(unknown):::BN_LLONG ${x86_gcc_des} ${x86_gcc_opts}:${x86_out_asm}",
  "bsdi-gcc",     "gcc:-O3 -ffast-math -DL_ENDIAN -DPERL5 -m486::(unknown):::RSA_LLONG ${x86_gcc_des} ${x86_gcc_opts}:${x86_bsdi_asm}",
  "bsdi-elf-gcc",     "gcc:-DPERL5 -DL_ENDIAN -fomit-frame-pointer -O3 -m486 -Wall::(unknown)::-ldl:BN_LLONG ${x86_gcc_des} ${x86_gcc_opts}:${x86_elf_asm}:dlfcn:bsd-gcc-shared:-fPIC::.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR)",
+Index: crypto/rand/rand_unix.c
+--- crypto/rand/rand_unix.c.orig	2003-12-27 17:01:52.000000000 +0100
++++ crypto/rand/rand_unix.c	2005-03-13 20:05:25.927977714 +0100
+@@ -172,9 +172,6 @@
+ 		   our controlling tty */
+ 			|O_NOCTTY
+ #endif
+-#ifdef O_NOFOLLOW /* Fail if the file is a symbolic link */
+-			|O_NOFOLLOW
+-#endif
+ 			)) >= 0)
+ 			{
+ 			struct timeval t = { 0, 10*1000 }; /* Spend 10ms on
