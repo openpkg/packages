@@ -46,6 +46,7 @@ PreReq:       OpenPKG, openpkg >= 20020206, png, zlib, jpeg, freetype
 Conflicts:    gd >= 2
 AutoReq:      no
 AutoReqProv:  no
+Provides:     GD
 
 %description
     GD is a graphics library. It allows your code to quickly draw images

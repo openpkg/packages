@@ -184,7 +184,7 @@ BuildPreReq:  make, bison, flex
 BuildPreReq:  mysql
 %endif
 %if "%{with_mod_php_gd}" == "yes"
-BuildPreReq:  gd
+BuildPreReq:  GD
 %endif
 %if "%{with_mod_php_db}" == "yes"
 BuildPreReq:  db
@@ -230,7 +230,7 @@ BuildPreReq: expat
 %if "%{with_mod_php3}" == "yes"
 BuildPreReq:  make, bison, flex
 %if "%{with_mod_php3_gd}" == "yes"
-BuildPreReq:  gd
+BuildPreReq:  GD
 %endif
 %if "%{with_mod_php3_jpeg}" == "yes"
 BuildPreReq:  jpeg
