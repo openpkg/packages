@@ -165,6 +165,10 @@
 %l_cppflags()            %(flags="-I%{l_prefix}/include"; for pkg in . %*; do test ".$pkg" = .. && continue; flags="$flags -I%{l_prefix}/include/$pkg"; done; echo $flags)
 %l_ldflags()             %(flags="-L%{l_prefix}/lib"; for pkg in . %*; do test ".$pkg" = .. && continue; flags="$flags -L%{l_prefix}/lib/$pkg"; done; echo $flags)
 
+#   OSSP fake syslog library
+%l_fsl_ldflags()         %(if [ ".%{with_fsl}" = ".yes" ]; then flags=`%{l_prefix}/bin/fsl-config --all --ldflags`; else flags=''; fi; echo $flags)
+%l_fsl_libs()            %(if [ ".%{with_fsl}" = ".yes" ]; then flags=`%{l_prefix}/bin/fsl-config --all --libs`; else flags=''; fi; echo $flags)
+
 #   determine the current username
 %l_whoami                %((id -un) 2>/dev/null || (whoami) 2>/dev/null || (who am i | cut "-d " -f1) 2>/dev/null || echo $LOGNAME)
 
