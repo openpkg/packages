@@ -88,15 +88,11 @@ PATH="@l_prefix@/bin:$PATH"
 PATH="@l_prefix@/sbin:$PATH"
 PATH="@l_prefix@/lib/openpkg:$PATH"
 
-#   find a reasonable temporary location
-if [ ".$TMPDIR" != . ]; then
-    tmpdir="$TMPDIR"
-elif [ ".$TEMPDIR" != . ]; then
-    tmpdir="$TEMPDIR"
-else
-    tmpdir="/tmp"
-fi
+#   set a reasonable temporary location
+tmpdir="/tmp"
 tmpfile="$tmpdir/rc.$$.tmp"
+TMPDIR="$tmpdir";  export TMPDIR
+TEMPDIR="$tmpdir"; export TEMPDIR
 
 #   handle --query option
 if [ ".$query" = .1 ]; then
