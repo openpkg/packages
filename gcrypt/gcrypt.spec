@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      LGPL
-Version:      1.1.9
-Release:      20020824
+Version:      1.1.10
+Release:      20020922
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/libgcrypt-%{version}.tar.gz
@@ -53,9 +53,13 @@ AutoReqProv:  no
     %setup -q -n libgcrypt-%{version}
 
 %build
+    ( echo "ac_cv_lib_pthread_pthread_create=no"
+      echo "ac_cv_lib_pth_pth_version=no" 
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
