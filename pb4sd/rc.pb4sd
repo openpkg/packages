@@ -7,7 +7,6 @@
     pb4sd_enable="$openpkg_rc_def"
     pb4sd_dbfile="@l_prefix@/var/pb4sd/pb4sd.db"
     pb4sd_logfile="@l_prefix@/var/pb4sd/pb4sd.log"
-    pb4sd_pidfile="@l_prefix@/var/pb4sd/pb4sd.pid"
     pb4sd_grace="3600"
     pb4sd_exclude="127.0.0.0/8"
     pb4sd_log_prolog="true"
@@ -15,6 +14,21 @@
     pb4sd_log_numfiles="10"
     pb4sd_log_minsize="1M"
     pb4sd_log_complevel="9"
+
+%common
+    pb4sd_pidfile="@l_prefix@/var/pb4sd/pb4sd.pid"
+    pb4sd_signal () {
+        [ -f $pb4sd_pidfile ] && kill -$1 `cat $pb4sd_pidfile`
+    }
+
+%status -u @l_susr@ -o
+    pb4sd_usable="unknown"
+    pb4sd_active="no"
+    rcService pb4sd enable yes && \
+        pb4sd_signal 0 && pb4sd_active="yes"
+    echo "pb4sd_enable=\"$pb4sd_enable\""
+    echo "pb4sd_usable=\"$pb4sd_usable\""
+    echo "pb4sd_active=\"$pb4sd_active\""
 
 %start -u @l_susr@
     rcService pb4sd enable yes || exit 0
@@ -32,9 +46,7 @@
 
 %stop -u @l_susr@
     rcService pb4sd enable yes || exit 0
-    if [ -f ${pb4sd_pidfile} ]; then
-        kill -TERM `cat ${pb4sd_pidfile}`
-    fi
+    pb4sd_signal TERM
 
 %daily -u @l_susr@
     rcService pb4sd enable yes || exit 0
