@@ -122,6 +122,10 @@ AutoReqProv:  no
     ( cd libao-%{V_libao}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
       rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/*.so* >/dev/null 2>&1 || true
+      %{l_shtool} subst \
+          -e 's;^\(dlname\)=.*;\1="";' \
+          -e 's;^\(library_names\)=.*;\1="";' \
+          $RPM_BUILD_ROOT%{l_prefix}/lib/libao.la
     )
     ( cd libogg-%{V_libogg}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
