@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      0.5.5
-Release:      20030111
+Version:      0.5.6
+Release:      20030113
 
 #   list of sources
 Source0:      http://as.is.eu.cw.com/source/as-cui-%{version}.tar.gz
