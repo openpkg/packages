@@ -34,12 +34,13 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.11
-Release:      20040422
+Release:      20040423
 
 #   package options
-%option       with_fsl  yes
-%option       with_sasl no
-%option       with_perl no
+%option       with_fsl   yes
+%option       with_crypt yes
+%option       with_sasl  no
+%option       with_perl  no
 
 #   list of sources
 Source0:      ftp://ftp.openldap.org/pub/openldap/openldap-release/openldap-%{version}.tgz
@@ -119,6 +120,9 @@ AutoReqProv:  no
 %else
         --without-cyrus-sasl \
         --disable-spasswd \
+%endif
+%if "%{with_crypt}" == "yes"
+        --enable-crypt \
 %endif
         --disable-dynamic \
         --disable-shared \
