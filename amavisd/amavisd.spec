@@ -25,6 +25,10 @@
 
 #   FIXME mlelstv - junk because untested, especially milter option
 
+#   package version
+%define       V_major 20030616
+%define       V_minor p2
+
 #   package information
 Name:         amavisd
 Summary:      Interface Daemon between MTA and Content Checker
@@ -34,14 +38,14 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
-Version:      20030616
-Release:      20030617
+Version:      %{V_major}%{V_minor}
+Release:      20030628
 
 #   package options
 %option       with_milter no
 
 #   list of sources
-Source0:      http://www.ijs.si/software/amavisd/amavisd-new-%{version}.tar.gz
+Source0:      http://www.ijs.si/software/amavisd/amavisd-new-%{V_major}-%{V_minor}.tar.gz
 Source1:      rc.amavisd
 
 #   build information
@@ -67,7 +71,7 @@ AutoReqProv:  no
     with any MTA as a SMTP relay.
 
 %prep
-    %setup -q -n %{name}-new-%{version}
+    %setup -q -n %{name}-new-%{V_major}
 
 %build
 %if "%{with_milter}" == "yes"
