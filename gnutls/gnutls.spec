@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
-Version:      0.9.93
-Release:      20031027
+Version:      0.9.94
+Release:      20031031
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030909
 PreReq:       OpenPKG, openpkg >= 20030909
-BuildPreReq:  gcrypt, libtasn1, lzo, getopt
-PreReq:       gcrypt, libtasn1, lzo, getopt
+BuildPreReq:  gcrypt >= 1.1.44, libtasn1, lzo, getopt
+PreReq:       gcrypt >= 1.1.44, libtasn1, lzo, getopt
 AutoReq:      no
 AutoReqProv:  no
 
