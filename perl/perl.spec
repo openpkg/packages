@@ -89,8 +89,8 @@ AutoReqProv:  no
       export PERL5LIB
       eval `$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installsitearch`
       echo *.h sys/*.h |\
-      xargs $RPM_BUILD_ROOT%{l_prefix}/bin/h2ph \
-          -d "$RPM_BUILD_ROOT$installsitearch"
+      xargs $RPM_BUILD_ROOT%{l_prefix}/bin/perl \
+          $RPM_BUILD_ROOT%{l_prefix}/bin/h2ph
     )
 
     #   install OpenPKG utility for Perl module packages
