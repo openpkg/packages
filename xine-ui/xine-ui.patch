@@ -14,7 +14,7 @@ Index: src/aaui/Makefile.in
 diff -Nau src/aaui/Makefile.in.orig src/aaui/Makefile.in
 --- src/aaui/Makefile.in.orig	2004-04-17 00:11:49.000000000 +0200
 +++ src/aaui/Makefile.in	2004-04-20 12:21:33.000000000 +0200
-@@ -208,7 +208,7 @@
+@@ -286,7 +286,7 @@
  
  am_aaxine_OBJECTS = $(am__objects_1) aaxine-main.$(OBJEXT)
  aaxine_OBJECTS = $(am_aaxine_OBJECTS)
@@ -27,20 +27,20 @@ Index: src/fb/Makefile.in
 diff -Nau src/fb/Makefile.in.orig src/fb/Makefile.in
 --- src/fb/Makefile.in.orig	2004-04-17 00:11:51.000000000 +0200
 +++ src/fb/Makefile.in	2004-04-20 12:21:33.000000000 +0200
-@@ -199,7 +199,7 @@
+@@ -277,7 +277,7 @@
  	stdctl.$(OBJEXT) post.$(OBJEXT) osd.$(OBJEXT) \
  	config_wrapper.$(OBJEXT)
  fbxine_OBJECTS = $(am_fbxine_OBJECTS)
 -fbxine_LDFLAGS =
 +fbxine_LDFLAGS = -Wl,-E
  
- DEFS = @DEFS@
  DEFAULT_INCLUDES =  -I. -I$(srcdir) -I$(top_builddir)
+ depcomp = $(SHELL) $(top_srcdir)/depcomp
 Index: src/xitk/Makefile.in
 diff -Nau src/xitk/Makefile.in.orig src/xitk/Makefile.in
 --- src/xitk/Makefile.in.orig	2004-04-17 00:11:52.000000000 +0200
 +++ src/xitk/Makefile.in	2004-04-20 12:21:33.000000000 +0200
-@@ -318,10 +318,10 @@
+@@ -396,10 +396,10 @@
  	tvout.$(OBJEXT) tvset.$(OBJEXT) videowin.$(OBJEXT) \
  	viewlog.$(OBJEXT)
  xine_OBJECTS = $(am_xine_OBJECTS)
@@ -51,13 +51,13 @@ diff -Nau src/xitk/Makefile.in.orig src/xitk/Makefile.in
 -xine_remote_LDFLAGS =
 +xine_remote_LDFLAGS = -Wl,-E
  
- DEFS = @DEFS@
  DEFAULT_INCLUDES =  -I. -I$(srcdir) -I$(top_builddir)
+ depcomp = $(SHELL) $(top_srcdir)/depcomp
 Index: src/xitk/event.c
 diff -Nau src/xitk/event.c.orig src/xitk/event.c
 --- src/xitk/event.c.orig	2004-04-20 14:01:44.000000000 +0200
 +++ src/xitk/event.c	2004-04-20 14:01:47.000000000 +0200
-@@ -298,7 +298,7 @@
+@@ -314,7 +314,7 @@
    ds = sec / 10;
    sec -= 10 * ds;
  
@@ -70,7 +70,7 @@ Index: src/xitk/main.c
 diff -Nau src/xitk/main.c.orig src/xitk/main.c
 --- src/xitk/main.c.orig	2004-04-20 14:16:18.000000000 +0200
 +++ src/xitk/main.c	2004-04-20 14:16:23.000000000 +0200
-@@ -1181,12 +1181,6 @@
+@@ -1176,12 +1176,6 @@
  	  snprintf(buffer, sizeof(buffer), "%s", _("No Informations available."));
  	break;
  
