@@ -43,7 +43,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20021230
+Release:      20021231
 
 #   list of sources
 Source0:      ftp://ftp.porcupine.org/mirrors/postfix-release/official/postfix-%{V_postfix}.tar.gz
@@ -56,8 +56,8 @@ Source5:      rc.postfix
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021020, perl, fsl
-PreReq:       OpenPKG, openpkg >= 20021020, perl, fsl, procmail, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, fsl
+PreReq:       OpenPKG, openpkg >= 20021230, perl, fsl, procmail, perl-time
 BuildPreReq:  db, pcre
 %if "%{with_tls}" == "yes"
 BuildPreReq:  openssl
@@ -105,7 +105,7 @@ Conflicts:    sendmail, ssmtp, exim
 %endif
 
 %build
-    #   configure Postfix (hard-core part)
+    #   configure Postfix (hard-core part I)
     %{l_shtool} subst \
         -e 's/var_config_dir, /var_command_dir, /' \
         src/postfix/postfix.c
@@ -116,10 +116,6 @@ Conflicts:    sendmail, ssmtp, exim
     %{l_shtool} subst \
         -e 's;/usr/include;%{l_prefix}/include;g' \
         makedefs
-    %{l_shtool} subst \
-        -e 's;#define HAS_DBM;#define HAS_DBM_DISABLED;' \
-        -e 's;#define HAS_DB;#define HAS_DB_DISABLED;' \
-        src/util/sys_defs.h
 
     #   configure Postfix (regular part)
     cd postfix-%{V_postfix}
@@ -152,6 +148,12 @@ Conflicts:    sendmail, ssmtp, exim
     AUXLIBS="$AUXLIBS `%{l_prefix}/bin/fsl-config --all --ldflags --libs`"
     %{l_make} %{l_mflags} makefiles \
         CC="%{l_cc}" CCARGS="$CCARGS" AUXLIBS="$AUXLIBS"
+
+    #   configure Postfix (hard-core part II)
+    %{l_shtool} subst \
+        -e 's;#define HAS_DBM;#define HAS_DBM_DISABLED;' \
+        -e 's;#define HAS_DB;#define HAS_DB_DISABLED;' \
+        src/util/sys_defs.h
 
     #   build Postfix
     %{l_make} %{l_mflags}
