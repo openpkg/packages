@@ -1,6 +1,6 @@
 Index: Source/plugin.h
---- Source/plugin.h.orig	2004-12-13 22:24:03 +0100
-+++ Source/plugin.h	2004-12-24 20:24:42 +0100
+--- Source/plugin.h.orig	2005-01-27 01:58:34 +0100
++++ Source/plugin.h	2005-02-14 21:35:08 +0100
 @@ -40,7 +40,11 @@
  #ifdef BSD
  #include <cmath>
@@ -20,6 +20,6 @@ Index: Source/plugin.h
 +#ifdef HAVE_STRINGS_H
 +#include <strings.h>
 +#endif
- 
- class nsPluginInstance:public nsPluginInstanceBase {
-   public:
+ #ifdef HAVE_GETTEXT
+ # include <libintl.h>
+ # define _(x) (gettext(x))
