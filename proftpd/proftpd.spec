@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.8
-Release:      20030328
+Release:      20030527
 
 #   package options
 %option       with_pam  no
