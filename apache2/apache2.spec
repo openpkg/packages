@@ -1,0 +1,89 @@
+##
+##  apache2.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         apache2
+Summary:      Apache Webserver (V2)
+URL:          http://httpd.apache.org/
+Vendor:       Apache Software Foundation
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EXP]
+Group:        Web
+License:      ASF
+Version:      2.0.39
+Release:      20020726
+
+#   list of sources
+Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
+PreReq:       OpenPKG, openpkg >= 20020206, perl
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    The Apache Project is a collaborative software development effort
+    aimed at creating a robust, commercial-grade, featureful, and
+    freely-available source code implementation of an HTTP (Web) server.
+    The project is jointly managed by a group of volunteers located
+    around the world, using the Internet and the Web to communicate,
+    plan, and develop the server and its related documentation. These
+    volunteers are known as the Apache Group. In addition, hundreds
+    of users have contributed ideas, code, and documentation to the
+    project.
+
+    NOTICE: This is version 2.0 of Apache, a complete overhauled version
+    of the Apache HTTP server. It is mostly Apache 1.3 compatible, but
+    is not a direct drop-in replacement. Use with great care and follow
+    our recommendation to still not use it on production machines.
+
+%prep
+    %setup -q -n httpd-%{version}
+
+%build
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --enable-layout=GNU \
+        --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/apache2 \
+        --with-mpm=prefork \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
