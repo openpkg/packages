@@ -59,6 +59,7 @@ Source6:      ssh-keyman
 Source7:      ssh-keyman.1
 Source8:      ssh-keyman.pod
 Source9:      http://chrootssh.sourceforge.net/download/osshChroot-%{V_chroot}.diff
+Patch0:       openssh.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -104,6 +105,7 @@ AutoReqProv:  no
 %prep
     #   unpack distribution
     %setup -q
+    %patch -p0
 
     #   optionally apply chroot(2) patch
 %if "%{with_chroot}" == "yes"
