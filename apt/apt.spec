@@ -53,8 +53,8 @@ Patch0:       apt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030913, ncurses, readline, bzip2, make, gcc, autoconf
-PreReq:       OpenPKG, openpkg >= 20030913, ncurses, readline, bzip2
+BuildPreReq:  OpenPKG, openpkg >= 20030913, ncurses, readline, make, gcc, autoconf
+PreReq:       OpenPKG, openpkg >= 20030913, ncurses, readline
 AutoReq:      no
 AutoReqProv:  no
 
