@@ -27,8 +27,8 @@
 %define       V_dtd_xml_s  412
 %define       V_dtd_sgml_l 4.1
 %define       V_dtd_sgml_s 41
-%define       V_ss_xsl     1.51.1
-%define       V_ss_dsssl   1.76
+%define       V_ss_xsl     1.52.0
+%define       V_ss_dsssl   1.77
 
 #   package information
 Name:         docbook
@@ -40,7 +40,7 @@ Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      BSD
 Version:      4.1
-Release:      20020604
+Release:      20020708
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml_l}/docbkx%{V_dtd_xml_s}.zip
