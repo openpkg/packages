@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      Specific
 Version:      1.0
-Release:      20040804
+Release:      20040829
 
 #   package options
 %option       with_fsl  yes
@@ -113,11 +113,11 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs} -lpcap $LIBFLAGS" \
     ./configure \
-        --disable-nls \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/ucarp \
         --localstatedir=%{l_prefix}/var/ucarp \
-        --with-libiconv-prefix=%{l_prefix}
+        --with-libiconv-prefix=%{l_prefix} \
+        --disable-nls
 
     #   build program
     %{l_make} %{l_mflags -O}
