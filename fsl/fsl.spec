@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        System
 License:      MIT-style
 Version:      1.0.1
-Release:      20020809
+Release:      20020812
 
 #   package options
 %ifndef       with_fsl_debug
@@ -88,6 +88,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE fsl.default} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/fsl
