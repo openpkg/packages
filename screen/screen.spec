@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Terminal
 License:      GPL
-Version:      3.9.13
-Release:      20020905
+Version:      3.9.14
+Release:      20030312
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz
