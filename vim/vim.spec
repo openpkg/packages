@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.1
 %define       V_vs  61
-%define       V_pl  353
+%define       V_pl  357
 
 #   package information
 Name:         vim
@@ -105,6 +105,10 @@ Patch350:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.350
 Patch351:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.351
 Patch352:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.352
 Patch353:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.353
+Patch354:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.354
+Patch355:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.355
+Patch356:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.356
+Patch357:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.357
 
 #   build information
 Prefix:       %{l_prefix}
