@@ -33,49 +33,52 @@ Distribution: OpenPKG [JUNK]
 Group:        Audio
 License:      GPL
 Version:      1.2.7
-Release:      20030128
+Release:      20030131
 
 #   list of sources
 Source0:      ftp://ftp.xmms.org/xmms/1.2.x/xmms-%{version}.tar.bz2
-Patch0:       xmms.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030114, X11, gtk, glib
-PreReq:       OpenPKG, openpkg >= 20030114, X11, gtk, glib
+BuildPreReq:  OpenPKG, openpkg >= 20030114, X11, gtk, glib, libxml
+PreReq:       OpenPKG, openpkg >= 20030114, X11
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    A Cross platform Multimedia Player
+    XMMS is a cross-platform Multimedia Player for Unix/X11 resembling
+    the look & feel of the popular WinAmp.
 
 %prep
-    %setup0 -q
-    %patch -p0
+    %setup -q
 
 %build
-
     CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CFLAGS="%{l_cflags}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --enable-static \
         --with-glib-prefix=%{l_prefix} \
-        --with-gtk-prefix=%{l_prefix} > configure.log 2>&1
-    #   build the sources
+        --with-gtk-prefix=%{l_prefix} \
+        --with-libxml-prefix=%{l_prefix} \
+        --without-gnome \
+        --disable-mikmod \
+        --disable-esd \
+        --disable-nls \
+        --disable-3dnow
     %{l_make} %{l_mflags -O}
-
 
 %install
     rm -rf $RPM_BUILD_ROOT
-
-    #   perform standard installation procedure
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/wmxmms
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/gnomexmms.1
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/wmxmms.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
-
 
 %files -f files
 
