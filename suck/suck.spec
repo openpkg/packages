@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      4.3.0
-Release:      20020405
+Release:      20020820
 
 #   list of sources
 Source0:      http://www.sucknews.org/suck-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.sucknews.org/suck-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
