@@ -21,18 +21,16 @@
          NEEDOUT
 --- rsync.h.orig	Mon Mar 25 08:29:43 2002
 +++ rsync.h	Tue Apr 23 13:49:06 2002
-@@ -113,10 +113,6 @@
+@@ -113,7 +113,7 @@
  #include <string.h>
  #endif
  
 -#ifdef HAVE_MALLOC_H
--#include <malloc.h>
--#endif
--
- #ifdef TIME_WITH_SYS_TIME
- #include <sys/time.h>
- #include <time.h>
-@@ -181,10 +177,6 @@
++#if defined(HAVE_MALLINFO) && defined(HAVE_MALLOC_H)
+ #include <malloc.h>
+ #endif
+ 
+@@ -181,10 +181,6 @@
  
  #ifdef HAVE_GLOB_H
  #include <glob.h>
