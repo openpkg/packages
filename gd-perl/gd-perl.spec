@@ -117,9 +117,9 @@ AutoReqProv:  no
 
     #   build and install GD glue module
     ( cd GD-%{V_gd}
-      (echo "n"; echo "n") |\
-      GD_INC="-I%{l_prefix}/include" \
-      GD_LIBS="-L%{l_prefix}/lib" \
+      (echo "y"; echo "y") |\
+      GD_INC="-I%{l_prefix}/include/freetype2 -I%{l_prefix}/include" \
+      GD_LIBS="-L%{l_prefix}/lib -lfreetype" \
       $perl Makefile.PL $perlargs
       $make $makeargs all
       $make $makeargs install
