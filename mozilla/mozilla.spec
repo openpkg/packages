@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      MPL
-Version:      1.7rc1
-Release:      20040429
+Version:      1.7
+Release:      20040620
 
 #   package options
 %option       with_optimize   yes
@@ -134,7 +134,6 @@ AutoReqProv:  no
         --with-system-png=%{l_prefix} \
         --with-system-zlib=%{l_prefix} \
         --with-ft-prefix=%{l_prefix} \
-        --enable-freetype2 \
         --enable-jsd \
         --enable-crypto \
         --enable-chrome-format=jar \
@@ -158,6 +157,7 @@ AutoReqProv:  no
         --disable-composer \
 %endif
         --disable-xft \
+        --disable-freetype2 \
         --disable-xinerama \
         --disable-shared \
         --disable-tests \

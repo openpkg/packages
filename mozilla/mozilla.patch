@@ -34,7 +34,7 @@ Index: nsprpub/pr/src/md/unix/unix.c
 Index: nsprpub/pr/src/pthreads/ptio.c
 --- nsprpub/pr/src/pthreads/ptio.c	2003-07-14 23:59:47.000000000 +0200
 +++ nsprpub/pr/src/pthreads/ptio.c	2003-10-16 18:59:28.000000000 +0200
-@@ -3469,6 +3469,16 @@
+@@ -3484,6 +8469,16 @@
              (void)setsockopt(osfd, IPPROTO_IPV6, IPV6_V6ONLY,
                      &on, sizeof(on));
          }
@@ -89,12 +89,12 @@ Index: pngerror.c
     {
 +      png_size_t len;
 +      if ((len = png_strlen(error_message)) > 63)
-+          len = 63;
++         len = 63; 
        buffer[iout++] = ':';
        buffer[iout++] = ' ';
--      png_memcpy(buffer+iout, error_message, 64);
+-      png_strncpy(buffer+iout, error_message, 63);
 -      buffer[iout+63] = 0;
-+      png_memcpy(buffer+iout, error_message, len);
++      png_strncpy(buffer+iout, error_message, len);
 +      buffer[iout+len] = 0;
     }
  }
