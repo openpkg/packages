@@ -284,3 +284,58 @@
  	
  	size_t numChars = _tcsftime( szDate, countof( szDate ), szFormat, tm );
  	
+--- src/core/stdcore.h.dist	Tue Jan 28 14:10:57 2003
++++ src/core/stdcore.h	Tue Jan 28 16:30:56 2003
+@@ -46,6 +46,9 @@
+ #include "platform.h"
+ 
+ //--Where the configuration file is to be found
++#if 0
++#define CONFIG_FILE_ROOT    "@l_prefix@/etc/tripwire"
++#else
+ #if IS_BSD
+ # define CONFIG_FILE_ROOT	"/usr/local/etc/tripwire"
+ #elif defined(USE_FHS)
+@@ -53,6 +56,7 @@
+ #else
+ # undef CONFIG_FILE_ROOT	// Nowhere, just try current directoy
+ #endif
++#endif
+ 
+ //--Disable some level 4 warnings
+ 
+--- src/core/platform.h.dist	Tue Jan 28 15:39:55 2003
++++ src/core/platform.h	Tue Jan 28 15:42:30 2003
+@@ -128,10 +128,18 @@
+ #elif defined(_SOLARIS)
+     #define OS                  OS_SOLARIS
+     #if defined(_IX86)
+-        #define COMP            COMP_SUNPRO
++        #if defined(_GCC)
++            #define COMP            COMP_GCC
++        #else
++            #define COMP            COMP_SUNPRO
++        #endif
+         #define ARCH            ARCH_IX86
+     #else
+-        #define COMP            COMP_KAI_SUNPRO
++        #if defined(_GCC)
++            #define COMP            COMP_GCC
++        #else
++            #define COMP            COMP_KAI_SUNPRO
++        #endif
+         #define ARCH            ARCH_SPARC
+     #endif
+ 
+--- src/tw/twstrings.cpp.dist	Tue Jan 28 15:58:00 2003
++++ src/tw/twstrings.cpp	Tue Jan 28 15:59:22 2003
+@@ -258,6 +258,9 @@
+ #elif IS_BSD
+ 		TSS_StringEntry( tw::STR_VERSION,       TSS_PRODUCT_NAME BUILD_NUM UNICODE_STR DEBUG_STR _T(" for BSD\n\n") TSS_COPYRIGHT_NOTICE  ),
+ 		TSS_StringEntry( tw::STR_VERSION_LONG,  TSS_PRODUCT_NAME BUILD_NUM UNICODE_STR DEBUG_STR _T(" for BSD\n\n") TSS_COPYRIGHT_NOTICE_LONG  ),
++#elif IS_SOLARIS
++		TSS_StringEntry( tw::STR_VERSION,       TSS_PRODUCT_NAME BUILD_NUM UNICODE_STR DEBUG_STR _T(" for SOLARIS\n\n") TSS_COPYRIGHT_NOTICE  ),
++		TSS_StringEntry( tw::STR_VERSION_LONG,  TSS_PRODUCT_NAME BUILD_NUM UNICODE_STR DEBUG_STR _T(" for SOLARIS\n\n") TSS_COPYRIGHT_NOTICE_LONG  ),
+ #else
+ #	error Who the hell am I?
+ #endif

@@ -39,10 +39,13 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20030127
+Release:      20030128
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tripwire/tripwire-%{V_vendor}.tar.gz
+Source1:      tw.cfg
+Source2:      sparc-solaris.inc
+Source3:      sparc-solaris.mak
 Patch0:       tripwire.patch
 
 #   build information
@@ -65,11 +68,13 @@ AutoReqProv:  no
     case "%{l_target}" in
         *-freebsd* ) syspre="i386-unknown-freebsd" ;;
         *-linux*   ) syspre="i686-pc-linux"        ;;
-        *-solaris* ) syspre="sparc-linux"          ;;
+        *-solaris* ) syspre="sparc-solaris"        ;;
         *-netbsd*  ) syspre="i386-unknown-openbsd" ;;
         *) echo "ERROR: Unsupport platform '%{l_target}'"; exit 1 ;;
     esac
     cd src
+    cp %{SOURCE sparc-solaris.inc} make_include/
+    cp %{SOURCE sparc-solaris.mak} cryptlib/
     %{l_shtool} subst \
         -e '/^targets/s/STLport_r//' \
         Makefile
@@ -88,6 +93,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;!(IS_SOLARIS && IS_IX86);0;' \
         tripwire/smtpmailmessage.cpp
+    %{l_shtool} subst \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        core/stdcore.h
     %{l_make} %{l_mflags -O} release \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
@@ -102,12 +110,34 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -p -m 755 \
-        $f $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/bin
+    %{l_shtool} mkdir -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/tripwire
+    %{l_shtool} mkdir -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/man/man4 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/man/man5 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/man/man8
+    %{l_shtool} mkdir -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/tripwire
+
     for f in bin/*_r/*; do
-        %{l_shtool} install -c -m 755 \
+        %{l_shtool} install -c -s -m 755 \
             $f $RPM_BUILD_ROOT%{l_prefix}/bin/
     done
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} install -c -m 644 \
+        policy/twpol.txt \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/tripwire/tw.pol
+    %{l_shtool} install -c -m 644 \
+        policy/policyguide.txt \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/tripwire/policyguide
+    %{l_shtool} install -c -m 644 \
+            -e 's;@l_prefix@;%{l_prefix};g' \
+            %{SOURCE tw.cfg} \
+            $RPM_BUILD_ROOT%{l_prefix}/etc/tripwire
+    for f in man/man[458]/*.[458]; do
+        %{l_shtool} install -c -m 644 \
+            $f $RPM_BUILD_ROOT%{l_prefix}/share/$f
+    done
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
