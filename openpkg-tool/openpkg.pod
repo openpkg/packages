@@ -59,6 +59,7 @@ B<build>
 [B<-q>]
 [B<-s>]
 [B<-S>]
+[B<-X>]
 [B<-P> I<priv-cmd>]
 [B<-N> I<non-priv-cmd>]
 [B<-p> I<platform>]
@@ -248,6 +249,11 @@ repository. The following tag might appear in the map.
 The package exists in the repository but isn't required yet.
 
 =back
+
+=item B<-X>
+
+Ignore an installed XML parser module but use the internal
+simple text parser instead.
 
 =item B<-P> I<priv-cmd>
 
