@@ -73,7 +73,7 @@ Conflicts:    j2se
     prog j2se14 = {
         disabled
         comment   = "rse: no tracking possible"
-        version   = 1.4.2.02
+        version   = 1.4.2.05
         url       = http://www.sun.com/java/
         regex     = j2se-(__VER__)\.tar\.gz
     }
