@@ -176,3 +176,15 @@ Index: pf_osfp.c
  SLIST_HEAD(pf_osfp_list, pf_os_fingerprint) pf_osfp_list;
  pool_t pf_osfp_entry_pl;
  pool_t pf_osfp_pl;
+Index: Makefile.in
+--- Makefile.in.orig	2004-06-25 17:08:03 +0200
++++ Makefile.in	2004-06-25 17:11:30 +0200
+@@ -642,7 +642,7 @@
+ 		-rpath $(libdir)/honeyd $(LIBHONEYDFILES) $(LIBS) $(LDFLAGS) \
+ 		-module -avoid-version -nostdlib @LIBDL@
+ 	rm -f libtmp$@.la tmp$@.so* $@
+-	cp .libs/libtmp$@.so $@ || cp .libs/libtmp$@ $@
++	cp .libs/libtmp$@.a $@ || cp .libs/libtmp$@ $@
+ 	rm -f .libs/libtmp$@.*
+ 
+ dist-hook:

@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Security
 License:      BSD
 Version:      0.8b
-Release:      20040420
+Release:      20040625
 
 #   package options
 %option       with_fsl  yes
@@ -122,6 +122,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
+        --disable-shared \
         --without-python \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
