@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Networking
 License:      LGPL
 Version:      1.1.9
-Release:      20030710
+Release:      20030714
 
 #   package options
 %option       with_threads no
@@ -84,7 +84,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
