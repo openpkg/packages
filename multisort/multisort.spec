@@ -47,9 +47,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Recode converts files between various character sets and surfaces.
-
-    multisort takes any number of httpd logfiles in the Common Log Format and
+    Multisort takes any number of httpd logfiles in the Common Log Format and
     merges them together, ordered by the date string. This is extremely useful
     for servers that use round-robin DNS for a website hosted on multiple
     servers; it allows you to merge the logfiles to do analysis.  
