@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      4.6.0
-Release:      20040207
+Release:      20040405
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/mc-%{version}.tar.gz
+Patch0:       mc.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch
 
 %build
     CC="%{l_cc}" \
