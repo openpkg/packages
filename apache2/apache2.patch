@@ -5,7 +5,7 @@
  	rm -f $$tmp && touch $$tmp; \
  	for dir in $(EXPORT_DIRS); do \
 -	    ls $$dir/*.h >> $$tmp; \
-+		abs_dir=`cd $$dir && pwd`; \
++		abs_dir=`cd $$dir && exec pwd`; \
 +	    ls $$abs_dir/*.h >> $$tmp; \
  	done; \
  	sort -u $$tmp > $@; \
