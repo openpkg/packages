@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Archiver
 License:      GPL
-Version:      0.26.0
-Release:      20030801
+Version:      0.27.0
+Release:      20031115
 
 #   list of sources
 Source0:      http://www.student.lu.se/~nbi98oli/src/atool-%{version}.tar.gz
@@ -56,23 +56,20 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;ln -s -f;ln;g' \
+        Makefile.in
 
 %build
+    ./configure \
+        --prefix=%{l_prefix}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -m 755 \
-        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
-        atool $RPM_BUILD_ROOT%{l_prefix}/bin/
-    for bin in aunpack apack als acat adiff; do
-        ln  $RPM_BUILD_ROOT%{l_prefix}/bin/atool \
-            $RPM_BUILD_ROOT%{l_prefix}/bin/$bin
-    done
-    %{l_shtool} install -c -m 644 \
-        atool.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_make} %{l_mflags} install \
+        prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
