@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      7.10.3
-Release:      20030114
+Release:      20030213
 
 #   list of sources
 Source0:      http://curl.haxx.se/download/curl-%{version}.tar.bz2
@@ -61,11 +61,11 @@ AutoReqProv:  no
 %build
     echo 'ac_cv_header_openssl_engine_h=no' >config.cache
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
-    CPPFLAGS="-I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --cache-file=config.cache \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-ssl=%{l_prefix} \
         --with-zlib=%{l_prefix} \

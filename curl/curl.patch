@@ -10,3 +10,15 @@
  /* struct for data related to SSL and SSL connections */
  struct ssl_connect_data {
    bool use;              /* use ssl encrypted communications TRUE/FALSE */
+--- curl-config.in.orig	2002-11-20 20:04:34.000000000 +0100
++++ curl-config.in	2003-02-13 16:48:59.000000000 +0100
+@@ -107,8 +107,7 @@
+ 	;;
+ 
+     --cflags)
+-       	#echo -I@includedir@
+-        echo ""
++       	echo "-I@includedir@/curl -I@includedir@"
+        	;;
+ 
+     --libs)
