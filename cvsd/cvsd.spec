@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        SCM
 License:      GPL
-Version:      0.9.15
-Release:      20021223
+Version:      0.9.16
+Release:      20030119
 
 #   list of sources
 Source0:      http://tiefighter.et.tudelft.nl/~arthur/cvsd/cvsd-%{version}.tar.gz
