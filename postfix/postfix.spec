@@ -171,6 +171,16 @@ Conflicts:    exim, sendmail, ssmtp
          -e 's;\(local_expand\.c\);\1 srs.c;' \
          -e 's;\(local_expand\.o\);\1 srs.o;' \
          src/local/Makefile.in
+    ( echo '#   srs tagging'
+      echo 'srs_domain                    = $mydomain'
+      echo 'srs_alwaysrewrite             = yes'
+      echo 'srs_hashlength                = 8'
+      echo 'srs_hashmin                   = 8'
+      echo 'srs_maxage                    = 15'
+      echo 'srs_secrets                   = srsseckey'
+      echo 'srs_separator                 = ='
+      echo ''
+    ) >>etc/main.cf
 %endif
 
     #   apply OpenPKG patches
