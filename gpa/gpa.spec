@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
 Version:      0.7.0
-Release:      20040104
+Release:      20040124
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpa/gpa-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpa/gpa-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, pkgconfig, gtk, libiconv, gettext, gpgme
-PreReq:       OpenPKG, openpkg >= 20030103, X11, pkgconfig, gtk, libiconv, gettext, gpgme
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, pkgconfig, gtk2, libiconv, gettext, gpgme
+PreReq:       OpenPKG, openpkg >= 20030103, X11, pkgconfig, gtk2, libiconv, gettext, gpgme
 AutoReq:      no
 AutoReqProv:  no
 
