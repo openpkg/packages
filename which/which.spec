@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
-Version:      2.15
-Release:      20030912
+Version:      2.16
+Release:      20030915
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~carlo17/which/which-%{version}.tar.gz
