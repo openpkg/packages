@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL/Artistic
 Version:      2.61
-Release:      20031210
+Release:      20040108
 
 #   package options
 %option       with_fsl  yes
@@ -141,4 +141,18 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} spamassassin status 2>/dev/null`
+    [ ".$spamassassin_active" = .yes ] && %{l_rc} spamassassin restart
+    exit 0
+
+%preun
+    #   before erase, stop service
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} spamassassin stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/spamassassin/*.log* >/dev/null 2>&1 || true
+    exit 0
 

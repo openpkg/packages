@@ -9,7 +9,7 @@ ident (spam[cd])/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/spamassassin/spamassassin.log",
-            perm=0644
+            perm=0644, jitter=1, monitor=3600
         )
     }
 };
