@@ -1,0 +1,16 @@
+##
+##  fsl.lighttpd -- OSSP fsl configuration
+##
+
+ident (lighttpd)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/lighttpd/log/lighttpd.error.log",
+            perm=0644, jitter=1, monitor=3600
+        )
+    }
+};
+
