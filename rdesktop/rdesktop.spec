@@ -37,7 +37,7 @@ Distribution: OpenPKG [EXP]
 Group:        Terminal
 License:      GPL
 Version:      %{V_major}.%{V_patch_here}
-Release:      20020306
+Release:      20020404
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/rdesktop/rdesktop-%{V_major}.tar.gz
@@ -46,7 +46,7 @@ Patch0:       http://bibl4.oru.se/projects/rdesktop/rdesktop-unified-patch%{V_pa
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, X11
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, X11, openssl
 PreReq:       OpenPKG, openpkg >= 20020206, X11
 AutoReq:      no
 AutoReqProv:  no
