@@ -25,8 +25,9 @@
 
 #   versions of individual parts
 %define       V_alias             2.32
-%define       V_inline            0.43
 %define       V_class_loader      2.02
+%define       V_class_makemethods 1.004
+%define       V_class_methodmaker 1.05
 
 #   package information
 Name:         perl-util
@@ -42,8 +43,9 @@ Release:      20020521
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Inline/Inline-%{V_inline}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Class/Class-Loader-%{V_class_loader}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/Class/Class-Loader-%{V_class_loader}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/Class/Class-MakeMethods-%{V_class_makemethods}.tar.gz
+Source3:      http://www.cpan.org/modules/by-module/Class/Class-MethodMaker-%{V_class_methodmaker}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +65,7 @@ AutoReqProv:  no
     %setup0 -q -c -n %{name}-%{version}
     %setup1  -q -T -D -a 1
     %setup2  -q -T -D -a 2
+    %setup3  -q -T -D -a 3
 
 %build
 
@@ -84,7 +87,7 @@ AutoReqProv:  no
     chmod a+x $perl
 
     # uncompress and build modules
-    for mod in %{SOURCE0} %{SOURCE1} %{SOURCE2}; do
+    for mod in %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3}; do
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
         chmod -R u+rw .
