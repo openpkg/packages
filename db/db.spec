@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20030909
+Release:      20030915
 
 #   package options
 %option       with_compat no
@@ -46,6 +46,7 @@ Release:      20030909
 #   list of sources
 Source0:      http://www.sleepycat.com/update/snapshot/db-%{V_version}.tar.gz
 Patch0:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.1
+Patch1:       db.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,7 +67,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n db-%{V_version}
-    %patch -p0
+    %patch0 -p0
+    %patch1 -p0
 
 %build
     mutex="no"
