@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        Development
 License:      GPL
 Version:      %{V_latest}
-Release:      20030723
+Release:      20031007
 
 #   list of sources
 Source1:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz
@@ -82,6 +82,9 @@ AutoReqProv:  no
 
     #   configure and build Autoconf (current version)
     ( cd autoconf-%{V_latest}
+      %{l_shtool} subst \
+          -e 's;^\(PACKAGE_STRING=.GNU Autoconf [0-9.]*\)\(.\);\1 (%{l_openpkg_release})\2;g' \
+          configure
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
