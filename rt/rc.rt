@@ -57,3 +57,4 @@
 %hourly -u @l_rusr@
     opServiceEnabled rt || exit 0
     find $rt_sessiondir -type f -amin +600 -exec rm '{}' \;
+
