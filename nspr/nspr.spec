@@ -33,10 +33,11 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      MPL
 Version:      4.2.2
-Release:      20021026
+Release:      20021130
 
 #   list of sources
 Source0:      http://download.mozilla.org/pub/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
+Patch0:       nspr.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,6 +56,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     cd mozilla/nsprpub
