@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.0.9
-Release:      20041001
+Release:      20041006
 
 #   list of sources
 Source0:      ftp://bird.network.cz/pub/bird/bird-%{version}.tar.gz
@@ -46,6 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, m4
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  readline
+PreReq:       readline
 AutoReq:      no
 AutoReqProv:  no
 
