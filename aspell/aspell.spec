@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_aspell      0.50.3
+%define       V_aspell      0.50.4
 %define       V_aspell_en   0.51-0
 %define       V_aspell_de   0.50-2
 %define       V_aspell_perl 0.03
@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20030919
+Release:      20031002
 
 #   package options
 %option       with_perl  no
@@ -81,6 +81,7 @@ AutoReqProv:  no
 %if "%{with_perl}" == "yes"
     %setup -q -T -D -a 3
 %endif
+    cd aspell-%{V_aspell}
     %patch -p0 -P 0
 
 %build
