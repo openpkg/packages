@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.11.6
-Release:      20040706
+Release:      20040707
 
 #   package options
 %option       with_imagemagick  yes
@@ -87,6 +87,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="`. %{l_prefix}/lib/libltdl.la; echo $dependency_libs`" \
     ./configure \
         --prefix=%{l_prefix} \
         --enable-libmagic \
