@@ -25,9 +25,9 @@
 
 #   package version
 %define       V_sl_major 1.6
-%define       V_sl_minor 1
+%define       V_sl_minor 2
 %define       V_ol_major 0.3
-%define       V_ol_minor 12
+%define       V_ol_minor 13
 
 #   package information
 Name:         syslog-ng
@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20040113
+Release:      20040123
 
 #   list of sources
 Source0:      http://www.balabit.com/downloads/syslog-ng/%{V_sl_major}/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz
