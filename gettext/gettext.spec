@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.14.1
-Release:      20040203
+Release:      20040206
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
@@ -63,6 +63,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '/localcharset.\$lo/d' \
         gettext-runtime/intl/Makefile.in
+    %{l_shtool} subst \
+        -e 's;\(SUBDIRS.*=.*\)intl-java ;\1;' \
+        gettext-runtime/Makefile.in
 
 %build
     CC="%{l_cc}" \
