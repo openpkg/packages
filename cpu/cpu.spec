@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      %{V_real}
-Release:      20030907
+Release:      20030909
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.gz
@@ -45,8 +45,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
 AutoReq:      no
@@ -64,8 +64,8 @@ AutoReqProv:  no
 
 %build
     libs=""
-    case "%l_target}" in
-        *-solaris* ) libs="-lsocket -lnsl" ;;
+    case "%{l_platform -t}" in
+        *-sunos* ) libs="-lsocket -lnsl" ;;
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \

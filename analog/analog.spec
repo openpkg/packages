@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      5.32
-Release:      20030323
+Release:      20030909
 
 #   list of sources
 Source0:      http://www.analog.cx/analog-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.analog.cx/analog-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020909, make
+PreReq:       OpenPKG, openpkg >= 20020909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,8 +58,8 @@ AutoReqProv:  no
 %build
     cd src
     libs="-lm"
-    case "%{l_target}" in
-        *-solaris* ) libs="-lnsl $libs" ;;
+    case "%{l_platform -t}" in
+        *-sunos5* ) libs="-lnsl $libs" ;;
     esac
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \

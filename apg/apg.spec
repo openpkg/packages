@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      2.2.2
-Release:      20030902
+Release:      20030909
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       apg.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020909, gcc
+PreReq:       OpenPKG, openpkg >= 20020909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,12 +67,12 @@ AutoReqProv:  no
 %build
     libs=""
     defs=""
-    case "%{l_target}" in
-        *-freebsd*    ) libs=""               ;;
-        *-linux*      ) libs="-lnsl"          ;;
-        *-solaris2.6* ) libs="-lnsl -lsocket" ; defs="-DNEED_SOCKLEN_T" ;;
-        *-solaris*    ) libs="-lnsl -lsocket" ;;
-        *-irix*       ) libs="-lnsl -lsocket" ; defs="-DNEED_SOCKLEN_T";;
+    case "%{l_platform -t}" in
+        *-freebsd*  ) libs="" ;;
+        *-linux*    ) libs="-lnsl" ;;
+        *-sunos5.6* ) libs="-lnsl -lsocket"; defs="-DNEED_SOCKLEN_T" ;;
+        *-sunos5*   ) libs="-lnsl -lsocket" ;;
+        *-irix*     ) libs="-lnsl -lsocket"; defs="-DNEED_SOCKLEN_T" ;;
     esac
     %{l_make} %{l_mflags -O} all \
         CC="%{l_cc}" \

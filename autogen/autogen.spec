@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      GPL
 Version:      5.5.6
-Release:      20030904
+Release:      20030909
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       autogen.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, guile, libtool, texinfo, make, gzip
-PreReq:       OpenPKG, openpkg >= 20020206, guile
+BuildPreReq:  OpenPKG, openpkg >= 20030909, guile, libtool, texinfo, make, gzip
+PreReq:       OpenPKG, openpkg >= 20030909, guile
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) %{l_shtool} subst -e 's/regcomp=no/regcomp=yes/g' configure ;;
     esac
 

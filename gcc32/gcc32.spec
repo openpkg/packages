@@ -38,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20030731
+Release:      20030909
 
 #   package options
 %option       with_cxx       yes
@@ -56,8 +56,8 @@ Patch1:       http://web.inter.nl.net/hcc/Haj.Ten.Brugge/bounds-checking-gcc-%{v
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make
+PreReq:       OpenPKG, openpkg >= 20030909
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.13
 PreReq:       binutils >= 2.13
@@ -93,7 +93,7 @@ Provides:     gcc = %{version}-%{release}
     l_with_gnu_ld_as="${l_with_gnu_ld_as} --with-gnu-ld --with-ld=%{l_prefix}/bin/ld"
     l_with_gnu_ld_as="${l_with_gnu_ld_as} --with-gnu-as --with-as=%{l_prefix}/bin/as"
 %else
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
        *-linux* | *-freebsd* )
            l_with_gnu_ld_as="${l_with_gnu_ld_as} --with-gnu-as --with-gnu-ld"
            ;;
@@ -149,9 +149,9 @@ Provides:     gcc = %{version}-%{release}
     #   (also _tune_ for particular CPUs, but _without_ requiring these CPUs!)
     l_cflags="$l_cflags -O"
     l_boot_cflags="$l_boot_cflags -O2 -fomit-frame-pointer -funroll-loops"
-    case "%{l_target}" in
-        *x86-*     ) l_boot_cflags="$l_boot_cflags -mcpu=pentium3" ;;
-        *sparc64-* ) l_boot_cflags="$l_boot_cflags -mtune=v9"      ;;
+    case "%{l_platform -t}" in
+        *i?86-*  ) l_boot_cflags="$l_boot_cflags -mcpu=pentium3" ;;
+        *sun4u-* ) l_boot_cflags="$l_boot_cflags -mtune=v9"      ;;
     esac
     l_libcxxflags="$l_libcxxflags -O2 -fno-implicit-templates"
 %else

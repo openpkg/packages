@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20030907
+Release:      20030909
 
 #   package options
 %option       with_dlz_mysql      no
@@ -69,8 +69,8 @@ Source10:     http://osdn.dl.sourceforge.net/bind-dlz/DLZ-%{V_dlz}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make
+PreReq:       OpenPKG, openpkg >= 20030909
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_dlz_mysql}" == "yes"
@@ -125,8 +125,8 @@ Conflicts:    bind8, powerdns
     lf="$lf `mysql_config --libs`"
 %endif
 %if "%{with_dlz_postgres}" == "yes"
-    case "%{l_target}" in
-        *-solaris*) li="$li -lresolv" ;;
+    case "%{l_platform -t}" in
+        *-sunos5*) li="$li -lresolv" ;;
     esac
 %endif
     cf=`eval echo $cf`

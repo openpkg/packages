@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      0.41
-Release:      20030704
+Release:      20030909
 
 #   list of sources
 Source0:      ftp://ftp.pangeia.com.br/pub/seg/pac/chkrootkit-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       chkrootkit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021218, make, gcc
-PreReq:       OpenPKG, openpkg >= 20021218
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,15 +61,22 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O} -DHAVE_LASTLOG_H"
+    STATIC=""
     LDFLAGS="%{l_ldflags}"
-    case "%{l_target}" in
-        *-solaris* )
+    LIBS=""
+    case "%{l_platform -t}" in
+        *-sunos* )
             CFLAGS="$CFLAGS -DSOLARIS2"
             STATIC="-B static"
             LIBS="$LIBS -lsocket -ldl"
             ;;
     esac
-    %{l_make} %{l_mflags} CC=$CC CFLAGS="$CFLAGS" STATIC="$STATIC" LDFLAGS="$LDFLAGS" LIBS="$LIBS"
+    %{l_make} %{l_mflags} \
+        CC=$CC \
+        CFLAGS="$CFLAGS" \
+        STATIC="$STATIC" \
+        LDFLAGS="$LDFLAGS" \
+        LIBS="$LIBS"
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -77,7 +84,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/chkrootkit
     %{l_shtool} install -c -m 755 \
-        check_wtmpx chkdirs chklastlog chkproc chkrootkit chkwtmp ifpromisc strings \
+        check_wtmpx chkdirs chklastlog chkproc \
+        chkrootkit chkwtmp ifpromisc strings \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/chkrootkit/
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/chkrootkit/* >/dev/null 2>&1 || true
     ( echo "#!/bin/sh"
