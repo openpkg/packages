@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_alpha   5.1.3
+%define       V_release 5.2.0
+
 #   package information
 Name:         coreutils
 Summary:      GNU Core Utilities
@@ -33,14 +37,14 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Utility
 License:      GPL
-Version:      5.1.3
-Release:      20040209
+Version:      %{V_release}
+Release:      20040220
 
 #   package options
 %option       with_legacy  no
 
 #   list of sources
-Source0:      ftp://alpha.gnu.org/gnu/coreutils/coreutils-%{version}.tar.bz2
+Source0:      ftp://ftp.gnu.org/gnu/coreutils/coreutils-%{version}.tar.bz2
 Patch0:       coreutils.patch
 
 #   build information
@@ -69,12 +73,12 @@ AutoReqProv:  no
 
 %track
     prog coreutils:alpha = {
-        version   = %{version}
+        version   = %{V_alpha}
         url       = ftp://alpha.gnu.org/gnu/coreutils/
         regex     = coreutils-(__VER__)\.tar\.(gz|bz2)
     }
     prog coreutils:release = {
-        version   = 5.0
+        version   = %{V_release}
         url       = ftp://ftp.gnu.org/gnu/coreutils/
         regex     = coreutils-(__VER__)\.tar\.(gz|bz2)
     }
