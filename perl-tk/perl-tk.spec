@@ -64,8 +64,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030115
-Release:      20030115
+Version:      20030123
+Release:      20030123
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
@@ -102,8 +102,8 @@ Source29:     http://www.cpan.org/modules/by-module/Tk/Tk-WorldCanvas-%{V_tk_wor
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, X11, tiff, jpeg, png, zlib
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, X11, tiff, jpeg, png, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, X11, tiff, jpeg, png, zlib
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, X11, tiff, jpeg, png, zlib
 AutoReq:      no
 AutoReqProv:  no
 

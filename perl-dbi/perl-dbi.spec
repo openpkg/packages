@@ -42,8 +42,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030121
-Release:      20030121
+Version:      20030123
+Release:      20030123
 
 #   package options
 %option       with_dbd_mysql   no
@@ -63,8 +63,8 @@ Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl >= 5.8.0, perl-net
-PreReq:       OpenPKG, openpkg >= 20030103, perl >= 5.8.0, perl-net
+BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-openpkg, perl-net
+PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-openpkg, perl-net
 %if "%{with_dbd_mysql}" == "yes"
 BuildPreReq:  MYSQL
 PreReq:       MYSQL

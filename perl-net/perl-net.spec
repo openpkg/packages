@@ -47,8 +47,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030115
-Release:      20030115
+Version:      20030123
+Release:      20030123
 
 #   package options
 %option       with_curl   no
@@ -71,8 +71,8 @@ Source12:     http://curl.haxx.se/libcurl/perl/Curl-easy-%{V_curl_easy}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030114, perl >= 5.8.0
-PreReq:       OpenPKG, openpkg >= 20030114, perl >= 5.8.0
+BuildPreReq:  OpenPKG, openpkg >= 20030114, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20030114, perl, perl-openpkg
 %if "%{with_curl}" == "yes"
 BuildPreReq:  curl
 %endif

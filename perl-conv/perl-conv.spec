@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030117
-Release:      20030117
+Version:      20030123
+Release:      20030123
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
@@ -54,8 +54,8 @@ Source5:      http://www.cpan.org/modules/by-module/Convert/Convert-UUlib-%{V_co
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg
 AutoReq:      no
 AutoReqProv:  no
 

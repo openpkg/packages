@@ -62,8 +62,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030121
-Release:      20030121
+Version:      20030123
+Release:      20030123
 
 #   package options
 %option       with_libxml            no
@@ -113,8 +113,8 @@ Source27:     http://www.cpan.org/modules/by-module/XML/XML-GDOME-%{V_xml_gdome}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl >= 5.8.0, expat
-PreReq:       OpenPKG, openpkg >= 20030103, perl >= 5.8.0
+BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-openpkg, expat
+PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-openpkg
 %if "%{with_libxml}" == "yes"
 BuildPreReq:  libxml, perl-parse
 %endif

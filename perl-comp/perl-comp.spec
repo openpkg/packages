@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030117
-Release:      20030117
+Version:      20030123
+Release:      20030123
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Zlib-%{V_compress_zlib}.tar.gz
@@ -48,8 +48,8 @@ Source2:      http://www.cpan.org/modules/by-module/Compress/Compress-Bzip2-%{V_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl >= 5.8.0, bzip2, zlib, lzo
-PreReq:       OpenPKG, openpkg >= 20030103, perl >= 5.8.0
+BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-openpkg, bzip2, zlib, lzo
+PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-openpkg
 AutoReq:      no
 AutoReqProv:  no
 

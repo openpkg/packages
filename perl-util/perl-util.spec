@@ -68,8 +68,8 @@ Source12:     http://www.cpan.org/modules/by-module/Cache/Cache-Cache-%{V_cache_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg
 AutoReq:      no
 AutoReqProv:  no
 

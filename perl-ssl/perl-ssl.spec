@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021231
-Release:      20021231
+Version:      20030123
+Release:      20030123
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net_ssleay}.tar.gz
@@ -48,8 +48,8 @@ Source2:      http://www.cpan.org/modules/by-module/IO/IO-Socket-SSL-%{V_io_sock
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl >= 5.8.0, openssl
-PreReq:       OpenPKG, openpkg >= 20021230, perl >= 5.8.0, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, perl-openpkg, openssl
+PreReq:       OpenPKG, openpkg >= 20021230, perl, perl-openpkg, openssl
 AutoReq:      no
 AutoReqProv:  no
 

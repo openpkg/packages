@@ -36,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030103
-Release:      20030103
+Version:      20030123
+Release:      20030123
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
@@ -46,8 +46,8 @@ Source1:      http://www.cpan.org/modules/by-module/Image/Image-Size-%{V_image_s
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl >= 5.8.0, perl-ds
-PreReq:       OpenPKG, openpkg >= 20021230, perl >= 5.8.0, perl-ds
+BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, perl-openpkg, perl-ds
+PreReq:       OpenPKG, openpkg >= 20021230, perl, perl-openpkg, perl-ds
 AutoReq:      no
 AutoReqProv:  no
 

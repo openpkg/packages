@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030103
-Release:      20030103
+Version:      20030123
+Release:      20030123
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
@@ -54,8 +54,8 @@ Source5:      http://www.cpan.org/authors/id/A/AN/ANDREWHO/Benchmark-Timer-%{V_b
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-ds
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-ds
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-ds
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-ds
 AutoReq:      no
 AutoReqProv:  no
 

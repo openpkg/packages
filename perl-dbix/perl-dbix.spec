@@ -37,8 +37,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030122
-Release:      20030122
+Version:      20030123
+Release:      20030123
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
@@ -48,8 +48,8 @@ Source2:      http://www.cpan.org/modules/by-module/DBIx/DBIx-SearchBuilder-%{V_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-dbi, perl-util >= 20021210, perl-sys >= 20021210
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-dbi, perl-util >= 20021210, perl-sys >= 20021210
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-dbi, perl-util, perl-sys
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-dbi, perl-util, perl-sys
 AutoReq:      no
 AutoReqProv:  no
 

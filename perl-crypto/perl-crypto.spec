@@ -57,8 +57,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030119
-Release:      20030119
+Version:      20030123
+Release:      20030123
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-SHA1-%{V_digest_sha1}.tar.gz
@@ -88,8 +88,8 @@ Source22:     http://www.cpan.org/modules/by-module/String/String-CRC32-%{V_stri
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg
 AutoReq:      no
 AutoReqProv:  no
 

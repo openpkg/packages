@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021228
-Release:      20021228
+Version:      20030123
+Release:      20030123
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
@@ -62,8 +62,8 @@ Source9:      http://www.cpan.org/modules/by-module/Parse/ParseLex-%{V_parse_lex
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg
 AutoReq:      no
 AutoReqProv:  no
 

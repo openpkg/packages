@@ -42,8 +42,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030122
-Release:      20030122
+Version:      20030123
+Release:      20030123
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
@@ -58,8 +58,8 @@ Source7:      http://www.cpan.org/modules/by-module/Authen/Authen-SASL-%{V_authe
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-time, perl-term
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-time, perl-term
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-time, perl-term
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, perl-time, perl-term
 AutoReq:      no
 AutoReqProv:  no
 

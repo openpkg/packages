@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
-Version:      20030108
-Release:      20030108
+Version:      20030123
+Release:      20030123
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ARS/ARSperl-%{V_arsperl}.tgz
@@ -54,8 +54,8 @@ Source5:      ars-c-api-lnx.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030108, perl >= 5.8.0, perl-xml
-PreReq:       OpenPKG, openpkg >= 20030108, perl >= 5.8.0, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20030108, perl, perl-openpkg, perl-xml
+PreReq:       OpenPKG, openpkg >= 20030108, perl, perl-openpkg, perl-xml
 AutoReq:      no
 AutoReqProv:  no
 

@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021125
-Release:      20021125
+Version:      20030123
+Release:      20030123
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
@@ -55,8 +55,8 @@ Patch0:       perl-curses.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, ncurses, cdk, perl-term
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, ncurses, cdk, perl-term
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, ncurses, cdk, perl-term
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, ncurses, cdk, perl-term
 AutoReq:      no
 AutoReqProv:  no
 

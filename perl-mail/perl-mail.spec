@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030117
-Release:      20030117
+Version:      20030123
+Release:      20030123
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/MIME/MIME-tools-%{V_mime_tools}.tar.gz
@@ -62,8 +62,8 @@ Source9:      http://www.cpan.org/modules/by-module/Mail/Mail-Sender-%{V_mail_se
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl >= 5.8.0, perl-ds, perl-util
-PreReq:       OpenPKG, openpkg >= 20021230, perl >= 5.8.0, perl-ds, perl-util
+BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, perl-openpkg, perl-ds, perl-util
+PreReq:       OpenPKG, openpkg >= 20021230, perl, perl-openpkg, perl-ds, perl-util
 AutoReq:      no
 AutoReqProv:  no
 
