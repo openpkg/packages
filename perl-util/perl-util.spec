@@ -33,7 +33,7 @@
 %define       V_class_factory_util       1.6
 %define       V_class_loader             2.02
 %define       V_class_makemethods        1.01
-%define       V_class_methodmaker        2.02
+%define       V_class_methodmaker        2.05
 %define       V_class_returnvalue        0.52
 %define       V_class_xpath              1.4
 %define       V_class_autouse            1.15
@@ -259,7 +259,6 @@ AutoReqProv:  no
         regex     = Class-MakeMethods-(__VER__)\.tar\.gz
     }
     prog perl-util:Class-MethodMaker = {
-        comment   = "tho:22.10.04: Class-MethodMaker 2.04-1 requires Module::Build"
         version   = %{V_class_methodmaker}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-MethodMaker-(__VER__)\.tar\.gz
