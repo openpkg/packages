@@ -74,8 +74,8 @@ AutoReqProv:  no
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
-          --localstatedir=%{l_prefix}/var/nessus \
-          --sharedstatedir=%{l_prefix}/var/nessus \
+          --localstatedir=%{l_prefix}/var \
+          --sharedstatedir=%{l_prefix}/var \
           --enable-unix-socket=%{l_prefix}/var/nessus/nessusd.socket \
           --disable-syslog \
           --with-x \
