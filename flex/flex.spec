@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20040207
+Release:      20040208
 
 #   package options
 %option       with_beta  yes
@@ -85,6 +85,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
     ( cd flex-%{V_beta}
       %patch -p0
+      sleep 1; touch scan.c
     ) || exit $?
 %endif
 

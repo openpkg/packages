@@ -234,19 +234,6 @@ Index: main.c
  		}
  
  		else {
-Index: scan.c
---- scan.c.orig	2003-04-01 18:33:17.000000000 +0200
-+++ scan.c	2004-02-07 13:22:32.000000000 +0100
-@@ -1623,7 +1623,9 @@
-  * down here because we want the user's section 1 to have been scanned first.
-  * The user has a chance to override it with an option.
-  */
-+#ifndef YY_NO_UNISTD_H
- #include <unistd.h>
-+#endif
- 
- #ifndef YY_EXTRA_TYPE
- #define YY_EXTRA_TYPE void *
 Index: scan.l
 --- scan.l.orig	2003-04-01 03:51:38.000000000 +0200
 +++ scan.l	2004-02-07 13:21:59.000000000 +0100
@@ -310,3 +297,60 @@ Index: tables.c
  	th->th_flags = 0;
  	th->th_version = copy_string (version_str);
  	th->th_name = copy_string (name);
+Index: scan.c
+--- scan.c.orig	2003-04-01 18:33:17.000000000 +0200
++++ scan.c	2004-02-08 19:25:53.000000000 +0100
+@@ -1,5 +1,6 @@
++#line 2 "scan.c"
+ 
+-#line 3 "scan.c"
++#line 4 "scan.c"
+ 
+ #define  YY_INT_ALIGNED short int
+ 
+@@ -1596,7 +1597,7 @@
+ 
+ 
+ 
+-#line 1600 "scan.c"
++#line 1601 "scan.c"
+ 
+ #define INITIAL 0
+ #define SECT2 1
+@@ -1623,7 +1624,9 @@
+  * down here because we want the user's section 1 to have been scanned first.
+  * The user has a chance to override it with an option.
+  */
++#ifndef YY_NO_UNISTD_H
+ #include <unistd.h>
++#endif
+ 
+ #ifndef YY_EXTRA_TYPE
+ #define YY_EXTRA_TYPE void *
+@@ -1786,7 +1789,7 @@
+ 	Char nmdef[MAXLINE];
+ 
+ 
+-#line 1790 "scan.c"
++#line 1793 "scan.c"
+ 
+ 	if ( (yy_init) )
+ 		{
+@@ -2388,7 +2391,7 @@
+ case 77:
+ YY_RULE_SETUP
+ #line 353 "scan.l"
+-ACTION_IFDEF("YY_NO_UNISTD_H", ! option_sense);
++ACTION_M4_IFDEF("M4""_YY_NO_UNISTD_H", ! option_sense);
+ 	YY_BREAK
+ case 78:
+ YY_RULE_SETUP
+@@ -3339,7 +3342,7 @@
+ #line 821 "scan.l"
+ YY_FATAL_ERROR( "flex scanner jammed" );
+ 	YY_BREAK
+-#line 3343 "scan.c"
++#line 3346 "scan.c"
+ case YY_STATE_EOF(INITIAL):
+ case YY_STATE_EOF(SECT2):
+ case YY_STATE_EOF(CODEBLOCK):
