@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
-Version:      1.3.3
-Release:      20031027
+Version:      1.3.4
+Release:      20031031
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gqview/gqview-%{version}.tar.gz
