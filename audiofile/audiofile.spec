@@ -29,11 +29,11 @@ Summary:      Library to handle various audio file formats
 URL:          http://oss.sgi.com/projects/audiofile/
 Vendor:       SGI
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      LGPL
 Version:      0.2.3
-Release:      20020206
+Release:      20030115
 
 #   list of sources
 Source0:      ftp://oss.sgi.com/projects/audiofile/download/%{name}-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://oss.sgi.com/projects/audiofile/download/%{name}-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206.0.0
-PreReq:       OpenPKG, openpkg >= 20020206.0.0
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
+PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +55,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    chmod a+x install-sh
 
 %build
     CC="%{l_cc}" \
