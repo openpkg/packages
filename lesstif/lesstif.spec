@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      LGPL
-Version:      0.93.94
-Release:      20040920
+Version:      0.93.96
+Release:      20040927
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
@@ -54,7 +54,6 @@ AutoReqProv:  no
 
 %track
     prog lesstif = {
-        comment   = "tho: 26.08.04: Version 0.93.95b still totally broken in its Make dependancies."
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/lesstif/
         regex     = lesstif-(__VER__)\.tar\.gz
