@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20041210
+%define       V_openpkg  20041211
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1565,8 +1565,9 @@ Provides:     OpenPKG
                       echo "##  ${name} -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
                       echo "##"
                       echo ""
-                      echo "#   PROVIDE: openpkg-${name}"
-                      echo "#   REQUIRE: LOGIN"
+                      echo "# PROVIDE: openpkg-${name}"
+                      echo "# REQUIRE: LOGIN"
+                      echo "# KEYWORD: shutdown"
                       echo ""
                       echo ". /etc/rc.subr"
                       echo ""
