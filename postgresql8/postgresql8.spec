@@ -98,39 +98,39 @@ Provides:     postgresql = %{version}
     open-source database available anywhere.
 
 %track
-    prog postgresql = {
+    prog postgresql8 = {
         version   = %{V_postgresql}
         url       = ftp://ftp.postgresql.org/pub/source/
         regex     = v(8\.\d+(\.\d+)*)(?!beta)
         url       = ftp://ftp.postgresql.org/pub/source/v__NEWVER__/
         regex     = postgresql-(\d+\.\d+(\.\d+)*)\.tar\.(?:gz|bz2)
     }
-    prog postgresql:libpq++ = {
+    prog postgresql8:libpq++ = {
         version   = %{V_libpqpp}
         url       = ftp://gborg.postgresql.org/pub/libpqpp/stable/
         regex     = libpq\+\+-(__VER__)\.tar\.gz
     }
-    prog postgresql:libpqxx = {
+    prog postgresql8:libpqxx = {
         version   = %{V_libpqxx}
         url       = ftp://gborg.postgresql.org/pub/libpqxx/stable/
         regex     = libpqxx-(__VER__)\.tar\.gz
     }
-    prog postgresql:pgperl = {
+    prog postgresql8:pgperl = {
         version   = %{V_pgperl}
         url       = ftp://gborg.postgresql.org/pub/pgperl/stable/
         regex     = pgperl-(__VER__)\.tar\.gz
     }
-    prog postgresql:psqlodbc = {
+    prog postgresql8:psqlodbc = {
         version   = %{V_psqlodbc}
         url       = ftp://ftp.postgresql.org/pub/odbc/versions/src/
         regex     = psqlodbc-(\d{2}\.\d{2}\.\d{4})\.tar\.gz
     }
-    prog postgresql:slony1 = {
+    prog postgresql8:slony1 = {
         version   = %{V_slony1}
         url       = http://developer.postgresql.org/~wieck/slony1/download/
         regex     = slony1-(__VER__)\.tar\.gz
     }
-    prog postgresql:pgpool = {
+    prog postgresql8:pgpool = {
         version   = %{V_pgpool}
         url       = http://www2b.biglobe.ne.jp/~caco/pgpool/
         regex     = pgpool-(__VER__)\.tar\.gz
