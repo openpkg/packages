@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      3.0.5
-Release:      20040602
+Release:      20040603
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lftp-%{version}.tar.bz2
@@ -60,6 +60,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %{l_shtool} subst \
+        -e 's;HAVE_STRCASECMP_DECL;HAVE_DECL_STRCASECMP;g' \
         -e 's;HAVE_VSNPRINTF_DECL;HAVE_DECL_VSNPRINTF;g' \
         include/xstring.h
 
