@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_dbix_dbschema                0.22
+%define       V_dbix_dbschema                0.23
 %define       V_dbix_datasource              0.02
 %define       V_dbix_searchbuilder           0.97
 
@@ -38,8 +38,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040213
-Release:      20040213
+Version:      20040217
+Release:      20040217
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
