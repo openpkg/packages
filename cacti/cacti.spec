@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
-Version:      0.8.3
-Release:      20030829
+Version:      0.8.3a
+Release:      20030830
 
 #   list of sources
 Source0:      http://www.raxnet.net/downloads/cacti-%{version}.tar.gz
