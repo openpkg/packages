@@ -23,7 +23,9 @@
 ##
 
 #   package options
-%{!?with_ex:                 %define  with_ex                 no}
+%ifndef       with_ex
+%define       with_ex  no
+%endif
 
 #   package information
 Name:         sa
@@ -47,6 +49,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20020206
 PreReq:       OpenPKG, openpkg >= 20020206
 %if "%{with_ex}" == "yes"
 BuildPreReq:  ex
+PreReq:       ex
 %endif
 AutoReq:      no
 AutoReqProv:  no
