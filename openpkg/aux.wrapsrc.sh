@@ -28,6 +28,7 @@
 l_me="$0"
 o_help=no
 o_version=no
+o_tar=no
 l_prefix=''
 l_dir='@l_dir@'
 l_release="@l_release@"
@@ -48,27 +49,22 @@ do
     case $opt in
         -h | --help     ) o_help=yes    ;;
         -v | --version  ) o_version=yes ;;
+        -t | --tar      ) o_tar=yes     ;;
         --prefix=*      ) l_prefix=$arg ;;
     esac
 done
-if [ ".$o_version" = .no -a ".$l_prefix" = . ]; then
+if [ ".$o_version" = .no ] && [ ".$o_tar" = .no ] && [ ".$l_prefix" = . ]; then
     o_help=yes
 fi
 if [ ".$o_help" = .yes ]; then
-    echo "Usage: sh $l_me --prefix=<prefix>" 2>&1
+    echo "Usage: sh $l_me" 2>&1
+    echo "       [--prefix=<prefix>]" 2>&1
     echo "       [--user=<usr>] [--group=<grp>] [--tag=<str>]" 2>&1
     echo "       [--{s,m,r,n}usr=<usr>] [--{s,m,r,n}grp=<grp>]" 2>&1
     echo "       [--{s,m,r,n}uid=<uid>] [--{s,m,r,n}gid=<gid>]" 2>&1
-    echo "       [-h|--help] [-v|--version]" 2>&1
+    echo "       [-t|--tar] [-h|--help] [-v|--version]" 2>&1
     exit 1
 fi
-
-#   display version and copyright header
-echo "OpenPKG ${l_release} Source Bootstrap Package, version ${l_version}"
-if [ ".$o_version" = .yes ]; then
-    exit 0
-fi
-echo "Building for prefix ${l_prefix} on current platform"
 
 #   make sure all essential unpacking tools are available
 #   (the build tools are checked later from within openpkg.spec)
@@ -94,6 +90,19 @@ for tool in /bin/sh mkdir cat tar rm chown chgrp sed dd; do
         exit 1
     fi
 done
+
+#   optionally extract the embedded tarball only
+if [ ".$o_tar" = .yes ]; then
+    dd if=$l_me bs=8192 skip=8 2>/dev/null
+    exit 0
+fi
+
+#   display version and copyright header
+echo "OpenPKG ${l_release} Source Bootstrap Package, version ${l_version}"
+if [ ".$o_version" = .yes ]; then
+    exit 0
+fi
+echo "Building for prefix ${l_prefix} on current platform"
 
 #   determine current user/group
 cusr=`(id -un) 2>/dev/null ||\

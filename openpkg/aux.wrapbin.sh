@@ -28,6 +28,7 @@
 l_me="$0"
 o_help=no
 o_version=no
+o_tar=no
 l_prefix='@l_prefix@'
 l_musr='@MUSR@'
 l_mgrp='@MGRP@'
@@ -50,6 +51,7 @@ do
     case $opt in
         -h | --help    ) o_help=yes     ;;
         -v | --version ) o_version=yes  ;;
+        -t | --tar     ) o_tar=yes      ;;
         --prefix=*     ) l_prefix=$arg  ;;
         *              ) o_help=yes     ;;
     esac
@@ -58,16 +60,10 @@ if [ ".$o_version" = .no -a ".$l_prefix" = . ]; then
     o_help=yes
 fi
 if [ ".$o_help" = .yes ]; then
-    echo "Usage: sh $l_me [--prefix=<prefix>]" 2>&1
+    echo "Usage: sh $l_me" 2>&1
+    echo "       [--prefix=<prefix>] [-t|--tar]" 2>&1
     echo "       [-h|--help] [-v|--version]" 2>&1
     exit 1
-fi
-
-#   display version and copyright header
-echo "OpenPKG ${l_release} Binary Bootstrap Package, version ${l_version}"
-echo "Built for prefix ${l_prefix} on target platform ${l_platform}"
-if [ ".$o_version" = .yes ]; then
-    exit 0
 fi
 
 #   make sure all essential installation tools are available
@@ -93,6 +89,26 @@ for tool in sed mkdir dd tar chown chgrp; do
         exit 1
     fi
 done
+
+#   optionally extract the embedded tarball only
+if [ ".$o_tar" = .yes ]; then
+    tmpdir="${TMPDIR-/tmp}/openpkg.$$"
+    ( umask 077 && mkdir $tmpdir) || exit 1
+    dd if=$l_me bs=8192 skip=8 2>/dev/null |\
+    ( cd $tmpdir || exit 1
+      tar xf - 2>/dev/null || exit 1
+      ./openpkg.bzip2 -d -c openpkg.tar.bz2
+    ) || exit 1
+    rm -rf $tmpdir
+    exit 0
+fi
+
+#   display version and copyright header
+echo "OpenPKG ${l_release} Binary Bootstrap Package, version ${l_version}"
+echo "Built for prefix ${l_prefix} on target platform ${l_platform}"
+if [ ".$o_version" = .yes ]; then
+    exit 0
+fi
 
 #   determine current username
 cusr=`(id -un) 2>/dev/null ||\
