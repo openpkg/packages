@@ -33,11 +33,12 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      AiCrypto
 Version:      0.81
-Release:      20030324
+Release:      20030618
 
 #   list of sources
 Source0:      http://mars.elcom.nitech.ac.jp/security/AiCA-%{version}.tar.gz
 Source1:      aica.cnf
+Patch0:       aica.patch
 %NoSource     0
 
 #   build information
@@ -57,6 +58,7 @@ AutoReqProv:  no
 %prep
     %integrity
     %setup -q -n AiCA
+    %patch -p0
 
 %build
     #   change path to templates and vendor certs
