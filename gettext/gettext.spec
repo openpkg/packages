@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.14.1
-Release:      20040207
+Release:      20040209
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
@@ -65,7 +65,14 @@ AutoReqProv:  no
         gettext-runtime/intl/Makefile.in
     %{l_shtool} subst \
         -e 's;\(SUBDIRS.*=.*\)intl-java ;\1;' \
-        gettext-runtime/Makefile.in
+        gettext-runtime/Makefile.in gettext-tools/Makefile.in
+    ( echo 'ac_cv_prog_HAVE_GCJ_IN_PATH=${ac_cv_prog_HAVE_GCJ_IN_PATH=no}'
+      echo 'ac_cv_prog_HAVE_JAVAC_IN_PATH=${ac_cv_prog_HAVE_JAVAC_IN_PATH=no}'
+      echo 'ac_cv_prog_HAVE_JIKES_IN_PATH=${ac_cv_prog_HAVE_JIKES_IN_PATH=no}'
+      echo 'ac_cv_prog_JAR=${ac_cv_prog_JAR=no}'
+    ) >config.cache
+    cp config.cache gettext-runtime/config.cache
+    cp config.cache gettext-tools/config.cache
 
 %build
     CC="%{l_cc}" \
