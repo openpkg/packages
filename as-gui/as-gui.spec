@@ -52,7 +52,7 @@ AutoReqProv:  no
     Unix/X11/Qt and Windows/Qt.
 
 %prep
-    %setup -q
+    %setup -q -n asgui-%{version}
 
 %build
     ./configure \
