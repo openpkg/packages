@@ -1,0 +1,30 @@
+--- src/pprint.c.orig	2002-12-21 08:57:02.000000000 +0100
++++ src/pprint.c	2002-12-22 10:18:05.000000000 +0100
+@@ -1444,27 +1444,6 @@
+ }
+ 
+ 
+-#if 0
+-**
+-** Print script and style elements. For XHTML, wrap the content as follows:
+-**     JavaScript:
+-**         //<![CDATA[
+-**             content
+-**         //]]>
+-**     VBScript:
+-**         '<![CDATA[
+-**             content
+-**         ']]>
+-**     CSS:
+-**         /*<![CDATA[*/
+-**             content
+-**         /*]]>*/
+-**     other:
+-**         <![CDATA[
+-**             content
+-**         ]]>
+-**
+-#endif
+ 
+ static ctmbstr CDATA_START           = "<![CDATA[";
+ static ctmbstr CDATA_END             = "]]>";
