@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Development
 License:      GPL
 Version:      6.2.1
-Release:      20040908
+Release:      20041001
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       gdb.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, ncurses, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, libiconv, make
 PreReq:       OpenPKG, openpkg >= 20040130, ncurses, libiconv
 AutoReq:      no
 AutoReqProv:  no
@@ -69,7 +69,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags ncurses}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-liconv" \
+    LIBS="%{l_ldflags} -liconv" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-nls
