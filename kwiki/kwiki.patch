@@ -57,3 +57,15 @@ Index: Kwiki-Diff-0.01/lib/Kwiki/Diff.pm
  __template/tt2/diff_controls.html__
  <!-- BEGIN diff_controls.html -->
  <a href="[% script_name %]?action=revisions&page_id=[% page_id %]&revision_id=[% revision_id %]" accesskey="r" title="Revision [% revision_id %]">
+Index: Kwiki-Favorites-0.12/lib/Kwiki/Favorites.pm
+--- Kwiki-Favorites-0.12/lib/Kwiki/Favorites.pm.orig	2004-12-15 23:56:10 +0100
++++ Kwiki-Favorites-0.12/lib/Kwiki/Favorites.pm	2005-01-11 21:41:46 +0100
+@@ -111,7 +111,7 @@
+ }
+ </script>
+ <form>
+-<input type="checkbox" name="favorite" onchange="favorites_change(this)" [% IF hub.cookie.jar.favorites.$page_name %]checked[% END %] />
++<input type="checkbox" class="favorite" name="favorite" onchange="favorites_change(this)" [% IF hub.cookie.jar.favorites.$page_name %]checked[% END %] />
+ Favorite?
+ <iframe height="0" width="0" frameborder="0"></iframe>
+ </form>
