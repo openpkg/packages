@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
-Version:      0.2.1
-Release:      20030817
+Version:      0.2.2
+Release:      20031223
 
 #   package options
 %option       with_localrc  no
