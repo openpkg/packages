@@ -31,12 +31,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Development
 License:      GPL
-Version:      5.3.1
-Release:      20020206
+Version:      5.3.3
+Release:      20020324
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/autogen/autogen-%{version}.tar.gz
-Patch0:       autogen.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +59,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
+    case "%{l_target}" in
+        *-freebsd* ) %{l_shtool} subst -e 's/regcomp=no/regcomp=yes/g' configure ;;
+    esac
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
