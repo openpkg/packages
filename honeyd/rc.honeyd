@@ -8,8 +8,10 @@
 
 %start -p 200 -u @l_susr@
     opServiceEnabled honeyd || exit 0
-    cd @l_prefix@/share/honeyd/base/
-    @l_prefix@/sbin/honeyd -f @l_prefix@/etc/honeyd/honeyd.conf -p @l_prefix@/share/honeyd/nmap.prints -x  @l_prefix@/share/honeyd/xprobe2.conf -a @l_prefix@/share/honeyd/nmap.assoc >/dev/null 2>&1
+    cd @l_prefix@/share/honeyd
+    @l_prefix@/sbin/honeyd \
+        -f @l_prefix@/etc/honeyd/honeyd.conf \
+        >/dev/null 2>&1
 
 %stop -p 200 -u @l_susr@
     opServiceEnabled honeyd || exit 0
@@ -23,7 +25,9 @@
         kill -TERM `cat @l_prefix@/var/honeyd/honeyd.pid`
         sleep 2
     fi
-    @l_prefix@/sbin/honeyd -F @l_prefix@/etc/honeyd/honeyd.conf >/dev/null 2>&1
+    @l_prefix@/sbin/honeyd \
+        -f @l_prefix@/etc/honeyd/honeyd.conf \
+        >/dev/null 2>&1
 
 %reload -u @l_susr@
     opServiceEnabled honeyd || exit 0
