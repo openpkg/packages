@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_major 2.0
-%define       V_minor 10
+%define       V_major 2.1
+%define       V_minor 0
 
 #   package information
 Name:         xchat
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040702
+Release:      20040718
 
 #   list of sources
 Source0:      http://www.xchat.org/files/source/%{V_major}/xchat-%{version}.tar.bz2
