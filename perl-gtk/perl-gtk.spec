@@ -24,7 +24,10 @@
 ##
 
 #   package versions
-%define       V_gtk_perl   0.7009
+%define       V_gtk_perl         0.7009
+%define       V_extutils_depends 0.102
+%define       V_glib             0.91
+%define       V_gtk2             0.91
 
 #   package information
 Name:         perl-gtk
@@ -35,26 +38,51 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030630
-Release:      20030630
+Version:      20030726
+Release:      20030726
+
+#   package options
+%option       with_gtk1          yes
+%option       with_gtk2          yes
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Gtk/Gtk-Perl-%{V_gtk_perl}.tar.gz
+Source1:      http://osdn.dl.sourceforge.net/gtk2-perl/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
+Source2:      http://osdn.dl.sourceforge.net/gtk2-perl/Glib-%{V_glib}.tar.gz
+Source3:      http://osdn.dl.sourceforge.net/gtk2-perl/Gtk2-%{V_gtk2}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, gtk, perl-xml
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, gtk, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg
+%if "%{with_gtk1}" == "yes"
+BuildPreReq:  gtk, perl-xml
+PreReq:       gtk, perl-xml
+%endif
+%if "%{with_gtk2}" == "yes"
+BuildPreReq:  glib2, gtk2, pango, atk
+PreReq:       glib2, gtk2, pango, atk
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Perl modules for use with Gtk GUI:
-    - Gtk-Perl (%{V_gtk_perl})
+%if "%{with_gtk1}" == "yes"
+    - Gtk-Perl (%{V_gtk_perl}) [for GLib/Gtk+ 1.x]
+%endif
+%if "%{with_gtk2}" == "yes"
+    - ExtUtils::Depends (%{V_extutils_depends}) [for GLib/Gtk+ 2.x]
+    - Glib (%{V_glib}) [for GLib/Gtk+ 2.x]
+    - Gtk2 (%{V_gtk2}) [for GLib/Gtk+ 2.x]
+%endif
 
 %prep
-    %setup -q -c
+    %setup0 -q -c
+    %setup1 -q -T -D -a 1
+    %setup2 -q -T -D -a 2
+    %setup3 -q -T -D -a 3
 
 %build
 
@@ -63,7 +91,14 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg prolog
 
     #   build and install individual modules
+%if "%{with_gtk1}" == "yes"
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE0} --without-guessing
+%endif
+%if "%{with_gtk2}" == "yes"
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE1}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE2}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE3}
+%endif
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
