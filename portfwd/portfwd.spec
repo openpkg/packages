@@ -26,14 +26,14 @@
 #   package information
 Name:         portfwd
 Summary:      TCP/UDP Port Forwarding Daemon
-URL:          http://portfwd.sf.net/
+URL:          http://portfwd.sourceforge.net/
 Vendor:       Everton da Silva Marques
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.26rc6
-Release:      20030708
+Release:      20030709
 
 #   package options
 %option       with_fsl yes
@@ -90,7 +90,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/portfwd \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man5
+        $RPM_BUILD_ROOT%{l_prefix}/man/man5 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/portfwd
     %{l_shtool} install -c -s -m 755 \
         src/portfwd $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
