@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Web
 License:      MPL
-Version:      1.0
-Release:      20020714
+Version:      1.2
+Release:      20021128
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
@@ -59,9 +59,10 @@ AutoReqProv:  no
     LD_LIBRARY_PATH="%{l_prefix}/lib:/usr/lib:$LD_LIBRARY_PATH"; export LD_LIBRARY_PATH
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
-    CXXFLAGS="%{l_cflags -O} -Wno-deprecated -I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    CXXFLAGS="%{l_cflags -O} -Wno-deprecated %{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     GLIB_CONFIG="%{l_prefix}/bin/glib-config" \
     GTK_CONFIG="%{l_prefix}/bin/gtk-config" \
     LIBIDL_CONFIG="%{l_prefix}/bin/libIDL-config" \
@@ -102,6 +103,7 @@ AutoReqProv:  no
       echo "skin,install,select,classic/1.0" >>chrome/installed-chrome.txt
       echo "locale,install,select,en-US"     >>chrome/installed-chrome.txt
       ./regchrome
+      touch chrome/user-skins.rdf chrome/user-locales.rdf
       find . -type d -depth -print | xargs rmdir >/dev/null 2>&1 || true
     )
 
