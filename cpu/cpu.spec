@@ -29,11 +29,11 @@ Summary:      Change Password Utility for LDAP
 URL:          http://cpu.sourceforge.net/
 Vendor:       Blake Matheny
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.3.13
-Release:      20030101
+Release:      20030114
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.gz

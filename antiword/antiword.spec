@@ -29,11 +29,11 @@ Summary:      Microsoft Word to ASCII/PostScript converter
 URL:          http://www.winfield.demon.nl/index.html
 Vendor:       Adri van Os
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      0.33
-Release:      20020711
+Release:      20030114
 
 #   list of sources
 Source0:      http://www.winfield.demon.nl/linux/antiword-%{version}.tar.gz

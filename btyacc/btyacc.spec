@@ -33,11 +33,11 @@ Summary:      Backtracking Berkeley Yacc
 URL:          http://www.siber.com/btyacc/
 Vendor:       BSD
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      BSD
 Version:      %{V_here}
-Release:      20020716
+Release:      20030114
 
 #   list of sources
 Source0:      http://www.siber.com/btyacc/btyacc-%{V_real}.tar.gz

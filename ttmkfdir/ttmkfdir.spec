@@ -29,11 +29,11 @@ Summary:      TrueType Font Directory Utility
 URL:          http://www.joerg-pommnitz.de/TrueType/xfsft.html
 Vendor:       Jörg Pommnitz
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      GPL
 Version:      1998
-Release:      20021222
+Release:      20030114
 
 #   list of sources
 Source0:      http://www.joerg-pommnitz.de/TrueType/ttmkfdir.tar.gz
