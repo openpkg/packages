@@ -16,6 +16,12 @@
         rm -rf /tmp/fprot
     }
 
+%quarterly -u @l_musr@
+    rcService fprot enable yes || exit 0
+    if [ ".$fprot_update" = .quarterly ]; then
+        fprot_update || exit $?
+    fi
+
 %hourly -u @l_musr@
     rcService fprot enable yes || exit 0
     if [ ".$fprot_update" = .hourly ]; then

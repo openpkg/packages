@@ -43,6 +43,12 @@
         rm -rf ${sav_tmpdir}  >/dev/null 2>&1 || true
     }
 
+%quarterly -u @l_musr@
+    rcService sav enable yes || exit 0
+    if [ ".$sav_update" = .quarterly ]; then
+        sav_update || exit $?
+    fi
+
 %hourly -u @l_musr@
     rcService sav enable yes || exit 0
     if [ ".$sav_update" = .hourly ]; then

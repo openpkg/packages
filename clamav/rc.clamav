@@ -46,6 +46,12 @@
     sleep 2
     rc clamav start
 
+%quarterly -u @l_rusr@
+    rcService clamav enable yes || exit 0
+    if [ ".$clamav_update" = .quarterly ]; then
+        @l_prefix@/bin/freshclam
+    fi
+
 %hourly -u @l_rusr@
     rcService clamav enable yes || exit 0
     if [ ".$clamav_update" = .hourly ]; then
