@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20041028
+Release:      20041029
 
 #   package options
 %option       with_x11  no
@@ -73,12 +73,12 @@ Conflicts:    tetex
     Rahtz' PassiveTeX (XML-FO rendering engine).
 
 %track
-    prog tetex:tetex-src = {
+    prog tetex3:tetex-src = {
         version   = %{V_src}
         url       = ftp://dante.ctan.org/pub/tex/systems/unix/teTeX-beta/
         regex     = tetex-src-beta-(__VER__)\.tar\.gz
     }
-    prog tetex:tetex-texmf = {
+    prog tetex3:tetex-texmf = {
         version   = %{V_texmf}
         url       = ftp://dante.ctan.org/pub/tex/systems/unix/teTeX-beta/
         regex     = tetex-texmf-beta-(__VER__)\.tar\.gz
