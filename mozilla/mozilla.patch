@@ -28,3 +28,14 @@
          fd = pt_SetMethods(osfd, ftype, PR_FALSE, PR_FALSE);
          if (fd == NULL) close(osfd);
      }
+--- config/Makefile.in.orig	Fri Nov  1 21:47:34 2002
++++ config/Makefile.in	Thu Dec 26 17:24:17 2002
+@@ -152,7 +152,7 @@
+ 	$(PERL) -I$(srcdir) $(srcdir)/aboutime.pl $@ build_number $(srcdir)/nsBuildID.h.in
+ 
+ elf-dynstr-gc: elf-dynstr-gc.c Makefile Makefile.in
+-	$(CC) $(COMPILE_CFLAGS) $(GLIB_CFLAGS) $(GLIB_LIBS) $(LDFLAGS) -o $@ $<
++	$(CC) $(COMPILE_CFLAGS) $(GLIB_CFLAGS) -o $@ $< $(GLIB_LIBS) $(LDFLAGS)
+ 
+ ifdef USE_ELF_DYNSTR_GC
+ export:: elf-dynstr-gc
