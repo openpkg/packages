@@ -48,8 +48,8 @@ Source3:      jdk-sun.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020714
+PreReq:       OpenPKG, openpkg >= 20020714
 AutoReq:      no
 AutoReqProv:  no
 Provides:     JDK
