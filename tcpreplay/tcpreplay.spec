@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD-style
 Version:      1.4.4
-Release:      20030618
+Release:      20030702
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{v
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libnet
+BuildPreReq:  OpenPKG, openpkg >= 20030103, libnet, libpcap
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
