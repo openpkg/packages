@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      382
-Release:      20040213
+Release:      20040715
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
@@ -87,12 +87,14 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/less*
-    ln $RPM_BUILD_ROOT%{l_prefix}/bin/less \
-       $RPM_BUILD_ROOT%{l_prefix}/bin/more
-    ln $RPM_BUILD_ROOT%{l_prefix}/man/man1/less.1 \
-       $RPM_BUILD_ROOT%{l_prefix}/man/man1/more.1
-    %{l_shtool} install -c -m 755 %{SOURCE lesspipe} $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/less \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/more
+    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man1/less.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/more.1
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE lesspipe} $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.less} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
