@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
 Version:      0.91
-Release:      20030603
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{version}/dia-%{version}.tar.gz
@@ -93,7 +93,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
-    #   FIXME - requires shared libxslt.so in /usr/lib
+    #   FIXME: mlelstv: requires shared libxslt.so in /usr/lib
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/dia/libxslt_filter.*
 
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/dia/*.a

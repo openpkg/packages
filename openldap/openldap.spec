@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      2.1.22
-Release:      20030707
+Release:      20030708
 
 #   package options
 %option       with_fsl  yes
@@ -118,7 +118,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*.default
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*/*.default
 
-    #   creating run-command script
+    #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
@@ -128,7 +128,7 @@ AutoReqProv:  no
         -e 's;@l_rgrp@;%{l_rgrp};g' \
         %{SOURCE rc.openldap} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   OSSP fake syslog library
+    #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \

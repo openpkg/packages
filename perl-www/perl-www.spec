@@ -48,8 +48,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030618
-Release:      20030618
+Version:      20030707
+Release:      20030708
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -108,7 +108,7 @@ AutoReqProv:  no
     %setup11 -q -T -D -a 11
     %setup12 -q -T -D -a 12
     %setup12 -q -T -D -a 13
-    %patch0
+    %patch0  -p0
 
 %build
 

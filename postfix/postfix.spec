@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030707
+Release:      20030708
 
 #   package options
 %option       with_fsl       yes
@@ -286,7 +286,7 @@ Conflicts:    sendmail, ssmtp, exim
     ( cd $RPM_BUILD_ROOT%{l_prefix}/man/man8
       mv master.8 postfix_master.8 )
 
-    #   OSSP fake syslog library
+    #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \

@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
 %define       V_logic  3.93.1
 %define       V_real   3.93.1
 
@@ -36,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      GPL
 Version:      %{V_logic}
-Release:      20021201
+Release:      20030708
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz

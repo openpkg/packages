@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SCM
 License:      GPL
 Version:      0.9.19
-Release:      20030707
+Release:      20030708
 
 #   package options
 %option       with_fsl  yes
@@ -103,14 +103,14 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/init.d
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
-    #   Creating configuration
+    #   creating configuration
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_nusr@;%{l_nusr};g' \
         -e 's;@l_ngrp@;%{l_ngrp};g' \
         %{SOURCE cvsd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/cvsd/cvsd.conf
 
-    #   Creating run-command script
+    #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
@@ -120,7 +120,7 @@ AutoReqProv:  no
         -e 's;@l_rgrp@;%{l_rgrp};g' \
         %{SOURCE rc.cvsd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   OSSP fake syslog library
+    #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \

@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
 %define       V_here  3.6
 %define       V_minus 3-6
 %define       V_under 3_6
@@ -37,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      %{V_here}
-Release:      20030617
+Release:      20030708
 
 #   list of sources
 Source0:      gated-%{V_minus}.tar.gz

@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
 %define       V_here 2.5.1
 %define       V_real 2_5_1
 
@@ -36,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      Apache
 Version:      %{V_here}
-Release:      20030603
+Release:      20030708
 
 #   list of sources
 Source0:      http://xml.apache.org/dist/xalan-j/xalan-j_%{V_real}-bin.tar.gz

@@ -23,9 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME rse: optional AXFR support via BIND8 named-xfer?
-#   FIXME rse: optional libwrap support via {tcp,socket}_wrappers for AXFR
-#   FIXME thl: libwrap can be (mis-)used for fsl, but the right side of the assignment must never be empty. this requires an "if"
+#   FIXME: rse: optional AXFR support via BIND8 named-xfer?
+#   FIXME: rse: optional libwrap support via {tcp,socket}_wrappers for AXFR
+#   FIXME: thl: libwrap can be (mis-)used for fsl, but the right side of the assignment must never be empty. this requires an "if"
 
 #   package information
 Name:         nsd
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        DNS
 License:      GPL
 Version:      1.1.0
-Release:      20030707
+Release:      20030708
 
 #   package option
 %option       with_fsl  yes
@@ -141,7 +141,7 @@ AutoReqProv:  no
         -e 's;@l_rgrp@;%{l_rgrp};g' \
         %{SOURCE rc.nsd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   OSSP fake syslog library
+    #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \

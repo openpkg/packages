@@ -32,7 +32,7 @@
 %define       V_convert_uulib            0.31
 %define       V_convert_tnef             0.17
 
-#   FIXME tarball directory structure does not match tarball name
+#   FIXME: thl: tarball directory structure does not match tarball name
 %define       V_src_3_FIXME              Convert-Scalar-0.1
 
 #   package information
@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030626
-Release:      20030626
+Version:      20030707
+Release:      20030708
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz

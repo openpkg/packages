@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
 %define       V_zip_here   2.3
 %define       V_zip_real   23
 %define       V_unzip_here 5.50
@@ -38,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Archiver
 License:      BSD
 Version:      20030306
-Release:      20030306
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip%{V_zip_real}.tar.gz

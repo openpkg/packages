@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
 %define       V_glib_major 1.2
 %define       V_glib_minor 10
 
@@ -36,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib_major}.%{V_glib_minor}
-Release:      20030508
+Release:      20030708
 
 #   package options
 %option       with_threads  no

@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
 %define       V_real 1.52
 %define       V_comp 152
 
@@ -36,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      PD/BSD-style
 Version:      %{V_real}
-Release:      20020809
+Release:      20030708
 
 #   list of sources
 Source0:      http://www.nicemice.net/par/Par%{V_comp}.tar.gz

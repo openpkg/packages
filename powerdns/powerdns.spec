@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        DNS
 License:      GPL
 Version:      2.9.10
-Release:      20030707
+Release:      20030708
 
 #   package options
 %option       with_fsl   yes
@@ -134,17 +134,17 @@ Conflicts:    bind, bind8
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
-    #   Clean up installation
+    #   clean up installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
 
-    #   Setup config file
+    #   setup config file
     mv  $RPM_BUILD_ROOT%{l_prefix}/etc/powerdns/pdns.conf-dist \
         $RPM_BUILD_ROOT%{l_prefix}/etc/powerdns/pdns.conf
     %{l_shtool} subst \
         -e 's;@l_prefix@;%{l_prefix};g' \
         $RPM_BUILD_ROOT%{l_prefix}/etc/powerdns/pdns.conf
 
-    #   Creating run-command script
+    #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
@@ -154,13 +154,13 @@ Conflicts:    bind, bind8
         -e 's;@l_rgrp@;%{l_rgrp};g' \
         %{SOURCE rc.powerdns} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   Install setup script
+    #   install setup script
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin
     %{l_shtool} install -c -m 755 \
         %{SOURCE powerdnssetup} $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
-    #   OSSP fake syslog library
+    #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \

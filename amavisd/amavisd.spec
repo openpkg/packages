@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME mlelstv - junk because untested, especially milter option
+#   FIXME: mlelstv: junk because untested, especially milter option
 
 #   package version
 %define       V_major 20030616
@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20030707
+Release:      20030708
 
 #   package options
 %option       with_milter no

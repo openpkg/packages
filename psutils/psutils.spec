@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
 %define       V_here 1.17
 %define       V_real p17
 
@@ -36,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20030409
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://ftp.dcs.ed.ac.uk/pub/ajcd/psutils-%{V_real}.tar.gz

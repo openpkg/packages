@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME mlelstv: JUNK because not building on Solaris/Linux2.2
+#   FIXME: mlelstv: JUNK because not building on Solaris/Linux2.2
 
 #   package information
 Name:         honeyd
@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Language
 License:      BSD License
 Version:      0.6
-Release:      20030707
+Release:      20030708
 
 #   package options
 %option       with_fsl  yes
@@ -130,7 +130,7 @@ AutoReqProv:  no
         -e 's;@l_rgrp@;%{l_rgrp};g' \
         %{SOURCE rc.honeyd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   OSSP fake syslog library
+    #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \

@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME mlelstv - does not build with newer xerces-c
+#   FIXME: mlelstv: - does not build with newer xerces-c
 
 #   package version
 %define       V_opkg    1.5
@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030602
+Release:      20030708
 
 #   package options
 %option       with_threads  no
@@ -71,7 +71,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n xml-xalan
-    %patch0 -p0
+    %patch -p0
 
 %build
     rm -rf $RPM_BUILD_ROOT

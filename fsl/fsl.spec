@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        System
 License:      MIT-style
 Version:      1.2.0
-Release:      20030707
+Release:      20030708
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -92,7 +92,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/fsl
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
 
-    #   Creating run-command script
+    #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
