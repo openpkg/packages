@@ -3,7 +3,7 @@ Allow others to connect to the winbindd(8) socket.
 Index: source/nsswitch/winbindd_util.c
 --- source/nsswitch/winbindd_util.c.orig	2004-07-20 18:28:01 +0200
 +++ source/nsswitch/winbindd_util.c	2004-07-28 14:54:12 +0200
-@@ -680,7 +680,7 @@
+@@ -682,7 +682,7 @@
  {
  	if (_winbindd_priv_socket == -1) {
  		_winbindd_priv_socket = create_pipe_sock(
