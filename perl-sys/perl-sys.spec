@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_perl                5.8.5
 %define       V_unix_syslog         0.99
-%define       V_archive_tar         1.21
+%define       V_archive_tar         1.22
 %define       V_archive_zip         1.14
 %define       V_expect              1.15
 %define       V_storable            2.13
@@ -59,7 +59,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041112
+Release:      20041122
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
