@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      1.12
-Release:      20040302
+Release:      20040607
 
 #   package options
 %option       with_x11   yes

@@ -21,3 +21,18 @@
  #if !defined(SF_MAXDOUBLE) && defined(MAXDOUBLE)
  #define SF_MAXDOUBLE	MAXDOUBLE
  #endif
+
+Index: lefty/Makefile.in
+--- lefty/Makefile.in.orig	2004-03-02 01:20:39.000000000 +0100
++++ lefty/Makefile.in	2004-06-07 13:49:04.000000000 +0200
+@@ -231,8 +231,8 @@
+ 	$(top_builddir)/lefty/ws/x11/libfilereq/libfilereq.la \
+ 	$(top_builddir)/lefty/os/unix/libos.la \
+ 	@X_LIBS@ @XAW_LIBS@ -lXt @X_PRE_LIBS@ \
+-	-lXaw -lXmu -lXext -lX11 @XPM_LIBS@ \
+-	@SOCKET_LIBS@ @LIBS@
++	-lXmu -lXext @XPM_LIBS@ \
++	@SOCKET_LIBS@ @LIBS@ -lX11
+ 
+ 
+ EXTRA_DIST = $(lefty_SCRIPTS) $(lefty_SOURCES) lefty.1 colors.txt \
