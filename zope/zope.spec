@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Web
 License:      Zope Public License
 Version:      %{V_major}.%{V_minor}
-Release:      20040722
+Release:      20040806
 
 #   list of sources
 Source0:      http://zope.org/Products/Zope/%{V_major}/Zope-%{V_major}-%{V_minor}.tgz
@@ -120,11 +120,15 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/zope/Products \
         $RPM_BUILD_ROOT%{l_prefix}/var/zope/Extensions
 
-    #   strip down installation
+    #   strip down and adjust installation
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/README.txt
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/import
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/skel
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/zope
+    mv  $RPM_BUILD_ROOT%{l_prefix}/doc \
+        $RPM_BUILD_ROOT%{l_prefix}/share/zope/doc
+    mv  $RPM_BUILD_ROOT%{l_prefix}/import \
+        $RPM_BUILD_ROOT%{l_prefix}/share/zope/import
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -135,8 +139,10 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/zope/zope.conf' \
         '%attr(700,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/zope/log' \
-        '%attr(700,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/zope/var'
+        '%attr(700,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/zope/var' \
+        '%doc %{l_prefix}/share/zope/doc/*.txt'
 
 %files -f files
 
