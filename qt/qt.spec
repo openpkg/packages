@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        X11
 License:      GPL
 Version:      3.0.4
-Release:      20020623
+Release:      20020625
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/qt/source/qt-x11-free-%{version}.tar.gz
@@ -105,12 +105,11 @@ AutoReqProv:  no
         bin/linguist bin/lrelease bin/lupdate \
         bin/assistant bin/qtconfig bin/designer \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
-    # FIXME: The touch and rm should be removed, but for now they are
+    # FIXME: The touch should be removed, but for now they are
     #        here due to a broken symbolic link in the Qt distribution
     touch include/qt_windows.h
     %{l_shtool} install -c -m 644 \
         include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/qt/
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/qt/qt_windows.h
     %{l_shtool} install -c -m 644 \
         include/private/*.h $RPM_BUILD_ROOT%{l_prefix}/include/qt/private/
     ( cd lib && tar cf - * ) |\
