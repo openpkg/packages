@@ -2,8 +2,9 @@
 2004
 ====
 
+20050124 upgrade from old config.guess/config.sub to newer versioned ones (excluded in 2.2.3)
 20050123 upgrade to OSSP uuid 1.2.0 (excluded in 2.2.3)
-20050120 add support for Slackware 10.0
+20050120 add support for Slackware 10.0 (excluded in 2.2.3)
 20050120 adjust copyright year in all messages to cover new year 2005
 20050113 add %{l_nil} macro (excluded in 2.2.3)
 20050113 upgrade to OSSP uuid 1.1.2 (excluded in 2.2.3)
