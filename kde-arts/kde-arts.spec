@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        KDE
 License:      GPL
 Version:      %{V_arts}
-Release:      20030831
+Release:      20030905
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/arts-%{V_arts}.tar.bz2
@@ -47,7 +47,7 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
 PreReq:       OpenPKG, openpkg >= 20030103
-BuildPreReq:  X11, kde-qt, audiofile
+BuildPreReq:  X11, kde-qt, audiofile, pkgconfig
 PreReq:       X11, kde-qt, audiofile
 AutoReq:      no
 AutoReqProv:  no
