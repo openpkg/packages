@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030707
+Release:      20030709
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -766,6 +766,7 @@ AutoReqProv:  no
       CFLAGS="$cflags" \
       LDFLAGS="$ldflags" \
       LIBS="$libs" \
+      LD_SHLIB="%{l_cc}" \
 %if "%{with_mod_ssl}" == "yes"
       EAPI_MM="%{l_prefix}" \
       SSL_BASE="%{l_prefix}" \
