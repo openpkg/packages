@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        GNU
 License:      GPL
 Version:      4.1.7
-Release:      20020206
+Release:      20020429
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils-%{version}.tar.gz

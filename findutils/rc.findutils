@@ -4,5 +4,5 @@
 ##
 
 %daily -u root
-    @l_prefix@/bin/updatedb
+    @l_prefix@/bin/updatedb 2>&1 >/dev/null
 
