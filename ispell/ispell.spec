@@ -65,7 +65,6 @@ AutoReqProv:  no
     (cd hk-deutsch; %{l_gzip} -d -c %{SOURCE hk-deutsch.tar.gz} | %{l_tar} xf -)
     %{l_bzip2} -d -c %{SOURCE igerman98-20001109.tar.bz2} | %{l_tar} xf -
 
-
 %build
     ( echo "#define MINIMENU"
       echo "#undef  NO8BIT"
