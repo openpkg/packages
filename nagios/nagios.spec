@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GNU
-Version:      1.1
+Version:      1.2
 Release:      20040203
 
 #   package options
@@ -66,7 +66,7 @@ AutoReqProv:  no
 
 %track
     prog nagios = {
-        version   = 1.1
+        version   = %{version}
         url       = http://osdn.dl.sourceforge.net/sourceforge/nagios/
         regex     = nagios-(\d+\.\d+(\.\d+)?)\.tar\.gz
     }
