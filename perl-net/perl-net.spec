@@ -39,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020510
-Release:      20020510
+Version:      20020514
+Release:      20020514
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-%{V_daemon}.tar.gz
@@ -79,10 +79,6 @@ AutoReqProv:  no
 
 %prep
     %setup0 -q -c -n %{name}-%{version}
-    %setup1 -q -T -D -a 1
-    %setup2 -q -T -D -a 2
-    %setup3 -q -T -D -a 3
-    %setup4 -q -T -D -a 4
 
 %build
 
