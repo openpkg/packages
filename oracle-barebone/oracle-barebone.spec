@@ -33,11 +33,11 @@ Distribution: OpenPKG [PRIV]
 Group:        Database
 License:      Commercial
 Version:      9.2.0.1
-Release:      20031218
+Release:      20031230
 
 #   list of sources
-Source0:      oracle-barebone-%{version}.ix86-linux.cpio.bz2
-Source1:      oracle-barebone-%{version}.sparc64-solaris.cpio.bz2
+Source0:      http://www.oracle.com/::/oracle-barebone-%{version}.ix86-linux.cpio.bz2
+Source1:      http://www.oracle.com/::/oracle-barebone-%{version}.sparc64-solaris.cpio.bz2
 Source2:      oracle-barebone.txt
 Source3:      oracle-barebone.pl
 %NoSource     0
@@ -71,8 +71,8 @@ AutoReqProv:  no
     #   (rpmlint workaround: %{SOURCE2} %{SOURCE3})
     ( cd $RPM_BUILD_ROOT%{l_prefix}/share/oracle-barebone
       case "%{l_platform -t}" in
-          i?86*-linux*   ) cpio="%{SOURCE0}" ;;
-          sun4*-solaris* ) cpio="%{SOURCE1}" ;;
+          i?86*-linux*  ) cpio="%{SOURCE0}" ;;
+          sun4*-sunos5* ) cpio="%{SOURCE1}" ;;
           * ) echo "Platform \"%{l_platform -t}\" not supported" 1>&2; exit 1 ;;
       esac
       %{l_bzip2} -d -c $cpio | %{l_prefix}/bin/cpio -idmu

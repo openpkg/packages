@@ -7,6 +7,9 @@ my @list = (qw(
     lib/*.a
     lib/*.so*
     lib/sysliblist
+    lib32/*.a
+    lib32/*.so*
+    lib32/sysliblist
     lib
     rdbms/
     !rdbms/jlib/
