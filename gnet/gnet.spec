@@ -30,10 +30,10 @@ URL:          http://www.gnetlibrary.org/
 Vendor:       David Helder
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        Networking
+Group:        Network
 License:      LGPL
 Version:      1.1.9
-Release:      20030714
+Release:      20030731
 
 #   package options
 %option       with_threads no

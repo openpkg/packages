@@ -32,10 +32,10 @@ URL:          http://www.bsdshell.net/hut_vrrpimpl.html
 Vendor:       The HUT Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
-Group:        Networking
+Group:        Network
 License:      BSD
 Version:      0.8.7
-Release:      20030723
+Release:      20030731
 
 #   package options
 %option       with_fsl  yes
