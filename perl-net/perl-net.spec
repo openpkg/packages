@@ -25,7 +25,7 @@
 
 #   versions of individual parts
 %define       V_net_daemon            0.37
-%define       V_net_server            0.85
+%define       V_net_server            0.86
 %define       V_net_ext               1.011
 %define       V_libnet                1.17
 %define       V_net_netmask           1.9002
@@ -48,8 +48,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031028
-Release:      20031028
+Version:      20031108
+Release:      20031108
 
 #   package options
 %option       with_curl   no
