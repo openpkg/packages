@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_dist   1.4rc4
+%define       V_dist   1.4rc5
 %define       V_unpack 1.4.0
 
 #   package information
@@ -38,10 +38,11 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_dist}
-Release:      20040403
+Release:      20040511
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/aa-project/aalib-%{version}.tar.gz
+Patch0:       aalib.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,12 +61,13 @@ AutoReqProv:  no
 %track
     prog aalib = {
         version   = %{version}
-        url       = http://aa-project.sourceforge.net/aalib/
+        url       = http://prdownloads.sourceforge.net/aa-project/
         regex     = aalib-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q -n aalib-%{V_unpack}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
