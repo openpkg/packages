@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD
-Version:      3.1p1
-Release:      20020507
+Version:      3.2.2p1
+Release:      20020517
 
 #   list of sources
 Source0:      ftp://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
