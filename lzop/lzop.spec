@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.01
-Release:      20030428
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzop/download/lzop-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://www.oberhumer.com/opensource/lzop/download/lzop-%{version}.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021122, lzo >= 1.08-20021122, make
+BuildPreReq:  OpenPKG, openpkg >= 20021122, make
 PreReq:       OpenPKG, openpkg >= 20021122
+BuildPreReq:  lzo >= 1.08-2002112
+PreReq:       lzo >= 1.08-2002112
 AutoReq:      no
 AutoReqProv:  no
 

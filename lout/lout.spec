@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      3.28
-Release:      20021220
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.tar.gz
@@ -42,8 +42,10 @@ Source1:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.user.ps.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021120, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20021120
 PreReq:       OpenPKG, openpkg >= 20021120
+BuildPreReq:  zlib
+PreReq:       zlib
 AutoReq:      no
 AutoReqProv:  no
 

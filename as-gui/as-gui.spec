@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      0.7.3
-Release:      20030428
+Release:      20030707
 
 #   package options
 %option       with_mico    yes
@@ -45,13 +45,17 @@ Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, qt, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020206, qt
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make
+PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  qt
+PreReq:       qt
 %if "%{with_mico}" == "yes"
 BuildPreReq:  mico
+PreReq:       mico
 %endif
 %if "%{with_esoap}" == "yes"
 BuildPreReq:  easysoap
+PreReq:       easysoap
 %endif
 AutoReq:      no
 AutoReqProv:  no

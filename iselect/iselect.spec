@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      BSD
 Version:      1.2.0
-Release:      20020206
+Release:      20030707
 
 #   list of sources
 Source0:      ftp://ftp.engelschall.com/sw/iselect/iselect-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      ftp://ftp.engelschall.com/sw/iselect/iselect-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, slang
+BuildPreReq:  OpenPKG, openpkg >= 20020206
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  slang
+PreReq:       slang
 AutoReq:      no
 AutoReqProv:  no
 

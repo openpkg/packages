@@ -33,7 +33,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      GPL
 Version:      0.95
-Release:      20020424
+Release:      20030707
 
 #   list of sources
 Source0:      http://ipaudit.sourceforge.net/download/ipaudit-%{version}.tgz
@@ -42,8 +42,10 @@ Patch0:       ipaudit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20020206
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  libpcap
+PreReq:       libpcap
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD
 Version:      2.10.3p3
-Release:      20030701
+Release:      20030707
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +49,10 @@ Patch1:       ircd.freebsd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20030415
 PreReq:       OpenPKG, openpkg >= 20030415
+BuildPreReq:  zlib
+PreReq:       zlib
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
