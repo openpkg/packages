@@ -1523,7 +1523,7 @@ sub make_dep ($$$$$$$) {
         $target->{REBUILD}) {
 
         unless ($env->{revdep}) {
-            $env->{revdep} = get_revdep($env, $env->{intalled});
+            $env->{revdep} = get_revdep($env, $env->{installed});
         }
 
         foreach $t (@{$env->{revdep}->{$target->{name}}}) {
