@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        SGML
 License:      GPL
-Version:      0.8.1
-Release:      20040206
+Version:      0.9.1
+Release:      20040329
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{version}.tar.gz
