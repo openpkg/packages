@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        System
 License:      GPL
-Version:      2.0.0b1
-Release:      20011201
+Version:      2.0.0
+Release:      20011220
 
 #   list of sources
-Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz
+Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}final.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,7 +55,7 @@ AutoReqProv:  no
     pronounceable password generation.
 
 %prep
-    %setup -q 
+    %setup -q -n apg-%{version}final
 
 %build
     case "%{l_target}" in
