@@ -47,7 +47,7 @@ Version:      %{V_release}
 %else
 Version:      %{V_devel}
 %endif
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 %if "%{V_branch}" == "release"

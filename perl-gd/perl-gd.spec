@@ -46,7 +46,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
 Version:      1.0
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz

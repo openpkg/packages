@@ -41,7 +41,7 @@ Version:      %{V_release}
 %else
 Version:      %{V_release}.%{V_stable}
 %endif
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/DST/inn/fakesyslog.tar.gz

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Net
 License:      no restrictions
 Version:      1.10
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://avian.org/src/hacks/nc110.tgz

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Communication
 License:      GPL
 Version:      8.0.200
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://kermit.columbia.edu/kermit/archive/cku197.tar.gz

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
 Version:      1.0.1
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www6.informatik.uni-erlangen.de/~tsjensen/software/boxes/download/boxes-%{version}.src.tar.gz

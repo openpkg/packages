@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        SGML
 License:      LGPL
 Version:      1.0.8
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Terminal
 License:      BSD
 Version:      1.2.0
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.engelschall.com/sw/iselect/distrib/iselect-%{version}.tar.gz

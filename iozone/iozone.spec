@@ -36,7 +36,7 @@ Distribution: OpenPKG [REL]
 Group:        Benchmark
 License:      Open Source
 Version:      %{V_logic}
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
 Version:      5.9.5
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.tuxedo.org/~esr/fetchmail/fetchmail-%{version}.tar.gz

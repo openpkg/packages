@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
 Version:      6.0.7
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz

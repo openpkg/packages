@@ -32,7 +32,7 @@ Distribution: OpenPKG [REL]
 Group:        Mail
 License:      BSD
 Version:      2.0.16
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz

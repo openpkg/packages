@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Shell
 License:      BSD-style
 Version:      4.0.4
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.zsh.org/pub/zsh/zsh-%{version}.tar.bz2

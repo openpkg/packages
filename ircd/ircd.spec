@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        IRC
 License:      BSD
 Version:      2.10.3p3
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.irc.org/irc/server/irc%{version}.tgz

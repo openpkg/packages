@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
 Version:      0.6.3
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://zeus.polsl.gliwice.pl/~pborys/stable-version/pinfo-%{version}.tar.gz

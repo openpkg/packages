@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Net
 License:      GPL
 Version:      0.5.12
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/stable/sources/ORBit/ORBit-%{version}.tar.gz

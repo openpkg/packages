@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      GPL
 Version:      0.10.15
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz

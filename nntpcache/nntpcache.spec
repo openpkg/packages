@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        News
 License:      BSD
 Version:      2.3.3
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.nntpcache.org/pub/nntpcache/nntpcache-%{version}.tar.gz

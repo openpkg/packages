@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Net
 License:      GPL
 Version:      0.6.2
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/libpcap-%{version}.tar.gz

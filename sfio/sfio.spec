@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
 Version:      2000
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.research.att.com/tmp/reuse/pkg?????????/sfio_%{version}.src.unix_tar.tar

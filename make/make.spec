@@ -32,7 +32,7 @@ Distribution: OpenPKG [REL]
 Group:        Development
 License:      GPL
 Version:      3.79.1
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/make/make-%{version}.tar.gz

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Development
 License:      GPL
 Version:      4.8.2
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz

@@ -36,7 +36,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
 Version:      %{V_here}
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/w3m/w3m-%{V_real}.tar.gz

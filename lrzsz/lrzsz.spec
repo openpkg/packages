@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Communication
 License:      GPL
 Version:      0.12.20
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.ohse.de/uwe/releases/lrzsz-%{version}.tar.gz

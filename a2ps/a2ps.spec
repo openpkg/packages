@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      4.13
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.enst.fr/pub/unix/a2ps/a2ps-%{version}.tar.gz

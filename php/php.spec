@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      PHP
 Version:      4.0.6
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.php.net/distributions/php-%{version}.tar.gz

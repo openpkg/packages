@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Compression
 License:      GPL
 Version:      1.0.1
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://sourceware.cygnus.com/pub/bzip2/v100/bzip2-%{version}.tar.gz

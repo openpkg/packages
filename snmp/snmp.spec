@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Net
 License:      BSD
 Version:      4.2.1
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://download.sourceforge.net/net-snmp/ucd-snmp-%{version}.tar.gz

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
 Version:      0.5.0
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.obsidian.co.za/pub/mailgrep/mailgrep-%{version}.tar.gz

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      GPL
 Version:      7.9.1
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://curl.haxx.se/download/curl-%{version}.tar.bz2

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        DNS
 License:      MIT-style
 Version:      2.1a2
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.ee.lbl.gov/nslint-%{version}.tar.gz

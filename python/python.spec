@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
 Version:      2.2b2
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://download.sourceforge.net/python/Python-%{version}.tgz

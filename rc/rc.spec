@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
 Version:      1.6c4
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.star.le.ac.uk/~tjg/rc/beta/rc-%{version}.tar.gz

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        FTP
 License:      GPL
 Version:      3.0.4
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.ncftp.com/ncftp/ncftp-%{version}-src.tar.gz

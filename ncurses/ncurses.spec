@@ -39,7 +39,7 @@ Distribution: OpenPKG [REL]
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patch3}
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://dickey.his.com/ncurses/ncurses-%{V_base}.tar.gz

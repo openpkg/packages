@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
 Version:      1.6.3p7
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz

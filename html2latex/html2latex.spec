@@ -41,7 +41,7 @@ Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      %{V_html2latex}
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/html2latex/html2latex-%{V_html2latex}.tar.gz

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      PD
 Version:      1.0
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      mkcatalog

@@ -64,7 +64,7 @@ Distribution: OpenPKG [REL]
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      README

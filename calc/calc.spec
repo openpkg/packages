@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Algorithm
 License:      GPL
 Version:      2.11.4t2
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bc/%{name}-%{version}.tar.gz

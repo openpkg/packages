@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      GPL
 Version:      5.1
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.statslab.cam.ac.uk/~sret1/analog/analog-%{version}.tar.gz

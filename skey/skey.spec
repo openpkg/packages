@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD
 Version:      1.1.5
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.sparc.spb.su/Skey/skey-%{version}.tar.gz

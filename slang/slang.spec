@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Terminal
 License:      BSD
 Version:      1.4.4
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://space.mit.edu/pub/davis/slang/v1.4/slang-%{version}.tar.bz2

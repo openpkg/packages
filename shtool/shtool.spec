@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Development
 License:      GPL
 Version:      1.5.4
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/shtool/shtool-%{version}.tar.gz

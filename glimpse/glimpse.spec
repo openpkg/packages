@@ -33,7 +33,7 @@ Distribution: OpenPKG [BRK]
 Group:        Text
 License:      Commercial
 Version:      4.15
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://webglimpse.net/allusers/glimpse-%{version}.tar.gz

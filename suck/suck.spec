@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      4.3.0
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.sucknews.org/suck-%{version}.tar.gz

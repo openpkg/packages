@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        FTP
 License:      Artistic
 Version:      0.5.1
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.wxftp.seul.org/pub/wxftp/%{version}/axyftp-%{version}.tar.gz

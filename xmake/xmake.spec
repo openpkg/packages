@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Development
 License:      no restrictions
 Version:      1.05
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://apollo.backplane.com/xmake/xmake-%{version}.tgz

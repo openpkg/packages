@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        GNU
 License:      GPL
 Version:      4.1.2
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/fetish/fileutils-%{version}.tar.gz

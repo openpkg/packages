@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        IRC
 License:      BSD
 Version:      20010612
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Archiver
 License:      GPL
 Version:      1.13.25
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz

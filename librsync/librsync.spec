@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      LGPL
 Version:      0.9.5
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/rproxy/librsync-%{version}.tar.gz

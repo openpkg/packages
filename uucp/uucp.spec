@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Communication
 License:      GPL
 Version:      1.06.1
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz

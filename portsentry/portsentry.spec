@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Security
 License:      Open Source
 Version:      1.1
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.psionic.com/tools/portsentry-%{version}.tar.gz

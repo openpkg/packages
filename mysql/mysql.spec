@@ -37,7 +37,7 @@ Distribution: OpenPKG [REL]
 Group:        Database
 License:      GPL
 Version:      3.23.45
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://download.sourceforge.net/mysql/mysql-%{version}.tar.gz

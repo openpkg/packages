@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        System
 License:      GPL
 Version:      3.2.1
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.easysw.com/pub/epm/epm-%{version}-source.tar.bz2

@@ -36,7 +36,7 @@ Distribution: OpenPKG [REL]
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.research.canon.com.au/pub/misc/c2man/c2man-%{V_real}.tar.gz

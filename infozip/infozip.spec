@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Archiver
 License:      BSD
 Version:      2.3
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip23.tar.gz

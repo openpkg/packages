@@ -32,7 +32,7 @@ Distribution: OpenPKG [REL]
 Group:        Development
 License:      GPL
 Version:      5.2.11
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://download.sourceforge.net/AutoGen/autogen-%{version}.tar.gz

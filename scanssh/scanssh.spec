@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Security
 License:      BSD
 Version:      1.6
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz

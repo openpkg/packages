@@ -33,7 +33,7 @@ Distribution: OpenPKG [BRK]
 Group:        System
 License:      GPL
 Version:      2.3.3
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/system/daemons/cron/dcron-%{version}.tar.gz

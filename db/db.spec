@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Database
 License:      GPL
 Version:      3.3.11
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.sleepycat.com/update/%{version}/db-%{version}.tar.gz

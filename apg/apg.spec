@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        System
 License:      GPL
 Version:      2.0.0b1
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz

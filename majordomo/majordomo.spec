@@ -33,7 +33,7 @@ Distribution: OpenPKG [BRK]
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{version}.tar.gz

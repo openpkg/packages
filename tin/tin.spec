@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        News
 License:      GPL
 Version:      1.5.10
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/unstable/tin-%{version}.tar.bz2

@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Security
 License:      PD
 Version:      0.9.23
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/related/prngd/prngd-%{version}.tar.gz

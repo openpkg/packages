@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
 Version:      2.0.0
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.idaemons.org/distfiles/cvsweb-%{version}.tar.gz

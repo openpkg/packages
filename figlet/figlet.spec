@@ -36,7 +36,7 @@ Distribution: OpenPKG [REL]
 Group:        Text
 License:      BSD
 Version:      %{V_here}
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://ftp.plig.org/pub/figlet/program/unix/figlet%{V_orig}.tar.gz

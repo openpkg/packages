@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Misc
 License:      PD
 Version:      3.2.2
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://www.dewn.com/rfc/rfc-%{version}.tar.gz

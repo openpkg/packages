@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        FTP
 License:      BSD
 Version:      2.9
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      ftp://sunsite.doc.ic.ac.uk/packages/mirror/mirror-%{version}.tar.gz

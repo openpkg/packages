@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        CVS
 License:      GPL
 Version:      1.1.3
-Release:      20011201.0
+Release:      20011201
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xdelta/xdelta-%{version}.tar.gz
