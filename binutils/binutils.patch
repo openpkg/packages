@@ -57,7 +57,7 @@ Compare section id, not pointers
  	      else
  		{
 -		  long sdiff = slook - h->root.u.def.section;
-+		  long sdiff = slook - h->root.u.def.section->id;
++		  long sdiff = slook->id - h->root.u.def.section->id;
  		  if (sdiff < 0)
  		    j = idx;
  		  else if (sdiff > 0)
