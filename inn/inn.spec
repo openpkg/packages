@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
 Version:      %{V_inn}
-Release:      20030321
+Release:      20030408
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/inn/inn-%{V_inn}.tar.gz
@@ -135,7 +135,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} install
 
       #   make some programs manually accessible
-      %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin/
+      %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
       for bin in controlbatch controlchan news2mail startinnfeed overchan \
           archive innmail innconfval ctlinnd inews rnews nntpsend; do
           ln $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/$bin \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Compiler
 License:      Open Source
 Version:      19970812
-Release:      20020823
+Release:      20030408
 
 #   list of sources
 Source0:      ftp://ftp.cs.princeton.edu/pub/packages/iburg.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/iburg/
+        $RPM_BUILD_ROOT%{l_prefix}/share/iburg
     %{l_shtool} install -c -s -m 755 \
         iburg $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \

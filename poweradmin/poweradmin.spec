@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      QPL
 Version:      1.2.4
-Release:      20030324
+Release:      20030408
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
@@ -73,7 +73,7 @@ AutoReqProv:  no
 
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/poweradmin \
-        $dir/bin/ \
+        $dir/bin \
         $dir/htdocs/inc \
         $dir/htdocs/images \
         $dir/htdocs/style \
