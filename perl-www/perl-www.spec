@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_libwww_perl       5.64
 %define       V_uri               1.19
-#%define       V_cgi               2.81
+%define       V_cgi               2.81
 
 #   package information
 Name:         perl-www
@@ -43,7 +43,7 @@ Release:      20020524
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/WWW/libwww-perl-%{V_libwww_perl}.tar.gz
-#Source2:      http://www.cpan.org/modules/by-module/CGI/CGI.pm-%{V_cgi}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/CGI/CGI.pm-%{V_cgi}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,12 +57,12 @@ AutoReqProv:  no
     Various Perl modules related to World Wide Web (WWW):
     - libwww-perl (%{V_libwww_perl})
     - URI (%{V_uri})
-#    - CGI (%{V_cgi})
+    - CGI (%{V_cgi})
 
 %prep
     %setup0  -q -c -n %{name}-%{version}
     %setup1  -q -T -D -a 1
-#    %setup2  -q -T -D -a 2
+    %setup2  -q -T -D -a 2
 
 %build
 
@@ -111,11 +111,13 @@ AutoReqProv:  no
     )
 
     #   build CGI
-#    ( cd CGI.pm-%{V_cgi}
-#      $perl Makefile.PL $perlargs
-#      $make $makeargs all
-#      $make $makeargs install
-#    )
+    ( cd CGI.pm-%{V_cgi}
+      $perl Makefile.PL $perlargs INSTALLDIRS=site
+      $make $makeargs all
+      $make $makeargs install
+      #   resolve conflict with shipped CGI module of Perl
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man3/CGI* 
+    )
 
     #   strip down installation tree
     find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
