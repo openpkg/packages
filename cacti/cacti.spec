@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      0.8.2a
-Release:      20030819
+Release:      20030826
 
 #   list of sources
 Source0:      http://www.raxnet.net/downloads/cacti-%{version}.tar.gz
@@ -135,7 +135,7 @@ AutoReqProv:  no
     ) || exit $?
 
     #   install run-command script
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.cacti} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install MySQL database setup script
