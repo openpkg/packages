@@ -282,15 +282,15 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %pre
-    if [ $1 -eq 1 ]; then
-        #   initial installation
+    if [ $1 -gt 1 ]; then
+        #   upgrading of installation
         if [ -f $RPM_INSTALL_PREFIX/var/postgresql/db/PG_VERSION -a \
              -f $RPM_INSTALL_PREFIX/bin/pg_migrate ]; then
             #   database migration dumping hint
             v_old_all=`cat $RPM_INSTALL_PREFIX/var/postgresql/db/PG_VERSION`
             v_old_maj=`echo "$v_old_all" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
             v_new_all="%{V_postgresql}"
-            v_new_maj=`echo "$v_new_maj" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
+            v_new_maj=`echo "$v_new_all" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
             if [ ".$v_old_maj" != ".$v_new_maj" ]; then
                if [ ! -f $RPM_INSTALL_PREFIX/var/postgresql/db.dump.sql.bz2 -a ".$PG_MIGRATE" != .ignore ]; then
                     ( echo "You are upgrading from PostgreSQL $v_old_all to PostgresSQL $v_new_all,"
@@ -306,8 +306,6 @@ AutoReqProv:  no
                 fi
             fi
         fi
-    elif [ $1 -gt 1 ]; then
-        #   upgrading of installation
         rm -f $RPM_INSTALL_PREFIX/var/posgresql/RESTART >/dev/null 2>&1 || true
         if [ ".`$l_prefix/etc/rc postgresql status 2>&1 | grep 'is running'`" != . ]; then
             echo "Shutting down currently running database engine." | %{l_rpmtool} msg -b -t notice
@@ -360,6 +358,7 @@ AutoReqProv:  no
         ) $RPM_INSTALL_PREFIX/bin/odbcinst -i -d -r
 %endif
     elif [ $1 -gt 1 ]; then
+        #   upgrading of installation
         if [ -f $RPM_INSTALL_PREFIX/var/posgresql/RESTART ]; then
             echo "Starting database engine again." | %{l_rpmtool} msg -b -t notice
             $RPM_INSTALL_PREFIX/etc/rc postgresql start
@@ -371,7 +370,7 @@ AutoReqProv:  no
             v_old_all=`cat $RPM_INSTALL_PREFIX/var/postgresql/db/PG_VERSION`
             v_old_maj=`echo "$v_old_all" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
             v_new_all="%{V_postgresql}"
-            v_new_maj=`echo "$v_new_maj" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
+            v_new_maj=`echo "$v_new_all" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
             if [ ".$v_old_maj" != ".$v_new_maj" ]; then
                 ( echo "You upgraded from PostgreSQL $v_old_all to PostgresSQL $v_new_all,"
                   echo "which is a major version upgrade. We expect a database incompatibility,"
