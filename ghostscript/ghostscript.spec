@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20040602
+Release:      20040604
 
 #   package options
 %option       with_x11     yes
@@ -126,15 +126,20 @@ AutoReqProv:  no
 %if "%{with_x11}" == "yes"
     x11_inc="-I`%{l_prefix}/etc/rc --query x11_incdir`"
     x11_lib="-L`%{l_prefix}/etc/rc --query x11_libdir`"
+    x11_ext=""
+    [ -f `%{l_prefix}/etc/rc --query x11_libdir`/libSM.a ]  && x11_ext="$x11_ext -lSM"
+    [ -f `%{l_prefix}/etc/rc --query x11_libdir`/libICE.a ] && x11_ext="$x11_ext -lICE"
 %else
     x11_inc=""
     x11_lib=""
+    x11_ext=""
 %endif
 %if "%{with_a4}" == "yes"
     mtcflags="$mtcflags -DA4"
 %endif
     %{l_shtool} subst \
          -e "s;^STDLIBS=-lpthread -lm;STDLIBS=$mtldflags -lm;" \
+         -e "s;^EXTRALIBS=.*$;EXTRALIBS=$x11_ext;" \
          -e "s;^prefix = /usr/local;prefix = %{l_prefix};" \
          -e "s;CC=gcc;CC=%{l_cc};" \
          -e "s;GCFLAGS=.*\\(-fno.*\\)\$;GCFLAGS=\$1;" \
