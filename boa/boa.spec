@@ -1,0 +1,117 @@
+##
+##  boa.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         boa
+Summary:      Small HTTP Server
+URL:          http://www.boa.org/
+Vendor:       P. Phillips, L. Doolittle, J. Nelson
+Packager:     The OpenPKG Project
+Distribution: OpenPKG
+Class:        EVAL
+Group:        Web
+License:      GPL
+Version:      0.94.14rc18
+Release:      20040313
+
+#   list of sources
+Source0:      http://www.boa.org/boa-%{version}.tar.gz
+Source1:      boa.conf
+Source2:      rc.boa
+Patch0:       boa.patch
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Boa is a single-tasking HTTP server. That means that unlike
+    traditional web servers, it does not fork for each incoming
+    connection, nor does it fork many copies of itself to handle
+    multiple connections. It internally multiplexes all of the ongoing
+    HTTP connections, and forks only for CGI programs, automatic
+    directory generation, and automatic file gunzipping. The primary
+    design goals of Boa are speed and security.
+
+%track
+    prog boa = {
+        version   = %{version}
+        url       = http://www.boa.org/
+        regex     = boa-(__VER__)\.tar\.gz
+    }
+
+%prep
+    %setup -q
+    %patch -p0
+
+%build
+    %{l_shtool} subst \
+        -e 's;/etc/boa;%{l_prefix}/etc/boa;' \
+        -e 's;/etc/mime.types;%{l_prefix}/etc/boa/mime.types;' \
+        -e 's;/bin:/usr/bin:/usr/local/bin;/bin:/usr/bin:%{l_prefix}/bin;' \
+        src/defines.h
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --enable-access-control
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/boa \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/boa \
+        $RPM_BUILD_ROOT%{l_prefix}/var/boa
+    %{l_shtool} install -c -s -m 755 \
+        src/boa $RPM_BUILD_ROOT%{l_prefix}/sbin/
+    %{l_shtool} install -c -s -m 755 \
+        src/boa_indexer $RPM_BUILD_ROOT%{l_prefix}/libexec/boa/
+    %{l_shtool} install -c -m 644 \
+        docs/boa.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE boa.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/boa/
+    %{l_shtool} install -c -m 644 \
+        /dev/null $RPM_BUILD_ROOT%{l_prefix}/etc/boa/mime.types
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.boa} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/boa'
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+

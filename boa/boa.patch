@@ -1,0 +1,28 @@
+Index: src/config.c
+--- src/config.c.orig	2003-12-09 05:17:22.000000000 +0100
++++ src/config.c	2004-03-13 18:42:45.000000000 +0100
+@@ -419,8 +419,11 @@
+ 
+ static void trim(char *s)
+ {
+-    char *c = s + strlen(s) - 1;
++    char *c;
+ 
++    if (strlen(s) == 0)
++        return;
++    c = s + strlen(s) - 1;
+     while (isspace(*c) && c > s) {
+         *c = '\0';
+         --c;
+@@ -454,8 +457,9 @@
+             c = NULL;
+         } else {
+             /* one or more args */
+-            *c = '\0';
+-            ++c;
++            *c++ = '\0';
++            while (isspace(*c))
++                c++;
+         }
+ 
+         p = lookup_keyword(buf);
