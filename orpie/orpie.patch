@@ -1,0 +1,75 @@
+Index: curses/Makefile.in
+--- curses/Makefile.in.orig	2004-04-06 05:02:58.000000000 +0200
++++ curses/Makefile.in	2004-04-06 16:49:25.000000000 +0200
+@@ -37,7 +37,7 @@
+ INCLUDES =
+ BFLAGS = -g $(INCLUDES)
+ OFLAGS = $(INCLUDES)
+-CFLAGS = -Wall -fPIC -DPIC
++CFLAGS = @CFLAGS@ @CPPFLAGS@
+ 
+ # main target
+ #############
+Index: gsl/Makefile.in
+--- gsl/Makefile.in.orig	2004-04-06 05:02:58.000000000 +0200
++++ gsl/Makefile.in	2004-04-06 16:49:11.000000000 +0200
+@@ -37,7 +37,7 @@
+ INCLUDES =
+ BFLAGS = -g $(INCLUDES)
+ OFLAGS = $(INCLUDES)
+-CFLAGS = -Wall -fPIC -DPIC
++CFLAGS = @CFLAGS@ @CPPFLAGS@
+ 
+ # main target
+ #############
+Index: gsl/wrappers.h
+--- gsl/wrappers.h.orig	2004-04-06 05:02:56.000000000 +0200
++++ gsl/wrappers.h	2004-04-06 16:51:50.000000000 +0200
+@@ -70,7 +70,7 @@
+ #define CONCAT3(a,b,c) CONCAT3x(a,b,c)
+ 
+ #ifndef DONT_USE_ALLOCA
+-#include <malloc.h>
++#include <stdlib.h>
+ #define LOCALARRAY(type, x, len)  type * x = ( type *) alloca(sizeof( type ) * (len))
+ #else
+ #define LOCALARRAY(type, x, len)  type x [(len)] 
+Index: rcfile.ml
+--- rcfile.ml.orig	2004-04-06 05:02:56.000000000 +0200
++++ rcfile.ml	2004-04-06 16:54:39.000000000 +0200
+@@ -456,9 +456,9 @@
+    in
+    let prefix_rcfile = 
+       if Install.prefix = "/usr" || Install.prefix = "/usr/" then
+-         "/etc/orpierc"
++         "/etc/orpie/orpierc"
+       else
+-         Install.prefix ^ "/etc/orpierc" 
++         Install.prefix ^ "/etc/orpie/orpierc" 
+    in
+    try (open_in home_rcfile, home_rcfile)
+    with Sys_error error_str ->
+Index: Makefile.in
+--- Makefile.in.orig	2004-04-06 05:02:58.000000000 +0200
++++ Makefile.in	2004-04-06 16:56:24.000000000 +0200
+@@ -84,16 +84,16 @@
+ static: $(NAME).static-opt $(NAME2).static-opt
+ 
+ $(NAME).byte: subdirs_byte $(CMO)
+-	$(OCAMLC) $(BFLAGS) $(BLFLAGS) -o $@ $(CURSES_BOBJS) $(CMA) $(GSL_BOBJS) $(CMO) 
++	$(OCAMLC) $(BFLAGS) -o $@ $(CURSES_BOBJS) $(CMA) $(GSL_BOBJS) $(CMO) $(BLFLAGS)
+ 
+ $(NAME2).byte: subdirs_byte utility.cmo curses-keys.cmo
+-	$(OCAMLC) $(BFLAGS) $(BLFLAGS) -o $@ $(CURSES_BOBJS) $(CMA) utility.cmo curses-keys.cmo
++	$(OCAMLC) $(BFLAGS) -o $@ $(CURSES_BOBJS) $(CMA) utility.cmo curses-keys.cmo $(BLFLAGS)
+ 
+ $(NAME).opt: subdirs_opt $(CMX)
+-	$(OCAMLOPT) $(OFLAGS) $(OLFLAGS) -o $@ $(CURSES_OOBJS) $(CMXA) $(GSL_OOBJS) $(CMX)
++	$(OCAMLOPT) $(OFLAGS) -o $@ $(CURSES_OOBJS) $(CMXA) $(GSL_OOBJS) $(CMX) $(OLFLAGS)
+ 
+ $(NAME2).opt: subdirs_opt utility.cmx curses-keys.cmx
+-	$(OCAMLOPT) $(OFLAGS) $(OLFLAGS) -o $@ $(CURSES_OOBJS) $(CMXA) utility.cmx curses-keys.cmx
++	$(OCAMLOPT) $(OFLAGS) -o $@ $(CURSES_OOBJS) $(CMXA) utility.cmx curses-keys.cmx $(OLFLAGS)
+ 
+ # static build seems to require mashing all the C objects into a library
+ $(NAME).static-opt: subdirs_opt $(CMX) my-static-libs
