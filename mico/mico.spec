@@ -30,10 +30,10 @@ URL:          http://www.mico.org/
 Vendor:       The MICO Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
-Group:        System
+Group:        Network
 License:      LGPL/GPL
 Version:      2.3.10
-Release:      20030730
+Release:      20030731
 
 #   package options
 %option       with_ssl      no

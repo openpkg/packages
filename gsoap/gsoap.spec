@@ -30,10 +30,10 @@ URL:          http://gsoap2.sourceforge.net/
 Vendor:       Robert A. van Engelen
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        Security
+Group:        Network
 License:      gSOAP 1.1
 Version:      2.1.10
-Release:      20030702
+Release:      20030731
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gsoap2/gsoap-%{version}.tar.gz
