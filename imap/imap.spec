@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20040527
+Release:      20040606
 
 #   package options
 %option       with_ssl      yes
@@ -108,6 +108,7 @@ Conflicts:    imaputils
         *-freebsd* ) os=bsf ;;
         *-linux*   ) os=slx ;;
         *-sunos*   ) os=gso ;;
+        *-netbsd*  ) os=neb ;;
         *-irix*    ) os=gsg ;;
         *) echo "Unsupported platform %{l_platform -t}" 1>&2; exit 1 ;;
     esac
