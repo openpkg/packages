@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 0.9
-%define       R_openpkg 20011121.0
+%define       V_openpkg 20011126.0
+%define       R_openpkg 20011126.0
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -52,7 +52,7 @@
 %define       V_gzip    1.3
 %define       V_patch   2.5.4
 %define       V_tar     1.13.19
-%define       V_bash    2.05
+%define       V_bash    2.05a
 
 #   package information
 Name:         openpkg
@@ -104,13 +104,11 @@ Source33:     ftp://ftp.gnu.org/gnu/patch/patch-%{V_patch}.tar.gz
 Source34:     rc.openpkg
 Source35:     ftp://ftp.gnu.org/gnu/tar/tar-%{V_tar}.tar.gz
 Source36:     ftp://ftp.gnu.org/gnu/bash/bash-%{V_bash}.tar.gz
-Source37:     bash-%{V_bash}.patch.1
-Source38:     bash-%{V_bash}.patch.2
-Source39:     dot.bashrc
-Source40:     dot.bash_login
-Source41:     dot.lsyncrc
-Source42:     db-%{V_db}.patch
-Source43:     rc.conf
+Source37:     dot.bashrc
+Source38:     dot.bash_login
+Source39:     dot.lsyncrc
+Source40:     db-%{V_db}.patch
+Source41:     rc.conf
 
 #   build information
 Prefix:       %{l_prefix}
@@ -296,12 +294,6 @@ Provides:     OpenPKG
       ${l_patch} -p0 <`SOURCE rpm-%{V_rpm}.patch.porting`
       ${l_patch} -p0 <`SOURCE rpm-%{V_rpm}.patch.regen`
       touch aclocal.m4 configure
-    )
-
-    #   apply OpenPKG patches to Bash distribution tree
-    ( cd bash-%{V_bash}
-      ${l_patch} -p0 <`SOURCE bash-%{V_bash}.patch.1`
-      ${l_patch} -p0 <`SOURCE bash-%{V_bash}.patch.2`
     )
 
     #   apply OpenPKG patches to DB distribution tree
