@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_v2  2.8.15
-%define       V_v3  3.0.6
+%define       V_v3  3.0.7
 
 #   package information
 Name:         sqlite
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v2}
-Release:      20040903
+Release:      20040919
 
 #   package options
 %option       with_utf8            no
@@ -142,7 +142,11 @@ AutoReqProv:  no
               --enable-utf8 \
 %endif
               --disable-shared
+%if "%{with_v3}" == "yes"
+          %{l_make} %{l_mflags -O} LIBPTHREAD=""
+%else
           %{l_make} %{l_mflags -O}
+%endif
         ) || exit $?
     done
 
