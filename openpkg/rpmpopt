@@ -79,7 +79,7 @@ rpm alias --track-dump -bt --define '___track_dump yes' \
 
 #   RPM extension: "rpm --test"
 rpm alias --test -q --qf '%{TEST}\n' \
-    --pipe "grep -v \(none\) | /openpkg-dev/lib/openpkg/bash" \
+    --pipe "grep -v \(none\) | @l_prefix@/lib/openpkg/bash" \
     --POPTdesc=$"run package run-time test script (%test)"
 
 #   RPM adjustment: "rpm --setperms ..."
@@ -90,8 +90,8 @@ rpm alias --setperms -q --qf \
 
 #   RPM adjustment: "rpm --setugids ..."
 rpm alias --setugids -q --qf \
-    '[do %{FILEUSERNAME:shescape} %{FILEGROUPNAME:shescape} %{FILENAMES:shescape}\n]' \
-    --pipe "(echo 'do () { chown -- \"$1\" \"$3\"; chgrp -- \"$2\" \"$3\"; }'; grep -v '(none)') | @l_prefix@/lib/openpkg/bash" \
+    '[run %{FILEUSERNAME:shescape} %{FILEGROUPNAME:shescape} %{FILENAMES:shescape}\n]' \
+    --pipe "(echo 'run () { chown -- \"$1\" \"$3\"; chgrp -- \"$2\" \"$3\"; }'; grep -v '(none)') | @l_prefix@/lib/openpkg/bash" \
     --POPTdesc=$"set user/group ownership of files in a package"
 
 #   RPM adjustment: improved and cleaned up "rpm -i/--info"

@@ -2,6 +2,7 @@
 2004
 ====
 
+20040427 fixed rpmpopt: replace hard-coded bash path and do not use reserved shell keywords
 20040426 upgrade to cURL 7.11.2
 20040422 backout added hack to "rpmtool cflags -O" processing because it was incorrect
 20040421 add hack to "rpmtool cflags -O" processing because Tru64 doesn't know plain "-O" option
