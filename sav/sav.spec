@@ -26,7 +26,7 @@
 #   package version
 %define       V_engine   2.20
 %define       V_ides_maj 3
-%define       V_ides_min 87
+%define       V_ides_min 88
 
 #   package information
 Name:         sav
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_ides_maj}.%{V_ides_min}
-Release:      20041023
+Release:      20041127
 
 #   list of sources
 Source0:      http://downloads.sophos.com/dp/full/freebsd.elf.tar.Z
