@@ -1,0 +1,16 @@
+##
+##  fsl.teapop -- OSSP fsl configuration for Teapop POP3-Server
+##
+
+ident (teapop)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/teapop/teapop.log",
+            append=1, perm=0600
+        )
+    }
+}
+
