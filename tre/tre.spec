@@ -81,6 +81,8 @@ AutoReqProv:  no
 %endif
         --without-alloca \
         --enable-system-abi \
+        --disable-wchar \
+        --disable-multibyte \
         --disable-nls \
         --without-libiconv-prefix \
         --without-libintl-prefix \
