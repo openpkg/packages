@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      LGPL
 Version:      1.0.40
-Release:      20030128
+Release:      20030212
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
@@ -60,11 +60,12 @@ AutoReqProv:  no
 %prep
     %setup -q
     case "%{l_target}" in
-          *-solaris2.6* ) 
-               rm -f doc/*.es.*; 
-               %{l_patch} -p0 < %{SOURCE rrdtool.patch}
-               ;;
+        *-solaris2.6* )
+            rm -f doc/*.es.*;
+            %{l_patch} -p0 <%{SOURCE rrdtool.patch}
+            ;;
     esac
+
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
