@@ -24,14 +24,14 @@
 ##
 
 #   package versions
-%define       V_main              4.1
-%define       V_giflib            4.1.0
-%define       V_libungif          4.1.3
+%define       V_main      4.1.3
+%define       V_giflib    4.1.3
+%define       V_libungif  4.1.3
 
 #   package information
 Name:         giflib
 Summary:      Graphics Interchange Format Library
-URL:          http://prtr-13.ucsc.edu/~badger/software/libungif/
+URL:          http://sourceforge.net/projects/libungif/
 Vendor:       Gershon Elbor, Eric S. Raymond, Toshio Kuratomi
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -39,12 +39,14 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_main}
-Release:      20040530
+Release:      20040705
+
+#   package options
+%option       with_tools  no
 
 #   list of sources
-Source0:      ftp://prtr-13.ucsc.edu/pub/libungif/giflib-%{V_giflib}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/libungif/giflib-%{V_giflib}.tar.gz
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/libungif/libungif-%{V_libungif}.tar.gz
-Source2:      ftp://ftp.gnu.org/gnu/libtool/libtool-1.3.5.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,10 +65,8 @@ AutoReqProv:  no
 
 %track
     prog giflib:giflib = {
-        disabled
-        comment   = "rse: URL valid according to homepage, but FTP server empty"
         version   = %{V_giflib}
-        url       = ftp://prtr-13.ucsc.edu/pub/libungif/
+        url       = http://prdownloads.sourceforge.net/libungif/
         regex     = giflib-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog giflib:libungif = {
@@ -78,10 +78,6 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
-    %setup -q -T -D -a 2
-    for file in ltmain.sh ltconfig config.guess config.sub; do
-        cp libtool-*/$file giflib-%{V_giflib}/
-    done
 
 %build
     ( cd giflib-%{V_giflib}
@@ -105,13 +101,15 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd giflib-%{V_giflib}
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ) || exit $?
     ( cd libungif-%{V_libungif}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
+    ( cd giflib-%{V_giflib}
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
+%if "%{with_tools}" != "yes"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin
+%endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
