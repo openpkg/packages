@@ -25,8 +25,8 @@
 
 #   package information
 %define       V_major  1.30
-%define       V_vendor %{V_major}.r3.17
-%define       V_opkg   %{V_major}.3.17
+%define       V_vendor 20050204
+%define       V_opkg   %{V_major}.20050204
 
 #   package information
 Name:         vcg
@@ -39,10 +39,11 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040920
+Release:      20050206
 
 #   list of sources
 Source0:      ftp://ftp.cs.uni-sb.de/pub/graphics/vcg/vcg.%{V_vendor}.tgz
+Patch0:       vcg.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,6 +72,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n vcg.%{V_major}
+    %patch -p0
 
 %build
     cp preconf/globals.h src/globals.h
