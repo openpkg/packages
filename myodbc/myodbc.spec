@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 3.51
-%define       V_minor 09
+%define       V_minor 10
 
 #   package information
 Name:         myodbc
@@ -38,10 +38,12 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20041026
+Release:      20050113
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/MyODBC-%{version}.tar.gz
+Source1:      strndup.c
+Patch0:       myodbc.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +67,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n MyODBC-%{V_major}.%{V_minor}
+    %patch -p0
+    cp %{SOURCE strndup.c} util/
 
 %build
     CC="%{l_cc}" \
