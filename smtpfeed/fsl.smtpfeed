@@ -1,0 +1,16 @@
+##
+##  fsl.smtpfeed -- OSSP fsl configuration for SMTPFeed
+##
+
+ident (smtpfeed/.+)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/smtpfeed/smtpfeed.log",
+            append=1, perm=0644
+        )
+    }
+}
+
