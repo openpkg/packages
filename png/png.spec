@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      BSD
-Version:      1.2.4
-Release:      20020708
+Version:      1.2.5
+Release:      20021003
 
 #   list of sources
 Source0:      http://belnet.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
