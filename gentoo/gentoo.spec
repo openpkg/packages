@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      0.11.51
-Release:      20041011
+Release:      20041014
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gentoo/gentoo-%{version}.tar.gz
@@ -62,6 +62,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;^\(void kbd_context_mask_set(KbdContext \*ctx, \)GdkModifierType\( mask)\);\1guint\2;g' \
+        -e 's;^GdkModifierType\( kbd_context_mask_get(KbdContext \*ctx)\);guint\1;g' \
+        src/keyboard.c
 
 %build
     %{l_shtool} subst \
