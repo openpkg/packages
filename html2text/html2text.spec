@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
-Version:      1.3.1
-Release:      20030708
+Version:      1.3.2a
+Release:      20040120
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/www/converters/html2text-%{version}.tar.gz
