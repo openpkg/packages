@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      MIT-style
 Version:      10.26.2
-Release:      20050206
+Release:      20050210
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
@@ -78,7 +78,7 @@ AutoReqProv:  no
       echo "TIFFHDR_DIR = %{l_prefix}/include/tiff"
       echo "TIFFLIB = libtiff.a"
       echo "TIFFLIB_LDFLAGS = -lz"
-      echo "JASPERLIB_HDR = %{l_prefix}/include"
+      echo "JASPERHDR_DIR = %{l_prefix}/include"
       echo "JASPERLIB = libjasper.a libjpeg.a"
       echo "JPEGHDR_DIR = %{l_prefix}/include"
       echo "JPEGLIB = libjpeg.a"
