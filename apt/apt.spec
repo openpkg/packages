@@ -120,6 +120,12 @@ AutoReqProv:  no
     #   install package
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
+    #   create still missing directories
+    %{l_shtool} mkdir -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/apt/scripts \
+        $RPM_BUILD_ROOT%{l_prefix}/var/apt/lib/lists/partial
+        $RPM_BUILD_ROOT%{l_prefix}/var/apt/cache/archives/partial
+
     #   install pre-generated manual pages
     %{l_tar} xf %{SOURCE apt-man.tar}
     %{l_shtool} mkdir -p -m 755 \
@@ -129,12 +135,6 @@ AutoReqProv:  no
         apt-man/*.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
     %{l_shtool} install -c -m 644 \
         apt-man/*.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
-
-    #   create directories for local state
-    for dir in lib/lists lib/lists/partial cache/archives/partial; do
-        %{l_shtool} mkdir -f -p -m 755 \
-            $RPM_BUILD_ROOT%{l_prefix}/var/apt/$dir
-    done
 
     #   install default configuration files
     %{l_shtool} mkdir -p -m 755 \

@@ -1,2 +1,13 @@
 
+Package: *
+Pin: origin ""
+Pin-Priority: 999
+
+Package: *
+Pin: release a=CURRENT
+Pin-Priority: -100
+
+Package: *
+Pin: release o=OpenPKG
+Pin-Priority: +100
 
