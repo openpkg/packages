@@ -41,7 +41,7 @@
 %define       V_class_dbi_plugin_abstractcount  0.03
 %define       V_class_dbi_plugin_retrieveall    1.01
 %define       V_class_dbi_asform                2.41
-%define       V_class_dbi_view                  0.04
+%define       V_class_dbi_view                  0.06
 
 #   package information
 Name:         perl-dbix
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050124
+Release:      20050302
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
