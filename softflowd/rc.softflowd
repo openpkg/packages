@@ -5,7 +5,7 @@
 
 %config
     softflowd_enable="$openpkg_rc_def"
-    softflowd_interface=""
+    softflowd_interface="any"
     softflowd_collector="127.0.0.1:4432"
     softflowd_flags=""
     softflowd_log_prolog="true"
