@@ -11,14 +11,14 @@ Index: prog/checker_string.cpp
  {
    d.resize(0);
 Index: Makefile.in
---- Makefile.in.orig	2003-09-14 08:56:27.000000000 +0200
-+++ Makefile.in	2003-10-02 20:48:25.000000000 +0200
-@@ -139,7 +139,7 @@
- 
+--- Makefile.in.orig	2004-02-11 02:05:49.000000000 +0100
++++ Makefile.in	2004-02-12 08:19:53.000000000 +0100
+@@ -171,7 +171,7 @@
+ sysconfdir = @sysconfdir@
+ target_alias = @target_alias@
  AUTOMAKE_OPTIONS = foreign
- 
 -SUBDIRS = auto common modules lib examples prog data scripts interfaces manual
 +SUBDIRS = auto common modules lib prog data scripts interfaces manual
+ EXTRA_DIST = README suncc/* win32/*
+ all: all-recursive
  
- EXTRA_DIST = README
- subdir = .
