@@ -32,14 +32,15 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
-Version:      1.2.8
+Version:      1.2.9rc1
 Release:      20030729
 
 #   package options
-%option       with_mysql  no
-%option       with_pam    no
-%option       with_pgsql  no
-%option       with_ldap   no
+%option       with_ifsession  no
+%option       with_mysql      no
+%option       with_pam        no
+%option       with_pgsql      no
+%option       with_ldap       no
 
 #   checking option conflicts
 %if "%{with_mysql}" == "yes" && "%{with_pgsql}" == "yes"
@@ -52,7 +53,6 @@ Source1:      proftpd.conf
 Source2:      proftpd.msg.goaway
 Source3:      proftpd.msg.login
 Source4:      rc.proftpd
-Patch0:       proftpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -99,7 +99,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     #   utils also require link with getopt
     %{l_shtool} subst \
         -e 's;\(\$(BUILD_FTPCOUNT_OBJS).*\);\1 %{l_ldflags} -lgetopt;g' \
@@ -140,6 +139,9 @@ AutoReqProv:  no
     MOD="mod_ratio:mod_readme"
     MOD_INC="%{l_prefix}/include"
     MOD_LIB="%{l_prefix}/lib"
+%if "%{with_ifsession}" == "yes"
+    MOD="$MOD:mod_ifsession"
+%endif
 %if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes"
     MOD="$MOD:mod_sql"
 %if "%{with_mysql}" == "yes"
