@@ -255,7 +255,7 @@ sub get_config ()
 {
     my($c,@q,@g);
 
-    $c = run("$RPM --eval '%{_rpmdir} %{_rpmfilename} %{_target_os} %{_target_cpu} %{_prefix}'");
+    $c = run("$RPM --eval \"%{_rpmdir} %{_rpmfilename} %{_target_os} %{_target_cpu} %{_prefix}\"");
     chomp($c);
     (@q) = split(/\s+/,$c);
 
