@@ -46,7 +46,8 @@ ignore "from "
 #   display customization
 set to_chars = "L CC "
 set charset = iso-8859-1
-set quote_regexp = "^([ \t]*>)+"
+set quote_regexp="^[ \t]*([A-Za-z ]+>|[]>:}][]>:}]*)"
+set smileys="(>From )|(>?[;:][-^]?[][)(><}{|/DP][)}]*)"
 mono quoted bold
 mono markers bold
 set menu_scroll
@@ -69,13 +70,21 @@ set include = yes
 set forw_format = "[FWD] %s"
 unset mime_fwd
 unset forw_quote
+unset metoo
 
 #   new mail generation
 set hdrs
 set use_8bitmime
 
+#   autoviewing via .mailcap handlers
+auto_view text/html image/*
+
 #   no printing by default
 set print = no
+
+#   toggle sort mode
+macro index \cxd set sort=date-sent
+macro index \cxt set sort=threads
 
 #   show documentation on <ESC>+'h'
 macro generic "\eh" "!${PAGER-more} @l_prefix@/share/mutt/manual.txt\n" "Show Mutt Manual"

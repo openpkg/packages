@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_mutt      1.4.1
+%define       V_mutt         1.4.1
 
 #   package information
 Name:         mutt
@@ -36,11 +36,13 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20030717
+Release:      20030817
 
 #   build options
-%option       with_comp   no
-%option       with_nntp   no
+%option       with_comp      no
+%option       with_nntp      no
+%option       with_initials  no
+%option       with_quote     no
 
 #   list of sources
 Source0:      ftp://ftp.mutt.org/mutt/mutt-%{V_mutt}i.tar.gz
@@ -48,6 +50,8 @@ Source1:      mailcap
 Source2:      muttrc
 Patch0:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.rr.compressed.gz
 Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.nntp.gz
+Patch2:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.initials.gz
+Patch3:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.quote.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,6 +75,12 @@ AutoReqProv:  no
 %endif
 %if "%{with_nntp}" == "yes"
     %patch1 -p1
+%endif
+%if "%{with_initials}" == "yes"
+    %patch2 -p1
+%endif
+%if "%{with_quote}" == "yes"
+    %patch3 -p1
 %endif
 
 %build
