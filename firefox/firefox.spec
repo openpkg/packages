@@ -26,8 +26,8 @@
 #   FIXME: rse: fails to build because some .rdf/.jar stuff cannot be built
 
 #   package version
-%define       V_main   1.0PR
-%define       V_subdir 0.10.1
+%define       V_main   1.0
+%define       V_subdir 1.0
 
 #   package information
 Name:         firefox
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Web
 License:      MPL
 Version:      %{V_subdir}
-Release:      20041003
+Release:      20041109
 
 #   package options
 %option       with_optimize   yes
