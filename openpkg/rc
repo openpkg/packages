@@ -45,6 +45,7 @@ NL="
 
 #   default parameters
 silent=0
+verbose=0
 debug=0
 help=0
 print=0
@@ -63,6 +64,7 @@ while [ $# -gt 0 ]; do
     esac
     case $opt in
         -s|--silent  ) silent=1      ;;
+        -v|--verbose ) verbose=1     ;;
         -d|--debug   ) debug=1       ;;
         -h|--help    ) help="Usage"  ;;
         -p|--print   ) print=1       ;;
@@ -76,6 +78,20 @@ while [ $# -gt 0 ]; do
     esac
     shift
 done
+
+#   determine a reasonable default silent/verbose situation in case
+#   nothing was explicitly specified or a conflicting situation was
+#   specified. Else is silent set either disabled by default (0) or
+#   was explicitly enabled (1).
+if [ $silent -eq $verbose ]; then
+    if [ -t 1 ]; then
+        #   stdout connected to a terminal device
+        silent=0
+    else
+        #   stdout NOT connected to a terminal device
+        silent=1
+    fi
+fi
 
 #   determine path to rc.conf
 rcconf="`echo $rcdir | sed -e 's;/rc.d$;/rc.conf;'`"
