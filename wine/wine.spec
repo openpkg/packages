@@ -43,8 +43,8 @@ Patch0:       wine.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030117, X11, xpm, perl, gcc, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030117, X11, xpm, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030717, X11, xpm, perl, gcc, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20030717, X11, xpm, perl
 AutoReq:      no
 AutoReqProv:  no
 
