@@ -13,32 +13,42 @@
     POP_type="cyrus"
     POP_logfile="@l_prefix@/var/imapd/log/pop3d.log"
 
+%common
+    imapd_pidfile="@l_prefix@/var/imapd/imapd.pid"
+    imapd_signal () {
+        [ -f $imapd_pidfile ] && kill -$1 `cat $imapd_pidfile`
+    }
+
+%status -p 200 -u @l_susr@ -o
+    imapd_usable="unknown"
+    imapd_active="no"
+    opService imapd enable yes && \
+        imapd_signal 0 && imapd_active="yes"
+    echo "imapd_enable=\"$imapd_enable\""
+    echo "imapd_usable=\"$imapd_usable\""
+    echo "imapd_active=\"$imapd_active\""
+
 %start -p 200 -u @l_susr@
     opService imapd enable yes || exit 0
     @l_prefix@/bin/cyrmaster &
-    echo $! >@l_prefix@/var/imapd/imapd.pid
+    echo $! >$imapd_pidfile
 
 %stop -p 200 -u @l_susr@
     opService imapd enable yes || exit 0
-    if [ -f @l_prefix@/var/imapd/imapd.pid ]; then
-        kill -TERM `cat @l_prefix@/var/imapd/imapd.pid`
-        rm @l_prefix@/var/imapd/imapd.pid
-    fi
+    imapd_signal TERM
+    rm $imapd_pidfile
 
 %restart -u @l_susr@
     opService imapd enable yes || exit 0
-    if [ -f @l_prefix@/var/imapd/imapd.pid ]; then
-        kill -TERM `cat @l_prefix@/var/imapd/imapd.pid`
-        sleep 2
-    fi
+    imapd_signal TERM
+    rm $imapd_pidfile
+    sleep 2
     @l_prefix@/bin/cyrmaster &
-    echo $! >@l_prefix@/var/imapd/imapd.pid
+    echo $! >$imapd_pidfile
 
 %reload -u @l_susr@
     opService imapd enable yes || exit 0
-    if [ -f @l_prefix@/var/imapd/imapd.pid ]; then
-        kill -HUP `cat @l_prefix@/var/imapd/imapd.pid`
-    fi
+    imapd_signal HUP
 
 %daily -u @l_rusr@
     opService imapd enable yes || exit 0
