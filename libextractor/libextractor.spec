@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.3.7
-Release:      20040924
+Release:      20041001
 
 #   list of sources
 Source0:      http://ovmj.org/libextractor/download/libextractor-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       libextractor.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gettext, libiconv
-PreReq:       OpenPKG, openpkg >= 20040130, gettext, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gettext, libiconv, libtool, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, gettext, libiconv, libtool
 AutoReq:      no
 AutoReqProv:  no
 
