@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      PHP
-Version:      5.0.0RC1
-Release:      20040421
+Version:      5.0.0RC2
+Release:      20040425
 
 #   package options
 %option       with_calendar      no
@@ -97,7 +97,7 @@ Release:      20040421
 %endif
 
 #   list of sources
-Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
+Source0:      http://static.php.net/www.php.net/distributions/php-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
