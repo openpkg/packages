@@ -88,6 +88,9 @@ case $platform in
     *-hpux* )
        support=maybe
        ;;
+    *-darwin* )
+       support=maybe
+       ;;
 esac
 case $support in
     yes   ) support="Congratulations: officially supported" ;;

@@ -2529,6 +2529,10 @@ guessos )
            esac
            echo "${MACHINE}-apple-rhapsody${RELEASE}"; exit 0
            ;;
+        Darwin:*:*:*)
+           MACHINE=`uname -p`
+           echo "${MACHINE}-apple-darwin${RELEASE}"; exit 0
+           ;;
         "Mac OS":*:*:*)
            MACHINE=`uname -p`
            echo "${MACHINE}-apple-macos${RELEASE}"; exit 0
