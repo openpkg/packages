@@ -29,11 +29,11 @@ Summary:      Compiler Construction System
 URL:          http://www.first.gmd.de/gentle/
 Vendor:       FIRST
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      97
-Release:      20020716
+Release:      20020821
 
 #   list of sources
 Source0:      http://www.first.gmd.de/gentle/gentle-%{version}.tar.gz

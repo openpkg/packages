@@ -29,11 +29,11 @@ Summary:      Compiler Compiler for all Context-Free Languages
 URL:          http://accent.compilertools.net/
 Vendor:       GMD
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      0.7
-Release:      20020716
+Release:      20020821
 
 #   list of sources
 Source0:      http://accent.compilertools.net/accent-%{version}.tar.gz

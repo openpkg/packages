@@ -29,11 +29,11 @@ Summary:      CVS PServer Daemon
 URL:          http://tiefighter.et.tudelft.nl/~arthur/cvsd/
 Vendor:       Arthur de Jong
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        SCM
 License:      GPL
 Version:      0.9.10
-Release:      20020810
+Release:      20020821
 
 #   list of sources
 Source0:      http://tiefighter.et.tudelft.nl/~arthur/cvsd/cvsd-%{version}.tar.gz

@@ -32,11 +32,11 @@ Summary:      Almost Free Text
 URL:          http://www.maplefish.com/todd/aft.html
 Vendor:       Todd Coram
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_here}
-Release:      20020814
+Release:      20020821
 
 #   list of sources
 Source0:      http://www.maplefish.com/todd/aft%{V_real}.tar.gz

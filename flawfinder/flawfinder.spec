@@ -29,11 +29,11 @@ Summary:      Finds Programming Flaws in C Code
 URL:          http://www.dwheeler.com/flawfinder/
 Vendor:       David A. Wheeler
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.20
-Release:      20020708
+Release:      20020821
 
 #   list of sources
 Source0:      http://www.dwheeler.com/flawfinder/flawfinder-%{version}.tar.gz
