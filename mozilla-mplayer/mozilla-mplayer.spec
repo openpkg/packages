@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      2.70
-Release:      20040927
+Version:      2.75
+Release:      20041223
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{version}.tar.gz
-Patch0:       mozilla-mplayer.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,7 +63,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n mplayerplug-in
-    %patch -p0
     %{l_shtool} subst \
         -e '/\/etc\/mplayerplug/s;/etc;%{l_prefix}/etc/mozilla-mplayer;' \
         Source/plugin-setup.cpp
