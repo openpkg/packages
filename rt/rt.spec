@@ -26,7 +26,7 @@
 #   package versions
 %define       V_real         2-0-15
 %define       V_here         2.0.15
-%define       V_log_dispatch 2.01
+%define       V_log_dispatch 2.02
 %define       V_html_mason   1.18
 %define       V_libapreq     1.1
 
@@ -40,7 +40,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030203
+Release:      20030221
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dispatch}.tar.gz
