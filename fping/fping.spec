@@ -34,11 +34,11 @@ URL:          http://www.fping.com/
 Vendor:       Thomas Dzubin
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        System
 License:      Open Source
 Version:      %{V_here}
-Release:      20040801
+Release:      20041011
 
 #   list of sources
 Source0:      http://www.fping.com/download/fping-%{V_real}.tar.gz

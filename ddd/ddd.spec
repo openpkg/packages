@@ -30,11 +30,11 @@ URL:          http://www.gnu.org/software/ddd/
 Vendor:       Dorothea Lütkehaus, Andreas Zeller
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      3.3.9
-Release:      20040920
+Release:      20041011
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz

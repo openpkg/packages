@@ -30,11 +30,11 @@ URL:          http://people.ssh.com/mtr/genscript/
 Vendor:       Markku Rossi
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.6.1
-Release:      20040207
+Release:      20041011
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/enscript/enscript-%{version}.tar.gz

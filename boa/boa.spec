@@ -30,7 +30,7 @@ URL:          http://www.boa.org/
 Vendor:       P. Phillips, L. Doolittle, J. Nelson
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      0.94.14rc20

@@ -30,11 +30,11 @@ URL:          http://www.crypticide.com/users/alecm/
 Vendor:       Alec Muffett
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Security
 License:      Artistic
 Version:      2.7
-Release:      20040628
+Release:      20041011
 
 #   list of sources
 Source0:      http://www.crypticide.com/users/alecm/security/cracklib,%{version}.tar.gz

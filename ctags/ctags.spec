@@ -30,11 +30,11 @@ URL:          http://ctags.sourceforge.net/
 Vendor:       Darren Hiebert
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      5.5.4
-Release:      20040705
+Release:      20041011
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/ctags/ctags-%{version}.tar.gz
