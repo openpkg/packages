@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_postgresql      7.4.3
+%define       V_postgresql      7.4.5
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.3.0
 %define       V_pgperl          2.0.2
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20040821
+Release:      20040831
 
 #   package options
 %option       with_server   yes
