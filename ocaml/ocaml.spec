@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 3.08
-%define       V_minor 2
+%define       V_minor 3
 
 #   package information
 Name:         ocaml
@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        Language
 License:      LGPL+QPL
 Version:      %{V_major}.%{V_minor}
-Release:      20041124
+Release:      20050323
 
 #   list of sources
-Source0:      http://caml.inria.fr/distrib/ocaml-%{V_major}/ocaml-%{version}.tar.gz
+Source0:      http://caml.inria.fr/pub/distrib/ocaml-%{V_major}/ocaml-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,7 +59,9 @@ AutoReqProv:  no
 %track
     prog ocaml = {
         version   = %{version}
-        url       = http://caml.inria.fr/ocaml/distrib.html
+        url       = http://caml.inria.fr/pub/distrib/
+        regex     = (ocaml-(\d+\.\d+(\.\d+)*))
+        url       = http://caml.inria.fr/pub/distrib/__NEWVER__/
         regex     = ocaml-(__VER__)\.tar\.gz
     }
 
