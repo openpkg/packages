@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Utility
 License:      GPL
-Version:      5.1.2
-Release:      20040207
+Version:      5.1.3
+Release:      20040209
 
 #   package options
 %option       with_legacy  no
