@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      GPL
 Version:      1.0.6
-Release:      20020206
+Release:      20020312
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/pub/gcrypt/gnupg/gnupg-%{version}.tar.gz
@@ -46,7 +46,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20020206, make
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
-Provides:     openpgp
+Provides:     OPENPGP
 
 %description
      GnuPG (GNU Privacy Guard) is a GNU utility for encrypting data and
