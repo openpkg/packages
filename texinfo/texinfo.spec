@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Text
 License:      GPL
-Version:      4.0g
-Release:      20020222
+Version:      4.g
+Release:      20020311
 
 #   list of sources
-Source0:      ftp://alpha.gnu.org/gnu/texinfo-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
