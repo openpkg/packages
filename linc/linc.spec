@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_major 0.7
+%define       V_major 1.0
 %define       V_minor 1
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20021230
+Release:      20030223
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{version}.tar.gz
