@@ -82,12 +82,11 @@ AutoReqProv:  no
         -L`%{l_prefix}/etc/rc --query x11_libdir` \
         -R`%{l_prefix}/etc/rc --query x11_libdir`
 
-    #   Save and resotore $HOME from its default of l_prefix
-    SAVE_HOME=$HOME;HOME=$PWD
+    #   set $HOME to a writable directory for qsettings
+    HOME=$PWD
     %{l_make} %{l_mflags -O} \
         MAKE="%{l_make} %{l_mflags -O}" \
         symlinks src-qmake src-moc sub-src sub-tools
-    HOME=$SAVE_HOME;unset SAVE_HOME
     # FIXME: "-Wl,-rpath,/tmp/qt-x11-free-3.0.4/lib"
 
 %install
