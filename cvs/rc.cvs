@@ -8,6 +8,11 @@
     cvs_pserverd_gflags=""
     cvs_pserverd_lflags=""
     cvs_pserverd_listen="127.0.0.1:2401"
+    cvs_log_prolog="true"
+    cvs_log_epilog="true"
+    cvs_log_numfiles="10"
+    cvs_log_minsize="1M"
+    cvs_log_complevel="9"
 
 %common
     cvs_pserverd_pidfile="@l_prefix@/var/cvs/pserverd.pid"
@@ -30,3 +35,13 @@
         fi
     fi
 
+%daily -u @l_susr@
+    opServiceEnabled cvs || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${cvs_log_numfiles} -s${cvs_log_minsize} -d \
+        -z${cvs_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${cvs_log_prolog}" \
+        -E "${cvs_log_epilog}" \
+        @l_prefix@/var/cvs/cvs.log
