@@ -38,9 +38,10 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20040504
+Release:      20040608
 
 #   package options
+%option       with_dlz            no
 %option       with_dlz_mysql      no
 %option       with_dlz_postgres   no
 %option       with_dlz_filesystem no
@@ -50,9 +51,8 @@ Release:      20040504
 
 #   aggregate option
 %if "%{with_dlz_mysql}" == "yes" || "%{with_dlz_postgres}" == "yes" || "%{with_dlz_filesystem}" == "yes" || "%{with_dlz_stub}" == "yes" || "%{with_dlz_bdb}" == "yes" || "%{with_dlz_odbc}" == "yes"
+%undefine     with_dlz
 %define       with_dlz            yes
-%else
-%define       with_dlz            no
 %endif
 
 #   list of sources
