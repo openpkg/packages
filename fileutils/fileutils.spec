@@ -31,12 +31,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        GNU
 License:      GPL
-Version:      4.1
-Release:      20011121.0
+Version:      4.1.2
+Release:      20011124.0
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/fileutils/fileutils-%{version}.tar.gz
-#Source0:      ftp://alpha.gnu.org/gnu/fetish/fileutils-%{version}.tar.gz
+Source0:      ftp://alpha.gnu.org/gnu/fetish/fileutils-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
