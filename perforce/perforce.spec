@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Commercial
-Version:      2003.1
-Release:      20030918
+Version:      2003.2
+Release:      20031113
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/perforce/perforce-%{version}.tar.bz2
@@ -88,9 +88,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/perforce/p4d.depot
     subdir="perforce-%{version}/bin"
     case "%{l_platform -t}" in
-        *-freebsd* ) subdir="$subdir.freebsd4"       ;;
-        *-linux*   ) subdir="$subdir.linux22x86"     ;;
-        *-sunos*   ) subdir="$subdir.solaris26sparc" ;;
+        *686*-freebsd* ) subdir="$subdir.freebsd4"       ;;
+        *686*-linux*   ) subdir="$subdir.linux24x86"     ;;
+        *sun*-sunos*   ) subdir="$subdir.solaris8sparc"  ;;
         * ) echo "platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     ( cd $subdir
