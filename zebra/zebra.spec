@@ -93,11 +93,14 @@ AutoReqProv:  no
 
     #   replace default configuration
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/zebra/*
-    for daemon in bgpd ospfd ripd zebra; do
-        %{l_shtool} install -c -m 600 -e 's;@l_prefix@;%{l_prefix};g' \
-            %{SOURCE $daemon.conf} \
-            $RPM_BUILD_ROOT%{l_prefix}/etc/zebra/
-    done
+    %{l_shtool} install -c -m 600 -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE bgpd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/zebra/
+    %{l_shtool} install -c -m 600 -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE ospfd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/zebra/
+    %{l_shtool} install -c -m 600 -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE ripd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/zebra/
+    %{l_shtool} install -c -m 600 -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE zebra.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/zebra/
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
