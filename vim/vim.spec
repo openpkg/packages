@@ -24,7 +24,7 @@
 
 %define       V_vl  6.0
 %define       V_vs  60
-%define       V_pl  18
+%define       V_pl  21
 
 #   package information
 Name:         vim
@@ -62,12 +62,15 @@ Patch14:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.015
 Patch15:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.016
 Patch16:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.017
 Patch17:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.018
+Patch18:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.019
+Patch19:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.020
+Patch20:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.021
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-33
-PreReq:       OpenPKG, openpkg >= 0.9-33
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011022.0
+PreReq:       OpenPKG, openpkg >= 0.9-20011022.0
 AutoReq:      no
 AutoReqProv:  no
 
@@ -103,6 +106,9 @@ AutoReqProv:  no
     %patch15 -p0
     %patch16 -p0
     %patch17 -p0
+    %patch18 -p0
+    %patch19 -p0
+    %patch20 -p0
 
 %build
     ( cd vim%{V_vs}/src
