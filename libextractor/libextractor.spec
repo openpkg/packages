@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.3.3
-Release:      20040814
+Version:      0.3.4
+Release:      20040826
 
 #   list of sources
 Source0:      http://ovmj.org/libextractor/download/libextractor-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       libextractor.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gettext
+PreReq:       OpenPKG, openpkg >= 20040130, gettext
 AutoReq:      no
 AutoReqProv:  no
 
@@ -78,7 +78,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib/libextractor \
-        --enable-shared
+        --enable-shared \
+        --with-libintl-prefix=%{l_prefix}
     %{l_make} %{l_mflags}
 
 %install
