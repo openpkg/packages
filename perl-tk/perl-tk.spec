@@ -61,7 +61,7 @@ Summary:      Perl Modules for use with the Tk GUI
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
 Version:      20020928
