@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
-Version:      1.9
-Release:      20020503
+Version:      2.0
+Release:      20020818
 
 #   list of sources
 Source0:      http://www.ibiblio.org/gentoo/distfiles/keychain-%{version}.tar.bz2
