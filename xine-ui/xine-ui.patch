@@ -1,0 +1,11 @@
+Index: src/common/utils.c
+--- src/common/utils.c.orig	2003-12-18 01:30:11.000000000 +0100
++++ src/common/utils.c	2003-12-25 09:56:03.000000000 +0100
+@@ -34,7 +34,6 @@
+ #include <sys/stat.h>
+ #include <sys/wait.h>
+ #include <sys/utsname.h>
+-#include <alloca.h>
+ 
+ #ifdef HAVE_X11
+ #include <X11/Xlib.h>
