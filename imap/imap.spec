@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real 2002a
-%define       V_here 2002a
+%define       V_real 2002b
+%define       V_here 2002b
 
 #   package information
 Name:         imap
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20030107
+Release:      20030110
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
