@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      2.3
-Release:      20030811
+Release:      20030812
 
 #   list of sources
 Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tgz
@@ -74,6 +74,7 @@ AutoReqProv:  no
         Modules/getpath.c
     %{l_shtool} subst \
         -e 's;\+ *sys\.version\[:3\];;g' \
+        -e 's;\+ *get_python_version();;g' \
         Lib/*.py Lib/*/*.py Lib/*/*/*.py
     %{l_shtool} subst \
         -e 's;python\$py_version_short;python;g' \
