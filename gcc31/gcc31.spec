@@ -26,8 +26,8 @@
 #   the version informations
 %define       V_major  3.1
 %define       V_snap_Y 2002
-%define       V_snap_M 03
-%define       V_snap_D 25
+%define       V_snap_M 04
+%define       V_snap_D 01
 
 #   derived version shortcuts
 %define       V_here   %{V_major}s%{V_snap_Y}%{V_snap_M}%{V_snap_D}
@@ -44,7 +44,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL
 Version:      %{V_here}
-Release:      20020313
+Release:      20020404
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_dir}/gcc-%{V_file}.tar.bz2
@@ -141,6 +141,7 @@ AutoReqProv:  no
     mv $RPM_BUILD_ROOT%{l_prefix}/$triple/include/* \
        $RPM_BUILD_ROOT%{l_prefix}/lib/gcc31-lib/$triple/%{V_major}/include/ >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/$triple
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man7
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/*-gcc
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/*-c++
