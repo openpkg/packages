@@ -155,3 +155,25 @@ diff -Nau configure.orig configure
  	      echo "Please specify a suitable c-client library directory: --with-cclientlib=DIR"; exit 1
  fi
  
+Index: modules/ip/inet_ntop.c
+--- modules/ip/inet_ntop.c.orig	2005-02-16 20:34:26 +0100
++++ modules/ip/inet_ntop.c	2005-02-16 20:34:30 +0100
+@@ -29,7 +29,6 @@
+ #include <sys/types.h>
+ #include <sys/socket.h>
+ #include <netinet/in.h>
+-#include <arpa/inet.h>
+ #include <arpa/nameser.h>
+ 
+ #include <string.h>
+Index: modules/ip/inet_pton.c
+--- modules/ip/inet_pton.c.orig	2000-12-27 17:07:07 +0100
++++ modules/ip/inet_pton.c	2005-02-16 20:36:54 +0100
+@@ -32,7 +32,6 @@
+ #include <sys/types.h>
+ #include <sys/socket.h>
+ #include <netinet/in.h>
+-#include <arpa/inet.h>
+ #include <arpa/nameser.h>
+ 
+ #include <assert.h>
