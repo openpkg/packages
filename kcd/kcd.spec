@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
-Version:      7.1.0
-Release:      20030721
+Version:      7.3.0
+Release:      20030802
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/kcd/kcd-%{version}.tar.gz
