@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_bind 9.2.3
-%define       V_dlz  0.6.0
+%define       V_dlz  0.7.0
 
 #   package information
 Name:         bind
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20040217
+Release:      20040417
 
 #   package options
 %option       with_dlz_mysql      no
