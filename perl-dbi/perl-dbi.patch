@@ -159,3 +159,14 @@
  
  $(changes_pm): Changes
  	$(NOECHO) $(MKPATH) $(inst_libdbdodbc)
+--- DBD-Pg-1.22/Makefile.PL.dist	2003-07-01 08:31:41.000000000 +0200
++++ DBD-Pg-1.22/Makefile.PL	2003-07-01 08:31:57.000000000 +0200
+@@ -36,7 +36,7 @@
+     $POSTGRES_INCLUDE = $pg->inc_dir;
+     $POSTGRES_LIB     = $pg->lib_dir;
+ } elsif ((!$ENV{POSTGRES_INCLUDE} or !$ENV{POSTGRES_LIB}) and $ENV{POSTGRES_HOME}) {
+-    $POSTGRES_INCLUDE = "$ENV{POSTGRES_HOME}/include";
++    $POSTGRES_INCLUDE = "$ENV{POSTGRES_HOME}/include/postgresql";
+     $POSTGRES_LIB     = "$ENV{POSTGRES_HOME}/lib";
+ } else {
+     $POSTGRES_INCLUDE = "$ENV{POSTGRES_INCLUDE}";

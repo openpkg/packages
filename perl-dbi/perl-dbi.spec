@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030629
-Release:      20030629
+Version:      20030701
+Release:      20030701
 
 #   package options
 %option       with_dbd_mysql   no
