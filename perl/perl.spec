@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.8.3
-Release:      20040115
+Release:      20040120
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -72,6 +72,7 @@ AutoReqProv:  no
         -Dprefix=%{l_prefix} \
         -Dvendorprefix=%{l_prefix} \
         -Dinstallprefix=$RPM_BUILD_ROOT%{l_prefix} \
+        -Dinstallstyle="lib/perl5" \
         -Dcc="%{l_cc}" -Doptimize="%{l_cflags -O}" \
         -Dlocincpth="%{l_prefix}/include" \
         -Dloclibpth="%{l_prefix}/lib" \
