@@ -40,7 +40,7 @@
 %define       V_filehandle_deluxe   0.92
 %define       V_filehandle_rollback 1.05
 %define       V_filehandle_unget    0.14
-%define       V_spiffy              0.17
+%define       V_spiffy              0.18
 %define       V_io_all              0.22
 %define       V_io_multiplex        1.08
 
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040613
+Release:      20040622
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
