@@ -1,0 +1,15 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.ant -- Run-Commands for Apache Ant build tool
+##
+
+%config
+    ant_enable="yes"
+    ant_home="@l_prefix@"
+
+%env -p 999
+    if opServiceEnabled ant; then
+        ANT_HOME="$ant_home"
+        export ANT_HOME
+    fi
+
