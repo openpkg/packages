@@ -29,11 +29,11 @@ Summary:      Personal HomePage (PHP)
 URL:          http://www.php.net/
 Vendor:       The PHP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PHP
 Version:      4.2.2
-Release:      20020722
+Release:      20020826
 
 #   list of sources
 Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
