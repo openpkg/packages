@@ -81,7 +81,7 @@ AutoReqProv:  no
     JPEGLIBLINK="-ljpeg" \
     FLATELIBINC="%{l_cppflags}" \
     FLATELIBLINK="-lz" \
-    LDFLAGS="%{l_ldflags libpng libjpeg libz}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
