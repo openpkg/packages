@@ -148,3 +148,14 @@
  };
  
  /* Define sth implementor data structure */
+--- DBD-ODBC-1.06/Makefile.PL.dist	2003-06-23 15:42:09.000000000 +0200
++++ DBD-ODBC-1.06/Makefile.PL	2003-06-23 15:42:23.000000000 +0200
+@@ -424,7 +424,7 @@
+ changes_pm = ' . File::Spec->catfile($self->{INST_LIB}, 'DBD/ODBC', 'Changes.pm') . '
+ 
+ config :: $(changes_pm)
+-    @$(NOOP)
++	@$(NOOP)
+ 
+ $(changes_pm): Changes
+ 	$(NOECHO) $(MKPATH) $(inst_libdbdodbc)

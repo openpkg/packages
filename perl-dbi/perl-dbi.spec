@@ -32,6 +32,7 @@
 %define       V_dbd_mysql      2.1027
 %define       V_dbd_pg         1.22
 %define       V_dbd_oracle     1.14
+%define       V_dbd_odbc       1.06
 
 #   package information
 Name:         perl-dbi
@@ -42,13 +43,14 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030603
-Release:      20030603
+Version:      20030623
+Release:      20030623
 
 #   package options
 %option       with_dbd_mysql   no
 %option       with_dbd_pg      no
 %option       with_dbd_oracle  no
+%option       with_dbd_odbc    no
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBI/DBI-%{V_dbi}.tar.gz
@@ -59,6 +61,7 @@ Source4:      http://www.cpan.org/modules/by-module/DBD/DBD-SQLite-%{V_dbd_sqlit
 Source5:      http://www.cpan.org/modules/by-module/DBD/DBD-mysql-%{V_dbd_mysql}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/DBD/DBD-Pg-%{V_dbd_pg}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracle}.tar.gz
+Source8:      http://www.cpan.org/modules/by-module/DBD/DBD-ODBC-%{V_dbd_odbc}.tar.gz
 Patch0:       perl-dbi.patch
 
 #   build information
@@ -78,6 +81,10 @@ PreReq:       postgresql
 BuildPreReq:  ORACLE
 PreReq:       ORACLE
 %endif
+%if "%{with_dbd_odbc}" == "yes"
+BuildPreReq:  unixodbc
+PreReq:       unixodbc
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -91,6 +98,7 @@ AutoReqProv:  no
     - DBD::mysql (%{V_dbd_mysql}) [%{with_dbd_mysql}]
     - DBD::Pg (%{V_dbd_pg}) [%{with_dbd_pg}]
     - DBD::Oracle (%{V_dbd_oracle}) [%{with_dbd_oracle}]
+    - DBD::ODBC (%{V_dbd_odbc}) [%{with_dbd_odbc}]
 
 %prep
     %setup0 -q -c
@@ -101,6 +109,7 @@ AutoReqProv:  no
     %setup5 -q -T -D -a 5
     %setup6 -q -T -D -a 6
     %setup7 -q -T -D -a 7
+    %setup8 -q -T -D -a 8
     %patch0 -p0
 
 %build
@@ -139,6 +148,16 @@ AutoReqProv:  no
     ( cd DBD-Oracle-%{V_dbd_oracle}
       ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
       export ORACLE_HOME
+      %{l_prefix}/bin/perl-openpkg install
+    )
+%endif
+
+%if "%{with_dbd_odbc}" == "yes"
+    #   build DBD::odbc
+    ( cd DBD-ODBC-%{V_dbd_odbc}
+      ODBCHOME="%{l_prefix}"
+      DBROOT=
+      export ODBCHOME DBROOT
       %{l_prefix}/bin/perl-openpkg install
     )
 %endif
