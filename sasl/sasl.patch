@@ -1,11 +1,9 @@
 Index: lib/server.c
---- lib/server.c.orig	2003-11-14 17:49:07.000000000 +0100
-+++ lib/server.c	2003-12-01 20:17:35.000000000 +0100
-@@ -436,18 +436,9 @@
-   size_t path_len;
-   char *config_filename=NULL;
-   size_t len;
--  const sasl_callback_t *getpath_cb=NULL;
+--- lib/server.c.orig	2004-07-06 15:42:23 +0200
++++ lib/server.c	2004-07-14 19:38:16 +0200
+@@ -470,16 +470,8 @@
+       return SASL_CONTINUE;
+   }
  
 -  /* get the path to the plugins; for now the config file will reside there */
 -  getpath_cb=_sasl_find_getpath_callback( global_callbacks.callbacks );
