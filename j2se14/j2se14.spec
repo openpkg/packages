@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_sunjava 1_4_2_04
-%define       V_filesys 1.4.2_04
-%define       V_openpkg 1.4.2.04
+%define       V_sunjava 1_4_2_05
+%define       V_filesys 1.4.2_05
+%define       V_openpkg 1.4.2.05
 
 #   package information
 Name:         j2se14
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20040314
+Release:      20040707
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdk-%{V_sunjava}-linux-i586.bin
