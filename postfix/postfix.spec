@@ -144,7 +144,7 @@ Conflicts:    sendmail, ssmtp, exim
 %endif
 %if "%{with_sasl}" == "yes"
     CCARGS="$CCARGS -DUSE_SASL_AUTH -I%{l_prefix}/include/sasl"
-    AUXLIBS="$AUXLIBS -lsasl2"
+    AUXLIBS="$AUXLIBS -lsasl2 -lcrypt"
     if [ -f /usr/lib/libdl.so -o -f /usr/lib/libdl.a ]; then
         AUXLIBS="$AUXLIBS -ldl"
     fi
