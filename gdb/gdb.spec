@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Development
 License:      GPL
 Version:      6.2.1
-Release:      20041001
+Release:      20041002
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    CC="%{l_cc}" \
+    CC="%{l_cc} %{l_ldflags}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags ncurses}" \
     LDFLAGS="%{l_ldflags}" \
