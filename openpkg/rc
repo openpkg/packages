@@ -317,7 +317,7 @@ for cmd in $cmds; do
         sed <$rcdir/rc.$s_name >>$tmpfile -e "1,/^%$cmd/d" -e '/^%.*/,$d'
         sh='sh'
         if [ ".$user" != ".$s_user" ]; then
-            su $s_user -c "sh $tmpfile"
+            su - $s_user -c "sh $tmpfile"
             rc=$?
         else
             sh $tmpfile
