@@ -29,11 +29,11 @@ Summary:      Universally Unique Identifier (UUID)
 URL:          http://www.ossp.org/pkg/lib/uuid/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [BASE]
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.4
-Release:      20040119
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{version}.tar.gz
