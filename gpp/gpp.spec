@@ -29,11 +29,11 @@ Summary:      Generic Preprocessor
 URL:          http://www.math.polytechnique.fr/cmat/auroux/prog/gpp.html
 Vendor:       Denis Auroux
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      2.1
-Release:      20030716
+Release:      20030728
 
 #   list of sources
 Source0:      http://www.math.polytechnique.fr/cmat/auroux/prog/gpp-%{version}.tar.gz
