@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_full}
-Release:      20030603
+Release:      20030614
 
 #   package options
 %option       with_cxx       yes
@@ -141,9 +141,9 @@ Provides:     gcc = %{version}-%{release}
     l_libcxxflags="-g"
 %if "%{with_binutils}" == "yes"
     #   at least GNU as from GNU binutils supports -pipe always
-    l_boot_cflags="$l_boot_cflags -pipe"
-    l_libcflags="$l_libcflags -pipe"
-    l_libcxxflags="$l_libcxxflags -pipe"
+    l_boot_cflags="$l_boot_cflags"
+    l_libcflags="$l_libcflags"
+    l_libcxxflags="$l_libcxxflags"
 %endif
 %if "%{with_optimize}" == "yes"
     #   conservatively optimize the generated program code
@@ -154,8 +154,8 @@ Provides:     gcc = %{version}-%{release}
         *x86-*     ) l_boot_cflags="$l_boot_cflags -mcpu=pentium3" ;;
         *sparc64-* ) l_boot_cflags="$l_boot_cflags -mtune=v9"      ;;
     esac
-    l_libcflags="$l_libcflags -O2"
-    l_libcxxflags="$l_libcxxflags -O2 -fno-implicit-templates"
+    l_libcflags="$l_libcflags -O"
+    l_libcxxflags="$l_libcxxflags -O -fno-implicit-templates"
 %else
     #   else do no optimizations at all to reduce problems to minimum in advance
     l_boot_cflags="$l_boot_cflags -O0"
