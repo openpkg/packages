@@ -53,18 +53,23 @@ Kwiki::ShortcutLinks
 #Kwiki::MindMap
 #Kwiki::VimMode
 
-#   Optional Editing Authorization
+#   Optional Authorization Extensions
+#Kwiki::PagePrivacy
 #Kwiki::User::Remote
 #Kwiki::Edit::RequireUsername
 #Kwiki::AuthorOnlyPageEditing
 #Kwiki::Scode
 
-#   Esoteric UI Rendering Alternatives
+#   Esoteric UI Rendering Extensions
 #Kwiki::Theme::Klassik
+#Kwiki::Theme::ColumnLayout
+#Kwiki::Theme::TabNav
+#Kwiki::Theme::HLB
 #Kwiki::Icons::Gnome
 #Kwiki::Toolbar::List
+#Kwiki::NavigationToolbar
 
-#   Esoteric Extension Plugins
+#   Esoteric Extension
 #Kwiki::Email
 #Kwiki::Notify::Mail
 #Kwiki::Archive::Cvs
