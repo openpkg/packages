@@ -9,6 +9,14 @@
     bind8_log_minsize="512K"
     bind8_log_complevel="9"
 
+%status -p 100 -u @l_susr@ -o
+    bind8_usable="unknown"
+    bind8_active="no"
+    @l_prefix@/sbin/ndc status >/dev/null 2>&1 && bind8_active="yes"
+    echo "bind8_enable=\"$bind8_enable\""
+    echo "bind8_usable=\"$bind8_usable\""
+    echo "bind8_active=\"$bind8_active\""
+
 %start -p 100 -u @l_susr@
     opService bind8 enable yes || exit 0
     @l_prefix@/sbin/ndc start
