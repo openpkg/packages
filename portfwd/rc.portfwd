@@ -13,14 +13,12 @@
     portfwd_log_complevel="9"
 
 %start -p 100 -u @l_susr@
-    if opServiceEnabled portfwd; then
-        @l_prefix@/sbin/portfwd $portfwd_flags
-    fi
+    opServiceEnabled portfwd || exit 0
+    @l_prefix@/sbin/portfwd $portfwd_flags
 
 %stop -p 200 -u @l_susr@
-    if opServiceEnabled portfwd; then
-        rpmtool signal -d 1 -m @l_prefix@/sbin/portfwd TERM KILL >/dev/null 2>&1 || true
-    fi
+    opServiceEnabled portfwd || exit 0
+    rpmtool signal -d 1 -m @l_prefix@/sbin/portfwd TERM KILL >/dev/null 2>&1 || true
 
 %daily -u @l_susr@
     opServiceEnabled portfwd || exit 0

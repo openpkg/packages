@@ -58,12 +58,15 @@ AutoReqProv:  no
 
 %description
     Portfwd is a port forwarding daemon which forwards incoming TCP
-    connections and/or UDP datagrams to remote hosts. There is support for
-    FTP forwarding, transparent proxy, DNS on demand, simple round-robin
-    load-balacing, external destination selectors and other minor features.
+    connections and/or UDP datagrams to remote hosts. There is support
+    for FTP forwarding, transparent proxy, DNS on demand, simple
+    round-robin load-balacing, external destination selectors and other
+    minor features.
 
 %prep
     %setup -q
+
+    #   patch source tree
     rm -f config/install-sh
     rm -f config/missing
     echo "#!/bin/sh" >config/install-sh
@@ -72,6 +75,7 @@ AutoReqProv:  no
     chmod a+x config/missing config/install-sh config/depcomp
 
 %build
+    #   configure package
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -81,10 +85,14 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/portfwd
+
+    #   build package
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/portfwd \
@@ -92,6 +100,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man5 \
         $RPM_BUILD_ROOT%{l_prefix}/var/portfwd
+
+    #   install program and manual page
     %{l_shtool} install -c -s -m 755 \
         src/portfwd $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
@@ -99,12 +109,17 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         -e 's;conf.txt;portfwd.txt;g' \
         doc/portfwd.cfg.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
+
+    #   install default configuration and configuration grammar summary
     %{l_shtool} install -c -m 644 \
+        -e 's;@l_susr@;%{l_susr};g' \
         -e 's;@l_nusr@;%{l_nusr};g' \
         -e 's;@l_ngrp@;%{l_ngrp};g' \
         %{SOURCE portfwd.cfg} $RPM_BUILD_ROOT%{l_prefix}/etc/portfwd/
     %{l_shtool} install -c -m 644 \
         doc/conf.txt $RPM_BUILD_ROOT%{l_prefix}/etc/portfwd/portfwd.txt
+
+    #   install run-command script
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE rc.portfwd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
@@ -116,6 +131,7 @@ AutoReqProv:  no
         %{SOURCE fsl.portfwd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
