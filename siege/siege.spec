@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Benchmark
 License:      GPL
-Version:      2.55
-Release:      20030111
+Version:      2.56
+Release:      20030328
 
 #   list of sources
-Source0:      ftp://ftp.armstrong.com/pub/siege/siege-%{version}.tar.gz
+Source0:      ftp://ftp.joedog.org/pub/siege/siege-%{version}.tar.gz
 Patch0:       siege.patch
 
 #   build information
