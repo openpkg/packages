@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
-Version:      1.4
-Release:      20030903
+Version:      1.4.1
+Release:      20031011
 
 #   package options
 %option       with_optimize   yes
@@ -41,9 +41,10 @@ Release:      20030903
 %option       with_composer   no
 
 #   list of sources
-Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
-Source1:      mozilla.sh
-Source2:      mozilla.pod
+Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-%{version}.tar.bz2
+Source1:      ftp://ftp.openpkg.org/source/CPY/mozilla/mozilla-1.4-libart.tar.bz2
+Source2:      mozilla.sh
+Source3:      mozilla.pod
 Patch0:       mozilla.patch
 
 #   build information
@@ -71,6 +72,7 @@ AutoReqProv:  no
 
     #   extract source distribution
     %setup -q -n mozilla
+    %setup -q -n mozilla -D -T -a 1
 
     #   patch source distribution
     %patch -p0
@@ -99,6 +101,7 @@ AutoReqProv:  no
     GLIB_CONFIG="%{l_prefix}/bin/glib-config"
     GTK_CONFIG="%{l_prefix}/bin/gtk-config"
     LIBIDL_CONFIG="%{l_prefix}/bin/libIDL-config"
+    PERL="%{l_prefix}/bin/perl"
     MOZ_INTERNAL_LIBART_LGPL=1
     export CC CXX CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
     export GLIB_CONFIG GTK_CONFIG LIBIDL_CONFIG
