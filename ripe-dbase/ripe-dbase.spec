@@ -24,10 +24,8 @@
 ##
 
 #   FIXME: rse: run-command script must be debugged
-#   FIXME: rse: mysql database initialization must be debugged
 #   FIXME: rse: whois database data initial loading from RIPE NCC ftp service snapshots?
 #   FIXME: rse: whois database data periodic updating from RIPE NCC
-#   FIXME: ms:  on ripe.config.sample line 579, depends on GnuPG?
 
 #   package information
 Name:         ripe-dbase
@@ -39,7 +37,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20031216
+Release:      20031217
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/ripe/dbase/software/ripe-dbase-%{version}.tar.gz
@@ -70,7 +68,14 @@ AutoReqProv:  no
     %patch -p0
     %{l_shtool} subst \
         -e 's;^RIPADMIN sqlhost,3306,dbuser,dbpsw,RIPADMIN;RIPADMIN localhost,3306,root,pwd,RIPADMIN;' \
-        conf/rip.conf.sample
+        -e 's;^UPDSOURCE SAMPLE sqlhost,3306,dbuser,dbpsw,SAMPLEDB whois.mydb.net,43001,43004;UPDSOURCE SAMPLE localhost,3306,root,pwd,RIPEDB whois.mydb.net,43001,43004;' \
+        conf/rip.conf.sample.in
+    %{l_shtool} subst \
+        -e 's;^\(DATABASE.*\)SAMPLEDB;\1RIPEDB;' \
+        -e 's;^\(host:.*\)sqlhost;\1localhost;' \
+        -e 's;^\(user:.*\)dbuser;\1root;' \
+        -e 's;^\(password:.*\)dbpsw;\1pwd;' \
+        conf/sources.config.sample.in
 
 %build
     CC="%{l_cc}" \
