@@ -1,29 +1,13 @@
 Index: src/doodle/Makefile.in
---- src/doodle/Makefile.in.orig	2004-10-05 06:42:09 +0200
-+++ src/doodle/Makefile.in	2004-10-10 09:18:47 +0200
-@@ -65,8 +65,7 @@
- libdoodle_la_OBJECTS = $(am_libdoodle_la_OBJECTS)
+--- src/doodle/Makefile.in.orig	2004-10-23 20:38:22 +0200
++++ src/doodle/Makefile.in	2004-10-26 19:37:12 +0200
+@@ -67,8 +67,7 @@
+ am_libhelper1_la_OBJECTS = grow.lo
+ libhelper1_la_OBJECTS = $(am_libhelper1_la_OBJECTS)
+ libhelper2_la_LIBADD =
+-am_libhelper2_la_OBJECTS = help.lo files.lo index.lo getopt.lo \
+-	getopt1.lo
++am_libhelper2_la_OBJECTS = help.lo files.lo index.lo
+ libhelper2_la_OBJECTS = $(am_libhelper2_la_OBJECTS)
+ @HAVE_FAM_TRUE@am__EXEEXT_1 = doodled$(EXEEXT)
  binPROGRAMS_INSTALL = $(INSTALL_PROGRAM)
- PROGRAMS = $(bin_PROGRAMS) $(noinst_PROGRAMS)
--am_doodle_OBJECTS = doodle.$(OBJEXT) getopt1.$(OBJEXT) \
--	getopt.$(OBJEXT)
-+am_doodle_OBJECTS = doodle.$(OBJEXT) 
- doodle_OBJECTS = $(am_doodle_OBJECTS)
- doodle_DEPENDENCIES = $(top_builddir)/src/doodle/libdoodle.la
- am_logreplay_OBJECTS = logreplay.$(OBJEXT)
-Index: src/doodle/tree.c
---- src/doodle/tree.c.orig	2004-10-06 00:51:15 +0200
-+++ src/doodle/tree.c	2004-10-10 09:17:34 +0200
-@@ -32,11 +32,11 @@
- 
- #include "config.h"
- #include "doodle.h"
-+#include <sys/types.h>
- #include <netinet/in.h>
- #include <stdarg.h>
- #include <string.h>
- #include <stdio.h>
--#include <sys/types.h>
- #include <sys/stat.h>
- #include <unistd.h>
- #include <fcntl.h>
