@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      Open Source
 Version:      4.7.1
-Release:      20030221
+Release:      20030702
 
 #   list of sources
 Source0:      http://fronzek.akshor.com/pcal/pcal-%{version}.tar.gz
@@ -58,6 +58,7 @@ AutoReqProv:  no
 %build
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
+        PCALINIT_CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
         LDFLAGS="%{l_ldflags}"
 
