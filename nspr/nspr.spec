@@ -29,7 +29,7 @@ Summary:      Netscape Portable Runtime
 URL:          http://www.mozilla.org/projects/nspr/
 Vendor:       Mozilla
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        System
 License:      MPL
 Version:      4.2.2

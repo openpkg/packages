@@ -29,11 +29,11 @@ Summary:      X11 Selection Buffer Command Line Utility
 URL:          http://www.xsel.org/
 Vendor:       Ralph Swick, Ville Herva
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      X11
 Version:      0.04.1
-Release:      20021130
+Release:      20030114
 
 #   list of sources
 Source0:      http://www.niksula.cs.hut.fi/~vherva/xsel/xsel.c

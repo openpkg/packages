@@ -29,7 +29,7 @@ Summary:      Apache Portable Runtime
 URL:          http://apr.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        System
 License:      Apache
 Version:      0.9.1
