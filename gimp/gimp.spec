@@ -82,6 +82,11 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.so*
+    for prog in gimp gimp-config gimp-remote gimptool; do
+        rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$prog
+        mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog-[0-9].[0-9]* \
+            $RPM_BUILD_ROOT%{l_prefix}/bin/$prog
+    done
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
