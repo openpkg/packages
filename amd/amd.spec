@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      6.0.8
-Release:      20020912
+Release:      20021010
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -83,7 +83,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/amd \
         --disable-debug \
-        --disable-shared
+        --disable-shared \
+        --with-ldap=no
     %{l_make} %{l_mflags}
 
 %install
