@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Archiver
 License:      GPL
-Version:      1.13.94
-Release:      20040510
+Version:      1.14
+Release:      20040515
 
 #   list of sources
-Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/tar/tar-%{version}.tar.gz
 Source1:      tar.1
 Patch0:       tar.patch
 
@@ -59,8 +59,8 @@ AutoReqProv:  no
 %track
     prog tar = {
         version   = %{version}
-        url       = ftp://alpha.gnu.org/gnu/tar/
-        regex     = tar-(\d+\.\d+\d.(2\d|9[1-9]))\.tar\.gz
+        url       = ftp://ftp.gnu.org/gnu/tar/
+        regex     = tar-(\d+\.\d+(\.\d+)?)\.tar\.gz
     }
 
 %prep

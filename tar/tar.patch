@@ -23,3 +23,14 @@ Index: src/utf8.c
  #endif
  
  struct langtab
+Index: src/xheader.c
+--- src/xheader.c.orig	2004-04-04 11:53:30.000000000 +0200
++++ src/xheader.c	2004-05-14 16:17:02.000000000 +0200
+@@ -21,6 +21,7 @@
+ #include <hash.h>
+ #include <quotearg.h>
+ #include <xstrtol.h>
++#include <stpcpy.h>
+ 
+ #include "common.h"
+ 
