@@ -64,6 +64,13 @@ case $platform in
                    support=yes
                    ;;
            esac
+       elif [ -f /etc/gentoo-release ]; then
+           gentoo=`cat /etc/gentoo-release | sed -e 's;^.*version \([0-9]\..*\)$;\1;'`
+           case "$gentoo" in
+               1.4.2.* )
+                   support=maybe
+                   ;;
+           esac
        fi
        ;;
     *-freebsd* )
