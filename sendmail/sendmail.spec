@@ -49,7 +49,7 @@ Source1:      etc.sendmail.tar
 Source2:      cf.tar
 Source3:      fsl.sendmail
 Source4:      rc.sendmail
-Patch0:       sendmail-8.12.0-mysqlmap.patch
+Patch0:       sendmail.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -87,11 +87,11 @@ Conflicts:    ssmtp, exim, postfix
     #   unpack standard tarballs
     %setup0 -q -c
     %setup1 -q -T -D -a 1
-%if "%{with_mysql}" == "yes"
+
+    #   apply patches for MySQL map support
     ( cd sendmail-%{version}
-      %{l_patch} -p1 <%{SOURCE sendmail-8.12.0-mysqlmap.patch}
-    )
-%endif
+      %{l_patch} -p1 <%{SOURCE sendmail.patch} )
+
     #   make install process unprivileged
     ( cd sendmail-%{version}
       %{l_shtool} subst \
