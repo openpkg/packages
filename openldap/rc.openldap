@@ -5,6 +5,11 @@
 
 %config
     openldap_enable="yes"
+    openldap_log_prolog="true"
+    openldap_log_epilog="true"
+    openldap_log_numfiles="10"
+    openldap_log_minsize="1M"
+    openldap_log_complevel="9"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled openldap || exit 0
@@ -20,3 +25,13 @@
     sleep 2
     @l_prefix@/libexec/slapd
 
+%daily -u @l_susr@
+    opServiceEnabled openldap || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${openldap_log_numfiles} -s${openldap_log_minsize} -d \
+        -z${openldap_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${openldap_log_prolog}" \
+        -E "${openldap_log_epilog}" \
+        @l_prefix@/var/openldap/openldap.log
