@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_kde    3.2.1
-%define       V_arts   1.2.1
+%define       V_kde    3.2.2
+%define       V_arts   1.2.2
 
 #   package information
 Name:         kde-arts
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_arts}
-Release:      20040406
+Release:      20040420
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/arts-%{V_arts}.tar.bz2
