@@ -97,13 +97,14 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}"
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated"
     CPPFLAGS="%{l_cppflags}"
+    includedir=""
 %if "%{with_qt}" == "yes"
     CFLAGS="$CFLAGS `%{l_prefix}/bin/pkg-config --cflags-only-other qt`"
     CXXFLAGS="$CXXFLAGS `%{l_prefix}/bin/pkg-config --cflags-only-other qt`"
     CPPFLAGS="$CPPFLAGS `%{l_prefix}/bin/pkg-config --cflags-only-I qt`"
+    includedir="$includedir %{l_prefix}/include/qt"
     LDFLAGS="$LDFLAGS `%{l_prefix}/bin/pkg-config --libs-only-L qt`"
 %endif
-    includedir=""
 %if "%{with_ssl}" == "yes"
     includedir="$includedir %{l_prefix}/include/openssl"
 %endif
