@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050131
+Release:      20050206
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Module/Module-ScanDeps-%{V_module_scandeps}.tar.gz
@@ -52,8 +52,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  perl-comp, perl-sys
-PreReq:       perl-comp, perl-sys
+BuildPreReq:  perl-comp, perl-sys, perl-crypto
+PreReq:       perl-comp, perl-sys, perl-crypto
 AutoReq:      no
 AutoReqProv:  no
 
