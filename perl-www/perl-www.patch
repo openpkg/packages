@@ -1,5 +1,5 @@
---- libwww-perl-5.71/lib/LWP/Protocol/ftp.pm.orig	Fri Oct 26 22:13:20 2001
-+++ libwww-perl-5.71/lib/LWP/Protocol/ftp.pm	Mon May 26 11:09:01 2003
+--- lib/LWP/Protocol/ftp.pm.orig	Fri Oct 26 22:13:20 2001
++++ lib/LWP/Protocol/ftp.pm	Mon May 26 11:09:01 2003
 @@ -334,7 +334,13 @@
  				       " " . $ftp->message);
  		}
