@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.3
 %define       V_vs  63
-%define       V_pl  0
+%define       V_pl  11
 
 #   package information
 Name:         vim
@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20040608
+Release:      20040703
 
 #   package options
 %option       with_x11        no
@@ -55,6 +55,17 @@ Source2:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-rt1.tar.gz
 Source3:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-rt2.tar.gz
 Source4:      rc.vim
 Patch0:       vim.patch
+Patch1:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.001
+Patch2:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.002
+Patch3:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.003
+Patch4:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.004
+Patch5:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.005
+Patch6:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.006
+Patch7:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.007
+Patch8:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.008
+Patch9:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.009
+Patch10:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.010
+Patch11:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.011
 
 #   build information
 Prefix:       %{l_prefix}
@@ -88,7 +99,7 @@ AutoReqProv:  no
 %track
     prog vim:patchlevel = {
         version   = %{V_vl}.%{V_pl}
-        url       = ftp://ftp.vim.org/pub/vim/patches/
+        url       = ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/
         regex     = (\d+\.\d+\.\d+)
     }
     prog vim:rt1 = {
