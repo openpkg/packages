@@ -32,12 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20011201
-Release:      20020206
+Version:      20011226
+Release:      20020226
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-1.07.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Crypt/Crypt-SSLeay-0.29.tar.gz
+Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-1.13.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/Crypt/Crypt-SSLeay-0.37.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
