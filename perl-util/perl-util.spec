@@ -36,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020515
-Release:      20020515
+Version:      20020516
+Release:      20020516
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
@@ -46,7 +46,7 @@ Source1:      http://www.cpan.org/modules/by-module/Inline/Inline-%{V_inline}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-crypto, perl-parse, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-crypto, perl-parse
 PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-crypto, perl-parse
 AutoReq:      no
 AutoReqProv:  no
