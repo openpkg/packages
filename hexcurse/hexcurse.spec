@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Editor
 License:      GPL
-Version:      1.50
-Release:      20020527
+Version:      1.54
+Release:      20020606
 
 #   list of sources
 Source0:      http://jewfish.net/downloads/hexcurse-%{version}.tar.gz
