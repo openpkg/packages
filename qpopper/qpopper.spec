@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      4.0.5
-Release:      20050128
+Release:      20050129
 
 #   package options
 %option       with_fsl  yes
@@ -139,7 +139,7 @@ Conflicts:    teapop
         -e 's;^# \(set cache-dir[^=]*=\).*;\1 "%{l_prefix}/var/qpopper/cache";' \
         -e 's;^# \(set spool-dir[^=]*=\).*;\1 "%{l_prefix}/var/qpopper/spool";' \
         -e 's;^# \(set auth-file[^=]*=\).*;\1 "%{l_prefix}/etc/qpopper/users.allow";' \
-        -e 's;^# \(set noauth-file[^=]*=\).*;\1 "%{l_prefix}/etc/qpopper/users.deny";' \
+        -e 's;^# \(set nonauth-file[^=]*=\).*;\1 "%{l_prefix}/etc/qpopper/users.deny";' \
         -e 's;^# \(set clear-text-password[^=]*=\).*;\1 local;' \
         samples/qpopper.config $RPM_BUILD_ROOT%{l_prefix}/etc/qpopper/
     %{l_shtool} install -c -s -m 755 \
