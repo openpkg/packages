@@ -104,7 +104,6 @@ AutoReqProv:  no
     chmod a+x $perl
 
     # uncompress and build modules
-    perl=%{l_prefix}/bin/perl
     for mod in %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4}; do
         dir=`echo "$mod" | sed -e 's;^.*/\([^/]*\)\.tar\.gz$;\1;'`
         cd $dir
