@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.3.4
-Release:      20050201
+Release:      20050323
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -52,8 +52,8 @@ Patch0:       qt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, xft, gcc, sed
-PreReq:       OpenPKG, openpkg >= 20040130, X11, xft
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, xft, mesa, gcc, sed
+PreReq:       OpenPKG, openpkg >= 20040130, X11, xft, mesa
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql
 PreReq:       postgresql
@@ -165,7 +165,7 @@ AutoReqProv:  no
         -plugindir %{l_prefix}/share/qt/plugins \
         -translationdir %{l_prefix}/share/qt/translations \
         -sysconfdir %{l_prefix}/etc/qt \
-        -release -shared -stl -sm -xrender -xft \
+        -release -shared -stl -sm -xrender -xft -no-dlopen-opengl \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
         -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
@@ -198,7 +198,7 @@ AutoReqProv:  no
         -plugindir %{l_prefix}/share/qt/plugins \
         -translationdir %{l_prefix}/share/qt/translations \
         -sysconfdir %{l_prefix}/etc/qt \
-        -release -shared -stl -sm -xrender -xft \
+        -release -shared -stl -sm -xrender -xft -no-dlopen-opengl \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
         -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
@@ -237,7 +237,7 @@ AutoReqProv:  no
         -plugindir %{l_prefix}/share/qt/plugins \
         -translationdir %{l_prefix}/share/qt/translations \
         -sysconfdir %{l_prefix}/etc/qt \
-        -release -static -stl -sm -xrender -xft \
+        -release -static -stl -sm -xrender -xft -no-dlopen-opengl \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
         -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
@@ -276,7 +276,7 @@ AutoReqProv:  no
         -plugindir %{l_prefix}/share/qt/plugins \
         -translationdir %{l_prefix}/share/qt/translations \
         -sysconfdir %{l_prefix}/etc/qt \
-        -release -static -stl -sm -xrender -xft \
+        -release -static -stl -sm -xrender -xft -no-dlopen-opengl \
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
         -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
         -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
