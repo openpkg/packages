@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040214
+%define       V_openpkg  20040216
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -52,7 +52,7 @@
 %define       V_patch    2.5.9
 %define       V_tar      1.13.25
 %define       V_bash     2.05b
-%define       V_uuid     0.9.7
+%define       V_uuid     1.0.0
 
 #   package information
 Name:         openpkg
