@@ -39,7 +39,7 @@ Version:      %{V_major}
 Release:      20020206
 
 #   list of sources
-Source0:      http://prdownloads.sourceforge.net/strace/strace_%{V_major}-%{V_minor}.tar.gz
+Source0:      http://belnet.dl.sourceforge.net/sourceforge/strace/strace_%{V_major}-%{V_minor}.tar.gz
 Patch0:       strace-%{V_major}.patch
 
 #   build information

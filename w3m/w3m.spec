@@ -36,7 +36,7 @@ Version:      0.3
 Release:      20020306
 
 #   list of sources
-Source0:      http://prdownloads.sourceforge.net/w3m/w3m-%{version}.tar.gz
+Source0:      http://belnet.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

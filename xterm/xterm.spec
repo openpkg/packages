@@ -42,7 +42,7 @@ Release:      20020509
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
-Source1:      http://prdownloads.sourceforge.net/clts/xtermset-%{V_xtermset}.tar.gz
+Source1:      http://belnet.dl.sourceforge.net/sourceforge/clts/xtermset-%{V_xtermset}.tar.gz
 Source2:      http://www.thrysoee.dk/xtermcolors/xtermcolors-%{V_xtermcolors}.tar.gz
 
 #   build information

@@ -41,7 +41,7 @@ Version:      1.1.0
 Release:      20020315
 
 #   list of sources
-Source0:      http://prdownloads.sourceforge.net/pureftpd/pure-ftpd-%{version}.tar.gz
+Source0:      http://belnet.dl.sourceforge.net/sourceforge/pureftpd/pure-ftpd-%{version}.tar.gz
 Source1:      rc.pureftpd
 
 #   build information

@@ -36,7 +36,7 @@ Version:      0.9.5
 Release:      20020206
 
 #   list of sources
-Source0:      http://prdownloads.sourceforge.net/rproxy/librsync-%{version}.tar.gz
+Source0:      http://belnet.dl.sourceforge.net/sourceforge/rproxy/librsync-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

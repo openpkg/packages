@@ -36,7 +36,7 @@ Version:      4.70
 Release:      20020206
 
 #   list of sources
-Source0:      http://prdownloads.sourceforge.net/grepmail/grepmail-%{version}.tar.gz
+Source0:      http://belnet.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

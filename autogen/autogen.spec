@@ -35,7 +35,7 @@ Version:      5.3.7
 Release:      20020513
 
 #   list of sources
-Source0:      http://prdownloads.sourceforge.net/autogen/autogen-%{version}.tar.gz
+Source0:      http://belnet.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

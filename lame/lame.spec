@@ -36,7 +36,7 @@ Version:      3.92
 Release:      20020416
 
 #   list of sources
-Source0:      http://prdownloads.sourceforge.net/lame/lame-%{version}.tar.gz
+Source0:      http://belnet.dl.sourceforge.net/sourceforge/lame/lame-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

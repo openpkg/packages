@@ -36,7 +36,7 @@ Version:      20020225
 Release:      20020206
 
 #   list of sources
-Source0:      http://prdownloads.sourceforge.net/perltidy/Perl-Tidy-%{version}.tar.gz
+Source0:      http://belnet.dl.sourceforge.net/sourceforge/perltidy/Perl-Tidy-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

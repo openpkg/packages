@@ -44,13 +44,13 @@ Version:      %{V_html2latex}
 Release:      20020404
 
 #   list of sources
-Source0:      http://prdownloads.sourceforge.net/html2latex/html2latex-%{V_html2latex}.tar.gz
+Source0:      http://belnet.dl.sourceforge.net/sourceforge/html2latex/html2latex-%{V_html2latex}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/HTML/HTML-Parser-%{V_html_parser}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/HTML/HTML-Tagset-%{V_html_tagset}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/HTML/HTML-Tree-%{V_html_tree}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/XML/XML-Parser-%{V_xml_parser}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/XML/XML-Simple-%{V_xml_simple}.tar.gz
-Source6:      http://prdownloads.sourceforge.net/expat/expat-%{V_expat}.tar.gz
+Source6:      http://belnet.dl.sourceforge.net/sourceforge/expat/expat-%{V_expat}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
