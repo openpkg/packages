@@ -103,6 +103,7 @@ cusr=`(id -un) 2>/dev/null ||\
 
 #   running the embedded %pre script for hooking into the system environment
 echo "++ hooking OpenPKG instance into system environment"
+prefix="$l_prefix"
 susr='@SUSR@'; sgrp='@SGRP@'
 musr='@MUSR@'; mgrp='@MGRP@'
 rusr='@RUSR@'; rgrp='@RGRP@'
