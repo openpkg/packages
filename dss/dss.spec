@@ -54,21 +54,141 @@ AutoReqProv:  no
     the same code as Apple's QuickTime Streaming Server.
 
 %prep
-    %setup -q
+    %setup -q -n DSS-%{version}.src
 
 %build
+    #   standard opkg build vars
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    %{l_make} %{l_mflags -O}
+
+    #   special darwin build vars
+    CPLUS=g++
+    CCOMP=gcc
+    LINKER=g++
+    MAKE=make
+    INCLUDE_FLAG="-include"
+
+    #   tune according to os
+    case "%{l_target}" in
+        *-solaris* )
+            COMPILER_FLAGS="-D__solaris__ -D_REENTRANT -L/usr/local/lib -R/usr/local/lib"
+            CORE_LINK_LIBS="-lpthread -ldl -lsocket -lnsl -lresolv -lm -lcrypt -lstdc++"
+            SHARED=-G
+            MODULE_LIBS=
+            ;;
+        *-freebsd* )
+            COMPILER_FLAGS=
+            CORE_LINK_LIBS="-pthread -lm -lcrypt"
+            SHARED=-shared
+            MODULE_LIBS="-lgcc -lstdc++"
+            ;;
+        *-linux*   )
+            COMPILER_FLAGS="-D_REENTRANT -D__USE_POSIX -D__linux__ -pipe"
+            CORE_LINK_LIBS="-lpthread -ldl -lm -lcrypt -lstdc++"
+            SHARED=-shared
+            MODULE_LIBS=
+            if [ -f /usr/include/socketbits.h ]; then
+                NEED_SOCKETBITS=1
+                export NEED_SOCKETBITS
+            fi
+            ;;
+        * )
+            COMPILER_FLAGS="-D__linux__"
+            CORE_LINK_LIBS="-lpthread -ldl -lm -lcrypt"
+            SHARED=-shared
+            MODULE_LIBS=
+            if [ -f /usr/include/socketbits.h ]; then
+                NEED_SOCKETBITS=1
+                export NEED_SOCKETBITS
+            fi
+            ;;
+    esac
+
+    #   export special darwin vars, set in os conditional logic
+    export CPLUS CCOMP LINKER COMPILER_FLAGS INCLUDE_FLAG \
+           CORE_LINK_LIBS SHARED MODULE_LIBS
+
+    #   finally build this hog, and its modules too
+    (
+        cd CommonUtilitiesLib/
+        make -f Makefile.POSIX
+    )
+    (
+        cd QTFileLib/
+        make -f Makefile.POSIX
+    )
+
+    #   the DarwinStreamingServer is built here
+    make -f Makefile.POSIX
+    (
+        cd APIModules/QTSSDemoAuthorizationModule.bproj/
+        make -f Makefile.POSIX
+    )
+    (
+        cd APIModules/QTSSRawFileModule.bproj/
+        make -f Makefile.POSIX
+    )
+    (
+        cd APIModules/QTSSSpamDefenseModule.bproj/
+        make -f Makefile.POSIX
+    )
+    (
+        cd StreamingProxy.tproj/
+        make -f Makefile.POSIX
+    )
+    (
+        cd qtpasswd.tproj/
+        make -f Makefile.POSIX
+    )
+    (
+        cd PlaylistBroadcaster.tproj/
+        make -f Makefile.POSIX
+    )
+    (
+        cd MP3Broadcaster/
+        make -f Makefile.POSIX
+    )
+    (
+        cd QTFileTools/QTBroadcaster.tproj/
+        make -f Makefile.POSIX
+    )
+    (
+        cd QTFileTools/QTFileInfo.tproj/
+        make -f Makefile.POSIX
+    )
+    (
+        cd QTFileTools/QTFileTest.tproj/
+        make -f Makefile.POSIX
+    )
+    (
+        cd QTFileTools/QTRTPFileTest.tproj/
+        make -f Makefile.POSIX
+    )
+    (
+        cd QTFileTools/QTRTPGen.tproj/
+        make -f Makefile.POSIX
+    )
+    (
+        cd QTFileTools/QTSDPGen.tproj/
+        make -f Makefile.POSIX
+    )
+    (
+        cd QTFileTools/QTSampleLister.tproj/
+        make -f Makefile.POSIX
+    )
+    (
+        cd QTFileTools/QTTrackInfo.tproj/
+        make -f Makefile.POSIX
+    )
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+#    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+#    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/dss/*'
