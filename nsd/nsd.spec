@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      2.2.0
-Release:      20050118
+Release:      20050206
 
 #   package option
 %option       with_fsl  yes
@@ -56,6 +56,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  openssl
+PreReq:       openssl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
@@ -110,6 +112,7 @@ AutoReqProv:  no
         --with-namedxfer=%{l_prefix}/libexec/bind/named-xfer \
         --enable-bind8-stats \
         --enable-dnssec \
+        --with-ssl=%{l_prefix} \
         --disable-shared \
         --disable-ipv6 \
 %if "%{with_wrap}" == "yes"
