@@ -34,10 +34,10 @@ Class:        EVAL
 Group:        Benchmark
 License:      Open Source
 Version:      2.0.6
-Release:      20040822
+Release:      20040829
 
 #   list of sources
-Source0:      http://www.textuality.com/bonnie/bonnie.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/bonnie/bonnie-%{version}.tar.gz
 Patch0:       bonnie.patch
 
 #   build information
@@ -70,11 +70,9 @@ AutoReqProv:  no
 
 %track
     prog bonnie = {
-        disabled
-        comment   = "rse: no versioned tarball available, but no longer changed anyway"
         version   = %{version}
-        url       = http://www.textuality.com/bonnie/download.html
-        regex     = bonnie\.tar\.gz
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/bonnie/
+        regex     = bonnie-(__VER__)\.tar\.gz
     }
 
 %prep

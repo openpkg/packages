@@ -34,10 +34,10 @@ Class:        BASE
 Group:        Language
 License:      BSD
 Version:      20040207
-Release:      20040209
+Release:      20040829
 
 #   list of sources
-Source0:      http://cm.bell-labs.com/who/bwk/awk.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/awk/awk-%{version}.tar.gz
 Patch0:       awk.patch
 
 #   build information
@@ -54,11 +54,9 @@ AutoReqProv:  no
 
 %track
     prog awk = {
-        disabled
-        comment   = "rse: non-versioned vendor distribution tarball"
         version   = %{version}
-        url       = http://cm.bell-labs.com/who/bwk/
-        regex     = awk\.tar\.gz
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/awk/
+        regex     = awk-(__VER__)\.tar\.gz
     }
 
 %prep
