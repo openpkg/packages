@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
 Version:      %{V_djbdns}
-Release:      20030808
+Release:      20030912
 
 #   list of sources
 Source0:      http://cr.yp.to/djbdns/djbdns-%{V_djbdns}.tar.gz
@@ -60,8 +60,8 @@ AutoReqProv:  no
     djbdns is a collection of Domain Name System tools.
 
 %prep
-    %setup0 -q
-    %setup1 -q -a 1
+    %setup -q
+    %setup -q -D -T -a 1
     %patch -p0
 
 %build
