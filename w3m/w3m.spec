@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      BSD
 Version:      0.4.1
-Release:      20030306
+Release:      20030328
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
@@ -55,12 +55,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;for tlibdir in;& $prefix/lib;g' \
+        -e 's;for inc in;& $prefix/include;g' \
+        configure
 
 %build
     ( echo "# Configuration at `hostname`"
-      echo "def_bindir='%{l_prefix}/bin'"
-      echo "def_libdir='%{l_prefix}/libexec/w3m'"
-      echo "def_helpdir='%{l_prefix}/share/w3m'"
+      echo "use_help_cgi=n"
       echo "pref_lang=2"
       echo "lynx_key=n"
       echo "ftppass_hostnamegen=n"
@@ -72,21 +74,31 @@ AutoReqProv:  no
       echo "use_mouse=y"
       echo "use_cookie=y"
       echo "use_ssl=y"
-      echo "dmodel=5"
       echo "customized=y"
-      echo "use_ssl_verify=n"
-      echo "dcc='%{l_cc}'"
-      echo "dcflags='%{l_cflags -O} -I%{l_prefix}/include -I%{l_prefix}/include/openssl -I.'"
-      echo "dldflags='-L%{l_prefix}/lib'"
-      echo "dtermlib='-lncurses'"
+      echo "use_ssl_verify=y"
+      echo "use_digest_auth=y"
     ) >config.param
-    echo "2" | ./configure -yes
-    %{l_shtool} subst -e 's;-L ; ;' config.h
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    LDFLAGS="%{l_ldflags} -lncurses" \
+    ./configure \
+        -prefix="%{l_prefix}" \
+        -libdir="%{l_prefix}/libexec/w3m" \
+        -helpdir="%{l_prefix}/share/w3m" \
+        -sysconfdir="%{l_prefix}/etc/w3m" \
+        -model=monster \
+        -lang=en \
+        -yes \
+        --ssl-includedir="%{l_prefix}/include" \
+        --ssl-libdir="%{l_prefix}/lib" \
+        --mimetypes="%{l_prefix}/etc/w3m/mime.types"
+    %{l_shtool} subst -e 's;-L/usr/lib; ;g' config.h
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/w3m \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/share/w3m \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/w3m
@@ -95,7 +107,9 @@ AutoReqProv:  no
         w3mbookmark w3mhelperpanel \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/w3m/
     %{l_shtool} install -c -m 755 \
-        scripts/dirlist.cgi $RPM_BUILD_ROOT%{l_prefix}/libexec/w3m/
+        scripts/dirlist.cgi \
+        scripts/w3mmail.cgi \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/w3m/
     %{l_shtool} install -c -m 644 w3mhelp-w3m_en.html \
         $RPM_BUILD_ROOT%{l_prefix}/share/w3m/w3mhelp.html
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
