@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Archiver
 License:      GPL
-Version:      1.13.92
-Release:      20040207
+Version:      1.13.94
+Release:      20040406
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz
@@ -58,7 +58,6 @@ AutoReqProv:  no
 
 %track
     prog tar = {
-        comment   = "rse: 1.13.93: build failures related to iconv"
         version   = %{version}
         url       = ftp://alpha.gnu.org/gnu/tar/
         regex     = tar-(\d+\.\d+\d.(2\d|9[1-9]))\.tar\.gz
@@ -75,7 +74,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --config-cache \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --disable-nls
     %{l_make} %{l_mflags -O}

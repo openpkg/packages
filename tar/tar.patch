@@ -1,12 +1,25 @@
 Index: src/incremen.c
---- src/incremen.c.orig	2003-11-17 08:55:29.000000000 +0100
-+++ src/incremen.c	2003-12-11 11:29:17.000000000 +0100
-@@ -189,6 +189,8 @@
-     if (! dirp)
-       {
-         savedir_error (path);
-+        errno = 1;
-+        return NULL;
-       }
-     errno = 0;
+--- src/incremen.c.orig	2004-02-21 10:39:18.000000000 +0100
++++ src/incremen.c	2004-04-05 08:25:44.000000000 +0200
+@@ -133,6 +133,8 @@
+   if (! dirp)
+     {
+       savedir_error (path);
++      errno = 1;
++      return NULL;
+     }
+   errno = 0;
  
+Index: src/utf8.c
+--- src/utf8.c.orig	2004-04-04 11:53:30.000000000 +0200
++++ src/utf8.c	2004-04-06 09:42:13.000000000 +0200
+@@ -21,6 +21,9 @@
+ #include "common.h"
+ #ifdef HAVE_ICONV_H
+ # include <iconv.h>
++#else
++# define iconv_t void *
++# define ICONV_CONST const
+ #endif
+ 
+ struct langtab
