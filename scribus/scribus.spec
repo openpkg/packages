@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n scribus-%{version}
-    %patch -p0
+    %patch -p1
     %{l_shtool} subst \
         -e 's; ! -f $libstdcpp;;g' \
         configure
@@ -71,6 +71,7 @@ AutoReqProv:  no
         scribus/*.h
 
 %build
+    #   configure and build the real installation with static libs
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
@@ -83,6 +84,39 @@ AutoReqProv:  no
         --disable-threading \
         --disable-shared \
         --enable-static \
+        --with-x \
+        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`\
+        --with-qt-dir=%{l_prefix} \
+        --with-qt-includes=%{l_prefix}/include/qt/ \
+        --with-qt-libraries=%{l_prefix}/lib/
+    %{l_make} %{l_mflags -O}
+
+    #   clean the shared object dirs (libs and plugins)
+    for sodir in libabout libprefs libpostscript libpdf; do
+        ( cd scribus/$sodir
+          %{l_make} distclean
+        ) || exit $?
+    done;
+    for sodir in libchar svgexplugin printpreview; do
+        ( cd scribus/plugins/$sodir
+          %{l_make} distclean
+        ) || exit $?
+    done;
+
+    #   configure and build shared objects just for using plugins
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
+    CFLAGS="%{l_cflags -O} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
+    CXXFLAGS="%{l_cxxflags -O} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
+    CPPFLAGS="%{l_cppflags tiff} `%{l_prefix}/bin/pkg-config --cflags-only-I qt`" \
+    LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/pkg-config --libs-only-L qt`" \
+    LIBS="$LIBS `%{l_prefix}/bin/pkg-config --libs-only-l --libs-only-other qt`" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --disable-threading \
+        --enable-shared \
+        --disable-static \
         --with-x \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`\

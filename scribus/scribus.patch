@@ -1,6 +1,7 @@
---- scribus/scribus.cpp.orig	2003-07-11 21:58:11.000000000 +0200
-+++ scribus/scribus.cpp	2003-07-15 10:59:33.000000000 +0200
-@@ -3051,7 +3051,7 @@
+diff -Naur scribus-1.0.1.orig/scribus/scribus.cpp scribus-1.0.1/scribus/scribus.cpp
+--- scribus-1.0.1.orig/scribus/scribus.cpp	Wed Aug  6 12:51:44 2003
++++ scribus-1.0.1/scribus/scribus.cpp	Wed Aug 20 13:29:39 2003
+@@ -3052,7 +3052,7 @@
  void ScribusApp::slotHelpAbout()
  {
  	void *mo;
@@ -9,7 +10,7 @@
  	typedef About* (*sdem)(QWidget *d);
  	sdem demo;
  	QString pfad = PREL;
-@@ -4694,7 +4694,7 @@
+@@ -4696,7 +4696,7 @@
  void ScribusApp::slotPrefsOrg()
  {
  	void *mo;
@@ -18,7 +19,7 @@
  	bool zChange = false;
  	typedef Preferences* (*sdem)(QWidget *d, preV *Vor);
  	sdem demo;
-@@ -5156,7 +5156,7 @@
+@@ -5158,7 +5158,7 @@
  
  PSLib* ScribusApp::getPSDriver(bool psart, SCFonts &AllFonts, QMap<QString,QFont> DocFonts, CListe DocColors, bool pdf)
  {
@@ -27,7 +28,7 @@
  	typedef PSLib* (*sdem)(bool psart, SCFonts &AllFonts, QMap<QString,QFont> DocFonts, CListe DocColors, bool pdf);
  	sdem demo;
  	QString pfad = PREL;
-@@ -5191,7 +5191,7 @@
+@@ -5193,7 +5193,7 @@
  bool ScribusApp::getPDFDriver(QString fn, QString nam, int Components, int frPa, int toPa, QMap<int,QPixmap> thumbs)
  {
  	bool ret = false;
@@ -36,7 +37,7 @@
  	void *PDFDriver;
  	typedef bool (*sdem)(ScribusApp *plug, QString fn, QString nam, int Components, int frPa, int toPa, QMap<int,QPixmap> thumbs);
  	sdem demo;
-@@ -5738,7 +5738,7 @@
+@@ -5740,7 +5740,7 @@
  
  void ScribusApp::FinalizePlugs()
  {
@@ -45,7 +46,7 @@
  	QMap<QString, PlugData>::Iterator it;
  	struct PlugData pda;
  	typedef void (*sdem2)();
-@@ -5808,7 +5808,7 @@
+@@ -5810,7 +5810,7 @@
  void ScribusApp::CallDLL(QString name)
  {
  	void *mo;
@@ -54,7 +55,7 @@
  	struct PlugData pda;
  	pda = PluginMap[name];
  	typedef void (*sdem)(QWidget *d, ScribusApp *plug);
-@@ -5842,7 +5842,7 @@
+@@ -5844,7 +5844,7 @@
  bool ScribusApp::DLLName(QString name, QString *PName, int *typ, void **Zeig)
  {
  	void *mo;
@@ -63,8 +64,9 @@
  	typedef QString (*sdem0)();
  	typedef int (*sdem1)();
  	typedef void (*sdem2)(QWidget *d, ScribusApp *plug);
---- scribus/scfonts_ttftypes.h.orig	Tue Aug 19 16:07:30 2003
-+++ scribus/scfonts_ttftypes.h	Tue Aug 19 16:04:30 2003
+diff -Naur scribus-1.0.1.orig/scribus/scfonts_ttftypes.h scribus-1.0.1/scribus/scfonts_ttftypes.h
+--- scribus-1.0.1.orig/scribus/scfonts_ttftypes.h	Mon May 19 20:26:31 2003
++++ scribus-1.0.1/scribus/scfonts_ttftypes.h	Wed Aug 20 13:39:40 2003
 @@ -7,6 +7,11 @@
    typedef unsigned int u_int32_t;
  #endif
