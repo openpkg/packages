@@ -2,6 +2,7 @@
 2004
 ====
 
+20040604 add GNU bash 2.05b vendor patches 001-007
 20040604 port to HP-UX 11.11 platform
 20040602 upgrade to cURL 7.12.0
 20040602 add evil hack to workaround Debian 3.1 install-info(8) conflicts
