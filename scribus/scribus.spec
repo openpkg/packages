@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      1.0.1
-Release:      20030820
+Version:      1.1.0
+Release:      20030916
 
 #   list of sources
 Source0:      http://scribus.planetmirror.com/scribus-%{version}.tar.gz
