@@ -30,11 +30,11 @@ URL:          http://www.giftproject.org/
 Vendor:       Josh Guilfoyle et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.0.9.2
-Release:      20040520
+Release:      20040701
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gift/gift-gnutella-%{version}.tar.bz2

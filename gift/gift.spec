@@ -30,11 +30,11 @@ URL:          http://www.giftproject.org/
 Vendor:       Josh Guilfoyle et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.11.6
-Release:      20040521
+Release:      20040701
 
 #   package options
 %option       with_imagemagick  yes
