@@ -23,20 +23,24 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 5
+%define       V_minor 3
+
 #   package information
 Name:         nedit
 Summary:      Nirvana Text Editor
 URL:          http://www.nedit.org/
 Vendor:       Mark Edel, et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      5.3
-Release:      20031024
+Version:      %{V_major}.%{V_minor}
+Release:      20031116
 
 #   list of sources
-Source0:      ftp://ftp.nedit.org/pub/v5_3/nedit-%{version}-source.tar.bz2
+Source0:      ftp://ftp.nedit.org/pub/v%{V_major}_%{V_minor}/nedit-%{version}-source.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,6 +63,7 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    #   configure package
     CC="%{l_cc}"
     AR="ar"
     ARFLAGS="-urs"
@@ -66,7 +71,6 @@ AutoReqProv:  no
     LIBS="%{l_ldflags} -L`%{l_prefix}/etc/rc --query x11_libdir`"
     LIBS="$LIBS -Wl,-Bstatic -lXm"
     LIBS="$LIBS -Wl,-Bdynamic -lXmu -lXp -lXpm -lXext -lXt -lSM -lICE -lX11 -lm"
-
     case "%{l_platform -t}" in
         *-freebsd* )
             CFLAGS="$CFLAGS -DUSE_DIRENT -DUSE_LPR_PRINT_CMD"
@@ -84,7 +88,6 @@ AutoReqProv:  no
             exit 1
             ;;
     esac
-
     MAKEFILE="makefiles/Makefile.openpkg"
     rm -f $MAKEFILE 2>/dev/null || true
     for i in CC AR ARFLAGS CFLAGS LIBS; do
@@ -92,11 +95,12 @@ AutoReqProv:  no
     done
     echo "include Makefile.common" >>$MAKEFILE
 
+    #   build package
     %{l_make} %{l_mflags -O} openpkg
 
 %install
+    #   install package
     rm -rf $RPM_BUILD_ROOT
-
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -113,6 +117,7 @@ AutoReqProv:  no
         doc/nedit.man \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/nedit.1
 
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
