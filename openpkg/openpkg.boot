@@ -16,7 +16,7 @@
 #   Also keep in mind that lots of tricks are played here in order to
 #   perform all the steps without having to touch the real installation
 #   location. That is the whole procedure can (and should) be performed
-#   by a non-priviledged user and no access to the real installation
+#   by a non-privileged user and no access to the real installation
 #   location filesystem location.
 
 me="openpkg.boot"

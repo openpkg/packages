@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20030114
-%define       R_openpkg 20030114
+%define       V_openpkg 20030128
+%define       R_openpkg 20030128
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -849,7 +849,7 @@ Provides:     OpenPKG
     #   always performed for upgrades and because it doesn't harm!
     #[ ".$1" != .1 ] && exit 0
 
-    #   this procedure is only usable with root priviledges
+    #   this procedure is only usable with root privileges
     #   (for non-root installations it is not required at all)
     cusr=`(id -un) 2>/dev/null ||\
           (id | sed -e 's;^[^(]*(\([^)]*\)).*;\1;') 2>/dev/null ||\
@@ -928,7 +928,7 @@ Provides:     OpenPKG
     if [ ".$exists" = . ]; then
         if [ ".$cusr" != ".root" ]; then
             echo "openpkg:WARNING: skipping addition of $shell to /etc/shells" 1>&2
-            echo "openpkg:WARNING: (would require root-priviledges)" 1>&2
+            echo "openpkg:WARNING: (would require root-privileges)" 1>&2
         else
             echo "${shell}" >>/etc/shells
         fi
@@ -938,7 +938,7 @@ Provides:     OpenPKG
     for req in "superuser:${susr}:${suid}:${sgrp}:${sgid}" \
                "management:${musr}:${muid}:${mgrp}:${mgid}" \
                "restricted:${rusr}:${ruid}:${rgrp}:${rgid}" \
-               "non-priviledged:${nusr}:${nuid}:${ngrp}:${ngid}"; do
+               "non-privileged:${nusr}:${nuid}:${ngrp}:${ngid}"; do
         #    split request into class/usr/uid/grp/gid
         OIFS="$IFS"; IFS=":"; set -- $req; IFS="$OIFS"
         class="$1"; usr="$2"; uid="$3"; grp="$4"; gid="$5"
@@ -948,7 +948,7 @@ Provides:     OpenPKG
         if [ ".$exists" = . ]; then
             if [ ".$cusr" != ".root" ]; then
                 echo "openpkg:WARNING: skipping creation of OpenPKG $class user $usr" 1>&2
-                echo "openpkg:WARNING: (would require root-priviledges)" 1>&2
+                echo "openpkg:WARNING: (would require root-privileges)" 1>&2
             else
                 #   add entry to passwd database
                 realname="${prefix} OpenPKG ($class)"
@@ -991,7 +991,7 @@ Provides:     OpenPKG
         if [ ".$exists" = . ]; then
             if [ ".$cusr" != ".root" ]; then
                 echo "openpkg:WARNING: skipping creation of OpenPKG $class group $grp" 1>&2
-                echo "openpkg:WARNING: (would require root-priviledges)" 1>&2
+                echo "openpkg:WARNING: (would require root-privileges)" 1>&2
             else
                 #   add entry to group database
                 file=/etc/group
@@ -1007,7 +1007,7 @@ Provides:     OpenPKG
     name=`echo "$prefix" | sed -e 's;/;;g'`
     if [ ".$cusr" != ".root" ]; then
         echo "openpkg:WARNING: skipping creation of system run-command hooks" 1>&2
-        echo "openpkg:WARNING: (would require root-priviledges)" 1>&2
+        echo "openpkg:WARNING: (would require root-privileges)" 1>&2
     else
         case "$plid" in
             FreeBSD/* )
@@ -1194,7 +1194,7 @@ Provides:     OpenPKG
     #   create the cron transfer entries
     if [ ".$cusr" != ".root" ]; then
         echo "openpkg:WARNING: skipping creation of system cron hooks" 1>&2
-        echo "openpkg:WARNING: (would require root-priviledges)" 1>&2
+        echo "openpkg:WARNING: (would require root-privileges)" 1>&2
     else
         case "$plid" in
             FreeBSD/* | Linux/* )
@@ -1295,7 +1295,7 @@ Provides:     OpenPKG
     if [ ".$exists" != . ]; then
         if [ ".$cusr" != ".root" ]; then
             echo "openpkg:WARNING: skipping deletion of $shell from /etc/shells" 1>&2
-            echo "openpkg:WARNING: (would require root-priviledges)" 1>&2
+            echo "openpkg:WARNING: (would require root-privileges)" 1>&2
         else
             cp /etc/shells /etc/shells.bak && \
             grep -v "^${shell}" /etc/shells.bak >/etc/shells
@@ -1306,7 +1306,7 @@ Provides:     OpenPKG
     for req in "super-user:%{l_susr}:%{l_suid}:%{l_sgrp}:%{l_sgid}" \
                "management:%{l_musr}:%{l_muid}:%{l_mgrp}:%{l_mgid}" \
                "restricted:%{l_rusr}:%{l_ruid}:%{l_rgrp}:%{l_rgid}" \
-               "non-priviledged:%{l_nusr}:%{l_nuid}:%{l_ngrp}:%{l_ngid}"; do
+               "non-privileged:%{l_nusr}:%{l_nuid}:%{l_ngrp}:%{l_ngid}"; do
         #    split request into class/usr/uid/grp/gid
         OIFS="$IFS"; IFS=":"; set -- $req; IFS="$OIFS"
         class="$1"; usr="$2"; uid="$3"; grp="$4"; gid="$5"
@@ -1316,7 +1316,7 @@ Provides:     OpenPKG
         if [ ".$exists" != . ]; then
             if [ ".$cusr" != ".root" ]; then
                 echo "openpkg:WARNING: skipping deletion of OpenPKG $class user $usr" 1>&2
-                echo "openpkg:WARNING: (would require root-priviledges)" 1>&2
+                echo "openpkg:WARNING: (would require root-privileges)" 1>&2
             elif [ ".$usr" = ".root" ]; then
                 echo "openpkg:WARNING: skipping deletion of OpenPKG $class user $usr" 1>&2
                 echo "openpkg:WARNING: (would remove system standard user)" 1>&2
@@ -1350,7 +1350,7 @@ Provides:     OpenPKG
         if [ ".$exists" = . ]; then
             if [ ".$cusr" != ".root" ]; then
                 echo "openpkg:WARNING: skipping deletion of OpenPKG $class group $grp" 1>&2
-                echo "openpkg:WARNING: (would require root-priviledges)" 1>&2
+                echo "openpkg:WARNING: (would require root-privileges)" 1>&2
             elif [ ".$usr" = ".root" ] || [ ".$grp" = ".root" ] || [ ".$grp" = ".wheel" ]; then
                 echo "openpkg:WARNING: skipping deletion of OpenPKG $class group $grp" 1>&2
                 echo "openpkg:WARNING: (would remove system standard group)" 1>&2
@@ -1366,7 +1366,7 @@ Provides:     OpenPKG
     name=`echo "$prefix" | sed -e 's;/;;g'`
     if [ ".$cusr" != ".root" ]; then
         echo "openpkg:WARNING: skipping deletion of system run-command hooks" 1>&2
-        echo "openpkg:WARNING: (would require root-priviledges)" 1>&2
+        echo "openpkg:WARNING: (would require root-privileges)" 1>&2
     else
         case "$plid" in
             FreeBSD/* )
@@ -1437,7 +1437,7 @@ Provides:     OpenPKG
     #   remove the cron transfer entries
     if [ ".$cusr" != ".root" ]; then
         echo "openpkg:WARNING: skipping deletion of system cron hooks" 1>&2
-        echo "openpkg:WARNING: (would require root-priviledges)" 1>&2
+        echo "openpkg:WARNING: (would require root-privileges)" 1>&2
     else
         case "$plid" in
             FreeBSD/* | Linux/* )
