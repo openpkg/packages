@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.6.2
-Release:      20040701
+Release:      20040705
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/giftcurs/giFTcurs-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      http://savannah.nongnu.org/download/giftcurs/giFTcurs-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  ncurses, glib2
 PreReq:       ncurses, glib2

@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GNU
 Version:      3.1.5
-Release:      20040702
+Release:      20040705
 
 #   list of sources
 Source0:      http://www.trends.net/~mu/mgv-%{version}.tar.gz
@@ -44,7 +44,7 @@ Patch0:       mgv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, X11, ghostscript
 BuildPreReq:  lesstif
 PreReq:       lesstif

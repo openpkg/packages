@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      3.3.0
-Release:      20040702
+Release:      20040705
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -42,7 +42,7 @@ Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, ncurses
 AutoReq:      no
 AutoReqProv:  no
