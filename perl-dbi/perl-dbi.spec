@@ -49,7 +49,7 @@ Version:      %{V_perl}
 Release:      20040723
 
 #   package options
-%option       with_dbd_sqlite  yes
+%option       with_dbd_sqlite  no
 %option       with_dbd_mysql   no
 %option       with_dbd_pgsql   no
 %option       with_dbd_oracle  no
@@ -65,6 +65,7 @@ Source5:      http://www.cpan.org/modules/by-module/DBD/DBD-mysql-%{V_dbd_mysql}
 Source6:      http://www.cpan.org/modules/by-module/DBD/DBD-Pg-%{V_dbd_pgsql}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracle}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/DBD/DBD-ODBC-%{V_dbd_odbc}.tar.gz
+Patch0:       perl-dbi.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,6 +74,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
 BuildPreReq:  perl-net
 PreReq:       perl-net
+%if "%{with_dbd_sqlite}" == "yes"
+BuildPreReq:  sqlite, sqlite::with_v3 = yes
+PreReq:       sqlite, sqlite::with_v3 = yes
+%endif
 %if "%{with_dbd_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -161,6 +166,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
+    %patch -p0 -d DBD-SQLite-%{V_dbd_sqlite}
 
 %build
 
@@ -177,8 +183,14 @@ AutoReqProv:  no
 %if "%{with_dbd_sqlite}" == "yes"
     #   build DBD::SQLite
     ( cd DBD-SQLite-%{V_dbd_sqlite}
-      #   allow it to build with older versions of perl-dbi installed
-      %{l_shtool} subst -s -e '/^eval/,/^}/d' Makefile.PL
+      #   remove local SQLite sources (we use external one)
+      #   in order to not confuse ExtUtils::MakeMaker
+      mv ppport.h dbdimp.[ch] SQLiteXS.h ..
+      rm -f *.[ch] getsqlite.pl
+      mv ../ppport.h ../dbdimp.[ch] ../SQLiteXS.h .
+      #   substitute paths in patched Makefile.PL
+      %{l_shtool} subst %{l_value -s -a} Makefile.PL
+      #   perform regular build and install
       %{l_prefix}/bin/perl-openpkg configure build install
     ) || exit $?
 %endif
