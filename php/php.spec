@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20041223
+Release:      20050102
 
 #   package options
 %option       with_bc                   no

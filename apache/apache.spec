@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20041223
+Release:      20050102
 
 #   package options (suexec related)
 %option       with_suexec               yes
