@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      Commercial
-Version:      0.6.2
-Release:      20040506
+Version:      0.6.3
+Release:      20040507
 
 #   list of sources
 Source0:      ftp://ipadm0.eu.cw.net/ipadmin/ipadmin-%{version}.tar.gz
@@ -61,6 +61,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n ipadmin-%{version}
+    %{l_shtool} subst \
+        -e 's;@confdir@;%{l_prefix}/etc/ripe-dbase;g' \
+        parsewrap.sh
 
 %build
     %{l_make} %{l_mflags -O}
