@@ -19,7 +19,7 @@
     }
 
 %status -u @l_susr@ -o
-    boa_usable="no"
+    boa_usable="unknown"
     boa_active="no"
     rcService boa enable yes && \
         boa_signal 0 && boa_active="yes"
@@ -44,23 +44,28 @@
     rcService boa active no  && exit 0
     rc boa stop start
 
+%reload -u @l_susr@
+    rcService boa enable yes || exit 0
+    rcService boa active no  && exit 0
+    boa_signal HUP
+
 %daily -u @l_susr@
     rcService boa enable yes || exit 0
     shtool rotate -f \
-        -n ${boa_log_numfiles} -s ${boa_log_minsize} -d \
-        -z ${boa_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+        -n ${boa_log_numfiles} -s ${boa_log_minsize} -d -c \
+        -z ${boa_log_complevel} -m 644 -o @l_susr@ -g @l_sgrp@ \
         -P "${boa_log_prolog}" \
         -E "${boa_log_epilog}" \
         @l_prefix@/var/boa/boa.access.log
     shtool rotate -f \
-        -n ${boa_log_numfiles} -s ${boa_log_minsize} -d \
-        -z ${boa_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+        -n ${boa_log_numfiles} -s ${boa_log_minsize} -d -c \
+        -z ${boa_log_complevel} -m 644 -o @l_susr@ -g @l_sgrp@ \
         -P "${boa_log_prolog}" \
         -E "${boa_log_epilog}" \
         @l_prefix@/var/boa/boa.error.log
     shtool rotate -f \
-        -n ${boa_log_numfiles} -s ${boa_log_minsize} -d \
-        -z ${boa_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+        -n ${boa_log_numfiles} -s ${boa_log_minsize} -d -c \
+        -z ${boa_log_complevel} -m 644 -o @l_susr@ -g @l_sgrp@ \
         -P "${boa_log_prolog}" \
         -E "${boa_log_epilog}" \
         @l_prefix@/var/boa/boa.cgi.log
