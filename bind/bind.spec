@@ -38,7 +38,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20040923
+Release:      20041001
 
 #   package options
 %option       with_dlz            no
@@ -140,6 +140,9 @@ Conflicts:    bind8, powerdns
         -e 's;\(\$use_dlz_postgres/include\);\1/postgresql;g' \
         configure
 %endif
+    %{l_prefix}/lib/openpkg/shtool subst \
+        -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     cf=""
