@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_postfix      2.0.6
-%define       V_tls          0.8.13-2.0.4-0.9.7a
+%define       V_tls          0.8.13-2.0.6-0.9.7a
 %define       V_pflogsumm    1.0.10
 
 #   package information
