@@ -2,6 +2,7 @@
 2004
 ====
 
+20040415 initial port to Tru64/OSF1 4.0F and IRIX 6.5.21m
 20040412 remove RPM's "lib64" hack to port to NetBSD/sparc64
 20040410 fix GNU tar patch
 20040408 upgraded to GNU shtool 2.0b3

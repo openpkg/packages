@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040512
+%define       V_openpkg  20040515
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -239,7 +239,6 @@ Provides:     openpkg = 2.0.3-2.0.3
     echo >>.buildenv '    fi'
     echo >>.buildenv '}'
     echo >>.buildenv 'VERBOSE () {'
-    echo >>.buildenv '    set +x'
     echo >>.buildenv '    if [ -f "%{_specdir}/rpmtool" ]; then'
     echo >>.buildenv '        echo "$*" | sh %{_specdir}/rpmtool msg'
     echo >>.buildenv '    else'
@@ -491,6 +490,10 @@ Provides:     openpkg = 2.0.3-2.0.3
     ) || exit $?
     ( cd beecrypt-%{V_beecrypt}
       ${l_patch} -p0 <`SOURCE beecrypt.patch`
+      sh $shtool subst \
+          -e 's;^[ 	][ 	]*#;#;' \
+          aes.c base64.c blowfish.c entropy.c fips186.c fips186.h md5.c \
+          md5.h mp.c mtprng.c mtprng.h sha1.c sha1.h sha256.c sha256.h timestamp.c
     ) || exit $?
 
     #   display verbosity header
@@ -583,7 +586,7 @@ Provides:     openpkg = 2.0.3-2.0.3
     #   build ZLIB library
     ( cd zlib-%{V_zlib}
       CC="${l_cc}" CFLAGS="-O" ./configure
-      ${l_make} CC="${l_cc}" CFLAGS="-O" libz.a || exit $?
+      ${l_make} CC="${l_cc}" libz.a || exit $? # intentionally do not pass CFLAGS here
     ) || exit $?
 
     #   display verbosity header
