@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.2.4.1
-Release:      20030117
+Release:      20030425
 
 #   list of sources
 Source0:      http://www.pobox.com/~jmknoble/software/x11-ssh-askpass/x11-ssh-askpass-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %build
     x11_bindir=`%{l_prefix}/etc/rc --query x11_bindir`
-    PATH="$x11_bindir:$PATH"; export PATH
+    PATH="$x11_bindir:$PATH"
     %{l_shtool} subst \
         -e 's;rgb:70/80/90;rgb:ff/33/33;g' \
         SshAskpass-1337.ad
