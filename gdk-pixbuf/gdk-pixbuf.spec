@@ -30,7 +30,7 @@ URL:          ftp://ftp.gnome.org/pub/GNOME/unstable/sources/gdk-pixbuf/
 Vendor:       The Gnome Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        X11
+Group:        XWindow
 License:      GPL
 Version:      0.18.0
 Release:      20020620

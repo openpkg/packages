@@ -30,7 +30,7 @@ URL:          http://www.gtk.org/
 Vendor:       The Gtk Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        X11
+Group:        XWindow
 License:      GPL
 Version:      1.2.10
 Release:      20020206

@@ -30,7 +30,7 @@ URL:          http://www.trolltech.com/products/qt/x11.html
 Vendor:       TrollTech AS
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        X11
+Group:        XWindow
 License:      GPL
 Version:      3.0.4
 Release:      20020625
