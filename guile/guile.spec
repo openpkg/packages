@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
 Version:      1.6.1
-Release:      20030114
+Release:      20030116
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -54,12 +54,20 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    opt=""
+    case "%{l_target}" in
+        *-solaris* )
+            opt="-DSCM_DEBUG_TYPING_STRICTNESS=1"
+            ;;
+    esac
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    LD="%{l_prefix}/bin/ld" \
+    CFLAGS="%{l_cflags -O} $opt" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared \
         --without-threads
+
     %{l_make} %{l_mflags}
 
 %install
