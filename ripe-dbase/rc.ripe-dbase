@@ -25,7 +25,7 @@
 %start -u @l_susr@
     rcService ripe_dbase enable yes || exit 0
     rcService ripe_dbase active yes && exit 0
-    nohup @l_prefix@/bin/whois_rip -p ${ripe_dbase_pidfile} -c ${ripe_dbase_cfgfile}
+    nohup @l_prefix@/bin/whois_rip -p ${ripe_dbase_pidfile} -c ${ripe_dbase_cfgfile} &
 
 %stop -u @l_susr@
     rcService ripe_dbase enable yes || exit 0
