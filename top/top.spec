@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist  3.5beta12.9
-%define       V_opkg  3.5b12.9
+%define       V_dist  3.5beta12.10
+%define       V_opkg  3.5b12.10
 
 #   package information
 Name:         top
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      Freely Redistributable
 Version:      %{V_opkg}
-Release:      20031031
+Release:      20031218
 
 #   list of sources
 Source0:      http://www.spang.uk.eu.org/top/top-%{V_dist}.tar.gz
