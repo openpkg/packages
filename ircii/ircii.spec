@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD
 Version:      20021103
-Release:      20021107
+Release:      20021112
 
 #   list of sources
 Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
@@ -47,7 +47,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-   ircII is the classical Unix IRC client.
+    ircII is the classical Unix IRC client.
 
 %prep
     %setup -q
