@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      Commercial
-Version:      3.7.1
-Release:      20040207
+Version:      3.8
+Release:      20040209
 
 #   list of sources
 Source0:      http://www.open.com.au/radiator/downloads/dl.cgi/Radiator-%{version}.tgz
@@ -68,8 +68,8 @@ AutoReqProv:  no
         disabled
         comment   = "rse: radiator is a commercial product, no public download possible"
         version   = %{version}
-        url       = http://www.open.com.au/radiator/
-        regex     = radiator-(__VER__)\.tar\.gz
+        url       = http://www.open.com.au/radiator/downloads/index.html
+        regex     = Radiator-(__VER__)\.tgz
     }
 
 %prep
