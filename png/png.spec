@@ -25,7 +25,7 @@
 
 #   package information
 Name:         png
-Summary:      PNG Image Format with Lossless Compression
+Summary:      Portable Network Graphics (PNG) Image Format Library
 URL:          http://www.libpng.org/pub/png/
 Vendor:       Greg Roelofs
 Packager:     The OpenPKG Project
@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      BSD
 Version:      1.2.5
-Release:      20040527
+Release:      20040629
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
@@ -49,9 +49,13 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    The Portable Network Graphics (PNG) format is a new image format
-    with lossless compression. It was invented to replace the GIF
-    format.
+    The Portable Network Graphics (PNG) format is a image format with
+    lossless compression. It was designed to replace the older and
+    simpler GIF format and, to some extent, the much more complex TIFF
+    format. PNG supports up to 48-bit truecolor or 16-bit grayscale
+    saving, alpha channels (variable transparency), gamma correction
+    (cross-platform control of image brightness), and two-dimensional
+    interlacing (a method of progressive display).
 
 %track
     prog png = {
