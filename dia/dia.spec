@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}
-Release:      20040826
+Release:      20050206
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{V_major}.tar.bz2
@@ -46,11 +46,11 @@ Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{V_major
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11
-BuildPreReq:  glib2, gtk2, pango, libart
-BuildPreReq:  libiconv, libxml, zlib, popt
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, perl, perl-xml
 PreReq:       OpenPKG, openpkg >= 20040130, X11
+BuildPreReq:  glib2, gtk2, pango, libart
 PreReq:       glib2, gtk2, pango, libart
+BuildPreReq:  libiconv, libxml, zlib, popt
 PreReq:       libiconv, libxml, zlib, popt
 AutoReq:      no
 AutoReqProv:  no
