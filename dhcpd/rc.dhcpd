@@ -46,6 +46,7 @@
     rcService dhcpd active no  && exit 0
     dhcpd_signal TERM
     sleep 2
+    rm -f $dhcpd_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService dhcpd enable yes || exit 0

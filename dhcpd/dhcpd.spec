@@ -153,5 +153,6 @@ AutoReqProv:  no
     [ $1 -eq 0 ] || exit 0
     %{l_rc} dhcpd stop 2>/dev/null
     rm -f $RPM_INSTALL_PREFIX/var/dhcpd/dhcpd.log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/dhcpd/dhcpd.leases~ >/dev/null 2>&1 || true
     exit 0
 
