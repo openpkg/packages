@@ -1,0 +1,20 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.dss -- Run-Commands for Darwin Streaming Server
+##
+
+%config
+    dss_enable="yes"
+
+%start -p 100 -u @l_susr@
+    if opServiceEnabled dss; then
+        #   FIXME
+        @l_prefix@/bin/foo
+    fi
+
+%stop -p 200 -u @l_susr@
+    if opServiceEnabled dss; then
+        #   FIXME
+        @l_prefix@/bin/foo
+    fi
+
