@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_ides_maj}%{V_ides_min}
-Release:      20040426
+Release:      20040523
 
 #   list of sources
 Source0:      http://downloads.sophos.com/dp/full/freebsd.elf.tar.Z
