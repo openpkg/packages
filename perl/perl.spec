@@ -33,11 +33,12 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.8.0
-Release:      20021129
+Release:      20021216
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/%{name}-%{version}.tar.gz
 Source1:      perl-openpkg.sh
+Patch0:       perl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,6 +56,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     chmod -R u+w .
 
 %build
