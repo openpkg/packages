@@ -22,23 +22,23 @@
     postgresql_opts="$postgresql_opts $postgresql_flags"
 
 %start -p 200 -u @l_rusr@
-    opServiceEnabled postgresql || exit 0
+    opService postgresql enable yes || exit 0
     @l_prefix@/bin/pg_ctl start -l $postgresql_log_file -D $postgresql_datadir -o "$postgresql_opts"
 
 %stop -p 200 -u @l_rusr@
-    opServiceEnabled postgresql || exit 0
+    opService postgresql enable yes || exit 0
     @l_prefix@/bin/pg_ctl stop -l $postgresql_log_file -D $postgresql_datadir -m $postgresql_shut_mode
 
 %restart -u @l_rusr@
-    opServiceEnabled postgresql || exit 0
+    opService postgresql enable yes || exit 0
     @l_prefix@/bin/pg_ctl restart -l $postgresql_log_file -D $postgresql_datadir -o "$postgresql_opts" -m $postgresql_shut_mode
 
 %reload -u @l_rusr@
-    opServiceEnabled postgresql || exit 0
+    opService postgresql enable yes || exit 0
     @l_prefix@/bin/pg_ctl reload -D $postgresql_datadir
 
 %daily -u @l_rusr@
-    opServiceEnabled postgresql || exit 0
+    opService postgresql enable yes || exit 0
     shtool rotate -f \
         -n${postgresql_log_numfiles} -s${postgresql_log_minsize} -d \
         -z${postgresql_log_complevel} -m644 \

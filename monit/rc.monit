@@ -12,18 +12,18 @@
     monit_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled monit || exit 0
+    opService monit enable yes || exit 0
     @l_prefix@/bin/monit
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled monit || exit 0
+    opService monit enable yes || exit 0
     if [ -f @l_prefix@/var/monit/monit.pid ]; then
         kill -TERM `cat @l_prefix@/var/monit/monit.pid`
         rm -f @l_prefix@/var/monit/monit.pid
     fi
 
 %restart -u @l_susr@
-    opServiceEnabled monit || exit 0
+    opService monit enable yes || exit 0
     if [ -f @l_prefix@/var/monit/monit.pid ]; then
         kill -TERM `cat @l_prefix@/var/monit/monit.pid`
         rm -f @l_prefix@/var/monit/monit.pid
@@ -31,13 +31,13 @@
     @l_prefix@/bin/monit
 
 %reload -u @l_susr@
-    opServiceEnabled monit || exit 0
+    opService monit enable yes || exit 0
     if [ -f @l_prefix@/var/monit/monit.pid ]; then
         kill -HUP `cat @l_prefix@/var/monit/monit.pid`
     fi
 
 %daily -u @l_susr@
-    opServiceEnabled monit || exit 0
+    opService monit enable yes || exit 0
     shtool rotate -f \
         -n${monit_log_numfiles} -s${monit_log_minsize} -d \
         -z${monit_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

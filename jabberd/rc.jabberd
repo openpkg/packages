@@ -7,12 +7,12 @@
     jabberd_enable="$openpkg_rc_def"
 
 %start -p 100 -u @l_nusr@
-    opServiceEnabled jabberd || exit 0
+    opService jabberd enable yes || exit 0
     umask 077
     @l_prefix@/sbin/jabberd -B -h `hostname` -c @l_prefix@/etc/jabberd/jabber.xml
 
 %stop -p 200 -u @l_nusr@
-    opServiceEnabled jabberd || exit 0
+    opService jabberd enable yes || exit 0
     if [ -f @l_prefix@/var/jabberd/jabberd.pid ]; then
         kill `cat @l_prefix@/var/jabberd/jabberd.pid`
         rm -f @l_prefix@/var/jabberd/jabberd.pid

@@ -21,26 +21,26 @@
     rt_sessiondir=@l_prefix@/var/rt/mason-session
 
 %start -p 200 -u @l_rusr@
-    opServiceEnabled rt || exit 0
+    opService rt enable yes || exit 0
     ${rt_apachectl} start
 
 %stop -p 200 -u @l_rusr@
-    opServiceEnabled rt || exit 0
+    opService rt enable yes || exit 0
     ${rt_apachectl} stop
     sleep 2
 
 %restart -u @l_rusr@
-    opServiceEnabled rt || exit 0
+    opService rt enable yes || exit 0
     ${rt_apachectl} stop
     sleep 2
     ${rt_apachectl} start
 
 %hourly -u @l_rusr@
-    opServiceEnabled rt || exit 0
+    opService rt enable yes || exit 0
     find $rt_sessiondir -type f -amin +600 -exec rm '{}' \;
 
 %daily -u @l_rusr@
-    opServiceEnabled rt || exit 0
+    opService rt enable yes || exit 0
     if [ ".$rt_log_files" != . ]; then
         shtool rotate -f \
             -n${rt_log_rotsteps} -s${rt_log_rotminsize} -d \

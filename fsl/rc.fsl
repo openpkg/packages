@@ -12,7 +12,7 @@
     fsl_log_complevel="9"
 
 %daily -u @l_susr@
-    opServiceEnabled fsl || exit 0
+    opService fsl enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

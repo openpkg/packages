@@ -31,17 +31,17 @@
     proftpd_xfer_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled proftpd || exit 0
+    opService proftpd enable yes || exit 0
     @l_prefix@/sbin/proftpd
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled proftpd || exit 0
+    opService proftpd enable yes || exit 0
     if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
         kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
     fi
 
 %restart -u @l_susr@
-    opServiceEnabled proftpd || exit 0
+    opService proftpd enable yes || exit 0
     if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
         kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
         sleep 2
@@ -49,13 +49,13 @@
     @l_prefix@/sbin/proftpd
 
 %reload -u @l_susr@
-    opServiceEnabled proftpd || exit 0
+    opService proftpd enable yes || exit 0
     if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
         kill -HUP `cat @l_prefix@/var/proftpd/proftpd.pid`
     fi
 
 %daily -u @l_susr@
-    opServiceEnabled proftpd || exit 0
+    opService proftpd enable yes || exit 0
     shtool rotate -f \
         -n${proftpd_acc_numfiles} -s${proftpd_acc_minsize} -d \
         -z${proftpd_acc_complevel} -o@l_susr@ -g@l_sgrp@ -m600 \

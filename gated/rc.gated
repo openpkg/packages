@@ -12,19 +12,19 @@
     gated_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled gated || exit 0
+    opService gated enable yes || exit 0
     @l_prefix@/sbin/gdc start
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled gated || exit 0
+    opService gated enable yes || exit 0
     @l_prefix@/sbin/gdc stop
 
 %restart -u @l_susr@
-    opServiceEnabled gated || exit 0
+    opService gated enable yes || exit 0
     @l_prefix@/sbin/gdc restart
 
 %daily -u @l_susr@
-    opServiceEnabled gated || exit 0
+    opService gated enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

@@ -12,25 +12,25 @@
     ircd_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled ircd || exit 0
+    opService ircd enable yes || exit 0
     @l_prefix@/sbin/ircd
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled ircd || exit 0
+    opService ircd enable yes || exit 0
     kill -TERM `cat @l_prefix@/var/ircd/ircd.pid`
 
 %restart -u @l_susr@
-    opServiceEnabled ircd || exit 0
+    opService ircd enable yes || exit 0
     kill -TERM `cat @l_prefix@/var/ircd/ircd.pid`
     sleep 2
     @l_prefix@/sbin/ircd
 
 %reload -u @l_susr@
-    opServiceEnabled ircd || exit 0
+    opService ircd enable yes || exit 0
     kill -HUP `cat @l_prefix@/var/ircd/ircd.pid`
 
 %daily -u @l_susr@
-    opServiceEnabled ircd || exit 0
+    opService ircd enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

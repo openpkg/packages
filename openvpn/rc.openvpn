@@ -12,7 +12,7 @@
     openvpn_log_complevel="9"
 
 %daily -u @l_susr@
-    opServiceEnabled openvpn || exit 0
+    opService openvpn enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

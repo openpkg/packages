@@ -31,15 +31,15 @@
     }
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled zebra || exit 0
+    opService zebra enable yes || exit 0
     zebra_start
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled zebra || exit 0
+    opService zebra enable yes || exit 0
     zebra_stop
 
 %restart -p 200 -u @l_susr@
-    opServiceEnabled zebra || exit 0
+    opService zebra enable yes || exit 0
     zebra_stop
     sleep 2
     zebra_start

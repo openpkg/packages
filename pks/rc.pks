@@ -12,7 +12,7 @@
     pks_log_complevel="9"
 
 %start -p 200 -u @l_rusr@
-    opServiceEnabled pks || exit 0
+    opService pks enable yes || exit 0
     (nohup @l_prefix@/sbin/pksd \
         @l_prefix@/etc/pks/pksd.conf \
         </dev/null >/dev/null 2>&1 &) >/dev/null 2>&1
@@ -23,7 +23,7 @@
      echo "$!" >@l_prefix@/var/pks/pks-queue-run.pid ) >/dev/null 2>&1
 
 %stop -p 200 -u @l_rusr@
-    opServiceEnabled pks || exit 0
+    opService pks enable yes || exit 0
     @l_prefix@/bin/pksdctl @l_prefix@/var/pks/pksd.ctl shutdown
     if [ -f @l_prefix@/var/pks/pks-queue-run.pid ]; then
         kill `cat @l_prefix@/var/pks/pks-queue-run.pid` >/dev/null 2>&1
@@ -31,7 +31,7 @@
     fi
 
 %daily -u @l_rusr@
-    opServiceEnabled pks || exit 0
+    opService pks enable yes || exit 0
     shtool rotate -f \
         -n${pks_log_numfiles} -s${pks_log_minsize} -d \
         -z${pks_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

@@ -32,21 +32,21 @@
     cmd_stop="$cmd_stop --include=$lmtp2nntp_run_cfg"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled lmtp2nntp || exit 0
+    opService lmtp2nntp enable yes || exit 0
     eval $cmd_start
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled lmtp2nntp || exit 0
+    opService lmtp2nntp enable yes || exit 0
     eval $cmd_stop
 
 %restart -u @l_susr@
-    opServiceEnabled lmtp2nntp || exit 0
+    opService lmtp2nntp enable yes || exit 0
     $cmd_stop
     sleep 1
     $cmd_start
 
 %daily -u @l_susr@
-    opServiceEnabled lmtp2nntp || exit 0
+    opService lmtp2nntp enable yes || exit 0
     opTmpDirGen lmtp2nntp
     opTmpDirFile lmtp2nntp hint hintfile
     lmtp2nntp_log_epilog="echo 'epilog' >$hintfile; $lmtp2nntp_log_epilog"

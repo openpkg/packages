@@ -8,8 +8,7 @@
     j2ee_home="@l_prefix@/libexec/j2ee"
 
 %env
-    if opServiceEnabled j2ee; then
-        J2EE_HOME="$j2ee_home"
-        export J2EE_HOME
-    fi
+    opService j2ee enable yes || exit 0
+    J2EE_HOME="$j2ee_home"
+    export J2EE_HOME
 

@@ -45,21 +45,21 @@
     }
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled smtpfeed || exit 0
+    opService smtpfeed enable yes || exit 0
     smtpfeed_start
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled smtpfeed || exit 0
+    opService smtpfeed enable yes || exit 0
     smtpfeed_stop
 
 %restart -u @l_susr@
-    opServiceEnabled smtpfeed || exit 0
+    opService smtpfeed enable yes || exit 0
     smtpfeed_stop
     sleep 1
     smtpfeed_start
 
 %daily -u @l_susr@
-    opServiceEnabled smtpfeed || exit 0
+    opService smtpfeed enable yes || exit 0
     shtool rotate -f \
         -n${smtpfeed_log_numfiles} -s${smtpfeed_log_minsize} -d \
         -z${smtpfeed_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

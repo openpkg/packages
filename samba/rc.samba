@@ -7,12 +7,12 @@
     samba_enable="$openpkg_rc_def"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled samba || exit 0
+    opService samba enable yes || exit 0
     @l_prefix@/sbin/smbd -D
     @l_prefix@/sbin/nmbd -D
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled samba || exit 0
+    opService samba enable yes || exit 0
     if [ -f @l_prefix@/var/samba/run/smbd.pid ]; then
         kill -TERM `cat @l_prefix@/var/samba/run/smbd.pid`
     fi
@@ -21,7 +21,7 @@
     fi
 
 %restart -u @l_susr@
-    opServiceEnabled samba || exit 0
+    opService samba enable yes || exit 0
     if [ -f @l_prefix@/var/samba/run/smbd.pid ]; then
         kill -TERM `cat @l_prefix@/var/samba/run/smbd.pid`
     fi

@@ -11,7 +11,7 @@
     procmail_log_complevel="9"
 
 %daily -u @l_susr@
-    opServiceEnabled procmail || exit 0
+    opService procmail enable yes || exit 0
 
     #   rotate logfile
     prolog="$procmail_log_prolog"

@@ -12,15 +12,15 @@
     vrrpd_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled vrrpd || exit 0
+    opService vrrpd enable yes || exit 0
     @l_prefix@/sbin/vrrpd >/dev/null 2>&1
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled vrrpd || exit 0
+    opService vrrpd enable yes || exit 0
     /usr/bin/killall vrrpd >/dev/null 2>&1
 
 %daily -u @l_susr@
-    opServiceEnabled vrrpd || exit 0
+    opService vrrpd enable yes || exit 0
     shtool rotate -f \
         -n${vrrpd_log_numfiles} -s${vrrpd_log_minsize} -d \
         -z${vrrpd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

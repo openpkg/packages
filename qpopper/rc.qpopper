@@ -15,18 +15,18 @@
     POP_logfile="@l_prefix@/var/qpopper/qpopper.log"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled qpopper || exit 0
+    opService qpopper enable yes || exit 0
     @l_prefix@/sbin/qpopper ${qpopper_bind} -S -f @l_prefix@/etc/qpopper/qpopper.config
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled qpopper || exit 0
+    opService qpopper enable yes || exit 0
     if [ -f @l_prefix@/var/qpopper/qpopper.pid ]; then
         kill -TERM `cat @l_prefix@/var/qpopper/qpopper.pid`
         rm -f @l_prefix@/var/qpopper/qpopper.pid >/dev/null 2>&1 || true
     fi
 
 %restart -u @l_susr@
-    opServiceEnabled qpopper || exit 0
+    opService qpopper enable yes || exit 0
     if [ -f @l_prefix@/var/qpopper/qpopper.pid ]; then
         kill -TERM `cat @l_prefix@/var/qpopper/qpopper.pid`
         rm -f @l_prefix@/var/qpopper/qpopper.pid >/dev/null 2>&1 || true
@@ -35,7 +35,7 @@
     @l_prefix@/sbin/qpopper ${qpopper_bind} -S -f @l_prefix@/etc/qpopper/qpopper.config
 
 %daily -u @l_susr@
-    opServiceEnabled qpopper || exit 0
+    opService qpopper enable yes || exit 0
     shtool rotate -f \
         -n${qpopper_log_numfiles} -s${qpopper_log_minsize} -d \
         -z${qpopper_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

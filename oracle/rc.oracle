@@ -20,12 +20,11 @@
     echo "Oracle C Libraries: ${oracle_libdir}"
 
 %env
-    if opServiceEnabled oracle; then
-        ORACLE_OWNER="${l_oracle_owner}"
-        export ORACLE_OWNER
-        ORACLE_BASE="${l_oracle_base}"
-        export ORACLE_BASE
-        ORACLE_HOME="${l_oracle_home}"
-        export ORACLE_HOME
-    fi
+    opService oracle enable yes || exit 0
+    ORACLE_OWNER="${l_oracle_owner}"
+    export ORACLE_OWNER
+    ORACLE_BASE="${l_oracle_base}"
+    export ORACLE_BASE
+    ORACLE_HOME="${l_oracle_home}"
+    export ORACLE_HOME
 

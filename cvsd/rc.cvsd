@@ -12,17 +12,17 @@
     cvsd_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled cvsd || exit 0
+    opService cvsd enable yes || exit 0
     @l_prefix@/sbin/cvsd
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled cvsd || exit 0
+    opService cvsd enable yes || exit 0
     if [ -f @l_prefix@/var/cvsd/cvsd.pid ]; then
        kill `cat @l_prefix@/var/cvsd/cvsd.pid`
     fi
 
 %restart -u @l_susr@
-    opServiceEnabled cvsd || exit 0
+    opService cvsd enable yes || exit 0
     if [ -f @l_prefix@/var/cvsd/cvsd.pid ]; then
        kill `cat @l_prefix@/var/cvsd/cvsd.pid`
        sleep 1
@@ -30,7 +30,7 @@
     @l_prefix@/sbin/cvsd
 
 %daily -u @l_susr@
-    opServiceEnabled cvsd || exit 0
+    opService cvsd enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

@@ -14,19 +14,19 @@
     POP_logfile="@l_prefix@/var/imapd/log/pop3d.log"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled imapd || exit 0
+    opService imapd enable yes || exit 0
     @l_prefix@/bin/cyrmaster &
     echo $! >@l_prefix@/var/imapd/imapd.pid
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled imapd || exit 0
+    opService imapd enable yes || exit 0
     if [ -f @l_prefix@/var/imapd/imapd.pid ]; then
         kill -TERM `cat @l_prefix@/var/imapd/imapd.pid`
         rm @l_prefix@/var/imapd/imapd.pid
     fi
 
 %restart -u @l_susr@
-    opServiceEnabled imapd || exit 0
+    opService imapd enable yes || exit 0
     if [ -f @l_prefix@/var/imapd/imapd.pid ]; then
         kill -TERM `cat @l_prefix@/var/imapd/imapd.pid`
         sleep 2
@@ -35,13 +35,13 @@
     echo $! >@l_prefix@/var/imapd/imapd.pid
 
 %reload -u @l_susr@
-    opServiceEnabled imapd || exit 0
+    opService imapd enable yes || exit 0
     if [ -f @l_prefix@/var/imapd/imapd.pid ]; then
         kill -HUP `cat @l_prefix@/var/imapd/imapd.pid`
     fi
 
 %daily -u @l_rusr@
-    opServiceEnabled imapd || exit 0
+    opService imapd enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

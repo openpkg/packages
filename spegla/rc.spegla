@@ -7,6 +7,6 @@
     spegla_enable="$openpkg_rc_def"
 
 %hourly -u @l_susr@
-    opServiceEnabled spegla || exit 0
+    opService spegla enable yes || exit 0
     @l_prefix@/bin/spegla-mirror
 

@@ -10,7 +10,7 @@
     heise_url="ftp://ftp.heise.de/pub/ct/register/register.zip"
 
 %weekly -u @l_musr@
-    opServiceEnabled heise || exit 0
+    opService heise enable yes || exit 0
 
     #   fetch new index data
     ( cd @l_prefix@/var/heise \

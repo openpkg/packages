@@ -12,21 +12,21 @@
     openldap_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled openldap || exit 0
+    opService openldap enable yes || exit 0
     @l_prefix@/libexec/openldap/slapd
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled openldap || exit 0
+    opService openldap enable yes || exit 0
     kill -INT `cat @l_prefix@/var/openldap/slapd.pid`
 
 %restart -u @l_susr@
-    opServiceEnabled openldap || exit 0
+    opService openldap enable yes || exit 0
     kill -INT `cat @l_prefix@/var/openldap/slapd.pid`
     sleep 2
     @l_prefix@/libexec/openldap/slapd
 
 %daily -u @l_susr@
-    opServiceEnabled openldap || exit 0
+    opService openldap enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

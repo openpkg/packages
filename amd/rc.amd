@@ -20,34 +20,34 @@
 %status -p 200 -u @l_susr@ -o
     amd_usable="unknown"
     amd_active="no"
-    opServiceEnabled amd && \
+    opService amd enable yes && \
         amd_signal 0 && amd_active="yes"
     echo "amd_enable=\"$amd_enable\""
     echo "amd_usable=\"$amd_usable\""
     echo "amd_active=\"$amd_active\""
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled amd || exit 0
+    opService amd enable yes || exit 0
     @l_prefix@/sbin/amd -F @l_prefix@/etc/amd/amd.conf >/dev/null 2>&1
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled amd || exit 0
+    opService amd enable yes || exit 0
     amd_signal TERM
 
 %restart -u @l_susr@
-    opServiceEnabled amd || exit 0
+    opService amd enable yes || exit 0
     amd_signal TERM
     sleep 2
     @l_prefix@/sbin/amd -F @l_prefix@/etc/amd/amd.conf >/dev/null 2>&1
 
 %reload -u @l_susr@
-    opServiceEnabled amd || exit 0
+    opService amd enable yes || exit 0
     if [ -f @l_prefix@/var/amd/amd.pid ]; then
         kill -HUP `cat @l_prefix@/var/amd/amd.pid`
     fi
 
 %daily -u @l_susr@
-    opServiceEnabled amd || exit 0
+    opService amd enable yes || exit 0
     shtool rotate -f \
         -n ${amd_log_numfiles} -s ${amd_log_minsize} -d \
         -z ${amd_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \

@@ -7,17 +7,17 @@
     dhcpd_enable="$openpkg_rc_def"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled dhcpd || exit 0
+    opService dhcpd enable yes || exit 0
     @l_prefix@/sbin/dhcpd >/dev/null 2>&1
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled dhcpd || exit 0
+    opService dhcpd enable yes || exit 0
     if [ -f @l_prefix@/var/dhcpd/dhcpd.pid ]; then
         kill -TERM `cat @l_prefix@/var/dhcpd/dhcpd.pid`
     fi
 
 %restart -u @l_susr@
-    opServiceEnabled dhcpd || exit 0
+    opService dhcpd enable yes || exit 0
     if [ -f @l_prefix@/var/dhcpd/dhcpd.pid ]; then
         kill -TERM `cat @l_prefix@/var/dhcpd/dhcpd.pid`
     fi
@@ -25,7 +25,7 @@
     @l_prefix@/sbin/dhcpd >/dev/null 2>&1
 
 %reload -u @l_susr@
-    opServiceEnabled dhcpd || exit 0
+    opService dhcpd enable yes || exit 0
     if [ -f @l_prefix@/var/dhcpd/dhcpd.pid ]; then
         kill -HUP `cat @l_prefix@/var/dhcpd/dhcpd.pid`
     fi

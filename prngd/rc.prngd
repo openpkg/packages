@@ -12,15 +12,15 @@
     prngd_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled prngd || exit 0
+    opService prngd enable yes || exit 0
     @l_prefix@/sbin/prngd -p @l_prefix@/etc/prngd/prngd.pid -m 660 @l_prefix@/var/prngd/prngd.socket
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled prngd || exit 0
+    opService prngd enable yes || exit 0
     @l_prefix@/sbin/prngd -k -p @l_prefix@/etc/prngd/prngd.pid -m 660 @l_prefix@/var/prngd/prngd.socket
 
 %daily -u @l_susr@
-    opServiceEnabled prngd || exit 0
+    opService prngd enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

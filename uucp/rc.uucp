@@ -22,15 +22,15 @@
     }
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled uucp || exit 0
+    opService uucp enable yes || exit 0
     uucp_start
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled uucp || exit 0
+    opService uucp enable yes || exit 0
     uucp_stop
 
 %restart -u @l_susr@
-    opServiceEnabled uucp || exit 0
+    opService uucp enable yes || exit 0
     uucp_stop
     uucp_start
 

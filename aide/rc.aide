@@ -12,7 +12,7 @@
     aide_log_complevel="9"
 
 %daily -u @l_susr@
-    opServiceEnabled aide || exit 0
+    opService aide enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

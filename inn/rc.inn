@@ -8,28 +8,28 @@
     inn_nntpsend_enable="$openpkg_rc_def"
 
 %start -p 200 -u @l_rusr@
-    opServiceEnabled inn || exit 0
+    opService inn enable yes || exit 0
     @l_prefix@/libexec/inn/rc.news
 
 %stop -p 200 -u @l_rusr@
-    opServiceEnabled inn || exit 0
+    opService inn enable yes || exit 0
     @l_prefix@/libexec/inn/rc.news stop
 
 %restart -u @l_rusr@
-    opServiceEnabled inn || exit 0
+    opService inn enable yes || exit 0
     @l_prefix@/libexec/inn/rc.news stop
     sleep 2
     @l_prefix@/libexec/inn/rc.news
 
 %reload -u @l_rusr@
-    opServiceEnabled inn || exit 0
+    opService inn enable yes || exit 0
     @l_prefix@/bin/ctlinnd reload all rc.inn:reload
 
 %quarterly -u @l_rusr@
-    opServiceEnabled inn || exit 0
-    opServiceEnabled inn_nntpsend && @l_prefix@/bin/nntpsend || true
+    opService inn enable yes || exit 0
+    opService inn_nntpsend enable yes && @l_prefix@/bin/nntpsend || true
 
 %daily -u @l_rusr@
-    opServiceEnabled inn || exit 0
+    opService inn enable yes || exit 0
     @l_prefix@/libexec/inn/news.daily expireover lowmark delayrm
 

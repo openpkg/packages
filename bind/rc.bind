@@ -11,25 +11,25 @@
     bind_log_complevel="9"
 
 %start -p 100 -u @l_susr@
-    opServiceEnabled bind || exit 0
+    opService bind enable yes || exit 0
     @l_prefix@/sbin/named ${bind_flags}
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled bind || exit 0
+    opService bind enable yes || exit 0
     @l_prefix@/sbin/rndc stop
 
 %restart -u @l_susr@
-    opServiceEnabled bind || exit 0
+    opService bind enable yes || exit 0
     @l_prefix@/sbin/rndc stop
     sleep 1
     @l_prefix@/sbin/named ${bind_flags}
 
 %reload -u @l_susr@
-    opServiceEnabled bind || exit 0
+    opService bind enable yes || exit 0
     @l_prefix@/sbin/rndc reload
 
 %daily -u @l_susr@
-    opServiceEnabled bind || exit 0
+    opService bind enable yes || exit 0
     shtool rotate -f \
         -n${bind_log_numfiles} -s${bind_log_minsize} \
         -d -z${bind_log_complevel} -o@l_musr@ -g@l_mgrp@ -m644 \

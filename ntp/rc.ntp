@@ -21,7 +21,7 @@
 %status -p 200 -u @l_susr@ -o
     ntp_usable="unknown"
     ntp_active="no"
-    opServiceEnabled ntp && \
+    opService ntp enable yes && \
     opVarIsYes ntp_daemon && \
         ntp_signal 0 && ntp_active="yes"
     echo "ntp_enable=\"$ntp_enable\""
@@ -29,7 +29,7 @@
     echo "ntp_active=\"$ntp_active\""
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled ntp || exit 0
+    opService ntp enable yes || exit 0
 
     #   synchronize local machine once at startup
     #   because ntpd does not skip large time offsets
@@ -46,14 +46,14 @@
     fi
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled ntp || exit 0
+    opService ntp enable yes || exit 0
     if opVarIsYes ntp_daemon; then
         ntp_signal TERM
         rm -f $ntp_pidfile 2>/dev/null || true
     fi
 
 %restart -u @l_susr@
-    opServiceEnabled ntp || exit 0
+    opService ntp enable yes || exit 0
     if opVarIsYes ntp_daemon; then
         ntp_signal TERM
         sleep 2
@@ -64,7 +64,7 @@
     fi
 
 %hourly -u @l_susr@
-    opServiceEnabled ntp || exit 0
+    opService ntp enable yes || exit 0
     if ! opVarIsYes ntp_daemon; then
         ( sleep 30
           @l_prefix@/bin/ntpdate \
@@ -74,7 +74,7 @@
     fi
 
 %daily -u @l_susr@
-    opServiceEnabled ntp || exit 0
+    opService ntp enable yes || exit 0
     if opVarIsYes ntp_daemon; then
         opTmpDirGen ntp
         opTmpDirFile ntp hint hintfile

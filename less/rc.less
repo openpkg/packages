@@ -7,10 +7,9 @@
     less_enable="$openpkg_rc_def"
 
 %env
-    if opServiceEnabled less; then
-        PAGER="@l_prefix@/bin/less -E -r"
-        export PAGER
-        LESSOPEN="|@l_prefix@/bin/lesspipe %s"
-        export LESSOPEN
-    fi
+    opService less enable yes || exit 0
+    PAGER="@l_prefix@/bin/less -E -r"
+    export PAGER
+    LESSOPEN="|@l_prefix@/bin/lesspipe %s"
+    export LESSOPEN
 

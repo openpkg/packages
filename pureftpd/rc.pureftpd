@@ -12,23 +12,23 @@
     pureftpd_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled pureftpd || exit 0
+    opService pureftpd enable yes || exit 0
     @l_prefix@/sbin/pure-ftpd </dev/null &
     echo "$!" >@l_prefix@/var/pureftpd/pureftpd.pid
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled pureftpd || exit 0
+    opService pureftpd enable yes || exit 0
     kill -TERM `cat @l_prefix@/var/pureftpd/pureftpd.pid`
 
 %restart -u @l_susr@
-    opServiceEnabled pureftpd || exit 0
+    opService pureftpd enable yes || exit 0
     kill -TERM `cat @l_prefix@/var/pureftpd/pureftpd.pid`
     sleep 2
     @l_prefix@/sbin/pure-ftpd </dev/null &
     echo "$!" >@l_prefix@/var/pureftpd/pureftpd.pid
 
 %daily -u @l_susr@
-    opServiceEnabled pureftpd || exit 0
+    opService pureftpd enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

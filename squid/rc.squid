@@ -12,25 +12,25 @@
     squid_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled squid || exit 0
+    opService squid enable yes || exit 0
     @l_prefix@/sbin/squid -D -s
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled squid || exit 0
+    opService squid enable yes || exit 0
     @l_prefix@/sbin/squid -k shutdown
 
 %restart -u @l_susr@
-    opServiceEnabled squid || exit 0
+    opService squid enable yes || exit 0
     @l_prefix@/sbin/squid -k shutdown
     sleep 1
     @l_prefix@/sbin/squid -D -s
 
 %reload -u @l_susr@
-    opServiceEnabled squid || exit 0
+    opService squid enable yes || exit 0
     @l_prefix@/sbin/squid -k reconfigure
 
 %daily -u @l_susr@
-    opServiceEnabled squid || exit 0
+    opService squid enable yes || exit 0
     @l_prefix@/sbin/squid -k rotate
     shtool rotate -f \
         -n${squid_log_numfiles} -s${squid_log_minsize} -d \

@@ -23,30 +23,30 @@
 %status -p 200 -u root -o
     cvs_usable="unknown"
     cvs_active="no"
-    opServiceEnabled cvs && \
+    opService cvs enable yes && \
         cvs_pserverd_signal 0 && cvs_active="yes"
     echo "cvs_enable=\"$cvs_enable\""
     echo "cvs_usable=\"$cvs_usable\""
     echo "cvs_active=\"$cvs_active\""
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled cvs || exit 0
+    opService cvs enable yes || exit 0
     @l_prefix@/bin/cvs --version | grep RSE >/dev/null || exit 0
     @l_prefix@/bin/cvs -f $cvs_gflags \
         pserverd -d -p $cvs_pserverd_pidfile \
         -l $cvs_listen $cvs_lflags
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled cvs || exit 0
+    opService cvs enable yes || exit 0
     cvs_pserverd_signal TERM
     rm -f $cvs_pserverd_pidfile 2>/dev/null || true
 
 %restart -p 200 -u @l_susr@
-    opServiceEnabled cvs || exit 0
+    opService cvs enable yes || exit 0
     rc cvs stop start
 
 %daily -u @l_susr@
-    opServiceEnabled cvs || exit 0
+    opService cvs enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

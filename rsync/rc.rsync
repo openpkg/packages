@@ -22,32 +22,32 @@
 %status -p 200 -u @l_susr@ -o
     rsync_usable="unknown"
     rsync_active="no"
-    opServiceEnabled rsync && \
+    opService rsync enable yes && \
         rsync_signal 0 && rsync_active="yes"
     echo "rsync_enable=\"$rsync_enable\""
     echo "rsync_usable=\"$rsync_usable\""
     echo "rsync_active=\"$rsync_active\""
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled rsync || exit 0
+    opService rsync enable yes || exit 0
     nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags \
          --daemon --config=$rsync_cfgfile
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled rsync || exit 0
+    opService rsync enable yes || exit 0
     rsync_signal TERM
     #   rsync removes the pidfile itself
     #   rm -f $rsync_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
-    opServiceEnabled rsync || exit 0
+    opService rsync enable yes || exit 0
     rsync_signal TERM
     sleep 2
     nice -n $rsync_nicelevel @l_prefix@/bin/rsync $rsync_flags \
          --daemon --config=$rsync_cfgfile
 
 %daily -u @l_susr@
-    opServiceEnabled rsync || exit 0
+    opService rsync enable yes || exit 0
     shtool rotate -f \
         -n ${rsync_log_numfiles} -s ${rsync_log_minsize} \
         -d -z ${rsync_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
@@ -56,10 +56,9 @@
         $rsync_logfile
 
 %env
-    if opServiceEnabled rsync; then
-        if [ -f "@l_prefix@/bin/ssh" ]; then
-            RSYNC_RSH="@l_prefix@/bin/ssh"
-            export RSYNC_RSH
-        fi
+    opService rsync enable yes || exit 0
+    if [ -f "@l_prefix@/bin/ssh" ]; then
+        RSYNC_RSH="@l_prefix@/bin/ssh"
+        export RSYNC_RSH
     fi
 

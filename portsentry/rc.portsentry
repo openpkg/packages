@@ -12,23 +12,23 @@
     portsentry_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled portsentry || exit 0
+    opService portsentry enable yes || exit 0
     @l_prefix@/sbin/portsentry -tcp
     @l_prefix@/sbin/portsentry -udp
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled portsentry || exit 0
+    opService portsentry enable yes || exit 0
     rpmtool signal TERM portsentry
 
 %restart -u @l_susr@
-    opServiceEnabled portsentry || exit 0
+    opService portsentry enable yes || exit 0
     rpmtool signal TERM portsentry
     sleep 2
     @l_prefix@/sbin/portsentry -tcp
     @l_prefix@/sbin/portsentry -udp
 
 %daily -u @l_susr@
-    opServiceEnabled portsentry || exit 0
+    opService portsentry enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

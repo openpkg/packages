@@ -15,18 +15,18 @@
     whoson_pidfile="@l_prefix@/var/whoson/whoson.pid"
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled whoson || exit 0
+    opService whoson enable yes || exit 0
     @l_prefix@/sbin/whosond >$whoson_pidfile
     exit 0
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled whoson || exit 0
+    opService whoson enable yes || exit 0
     kill -TERM `cat $whoson_pidfile`
     rm -f $whoson_pidfile
     exit 0
 
 %restart -u @l_susr@
-    opServiceEnabled whoson || exit 0
+    opService whoson enable yes || exit 0
     kill -TERM `cat $whoson_pidfile`
     sleep 2
     rm -f $whoson_pidfile
@@ -34,7 +34,7 @@
     exit 0
 
 %daily -u @l_susr@
-    opServiceEnabled whoson || exit 0
+    opService whoson enable yes || exit 0
     shtool rotate -f \
         -n${whoson_log_numfiles} -s${whoson_log_minsize} -d \
         -z${whoson_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

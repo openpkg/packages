@@ -16,25 +16,25 @@
     postfix_sum_flags=""
 
 %start -p 200 -u @l_susr@
-    opServiceEnabled postfix || exit 0
+    opService postfix enable yes || exit 0
     @l_prefix@/sbin/postfix start
 
 %stop -p 200 -u @l_susr@
-    opServiceEnabled postfix || exit 0
+    opService postfix enable yes || exit 0
     @l_prefix@/sbin/postfix stop
 
 %restart -u @l_susr@
-    opServiceEnabled postfix || exit 0
+    opService postfix enable yes || exit 0
     @l_prefix@/sbin/postfix stop
     sleep 2
     @l_prefix@/sbin/postfix start
 
 %reload -u @l_susr@
-    opServiceEnabled postfix || exit 0
+    opService postfix enable yes || exit 0
     @l_prefix@/sbin/postfix reload
 
 %daily -u @l_susr@
-    opServiceEnabled postfix || exit 0
+    opService postfix enable yes || exit 0
 
     #   generate logfile summary
     shtool rotate -f \

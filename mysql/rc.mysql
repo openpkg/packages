@@ -34,7 +34,7 @@
     echo "mysql_active=\"$mysql_active\""
 
 %start -p 200 -u @l_rusr@
-    opServiceEnabled mysql || exit 0
+    opService mysql enable yes || exit 0
     cd @l_prefix@
     @l_prefix@/bin/mysqld_safe >/dev/null 2>&1 \
         --mysqld=@l_mysqld@ \
@@ -42,13 +42,13 @@
         --err-log="$mysql_log_err" &
 
 %stop -p 200 -u @l_rusr@
-    opServiceEnabled mysql || exit 0
+    opService mysql enable yes || exit 0
     @l_prefix@/bin/mysqladmin \
         --defaults-extra-file=${mysql_pwd_file} \
         shutdown
 
 %restart -u @l_rusr@
-    opServiceEnabled mysql || exit 0
+    opService mysql enable yes || exit 0
     cd @l_prefix@
     @l_prefix@/bin/mysqladmin \
         --defaults-extra-file=${mysql_pwd_file} \
@@ -59,7 +59,7 @@
         --err-log="$mysql_log_err" &
 
 %daily -u @l_rusr@
-    opServiceEnabled mysql || exit 0
+    opService mysql enable yes || exit 0
     shtool rotate -f \
         -n${mysql_log_numfiles} -s${mysql_log_minsize} -d \
         -z${mysql_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
