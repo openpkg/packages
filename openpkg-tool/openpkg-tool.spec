@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Bootstrapping
 License:      GPL
-Version:      20030721
-Release:      20030721
+Version:      20030722
+Release:      20030722
 
 #   list of sources
 Source0:      openpkg.sh
@@ -70,10 +70,12 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         -e 's;XX-VERSION-XX;%{version};g' \
         %{SOURCE openpkg.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE openpkg-index.pl} \
         $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE openpkg-build.pl} \
         $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
