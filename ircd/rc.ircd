@@ -17,7 +17,7 @@
         [ -f $ircd_pidfile ] && kill -$1 `cat $ircd_pidfile`
     }
 
-%status -u @l_susr@ -o
+%status -u @l_rusr@ -o
     ircd_usable="unknown"
     ircd_active="no"
     rcService ircd enable yes && \
@@ -26,33 +26,33 @@
     echo "ircd_usable=\"$ircd_usable\""
     echo "ircd_active=\"$ircd_active\""
 
-%start -u @l_susr@
+%start -u @l_rusr@
     rcService ircd enable yes || exit 0
     rcService ircd active yes && exit 0
     @l_prefix@/sbin/ircd -c
 
-%stop -u @l_susr@
+%stop -u @l_rusr@
     rcService ircd enable yes || exit 0
     rcService ircd active no  && exit 0
     ircd_signal TERM
     sleep 2
     rm -f $ircd_pidfile 2>/dev/null || true
 
-%restart -u @l_susr@
+%restart -u @l_rusr@
     rcService ircd enable yes || exit 0
     rcService ircd active no  && exit 0
     rc ircd stop start
 
-%reload -u @l_susr@
+%reload -u @l_rusr@
     rcService ircd enable yes || exit 0
     rcService ircd active no  && exit 0
     ircd_signal HUP
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     rcService ircd enable yes || exit 0
     shtool rotate -f \
         -n ${ircd_log_numfiles} -s ${ircd_log_minsize} -d \
-        -z ${ircd_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+        -z ${ircd_log_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
         -P "${ircd_log_prolog}" \
         -E "${ircd_log_epilog}; rc ircd restart" \
         @l_prefix@/var/ircd/ircd.log

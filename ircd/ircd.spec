@@ -144,7 +144,8 @@ AutoReqProv:  no
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.ircd' \
-        '%config %{l_prefix}/etc/ircd/*'
+        '%config %{l_prefix}/etc/ircd/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/ircd'
 
 %files -f files
 
@@ -162,6 +163,6 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} ircd stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/ircd/ircd.log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/ircd/* >/dev/null 2>&1 || true
     exit 0
 
