@@ -29,17 +29,17 @@
 #   package information
 Name:         par
 Summary:      Paragraph Formatter
-URL:          http://www.cs.berkeley.edu/~amc/Par/
+URL:          http://www.nicemice.net/par/
 Vendor:       Adam M. Costello
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Text
 License:      PD/BSD-style
 Version:      %{V_real}
-Release:      20020206
+Release:      20020809
 
 #   list of sources
-Source0:      http://www.cs.berkeley.edu/~amc/Par/Par%{V_comp}.tar.gz
+Source0:      http://www.nicemice.net/par/Par%{V_comp}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
