@@ -1,28 +1,28 @@
---- common/os.h.orig	Thu Feb  3 18:57:00 2000
-+++ common/os.h	Tue Oct 16 17:56:26 2001
-@@ -744,7 +744,7 @@
- 						0, 0, 0, 0, 0};
- # endif
- 
+Index: support/config.h.dist
+--- support/config.h.dist.orig	2004-11-02 23:37:19 +0100
++++ support/config.h.dist	2004-11-03 12:18:55 +0100
+@@ -468,11 +468,7 @@
+ /*
+ ** Define delimiter of fields in ircd.conf.
+ */
+-#ifdef INET6
 -# define IRCDCONF_DELIMITER '%'
-+# define IRCDCONF_DELIMITER ';'
- 
- #else
- # define	AFINET		AF_INET
-@@ -757,5 +757,5 @@
- # define	IN_ADDR		in_addr
- 
- # define WHOSTENTP(x) (x)
+-#else
 -# define IRCDCONF_DELIMITER ':'
-+# define IRCDCONF_DELIMITER ';'
- #endif
---- support/configure	Tue Jan 14 12:20:16 2003
-+++ support/configure	Tue Jan 14 12:29:41 2003
-@@ -1308,7 +1308,6 @@
+-#endif
++#define IRCDCONF_DELIMITER ';'
  
+ /*
+  * Max number of channels a user is allowed to join.
+Index: support/configure
+--- support/configure.orig	2004-10-21 23:47:46 +0200
++++ support/configure	2004-11-03 12:27:07 +0100
+@@ -3581,7 +3581,7 @@
      if echo "$irc_cv_solaris_2" | egrep "^2\.(0|1|2)" >/dev/null; then
-       cat >> confdefs.h <<\EOF
+ 
+ cat >>confdefs.h <<\_ACEOF
 -#define SOLARIS_2_0_2_1_2_2 1
- EOF
++
+ _ACEOF
  
      elif echo "$irc_cv_solaris_2" | grep "^2\.3" >/dev/null; then

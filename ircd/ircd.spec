@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      BSD
-Version:      2.10.3p7
-Release:      20040920
+Version:      2.11.0
+Release:      20041104
 
 #   package options
 %option       with_fsl  yes
@@ -117,7 +117,7 @@ AutoReqProv:  no
     ) || exit $?
     mv $RPM_BUILD_ROOT%{l_prefix}/sbin/chkconf \
        $RPM_BUILD_ROOT%{l_prefix}/sbin/ircd-chkconf
-    mv $RPM_BUILD_ROOT%{l_prefix}/etc/ircd/example.conf \
+    mv $RPM_BUILD_ROOT%{l_prefix}/etc/ircd/ircd.conf.example \
        $RPM_BUILD_ROOT%{l_prefix}/etc/ircd/ircd.conf.sample
     %{l_shtool} install -c -m 644 %{SOURCE ircd.conf} \
        $RPM_BUILD_ROOT%{l_prefix}/etc/ircd/ircd.conf
