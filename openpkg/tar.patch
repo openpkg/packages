@@ -6,7 +6,7 @@ Index: src/incremen.c
      {
        savedir_error (path);
 +      errno = 1;
-+      return NULL;
++      return;
      }
    errno = 0;
  
