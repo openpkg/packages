@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20050221
+%define       V_openpkg  20050223
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -131,6 +131,7 @@ Source58:     tar.patch
 Source59:     uuid.8
 Source60:     uuid.pod
 Source61:     uuid.sh
+Source62:     curl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -545,6 +546,9 @@ Provides:     OpenPKG
       sh $shtool subst \
           -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
           configure
+    ) || exit $?
+    ( cd curl-%{V_curl}
+      ${l_patch} -p0 <`SOURCE curl.patch`
     ) || exit $?
 
     #   display verbosity header
