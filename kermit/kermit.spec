@@ -58,6 +58,7 @@ AutoReqProv:  no
     %setup1 -q -T -D -a 1
 
 %build
+     PATH="%{l_prefix}/bin:$PATH"; export PATH
     case "%{l_target}" in
         *-freebsd* ) os="freebsd4" ;;
         *-solaris* ) os="solaris8" ;;
@@ -89,5 +90,5 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
+#    rm -rf $RPM_BUILD_ROOT
 
