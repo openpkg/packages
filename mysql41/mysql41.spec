@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20041027
+Release:      20041109
 
 #   package options
 %option       with_server    yes
@@ -224,7 +224,7 @@ Provides:     mysql = %{version}-%{release}
 %if "%{with_server}" == "yes"
         %{l_files_std} \
         '%config %{l_prefix}/etc/mysql/my.cnf' \
-        '%config %{l_prefix}/etc/mysql/my.pwd' \
+        '%config %attr(600,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/mysql/my.pwd' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql/tmp'
 %else
