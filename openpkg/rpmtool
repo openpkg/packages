@@ -48,8 +48,8 @@ if [ ".$1" = ".-h" -o ".$1" = ".--help" ]; then
     echo '  platform' 
     echo '  mflags [-O] <tool>'
     echo '  cflags [-O] <tool>'
-    echo '  cppflags [-p <prefix>] -- [[+-]<subdir> ...]'
-    echo '  ldflags  [-p <prefix>] -- [[+-]<subdir> ...]'
+    echo '  cppflags [-p <prefix>] [<subdir> ...]'
+    echo '  ldflags  [-p <prefix>] [<subdir> ...]'
     echo '  files  [-v] [-o <outfile>] [-r <buildroot>] [<filelist>]'
     echo '  user   [-c] [-d] [-p <passwd>] [-n <realname>] [-d <homedir>]'
     echo '         [-s <shell>] [-u <min-uid>] <username>'
@@ -442,39 +442,39 @@ case $tool in
         ;;
 
      cppflags )
-        cppflags="-I${opt_p}/include"
-        for pkg in . $*; do
-            [ ".$pkg" = .. ] && continue
-            pos="+"
-            eval `echo "x$pkg" |\
-                  sed -e 's/^x//' \
-                      -e 's/^\([^+-]\)/+\1/' \
-                      -e 's/^\([+-]\)\(.*\)$/pos="\1"; pkg="\2";/'`
-            if [ ".$pos" = ".-" ]; then
-                cppflags="-I${opt_p}/include/$pkg $cppflags"
+        std=0
+        cppflags=""
+        for pkg in .. $*; do
+            [ ".$pkg" = ... ] && continue
+            if [ ".$pkg" = .. ]; then
+                cppflags="$cppflags -I${opt_p}/include"
+                std=1
             else
                 cppflags="$cppflags -I${opt_p}/include/$pkg"
             fi
         done
-        echo "x$cppflags" | sed -e 's;^x;;'
+        if [ $std -eq 0 ]; then
+            cppflags="-I${opt_p}/include$cppflags"
+        fi
+        echo "x$cppflags" | sed -e 's;^x;;' -e 's;^ *;;'
         ;;
 
      ldflags )
-        ldflags="-L${opt_p}/lib"
-        for pkg in . $*; do
-            [ ".$pkg" = .. ] && continue
-            pos="+"
-            eval `echo "x$pkg" |\
-                  sed -e 's/^x//' \
-                      -e 's/^\([^+-]\)/+\1/' \
-                      -e 's/^\([+-]\)\(.*\)$/pos="\1"; pkg="\2";/'`
-            if [ ".$pos" = ".-" ]; then
-                ldflags="-L${opt_p}/lib/$pkg $ldflags"
+        std=0
+        ldflags=""
+        for pkg in .. $*; do
+            [ ".$pkg" = ... ] && continue
+            if [ ".$pkg" = .. ]; then
+                ldflags="$ldflags -L${opt_p}/lib"
+                std=1
             else
                 ldflags="$ldflags -L${opt_p}/lib/$pkg"
             fi
         done
-        echo "x$ldflags" | sed -e 's;^x;;'
+        if [ $std -eq 0 ]; then
+            ldflags="-L${opt_p}/lib$ldflags"
+        fi
+        echo "x$ldflags" | sed -e 's;^x;;' -e 's;^ *;;'
         ;;
  
      files )

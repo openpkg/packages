@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg 20030708
+%define       V_openpkg 20030709
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -469,6 +469,7 @@ Provides:     OpenPKG
           -e 's;/lib/rpm;/lib/openpkg;' \
           -e "s;MKDIR_P=.*;MKDIR_P='%{l_prefix}/lib/openpkg/shtool mkdir -f -p -m 755';" \
           -e 's;LDFLAGS_STATIC="[^"]*";LDFLAGS_STATIC="";g' \
+          -e 's;db-[0-9][0-9.]*;db;g' \
           <configure >configure.n && \
           mv configure.n configure
       sed -e 's;@INTLLIBS@;@INTLLIBS@ @LIBMISC@;' \
