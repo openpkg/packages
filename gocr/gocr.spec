@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Graphics
 License:      GPL
-Version:      0.38
-Release:      20040207
+Version:      0.39
+Release:      20040213
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/jocr/gocr-%{version}.tar.gz
