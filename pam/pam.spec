@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20040614
+Release:      20040809
 
 #   list of sources
 Source0:      pamtool
@@ -133,6 +133,9 @@ Provides:     PAM
        echo "**    PAM Library Directory: \"${pam_libdir}\""
        echo "**"
        echo "**  Unfortunately, some information is missing here."
+       echo "**"
+       echo "**  Be sure to have all system PAM components installed"
+       echo "**  in standard locations before building this package!"
        echo "**"
        echo "**  ERROR: SOME PAM INFORMATION COULD NOT BE DETERMINED!!"
        echo "**  ERROR: SOME PAM INFORMATION COULD NOT BE DETERMINED!!"

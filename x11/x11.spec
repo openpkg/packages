@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20040427
+Release:      20040809
 
 #   list of sources
 Source0:      rc.x11
@@ -167,6 +167,9 @@ Provides:     X11
          echo "    X11 Library Directory: ${x11_libdir}"
          echo ""
          echo "Unfortunately, some information is missing here."
+         echo ""
+         echo "Be sure to have all system X11 components installed"
+         echo "in standard locations before building this package!"
          echo ""
          echo "ERROR: SOME X11 INFORMATION COULD NOT BE DETERMINED!!"
          echo "ERROR: SOME X11 INFORMATION COULD NOT BE DETERMINED!!"
