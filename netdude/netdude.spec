@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      MIT-style
-Version:      0.4.3
-Release:      20040207
+Version:      0.4.4
+Release:      20040210
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/netdude-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       netdude.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcapnav, libnetdude, glib, gtk
-PreReq:       OpenPKG, openpkg >= 20040130, libpcapnav, libnetdude, glib, gtk
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcapnav, libnetdude >= 0.5, glib, gtk
+PreReq:       OpenPKG, openpkg >= 20040130, libpcapnav, libnetdude >= 0.5, glib, gtk
 AutoReq:      no
 AutoReqProv:  no
 
