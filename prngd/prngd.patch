@@ -14,20 +14,3 @@
  static int randsavefd = -1;
  int debug = 0;
  int fg = 0;
---- serverloop.c.orig	Wed Dec 18 13:19:00 2002
-+++ serverloop.c	Wed Jul  2 15:38:54 2003
-@@ -57,12 +57,13 @@
-     (void)fprintf(stderr, "Caught SIGTERM, shutting down\n");
-   close_seedfile();
-   if (pidfile) {
--    if (remove(pidfile))
-+    if (remove(pidfile) == -1) {
-       (void)snprintf(msg_buf, sizeof(msg_buf), "Could not remove pidfile %s",
- 		     pidfile);
-       msg_buf[sizeof(msg_buf) - 1] = '\0';
-       error_error(msg_buf, errno);
-       exit(EXIT_FAILURE);
-+    }
-   }
-   exit(EXIT_SUCCESS);
- }

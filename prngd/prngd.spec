@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Security
 License:      PD
-Version:      0.9.27
-Release:      20040207
+Version:      0.9.28
+Release:      20040517
 
 #   package options
 %option       with_fsl  yes
@@ -49,7 +49,7 @@ Patch0:       prngd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
@@ -97,7 +97,8 @@ AutoReqProv:  no
        *-sunos*    ) CFLAGS="$CFLAGS -DSOLARIS"; LIBS="$SYSLIBS -lsocket -lnsl" ;;
     esac
     %{l_make} %{l_mflags} \
-        CC="$CC" CFLAGS="$CFLAGS" DEFS="$DEFS" LIBS="$LIBS"
+        CC="$CC" CFLAGS="$CFLAGS" DEFS="$DEFS" LIBS="$LIBS" \
+        prngd prngd.man
 
 %install
     rm -rf $RPM_BUILD_ROOT
