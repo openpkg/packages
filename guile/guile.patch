@@ -1,6 +1,6 @@
 Index: libguile/__scm.h
 --- libguile/__scm.h.orig	2003-04-12 19:24:56 +0200
-+++ libguile/__scm.h	2004-10-06 19:57:29 +0200
++++ libguile/__scm.h	2004-11-29 19:59:51 +0100
 @@ -354,7 +354,8 @@
   * that all the state of the process is contained in the stack. 
   */
@@ -13,7 +13,7 @@ Index: libguile/__scm.h
  # define SCM_FLUSH_REGISTER_WINDOWS /* empty */
 Index: libguile/gc_os_dep.c
 --- libguile/gc_os_dep.c.orig	2004-06-16 00:55:31 +0200
-+++ libguile/gc_os_dep.c	2004-10-06 19:57:29 +0200
++++ libguile/gc_os_dep.c	2004-11-29 19:59:51 +0100
 @@ -107,6 +107,14 @@
  #    define OPENBSD
  #    define mach_type_known
@@ -51,16 +51,3 @@ Index: libguile/gc_os_dep.c
  #  include <machine/trap.h>
  #endif
  
-Index: srfi/srfi-4.c
---- srfi/srfi-4.c.orig	2004-09-20 07:48:00 +0200
-+++ srfi/srfi-4.c	2004-10-06 20:03:20 +0200
-@@ -337,6 +337,9 @@
- inline static SCM
- make_uvec (const int pos, const char * func_name, int type, size_t len)
- {
-+#ifndef SIZE_MAX
-+#define SIZE_MAX ~((size_t)0)
-+#endif
-   if (len > ((size_t) SIZE_MAX >> uvec_shifts[type]))
-   {
-     if(pos < 0)
