@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      LGPL/GPL
-Version:      2.3.10
-Release:      20031008
+Version:      2.3.11
+Release:      20031013
 
 #   package options
 %option       with_ssl      no
@@ -89,7 +89,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n mico
-    %patch -p1
+    %patch -p0
 
 %build
     CC="%{l_cc}"
