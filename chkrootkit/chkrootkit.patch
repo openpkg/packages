@@ -1,8 +1,8 @@
-diff -Naur chkrootkit-0.38.orig/Makefile chkrootkit-0.38/Makefile
---- chkrootkit-0.38.orig/Makefile	2002-12-06 03:07:29.000000000 +0100
-+++ chkrootkit-0.38/Makefile	2003-01-08 15:16:54.329170000 +0100
+Index: Makefile
+--- Makefile.orig	2003-12-26 22:34:10.000000000 +0100
++++ Makefile	2003-12-29 12:54:02.000000000 +0100
 @@ -34,31 +34,31 @@
- sense: chklastlog chkwtmp ifpromisc chkproc chkdirs check_wtmpx strings
+ sense: chklastlog chkwtmp ifpromisc chkproc chkdirs check_wtmpx strings-static
  
  chklastlog:   chklastlog.c
 -	${CC} ${CFLAGS} -o $@ chklastlog.c
@@ -21,31 +21,31 @@ diff -Naur chkrootkit-0.38.orig/Makefile chkrootkit-0.38/Makefile
  
  chkproc:   chkproc.c
 -	${CC} ${LDFLAGS} -o $@ chkproc.c
-+	${CC} ${CFLAGS} ${LDFLAGS} -o $@ chkproc.c ${LIBS}
++	${CC} ${LDFLAGS} ${LDFLAGS} -o $@ chkproc.c ${LIBS}
  	@strip $@
  
  chkdirs:   chkdirs.c
 -	${CC} ${LDFLAGS} -o $@ chkdirs.c
-+	${CC} ${CFLAGS} ${LDFLAGS} -o $@ chkdirs.c ${LIBS}
++	${CC} ${LDFLAGS} ${LDFLAGS} -o $@ chkdirs.c ${LIBS}
  	@strip $@
  
  check_wtmpx:   check_wtmpx.c
 -	${CC} ${LDFLAGS} -o $@ check_wtmpx.c
-+	${CC} ${CFLAGS} ${LDFLAGS} -o $@ check_wtmpx.c ${LIBS}
++	${CC} ${LDFLAGS} ${LDFLAGS} -o $@ check_wtmpx.c ${LIBS}
  	@strip $@
  
- strings:   strings.c
+ strings-static:   strings.c
 -	${CC} ${STATIC} ${LDFLAGS} -o $@ strings.c
-+	${CC} ${STATIC} ${CFLAGS} ${LDFLAGS} -o $@ strings.c ${LIBS}
++	${CC} ${STATIC} ${LDFLAGS} -o $@ strings.c ${LIBS}
  	@strip $@
  
  clean:
-diff -Naur chkrootkit-0.38.orig/chkdirs.c chkrootkit-0.38/chkdirs.c
---- chkrootkit-0.38.orig/chkdirs.c	2002-12-21 00:40:20.000000000 +0100
-+++ chkrootkit-0.38/chkdirs.c	2003-01-08 15:43:52.518334000 +0100
-@@ -32,6 +32,14 @@
- #include <string.h>
- #include <errno.h>
+Index: chkdirs.c
+--- chkdirs.c.orig	2003-12-26 19:27:10.000000000 +0100
++++ chkdirs.c	2003-12-29 12:52:49.000000000 +0100
+@@ -41,6 +41,14 @@
+ #define NAME_MAX        PATH_MAX
+ #endif
  
 +#ifndef NAME_MAX
 +#define NAME_MAX 14

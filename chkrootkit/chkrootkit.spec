@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
-Version:      0.42b
-Release:      20030921
+Version:      0.43
+Release:      20031229
 
 #   list of sources
 Source0:      ftp://ftp.pangeia.com.br/pub/seg/pac/chkrootkit-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1
+    %patch -p0
 
 %build
     CC="%{l_cc}"
@@ -85,7 +85,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/chkrootkit
     %{l_shtool} install -c -m 755 \
         check_wtmpx chkdirs chklastlog chkproc \
-        chkrootkit chkwtmp ifpromisc strings \
+        chkrootkit chkwtmp ifpromisc strings-static \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/chkrootkit/
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/chkrootkit/* >/dev/null 2>&1 || true
     ( echo "#!/bin/sh"
