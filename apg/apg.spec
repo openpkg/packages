@@ -31,8 +31,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        System
 License:      GPL
-Version:      2.0.0a3
-Release:      20011121.0
+Version:      2.0.0b1
+Release:      20011122.0
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz
