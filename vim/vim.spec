@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.1
 %define       V_vs  61
-%define       V_pl  215
+%define       V_pl  217
 
 #   package options
 %ifndef       with_x11
@@ -68,6 +68,8 @@ Patch212:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.212
 Patch213:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.213
 Patch214:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.214
 Patch215:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.215
+Patch216:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.216
+Patch217:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.217
 
 #   build information
 Prefix:       %{l_prefix}
