@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Compression
 License:      GPL
 Version:      1.01
-Release:      20040207
+Release:      20041013
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzop/download/lzop-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  lzo >= 1.08-2002112
-PreReq:       lzo >= 1.08-2002112
+BuildPreReq:  lzo >= 1.08-20021122
+PreReq:       lzo >= 1.08-20021122
 AutoReq:      no
 AutoReqProv:  no
 
