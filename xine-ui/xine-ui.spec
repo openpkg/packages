@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Video
 License:      GPL
-Version:      0.99.2
-Release:      20040920
+Version:      0.99.3
+Release:      20050104
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/xine/xine-ui-%{version}.tar.gz
