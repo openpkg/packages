@@ -43,7 +43,7 @@ Patch0:       hypermail.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  gdbm
 PreReq:       gdbm
