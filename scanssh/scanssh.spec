@@ -31,7 +31,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Security
 License:      BSD
-Version:      1.55
+Version:      1.6
 Release:      %{l_branch}.0
 
 #   list of sources
