@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog netdude = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/netdude/
-        regex     = netdude-(__VER__)\.tar\.gz
+        regex     = /netdude-(__VER__)\.tar\.gz
     }
 
 %prep
