@@ -1,0 +1,12 @@
+##
+##  radius.users -- Radiator User Configuration
+##
+
+bar     User-Password = "baz"
+        Service-Type = Framed-User,
+        Framed-Protocol = PPP,
+        Framed-IP-Netmask = 255.255.255.255,
+        Framed-Routing = None,
+        Framed-MTU = 1500,
+        Framed-Compression = Van-Jacobson-TCP-IP    
+

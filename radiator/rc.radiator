@@ -1,0 +1,62 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.radiator -- Run-Commands
+##
+
+%config
+    radiator_enable="$openpkg_rc_def"
+    radiator_args=""
+    radiator_log_prolog="true"
+    radiator_log_epilog="true"
+    radiator_log_numfiles="10"
+    radiator_log_minsize="1M"
+    radiator_log_complevel="9"
+
+%common
+    radiator_cfgfile="@l_prefix@/etc/radiator/radius.cfg"
+    radiator_pidfile="@l_prefix@/var/radiator/radius.pid"
+    radiator_logfile="@l_prefix@/var/radiator/radius.log"
+    radiator_signal () {
+        [ -f $radiator_pidfile ] && kill -$1 `cat $radiator_pidfile`
+    }
+
+%status -u @l_susr@ -o
+    radiator_usable="no"
+    radiator_active="no"
+    rcService radiator enable yes && \
+        radiator_signal 0 && radiator_active="yes"
+    echo "radiator_enable=\"$radiator_enable\""
+    echo "radiator_usable=\"$radiator_usable\""
+    echo "radiator_active=\"$radiator_active\""
+
+%start -p 100 -u @l_susr@
+    rcService radiator enable yes || exit 0
+    rcService radiator active yes && exit 0
+    touch ${radiator_logfile}
+    chmod 644 ${radiator_logfile}
+    chown @l_rusr@:@l_rgrp@ ${radiator_logfile}
+    @l_prefix@/bin/radiusd \
+        -config_file ${radiator_cfgfile} \
+        ${radiator_args}
+
+%stop -p 100 -u @l_susr@
+    rcService radiator enable yes || exit 0
+    rcService radiator active no  && exit 0
+    radiator_signal TERM
+    sleep 2
+    rm -f $radiator_pidfile >/dev/null 2>&1 || true
+
+%restart -p 100 -u @l_susr@
+    rcService radiator enable yes || exit 0
+    rcService radiator active no  && exit 0
+    rc radiator stop start
+
+%daily -u @l_susr@
+    rcService radiator enable yes || exit 0
+    shtool rotate -f \
+        -n ${radiator_log_numfiles} -s ${radiator_log_minsize} -d \
+        -z ${radiator_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+        -P "${radiator_log_prolog}" \
+        -E "${radiator_log_epilog} && rc radiator reload" \
+        ${radiator_logfile}
+
