@@ -53,35 +53,35 @@ opWarn () {
 #   Example: opPathAdd -e PATH /bin /sbin /usr/bin /usr/sbin /usr/ccs/bin
 #
 opPathAdd () {
-    _prepend=0
-    _exists=0
+    local prepend=0
+    local exists=0
     while [ $# -gt 0 ]; do
         case $1 in
-            -p ) _prepend=1; shift ;;
-            -e ) _exists=1;  shift ;;
+            -p ) prepend=1; shift ;;
+            -e ) exists=1;  shift ;;
             *  ) break ;;
         esac
     done
-    _var="$1"
+    local var="$1"
     shift
-    _edit_del=""
-    _edit_add=""
-    for _dir in "$@"; do
-        if [ ".${_exists}" = .1 ] && [ ! -d "${_dir}" ]; then
+    local edit_del=""
+    local edit_add=""
+    local dir
+    for dir in "$@"; do
+        if [ ".${exists}" = .1 ] && [ ! -d "${dir}" ]; then
             continue
         fi
-        _edit_del="${_edit_del} -e 's;^${_dir}\$;;' -e 's;^${_dir}:;;'"
-        _edit_del="${_edit_del} -e 's;:${_dir}:;:;' -e 's;:${_dir}\$;;'"
-        if [ ".${_prepend}" = .0 ]; then
-            _edit_add="${_edit_add} -e 's;\$;:${_dir};'"
+        edit_del="${edit_del} -e 's;^${dir}\$;;' -e 's;^${dir}:;;'"
+        edit_del="${edit_del} -e 's;:${dir}:;:;' -e 's;:${dir}\$;;'"
+        if [ ".${prepend}" = .0 ]; then
+            edit_add="${edit_add} -e 's;\$;:${dir};'"
         else
-            _edit_add="-e 's;^;${_dir}:;' ${_edit_add}"
+            edit_add="-e 's;^;${dir}:;' ${edit_add}"
         fi
     done
-    if [ ".${_edit_del}${_edit_add}" != . ]; then
-        eval "${_var}=\`echo \"\$${_var}\" | sed ${_edit_del} ${_edit_add}\`"
+    if [ ".${edit_del}${edit_add}" != . ]; then
+        eval "${var}=\`echo \"\$${var}\" | sed ${edit_del} ${edit_add}\`"
     fi
-    unset _prepend _exists _var _edit_del _edit_add _dir
 }
 
 #
@@ -91,15 +91,15 @@ opPathAdd () {
 #   Example: opPathDel PATH /bin /sbin /usr/bin /usr/sbin /usr/ccs/bin
 #
 opPathDel () {
-    _var="$1"
+    local var="$1"
     shift
-    _edit=""
-    for _dir in "$@"; do
-        _edit="${_edit} -e 's;^${_dir}\$;;' -e 's;^${_dir}:;;'"
-        _edit="${_edit} -e 's;:${_dir}:;:;' -e 's;:${_dir}\$;;'"
+    local edit=""
+    local dir
+    for dir in "$@"; do
+        edit="${edit} -e 's;^${dir}\$;;' -e 's;^${dir}:;;'"
+        edit="${edit} -e 's;:${dir}:;:;' -e 's;:${dir}\$;;'"
     done
-    eval "${_var}=\`echo \"\$${_var}\" | sed ${_edit}\`"
-    unset _var _edit _dir
+    eval "${var}=\`echo \"\$${var}\" | sed ${edit}\`"
 }
 
 #
@@ -109,25 +109,24 @@ opPathDel () {
 #   Example: if opVarIsYes foo; then ...
 #
 opVarIsYes () {
-    _var="${1}"
-    eval "_val=\"\$${_var}\""
-    case "${_val}" in
+    local var="${1}"
+    eval "local val=\"\$${var}\""
+    case "${val}" in
         [Yy][Ee][Ss] | [Tt][Rr][Uu][Ee] | [Oo][Nn] | 1 )
-            unset _var _val
             return 0
             ;;
         [Nn][Oo] | [Ff][Aa][Ll][Ss][Ee] | [Oo][Ff][Ff] | 0 )
-            unset _var _val
             return 1
             ;;
         *)
-            opWarn "variable \$${_var} is not set properly."
-            unset _var _val
+            opWarn "variable \$${var} is not set properly."
             return 1
             ;;
     esac
 }
 
+#
+#   FIXME: this function is now already deprecated!
 #
 #   check whether a service is enabled.
 #
@@ -135,7 +134,26 @@ opVarIsYes () {
 #   Example: if opServiceEnabled openssh; then ...
 #
 opServiceEnabled () {
-    opVarIsYes ${1}_enable
+    opVarIsYes "`echo ${1} | sed -e 's;-;_;g'`_enable"
+}
+
+#
+#   check for service status enable/active/usable.
+#
+#   Usage:   opService <pkg> <var> <val>
+#   Example: if opService openssh enable yes; then ...
+#
+opService () {
+    local pkg="`echo ${1} | sed -e 's;-;_;g'`"
+    local var="${pkg}_${2}"
+    local chk="${3}"
+    eval "local val=\$${var}"
+    if [ ".$val" = . ]; then
+        eval `rc ${1} status`
+        eval "local val=\$${var}"
+    fi
+    test ".$val" = ".$chk"
+    return $?
 }
 
 #
@@ -145,9 +163,9 @@ opServiceEnabled () {
 #   Example: opTmpDirGen openssh
 #
 opTmpDirGen () {
-    _tmpdir="@l_prefix@/RPM/TMP/${1}"
-    rm -rf ${_tmpdir} >/dev/null 2>&1 || true
-    (umask 077; mkdir ${_tmpdir} >/dev/null 2>&1 || true)
+    local tmpdir="@l_prefix@/RPM/TMP/${1}"
+    rm -rf ${tmpdir} >/dev/null 2>&1 || true
+    (umask 077; mkdir ${tmpdir} >/dev/null 2>&1 || true)
 }
 
 #
@@ -157,9 +175,9 @@ opTmpDirGen () {
 #   Example: opTmpDirFile openssh 0 tmpfile
 #
 opTmpDirFile () {
-    _tmpdir="@l_prefix@/RPM/TMP/${1}"
-    eval "${3}=\"${_tmpdir}/${2}\""
-    (umask 077; touch "${_tmpdir}/${2}" >/dev/null 2>&1 || true)
+    local tmpdir="@l_prefix@/RPM/TMP/${1}"
+    eval "${3}=\"${tmpdir}/${2}\""
+    (umask 077; touch "${tmpdir}/${2}" >/dev/null 2>&1 || true)
 }
 
 #
@@ -169,7 +187,7 @@ opTmpDirFile () {
 #   Example: opTmpDirDel openssh
 #
 opTmpDirDel () {
-    _tmpdir="@l_prefix@/RPM/TMP/${1}"
-    rm -rf ${_tmpdir} >/dev/null 2>&1 || true
+    local tmpdir="@l_prefix@/RPM/TMP/${1}"
+    rm -rf ${tmpdir} >/dev/null 2>&1 || true
 }
 

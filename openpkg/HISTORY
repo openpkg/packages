@@ -2,6 +2,7 @@
 2003
 ====
 
+20030717 rc.func: add opService, switch to Bash; rc: rewrite --eval to use Bash; rpmmacros: add l_tmp{dir,file}
 20030716 cleaned and enhanced "rc" again; added %{l_value} killer macro
 20030715 work-off "rc" again: add -o/--output options, better cleanup, global return code
 20030715 add to "rc" the -v/--verbose option again and provide terminal-detection

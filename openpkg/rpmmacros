@@ -197,6 +197,10 @@
 #   path to local build root
 %l_buildroot             %{_tmppath}/%{name}-%{version}-root
 
+#   path to local temporary location
+%l_tmpdir()              %{_tmppath}
+%l_tmpfile()             %{l_tmpdir}/%{name}-%{version}-%{release}-tmp%{?1:-%1}
+
 #   executable path for %post/%pre
 %_install_script_path    @l_prefix@/bin:@l_prefix@/sbin:/bin:/sbin:/usr/bin:/usr/sbin
 
