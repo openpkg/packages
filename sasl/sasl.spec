@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.18
-Release:      20040315
+Release:      20040518
 
 #   package options
 %option       with_fsl    yes
@@ -42,6 +42,7 @@ Release:      20040315
 %option       with_login  no
 %option       with_ldap   no
 %option       with_mysql  no
+%option       with_ntlm   no
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-sasl-%{version}.tar.gz
@@ -169,6 +170,11 @@ AutoReqProv:  no
         --with-mysql=%{l_prefix} \
 %else
         --without-mysql \
+%endif
+%if "%{with_ntlm}" == "yes"
+        --enable-ntlm \
+%else
+        --disable-ntlm \
 %endif
         --enable-shared \
         --enable-static \
