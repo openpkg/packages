@@ -79,7 +79,7 @@
 %define       V_kwiki_theme_tabnav          0.01
 %define       V_kwiki_theme_bluepole        1.00
 %define       V_kwiki_foreignlinkglyphs     0.01
-%define       V_kwiki_backlinks             0.07
+%define       V_kwiki_backlinks             0.08
 %define       V_kwiki_fetchrss              0.07
 %define       V_kwiki_cooluri               0.04
 %define       V_kwiki_datedannounce         0.01
@@ -99,7 +99,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050328
+Release:      20050330
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
