@@ -32,12 +32,13 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      0.9.16
-Release:      20031104
+Version:      0.10.0
+Release:      20031213
 
 #   package options
 %option       with_zlib    yes
 %option       with_adns    yes
+%option       with_pcre    yes
 %option       with_snmp    yes
 %option       with_openssl yes
 
@@ -48,8 +49,8 @@ Patch0:       ethereal.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030114, glib, gtk, libpcap, gcc, make, perl, sed
-PreReq:       OpenPKG, openpkg >= 20030114, glib, gtk, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20030114, glib2, gtk2, libpcap, gcc, make, perl, sed
+PreReq:       OpenPKG, openpkg >= 20030114, glib2, gtk2, libpcap
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
@@ -65,6 +66,10 @@ PreReq:       snmp
 %if "%{with_adns}" == "yes"
 BuildPreReq:  adns
 PreReq:       adns
+%endif
+%if "%{with_pcre}" == "yes"
+BuildPreReq:  pcre
+PreReq:       pcre
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -90,6 +95,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/ethereal \
         --with-plugins=%{l_prefix}/libexec/ethereal \
+        --enable-ethereal \
+        --enable-gtk2 \
         --with-glib-prefix=%{l_prefix} \
         --with-gtk-prefix=%{l_prefix} \
         --with-pcap=%{l_prefix} \
@@ -104,17 +111,22 @@ AutoReqProv:  no
         --without-ssl \
 %endif
 %if "%{with_snmp}" == "yes"
-        --with-ucdsnmp=%{l_prefix} \
+        --with-net-snmp=%{l_prefix} \
 %else
-        --without-ucdsnmp \
+        --without-net-snmp \
 %endif
 %if "%{with_adns}" == "yes"
         --with-adns=%{l_prefix} \
 %else
         --without-adns \
 %endif
+%if "%{with_pcre}" == "yes"
+        --with-pcre=%{l_prefix} \
+%else
+        --without-pcre \
+%endif
         --disable-ipv6
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
