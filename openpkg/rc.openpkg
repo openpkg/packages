@@ -9,6 +9,13 @@
     openpkg_enable="$openpkg_rc_def"
     openpkg_envprio="high"
 
+%status -o
+    openpkg_usable="unknown"
+    openpkg_active="unknown"
+    echo "openpkg_enable=\"$openpkg_enable\""
+    echo "openpkg_usable=\"$openpkg_usable\""
+    echo "openpkg_active=\"$openpkg_active\""
+
 %env -p0
     rcService openpkg enable yes || exit 0
 
@@ -49,11 +56,4 @@
 
     #   cleanup
     unset opt_prepend
-
-%status -u @l_susr@ -o
-    openpkg_usable="unknown"
-    openpkg_active="unknown"
-    echo "openpkg_enable=\"$openpkg_enable\""
-    echo "openpkg_usable=\"$openpkg_usable\""
-    echo "openpkg_active=\"$openpkg_active\""
 
