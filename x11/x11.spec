@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Meta
 License:      PD
-Version:      20020829
-Release:      20020829
+Version:      20030305
+Release:      20030305
 
 #   list of sources
 Source0:      rc.x11
@@ -61,7 +61,7 @@ Provides:     X11
     x11_incdir=""
     x11_libdir=""
 
-    #    search for binary directory
+    #   search for binary directory
     for bindir in \
         `echo $PATH | sed -e 's/:/ /g'` \
         /usr/openwin/bin \

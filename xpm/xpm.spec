@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      X11
 Version:      3.4k
-Release:      20030117
+Release:      20030305
 
 #   list of sources
 Source0:      http://koala.ilog.fr/ftp/pub/xpm/xpm-%{version}.tar.gz
@@ -72,7 +72,7 @@ AutoReqProv:  no
         lib/Imakefile
     PATH="$PATH:`%{l_prefix}/etc/rc --query x11_bindir`"
 
-    # xmkmf -a
+    #   xmkmf -a
     x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"

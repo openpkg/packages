@@ -39,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_datfiles}
-Release:      20030227
+Release:      20030305
 
 #   list of sources
 Source0:      ftp://ftp.nai.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
@@ -81,7 +81,6 @@ AutoReqProv:  no
     )
 
 %build
-    #   no-op
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -104,5 +103,5 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    #rm -rf $RPM_BUILD_ROOT
+    rm -rf $RPM_BUILD_ROOT
 
