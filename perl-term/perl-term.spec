@@ -33,6 +33,8 @@
 %define       V_term_ansiscreen    1.42
 %define       V_term_readline_gnu  1.15
 %define       V_term_readline_perl 1.0203
+%define       V_term_progressbar   2.06-r1
+%define       V_term_statusbar     1.18
 %define       V_io_tty             1.02
 %define       V_io_stty            .02
 
@@ -47,7 +49,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041129
+Release:      20041210
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
@@ -60,6 +62,8 @@ Source6:      http://www.cpan.org/modules/by-module/IO/IO-Tty-%{V_io_tty}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/IO/IO-Stty-%{V_io_stty}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/Term/Term-ReadLine-Perl-%{V_term_readline_perl}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/Term/Term-ReadLine-Gnu-%{V_term_readline_gnu}.tar.gz
+Source10:     http://www.cpan.org/modules/by-module/Term/Term-ProgressBar-%{V_term_progressbar}.tar.gz
+Source11:     http://www.cpan.org/modules/by-module/Term/Term-StatusBar-%{V_term_statusbar}.tar.gz
 Patch0:       perl-term.patch
 
 #   build information
@@ -82,6 +86,8 @@ AutoReqProv:  no
     - Term::VT102 (%{V_term_vt102})
     - Term::ReadLine::Gnu (%{V_term_readline_gnu})
     - Term::ReadLine::Perl (%{V_term_readline_perl})
+    - Term::ProgressBar (%{V_term_progressbar})
+    - Term::StatusBar (%{V_term_statusbar})
     - IO::Tty (%{V_io_tty})
     - IO::Pty
     - IO::Stty (%{V_io_stty})
@@ -137,6 +143,16 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Term/
         regex     = TermReadKey-(__VER__)\.tar\.gz
     }
+    prog perl-term:Term-ProgressBar = {
+        version   = %{V_term_progressbar}
+        url       = http://www.cpan.org/modules/by-module/Term/
+        regex     = Term-ProgressBar-(__VER__)\.tar\.gz
+    }
+    prog perl-term:Term-StatusBar = {
+        version   = %{V_term_statusbar}
+        url       = http://www.cpan.org/modules/by-module/Term/
+        regex     = Term-StatusBar-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -149,6 +165,8 @@ AutoReqProv:  no
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
+    %setup -q -T -D -a 10
+    %setup -q -T -D -a 11
     %patch -p0
 
 %build
@@ -166,6 +184,8 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE7}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE8}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
