@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.7b
-Release:      20030723
+Release:      20030806
 
 #   package options
 %option       with_zlib     no
@@ -42,6 +42,7 @@ Release:      20030723
 
 #   list of sources
 Source0:      ftp://ftp.openssl.org/source/openssl-%{version}.tar.gz
+Patch0:       openssl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;-m486;-march=i486;g' \
         -e 's;-DZLIB;%{l_cppflags} -DZLIB;' \
