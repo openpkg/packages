@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 1.3
+%define       V_minor 3
+
 #   package information
 Name:         kerberos
 Summary:      Kerberos Network Authentication System
@@ -33,14 +37,14 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      MIT
-Version:      1.3.1
-Release:      20040216
+Version:      %{V_major}.%{V_minor}
+Release:      20040410
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://www.crypto-publish.org/dist/mit-kerberos5/krb5-%{version}.tar.gz
+Source0:      http://web.mit.edu/kerberos/dist/krb5/%{V_major}/krb5-%{version}.tar
 Source1:      rc.kerberos
 Source2:      fsl.kerberos
 Source3:      krb5.conf
@@ -71,13 +75,15 @@ AutoReqProv:  no
 %track
     prog kerberos = {
         version   = %{version}
-        url       = http://www.crypto-publish.org/mit-kerberos5/index.html
-        regex     = krb5-(__VER__)\.tar\.gz
+        url       = http://web.mit.edu/kerberos/www/
+        regex     = krb5-(__VER__)
     }
 
 %prep
-    %setup -q -n krb5-%{version}
-    %patch -p1
+    %setup -q -T -c -n krb5-%{version}
+    %{l_tar} xf %{SOURCE krb5-%{version}.tar}
+    %{l_gzip} -d -c krb5-%{version}.tar.gz | (cd .. && %{l_tar} xf -) || exit $?
+    %patch -p0
     %{l_shtool} subst \
         -e 's;/etc/krb5.conf:@SYSCONFDIR/krb5.conf;@SYSCONFDIR/kerberos/krb5.conf;g' \
         -e 's;FILE:/etc/krb5.keytab;FILE:@SYSCONFDIR/kerberos/krb5.keytab;g' \
