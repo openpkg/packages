@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      GPL
 Version:      0.9.9
-Release:      20030124
+Release:      20030305
 
 #   package options
 %option       with_zlib    no
