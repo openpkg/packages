@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      gSOAP 1.1
 Version:      2.1.10
-Release:      20030616
+Release:      20030618
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gsoap2/gsoap-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/gsoap2/gsoap-%{version}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, flex, bison, autoconf
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
