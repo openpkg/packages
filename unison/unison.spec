@@ -33,12 +33,12 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      2.9.1
-Release:      20040207
+Version:      2.10.2
+Release:      20050129
 
 #   list of sources
-Source0:      http://www.cis.upenn.edu/~bcpierce/unison/download/stable/unison-%{version}/src.tar.gz
-Source1:      http://www.cis.upenn.edu/~bcpierce/unison/manual-beta.html
+Source0:      http://www.cis.upenn.edu/~bcpierce/unison/download/beta-test/unison-%{version}/unison-%{version}.tar.gz
+Source1:      http://www.cis.upenn.edu/~bcpierce/unison/download/beta-test/unison-%{version}/unison-%{version}-manual.html
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog unison = {
         version   = %{version}
-        url       = http://www.cis.upenn.edu/~bcpierce/unison/download/stable/
+        url       = http://www.cis.upenn.edu/~bcpierce/unison/download/beta-test/
         regex     = unison-(\d+\.\d+\.\d+)
     }
 
@@ -77,8 +77,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -s -m 755 \
         unison $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        %{SOURCE manual-beta.html} \
-        $RPM_BUILD_ROOT%{l_prefix}/share/unison/unison.html
+        %{SOURCE1} $RPM_BUILD_ROOT%{l_prefix}/share/unison/unison.html
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
