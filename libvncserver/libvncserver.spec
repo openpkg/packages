@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        X11
 License:      GPL
-Version:      0.7
-Release:      20050107
+Version:      0.7.1
+Release:      20050309
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libvncserver/LibVNCServer-%{version}.tar.gz
