@@ -74,6 +74,8 @@ AutoReqProv:  no
         Makefile.global.in
     %{l_shtool} subst \
         -e "s;^\\(pathbin:.*\\)@prefix@.*;\\1@prefix@/libexec/inn;" \
+        -e "s;^#bindaddress:.*;bindaddress:            127.0.0.1;" \
+        -e "s;^#sourceaddress:.*;sourceaddress:          127.0.0.1;" \
         samples/inn.conf.in
     %{l_shtool} subst \
         -e 's;\(ExtUtils::Embed.*ldopts.*tail -1\);\1 | sed -e "s/ -lc/ /";' \
@@ -264,6 +266,6 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} inn stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/inn/inn.log* >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/inn/log/ >/dev/null 2>&1 || true
     exit 0
 
