@@ -39,7 +39,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20050301
+Release:      20050302
 
 #   package options
 %option       with_cvs2svn  no
@@ -114,7 +114,8 @@ AutoReqProv:  no
         --with-zlib \
         --enable-static \
         --disable-nls \
-        --disable-shared
+        --disable-shared \
+        --without-apxs
 
     #   build package
     %{l_make} %{l_mflags}
