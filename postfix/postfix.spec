@@ -56,8 +56,8 @@ Source2:      http://jimsun.linxnet.com/downloads/pflogsumm-%{V_pflogsumm}.tar.g
 Source3:      etc.tar
 Source4:      fsl.postfix
 Source5:      rc.postfix
-Patch0:       pflogsumm.patch
-Patch1:       postfix.patch
+Patch0:       postfix.patch
+Patch1:       postfix.patch.pfls
 Patch2:       ftp://victor.teaser.fr/pub/lwa/postfix/postfix-%{V_whoson}-whoson.patch
 
 #   build information
@@ -120,17 +120,18 @@ Conflicts:    sendmail, ssmtp, exim
     %setup2 -q -T -D -a 2
     %setup3 -q -T -D -a 3
 
-    #   apply external TLS patches
+    #   apply SSL/TLS patch
 %if "%{with_tls}" == "yes"
     %{l_patch} -p1 <pfixtls-%{V_tls}/pfixtls.diff
 %endif
 
+    #   apply OpenLDAP API patch
+    %patch0 -p0
+
     #   apply pflogsumm patch
-    ( cd pflogsumm-%{V_pflogsumm}; %{l_patch} -p0 <%{PATCH pflogsumm.patch} )
+    (cd pflogsumm-%{V_pflogsumm} && %{l_patch} -p0 <%{PATCH1})
 
-    #   drop deprecated openldap API
-    %patch1 -p0
-
+    #   apply WHOSON patch
 %if "%{with_whoson}" == "yes"
     %patch2 -p0
 %endif

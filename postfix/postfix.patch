@@ -1,3 +1,5 @@
+This patch drops the deprecated OpenLDAP API. 
+
 --- src/util/dict_ldap.c.dist	Wed Apr  2 17:31:29 2003
 +++ src/util/dict_ldap.c	Wed Apr  2 17:37:22 2003
 @@ -400,20 +400,6 @@
