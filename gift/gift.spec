@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.11.6
-Release:      20040520
+Release:      20040521
 
 #   package options
 %option       with_imagemagick  yes
@@ -42,6 +42,7 @@ Release:      20040520
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gift/gift-%{version}.tar.bz2
+Patch0:       gift.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,6 +78,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
