@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Security
 License:      BSD
-Version:      1.6
+Version:      1.6b
 Release:      20011201
 
 #   list of sources
