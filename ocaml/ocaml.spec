@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      LGPL+QPL
 Version:      3.06
-Release:      20030528
+Release:      20030723
 
 #   list of sources
 Source0:      http://caml.inria.fr/distrib/ocaml-%{version}/ocaml-%{version}.tar.gz
@@ -78,6 +78,11 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/*.opt \
           $RPM_BUILD_ROOT%{l_prefix}/bin/ocamlyacc \
           $RPM_BUILD_ROOT%{l_prefix}/bin/ocamlrun
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
+      for opt in *.opt; do
+          mv $opt `echo $opt | sed -e 's;\.opt$;;'` || exit $?
+      done
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
