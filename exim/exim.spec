@@ -23,8 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: mlelstv -- problems with config and permissions
-
 #   package information
 Name:         exim
 Summary:      Exim Mail Transfer Agent
@@ -32,20 +30,24 @@ URL:          http://www.exim.org/
 Vendor:       Philip Hazel
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      4.34
-Release:      20040510
+Release:      20040624
 
 #   package options
-%option       with_fsl  yes
+%option       with_auth_cram_md5  no
+%option       with_auth_plaintext no
+%option       with_ipv6           no
+%option       with_ssl            no
+%option       with_wrap           no
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/exim-%{version}.tar.bz2
-Source1:      exim-man.tar.gz
-Source2:      rc.exim
-Source3:      fsl.exim
+Source1:      rc.exim
+Source2:      exim.conf
+Source3:      aliases
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,9 +56,13 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gzip
 PreReq:       OpenPKG, openpkg >= 20040130, perl, gzip
 BuildPreReq:  openssl, db >= 4.1.24, libiconv
 PreReq:       openssl, db >= 4.1.24, libiconv
-%if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.3.0
-PreReq:       fsl >= 1.3.0
+%if "%{with_ssl}" == "yes"
+BuildPreReq:  openssl
+PreReq:       openssl
+%endif
+%if "%{with_wrap}" == "yes"
+BuildPreReq:  tcpwrappers
+PreReq:       tcpwrappers
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -82,94 +88,132 @@ Conflicts:    postfix, sendmail, ssmtp
 
 %prep
     %setup -q
-    %{l_gzip} -d -c %{SOURCE exim-man.tar.gz} | %{l_tar} xvf -
+    %{l_shtool} subst \
+        -e 's;STRING_UNKNOWN;"unknown";g' \
+        src/smtp_in.c
+    %{l_shtool} subst \
+        -e 's;\(if \[ $name = exim${EXE}\)\( \]\; then\);\1 -a ".$DESTDIR" = . \2;' \
+        scripts/exim_install
 
 %build
-    cp src/EDITME Local/Makefile
-    ( echo 'CC=%{l_cc}'
+    #   create local compile-time configuration
+    ( cat src/EDITME
+      echo 'CC=%{l_cc}'
+      echo 'INCLUDE=%{l_cppflags}'
       echo 'CFLAGS=%{l_cflags -O}'
-      echo 'LDFLAGS=%{l_fsl_ldflags}'
-      echo 'LIBS+=%{l_ldflags} %{l_fsl_libs} -liconv'
-      echo 'EXIM_UID=%{l_muid}'
-      echo 'EXIM_GID=%{l_mgid}'
-      echo 'EXIM_USER=%{l_nusr}'
-      echo 'EXIM_GROUP=%{l_ngrp}'
+      echo 'LDFLAGS=%{l_ldflags}'
+
+      #   user/group settings
+      echo 'EXIM_USER=%{l_rusr}'
+      echo 'EXIM_GROUP=%{l_rgrp}'
+      echo 'FIXED_NEVER_USERS=%{l_susr}'
+
+      #   directory layout
+      echo 'BIN_DIRECTORY=%{l_prefix}/sbin'
+      echo 'CONFIGURE_FILE=%{l_prefix}/etc/exim/exim.conf'
+      echo 'SYSTEM_ALIASES_FILE=%{l_prefix}/etc/exim/aliases'
       echo 'LOG_FILE_PATH=%{l_prefix}/var/exim/log/%s.log'
-      echo 'PID_FILE_PATH=%{l_prefix}/var/exim/run/%s.pid'
+      echo 'PID_FILE_PATH=%{l_prefix}/var/exim/run/exim.pid'
       echo 'SPOOL_DIRECTORY=%{l_prefix}/var/exim/spool'
-      echo 'INFO_DIRECTORY=%{l_prefix}/info'
+
+      #   helper applications
+      echo 'PERL_COMMAND=%{l_prefix}/bin/perl'
+      echo 'COMPRESS_COMMAND=%{l_prefix}/bin/gzip'
+      echo 'ZCAT_COMMAND=%{l_prefix}/bin/zcat'
+
+      #   don't build exim monitor
+      echo 'EXIM_MONITOR='
+
+      #   character code conversions used by $header_xxx expansion and
+      #   Sieve filter
+      echo 'HAVE_ICONV=YES'
+      echo 'HEADERS_CHARSET=ISO-8859-1'
+      echo 'LIBS+=-liconv'
+      echo 'EXTRALIBS_EXIM+=%{l_ldflags} -liconv'
+
+      #   use Berkeley DB in native mode as DBM library
+      echo 'USE_DB=yes'
+      echo 'DBMLIB=%{l_ldflags} -ldb'
+
+      #   LMTP support
+      echo 'TRANSPORT_LMTP=yes'
+
+      #   move frozen mails out of the main spool directory
       echo 'SUPPORT_MOVE_FROZEN_MESSAGES=yes'
+
+      #   AUTH extensions of the SMTP as defined by RFC 2554
+%if "%{with_auth_cram_md5}" == "yes"
+      echo 'AUTH_CRAM_MD5=yes'
+%endif
+%if "%{with_auth_plaintext}" == "yes"
+      echo 'AUTH_PLAINTEXT=yes'
+%endif
+
+      #   IPv6 support
+%if "%{with_ipv6}" == "yes"
+      echo 'HAVE_IPV6=YES'
+%endif
+
+      #   support for Transport layer security using SSL
+%if "%{with_ssl}" == "yes"
       echo 'SUPPORT_TLS=yes'
       echo 'TLS_INCLUDE=%{l_cppflags}'
       echo 'TLS_LIBS=%{l_ldflags} -lssl -lcrypto'
-      echo 'TRANSPORT_LMTP=yes'
-      echo 'INCLUDE=%{l_cppflags}'
-      echo 'DBMLIB=%{l_ldflags} -ldb'
-      echo 'USE_DB=yes'
-      echo 'PERL_COMMAND=%{l_prefix}/bin/perl'
-      echo 'CHOWN_COMMAND=true'
-      echo 'NO_SYMLINK=yes'
-    ) >>Local/Makefile
-    %{l_shtool} subst \
-        -e 's;^\(BIN_DIRECTORY=\).*;\1%{l_prefix}/bin;' \
-        -e 's;^\(COMPRESS_COMMAND=\).*;\1%{l_prefix}/bin/gzip;' \
-        -e 's;^\(ZCAT_COMMAND=\).*;\1%{l_prefix}/bin/zcat;' \
-        -e 's;^\(CONFIGURE_FILE=\).*;\1%{l_prefix}/etc/exim/exim.conf;' \
-        -e 's;^\(EXIM_MONITOR=.*\);#\1;' \
-        Local/Makefile
-    %{l_shtool} subst \
-        -e 's;^\(CHOWN_COMMAND=\).*;\1true;' \
-        OS/Makefile-`uname`
+%endif
 
-    make="%{l_make}"
-    mflags="%{l_mflags}"
+      #   TCP wrapper support
+%if "%{with_wrap}" == "yes"
+      echo 'USE_TCP_WRAPPERS=yes'
+      echo "EXTRALIBS_EXIM+=%{l_ldflags} -lwrap"
+%endif
+    ) >Local/Makefile
+
     case "%{l_platform -t}" in
-        *-freebsd* ) make="make"; mflags=""; PATH="/usr/bin:$PATH" ;;
+        *-freebsd* )
+            %{l_shtool} subst \
+                -e 's;^\.if \([^ ]*\) == \([^ ]*\) *$;ifeq (\1,\2);' \
+                -e 's;^\.endif.*$;endif;' \
+                OS/Makefile-FreeBSD
+                ;;
     esac
-    $make $mflags makefile
-    $make $mflags
+
+    %{l_make} %{l_mflags} makefile
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
 
+    #   create directories
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/exim \
-        $RPM_BUILD_ROOT%{l_prefix}/var/exim \
-        $RPM_BUILD_ROOT%{l_prefix}/var/exim/run \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/var/exim/log \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man8
+        $RPM_BUILD_ROOT%{l_prefix}/var/exim/run
 
+    #   install default configuration which must be done before the
+    #   installation of exim
+    %{l_shtool} install -c -m 640 %{l_value -s -a} \
+        %{SOURCE exim.conf} \
+        %{SOURCE aliases} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/exim/
+
+    #   install exim
+    %{l_make} install DESTDIR="$RPM_BUILD_ROOT" INSTALL_ARG="-no_chown"
+
+    #   install man pages
     %{l_shtool} install -c -m 644 \
-        exim-man/*.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+        doc/exim.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
 
-    INST_CHOWN=true; export INST_CHOWN
-    INST_BIN_DIRECTORY=$RPM_BUILD_ROOT%{l_prefix}/bin; export INST_BIN_DIRECTORY
-    INST_CONFIGURE_FILE=$RPM_BUILD_ROOT%{l_prefix}/etc/exim/exim.conf; export INST_CONFIGURE_FILE
-    INST_INFO_DIRECTORY=$RPM_BUILD_ROOT%{l_prefix}/info; export INST_INFO_DIRECTORY
-    make="%{l_make}"
-    mflags="%{l_mflags}"
-    case "%{l_platform -t}" in
-        *-freebsd* ) make="make"; mflags=""; PATH="/usr/bin:$PATH" ;;
-    esac
-    $make $mflags install
-
-    mv $RPM_BUILD_ROOT%{l_prefix}/bin/exim-%{version}* \
-       $RPM_BUILD_ROOT%{l_prefix}/bin/exim
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/sbin
-      ln -s ../bin/exim sendmail
-      ln -s ../bin/exim mailq
-      ln -s ../bin/exim rmail
-    ) || exit $?
-
-    ( echo "#!/bin/sh"
-      echo "%{l_prefix}/sbin/sendmail -bi"
-    ) >$RPM_BUILD_ROOT%{l_prefix}/sbin/newaliases
-    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/sbin/newaliases
+    #   provide backward compatibility
+    for i in mailq newaliases rmail rsmtp runq sendmail; do
+        ln -s exim   $RPM_BUILD_ROOT%{l_prefix}/sbin/$i
+        ln -s exim.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.8
+    done
+    for i in mailq newaliases rmail; do
+        ln -s ../sbin/exim $RPM_BUILD_ROOT%{l_prefix}/bin/$i
+    done
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -177,18 +221,19 @@ Conflicts:    postfix, sendmail, ssmtp
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.exim} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   install OSSP fsl configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE fsl.exim} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+    #   strip installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/exicyclog
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
-        '%config %{l_prefix}/etc/fsl/fsl.exim' \
-         '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/exim'
+        '%dir    %attr(0750,%{l_susr},%{l_rgrp}) %{l_prefix}/etc/exim' \
+        '%config %attr(0640,%{l_susr},%{l_rgrp}) %{l_prefix}/etc/exim/*' \
+        '        %attr(4711,%{l_susr},%{l_sgrp}) %{l_prefix}/sbin/exim' \
+        '%dir    %attr(0755,%{l_susr},%{l_sgrp}) %{l_prefix}/var/exim' \
+        '%dir    %attr(0770,%{l_susr},%{l_rgrp}) %{l_prefix}/var/exim/log' \
+        '%dir    %attr(0755,%{l_susr},%{l_sgrp}) %{l_prefix}/var/exim/run'
 
 %files -f files
 

@@ -1,0 +1,15 @@
+##
+##  @l_prefix@/etc/exim/aliases -- local mailbox aliases
+##
+
+#   standard mail targets
+nobody:                /dev/null
+MAILER-DAEMON:         postmaster
+
+#   standard mail persons
+hostmaster:            root
+postmaster:            root
+
+#   save unprivileged user storage of careless admins
+root:                  /dev/null
+

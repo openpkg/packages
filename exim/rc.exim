@@ -27,8 +27,9 @@
     }
 
 %status -u @l_susr@ -o
-    exim_usable="unknown"
+    exim_usable="no"
     exim_active="no"
+    @l_prefix@/sbin/exim -bV >/dev/null 2>&1 && exim_usable="yes"
     rcService exim enable yes && \
         exim_signal 0 && exim_active="yes"
     echo "exim_enable=\"$exim_enable\""
@@ -38,7 +39,7 @@
 %start -u @l_susr@
     rcService exim enable yes || exit 0
     rcService exim active yes && exit 0
-    @l_prefix@/bin/exim ${exim_flags}
+    @l_prefix@/sbin/exim ${exim_flags}
 
 %stop -u @l_susr@
     rcService exim enable yes || exit 0
@@ -50,7 +51,7 @@
     rcService exim active no && exit 0
     exim_signal TERM
     sleep 1
-    @l_prefix@/bin/exim ${exim_flags}
+    @l_prefix@/sbin/exim ${exim_flags}
 
 %reload -u @l_susr@
     rcService exim enable yes || exit 0
@@ -63,8 +64,8 @@
     #   rotate logfile
     shtool rotate -f \
         -n ${exim_log_numfiles} -s ${exim_log_minsize} -d \
-        -z ${exim_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${exim_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 640 \
         -P "${exim_log_prolog}" \
         -E "${exim_log_epilog}" \
-        @l_prefix@/var/exim/exim.log
+        @l_prefix@/var/exim/log/{main,panic,reject}.log
 
