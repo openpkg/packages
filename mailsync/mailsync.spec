@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.5
-Release:      20030324
+Release:      20030618
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mailsync/mailsync_%{version}.orig.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://osdn.dl.sourceforge.net/mailsync/mailsync_%{version}.orig.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, imap
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
+BuildPreReq:  imap, openssl
 PreReq:       OpenPKG, openpkg >= 20020206
+PreReq:       imap, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,19 +58,26 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-
-%build
     %{l_shtool} subst \
         -e 's;CCLIENT_LIBS="";CCLIENT_LIBS="%{l_prefix}/lib/libimap.a";' \
+        -e 's;/include/c-client;/include/imap;' \
         configure
+    %{l_shtool} subst \
+        -e '75s;^;#include <assert.h>;' \
+        src/mailsync.cc
+
+%build
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags imap}" \
+    CXXFLAGS="%{l_cxxflags -O} -fno-operator-names" \
+    CPPFLAGS="%{l_cppflags imap openssl}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lcrypt" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-openssl=%{l_prefix} \
-        --with-c-client=%{l_prefix}/include/imap
+        --with-c-client=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
 %install
