@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      1.3.8
-Release:      20040203
+Version:      1.3.9
+Release:      20040204
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gqview/gqview-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 
 %track
     prog gqview = {
-        version   = 1.3.8
+        version   = %{version}
         url       = http://gqview.sourceforge.net/view-down.html
         regex     = gqview-(__VER__)\.tar\.gz
     }
