@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      4.0.5
-Release:      20050206
+Release:      20050314
 
 #   package options
 %option       with_fsl  yes
@@ -110,8 +110,6 @@ Conflicts:    teapop
 %else
         --with-log-facility=LOG_MAIL \
 %endif
-        --enable-auth-file=%{l_prefix}/etc/qpopper/users.allow \
-        --enable-nonauth-file=%{l_prefix}/etc/qpopper/users.deny \
         --with-openssl=%{l_prefix} \
         --disable-nls
     %{l_shtool} subst \
