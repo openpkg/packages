@@ -224,3 +224,13 @@
  }                     
  
 -#endif /* !i386 */
+--- missing/md5.c.dist	2003-08-11 18:01:03.000000000 +0200
++++ missing/md5.c	2003-08-11 18:01:15.000000000 +0200
+@@ -15,6 +15,7 @@
+  * will fill a supplied 16-byte array with the digest.
+  */
+ 
++#include "../../config.h"
+ #include "config.h"
+ 
+ #include <sys/types.h>

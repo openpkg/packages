@@ -49,7 +49,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD-style
 Version:      %{V_dsniff}
-Release:      20030723
+Release:      20030813
 
 #   list of sources
 Source0:      http://www.monkey.org/~dugsong/dsniff/dsniff-%{V_dsniff}.tar.gz
