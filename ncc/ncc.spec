@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
-Version:      1.5
-Release:      20030426
+Version:      1.6
+Release:      20030517
 
 #   list of sources
 Source0:      http://students.ceid.upatras.gr/~sxanth/ncc/ncc-%{version}.tar.gz
@@ -55,6 +55,8 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    rm -f ncc
+    touch *
     %{l_shtool} subst \
         -e 's;/usr/include/nognu;%{l_prefix}/share/ncc/nognu;' \
         config.h
