@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20021122
-%define       R_openpkg 20021122
+%define       V_openpkg 20021127
+%define       R_openpkg 20021127
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -352,9 +352,16 @@ Provides:     OpenPKG
 
     #   build GNU bash tool
     ( cd bash-%{V_bash}
-      ( echo "ac_cv_header_wchar_h=no"
+      ( #   force disabled wide-character support
+        echo "ac_cv_header_wchar_h=no"
         echo "ac_cv_header_wctype_h=no"
         echo "ac_cv_func_mbsrtowcs=no"
+        #   force disabled internationalization support
+        echo "ac_cv_header_libintl_h=no"
+        echo "ac_cv_func_gettext=no"
+        echo "ac_cv_func_textdomain=no"
+        echo "ac_cv_func_bindtextdomain=no"
+        echo "ac_cv_lib_intl_bindtextdomain=no"
       ) >config.cache
       CC="${l_cc}"
       ./configure \
