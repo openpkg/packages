@@ -25,9 +25,9 @@
 %define       V_release 1.3
 
 %if "%{V_release}" == "1.3"
-%define       V_sunjava 1_3_1_01
-%define       V_filesys 1.3.1_01
-%define       V_openpkg 1.3.1.01
+%define       V_sunjava 1_3_1_02
+%define       V_filesys 1.3.1_02
+%define       V_openpkg 1.3.1.02
 %endif
 
 #   package information
@@ -40,7 +40,7 @@ Distribution: OpenPKG [EXP]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20011220
+Release:      20011227
 
 #   list of sources
 Source0:      j2sdk-%{V_sunjava}-linux-i386.bin
