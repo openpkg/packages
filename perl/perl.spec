@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Language
 License:      GPL/Artistic
 Version:      5.8.6
-Release:      20050111
+Release:      20050205
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz

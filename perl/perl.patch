@@ -223,6 +223,8 @@ Index: hints/dec_osf.sh
  		  # keep the module symbols with the modules.
                    lddlflags="$lddlflags -msym -std"
 
+-----------------------------------------------------------------------------
+
 http://cve.mitre.org/cgi-bin/cvename.cgi?name=CAN-2004-0452
     Race condition in the rmtree function in the File::Path module in
     Perl 5.6.1 and 5.8.4 sets read/write permissions for the world,
@@ -266,6 +268,8 @@ dirs were revoked from others, not made available.
  	      or carp "Can't make file $root writeable: $!"
  		if $force_writeable;
  	    print "unlink $root\n" if $verbose;
+
+-----------------------------------------------------------------------------
 
 http://cve.mitre.org/cgi-bin/cvename.cgi?name=CAN-2004-0976
     Multiple scripts in the perl package in Trustix Secure Linux 1.5
@@ -331,3 +335,33 @@ http://cve.mitre.org/cgi-bin/cvename.cgi?name=CAN-2004-0976
              # Rendezvous and get the filehandles.
              my $term_rv = new Term::Rendezvous $rv;
 
+-----------------------------------------------------------------------------
+
+Security Fixes:
+- PERLIO_DEBUG local root exploit:
+  http://cve.mitre.org/cgi-bin/cvename.cgi?name=CAN-2005-0155
+- PERLIO_DEBUG buffer overflow:
+  http://cve.mitre.org/cgi-bin/cvename.cgi?name=CAN-2005-0156
+
+Index: perlio.c
+--- perlio.c.orig	Fri Sep 10 08:06:52 2004
++++ perlio.c	Tue Feb  1 22:06:52 2005
+@@ -454,7 +454,7 @@ PerlIO_debug(const char *fmt, ...)
+     va_list ap;
+     dSYS;
+     va_start(ap, fmt);
+-    if (!dbg) {
++    if (!dbg && !PL_tainting && PL_uid == PL_euid && PL_gid == PL_egid) {
+ 	char *s = PerlEnv_getenv("PERLIO_DEBUG");
+ 	if (s && *s)
+ 	    dbg = PerlLIO_open3(s, O_WRONLY | O_CREAT | O_APPEND, 0666);
+@@ -471,7 +471,7 @@ PerlIO_debug(const char *fmt, ...)
+ 	s = CopFILE(PL_curcop);
+ 	if (!s)
+ 	    s = "(none)";
+-	sprintf(buffer, "%s:%" IVdf " ", s, (IV) CopLINE(PL_curcop));
++	sprintf(buffer, "%.40s:%" IVdf " ", s, (IV) CopLINE(PL_curcop));
+ 	len = strlen(buffer);
+ 	vsprintf(buffer+len, fmt, ap);
+ 	PerlLIO_write(dbg, buffer, strlen(buffer));
+ 
