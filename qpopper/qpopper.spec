@@ -111,8 +111,9 @@ Provides:     POP
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/qpopper \
         $RPM_BUILD_ROOT%{l_prefix}/etc/qpopper \
-        $RPM_BUILD_ROOT%{l_prefix}/var/qpopper
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
 
     #   install qpopper
     ( cd qpopper%{version}
@@ -134,8 +135,12 @@ Provides:     POP
         -e 's;@l_musr@;%{l_musr};g' \
         -e 's;@l_mgrp@;%{l_mgrp};g' \
         %{SOURCE rc.qpopper} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE fsl.qpopper} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+        '%config %{l_prefix}/etc/fsl/fsl.qpopper' \
+        '%not %dir %{l_prefix}/etc/fsl'
 
 %files -f files
 
