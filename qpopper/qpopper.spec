@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
-Version:      4.0.4
-Release:      20030226
+Version:      4.0.5
+Release:      20030313
 
 #   package options
 %option       with_pam  no
