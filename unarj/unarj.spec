@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Archiver
 License:      Open Source
 Version:      %{V_base}
-Release:      20040207
+Release:      20040220
 
 #   list of sources
 Source0:      http://http.us.debian.org/debian/pool/non-free/u/unarj/unarj_%{V_base}.orig.tar.gz
@@ -48,7 +48,7 @@ Patch1:       unarj.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
