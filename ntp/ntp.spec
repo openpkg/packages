@@ -30,7 +30,7 @@ URL:          http://www.ntp.org/
 Vendor:       David L. Mills
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        Net
+Group:        Network
 License:      BSD-style
 Version:      4.1.1a
 Release:      20020630

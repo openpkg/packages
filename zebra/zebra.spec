@@ -30,7 +30,7 @@ URL:          http://www.zebra.org/
 Vendor:       Kunihiro Ishiguro
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        Net
+Group:        Network
 License:      GPL
 Version:      0.93a
 Release:      20020709

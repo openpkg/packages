@@ -30,7 +30,7 @@ URL:          http://www.delegate.org/
 Vendor:       Yutaka Sato
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        Net
+Group:        Network
 License:      GPL
 Version:      7.9.10
 Release:      20020721

@@ -29,7 +29,7 @@ URL:          http://www.routemeister.net/projects/sipcalc/
 Vendor:       Simon Ekstrand
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        Net
+Group:        Network
 License:      GPL
 Version:      1.1.1
 Release:      20020525

@@ -30,7 +30,7 @@ URL:          http://www.atstake.com/research/tools/#network_utilities
 Vendor:       @stake Research
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        Net
+Group:        Network
 License:      no restrictions
 Version:      1.10
 Release:      20020405

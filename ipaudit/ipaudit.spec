@@ -30,7 +30,7 @@ URL:          http://ipaudit.sourceforge.net/
 Vendor:       Jonathan Rifkin
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BRK]
-Group:        Net
+Group:        Network
 License:      GPL
 Version:      0.95
 Release:      20020424

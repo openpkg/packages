@@ -30,7 +30,7 @@ URL:          http://www.tcpdump.org/
 Vendor:       The Tcpdump Group
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        Net
+Group:        Network
 License:      GPL
 Version:      0.7.1
 Release:      20020222

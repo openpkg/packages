@@ -33,7 +33,7 @@ URL:          http://www.insecure.org/nmap/
 Vendor:       Fyodor
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        Net
+Group:        Network
 License:      GPL
 Version:      %{V_here}
 Release:      20020801

@@ -30,7 +30,7 @@ URL:          http://www.laffeycomputer.com/whatmask.html
 Vendor:       Joe Laffey
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        Net
+Group:        Network
 License:      GPL
 Version:      1.1
 Release:      20020206

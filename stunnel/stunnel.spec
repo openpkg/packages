@@ -30,7 +30,7 @@ URL:          http://www.stunnel.org/
 Vendor:       Michal Trojnara
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        Net
+Group:        Network
 License:      GPL
 Version:      3.22
 Release:      20020206

@@ -30,7 +30,7 @@ URL:          http://www.net-snmp.org/
 Vendor:       University of California Davis
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        Net
+Group:        Network
 License:      BSD
 Version:      5.0.3
 Release:      20020804

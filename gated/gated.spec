@@ -34,7 +34,7 @@ URL:          http://www.gated.org/
 Vendor:       Merit GateD Consortium
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        Net
+Group:        Network
 License:      GPL
 Version:      %{V_here}
 Release:      20020529

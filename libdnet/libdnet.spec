@@ -30,7 +30,7 @@ URL:          http://libdnet.sourceforge.net/
 Vendor:       Dug Song
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
-Group:        Net
+Group:        Network
 License:      MIT-style
 Version:      1.4
 Release:      20020624
