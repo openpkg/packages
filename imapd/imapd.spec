@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      2.1.12
-Release:      20030417
+Release:      20030428
 
 #   package options
 %option       with_vhost_hack  no
@@ -210,7 +210,7 @@ Provides:     IMAP
         '%dir %attr(0750,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/imapd' \
         '%dir %attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/imapd/*' \
         '%dir %attr(0770,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/imapd/*/*' \
-        '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/imapd/socket'
+        '%dir %attr(0770,%{l_musr},%{l_rgrp}) %{l_prefix}/var/imapd/socket'
 
 %files -f files
 
