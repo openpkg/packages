@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      2.8.13
-Release:      20040603
+Release:      20040604
 
 #   package options
 %option       with_utf8            no
