@@ -33,10 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      LGPL
 Version:      2.5.7
-Release:      20030308
+Release:      20030702
 
 #   list of sources
 Source0:      ftp://mcrypt.hellug.gr/pub/crypto/mcrypt/libmcrypt/libmcrypt-%{version}.tar.gz
+Patch0:       libmcrypt.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,8 +58,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
+    touch lib/mcrypt_symb.c
 
 %build
+    ACLOCAL=true \
+    AUTOCONF=true \
+    AUTOMAKE=true \
+    AUTOHEADER=true \
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_ldflags}" \

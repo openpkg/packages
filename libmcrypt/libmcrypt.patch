@@ -1,0 +1,17 @@
+# http://lists.hellug.gr/pipermail/mcrypt-dev/2003/000407.html
+*** configure.in.old    Fri Jun 20 15:46:01 2003
+--- configure.in        Fri Jun 20 15:46:08 2003
+***************
+*** 154,158 ****
+
+  EXTRA_OBJECTS=""
+! ALG=`echo -n $opt_include_algos|sed "s/,/ /g"|sed "s/\n/ /g"`
+  for i in $ALG
+  do \
+--- 154,158 ----
+
+  EXTRA_OBJECTS=""
+! ALG=`echo $opt_include_algos|sed "s/,/ /g"|sed "s/\n/ /g"`
+  for i in $ALG
+  do \
+
