@@ -2,6 +2,7 @@
 2003
 ====
 
+20030729 rc: fixed processing of $openpkg_rc_def (requires pre-inclusion of rc.conf)
 20030729 fixed nasty filedescriptor leakage in RPM on script execution
 20030728 upgraded to cURL 7.10.6
 20030728 rc: stop processing 'start' and 'restart' scripts if .rpmsave files exists

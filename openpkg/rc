@@ -149,15 +149,18 @@ allfile="$tmpdir/rc.all"
 
 #   handle --query option
 if [ ".$query" = .1 ]; then
-    #   suck in %config sections of all scripts for default values
-    scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;"`
+    #   suck in all %config sections of all scripts
+    #   (rc.openpkg is special: has to be first and requires pre-inclusion of rc.conf)
     touch $tmpfile
+    sed <$rcdir/rc.openpkg >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
+    echo ". $rcconf" >>$tmpfile
+    scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;" | egrep -v '^openpkg$'`
     for s_name in $scripts; do
         sed <$rcdir/rc.$s_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
     done
     . $tmpfile
 
-    #   apply override values
+    #   apply override values to get effective values
     . $rcconf
 
     #   display variable value
@@ -171,9 +174,12 @@ fi
 
 #   handle --config option
 if [ ".$config" = .1 ]; then
-    #   suck in %config sections of all scripts for default values
-    scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;"`
+    #   suck in all %config sections of all scripts
+    #   (rc.openpkg is special: has to be first and requires pre-inclusion of rc.conf)
     touch $tmpfile
+    sed <$rcdir/rc.openpkg >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
+    echo ". $rcconf" >>$tmpfile
+    scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;" | egrep -v '^openpkg$'`
     for s_name in $scripts; do
         sed <$rcdir/rc.$s_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
     done
@@ -418,8 +424,11 @@ for cmd in $cmds; do
         #   because by design all command scripts see the %config
         #   section of all(!) scripts. Because of $openpkg_rc_def the
         #   variable, we place the %config section of "openpkg" to the front.
+        #   And we have to extra pre-include the rc.conf to allow
+        #   rc.conf to override the default of $openpkg_rc_def, too.
+        sed <$rcdir/rc.openpkg >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
+        echo ". $rcconf" >>$tmpfile
         l_scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;" | egrep -v '^openpkg$'`
-        l_scripts="openpkg $l_scripts"
         for l_name in $l_scripts; do
             sed <$rcdir/rc.$l_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
         done
@@ -505,8 +514,11 @@ for cmd in $cmds; do
             #   because by design all command scripts see the %config
             #   section of all(!) scripts. Because of $openpkg_rc_def the
             #   variable, we place the %config section of "openpkg" to the front.
+            #   And we have to extra pre-include the rc.conf to allow
+            #   rc.conf to override the default of $openpkg_rc_def, too.
+            sed <$rcdir/rc.openpkg >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
+            echo ". $rcconf" >>$tmpfile
             l_scripts=`/bin/ls $rcdir/rc.* | sed -e "s;^$rcdir/rc\.;;" | egrep -v '^openpkg$'`
-            l_scripts="openpkg $l_scripts"
             for l_name in $l_scripts; do
                 sed <$rcdir/rc.$l_name >>$tmpfile -e "1,/^%config/d" -e '/^%.*/,$d'
             done
