@@ -64,6 +64,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ../dist/configure \
         --prefix=%{l_prefix} \
+        --enable-compat185 \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
@@ -72,8 +73,8 @@ AutoReqProv:  no
     ( cd build_unix
       %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix})
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/docs
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db_185.h
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db_cxx.h
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/cxx_*.h
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
