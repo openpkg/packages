@@ -35,8 +35,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
-Version:      3.23.42
-Release:      2
+Version:      3.23.43
+Release:      0
 
 #   list of sources
 Source0:      http://download.sourceforge.net/mysql/mysql-%{version}.tar.gz
@@ -63,6 +63,7 @@ AutoReqProv:  no
     %setup0 -q
 
 %build
+    PATH="%{l_prefix}/bin:$PATH"; export PATH
     #   determine additional configure options
     case "%{l_target}" in
         *-freebsd* ) opt="--with-client-ldflags=-all-static --with-mysqld-ldflags=-all-static" ;;
