@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20020819
-%define       R_openpkg 20020819
+%define       V_openpkg 20020822
+%define       R_openpkg 20020822
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -270,9 +270,9 @@ Provides:     OpenPKG
         *         ) l_build_ldlp="/usr/lib" ;;
     esac
     case $plid in
-        FreeBSD/4* ) l_build_ulim="ulimit -H -S -f 131072 -d 131072 -m 131072 -s 32768 -u 64" ;;
-        Linux/2*   ) l_build_ulim="ulimit -H -S -f 131072 -d 131072 -m 131072 -v 131072 -s 32768 -u 64" ;;
-        SunOS/5.8* ) l_build_ulim="ulimit -H -S -f 131072 -d 131072 -s 32768" ;;
+        FreeBSD/4* ) l_build_ulim="ulimit -H -S -f 262144 -d 262144 -m 262144 -s 65536 -u 128" ;;
+        Linux/2*   ) l_build_ulim="ulimit -H -S -f 262144 -d 262144 -m 262144 -v 262144 -s 65536 -u 128" ;;
+        SunOS/5.8* ) l_build_ulim="ulimit -H -S -f 262144 -d 262144 -s 65536" ;;
         *          ) l_build_ulim=":" ;;
     esac
     echo "l_build_path=\"$l_build_path\"; export l_build_path" >>.buildenv
