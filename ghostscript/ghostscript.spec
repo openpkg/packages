@@ -33,13 +33,13 @@ Distribution: OpenPKG [REL]
 Group:        Graphics
 License:      Aladdin
 Version:      7.04
-Release:      20020206
+Release:      20020405
 
 #   list of sources
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs704/ghostscript-%{version}.tar.bz2
 Source1:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs704/jpegsrc.v6b.tar.gz
 Source2:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs704/libpng-1.2.1.tar.gz
-Source3:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs704/zlib-1.1.3.tar.gz
+Source3:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs704/zlib-1.1.4.tar.gz
 Source4:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/fonts/ghostscript-fonts-std-6.0.tar.gz
 Source5:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/fonts/ghostscript-fonts-other-6.0.tar.gz
 
@@ -64,7 +64,7 @@ AutoReqProv:  no
     %setup5 -q -T -D -a 5
     mv jpeg-6b      gs%{version}/jpeg
     mv libpng-1.2.1 gs%{version}/libpng
-    mv zlib-1.1.3   gs%{version}/zlib
+    mv zlib-1.1.4   gs%{version}/zlib
 
 %build
     mtcflags=""
