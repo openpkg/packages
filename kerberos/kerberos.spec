@@ -76,8 +76,8 @@ AutoReqProv:  no
 %track
     prog kerberos = {
         version   = %{version}
-        url       = http://web.mit.edu/kerberos/www/
-        regex     = krb5-(__VER__)
+        url       = http://web.mit.edu/kerberos/dist/
+        regex     = krb5-(__VER__)\.tar
     }
 
 %prep
