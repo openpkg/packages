@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      20040213
-Release:      20040214
+Version:      20040309
+Release:      20040316
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/ALPHA/wine/development/Wine-%{version}.tar.gz
@@ -106,7 +106,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/wine
     %{l_shtool} install -c -m 644 \
-        winedefault.reg documentation/samples/* \
+        tools/wine.inf documentation/samples/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/wine/
 
     #   post-adjust installation
