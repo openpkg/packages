@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.7d
-Release:      20040422
+Release:      20040602
 
 #   package options
 %option       with_zlib     no
@@ -76,6 +76,9 @@ AutoReqProv:  no
         -e 's;-m486;-march=i486;g' \
         -e 's;-DZLIB;%{l_cppflags} -DZLIB;' \
         -e 's;-lz;%{l_ldflags} -lz;' \
+        Configure
+    %{l_shtool} subst \
+        -e 's;BN_LLONG *;;' \
         Configure
     %{l_shtool} subst \
         -e 's;test "$OSTYPE" = msdosdjgpp;true;' \
