@@ -5,6 +5,11 @@
 
 %config
     qpopper_enable="yes"
+    qpopper_log_prolog="true"
+    qpopper_log_epilog="true"
+    qpopper_log_numfiles="10"
+    qpopper_log_minsize="1M"
+    qpopper_log_complevel="9"
 
 %start -p 200 -u root
     opServiceEnabled qpopper || exit 0
@@ -25,4 +30,13 @@
         sleep 2
     fi
     @l_prefix@/sbin/qpopper -f @l_prefix@/etc/qpopper/qpopper.config
+
+%daily -u root
+    opServiceEnabled qpopper || exit 0
+    shtool rotate -f \
+        -n${qpopper_log_numfiles} -s${qpopper_log_minsize} -d \
+        -z${qpopper_log_complevel} -o@l_fsusr@ -o@l_fsgrp@ -m644 \
+        -P "${qpopper_log_prolog}" \
+        -E "${qpopper_log_epilog}" \
+        @l_prefix@/var/qpopper/qpopper.log
 
