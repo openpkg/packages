@@ -32,7 +32,7 @@
 %define       V_dtd_xml_old_n  412
 %define       V_dtd_simple     1.0
 %define       V_ss_dsssl       1.78
-%define       V_ss_xsl         1.62.3
+%define       V_ss_xsl         1.62.4
 
 #   package information
 Name:         docbook
