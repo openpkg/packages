@@ -62,7 +62,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20031229
+Release:      20031231
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -907,6 +907,10 @@ AutoReqProv:  no
       cflags="$cflags %{l_cppflags}"
       ldflags="$ldflags %{l_ldflags}"
       libs="$libs -lndbm -lgdbm"
+%endif
+%if "%{with_mod_php_oci7}" == "yes" || "%{with_mod_php_oci8}" == "yes"
+      #   workaround Oracle inter-library depencency by explicitly linking in all libraries
+      libs="$libs `%{l_prefix}/etc/rc --query oracle_libs`"
 %endif
 %if "%{with_suphp}" == "yes"
       cflags="$cflags -DPATH_TO_SUPHP='\"%{l_prefix}/sbin/suphp\"'"
