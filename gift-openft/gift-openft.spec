@@ -25,7 +25,7 @@
 
 #   package information
 Name:         gift-openft
-Summary:      The giFT Internet File Sharing (OpenFT P2P Network Plugin)
+Summary:      The giFT Internet File Sharing (OpenFT P2P Protocol Plugin)
 URL:          http://www.giftproject.org/
 Vendor:       Josh Guilfoyle et al.
 Packager:     The OpenPKG Project
@@ -54,7 +54,8 @@ AutoReqProv:  no
     framework plus Peer-To-Peer (P2P) network backends to which giFT
     frontends can connect remotely.
 
-    This package is the giFT Server Plugin for the OpenFT P2P Network.
+    This package is the giFT Server Plugin for the OpenFT P2P protocol
+    as used by the official network of the giFT community itself.
 
 %track
     prog gift-openft = {
