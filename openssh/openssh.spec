@@ -26,7 +26,7 @@
 #   package versions
 %define       V_base       3.7.1
 %define       V_portable   p2
-%define       V_chroot     3.7
+%define       V_chroot     3.7.1p2
 
 #   package information
 Name:         openssh
@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20030923
+Release:      20030927
 
 #   package options
 %option       with_fsl     yes
