@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_here 20030318
-%define       V_real 030318
+%define       V_here 20030322
+%define       V_real 030322
 
 #   package information
 Name:         tidy
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_here}
-Release:      20030319
+Release:      20030323
 
 #   list of sources
 Source0:      http://tidy.sourceforge.net/src/tidy_src_%{V_real}.tgz
@@ -57,10 +57,12 @@ AutoReqProv:  no
     %setup -q -n tidy
 
 %build
-    ( cd build/gmake
-      %{l_make} %{l_mflags} \
+    %{l_shtool} subst \
+        -e 's;ulong;unsigned long;g' \
+        `find . -type f -name "*.[ch]" -print`
+    cd build/gmake
+    %{l_make} %{l_mflags} \
         CC="%{l_cc} %{l_cflags -O}"
-    )
 
 %install
     rm -rf $RPM_BUILD_ROOT
