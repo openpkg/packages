@@ -210,6 +210,7 @@ Source21:     apache.base
 Source22:     apache.vhost
 Source23:     apache.pl
 Source24:     rc.apache
+Source25:     apache.sh
 Patch0:       apache.patch
 Patch1:       http://www.suphp.org/download/suphp-%{V_suphp}-solaris.patch
 
@@ -1025,6 +1026,13 @@ AutoReqProv:  no
          $RPM_BUILD_ROOT%{l_prefix}/cgi/
       rm -rf $RPM_BUILD_ROOT%{l_prefix}/cgi/test-cgi
     ) || exit $?
+
+    #   install shell environment script
+    %{l_shtool} install -c -m 644 \
+         -e 's;@l_path@;%{l_build_path};' \
+         -e 's;@l_ld_library_path@;%{l_build_ldlp};' \
+         %{SOURCE apache.sh} \
+         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/
 
 %if "%{with_mod_perl}" == "yes"
     #   cleanup for mod_perl

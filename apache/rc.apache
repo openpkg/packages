@@ -18,6 +18,9 @@
     apache_err_minsize="1M"
     apache_err_complevel="9"
 
+%common
+    . @l_prefix@/etc/apache/apache.sh
+
 %status -u @l_susr@ -o
     apache_usable="no"
     apache_active="no"
