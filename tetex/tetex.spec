@@ -49,6 +49,7 @@ Source0:      ftp://cam.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distri
 Source1:      ftp://cam.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-texmf-%{V_texmf}.tar.gz
 Source2:      http://www.tei-c.org.uk/Software/passivetex/passivetex.zip
 Source3:      ftp://ftp.tex.ac.uk/tex-archive/macros/xmltex/base.zip
+Patch0:       tetex.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -89,6 +90,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n tetex-src-%{V_src}
+    %patch -p0
 
     #   teTeX requires the texmf stuff to be already in place
     #   for building and installing the source parts.
