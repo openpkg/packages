@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      Commercial
-Version:      0.6.6
-Release:      20040507
+Version:      0.6.8
+Release:      20040602
 
 #   list of sources
 Source0:      ftp://ipadm0.eu.cw.net/ipadmin/ipadmin-%{version}.tar.gz
@@ -71,6 +71,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
+        SHTOOL=%{l_shtool} \
         PERL=%{l_prefix}/bin/perl \
         DESTDIR=$RPM_BUILD_ROOT \
         prefix=%{l_prefix} \
