@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_xemacs          21.4.12
+%define       V_xemacs          21.4.13
 %define       V_sumo            2003-04-14
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20030422
+Release:      20030527
 
 #   package options
 %option       with_gtk      yes
@@ -45,7 +45,7 @@ Release:      20030422
 
 #   list of sources
 Source0:      ftp://ftp.xemacs.org/pub/xemacs/stable/xemacs-%{V_xemacs}.tar.gz
-Source1:      ftp://ftp.xemacs.org/pub/xemacs/packages/xemacs-sumo-%{V_sumo}.tar.bz2
+Source1:      ftp://ftp.xemacs.org/pub/xemacs/packages/xemacs-sumo-%{V_sumo}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,7 +74,7 @@ AutoReqProv:  no
     done
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags tiff}" \
+    CPPFLAGS="%{l_cppflags tiff glib}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -120,7 +120,7 @@ AutoReqProv:  no
 %if "%{with_sumo}" == "yes"
     #   install optional sumo package cluster
     ( cd $RPM_BUILD_ROOT/%{l_prefix}/lib/xemacs
-      %{l_bzip2} -dc %{SOURCE xemacs-sumo-%{V_sumo}.tar.bz2} | %{l_tar} -xvf -
+      %{l_gzip} -dc %{SOURCE xemacs-sumo-%{V_sumo}.tar.bz2} | %{l_tar} -xvf -
     )
 %endif
 
