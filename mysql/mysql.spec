@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040214
+Release:      20040414
 
 #   package options
 %option       with_bdb       yes
@@ -149,6 +149,8 @@ AutoReqProv:  no
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/mysql-%{V_mysql}.spec
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/binary-configure
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/make_win_src_distribution
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/comp_err
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/* 2>/dev/null || true
 
