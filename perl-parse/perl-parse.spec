@@ -39,7 +39,7 @@
 %define       V_appconfig                 1.56
 %define       V_appconfig_std             1.07
 %define       V_template                  2.14
-%define       V_yaml                      0.36
+%define       V_yaml                      0.38
 %define       V_ogdl                      20041124
 
 #   package information
@@ -53,7 +53,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050320
+Release:      20050331
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
