@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      0.81
-Release:      20050127
+Version:      0.82
+Release:      20050207
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
@@ -46,8 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, bzip2
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  zlib, curl
-PreReq:       zlib, curl
+BuildPreReq:  zlib, curl, gmp
+PreReq:       zlib, curl, gmp
 AutoReq:      no
 AutoReqProv:  no
 
