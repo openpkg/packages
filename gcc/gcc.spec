@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_full         3.4.2
+%define       V_full         3.4.3
 %define       V_comp         %nil
 %define       V_ssp          3.4-2
 
@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20040916
+Release:      20041105
 
 #   package options
 %option       with_cxx       yes
