@@ -37,7 +37,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      BSD
 Version:      %{V_sendmail}
-Release:      11
+Release:      12
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{V_sendmail}.tar.gz

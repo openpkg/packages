@@ -32,7 +32,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      ISC
 Version:      2.3.2
-Release:      6
+Release:      7
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/inn/inn-%{version}.tar.gz

@@ -32,7 +32,7 @@ Packager:     cs@openpkg.org
 Distribution: OpenPKG
 License:      GPL
 Version:      2.3.3
-Release:      2
+Release:      3
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/system/daemons/cron/dcron-%{version}.tar.gz
