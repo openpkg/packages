@@ -26,7 +26,7 @@
 #   package version
 %define       V_full         3.4
 %define       V_comp         34
-%define       V_snap         20040128
+%define       V_snap         20040204
 
 #   package information
 Name:         gcc34
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20040203
+Release:      20040205
 
 #   package options
 %option       with_cxx       yes
@@ -73,7 +73,7 @@ Provides:     gcc = %{version}-%{release}
 
 %track
     prog gcc34 = {
-        version   = 3.4-20040128
+        version   = %{V_full}-%{V_snap}
         url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
         regex     = (\d+\.\d+-\d{8})
         url       = ftp://gcc.gnu.org/pub/gcc/snapshots/__NEWVER__/
