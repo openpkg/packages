@@ -33,7 +33,7 @@
 %define       V_tk_collapsableframe  1.2
 %define       V_tk_date              0.40
 %define       V_tk_dateentry         1.37
-%define       V_tk_executecommand    1.4
+%define       V_tk_executecommand    1.5
 %define       V_tk_gbarr             2.06
 %define       V_tk_graph             0.06
 %define       V_tk_histentry         0.42
@@ -64,8 +64,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20040113
-Release:      20040113
+Version:      20040114
+Release:      20040114
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
