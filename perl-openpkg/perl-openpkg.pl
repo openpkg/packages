@@ -206,7 +206,7 @@ if (not -x $CF->{prog_rpm}) {
 my $V = `$CF->{prog_rpm} --version 2>/dev/null`;
 $V =~ s/^(RPM version|OpenPKG RPM)\s+([0-9.]+)\s*$/$2/s ||
     die "program '$CF->{prog_rpm}' seems to be not RPM";
-&verbose("determined RPM program: $CF->{prog_rpm} ($V)");
+&verbose("determined RPM  program: $CF->{prog_rpm} ($V)");
 
 #   determine Perl program
 if (not -x $CF->{prog_perl}) {
