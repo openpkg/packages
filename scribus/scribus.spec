@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      1.1.3
-Release:      20031129
+Version:      1.1.4
+Release:      20031228
 
 #   package options
 %option       with_python  no
@@ -68,7 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n scribus-%{version}
-    %patch -p1
+    %patch -p0
     %{l_shtool} subst \
         -e 's; ! -f $libstdcpp;;g' \
         configure
