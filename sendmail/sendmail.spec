@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.9
-Release:      20030722
+Release:      20030723
 
 #   package options
 %option       with_fsl      yes

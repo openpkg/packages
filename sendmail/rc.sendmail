@@ -12,9 +12,6 @@
     sendmail_flags_out="-q60s"
     sendmail_flags_msp="-Ac -q60s"
     sendmail_flags=""
-    sendmail_pidfile_in="@l_prefix@/var/sendmail/sendmail.in.pid"
-    sendmail_pidfile_out="@l_prefix@/var/sendmail/sendmail.out.pid"
-    sendmail_pidfile_msp="@l_prefix@/var/sendmail/clientmqueue/sendmail.msp.pid"
     sendmail_log_prolog="true"
     sendmail_log_epilog="true"
     sendmail_log_numfiles="10"
@@ -22,6 +19,9 @@
     sendmail_log_complevel="9"
 
 %common
+    sendmail_pidfile_in="@l_prefix@/var/sendmail/sendmail.in.pid"
+    sendmail_pidfile_out="@l_prefix@/var/sendmail/sendmail.out.pid"
+    sendmail_pidfile_msp="@l_prefix@/var/sendmail/clientmqueue/sendmail.msp.pid"
     sendmail_start () {
         if rcService sendmail enable yes; then
             @l_prefix@/sbin/sendmail $sendmail_flags_in $sendmail_flags \
@@ -33,24 +33,39 @@
         fi
     }
     sendmail_signal () {
-        if rcService sendmail enable yes; then
-            if [ -f $sendmail_pidfile_in ]; then
-                rpmtool signal -c -d2 \
-                    -p `head -1 $sendmail_pidfile_in` "$@"
-                rm -f $sendmail_pidfile_in
-            fi
-            if [ -f $sendmail_pidfile_out ]; then
-                rpmtool signal -c -d2 \
-                    -p `head -1 $sendmail_pidfile_out` "$@"
-                rm -f $sendmail_pidfile_out
-            fi
-            if [ -f $sendmail_pidfile_msp ]; then
-                rpmtool signal -c -d2 \
-                    -p `head -1 $sendmail_pidfile_msp` "$@"
-                rm -f $sendmail_pidfile_msp
-            fi
-        fi
+        local rc
+        [ -f $sendmail_pidfile_in ] \
+        && kill -$1 `cat $sendmail_pidfile_in`
+        rc=$?
+        [ -f $sendmail_pidfile_out ] \
+        && kill -$1 `cat $sendmail_pidfile_out` \
+        && [ $rc -eq 0 ]
+        rc=$?
+        [ -f $sendmail_pidfile_msp ] \
+        && kill -$1 `cat $sendmail_pidfile_msp` \
+        && [ $rc -eq 0 ]
     }
+    sendmail_wait1 () {
+        local i=0
+        while [ $i -lt $sendmail_wait_timeout -a -f $1 ]; do
+            sleep 1
+        done
+        rm -f $1 2>/dev/null || true
+    }
+    sendmail_wait () {
+        sendmail_wait1 $sendmail_pidfile_in
+        sendmail_wait1 $sendmail_pidfile_out
+        sendmail_wait1 $sendmail_pidfile_msp
+    }
+
+%status -u @l_susr@ -o
+    sendmail_usable="unknown"
+    sendmail_active="no"
+    rcService sendmail enable yes && \
+        sendmail_signal 0 && sendmail_active="yes"
+    echo "sendmail_enable=\"$sendmail_enable\""
+    echo "sendmail_usable=\"$sendmail_usable\""
+    echo "sendmail_active=\"$sendmail_active\""
 
 %start -u @l_susr@
     rcService sendmail enable yes || exit 0
@@ -58,45 +73,28 @@
 
 %stop -u @l_susr@
     rcService sendmail enable yes || exit 0
-    sendmail_signal TERM KILL
+    sendmail_signal TERM
+    sendmail_wait
 
 %restart -u @l_susr@
     rcService sendmail enable yes || exit 0
-    sendmail_signal TERM KILL
-    sleep 2
+    sendmail_signal TERM
+    sendmail_wait
     sendmail_start
 
 %reload -u @l_susr@
     rcService sendmail enable yes || exit 0
-    #   sendmail does not like SIGHUP on queue-only processes,
-    #   so we have to perform actually a restart...
-    sendmail_signal TERM KILL
-    sleep 2
+    sendmail_signal TERM
+    sendmail_wait
     sendmail_start
 
 %daily -u @l_susr@
     rcService sendmail enable yes || exit 0
-    rcTmp -i -p sendmail
-    hintfile=`rcTmp -f -n hint`
-    prolog="true"
-    if [ ".$sendmail_log_prolog" != . ]; then
-        prolog="$prolog; $sendmail_log_prolog"
-    fi
-    epilog="echo 'epilog' >$hintfile"
-    if [ ".$sendmail_log_epilog" != . ]; then
-        epilog="$epilog; $sendmail_log_epilog"
-    fi
     shtool rotate -f \
         -n ${sendmail_log_numfiles} -s ${sendmail_log_minsize} \
         -d -z ${sendmail_log_complevel} \
         -o @l_musr@ -g @l_mgrp@ -m 644 \
-        -P "$prolog" \
-        -E "$epilog" \
+        -P "$sendmail_log_prologue" \
+        -E "$sendmail_log_epilogue && rc sendmail reload" \
         @l_prefix@/var/sendmail/sendmail.log
-    if [ ".`cat $hintfile`" = ".epilog" ]; then
-        sendmail_signal TERM KILL
-        sleep 2
-        sendmail_start
-    fi
-    rcTmp -k
 
