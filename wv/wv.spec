@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
-Version:      0.7.5
-Release:      20030401
+Version:      0.7.6
+Release:      20030614
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
@@ -59,6 +59,9 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_ldflags}" \
+    XML2_CONFIG=%{l_prefix}/bin/xml2-config \
+    GLIB_CONFIG=%{l_prefix}/bin/glib-config \
+    LIBWMF_CONFIG=%{l_prefix}/bin/libwmf-config \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
@@ -78,11 +81,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} subst -s \
-        -e "s;^\(prefix=\).*$;\1$RPM_BUILD_ROOT%{l_prefix};" \
-        -e 's;^\(	$(LN) -s\) $(mandir)/man1/\(wvWare.1.*wvConvert.1\).*$;\1 \2;' \
-        Makefile
-    %{l_make} %{l_mflags} install
+    %{l_make} %{l_mflags} install DESTDIR="$RPM_BUILD_ROOT%{l_prefix}"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
