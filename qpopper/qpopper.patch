@@ -157,3 +157,20 @@ Index: pop_dropcopy.c
      }
      else {
          /*
+Index: popper/Makefile.in
+--- popper/Makefile.in.orig	2003-03-13 03:06:36 +0100
++++ popper/Makefile.in	2005-02-06 14:19:48 +0100
+@@ -185,11 +185,10 @@
+ popper: ${OBJS} mangler_library common_library
+ 	${CC}   ${OBJS} -o popper ${mmangle_dir}/libmangle.a \
+ 	        -I${common_srcdir} ${common_dir}/libcommon.a \
+-	        ${LIBS} ${LDFLAGS}
++	        ${LDFLAGS} ${LIBS}
+ 
+ popauth: ${POPAUTHOBJS}
+-	${CC}  -o popauth ${POPAUTHOBJS} ${NETWORK_LIBS} ${DBM_LIBS} \
+-		${common_dir}/libcommon.a
++	${CC}  -o popauth ${POPAUTHOBJS} ${common_dir}/libcommon.a ${LDFLAGS} ${NETWORK_LIBS} ${DBM_LIBS} ${LIBS}
+ 
+ poppassd: common_library
+ 	cd ${password_dir} && ${MAKE} all
