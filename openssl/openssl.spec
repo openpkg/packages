@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Cryptography
 License:      BSD-style
-Version:      0.9.7b
-Release:      20030930
+Version:      0.9.7c
+Release:      20031001
 
 #   package options
 %option       with_zlib     no
