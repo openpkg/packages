@@ -35,7 +35,7 @@
 %define       V_tk_dateentry         1.34
 %define       V_tk_executecommand    1.2
 %define       V_tk_gbarr             2.05
-%define       V_tk_graph             0.03
+%define       V_tk_graph             0.04
 %define       V_tk_histentry         0.40
 %define       V_tk_jcombobox         0.02
 %define       V_tk_ipentry           0.02
@@ -64,8 +64,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021116
-Release:      20021116
+Version:      20021118
+Release:      20021118
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
