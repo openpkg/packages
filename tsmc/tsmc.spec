@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      Commercial
 Version:      5.1.5.6
-Release:      20030108
+Release:      20030114
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/v515/TIVsm-BA.i386.rpm
@@ -70,8 +70,7 @@ AutoReqProv:  no
             mv opt/tivoli/tsm/client root
             ;;
         *-solaris* )
-            %{l_gzip} -d -c %{SOURCE IP22545_2.tar.Z} | %{l_tar} xf -
-            %{l_prefix}/bin/gzip -d -c %{SOURCE1} | %{l_prefix}/bin/tar xf -
+            %{l_gzip} -d -c %{SOURCE1} | %{l_tar} xf -
             pkgtrans `pwd`/TIVsmCba.pkg `pwd` TIVsmCba
             mv TIVsmCba/reloc root
             ;;
