@@ -28,13 +28,6 @@
 %define       V_portable   p1
 %define       V_chroot     3.5
 
-#   package options
-%option       with_pam     no
-%option       with_pcre    no
-%option       with_skey    no
-%option       with_x11     %{l_test -p x11}
-%option       with_chroot  no
-
 #   package information
 Name:         openssh
 Summary:      Secure Shell (SSH)
@@ -45,7 +38,14 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20021231
+Release:      20030103
+
+#   package options
+%option       with_pam     no
+%option       with_pcre    no
+%option       with_skey    no
+%option       with_x11     %{l_test -p x11}
+%option       with_chroot  no
 
 #   list of sources
 Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -62,8 +62,8 @@ Source9:      http://chrootssh.sourceforge.net/patches/osshChroot-%{V_chroot}.di
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, fsl, perl, openssl, zlib
-PreReq:       OpenPKG, openpkg >= 20021230, fsl
+BuildPreReq:  OpenPKG, openpkg >= 20030103, fsl, perl, openssl, zlib
+PreReq:       OpenPKG, openpkg >= 20030103, fsl
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
@@ -91,8 +91,6 @@ AutoReqProv:  no
     rework of the last free version of SSH, bringing it up to date in
     terms of security and features, as well as removing all patented
     algorithms to separate libraries (OpenSSL).
-
-    %options -p11
 
 %prep
     #   unpack distribution
