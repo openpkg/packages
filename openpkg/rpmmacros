@@ -155,10 +155,8 @@
 %_source_payload         w9.bzdio
 %_binary_payload         w9.bzdio
 
-#   override package signature verification details
+#   package signature type is OpenPGP via GnuPG
 %_signature              gpg
-%_gpg_path               %{l_prefix}/etc/openpkg
-%_gpg_name               The OpenPKG Project <openpkg@openpkg.org>
 
 #   the default repository list
 %l_repo_cache            %{l_root_rpm}/PKG/

@@ -55,7 +55,7 @@
   wrap1.sh ................ wrapper script for generating openpkg-X.X-X.src.sh
   wrap2.sh ................ wrapper script for generating openpkg-X.X-X.YYY-YYYY-ZZ.sh 
 
-  pubring.gpg ............. the OpenPGP public key of "The OpenPKG Project"
+  openpkg.pgp ............. the OpenPGP public key of "The OpenPKG Project"
 
   shtool .................. the pre-generated GNU shtool program
 
