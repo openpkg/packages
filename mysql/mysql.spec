@@ -25,14 +25,14 @@
 
 #   package version
 %define       V_major   4.0
-%define       V_minor   18
+%define       V_minor   20
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
 #   package information
 Name:         mysql
 Summary:      Fast Relational Database Management System
-URL:          http://www.mysql.com/
+URL:          http://www.mysql.com/products/mysql/
 Vendor:       MySQL AB
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040414
+Release:      20040518
 
 #   package options
 %option       with_bdb       yes
@@ -75,7 +75,7 @@ AutoReqProv:  no
 %track
     prog mysql = {
         version   = %{V_major}.%{V_minor}
-        url       = http://www.mysql.com/downloads/mysql-4.0.html
+        url       = http://dev.mysql.com/downloads/mysql/%{V_major}.html
         regex     = mysql-(__VER__)\.tar\.gz
     }
 
