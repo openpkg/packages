@@ -356,7 +356,7 @@ Index: rpmio/fts.c
  #   define _STAT_VER		0
  #   define __fxstat64(_stat_ver, _fd, _sbp)	fstat((_fd), (_sbp))
 +#endif
-+#if defined(__FreeBSD__)
++#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)
 +#   define __errno_location()	(&errno)
 +#   define stat64 stat
 +#   define _STAT_VER		0
@@ -396,7 +396,7 @@ Index: rpmio/rpmrpc.c
      return rc;
  }
  
-+#if !defined(__FreeBSD__) && !defined(sun)
++#if !defined(__FreeBSD__) && !defined(sun) && !defined(__NetBSD__) && !defined(__OpenBSD__)
 +
  struct __dirstream {
      int fd;			/* File descriptor.  */
@@ -435,7 +435,7 @@ Index: rpmio/rpmrpc.c
  /*@unchecked@*/
  static int ftpmagicdir = 0x8440291;
 -#define	ISFTPMAGIC(_dir) (!memcmp((_dir), &ftpmagicdir, sizeof(ftpmagicdir)))
-+#if !defined(__FreeBSD__) && !defined(sun)
++#if !defined(__FreeBSD__) && !defined(sun) && !defined(__NetBSD__) && !defined(__OpenBSD__)
 +#define SETFTPMAGIC(_dir) ((_dir)->fd) = ftpmagicdir
 +#define ISFTPMAGIC(_dir) ((_dir)->fd == ftpmagicdir)
 +#else
@@ -581,7 +581,7 @@ Index: rpmio/rpmrpc.c
  
      mydir->offset = i;
  
-+#if defined(__FreeBSD__)
++#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)
 +    dp->d_ino = i + 1;
 +    dp->d_reclen = 0;
 +    dp->d_type = av[i].type;
