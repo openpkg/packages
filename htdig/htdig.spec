@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      3.2.0b5
-Release:      20040207
+Version:      3.2.0b6
+Release:      20040603
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
