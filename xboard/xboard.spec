@@ -76,6 +76,7 @@ AutoReqProv:  no
         --sysconfdir=%{l_prefix}/etc/%{name} \
         --localstatedir=%{l_prefix}/var/%{name} \
         --oldincludedir=%{l_prefix}/include/ \
+        --with-x \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
         --with-Xaw3d \
