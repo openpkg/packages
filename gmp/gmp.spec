@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Algorithm
 License:      LGPL
 Version:      4.1
-Release:      20020816
+Release:      20020819
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
