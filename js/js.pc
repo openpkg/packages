@@ -7,4 +7,4 @@ Name: js
 Description: JavaScript (JS) Library
 Version: @version@
 Libs: -L${libdir} -ljs -ljsfdlibm -lm
-Cflags: -I${includedir}
+Cflags: -DXP_UNIX -I${includedir}
