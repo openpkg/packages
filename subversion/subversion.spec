@@ -51,6 +51,7 @@ Source1:      ftp://ftp.openpkg.org/sources/CPY/subversion/subversion-tools-%{V_
 Source2:      subversion.config
 Source3:      subversion.servers
 Source4:      rc.subversion
+Patch0:       subversion.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -91,6 +92,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %setup -q -T -D -a 1
+    %patch -p0
 
 %build
     #   configure package

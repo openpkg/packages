@@ -1,0 +1,12 @@
+Index: apr-util/crypto/getuuid.c
+--- apr-util/crypto/getuuid.c.orig	2005-01-14 18:34:14 +0100
++++ apr-util/crypto/getuuid.c	2005-01-22 18:01:24 +0100
+@@ -101,7 +101,7 @@
+ static void get_pseudo_node_identifier(unsigned char *node)
+ {
+     get_random_info(node);
+-    node[0] |= 0x80;                    /* this designates a random node ID */
++    node[0] |= 0x01;                    /* this designates a random node ID */
+ }
+ 
+ static void get_system_time(apr_uint64_t *uuid_time)
