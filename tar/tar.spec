@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Archiver
 License:      GPL
-Version:      1.15
+Version:      1.14
 Release:      20041220
 
 #   list of sources
@@ -58,6 +58,7 @@ AutoReqProv:  no
 
 %track
     prog tar = {
+        comment   = "rse: 1.15 problematic: doesn't correctly unpack bzip2-1.0.2.tar.gz"
         version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/tar/
         regex     = tar-(\d+\.\d+(\.\d+)?)\.tar\.gz
