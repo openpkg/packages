@@ -34,7 +34,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      1.6.8p5
-Release:      20041129
+Release:      20041222
 
 #   package options
 %option       with_fsl    yes
@@ -78,6 +78,13 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
+    case "%{l_platform -t}" in
+        *-darwin* )
+            %{l_shtool} subst \
+                -e 's/\(\$(LIBTOOL).*sudo_noexec.lo.*$\)/\1; $(CC) -dynamiclib .libs\/sudo_noexec.o $(LDFLAGS) -o .libs\/sudo_noexec.dylib/' \
+                Makefile.in
+            ;;
+    esac
 
 %build
     CC="%{l_cc}" \
