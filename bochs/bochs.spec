@@ -32,13 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      LGPL
-Version:      2.0.1
-Release:      20030117
+Version:      2.0.2
+Release:      20030122
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/bochs/fdos-10meg.tar.gz
-Patch0:       bochs.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +61,6 @@ AutoReqProv:  no
 %prep
     %setup0 -q
     %setup1 -q -T -D -a 1
-    %patch0 -p0
 
     #   remove CVS sub-directories because they would be
     #   picked up by "make install" later.
