@@ -47,6 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  libiconv, gettext
+PreReq:       libiconv, gettext
 AutoReq:      no
 AutoReqProv:  no
 
@@ -94,6 +96,12 @@ AutoReqProv:  no
     ( cd libgcrypt-%{V_gcrypt}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
+
+    #   fixup gcrypt config script for compatibility
+    %{l_shtool} subst \
+        -e 's;^libs=.*;libs="-lgcrypt -lgpg-error -lintl -liconv";' \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/libgcrypt-config
+
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
