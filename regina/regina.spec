@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      3.3
-Release:      20040216
+Release:      20040314
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/regina-rexx/Regina-REXX-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
     prog regina = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/regina-rexx/
-        regex     = Regina-REXX-(__VER__)\.tar\.gz
+        regex     = Regina-REXX-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
 %prep
