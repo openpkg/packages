@@ -26,14 +26,14 @@
 #   package information
 Name:         pgpdump
 Summary:      OpenPGP Packet Dumper
-URL:          http://www.pgpdump.net/
+URL:          http://pgp.iijlab.net/pgpdump.html
 Vendor:       Kazu Yamamoto
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
 Version:      0.20
-Release:      20040103
+Release:      20040105
 
 #   list of sources
 Source0:      ftp://pgp.iijlab.net/pub/pgp/tools/pgpdump-%{version}.tar.gz
@@ -47,7 +47,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    pgpdump is the most badly packaged program in the OpenPKG world.
+    pgpdump is a PGP packet visualizer which displays the packet format of
+    OpenPGP (RFC 2440 + bis) and PGP version 2 (RFC 1991). Its goal is to
+    ease understanding of an otherwise very difficult to read data structure
+    (ASCII armored PGP encoded text). A good example of how pgpdump can be
+    used is found at http://www.pgpdump.net/
 
 %prep
     %setup -q
