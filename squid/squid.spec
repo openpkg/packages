@@ -26,7 +26,7 @@
 #   package version
 %define       V_maj  2
 %define       V_min  5
-%define       V_rev  2
+%define       V_rev  3
 
 #   package information
 Name:         squid
@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20030318
+Release:      20030525
 
 #   list of sources
 Source0:      http://www.squid-cache.org/Versions/v%{V_maj}/%{V_maj}.%{V_min}/squid-%{V_maj}.%{V_min}.STABLE%{V_rev}.tar.gz
