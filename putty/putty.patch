@@ -1,6 +1,6 @@
 Index: unix/Makefile.gtk
---- unix/Makefile.gtk.orig	2004-02-12 19:43:43.000000000 +0100
-+++ unix/Makefile.gtk	2004-02-13 21:41:06.000000000 +0100
+--- unix/Makefile.gtk.orig	2004-08-04 12:39:08 +0200
++++ unix/Makefile.gtk	2004-08-04 12:49:31 +0200
 @@ -78,9 +78,9 @@
  
  # You can define this path to point at your tools if you need to
@@ -8,12 +8,12 @@ Index: unix/Makefile.gtk
 -CC = $(TOOLPATH)cc
 +CC = gcc
  
--CFLAGS = -O2 -Wall -Werror -g -I. -I.. -I../charset `gtk-config --cflags`
-+CFLAGS = -O2 -Wall -g -I. -I.. -I../charset `gtk-config --cflags`
+-CFLAGS = -O2 -Wall -Werror -g -I.././ -I../charset/ -I../unix/ -I../mac/ \
++CFLAGS = -O2 -Wall -g -I. -I.. -I../charset -I../unix/ -I../mac/ \
+ 		`gtk-config --cflags`
  XLDFLAGS = `gtk-config --libs`
  ULDFLAGS =#
- INSTALL=install
-@@ -149,13 +149,13 @@
+@@ -150,13 +150,13 @@
  		settings.o signal.o slookup.o terminal.o toucs.o tree234.o \
  		utf8.o uxcfg.o uxmisc.o uxprint.o uxsel.o uxstore.o uxucs.o \
  		version.o wcwidth.o xenc.o xkeysym.o
@@ -25,11 +25,11 @@ Index: unix/Makefile.gtk
  		slookup.o terminal.o toucs.o tree234.o utf8.o uxcfg.o \
  		uxmisc.o uxprint.o uxsel.o uxstore.o uxucs.o version.o \
 -		wcwidth.o xenc.o xkeysym.o 
-+		wcwidth.o xenc.o xkeysym.o $(XLDFLAGS)
++		wcwidth.o xenc.o xkeysym.o $(XLDFLAGS) 
  
  putty: be_all.o cmdline.o config.o dialog.o fromucs.o gtkcols.o gtkdlg.o \
  		gtkpanel.o ldisc.o ldiscucs.o localenc.o logging.o macenc.o \
-@@ -168,7 +168,7 @@
+@@ -169,7 +169,7 @@
  		uxmisc.o uxnet.o uxnoise.o uxprint.o uxproxy.o uxputty.o \
  		uxsel.o uxstore.o uxucs.o version.o wcwidth.o wildcard.o \
  		x11fwd.o xenc.o xkeysym.o
@@ -38,16 +38,16 @@ Index: unix/Makefile.gtk
  		fromucs.o gtkcols.o gtkdlg.o gtkpanel.o ldisc.o ldiscucs.o \
  		localenc.o logging.o macenc.o mimeenc.o misc.o portfwd.o \
  		proxy.o pterm.o pty.o raw.o rlogin.o sbcs.o sbcsdat.o \
-@@ -178,7 +178,7 @@
+@@ -179,7 +179,7 @@
  		sshzlib.o telnet.o terminal.o toucs.o tree234.o utf8.o \
  		ux_x11.o uxagentc.o uxcfg.o uxmisc.o uxnet.o uxnoise.o \
  		uxprint.o uxproxy.o uxputty.o uxsel.o uxstore.o uxucs.o \
 -		version.o wcwidth.o wildcard.o x11fwd.o xenc.o xkeysym.o 
-+		version.o wcwidth.o wildcard.o x11fwd.o xenc.o xkeysym.o $(XLDFLAGS)
++		version.o wcwidth.o wildcard.o x11fwd.o xenc.o xkeysym.o $(XLDFLAGS) 
  
  puttygen: cmdgen.o import.o misc.o sshaes.o sshbn.o sshdes.o sshdss.o \
  		sshdssg.o sshmd5.o sshprime.o sshpubk.o sshrand.o sshrsa.o \
-@@ -196,14 +196,14 @@
+@@ -197,14 +197,14 @@
  		telnet.o terminal.o toucs.o tree234.o utf8.o uxcfg.o \
  		uxmisc.o uxnet.o uxprint.o uxproxy.o uxputty.o uxsel.o \
  		uxstore.o uxucs.o version.o wcwidth.o xenc.o xkeysym.o
@@ -60,28 +60,28 @@ Index: unix/Makefile.gtk
  		utf8.o uxcfg.o uxmisc.o uxnet.o uxprint.o uxproxy.o \
  		uxputty.o uxsel.o uxstore.o uxucs.o version.o wcwidth.o \
 -		xenc.o xkeysym.o 
-+		xenc.o xkeysym.o $(XLDFLAGS)
++		xenc.o xkeysym.o $(XLDFLAGS) 
  
- be_all.o: ../be_all.c ../putty.h ../puttyps.h ../network.h ../misc.h \
- 		../winstuff.h ../mac/macstuff.h ../unix/unix.h ../puttymem.h \
-@@ -560,7 +560,7 @@
+ be_all.o: .././be_all.c .././putty.h .././puttyps.h .././network.h \
+ 		.././misc.h .././winstuff.h ../mac/macstuff.h ../unix/unix.h \
+@@ -616,7 +616,7 @@
+ 
  version.o: FORCE;
- # Hack to force version.o to be rebuilt always
  FORCE:
 -	if test -z "$(VER)" && (cd ..; md5sum -c manifest); then \
-+	if test -z "$(VER)"; then \
++	if test -z "$(VER)" ; then \
  		$(CC) $(COMPAT) $(FWHACK) $(XFLAGS) $(CFLAGS) `cat ../version.def` -c ../version.c; \
  	else \
  		$(CC) $(COMPAT) $(FWHACK) $(XFLAGS) $(CFLAGS) $(VER) -c ../version.c; \
-@@ -577,8 +577,6 @@
+@@ -630,8 +630,6 @@
  	$(INSTALL_PROGRAM) -m 755 puttygen $(DESTDIR)$(bindir)/puttygen
  	$(INSTALL_PROGRAM) -m 755 puttytel $(DESTDIR)$(bindir)/puttytel
- 	$(INSTALL_DATA) -m 644 plink.1 $(DESTDIR)$(man1dir)/plink.1
--	$(INSTALL_DATA) -m 644 pscp.1 $(DESTDIR)$(man1dir)/pscp.1
--	$(INSTALL_DATA) -m 644 psftp.1 $(DESTDIR)$(man1dir)/psftp.1
- 	$(INSTALL_DATA) -m 644 pterm.1 $(DESTDIR)$(man1dir)/pterm.1
- 	$(INSTALL_DATA) -m 644 putty.1 $(DESTDIR)$(man1dir)/putty.1
- 	$(INSTALL_DATA) -m 644 puttygen.1 $(DESTDIR)$(man1dir)/puttygen.1
+ 	$(INSTALL_DATA) -m 644 ../doc/plink.1 $(DESTDIR)$(man1dir)/plink.1
+-	$(INSTALL_DATA) -m 644 ../doc/pscp.1 $(DESTDIR)$(man1dir)/pscp.1
+-	$(INSTALL_DATA) -m 644 ../doc/psftp.1 $(DESTDIR)$(man1dir)/psftp.1
+ 	$(INSTALL_DATA) -m 644 ../doc/pterm.1 $(DESTDIR)$(man1dir)/pterm.1
+ 	$(INSTALL_DATA) -m 644 ../doc/putty.1 $(DESTDIR)$(man1dir)/putty.1
+ 	$(INSTALL_DATA) -m 644 ../doc/puttygen.1 $(DESTDIR)$(man1dir)/puttygen.1
 Index: unix/pty.c
 --- unix/pty.c.orig	2003-05-11 14:28:53.000000000 +0200
 +++ unix/pty.c	2004-02-13 21:38:36.000000000 +0100
