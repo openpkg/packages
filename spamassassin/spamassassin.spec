@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL/Artistic
 Version:      2.63
-Release:      20040207
+Release:      20040211
 
 #   package options
 %option       with_fsl  yes
@@ -89,7 +89,6 @@ AutoReqProv:  no
     export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
     export LIBS="%{l_ldflags} %{l_fsl_ldflags} %{l_fsl_libs}"
     %{l_prefix}/bin/perl-openpkg configure \
-        -l %{l_prefix}/lib/spamassassin \
         -A DESTDIR="$RPM_BUILD_ROOT" \
         -A PREFIX="%{l_prefix}" \
         -A SYSCONFDIR="%{l_prefix}/etc/spamassassin" \
@@ -137,7 +136,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_prefix}/bin/perl-openpkg \
         -F perl-openpkg-files \
-        -l %{l_prefix}/lib/spamassassin \
         fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
