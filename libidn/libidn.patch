@@ -1,0 +1,10 @@
+Index: libidn.pc.in
+--- libidn.pc.in.orig	2004-04-18 22:37:53 +0200
++++ libidn.pc.in	2004-09-17 16:18:09 +0200
+@@ -17,5 +17,5 @@
+ Name: Libidn
+ Description: IETF stringprep, nameprep, punycode, IDNA text processing.
+ Version: @VERSION@
+-Libs: -L${libdir} -lidn
++Libs: -L${libdir} -lidn @LTLIBICONV@
+ Cflags: -I${includedir}
