@@ -29,11 +29,12 @@ Summary:      DotGNU Portable.NET
 URL:          http://www.dotgnu.org/
 Vendor:       Southern Storm Software
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.6.2
-Release:      20040126
+Release:      20040203
 
 #   package options
 %option       with_threads no
@@ -44,8 +45,8 @@ Source0:      http://www.southern-storm.com.au/download/pnet-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, flex, bison, treecc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex, bison, treecc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 %if "%{with_threads}" == "yes"
@@ -61,6 +62,13 @@ Conflicts:    pth::with_pthread = yes
     built in accordance with the requirements of the GNU Project.
     DotGNU Portable.NET is focused on compatibility with the ECMA
     specifications for CLI.
+
+%track
+    prog pnet = {
+        version   = 0.6.2
+        url       = http://www.southern-storm.com.au/portable_net.html
+        regex     = pnet-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Fast Graphics Generation Library
 URL:          http://www.boutell.com/gd/
 Vendor:       Thomas Boutell
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.22
-Release:      20040202
+Release:      20040203
 
 #   package options
 %option       with_xpm  no
@@ -45,8 +46,8 @@ Patch0:       gd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030709
-PreReq:       OpenPKG, openpkg >= 20030709, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  png, zlib, jpeg, freetype
 PreReq:       png, zlib, jpeg, freetype
 %if "%{with_xpm}" == "yes"
@@ -63,6 +64,13 @@ AutoReqProv:  no
     PNG or JPEG file. This is particularly useful in World Wide Web
     applications, where PNG and JPEG are two of the formats accepted for
     inline images by most browsers.
+
+%track
+    prog gd = {
+        version   = 2.0.22
+        url       = http://www.boutell.com/gd/http/
+        regex     = gd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

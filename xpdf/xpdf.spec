@@ -29,11 +29,12 @@ Summary:      Portable Document Format (PDF) Viewer
 URL:          http://foolabs.com/xpdf/
 Vendor:       FooLabs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      3.00
-Release:      20040123
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, freetype >= 2.1.7, t1lib, xpm, lesstif, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, X11, freetype >= 2.1.7, t1lib, xpm, lesstif
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, freetype >= 2.1.7, t1lib, xpm, lesstif, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11, freetype >= 2.1.7, t1lib, xpm, lesstif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     files, sometimes also called 'Acrobat' files, from the name of
     Adobe's PDF software. The Xpdf project also includes a PDF text
     extractor, PDF-to-PostScript converter, and various other utilities.
+
+%track
+    prog xpdf = {
+        version   = 3.00
+        url       = http://foolabs.com/xpdf/download.html
+        regex     = xpdf-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

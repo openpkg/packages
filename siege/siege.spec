@@ -29,11 +29,12 @@ Summary:      HTTP/HTTPS Stress Tester
 URL:          http://www.joedog.org/siege/
 Vendor:       Jeffrey Fulmer
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Benchmark
 License:      GPL
 Version:      2.59
-Release:      20040117
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.joedog.org/pub/siege/siege-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       siege.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, make
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl
 PreReq:       openssl
 AutoReq:      no
@@ -56,6 +57,13 @@ AutoReqProv:  no
     URLs into memory and stress them simultaneously. The program reports
     the total number of hits recorded, bytes transferred, response time,
     concurrency, and return status.
+
+%track
+    prog siege = {
+        version   = 2.59
+        url       = ftp://ftp.joedog.org/pub/siege/
+        regex     = siege-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

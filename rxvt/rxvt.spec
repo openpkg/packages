@@ -29,11 +29,12 @@ Summary:      Extended Virtual Terminal Emulation
 URL:          http://www.rxvt.org/
 Vendor:       Rob Nation et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.7.10
-Release:      20030328
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.rxvt.org/pub/rxvt/rxvt-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.rxvt.org/pub/rxvt/rxvt-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, make
-PreReq:       OpenPKG, openpkg >= 20020206, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     RXVT is a colour VT102 terminal emulator intended as an xterm(1)
     replacement for users who do not require features such as Tektronix
     4014 emulation and toolkit-style configurability.
+
+%track
+    prog rxvt = {
+        version   = 2.7.10
+        url       = ftp://ftp.rxvt.org/pub/rxvt/
+        regex     = rxvt-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

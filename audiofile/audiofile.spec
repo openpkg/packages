@@ -29,11 +29,12 @@ Summary:      Library to handle various audio file formats
 URL:          http://www.68k.org/~michael/audiofile/
 Vendor:       SGI, Michael Pruett
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      0.2.5
-Release:      20031222
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.68k.org/~michael/audiofile/audiofile-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.68k.org/~michael/audiofile/audiofile-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     Currently supported sound file formats include AIFF/AIFF-C, WAVE,
     NeXT/Sun .snd/.au, and Berkeley/IRCAM/CARL. Supported compression
     formats are currently G.711 mu-law and A-law and IMA and MS ADPCM.
+
+%track
+    prog audiofile = {
+        version   = 0.2.5
+        url       = http://www.68k.org/~michael/audiofile/
+        regex     = audiofile-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

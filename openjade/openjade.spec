@@ -29,11 +29,12 @@ Summary:      Document Style Semantics and Specification Language (DSSSL) Proces
 URL:          http://openjade.sourceforge.net/
 Vendor:       James Clark
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        SGML
 License:      GPL
 Version:      1.3.2
-Release:      20031003
+Release:      20040203
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/openjade-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://download.sourceforge.net/openjade/openjade-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, gcc, perl, make
-PreReq:       OpenPKG, openpkg >= 20021204, sgml
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl, make
+PreReq:       OpenPKG, openpkg >= 20040130, sgml
 BuildPreReq:  gettext, opensp
 PreReq:       gettext, opensp
 AutoReq:      no
@@ -52,6 +53,13 @@ AutoReqProv:  no
     OpenJade is James Clark's implementation of DSSSL -- Document
     Style Semantics and Specification Language -- an ISO standard for
     formatting SGML (and XML) documents.
+
+%track
+    prog openjade = {
+        version   = 1.3.2
+        url       = http://download.sourceforge.net/openjade/
+        regex     = openjade-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

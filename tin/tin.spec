@@ -33,11 +33,12 @@ Summary:      News User Agent
 URL:          http://www.tin.org/
 Vendor:       Ian Lea et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        News
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030910
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/v%{V_major}/tin-%{version}.tar.bz2
@@ -46,13 +47,20 @@ Patch0:       tin.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, ncurses, libiconv, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030103, ncurses, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, libiconv, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, ncurses, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     TIN is a threaded NNTP and spool based Usenet newsreader.
+
+%track
+    prog tin = {
+        version   = 1.6.2
+        url       = ftp://ftp.tin.org/pub/news/clients/tin/stable/
+        regex     = tin-(\d+\.\d+\.\d+)\.tar\.(gz|bz2)
+    }
 
 %prep
     %setup -q

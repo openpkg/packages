@@ -29,11 +29,12 @@ Summary:      Clam Antivirus
 URL:          http://www.clamav.org/
 Vendor:       Tomasz Kojm
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      0.65
-Release:      20031112
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       clamav.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, bzip2
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, bzip2
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -59,6 +60,13 @@ AutoReqProv:  no
     library distributed with the Clam AntiVirus package, which you can
     use with your own software. The virus database is based on the virus
     database from OpenAntiVirus, but contains additional signatures.
+
+%track
+    prog clamav = {
+        version   = 0.65
+        url       = http://prdownloads.sourceforge.net/clamav/
+        regex     = clamav-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

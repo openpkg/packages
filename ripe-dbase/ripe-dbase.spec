@@ -31,11 +31,12 @@ Summary:      RIPE NCC Whois Server
 URL:          http://www.ripe.net/ripencc/pub-services/db/
 Vendor:       RIPE NCC
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20040128
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/ripe/dbase/software/ripe-dbase-%{version}.tar.gz
@@ -46,8 +47,8 @@ Patch0:       ripe-dbase.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  gnupg, glib, glib::with_threads = yes, mysql
 BuildPreReq:  libxml, libxslt, imap, zlib, openssl
 PreReq:       gnupg, glib, glib::with_threads = yes, mysql
@@ -60,6 +61,13 @@ AutoReqProv:  no
     The RIPE Whois Database contains information about IP address space
     allocations and assignments, routing policies, and reverse delegations
     in the RIPE NCC Service region.
+
+%track
+    prog ripe-dbase = {
+        version   = 3.2.0
+        url       = ftp://ftp.ripe.net/ripe/dbase/software/
+        regex     = ripe-dbase-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      XML Stylesheet Language (XSL) Transformation Library
 URL:          http://xmlsoft.org/XSLT/
 Vendor:       Daniel Veillard
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        SGML
 License:      LGPL
 Version:      1.1.2
-Release:      20031225
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, libxml >= 2.6.0, make
-PreReq:       OpenPKG, openpkg >= 20030708, libxml >= 2.6.0
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libxml >= 2.6.0, make
+PreReq:       OpenPKG, openpkg >= 20040130, libxml >= 2.6.0
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     LibXSLT is a XML Stylesheet Language (XSL) Transformation C library
     developped for the Gnome project. It provides an XSLT engine for
     transforming XML documents into other (output) markup languages.
+
+%track
+    prog libxslt = {
+        version   = 1.1.2
+        url       = ftp://xmlsoft.org/
+        regex     = libxslt-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

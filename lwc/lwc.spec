@@ -29,11 +29,12 @@ Summary:      Lightweight C++
 URL:          http://students.ceid.upatras.gr/~sxanth/lwc/
 Vendor:       Stelios Xanthakis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Compiler
 License:      Freeware
 Version:      1.0
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://students.ceid.upatras.gr/~sxanth/lwc/lwc-%{version}.tar.bz2
@@ -42,8 +43,8 @@ Patch0:       lwc.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     functions), multiple inheritance, virtual inheritance and pure
     virtual functions, constructors/destructors, new/delete, and
     simplistic templates.
+
+%track
+    prog lwc = {
+        version   = 1.0
+        url       = http://students.ceid.upatras.gr/~sxanth/lwc/
+        regex     = lwc-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

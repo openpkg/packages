@@ -29,11 +29,12 @@ Summary:      Mailing List Manager
 URL:          http://www.greatcircle.com/majordomo/
 Vendor:       Great Circle Associates
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
-Release:      20030709
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       majordomo.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, perl, bash, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, perl, bash, MTA
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     to handle all aspects of list maintenance. Once a list is set
     up, virtually all operations can be performed remotely by email,
     requiring no intervention upon the postmaster of the list site.
+
+%track
+    prog majordomo = {
+        version   = 1.94.5
+        url       = http://www.greatcircle.com/majordomo/
+        regex     = majordomo-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -33,11 +33,12 @@ Summary:      Term Processor
 URL:          http://fmt.cs.utwente.nl/kimwitu/
 Vendor:       Axel Belinfante
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20030723
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cs.utwente.nl/pub/src/kimwitu/kc-distr.V%{V_real}.tar.gz
@@ -45,8 +46,8 @@ Source0:      ftp://ftp.cs.utwente.nl/pub/src/kimwitu/kc-distr.V%{V_real}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,6 +63,13 @@ AutoReqProv:  no
     term rewriting). The standard functions can be used to create terms,
     compare them for equality, read and write them on files in various
     formats and do manipulations like list concatenation.
+
+%track
+    prog kimwitu = {
+        version   = 4_6_1
+        url       = ftp://ftp.cs.utwente.nl/pub/src/kimwitu/
+        regex     = kc-distr.V(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n kc-distr.V%{V_real}

@@ -29,11 +29,12 @@ Summary:      Vi-style Hexadecimal Binary Editor
 URL:          -
 Vendor:       Sascha Demetrio
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Editor
 License:      BSD
 Version:      0.1.4c
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.netsw.org/system/tools/fileutils/edit/hexer-%{version}.tar.gz
@@ -42,13 +43,20 @@ Patch0:       hexer.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Hexer is a Vi-style hexadecimal editor for editing binary files.
+
+%track
+    prog hexer = {
+        version   = 0.1.4c
+        url       = ftp://ftp.netsw.org/system/tools/fileutils/edit/
+        regex     = hexer-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

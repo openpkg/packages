@@ -29,11 +29,12 @@ Summary:      DHCP Daemon
 URL:          http://www.isc.org/products/DHCP/
 Vendor:       Internet Software Consortium
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.1rc12
-Release:      20031031
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +48,8 @@ Source3:      fsl.dhcpd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -58,6 +59,13 @@ AutoReqProv:  no
 
 %description
     This is the ISC DHCP daemon reference implementation.
+
+%track
+    prog dhcpd = {
+        version   = 3.0.1rc12
+        url       = ftp://ftp.isc.org/isc/dhcp/
+        regex     = dhcp-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n dhcp-%{version}

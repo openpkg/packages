@@ -29,11 +29,12 @@ Summary:      X11 Selection Buffer Command Line Utility
 URL:          http://www.xsel.org/
 Vendor:       Ralph Swick, Ville Herva
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      X11
 Version:      0.04.1
-Release:      20030116
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.niksula.cs.hut.fi/~vherva/xsel/xsel.c
@@ -42,8 +43,8 @@ Source1:      http://www.niksula.cs.hut.fi/~vherva/xsel/xsel.man
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,15 @@ AutoReqProv:  no
     xsel is a little utility to give access to the X11 selection from
     the command line. You can paste stuff from the X11 selection to
     stdout and copy stuff from stdin to X11 selection.
+
+%track
+    prog xsel = {
+        disabled
+        comment   = "rse: author does not provide versioned distribution files"
+        version   = 0.04.1
+        url       = http://www.niksula.cs.hut.fi/~vherva/xsel/
+        regex     = xsel.c
+    }
 
 %prep
     %setup -q -c -T

@@ -29,11 +29,12 @@ Summary:      Command Line Tool for GDBM
 URL:          http://www.daemon.de/en/software/dbtool/
 Vendor:       Thomas Linden
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      1.6
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.daemon.de/scip/Apps/dbtool/dbtool-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       dbtool.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  pcre, gdbm
 PreReq:       pcre, gdbm
 AutoReq:      no
@@ -56,6 +57,13 @@ AutoReqProv:  no
     advantages are the ability to maintain huge amounts of data and
     speed. It also supports encrypted databases using the AES cipher
     algorithm.
+
+%track
+    prog dbtool = {
+        version   = 1.6
+        url       = ftp://ftp.daemon.de/scip/Apps/dbtool/
+        regex     = dbtool-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

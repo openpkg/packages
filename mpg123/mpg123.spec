@@ -29,11 +29,12 @@ Summary:      MP3 Decoder/Player
 URL:          http://www.mpg123.org/
 Vendor:       Michael Hipp
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      0.59r
-Release:      20031112
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.mpg123.de/mpg123/mpg123-%{version}-pl1.tar.gz
@@ -42,13 +43,20 @@ Patch0:       mpg123.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     mpg123 is a real time MPEG Audio Player for Layer 1,2 and Layer3.
+
+%track
+    prog mpg123 = {
+        version   = 0.59r
+        url       = http://www.mpg123.de/
+        regex     = mpg123-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Automated Text and Program Generation Tool
 URL:          http://www.gnu.org/software/autogen/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      5.5.7
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       autogen.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, guile, libtool, texinfo, make, gzip
-PreReq:       OpenPKG, openpkg >= 20030909, guile
+BuildPreReq:  OpenPKG, openpkg >= 20040130, guile, libtool, texinfo, make, gzip
+PreReq:       OpenPKG, openpkg >= 20040130, guile
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,13 @@ AutoReqProv:  no
     program. Options maintenance needs to be done countless times. So,
     AutoGen comes with an add-on package named AutoOpts that simplifies
     the maintenance and documentation of program options.
+
+%track
+    prog autogen = {
+        version   = 5.5.7
+        url       = http://prdownloads.sourceforge.net/autogen/
+        regex     = autogen-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      X11-based usenet news reader
 URL:          http://pan.rebelbase.com/
 Vendor:       Charles Kerr et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        News
 License:      GPL
 Version:      0.14.2
-Release:      20031119
+Release:      20040203
 
 #   list of sources
 Source0:      http://pan.rebelbase.com/download/releases/%{version}/SOURCE/pan-%{version}.tar.bz2
@@ -41,8 +42,8 @@ Source0:      http://pan.rebelbase.com/download/releases/%{version}/SOURCE/pan-%
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, glib2::with_threads = yes, gtk2, gnet, libxml, libiconv
-PreReq:       OpenPKG, openpkg >= 20030103, X11, glib2::with_threads = yes, gtk2, gnet, libxml, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, glib2::with_threads = yes, gtk2, gnet, libxml, libiconv
+PreReq:       OpenPKG, openpkg >= 20040130, X11, glib2::with_threads = yes, gtk2, gnet, libxml, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,15 @@ AutoReqProv:  no
      Pan also supports offline newsreading, article filtering, multiple
      connections, and more features for power users and alt.binaries
      fans.
+
+%track
+    prog pan = {
+        version   = 0.14.2
+        url       = http://pan.rebelbase.com/download/releases/
+        regex     = (0\.\d+(\.\d+)?)
+        url       = http://pan.rebelbase.com/download/releases/__NEWVER__/SOURCE/
+        regex     = pan-(__VER__).tar.bz2
+    }
 
 %prep
     %setup -q

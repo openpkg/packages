@@ -29,11 +29,12 @@ Summary:      Internet Routing Daemon
 URL:          http://www.quagga.net/
 Vendor:       Kunihiro Ishiguro
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.96.4
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
@@ -47,8 +48,8 @@ Source6:      vtysh.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  readline
 PreReq:       readline
 AutoReq:      no
@@ -64,6 +65,13 @@ Conflicts:    zebra
     modular architectures" that remove the burden of processing routing
     functions from the CPU and utilize special ASIC chips instead, Zebra
     software offers true modularity.
+
+%track
+    prog quagga = {
+        version   = 0.96.4
+        url       = http://www.quagga.net/download/
+        regex     = quagga-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

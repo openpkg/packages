@@ -29,11 +29,12 @@ Summary:      Website Logfile Analysing and Reporting
 URL:          http://www.analog.cx/
 Vendor:       Stephen Turner
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Web
 License:      GPL
 Version:      5.32
-Release:      20030919
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.analog.cx/analog-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.analog.cx/analog-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     tells you which pages are most popular, which countries people are
     visiting from, which sites they tried to follow broken links from,
     and all sorts of other useful information.
+
+%track
+    prog analog = {
+        version   = 5.32
+        url       = http://www.analog.cx/download.html
+        regex     = analog-(\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

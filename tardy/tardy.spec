@@ -29,11 +29,12 @@ Summary:      Tar File Post-Processor
 URL:          http://www.canb.auug.org.au/~millerp/tardy.html
 Vendor:       Peter Miller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      1.11
-Release:      20030117
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.canb.auug.org.au/~millerp/tardy-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       tardy.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, make, gcc
-PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     are: change file owner (by number or name); change file group (by
     number or name); add directory prefix (e.g. dot) and change file
     protections (e.g. from 600 to 644).
+
+%track
+    prog tardy = {
+        version   = 1.11
+        url       = http://www.canb.auug.org.au/~millerp/tardy.html
+        regex     = tardy-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -33,11 +33,12 @@ Summary:      Berkeley Internet Name Domain (BIND)
 URL:          http://www.isc.org/products/BIND/
 Vendor:       Internet Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20031108
+Release:      20040203
 
 #   package options
 %option       with_dlz_mysql      no
@@ -69,8 +70,8 @@ Source10:     http://osdn.dl.sourceforge.net/bind-dlz/DLZ-%{V_dlz}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_dlz}" == "yes"
@@ -103,6 +104,21 @@ Conflicts:    bind8, powerdns
     redistributable reference implementation of the major components
     of the Domain Name System, including a Domain Name System server
     (named)
+
+%track
+    prog bind = {
+        version   = 9.2.3
+        url       = ftp://ftp.isc.org/isc/bind9/
+        regex     = (\d+\.\d+\.\d+[^a-z].*)
+        transform = "s/(\\d+\\.\\d+\\.\\d+)([^a-z].*$)/$1/; $_"
+        url       = ftp://ftp.isc.org/isc/bind9/__NEWVER__/
+        regex     = bind-(__VER__)\.tar\.gz
+    }
+    prog bind:DLZ = {
+        version   = 0.6.0
+        url       = http://osdn.dl.sourceforge.net/bind-dlz/
+        regex     = DLZ-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

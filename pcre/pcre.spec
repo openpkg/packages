@@ -29,11 +29,12 @@ Summary:      Perl Compatible Regular Expressions
 URL:          http://www.pcre.org/
 Vendor:       Philip Hazel
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Text
 License:      LGPL
 Version:      4.5
-Release:      20031211
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     PCRE is a library implementing Perl Compatible Regular Expressions.
+
+%track
+    prog pcre = {
+        version   = 4.5
+        url       = ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/
+        regex     = pcre-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

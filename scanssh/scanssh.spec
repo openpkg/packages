@@ -29,11 +29,12 @@ Summary:      Secure Shell (SSH)
 URL:          http://www.monkey.org/~provos/scanssh/
 Vendor:       Niels Provos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Security
 License:      BSD
 Version:      1.6b
-Release:      20030709
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030709
-PreReq:       OpenPKG, openpkg >= 20030709
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl, libpcap
 PreReq:       openssl, libpcap
 AutoReq:      no
@@ -55,6 +56,14 @@ AutoReqProv:  no
     from large network ranges and is useful for gathering statistics on
     the deployment of SSH protocol servers in a company or the Internet
     as whole.
+
+%track
+    prog scanssh = {
+        version   = 1.60b
+        url       = http://www.monkey.org/~provos/scanssh/
+        regex     = scanssh-(__VER__)\.tar\.gz
+        transform = "s/^(\\d+\\.\\d)([^\\d]+)$/${1}0${2}/; $_"
+    }
 
 %prep
     %setup -q -n scanssh

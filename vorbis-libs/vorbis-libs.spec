@@ -35,11 +35,12 @@ Summary:      Ogg Vorbis Libraries
 URL:          http://www.vorbis.com/
 Vendor:       The Ogg Vorbis Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      %{V_whole}
-Release:      20031121
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.xiph.org/ao/src/libao-%{V_libao}.tar.gz
@@ -50,13 +51,34 @@ Patch0:       vorbis-libs.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     These are the Ogg Vorbis core libraries.
+
+%track
+    prog vorbis-libs:libao = {
+        version   = 0.8.4
+        url       = http://www.xiph.org/ao/
+        regex     = libao-(__VER__)\.tar\.gz
+    }
+    prog vorbis-libs:libogg = {
+        version   = 1.1
+        url       = http://www.vorbis.com/files/
+        regex     = (\d+\.\d+(\.\d+))
+        url       = http://www.vorbis.com/files/__NEWVER__/unix/
+        regex     = libogg-(__VER__)\.tar\.gz
+    }
+    prog vorbis-libs:libvorbis = {
+        version   = 1.0.1
+        url       = http://www.vorbis.com/files/
+        regex     = (\d+\.\d+(\.\d+))
+        url       = http://www.vorbis.com/files/__NEWVER__/unix/
+        regex     = libvorbis-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

@@ -29,11 +29,12 @@ Summary:      Assistant to dynamic DNS services
 URL:          http://www.gusnet.cx/proj/ez-ipupdate/
 Vendor:       Angus Mackay
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      3.0.10
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://ez-ipupdate.com/dist/ez-ipupdate-%{version}.tar.gz
@@ -42,8 +43,8 @@ Source1:      ez-ipupdate.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, getopt, flex, bison
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, getopt, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     dhs.org, dyndns.org, ods.org, gnudip.cheapnet.net, tzo.com,
     easydns.com dynamic hostname parameters. Includes daemon support
     that only sends updates if your IP address changes.
+
+%track
+    prog ez-ipupdate = {
+        version   = 3.0.10
+        url       = http://ez-ipupdate.com/
+        regex     = ez-ipupdate-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

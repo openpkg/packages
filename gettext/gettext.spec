@@ -29,11 +29,12 @@ Summary:      GNU National Language Support (NLS) Toolkit
 URL:          http://www.gnu.org/software/gettext/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.14.1
-Release:      20040130
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libiconv, make
-PreReq:       OpenPKG, openpkg >= 20020206, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libiconv, make
+PreReq:       OpenPKG, openpkg >= 20040130, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Gettext is the GNU toolkit for National Language Support (NLS).
+
+%track
+    prog gettext = {
+        version   = 0.14.1
+        url       = ftp://ftp.gnu.org/gnu/gettext/
+        regex     = gettext-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

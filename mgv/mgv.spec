@@ -29,11 +29,12 @@ Summary:      PostScript Viewer
 URL:          http://www.trends.net/~mu/
 Vendor:       Eric A. Howe, Matthew D. Francey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Graphics
 License:      GNU
 Version:      3.1.5
-Release:      20030723
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.trends.net/~mu/mgv-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       mgv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, X11, make
-PreReq:       OpenPKG, openpkg >= 20030717, X11, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11, ghostscript
 BuildPreReq:  lesstif
 PreReq:       lesstif
 AutoReq:      no
@@ -53,6 +54,13 @@ AutoReqProv:  no
 %description
     Mgv is a Motif based PostScript viewer. Mgv started out as a Motif
     rewrite of the venerable Ghostview 1.5.
+
+%track
+    prog mgv = {
+        version   = 3.1.5
+        url       = http://www.trends.net/~mu/
+        regex     = mgv-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

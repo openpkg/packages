@@ -29,11 +29,12 @@ Summary:      Multi-Logfile Tail Watcher
 URL:          http://www.vanheusden.com/multitail/
 Vendor:       Folkert van Heusden
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      3.0.6
-Release:      20040129
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -41,8 +42,8 @@ Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, ncurses
-PreReq:       OpenPKG, openpkg >= 20030909, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses
+PreReq:       OpenPKG, openpkg >= 20040130, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     displaying the logfiles for faster recognizing which lines are
     important and which are not. It is optimized for terminal-sessions
     through slow links.
+
+%track
+    prog multitail = {
+        version   = 3.0.6
+        url       = http://www.vanheusden.com/multitail/download.html
+        regex     = multitail-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q

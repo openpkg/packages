@@ -52,11 +52,12 @@ Summary:      Perl Module for WWW client and server behavior
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040129
-Release:      20040129
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -84,8 +85,8 @@ Source20:     http://www.cpan.org/modules/by-authors/id/P/PE/PETDANCE/WWW-Mechan
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, perl-openpkg >= 20040126, perl-crypto, perl-mail, perl-xml, perl-net
-PreReq:       OpenPKG, openpkg >= 20021230, perl, perl-openpkg >= 20040126, perl-crypto, perl-mail, perl-xml, perl-net
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-crypto, perl-mail, perl-xml, perl-net
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-crypto, perl-mail, perl-xml, perl-net
 AutoReq:      no
 AutoReqProv:  no
 
@@ -112,6 +113,113 @@ AutoReqProv:  no
     - SOAP::Lite::SmartProxy (%{V_soap_lite_smartproxy})
     - SOAP::payload (%{V_soap_payload})
     - WWW::Mechanize (%{V_www_mechanize})
+
+%track
+    prog perl-www:CGI-Application = {
+        version   = 3.1
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Application-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Auth = {
+        version   = 3.00
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Auth-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Echo = {
+        version   = 1.03
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Echo-(__VER__)\.tgz
+    }
+    prog perl-www:CGI-FormBuilder = {
+        version   = 2.12
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-FormBuilder-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-FormMagick = {
+        version   = 0.89
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-FormMagick-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Lite = {
+        version   = 2.02
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Lite-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Minimal = {
+        version   = 1.11
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Minimal-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Panel = {
+        version   = 0.97
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Panel-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Safe = {
+        version   = 1.24
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Safe-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Session = {
+        version   = 3.95
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Session-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Simple = {
+        version   = 0.071
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = Cgi-Simple-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Untaint = {
+        version   = 1.00
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Untaint-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI.pm = {
+        version   = 3.04
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI.pm-(3\.\d\d)\.tar\.gz
+    }
+    prog perl-www:FCGI = {
+        version   = 0.67
+        url       = http://www.cpan.org/modules/by-module/FCGI/
+        regex     = FCGI-(__VER__)\.tar\.gz
+    }
+    prog perl-www:libwww-perl = {
+        version   = 5.76
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = libwww-perl-(__VER__)\.tar\.gz
+    }
+    prog perl-www:RPC-XML = {
+        version   = 0.53
+        url       = http://www.cpan.org/modules/by-module/RPC/
+        regex     = RPC-XML-(__VER__)\.tar\.gz
+    }
+    prog perl-www:SOAP-Lite = {
+        version   = 0.55
+        url       = http://www.cpan.org/modules/by-module/SOAP/
+        regex     = SOAP-Lite-(__VER__)\.tar\.gz
+    }
+    prog perl-www:SOAP-Lite-SmartProxy = {
+        version   = 0.11
+        url       = http://www.cpan.org/modules/by-module/SOAP/
+        regex     = SOAP-Lite-SmartProxy-(__VER__)\.tar\.gz
+    }
+    prog perl-www:SOAP-payload = {
+        version   = 1.02
+        url       = http://www.cpan.org/modules/by-module/SOAP/
+        regex     = SOAP-payload-(__VER__)\.tar\.gz
+    }
+    prog perl-www:URI = {
+        version   = 1.30
+        url       = http://www.cpan.org/modules/by-module/URI/
+        regex     = URI-(__VER__)\.tar\.gz
+    }
+    prog perl-www:WWW-Mechanize = {
+        version   = 0.72
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = WWW-Mechanize-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0  -q -c

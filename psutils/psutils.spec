@@ -33,11 +33,12 @@ Summary:      Postscript Utilities
 URL:          http://www.tardis.ed.ac.uk/~ajcd/psutils/
 Vendor:       Angus Duggan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20030708
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.dcs.ed.ac.uk/pub/ajcd/psutils-%{V_real}.tar.gz
@@ -45,13 +46,20 @@ Source0:      ftp://ftp.dcs.ed.ac.uk/pub/ajcd/psutils-%{V_real}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Various utilties for manipulating Postscript files.
+
+%track
+    prog psutils = {
+        version   = p17
+        url       = ftp://ftp.dcs.ed.ac.uk/pub/ajcd/
+        regex     = psutils-(p\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n psutils

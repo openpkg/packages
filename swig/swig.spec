@@ -29,11 +29,12 @@ Summary:      Scripting Language Interface Compiler for C/C++
 URL:          http://www.swig.org/
 Vendor:       D.M. Beazley
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Development
 License:      BSD-style
 Version:      1.3.21
-Release:      20040112
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       swig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, gcc, make
-PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     found in C/C++ header files and using them to generate the glue code
     (wrappers) that scripting languages need to access the underlying
     C/C++ code.
+
+%track
+    prog swig = {
+        version   = 1.3.21
+        url       = http://prdownloads.sourceforge.net/swig/
+        regex     = swig-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n SWIG-%{version}

@@ -33,11 +33,12 @@ Summary:      LaTeX to HTML Conversion
 URL:          http://www.latex2html.org/
 Vendor:       Nikos Drakos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030731
+Release:      20040203
 
 #   list of sources
 Source0:      http://saftsack.fs.uni-bayreuth.de/~latex2ht/current/latex2html-%{V_dist}.tar.gz
@@ -46,14 +47,21 @@ Patch0:       latex2html.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, ghostscript, tetex, png, netpbm
-PreReq:       OpenPKG, openpkg >= 20030103, perl, ghostscript, tetex, png, netpbm
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, ghostscript, tetex, png, netpbm
+PreReq:       OpenPKG, openpkg >= 20040130, perl, ghostscript, tetex, png, netpbm
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     LaTeX2HTML is a full-featured conversion utility which transforms
     LaTeX print documents into HTML online documents.
+
+%track
+    prog latex2html = {
+        version   = 2002-2-1
+        url       = http://saftsack.fs.uni-bayreuth.de/~latex2ht/current/
+        regex     = latex2html-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n latex2html-%{V_dist}

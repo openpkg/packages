@@ -29,11 +29,12 @@ Summary:      Gtk Frontend for X-MAME
 URL:          http://gxmame.sourceforge.net/
 Vendor:       Shadow Walker
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      0.34b
-Release:      20031220
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gxmame/gxmame-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/gxmame/gxmame-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, xmame >= 0.74.1
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, xmame >= 0.74.1
 BuildPreReq:  X11, gtk, gdk-pixbuf >= 0.22.0-20030721
 PreReq:       X11, gtk, gdk-pixbuf >= 0.22.0-20030721
 AutoReq:      no
@@ -52,6 +53,13 @@ AutoReqProv:  no
     GXMame is a frontend for XMame using the Gtk library. The goal is
     to provide the same graphical user interface than the popular Win32
     based MAME32.
+
+%track
+    prog gxmame = {
+        version   = 0.34b
+        url       = http://prdownloads.sourceforge.net/gxmame/
+        regex     = gxmame-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

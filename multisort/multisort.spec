@@ -29,11 +29,12 @@ Summary:      Tool to merge multiple httpd log files together, ordered by date
 URL:          http://www.xach.com/multisort/
 Vendor:       Zachary Beane
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      1.1
-Release:      20030117
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.xach.com/multisort/multisort-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.xach.com/multisort/multisort-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     merges them together, ordered by the date string. This is extremely useful
     for servers that use round-robin DNS for a website hosted on multiple
     servers; it allows you to merge the logfiles to do analysis.
+
+%track
+    prog multisort = {
+        version   = 1.1
+        url       = http://www.xach.com/multisort/
+        regex     = multisort-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

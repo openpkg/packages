@@ -29,11 +29,12 @@ Summary:      File Synchronizer
 URL:          http://www.cis.upenn.edu/~bcpierce/unison/
 Vendor:       Benjamin Pierce et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      2.9.1
-Release:      20030423
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cis.upenn.edu/~bcpierce/unison/download/stable/unison-%{version}/src.tar.gz
@@ -42,8 +43,8 @@ Source1:      http://www.cis.upenn.edu/~bcpierce/unison/manual-beta.html
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, ocaml, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ocaml, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     (or different disks on the same host), modified separately, and then
     brought up to date by propagating the changes in each replica to the
     other.
+
+%track
+    prog unison = {
+        version   = 2.9.1
+        url       = http://www.cis.upenn.edu/~bcpierce/unison/download/stable/
+        regex     = unison-(\d+\.\d+\.\d+)
+    }
 
 %prep
     %setup -q

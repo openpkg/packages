@@ -29,11 +29,12 @@ Summary:      Audio Format File Playing Library
 URL:          ftp://ftp.ibiblio.org/pub/Linux/apps/sound/libs/
 Vendor:       Jean-Paul Mikkers
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Audio
 License:      LGPL
 Version:      3.1.10
-Release:      20031217
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/Linux/apps/sound/libs/libmikmod-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       libmikmod.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     MikMod is a sound library able to play the IT, XM, S3M, MTM, 669,
     STM, ULT, FAR, MED, AMF, DSM, IMF, GDM, STX, OKT and of course MOD
     module formats.
+
+%track
+    prog libmikmod = {
+        version   = 3.1.10
+        url       = ftp://ftp.ibiblio.org/pub/Linux/apps/sound/libs/
+        regex     = libmikmod-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

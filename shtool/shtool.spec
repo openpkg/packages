@@ -29,11 +29,12 @@ Summary:      GNU Portable Shell Tool
 URL:          http://www.gnu.org/software/shtool/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Development
 License:      GPL
 Version:      1.6.2
-Release:      20030417
+Release:      20040203
 
 #   package options
 %option       with_shtoolize  yes
@@ -44,8 +45,8 @@ Source0:      ftp://ftp.gnu.org/gnu/shtool/shtool-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_shtoolize}" == "yes"
 PreReq:       perl
 %endif
@@ -60,6 +61,13 @@ AutoReqProv:  no
     tree of those free software packages. There it can take over
     various (usu- ally non-portable) tasks related to the building and
     installation of such packages.
+
+%track
+    prog shtool = {
+        version   = 1.6.2
+        url       = ftp://ftp.gnu.org/gnu/shtool/
+        regex     = shtool-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

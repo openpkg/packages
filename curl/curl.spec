@@ -29,11 +29,12 @@ Summary:      Batch Client for HTTP, HTTPS, FTP, LDAP and DICT protocol
 URL:          http://curl.haxx.se/
 Vendor:       Daniel Stenberg
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Web
 License:      GPL
 Version:      7.11.0
-Release:      20040122
+Release:      20040203
 
 #   list of sources
 Source0:      http://curl.haxx.se/download/curl-%{version}.tar.bz2
@@ -41,8 +42,8 @@ Source0:      http://curl.haxx.se/download/curl-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, make, gcc
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl >= 0.9.7, zlib
 PreReq:       openssl >= 0.9.7, zlib
 AutoReq:      no
@@ -54,6 +55,13 @@ AutoReqProv:  no
     certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP form based upload,
     proxies, cookies, user+password authentication, file transfer resume and a
     busload of other useful tricks.
+
+%track
+    prog curl = {
+        version   = 7.11.0
+        url       = http://curl.haxx.se/download/
+        regex     = curl-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

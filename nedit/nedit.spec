@@ -33,11 +33,12 @@ Summary:      Nirvana Text Editor
 URL:          http://www.nedit.org/
 Vendor:       Mark Edel, et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031120
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.nedit.org/pub/v%{V_major}_%{V_minor}/nedit-%{version}-source.tar.bz2
@@ -45,8 +46,8 @@ Source0:      ftp://ftp.nedit.org/pub/v%{V_major}_%{V_minor}/nedit-%{version}-so
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, openmotif, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, X11, openmotif
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, openmotif, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11, openmotif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,15 @@ AutoReqProv:  no
     a wide variety of languages, text processors, and other tools, but
     at the same time can be used productively by just about anyone who
     needs to edit text.
+
+%track
+    prog nedit = {
+        version   = 5.4
+        url       = ftp://ftp.nedit.org/pub/
+        regex     = (v\d+_\d+(_\d+)*)
+        url       = ftp://ftp.nedit.org/pub/__NEWVER__/
+        regex     = nedit-(__VER__)-source\.tar\.bz2
+    }
 
 %prep
     %setup -q

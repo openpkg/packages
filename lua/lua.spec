@@ -29,11 +29,12 @@ Summary:      LUA Programming Language
 URL:          http://www.lua.org/
 Vendor:       Tecgraf
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      MIT
 Version:      5.0.1
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.lua.org/ftp/lua-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.lua.org/ftp/lua-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
    is dynamically typed, interpreted from bytecodes, and has automatic
    memory management with garbage collection, making it ideal for
    configuration, scripting, and rapid prototyping.
+
+%track
+    prog lua = {
+        version   = 5.0.1
+        url       = http://www.lua.org/ftp/
+        regex     = lua-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

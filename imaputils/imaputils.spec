@@ -29,11 +29,12 @@ Summary:      Generic IMAP Utilities
 URL:          http://www.washington.edu/imap/
 Vendor:       University of Washington
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      2000
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/mail/imap-utils.tar.Z
@@ -42,8 +43,8 @@ Patch0:       imaputils.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, imap, openssl
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, imap, openssl
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,15 @@ AutoReqProv:  no
     generic and useful with any IMAP server. The utilities include
     chkmail, dmail, icat, ifrom, imapcopy, imapxfer, mbxcopy,
     mbxcreat, mbxcvt, mlock, and tmail.
+
+%track
+    prog imaputils = {
+        disabled
+        comment   = "ms - has no version history"
+        version   = 2000
+        url       = ftp://ftp.cac.washington.edu/mail/
+        regex     = imap-utils.tar.Z
+    }
 
 %prep
     %setup -q -c -n imaputils-%{version}

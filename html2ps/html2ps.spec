@@ -29,11 +29,12 @@ Summary:      HTML to PostScript converter
 URL:          http://www.tdb.uu.se/~jan/html2ps.html
 Vendor:       Jan Kärrman
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.0b3
-Release:      20030717
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.tdb.uu.se/~jan/html2ps-%{version}.tar.gz
@@ -42,14 +43,21 @@ Source1:      html2psrc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717, perl, perl-www, netpbm
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-www, netpbm
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     A command line utility written in Perl, html2ps converts HTML
     documents into postscript documents.
+
+%track
+    prog html2ps = {
+        version   = 1.0b3
+        url       = http://www.tdb.uu.se/~jan/
+        regex     = html2ps-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Advanced Intrusion Detection Environment
 URL:          http://www.aide.org/
 Vendor:       R. Lehti & P. Virolainen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      0.9
-Release:      20030724
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -47,9 +48,9 @@ Patch0:       aide.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, bison, flex
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex
 BuildPreReq:  mhash, zlib
-PreReq:       OpenPKG, openpkg >= 20030718
+PreReq:       OpenPKG, openpkg >= 20040130
 PreReq:       mhash, zlib
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
@@ -60,6 +61,13 @@ AutoReqProv:  no
 
 %description
     Aide is an intrusion detection system for checking the integrity of files.
+
+%track
+    prog aide = {
+        version   = 0.9
+        url       = ftp://www.cs.tut.fi/pub/src/gnu/
+        regex     = \baide-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Desktop Publishing Application
 URL:          http://www.scribus.org.uk/
 Vendor:       Franz Schmid
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      1.1.4
-Release:      20031228
+Release:      20040203
 
 #   package options
 %option       with_python  no
@@ -45,9 +46,9 @@ Patch0:       scribus.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, qt, freetype, libart
+BuildPreReq:  OpenPKG, openpkg >= 20040130, qt, freetype, libart
 BuildPreReq:  ghostscript, png, jpeg, tiff, zlib, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20030103, qt, freetype, libart
+PreReq:       OpenPKG, openpkg >= 20040130, qt, freetype, libart
 PreReq:       ghostscript, png, jpeg, tiff, zlib
 %if "%{with_python}" == "yes"
 BuildPreReq:  python
@@ -65,6 +66,13 @@ AutoReqProv:  no
     EPS, JPEG, PNG, and XPM. Scribus also offers more advanced professional
     publishing features, such as CMYK color, easy PDF creation, Encapsulated
     Postscript import/export and creation of color separations.
+
+%track
+    prog scribus = {
+        version   = 1.1.4
+        url       = http://web2.altmuehlnet.de/fschmid/download.html
+        regex     = scribus-(\d+\.\d+\.\d+).tar.gz
+    }
 
 %prep
     %setup -q -n scribus-%{version}

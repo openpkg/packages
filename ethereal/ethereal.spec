@@ -29,11 +29,12 @@ Summary:      Graphical Realtime Network Protocol Analyzer
 URL:          http://www.ethereal.com/
 Vendor:       Gerald Combs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.10.0a
-Release:      20040121
+Release:      20040203
 
 #   package options
 %option       with_zlib    yes
@@ -49,8 +50,8 @@ Patch0:       ethereal.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030114, glib2, gtk2, libpcap, gcc, make, perl, sed
-PreReq:       OpenPKG, openpkg >= 20030114, glib2, gtk2, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2, gtk2, libpcap, gcc, make, perl, sed
+PreReq:       OpenPKG, openpkg >= 20040130, glib2, gtk2, libpcap
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
@@ -81,6 +82,13 @@ AutoReqProv:  no
     summary and detail information for each packet. Ethereal has several
     powerful features, including a rich display filter language and the
     ability to view the reconstructed stream of a TCP session.
+
+%track
+    prog ethereal = {
+        version   = 0.10.0a
+        url       = http://www.ethereal.com/distribution/
+        regex     = ethereal-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Tivoli Storage Manager (TSM) Client
 URL:          http://www.tivoli.com/support/storage_mgr/clients.html
 Vendor:       Tivoli
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      Commercial
 Version:      5.1.6.2
-Release:      20040202
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/v516/TIVsm-BA.i386.rpm
@@ -48,8 +49,8 @@ Source5:      rc.tsmc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,6 +58,24 @@ AutoReqProv:  no
     This is a stripped down version of the client part of the Tivoli
     Storage Manager (TSM v5) software. It can be used to backup Solaris,
     Linux and FreeBSD machines to a TSM server.
+
+%track
+    prog tsmc:linux = {
+        comment   = "rse: 22654 was 5.1.6.2"
+        version   = 22654
+        url       = ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/
+        regex     = (v5\d+)
+        url       = ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/__NEWVER__/
+        regex     = IP([\d+_]+(_FIX\d+)?)\.README
+    }
+    prog tsmc:solaris = {
+        comment   = "rse: 22658 was 5.1.6.2"
+        version   = 22658_FIX9
+        url       = ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Solaris
+        regex     = (v5\d+)
+        url       = ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Solaris/__NEWVER__/
+        regex     = IP([\d+_]+(_FIX\d+)?)\.README
+    }
 
 %prep
     %setup -q -T -c

@@ -29,11 +29,12 @@ Summary:      Tree Builder & Tree Walker Tool
 URL:          http://memphis.compilertools.net/
 Vendor:       GMD/FIRST
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Compiler
 License:      GPL
 Version:      1.6
-Release:      20030723
+Release:      20040203
 
 #   list of sources
 Source0:      http://memphis.compilertools.net/memphis-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://memphis.compilertools.net/memphis-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     that describe data types in a grammatical style. It also supports
     match statements that process these data using tree pattern
     matching.
+
+%track
+    prog memphis = {
+        version   = 1.6
+        url       = http://memphis.compilertools.net/distribution.html
+        regex     = memphis-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -33,11 +33,12 @@ Summary:      XSLT Processor
 URL:          http://xml.apache.org/xalan-j/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_here}
-Release:      20030717
+Release:      20040203
 
 #   list of sources
 Source0:      http://xml.apache.org/dist/xalan-j/xalan-j_%{V_real}-bin.tar.gz
@@ -46,8 +47,8 @@ Source1:      xalan.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717, JDK
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, JDK
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,6 +60,13 @@ AutoReqProv:  no
     implement Java or script extensions, features multiple document output
     extensions, and we are working on data-binding extensions for SQL/JDBC and
     other data providers.
+
+%track
+    prog xalan = {
+        version   = 2_5_1
+        url       = http://xml.apache.org/dist/xalan-j/
+        regex     = xalan-j_([\d_]+)-bin\.tar\.gz
+    }
 
 %prep
     %setup -q -n xalan-j_%{V_real}

@@ -33,11 +33,12 @@ Summary:      GNU Source Autoconfiguration
 URL:          http://www.gnu.org/software/autoconf/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Development
 License:      GPL
 Version:      %{V_latest}
-Release:      20031217
+Release:      20040203
 
 #   list of sources
 Source1:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz
@@ -47,8 +48,8 @@ Patch0:       autoconf.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, m4, perl, make
-PreReq:       OpenPKG, openpkg >= 20020206, m4, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, m4, perl, make
+PreReq:       OpenPKG, openpkg >= 20040130, m4, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,13 @@ AutoReqProv:  no
     configuration script for a package from a template file that lists
     the operating system features that the package can use, in the form
     of m4 macro calls.
+
+%track
+    prog autoconf = {
+        version   = 2.59
+        url       = ftp://ftp.gnu.org/gnu/autoconf/
+        regex     = autoconf-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c -n autoconf-%{V_latest}

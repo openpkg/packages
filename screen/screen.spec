@@ -29,11 +29,12 @@ Summary:      Virtual Screen Manager
 URL:          http://www.gnu.org/software/screen/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Terminal
 License:      GPL
 Version:      4.0.2
-Release:      20031205
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       screen.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, make
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     support for multiple character sets). There is a scroll-back history
     buffer for each virtual terminal and a copy-and-paste mechanism that
     allows moving text regions between windows.
+
+%track
+    prog screen = {
+        version   = 4.0.2
+        url       = ftp://ftp.uni-erlangen.de/pub/utilities/screen/
+        regex     = screen-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -33,11 +33,12 @@ Summary:      Curses Dialog Scripting Tool
 URL:          http://invisible-island.net/dialog/dialog.html
 Vendor:       Savio Lam
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://invisible-island.net/dialog/dialog-%{V_maj}-%{V_min}.tgz
@@ -45,8 +46,8 @@ Source0:      ftp://invisible-island.net/dialog/dialog-%{V_maj}-%{V_min}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, ncurses
-PreReq:       OpenPKG, openpkg >= 20030708, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses
+PreReq:       OpenPKG, openpkg >= 20040130, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     are objects whose appearance and behavior can be customized. There
     is a much-reduced variation of dialog, called lxdialog, which is
     used in Linux kernel configuration.
+
+%track
+    prog dialog = {
+        version   = 0.9b-20031207
+        url       = ftp://invisible-island.net/dialog/
+        regex     = dialog-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -n dialog-%{V_maj}-%{V_min}

@@ -29,11 +29,12 @@ Summary:      Check for Rootkits
 URL:          http://www.chkrootkit.org/
 Vendor:       Nelson Murilo
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      GPL
 Version:      0.43
-Release:      20031229
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.pangeia.com.br/pub/seg/pac/chkrootkit-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       chkrootkit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     interface is in promiscuous mode, checks for lastlog, wtmp, and
     wtmpx deletions, checks for signs of LKM trojans, and performs
     quick and dirty strings replacement.
+
+%track
+    prog chkrootkit = {
+        version   = 0.43
+        url       = ftp://ftp.pangeia.com.br/pub/seg/pac/
+        regex     = chkrootkit-(\d+\.\d+[^a]?)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Text to PDF Conversion Tool
 URL:          http://www.sanface.com/txt2pdf.html
 Vendor:       SANFACE Software
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      Shareware
 Version:      7.1
-Release:      20040116
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.sanface.com/archive/txt2pdf-%{version}.tar.gz
@@ -41,14 +42,21 @@ Source0:      http://www.sanface.com/archive/txt2pdf-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl
-PreReq:       OpenPKG, openpkg >= 20021230, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     txt2pdf is a very flexible conversion program which allows you to
     convert all text files to PDF format.
+
+%track
+    prog txt2pdf = {
+        version   = 7.1
+        url       = http://www.sanface.com/txt2pdf.html
+        regex     = "Version ((\\d+\\.)*\\d+)"
+    }
 
 %prep
     %setup -q

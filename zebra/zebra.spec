@@ -29,11 +29,12 @@ Summary:      Internet Routing Daemon
 URL:          http://www.zebra.org/
 Vendor:       Kunihiro Ishiguro
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Network
 License:      GPL
 Version:      0.94
-Release:      20031127
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz
@@ -48,8 +49,8 @@ Patch0:       zebra.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  readline
 PreReq:       readline
 AutoReq:      no
@@ -65,6 +66,13 @@ Conflicts:    quagga
     architectures" that remove the burden of processing routing
     functions from the CPU and utilize special ASIC chips instead, Zebra
     software offers true modularity.
+
+%track
+    prog zebra = {
+        version   = 0.94
+        url       = ftp://ftp.zebra.org/pub/zebra/
+        regex     = zebra-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

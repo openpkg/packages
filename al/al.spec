@@ -29,11 +29,12 @@ Summary:      Assembly Line Library
 URL:          http://www.ossp.org/pkg/lib/al/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.1
-Release:      20030115
+Release:      20040203
 
 #   package options
 %option       with_ex  no
@@ -44,8 +45,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/al/al-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_ex}" == "yes"
 BuildPreReq:  ex
 PreReq:       ex
@@ -61,6 +62,13 @@ AutoReqProv:  no
     semantical data attribution through by-chunk labeling. It also
     has convenient chunk traversal methods and optional OSSP ex based
     exception handling.
+
+%track
+    prog al = {
+        version   = 0.9.1
+        url       = ftp://ftp.ossp.org/pkg/lib/al/
+        regex     = al-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -34,11 +34,12 @@ Summary:      Pretty Good Privacy
 URL:          http://www.pgpi.org/
 Vendor:       Philip Zimmerman
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/%{V_long}/pgpsrc%{V_strip}unix.tar.gz
@@ -47,14 +48,21 @@ Patch0:       pgp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     PGP (Pretty Good Privacy) is a public key encryption program
     originally written by Phil Zimmermann in 1991.
+
+%track
+    prog pgp = {
+        version   = 6.5.8
+        url       = ftp://ftp.pgpi.org/pub/pgp/6.5/
+        regex     = (6\.\d+\.\d+)
+    }
 
 %prep
     %setup -c -n pgp-%{V_long}

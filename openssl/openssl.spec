@@ -29,11 +29,12 @@ Summary:      Cryptography and SSL/TLS Toolkit
 URL:          http://www.openssl.org/
 Vendor:       The OpenSSL Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.7c
-Release:      20031001
+Release:      20040203
 
 #   package options
 %option       with_zlib     no
@@ -47,8 +48,8 @@ Patch0:       openssl.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, perl, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,13 @@ AutoReqProv:  no
     managed by a worldwide community of volunteers that use the Internet to
     communicate, plan, and develop the OpenSSL tookit and its related
     documentation.
+
+%track
+    prog openssl = {
+        version   = 0.9.7c
+        url       = ftp://ftp.openssl.org/source/
+        regex     = openssl-(\d+\.\d+\.\d+[a-z]?)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      List Open Files
 URL:          ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/
 Vendor:       Victor A. Abell
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      4.70
-Release:      20040118
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
@@ -41,14 +42,21 @@ Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     List Open Files (lsof) shows all currently open file descriptors of
     processes.
+
+%track
+    prog lsof = {
+        version   = 4.70
+        url       = ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/
+        regex     = lsof_(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n lsof_%{version}

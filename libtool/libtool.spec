@@ -29,11 +29,12 @@ Summary:      Library Building Tool
 URL:          http://www.gnu.org/software/libtool/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Development
 License:      GPL
 Version:      1.5.2
-Release:      20040125
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     GNU libtool is a generic library support script. Libtool hides the
     complexity of using shared libraries behind a consistent, portable
     interface.
+
+%track
+    prog libtool = {
+        version   = 1.5.2
+        url       = ftp://ftp.gnu.org/gnu/libtool/
+        regex     = libtool-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

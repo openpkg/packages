@@ -34,11 +34,12 @@ Summary:      Perl Modules for use with SSL
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net_ssleay}.tar.gz
@@ -48,8 +49,8 @@ Source2:      http://www.cpan.org/modules/by-module/IO/IO-Socket-SSL-%{V_io_sock
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, perl-openpkg >= 20040126, openssl
-PreReq:       OpenPKG, openpkg >= 20021230, perl, perl-openpkg >= 20040126, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, openssl
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,23 @@ AutoReqProv:  no
     - Net::SSLeay (%{V_net_ssleay})
     - Crypt::SSLeay (%{V_crypt_ssleay})
     - IO::Socket::SSL (%{V_io_socket_ssl})
+
+%track
+    prog perl-ssl:Crypt-SSLeay = {
+        version   = 0.51
+        url       = http://www.cpan.org/modules/by-module/Crypt/
+        regex     = Crypt-SSLeay-(__VER__)\.tar\.gz
+    }
+    prog perl-ssl:IO-Socket-SSL = {
+        version   = 0.901
+        url       = http://www.cpan.org/modules/by-module/IO/
+        regex     = IO-Socket-SSL-(__VER__)\.tar\.gz
+    }
+    prog perl-ssl:Net-SSLeay = {
+        version   = 1.25
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net_SSLeay.pm-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

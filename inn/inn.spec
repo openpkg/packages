@@ -29,11 +29,12 @@ Summary:      InterNetNews Usenet Server
 URL:          http://www.isc.org/products/INN/
 Vendor:       Internet Software Consortium
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        News
 License:      ISC
 Version:      2.4.1
-Release:      20040108
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +48,8 @@ Patch0:       inn.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gzip, make, perl, bison, flex
-PreReq:       OpenPKG, openpkg >= 20030718, gzip, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gzip, make, perl, bison, flex
+PreReq:       OpenPKG, openpkg >= 20040130, gzip, perl, MTA
 BuildPreReq:  db, openssl
 PreReq:       db, openssl
 %if "%{with_fsl}" == "yes"
@@ -62,6 +63,13 @@ AutoReqProv:  no
     InterNetNews (INN) is a complete Usenet system. It includes innd, an
     NNTP server, and nnrpd, a newsreading server. INN separates hosts
     that feed you news from those that have users reading news.
+
+%track
+    prog inn = {
+        version   = 2.4.1
+        url       = ftp://ftp.isc.org/isc/inn/
+        regex     = inn-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

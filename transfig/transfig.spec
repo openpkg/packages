@@ -29,11 +29,12 @@ Summary:      Translate Fig Format Files
 URL:          http://www.xfig.org/
 Vendor:       Brian V. Smith et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/transfig.%{version}.tar.gz
@@ -42,9 +43,9 @@ Patch0:       transfig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030709, X11, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make
 BuildPreReq:  zlib, jpeg, png, xpm
-PreReq:       OpenPKG, openpkg >= 20030709, X11
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 PreReq:       zlib, jpeg, png, xpm
 AutoReq:      no
 AutoReqProv:  no
@@ -52,6 +53,13 @@ AutoReqProv:  no
 %description
     Transfig is a batch utility for translating Fig input format files
     (as produced by XFig) into various output formats.
+
+%track
+    prog transfig = {
+        version   = 3.2.4
+        url       = http://www.xfig.org/xfigdist/
+        regex     = transfig\.(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n transfig.%{version}

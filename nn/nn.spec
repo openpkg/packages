@@ -29,11 +29,12 @@ Summary:      No News Is Good News
 URL:          http://www.nndev.org/
 Vendor:       Kim Fabricius Storm
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        News
 License:      BSD-style
 Version:      6.6.5
-Release:      20031023
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.nndev.org/pub/nn-6.6/nn-%{version}.tar.Z
@@ -41,14 +42,21 @@ Source0:      ftp://ftp.nndev.org/pub/nn-6.6/nn-%{version}.tar.Z
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, MTA
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     NN ("No News is Good News") is one of the oldest and most popular
     Usenet News clients.
+
+%track
+    prog nn = {
+        version   = 6.6.5
+        url       = ftp://ftp.nndev.org/pub/nn-6.6/
+        regex     = nn-(__VER__)\.tar\.Z
+    }
 
 %prep
     %setup -q

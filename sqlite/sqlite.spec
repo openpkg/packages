@@ -29,11 +29,12 @@ Summary:      SQL Lite
 URL:          http://www.hwaci.com/sw/sqlite/
 Vendor:       D. Richard Hipp
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Database
 License:      PD
 Version:      2.8.11
-Release:      20040116
+Release:      20040203
 
 #   package options
 %option       with_utf8            no
@@ -46,8 +47,8 @@ Source0:      http://www.hwaci.com/sw/sqlite/sqlite-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030114, make
-PreReq:       OpenPKG, openpkg >= 20030114
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline
 PreReq:       readline
@@ -65,6 +66,13 @@ AutoReqProv:  no
     a client library used to connect to a big database server. SQLite is
     the server. The SQLite library reads and writes directly to and from
     the database files on disk.
+
+%track
+    prog sqlite = {
+        version   = 2.8.11
+        url       = http://www.hwaci.com/sw/sqlite/download.html
+        regex     = sqlite-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n sqlite

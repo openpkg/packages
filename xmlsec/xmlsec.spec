@@ -29,11 +29,12 @@ Summary:      XML Security Library
 URL:          http://www.aleksey.com/xmlsec/
 Vendor:       Aleksey Sanin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        SGML
 License:      MIT
 Version:      1.2.4
-Release:      20040127
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libxml, libxslt, openssl
-PreReq:       OpenPKG, openpkg >= 20030103, libxml, libxslt, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libxml, libxslt, openssl
+PreReq:       OpenPKG, openpkg >= 20040130, libxml, libxslt, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     XML Security Library is a companion C library to LibXML, supporting
     the major XML security standards: XML Signature, XML Encryption,
     Canonical XML, Exclusive Canonical XML.
+
+%track
+    prog xmlsec = {
+        version   = 1.2.4
+        url       = http://www.aleksey.com/xmlsec/download.html
+        regex     = xmlsec1-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n xmlsec1-%{version}

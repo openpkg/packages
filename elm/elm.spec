@@ -33,11 +33,12 @@ Summary:      Electronic Mail
 URL:          http://www.ozone.fmi.fi/KEH/
 Vendor:       Dave Taylor et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.ozone.fmi.fi/KEH/elm-%{V_base}ME+%{V_me}.tar.gz
@@ -45,8 +46,8 @@ Source0:      http://www.ozone.fmi.fi/KEH/elm-%{V_base}ME+%{V_me}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     support, can read mail from POP or IMAP folders and can pass mail
     to the PGP or GPG programs. It also includes modules for TLS/SSL,
     iconv, and SMTP.
+
+%track
+    prog elm = {
+        version   = 2.4ME+111
+        url       = http://www.ozone.fmi.fi/KEH/
+        regex     = elm-(2.4ME\+1\d+S?)\.tar\.gz
+    }
 
 %prep
     %setup -q -n elm%{V_base}.ME+.%{V_me}

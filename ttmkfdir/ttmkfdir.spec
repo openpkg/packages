@@ -29,11 +29,12 @@ Summary:      TrueType Font Directory Utility
 URL:          http://www.joerg-pommnitz.de/TrueType/xfsft.html
 Vendor:       Jörg Pommnitz
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      20021109
-Release:      20031107
+Release:      20040203
 
 #   list of sources
 Source0:      http://people.redhat.com/yshao/ttmkfdir2.%{version}.tar.bz2
@@ -42,8 +43,8 @@ Patch0:       ttmkfdir.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make, flex
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  freetype, zlib, getopt
 PreReq:       freetype, zlib, getopt
 AutoReq:      no
@@ -54,6 +55,13 @@ AutoReqProv:  no
     job as the standard X11 mkfontdir utility, but for TrueType fonts
     (TTF): it generates the fonts.scale/fonts.dir files which are
     necessary for the X11 server to know about fonts in a directory.
+
+%track
+    prog ttmkfdir = {
+        version   = 20021109
+        url       = http://people.redhat.com/yshao/
+        regex     = ttmkfdir2\.(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q -n ttmkfdir2

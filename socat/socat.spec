@@ -33,11 +33,12 @@ Summary:      Socket Client
 URL:          http://www.dest-unreach.org/socat/
 Vendor:       Gerhard Rieger
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031020
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.dest-unreach.org/socat/download/socat-%{version}.tar.bz2
@@ -45,8 +46,8 @@ Source0:      http://www.dest-unreach.org/socat/download/socat-%{version}.tar.bz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  readline, openssl
 PreReq:       readline, openssl
 AutoReq:      no
@@ -58,6 +59,13 @@ AutoReqProv:  no
     file, pipe, device (terminal or modem etc.), socket (UNIX, IP4, IP6
     - raw, UDP, TCP), a file descriptor (stdin etc.), a program, or an
     arbitrary combination of two of these.
+
+%track
+    prog socat = {
+        version   = 1.3.2.2
+        url       = http://www.dest-unreach.org/socat/download/
+        regex     = socat-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q -n socat-%{V_major}

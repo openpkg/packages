@@ -29,11 +29,12 @@ Summary:      Pseudo Random Number Generator Daemon
 URL:          http://www.aet.tu-cottbus.de/personen/jaenicke/postfix_tls/prngd.html
 Vendor:       Lutz Jänicke
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Security
 License:      PD
 Version:      0.9.27
-Release:      20030918
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +49,8 @@ Patch0:       prngd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -69,6 +70,13 @@ AutoReqProv:  no
     and can never block (unlike EGD), so it is also suitable to seed
     inetd-started programs. It also features a seed-save file, so that
     it is immediately usable after system start.
+
+%track
+    prog prngd = {
+        version   = 0.9.27
+        url       = ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/related/prngd/
+        regex     = prngd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

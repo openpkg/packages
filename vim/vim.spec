@@ -34,11 +34,12 @@ Summary:      The Vi (Improved) Text Editor
 URL:          http://www.vim.org/
 Vendor:       Bram Moolenaar et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20040202
+Release:      20040203
 
 #   package options
 %option       with_x11        no
@@ -283,8 +284,8 @@ Patch225:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.225
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030927
-PreReq:       OpenPKG, openpkg >= 20030927
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, gtk
 PreReq:       X11, gtk
@@ -308,6 +309,33 @@ AutoReqProv:  no
     example, Vim has multi level undo, multi windows and buffers, syntax
     highlighting, command line editing, filename completion, on-line
     help, and visual selection.
+
+%track
+    prog vim:patchlevel = {
+        version   = 6.2.225
+        url       = ftp://ftp.vim.org/pub/vim/patches/
+        regex     = (\d+\.\d+\.\d+)
+    }
+    prog vim:rt1 = {
+        version   = 6.2
+        url       = ftp://ftp.vim.org/pub/vim/unix/
+        regex     = vim-(\d+.\d+)-rt1\.tar\.gz
+    }
+    prog vim:rt2 = {
+        version   = 6.2
+        url       = ftp://ftp.vim.org/pub/vim/unix/
+        regex     = vim-(\d+.\d+)-rt2\.tar\.gz
+    }
+    prog vim:src1 = {
+        version   = 6.2
+        url       = ftp://ftp.vim.org/pub/vim/unix/
+        regex     = vim-(\d+.\d+)-src1\.tar\.gz
+    }
+    prog vim:src2 = {
+        version   = 6.2
+        url       = ftp://ftp.vim.org/pub/vim/unix/
+        regex     = vim-(\d+.\d+)-src2\.tar\.gz
+    }
 
 %prep
     #   unpack base distribution parts

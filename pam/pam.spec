@@ -29,11 +29,12 @@ Summary:      Information Resource for PAM
 URL:          -
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Meta
 License:      PD
-Version:      20030919
-Release:      20030919
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      pamtool
@@ -42,8 +43,8 @@ Source1:      rc.pam
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 Provides:     PAM

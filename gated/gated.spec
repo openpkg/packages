@@ -34,11 +34,12 @@ Summary:      Routing Daemon
 URL:          http://www.gated.org/
 Vendor:       Merit GateD Consortium
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_here}
-Release:      20031021
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -55,8 +56,8 @@ Patch0:       gated.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
@@ -69,6 +70,15 @@ AutoReqProv:  no
     a routing database protocol modules supporting multiple routing
     protocols: RIP, OSPF, IS-IS, EGP, BGP, ICMP DVMRP MSDP, PIM-SM, DM,
     IGMP, etc.
+
+%track
+    prog gated = {
+        disabled
+        comment   = "rse: disabled because gated source no longer distributed"
+        version   = 3-6
+        url       = ftp://ftp.gated.merit.edu/net-research/gated/
+        regex     = gated-(\d+-\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n gated-public-%{V_under}

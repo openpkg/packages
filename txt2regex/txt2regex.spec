@@ -29,11 +29,12 @@ Summary:      Regular Expression Calculator
 URL:          http://txt2regex.sourceforge.net/
 Vendor:       Aurélio Marinho Jargas
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      0.7
-Release:      20020305
+Release:      20040203
 
 #   list of sources
 Source0:      http://txt2regex.sourceforge.net/txt2regex-%{version}.tgz
@@ -41,8 +42,8 @@ Source0:      http://txt2regex.sourceforge.net/txt2regex-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, bash
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, bash
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     for a large variety of programs, like awk, ed, emacs, grep, perl,
     php, procmail, python, sed and vim. There are more than 20 supported
     programs.
+
+%track
+    prog txt2regex = {
+        version   = 0.7
+        url       = http://txt2regex.sourceforge.net/
+        regex     = txt2regex-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Network Client Library
 URL:          http://libdnet.sourceforge.net/
 Vendor:       Dug Song
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      1.7
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, bison, flex, make
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     manipulation, network firewalling (IP filter, ipfw, ipchains,
     pf, ...), network interface lookup and manipulation, raw IP
     packet and Ethernet frame, and data transmission.
+
+%track
+    prog libdnet = {
+        version   = 1.7
+        url       = http://libdnet.sourceforge.net/
+        regex     = libdnet-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

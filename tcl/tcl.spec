@@ -34,11 +34,12 @@ Summary:      Tool Command Language (TCL)
 URL:          http://tcl.activestate.com/
 Vendor:       John Ousterhout
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20031210
+Release:      20040203
 
 #   package options
 %option       with_x11  no
@@ -50,8 +51,8 @@ Source1:      ftp://ftp.scriptics.com/pub/tcl/tcl%{V_major}_%{V_minor}/tk%{V_maj
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -62,6 +63,18 @@ AutoReqProv:  no
 %description
     The Tool Command Language (TCL), optionally including the
     popular TCL Widget Toolkit (Tk).
+
+%track
+    prog tcl:tcl = {
+        version   = 8.4.5
+        url       = ftp://ftp.scriptics.com/pub/tcl/tcl8_4/
+        regex     = tcl(__VER__)-src\.tar.gz
+    }
+    prog tcl:tk = {
+        version   = 8.4.5
+        url       = ftp://ftp.scriptics.com/pub/tcl/tcl8_4/
+        regex     = tk(__VER__)-src\.tar.gz
+    }
 
 %prep
     %setup0 -q -c -n tcl-%{V_major}.%{V_minor}.%{V_level}

@@ -34,11 +34,12 @@ Summary:      The GTK Accessability Toolkit
 URL:          http://www.pango.org/
 Vendor:       The Gtk Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20031120
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.gz
@@ -47,9 +48,9 @@ Patch0:       pango.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021218, X11, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc
 BuildPreReq:  glib2 >= %{V_glib_major}, libiconv, freetype, fontconfig, xft
-PreReq:       OpenPKG, openpkg >= 20021218, X11
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 PreReq:       glib2 >= %{V_glib_major}, libiconv, freetype, fontconfig, xft
 AutoReq:      no
 AutoReqProv:  no
@@ -60,6 +61,15 @@ AutoReqProv:  no
     text layout is needed; however, most of the work on Pango was done
     using the Gtk+ widget toolkit as a test platform. Pango forms the
     core of text and font handling for Gtk+.
+
+%track
+    prog pango = {
+        version   = 1.2.5
+        url       = ftp://ftp.gtk.org/pub/gtk/
+        regex     = (v2\.[246])
+        url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
+        regex     = pango-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n pango-%{version}

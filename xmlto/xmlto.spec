@@ -29,11 +29,12 @@ Summary:      XML/DocBook and XML/XSL-FO Converter
 URL:          http://cyberelk.net/tim/xmlto/
 Vendor:       Tim Waugh
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        SGML
 License:      GPL
 Version:      0.0.18
-Release:      20040121
+Release:      20040203
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/xmlto/stable/xmlto-%{version}.tar.bz2
@@ -41,8 +42,8 @@ Source0:      http://cyberelk.net/tim/data/xmlto/stable/xmlto-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libxml, libxslt, docbook, getopt, mktemp
-PreReq:       OpenPKG, openpkg >= 20030103, libxml, libxslt, docbook, getopt, mktemp
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libxml, libxslt, docbook, getopt, mktemp
+PreReq:       OpenPKG, openpkg >= 20040130, libxml, libxslt, docbook, getopt, mktemp
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     specified output format (PS, PDF, HTML, man, ASCII, XSL-FO, etc.)
     by applying an appropriate XSL-T stylesheet and then performing
     whatever post-processing is necessary.
+
+%track
+    prog xmlto = {
+        version   = 0.0.18
+        url       = http://cyberelk.net/tim/data/xmlto/stable/
+        regex     = xmlto-(\d+\.\d+\.\d+).tar.bz2
+    }
 
 %prep
     %setup -q

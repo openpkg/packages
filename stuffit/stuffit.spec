@@ -32,11 +32,12 @@ Summary:      StuffIt Expander
 URL:          http://www.stuffit.com/
 Vendor:       Aladdin Systems, Inc.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Archiver
 License:      Commercial/Free-Trial
 Version:      520.611
-Release:      20031117
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.aladdinsys.com/downloads/files/stuffit520.611solaris-i386.tar.gz
@@ -49,8 +50,8 @@ Source2:      http://www.aladdinsys.com/downloads/files/stuffit520.611linux-i386
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20031117
-PreReq:       OpenPKG, openpkg >= 20031117
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,6 +62,15 @@ AutoReqProv:  no
     and compresses them into an archive or encodes them. The unstuff
     command expands archives and decodes encoded files in multiple
     compressed and encoded formats.
+
+%track
+    prog stuffit = {
+        disabled
+        comment   = "ms: HTTP server disallows directory listing"
+        version   = 520.611
+        url       = http://www.aladdinsys.com/downloads/files/
+        regex     = stuffit(__VER__)linux-i386\.tar\.gz
+    }
 
 %prep
     #   conditionally unpack platform-specific sources

@@ -29,11 +29,12 @@ Summary:      Global Regular Expression Print
 URL:          http://www.gnu.org/software/grep/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Text
 License:      GPL
 Version:      2.5.1
-Release:      20030708
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc, make, bison
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, bison
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libiconv, pcre, gettext
 PreReq:       libiconv, pcre, gettext
 AutoReq:      no
@@ -52,6 +53,13 @@ AutoReqProv:  no
     Grep searches the named input FILEs (or standard input if no files are
     named, or the file name - is given) for lines containing a match to the
     given PATTERN. By default, grep prints the matching lines.
+
+%track
+    prog grep = {
+        version   = 2.5.1
+        url       = ftp://ftp.gnu.org/gnu/grep/
+        regex     = grep-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      The Plan9 Shell
 URL:          http://www.star.le.ac.uk/~tjg/rc/
 Vendor:       Byron Rakitzis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.7.1
-Release:      20030903
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.star.le.ac.uk/~tjg/rc/release/rc-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.star.le.ac.uk/~tjg/rc/release/rc-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  readline
 PreReq:       readline
 AutoReq:      no
@@ -52,6 +53,13 @@ AutoReqProv:  no
     This is a reimplementation for Unix, by Byron Rakitzis, of the Plan
     9 shell. rc offers much the same capabilities as a traditional
     Bourne shell, but with a much cleaner syntax.
+
+%track
+    prog rc = {
+        version   = 1.7.1
+        url       = http://www.star.le.ac.uk/~tjg/rc/
+        regex     = rc-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Internet Relay Chat (IRC) Client
 URL:          http://www.irchelp.org/irchelp/ircii/
 Vendor:       Michael Sandrof, Matthew Green
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Network
 License:      BSD
 Version:      20030709
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     ircII is the classical Unix IRC client.
+
+%track
+    prog ircii = {
+        version   = 20030709
+        url       = ftp://ircii.warped.com/pub/ircII/
+        regex     = ircii-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

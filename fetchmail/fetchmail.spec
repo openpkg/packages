@@ -29,11 +29,12 @@ Summary:      Batch client for POP and IMAP protocols
 URL:          http://www.catb.org/~esr/fetchmail/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      6.2.5
-Release:      20031019
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       fetchmail.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl
 PreReq:       openssl
 AutoReq:      no
@@ -56,6 +57,13 @@ AutoReqProv:  no
     remote-mail protocol now in use on the Internet: POP2, POP3, RPOP,
     APOP, KPOP, all flavors of IMAP, and ESMTP ETRN. It can even support
     IPv6 and IPSEC.
+
+%track
+    prog fetchmail = {
+        version   = 6.2.5
+        url       = http://www.catb.org/~esr/fetchmail/
+        regex     = fetchmail-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

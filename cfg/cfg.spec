@@ -29,11 +29,12 @@ Summary:      Configuration Parsing Library
 URL:          http://www.ossp.org/pkg/lib/cfg/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      MIT-style
 Version:      0.9.2
-Release:      20031110
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/cfg/cfg-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/cfg/cfg-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,13 @@ AutoReqProv:  no
     comments, etc. The library API allows importing a configuration text
     into an Abstract Syntax Tree (AST), traversing the AST and optionally
     exporting the AST again as a configuration text.
+
+%track
+    prog cfg = {
+        version   = 0.9.2
+        url       = ftp://ftp.ossp.org/pkg/lib/cfg/
+        regex     = cfg-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

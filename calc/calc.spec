@@ -29,11 +29,12 @@ Summary:      C-Style Arbitrary Precision Calculator
 URL:          http://www.isthe.com/chongo/tech/comp/calc/
 Vendor:       David I. Bell et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      2.11.8.1
-Release:      20030826
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.isthe.com/chongo/src/calc/calc-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.isthe.com/chongo/src/calc/calc-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     commands one at a time, processes them, and displays the answers.
     In the simplest case, commands are simply expressions which are
     evaluated.
+
+%track
+    prog calc = {
+        version   = 2.11.8.1
+        url       = http://www.isthe.com/chongo/src/calc/
+        regex     = calc-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

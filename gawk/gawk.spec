@@ -29,11 +29,12 @@ Summary:      Pattern Scanning and Processing Language
 URL:          http://www.gnu.org/software/gawk/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL
 Version:      3.1.3
-Release:      20030709
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gawk/gawk-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/gawk/gawk-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     Kernighan, and Weinberger, with the additional features defined in
     the System V Release 4 version of UNIX awk. Gawk also provides more
     recent Bell Labs awk extensions, and some GNU-specific extensions.
+
+%track
+    prog gawk = {
+        version   = 3.1.3
+        url       = ftp://ftp.gnu.org/gnu/gawk/
+        regex     = gawk-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

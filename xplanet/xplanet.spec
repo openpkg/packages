@@ -29,11 +29,12 @@ Summary:      Planetary Image Render Program
 URL:          http://xplanet.sourceforge.net/
 Vendor:       Hari Nair
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0.94
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/xplanet/xplanet-nomap-%{version}.tar.gz
@@ -42,8 +43,8 @@ Source1:      http://www.zewall.com/globe/earthmap2k.jpg
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20030708, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  freetype, jpeg, png, tiff, zlib
 PreReq:       freetype, jpeg, png, tiff, zlib
 AutoReq:      no
@@ -54,6 +55,13 @@ AutoReqProv:  no
     the X root window. Azimuthal, Mercator, Mollweide, orthographic, or
     rectangular projections can be shown. The other planets and some
     satellites may also be displayed.
+
+%track
+    prog xplanet = {
+        version   = 0.94
+        url       = http://prdownloads.sourceforge.net/xplanet/
+        regex     = xplanet-nomap-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

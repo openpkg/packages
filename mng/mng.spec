@@ -29,11 +29,12 @@ Summary:      PNG Animated Image Library
 URL:          http://www.libmng.com/
 Vendor:       Gerard Juyn
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Graphics
 License:      LGPL
 Version:      1.0.6
-Release:      20031110
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libmng/libmng-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       mng.patch.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, zlib, jpeg, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, zlib, jpeg
+BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib, jpeg, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, zlib, jpeg
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,14 @@ AutoReqProv:  no
     libmng - library for reading, writing, displaying and examing
     Multiple-Image Network Graphics. MNG is the animation extension to
     the popular PNG image-format.
+
+%track
+    prog mng = {
+        comment   = "rse: 1.0.6 as of 19-Oct-2003 had no pre-generated Autoconf/Automake files at all"
+        version   = 1.0.6
+        url       = http://prdownloads.sourceforge.net/libmng/
+        regex     = libmng-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n libmng-%{version}

@@ -29,11 +29,12 @@ Summary:      ASN.1 Encoding/Decoding Library
 URL:          ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/
 Vendor:       Fabio Fiorina
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      LGPL
 Version:      0.2.6
-Release:      20031002
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/libtasn1-%{version}.tar.gz
@@ -41,14 +42,22 @@ Source0:      ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/libtasn1-%{version}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     This is the ASN.1 library used in GNUTLS. It provides encoding and
     decoding of ASN.1 structures in ISO-C.
+
+%track
+    prog libtasn1 = {
+        comment   = "ms: no passive FTP transfers allowed"
+        version   = 0.2.6
+        url       = ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/
+        regex     = libtasn1-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

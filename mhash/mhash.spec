@@ -29,11 +29,12 @@ Summary:      Thread-safe hash library
 URL:          http://mhash.sf.net/
 Vendor:       Nikos Mavroyanopoulos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      0.8.18
-Release:      20030707
+Release:      20040203
 
 #   list of sources
 Source0:      http://dl.sourceforge.net/sourceforge/mhash/mhash-%{version}.tar.gz
@@ -53,6 +54,13 @@ AutoReqProv:  no
     used to compute checksums, message digests, and other signatures.
     The HMAC support implements the basics for message authentication,
     following RFC 2104.
+
+%track
+    prog mhash = {
+        version   = 0.8.18
+        url       = http://dl.sourceforge.net/sourceforge/mhash/
+        regex     = (?<!-)mhash-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

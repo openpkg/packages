@@ -35,11 +35,12 @@ Summary:      GNU Compiler Collection
 URL:          http://gcc.gnu.org/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20031224
+Release:      20040203
 
 #   package options
 %option       with_cxx       yes
@@ -67,8 +68,8 @@ Patch2:       http://www.trl.ibm.com/projects/security/ssp/gcc3_3/protector-%{V_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030927, make
-PreReq:       OpenPKG, openpkg >= 20030927
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.13
 PreReq:       binutils >= 2.13
@@ -82,6 +83,25 @@ Provides:     gcc = %{version}-%{release}
 %description
     The GNU Compiler Collection (GCC) provides a standard conforming and
     highly portable ISO C and ISO C++ compiler.
+
+%track
+    prog gcc = {
+        version   = 3.3.2
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/
+        regex     = ((\d+\.)+\d+)
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
+        regex     = gcc-(__VER__)\.tar\.bz2
+    }
+    prog gcc:bounds = {
+        version   = 3.3.2-1.00
+        url       = http://web.inter.nl.net/hcc/Haj.Ten.Brugge/
+        regex     = bounds-checking-gcc-(__VER__).patch.bz2
+    }
+    prog gcc:spp = {
+        version   = 3.3-7
+        url       = http://www.trl.ibm.com/projects/security/ssp/
+        regex     = protector-(__VER__).tar.gz
+    }
 
 %prep
     %setup -q -n gcc-%{version}

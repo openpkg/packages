@@ -33,11 +33,12 @@ Summary:      TACACS+ Server
 URL:          http://www.networkforums.net/
 Vendor:       Cisco et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      %{V_opkg}
-Release:      20031024
+Release:      20040203
 
 #   package options
 %option       with_fsl     yes
@@ -57,8 +58,8 @@ Patch1:       tacacs.patch.radius
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -89,6 +90,15 @@ AutoReqProv:  no
 %description
     This is a TACACS+ authentication server, derived from the original
     Cisco TACACS+ server implementation.
+
+%track
+    prog tacacs = {
+        disabled
+        comment   = "rse: no real chance for tracking AFAIK"
+        version   = 4.4beta2
+        url       = http://www.networkforums.net/modules.php?name=Downloads&d_op=viewdownload&cid=1
+        regex     = .+
+    }
 
 %prep
     %setup -q -n tac_plus-%{V_dist}

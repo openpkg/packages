@@ -40,11 +40,12 @@ Summary:      Perl Modules for Conversions
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
@@ -57,8 +58,8 @@ Source5:      http://www.cpan.org/modules/by-module/Convert/Convert-UUlib-%{V_co
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
 AutoReq:      no
 AutoReqProv:  no
 
@@ -70,6 +71,38 @@ AutoReqProv:  no
     - Convert::Scalar (%{V_convert_scalar})
     - Convert::Units (%{V_convert_units})
     - Convert::UUlib (%{V_convert_uulib})
+
+%track
+    prog perl-conv:Convert-ASN1 = {
+        version   = 0.18
+        url       = http://www.cpan.org/modules/by-module/Convert/
+        regex     = Convert-ASN1-(__VER__)\.tar\.gz
+    }
+    prog perl-conv:Convert-BER = {
+        version   = 1.3101
+        url       = http://www.cpan.org/modules/by-module/Convert/
+        regex     = Convert-BER-(__VER__)\.tar\.gz
+    }
+    prog perl-conv:Convert-EBCDIC = {
+        version   = 0.06
+        url       = http://www.cpan.org/modules/by-module/Convert/
+        regex     = Convert-EBCDIC-(__VER__)\.tar\.gz
+    }
+    prog perl-conv:Convert-Scalar = {
+        version   = 0.1e
+        url       = http://www.cpan.org/modules/by-module/Convert/
+        regex     = Convert-Scalar-(__VER__)\.tar\.gz
+    }
+    prog perl-conv:Convert-Units = {
+        version   = 0.43
+        url       = http://www.cpan.org/modules/by-module/Convert/
+        regex     = Convert-Units-(__VER__)\.tar\.gz
+    }
+    prog perl-conv:Convert-UUlib = {
+        version   = 1.0
+        url       = http://www.cpan.org/modules/by-module/Convert/
+        regex     = Convert-UUlib-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

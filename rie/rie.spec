@@ -29,11 +29,12 @@ Summary:      Parser Generator for ECLR-attributed grammars
 URL:          http://www.is.titech.ac.jp/~sassa/lab/rie-e.html
 Vendor:       M. Sassa
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Compiler
 License:      GPL
 Version:      1.0.6
-Release:      20030723
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.is.titech.ac.jp/pub/Rie/rie-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.is.titech.ac.jp/pub/Rie/rie-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030516
-PreReq:       OpenPKG, openpkg >= 20030516
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,6 +62,13 @@ AutoReqProv:  no
      kind of equivalence relation among inherited attributes. This class
      is called ECLR-attributed grammar, where EC stands for equivalence
      class.
+
+%track
+    prog rie = {
+        version   = 1.0.6
+        url       = ftp://ftp.is.titech.ac.jp/pub/Rie/
+        regex     = rie-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

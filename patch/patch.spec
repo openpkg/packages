@@ -29,11 +29,12 @@ Summary:      Applies Textual Patches to Files
 URL:          http://www.gnu.org/software/patch/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Utility
 License:      GPL
 Version:      2.5.9
-Release:      20030520
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/patch/patch-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://alpha.gnu.org/gnu/patch/patch-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,18 @@ AutoReqProv:  no
     Patch will take a patch file containing any of the four forms of
     difference listing produced by the diff program and apply those
     differences to an original file, producing a patched version.
+
+%track
+    prog patch:alpha = {
+        version   = 2.5.9
+        url       = ftp://alpha.gnu.org/gnu/patch/
+        regex     = patch-(__VER__)\.tar\.gz
+    }
+    prog patch:release = {
+        version   = 2.5.4
+        url       = ftp://ftp.gnu.org/gnu/patch/
+        regex     = patch-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

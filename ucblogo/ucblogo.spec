@@ -29,11 +29,12 @@ Summary:      Berkeley Logo interpreter
 URL:          http://www.cs.berkeley.edu/~bh/
 Vendor:       Brian Harvey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Interpreter
 License:      GPL
 Version:      5.3
-Release:      20031112
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://anarres.cs.berkeley.edu/pub/ucblogo/ucblogo-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://anarres.cs.berkeley.edu/pub/ucblogo/ucblogo-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, emacs, x11, make
-PreReq:       OpenPKG, openpkg >= 20030909, emacs, x11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, emacs, x11, make
+PreReq:       OpenPKG, openpkg >= 20040130, emacs, x11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     procedures, various error handling improvements, comments and
     continuation lines, first-class instruction and expression
     templates, and macros.
+
+%track
+    prog ucblogo = {
+        version   = 5.3
+        url       = ftp://anarres.cs.berkeley.edu/pub/ucblogo/
+        regex     = ucblogo-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

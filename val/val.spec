@@ -29,11 +29,12 @@ Summary:      Value Access Library
 URL:          http://www.ossp.org/pkg/lib/val/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.1
-Release:      20030217
+Release:      20040203
 
 #   package options
 %option       with_ex  no
@@ -44,8 +45,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/val/val-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_ex}" == "yes"
 BuildPreReq:  ex
 PreReq:       ex
@@ -64,6 +65,13 @@ AutoReqProv:  no
     having to know the actual symbol/address. The typical use cases are
     in combination with flexible configuration parsing and supporting
     loosly-coupled DSO-based module architectures.
+
+%track
+    prog val = {
+        version   = 0.9.1
+        url       = ftp://ftp.ossp.org/pkg/lib/val/
+        regex     = val-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -32,11 +32,12 @@ Summary:      Virtual Private Network Facility
 URL:          http://openvpn.sourceforge.net/
 Vendor:       James Yonan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Network
 License:      GPL
 Version:      1.5.0
-Release:      20031127
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -50,8 +51,8 @@ Source3:      openvpn.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl, lzo >= 1.08-20021122
 PreReq:       openssl, lzo >= 1.08-20021122
 %if "%{with_fsl}" == "yes"
@@ -65,6 +66,13 @@ AutoReqProv:  no
     OpenVPN is a robust and highly configurable VPN (Virtual Private
     Network) daemon which can be used to securely link two or more
     private networks using an encrypted tunnel over the internet.
+
+%track
+    prog openvpn = {
+        version   = 1.5.0
+        url       = http://prdownloads.sourceforge.net/openvpn/
+        regex     = openvpn-(\d+.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

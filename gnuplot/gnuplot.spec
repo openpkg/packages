@@ -29,11 +29,12 @@ Summary:      Plotting System
 URL:          http://www.gnuplot.info/
 Vendor:       Thomas Williams, Colin Kelley
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      3.7.3
-Release:      20030928
+Release:      20040203
 
 #   package options
 %option       with_x11 no
@@ -44,8 +45,8 @@ Source0:      ftp://ftp.gnuplot.info/pub/gnuplot/gnuplot-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, png, zlib, readline, ncurses
-PreReq:       OpenPKG, openpkg >= 20030708, png, zlib, readline, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, png, zlib, readline, ncurses
+PreReq:       OpenPKG, openpkg >= 20040130, png, zlib, readline, ncurses
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -59,6 +60,13 @@ AutoReqProv:  no
     and three-dimensional plots in many different formats, and will
     accommodate many of the needs of today's scientists for graphic data
     representation.
+
+%track
+    prog gnuplot = {
+        version   = 3.7.3
+        url       = ftp://ftp.gnuplot.info/pub/gnuplot/
+        regex     = gnuplot-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

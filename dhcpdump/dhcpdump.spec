@@ -29,11 +29,12 @@ Summary:      DHCP Packet Dumper
 URL:          http://www.mavetju.org/unix/general.php
 Vendor:       Edwin Groothuis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      1.6
-Release:      20040128
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dhcpdump-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      http://www.mavetju.org/download/dhcpdump-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     A post-processor of tcpdump output to analyze sniffed DHCP packets.
+
+%track
+    prog dhcpdump = {
+        version   = 1.6
+        url       = http://www.mavetju.org/download/
+        regex     = dhcpdump-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Network Packet Dumping Tool
 URL:          http://www.tcpdump.org/
 Vendor:       The Tcpdump Group
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Network
 License:      GPL
 Version:      3.8.1
-Release:      20040116
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       tcpdump.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libpcap, openssl
 PreReq:       libpcap, openssl
 AutoReq:      no
@@ -53,6 +54,13 @@ AutoReqProv:  no
     Tcpdump is a real-time network packet capturing and dumping tool.
     Despite its historical name, it is a general purpose network tool,
     not just usable for TCP packets.
+
+%track
+    prog tcpdump = {
+        version   = 3.8.1
+        url       = http://www.tcpdump.org/release/
+        regex     = tcpdump-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

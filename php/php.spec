@@ -29,11 +29,12 @@ Summary:      Personal HomePage (PHP)
 URL:          http://www.php.net/
 Vendor:       The PHP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      PHP
 Version:      4.3.4
-Release:      20040124
+Release:      20040203
 
 #   package options
 %option       with_calendar      no
@@ -94,8 +95,8 @@ Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc, sed, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030708, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, sed, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, MTA
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -208,6 +209,13 @@ AutoReqProv:  no
     line ("#!%{l_prefix}/bin/php") of stand-alone PHP based programs
     and for use in the "shebang" line ("#!%{l_prefix}/cgi/php") of
     stand-alone webserver-independent CGI scripts.
+
+%track
+    prog php = {
+        version   = 4.3.4
+        url       = http://www.php.net/downloads.php
+        regex     = php-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

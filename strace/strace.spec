@@ -29,11 +29,12 @@ Summary:      System Call Tracing
 URL:          http://www.liacs.nl/~wichert/strace/
 Vendor:       Rick Sladkey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      4.5.1
-Release:      20031118
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/strace/strace-%{version}.tar.bz2
@@ -42,8 +43,8 @@ Patch0:       strace.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     interface. A close examination of this boundary is very useful
     for bug isolation, sanity checking and attempting to capture race
     conditions
+
+%track
+    prog strace = {
+        version   = 4.5.1
+        url       = http://prdownloads.sourceforge.net/strace/
+        regex     = strace-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

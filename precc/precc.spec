@@ -29,11 +29,12 @@ Summary:      Infinite-Lookahead Compiler-Compiler for Context-Dependent Grammar
 URL:          http://www.afm.sbu.ac.uk/precc/
 Vendor:       P. Breuer & J. Bowen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Compiler
 License:      Open Source
 Version:      2.51e
-Release:      20030724
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
@@ -41,8 +42,8 @@ Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     together later. Meta-production rules are allowed. The technology is
     essentially LL(oo) with optimizations. A converter for yacc scripts
     is available, too.
+
+%track
+    prog precc = {
+        version   = 2.51e
+        url       = ftp://oboe.it.uc3m.es/pub/Programs/
+        regex     = precc-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q

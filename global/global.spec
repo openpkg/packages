@@ -29,11 +29,12 @@ Summary:      GNU GLOBAL Source Code Tag System
 URL:          http://www.gnu.org/software/global/
 Vendor:       Tama Communications Corp.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      4.6.1
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/global/global-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/pub/gnu/global/global-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl
-PreReq:       OpenPKG, openpkg >= 20030103, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     large project containing many subdirectories, many #ifdef and many
     main() functions. It is similar to ctags or etags but is different
     from them at the point of independence of any editor.
+
+%track
+    prog global = {
+        version   = 4.6.1
+        url       = ftp://ftp.gnu.org/pub/gnu/global/
+        regex     = global-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

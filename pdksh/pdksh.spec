@@ -29,11 +29,12 @@ Summary:      Public-Domain Korn Shell
 URL:          http://www.cs.mun.ca/~michael/pdksh/
 Vendor:       Eric Gisin, Charles Forsyth
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Shell
 License:      unknown
 Version:      5.2.14
-Release:      20030409
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cs.mun.ca/pub/pdksh/pdksh-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.cs.mun.ca/pub/pdksh/pdksh-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020416
-PreReq:       OpenPKG, openpkg >= 20020416
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 Provides:     KSH
@@ -55,6 +56,13 @@ Conflicts:    ksh
     Charles Forsyth's public domain V7 shell as a base as well as parts
     of the BRL shell. Since then a number of people have maintained and
     contributed to it.
+
+%track
+    prog pdksh = {
+        version   = 5.2.14
+        url       = ftp://ftp.cs.mun.ca/pub/pdksh/
+        regex     = pdksh-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

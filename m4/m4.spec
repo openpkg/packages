@@ -29,11 +29,12 @@ Summary:      Macro Processing Language
 URL:          http://www.seindal.dk/rene/gnu/
 Vendor:       Rene Seindal
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Language
 License:      GPL
 Version:      1.4o
-Release:      20031028
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.seindal.dk/pub/rene/gnu/m4-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       m4.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     example, handling more than 9 positional parameters to macros).
     m4 also has builtin functions for including files, running shell
     commands, doing arithmetic, etc.
+
+%track
+    prog m4 = {
+        version   = 1.4o
+        url       = ftp://ftp.seindal.dk/pub/rene/gnu/
+        regex     = m4-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

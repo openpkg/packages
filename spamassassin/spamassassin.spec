@@ -29,11 +29,12 @@ Summary:      Mail Filter Identifying Spam
 URL:          http://www.spamassassin.org/
 Vendor:       Justin Mason
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Mail
 License:      GPL/Artistic
 Version:      2.63
-Release:      20040127
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +48,8 @@ Source3:      fsl.spamassassin
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, perl-openpkg >= 20040127, perl-xml, make
-PreReq:       OpenPKG, openpkg >= 20030718, perl, perl-openpkg >= 20040127, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040127, perl-xml, make
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040127, perl-xml
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
@@ -64,6 +65,13 @@ AutoReqProv:  no
     message so they can be filtered by the user's mail reading software.
     This distribution includes the spamd/spamc components which create a
     server that considerably speeds processing of mail.
+
+%track
+    prog spamassassin = {
+        version   = 2.63
+        url       = http://www.spamassassin.org/released/
+        regex     = Mail-SpamAssassin-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n Mail-SpamAssassin-%{version}

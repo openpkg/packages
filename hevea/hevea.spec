@@ -29,11 +29,12 @@ Summary:      LaTeX to HTML Converter
 URL:          http://para.inria.fr/~maranget/hevea/
 Vendor:       Luc Maranget
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Text
 License:      QPL
 Version:      1.07
-Release:      20031002
+Release:      20040203
 
 #   list of sources
 Source0:      http://para.inria.fr/~maranget/hevea/distri/hevea-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://para.inria.fr/~maranget/hevea/distri/hevea-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, ocaml, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ocaml, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,6 +58,13 @@ AutoReqProv:  no
     macro definitions. Simple user style files are understood with
     little or no modifications. Furthermore, HEVEA customization is done
     by writing LaTeX code.
+
+%track
+    prog hevea = {
+        version   = 1.07
+        url       = http://para.inria.fr/~maranget/hevea/
+        regex     = hevea-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

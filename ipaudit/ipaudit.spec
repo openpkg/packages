@@ -29,11 +29,12 @@ Summary:      Network activity monitor
 URL:          http://ipaudit.sourceforge.net/
 Vendor:       Jonathan Rifkin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Network
 License:      GPL
 Version:      0.95
-Release:      20030723
+Release:      20040203
 
 #   list of sources
 Source0:      http://ipaudit.sourceforge.net/download/ipaudit-%{version}.tgz
@@ -42,8 +43,8 @@ Patch0:       ipaudit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libpcap
 PreReq:       libpcap
 AutoReq:      no
@@ -63,6 +64,13 @@ AutoReqProv:  no
 
     IPaudit is built using the pcap packet capture library to read the network
     port from LBNL Network Research Group.
+
+%track
+    prog ipaudit = {
+        version   = 0.95
+        url       = http://ipaudit.sourceforge.net/download/
+        regex     = ipaudit-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q

@@ -31,11 +31,12 @@ Summary:      Virtual Router Redundancy Protocol (VRRP) Daemon
 URL:          http://www.bsdshell.net/hut_vrrpimpl.html
 Vendor:       The HUT Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Network
 License:      BSD
 Version:      0.8.7
-Release:      20031001
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +50,8 @@ Source3:      fsl.vrrpd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -62,6 +63,13 @@ AutoReqProv:  no
     Vrrpd is a Virtual Router Redundancy Protocol (VRRP) implementation.
     This permits you to create backups of your strategic servers with a
     redundant IP system.
+
+%track
+    prog vrrpd = {
+        version   = 0.8.7
+        url       = http://www.bsdshell.net/hut_fvrrpd.html
+        regex     = freevrrpd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n freevrrpd-%{version}

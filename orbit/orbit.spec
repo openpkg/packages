@@ -29,11 +29,12 @@ Summary:      CORBA Toolkit
 URL:          http://orbit-resource.sourceforge.net/
 Vendor:       The GNOME Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      GPL
 Version:      0.5.17
-Release:      20030707
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit/0.5/ORBit-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       orbit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, bison, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, bison, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  glib, gettext
 PreReq:       glib, gettext
 AutoReq:      no
@@ -52,6 +53,13 @@ AutoReqProv:  no
 %description
     ORBit is a CORBA 2.2-compliant Object Request Broker (ORB) featuring
     mature C and Perl bindings.
+
+%track
+    prog orbit = {
+        version   = 0.5.17
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/ORBit/0.5/
+        regex     = ORBit-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n ORBit-%{version}

@@ -29,11 +29,12 @@ Summary:      Netscape Portable Runtime
 URL:          http://www.mozilla.org/projects/nspr/
 Vendor:       Mozilla
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      MPL
 Version:      4.3
-Release:      20031217
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       nspr.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,15 @@ AutoReqProv:  no
     synchronization, normal file and network I/O, interval timing and
     calendar time, basic memory management (malloc and free) and shared
     library linking.
+
+%track
+    prog nspr = {
+        version   = 4.3
+        url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/nspr/releases/
+        regex     = v(__VER__)
+        url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/nspr/releases/v__NEWVER__/src/
+        regex     = nspr-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

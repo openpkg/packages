@@ -29,11 +29,12 @@ Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP Protocols
 URL:          http://netrik.sourceforge.net/
 Vendor:       Olaf D. Buddenhagen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.12.0
-Release:      20030907
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netrik/netrik-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/netrik/netrik-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  ncurses, readline, getopt
 PreReq:       ncurses, readline, getopt
 AutoReq:      no
@@ -51,6 +52,13 @@ AutoReqProv:  no
 %description
     Netrik is the ANTRIK Internet Viewer/Browser/Explorer/Navigator, a
     textual interactive full-screen client for HTTP/HTTPS/FTP protocols.
+
+%track
+    prog netrik = {
+        version   = 1.12.0
+        url       = http://prdownloads.sourceforge.net/netrik/
+        regex     = netrik-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      PostgreSQL Administration GUI
 URL:          http://www.pgadmin.org/
 Vendor:       Dave Page et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Database
 License:      Artistic
 Version:      1.0.2
-Release:      20031129
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.de.postgresql.org/mirror/postgresql/pgadmin3/release/src/pgadmin3-%{version}.tar.gz
@@ -42,14 +43,21 @@ Patch0:       pgadmin.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, wx, postgresql, openssl
-PreReq:       OpenPKG, openpkg >= 20030103, X11, wx, postgresql, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, wx, postgresql, openssl
+PreReq:       OpenPKG, openpkg >= 20040130, X11, wx, postgresql, openssl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     pgAdmin III is a comprehensive database design and management
     graphical user interface for the PostgreSQL RDBMS.
+
+%track
+    prog pgadmin = {
+        version   = 1.0.2
+        url       = ftp://ftp.de.postgresql.org/mirror/postgresql/pgadmin3/release/src/
+        regex     = pgadmin3-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n pgadmin3-%{version}

@@ -29,11 +29,12 @@ Summary:      Scanner & Parser Generator
 URL:          http://www.speculate.de/styx/
 Vendor:       Lars Dölle, Heike Manns
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      1.5
-Release:      20030708
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.speculate.de/styx/styx-%{version}.tgz
@@ -42,8 +43,8 @@ Patch0:       styx.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libiconv
 PreReq:       libiconv
 AutoReq:      no
@@ -58,6 +59,13 @@ AutoReqProv:  no
     translation, persistence to aid rapid interpreter writing. For
     application in contemporary computing environments, it supports
     unicode, reentrancy and offers thread-safeness.
+
+%track
+    prog styx = {
+        version   = 1.5
+        url       = http://www.speculate.de/styx/
+        regex     = styx-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q

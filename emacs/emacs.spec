@@ -29,11 +29,12 @@ Summary:      The GNU EMACS Text Editor
 URL:          http://www.gnu.org/software/emacs/
 Vendor:       Richard Stallmann et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      21.3
-Release:      20030801
+Release:      20040203
 
 #   package options
 %option       with_x11       no
@@ -53,8 +54,8 @@ Patch0:       emacs.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, make, texinfo
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, texinfo
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -72,6 +73,13 @@ AutoReqProv:  no
 
 %description
     The popular GNU EMACS text editor.
+
+%track
+    prog emacs = {
+        version   = 21.3
+        url       = ftp://ftp.gnu.org/gnu/emacs/
+        regex     = emacs-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

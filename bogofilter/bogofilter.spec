@@ -29,11 +29,12 @@ Summary:      Bayesian Mail Filter
 URL:          http://www.bogofilter.org/
 Vendor:       Eric S. Raymond et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      0.17.0
-Release:      20040202
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, flex
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  db
 PreReq:       db
 AutoReq:      no
@@ -54,6 +55,13 @@ AutoReqProv:  no
     content (body). The program is able to learn from the user's
     classifications and corrections. The statistical technique is known
     as the Bayesian technique.
+
+%track
+    prog bogofilter = {
+        version   = 0.17.0
+        url       = http://prdownloads.sourceforge.net/bogofilter/
+        regex     = bogofilter-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

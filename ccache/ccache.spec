@@ -29,11 +29,12 @@ Summary:      Compiler Cache
 URL:          http://ccache.samba.org/
 Vendor:       Andrew Tridgell
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      2.3
-Release:      20030928
+Release:      20040203
 
 #   list of sources
 Source0:      http://ccache.samba.org/ftp/ccache/ccache-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://ccache.samba.org/ftp/ccache/ccache-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     C/C++ compilers, using the -E compiler switch and a hash to detect
     when a compilation can be satisfied from cache. This often results
     in a 5 to 10 times speedup in common compilations.
+
+%track
+    prog ccache = {
+        version   = 2.3
+        url       = http://ccache.samba.org/ftp/ccache/
+        regex     = ccache-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

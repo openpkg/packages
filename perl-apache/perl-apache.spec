@@ -46,11 +46,12 @@ Summary:      Perl Modules for use with Apache/mod_perl
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
-Version:      20040127
-Release:      20040127
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Apache/Apache-AuthCookie-%{V_apache_authcookie}.tar.gz
@@ -73,8 +74,8 @@ Patch0:       perl-apache.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, apache::with_mod_perl == yes, perl-dbi
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, apache::with_mod_perl == yes, perl-dbi
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, apache::with_mod_perl == yes, perl-dbi
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, apache::with_mod_perl == yes, perl-dbi
 AutoReq:      no
 AutoReqProv:  no
 
@@ -95,6 +96,83 @@ AutoReqProv:  no
     - Apache::TempFile (%{V_apache_tempfile})
     - Apache::DB (%{V_apache_db})
     - libapreq (%{V_apache_libapreq})
+
+%track
+    prog perl-apache:Apache-Admin-Config = {
+        version   = 0.91
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-Admin-Config-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:Apache-AuthCookie = {
+        version   = 3.05
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-AuthCookie-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:Apache-AuthCookieDBI = {
+        version   = 1.19
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-AuthCookieDBI-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:Apache-DB = {
+        version   = 0.06
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-DB-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:Apache-DBI = {
+        version   = 0.93
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-DBI-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:Apache-Filter = {
+        version   = 1.022
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-Filter-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:Apache-Htpasswd = {
+        version   = 1.5.5
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-Htpasswd-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:Apache-ProxyRewrite = {
+        version   = 0.17
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-ProxyRewrite-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:Apache-Session = {
+        version   = 1.54
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-Session-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:Apache-Session-Lazy = {
+        version   = 0.05
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-Session-Lazy-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:Apache-Session-SharedMem = {
+        version   = 0.41
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-Session-SharedMem-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:Apache-Session-SQLite = {
+        version   = 0.21
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-Session-SQLite-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:Apache-SSI = {
+        version   = 2.17
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-SSI-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:Apache-TempFile = {
+        version   = 0.05
+        url       = http://www.cpan.org/modules/by-module/Apache/
+        regex     = Apache-TempFile-(__VER__)\.tar\.gz
+    }
+    prog perl-apache:libapreq = {
+        version   = 1.1
+        url       = http://www.cpan.org/modules/by-authors/id/J/JI/JIMW/
+        regex     = libapreq-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0  -q -c

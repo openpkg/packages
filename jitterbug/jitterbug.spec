@@ -29,11 +29,12 @@ Summary:      Bug Tracking System (OSSP Version)
 URL:          http://jitterbug.samba.org/
 Vendor:       Andrew Tridgell
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      1.6.2.3
-Release:      20030723
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/jitterbug/ossp-jitterbug-%{version}.tar.gz
@@ -42,8 +43,8 @@ Source1:      config.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717, MTA, apache, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, MTA, apache, gzip
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no

@@ -29,11 +29,12 @@ Summary:      Automatic File Content Type Recognition Tool
 URL:          ftp://ftp.astron.com/pub/file/
 Vendor:       Christos Zoulas
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      4.07
-Release:      20031223
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/file/file-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.astron.com/pub/file/file-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -51,6 +52,13 @@ AutoReqProv:  no
 %description
     The popular file(1) command which determines the type of a file by
     peeking at magic bytes of its content.
+
+%track
+    prog file = {
+        version   = 4.07
+        url       = ftp://ftp.astron.com/pub/file/
+        regex     = file-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

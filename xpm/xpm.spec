@@ -29,11 +29,12 @@ Summary:      XPM Image Format
 URL:          http://koala.ilog.fr/lehors/xpm.html
 Vendor:       Arnaud Le Hors
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Graphics
 License:      X11
 Version:      3.4k
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://koala.ilog.fr/ftp/pub/xpm/xpm-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://koala.ilog.fr/ftp/pub/xpm/xpm-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20021230, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     four other: XpmCreateImageFromData, XpmCreateDataFromImage,
     XpmReadFileToImage and XpmWriteFileFromImage for working with images
     instead of pixmaps.
+
+%track
+    prog xpm = {
+        version   = 3.4k
+        url       = http://koala.ilog.fr/ftp/pub/xpm/
+        regex     = xpm-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      HTML to LaTeX Conversion Tool
 URL:          http://html2latex.sourceforge.net/
 Vendor:       Peter Thatcher
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.1
-Release:      20021107
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/html2latex/html2latex-%{version}.tar.gz
@@ -41,14 +42,21 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/html2latex/html2latex-%
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-xml >= 20021107
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-xml >= 20021107
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-xml >= 20021107
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-xml >= 20021107
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     HTML2LaTeX is converts a properly formatted HTML file into a properly
     formatted LaTeX file.
+
+%track
+    prog html2latex = {
+        version   = 1.1
+        url       = http://prdownloads.sourceforge.net/html2latex/
+        regex     = html2latex-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

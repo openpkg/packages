@@ -29,11 +29,12 @@ Summary:      Alternative List ls(1) Command
 URL:          http://www.joat.ca/limo.html
 Vendor:       Fraser McCrossan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      GPL
 Version:      0.3.2
-Release:      20020529
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.joat.ca/limo-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       limo.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 

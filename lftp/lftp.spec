@@ -29,11 +29,12 @@ Summary:      Interactive Client for FTP and HTTP protocol
 URL:          http://lftp.yar.ru/
 Vendor:       Alexander V. Lukyanov
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      2.6.12
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lftp-%{version}.tar.bz2
@@ -41,13 +42,20 @@ Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lft
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, make, gcc, readline
-PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, readline
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     LFTP is a full-featured interactive FTP and HTTP command-line client.
+
+%track
+    prog lftp = {
+        version   = 2.6.12
+        url       = http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/
+        regex     = lftp-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

@@ -29,7 +29,8 @@ Summary:      Apache Webserver (V2)
 URL:          http://httpd.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      2.0.48
@@ -43,8 +44,8 @@ Patch0:       apache2.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, make, expat, libiconv
-PreReq:       OpenPKG, openpkg >= 20030718, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, expat, libiconv
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    apache, apr
@@ -64,6 +65,13 @@ Conflicts:    apache, apr
     of the Apache HTTP server. Although it is mostly Apache 1.3 compatible,
     it is not a direct drop-in replacement. This software won't be released
     by OpenPKG (it is EVAL) until it is fit for use on production machines.
+
+%track
+    prog apache2 = {
+        version   = 2.0.48
+        url       = http://www.apache.org/dist/httpd/
+        regex     = httpd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n httpd-%{version}

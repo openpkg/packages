@@ -29,11 +29,12 @@ Summary:      Quick Database Manager
 URL:          http://qdbm.sourceforge.net/
 Vendor:       Mikio Hirabayashi
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      1.7.33
-Release:      20040201
+Release:      20040203
 
 #   list of sources
 Source0:      http://qdbm.sourceforge.net/qdbm-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://qdbm.sourceforge.net/qdbm-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     and a value. There is neither concept of data tables nor data types.
     Records are organized in hash table or B+ tree. Additionally, QDBM
     also provides NDBM and GDBM backward compatibility C APIs.
+
+%track
+    prog qdbm = {
+        version   = 1.7.33
+        url       = http://qdbm.sourceforge.net/
+        regex     = qdbm-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Interactive Change Directory
 URL:          http://kcd.sourceforge.net/
 Vendor:       Kriang Lerdsuwanakij
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      7.5.0
-Release:      20030907
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/kcd/kcd-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/kcd/kcd-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, ncurses, zlib, libiconv, gettext, perl, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, ncurses, zlib, libiconv, gettext
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, zlib, libiconv, gettext, perl, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, ncurses, zlib, libiconv, gettext
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     command line and let kcd find it for you or let kcd show the
     entire directory tree and use arrow keys to go to the destination
     directory.
+
+%track
+    prog kcd = {
+        version   = 7.5.0
+        url       = http://prdownloads.sourceforge.net/kcd/
+        regex     = kcd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

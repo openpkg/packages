@@ -60,11 +60,12 @@ Summary:      OpenPKG Bootstrap
 URL:          http://www.openpkg.org/
 Vendor:       OpenPKG
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Bootstrapping
 License:      GPL
-Version:      %{V_openpkg}
-Release:      %{V_openpkg}
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/openpkg/rpm-%{V_rpm}.tar.gz
@@ -152,6 +153,59 @@ Provides:     openpkg = 1.3.1-1.3.1
         GNU Gzip %{V_gzip}, GNU Tar %{V_tar}, GNU Patch %{V_patch},
         GNU Make %{V_make}, GNU Bash %{V_bash}, cURL %{V_curl},
         OSSP uuid %{V_uuid}, BeeCrypt %{V_beecrypt}
+
+%track
+    prog openpkg:bash = {
+        version   = 2.05b
+        url       = ftp://ftp.gnu.org/gnu/bash/
+        regex     = bash-(__VER__)\.tar\.gz
+    }
+    prog openpkg:bzip2 = {
+        version   = 1.0.2
+        url       = ftp://sources.redhat.com/pub/bzip2/
+        regex     = v(\d+)
+        url       = ftp://sources.redhat.com/pub/bzip2/v__NEWVER__/
+        regex     = bzip2-(__VER__)\.tar\.gz
+    }
+    prog openpkg:curl = {
+        version   = 7.11.0
+        url       = http://curl.haxx.se/download/
+        regex     = curl-(__VER__)\.tar\.gz
+    }
+    prog openpkg:gzip = {
+        version   = 1.3.5
+        url       = ftp://alpha.gnu.org/gnu/gzip/
+        regex     = gzip-(__VER__)\.tar(\.gz)?
+    }
+    prog openpkg:make = {
+        version   = 3.80
+        url       = ftp://ftp.gnu.org/gnu/make/
+        regex     = make-(__VER__)\.tar\.gz
+    }
+    prog openpkg:patch = {
+        disabled
+        comment   = "rse: directory missing after GNU.org security issues"
+        version   = 2.5.9
+        url       = ftp://alpha.gnu.org/gnu/patch/
+        regex     = patch-(__VER__)\.tar\.gz
+    }
+    prog openpkg:rpm = {
+        disabled
+        comment   = "rse: we have a .src.rpm extracted .tar.gz, because there is still no tarball for 4.2.1"
+        version   = 4.2.1
+        url       = ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.2.x/
+        regex     = rpm-(4\.2\.\d+)\.tar\.gz
+    }
+    prog openpkg:tar = {
+        version   = 1.13.25
+        url       = ftp://alpha.gnu.org/gnu/tar/
+        regex     = tar-(\d+\.\d+\d.(2\d|9[3-9]))\.tar\.gz
+    }
+    prog openpkg:zlib = {
+        version   = 1.2.1
+        url       = http://www.gzip.org/zlib/
+        regex     = zlib-(__VER__)\.tar\.gz
+    }
 
 %prep
     #   skip in bootstrap phase 2 (see openpkg.boot)

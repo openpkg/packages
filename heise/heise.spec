@@ -33,11 +33,12 @@ Summary:      Heise Register
 URL:          http://www.heise.de/ct/ftp/register.shtml
 Vendor:       Heise Verlag, Andy Spiegl, Jan Starzynski
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      %{V_vl}
-Release:      20030721
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.heise.de/pub/ct/register/regpl%{V_vs}.zip
@@ -47,13 +48,20 @@ Source2:      heise.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, infozip
-PreReq:       OpenPKG, openpkg >= 20030718, infozip, perl, curl, shtool
+BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
+PreReq:       OpenPKG, openpkg >= 20040130, infozip, perl, curl, shtool
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Utility to seach in the index of the german magazine publisher Heise.
+
+%track
+    prog heise = {
+        version   = 219
+        url       = ftp://ftp.heise.de/pub/ct/register/
+        regex     = regpl(__VER__)\.zip
+    }
 
 %prep
     %setup -T -c

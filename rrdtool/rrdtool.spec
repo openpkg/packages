@@ -29,11 +29,12 @@ Summary:      Round Robin Database
 URL:          http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/
 Vendor:       Tobias Oetiker
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.0.46
-Release:      20040128
+Release:      20040203
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{v
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     data density. It can be used either via simple wrapper scripts (from
     shell or Perl) or via frontends that poll network devices and put a
     friendly user interface on it.
+
+%track
+    prog rrdtool = {
+        version   = 1.0.46
+        url       = http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/
+        regex     = rrdtool-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

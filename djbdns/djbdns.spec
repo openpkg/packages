@@ -33,11 +33,12 @@ Summary:      Collection of Domain Name System tools
 URL:          http://cr.yp.to/djbdns.html
 Vendor:       D. J. Berstein
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      %{V_djbdns}
-Release:      20031021
+Release:      20040203
 
 #   list of sources
 Source0:      http://cr.yp.to/djbdns/djbdns-%{V_djbdns}.tar.gz
@@ -51,13 +52,20 @@ Patch0:       djbdns.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     djbdns is a collection of Domain Name System tools.
+
+%track
+    prog djbdns = {
+        version   = 1.05
+        url       = http://cr.yp.to/djbdns/install.html
+        regex     = djbdns-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

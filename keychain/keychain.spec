@@ -29,11 +29,12 @@ Summary:      SSH Agent Key Management
 URL:          http://www.gentoo.org/projects/keychain/
 Vendor:       Daniel Robbins
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.0.3
-Release:      20040201
+Release:      20040203
 
 #   list of sources
 Source0:      http://gentoo.oregonstate.edu/distfiles/keychain-%{version}.tar.bz2
@@ -41,8 +42,8 @@ Source0:      http://gentoo.oregonstate.edu/distfiles/keychain-%{version}.tar.bz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,6 +58,13 @@ AutoReqProv:  no
     that you specified on the keychain command line have actually been
     added to ssh-agent. If not, you are prompted for the appropriate
     passphrases so that they can be added by keychain.
+
+%track
+    prog keychain = {
+        version   = 2.0.3
+        url       = http://www.gentoo.org/projects/keychain/
+        regex     = keychain-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

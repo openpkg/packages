@@ -29,11 +29,12 @@ Summary:      OpenPGP Packet Dumper
 URL:          http://pgp.iijlab.net/pgpdump.html
 Vendor:       Kazu Yamamoto
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      0.22
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://pgp.iijlab.net/pub/pgp/tools/pgpdump-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://pgp.iijlab.net/pub/pgp/tools/pgpdump-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, zlib, bzip2
-PreReq:       OpenPKG, openpkg >= 20030103, zlib, bzip2
+BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib, bzip2
+PreReq:       OpenPKG, openpkg >= 20040130, zlib, bzip2
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     ease understanding of an otherwise very difficult to read data structure
     (ASCII armored PGP encoded text). A good example of how pgpdump can be
     used is found at http://www.pgpdump.net/
+
+%track
+    prog pgpdump = {
+        version   = 0.22
+        url       = http://www.pgpdump.net/version.html
+        regex     = pgpdump-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

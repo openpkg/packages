@@ -29,17 +29,18 @@ Summary:      OpenPKG Meta Package: CORE class packages
 URL:          -
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Meta
 License:      -
-Version:      20040104
-Release:      20040104
+Version:      20040203
+Release:      20040203
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 PreReq:       autoconf
 PreReq:       bash
 PreReq:       binutils
@@ -79,6 +80,14 @@ AutoReqProv:  no
     autoconf, bash, binutils, bison, bzip2, cvs, flex, fsl, gcc, gzip,
     libtool, m4, make, ntp, openpkg, openssh, openssl, patch, perl,
     rsync, screen, shtool, tar, vim, zlib.
+
+%track
+    prog meta-core = {
+        disabled
+        comment   = "this is a meta-package without any vendor sources"
+        url       = http://www.openpkg.org/
+        regex     = .*
+    }
 
 %prep
 

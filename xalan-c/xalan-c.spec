@@ -35,11 +35,12 @@ Summary:      XSLT processor
 URL:          http://xml.apache.org/xalan-c/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030918
+Release:      20040203
 
 #   package options
 %option       with_threads  no
@@ -68,6 +69,13 @@ AutoReqProv:  no
 %description
     Xalan is an XSLT processor for transforming XML documents into HTML,
     text, or other XML document types.
+
+%track
+    prog xalan-c = {
+        version   = 1_6
+        url       = http://xml.apache.org/dist/xalan-c/
+        regex     = \bXalan-C_(__VER__)-src\.tar\.gz
+    }
 
 %prep
     %setup -q -n xml-xalan

@@ -33,11 +33,12 @@ Summary:      K Desktop Environment (Common Libraries)
 URL:          http://www.kde.org/
 Vendor:       KDE Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_libs}
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.tar.bz2
@@ -45,8 +46,8 @@ Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  X11, kde-qt, kde-arts, pcre, openssl, libxml, libxslt, gettext
 PreReq:       X11, kde-qt, kde-arts, pcre, openssl, libxml, libxslt, gettext
 AutoReq:      no
@@ -59,6 +60,15 @@ AutoReqProv:  no
     of the Unix operating system.
 
     This part is the KDE Common Libraries.
+
+%track
+    prog kde-libs = {
+        version   = 3.1.4
+        url       = ftp://ftp.kde.org/pub/kde/stable/
+        regex     = (\d+\.\d+\.\d+)
+        url       = ftp://ftp.kde.org/pub/kde/stable/__NEWVER__/src/
+        regex     = kdelibs-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q -n kdelibs-%{V_libs}

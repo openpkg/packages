@@ -29,11 +29,12 @@ Summary:      Tree Parser Generator for Code Generation
 URL:          http://www.cs.princeton.edu/software/iburg/
 Vendor:       C.W. Fraser, D.R. Hanson, and T.A. Proebsting
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Compiler
 License:      Open Source
 Version:      19970812
-Release:      20030408
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cs.princeton.edu/pub/packages/iburg.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.cs.princeton.edu/pub/packages/iburg.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,15 @@ AutoReqProv:  no
     iburg is a program that generates fast tree parsers for
     cost-augmented tree grammars. iburg is useful for writing code
     generators.
+
+%track
+    prog iburg = {
+        disabled
+        comment   = "rse: non-versioned distribution file only"
+        version   = 19970812
+        url       = ftp://ftp.cs.princeton.edu/pub/packages/
+        regex     = iburg\.tar\.gz
+    }
 
 %prep
     %setup -q -c

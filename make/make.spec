@@ -29,11 +29,12 @@ Summary:      The GNU Make
 URL:          http://www.gnu.org/software/make/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Development
 License:      GPL
 Version:      3.80
-Release:      20030723
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       make.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
      This is the GNU variant of make(1). The purpose of this utility is
      to determine automatically which pieces of a large program need to
      be recompiled, and issue the commands to recompile them.
+
+%track
+    prog make = {
+        version   = 3.80
+        url       = ftp://ftp.gnu.org/gnu/make/
+        regex     = make-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

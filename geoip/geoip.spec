@@ -33,11 +33,12 @@ Summary:      Geographic IP Resolution
 URL:          http://www.maxmind.com/geoip/
 Vendor:       MaxMind
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_api_c}
-Release:      20040126
+Release:      20040203
 
 #   package options
 %option       with_perl   no
@@ -49,8 +50,8 @@ Source1:      http://www.cpan.org/modules/by-module/Geo/Geo-IP-%{V_api_pl}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -61,6 +62,18 @@ AutoReqProv:  no
     when Reverse DNS entries don't exist. The Geo-IP database contains
     IP Network Blocks as keys and countries as values, covering every
     public IP address.
+
+%track
+    prog geoip = {
+        version   = 1.3.1
+        url       = http://maxmind.com/download/geoip/api/c/
+        regex     = GeoIP-(__VER__)\.tar\.gz
+    }
+    prog geoip:perl = {
+        version   = 1.21
+        url       = http://www.cpan.org/modules/by-module/Geo/
+        regex     = Geo-IP-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n GeoIP-%{V_api_c}

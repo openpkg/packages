@@ -29,11 +29,12 @@ Summary:      Abtract Syntax Tree Compiler Compiler
 URL:          http://www.southern-storm.com.au/treecc.html
 Vendor:       Southern Storm Software
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.2.8
-Release:      20040103
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/treecc-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.southern-storm.com.au/download/treecc-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, make, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     compilers and other language-based tools. It manages the generation
     of code to handle abstract syntax trees and operations upon the
     trees.
+
+%track
+    prog treecc = {
+        version   = 0.2.8
+        url       = http://www.southern-storm.com.au/treecc.html
+        regex     = treecc-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

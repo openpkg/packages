@@ -34,11 +34,12 @@ Summary:      High Level Perl Modules on top of DBI
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
@@ -48,8 +49,8 @@ Source2:      http://www.cpan.org/modules/by-module/DBIx/DBIx-SearchBuilder-%{V_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, perl-dbi, perl-util, perl-sys
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, perl-dbi, perl-util, perl-sys
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-dbi, perl-util, perl-sys
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-dbi, perl-util, perl-sys
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,23 @@ AutoReqProv:  no
     - DBIx::DBSchema (%{V_dbix_dbschema})
     - DBIx::DataSource (%{V_dbix_datasource})
     - DBIx::SearchBuilder (%{V_dbix_searchbuilder})
+
+%track
+    prog perl-dbix:DBIx-DataSource = {
+        version   = 0.02
+        url       = http://www.cpan.org/modules/by-module/DBIx/
+        regex     = DBIx-DataSource-(__VER__)\.tar\.gz
+    }
+    prog perl-dbix:DBIx-DBSchema = {
+        version   = 0.22
+        url       = http://www.cpan.org/modules/by-module/DBIx/
+        regex     = DBIx-DBSchema-(__VER__)\.tar\.gz
+    }
+    prog perl-dbix:DBIx-SearchBuilder = {
+        version   = 0.96
+        url       = http://www.cpan.org/modules/by-module/DBIx/
+        regex     = DBIx-SearchBuilder-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

@@ -33,11 +33,12 @@ Summary:      Curses Development Kit
 URL:          http://invisible-island.net/cdk/cdk.html
 Vendor:       Mike Glover, Thomas E. Dickey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20040121
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
@@ -45,14 +46,21 @@ Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, ncurses, make
-PreReq:       OpenPKG, openpkg >= 20020206, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, make
+PreReq:       OpenPKG, openpkg >= 20040130, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     The Curses Development Kit (CDK) is a C library providing 21 reusable
     NCurses widgets for implementing text based applications.
+
+%track
+    prog cdk = {
+        version   = 4.9.11-20031210
+        url       = ftp://invisible-island.net/cdk/
+        regex     = cdk-(\d+\.\d+\.\d+-\d+)\.tgz
+    }
 
 %prep
     %setup -q -n cdk-%{V_maj}-%{V_min}

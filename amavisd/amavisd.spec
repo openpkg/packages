@@ -33,11 +33,12 @@ Summary:      Interface Daemon between MTA and Content Checker
 URL:          http://www.ijs.si/software/amavisd/
 Vendor:       Mark Martinec
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040105
+Release:      20040203
 
 #   package options
 %option       with_milter no
@@ -49,8 +50,8 @@ Source1:      rc.amavisd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, sed
-PreReq:       OpenPKG, openpkg >= 20030718, spamassassin
+BuildPreReq:  OpenPKG, openpkg >= 20040130, sed
+PreReq:       OpenPKG, openpkg >= 20040130, spamassassin
 PreReq:       perl, perl-net, perl-util, perl-mail, perl-time
 PreReq:       perl-sys, perl-comp, perl-conv
 %if "%{with_milter}" == "yes"
@@ -67,6 +68,13 @@ AutoReqProv:  no
     for speed. It talks to MTA via (E)SMTP or LMTP, or by using helper
     programs. Best with Postfix, works with Exim, sendmail/milter, or
     with any MTA as a SMTP relay.
+
+%track
+    prog amavisd = {
+        version   = 20030616-p7
+        url       = http://www.ijs.si/software/amavisd/
+        regex     = amavisd-new-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n amavisd-new-%{V_major}

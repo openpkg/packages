@@ -29,11 +29,12 @@ Summary:      Bitmap Image to PDF/PS Conversion
 URL:          http://www.inf.bme.hu/~pts/sam2p/
 Vendor:       Peter Szabo
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      0.42
-Release:      20030811
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.inf.bme.hu/~pts/sam2p-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       sam2p.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, ghostscript, make, gcc, perl, bash
-PreReq:       OpenPKG, openpkg >= 20030103, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ghostscript, make, gcc, perl, bash
+PreReq:       OpenPKG, openpkg >= 20040130, ghostscript
 BuildPreReq:  jpeg, gzip, infozip
 PreReq:       jpeg, gzip, infozip
 AutoReq:      no
@@ -59,6 +60,15 @@ AutoReqProv:  no
     to an 50kB Level1 PostScript file without quality loss, while other
     popular converters produce multi-megabyte output. sam2p provides
     some Level3 compression filters even on Level1 devices.
+
+%track
+    prog sam2p = {
+        disabled
+        comment   = "rse: author does not provide access to versioned distribution files"
+        version   = 0.42
+        url       = http://www.inf.bme.hu/~pts/sam2p/
+        regex     = sam2p-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

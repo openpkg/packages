@@ -29,11 +29,12 @@ Summary:      SOAP Implemention in C++
 URL:          http://easysoap.sourceforge.net/
 Vendor:       David Crowley
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      0.6.1
-Release:      20030123
+Release:      20040203
 
 #   list of sources
 Source0:      http://download.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       easysoap.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, expat, openssl, gcc, make
-PreReq:       OpenPKG, openpkg >= 20021204, expat, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, expat, openssl, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, expat, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     EasySoap++ is a lightweight SOAP implementation written in C++. It
     implements most of the SOAP specification, and interoperates well
     with many other soap implementations.
+
+%track
+    prog easysoap = {
+        version   = 0.6.1
+        url       = http://download.sourceforge.net/easysoap/
+        regex     = EasySoap\+\+-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n EasySoap++-%{version}

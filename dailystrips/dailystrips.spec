@@ -29,11 +29,12 @@ Summary:      Download Daily Online Comic Strips
 URL:          http://dailystrips.sourceforge.net/
 Vendor:       Andrew Medico
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      1.0.28
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/dailystrips/dailystrips-%{version}.tar.gz
@@ -43,8 +44,8 @@ Source2:      rc.dailystrips
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-www, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-www, perl-time
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     from the web. It currently supports over 300 comics and offers a
     'local' mode in which strips are downloaded and saved locally to
     speed access time.
+
+%track
+    prog dailystrips = {
+        version   = 1.0.28
+        url       = http://prdownloads.sourceforge.net/dailystrips/
+        regex     = dailystrips-(1\.0\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

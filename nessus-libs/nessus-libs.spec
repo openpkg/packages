@@ -29,11 +29,12 @@ Summary:      Nessus Security Scanner (Libraries)
 URL:          http://www.nessus.org/
 Vendor:       Renaud Deraison
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      2.0.10
-Release:      20040122
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-libraries-%{version}.tar.gz
@@ -42,8 +43,8 @@ Source1:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/libnasl-%{ve
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libpcap, openssl, gcc, bison, make
-PreReq:       OpenPKG, openpkg >= 20030103, libpcap, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcap, openssl, gcc, bison, make
+PreReq:       OpenPKG, openpkg >= 20040130, libpcap, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,22 @@ AutoReqProv:  no
     security scanner which will audit remotely a given network and
     determine whether attackers may break into it, or misuse it in some
     way.
+
+%track
+    prog nessus-libs:libnasl = {
+        version   = 2.0.10
+        url       = ftp://ftp.nessus.org/pub/nessus/
+        regex     = (nessus-\d+\.\d+\.\d+)
+        url       = ftp://ftp.nessus.org/pub/nessus/__NEWVER__/src/
+        regex     = libnasl-(__VER__)\.tar\.gz
+    }
+    prog nessus-libs:nessus-libraries = {
+        version   = 2.0.10
+        url       = ftp://ftp.nessus.org/pub/nessus/
+        regex     = (nessus-\d+\.\d+\.\d+)
+        url       = ftp://ftp.nessus.org/pub/nessus/__NEWVER__/src/
+        regex     = nessus-libraries-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

@@ -29,11 +29,12 @@ Summary:      Internet Routing Registry Toolset
 URL:          http://www.ripe.net/ripencc/pub-services/db/irrtoolset/
 Vendor:       ISI & RIPE NCC
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Network
 License:      Open Source
 Version:      4.8.1
-Release:      20031128
+Release:      20040203
 
 #   package options
 %option       with_x11 no
@@ -44,8 +45,8 @@ Source0:      ftp://ftp.ripe.net/tools/IRRToolSet/IRRToolSet-%{version}/IRRToolS
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, readline, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, readline
+BuildPreReq:  OpenPKG, openpkg >= 20040130, readline, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, readline
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, tcl, tcl::with_x11 = yes
 PreReq:       X11, tcl, tcl::with_x11 = yes
@@ -61,6 +62,15 @@ AutoReqProv:  no
     convenient and useful for network engineers, by providing tools
     for automated router configuration, routing policies analysis, and
     maintenance.
+
+%track
+    prog irrtoolset = {
+        version   = 4.8.1
+        url       = ftp://ftp.ripe.net/tools/IRRToolSet/
+        regex     = IRRToolSet-(__VER__)
+        url       = ftp://ftp.ripe.net/tools/IRRToolSet/IRRToolSet-__NEWVER__/
+        regex     = IRRToolSet-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n IRRToolSet-%{version}

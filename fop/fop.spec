@@ -29,11 +29,12 @@ Summary:      Formatting Objects (XML-FO) Processor
 URL:          http://xml.apache.org/fop/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      0.20.5
-Release:      20030924
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.apache.de/pub/apache/xml/fop/fop-%{version}-bin.tar.gz
@@ -42,8 +43,8 @@ Source1:      fop.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717, JRE
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, JRE
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     specified output. Output formats currently supported are PDF, PCL,
     PS, SVG, XML (area tree representation), Print, AWT, MIF and TXT.
     The primary output target is PDF.
+
+%track
+    prog fop = {
+        version   = 0.20.5
+        url       = ftp://ftp.apache.de/pub/apache/xml/fop
+        regex     = fop-(\d+\.\d+\.\d+)-bin\.tar\.gz
+    }
 
 %prep
     %setup -q

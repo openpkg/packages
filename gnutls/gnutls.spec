@@ -29,11 +29,12 @@ Summary:      GNU SSL/TLS Library
 URL:          http://www.gnutls.org/
 Vendor:       The GnuTLS Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      1.0.4
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       gnutls.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  gcrypt >= 1.1.44, opencdk >= 0.5.2, libtasn1, lzo, getopt
 PreReq:       gcrypt >= 1.1.44, opencdk >= 0.5.2, libtasn1, lzo, getopt
 AutoReq:      no
@@ -54,6 +55,13 @@ AutoReqProv:  no
     secure layer, over a reliable transport layer. Currently the GnuTLS
     library implements the proposed standards by the IETF's TLS working
     group (RFC2246, TLS 1.0).
+
+%track
+    prog gnutls = {
+        version   = 1.0.4
+        url       = ftp://gnutls.hellug.gr/pub/gnutls/
+        regex     = gnutls-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

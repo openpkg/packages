@@ -29,11 +29,12 @@ Summary:      RADIUS Client Library
 URL:          -
 Vendor:       John Polstra
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      BSD
-Version:      20031024
-Release:      20031024
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      libradius.tar.gz
@@ -42,8 +43,8 @@ Source1:      radius.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,15 @@ AutoReqProv:  no
     accounting by means of network requests to remote servers. This
     implementation was originally written by John Polstra, and donated
     to the FreeBSD project by Juniper Networks, Inc.
+
+%track
+    prog libradius = {
+        disabled
+        comment   = "rse: tarball created by our own"
+        version   = 0
+        url       = ftp://ftp.openpkg.org/
+        regex     = libradius-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n libradius

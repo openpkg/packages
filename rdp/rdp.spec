@@ -33,11 +33,12 @@ Summary:      LL(1) Recursive Descent Parser Generator
 URL:          http://www.dcs.rhbnc.ac.uk/research/languages/projects/rdp.shtml
 Vendor:       Dr Adrian Johnstone
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Compiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20030617
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cs.rhul.ac.uk/pub/rdp/rdp%{V_real}.tar.gz
@@ -45,14 +46,21 @@ Source0:      ftp://ftp.cs.rhul.ac.uk/pub/rdp/rdp%{V_real}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     RDP compiles attributed LL(1) grammars decorated with C-language
     semantic actions into recursive descent parsers.
+
+%track
+    prog rdp = {
+        version   = 1_5
+        url       = ftp://ftp.cs.rhul.ac.uk/pub/rdp/
+        regex     = rdp(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n rdp

@@ -29,11 +29,12 @@ Summary:      Multi Arcade Machine Emulator (MAME)
 URL:          http://www.mame.net/
 Vendor:       Nicola Salmoria
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      0.78.1
-Release:      20040114
+Release:      20040203
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
@@ -48,8 +49,8 @@ Source7:      xmamerc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, gcc, make, infozip
-PreReq:       OpenPKG, openpkg >= 20030909, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make, infozip
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -59,6 +60,13 @@ AutoReqProv:  no
     X-MAME is a port of the popular Multi Arcade Machine Emulator (MAME)
     to the X Window System. It is able to run over 4000 original arcade
     games through their ROM sets.
+
+%track
+    prog xmame = {
+        version   = 0.78.1
+        url       = http://x.mame.net/xmame-doc-7.html
+        regex     = xmame-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

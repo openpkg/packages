@@ -29,11 +29,12 @@ Summary:      UU Encode/Decoding Tool
 URL:          http://www.fpx.de/fp/Software/UUDeview/
 Vendor:       Frank Pilhofer
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.5.19
-Release:      20031010
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.fpx.de/fp/Software/UUDeview/download/uudeview-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.fpx.de/fp/Software/UUDeview/download/uudeview-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,14 @@ AutoReqProv:  no
     popular uuencoding and the less frequently used xxencoding methods.
     The encoder runs the other way around and encodes a binary file for
     submittal by mail or news.
+
+%track
+    prog uudeview = {
+        version   = 0.5.19
+        url       = http://www.fpx.de/fp/Software/UUDeview
+        regex     = uudeview-(__VER__).tar.gz
+      dlexplicit = http://www.fpx.de/fp/Software/UUDeview/download/uudeview-__VER__\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -33,11 +33,12 @@ Summary:      Ogg Vorbis Tools
 URL:          http://www.vorbis.com/
 Vendor:       The Ogg Vorbis Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Audio
 License:      GPL
 Version:      %{V_tools}
-Release:      20031121
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.vorbis.com/files/%{V_whole}/unix/vorbis-tools-%{V_tools}.tar.gz
@@ -45,8 +46,8 @@ Source0:      http://www.vorbis.com/files/%{V_whole}/unix/vorbis-tools-%{V_tools
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, bison
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, bison
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  vorbis-libs, curl, libiconv
 PreReq:       vorbis-libs, curl, libiconv
 AutoReq:      no
@@ -55,6 +56,15 @@ AutoReqProv:  no
 %description
     These are the Ogg Vorbis audio tools allowing you to encode, play
     and manage Ogg Vorbis audio files.
+
+%track
+    prog vorbis-tools = {
+        version   = 1.0.1
+        url       = http://www.vorbis.com/files/
+        regex     = (\d+\.\d+(\.\d+))
+        url       = http://www.vorbis.com/files/__NEWVER__/unix/
+        regex     = vorbis-tools-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

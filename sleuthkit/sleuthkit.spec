@@ -29,7 +29,8 @@ Summary:      Forensic Analysis Toolkit
 URL:          http://www.sleuthkit.org/
 Vendor:       Brian Carrier et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      GPL
 Version:      1.67
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-time
-PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-time, file
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-time
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-time, file
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,6 +62,13 @@ AutoReqProv:  no
     these tools, you can identify where partitions are located and
     extract them so that they can be analyzed with file system analysis
     tools.
+
+%track
+    prog sleuthkit = {
+        version   = 1.67
+        url       = http://prdownloads.sourceforge.net/sleuthkit/
+        regex     = sleuthkit-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

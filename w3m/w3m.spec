@@ -29,11 +29,12 @@ Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP Protocols
 URL:          http://w3m.sourceforge.net/
 Vendor:       Akinori Ito
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Web
 License:      BSD
 Version:      0.4.2
-Release:      20040120
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  ncurses, openssl, zlib, gc
 PreReq:       ncurses, openssl, zlib, gc
 AutoReq:      no
@@ -54,6 +55,13 @@ AutoReqProv:  no
     emulator window (xterm, rxvt or something like that). Moreover, w3m
     can be used as a text formatting tool which typesets HTML into plain
     text.
+
+%track
+    prog w3m = {
+        version   = 0.4.2
+        url       = http://prdownloads.sourceforge.net/w3m/
+        regex     = w3m-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

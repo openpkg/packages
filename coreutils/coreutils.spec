@@ -29,11 +29,12 @@ Summary:      GNU Core Utilities
 URL:          http://www.gnu.org/software/coreutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      5.1.2
-Release:      20040125
+Release:      20040203
 
 #   package options
 %option       with_legacy  no
@@ -45,8 +46,8 @@ Patch0:       coreutils.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, perl
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,6 +66,18 @@ AutoReqProv:  no
     sleep, stty, tee, test, true, tty, uname, users, who, whoami, yes,
     chgrp, chmod, chown, cp, dd, df, dir, dircolors, du, install, ln,
     ls, mkdir, mkfifo, mknod, mv, rm, rmdir, shred, sync, touch, vdir.
+
+%track
+    prog coreutils:alpha = {
+        version   = 5.1.2
+        url       = ftp://alpha.gnu.org/gnu/coreutils/
+        regex     = coreutils-(__VER__)\.tar\.(gz|bz2)
+    }
+    prog coreutils:release = {
+        version   = 5.0
+        url       = ftp://ftp.gnu.org/gnu/coreutils/
+        regex     = coreutils-(__VER__)\.tar\.(gz|bz2)
+    }
 
 %prep
     %setup -q

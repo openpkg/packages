@@ -29,11 +29,12 @@ Summary:      Tiny HTTP/HTTPS Proxy Daemon
 URL:          http://tinyproxy.sourceforge.net/
 Vendor:       S. Young & R.J. Kaes
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.7.0
-Release:      20040127
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tinyproxy/tinyproxy-%{version}.tar.gz
@@ -44,8 +45,8 @@ Patch0:       tinyproxy.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, openssl, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030103, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, openssl, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     to be fast and yet small, it is an ideal solution for sites where
     a full-featured HTTP proxy is required, but the system resources
     required to run a more demanding HTTP proxy are unavailable.
+
+%track
+    prog tinyproxy = {
+        version   = 1.7.0
+        url       = http://prdownloads.sourceforge.net/tinyproxy/
+        regex     = tinyproxy-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

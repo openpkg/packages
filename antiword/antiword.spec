@@ -29,11 +29,12 @@ Summary:      Microsoft Word to ASCII/PostScript converter
 URL:          http://www.winfield.demon.nl/index.html
 Vendor:       Adri van Os
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      0.35
-Release:      20031206
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.winfield.demon.nl/linux/antiword-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      http://www.winfield.demon.nl/linux/antiword-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Converts Microsoft Word documents to plain ASCII or PostScript documents.
+
+%track
+    prog antiword = {
+        version   = 0.35
+        url       = http://www.winfield.demon.nl/linux/
+        regex     = antiword-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Apache Jakarta Tomcat Webserver Adapter
 URL:          http://jakarta.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      4.1.29
-Release:      20040128
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.apache.org/dist/jakarta/tomcat-4/v%{version}/src/jakarta-tomcat-connectors-%{version}-src.tar.gz
@@ -43,8 +44,8 @@ Patch0:       tomcat4-adapter.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, apache, perl, autoconf, libtool, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20040130, apache, perl, autoconf, libtool, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  apr
 PreReq:       apr
 AutoReq:      no
@@ -53,6 +54,15 @@ AutoReqProv:  no
 %description
     Apache Jakarta Tomcat Webserver Adapter %{version} is a glue code
     between the Apache webserver and Tomcat.
+
+%track
+    prog tomcat4-adapter = {
+        version   = 4.1.29
+        url       = http://www.apache.org/dist/jakarta/tomcat-4/
+        regex     = (v\d+\.\d+\.\d+)
+        url       = http://www.apache.org/dist/jakarta/tomcat-4/__NEWVER__/src/
+        regex     = jakarta-tomcat-connectors-(__VER__)-src\.tar\.gz
+    }
 
 %prep
     %setup -q -n jakarta-tomcat-connectors-%{version}-src

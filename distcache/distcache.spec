@@ -29,11 +29,12 @@ Summary:      Distributed SSL/TLS Session Cache
 URL:          http://distcache.sourceforge.net/
 Vendor:       Geoff Thorpe
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      1.4.2
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/distcache/distcache-%{version}.tar.bz2
@@ -42,8 +43,8 @@ Patch0:       distcache.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, openssl
-PreReq:       OpenPKG, openpkg >= 20030103, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, openssl
+PreReq:       OpenPKG, openpkg >= 20040130, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     any other OpenSSL-based application should be easy to adapt. However
     the protocol, libraries, and tools provide very generic interfaces
     for a variety of possible uses beyond SSL/TLS.
+
+%track
+    prog distcache = {
+        version   = 1.4.2
+        url       = http://prdownloads.sourceforge.net/distcache/
+        regex     = distcache-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

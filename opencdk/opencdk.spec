@@ -29,11 +29,12 @@ Summary:      OpenPGP Library
 URL:          http://www.winpt.org/opencdk.html
 Vendor:       Timo Schulz
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      0.5.3
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/opencdk/opencdk-%{version}.tar.gz
@@ -42,13 +43,20 @@ Patch0:       opencdk.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcrypt >= 1.1.43, zlib, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030909, gcrypt >= 1.1.43, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcrypt >= 1.1.43, zlib, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, gcrypt >= 1.1.43, zlib
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     This library provide basic parts of the OpenPGP message format.
+
+%track
+    prog opencdk = {
+        version   = 0.5.3
+        url       = ftp://gnutls.hellug.gr/pub/gnutls/opencdk/
+        regex     = opencdk-(__VER__)\.tar\.(gz|bz2)
+    }
 
 %prep
     %setup -q

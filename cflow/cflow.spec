@@ -33,11 +33,12 @@ Summary:      C Source Code Program Flow Analysis
 URL:          http://www.ibiblio.org/pub/Linux/devel/lang/c/
 Vendor:       Andrew Moore et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      PD
 Version:      %{V_cflow}
-Release:      20030723
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/devel/lang/c/cflow-%{V_cflow}.tar.gz
@@ -47,8 +48,8 @@ Patch0:       cflow.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,18 @@ AutoReqProv:  no
     The cflow command reads the given program C source code and attempts
     to print a graph of the program's function call hierarchy to the
     standard output.
+
+%track
+    prog cflow:cflow = {
+        version   = 2.0
+        url       = http://www.ibiblio.org/pub/Linux/devel/lang/c/
+        regex     = cflow-(__VER__)\.tar\.gz
+    }
+    prog cflow:cflow2vcg = {
+        version   = 0.5
+        url       = http://prdownloads.sourceforge.net/cflow2vcg/
+        regex     = cflow2vcg-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

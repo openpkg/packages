@@ -29,11 +29,12 @@ Summary:      Persistence of Vision Raytracer
 URL:          http://www.povray.org/
 Vendor:       POV-Team
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Graphics
 License:      Povray
 Version:      3.50c
-Release:      20031022
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.povray.org/pub/povray/Official/Unix/povuni_s.tgz
@@ -42,8 +43,8 @@ Patch0:       povray.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, png, jpeg, tiff, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103, X11, png, jpeg, tiff
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, png, jpeg, tiff, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11, png, jpeg, tiff
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,15 @@ AutoReqProv:  no
     The Persistence of Vision Ray-Tracer(tm) (POV-Ray) is a
     high-quality, totally free tool for creating stunning
     three-dimensional graphics through Ray-Tracing.
+
+%track
+    prog povray = {
+        disabled
+        comment   = "rse: non-versioned tarball available only"
+        version   = 3.50c
+        url       = ftp://ftp.povray.org/pub/povray/Official/Unix/
+        regex     = povuni_s.tgz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      CPIO Archiver
 URL:          http://freshmeat.net/projects/afio/
 Vendor:       Mark Brukhartz et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Archiver
 License:      LGPL
 Version:      2.5
-Release:      20031222
+Release:      20040203
 
 #   list of sources
 Source0:      http://members.brabant.chello.nl/~k.holtman/afio-%{version}.tgz
@@ -42,8 +43,8 @@ Patch0:       afio.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     interactive operation, and can make compressed archives that are
     much safer than compressed tar(1) or cpio(1) archives. Afio is best
     used as an `archive engine' in a backup script.
+
+%track
+    prog afio = {
+        version   = 2.5
+        url       = http://freshmeat.net/projects/afio/
+        regex     = afio-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q

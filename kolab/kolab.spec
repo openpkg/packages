@@ -36,11 +36,12 @@ Summary:      Kolab Groupware Server
 URL:          http://kolab.kde.org/
 Vendor:       Erfrakon, Intevation, Code Fusion
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        KDE
 License:      GPL
-Version:      20040202
-Release:      20040202
+Version:      20040203
+Release:      20040203
 
 #   package options
 %option       with_cf   no
@@ -53,8 +54,8 @@ Source2:      rc.kolab
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103, openldap, postfix, imapd, sasl, apache, proftpd, perl, perl-ldap
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, openldap, postfix, imapd, sasl, apache, proftpd, perl, perl-ldap
 PreReq:       sasl >= 2.1.15-20031122, sasl::with_ldap = yes, sasl::with_login = yes
 PreReq:       proftpd >= 1.2.9-20031031, proftpd::with_ldap = yes
 PreReq:       gdbm >= 1.8.3-20030213, gdbm::with_ndbm = yes
@@ -76,6 +77,18 @@ AutoReqProv:  no
     The Code Fusion fork adds functionality such as integration with
     Active Directory, a more modularised backend, separation of the
     daemon and the configuration generator and more.
+
+%track
+    prog kolab-cf = {
+        version   = 1.0.2
+        url       = ftp://ftp.zfos.org/brew/kolab/DST/
+        regex     = cfkolab-(__VER__)\.tar\.bz2
+    }
+    prog kolab-ei = {
+        version   = 1.0-1.0.14
+        url       = http://www.erfrakon.de/projects/kolab/download/kolab-server-1.0/src/
+        regex     = kolab-(__VER__)\.src\.rpm
+    }
 
 %prep
     %setup -q -c -T

@@ -29,11 +29,12 @@ Summary:      Cisco Discovery Protocol (CDP) Reporter
 URL:          http://cdpr.sourceforge.net/
 Vendor:       Lance O'Connor
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      2.1.0
-Release:      20031213
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cdpr/cdpr-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       cdpr.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libpcap
-PreReq:       OpenPKG, openpkg >= 20030103, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcap
+PreReq:       OpenPKG, openpkg >= 20040130, libpcap
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     (CDP) announcements from a switch or router and reports the
     announced information. This can be especially used to determine the
     port on a Cisco switch a server is connected to.
+
+%track
+    prog cdpr = {
+        version   = 2.1.0
+        url       = http://prdownloads.sourceforge.net/cdpr/
+        regex     = cdpr-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

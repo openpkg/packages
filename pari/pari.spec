@@ -33,11 +33,12 @@ Summary:      GP/PARI number-theory library
 URL:          http://pari.math.u-bordeaux.fr/
 Vendor:       Henri Cohen et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031217
+Release:      20040203
 
 #   list of sources
 Source0:      http://pari.math.u-bordeaux.fr/download/pari-%{version}.tgz
@@ -45,8 +46,8 @@ Source0:      http://pari.math.u-bordeaux.fr/download/pari-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,6 +58,13 @@ AutoReqProv:  no
     calculator. While you can write your own libpari-based programs,
     many people just start up a gp session, or have gp execute their
     scripts.
+
+%track
+    prog pari = {
+        version   = 2.1.5
+        url       = http://pari.math.u-bordeaux.fr/download.html
+        regex     = pari-(\d+\.\d+\.\d+)\.tgz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Revision Control System
 URL:          http://www.gnu.org/software/rcs/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      5.7
-Release:      20030530
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030516, diffutils, make
-PreReq:       OpenPKG, openpkg >= 20030516, diffutils
+BuildPreReq:  OpenPKG, openpkg >= 20040130, diffutils, make
+PreReq:       OpenPKG, openpkg >= 20040130, diffutils
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     identification, and merging of revisions. RCS is useful for text
     that is revised frequently, e.g., programs, documentation, graphics,
     papers, and form letters.
+
+%track
+    prog rcs = {
+        version   = 5.7
+        url       = ftp://ftp.gnu.org/gnu/rcs/
+        regex     = rcs-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -33,11 +33,12 @@ Summary:      Change Password Utility for LDAP
 URL:          http://cpu.sourceforge.net/
 Vendor:       Blake Matheny
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_real}
-Release:      20040112
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.gz
@@ -46,8 +47,8 @@ Patch0:       cpu.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
 AutoReq:      no
@@ -59,6 +60,13 @@ AutoReqProv:  no
     of the useradd/usermod/userdel utilities for administrators using an
     LDAP backend and wishing to have a suite of command line tools for
     doing the administration.
+
+%track
+    prog cpu = {
+        version   = 1.4.3
+        url       = http://prdownloads.sourceforge.net/cpu/
+        regex     = cpu-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n cpu-%{V_unpack}

@@ -29,11 +29,12 @@ Summary:      GNU Database Library
 URL:          http://www.gnu.org/software/gdbm/
 Vendor:       FSF
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.8.3
-Release:      20040130
+Release:      20040203
 
 #   package options
 %option       with_ndbm    yes
@@ -45,14 +46,21 @@ Source0:      ftp://ftp.gnu.org/gnu/gdbm/gdbm-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     GNU dbm is a set of database routines that use extensible hashing.
     It works similar to the standard UNIX dbm routines.
+
+%track
+    prog gdbm = {
+        version   = 1.8.3
+        url       = ftp://ftp.gnu.org/gnu/gdbm/
+        regex     = gdbm-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

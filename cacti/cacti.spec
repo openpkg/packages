@@ -29,11 +29,12 @@ Summary:      Network Monitoring and Graphing Frontend
 URL:          http://www.raxnet.net/products/cacti/
 Vendor:       raXnet
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      0.8.4
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.raxnet.net/downloads/cacti-%{version}.tar.gz
@@ -45,8 +46,8 @@ Source4:      rc.cacti
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 PreReq:       rrdtool, mysql, snmp, perl, php, wget
 PreReq:       apache
 PreReq:       apache::with_mod_php = yes
@@ -61,6 +62,13 @@ AutoReqProv:  no
     Graphs, Data Sources, and Round Robin Archives in a database,
     Cacti handles the data gathering as well. There is also SNMP
     support for those used to creating traffic graphs with MRTG.
+
+%track
+    prog cacti = {
+        version   = 0.8.4
+        url       = http://www.raxnet.net/products/cacti/download_cacti.php
+        regex     = cacti-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

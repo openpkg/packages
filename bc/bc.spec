@@ -29,11 +29,12 @@ Summary:      Arbitrary Precision Calculator Language
 URL:          http://www.gnu.org/software/bc/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      1.06
-Release:      20030707
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bc/bc-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/bc/bc-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     follows the POSIX 1003.2 draft standard, with several extensions including
     multi-character variable names, an `else' statement and full Boolean
     expressions. GNU bc does not require the separate GNU dc program.
+
+%track
+    prog bc = {
+        version   = 1.06
+        url       = ftp://ftp.gnu.org/gnu/bc/
+        regex     = bc-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Network Intrusion Detection System
 URL:          http://www.snort.org/
 Vendor:       B. Caswell, M. Roesch
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.1.0
-Release:      20040124
+Release:      20040203
 
 #   package options
 %option       with_mysql  no
@@ -46,8 +47,8 @@ Patch0:       snort.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libpcap, libnet, pcre
 PreReq:       libpcap, libnet, pcre
 %if "%{with_mysql}" == "yes"
@@ -73,6 +74,13 @@ AutoReqProv:  no
     used as a straight packet sniffer like tcpdump(1), a packet logger
     (useful for network traffic debugging, etc), or as a full blown
     network intrusion detection system.
+
+%track
+    prog snort = {
+        version   = 2.1.0
+        url       = http://www.snort.org/dl/
+        regex     = snort-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      WHOSON daemon for POP before SMTP
 URL:          http://whoson.sourceforge.net/
 Vendor:       Eugene Crosser
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      2.03
-Release:      20040126
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +49,8 @@ Patch0:       whoson.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -66,6 +67,13 @@ AutoReqProv:  no
     allows Internet server programs know if a particular (dynamically
     allocated) IP address is currently allocated to a known (trusted)
     user and, optionally, the identity of the said user.
+
+%track
+    prog whoson = {
+        version   = 2.03
+        url       = http://prdownloads.sourceforge.net/sourceforge/whoson/
+        regex     = whoson-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

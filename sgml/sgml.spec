@@ -29,11 +29,12 @@ Summary:      SGML DTD Framework
 URL:          http://www.sgml.com/
 Vendor:       Unknown
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        SGML
 License:      PD
-Version:      20030808
-Release:      20030808
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      mkcatalog
@@ -43,8 +44,8 @@ Source2:      catalog2xml
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, bash
-PreReq:       OpenPKG, openpkg >= 20030717, bash, sed
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bash
+PreReq:       OpenPKG, openpkg >= 20040130, bash, sed
 AutoReq:      no
 AutoReqProv:  no
 

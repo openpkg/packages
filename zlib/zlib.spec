@@ -29,11 +29,12 @@ Summary:      Compression Library
 URL:          http://www.gzip.org/zlib/
 Vendor:       Jean-loup Gailly, Mark Adler
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Compression
 License:      BSD
 Version:      1.2.1
-Release:      20031124
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.gzip.org/zlib/zlib-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.gzip.org/zlib/zlib-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,6 +58,13 @@ AutoReqProv:  no
     the file size in extreme cases). ZLIB's memory footprint is also
     independent of the input data and can be reduced, if necessary, at
     some cost in compression.
+
+%track
+    prog zlib = {
+        version   = 1.2.1
+        url       = http://www.gzip.org/zlib/
+        regex     = zlib-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

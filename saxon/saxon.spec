@@ -33,11 +33,12 @@ Summary:      XSLT Processor
 URL:          http://saxon.sourceforge.net/
 Vendor:       Michael H. Kay
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Text
 License:      MPL
 Version:      %{V_here}
-Release:      20030813
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/saxon/saxon%{V_real}.zip
@@ -46,8 +47,8 @@ Source1:      saxon.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, infozip
-PreReq:       OpenPKG, openpkg >= 20030717, JRE
+BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
+PreReq:       OpenPKG, openpkg >= 20040130, JRE
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     XPath Recommendations from the World Wide Web Consortium. with a
     number of powerful extensions. This version of Saxon also includes
     many of the new features defined in the XSLT 1.1 working draft.
+
+%track
+    prog saxon = {
+        version   = 6_5_3
+        url       = http://prdownloads.sourceforge.net/saxon/
+        regex     = saxon(6[\d_]+)\.zip
+    }
 
 %prep
     %setup -T -c

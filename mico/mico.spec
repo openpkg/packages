@@ -29,11 +29,12 @@ Summary:      CORBA Toolkit
 URL:          http://www.mico.org/
 Vendor:       The MICO Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.11
-Release:      20031013
+Release:      20040203
 
 #   package options
 %option       with_ssl      no
@@ -50,8 +51,8 @@ Patch0:       mico.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -86,6 +87,13 @@ AutoReqProv:  no
     - Only make use of widely available, free, non-proprietary tools
     - Only implement what is required for a CORBA compliant implementation
     - Provide a clear design even for implementation internals
+
+%track
+    prog mico = {
+        version   = 2.3.11
+        url       = http://www.mico.org/FrameDescription.html#source
+        regex     = mico-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n mico

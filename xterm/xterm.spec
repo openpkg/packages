@@ -35,11 +35,12 @@ Summary:      Terminal Emulation for X11
 URL:          http://invisible-island.net/xterm/
 Vendor:       X Consortium, Thomas E. Dickey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      X11
 Version:      %{V_whole}
-Release:      20040108
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
@@ -49,8 +50,8 @@ Source2:      http://www.thrysoee.dk/xtermcontrol/xtermcontrol-%{V_xtermcontrol}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, X11
-PreReq:       OpenPKG, openpkg >= 20030909, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,23 @@ AutoReqProv:  no
     window system directly. This version implements ISO/ANSI colors
     using the "new" color model (i.e., background color erase). It also
     implements most of the control sequences for VT220.
+
+%track
+    prog xterm = {
+        version   = 184
+        url       = ftp://dickey.his.com/xterm/
+        regex     = xterm-(__VER__)\.tgz
+    }
+    prog xterm:xtermcontrol = {
+        version   = 2.3
+        url       = http://www.thrysoee.dk/xtermcontrol/
+        regex     = xtermcontrol-(__VER__)\.tar\.gz
+    }
+    prog xterm:xtermset = {
+        version   = 0.5.2
+        url       = http://prdownloads.sourceforge.net/clts/
+        regex     = xtermset-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

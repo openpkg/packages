@@ -29,11 +29,12 @@ Summary:      Creates a Virtual Host on Network
 URL:          http://www.citi.umich.edu/u/provos/honeyd/
 Vendor:       Niels Provos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Security
 License:      BSD
 Version:      0.8
-Release:      20040124
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -60,8 +61,8 @@ Patch0:       honeyd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, libdnet, libpcap, libevent, make
-PreReq:       OpenPKG, openpkg >= 20030718, libdnet, libpcap, libevent
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libdnet, libpcap, libevent, make
+PreReq:       OpenPKG, openpkg >= 20040130, libdnet, libpcap, libevent
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -84,6 +85,13 @@ AutoReqProv:  no
     also possible to proxy it to another machine. The package arpd will
     most certainly be useful as well, although it is not a technical
     requirement for this package.
+
+%track
+    prog honeyd = {
+        version   = 0.8
+        url       = http://www.citi.umich.edu/u/provos/honeyd/
+        regex     = honeyd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

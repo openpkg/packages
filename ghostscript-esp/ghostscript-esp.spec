@@ -33,11 +33,12 @@ Summary:      ESP Ghostscript, Postscript and PDF Rendering Engine
 URL:          http://sourceforge.net/projects/espgs/
 Vendor:       Easy Software Products
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_espgs}
-Release:      20031010
+Release:      20040203
 
 #   package options
 %option       with_cups no
@@ -51,12 +52,12 @@ Patch0:       ghostscript-esp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc
 BuildPreReq:  glib, zlib, jpeg, png
 %if "%{with_cups}" == "yes"
 BuildPreReq:  cups
 %endif
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 PreReq:       glib, zlib, jpeg, png
 %if "%{with_cups}" == "yes"
 PreReq:       cups
@@ -68,6 +69,23 @@ AutoReqProv:  no
     ESP Ghostscript is an enhanced version of GNU Ghostscript that
     includes new printer drivers and support for the Common Unix
     Printing System.
+
+%track
+    prog ghostscript-esp = {
+        version   = 7.07.1
+        url       = http://osdn.dl.sourceforge.net/sourceforge/espgs/
+        regex     = espgs-(\d+\.\d+\.\d+)-source\.tar\.bz2
+    }
+    prog ghostscript-esp:gnu-gs-fonts-other = {
+        version   = 6.0
+        url       = ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/gnu/fonts/
+        regex     = gnu-gs-fonts-other-(__VER__)\.tar\.gz
+    }
+    prog ghostscript-esp:gnu-gs-fonts-std = {
+        version   = 6.0
+        url       = ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/gnu/fonts/
+        regex     = gnu-gs-fonts-std-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -n espgs-%{V_espgs}

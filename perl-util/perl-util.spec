@@ -55,11 +55,12 @@ Summary:      Perl Modules for general utility usage
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
@@ -90,8 +91,8 @@ Source23:     http://www.cpan.org/modules/by-module/Geography/Geography-Countrie
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
 AutoReq:      no
 AutoReqProv:  no
 
@@ -121,6 +122,128 @@ AutoReqProv:  no
     - Test::Inline (%{V_test_inline})
     - Test::Manifest (%{V_test_manifest})
     - Test::Simple (%{V_test_simple})
+
+%track
+    prog perl-util:Alias = {
+        version   = 2.32
+        url       = http://www.cpan.org/modules/by-module/Alias/
+        regex     = Alias-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Attribute-Handlers = {
+        version   = 0.78
+        url       = http://www.cpan.org/modules/by-module/Attribute/
+        regex     = Attribute-Handlers-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Class-Container = {
+        version   = 0.10
+        url       = http://www.cpan.org/modules/by-module/Class/
+        regex     = Class-Container-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Class-Data-Inheritable = {
+        version   = 0.02
+        url       = http://www.cpan.org/modules/by-module/Class/
+        regex     = Class-Data-Inheritable-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Class-Factory = {
+        version   = 1.00
+        url       = http://www.cpan.org/modules/by-module/Class/
+        regex     = Class-Factory-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Class-Factory-Util = {
+        version   = 1.6
+        url       = http://www.cpan.org/modules/by-module/Class/
+        regex     = Class-Factory-Util-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Class-Loader = {
+        version   = 2.02
+        url       = http://www.cpan.org/modules/by-module/Class/
+        regex     = Class-Loader-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Class-MakeMethods = {
+        version   = 1.009
+        url       = http://www.cpan.org/modules/by-module/Class/
+        regex     = Class-MakeMethods-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Class-MethodMaker = {
+        version   = 2.00
+        url       = http://www.cpan.org/modules/by-module/Class/
+        regex     = Class-MethodMaker-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Class-ReturnValue = {
+        version   = 0.52
+        url       = http://www.cpan.org/modules/by-module/Class/
+        regex     = Class-ReturnValue-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Class-XPath = {
+        version   = 1.3
+        url       = http://www.cpan.org/modules/by-module/Class/
+        regex     = Class-XPath-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Data-Locations = {
+        version   = 5.2-fixed
+        url       = http://www.cpan.org/modules/by-module/Data/
+        regex     = Data-Locations-(__VER__(-fixed)?)\.tar\.gz
+    }
+    prog perl-util:Devel-StackTrace = {
+        version   = 1.04
+        url       = http://www.cpan.org/modules/by-module/Devel/
+        regex     = Devel-StackTrace-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Exception-Class = {
+        version   = 1.16
+        url       = http://www.cpan.org/modules/by-module/Exception/
+        regex     = Exception-Class-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Geography-Countries = {
+        version   = 1.4
+        url       = http://www.cpan.org/modules/by-module/Geography/
+        regex     = Geography-Countries-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Object-Realize-Later = {
+        version   = 0.15
+        url       = http://www.cpan.org/modules/by-module/Object/
+        regex     = Object-Realize-Later-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Params-Validate = {
+        version   = 0.72
+        url       = http://www.cpan.org/modules/by-module/Attribute/
+        regex     = Params-Validate-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Startup = {
+        version   = 0.103
+        url       = http://www.cpan.org/authors/id/M/MS/MSCHWARTZ/
+        regex     = Startup-(__VER__)\.tar\.gz
+    }
+    prog perl-util:String-Divert = {
+        version   = 0.93
+        url       = http://www.cpan.org/modules/by-module/String/
+        regex     = String-Divert-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Test = {
+        version   = 1.24
+        url       = http://www.cpan.org/modules/by-module/Test/
+        regex     = Test-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Test-Harness = {
+        version   = 2.40
+        url       = http://www.cpan.org/modules/by-module/Test/
+        regex     = Test-Harness-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Test-Inline = {
+        version   = 0.16
+        url       = http://www.cpan.org/modules/by-module/Test/
+        regex     = Test-Inline-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Test-Manifest = {
+        version   = 0.92
+        url       = http://www.cpan.org/modules/by-module/Test/
+        regex     = Test-Manifest-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Test-Simple = {
+        version   = 0.47
+        url       = http://www.cpan.org/modules/by-module/Test/
+        regex     = Test-Simple-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0  -q -c

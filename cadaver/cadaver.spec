@@ -29,11 +29,12 @@ Summary:      Command-Line WebDAV client
 URL:          http://www.webdav.org/cadaver/
 Vendor:       Joe Orton
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      0.22.0
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz
@@ -41,9 +42,9 @@ Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20040130
 BuildPreReq:  ncurses, libxml, zlib, openssl, libiconv, readline, getopt
-PreReq:       OpenPKG, openpkg >= 20021230
+PreReq:       OpenPKG, openpkg >= 20040130
 PreReq:       ncurses, libxml, zlib, openssl, libiconv, readline, getopt
 AutoReq:      no
 AutoReqProv:  no
@@ -53,6 +54,13 @@ AutoReqProv:  no
     file upload, download, on-screen display, namespace operations
     (move/copy), collection creation and deletion, and locking
     operations.
+
+%track
+    prog cadaver = {
+        version   = 0.22.0
+        url       = http://www.webdav.org/cadaver/
+        regex     = cadaver-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

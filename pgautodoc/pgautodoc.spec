@@ -29,11 +29,12 @@ Summary:      PostgreSQL Reengineering Tool
 URL:          http://www.rbt.ca/autodoc/
 Vendor:       Rod Taylor
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Misc
 License:      BSD
 Version:      1.21
-Release:      20031129
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.rbt.ca/autodoc/binaries/postgresql_autodoc-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.rbt.ca/autodoc/binaries/postgresql_autodoc-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, postgresql, perl, perl-dbi
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, postgresql, perl, perl-dbi
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,13 @@ AutoReqProv:  no
     XREFs, documentation about a project can be generated quickly and be
     easily updatable yet have a very professional look with some DSSSL
     work.
+
+%track
+    prog pgautodoc = {
+        version   = 1.21
+        url       = http://www.rbt.ca/autodoc/releasenotes.html
+        regex     = postgresql_autodoc-(\d+.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n postgresql_autodoc

@@ -29,11 +29,12 @@ Summary:      Service Monitoring Daemon
 URL:          http://www.tildeslash.com/monit/
 Vendor:       Jan-Henrik Haukeland et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      GPL
 Version:      4.1.1
-Release:      20031122
+Release:      20040203
 
 #   package options
 %option       with_fsl   yes
@@ -49,8 +50,8 @@ Patch0:       monit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc, bison, flex
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, bison, flex
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -66,6 +67,13 @@ AutoReqProv:  no
     Monit is a utility for monitoring and managing daemons or similar
     programs running on a Unix system. It will start specified programs
     if they are not running and restart programs not responding.
+
+%track
+    prog monit = {
+        version   = 4.1.1
+        url       = http://www.tildeslash.com/monit/dist/
+        regex     = monit-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

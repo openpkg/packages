@@ -29,11 +29,12 @@ Summary:      Synchronizing Collection of Mailboxes
 URL:          http://mailsync.sourceforge.net/
 Vendor:       Tim Culver, Tomas Pospisek
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.5
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mailsync/mailsync_%{version}.orig.tar.gz
@@ -41,9 +42,9 @@ Source0:      http://osdn.dl.sourceforge.net/mailsync/mailsync_%{version}.orig.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, bash
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, bash
 BuildPreReq:  imap, openssl
-PreReq:       OpenPKG, openpkg >= 20030909
+PreReq:       OpenPKG, openpkg >= 20040130
 PreReq:       imap, openssl
 AutoReq:      no
 AutoReqProv:  no

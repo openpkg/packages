@@ -29,11 +29,12 @@ Summary:      Simple Network Time Protocol Server/Client
 URL:          http://www.hpcf.cam.ac.uk/export/
 Vendor:       Nick Maclaren
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      OSS-style
 Version:      1.6
-Release:      20031127
+Release:      20040203
 
 #   package options
 %option       with_fsl    yes
@@ -47,8 +48,8 @@ Patch0:       msntp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -59,6 +60,15 @@ AutoReqProv:  no
 %description
     MSNTP is a small client and server for the Simple Network Time
     Protocol (SNTP, RFC2030).
+
+%track
+    prog msntp = {
+        disabled
+        comment   = "rse: website is not up-to-date and still shows version 1.5"
+        version   = 1.6
+        url       = http://www.hpcf.cam.ac.uk/export/
+        regex     = msntp-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

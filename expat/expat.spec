@@ -29,11 +29,12 @@ Summary:      XML Parsing Library
 URL:          http://expat.sourceforge.net/
 Vendor:       James Clark
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Converter
 License:      MIT/X11-style
 Version:      1.95.7
-Release:      20031021
+Release:      20040203
 
 #   list of sources
 Source0:      http://download.sourceforge.net/expat/expat-%{version}.tar.gz
@@ -41,14 +42,21 @@ Source0:      http://download.sourceforge.net/expat/expat-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, zlib
-PreReq:       OpenPKG, openpkg >= 20020206, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib
+PreReq:       OpenPKG, openpkg >= 20040130, zlib
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Expat is an XML 1.0 parser written in C. It aims to be fully
     conforming. It is currently not a validating XML parser.
+
+%track
+    prog expat = {
+        version   = 1.95.7
+        url       = http://download.sourceforge.net/expat/
+        regex     = expat-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

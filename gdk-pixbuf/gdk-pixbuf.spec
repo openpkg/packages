@@ -33,11 +33,12 @@ Summary:      Gtk Pixel Buffer Library
 URL:          ftp://ftp.gnome.org/pub/GNOME/unstable/sources/gdk-pixbuf/
 Vendor:       The Gnome Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030721
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.bz2
@@ -45,13 +46,22 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, glib, gtk, png, jpeg, tiff, make
-PreReq:       OpenPKG, openpkg >= 20030708, X11, glib, gtk, png, jpeg, tiff
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, glib, gtk, png, jpeg, tiff, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11, glib, gtk, png, jpeg, tiff
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     The Gtk/Gdk pixel buffer library for reading images.
+
+%track
+    prog gdk-pixbuf = {
+        version   = 0.22.0
+        url       = http://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/
+        regex     = "href=\"(\\d+.\\d+)/\">"
+        url       = http://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/__NEWVER__/
+        regex     = gdk-pixbuf-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

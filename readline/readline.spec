@@ -29,11 +29,12 @@ Summary:      Terminal Line Editing Library
 URL:          http://www.gnu.org/software/readline/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      4.3
-Release:      20020718
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/readline/readline-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      ftp://ftp.gnu.org/gnu/readline/readline-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Readline is a full-featured text terminal line editing library.
+
+%track
+    prog readline = {
+        version   = 4.3
+        url       = ftp://ftp.gnu.org/gnu/readline/
+        regex     = readline-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Information Resource for X11
 URL:          -
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Meta
 License:      PD
-Version:      20040116
-Release:      20040116
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      rc.x11
@@ -41,8 +42,8 @@ Source0:      rc.x11
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 Provides:     X11

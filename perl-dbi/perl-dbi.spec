@@ -40,11 +40,12 @@ Summary:      Perl Modules for use with DBI API
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040128
-Release:      20040128
+Version:      20040203
+Release:      20040203
 
 #   package options
 %option       with_dbd_mysql   no
@@ -67,8 +68,8 @@ Patch0:       perl-dbi.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-openpkg >= 20040126, perl-net
-PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-openpkg >= 20040126, perl-net
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-net
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-net
 %if "%{with_dbd_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -99,6 +100,53 @@ AutoReqProv:  no
     - DBD::Pg (%{V_dbd_pgsql}) [%{with_dbd_pgsql}]
     - DBD::Oracle (%{V_dbd_oracle}) [%{with_dbd_oracle}]
     - DBD::ODBC (%{V_dbd_odbc}) [%{with_dbd_odbc}]
+
+%track
+    prog perl-dbi:DBD-AnyData = {
+        version   = 0.06
+        url       = http://www.cpan.org/modules/by-module/DBD/
+        regex     = DBD-AnyData-(__VER__)\.tar\.gz
+    }
+    prog perl-dbi:DBD-mysql = {
+        version   = 2.9003
+        url       = http://www.cpan.org/modules/by-module/DBD/
+        regex     = DBD-mysql-(__VER__)\.tar\.gz
+    }
+    prog perl-dbi:DBD-ODBC = {
+        version   = 1.06
+        url       = http://www.cpan.org/modules/by-module/DBD/
+        regex     = DBD-ODBC-(__VER__)\.tar\.gz
+    }
+    prog perl-dbi:DBD-Oracle = {
+        version   = 1.15
+        url       = http://www.cpan.org/modules/by-module/DBD/
+        regex     = DBD-Oracle-(__VER__)\.tar\.gz
+    }
+    prog perl-dbi:DBD-Pg = {
+        version   = 1.31
+        url       = http://www.cpan.org/modules/by-module/DBD/
+        regex     = DBD-Pg-(__VER__)\.tar\.gz
+    }
+    prog perl-dbi:DBD-Sprite = {
+        version   = 0.47
+        url       = http://www.cpan.org/modules/by-module/DBD/
+        regex     = DBD-Sprite-(__VER__)\.tar\.gz
+    }
+    prog perl-dbi:DBD-SQLite = {
+        version   = 0.29
+        url       = http://www.cpan.org/modules/by-module/DBD/
+        regex     = DBD-SQLite-(__VER__)\.tar\.gz
+    }
+    prog perl-dbi:DBI = {
+        version   = 1.40
+        url       = http://www.cpan.org/modules/by-module/DBI/
+        regex     = DBI-(\d+\.\d\d)\.tar\.gz
+    }
+    prog perl-dbi:SQL-Statement = {
+        version   = 1.005
+        url       = http://www.cpan.org/modules/by-module/SQL/
+        regex     = SQL-Statement-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

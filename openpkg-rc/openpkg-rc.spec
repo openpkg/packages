@@ -29,11 +29,12 @@ Summary:      Run-Command Processor
 URL:          http://www.ossp.org/pkg/tool/rc/
 Vendor:       Michael Schloh von Bennewitz
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Utility
 License:      GPL
 Version:      0.7.3
-Release:      20030714
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/rc/rc-%{version}.tar.gz
@@ -42,8 +43,8 @@ Source1:      rc.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     run-command script files for run-command sections and run the commands
     listed in the sections. Its primary purpose is to be used as a generic
     run-command facility in an operating system or a subsystem like OpenPKG.
+
+%track
+    prog openpkg-rc = {
+        version   = 0.7.3
+        url       = ftp://ftp.ossp.org/pkg/tool/rc/
+        regex     = rc-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n rc-%{version}

@@ -29,11 +29,12 @@ Summary:      MIME Packing/Unpacking Tool
 URL:          ftp://ftp.andrew.cmu.edu/pub/mpack/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Converter
 License:      GPL
 Version:      1.5
-Release:      20030405
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/mpack/mpack-%{version}-src.tar.Z
@@ -41,13 +42,20 @@ Source0:      ftp://ftp.andrew.cmu.edu/pub/mpack/mpack-%{version}-src.tar.Z
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     MPack is a packing and unpacking tool for MIME messages.
+
+%track
+    prog mpack = {
+        version   = 1.5
+        url       = ftp://ftp.andrew.cmu.edu/pub/mpack/
+        regex     = mpack-(__VER__)-src\.tar\.Z
+    }
 
 %prep
     %setup -q -n mpack

@@ -29,11 +29,12 @@ Summary:      GNU Pricacy Assistant
 URL:          http://www.gnupg.org/gpa.html
 Vendor:       Miguel Coca et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      0.7.0
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpa/gpa-%{version}.tar.gz
@@ -41,14 +42,21 @@ Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpa/gpa-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, pkgconfig, gtk2, libiconv, gettext, gpgme
-PreReq:       OpenPKG, openpkg >= 20030103, X11, pkgconfig, gtk2, libiconv, gettext, gpgme
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, pkgconfig, gtk2, libiconv, gettext, gpgme
+PreReq:       OpenPKG, openpkg >= 20040130, X11, pkgconfig, gtk2, libiconv, gettext, gpgme
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     GNU Privacy Assistant (GPA) is a graphical user interface for the
     GNU Privacy Guard (GnuPG).
+
+%track
+    prog gpa = {
+        version   = 0.7.0
+        url       = ftp://ftp.gnupg.org/gcrypt/alpha/gpa/
+        regex     = gpa-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      S/Key One Time Password (OTP) Facility
 URL:          http://www.sparc.spb.su/Skey/
 Vendor:       OpenBSD
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Cryptography
 License:      BSD
 Version:      1.1.5
-Release:      20031028
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.sparc.spb.su/Skey/skey-%{version}.tar.bz2
@@ -41,13 +42,20 @@ Source0:      http://www.sparc.spb.su/Skey/skey-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, make
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     S/Key is a One Time Password (OTP) toolkit.
+
+%track
+    prog skey = {
+        version   = 1.1.5
+        url       = http://www.sparc.spb.su/Skey/
+        regex     = skey-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

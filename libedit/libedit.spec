@@ -29,11 +29,12 @@ Summary:      Line Editing Library
 URL:          http://www.canonware.com/download/libedit/
 Vendor:       BSD
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      2.6.7
-Release:      20040201
+Release:      20040203
 
 #   package options
 %option       with_readline no
@@ -45,14 +46,21 @@ Patch0:       libedit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Libedit is terminal library for convinient command line editing.
     It optionally includes a GNU readline compatible API.
+
+%track
+    prog libedit = {
+        version   = 2.6.7
+        url       = http://www.canonware.com/download/libedit/
+        regex     = libedit-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

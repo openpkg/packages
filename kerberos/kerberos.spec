@@ -29,11 +29,12 @@ Summary:      Kerberos Network Authentication System
 URL:          http://web.mit.edu/kerberos/www/
 Vendor:       MIT
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Cryptography
 License:      MIT
 Version:      1.3.1
-Release:      20040127
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -50,8 +51,8 @@ Patch0:       kerberos.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, flex, bison, make, sed
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, make, sed
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -66,6 +67,13 @@ AutoReqProv:  no
     this protocol, as available from the Massachusetts Institute of
     Technology (MIT). Kerberos is available in many commercial products
     as well.
+
+%track
+    prog kerberos = {
+        version   = 1.3.1
+        url       = http://www.crypto-publish.org/mit-kerberos5/index.html
+        regex     = krb5-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n krb5-%{version}

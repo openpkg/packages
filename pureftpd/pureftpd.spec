@@ -29,11 +29,12 @@ Summary:      Alternative FTP Server
 URL:          http://www.pureftpd.org/
 Vendor:       A.Gulbrandsen, Frank DENIS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.0.17a
-Release:      20031217
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +48,8 @@ Source2:      fsl.pureftpd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -70,6 +71,13 @@ AutoReqProv:  no
     anti-warez system, bounded ports for passive downloads, FXP
     protocol, bandwidth throttling, ratios, LDAP, XML and HTML reports,
     support for external programs to post-process uploads and more.
+
+%track
+    prog pureftpd = {
+        version   = 1.0.17a
+        url       = ftp://ftp.pureftpd.org/pub/pure-ftpd/releases/
+        regex     = pure-ftpd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n pure-ftpd-%{version}

@@ -29,11 +29,12 @@ Summary:      Cryptography Tool
 URL:          http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/
 Vendor:       Peter Selinger
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.6
-Release:      20030827
+Release:      20040203
 
 #   list of sources
 Source0:      http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/download/ccrypt-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/download/ccrypt
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     based on the Rijndael cipher, which is the U.S. government's chosen
     candidate for the Advanced Encryption Standard (AES). This cipher is
     believed to provide very strong security.
+
+%track
+    prog ccrypt = {
+        version   = 1.6
+        url       = http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/
+        regex     = ccrypt-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

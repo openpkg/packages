@@ -29,11 +29,12 @@ Summary:      LARL(1) Parser Generator
 URL:          http://www.cs.binghamton.edu/~zdu/zyacc/
 Vendor:       Zerksis D. Umrigar
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.03
-Release:      20030723
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cs.binghamton.edu/~zdu/dist/zyacc-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       zyacc.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,6 +58,13 @@ AutoReqProv:  no
     variables, generate parser description files in HTML, multiple start
     nonterminals, multiple-character quoted literal tokens, embedded
     command-line options, etc.
+
+%track
+    prog zyacc = {
+        version   = 1.03
+        url       = http://www.cs.binghamton.edu/~zdu/zyacc/
+        regex     = zyacc-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

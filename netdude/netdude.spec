@@ -29,11 +29,12 @@ Summary:      NETwork DUmp data Displayer and Editor
 URL:          http://netdude.sourceforge.net/
 Vendor:       Christian Kreibich
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      0.4.3
-Release:      20031210
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/netdude-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       netdude.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libpcapnav, libnetdude, glib, gtk
-PreReq:       OpenPKG, openpkg >= 20030103, libpcapnav, libnetdude, glib, gtk
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcapnav, libnetdude, glib, gtk
+PreReq:       OpenPKG, openpkg >= 20040130, libpcapnav, libnetdude, glib, gtk
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     performs the actual packet manipulation. Both the front- and backend
     can be extended using plugins, in order to add support for new
     protocols and to provide modular code to other developers.
+
+%track
+    prog netdude = {
+        version   = 0.4.3
+        url       = http://prdownloads.sourceforge.net/netdude/
+        regex     = netdude-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Replacement for Motif
 URL:          http://www.lesstif.org/
 Vendor:       Chris Toshok
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      LGPL
 Version:      0.93.94
-Release:      20031221
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     LessTif is the Hungry Programmers' version of OSF/Motif®. It aims
     to be source compatible with OSF/Motif® meaning that the same
     source code should compile with both and work exactly the same!
+
+%track
+    prog lesstif = {
+        version   = 0.93.94
+        url       = http://prdownloads.sourceforge.net/lesstif/
+        regex     = lesstif-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

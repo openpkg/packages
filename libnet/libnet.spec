@@ -29,11 +29,12 @@ Summary:      Network Packet Assembly Library
 URL:          http://www.packetfactory.net/Projects/Libnet/
 Vendor:       Rafal Wojtczuk
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Network
 License:      BSD-style
 Version:      1.1.1
-Release:      20031126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.packetfactory.net/libnet/dist/libnet-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       libnet.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     link layer, as well as a host of supplementary and complementary
     functionality. Using libnet, quick and simple packet assembly
     applications can be whipped up with little effort.
+
+%track
+    prog libnet = {
+        version   = 1.1.1
+        url       = http://www.packetfactory.net/libnet/dist/
+        regex     = libnet-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n libnet

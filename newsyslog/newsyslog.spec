@@ -29,11 +29,12 @@ Summary:      Logfile Rotation Tool
 URL:          http://www.weird.com/~woods/projects/newsyslog.html
 Vendor:       Theodore Ts'o
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      BSD
 Version:      1.1
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.weird.com/pub/local/newsyslog-%{version}.tar.gz
@@ -43,8 +44,8 @@ Source2:      rc.newsyslog
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,13 @@ AutoReqProv:  no
     logs may also be compressed to save space. After all file operations
     are done newsyslog notifies the syslogd daemon, or optionally some
     log-file specific daemon, by sending a SIGHUP to the daemon process.
+
+%track
+    prog newsyslog = {
+        version   = 1.1
+        url       = ftp://ftp.weird.com/pub/local/
+        regex     = newsyslog-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

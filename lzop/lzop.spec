@@ -29,11 +29,12 @@ Summary:      Lempel-Ziv-Oberhumer (LZO) Compression Tool
 URL:          http://www.oberhumer.com/opensource/lzop/
 Vendor:       Markus F.X.J. Oberhumer
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Compression
 License:      GPL
 Version:      1.01
-Release:      20030731
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzop/download/lzop-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.oberhumer.com/opensource/lzop/download/lzop-%{version}.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021122, make
-PreReq:       OpenPKG, openpkg >= 20021122
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  lzo >= 1.08-2002112
 PreReq:       lzo >= 1.08-2002112
 AutoReq:      no
@@ -50,6 +51,13 @@ AutoReqProv:  no
 
 %description
     lzop is a gzip-like compression tool based on the lzo library.
+
+%track
+    prog lzop = {
+        version   = 1.01
+        url       = http://www.oberhumer.com/opensource/lzop/download/
+        regex     = lzop-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

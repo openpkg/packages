@@ -29,11 +29,12 @@ Summary:      X Window System Graphics Viewer
 URL:          http://www.trilon.com/xv/
 Vendor:       John Bradley
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      XV
 Version:      3.10a
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.tar.gz
@@ -46,8 +47,8 @@ Patch3:       xv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, jpeg, png, zlib, tiff, sed
-PreReq:       OpenPKG, openpkg >= 20020206, X11, jpeg, png, zlib, tiff, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, jpeg, png, zlib, tiff, sed
+PreReq:       OpenPKG, openpkg >= 20040130, X11, jpeg, png, zlib, tiff, gzip
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,6 +64,13 @@ AutoReqProv:  no
     Independent JPEG Group's JPEG library. It is also patched for use
     with version 3.5.7 of Sam Leffler's TIFF library. It is also patched
     to additionally allow for PNG file viewing.
+
+%track
+    prog xv = {
+        version   = 3.10a
+        url       = ftp://ftp.cis.upenn.edu/pub/xv/
+        regex     = xv-(\d+\.\d+[a-z]?)\.tar\.gz
+    }
 
 %prep
     %setup0 -q

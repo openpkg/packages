@@ -33,11 +33,12 @@ Summary:      GNU clone of the PICO text editor
 URL:          http://www.nano-editor.org/
 Vendor:       Chris Allegretta
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040110
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_major}/nano-%{version}.tar.gz
@@ -45,8 +46,8 @@ Source0:      http://www.nano-editor.org/dist/v%{V_major}/nano-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  slang
 PreReq:       slang
 AutoReq:      no
@@ -55,6 +56,13 @@ AutoReqProv:  no
 %description
     NANO is a clone of the popular PICO text editor from the PINE mail
     package. It is a very small editor targeted for novice users.
+
+%track
+    prog nano = {
+        version   = 1.3.1
+        url       = http://www.nano-editor.org/download.html
+        regex     = nano-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -33,11 +33,12 @@ Summary:      A library for high-performance 2D graphics.
 URL:          http://www.levien.com/libart/
 Vendor:       Ralph Levien
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/%{V_major}/libart_lgpl-%{version}.tar.bz2
@@ -45,8 +46,8 @@ Source0:      ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/%{V_major}/libar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,15 @@ AutoReqProv:  no
     incremental rendering. It contains data structures and algorithms
     suited to rapid, precise computation of Region of Interest, and a
     two-phase rendering pipeline optimized for interactive display.
+
+%track
+    prog libart = {
+        version   = 2.3.16
+        url       = ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/
+        regex     = (\d+.\d+)\b
+        url       = ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/__NEWVER__/
+        regex     = libart_lgpl-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n libart_lgpl-%{version}

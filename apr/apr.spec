@@ -29,11 +29,12 @@ Summary:      Apache Portable Runtime
 URL:          http://apr.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      Apache
 Version:      0.9.4
-Release:      20031014
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  db
 PreReq:       db
 AutoReq:      no
@@ -53,6 +54,13 @@ Conflicts:    apache2
     Apache Portable Runtime (APR) is a library of C data structures
     and routines, forming a common system portability layer to as many
     operating systems as possible.
+
+%track
+    prog apr = {
+        version   = 0.9.4
+        url       = http://www.apache.org/dist/apr/
+        regex     = apr-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Mozilla Generic Plugin
 URL:          http://mozplugger.mozdev.org/
 Vendor:       F. Hubinette, L. Bavoil
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.5.0
-Release:      20040116
+Release:      20040203
 
 #   list of sources
 Source0:      http://mozdev.mirrors.nyphp.org/mozplugger/mozplugger-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       mozilla-plugger.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030927, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20030927, X11, mozilla
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11, mozilla
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     It then can try to run one or more applications in sequence in order
     to present the media file, including embedded viewing ("swallowing")
     if the application supports this.
+
+%track
+    prog mozilla-plugger = {
+        version   = 1.5.0
+        url       = http://mozplugger.mozdev.org/
+        regex     = mozplugger-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n mozplugger-%{version}

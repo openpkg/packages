@@ -29,11 +29,12 @@ Summary:      GNU Midnight Commander
 URL:          http://www.ibiblio.org/mc/
 Vendor:       The GNOME Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      4.6.0
-Release:      20030708
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/mc-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/mc-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, make
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  ncurses, glib
 PreReq:       ncurses, glib
 AutoReq:      no
@@ -53,6 +54,13 @@ AutoReqProv:  no
     with many more features. It is a text mode application. Midnight
     Commander's best features are its ability to FTP, view tar and zip
     files, and to poke into RPMs for specific files.
+
+%track
+    prog mc = {
+        version   = 4.6.0
+        url       = http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/
+        regex     = mc-(\d+\.\d+(\.\d+)+)\.tar\.gz
+    }
 
 %prep
     %setup -q

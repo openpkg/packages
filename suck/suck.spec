@@ -29,11 +29,12 @@ Summary:      Suck-In Usenet News
 URL:          http://www.sucknews.org/
 Vendor:       Tim Smith et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      4.3.2
-Release:      20030716
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.sucknews.org/suck-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       suck.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl, gdbm
 PreReq:       openssl, gdbm
 AutoReq:      no
@@ -55,6 +56,14 @@ AutoReqProv:  no
     anything special. If you have read permission on the server, you can
     use Suck. Suck does NOT use the NEWNEWS command, hated by many news
     server administrators.
+
+%track
+    prog suck = {
+        version   = 4.3.2
+        comment   = "rse: domain expired, still no new home known"
+        url       = http://www.sucknews.org/
+        regex     = suck-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Interactive Client for HTTP and DAV protocol
 URL:          http://www.lyra.org/sitecopy/
 Vendor:       Joe Orton
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Web
 License:      GPL
 Version:      0.13.4
-Release:      20030801
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz
@@ -41,15 +42,22 @@ Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 BuildPreReq:  openssl, libxml, expat, getopt
-PreReq:       OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20040130
 PreReq:       openssl, libxml, expat, getopt
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Sitecopy is a HTTP and DAV client.
+
+%track
+    prog sitecopy = {
+        version   = 0.13.4
+        url       = http://www.lyra.org/sitecopy/
+        regex     = sitecopy-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -32,11 +32,12 @@ Summary:      Perl Modules for use with DNS
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-DNS-%{V_net_dns}.tar.gz
@@ -44,14 +45,21 @@ Source0:      http://www.cpan.org/modules/by-module/Net/Net-DNS-%{V_net_dns}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030114, perl, perl-openpkg >= 20040126, perl-mail, perl-crypto
-PreReq:       OpenPKG, openpkg >= 20030114, perl, perl-openpkg >= 20040126, perl-mail, perl-crypto
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-mail, perl-crypto
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-mail, perl-crypto
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Perl modules for use with networks:
     - Net::DNS (%{V_net_dns})
+
+%track
+    prog perl-dns:Net-DNS = {
+        version   = 0.45
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-DNS-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c

@@ -29,11 +29,12 @@ Summary:      Joe's Own Editor
 URL:          http://sourceforge.net/projects/joe-editor/
 Vendor:       Joseph H. Allen & Marek 'Marx' Grac
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      2.9.8
-Release:      20030707
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/joe-editor/joe-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       joe.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  ncurses
 PreReq:       ncurses
 AutoReq:      no
@@ -59,6 +60,13 @@ AutoReqProv:  no
     user should expect: full use of termcap/terminfo, excellent screen update
     optimizations (Joe is fully useable at 2400 baud) and all of the Unix-
     integration features of vi.
+
+%track
+    prog joe = {
+        version   = 2.9.8
+        url       = http://prdownloads.sourceforge.net/joe-editor/
+        regex     = joe-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

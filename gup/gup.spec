@@ -29,11 +29,12 @@ Summary:      Group Update (Newsgroups Subscription Manager)
 URL:          http://packages.debian.org/stable/news/gup.html
 Vendor:       Mark Delany
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      Public Domain
 Version:      0.5.9
-Release:      20030709
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz
@@ -42,14 +43,21 @@ Patch0:       gup.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, MTA, inn
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, MTA, inn
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     GUP is a small mail robot for managing the USENET newsgroup
     subscriptions of feeds in INN.
+
+%track
+    prog gup = {
+        version   = 0.5.9
+        url       = ftp://ftp.debian.org/debian/pool/main/g/gup/
+        regex     = gup_(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n gup-%{version}

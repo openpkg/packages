@@ -43,11 +43,12 @@ Summary:      Send/Expect Scripting Language
 URL:          http://expect.nist.gov/
 Vendor:       NIST
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_expect_tar}
-Release:      20040131
+Release:      20040203
 
 #   list of sources
 Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz
@@ -56,8 +57,8 @@ Source1:      ftp://ftp.scriptics.com/pub/tcl/tcl8_4/tcl%{V_tcl}-src.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, tcl = %{V_tcl}
-PreReq:       OpenPKG, openpkg >= 20020206, tcl = %{V_tcl}
+BuildPreReq:  OpenPKG, openpkg >= 20040130, tcl = %{V_tcl}
+PreReq:       OpenPKG, openpkg >= 20040130, tcl = %{V_tcl}
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,6 +67,18 @@ AutoReqProv:  no
     telnet, ftp, passwd, fsck, rlogin, tip, etc. Expect really makes
     this stuff trivial. Expect is also useful for testing these same
     applications.
+
+%track
+    prog expect:expect = {
+        version   = 5.40.0
+        url       = http://expect.nist.gov/src/
+        regex     = expect-(__VER__)\.tar\.gz
+    }
+    prog expect:tcl = {
+        version   = 8.4.5
+        url       = ftp://ftp.scriptics.com/pub/tcl/tcl8_4/
+        regex     = tcl(__VER__)-src\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

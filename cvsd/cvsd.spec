@@ -29,11 +29,12 @@ Summary:      CVS PServer Daemon
 URL:          http://tiefighter.et.tudelft.nl/~arthur/cvsd/
 Vendor:       Arthur de Jong
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      1.0.0
-Release:      20031127
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +49,8 @@ Patch0:       cvsd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, cvs, gcc
-PreReq:       OpenPKG, openpkg >= 20030718, cvs
+BuildPreReq:  OpenPKG, openpkg >= 20040130, cvs, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, cvs
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -74,6 +75,13 @@ AutoReqProv:  no
     "damage" cvs can do if it is exploited. It is generally a good idea
     to run cvsd without any write permissions to any directory on the
     system.
+
+%track
+    prog cvsd = {
+        version   = 1.0.0
+        url       = http://tiefighter.et.tudelft.nl/~arthur/cvsd/downloads.html
+        regex     = cvsd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

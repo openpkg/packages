@@ -29,11 +29,12 @@ Summary:      Debug Memory Allocator Library
 URL:          http://dmalloc.com/
 Vendor:       Gray Watson
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Development
 License:      GPL
 Version:      5.3.0
-Release:      20040128
+Release:      20040203
 
 #   list of sources
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz
@@ -41,8 +42,8 @@ Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     include such things as memory-leak tracking, fence-post write
     detection, file/line number reporting, and general logging of
     statistics.
+
+%track
+    prog dmalloc = {
+        version   = 5.3.0
+        url       = http://dmalloc.com/releases/
+        regex     = dmalloc-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q

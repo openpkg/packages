@@ -29,11 +29,12 @@ Summary:      RIPE NCC Autonomous Systems Query
 URL:          http://www.ripe.net/ripencc/pub-services/db/
 Vendor:       RIPE NCC
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      RIPE NCC
 Version:      3.72
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/tools/asused-%{version}.tar.gz
@@ -42,8 +43,8 @@ Source1:      asused.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-openpkg >= 20040126
-PreReq:       OpenPKG, openpkg >= 20030103, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     Asused is a tool for ISP IP administrators to check various aspects
     of IP allocations and assigments of Autonomous Systems (AS) as
     stored in the RIPE NCC database.
+
+%track
+    prog ripe-asused = {
+        version   = 3.72
+        url       = ftp://ftp.ripe.net/tools/
+        regex     = asused-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n asused-%{version}

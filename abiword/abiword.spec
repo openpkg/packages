@@ -33,11 +33,12 @@ Summary:      X11 Word Processor
 URL:          http://www.abisource.com/
 Vendor:       Abi the Ant
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040105
+Release:      20040203
 
 #   list of sources
 Source0:      http://download.sourceforge.net/sourceforge/abiword/abiword-%{V_dist}.tar.gz
@@ -56,9 +57,9 @@ Patch0:       abiword.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, fontconfig, pkgconfig, fribidi, xft
+BuildPreReq:  OpenPKG, openpkg >= 20040130, fontconfig, pkgconfig, fribidi, xft
 BuildPreReq:  glib2, glib2::with_threads = yes, libiconv, libglade, zlib, popt
-PreReq:       OpenPKG, openpkg >= 20030103, fontconfig
+PreReq:       OpenPKG, openpkg >= 20040130, fontconfig
 AutoReq:      no
 AutoReqProv:  no
 
@@ -72,6 +73,13 @@ AutoReqProv:  no
     types, such as OpenOffice.org documents, HTML web pages,
     WordPerfect documents, Microsoft Word documents, Rich Text
     Format documents, and many more.
+
+%track
+    prog abiword = {
+        version   = 2.1.0
+        url       = http://download.sourceforge.net/sourceforge/abiword/
+        regex     = abiword-(\d+\.\d+\.\d+(-\d+)?)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -n abiword-%{V_dist}

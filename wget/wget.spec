@@ -29,11 +29,12 @@ Summary:      Batch Client for HTTP and FTP protocol
 URL:          http://sunsite.dk/wget/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Web
 License:      GPL
 Version:      1.9.1
-Release:      20031114
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, texinfo
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, texinfo
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl
 PreReq:       openssl
 AutoReq:      no
@@ -53,6 +54,13 @@ AutoReqProv:  no
     World Wide Web using HTTP and FTP, the two most widely used Internet
     protocols. It works non-interactively, thus enabling work in the
     background after having logged off.
+
+%track
+    prog wget = {
+        version   = 1.9.1
+        url       = ftp://ftp.gnu.org/gnu/wget/
+        regex     = wget-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

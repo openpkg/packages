@@ -29,11 +29,12 @@ Summary:      Nessus Security Scanner (Tool)
 URL:          http://www.nessus.org/
 Vendor:       Renaud Deraison
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      2.0.10
-Release:      20040122
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -51,8 +52,8 @@ Patch0:       nessus-tool.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  nessus-libs, glib, gtk, openssl
 PreReq:       nessus-libs, glib, gtk, openssl
 %if "%{with_fsl}" == "yes"
@@ -66,6 +67,22 @@ AutoReqProv:  no
     This is the Tool package of the Nessus Security Scanner, a security
     scanner which will audit remotely a given network and determine
     whether attackers may break into it, or misuse it in some way.
+
+%track
+    prog nessus-tool:nessus-core = {
+        version   = 2.0.10
+        url       = ftp://ftp.nessus.org/pub/nessus/
+        regex     = (nessus-\d+\.\d+\.\d+)
+        url       = ftp://ftp.nessus.org/pub/nessus/__NEWVER__/src/
+        regex     = nessus-core-(__VER__)\.tar\.gz
+    }
+    prog nessus-tool:nessus-plugins = {
+        version   = 2.0.10
+        url       = ftp://ftp.nessus.org/pub/nessus/
+        regex     = (nessus-\d+\.\d+\.\d+)
+        url       = ftp://ftp.nessus.org/pub/nessus/__NEWVER__/src/
+        regex     = nessus-core-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

@@ -29,11 +29,12 @@ Summary:      Cross-Platform GUI Library
 URL:          http://www.wxwindows.org/
 Vendor:       wxWindows Team
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      2.4.2
-Release:      20030922
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, glib, glib::with_threads = yes, gtk, zlib, png, tiff, jpeg, libiconv, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103, X11, glib, glib::with_threads = yes, gtk, zlib, png, tiff, jpeg, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, glib, glib::with_threads = yes, gtk, zlib, png, tiff, jpeg, libiconv, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11, glib, glib::with_threads = yes, gtk, zlib, png, tiff, jpeg, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     which gives a single, easy-to-use API for writing GUI applications
     on multiple platforms. This package is wxGTK, the Unix/X11/Gtk+
     based version of wxWindows.
+
+%track
+    prog wx = {
+        version   = 2.4.2
+        url       = http://prdownloads.sourceforge.net/wxwindows/
+        regex     = wxGTK-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q -n wxGTK-%{version}

@@ -29,11 +29,12 @@ Summary:      K Desktop Environment (Qt Toolkit)
 URL:          http://www.kde.org/
 Vendor:       TrollTech AS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      3.2.3
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
@@ -42,8 +43,8 @@ Source1:      kde-qt.pc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20030909, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,13 @@ AutoReqProv:  no
     stripped down installation size, slightly older version to fullfill
     exactly the requirements of KDE, no build options, etc. So, this
     package just is for KDE internal use only.)
+
+%track
+    prog kde-qt = {
+        version   = 3.2.3
+        url       = ftp://ftp.trolltech.com/pub/qt/source/
+        regex     = qt-x11-free-(3\.2\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n qt-x11-free-%{version}

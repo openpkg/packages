@@ -29,11 +29,12 @@ Summary:      Yet oneOther Documentation Language
 URL:          http://www.xs4all.nl/~jantien/yodl/
 Vendor:       K. Kubat
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.31.18
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.lilypond.org/pub/yodl/development/yodl-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       yodl.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, groff, gcc, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030103, groff
+BuildPreReq:  OpenPKG, openpkg >= 20040130, groff, gcc, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, groff
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     man, LaTeX SGML and texinfo, plus a poor-man's text converter. Main
     document types are "article", "report", "book" and "manpage". The
     Yodl document language is designed to be easy to use and extensible.
+
+%track
+    prog yodl = {
+        version   = 1.31.18
+        url       = ftp://ftp.lilypond.org/pub/yodl/development/
+        regex     = yodl-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

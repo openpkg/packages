@@ -29,11 +29,12 @@ Summary:      Postfix Mail Graphing
 URL:          http://people.ee.ethz.ch/~dws/software/mailgraph/
 Vendor:       David Schweikert
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      1.7
-Release:      20040130
+Release:      20040203
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~dws/software/mailgraph/pub/mailgraph-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       postfix-mailgraph.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718, perl, perl-sys, rrdtool, postfix
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-sys, rrdtool, postfix
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     Mailgraph is a very simple mail statistics RRDtool frontend for the
     Postfix MTA that produces daily, weekly, monthly and yearly graphs
     of received/sent and bounced/rejected mail.
+
+%track
+    prog postfix-mailgraph = {
+        version   = 1.7
+        url       = http://people.ee.ethz.ch/~dws/software/mailgraph/pub/
+        regex     = mailgraph-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n mailgraph-%{version}

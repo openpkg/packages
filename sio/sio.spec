@@ -29,11 +29,12 @@ Summary:      I/O Abstraction Library for Layered Stream Communication
 URL:          http://www.ossp.org/pkg/lib/sio/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.2
-Release:      20030630
+Release:      20040203
 
 #   package options
 %option       with_ex    no
@@ -47,8 +48,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/sio/sio-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_ex}" == "yes"
 BuildPreReq:  ex
 PreReq:       ex
@@ -74,6 +75,13 @@ AutoReqProv:  no
     protocols and includes capabilities to filter and multiplex data
     streams. Its modular structure is fully supported by the underlying
     OSSP al data buffer library.
+
+%track
+    prog sio = {
+        version   = 0.9.2
+        url       = ftp://ftp.ossp.org/pkg/lib/sio/
+        regex     = sio-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

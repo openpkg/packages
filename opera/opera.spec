@@ -34,11 +34,12 @@ Summary:      Graphical Web Browser
 URL:          http://www.opera.com/
 Vendor:       Opera Software
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_real}
-Release:      20031120
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_comp}/final/en/static/opera-%{V_real}-%{V_date}-static-qt.i386.freebsd-en.tar.bz2
@@ -48,13 +49,30 @@ Source2:      ftp://ftp.opera.com/pub/opera/linux/%{V_comp}/final/en/i386/static
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Opera is a very fast graphical web browser.
+
+%track
+    prog opera:freebsd = {
+        version   = 723
+        url       = ftp://ftp.opera.com/pub/opera/unix/freebsd/
+        regex     = (\d\d\d)
+    }
+    prog opera:linux = {
+        version   = 723
+        url       = ftp://ftp.opera.com/pub/opera/linux/
+        regex     = (\d\d\d)
+    }
+    prog opera:solaris = {
+        version   = 723
+        url       = ftp://ftp.opera.com/pub/opera/unix/solaris/
+        regex     = (\d\d\d)
+    }
 
 %prep
     %setup -q -c -T

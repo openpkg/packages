@@ -29,11 +29,12 @@ Summary:      User Interface for Ghostscript
 URL:          http://wwwthep.physik.uni-mainz.de/~plass/gv/
 Vendor:       Johannes Plass
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      3.5.8
-Release:      20030818
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftpthep.physik.uni-mainz.de/pub/gv/unix/gv-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       gv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, X11, xaw3d, ghostscript, gcc
-PreReq:       OpenPKG, openpkg >= 20030717, X11, xaw3d, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, xaw3d, ghostscript, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11, xaw3d, ghostscript
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     interface for the ghostscript interpreter in which gv depends.
     Please note that gv is derived from Tim Theisen's ghostview
     version 1.5.
+
+%track
+    prog gv = {
+        version   = 3.5.8
+        url       = ftp://ftpthep.physik.uni-mainz.de/pub/gv/unix/
+        regex     = gv-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

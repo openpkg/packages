@@ -33,11 +33,12 @@ Summary:      MP3 Encoder
 URL:          http://www.mp3dev.org/
 Vendor:       Mike Cheng
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Audio
 License:      GPL
 Version:      %{V_logic}
-Release:      20040113
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz
@@ -45,8 +46,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,13 @@ AutoReqProv:  no
     May 2000, the last remnants of the ISO source code were replaced,
     and now LAME is the source code for a fully GPL'd MP3 encoder, with
     speed and quality to rival all commercial competitors.
+
+%track
+    prog lame = {
+        version   = 3.95.1
+        url       = http://prdownloads.sourceforge.net/lame/
+        regex     = lame-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

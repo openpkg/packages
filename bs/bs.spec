@@ -33,11 +33,12 @@ Summary:      Big Sister
 URL:          http://bigsister.graeff.com/
 Vendor:       Thomas Aeby
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Network
 License:      GNU
 Version:      %{V_major}%{V_patch}
-Release:      20031127
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
@@ -48,8 +49,8 @@ Source3:      bsapachectl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, perl
-PreReq:       OpenPKG, openpkg >= 20030718, perl, apache
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl, apache
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,6 +60,13 @@ AutoReqProv:  no
     of the current network status; generate alarms on status changes;
     generate a history of status changes; interoperate with other Big
     Sister instances or foreign network monitors.
+
+%track
+    prog bs = {
+        version   = 0.98c8
+        url       = http://prdownloads.sourceforge.net/sourceforge/bigsister/
+        regex     = big-sister-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

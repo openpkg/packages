@@ -33,11 +33,12 @@ Summary:      The Gtk Utility Library
 URL:          http://www.gtk.org/
 Vendor:       The Gtk Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20040129
+Release:      20040203
 
 #   package options
 %option       with_threads  no
@@ -48,9 +49,9 @@ Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_glib2_major}/glib-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 BuildPreReq:  gettext, libiconv, pkgconfig >= 0.14.0, perl
-PreReq:       OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20040130
 PreReq:       gettext, libiconv, pkgconfig >= 0.14.0, perl
 AutoReq:      no
 AutoReqProv:  no
@@ -60,6 +61,15 @@ AutoReqProv:  no
     provides data structure handling for C, portability wrappers, and
     interfaces for such runtime functionality as an event loop, threads,
     dynamic loading, and an object system.
+
+%track
+    prog glib2 = {
+        version   = 2.2.3
+        url       = ftp://ftp.gtk.org/pub/gtk/
+        regex     = (v2\.[246])
+        url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
+        regex     = glib-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n glib-%{version}

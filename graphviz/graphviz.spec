@@ -29,11 +29,12 @@ Summary:      Graph Visualization Tool
 URL:          http://www.graphviz.org/
 Vendor:       AT&T
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      1.10
-Release:      20031107
+Release:      20040203
 
 #   package options
 %option       with_x11   yes
@@ -45,8 +46,8 @@ Patch0:       graphviz.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, freetype, png, jpeg, gcc, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20020206, freetype, png, jpeg
+BuildPreReq:  OpenPKG, openpkg >= 20040130, freetype, png, jpeg, gcc, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, freetype, png, jpeg
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -61,6 +62,13 @@ AutoReqProv:  no
     Automatic generation of graph drawings has important applications
     in key technologies such as database design, software engineering,
     VLSI and network design and visual interfaces in other domains.
+
+%track
+    prog graphviz = {
+        version   = 1.10
+        url       = http://www.graphviz.org/pub/graphviz/ARCHIVE/
+        regex     = graphviz-(\d+\.\d+(\.\d+)*)\.tar.gz
+    }
 
 %prep
     %setup -q

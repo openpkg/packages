@@ -29,11 +29,12 @@ Summary:      Lempel-Ziv-Oberhumer (LZO) Compression Library
 URL:          http://www.oberhumer.com/opensource/lzo/
 Vendor:       Markus F.X.J. Oberhumer
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Compression
 License:      GPL
 Version:      1.08
-Release:      20030731
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzo/download/lzo-%{version}.tar.gz
@@ -41,14 +42,21 @@ Source0:      http://www.oberhumer.com/opensource/lzo/download/lzo-%{version}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     LZO implements the fastest compression and decompression algorithms
     around.
+
+%track
+    prog lzo = {
+        version   = 1.08
+        url       = http://www.oberhumer.com/opensource/lzo/download/
+        regex     = lzo-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -31,11 +31,12 @@ Summary:      Name Server Daemon
 URL:          http://www.nlnetlabs.nl/nsd/
 Vendor:       NLNet Labs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      1.2.4
-Release:      20040126
+Release:      20040203
 
 #   package option
 %option       with_fsl  yes
@@ -53,8 +54,8 @@ Patch0:       nsd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
@@ -72,6 +73,13 @@ AutoReqProv:  no
     actually is used for the Internet K-Root-Server driven by RIPE NCC.
     It supports BIND-style zone files, but pre-compiles the DNS RRs into
     packet format in a separate step.
+
+%track
+    prog nsd = {
+        version   = 1.2.4
+        url       = http://www.nlnetlabs.nl/nsd/index.html
+        regex     = nsd-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

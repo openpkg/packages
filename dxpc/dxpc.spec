@@ -29,11 +29,12 @@ Summary:      Differential X Protocol Compressor
 URL:          http://www.vigor.nu/dxpc/
 Vendor:       Zachary Vonler
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      BSD-style
 Version:      3.8.2
-Release:      20030731
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20021204, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  lzo >= 1.08-20021122
 PreReq:       lzo >= 1.08-20021122
 AutoReq:      no
@@ -52,6 +53,14 @@ AutoReqProv:  no
     dxpc is an X protocol compressor designed to improve the speed of
     X11 applications run over low-bandwidth links (such as dialup PPP
     connections).
+
+%track
+    prog dxpc = {
+        comment   = "rse: domain vigor.nu disappeared on the Internet. No new location known."
+        version   = 3.8.2
+        url       = http://www.vigor.nu/dxpc/
+        regex     = dxpc-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -35,11 +35,12 @@ Summary:      Un-/Packing Tools for [PK]ZIP Files
 URL:          http://www.info-zip.org/pub/infozip/
 Vendor:       Samuel H. Smith, Greg Roelofs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Archiver
 License:      BSD
-Version:      20031030
-Release:      20031030
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip%{V_zip_real}.tar.gz
@@ -49,8 +50,8 @@ Patch0:       infozip.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,18 @@ AutoReqProv:  no
     Info-ZIP provides free, portable, high-quality versions of the Zip
     and UnZip compressor-archiver utilities that are compatible with the
     DOS-based PKZIP by PKWARE, Inc.
+
+%track
+    prog infozip:unzip = {
+        version   = 550
+        url       = ftp://ftp.info-zip.org/pub/infozip/src/
+        regex     = unzip(__VER__)\.tar\.gz
+    }
+    prog infozip:zip = {
+        version   = 23
+        url       = ftp://ftp.info-zip.org/pub/infozip/src/
+        regex     = [^n]zip(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

@@ -29,11 +29,12 @@ Summary:      Professional FTP Daemon
 URL:          http://www.proftpd.net/
 Vendor:       The ProFTPD Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.2.9
-Release:      20031031
+Release:      20040203
 
 #   package options
 %option       with_ifsession  no
@@ -57,8 +58,8 @@ Source4:      rc.proftpd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030806, make
-PreReq:       OpenPKG, openpkg >= 20030806
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  ncurses, getopt
 PreReq:       ncurses, getopt
 %if "%{with_mysql}" == "yes"
@@ -96,6 +97,13 @@ AutoReqProv:  no
     independent source tree from the ground up. Click here for a small
     list of some of the sites ProFTPD powers -- many of them handling
     large volumes of traffic on a daily basis.
+
+%track
+    prog proftpd = {
+        version   = 1.2.9
+        url       = ftp://ftp.proftpd.net/distrib/source/
+        regex     = proftpd-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

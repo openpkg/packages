@@ -29,11 +29,12 @@ Summary:      Pipe Viewer
 URL:          http://www.ivarch.com/programs/pv.shtml
 Vendor:       Andrew Wood
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      GPL
 Version:      0.6.4
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pipeviewer/pv-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       pv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     quickly data is passing through, how long it has taken, how near
     to completion it is, and an estimate of how long it will be until
     completion.
+
+%track
+    prog pv = {
+        version   = 0.6.4
+        url       = http://prdownloads.sourceforge.net/pipeviewer/
+        regex     = pv-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

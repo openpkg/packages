@@ -29,11 +29,12 @@ Summary:      X11 Screen Saver and Locker
 URL:          http://www.jwz.org/xscreensaver/
 Vendor:       Jamie Zawinski
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      4.14
-Release:      20040124
+Release:      20040203
 
 #   package options
 %option       with_pam  no
@@ -44,8 +45,8 @@ Source0:      http://www.jwz.org/xscreensaver/xscreensaver-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, openssl, make
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, openssl, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
@@ -56,6 +57,13 @@ AutoReqProv:  no
 %description
     XScreensaver is a screen saver for the X Windows system, providing a
     large set of high-quality visual effects.
+
+%track
+    prog xscreensaver = {
+        version   = 4.14
+        url       = http://www.jwz.org/xscreensaver/download.html
+        regex     = xscreensaver-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

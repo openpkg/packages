@@ -29,11 +29,12 @@ Summary:      DCOracle2 Oracle Database Bindings for Python
 URL:          http://www.zope.org/Members/matt/dco2/
 Vendor:       Matt Kromer
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      Open Source
 Version:      1.2
-Release:      20030723
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.zope.org/Members/matt/dco2/DCOracle2-%{version}.tgz
@@ -41,8 +42,8 @@ Source0:      http://www.zope.org/Members/matt/dco2/DCOracle2-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, python, ORACLE
-PreReq:       OpenPKG, openpkg >= 20030103, python, ORACLE
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, python, ORACLE
+PreReq:       OpenPKG, openpkg >= 20040130, python, ORACLE
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     DCOracle2 is a Python DB API 2.0 adapter for Oracle 8. Based on the Oracle
     8 OCI, DCOracle2 overcomes limitations of DCOracle which prevent new OCI 8
     features from functioning (LOBs).
+
+%track
+    prog dcoracle2 = {
+        version   = 1.2
+        url       = http://www.zope.org/Members/matt/dco2/
+        regex     = DCOracle2-(\d+\.[\d\.]+)\.tgz
+    }
 
 %prep
     %setup -q -n DCOracle2

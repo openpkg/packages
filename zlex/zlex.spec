@@ -29,11 +29,12 @@ Summary:      Regular Expression based Scanner Generator
 URL:          http://www.cs.binghamton.edu/~zdu/zlex/
 Vendor:       Zerksis D. Umrigar
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.02
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cs.binghamton.edu/~zdu/dist/zlex-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       zlex.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, texinfo
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, texinfo
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     column numbers, character count, ambiguous right-context patterns,
     interactive scanners, code Scanners, whitespace within patterns,
     etc.
+
+%track
+    prog zlex = {
+        version   = 1.02
+        url       = http://www.cs.binghamton.edu/~zdu/dist/
+        regex     = zlex-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

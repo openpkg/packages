@@ -40,11 +40,12 @@ Summary:      DocBook SGML DTD and Tools
 URL:          http://www.oasis-open.org/docbook/
 Vendor:       OASIS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        SGML
 License:      BSD
 Version:      4.2
-Release:      20031220
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml}/docbook-xml-%{V_dtd_xml}.zip
@@ -61,8 +62,8 @@ Source9:      simple.catalog
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, infozip, sgml
-PreReq:       OpenPKG, openpkg >= 20020206, sgml
+BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip, sgml
+PreReq:       OpenPKG, openpkg >= 20040130, sgml
 AutoReq:      no
 AutoReqProv:  no
 
@@ -74,6 +75,33 @@ AutoReqProv:  no
     applications). Output can be rendered with SGML/DSSSL and XML/XSL
     stylesheets. This package contains DTDs and stylesheets for
     SGML/DSSSL and XML/XSL only.
+
+%track
+    prog docbook:docbook-dsssl = {
+        version   = 1.78
+        url       = http://prdownloads.sourceforge.net/docbook/
+        regex     = docbook-dsssl-(__VER__)\.tar\.gz
+    }
+    prog docbook:docbook-sgml = {
+        version   = 4.2
+        url       = http://www.oasis-open.org/docbook/sgml/4.2/
+        regex     = docbook-(__VER__)\.zip
+    }
+    prog docbook:docbook-simple = {
+        version   = 1.0
+        url       = http://www.oasis-open.org/docbook/xml/simple/1.0/
+        regex     = docbook-simple-(__VER__)\.zip
+    }
+    prog docbook:docbook-xml = {
+        version   = 4.2
+        url       = http://www.oasis-open.org/docbook/xml/4.2/
+        regex     = docbook-xml-(__VER__)\.zip
+    }
+    prog docbook:docbook-xsl = {
+        version   = 1.64.1
+        url       = http://prdownloads.sourceforge.net/docbook/
+        regex     = docbook-xsl-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -c -T

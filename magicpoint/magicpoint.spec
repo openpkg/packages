@@ -29,11 +29,12 @@ Summary:      Slideset Presentation Tool
 URL:          http://www.mew.org/mgp/
 Vendor:       WIDE Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      1.10a
-Release:      20030801
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz
@@ -44,14 +45,21 @@ Patch0:       magicpoint.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, flex, bison, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, X11, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, flex, bison, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11, perl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Magicpoint is an X11-based presentation tool which renders
     slides from a markup language based description.
+
+%track
+    prog magicpoint = {
+        version   = 1.10a
+        url       = ftp://ftp.mew.org/pub/mgp/
+        regex     = magicpoint-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q

@@ -29,11 +29,12 @@ Summary:      Port Scanning Detection Daemon
 URL:          http://www.psionic.com/products/portsentry.html
 Vendor:       Psionic Software, Inc
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Security
 License:      Open Source
 Version:      1.1
-Release:      20030918
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +48,8 @@ Patch0:       portsentry.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -60,6 +61,15 @@ AutoReqProv:  no
     Portsentry is a program designed to detect and respond to port scans
     against a target host in real-time. It runs as a daemon and listens
     to a wide range of spare sockets in order to detect port scans.
+
+%track
+    prog portsentry = {
+        disabled
+        comment   = "rse: download URL not browsable, no other working possibility"
+        version   = 1.1
+        url       = http://www.psionic.com/products/portsentry.html
+        regex     = ??
+    }
 
 %prep
     %setup -q

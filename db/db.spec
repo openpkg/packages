@@ -33,7 +33,8 @@ Summary:      Berkeley-DB Library
 URL:          http://www.sleepycat.com/
 Vendor:       Keith Bostic
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
@@ -52,8 +53,8 @@ Patch2:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,6 +66,20 @@ AutoReqProv:  no
     and Queues. Berkeley DB provides full transactional support,
     database recovery, online backups, and separate access to locking,
     logging and shared memory caching subsystems.
+
+%track
+    prog db = {
+        version   = 4.2.52
+        url       = http://www.sleepycat.com/download/patchlogsdb.shtml
+        regex     = db-(__VER__)\.tar\.gz
+    }
+    prog db:patch = {
+        version   = 4.2.52.2
+        url       = http://www.sleepycat.com/download/patchlogsdb.shtml
+        regex     = db-(__VER__)\.tar\.gz
+        url       = http://www.sleepycat.com/update/__NEWVER__/patch.__NEWVER__.html
+        regex     = patch.(__NEWVER__\.\d+)
+    }
 
 %prep
     %setup -q -n db-%{V_version}

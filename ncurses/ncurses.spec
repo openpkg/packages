@@ -40,11 +40,12 @@ Summary:      Terminal Capability and Display Library
 URL:          http://www.gnu.org/software/ncurses/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20040201
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -58,14 +59,35 @@ Patch100:     ncurses.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, sharutils
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, sharutils
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     NCurses is the GNU re-implementation of the popular Curses
     terminal screen handling library.
+
+%track
+    prog ncurses = {
+        version   = 5.3
+        url       = ftp://invisible-island.net/ncurses/
+        regex     = ncurses-(__VER__)\.tar\.gz
+    }
+    prog ncurses:patchbase = {
+        version   = 20040110
+        url       = ftp://invisible-island.net/ncurses/
+        regex     = (\d+\.\d+)
+        url       = ftp://invisible-island.net/ncurses/__NEWVER__/
+        regex     = patch-__NEWVER__-(\d+)\.sh(\.gz)?
+    }
+    prog ncurses:patchset = {
+        version   = 20040131
+        url       = ftp://invisible-island.net/ncurses/
+        regex     = (\d+\.\d+)
+        url       = ftp://invisible-island.net/ncurses/__NEWVER__/
+        regex     = ncurses-__NEWVER__-(\d+)\.patch\.gz
+    }
 
 %prep
     %setup -q -n ncurses-%{V_base}

@@ -29,11 +29,12 @@ Summary:      Conservative Garbage Collector Library for C/C++
 URL:          http://www.hpl.hp.com/personal/Hans_Boehm/gc/
 Vendor:       Hans Boehm et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        System
 License:      MIT-style
 Version:      6.2
-Release:      20030731
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, gcc
-PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     as a garbage collecting replacement for C malloc or C++ new. It is
     also used by a number of programming language implementations that
     use C as intermediate code.
+
+%track
+    prog gc = {
+        version   = 6.2
+        url       = http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/
+        regex     = gc(\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n gc%{version}

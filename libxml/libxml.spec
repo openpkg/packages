@@ -29,11 +29,12 @@ Summary:      Extensible Markup Language (XML) Parsing Library
 URL:          http://xmlsoft.org/
 Vendor:       Daniel Veillard
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        SGML
 License:      LGPL
 Version:      2.6.5
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       libxml.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, zlib, libiconv, make
-PreReq:       OpenPKG, openpkg >= 20030708, zlib, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib, libiconv, make
+PreReq:       OpenPKG, openpkg >= 20040130, zlib, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     for the Gnome project. It provides an (optionally validating) XML
     parser, XPath and XPointer implementations, DOM and SAX interfaces
     and support fetching remote resources via HTTP and FTP.
+
+%track
+    prog libxml = {
+        version   = 2.6.5
+        url       = ftp://xmlsoft.org/
+        regex     = libxml2-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n libxml2-%{version}

@@ -33,11 +33,12 @@ Summary:      ISO 9660 Filesystem Image Generation Tool
 URL:          http://www.fokus.gmd.de/research/cc/glone/employees/joerg.schilling/private/mkisofs.html
 Vendor:       Joerg Schilling
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      %{V_mkisofs}
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{V_cdrtools}.tar.gz
@@ -45,8 +46,8 @@ Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{V_cdrtools}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     on CDROMs. The output of mkisofs can then be sent to a CDROM writer
     with a utility such as cdrecord. It has support for many formats,
     including Rock Ridge, Joliet, and Apple HFS (beta).
+
+%track
+    prog mkisofs:cdrtools = {
+        version   = 2.00.3
+        url       = ftp://ftp.berlios.de/pub/cdrecord/
+        regex     = cdrtools-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n cdrtools-%{V_cdrtools}

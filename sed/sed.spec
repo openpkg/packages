@@ -29,11 +29,12 @@ Summary:      Stream Editor
 URL:          http://www.gnu.org/software/sed/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Text
 License:      GPL
 Version:      4.0.9
-Release:      20040119
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       sed.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, bison
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, bison
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     GNU sed reads the specified files or the standard input if no
     files are specified, makes editing changes according to a list of
     commands, and writes the results to the standard output.
+
+%track
+    prog sed = {
+        version   = 4.0.9
+        url       = ftp://ftp.gnu.org/gnu/sed/
+        regex     = sed-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

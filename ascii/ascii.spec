@@ -29,11 +29,12 @@ Summary:      ASCII Utility
 URL:          http://www.catb.org/~esr/ascii/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      3.6
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/ascii/ascii-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.catb.org/~esr/ascii/ascii-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     name, and other representations. Given any one on the command line,
     it will try to display all others. Called with no arguments it
     displays a handy small ASCII chart.
+
+%track
+    prog ascii = {
+        version   = 3.6
+        url       = http://www.catb.org/~esr/ascii/
+        regex     = ascii-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

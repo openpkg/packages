@@ -29,11 +29,12 @@ Summary:      HTML to Text Conversion Tool
 URL:          http://www.mysunrise.ch/users/bhaak/vilistextum/
 Vendor:       Patric Müller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      2.6.3
-Release:      20030708
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.mysunrise.ch/users/bhaak/vilistextum/vilistextum-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.mysunrise.ch/users/bhaak/vilistextum/vilistextum-%{vers
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libiconv
 PreReq:       libiconv
 AutoReq:      no
@@ -51,6 +52,13 @@ AutoReqProv:  no
 %description
      Vilistextum is an HTML to ASCII converter specifically programmed
      to get the best out of incorrect HTML.
+
+%track
+    prog vilistextum = {
+        version   = 2.6.3
+        url       = http://www.mysunrise.ch/users/bhaak/vilistextum/
+        regex     = vilistextum-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

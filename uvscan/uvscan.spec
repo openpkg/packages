@@ -34,11 +34,12 @@ Summary:      McAfee VirusScan
 URL:          http://www.mcafee-at-home.com/
 Vendor:       Network Associates
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Filesystem
 License:      Commercial/Free-Trial
 Version:      %{V_engine}+%{V_datfiles}
-Release:      20040130
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.nai.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
@@ -55,14 +56,21 @@ Source5:      rc.uvscan
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20031117
-PreReq:       OpenPKG, openpkg >= 20031117, curl, tar
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, curl, tar
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     This is the free-trail version of the NAI McAfee VirusScan 4
     command line virus scanner for Unix.
+
+%track
+    prog uvscan:datfiles = {
+        version   = 4321
+        url       = ftp://ftp.nai.com/pub/antivirus/datfiles/4.x/
+        regex     = dat-(\d+).tar
+    }
 
 %prep
     %setup -q -c -T

@@ -29,11 +29,12 @@ Summary:      Fake/Flexible Syslog Library
 URL:          http://www.ossp.org/pkg/lib/fsl/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        System
 License:      MIT-style
 Version:      1.4.0
-Release:      20040112
+Release:      20040203
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -46,8 +47,8 @@ Source2:      fsl.fsl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,13 @@ AutoReqProv:  no
     intended to apply OSSP l2 functionality to existing syslog(3) based
     third-party programs without the requirement to change the source code
     of the program.
+
+%track
+    prog fsl = {
+        version   = 1.4.0
+        url       = ftp://ftp.ossp.org/pkg/lib/fsl/
+        regex     = fsl-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      GCC Foreign Function Interface (FFI) Library
 URL:          http://sources.redhat.com/libffi/
 Vendor:       The GCC Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      LGPL
-Version:      20040124
-Release:      20040124
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      libffi.tar.gz
@@ -42,8 +43,8 @@ Source1:      libffi.tar.gz.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,6 +72,15 @@ AutoReqProv:  no
     machine dependent layer of a fully featured foreign function
     interface. A layer must exist above libffi that handles type
     conversions for values passed between the two languages.
+
+%track
+    prog libffi = {
+        disabled
+        comment   = "rse: no distribution URL, because tarball rolled manually from GCC CVS"
+        version   = 0
+        url       = ftp://ftp.example.com/
+        regex     = libffi-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c

@@ -29,11 +29,12 @@ Summary:      Un-/Packing of CPIO Archive Files
 URL:          http://www.gnu.org/software/cpio/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      2.5
-Release:      20020615
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/cpio/cpio-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/pub/gnu/cpio/cpio-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, texinfo
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, texinfo
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     file that contains other files plus information about them, such
     as their file name, owner, timestamps, and access permissions. The
     archive can be another file on the disk, a magnetic tape, or a pipe.
+
+%track
+    prog cpio = {
+        version   = 2.5
+        url       = ftp://ftp.gnu.org/pub/gnu/cpio/
+        regex     = cpio-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

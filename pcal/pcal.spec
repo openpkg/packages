@@ -29,11 +29,12 @@ Summary:      Postscript Calendar
 URL:          http://pcal.sourceforge.net/
 Vendor:       Andrew Rogers et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Misc
 License:      Open Source
 Version:      4.7.1
-Release:      20040201
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pcal/pcal-%{version}.tar.gz
@@ -42,14 +43,21 @@ Patch0:       pcal.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     PCal produces nice looking Postscript Calendars for printing and
     filling out.
+
+%track
+    prog pcal = {
+        version   = 4.7.1
+        url       = http://prdownloads.sourceforge.net/pcal/
+        regex     = pcal-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Bug Tracking System for CVS
 URL:          http://www.cvstrac.org/
 Vendor:       D. Richard Hipp
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Database
 License:      GPL
 Version:      1.1.2
-Release:      20031204
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/cvstrac/cvstrac-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       cvstrac.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030909, cvs, rcs
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, cvs, rcs
 BuildPreReq:  sqlite >= 2.8.4
 PreReq:       sqlite >= 2.8.4
 AutoReq:      no
@@ -55,6 +56,13 @@ AutoReqProv:  no
     on projects with up to a few hundred developers. CVSTrac is designed
     for low-ceremony development - it provides mechanisms for tracking
     changes and bugs without unnecessary restrictions.
+
+%track
+    prog cvstrac = {
+        version   = 1.1.2
+        url       = ftp://ftp.cvstrac.org/cvstrac/
+        regex     = cvstrac-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

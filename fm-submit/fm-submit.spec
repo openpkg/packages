@@ -29,11 +29,12 @@ Summary:      Freshmeat.net XML-RPC Submission Client
 URL:          http://www.ivarch.com/programs/fm-submit.shtml
 Vendor:       Andrew Wood
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.0.5
-Release:      20031223
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/fm-submit/fm-submit-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/fm-submit/fm-submit-%{v
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl
-PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-www, perl-xml, perl-net
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-www, perl-xml, perl-net
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     Release information is accepted from binary packages (RPMs) named
     in the command line, or from an email-like data block on standard
     input, or from command-line flags.
+
+%track
+    prog fm-submit = {
+        version   = 0.0.5
+        url       = http://prdownloads.sourceforge.net/fm-submit/
+        regex     = fm-submit-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

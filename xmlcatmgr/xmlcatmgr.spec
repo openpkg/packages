@@ -33,11 +33,12 @@ Summary:      XML/SGML Catalog Manager
 URL:          http://xmlcatmgr.sourceforge.net/
 Vendor:       Julio M. Merino Vidal
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        SGML
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040123
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/xmlcatmgr/xmlcatmgr-%{V_dist}.tar.gz
@@ -45,8 +46,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/xmlcatmgr/xmlcatmgr-%{V
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     XML Catalog Manager (xmlcatmgr) is a small utility used to
     manipulate SGML and XML catalogs. It allows adding and removing
     entries from catalogs, in a completely automated way.
+
+%track
+    prog xmlcatmgr = {
+        version   = 2.0beta1
+        url       = http://prdownloads.sourceforge.net/xmlcatmgr/
+        regex     = xmlcatmgr-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n xmlcatmgr-%{V_dist}

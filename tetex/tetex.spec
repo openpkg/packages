@@ -34,11 +34,12 @@ Summary:      The TeX Typesetting System
 URL:          http://www.tug.org/teTeX/
 Vendor:       Thomas Esser et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20030801
+Release:      20040203
 
 #   package options
 %option       with_x11  no
@@ -52,8 +53,8 @@ Source3:      ftp://ftp.tex.ac.uk/tex-archive/macros/xmltex/base.zip
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, infozip, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030103, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, infozip, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -69,6 +70,22 @@ AutoReqProv:  no
     Lamport. The OpenPKG teTeX package also contains David Carlisle'
     xmltex (namespace-aware XML parser written in TeX) and Sebastian
     Rahtz' PassiveTeX (XML-FO rendering engine).
+
+%track
+    prog tetex:tetex-src = {
+        version   = 2.0.2
+        url       = ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/
+        regex     = ((\d+\.)+\d+)
+        url       = ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/__NEWVER__/distrib/
+        regex     = tetex-src-(__VER__)\.tar\.gz
+    }
+    prog tetex:tetex-texmf = {
+        version   = 2.0.2
+        url       = ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/
+        regex     = ((\d+\.)+\d+)
+        url       = ftp://ftp.ctan.org/tex-archive/systems/unix/teTeX/__NEWVER__/distrib/
+        regex     = tetex-texmf-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n tetex-src-%{V_src}

@@ -29,11 +29,12 @@ Summary:      Text to Manual Page Conversion Tool
 URL:          http://mvertes.free.fr/
 Vendor:       Marc Vertes
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.4.8
-Release:      20031124
+Release:      20040203
 
 #   list of sources
 Source0:      http://mvertes.free.fr/download/txt2man-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      http://mvertes.free.fr/download/txt2man-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, bash, gawk
-PreReq:       OpenPKG, openpkg >= 20020206, bash, gawk
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bash, gawk
+PreReq:       OpenPKG, openpkg >= 20040130, bash, gawk
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Txt2man converts flat ASCII text to man page format.
+
+%track
+    prog txt2man = {
+        version   = 1.4.8
+        url       = http://mvertes.free.fr/download/
+        regex     = txt2man-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

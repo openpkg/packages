@@ -29,11 +29,12 @@ Summary:      LMTP Mailer for Mass Delivery via SMTP
 URL:          http://www.kyoto.wide.ad.jp/smtpfeed/
 Vendor:       Motonori Nakamura
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.18
-Release:      20040120
+Release:      20040203
 
 #   package options
 %option       with_fsl yes
@@ -47,8 +48,8 @@ Source3:      fsl.smtpfeed
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -61,6 +62,14 @@ AutoReqProv:  no
     LMTP-speaking MTA (like Sendmail). It improves time required to
     complete delivery a message to huge number of recipients. SMTPfeed
     is effective for delivery of large mailing lists.
+
+%track
+    prog smtpfeed = {
+        comment   = "thl: master site down and only known mirror is netsw!"
+        version   = 1.18
+        url       = ftp://ftp.kyoto.wide.ad.jp/pub/mail/smtpfeed/
+        regex     = smtpfeed-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

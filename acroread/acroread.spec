@@ -33,11 +33,12 @@ Summary:      Acrobat Reader
 URL:          http://www.adobe.com/products/acrobat/
 Vendor:       Adobe
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Graphics
 License:      Commercial
 Version:      %{V_real}
-Release:      20031019
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/linux-%{V_comp}.tar.gz
@@ -46,14 +47,26 @@ Source1:      ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/sol-%{V_comp}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     This is the freely-available Adobe Acrobat Reader (v5) for the
     Adobe Portable Document Format (PDF).
+
+%track
+    prog acroread:linux = {
+        version   = 508
+        url       = ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/
+        regex     = linux-(__VER__)\.tar\.gz
+    }
+    prog acroread:solaris = {
+        version   = 508
+        url       = ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/
+        regex     = sol-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -T -c

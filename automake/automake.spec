@@ -29,11 +29,12 @@ Summary:      Automatic Makefile Generation Tools
 URL:          http://sources.redhat.com/automake/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Development
 License:      GPL
 Version:      1.8.2
-Release:      20040113
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/automake/automake-%{version}.tar.gz
@@ -42,14 +43,21 @@ Patch0:       automake.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, autoconf >= 2.58
-PreReq:       OpenPKG, openpkg >= 20020206, perl, autoconf >= 2.58
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, autoconf >= 2.58
+PreReq:       OpenPKG, openpkg >= 20040130, perl, autoconf >= 2.58
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Automake is a tool for automatically generating Makefiles compliant
     with the GNU Coding Standards.
+
+%track
+    prog automake = {
+        version   = 1.8.2
+        url       = ftp://sources.redhat.com/pub/automake/
+        regex     = automake-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

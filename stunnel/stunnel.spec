@@ -29,11 +29,12 @@ Summary:      SSL/TLS Tunneling Tool
 URL:          http://www.stunnel.org/
 Vendor:       Michal Trojnara
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Network
 License:      GPL
 Version:      4.04
-Release:      20030721
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +49,8 @@ Patch0:       http://www.stunnel.org/patches/patches/blinding-4.x_bri.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_fsl}" == "yes"
@@ -67,6 +68,13 @@ AutoReqProv:  no
     secure SSL channel. Stunnel can be used to add SSL functionality
     to commonly used inetd daemons like POP-2, POP-3 and IMAP servers
     without any changes in the programs' code.
+
+%track
+    prog stunnel = {
+        version   = 4.04
+        url       = http://www.stunnel.org/download/stunnel/src/
+        regex     = stunnel-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      HTTP and WebDAV client library
 URL:          http://www.webdav.org/neon/
 Vendor:       Joe Orton
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Web
 License:      LGPL
 Version:      0.24.4
-Release:      20031025
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, libxml, openssl, zlib, libiconv
-PreReq:       OpenPKG, openpkg >= 20030708, libxml, openssl, zlib, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libxml, openssl, zlib, libiconv
+PreReq:       OpenPKG, openpkg >= 20040130, libxml, openssl, zlib, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     It supports persistent connections, RFC2617 basic and digest
     authentication, proxy support, SSL/TLS support, XML parsing, WebDAV
     resource manipulation, WebDAV metadata support, etc.
+
+%track
+    prog neon = {
+        version   = 0.24.4
+        url       = http://www.webdav.org/neon/
+        regex     = neon-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

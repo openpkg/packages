@@ -29,11 +29,12 @@ Summary:      Switched Ethernet Capturing Tool
 URL:          http://ettercap.sourceforge.net/
 Vendor:       A. Ornaghi & M. Valleri
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.6.b
-Release:      20040125
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/ettercap/ettercap-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/ettercap/ettercap-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, ncurses, openssl
-PreReq:       OpenPKG, openpkg >= 20030103, ncurses, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, openssl
+PreReq:       OpenPKG, openpkg >= 20040130, ncurses, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,15 @@ AutoReqProv:  no
      LANs. It supports active and passive dissection of many protocols
      (even ciphered ones) and includes many feature for network and host
      analysis.
+
+%track
+    prog ettercap = {
+        comment   = "rse: notice: 0.6.11 is written 0.6.b by the vendor!"
+        version   = 0.6.11
+        url       = http://prdownloads.sourceforge.net/ettercap/
+        regex     = ettercap-(\d+\.\d+\.[\da-z])\.tar\.gz
+        transform = "s/^(\\d+\\.\\d+\\.)([a-z])$/$1.sprintf(\"%d\",10+(ord($2)-ord('a')))/e; $_"
+    }
 
 %prep
     %setup -q

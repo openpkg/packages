@@ -29,11 +29,12 @@ Summary:      OpenGL Toolkit
 URL:          http://www.mesa3d.org/
 Vendor:       Brian Paul
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      5.0.2
-Release:      20030917
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaLib-%{version}.tar.bz2
@@ -43,8 +44,8 @@ Patch0:       mesa.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc, make, autoconf
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make, autoconf
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,18 @@ AutoReqProv:  no
     that of OpenGL. To the extent that Mesa utilizes the OpenGL command
     syntax or state machine, it is being used with authorization from
     Silicon Graphics, Inc. (SGI).
+
+%track
+    prog mesa:MesaDemos = {
+        version   = 5.0.2
+        url       = http://prdownloads.sourceforge.net/mesa3d/
+        regex     = MesaDemos-(\d+\.[0248](\.\d+)+)\.tar\.bz2
+    }
+    prog mesa:MesaLib = {
+        version   = 5.0.2
+        url       = http://prdownloads.sourceforge.net/mesa3d/
+        regex     = MesaLib-(\d+\.[0248](\.\d+)+)\.tar\.bz2
+    }
 
 %prep
     %setup0 -q -n Mesa-%{version}

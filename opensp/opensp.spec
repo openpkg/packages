@@ -29,11 +29,12 @@ Summary:      The OpenJade Group's SGML and XML parsing tools
 URL:          http://openjade.sourceforge.net/
 Vendor:       James Clark
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        SGML
 License:      GPL
 Version:      1.5
-Release:      20031003
+Release:      20040203
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/OpenSP-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       opensp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, gcc
-PreReq:       OpenPKG, openpkg >= 20021204, sgml
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, sgml
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     This package is a collection of SGML/XML tools called OpenSP. It is a fork
     from James Clark's SP suite. These tools are used to parse, validate, and
     normalize SGML and XML files.
+
+%track
+    prog opensp = {
+        version   = 1.5
+        url       = http://download.sourceforge.net/openjade/
+        regex     = OpenSP-(\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n OpenSP-%{version}

@@ -33,11 +33,12 @@ Summary:      Advanced Packaging Tool
 URL:          https://moin.conectiva.com.br/AptRpm
 Vendor:       Jason Gunthorpe et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{V_base}cnc%{V_rev}.tar.bz2
@@ -53,8 +54,8 @@ Patch0:       apt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030913, ncurses, readline, make, gcc, autoconf
-PreReq:       OpenPKG, openpkg >= 20030913, ncurses, readline
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, readline, make, gcc, autoconf
+PreReq:       OpenPKG, openpkg >= 20040130, ncurses, readline
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,6 +65,15 @@ AutoReqProv:  no
     APT is an advanced package management utility front-end which allows
     you to easily perform package installation, upgrading and removal.
     Dependencies are automatically handled.
+
+%track
+    prog apt = {
+        disabled
+        comment   = "rse: vcheck does not support HTTPS and HTTP access is not possible"
+        version   = 0.5.15cnc5
+        url       = http://moin.conectiva.com.br/AptRpm
+        regex     = apt-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q -n apt-%{V_base}cnc%{V_rev}

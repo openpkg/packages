@@ -29,11 +29,12 @@ Summary:      Simple Network Management Protocol (SNMP) Toolkit
 URL:          http://www.net-snmp.org/
 Vendor:       University of California Davis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      5.0.9
-Release:      20040126
+Release:      20040203
 
 #   package options
 %option       with_fsl      yes
@@ -51,8 +52,8 @@ Patch0:       snmp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_fsl}" == "yes"
@@ -72,6 +73,14 @@ AutoReqProv:  no
     request or set information from SNMP agents, tools to generate and
     handle SNMP traps, a version of the unix 'netstat' command using
     SNMP, etc.
+
+%track
+    prog snmp = {
+        comment   = "rse: 5.1: contains network structure fiddling which breaks under FreeBSD4"
+        version   = 5.0.9
+        url       = http://prdownloads.sourceforge.net/net-snmp/
+        regex     = net-snmp-(\d+\.\d+\.\d+[a-z]?)\.tar\.gz
+    }
 
 %prep
     #   unpack and patch package

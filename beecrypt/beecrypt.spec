@@ -29,11 +29,12 @@ Summary:      Cryptography Library
 URL:          http://www.virtualunlimited.com/products/beecrypt/
 Vendor:       Virtual Unlimited, Inc.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Cryptography
 License:      LGPL
 Version:      3.1.0
-Release:      20030909
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       beecrypt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     not designed to solve one specific problem, like file encryption,
     but to be a general purpose toolkit which can be used in a variety
     of applications.
+
+%track
+    prog beecrypt = {
+        version   = 3.1.0
+        url       = http://prdownloads.sourceforge.net/beecrypt/
+        regex     = beecrypt-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      OpenPKG Perl Module Build Utility
 URL:          -
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      PD
-Version:      20040127
-Release:      20040127
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      perl-openpkg.pl
@@ -41,8 +42,8 @@ Source0:      perl-openpkg.pl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030927, perl >= 5.8.3
-PreReq:       OpenPKG, openpkg >= 20030927, perl >= 5.8.3
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= 5.8.3
+PreReq:       OpenPKG, openpkg >= 20040130, perl >= 5.8.3
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,15 @@ AutoReqProv:  no
     simplifies the build procedures in the various OpenPKG packages
     which include Perl modules. It is intended for internal use by those
     OpenPKG packages only.
+
+%track
+    prog perl-openpkg = {
+        disabled
+        comment   = "rse: no vendor tarball possible, because we are the vendor ;-)"
+        version   = 0
+        url       = http://cvs.openpkg.org/openpkg-src/
+        regex     = perl-openpkg.sh
+    }
 
 %prep
     %setup -T -c

@@ -29,11 +29,12 @@ Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP Protocols
 URL:          http://artax.karlin.mff.cuni.cz/~mikulas/links/
 Vendor:       Stranka Mikulase Patocky
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Web
 License:      BSD
 Version:      2.0
-Release:      20031019
+Release:      20040203
 
 #   list of sources
 Source0:      http://atrey.karlin.mff.cuni.cz/~clock/twibright/links/download/links-%{version}.tar.gz
@@ -41,14 +42,21 @@ Source0:      http://atrey.karlin.mff.cuni.cz/~clock/twibright/links/download/li
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, openssl
-PreReq:       OpenPKG, openpkg >= 20030708, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, openssl
+PreReq:       OpenPKG, openpkg >= 20040130, openssl
 PreReq:       openssl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Links is a text browser for the World Wide Web.
+
+%track
+    prog links = {
+        version   = 2.0
+        url       = http://atrey.karlin.mff.cuni.cz/~clock/twibright/links/download/
+        regex     = links-(\d+\.\d+(\.\d+)?)\.tar\.gz
+    }
 
 %prep
     %setup -q

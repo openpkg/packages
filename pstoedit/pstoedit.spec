@@ -29,11 +29,12 @@ Summary:      Postscript to Vector Graphic Format Conversion
 URL:          http://www.pstoedit.net/
 Vendor:       Wolfgang Glunz
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      3.33
-Release:      20030716
+Release:      20040203
 
 #   list of sources
 Source0:      http://home.t-online.de/home/helga.glunz/wglunz/pstoedit/pstoedit-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       pstoedit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, ghostscript, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ghostscript, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, ghostscript
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
 AutoReq:      no
@@ -52,6 +53,13 @@ AutoReqProv:  no
 %description
     pstoedit translates PostScript and PDF graphics into other vector
     formats.
+
+%track
+    prog pstoedit = {
+        version   = 3.33
+        url       = http://home.t-online.de/home/helga.glunz/wglunz/pstoedit/
+        regex     = pstoedit-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Berkeley Internet Name Domain (BIND)
 URL:          http://www.isc.org/products/BIND/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      8.4.4
-Release:      20040125
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
@@ -49,8 +50,8 @@ Patch0:       bind8.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make, flex, bison, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    bind, powerdns
@@ -61,6 +62,13 @@ Conflicts:    bind, powerdns
     redistributable reference implementation of the major components
     of the Domain Name System, including a Domain Name System server
     (named)
+
+%track
+    prog bind8 = {
+        version   = 8.4.4
+        url       = ftp://ftp.isc.org/isc/bind/src/
+        regex     = (\d+\.\d+\.\d+)
+    }
 
 %prep
     %setup0 -q -c -n bind8-%{version}

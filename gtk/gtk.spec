@@ -29,11 +29,12 @@ Summary:      The Gtk Toolkit Library
 URL:          http://www.gtk.org/
 Vendor:       The Gtk Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      1.2.10
-Release:      20030114
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/gtk+-%{version}.tar.gz
@@ -41,13 +42,22 @@ Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/gtk+-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, glib, X11
-PreReq:       OpenPKG, openpkg >= 20020206, glib, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib, X11
+PreReq:       OpenPKG, openpkg >= 20040130, glib, X11
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     The toolkit library Gtk.
+
+%track
+    prog gtk = {
+        version   = 1.2.10
+        url       = ftp://ftp.gtk.org/pub/gtk/
+        regex     = (v1.2)\b
+        url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
+        regex     = gtk\+-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n gtk+-%{version}

@@ -33,11 +33,12 @@ Summary:      De-/Compression with BZIP2 Algorithm
 URL:          http://sources.redhat.com/bzip2/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Compression
 License:      GPL
 Version:      %{V_long}
-Release:      20040112
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/bzip2/v%{V_short}/bzip2-%{V_long}.tar.gz
@@ -45,8 +46,8 @@ Source0:      ftp://sources.redhat.com/pub/bzip2/v%{V_short}/bzip2-%{V_long}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,15 @@ AutoReqProv:  no
     of the best available techniques (the PPM family of statistical
     compressors), whilst being around twice as fast at compression and
     six times faster at decompression.
+
+%track
+    prog bzip2 = {
+        version   = 1.0.2
+        url       = ftp://sources.redhat.com/pub/bzip2/
+        regex     = v(\d+)
+        url       = ftp://sources.redhat.com/pub/bzip2/v__NEWVER__/
+        regex     = bzip2-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      MySQL Interface to UnixODBC
 URL:          http://www.mysql.com/downloads/api-myodbc.html
 Vendor:       MySQL AB
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      3.51.06
-Release:      20030819
+Release:      20040203
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/MyODBC-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/M
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  mysql, unixodbc
 PreReq:       mysql, unixodbc
 AutoReq:      no
@@ -50,6 +51,13 @@ AutoReqProv:  no
 
 %description
     MyODBC is a MySQL extension which interfaces to UnixODBC.
+
+%track
+    prog myodbc = {
+        version   = 3.51.06
+        url       = http://www.mysql.com/downloads/api-myodbc-3.51.html
+        regex     = MyODBC-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n MyODBC-%{version}

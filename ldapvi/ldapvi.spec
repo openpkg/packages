@@ -29,11 +29,12 @@ Summary:      LDAP LDIF Editor
 URL:          http://www.lichteblau.com/src.html
 Vendor:       David Lichteblau
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      1.1
-Release:      20040127
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, openldap, openssl, pkgconfig, glib2, popt
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, openldap, openssl, pkgconfig, glib2, popt
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     LDAPvi allows retrieving LDAP database records, edit them in LDIF
     format within a text editor and store the changed records back via
     LDAP.
+
+%track
+    prog ldapvi = {
+        version   = 1.1
+        url       = http://www.lichteblau.com/src.html
+        regex     = ldapvi-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

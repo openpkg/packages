@@ -29,11 +29,12 @@ Summary:      The Perforce SCM System
 URL:          http://www.perforce.com/
 Vendor:       Perforce Software
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        SCM
 License:      Commercial
 Version:      2003.2
-Release:      20031117
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/perforce/perforce-%{version}.tar.bz2
@@ -50,8 +51,8 @@ Source8:      rc.perforce
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20031117
-PreReq:       OpenPKG, openpkg >= 20031117
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,6 +65,13 @@ AutoReqProv:  no
     demo version. It has full time-unlimited functionality, but is
     restricted to 2 users. For a real license one has to contact
     <opensource@perforce.com>.
+
+%track
+    prog perforce = {
+        version   = r03.2
+        url       = ftp://ftp.perforce.com/perforce/
+        regex     = (r0[2-9].\d)
+    }
 
 %prep
     %setup0 -q -c

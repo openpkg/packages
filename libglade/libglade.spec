@@ -33,11 +33,12 @@ Summary:      GLADE Interface File Interface
 URL:          http://www.daa.com.au/~james/software/libglade/
 Vendor:       James Henstridge
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Development
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031128
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/%{V_major}/libglade-%{version}.tar.bz2
@@ -45,8 +46,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/%{V_major}/libglade
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, pkgconfig, gtk2, libxml
-PreReq:       OpenPKG, openpkg >= 20030103, pkgconfig, gtk2, libxml
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, gtk2, libxml
+PreReq:       OpenPKG, openpkg >= 20040130, pkgconfig, gtk2, libxml
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,6 +58,13 @@ AutoReqProv:  no
     builds the interface from an XML file (GLADE's native save format)
     at runtime. This can allow modifying the user interface without
     recompiling.
+
+%track
+    prog libglade = {
+        version   = 2.0.1
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/libglade/2.0/
+        regex     = libglade-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

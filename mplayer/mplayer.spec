@@ -34,11 +34,12 @@ Summary:      Multimedia Player
 URL:          http://www.mplayerhq.hu/
 Vendor:       Árpád Gereöffy et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20040128
+Release:      20040203
 
 #   build options
 %option       with_gui    no
@@ -56,8 +57,8 @@ Patch0:       mplayer.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, gcc, make, sed
-PreReq:       OpenPKG, openpkg >= 20030909, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make, sed
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo
 PreReq:       zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo
 %if "%{with_gui}" == "yes"
@@ -73,6 +74,23 @@ AutoReqProv:  no
     of external codecs. MPlayer works best from the command line, but
     visual feedback for many functions is available from its onscreen
     status display (OSD), which is also used for displaying subtitles.
+
+%track
+    prog mplayer = {
+        version   = 1.0pre3
+        url       = ftp://ftp.mplayerhq.hu/MPlayer/releases/
+        regex     = MPlayer-(__VER__)\.tar\.bz2
+    }
+    prog mplayer:blue = {
+        version   = 1.0
+        url       = ftp://ftp.mplayerhq.hu/MPlayer/Skin/
+        regex     = Blue-(__VER__).tar.bz2
+    }
+    prog mplayer:live = {
+        version   = 2004.01.28
+        url       = http://www.live.com/liveMedia/public/
+        regex     = live.(__VER__).tar.gz
+    }
 
 %prep
     %setup0 -q -n MPlayer-%{V_mplayer}

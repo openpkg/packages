@@ -29,11 +29,12 @@ Summary:      Generator Tools for Web Service and Client in C and C++
 URL:          http://gsoap2.sourceforge.net/
 Vendor:       Robert A. van Engelen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      gSOAP 1.1
 Version:      2.1.10
-Release:      20030731
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gsoap2/gsoap-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/gsoap2/gsoap-%{version}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, flex, bison, autoconf
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, flex, bison, autoconf
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 

@@ -29,11 +29,12 @@ Summary:      Package Configuration Tool
 URL:          http://www.freedesktop.org/software/pkgconfig/
 Vendor:       Free Desktop Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.15.0
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.freedesktop.org/software/pkgconfig/releases/pkgconfig-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       pkgconfig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     pkg-config is a system for managing library compile/link flags
     that works with automake and autoconf. It replaces the ubiquitous
     xxx-config scripts you may have seen with a single tool.
+
+%track
+    prog pkgconfig = {
+        version   = 0.15.0
+        url       = http://www.freedesktop.org/software/pkgconfig/releases/
+        regex     = pkgconfig-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

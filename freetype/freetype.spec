@@ -29,11 +29,12 @@ Summary:      TrueType Font (TTF) Rendering Library
 URL:          http://www.freetype.org/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.1.7
-Release:      20031110
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/freetype/freetype2/freetype-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       freetype.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,13 @@ AutoReqProv:  no
     rendering, "hollowing", etc..). However, it greatly simplifies these
     tasks by providing a simple, easy to use and uniform interface to
     access the content of font files.
+
+%track
+    prog freetype = {
+        version   = 2.1.7
+        url       = ftp://ftp.freetype.org/freetype/freetype2/
+        regex     = freetype-(\d+\.\d+(\.\d+)?)\.tar\.gz
+    }
 
 %prep
     %setup -q

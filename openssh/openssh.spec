@@ -37,11 +37,12 @@ Summary:      Secure Shell (SSH)
 URL:          http://www.openssh.com/
 Vendor:       The OpenBSD Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20040101
+Release:      20040203
 
 #   package options
 %option       with_fsl      yes
@@ -70,8 +71,8 @@ Patch2:       http://ldappubkey.gcu-squad.org/%{V_ldap_vers1}/ldappubkey-ossh%{V
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030927, perl
-PreReq:       OpenPKG, openpkg >= 20030927
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
 %if "%{with_pam}" == "yes"
@@ -111,6 +112,18 @@ AutoReqProv:  no
     rework of the last free version of SSH, bringing it up to date in
     terms of security and features, as well as removing all patented
     algorithms to separate libraries (OpenSSL).
+
+%track
+    prog openssh = {
+        version   = 3.7.1p2
+        url       = ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/
+        regex     = openssh-(__VER__)\.tar\.gz
+    }
+    prog openssh:watchdog = {
+        version   = 3.7.1p1
+        url       = http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-watchdog.html
+        regex     = HREF=.openssh-(__VER__)-watchdog\.patch\.tgz
+    }
 
 %prep
     #   unpack and patch distribution

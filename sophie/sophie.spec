@@ -29,11 +29,12 @@ Summary:      Sophie Anti-Virus Scanner Daemon
 URL:          http://www.vanja.com/tools/sophie/
 Vendor:       Vanja Hrustic et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      GPL
 Version:      3.04rc2
-Release:      20040128
+Release:      20040203
 
 #   package options
 %option       with_fsl yes
@@ -50,8 +51,8 @@ Patch0:       sophie.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, sav, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, sav
+BuildPreReq:  OpenPKG, openpkg >= 20040130, sav, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, sav
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.0.6
 PreReq:       fsl >= 1.0.6
@@ -67,6 +68,13 @@ AutoReqProv:  no
     which path to scan. Since it is loaded in RAM, scanning is very
     fast. Of course, speed of scanning also depends on SAVI settings and
     size of the file.
+
+%track
+    prog sophie = {
+        version   = 3.04rc2
+        url       = http://www.vanja.com/tools/sophie/
+        regex     = sophie-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

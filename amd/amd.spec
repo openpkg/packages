@@ -29,11 +29,12 @@ Summary:      Auto-Mounting Daemon
 URL:          http://www.am-utils.org/
 Vendor:       UCB
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        System
 License:      BSD
 Version:      6.0.9
-Release:      20040202
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -44,8 +45,8 @@ Patch0:       amd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030909, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,6 +66,13 @@ AutoReqProv:  no
     down. Moreover, Amd can determine when a remote server has become
     inaccessible and then mount replacement filesystems as and when they
     become available.
+
+%track
+    prog amd = {
+        version   = 6.0.9
+        url       = ftp://ftp.am-utils.org/pub/am-utils/
+        regex     = am-utils-(6\.0\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n am-utils-%{version}

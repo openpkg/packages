@@ -29,11 +29,12 @@ Summary:      Patch Utilities
 URL:          http://cyberelk.net/tim/patchutils/
 Vendor:       Tim Waugh
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.2.26
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.bz2
@@ -41,8 +42,8 @@ Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{versio
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,6 +68,13 @@ AutoReqProv:  no
     patch file only alters any given file once. In this way, a file
     containing several incremental patches can be split into individual
     incremental patches.
+
+%track
+    prog patchutils = {
+        version   = 0.2.26
+        url       = http://cyberelk.net/tim/data/patchutils/stable/
+        regex     = patchutils-(\d+\.\d+\.\d+)\.tar\.bz2
+    }
 
 %prep
     %setup -q

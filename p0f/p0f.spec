@@ -29,11 +29,12 @@ Summary:      Passive OS Fingerprinting Tool
 URL:          http://lcamtuf.coredump.cx/p0f.shtml
 Vendor:       Michal Zalewski
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      2.0.3
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://lcamtuf.coredump.cx/p0f.tgz
@@ -42,8 +43,8 @@ Patch0:       p0f.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libpcap, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcap, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, libpcap
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     box. P0f will also detect what the remote system is hooked up to (be
     it Ethernet, DSL, OC3, or avian carriers), how far it is located,
     what's its uptime, etc.
+
+%track
+    prog p0f = {
+        version   = 2.0.3
+        url       = http://lcamtuf.coredump.cx/p0f/
+        regex     = p0f-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -n p0f

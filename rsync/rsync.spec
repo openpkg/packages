@@ -29,11 +29,12 @@ Summary:      Remote Filesystem Synchronization
 URL:          http://rsync.samba.org/
 Vendor:       Andrew Tridgell & Paul Mackerras
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      2.6.0
-Release:      20040102
+Release:      20040203
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
@@ -44,8 +45,8 @@ Patch0:       rsync.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,13 @@ AutoReqProv:  no
     beforehand. At first glance this may seem impossible because the
     calculation of differences between two files normally requires local
     access to both files.
+
+%track
+    prog rsync = {
+        version   = 2.6.0
+        url       = http://rsync.samba.org/ftp/rsync/
+        regex     = rsync-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     #   unpack vendor sources

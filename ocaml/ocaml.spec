@@ -33,11 +33,12 @@ Summary:      Objective Caml
 URL:          http://caml.inria.fr/
 Vendor:       INRIA
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      LGPL+QPL
 Version:      %{V_major}%{V_minor}
-Release:      20031217
+Release:      20040203
 
 #   list of sources
 Source0:      http://caml.inria.fr/distrib/ocaml-%{V_major}/ocaml-%{version}.tar.gz
@@ -45,8 +46,8 @@ Source0:      http://caml.inria.fr/distrib/ocaml-%{V_major}/ocaml-%{version}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020206, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, gcc
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     Caml is a strongly-typed functional programming language from the ML
     family. OCaml (Objective Caml) and Caml Light are two open source
     implementations of Caml.
+
+%track
+    prog ocaml = {
+        version   = 3.07pl2
+        url       = http://caml.inria.fr/ocaml/distrib.html
+        regex     = ocaml-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n ocaml-%{V_major}

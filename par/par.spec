@@ -33,11 +33,12 @@ Summary:      Paragraph Formatter
 URL:          http://www.nicemice.net/par/
 Vendor:       Adam M. Costello
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Text
 License:      PD/BSD-style
 Version:      %{V_real}
-Release:      20030708
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.nicemice.net/par/Par%{V_comp}.tar.gz
@@ -45,14 +46,21 @@ Source0:      http://www.nicemice.net/par/Par%{V_comp}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Par is a text paragraph reformatter, vaguely similar to the standard
     Unix cmmand fmt(1), but much better.
+
+%track
+    prog par = {
+        version   = 152
+        url       = http://www.nicemice.net/par/
+        regex     = Par(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n Par%{V_comp}

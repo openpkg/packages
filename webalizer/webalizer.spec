@@ -33,11 +33,12 @@ Summary:      Graphical Web Statistics Program
 URL:          http://www.mrunix.net/webalizer/
 Vendor:       Bradford L. Barrett
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      %{V_here}
-Release:      20030707
+Release:      20040203
 
 #   package options
 %option       with_dns       no
@@ -48,8 +49,8 @@ Source0:      ftp://ftp.mrunix.net/pub/webalizer/webalizer-%{V_real}-src.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  gd, png, zlib, db >= 4.1.24
 PreReq:       gd, png, zlib, db >= 4.1.24
 AutoReq:      no
@@ -59,6 +60,13 @@ AutoReqProv:  no
     The Webalizer is a fast, free web server log file analysis program.
     It produces highly detailed, easily configurable usage reports in
     HTML format, for viewing with a standard web browser.
+
+%track
+    prog webalizer = {
+        version   = 2.01-10
+        url       = ftp://ftp.mrunix.net/pub/webalizer/
+        regex     = webalizer-(__VER__)-src\.tgz
+    }
 
 %prep
     %setup -q -n webalizer-%{V_real}

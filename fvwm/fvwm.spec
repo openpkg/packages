@@ -29,11 +29,12 @@ Summary:      Classic Virtual Desktop Window Manager
 URL:          http://www.fvwm.org/
 Vendor:       Dan Espen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.4.17
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.fvwm.org/pub/fvwm/version-2/fvwm-%{version}.tar.bz2
@@ -41,14 +42,21 @@ Source0:      ftp://ftp.fvwm.org/pub/fvwm/version-2/fvwm-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, glib, gtk, xpm, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, X11, glib, gtk, xpm
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, glib, gtk, xpm, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11, glib, gtk, xpm
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     A window manager supporting a very large virtual desktop. It has a
     small memory footprint and is extremely customizable.
+
+%track
+    prog fvwm = {
+        version   = 2.4.17
+        url       = ftp://ftp.fvwm.org/pub/fvwm/version-2/
+        regex     = fvwm-(2\.4\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

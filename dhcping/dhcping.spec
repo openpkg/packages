@@ -29,11 +29,12 @@ Summary:      DHCP Ping Client
 URL:          http://www.mavetju.org/unix/general.php
 Vendor:       Edwin Groothuis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      1.2
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dhcping-%{version}.tar.gz
@@ -42,14 +43,21 @@ Patch0:       dhcping.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     This small tool let you perform a dhcp-request to find out if a
     dhcp-server is still running.
+
+%track
+    prog dhcping = {
+        version   = 1.2
+        url       = http://www.mavetju.org/download/
+        regex     = dhcping-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

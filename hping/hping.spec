@@ -34,11 +34,12 @@ Summary:      Send (almost) arbitrary TCP/IP packets to network hosts
 URL:          http://www.hping.org/
 Vendor:       Salvatore Sanfilippo
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031105
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.hping.org/hping%{V_dst}.tar.gz
@@ -46,8 +47,8 @@ Source0:      http://www.hping.org/hping%{V_dst}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libpcap
-PreReq:       OpenPKG, openpkg >= 20030103, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcap
+PreReq:       OpenPKG, openpkg >= 20040130, libpcap
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     display target replies like the ping program does with ICMP replies.
     hping handles fragmentation, arbitrary packets body and size and can
     be used to transfer files encapsulated in supported protocols.
+
+%track
+    prog hping = {
+        version   = 2.0.0-rc2
+        url       = http://www.hping.org/download.html
+        regex     = hping(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n hping%{V_src}

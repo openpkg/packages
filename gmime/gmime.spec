@@ -29,11 +29,12 @@ Summary:      MIME Toolkit
 URL:          http://spruce.sourceforge.net/gmime/
 Vendor:       Jeffrey Stedfast
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      2.1.1
-Release:      20031204
+Release:      20040203
 
 #   list of sources
 Source0:      http://spruce.sourceforge.net/gmime/sources/gmime-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://spruce.sourceforge.net/gmime/sources/gmime-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, glib2, libiconv, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020206, glib2, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2, libiconv, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, glib2, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     The GMime suite provides a core library and set of utilities which
     may be used for the creation and parsing of messages using the
     Multipurpose Internet Mail Extension (MIME).
+
+%track
+    prog gmime = {
+        version   = 2.1.1
+        url       = http://spruce.sourceforge.net/gmime/sources/
+        regex     = gmime-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

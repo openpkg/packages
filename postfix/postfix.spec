@@ -35,11 +35,12 @@ Summary:      Mail Transfer Agent (MTA)
 URL:          http://www.postfix.org/
 Vendor:       Wietse Venema
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20040122
+Release:      20040203
 
 #   package options
 %option       with_fsl       yes
@@ -65,8 +66,8 @@ Patch2:       ftp://victor.teaser.fr/pub/lwa/postfix/postfix-%{V_whoson}-whoson.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, perl
-PreReq:       OpenPKG, openpkg >= 20030718, perl, procmail, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl, procmail, perl-time
 BuildPreReq:  pcre, db
 PreReq:       pcre, db
 %if "%{with_fsl}" == "yes"
@@ -112,6 +113,34 @@ Conflicts:    exim, sendmail, ssmtp
     o Optional MySQL support (see package options below)
     o Optional OpenLDAP support (see package options below)
     o Optional WHOSON support (see package options below)
+
+%track
+    prog postfix = {
+        version   = 2.0.18
+        url       = ftp://ftp.porcupine.org/mirrors/postfix-release/official/
+        regex     = postfix-(\d+\.\d+\.\d+)\.tar\.gz
+    }
+    prog postfix:pfixtls = {
+        version   = 0.8.16-2.0.16-0.9.7b
+        url       = ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/
+        regex     = pfixtls-([^-]+-[^-]+-[^-]+)\.tar\.gz
+    }
+    prog postfix:pflogsumm = {
+        version   = 1.1.0
+        url       = http://jimsun.linxnet.com/postfix_contrib.html
+        regex     = pflogsumm-(__VER__)\.tar\.gz
+    }
+    prog postfix:qshape = {
+        disabled
+        comment   = "cs: no tracking possible"
+        url       = http://sbserv.stahl.bau.tu-bs.de/~hildeb/postfix/scripts/
+        regex     = qshape
+    }
+    prog postfix:whoson = {
+        version   = 2.0.0.2
+        url       = ftp://victor.teaser.fr/pub/lwa/postfix/
+        regex     = postfix-(__VER__)-whoson.patch
+    }
 
 %prep
     #   unpack distribution files

@@ -29,11 +29,12 @@ Summary:      Enhanced Virtual Network Computing (VNC)
 URL:          http://www.tightvnc.org/
 Vendor:       Constantin Kaplinsky
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.2.9
-Release:      20030814
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/vnc-tight/tightvnc-%{version}_unixsrc.tar.bz2
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/vnc-tight/tightvnc-%{version}_unixs
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  zlib, jpeg
 PreReq:       zlib, jpeg
 AutoReq:      no
@@ -54,6 +55,13 @@ AutoReqProv:  no
     the desktop of a remote machine and control it with your local mouse
     and keyboard, just like you would do it sitting in the front of that
     computer. This packages provides the VNC client only.
+
+%track
+    prog tightvnc = {
+        version   = 1.2.9
+        url       = http://prdownloads.sourceforge.net/vnc-tight/
+        regex     = tightvnc-(__VER__)_unixsrc\.tar\.bz2
+    }
 
 %prep
     %setup -q -n vnc_unixsrc

@@ -29,11 +29,12 @@ Summary:      WHOIS Client
 URL:          http://www.linux.it/~md/software/
 Vendor:       Marco d'Itri
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        DNS
 License:      GPL
 Version:      4.6.9
-Release:      20031204
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.linux.it/~md/software/whois_%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      http://www.linux.it/~md/software/whois_%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make, perl
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     A client for querying the WHOIS databases of over 60 top-level domains.
+
+%track
+    prog whois = {
+        version   = 4.6.9
+        url       = http://www.linux.it/~md/software/
+        regex     = whois_(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n whois-%{version}

@@ -29,11 +29,12 @@ Summary:      Website META Language
 URL:          http://thewml.org/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.0.9
-Release:      20030731
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz
@@ -45,8 +46,8 @@ Source4:      configure.gd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20030708, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
 AutoReq:      no
@@ -65,6 +66,13 @@ AutoReqProv:  no
     which provide higher-level features built on top of the backends
     core languages. While not trivial and idiot proof WML provides most
     of the core features real hackers always wanted for HTML generation.
+
+%track
+    prog wml = {
+        version   = 2.0.9
+        url       = ftp://thewml.org/distrib/
+        regex     = wml-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

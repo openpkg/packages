@@ -29,11 +29,12 @@ Summary:      Request For Comment (RFC) Retrival Tool
 URL:          http://www.dewn.com/rfc/
 Vendor:       Derrick Daugherty
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Misc
 License:      PD
 Version:      3.2.3
-Release:      20031005
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.dewn.com/rfc/rfc-%{version}.tar.gz
@@ -43,8 +44,8 @@ Source2:      http://ftp.isi.edu/in-notes/rfc-index.txt
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,15 @@ AutoReqProv:  no
     that you're looking for, and return all related RFC's. You can also
     throw in the -l switch and have it spawn a browser to view the RFC.
     This is 100 times faster than scouring the Web for the RFC.
+
+%track
+    prog rfc = {
+        disabled
+        comment   = "website no longer has any link to (still existing) tarball"
+        version   = 3.2.3
+        url       = http://www.dewn.com/rfc/
+        regex     = rfc-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Roff/MAN to XML/DocBook Converter
 URL:          http://www.catb.org/~esr/doclifter/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.6
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/doclifter/doclifter-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.catb.org/~esr/doclifter/doclifter-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, python
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, python
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     tool aims to do everything that can be mechanized, and to preserve any
     troff-level information that might have structural implications in
     SGML/XML comments.
+
+%track
+    prog doclifter = {
+        version   = 1.6
+        url       = http://www.catb.org/~esr/doclifter/
+        regex     = doclifter-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

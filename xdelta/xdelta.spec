@@ -29,11 +29,12 @@ Summary:      Binary Difference Tool
 URL:          http://sourceforge.net/projects/xdelta/
 Vendor:       Joshua P. MacDonald
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      1.1.3
-Release:      20030115
+Release:      20040203
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xdelta/xdelta-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://download.sourceforge.net/xdelta/xdelta-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, glib, zlib, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, glib, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib, zlib, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, glib, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     Xdelta is a complete system for managing delta-compressed storage
     and network transport. Using the Xdelta system, you can easily
     incorporate this functionality into your application.
+
+%track
+    prog xdelta = {
+        version   = 1.1.3
+        url       = http://prdownloads.sourceforge.net/xdelta/
+        regex     = xdelta-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

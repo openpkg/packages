@@ -33,11 +33,12 @@ Summary:      Full-Screen Process Display
 URL:          http://www.spang.uk.eu.org/top/
 Vendor:       William LeFebvre
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      Freely Redistributable
 Version:      %{V_opkg}
-Release:      20031218
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.spang.uk.eu.org/top/top-%{V_dist}.tar.gz
@@ -46,14 +47,21 @@ Patch0:       top.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030927
-PreReq:       OpenPKG, openpkg >= 20030927
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Top is a full-screen display of the currently running system
     processes.
+
+%track
+    prog top = {
+        version   = 3.5beta12.10
+        url       = http://www.spang.uk.eu.org/top/
+        regex     = top-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n top-%{V_dist}

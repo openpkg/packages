@@ -33,11 +33,12 @@ Summary:      K Desktop Environment (Base Components)
 URL:          http://www.kde.org/
 Vendor:       KDE Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_base}
-Release:      20030919
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdebase-%{V_base}.tar.bz2
@@ -46,8 +47,8 @@ Patch0:       kde-base.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  X11, kde-qt, kde-arts, kde-libs, openssl, gettext
 PreReq:       X11, kde-qt, kde-arts, kde-libs, openssl, gettext
 AutoReq:      no
@@ -60,6 +61,15 @@ AutoReqProv:  no
     of the Unix operating system.
 
     This part is the KDE Base Components.
+
+%track
+    prog kde-base = {
+        version   = 3.1.4
+        url       = ftp://ftp.kde.org/pub/kde/stable/
+        regex     = (\d+\.\d+\.\d+)
+        url       = ftp://ftp.kde.org/pub/kde/stable/__NEWVER__/src/
+        regex     = kdebase-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q -n kdebase-%{V_base}

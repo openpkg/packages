@@ -34,11 +34,12 @@ Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP Protocols
 URL:          http://lynx.isc.org/
 Vendor:       Internet Software Consortium
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Web
 License:      BSD
 Version:      %{V_real}.%{V_pl}
-Release:      20030707
+Release:      20040203
 
 #   list of sources
 Source0:      http://lynx.isc.org/release/lynx%{V_real}.tar.bz2
@@ -50,8 +51,8 @@ Patch3:       http://lynx.isc.org/lynx%{V_real}/patches/lynx%{V_real}rel.1d.patc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  slang, zlib, openssl
 PreReq:       slang, zlib, openssl
 AutoReq:      no
@@ -59,6 +60,13 @@ AutoReqProv:  no
 
 %description
     Lynx is a text browser for the World Wide Web.
+
+%track
+    prog lynx = {
+        version   = 2.8.4
+        url       = http://lynx.isc.org/release/
+        regex     = lynx(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q -n lynx%{V_file}

@@ -29,11 +29,12 @@ Summary:      GNU RADIUS Server
 URL:          http://www.gnu.org/software/radius/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.2
-Release:      20031208
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
@@ -42,8 +43,8 @@ Source1:      rc.radius
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make, flex, bison, m4, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, m4, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     well be used on any network that needs a centralized authentication
     and/or accounting service for its workstations. The package includes
     an authentication and accounting server and administrator tools.
+
+%track
+    prog radius = {
+        version   = 1.2
+        url       = ftp://ftp.gnu.org/gnu/radius/
+        regex     = radius-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

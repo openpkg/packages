@@ -31,11 +31,12 @@ Summary:      A memory debugger
 URL:          http://developer.kde.org/~sewardj/
 Vendor:       Julian Seward
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Development
 License:      Development
 Version:      2.1.0
-Release:      20031214
+Release:      20040203
 
 #   list of sources
 Source0:      http://developer.kde.org/~sewardj/valgrind-%{version}.tar.bz2
@@ -43,8 +44,8 @@ Source0:      http://developer.kde.org/~sewardj/valgrind-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,13 @@ AutoReqProv:  no
     forever, passing of uninitialized and/or unaddressable memory
     to system calls, and mismatched use of malloc/new/new [] vs.
     free/delete/delete []
+
+%track
+    prog valgrind = {
+        version   = 2.1.0
+        url       = http://valgrind.kde.org/downloads.html
+        regex     = valgrind-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Socket Abstraction Library
 URL:          http://www.ossp.org/pkg/lib/sa/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      1.1.0
-Release:      20031110
+Release:      20040203
 
 #   package options
 %option       with_ex  no
@@ -44,8 +45,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/sa/sa-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_ex}" == "yes"
 BuildPreReq:  ex
 PreReq:       ex
@@ -60,6 +61,13 @@ AutoReqProv:  no
     sockets. It provides the following key features: address abstraction
     (local, IPv4, and IPv6), type abstraction, I/O timeouts, I/O stream
     buffering and convenience I/O functions.
+
+%track
+    prog sa = {
+        version   = 1.1.0
+        url       = ftp://ftp.ossp.org/pkg/lib/sa/
+        regex     = sa-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

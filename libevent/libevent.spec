@@ -29,11 +29,12 @@ Summary:      Asynchronous Event Notification Library
 URL:          http://monkey.org/~provos/libevent/
 Vendor:       Dug Song
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      BSD License
 Version:      0.7c
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://monkey.org/~provos/libevent-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020211, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020211
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     The libevent API provides a mechanism to execute a callback function
     when a specific event occurs on a file descriptor or after a timeout
     has been reached.
+
+%track
+    prog libevent = {
+        version   = 0.7c
+        url       = http://monkey.org/~provos/libevent/
+        regex     = libevent-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

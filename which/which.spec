@@ -29,11 +29,12 @@ Summary:      Locate Programs
 URL:          http://www.xs4all.nl/~carlo17/which/
 Vendor:       Carlo Wood
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      2.16
-Release:      20031221
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~carlo17/which/which-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.xs4all.nl/~carlo17/which/which-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     prompt. It does this by searching for an executable or script in the
     directories listed in the environment variable PATH using the same
     algorithm as bas
+
+%track
+    prog which = {
+        version   = 2.16
+        url       = http://www.xs4all.nl/~carlo17/which/
+        regex     = which-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      GNU Documentation System
 URL:          http://www.gnu.org/software/texinfo/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Text
 License:      GPL
 Version:      4.6
-Release:      20030919
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, ncurses
-PreReq:       OpenPKG, openpkg >= 20020206, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses
+PreReq:       OpenPKG, openpkg >= 20040130, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     including chapters, sections, cross references, and indices. From the same
     texinfo source file, you can create a menu-driven, on-line info file with
     nodes, menus, cross references, and indices.
+
+%track
+    prog texinfo = {
+        version   = 4.6
+        url       = ftp://ftp.gnu.org/gnu/texinfo/
+        regex     = texinfo-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      System and Network Monitoring
 URL:          http://www.nagios.org/
 Vendor:       Ethan Galstad
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      1.1
-Release:      20040124
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +48,8 @@ Patch0:       nagios.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, traceroute, gcc
-PreReq:       OpenPKG, openpkg >= 20030718, traceroute, apache
+BuildPreReq:  OpenPKG, openpkg >= 20040130, traceroute, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, traceroute, apache
 BuildPreReq:  gd, jpeg, png, zlib
 PreReq:       gd, jpeg, png, zlib
 %if "%{with_fsl}" == "yes"
@@ -62,6 +63,13 @@ AutoReqProv:  no
     Nagios is a system and network monitoring application. It watches
     hosts and services that you specify, alerting you when things go bad
     and when they get better.
+
+%track
+    prog nagios = {
+        version   = 1.1
+        url       = http://osdn.dl.sourceforge.net/sourceforge/nagios/
+        regex     = nagios-(\d+\.\d+(\.\d+)?)\.tar\.gz
+    }
 
 %prep
     %setup -q

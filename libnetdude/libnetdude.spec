@@ -29,11 +29,12 @@ Summary:      NetDude Library
 URL:          http://netdude.sourceforge.net/
 Vendor:       Christian Kreibich
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      0.4
-Release:      20031210
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/libnetdude-%{version}.tar.gz
@@ -42,14 +43,21 @@ Patch0:       libnetdude.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libpcap, libpcapnav >= 0.4, glib, tcpdump
-PreReq:       OpenPKG, openpkg >= 20030103, libpcap, libpcapnav >= 0.4, glib, tcpdump
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcap, libpcapnav >= 0.4, glib, tcpdump
+PreReq:       OpenPKG, openpkg >= 20040130, libpcap, libpcapnav >= 0.4, glib, tcpdump
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     This is the networking backend library of NetDude. It performs the
     packet analyzing and manipulations.
+
+%track
+    prog libnetdude = {
+        version   = 0.4
+        url       = http://prdownloads.sourceforge.net/netdude/
+        regex     = libnetdude-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

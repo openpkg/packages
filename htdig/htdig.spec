@@ -29,11 +29,12 @@ Summary:      Web Crawler
 URL:          http://www.htdig.org/
 Vendor:       The ht://Dig Group
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      3.2.0b5
-Release:      20031108
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
@@ -42,8 +43,8 @@ Source1:      htdig.patch.pl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, gcc, make, flex, perl
-PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -59,6 +60,13 @@ AutoReqProv:  no
     or web-server based search engines, ht://Dig can easily span several
     web servers. The type of these different web servers doesn't matter
     as long as they understand common protocols like HTTP.
+
+%track
+    prog htdig = {
+        version   = 3.2.0b5
+        url       = http://www.htdig.org/files/
+        regex     = htdig-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

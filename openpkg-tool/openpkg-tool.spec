@@ -29,11 +29,12 @@ Summary:      OpenPKG Maintenance Tool
 URL:          http://www.openpkg.org/
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Bootstrapping
 License:      GPL
-Version:      20030919
-Release:      20030919
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      openpkg.sh

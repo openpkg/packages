@@ -29,11 +29,12 @@ Summary:      Oracle Barebone Distribution
 URL:          -
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PRIV]
+Distribution: OpenPKG
+Class:        PRIV
 Group:        Database
 License:      Commercial
 Version:      9.2.0.1
-Release:      20040130
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.oracle.com/::/oracle-barebone-%{version}.ix86-linux.cpio.bz2
@@ -46,8 +47,8 @@ Source3:      oracle-barebone.pl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030908
-PreReq:       OpenPKG, openpkg >= 20030908
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,15 @@ AutoReqProv:  no
     This is the Oracle Barebone distribution, containing the Oracle 9i
     9.2.0.1 Client C API. It is a stripped down installation file set of
     a standard Oracle 9i Client Run-Time installation.
+
+%track
+    prog oracle-barebone = {
+        disabled
+        comment   = "rse: commercial package, no download URL"
+        version   = 0
+        url       = ftp://ftp.openpkg.org/
+        regex     = .*
+    }
 
 %prep
     %setup -D -T -c

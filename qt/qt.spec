@@ -29,11 +29,12 @@ Summary:      The Qt Toolkit
 URL:          http://www.trolltech.com/products/qt/x11.html
 Vendor:       TrollTech AS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.2.3
-Release:      20031221
+Release:      20040203
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -51,8 +52,8 @@ Patch0:       qt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, xft, gcc, sed
-PreReq:       OpenPKG, openpkg >= 20030909, X11, xft
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, xft, gcc, sed
+PreReq:       OpenPKG, openpkg >= 20040130, X11, xft
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql
 PreReq:       postgresql
@@ -76,6 +77,13 @@ AutoReqProv:  no
     and increase reliability through a signal and slot mechanism, which is
     similar to templates in C++, but with influences from component
     technology.
+
+%track
+    prog qt = {
+        version   = 3.2.3
+        url       = ftp://ftp.planetmirror.com.au/pub/trolltech/qt/source/
+        regex     = qt-x11-free-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n qt-x11-free-%{version}

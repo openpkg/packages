@@ -29,11 +29,12 @@ Summary:      Lightweight Directory Access Protocol (LDAP) Toolkit
 URL:          http://www.openldap.org/
 Vendor:       OpenLDAP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.5
-Release:      20040123
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +50,8 @@ Patch0:       openldap.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  readline, openssl, db >= 4.2
 PreReq:       readline, openssl, db >= 4.2
 %if "%{with_fsl}" == "yes"
@@ -70,6 +71,13 @@ AutoReqProv:  no
     LDAP server; slurpd:- stand-alone LDAP replication server; libraries
     implementing the LDAP protocol, and utilities, tools, and sample
     clients.
+
+%track
+    prog openldap = {
+        version   = 2.2.5
+        url       = ftp://ftp.openldap.org/pub/openldap/openldap-release/
+        regex     = openldap-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q

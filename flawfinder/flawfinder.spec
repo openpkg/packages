@@ -29,11 +29,12 @@ Summary:      Finds Programming Flaws in C Code
 URL:          http://www.dwheeler.com/flawfinder/
 Vendor:       David A. Wheeler
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.24
-Release:      20031030
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.dwheeler.com/flawfinder/flawfinder-%{version}.tar.gz
@@ -41,14 +42,21 @@ Source0:      http://www.dwheeler.com/flawfinder/flawfinder-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, python
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, python
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Flawfinder is a program that examines C language source codes
     looking for security weaknesses (``flaws'').
+
+%track
+    prog flawfinder = {
+        version   = 1.24
+        url       = http://www.dwheeler.com/flawfinder/
+        regex     = flawfinder-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

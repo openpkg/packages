@@ -29,11 +29,12 @@ Summary:      Audio Format Conversion Tool
 URL:          http://sox.sourceforge.net/
 Vendor:       Lance Norskog
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      12.17.4
-Release:      20030707
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  getopt
 PreReq:       getopt
 AutoReq:      no
@@ -54,6 +55,13 @@ AutoReqProv:  no
     audio files in to other formats. It can also apply various effects
     to these sound files during the conversion. As an added bonus, SoX
     can play and record audio files on several Unix style platforms.
+
+%track
+    prog sox = {
+        version   = 12.17.4
+        url       = http://prdownloads.sourceforge.net/sourceforge/sox/
+        regex     = sox-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

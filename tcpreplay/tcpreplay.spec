@@ -29,11 +29,12 @@ Summary:      TCP Packet Replaying
 URL:          http://tcpreplay.sourceforge.net/
 Vendor:       Matt Bing, Aaron Turner
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      BSD-style
 Version:      1.4.6
-Release:      20031212
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{v
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libnet, libpcap
 PreReq:       libnet, libpcap
 AutoReq:      no
@@ -51,6 +52,13 @@ AutoReqProv:  no
 %description
     Tcpreplay is a tool to replay saved tcpdump(8) or snoop(8) files at
     arbitrary speeds.
+
+%track
+    prog tcpreplay = {
+        version   = 1.4.6
+        url       = http://prdownloads.sourceforge.net/tcpreplay/
+        regex     = tcpreplay-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

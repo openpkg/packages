@@ -29,11 +29,12 @@ Summary:      Flexible Logging Library
 URL:          http://www.ossp.org/pkg/lib/l2/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      MIT-style
 Version:      0.9.5
-Release:      20031110
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/l2/l2-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/l2/l2-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,6 +68,13 @@ AutoReqProv:  no
     with pre-implemented filtering (noop, filter, prefix, buffer) and
     output (null, fd, file, pipe, socket, syslog, smtp) channels which
     already cover mostly all use cases of logging.
+
+%track
+    prog l2 = {
+        version   = 0.9.5
+        url       = ftp://ftp.ossp.org/pkg/lib/l2/
+        regex     = l2-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

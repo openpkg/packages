@@ -29,11 +29,12 @@ Summary:      Mail Folder Processing Tool
 URL:          http://www.obsidian.co.za/mailgrep/
 Vendor:       Paul Sheer
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      0.5.0
-Release:      20030721
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.obsidian.co.za/pub/mailgrep/mailgrep-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       mailgrep.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,15 @@ AutoReqProv:  no
    memory, but processes the file line by line. It is useful for quickly
    deleting large messages from your mailbox, or generating automatic
    replies to messages matching certain criteria.
+
+%track
+    prog mailgrep = {
+        disabled
+        comment   = "rse: URL correct, but server broken"
+        version   = 0.5.0
+        url       = ftp://ftp.obsidian.co.za/pub/mailgrep/
+        regex     = mailgrep-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

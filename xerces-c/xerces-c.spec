@@ -33,11 +33,12 @@ Summary:      Validating XML parser
 URL:          http://xml.apache.org/xerces-c/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20031203
+Release:      20040203
 
 #   package options
 %option       with_pth           no
@@ -58,8 +59,8 @@ Patch1:       xerces-c.patch.pth
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, make, autoconf
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, autoconf
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_pth}" == "yes"
 BuildPreReq:  pth
 PreReq:       pth
@@ -69,6 +70,13 @@ AutoReqProv:  no
 
 %description
     Xerces-C++ is a validating XML parser written in a portable subset of C++.
+
+%track
+    prog xerces-c = {
+        version   = 2.4.0
+        url       = http://xml.apache.org/dist/xerces-c/stable/
+        regex     = \bxerces-c-src(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n xerces-c-src%{V_dist}

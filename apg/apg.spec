@@ -29,11 +29,12 @@ Summary:      Automated Password Generator
 URL:          http://www.adel.nursat.kz/apg/
 Vendor:       Adel I. Mirzazhanov
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.2.3
-Release:      20030919
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       apg.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     generation server. These feature a built-in X9.17 random
     number generator, and 35 modes of password generation, including
     pronounceable password generation.
+
+%track
+    prog apg = {
+        version   = 2.2.3
+        url       = http://www.adel.nursat.kz/apg/download.shtml
+        regex     = apg-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

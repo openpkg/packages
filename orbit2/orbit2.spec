@@ -34,11 +34,12 @@ Summary:      CORBA Toolkit (v2)
 URL:          http://orbit-resource.sourceforge.net/
 Vendor:       The GNOME Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20040116
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit%{V_major}/%{V_major}.%{V_minor}/ORBit%{V_major}-%{version}.tar.gz
@@ -46,8 +47,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit%{V_major}/%{V_major}.%
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, glib2, libidl, linc >= 1.1.0, popt, pkgconfig, make, bison, flex
-PreReq:       OpenPKG, openpkg >= 20020206, glib2, libidl, linc >= 1.1.0, popt
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2, libidl, linc >= 1.1.0, popt, pkgconfig, make, bison, flex
+PreReq:       OpenPKG, openpkg >= 20040130, glib2, libidl, linc >= 1.1.0, popt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,15 @@ AutoReqProv:  no
     are available. ORBit is engineered for the desktop workstation
     environment, with a focus on performance, low resource usage, and
     security.
+
+%track
+    prog orbit2 = {
+        version   = 2.9.6
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/ORBit2/
+        regex     = (\d+\.\d+(\.\d+)*)\b
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/ORBit2/__NEWVER__/
+        regex     = ORBit2-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n ORBit%{V_major}-%{version}

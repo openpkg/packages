@@ -29,11 +29,12 @@ Summary:      Disk Information Utility
 URL:          http://www.gentoo.com/di/
 Vendor:       Brad Lanam
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      MIT-style
 Version:      3.9
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.gentoo.com/di/di-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.gentoo.com/di/di-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
      that your df(1) command does. It features the ability to display
      your disk usage in whatever format you desire/prefer/are used to.
      It is designed to be portable across many platforms.
+
+%track
+    prog di = {
+        version   = 3.9
+        url       = http://www.gentoo.com/di/
+        regex     = di-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      GNU Debugger
 URL:          http://www.gnu.org/software/gdb/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Development
 License:      GPL
 Version:      6.0
-Release:      20031031
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     The purpose of a debugger such as GDB is to allow you to see what
     is going on `inside' another program while it executes -- or what
     another program was doing at the moment it crashed.
+
+%track
+    prog gdb = {
+        version   = 6.0
+        url       = ftp://ftp.gnu.org/gnu/gdb/
+        regex     = gdb-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

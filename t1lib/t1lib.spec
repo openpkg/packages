@@ -29,11 +29,12 @@ Summary:      Postscript Type-1 Font Library
 URL:          ftp://sunsite.unc.edu/pub/Linux/libs/graphics/
 Vendor:       Rainer Menzner
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      5.0.0
-Release:      20031221
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://sunsite.unc.edu/pub/Linux/libs/graphics/t1lib-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://sunsite.unc.edu/pub/Linux/libs/graphics/t1lib-%{version}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     AFM-files can be generated from Type 1 font files and font
     subsetting is also easily possible. It also includes Composite
     Character support.
+
+%track
+    prog t1lib = {
+        version   = 5.0.0
+        url       = ftp://sunsite.unc.edu/pub/Linux/libs/graphics/
+        regex     = t1lib-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      No Execution Wrapper
 URL:          http://noexec.sourceforge.net/
 Vendor:       Valery Reznic
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      GPL
 Version:      1.1.0
-Release:      20040122
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/noexec/noexec-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/noexec/noexec-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     noexec is a small wrapper for preventing process(es) from executing
     exec(2) system calls. This makes sure the processes cannot start
     other processes, including shells, etc.
+
+%track
+    prog noexec = {
+        version   = 1.1.0
+        url       = http://prdownloads.sourceforge.net/noexec/
+        regex     = noexec-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Squid Logfile Statistics Tool
 URL:          http://cord.de/tools/squid/calamaris/
 Vendor:       Cord Beermann
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      2.58
-Release:      20030515
+Release:      20040203
 
 #   list of sources
 Source0:      http://cord.de/tools/squid/calamaris/calamaris-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      http://cord.de/tools/squid/calamaris/calamaris-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl, squid
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl, squid
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Calamaris parses the logfiles from Squid and generates a report.
+
+%track
+    prog calamaris = {
+        version   = 2.58
+        url       = http://cord.de/tools/squid/calamaris/Welcome.html
+        regex     = calamaris-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

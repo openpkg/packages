@@ -29,11 +29,12 @@ Summary:      K Desktop Environment (Meta Package)
 URL:          http://www.kde.org/
 Vendor:       KDE Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        KDE
 License:      GPL
-Version:      20030818
-Release:      20030818
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      kde.sh
@@ -41,8 +42,8 @@ Source0:      kde.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030701
-PreReq:       OpenPKG, openpkg >= 20030701
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  X11, kde-qt, kde-arts, kde-libs, kde-base
 PreReq:       X11, kde-qt, kde-arts, kde-libs, kde-base
 AutoReq:      no
@@ -55,6 +56,15 @@ AutoReqProv:  no
     of the Unix operating system.
 
     This part is the KDE Meta Package.
+
+%track
+    prog kde = {
+        disabled
+        comment   = "no source at all"
+        version   = 0
+        url       = http://www.example.com/
+        regex     = .*
+    }
 
 %prep
     %setup -q -c -T

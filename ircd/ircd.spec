@@ -29,11 +29,12 @@ Summary:      IRCnet Internet Relay Chat (IRC) Server
 URL:          http://www.irc.org/servers.html
 Vendor:       Jarkko Oikarinen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Network
 License:      BSD
 Version:      2.10.3p5
-Release:      20031013
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +49,8 @@ Patch0:       ircd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_fsl}" == "yes"
@@ -65,6 +66,13 @@ AutoReqProv:  no
     the client program with messages and commands. All commands and
     user messages are passed directly to the server for processing and
     relaying to other server sites.
+
+%track
+    prog ircd = {
+        version   = 2.10.3p5
+        url       = ftp://ftp.irc.org/irc/server/
+        regex     = irc(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -n irc%{version}

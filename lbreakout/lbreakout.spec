@@ -29,11 +29,12 @@ Summary:      Breakout-Style Aracade Game
 URL:          http://lgames.sourceforge.net/
 Vendor:       Michael Speck
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      2.4.1
-Release:      20030708
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, make, X11, sdl >= 1.2.5, png, zlib
-PreReq:       OpenPKG, openpkg >= 20030708, X11, sdl >= 1.2.5, png, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, X11, sdl >= 1.2.5, png, zlib
+PreReq:       OpenPKG, openpkg >= 20040130, X11, sdl >= 1.2.5, png, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     explosive balls, bonus magnet), maluses (chaos, darkness, weak balls,
     malus magnet), and special bricks (growing bricks, explosive bricks,
     regenerative bricks, indestructable bricks, chaotic bricks).
+
+%track
+    prog lbreakout = {
+        version   = 2.4.1
+        url       = http://prdownloads.sourceforge.net/lgames/
+        regex     = lbreakout2-(\d+\.\d+(\.\d+)?)\.tar\.gz
+    }
 
 %prep
     %setup -q -n lbreakout2-%{version}

@@ -29,11 +29,12 @@ Summary:      Spam Mail Bouncer
 URL:          http://www.spambouncer.org/
 Vendor:       Catherine A. Hampton
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      1.7.20031001
-Release:      20031001
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.spambouncer.org/sb.tar.Z
@@ -42,8 +43,8 @@ Source1:      spambouncer.rc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, procmail
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,15 @@ AutoReqProv:  no
     The SpamBouncer is a set of procmail recipes, or instructions, which
     search the headers and text of your incoming email to see if it
     meets one or more conditions which indicate Spam mail.
+
+%track
+    prog spambouncer = {
+        disabled
+        comment   = "rse: non-versioned distribution file only"
+        version   = 1.7
+        url       = http://www.spambouncer.org/
+        regex     = sb.tar.Z
+    }
 
 %prep
     %setup -q -c spambouncer-%{version}

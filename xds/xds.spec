@@ -29,11 +29,12 @@ Summary:      Data Serialization Library
 URL:          http://www.ossp.org/pkg/lib/xds/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.0
-Release:      20030324
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/xds/xds-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/xds/xds-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     provided), and a run-time context, which is used to manage buffers,
     registered engines, etc. The library is designed to allow fully
     recursive and efficient encoding/decoding of arbitrary nested data.
+
+%track
+    prog xds = {
+        version   = 0.9.0
+        url       = ftp://ftp.ossp.org/pkg/lib/xds/
+        regex     = xds-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

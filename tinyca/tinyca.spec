@@ -31,11 +31,12 @@ Summary:      Certificate Authority GUI
 URL:          http://tinyca.sm-zone.net/
 Vendor:       Stephan Martin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Misc
 License:      GPL
 Version:      0.5.4
-Release:      20040127
+Release:      20040203
 
 #   list of sources
 Source0:      http://tinyca.sm-zone.net/tinyca-%{version}.tar.gz
@@ -43,14 +44,21 @@ Source0:      http://tinyca.sm-zone.net/tinyca-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, X11, perl, perl-gtk, perl-gtk::with_gtk1 = yes, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, X11, perl, perl-gtk, perl-gtk::with_gtk1 = yes, openssl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     TinyCA is a simple graphical user-interface written in Perl/Tk
     to manage a small Certification Authority (CA).
+
+%track
+    prog tinyca = {
+        version   = 0.5.4
+        url       = http://tinyca.sm-zone.net/
+        regex     = tinyca-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n TinyCA

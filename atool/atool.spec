@@ -29,11 +29,12 @@ Summary:      Archiving Tool
 URL:          http://www.student.lu.se/~nbi98oli/
 Vendor:       Oskar Liljeblad
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      0.27.0
-Release:      20031206
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.student.lu.se/~nbi98oli/src/atool-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.student.lu.se/~nbi98oli/src/atool-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     archive root" problem by first extracting to a unique subdirectory,
     and then moving back the files if possible. aunpack also prevents
     local files from being overwritten by mistake.
+
+%track
+    prog atool = {
+        version   = 0.27.0
+        url       = http://www.student.lu.se/~nbi98oli/src/
+        regex     = atool-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

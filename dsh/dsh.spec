@@ -33,11 +33,12 @@ Summary:      Dancer's Distributed shell
 URL:          http://www.netfort.gr.jp/~dancer/software/dsh.html
 Vendor:       Junichi Uekawa
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Shell
 License:      GPL
 Version:      %{V_dsh}
-Release:      20040122
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.netfort.gr.jp/~dancer/software/downloads/dsh-%{V_dsh}.tar.gz
@@ -48,14 +49,26 @@ Patch0:       dsh.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717, openssh
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, openssh
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Dsh executes commands remotely via SSH on several different machines
     at the same time.
+
+%track
+    prog dsh = {
+        version   = 0.25.1
+        url       = http://www.netfort.gr.jp/~dancer/software/downloads/
+        regex     = dsh-(__VER__)\.tar\.gz
+    }
+    prog dsh:libdshconfig = {
+        version   = 0.20.10
+        url       = http://www.netfort.gr.jp/~dancer/software/downloads/
+        regex     = libdshconfig-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q

@@ -29,11 +29,12 @@ Summary:      GNU Image Manipulation Program
 URL:          http://www.gimp.org/
 Vendor:       Peter Mattis, Spencer Kimball
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      1.2.5
-Release:      20031019
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v1.2/v%{version}/gimp-%{version}.tar.bz2
@@ -42,9 +43,9 @@ Patch0:       gimp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libiconv, gtk, glib, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libiconv, gtk, glib, gcc
 BuildPreReq:  tiff, jpeg, png, zlib, xpm, make
-PreReq:       OpenPKG, openpkg >= 20020206, libiconv, gtk, glib
+PreReq:       OpenPKG, openpkg >= 20040130, libiconv, gtk, glib
 PreReq:       tiff, jpeg, png, zlib, xpm
 AutoReq:      no
 AutoReqProv:  no
@@ -53,6 +54,17 @@ AutoReqProv:  no
     The GIMP is the GNU Image Manipulation Program. It is a freely
     distributed piece of software suitable for such tasks as photo
     retouching, image composition and image authoring.
+
+%track
+    prog gimp = {
+        version   = 1.2.5
+        url       = ftp://ftp.gimp.org/pub/gimp/
+        regex     = (?<!\w)v(1\.[24])
+        url       = ftp://ftp.gimp.org/pub/gimp/v__NEWVER__/
+        regex     = (?<!\w)v(__VER__)
+        url       = ftp://ftp.gimp.org/pub/gimp/v__NEWVER1__/v__NEWVER__/
+        regex     = gimp-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

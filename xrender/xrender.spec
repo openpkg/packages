@@ -33,11 +33,12 @@ Summary:      X11 Render Extension Library
 URL:          http://fontconfig.org/
 Vendor:       Freedesktop Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_xrender}
-Release:      20040127
+Release:      20040203
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/render-%{V_render}.tar.gz
@@ -46,13 +47,25 @@ Source1:      http://freedesktop.org/software/fontconfig/releases/xrender-%{V_xr
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Xrender is an X-Windows extension library for rendering objects.
+
+%track
+    prog xrender:render = {
+        version   = 0.8
+        url       = http://freedesktop.org/software/fontconfig/releases/
+        regex     = \brender-(__VER__)\.tar\.gz
+    }
+    prog xrender:xrender = {
+        version   = 0.8.3
+        url       = http://freedesktop.org/software/fontconfig/releases/
+        regex     = xrender-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c

@@ -29,11 +29,12 @@ Summary:      CVS Repository Web-Browsing
 URL:          http://www.freebsd.org/projects/cvsweb.html
 Vendor:       Bill Fenner, Henner Zeller, Akinori MUSHA
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Web
 License:      BSD
 Version:      2.0.6
-Release:      20020927
+Release:      20040203
 
 #   list of sources
 Source0:      http://people.freebsd.org/~scop/cvsweb/cvsweb-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://people.freebsd.org/~scop/cvsweb/cvsweb-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, rcs, perl, cvs, gzip, tar, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, rcs, perl, cvs, gzip, tar, infozip
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     repository tree via web. It can display the revision history of a
     file, as well as diffs between revisions and downloading the whole
     file.
+
+%track
+    prog cvsweb = {
+        version   = 2.0.6
+        url       = http://people.freebsd.org/~scop/cvsweb/
+        regex     = cvsweb-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

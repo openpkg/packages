@@ -29,11 +29,12 @@ Summary:      Daemon Process Manager
 URL:          http://libslack.org/daemon/
 Vendor:       Raf
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      GPL
 Version:      0.6.2
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://libslack.org/daemon/download/daemon-%{version}.tar.gz
@@ -42,8 +43,8 @@ Source1:      daemon.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     need to be performed to correctly set up a daemon process. This can
     be tedious. Daemon performs these tasks for other processes. This is
     useful for writing daemons in arbitrary languages.
+
+%track
+    prog daemon = {
+        version   = 0.6.2
+        url       = http://libslack.org/daemon/
+        regex     = daemon-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      POP-before-SMTP Daemon
 URL:          -
 Vendor:       Cable & Wireless DE
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      PD
 Version:      1.2
-Release:      20031001
+Release:      20040203
 
 #   list of sources
 Source0:      pb4sd
@@ -42,8 +43,8 @@ Source1:      rc.pb4sd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, perl-db, perl-sys
-PreReq:       OpenPKG, openpkg >= 20030718, perl, perl-db, perl-sys, perl-net, POP
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-db, perl-sys
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-db, perl-sys, perl-net, POP
 AutoReq:      no
 AutoReqProv:  no
 

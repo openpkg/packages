@@ -41,11 +41,12 @@ Summary:      Perl Modules for use with Terminals
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
@@ -62,8 +63,8 @@ Source9:      http://www.cpan.org/modules/by-module/Term/Term-ReadLine-Gnu-%{V_t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
 BuildPreReq:  readline
 PreReq:       readline
 AutoReq:      no
@@ -82,6 +83,58 @@ AutoReqProv:  no
     - IO::Tty (%{V_io_tty})
     - IO::Pty (%{V_io_tty})
     - IO::Stty (%{V_io_stty})
+
+%track
+    prog perl-term:IO-Stty = {
+        version   = .02
+        url       = http://www.cpan.org/modules/by-module/IO/
+        regex     = IO-Stty-(__VER__)\.tar\.gz
+    }
+    prog perl-term:IO-Tty = {
+        version   = 1.02
+        url       = http://www.cpan.org/modules/by-module/IO/
+        regex     = IO-Tty-(__VER__)\.tar\.gz
+    }
+    prog perl-term:Term-ANSIScreen = {
+        version   = 1.40
+        url       = http://www.cpan.org/modules/by-module/Term/
+        regex     = Term-ANSIScreen-(__VER__)\.tar\.gz
+    }
+    prog perl-term:Term-InKey = {
+        version   = 1.02
+        url       = http://www.cpan.org/modules/by-module/Term/
+        regex     = Term-InKey-(__VER__)\.tar\.gz
+    }
+    prog perl-term:Term-Query = {
+        version   = 2.0
+        url       = http://www.cpan.org/modules/by-module/Term/
+        regex     = Term-Query-(__VER__)\.tar\.gz
+    }
+    prog perl-term:Term-ReadLine-Gnu = {
+        version   = 1.14
+        url       = http://www.cpan.org/modules/by-module/Term/
+        regex     = Term-ReadLine-Gnu-(__VER__)\.tar\.gz
+    }
+    prog perl-term:Term-ReadLine-Perl = {
+        version   = 1.0203
+        url       = http://www.cpan.org/modules/by-module/Term/
+        regex     = Term-ReadLine-Perl-(__VER__)\.tar\.gz
+    }
+    prog perl-term:Term-Size = {
+        version   = 0.2
+        url       = http://www.cpan.org/modules/by-module/Term/
+        regex     = Term-Size-(__VER__)\.tar\.gz
+    }
+    prog perl-term:Term-VT102 = {
+        version   = 0.79
+        url       = http://www.cpan.org/modules/by-module/Term/
+        regex     = Term-VT102-(__VER__)\.tar\.gz
+    }
+    prog perl-term:TermReadKey = {
+        version   = 2.21
+        url       = http://www.cpan.org/modules/by-module/Term/
+        regex     = TermReadKey-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

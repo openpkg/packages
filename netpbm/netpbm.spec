@@ -29,11 +29,12 @@ Summary:      Graphic Image Conversion Tool
 URL:          http://netpbm.sourceforge.net/
 Vendor:       Bryan Henderson et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Graphics
 License:      MIT-style
 Version:      10.18.7
-Release:      20040201
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, make, gcc, flex
-PreReq:       OpenPKG, openpkg >= 20030909, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, gcc, flex
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  tiff, jpeg, png, zlib
 PreReq:       tiff, jpeg, png, zlib
 AutoReq:      no
@@ -53,6 +54,13 @@ AutoReqProv:  no
     graphic images. Wide array of converters from one graphics format
     to another. E.g. from g3 fax format to jpeg. Many basic graphics
     editing tools such as magnifying and cropping.
+
+%track
+    prog netpbm = {
+        version   = 10.18.7
+        url       = http://prdownloads.sourceforge.net/netpbm/
+        regex     = netpbm-(\d+\.\d+\.\d+)\.tgz
+    }
 
 %prep
     %setup -q

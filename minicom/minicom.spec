@@ -29,11 +29,12 @@ Summary:      Serial Line Terminal Program
 URL:          http://alioth.debian.org/projects/minicom/
 Vendor:       Jukka Lahtinen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Communication
 License:      BSD
 Version:      2.1
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      http://alioth.debian.org/download.php/123/minicom-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      http://alioth.debian.org/download.php/123/minicom-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, lrzsz, make
-PreReq:       OpenPKG, openpkg >= 20030909, lrzsz
+BuildPreReq:  OpenPKG, openpkg >= 20040130, lrzsz, make
+PreReq:       OpenPKG, openpkg >= 20040130, lrzsz
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Minicom is a terminal program for serial line communications.
+
+%track
+    prog minicom = {
+        version   = 2.1
+        url       = http://alioth.debian.org/project/showfiles.php?group_id=31&release_id=57
+        regex     = minicom-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

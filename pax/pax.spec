@@ -34,11 +34,12 @@ Summary:      X/Open Archiving Tool
 URL:          http://www.research.att.com/~gsf/
 Vendor:       AT&T Bell Labs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Filesystem
 License:      AT&T
 Version:      %{V_here}
-Release:      20030726
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
@@ -47,8 +48,8 @@ Source1:      http://www.research.att.com/~gsf/download/tgz/INIT.%{V_init}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,18 @@ AutoReqProv:  no
     vdelta algorithm to construct efficient delta archives that contain
     bytewise changes from a given base archive. gzip(1) and compress(1)
     archives are also handled on input and output.
+
+%track
+    prog pax = {
+        version   = 2003-07-24
+        url       = http://www.research.att.com/~gsf/cgi-bin/download.cgi?action=list&name=ast-base
+        regex     = ast-base.([\d-]+)\.tgz
+    }
+    prog pax:init = {
+        version   = 2003-07-24
+        url       = http://www.research.att.com/~gsf/cgi-bin/download.cgi?action=list&name=INIT
+        regex     = INIT\.([\d-]+)\.tgz
+    }
 
 %prep
     %setup0 -q -c -n pax-%{version}

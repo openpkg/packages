@@ -34,11 +34,12 @@ Summary:      Perl Modules for Inline Programming Language Embedding
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Inline/Inline-%{V_inline}.tar.gz
@@ -48,8 +49,8 @@ Source2:      http://www.cpan.org/modules/by-module/Inline/Inline-Struct-%{V_inl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030516, perl, perl-openpkg >= 20040126, perl-crypto, perl-parse
-PreReq:       OpenPKG, openpkg >= 20030516, perl, perl-openpkg >= 20040126, perl-crypto, perl-parse
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-crypto, perl-parse
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-crypto, perl-parse
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,23 @@ AutoReqProv:  no
     - Inline (%{V_inline})
     - Inline::CPP (%{V_inline_cpp})
     - Inline::Struct (%{V_inline_struct})
+
+%track
+    prog perl-inline:Inline = {
+        version   = 0.44
+        url       = http://www.cpan.org/modules/by-module/Inline/
+        regex     = Inline-(__VER__)\.tar\.gz
+    }
+    prog perl-inline:Inline-CPP = {
+        version   = 0.25
+        url       = http://www.cpan.org/modules/by-module/Inline/
+        regex     = Inline-CPP-(__VER__)\.tar\.gz
+    }
+    prog perl-inline:Inline-Struct = {
+        version   = 0.06
+        url       = http://www.cpan.org/modules/by-module/Inline/
+        regex     = Inline-Struct-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

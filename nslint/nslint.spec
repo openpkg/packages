@@ -29,11 +29,12 @@ Summary:      DNS Zonefile Linting
 URL:          ftp://ftp.ee.lbl.gov/
 Vendor:       Craig Leres
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        DNS
 License:      MIT-style
 Version:      2.1a3
-Release:      20030111
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ee.lbl.gov/nslint-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.ee.lbl.gov/nslint-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     without matching PTR records and vice-versa, duplicate names in a
     subnet, duplicate names for an address, names with cname records
     (RFC 1033), missing quotes, and unknown keywords.
+
+%track
+    prog nslint = {
+        version   = 2.1a3
+        url       = ftp://ftp.ee.lbl.gov/
+        regex     = nslint-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

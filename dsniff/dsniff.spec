@@ -45,11 +45,12 @@ Summary:      Tools for network auditing and penetration testing
 URL:          http://www.monkey.org/~dugsong/dsniff/
 Vendor:       Dug Song
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      BSD-style
 Version:      %{V_dsniff}
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.monkey.org/~dugsong/dsniff/dsniff-%{V_dsniff}.tar.gz
@@ -60,8 +61,8 @@ Patch0:       dsniff.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  db, db::with_compat = yes, openssl, libpcap, libnet, libnids
 PreReq:       db, db::with_compat = yes, openssl, libpcap, libnet, libnids
 AutoReq:      no
@@ -76,6 +77,13 @@ AutoReqProv:  no
     (e.g, due to layer-2 switching). sshmitm and webmitm implement
     active monkey-in-the-middle attacks against redirected SSH and HTTPS
     sessions by exploiting weak bindings in ad-hoc PKI.
+
+%track
+    prog dsniff = {
+        version   = 2.3
+        url       = http://www.monkey.org/~dugsong/dsniff/
+        regex     = dsniff-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q

@@ -29,11 +29,12 @@ Summary:      SquirrelMail Webmail Client
 URL:          http://www.squirrelmail.org/
 Vendor:       Squirrelmail Developers
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      1.5.0
-Release:      20040202
+Release:      20040203
 
 #   list of sources
 Source0:      http://download.sourceforge.net/squirrelmail/squirrelmail-%{version}.tar.bz2
@@ -42,8 +43,8 @@ Source1:      config.php
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717, imapd, MTA, apache, apache::with_mod_php = yes
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, imapd, MTA, apache, apache::with_mod_php = yes
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     SquirrelMail has all the functionality you would want from an email
     client, including strong MIME support, address books, and folder
     manipulation.
+
+%track
+    prog squirrelmail = {
+        version   = 1.5.0
+        url       = http://download.sourceforge.net/squirrelmail/
+        regex     = squirrelmail-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

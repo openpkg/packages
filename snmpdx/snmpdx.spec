@@ -29,11 +29,12 @@ Summary:      SNMP Daemon Extension
 URL:          http://www.ossp.org/pkg/tool/snmpdx/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.2.8
-Release:      20040128
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, snmp
-PreReq:       OpenPKG, openpkg >= 20020206, perl, snmp
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, snmp
+PreReq:       OpenPKG, openpkg >= 20040130, perl, snmp
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     probes. It is a Perl program which either can be configured as a
     pass (not recommended) or pass_persist (recommended) program into
     snmpd.conf.
+
+%track
+    prog snmpdx = {
+        version   = 0.2.8
+        url       = ftp://ftp.ossp.org/pkg/tool/snmpdx/
+        regex     = snmpdx-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

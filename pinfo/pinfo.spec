@@ -29,11 +29,12 @@ Summary:      Texinfo Info Page Viewer
 URL:          http://dione.ids.pl/~pborys/software/pinfo/
 Vendor:       Przemek Borys
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Text
 License:      GPL
 Version:      0.6.8
-Release:      20030822
+Release:      20040203
 
 #   list of sources
 Source0:      http://dione.ids.pl/~pborys/software/pinfo/pinfo-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://dione.ids.pl/~pborys/software/pinfo/pinfo-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     Pinfo is a hypertext info file viewer with a user interface similar to
     lynx. Itis based on curses/ncurses, and can handle info pages as well as
     man pages. It also features regexp searching and user-defined colors/keys.
+
+%track
+    prog pinfo = {
+        version   = 0.6.8
+        url       = http://dione.ids.pl/~pborys/software/pinfo/
+        regex     = pinfo-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

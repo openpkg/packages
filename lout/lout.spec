@@ -29,11 +29,12 @@ Summary:      The Lout Documentation System
 URL:          http://snark.ptc.spbu.ru/~uwe/lout/
 Vendor:       Jeffrey Kingston
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Text
 License:      GPL
 Version:      3.29
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       lout.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -63,6 +64,13 @@ AutoReqProv:  no
     very much easier to write than troff of TeX macros because Lout is a
     high-level language, the outcome of an eight-year research project
     that went back to the beginning.
+
+%track
+    prog lout = {
+        version   = 3.29
+        url       = ftp://ftp.cs.usyd.edu.au/jeff/lout/
+        regex     = lout-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Extended LL(1) Parser Generator
 URL:          http://www.cs.vu.nl/~ceriel/LLgen.html
 Vendor:       Ceriel Jacobs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      MIT-style
 Version:      19990423
-Release:      20020821
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cs.vu.nl/pub/ceriel/LLgen.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.cs.vu.nl/pub/ceriel/LLgen.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,15 @@ AutoReqProv:  no
     from an ELL(1) grammar. The grammar may be ambiguous or more general
     than ELL(1): there are both static and dynamic facilities to resolve
     the ambiguities.
+
+%track
+    prog llgen = {
+        disabled
+        comment   = "rse: non-versioned distribution file only"
+        version   = 19940423
+        url       = ftp://ftp.cs.vu.nl/pub/ceriel/
+        regex     = LLgen\.tar\.gz
+    }
 
 %prep
     %setup -q -n LLgen

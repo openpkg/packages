@@ -31,11 +31,12 @@ Summary:      DHCP Client Suite
 URL:          http://dhcp-agent.sourceforge.net/
 Vendor:       Thamer Alharbash
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Converter
 License:      MIT-style
 Version:      0.41
-Release:      20031021
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +50,8 @@ Patch0:       dhcp-agent.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libdnet, libpcap, guile
 PreReq:       libdnet, libpcap, guile
 %if "%{with_fsl}" == "yes"
@@ -64,6 +65,13 @@ AutoReqProv:  no
     dhcp-agent is a portable UNIX Dynamic Host Configuration suite. It
     provides a DHCP client which supports basic network setup out of the
     box and a DHCP sniffer for diagnostic purposes.
+
+%track
+    prog dhcp-agent = {
+        version   = 0.41
+        url       = http://dhcp-agent.sourceforge.net/
+        regex     = dhcp-agent-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

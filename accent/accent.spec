@@ -29,11 +29,12 @@ Summary:      Compiler Compiler for all Context-Free Languages
 URL:          http://accent.compilertools.net/
 Vendor:       GMD
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      0.8
-Release:      20030723
+Release:      20040203
 
 #   list of sources
 Source0:      http://accent.compilertools.net/accent-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://accent.compilertools.net/accent-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     without any restriction. No adption to a particular parsing
     technique is required. This makes Accent much simpler to use than
     traditional systems such as Yacc.
+
+%track
+    prog accent = {
+        version   = 0.8
+        url       = http://accent.compilertools.net/distribution.html
+        regex     = accent-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

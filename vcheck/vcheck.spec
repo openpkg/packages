@@ -29,11 +29,12 @@ Summary:      Version Checker
 URL:          http://www.tu-ilmenau.de/~gomar/stuff/vcheck/
 Vendor:       Marco Götze
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      Artistic
 Version:      1.2.1
-Release:      20020527
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.tu-ilmenau.de/~gomar/stuff/vcheck/vcheck-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.tu-ilmenau.de/~gomar/stuff/vcheck/vcheck-%{version}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-www
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-www
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-www
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-www
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,14 @@ AutoReqProv:  no
     vcheck is a rather complex and highly configurable program designed
     to automate the process of checking for and downloading most recent
     versions of software packages at HTTP or FTP locations.
+
+%track
+    prog vcheck = {
+        comment   = "rse: webserver currently broken"
+        version   = 1.2.1
+        url       = http://www.tu-ilmenau.de/~gomar/stuff/vcheck/
+        regex     = vcheck-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

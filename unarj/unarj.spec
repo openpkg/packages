@@ -33,11 +33,12 @@ Summary:      Unpacker for ARJ Format Files
 URL:          http://www.arjsoft.com/arj.htm
 Vendor:       ARJ Software
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Archiver
 License:      Open Source
 Version:      %{V_base}
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://http.us.debian.org/debian/pool/non-free/u/unarj/unarj_%{V_base}.orig.tar.gz
@@ -47,13 +48,25 @@ Patch1:       unarj.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     UNARJ is an unpacking tool for ARJ format files.
+
+%track
+    prog unarj = {
+        version   = 2.65
+        url       = http://http.us.debian.org/debian/pool/non-free/u/unarj/
+        regex     = unarj_(__VER__)\.orig\.tar\.gz
+    }
+    prog unarj:patch = {
+        version   = 2.65-1
+        url       = http://http.us.debian.org/debian/pool/non-free/u/unarj/
+        regex     = unarj_(__VER__)\.diff\.gz
+    }
 
 %prep
     %setup -q

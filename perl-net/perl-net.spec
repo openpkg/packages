@@ -45,11 +45,12 @@ Summary:      Perl Modules for use with networks
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   package options
 %option       with_curl   no
@@ -74,8 +75,8 @@ Patch0:       perl-net.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030114, perl, perl-openpkg >= 20040126, perl-crypto
-PreReq:       OpenPKG, openpkg >= 20030114, perl, perl-openpkg >= 20040126, perl-crypto
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-crypto
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-crypto
 %if "%{with_curl}" == "yes"
 BuildPreReq:  curl
 PreReq:       curl
@@ -113,6 +114,68 @@ AutoReqProv:  no
 %endif
     - Net::IMAP::Simple (%{V_net_imap_simple})
     - Net::BGP (%{V_net_bgp})
+
+%track
+    prog perl-net:Curl-easy = {
+        version   = 1.35
+        url       = http://curl.haxx.se/libcurl/perl/
+        regex     = Curl-easy-(__VER__)\.tar\.gz
+    }
+    prog perl-net:libnet = {
+        version   = 1.17
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = libnet-(__VER__)\.tar\.gz
+    }
+    prog perl-net:Net-BGP = {
+        version   = 0.07
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-BGP-(__VER__)\.tar\.gz
+    }
+    prog perl-net:Net-Daemon = {
+        version   = 0.38
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-Daemon-(__VER__)\.tar\.gz
+    }
+    prog perl-net:Net-ext = {
+        version   = 1.011
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-ext-(__VER__)\.tar\.gz
+    }
+    prog perl-net:Net-Imap-Simple = {
+        version   = 0.93
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-IMAP-Simple-(__VER__)\.tar\.gz
+    }
+    prog perl-net:Net-Server = {
+        version   = 0.86
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-Server-(__VER__)\.tar\.gz
+    }
+    prog perl-net:Net-SNMP = {
+        version   = 4.1.2
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-SNMP-(__VER__)\.tar\.gz
+    }
+    prog perl-net:Net-Telnet = {
+        version   = 3.03
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-Telnet-(__VER__)\.tar\.gz
+    }
+    prog perl-net:Net-Telnet-Cisco = {
+        version   = 1.10
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-Telnet-Cisco-(__VER__)\.tar\.gz
+    }
+    prog perl-net:Net-TFTP = {
+        version   = 0.16
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-TFTP-(__VER__)\.tar\.gz
+    }
+    prog perl-net:PlRPC = {
+        version   = 0.2017
+        url       = http://www.cpan.org/modules/by-module/RPC/
+        regex     = PlRPC-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0  -q -c

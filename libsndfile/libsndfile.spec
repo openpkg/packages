@@ -29,11 +29,12 @@ Summary:      Sound Format File Library
 URL:          http://www.zip.com.au/~erikd/libsndfile/
 Vendor:       Erik de Castro Lopo
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      1.0.5
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.zip.com.au/~erikd/libsndfile/libsndfile-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.zip.com.au/~erikd/libsndfile/libsndfile-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     Libsndfile is a C library for reading and writing files containing
     sampled sound (such as MS Windows WAV and the Apple/SGI AIFF format)
     through one standard library interface.
+
+%track
+    prog libsndfile = {
+        version   = 1.0.5
+        url       = http://www.zip.com.au/~erikd/libsndfile/
+        regex     = libsndfile-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

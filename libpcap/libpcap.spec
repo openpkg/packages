@@ -29,11 +29,12 @@ Summary:      Network Packet Capture Library
 URL:          http://www.tcpdump.org/
 Vendor:       The Tcpdump Group
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Network
 License:      GPL
 Version:      0.8.1
-Release:      20040108
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/libpcap-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.tcpdump.org/release/libpcap-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, bison, flex
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     interface supports a filtering mechanism based on the architecture in the
     BSD packet filter. On systems that don't have BPF, all packets are read
     into user-space and the BPF filters are evaluated in the libpcap library.
+
+%track
+    prog libpcap = {
+        version   = 0.8.1
+        url       = http://www.tcpdump.org/release/
+        regex     = libpcap-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -33,11 +33,12 @@ Summary:      Perl Modules for use with Graphics
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
@@ -46,8 +47,8 @@ Source1:      http://www.cpan.org/modules/by-module/Image/Image-Size-%{V_image_s
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, perl-openpkg >= 20040126, perl-ds
-PreReq:       OpenPKG, openpkg >= 20021230, perl, perl-openpkg >= 20040126, perl-ds
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-ds
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-ds
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,18 @@ AutoReqProv:  no
     Perl modules for use with Graphics:
     - Image::Info (%{V_image_info})
     - Image::Size (%{V_image_size})
+
+%track
+    prog perl-gfx:Image-Info = {
+        version   = 1.16
+        url       = http://www.cpan.org/modules/by-module/Image/
+        regex     = Image-Info-(__VER__)\.tar\.gz
+    }
+    prog perl-gfx:Image-Size = {
+        version   = 2.992
+        url       = http://www.cpan.org/modules/by-module/Image/
+        regex     = Image-Size-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

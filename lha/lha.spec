@@ -33,11 +33,12 @@ Summary:      Archiver using LZW Compression
 URL:          http://www2m.biglobe.ne.jp/~dolphin/lha/prog/
 Vendor:       Nobutaka Watazaki
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Archiver
 License:      PD
 Version:      %{V_major}.%{V_minor}
-Release:      20030704
+Release:      20040203
 
 #   list of sources
 Source0:      http://www2m.biglobe.ne.jp/~dolphin/lha/prog/lha-%{V_major}%{V_minor}.tar.gz
@@ -46,8 +47,8 @@ Source1:      lha.1
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     Amiga area. This unofficial version of LHA is based on the original
     version 1.00. This version supports extraction & archiving using
     -lh5- & -lh6- as well as extraction using -lh7- algorithm.
+
+%track
+    prog lha = {
+        version   = 114i
+        url       = http://www2m.biglobe.ne.jp/~dolphin/lha/prog/
+        regex     = lha-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n lha-%{V_major}%{V_minor}

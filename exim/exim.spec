@@ -31,11 +31,12 @@ Summary:      Exim Mail Transfer Agent
 URL:          http://www.exim.org/
 Vendor:       Philip Hazel
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Mail
 License:      GPL
 Version:      4.30
-Release:      20031203
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +50,8 @@ Source3:      fsl.exim
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, gzip
-PreReq:       OpenPKG, openpkg >= 20030909, perl, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gzip
+PreReq:       OpenPKG, openpkg >= 20040130, perl, gzip
 BuildPreReq:  openssl, db >= 4.1.24, libiconv
 PreReq:       openssl, db >= 4.1.24, libiconv
 %if "%{with_fsl}" == "yes"
@@ -71,6 +72,13 @@ Conflicts:    postfix, sendmail, ssmtp
     messages from particular hosts, networks, or senders. It can be
     installed in place of sendmail, although the configuration of Exim
     is quite different to that of Sendmail.
+
+%track
+    prog exim = {
+        version   = 4.30
+        url       = ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/
+        regex     = exim-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

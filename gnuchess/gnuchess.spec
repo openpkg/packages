@@ -29,11 +29,12 @@ Summary:      GNU Chess Engine
 URL:          http://www.gnu.org/software/chess
 Vendor:       Chua Kong-Sian
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Games
 License:      GPL
 Version:      5.07
-Release:      20031019
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/chess/gnuchess-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/chess/gnuchess-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, flex
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, flex
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     GNU Chess lets most modern computers play a full game of chess.
     It has a plain terminal interface but supports visual interfaces
     such as the X-Windows 'xboard'.
+
+%track
+    prog gnuchess = {
+        version   = 5.07
+        url       = ftp://ftp.gnu.org/gnu/chess/
+        regex     = gnuchess-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -43,11 +43,12 @@ Summary:      Request Tracker
 URL:          http://bestpractical.com/rt/
 Vendor:       Best Practical
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20040128
+Release:      20040203
 
 #   package options
 %option       with_color_primary   336699
@@ -89,11 +90,11 @@ Patch0:       rt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, perl-openpkg >= 20040126
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
 BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text, perl-apache
 BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www
 BuildPreReq:  apache, apache::with_mod_perl = yes
-PreReq:       OpenPKG, openpkg >= 20030718, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 PreReq:       perl-sys, perl-util, perl-ds, perl-text, perl-apache
 PreReq:       perl-dbi, perl-dbix, perl-mail, perl-www
 PreReq:       apache, apache::with_mod_perl = yes
@@ -116,6 +117,56 @@ AutoReqProv:  no
     community of users. RT is used by systems administrators, customer
     support staffs, NOCs, developers and even marketing departments at
     over a thousand sites around the world.
+
+%track
+    prog rt = {
+        version   = 3-0-8
+        url       = http://bestpractical.com/pub/rt/release/
+        regex     = rt-([\d-]+)\.tar\.gz
+    }
+    prog rt:cache-cache = {
+        version   = 1.02
+        url       = http://www.cpan.org/modules/by-authors/id/D/DC/DCLINTON/
+        regex     = Cache-Cache-(__VER__).tar.gz
+    }
+    prog rt:html-format = {
+        version   = 2.03
+        url       = http://www.cpan.org/modules/by-authors/id/S/SB/SBURKE/
+        regex     = HTML-Format-(__VER__).tar.gz
+    }
+    prog rt:html-mason = {
+        version   = 1.2500
+        url       = http://www.cpan.org/modules/by-module/HTML/
+        regex     = HTML-Mason-(__VER__)\.tar\.gz
+        transform = "s/^(\\d+\\.\\d\\d)$/${1}00/; $_"
+    }
+    prog rt:locale-maketext-fuzzy = {
+        version   = 0.02
+        url       = http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/
+        regex     = Locale-Maketext-Fuzzy-(__VER__).tar.gz
+    }
+    prog rt:locale-maketext-lexicon = {
+        version   = 0.34
+        url       = http://www.cpan.org/modules/by-authors/id/A/AU/AUTRIJUS/
+        regex     = Locale-Maketext-Lexicon-(__VER__).tar.gz
+    }
+    prog rt:log-dispatch = {
+        disabled
+        comment   = "rse: 2.05 and higher have too nasty dependencies like YAML, Module::Build, etc"
+        version   = 2.04
+        url       = http://www.cpan.org/modules/by-module/Log/
+        regex     = Log-Dispatch-(__VER__)\.tar\.gz
+    }
+    prog rt:mldbm = {
+        version   = 2.01
+        url       = http://www.cpan.org/modules/by-authors/id/C/CH/CHAMAS/
+        regex     = MLDBM-(__VER__).tar.gz
+    }
+    prog rt:regexp-common = {
+        version   = 2.113
+        url       = http://www.cpan.org/modules/by-authors/id/A/AB/ABIGAIL/
+        regex     = Regexp-Common-(__VER__).tar.gz
+    }
 
 %prep
     #   unpack distribution tarballs

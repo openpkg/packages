@@ -29,11 +29,12 @@ Summary:      GNU Linear Programming Kit
 URL:          http://www.gnu.org/software/glpk/glpk.html
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      4.4
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/glpk/glpk-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/glpk/glpk-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     programming (MIP), and other related problems. It is a set of
     routines written in ANSI C and organized in the form of a callable
     library.
+
+%track
+    prog glpk = {
+        version   = 4.4
+        url       = ftp://ftp.gnu.org/gnu/glpk/
+        regex     = glpk-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

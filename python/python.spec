@@ -29,11 +29,12 @@ Summary:      The Python Programming Language
 URL:          http://www.python.org/
 Vendor:       Guido van Rossum
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.3.3
-Release:      20031219
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tgz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,15 @@ AutoReqProv:  no
     Tk, Mac, MFC). New built-in modules are easily written in C or C++.
     Python is also usable as an extension language for applications that
     need a programmable interface.
+
+%track
+    prog python = {
+        version   = 2.3.3
+        url       = ftp://ftp.python.org/pub/python/
+        regex     = (\d+\.\d+(\.\d+)*)
+        url       = ftp://ftp.python.org/pub/python/__NEWVER__/
+        regex     = Python-(\d+\.\d+(\.\d+)*)\.tgz
+    }
 
 %prep
     %setup -q -n Python-%{version}

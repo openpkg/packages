@@ -29,11 +29,12 @@ Summary:      Advanced HTML to text document converter
 URL:          http://userpage.fu-berlin.de/~mbayer/tools/html2text.html
 Vendor:       Arno Unkrig
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Converter
 License:      GPL
 Version:      1.3.2a
-Release:      20040120
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/www/converters/html2text-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/www/converters/html2text-%{ve
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, gzip
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gzip
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     written to standard output or into an output-file. The input-URI may
     specify a remote site, from that the documents are loaded with the
     Hypertext Transfer Protocol (HTTP).
+
+%track
+    prog html2text = {
+        version   = 1.3.2a
+        url       = ftp://ftp.ibiblio.org/pub/linux/apps/www/converters/
+        regex     = html2text-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

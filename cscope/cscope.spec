@@ -29,11 +29,12 @@ Summary:      C Source Code Browser
 URL:          http://cscope.sourceforge.net/
 Vendor:       AT&T et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      15.5
-Release:      20030905
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/cscope/cscope-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/cscope/cscope-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, ncurses, bison, flex
-PreReq:       OpenPKG, openpkg >= 20030103, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, bison, flex
+PreReq:       OpenPKG, openpkg >= 20040130, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     impeccable Unix pedigree, having been originally developed at Bell
     Labs back in the days of the PDP-11. Cscope was part of the official
     AT&T Unix distribution for many years.
+
+%track
+    prog cscope = {
+        version   = 15.5
+        url       = http://prdownloads.sourceforge.net/cscope/
+        regex     = cscope-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

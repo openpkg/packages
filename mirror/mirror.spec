@@ -29,11 +29,12 @@ Summary:      Batch Client for FTP Mirroring
 URL:          http://sunsite.org.uk/packages/mirror/
 Vendor:       Lee McLoughlin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        FTP
 License:      BSD
 Version:      2.9
-Release:      20030801
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://sunsite.org.uk/packages/mirror/mirror-%{version}.tar.gz
@@ -47,13 +48,20 @@ Patch0:       mirror.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, perl
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Mirror is a batch client for mirroring FTP areas.
+
+%track
+    prog mirror = {
+        version   = 2.9
+        url       = ftp://sunsite.org.uk/packages/mirror/
+        regex     = mirror-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c /mirror-%{version}

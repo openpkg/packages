@@ -29,11 +29,12 @@ Summary:      GNU Scheme-based Extension Language
 URL:          http://www.gnu.org/software/guile/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      1.6.4
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -42,14 +43,21 @@ Patch0:       guile.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make, texinfo, gcc
-PreReq:       OpenPKG, openpkg >= 20030909, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, texinfo, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, libtool
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Guile is an interpreter for the Scheme programming language,
     packaged as a library which can be incorperated into programs.
+
+%track
+    prog guile = {
+        version   = 1.6.4
+        url       = ftp://ftp.gnu.org/gnu/guile/
+        regex     = guile-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -33,11 +33,12 @@ Summary:      Graphical Diagram Editor
 URL:          http://www.lysator.liu.se/~alla/dia/
 Vendor:       GNOME
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031102
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{version}.tar.bz2
@@ -45,10 +46,10 @@ Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  glib2, gtk2, pango, libart
 BuildPreReq:  libiconv, libxml, zlib, popt
-PreReq:       OpenPKG, openpkg >= 20020206, X11
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 PreReq:       glib2, gtk2, pango, libart
 PreReq:       libiconv, libxml, zlib, popt
 AutoReq:      no
@@ -65,6 +66,15 @@ AutoReqProv:  no
     (gzipped by default, to save space), can export diagrams to EPS
     or SVG formats and can print diagrams (including ones that span
     multiple pages).
+
+%track
+    prog dia = {
+        version   = 0.92.2
+        url       = ftp://ftp.gnome.org/pub/gnome/sources/dia/
+        regex     = (\d+\.\d+)
+        url       = ftp://ftp.gnome.org/pub/gnome/sources/dia/__NEWVER__/
+        regex     = dia-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

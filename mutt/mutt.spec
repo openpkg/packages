@@ -32,11 +32,12 @@ Summary:      Mail User Agent
 URL:          http://www.mutt.org/
 Vendor:       Michael Elkins
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20031030
+Release:      20040203
 
 #   build options
 %option       with_comp      no
@@ -57,8 +58,8 @@ Patch3:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_ncurses}" == "yes"
@@ -76,6 +77,41 @@ Conflicts:    mutt15
     Mutt is a small but very powerful text based program for reading
     electronic mail under Unix operating systems, including support for
     color terminals, MIME, and a threaded sorting mode.
+
+%track
+    prog mutt = {
+        version   = 1.4.1i
+        url       = ftp://ftp.mutt.org/mutt/
+        regex     = mutt-(__VER__i)\.tar\.gz
+    }
+    prog mutt:patch_rr_compressed = {
+        version   = 1.4.1
+        url       = ftp://ftp.mutt.org.ua/pub/mutt/
+        regex     = mutt-(1\.4(\.\d+)?)
+        url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
+        regex     = patch-(__VER__)\.rr\.compressed\.gz
+    }
+    prog mutt:patch_vvv_initials = {
+        version   = 1.4.1
+        url       = ftp://ftp.mutt.org.ua/pub/mutt/
+        regex     = mutt-(1\.4(\.\d+)?)
+        url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
+        regex     = patch-(__VER__)\.vvv\.initials\.gz
+    }
+    prog mutt:patch_vvv_nntp = {
+        version   = 1.4.1
+        url       = ftp://ftp.mutt.org.ua/pub/mutt/
+        regex     = mutt-(1\.4(\.\d+)?)
+        url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
+        regex     = patch-(__VER__)\.vvv\.nntp\.gz
+    }
+    prog mutt:patch_vvv_quote = {
+        version   = 1.4.1
+        url       = ftp://ftp.mutt.org.ua/pub/mutt/
+        regex     = mutt-(1\.4(\.\d+)?)
+        url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
+        regex     = patch-(__VER__)\.vvv\.quote\.gz
+    }
 
 %prep
     %setup -q -n mutt-%{V_mutt}

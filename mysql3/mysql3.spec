@@ -33,11 +33,12 @@ Summary:      Fast Relational Database Management System
 URL:          http://www.mysql.com/
 Vendor:       MySQL AB
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040121
+Release:      20040203
 
 #   package options
 %option       with_bdb         yes
@@ -54,8 +55,8 @@ Patch0:       mysql3.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20030909, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -73,6 +74,13 @@ Provides:     mysql = %{version}-%{release}
     NOTICE: This package contains the old and already deprecated MySQL
     3.x version. Please use the "mysql" package, containing the current
     stable MySQL 4.x version.
+
+%track
+    prog mysql3:mysql = {
+        version   = 3.23.58
+        url       = http://www.mysql.com/downloads/mysql-3.23.html
+        regex     = mysql-(3\.23\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n mysql-%{version}

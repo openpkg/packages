@@ -33,11 +33,12 @@ Summary:      HTML Tidy
 URL:          http://tidy.sourceforge.net/
 Vendor:       Dave Raggett
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_here}
-Release:      20031004
+Release:      20040203
 
 #   list of sources
 Source0:      http://tidy.sourceforge.net/src/tidy_src_%{V_real}.tgz
@@ -45,13 +46,22 @@ Source0:      http://tidy.sourceforge.net/src/tidy_src_%{V_real}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc, make
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     This is a HTML/XHTML markup code cleaning tool.
+
+%track
+    prog tidy = {
+        disabled
+        comment   = "rse: author releases snapshot mostly every day -- no need to track this fast"
+        version   = 031002
+        url       = http://tidy.sourceforge.net/src/
+        regex     = tidy_src_(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -n tidy

@@ -29,11 +29,12 @@ Summary:      Unix to Unix CoPy
 URL:          http://www.gnu.org/software/uucp/
 Vendor:       Ian Lance Taylor
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      1.07
-Release:      20030813
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
@@ -45,8 +46,8 @@ Patch0:       uucp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     Unix to Unix CoPy (UUCP) is an old-fashioned but still very
     useful way of spooling files (usually Email and News files) and
     transferring them to a remote site in batch.
+
+%track
+    prog uucp = {
+        version   = 1.07
+        url       = ftp://ftp.gnu.org/gnu/uucp/
+        regex     = uucp-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c -n uucp-%{version}

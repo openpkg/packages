@@ -33,11 +33,12 @@ Summary:      The KERMIT Communication Package
 URL:          http://www.kermit-project.org/
 Vendor:       Columbia Univerity
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030918
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -50,8 +51,8 @@ Source2:      fsl.kermit
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -65,6 +66,13 @@ AutoReqProv:  no
     connection establishment, terminal sessions, file transfer, character-set
     translation, numeric and alphanumeric paging, and automation of
     communication tasks.
+
+%track
+    prog kermit = {
+        version   = 209
+        url       = ftp://kermit.columbia.edu/kermit/archives/
+        regex     = cku(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c -n kermit-%{version}

@@ -33,11 +33,12 @@ Summary:      Perl Modules for use with the wxWindows GUI
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Wx/Wx-%{V_wx}.tar.gz
@@ -47,8 +48,8 @@ Patch0:       perl-wx.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, wx
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, wx
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, wx
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, wx
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,18 @@ AutoReqProv:  no
     Perl modules for use with wxWindows GUI:
     - Wx (%{V_wx})
     - Wx::Perl::TreeChecker (%{V_wx_perl_treechecker})
+
+%track
+    prog perl-wx:Wx = {
+        version   = 0.18
+        url       = http://www.cpan.org/modules/by-module/Wx/
+        regex     = Wx-(__VER__)\.tar\.gz
+    }
+    prog perl-wx:Wx-Perl-TreeChecker = {
+        version   = 1.08
+        url       = http://www.cpan.org/modules/by-module/Wx/
+        regex     = Wx-Perl-TreeChecker-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

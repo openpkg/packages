@@ -29,11 +29,12 @@ Summary:      Alternative Java Virtual Machine (JVM)
 URL:          http://www.kaffe.org/
 Vendor:       The Kaffe Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.1.3
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.kaffe.org/pub/kaffe/v1.1.x-development/kaffe-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.kaffe.org/pub/kaffe/v1.1.x-development/kaffe-%{version}.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libiconv, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libiconv, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     Kaffe is a clean room implementation of the Java Virtual Machine
     (JVM), plus the associated class libraries needed to provide a Java
     Runtime Environment (JRE).
+
+%track
+    prog kaffe = {
+        version   = 1.1.3
+        url       = ftp://ftp.kaffe.org/pub/kaffe/v1.1.x-development/
+        regex     = kaffe-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

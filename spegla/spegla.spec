@@ -29,11 +29,12 @@ Summary:      FTP Mirroring Tool
 URL:          ftp://subzero.campus.luth.se/pub/spegla/
 Vendor:       Jens A Nilsson
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      1.1p4
-Release:      20031103
+Release:      20040203
 
 #   package options
 %option       with_ipv6  no
@@ -49,13 +50,20 @@ Patch1:       http://www.imasy.or.jp/~ume/ipv6/spegla-1.1p4-ipv6-20020129.diff.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Spegla is fast mirroring tool for the File Transfer Protocol (FTP).
+
+%track
+    prog spegla = {
+        version   = 1.1p4
+        url       = ftp://subzero.campus.luth.se/pub/spegla/
+        regex     = spegla-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

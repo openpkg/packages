@@ -29,11 +29,12 @@ Summary:      Network Mapping Tool
 URL:          http://www.insecure.org/nmap/
 Vendor:       Fyodor
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Network
 License:      GPL
 Version:      3.50
-Release:      20040121
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz
@@ -42,8 +43,8 @@ Patch0:       nmap.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make, gcc, flex, bison, getopt, openssl
-PreReq:       OpenPKG, openpkg >= 20030909, getopt
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, flex, bison, getopt, openssl
+PreReq:       OpenPKG, openpkg >= 20040130, getopt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,6 +58,13 @@ AutoReqProv:  no
     Most UNIX and Windows platforms are supported in both GUI and
     command-line modes. Several popular handheld devices are also
     supported, including the Sharp Zaurus and the iPAQ.
+
+%track
+    prog nmap = {
+        version   = 3.50
+        url       = http://www.insecure.org/nmap/dist/
+        regex     = nmap-(\d+\.\d+)\.tgz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Text File Pager
 URL:          http://www.greenwoodsoftware.com/less/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Text
 License:      GPL
 Version:      381
-Release:      20040109
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
@@ -44,8 +45,8 @@ Patch0:       less.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,6 +62,13 @@ AutoReqProv:  no
     by a decimal number, called N in the descriptions below. The number is
     used by some commands, as indicated.  This package also provides more(1),
     because less(1) is backward compatible to more(1).
+
+%track
+    prog less = {
+        version   = 381
+        url       = http://www.greenwoodsoftware.com/less/download.html
+        regex     = less-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

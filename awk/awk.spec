@@ -29,11 +29,12 @@ Summary:      The One True Awk
 URL:          http://cm.bell-labs.com/who/bwk/
 Vendor:       Brian Kernighan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      BSD
 Version:      20030731
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://cm.bell-labs.com/who/bwk/awk.tar.gz
@@ -42,14 +43,23 @@ Patch0:       awk.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, bison
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Awk is the one true implementation of the AWK programming language
     from Brian Kernighan.
+
+%track
+    prog awk = {
+        disabled
+        comment   = "rse: non-versioned vendor distribution tarball"
+        version   = 20030731
+        url       = http://cm.bell-labs.com/who/bwk/
+        regex     = awk\.tar\.gz
+    }
 
 %prep
     %setup -q -c

@@ -29,11 +29,12 @@ Summary:      Media Player User Interface
 URL:          http://www.xinehq.de/
 Vendor:       Guenter Bartsch et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      0.9.23
-Release:      20031228
+Release:      20040203
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-ui-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       xine-ui.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc, sed
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, sed
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  xine-lib, libiconv, gettext, ncurses, curl, png
 PreReq:       xine-lib, libiconv, gettext, ncurses, curl, png
 AutoReq:      no
@@ -56,6 +57,13 @@ AutoReqProv:  no
     multimedia streamed over the Internet. It interprets many of the
     most common multimedia formats available and some of the most
     uncommon formats, too.
+
+%track
+    prog xine-ui = {
+        version   = 0.9.23
+        url       = http://prdownloads.sourceforge.net/xine/
+        regex     = xine-ui-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

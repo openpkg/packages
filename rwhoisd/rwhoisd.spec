@@ -29,11 +29,12 @@ Summary:      Referral WHOIS Daemon
 URL:          http://www.rwhois.net/
 Vendor:       Verisign GRS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.5.7.4
-Release:      20040108
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.rwhois.net/ftp/rwhoisd-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       rwhoisd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     uses the inherently hierarchical nature of these network objects
     (domain names, Internet Protocol (IP) networks, email addresses) to
     more accurately discover the requested information.
+
+%track
+    prog rwhoisd = {
+        version   = 1.5.7.4
+        url       = http://www.rwhois.net/ftp/
+        regex     = rwhoisd-(\d+\.\d+\.\d+(\.\d+)*)\.tar\.gz
+    }
 
 %prep
     %setup -q

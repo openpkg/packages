@@ -29,11 +29,12 @@ Summary:      Z-Shell
 URL:          http://www.zsh.org/
 Vendor:       Paul Falstad
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Shell
 License:      BSD-style
 Version:      4.0.9
-Release:      20031220
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.zsh.org/pub/zsh/zsh-%{version}.tar.bz2
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.zsh.org/pub/zsh/zsh-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020416
-PreReq:       OpenPKG, openpkg >= 20020416
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     powerful scripting language. Many of the useful features of bash,
     ksh, and tcsh were incorporated into zsh; many original features
     were added.
+
+%track
+    prog zsh = {
+        version   = 4.0.9
+        url       = ftp://ftp.zsh.org/pub/
+        regex     = zsh-(\d+\.[02468]\.\d+)\.tar\.bz2
+    }
 
 %prep
     %setup -q

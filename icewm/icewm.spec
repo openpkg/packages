@@ -29,11 +29,12 @@ Summary:      ICE Window Manager
 URL:          http://www.icewm.org/
 Vendor:       M. Macek & M. Hasselmann
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.2.13
-Release:      20030930
+Release:      20040203
 
 #   package options
 %option       with_iconv   no
@@ -47,8 +48,8 @@ Patch0:       icewm.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, imlib, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030909, X11, imlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, imlib, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11, imlib
 %if "%{with_iconv}" == "yes"
 BuildPreReq:  libiconv
 PreReq:       libiconv
@@ -59,6 +60,13 @@ AutoReqProv:  no
 %description
     IceWM is a window manager for the X11 Window System. The goal of
     IceWM is speed, simplicity, and not getting in the user's way.
+
+%track
+    prog icewm = {
+        version   = 1.2.13
+        url       = http://ftp1.sourceforge.net/icewm/
+        regex     = icewm-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

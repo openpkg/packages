@@ -29,11 +29,12 @@ Summary:      Recursive text replacement utility
 URL:          http://www.laffeycomputer.com/rpl.html
 Vendor:       Francois Pinard
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      copyrighted freeware
 Version:      1.4.0
-Release:      20020726
+Release:      20040203
 
 #   list of sources
 Source0:      http://downloads.laffeycomputer.com/current_builds/rpl-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://downloads.laffeycomputer.com/current_builds/rpl-%{version}.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     rpl is a text replacement utility. It will replace strings with new
     strings in multiple text files. It can work recursively over directories
     and supports limiting the search to specific file suffixes.
+
+%track
+    prog rpl = {
+        version   = 1.4.0
+        url       = http://downloads.laffeycomputer.com/current_builds/
+        regex     = rpl-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

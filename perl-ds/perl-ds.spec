@@ -36,11 +36,12 @@ Summary:      Perl Modules for use with data structures
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
@@ -52,8 +53,8 @@ Source4:      http://www.cpan.org/modules/by-module/Tie/Tie-IxHash-%{V_tie_ixhas
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,6 +65,33 @@ AutoReqProv:  no
     - IO::String (%{V_io_string})
     - IO::stringy (%{V_io_stringy})
     - Tie::IxHash (%{V_tie_ixhash})
+
+%track
+    prog perl-ds:Bit-Vector = {
+        version   = 6.3
+        url       = http://www.cpan.org/modules/by-module/Bit/
+        regex     = Bit-Vector-(__VER__)\.tar\.gz
+    }
+    prog perl-ds:IO-String = {
+        version   = 1.04
+        url       = http://www.cpan.org/modules/by-module/IO/
+        regex     = IO-String-(__VER__)\.tar\.gz
+    }
+    prog perl-ds:IO-stringy = {
+        version   = 2.109
+        url       = http://www.cpan.org/modules/by-module/IO/
+        regex     = IO-stringy-(__VER__)\.tar\.gz
+    }
+    prog perl-ds:Set-Scalar = {
+        version   = 1.18
+        url       = http://www.cpan.org/modules/by-module/Set/
+        regex     = Set-Scalar-(__VER__)\.tar\.gz
+    }
+    prog perl-ds:Tie-IxHash = {
+        version   = 1.21
+        url       = http://www.cpan.org/modules/by-module/Tie/
+        regex     = Tie-IxHash-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

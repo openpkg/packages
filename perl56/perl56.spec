@@ -29,11 +29,12 @@ Summary:      Practical Extraction and Reporting Language (5.6)
 URL:          http://www.perl.com/
 Vendor:       The Perl Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
 Version:      5.6.2
-Release:      20031121
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       perl56.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc
-PreReq:       OpenPKG, openpkg >= 20030708, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, gcc
 AutoReq:      no
 AutoReqProv:  no
 Provides:     perl = %{version}-%{release}
@@ -56,6 +57,13 @@ Conflicts:    perl < %{version}, perl > %{version}
     from Larry Wall and his community.
 
     THIS IS THE ALREADY OBSOLETE VERSION 5.6! USE IT ON YOUR OWN RISK!
+
+%track
+    prog perl56 = {
+        version   = 5.6.2
+        url       = ftp://ftp.cpan.org/pub/CPAN/src/
+        regex     = perl-(5\.6\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n perl-%{version}

@@ -29,11 +29,12 @@ Summary:      Graphical Internet Communication Frontend
 URL:          http://www.mozilla.org/
 Vendor:       The Mozilla Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.6
-Release:      20040116
+Release:      20040203
 
 #   package options
 %option       with_optimize   yes
@@ -50,8 +51,8 @@ Patch0:       mozilla.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20030717, xsel
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20040130, xsel
 BuildPreReq:  X11, glib, gtk, orbit, libiconv, infozip, openssl, freetype
 PreReq:       X11, glib, gtk, orbit, libiconv, infozip, openssl, freetype
 AutoReq:      no
@@ -62,6 +63,15 @@ AutoReqProv:  no
     frontend derived from the popular Netscape Communicator. It provides
     Web, Mail, News and Chat client services and is designed for
     standards compliance, performance and portability.
+
+%track
+    prog mozilla = {
+        version   = 1.6
+        url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/
+        regex     = mozilla(1\.\d+(\.\d+)*)\b
+        url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla__NEWVER__/src/
+        regex     = mozilla-source-(__VER__)\.tar\.bz2
+    }
 
 %prep
     #   display a warning that this package is a beast

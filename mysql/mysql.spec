@@ -35,11 +35,12 @@ Summary:      Fast Relational Database Management System
 URL:          http://www.mysql.com/
 Vendor:       MySQL AB
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040121
+Release:      20040203
 
 #   package options
 %option       with_bdb       yes
@@ -55,8 +56,8 @@ Patch0:       mysql.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20030909, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -69,6 +70,13 @@ AutoReqProv:  no
     and ease of use. MySQL was originally developed because of the need for
     a SQL server that could handle very big databases with magnitude higher
     speed than what any database vendor could offer.
+
+%track
+    prog mysql = {
+        version   = 4.0.17
+        url       = http://www.mysql.com/downloads/mysql-4.0.html
+        regex     = mysql-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

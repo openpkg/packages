@@ -29,11 +29,12 @@ Summary:      X11 FreeType Library
 URL:          http://fontconfig.org/
 Vendor:       Freedesktop Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.1.2
-Release:      20040127
+Release:      20040203
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/xft-%{version}.tar.gz
@@ -41,9 +42,9 @@ Source0:      http://freedesktop.org/software/fontconfig/releases/xft-%{version}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, fontconfig >= 2.2.90
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, fontconfig >= 2.2.90
 BuildPreReq:  freetype >= 2.1.7, pkgconfig, xrender
-PreReq:       OpenPKG, openpkg >= 20030103, X11, fontconfig >= 2.2.90
+PreReq:       OpenPKG, openpkg >= 20040130, X11, fontconfig >= 2.2.90
 PreReq:       freetype >= 2.1.7, pkgconfig, xrender
 AutoReq:      no
 AutoReqProv:  no
@@ -52,6 +53,13 @@ AutoReqProv:  no
     Xft is an X-Windows library that that connects X applications with
     the FreeType font rasterization library. Xft uses fontconfig to
     locate fonts.
+
+%track
+    prog xft = {
+        version   = 2.1.2
+        url       = http://freedesktop.org/software/fontconfig/releases/
+        regex     = xft-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Personal HomePage (PHP)
 URL:          http://www.php.net/
 Vendor:       The PHP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      3.0.18
-Release:      20040121
+Release:      20040203
 
 #   package options
 %option       with_mysql         no
@@ -61,8 +62,8 @@ Patch0:       http://static.php.net/www.php.net/distributions/mime.c.diff-3.0.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030708, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, MTA
 BuildPreReq:  gdbm
 PreReq:       gdbm
 %if "%{with_mysql}" == "yes"
@@ -104,6 +105,13 @@ AutoReqProv:  no
 
     THIS IS THE ALREADY DEPRECATED VERSION 3.x OF PHP.
     USE IT IN A PRODUCTION ENVIRONMENT ON YOUR OWN RISK ONLY.
+
+%track
+    prog php3 = {
+        version   = 3.0.18
+        url       = http://www.php.net/releases.php
+        regex     = php-(3.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n php-%{version}

@@ -29,11 +29,12 @@ Summary:      Source Code Documentation Extraction Tool
 URL:          http://www.stack.nl/~dimitri/doxygen/
 Vendor:       Dimitri van Heesch
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.3.5
-Release:      20031121
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%{version}.src.tar.gz
@@ -41,13 +42,20 @@ Source0:      ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%{version}.src.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make, flex, bison, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Doxygen is a documentation system for C, C++, Java, and IDL.
+
+%track
+    prog doxygen = {
+        version   = 1.3.5
+        url       = ftp://ftp.stack.nl/pub/users/dimitri/
+        regex     = doxygen-(\d+\.\d+(\.\d+)?)\.src\.tar\.gz
+    }
 
 %prep
     %setup -q

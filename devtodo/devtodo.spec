@@ -29,11 +29,12 @@ Summary:      ToDo List Manager
 URL:          http://swapoff.org/DevTodo
 Vendor:       Alec Thomas
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      0.1.17
-Release:      20040201
+Release:      20040203
 
 #   list of sources
 Source0:      http://swapoff.org/files/devtodo/devtodo-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       devtodo.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  ncurses, readline
 PreReq:       ncurses, readline
 AutoReq:      no
@@ -53,6 +54,13 @@ AutoReqProv:  no
 %description
     Developer Todo is a program to display and manage a hierarchical
     list of outstanding work, or just reminders.
+
+%track
+    prog devtodo = {
+        version   = 0.1.17
+        url       = http://swapoff.org/DevTodo
+        regex     = devtodo-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

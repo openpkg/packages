@@ -29,11 +29,12 @@ Summary:      GNU Arbitrary Precision Arithmetic Library
 URL:          http://www.gnu.org/software/gmp/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      4.1.2
-Release:      20021231
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc, m4, binutils
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, m4, binutils
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     carefully optimized assembly code for the most common inner loops
     for a lot of CPUs, and by a general emphasis on speed (instead of
     simplicity or elegance).
+
+%track
+    prog gmp = {
+        version   = 4.1.2
+        url       = ftp://ftp.gnu.org/gnu/gmp/
+        regex     = gmp-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

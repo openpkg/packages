@@ -29,11 +29,12 @@ Summary:      PowerDNS high performance authoritative-only name server
 URL:          http://www.powerdns.com/products/powerdns/
 Vendor:       PowerDNS.COM BV
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      2.9.15
-Release:      20040119
+Release:      20040203
 
 #   package options
 %option       with_fsl   yes
@@ -51,8 +52,8 @@ Patch0:       powerdns.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
@@ -82,6 +83,13 @@ Conflicts:    bind, bind8
     database (no traditional reloading is needed). Lastly, a
     Backend Developers Kit exists to negotiate between
     PowerDNS and your data or logic.
+
+%track
+    prog powerdns = {
+        version   = 2.9.15
+        url       = http://downloads.powerdns.com/releases/
+        regex     = pdns-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n pdns-%{version}

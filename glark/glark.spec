@@ -29,11 +29,12 @@ Summary:      Grep-Like File Searcher
 URL:          http://www.glark.org/
 Vendor:       Jeff Pace
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.6.5
-Release:      20030822
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/glark/glark-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/glark/glark-%{version}.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, ruby
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, ruby
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
      the matches, displays context (preceding and succeeding lines),
      does case-insensitive matches, and automatic exclusion of non-text
      files. It supports most options from the GNU version of grep.
+
+%track
+    prog glark = {
+        version   = 1.6.5
+        url       = http://prdownloads.sourceforge.net/glark/
+        regex     = glark-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

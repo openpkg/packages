@@ -33,11 +33,12 @@ Summary:      Backtracking Berkeley Yacc
 URL:          http://www.siber.com/btyacc/
 Vendor:       BSD
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      BSD
 Version:      %{V_here}
-Release:      20031031
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.siber.com/btyacc/btyacc-%{V_real}.tar.gz
@@ -45,8 +46,8 @@ Source0:      http://www.siber.com/btyacc/btyacc-%{V_real}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     This is original Berkeley Yacc modified by Chris Dodd and then
     further enhanced by Vadim Maslov of Siber Systems to support
     backtracking in order to better fit production environment.
+
+%track
+    prog btyacc = {
+        version   = 3-0
+        url       = http://www.siber.com/btyacc/
+        regex     = btyacc-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c

@@ -29,11 +29,12 @@ Summary:      Mailing List Server
 URL:          http://www.ossp.org/pkg/tool/petidomo/
 Vendor:       Peter Simons
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      4.0b1
-Release:      20040131
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +49,8 @@ Patch0:       petidomo.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, bison, flex
-PreReq:       OpenPKG, openpkg >= 20030718, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex
+PreReq:       OpenPKG, openpkg >= 20040130, MTA
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -62,6 +63,13 @@ AutoReqProv:  no
     package Majordomo. It handles both list un-/subscription and the
     address expansion of list postings. The actual delivery of postings
     is performed by an MTA like Sendmail.
+
+%track
+    prog petidomo = {
+        version   = 4.0b1
+        url       = ftp://ftp.ossp.org/pkg/tool/petidomo/
+        regex     = petidomo-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

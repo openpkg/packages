@@ -29,11 +29,12 @@ Summary:      Graphical User Interface for APT/RPM
 URL:          http://www.nongnu.org/synaptic/
 Vendor:       Alfredo K. Kojima et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      0.47
-Release:      20040104
+Release:      20040203
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/synaptic/synaptic.pkg/%{version}/synaptic-%{version}.tar.gz
@@ -42,14 +43,22 @@ Patch0:       synaptic.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gtk, libglade, apt, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103, X11, gtk, libglade, apt
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gtk, libglade, apt, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11, gtk, libglade, apt
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Synaptic (formerly Raptor) is a Graphical User Interface (GUI)
     for the RPM version of APT.
+
+%track
+    prog synaptic = {
+        comment   = "rse. savannah.nongnu.org partly down"
+        version   = 0.47
+        url       = http://savannah.nongnu.org/files/?group=synaptic
+        regex     = synaptic-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

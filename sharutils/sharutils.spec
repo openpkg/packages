@@ -29,11 +29,12 @@ Summary:      GNU Shell Archive Utilities
 URL:          http://www.gnu.org/software/sharutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      4.2.1
-Release:      20020206
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,13 @@ AutoReqProv:  no
     text. The archive bodies are then unpacked by a copy of the shell.
     unshar may also process files containing concatenated shell
     archives.
+
+%track
+    prog sharutils = {
+        version   = 4.2.1
+        url       = ftp://ftp.gnu.org/gnu/sharutils/
+        regex     = sharutils-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Access Control and Logging Facility for CVS Repositories
 URL:          http://www.ossp.org/pkg/tool/shiela/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      1.0.4
-Release:      20040116
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz
@@ -42,14 +43,21 @@ Patch0:       shiela.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl, cvs, diffutils, xdelta, sharutils, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl, cvs, diffutils, xdelta, sharutils, MTA
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Shiela is a sophisticated access control and logging facility for
     Concurrent Versions System (CVS) repositories.
+
+%track
+    prog shiela = {
+        version   = 1.0.4
+        url       = ftp://ftp.ossp.org/pkg/tool/shiela/
+        regex     = shiela-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

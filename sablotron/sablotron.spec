@@ -29,11 +29,12 @@ Summary:      XSLT, DOM and XPath processor
 URL:          http://www.gingerall.com/charlie/ga/xml/p_sab.xml
 Vendor:       Ginger Alliance
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        SGML
 License:      MPL 1.1
 Version:      1.0.1
-Release:      20031217
+Release:      20040203
 
 #   list of sources
 Source0:      http://download-2.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://download-2.gingerall.cz/download/sablot/Sablot-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc, make, perl, perl-xml
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, perl, perl-xml
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  expat
 PreReq:       expat
 AutoReq:      no
@@ -57,6 +58,13 @@ AutoReqProv:  no
     processor conforming to the W3C specification, which is available for
     public and can be used as a base for multi-platform XML applications.
     Sablotron is written in C++ and we try to keep it as portable as possible.
+
+%track
+    prog sablotron = {
+        version   = 1.0.1
+        url       = http://www.gingerall.com/charlie/ga/xml/d_sab.xml
+        regex     = Sablot-(\d+\.\d+(\.\d+)*)\.tar\.gz
+    }
 
 %prep
     %setup -q -n Sablot-%{version}

@@ -33,11 +33,12 @@ Summary:      Any to Postscript Conversion Tool
 URL:          http://www.inf.enst.fr/~demaille/a2ps/
 Vendor:       Akim Demaille
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20020609
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.enst.fr/pub/unix/a2ps/a2ps-%{V_major}%{V_minor}.tar.gz
@@ -45,8 +46,8 @@ Source0:      ftp://ftp.enst.fr/pub/unix/a2ps/a2ps-%{V_major}%{V_minor}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, psutils, flex, bison
-PreReq:       OpenPKG, openpkg >= 20020206, psutils
+BuildPreReq:  OpenPKG, openpkg >= 20040130, psutils, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, psutils
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     expected features from this kind of programs. But today, it is also
     able to deal with other file types (PostScript, Texinfo, compressed,
     whatever...) provided you have the necessary tools.
+
+%track
+    prog a2ps = {
+        version   = 4.13b
+        url       = ftp://ftp.enst.fr/pub/unix/a2ps/
+        regex     = a2ps-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n a2ps-%{V_major}

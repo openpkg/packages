@@ -29,11 +29,12 @@ Summary:      Microsoft Office Viewer for WINE
 URL:          http://www.microsoft.com/
 Vendor:       Microsoft
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        XWindow
 License:      Freeware
 Version:      20030814
-Release:      20031128
+Release:      20040203
 
 #   list of sources
 Source0:      http://download.microsoft.com/download/excel2000/Xlviewer/2000/WIN98/EN-US/xlViewer.exe
@@ -44,8 +45,8 @@ Source3:      wine-msov.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103, X11, wine
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, X11, wine
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,15 @@ AutoReqProv:  no
     http://office.microsoft.com/downloads/2000/wd97vwr32.aspx
     http://office.microsoft.com/downloads/2000/xlviewer.aspx
     http://office.microsoft.com/downloads/2000/ppview97.aspx
+
+%track
+    prog wine-msov = {
+        disabled
+        comment   = "there are non-versioned distribution files only"
+        version   = 0
+        url       = http://www.microsoft.com/
+        regex     = -
+    }
 
 %prep
     %setup -q -c -T

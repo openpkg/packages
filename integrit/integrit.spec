@@ -33,11 +33,12 @@ Summary:      Filesystem Integrity Scanner
 URL:          http://integrit.sourceforge.net/
 Vendor:       Ed L Cashin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031031
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/integrit/integrit-%{version}.tar.gz
@@ -47,8 +48,8 @@ Patch0:       integrit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, texinfo, gcc
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20040130, texinfo, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -70,6 +71,13 @@ AutoReqProv:  no
     break in, you know exactly which files have been modified, added, or
     removed. integrit is a robust, stable piece of software designed for
     professional use.
+
+%track
+    prog integrit = {
+        version   = 3.02.00
+        url       = http://prdownloads.sourceforge.net/integrit/
+        regex     = integrit-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n integrit-%{V_major}

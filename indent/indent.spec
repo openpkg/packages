@@ -29,11 +29,12 @@ Summary:      C/C++ Source Code Re-Formatting
 URL:          http://www.gnu.org/software/indent/indent.html
 Vendor:       UCB, FSF et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      2.2.9
-Release:      20040201
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       indent.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  gettext, libiconv
 PreReq:       gettext, libiconv
 AutoReq:      no
@@ -54,6 +55,13 @@ AutoReqProv:  no
     from one style of writing C to another. It understands a substantial
     amount about the syntax of C, but it also attempts to cope with
     incomplete and misformed syntax.
+
+%track
+    prog indent = {
+        version   = 2.2.9
+        url       = ftp://ftp.gnu.org/gnu/indent/
+        regex     = indent-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

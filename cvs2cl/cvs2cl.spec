@@ -29,11 +29,12 @@ Summary:      CVS log to GNU ChangeLog conversion utility
 URL:          http://www.red-bean.com/cvs2cl/
 Vendor:       Karl Fogel
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      2.44
-Release:      20030114
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.red-bean.com/cvs2cl/cvs2cl.pl
@@ -41,8 +42,8 @@ Source0:      http://www.red-bean.com/cvs2cl/cvs2cl.pl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl
-PreReq:       OpenPKG, openpkg >= 20030103, perl, cvs
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl, cvs
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,15 @@ AutoReqProv:  no
     cvs2cl is a Perl script that does what you think it does: it produces a
     GNU-style ChangeLog for CVS- controlled sources, by running "cvs log" and
     parsing the output. Duplicate log messages get unified in the Right Way.
+
+%track
+    prog cvs2cl = {
+        disabled
+        comment   = "rse: author does not provide versioned distribution file"
+        version   = 2.44
+        url       = http://www.red-bean.com/cvs2cl/
+        regex     = cvs2cl\.pl
+    }
 
 %prep
     %setup -q -c -T

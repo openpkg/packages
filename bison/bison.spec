@@ -33,11 +33,12 @@ Summary:      Yacc-compatible LALR(1) Parser Generator
 URL:          http://www.gnu.org/software/bison/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Language
 License:      GPL
 Version:      %{V_release}
-Release:      20030723
+Release:      20040203
 
 #   package options
 %option       with_beta  yes
@@ -50,8 +51,8 @@ Patch0:       bison.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, m4
-PreReq:       OpenPKG, openpkg >= 20030103, m4
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, m4
+PreReq:       OpenPKG, openpkg >= 20040130, m4
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,6 +65,18 @@ AutoReqProv:  no
     with yacc: all properly-written yacc grammars ought to work with bison
     with no change. Anyone familiar with yacc should be able to use bison with
     little trouble.
+
+%track
+    prog bison:release = {
+        version   = 1.35
+        url       = ftp://ftp.gnu.org/gnu/bison/
+        regex     = bison-(1\.3\d+)\.tar\.gz
+    }
+    prog bison:beta = {
+        version   = 1.875
+        url       = ftp://ftp.gnu.org/gnu/bison/
+        regex     = bison-(1\.[5-9]\d+)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c -n bison-%{V_release}

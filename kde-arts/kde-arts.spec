@@ -33,11 +33,12 @@ Summary:      K Desktop Environment (Analog Real-Time Synthesizer)
 URL:          http://www.kde.org/
 Vendor:       KDE Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_arts}
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/arts-%{V_arts}.tar.bz2
@@ -45,8 +46,8 @@ Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/arts-%{V_arts}.tar.b
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  X11, kde-qt, audiofile, pkgconfig
 PreReq:       X11, kde-qt, audiofile
 AutoReq:      no
@@ -59,6 +60,15 @@ AutoReqProv:  no
     of the Unix operating system.
 
     This part is the KDE Analog Real-Time Synthesizer.
+
+%track
+    prog kde-arts = {
+        version   = 1.1.4
+        url       = ftp://ftp.kde.org/pub/kde/stable/
+        regex     = (\d+\.\d+\.\d+)
+        url       = ftp://ftp.kde.org/pub/kde/stable/__NEWVER__/src/
+        regex     = arts-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q -n arts-%{V_arts}

@@ -29,11 +29,12 @@ Summary:      Practical Extraction and Reporting Language
 URL:          http://www.perl.com/
 Vendor:       The Perl Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Language
 License:      GPL/Artistic
 Version:      5.8.3
-Release:      20040131
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       perl.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc
-PreReq:       OpenPKG, openpkg >= 20030708, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, gcc
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     sophisticated and flexible (but this way also complex) programming
     language. This is the original implementation of the Perl 5 interpreter
     from Larry Wall and his community.
+
+%track
+    prog perl = {
+        version   = 5.8.3
+        url       = ftp://ftp.cpan.org/pub/CPAN/src/
+        regex     = perl-(5\.8\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

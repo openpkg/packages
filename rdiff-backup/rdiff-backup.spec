@@ -29,11 +29,12 @@ Summary:      Remote Incremental Backup
 URL:          http://rdiff-backup.stanford.edu/
 Vendor:       Ben Escoto
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.13.4
-Release:      20040201
+Release:      20040203
 
 #   list of sources
 Source0:      http://rdiff-backup.stanford.edu/rdiff-backup-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://rdiff-backup.stanford.edu/rdiff-backup-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230
-PreReq:       OpenPKG, openpkg >= 20021230, librsync, python
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, librsync, python
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,13 @@ AutoReqProv:  no
     in a bandwidth efficient manner over a pipe, like rsync. Thus you
     can use rdiff-backup and ssh to securely back a hard drive up to a
     remote location, and only the differences will be transmitted.
+
+%track
+    prog rdiff-backup = {
+        version   = 0.13.4
+        url       = http://rdiff-backup.stanford.edu/
+        regex     = rdiff-backup-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

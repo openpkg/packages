@@ -34,11 +34,12 @@ Summary:      Java 2 Platform, Enterprise Edition (J2EE)
 URL:          http://java.sun.com/j2ee/
 Vendor:       Sun Microsystems, Inc.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20031215
+Release:      20040203
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdkee-%{V_sunjava}-solsparc.sh
@@ -50,8 +51,8 @@ Source2:      rc.j2ee
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20031117, j2se
-PreReq:       OpenPKG, openpkg >= 20031117, j2se
+BuildPreReq:  OpenPKG, openpkg >= 20040130, j2se
+PreReq:       OpenPKG, openpkg >= 20040130, j2se
 AutoReq:      no
 AutoReqProv:  no
 

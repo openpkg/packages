@@ -29,11 +29,12 @@ Summary:      Standard ML of New Jersey (SML/NJ)
 URL:          http://www.smlnj.org/
 Vendor:       University of Chicago
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Languages
 License:      BSD-like
 Version:      110.44
-Release:      20040128
+Release:      20040203
 
 #   package options
 %option       with_x11  no
@@ -77,6 +78,13 @@ AutoReqProv:  no
     documentation. SML/NJ is the most popular implementation of the
     Standard Meta Language (SML). SML is a functional language from the
     ML family (like CAML).
+
+%track
+    prog smlnj = {
+        version   = 110.44
+        url       = http://smlnj.cs.uchicago.edu/dist/working/
+        regex     = (11\d\.\d+)
+    }
 
 %prep
     #   make container directory

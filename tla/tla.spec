@@ -29,11 +29,12 @@ Summary:      Tom Lord's Arch revision control system
 URL:          http://regexps.srparish.net/www/
 Vendor:       Tom Lord
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      1.1
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://regexps.srparish.net/src/tla/tla-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://regexps.srparish.net/src/tla/tla-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, diffutils, patch, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, diffutils, patch
+BuildPreReq:  OpenPKG, openpkg >= 20040130, diffutils, patch, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, diffutils, patch
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     make arch branches of your own from remote projects, even if you
     don't have write access to the revision control archives for those
     projects.
+
+%track
+    prog tla = {
+        version   = 1.1
+        url       = http://regexps.srparish.net/src/tla/
+        regex     = tla-(\d+\.\d+(\.\d+)*)\.tar\.gz
+    }
 
 %prep
     %setup -q

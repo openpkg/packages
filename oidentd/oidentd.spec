@@ -29,11 +29,12 @@ Summary:      RFC1413 Identification Daemon
 URL:          http://dev.ojnk.net/
 Vendor:       Ojnk Software Design
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      2.0.7
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/ojnk/oidentd-%{version}.tar.gz
@@ -44,8 +45,8 @@ Patch0:       oidentd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     for specifying Ident responses. Users can even be granted permission
     to specify their own ident responses. Responses can be specified
     according to host and port pairs.
+
+%track
+    prog oidentd = {
+        version   = 2.0.7
+        url       = http://prdownloads.sourceforge.net/sourceforge/ojnk/
+        regex     = oidentd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

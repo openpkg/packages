@@ -29,11 +29,12 @@ Summary:      DotGNU Portable.NET Library
 URL:          http://www.dotgnu.org/
 Vendor:       Southern Storm Software
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.6.2
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/pnetlib-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.southern-storm.com.au/download/pnetlib-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, treecc, pnet >= 0.6.2
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, treecc, pnet >= 0.6.2
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  pnet
 PreReq:       pnet
 AutoReq:      no
@@ -50,6 +51,13 @@ AutoReqProv:  no
 
 %description
     This is the DotGNU Portable.NET standard C# library.
+
+%track
+    prog pnetlib = {
+        version   = 0.6.2
+        url       = http://www.southern-storm.com.au/portable_net.html
+        regex     = pnetlib-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

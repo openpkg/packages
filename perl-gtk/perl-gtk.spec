@@ -36,11 +36,12 @@ Summary:      Perl Modules for use with the Gtk GUI
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
-Version:      20040130
-Release:      20040130
+Version:      20040203
+Release:      20040203
 
 #   package options
 %option       with_gtk1          yes
@@ -56,8 +57,8 @@ Source4:      http://osdn.dl.sourceforge.net/gtk2-perl/Gtk2-%{V_gtk2}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
 %if "%{with_gtk1}" == "yes"
 BuildPreReq:  gtk, perl-xml
 PreReq:       gtk, perl-xml
@@ -80,6 +81,33 @@ AutoReqProv:  no
     - Glib (%{V_glib}) [for GLib/Gtk+ 2.x]
     - Gtk2 (%{V_gtk2}) [for GLib/Gtk+ 2.x]
 %endif
+
+%track
+    prog perl-gtk:Gtk-Perl = {
+        version   = 0.7009
+        url       = http://www.cpan.org/modules/by-module/Gtk/
+        regex     = Gtk-Perl-(__VER__)\.tar\.gz
+    }
+    prog perl-gtk:Gtk2-Perl:ExtUtils-Depends = {
+        version   = 0.104
+        url       = http://prdownloads.sourceforge.net/gtk2-perl/
+        regex     = ExtUtils-Depends-(__VER__)\.tar\.gz
+    }
+    prog perl-gtk:Gtk2-Perl:ExtUtils-PkgConfig = {
+        version   = 1.02
+        url       = http://prdownloads.sourceforge.net/gtk2-perl/
+        regex     = ExtUtils-PkgConfig-(__VER__)\.tar\.gz
+    }
+    prog perl-gtk:Gtk2-Perl:Glib = {
+        version   = 1.033
+        url       = http://prdownloads.sourceforge.net/gtk2-perl/
+        regex     = Glib-(__VER__)\.tar\.gz
+    }
+    prog perl-gtk:Gtk2-Perl:Gtk = {
+        version   = 1.033
+        url       = http://prdownloads.sourceforge.net/gtk2-perl/
+        regex     = Gtk2-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

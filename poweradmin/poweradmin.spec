@@ -29,11 +29,12 @@ Summary:      Web-based front-end for the PowerDNS
 URL:          http://www.poweradmin.org/
 Vendor:       The PowerAdmin Team
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      QPL
 Version:      1.2.7
-Release:      20030815
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
@@ -43,8 +44,8 @@ Patch0:       poweradmin.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 PreReq:       apache, apache::with_mod_php = yes, apache::with_mod_php_mysql = yes
 PreReq:       php, php::with_pear = yes, php::with_mysql = yes
 AutoReq:      no
@@ -57,6 +58,13 @@ AutoReqProv:  no
     support than any other administration system currently existing. We
     aim to surpass the simplicity of webmin and keep the usability of
     phpMyAdmin.
+
+%track
+    prog poweradmin = {
+        version   = 1.2.7
+        url       = http://osdn.dl.sourceforge.net/poweradmin/
+        regex     = poweradmin-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

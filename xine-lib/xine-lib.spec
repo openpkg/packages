@@ -35,11 +35,12 @@ Summary:      Media Player Library
 URL:          http://www.xinehq.de/
 Vendor:       Guenter Bartsch et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031229
+Release:      20040203
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-lib-%{V_dist}.tar.gz
@@ -48,8 +49,8 @@ Patch0:       xine-lib.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, libiconv, sdl, vorbis-libs, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, X11, libiconv, sdl, vorbis-libs
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, libiconv, sdl, vorbis-libs, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11, libiconv, sdl, vorbis-libs
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,13 @@ AutoReqProv:  no
     multimedia streamed over the Internet. It interprets many of the
     most common multimedia formats available and some of the most
     uncommon formats, too.
+
+%track
+    prog xine-lib = {
+        version   = 1-rc3a
+        url       = http://prdownloads.sourceforge.net/xine/
+        regex     = xine-lib-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n xine-lib-%{V_dist}

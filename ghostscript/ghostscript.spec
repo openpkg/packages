@@ -38,11 +38,12 @@ Summary:      Ghostscript, Postscript and PDF Rendering Engine
 URL:          http://www.cs.wisc.edu/~ghost/
 Vendor:       Aladdin Enterprises
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20040103
+Release:      20040203
 
 #   package options
 %option       with_x11     yes
@@ -60,8 +61,8 @@ Patch0:       ghostscript.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -76,6 +77,30 @@ AutoReqProv:  no
     PostScript language capability built in. It also works with Portable
     Document Format files (PDF), providing the same set of functionality
     as with PostScript.
+
+%track
+    prog ghostscript = {
+        version   = 8.13
+        url       = ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/
+        regex     = gs(\d+)
+        url       = ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs__NEWVER__/
+        regex     = ghostscript-(__VER__)\.tar\.bz2
+    }
+    prog ghostscript:jpegsrc = {
+        version   = v6b
+        url       = ftp://ftp.uu.net/graphics/jpeg/
+        regex     = jpegsrc.(__VER__)\.tar\.gz
+    }
+    prog ghostscript:png = {
+        version   = 1.2.5
+        url       = http://prdownloads.sourceforge.net/libpng/
+        regex     = libpng-(\d+\.\d+\.\d+)\.tar\.gz
+    }
+    prog ghostscript:zlib = {
+        version   = 1.2.1
+        url       = http://www.gzip.org/zlib/
+        regex     = zlib-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

@@ -29,11 +29,12 @@ Summary:      Universally Unique Identifiers (UUID) Library
 URL:          http://e2fsprogs.sourceforge.net/
 Vendor:       Theodore Ts'o
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Text
 License:      LGPL
 Version:      1.34
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       libuuid.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, autoconf
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, autoconf
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     This is a library for generating DCE 1.1 compliant Universally
     Unique Identifiers (UUID). It is extracted from the Linux e2fsprogs
     package with which it is originally distributed.
+
+%track
+    prog libuuid = {
+        version   = 1.34
+        url       = http://prdownloads.sourceforge.net/e2fsprogs/
+        regex     = e2fsprogs-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n e2fsprogs-%{version}

@@ -37,11 +37,12 @@ Summary:      File and Directory Integrity Checker
 URL:          http://www.tripwire.org/
 Vendor:       Tripwire, Inc
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Security
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20030918
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -58,8 +59,8 @@ Patch0:       tripwire.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -70,6 +71,13 @@ AutoReqProv:  no
 %description
     Tripwire is a policy driven file system integrity checking tool that
     allows system administrators to verify the integrity of their data.
+
+%track
+    prog tripwire = {
+        version   = 2.3.1-2
+        url       = http://osdn.dl.sourceforge.net/sourceforge/tripwire/
+        regex     = tripwire-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n tripwire-%{V_vendor}

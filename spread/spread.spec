@@ -29,11 +29,12 @@ Summary:      Group Communication Toolkit
 URL:          http://www.spread.org/
 Vendor:       Spread Concepts LLC & CNDS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      BSD-style
 Version:      3.17.1
-Release:      20040126
+Release:      20040203
 
 #   package options
 %option       with_perl   no
@@ -45,8 +46,8 @@ Source1:      rc.spread
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, flex, bison, sed, perl
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, flex, bison, sed, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg >= 20040126
 PreReq:       perl, perl-openpkg >= 20040126

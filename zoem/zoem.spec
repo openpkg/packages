@@ -33,11 +33,12 @@ Summary:      TeX-style Macro Processor
 URL:          http://micans.org/zoem/
 Vendor:       Stijn van Dongen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://micans.org/zoem/src/zoem-%{V_major}-%{V_minor}.tar.gz
@@ -45,8 +46,8 @@ Source0:      http://micans.org/zoem/src/zoem-%{V_major}-%{V_minor}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,13 @@ AutoReqProv:  no
     has interfaces to modules making life easy - counters, references,
     arithmetic, multi-dimensional data storage, input/output operations,
     and regular expressions.
+
+%track
+    prog zoem = {
+        version   = 03-300
+        url       = http://micans.org/zoem/src/
+        regex     = zoem-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n zoem-%{V_major}-%{V_minor}

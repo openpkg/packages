@@ -29,11 +29,12 @@ Summary:      The Ruby Scripting Language
 URL:          http://www.ruby-lang.org/
 Vendor:       Yukihiro ``Matz'' Matsumoto
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL
 Version:      1.8.1
-Release:      20031225
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       ruby.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, readline, ncurses, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, readline, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, readline, ncurses, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, readline, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     object-oriented programming. It has many features to process text
     files and to do system management tasks (as in Perl). It is simple,
     straight-forward, extensible, and portable.
+
+%track
+    prog ruby = {
+        version   = 1.8.1
+        url       = ftp://ftp.ruby-lang.org/pub/ruby/
+        regex     = ruby-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Mail Transfer Agent
 URL:          http://www.sendmail.org/
 Vendor:       Eric Allman
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      8.12.11
-Release:      20040121
+Release:      20040203
 
 #   package options
 %option       with_fsl      yes
@@ -54,8 +55,8 @@ Patch0:       sendmail.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, m4, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030909, m4, make, perl, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20040130, m4, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, m4, make, perl, procmail
 BuildPreReq:  db >= 4.1.25
 PreReq:       db >= 4.1.25
 %if "%{with_fsl}" == "yes"
@@ -88,6 +89,13 @@ Conflicts:    exim, postfix, ssmtp
     contains features specific to the OpenPKG distribution including
     fsl(3) logging rather than syslog(3) and optional STARTTLS,
     SMTPAUTH, Milter and LDAP support.
+
+%track
+    prog sendmail = {
+        version   = 8.12.11
+        url       = ftp://ftp.sendmail.org/pub/sendmail/
+        regex     = sendmail.(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     #   unpack standard tarballs

@@ -29,11 +29,12 @@ Summary:      Apache Jakarta Tomcat Webserver Adapter
 URL:          http://jakarta.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.2.4
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version}/src/jakarta-tomcat-%{version}-src.tar.gz
@@ -42,14 +43,25 @@ Source1:      tomcat-adapter.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, JDK, apache, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20030909, JDK
+BuildPreReq:  OpenPKG, openpkg >= 20040130, JDK, apache, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20040130, JDK
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Apache Jakarta Tomcat Webserver Adapter %{version} is a glue code
     between the Apache webserver and Tomcat.
+
+%track
+    prog tomcat-adapter = {
+        disabled
+        version   = 3.2.4
+        comment   = "rse: upgrade needed (ANY HELP APPRECIATED!)"
+        url       = http://jakarta.apache.org/builds/jakarta-tomcat/release/
+        regex     = v((\d+\.)*\d+)/
+        url       = http://jakarta.apache.org/builds/jakarta-tomcat/release/v__NEWVER__/src/
+        regex     = jakarta-tomcat-(__VER__)-src\.tar\.gz
+    }
 
 %prep
     %setup -q -n jakarta-tomcat-%{version}-src

@@ -29,11 +29,12 @@ Summary:      Create Temporary File Name
 URL:          http://www.mktemp.org/
 Vendor:       Todd Miller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      BSD
 Version:      1.5
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.mktemp.org/pub/mktemp/mktemp-%{version}.tar.gz
@@ -41,14 +42,21 @@ Source0:      ftp://ftp.mktemp.org/pub/mktemp/mktemp-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Mktemp is a small program to allow safe temporary file creation from
     shell scripts.
+
+%track
+    prog mktemp = {
+        version   = 1.5
+        url       = ftp://ftp.mktemp.org/pub/mktemp/
+        regex     = mktemp-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

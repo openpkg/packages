@@ -29,11 +29,12 @@ Summary:      Common Unix Printing System
 URL:          http://www.cups.org/
 Vendor:       Easy Software Products
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Print
 License:      GPL/LGPL with exceptions
 Version:      1.1.20
-Release:      20040121
+Release:      20040203
 
 #   package options
 %option       with_ssl   no
@@ -47,8 +48,8 @@ Patch0:       cups.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib, jpeg, png, tiff
 PreReq:       zlib, jpeg, png, tiff
 %if "%{with_ssl}" == "yes"
@@ -66,6 +67,15 @@ AutoReqProv:  no
     CUPS provides the System V and Berkeley command-line interfaces and
     uses the Internet Printing Protocol (IPP) as the basis for managing
     print jobs and queues.
+
+%track
+    prog cups = {
+        version   = 1.1.20
+        url       = ftp://ftp.easysw.com/pub/cups/
+        regex     = ((\d+\.)+\d+)
+        url       = ftp://ftp.easysw.com/pub/cups/__NEWVER__/
+        regex     = cups-(__VER__)-source\.tar\.bz2
+    }
 
 %prep
     %setup -q

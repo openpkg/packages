@@ -33,11 +33,12 @@ Summary:      Open Motif Toolkit
 URL:          http://www.openmotif.org/
 Vendor:       The Open Group, et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        XWindow
 License:      Open Group Public License
 Version:      %{V_long}
-Release:      20031031
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.uk.linux.org/pub/linux/openmotif/%{V_short}/src/openMotif-%{V_long}.tar.gz
@@ -46,8 +47,8 @@ Patch0:       openmotif.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    lesstif
@@ -56,6 +57,15 @@ Conflicts:    lesstif
     Open Motif is a freely available source code distribution for a
     user interface component toolkit. Open Motif is built on top of the
     standard X Toolkit(Xt) and X11 libraries.
+
+%track
+    prog openmotif = {
+        version   = 2.2.2
+        url       = ftp://ftp.uk.linux.org/pub/linux/openmotif/
+        regex     = (\d+\.\d+)
+        url       = ftp://ftp.uk.linux.org/pub/linux/openmotif/__NEWVER__/src/
+        regex     = openMotif-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n openMotif-%{V_long}

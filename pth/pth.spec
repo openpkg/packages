@@ -29,11 +29,12 @@ Summary:      GNU Portable Threads
 URL:          http://www.gnu.org/software/pth/
 Vendor:       Ralf S. Engelschall
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        System
 License:      GPL
 Version:      2.0.0
-Release:      20030918
+Release:      20040203
 
 #   package options
 %option       with_optimize no
@@ -45,8 +46,8 @@ Source0:      ftp://ftp.gnu.org/gnu/pth/pth-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,6 +58,13 @@ AutoReqProv:  no
     applications. All threads run in the same address space of the
     application process, but each thread has its own individual program
     counter, run-time stack, signal mask and errno variable.
+
+%track
+    prog pth = {
+        version   = 2.0.0
+        url       = ftp://ftp.gnu.org/gnu/pth/
+        regex     = pth-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

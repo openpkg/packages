@@ -29,11 +29,12 @@ Summary:      Delta Compression of Octet Streams
 URL:          http://rproxy.samba.org/
 Vendor:       Martin Pool
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      LGPL
 Version:      0.9.5
-Release:      20030115
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/rproxy/librsync-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/rproxy/librsync-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     does not require access to both of the files on the same machine,
     but rather only a short ``signature'' of the old file and the
     complete contents of the new file.
+
+%track
+    prog librsync = {
+        version   = 0.9.5
+        url       = http://prdownloads.sourceforge.net/rproxy/
+        regex     = librsync-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

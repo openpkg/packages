@@ -29,11 +29,12 @@ Summary:      Software Configuration Management System
 URL:          http://aegis.sourceforge.net/
 Vendor:       Peter Miller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      4.16
-Release:      20040115
+Release:      20040203
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, bison, groff
-PreReq:       OpenPKG, openpkg >= 20021230, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, bison, groff
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  zlib, gettext, libiconv
 PreReq:       zlib, gettext, libiconv
 AutoReq:      no
@@ -54,6 +55,13 @@ AutoReqProv:  no
     changes to a program independently, and Aegis coordinates integrating
     these changes back into the master source of the program, with as little
     disruption as possible.
+
+%track
+    prog aegis = {
+        version   = 4.16
+        url       = http://aegis.sourceforge.net/download.html
+        regex     = aegis-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

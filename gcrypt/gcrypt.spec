@@ -29,11 +29,12 @@ Summary:      Cryptography Library
 URL:          ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/
 Vendor:       Werner Koch et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      1.1.91
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/libgcrypt-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/libgcrypt-%{version}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gpg-error, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, gpg-error
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gpg-error, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, gpg-error
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     GCrypt is the split-out cryptography library from GnuPG.
+
+%track
+    prog gcrypt = {
+        version   = 1.1.91
+        url       = ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/
+        regex     = libgcrypt-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n libgcrypt-%{version}

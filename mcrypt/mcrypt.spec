@@ -29,11 +29,12 @@ Summary:      Cryptography Algorithm Utility
 URL:          http://mcrypt.sourceforge.net/
 Vendor:       Nikos Mavroyanopoulos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      2.6.4
-Release:      20030917
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libmcrypt, mhash
 PreReq:       libmcrypt, mhash
 AutoReq:      no
@@ -63,6 +64,13 @@ AutoReqProv:  no
     WAKE. Block algorithms are implemented in modes: CFB, CBC, CTR, ECB,
     OFB (8 bit and n bit, where n is the size of the algorithm's block
     length).
+
+%track
+    prog mcrypt = {
+        version   = 2.6.4
+        url       = http://prdownloads.sourceforge.net/mcrypt/
+        regex     = mcrypt-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

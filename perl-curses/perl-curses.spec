@@ -37,11 +37,12 @@ Summary:      Perl Modules for use with Curses
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
@@ -55,8 +56,8 @@ Patch0:       perl-curses.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, perl-openpkg >= 20040126, ncurses, cdk >= 4.9.11.20031210, perl-term
-PreReq:       OpenPKG, openpkg >= 20030909, perl, perl-openpkg >= 20040126, ncurses, cdk >= 4.9.11.20031210, perl-term
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, ncurses, cdk >= 4.9.11.20031210, perl-term
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, ncurses, cdk >= 4.9.11.20031210, perl-term
 AutoReq:      no
 AutoReqProv:  no
 
@@ -69,6 +70,38 @@ AutoReqProv:  no
     - Curses::Widgets (%{V_curses_widgets})
     - Curses::Forms (%{V_curses_forms})
     - Cdk (%{V_cdk_perl})
+
+%track
+    prog perl-curses:cdk-perl = {
+        version   = 20031210
+        url       = ftp://invisible-island.net/cdk/
+        regex     = cdk-perl-(__VER__)\.tgz
+    }
+    prog perl-curses:Curses = {
+        version   = 1.06
+        url       = http://www.cpan.org/modules/by-module/Curses/
+        regex     = Curses-(__VER__)\.tar\.gz
+    }
+    prog perl-curses:Curses-UI = {
+        version   = 0.85
+        url       = http://www.cpan.org/modules/by-module/Curses/
+        regex     = Curses-UI-(__VER__)\.tar\.gz
+    }
+    prog perl-curses:Curses-UI-DelimitedTextViewer = {
+        version   = 0.10
+        url       = http://www.cpan.org/modules/by-module/Curses/
+        regex     = Curses-UI-DelimitedTextViewer-(__VER__)\.tar\.gz
+    }
+    prog perl-curses:CursesForms = {
+        version   = 1.997
+        url       = http://www.cpan.org/modules/by-module/Curses/
+        regex     = CursesForms-(__VER__)\.tar\.gz
+    }
+    prog perl-curses:CursesWidgets = {
+        version   = 1.997
+        url       = http://www.cpan.org/modules/by-module/Curses/
+        regex     = CursesWidgets-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

@@ -34,11 +34,12 @@ Summary:      World Wide Web Proxy Server
 URL:          http://www.squid-cache.org/
 Vendor:       The Squid Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20040116
+Release:      20040203
 
 #   package options
 %option       with_fsl   yes
@@ -53,8 +54,8 @@ Source2:      fsl.squid
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
@@ -71,6 +72,13 @@ AutoReqProv:  no
     caching of HTTP, FTP, and other URL's; proxying for SSL cache
     hierarchies; supporting ICP, HTCP, and CARP; supports Cache Digests
     transparent caching, etc.
+
+%track
+    prog squid = {
+        version   = 2.5.STABLE4
+        url       = http://www.squid-cache.org/Versions/v2/2.5/
+        regex     = squid-(2\.\d+\.STABLE\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n squid-%{V_maj}.%{V_min}.STABLE%{V_rev}

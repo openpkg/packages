@@ -29,7 +29,8 @@ Summary:      Almost Free Text
 URL:          http://www.maplefish.com/todd/aft.html
 Vendor:       Todd Coram
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      5.0931
@@ -41,8 +42,8 @@ Source0:      http://www.maplefish.com/todd/aft-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     producing all types of output (e.g. roll-your-own XML). All that needs to
     be done is to edit a rule file. You can even customize your own HTML rule
     files for specialized output.
+
+%track
+    prog aft = {
+        version   = 5.0931
+        url       = http://www.maplefish.com/todd/aft.html
+        regex     = aft-(\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

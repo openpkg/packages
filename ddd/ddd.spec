@@ -29,11 +29,12 @@ Summary:      GNU Data Display Debugger
 URL:          http://www.gnu.org/software/ddd/
 Vendor:       Dorothea Lütkehaus, Andreas Zeller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      3.3.8
-Release:      20040109
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       ddd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, lesstif, xpm, readline, ncurses, gcc, flex
-PreReq:       OpenPKG, openpkg >= 20030103, X11, lesstif, xpm, readline, ncurses, xterm
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, lesstif, xpm, readline, ncurses, gcc, flex
+PreReq:       OpenPKG, openpkg >= 20040130, X11, lesstif, xpm, readline, ncurses, xterm
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     debugger. Besides 'usual' front-end features such as viewing source
     texts, DDD has become famous through its interactive graphical data
     display, where data structures are displayed as graphs.
+
+%track
+    prog ddd = {
+        version   = 3.3.8
+        url       = ftp://ftp.gnu.org/gnu/ddd/
+        regex     = ddd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

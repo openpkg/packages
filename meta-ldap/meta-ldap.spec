@@ -29,11 +29,12 @@ Summary:      OpenPKG Meta Package: LDAP
 URL:          -
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Meta
 License:      -
-Version:      20040105
-Release:      20040105
+Version:      20040203
+Release:      20040203
 
 #   package options
 %option       with_perl         yes
@@ -42,8 +43,8 @@ Release:      20040105
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 PreReq:       openldap
 PreReq:       ldapdiff
 PreReq:       ldapvi
@@ -64,6 +65,14 @@ AutoReqProv:  no
 
     It references the following packages:
     openldap, ldapdiff, ldapvi, cpu, perl-ldap*, gq*
+
+%track
+    prog meta-ldap = {
+        disabled
+        comment   = "this is a meta-package without any vendor sources"
+        url       = http://www.openpkg.org/
+        regex     = .*
+    }
 
 %prep
 

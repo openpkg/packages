@@ -35,11 +35,12 @@ Summary:      Syslog Daemon
 URL:          http://www.balabit.com/products/syslog_ng/
 Vendor:       Balázs Scheidler
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.balabit.com/downloads/syslog-ng/%{V_sl_major}/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz
@@ -50,8 +51,8 @@ Source3:      syslog-ng.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,6 +64,22 @@ AutoReqProv:  no
     expressions. The new configuration scheme is intuitive and powerful.
     Forwarding logs over TCP and remembering all forwarding hops makes
     it ideal for firewalled environments.
+
+%track
+    prog syslog-ng:libol = {
+        version   = 0.3.13
+        url       = http://www.balabit.com/downloads/libol/
+        regex     = (0\.\d+)
+        url       = http://www.balabit.com/downloads/libol/__NEWVER__/
+        regex     = libol-(__VER__)\.tar\.gz
+    }
+    prog syslog-ng:syslog-ng = {
+        version   = 1.6.2
+        url       = http://www.balabit.com/downloads/syslog-ng/
+        regex     = (1\.[6-8])
+        url       = http://www.balabit.com/downloads/syslog-ng/__NEWVER__/src/
+        regex     = syslog-ng-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

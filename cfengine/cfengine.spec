@@ -31,11 +31,12 @@ Summary:      Automated System Administration Tool
 URL:          http://www.cfengine.org/
 Vendor:       Oslo University College, Norway
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.1.1
-Release:      20040113
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +50,8 @@ Patch0:       cfengine.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, db, openssl, bison, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20030718, db, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, db, openssl, bison, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, db, openssl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -67,6 +68,13 @@ AutoReqProv:  no
     of common system administration tasks, and allows you to build on its
     strengths with your own scripts. You can also use it as a netwide
     front-end for `cron'.
+
+%track
+    prog cfengine = {
+        version   = 2.1.1
+        url       = ftp://ftp.iu.hio.no/pub/cfengine/
+        regex     = \bcfengine-(\d+.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

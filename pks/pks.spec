@@ -29,11 +29,12 @@ Summary:      OpenPGP Key Server
 URL:          http://pks.sourceforge.net/
 Vendor:       Marc Horowitz et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      0.9.6
-Release:      20030902
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -50,8 +51,8 @@ Source6:      pks-apache.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, MTA
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -62,6 +63,13 @@ AutoReqProv:  no
 %description
     PKS is an OpenPGP (RFC 2440) compliant Public Key server, originally
     developed by Marc Horowitz for http://pgp.mit.edu/.
+
+%track
+    prog pks = {
+        version   = 0.9.6
+        url       = http://prdownloads.sourceforge.net/pks/
+        regex     = pks-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

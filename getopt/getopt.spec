@@ -29,11 +29,12 @@ Summary:      OSSP's GNU getopt Library
 URL:          ftp://ftp.ossp.org/pkg/lib/getopt/
 Vendor:       FSF/OSSP
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        System
 License:      LGPL
 Version:      20030307
-Release:      20030731
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/getopt/getopt-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/getopt/getopt-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     This is the OSSP version of the GNU getopt library. The individual
     sources were collected together from the vendor packages GNU "gcc",
     GNU "glibc", "util-linux" and "man-pages".
+
+%track
+    prog getopt = {
+        version   = 20030307
+        url       = ftp://ftp.ossp.org/pkg/lib/getopt/
+        regex     = getopt-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

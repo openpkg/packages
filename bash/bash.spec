@@ -33,11 +33,12 @@ Summary:      Bourne-Again Shell
 URL:          http://cnswww.cns.cwru.edu/~chet/bash/bashtop.html
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_real}
-Release:      20031006
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_real}.tar.gz
@@ -54,8 +55,8 @@ Patch7:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_real}-patches/bash%{V_comp}-0
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030927
-PreReq:       OpenPKG, openpkg >= 20030927
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,6 +66,20 @@ AutoReqProv:  no
     also incorporates useful features from the Korn and C shells (ksh and csh).
     Bash is intended to be a conformant implementation of the IEEE POSIX Shell
     and Tools specification (IEEE Working Group 1003.2).
+
+%track
+    prog bash = {
+        version   = 2.05b
+        url       = ftp://ftp.cwru.edu/pub/bash/
+        regex     = bash-(__VER__)\.tar\.gz
+    }
+    prog bash:patches = {
+        version   = 205b-007
+        url       = ftp://ftp.cwru.edu/pub/bash/
+        regex     = (bash-\d+\.\d+[a-z]+-patches)
+        url       = ftp://ftp.cwru.edu/pub/bash/__NEWVER__/
+        regex     = bash(\S+-\d+)
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Binary Difference and Patching Tools
 URL:          http://www.daemonology.net/bsdiff/
 Vendor:       Colin Percival
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Utility
 License:      BSD Protection License
 Version:      4.1
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.daemonology.net/bsdiff/bsdiff-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       bsdiff.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103, bzip2
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, bzip2
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     change, bsdiff routinely produces binary patches 50-80% smaller than
     those produced by Xdelta, and 15% smaller than those produced by
     .RTPatch (a commercial patch tool).
+
+%track
+    prog bsdiff = {
+        version   = 4.1
+        url       = http://www.daemonology.net/bsdiff/
+        regex     = bsdiff-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Mail Folder Grep Tool
 URL:          http://grepmail.sourceforge.net/
 Vendor:       David Coppit
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      5.22
-Release:      20031216
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{version}.tar.gz
@@ -41,14 +42,21 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, perl, perl-mail >= 20030814, perl-sys >= 20031216
-PreReq:       OpenPKG, openpkg >= 20030717, perl, perl-mail >= 20030814, perl-sys >= 20031216
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-mail >= 20030814, perl-sys >= 20031216
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-mail >= 20030814, perl-sys >= 20031216
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Search for emails in a normal or compressed mailbox using a regular
     expression or date constraint.
+
+%track
+    prog grepmail = {
+        version   = 5.22
+        url       = http://prdownloads.sourceforge.net/grepmail/
+        regex     = grepmail-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

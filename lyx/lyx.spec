@@ -33,11 +33,12 @@ Summary:      Graphical frontend for LaTeX (nearly WYSIWYG)
 URL:          http://www.lyx.org/
 Vendor:       The LyX Team
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20030929
+Release:      20040203
 
 #   package options
 %option       with_xforms no
@@ -50,8 +51,8 @@ Patch0:       lyx.patch.xforms
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, tetex, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20030103, X11, tetex, tetex::with_x11 = yes
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, tetex, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20040130, X11, tetex, tetex::with_x11 = yes
 BuildPreReq:  gettext, libiconv
 PreReq:       gettext, libiconv
 %if "%{with_xforms}" == "yes"
@@ -70,6 +71,21 @@ AutoReqProv:  no
     an approach to writing based on the structure of your documents,
     not their appearance. LyX lets you concentrate on writing, leaving
     details of visual layout to the software.
+
+%track
+    prog lyx = {
+        version   = 1.3.3
+        url       = ftp://ftp.lyx.org/pub/lyx/stable/
+        regex     = lyx-(__VER__)\.tar\.gz
+    }
+    prog lyx:xforms = {
+        comment   = "rse: savannah.nongnu.org partly down"
+        version   = 1.0
+        url       = http://savannah.nongnu.org/download/xforms/stable.pkg/
+        regex     = (1\.\d+(\.\d+)?)
+        url       = http://savannah.nongnu.org/download/xforms/stable.pkg/__NEWVER__/
+        regex     = xforms-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

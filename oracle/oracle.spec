@@ -29,11 +29,12 @@ Summary:      Information Resource for ORACLE
 URL:          -
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Meta
 License:      PD
-Version:      20040127
-Release:      20040127
+Version:      20040203
+Release:      20040203
 
 #   package options
 %option       with_oracle_owner   none
@@ -48,14 +49,23 @@ Source0:      rc.oracle
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 Provides:     ORACLE
 
 %description
     This is the information resource package for ORACLE.
+
+%track
+    prog oracle = {
+        disabled
+        comment   = "just a meta package without external sources"
+        version   = 0
+        url       = http://www.example.com/
+        regex     = oracle.tar.gz
+    }
 
 %prep
 

@@ -29,11 +29,12 @@ Summary:      Chess Graphical User Interface
 URL:          http://www.tim-mann.org/xboard.html
 Vendor:       Tim Mann
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      4.2.7
-Release:      20031129
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/xboard/xboard-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/xboard/xboard-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030516, X11
-PreReq:       OpenPKG, openpkg >= 20030516, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  xaw3d
 PreReq:       xaw3d
 AutoReq:      no
@@ -56,6 +57,13 @@ AutoReqProv:  no
     including chess engines and chess servers. This version is
     patched to start GNU chess 5.XX (gnuchess not gnuchessx)
     when launched with no server options.
+
+%track
+    prog xboard = {
+        version   = 4.2.7
+        url       = ftp://ftp.gnu.org/gnu/xboard/
+        regex     = xboard-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

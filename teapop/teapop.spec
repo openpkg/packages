@@ -29,11 +29,12 @@ Summary:      Teapop POP3-Server
 URL:          http://www.toontown.org/teapop/
 Vendor:       ToonTown Consulting
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      0.3.8
-Release:      20031127
+Release:      20040203
 
 #   package options
 %option       with_fsl yes
@@ -46,8 +47,8 @@ Source2:      fsl.teapop
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.0.6
 PreReq:       fsl >= 1.0.6
@@ -61,6 +62,13 @@ Conflicts:    qpopper
     Teapop is an RFC1939 and RFC2449 compliant POP3-server, which is quickly
     gaining world-wide recognition. With its flexible virtual domain support,
     Teapop distinguishes itself from other POP3-servers.
+
+%track
+    prog teapop = {
+        version   = 0.3.8
+        url       = ftp://www.toontown.org/pub/teapop/
+        regex     = teapop-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

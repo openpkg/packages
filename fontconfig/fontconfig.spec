@@ -29,11 +29,12 @@ Summary:      A library for configuring and customizing font access
 URL:          http://fontconfig.org/
 Vendor:       Keith Packard
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.2.90
-Release:      20031116
+Release:      20040203
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/fontconfig-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       fontconfig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, freetype, expat
-PreReq:       OpenPKG, openpkg >= 20030103, X11, freetype, expat
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, freetype, expat
+PreReq:       OpenPKG, openpkg >= 20040130, X11, freetype, expat
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     builds an internal configuration from XML files and the matching
     module which accepts font patterns and returns the nearest matching
     font.
+
+%track
+    prog fontconfig = {
+        version   = 2.2.90
+        url       = http://freedesktop.org/software/fontconfig/releases/
+        regex     = fontconfig-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Content Management System and Application Server
 URL:          http://www.zope.org/
 Vendor:       Zope Corporation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Web
 License:      Zope Public License
 Version:      2.6.3
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.zope.org/Products/Zope/%{version}/Zope-%{version}-src.tgz
@@ -42,8 +43,8 @@ Source1:      rc.zope
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030802
-PreReq:       OpenPKG, openpkg >= 20030802
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  python >= 2.2.3
 PreReq:       python >= 2.2.3
 AutoReq:      no
@@ -55,6 +56,13 @@ AutoReqProv:  no
     web-based business applications such as intranets and portals.
     Zope makes it easy to build features such as site search, news,
     personalization, and e-commerce into your web applications.
+
+%track
+    prog zope = {
+        version   = 2.6.3
+        url       = http://www.zope.org/Products/Zope/
+        regex     = Zope-(\d+\.\d+\.\d+)-src\.tgz
+    }
 
 %prep
     %setup -q -n Zope-%{version}-src

@@ -29,11 +29,12 @@ Summary:      XML-RPC
 URL:          http://sourceforge.net/projects/xmlrpcpp/
 Vendor:       Chris Morley
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      LGPL
 Version:      0.7
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xmlrpcpp/xmlrpc++%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://download.sourceforge.net/xmlrpcpp/xmlrpc++%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     XmlRpc++ is an implementation of the XmlRpc protocol written in C++.
     XmlRpc++ is designed to make it easy to incorporate XmlRpc client and
     server support into C++ applications.
+
+%track
+    prog xmlrpcpp = {
+        version   = 0.7
+        url       = http://download.sourceforge.net/xmlrpcpp/
+        regex     = xmlrpc\+\+(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n xmlrpc++%{version}

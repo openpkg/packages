@@ -29,11 +29,12 @@ Summary:      C Code Program Analysis
 URL:          http://students.ceid.upatras.gr/~sxanth/ncc/
 Vendor:       Stelios Xanthakis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.6
-Release:      20030517
+Release:      20040203
 
 #   list of sources
 Source0:      http://students.ceid.upatras.gr/~sxanth/ncc/ncc-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       ncc.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc, ncurses, make
-PreReq:       OpenPKG, openpkg >= 20030103, X11, gcc, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, ncurses, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11, gcc, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     NCC provides program analysis data of C source code, i.e., program
     flow and usage of variables. It works in combination with GCC and
     provides a textual program flow browser.
+
+%track
+    prog ncc = {
+        version   = 1.6
+        url       = http://students.ceid.upatras.gr/~sxanth/ncc/
+        regex     = ncc-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

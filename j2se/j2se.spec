@@ -40,11 +40,12 @@ Summary:      Java 2 Platform, Standard Edition (J2SE) 1.3
 URL:          http://java.sun.com/j2se/
 Vendor:       Sun Microsystems, Inc.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20040202
+Release:      20040203
 
 #   package options
 %option       with_native  yes
@@ -65,8 +66,8 @@ Source5:      http://java.sun.com/products/jsse/::/jsse-%{V_jsse_dist}-gl.zip
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20031117
-PreReq:       OpenPKG, openpkg >= 20031117
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_jsse}" == "yes"
 BuildPreReq:  infozip
 %endif
@@ -83,6 +84,13 @@ Conflicts:    j2se14
     provides the essential compiler, tools, runtimes, and APIs for
     writing, deploying, and running applets and applications in the
     Java programming language.
+
+%track
+    prog j2se = {
+        version   = 1.3.1_10
+        url       = http://java.sun.com/j2se/1.3/download.html
+        regex     = "Java 2 SDK, Standard Edition, v (1.3.1_\\d+)"
+    }
 
 %prep
     %setup -q -c j2se -T

@@ -29,11 +29,12 @@ Summary:      OpenPKG Meta Package: RDBMS
 URL:          -
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Meta
 License:      -
-Version:      20040121
-Release:      20040121
+Version:      20040203
+Release:      20040203
 
 #   package options
 %option       with_rdbms_sqlite yes
@@ -45,8 +46,8 @@ Release:      20040121
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_rdbms_sqlite}" == "yes"
 PreReq:       sqlite
 %endif
@@ -84,6 +85,14 @@ AutoReqProv:  no
 
     It references the following packages:
     sqlite*, postgresql*, pgadmin*, mysql*, mysqlcc*, perl*, perl-dbi*
+
+%track
+    prog meta-rdbms = {
+        disabled
+        comment   = "this is a meta-package without any vendor sources"
+        url       = http://www.openpkg.org/
+        regex     = .*
+    }
 
 %prep
 

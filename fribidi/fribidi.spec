@@ -29,11 +29,12 @@ Summary:      Unicode BiDi Algorithm
 URL:          http://sourceforge.net/projects/fribidi
 Vendor:       Dov Grobgeld
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Text
 License:      LGPL
 Version:      0.10.4
-Release:      20031110
+Release:      20040203
 
 #   list of sources
 Source0:      http://download.sourceforge.net/fribidi/fribidi-%{version}.tar.bz2
@@ -41,8 +42,8 @@ Source0:      http://download.sourceforge.net/fribidi/fribidi-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     In order to have proper Arabic and Hebrew support, the BiDi algorithm
     should be implemented. The FriBiDi project hopes that this library will
     stimulate more free software in the Middle Eastern countries.
+
+%track
+    prog fribidi = {
+        version   = 0.10.4
+        url       = http://download.sourceforge.net/fribidi/
+        regex     = fribidi-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

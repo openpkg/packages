@@ -29,11 +29,12 @@ Summary:      C/C++ Source Lint Checker
 URL:          http://www.splint.org/
 Vendor:       Larch
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      3.1.1
-Release:      20030501
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.splint.org/downloads/splint-%{version}.src.tgz
@@ -41,8 +42,8 @@ Source0:      http://www.splint.org/downloads/splint-%{version}.src.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make, flex
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,13 @@ AutoReqProv:  no
     functions, variables, parameters and types. In addition to the
     checks specifically enabled by annotations, many of the traditional
     lint checks are improved by exploiting this additional information.
+
+%track
+    prog splint = {
+        version   = 3.1.1
+        url       = http://www.splint.org/downloads/
+        regex     = splint-(__VER__)\.src\.tgz
+    }
 
 %prep
     %setup -q

@@ -33,11 +33,12 @@ Summary:      Modeling/Rendering/Animation Engine
 URL:          http://www.blender.org/
 Vendor:       The Blender Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Graphics
 License:      GPL
 Version:      2.31a
-Release:      20031204
+Release:      20040203
 
 #   list of sources
 Source0:      http://download.blender.org/source/blender-%{version}.tar.bz2
@@ -45,8 +46,8 @@ Source0:      http://download.blender.org/source/blender-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, python, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, X11, python
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, python, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11, python
 BuildPreReq:  openssl, zlib, png, jpeg, freetype, sdl, mesa
 PreReq:       openssl, zlib, png, jpeg, freetype, sdl, mesa
 AutoReq:      no
@@ -56,6 +57,13 @@ AutoReqProv:  no
     Blender is a production quality fully integrated 3D
     modeling/rendering/animation GUI and engine, originally developed
     for game graphics development.
+
+%track
+    prog blender = {
+        version   = 2.31a
+        url       = http://download.blender.org/source/
+        regex     = blender-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

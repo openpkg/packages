@@ -29,11 +29,12 @@ Summary:      Asynchronous DNS Client Library
 URL:          http://www.chiark.greenend.org.uk/~ian/adns/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      1.1
-Release:      20030921
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.chiark.greenend.org.uk/users/ian/adns/adns-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.chiark.greenend.org.uk/users/ian/adns/adns-%{version}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     errors are reported to the application in a way that distinguishes
     the various causes of failure properly; understands conventional
     resolv.conf.
+
+%track
+    prog adns = {
+        version   = 1.1
+        url       = ftp://ftp.chiark.greenend.org.uk/users/ian/adns/
+        regex     = adns-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

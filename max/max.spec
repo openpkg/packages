@@ -29,11 +29,12 @@ Summary:      Attributation Analyzer Generator
 URL:          http://www2.informatik.tu-muenchen.de/forschung/logpu/logpu.html
 Vendor:       TU München
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Converter
 License:      TUM Open-Source
 Version:      7.4.2
-Release:      20030710
+Release:      20040203
 
 #   list of sources
 Source0:      http://www2.informatik.tu-muenchen.de/pub/sw/max-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       max.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, flex, bison, gcc, X11
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, gcc, X11
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,14 @@ AutoReqProv:  no
     generating abstract syntax tree driven attribution systems based
     on attributed grammars and predicate logic. It can be used for
     implementing compilers.
+
+%track
+    prog max = {
+        comment   = "rse: distribution no longer available on the net"
+        version   = 7.4.2
+        url       = http://www2.informatik.tu-muenchen.de/pub/sw/
+        regex     = max-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

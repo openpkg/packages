@@ -29,11 +29,12 @@ Summary:      ESP Package Manager
 URL:          http://www.easysw.com/epm/
 Vendor:       Easy Software Products
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      GPL
 Version:      3.7
-Release:      20031223
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.easysw.com/pub/epm/epm-%{version}-source.tar.bz2
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.easysw.com/pub/epm/epm-%{version}-source.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gzip
-PreReq:       OpenPKG, openpkg >= 20020206, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gzip
+PreReq:       OpenPKG, openpkg >= 20040130, gzip
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     BSD, Compaq Tru64, Debian, HP-UX, IRIX, Red Hat, and Solaris formats, and
     provide a complete, cross-platform software distribution solution for your
     applications.
+
+%track
+    prog epm = {
+        version   = 3.7
+        url       = ftp://ftp.easysw.com/pub/epm/
+        regex     = epm-(\d+\.\d+(\.\d+)*)-source\.tar\.bz2
+    }
 
 %prep
     %setup -q

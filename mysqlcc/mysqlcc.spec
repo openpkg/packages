@@ -29,11 +29,12 @@ Summary:      MySQL Control Center
 URL:          http://www.mysql.com/
 Vendor:       MySQL AB
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      0.9.4
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQLCC/mysqlcc-%{version}-src.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQLCC/m
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030909, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  mysql >= 4.0.0, qt, zlib
 PreReq:       mysql >= 4.0.0, qt, zlib
 AutoReq:      no
@@ -51,6 +52,13 @@ AutoReqProv:  no
 %description
     MySQL Control Center is a graphical MySQL administration client
     based on Trolltech's Qt toolkit.
+
+%track
+    prog mysqlcc = {
+        version   = 0.9.4
+        url       = http://www.mysql.com/downloads/mysqlcc.html
+        regex     = mysqlcc-(__VER__)-src\.tar\.gz
+    }
 
 %prep
     %setup -q -n mysqlcc-%{version}-src

@@ -29,11 +29,12 @@ Summary:      Unix ODBC Toolkit
 URL:          http://www.unixodbc.org/
 Vendor:       Peter Harvey, Nick Gorham
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.7
-Release:      20031203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz
@@ -41,13 +42,21 @@ Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, make, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     UnixODBC is a full-featured ODBC solution for Unix.
+
+%track
+    prog unixodbc = {
+        version   = 2.2.7
+        url       = http://www.unixodbc.org/download.html
+        regex     = unixODBC-(__VER__)\.tar\.gz
+      dlexplicit = http://www.unixodbc.org/unixODBC-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n unixODBC-%{version}

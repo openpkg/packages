@@ -29,11 +29,12 @@ Summary:      Translate DocBook and LinuxDoc SGML
 URL:          -
 Vendor:       John R. Fieber
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        SGML
 License:      BSD
 Version:      1.7
-Release:      20030722
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/sgmlfmt/sgmlfmt-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.openpkg.org/sources/DST/sgmlfmt/sgmlfmt-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717, perl, openjade, instant, groff
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl, openjade, instant, groff
 AutoReq:      no
 AutoReqProv:  no
 

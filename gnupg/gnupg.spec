@@ -29,11 +29,12 @@ Summary:      GNU Privacy Guard
 URL:          http://www.gnupg.org/
 Vendor:       Werner Koch
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      1.2.4
-Release:      20040113
+Release:      20040203
 
 #   package options
 %option       with_idea  no
@@ -46,8 +47,8 @@ Patch0:       gnupg.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, zlib, make
-PreReq:       OpenPKG, openpkg >= 20030717, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib, make
+PreReq:       OpenPKG, openpkg >= 20040130, zlib
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -60,6 +61,13 @@ AutoReqProv:  no
      standard described in RFC2440. Since GnuPG doesn't use any patented
      algorithm, it is not compatible with any version of PGP2 (PGP2.x
      uses only IDEA, patented worldwide).
+
+%track
+    prog gnupg = {
+        version   = 1.2.4
+        url       = ftp://ftp.gnupg.org/gcrypt/gnupg/
+        regex     = gnupg-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

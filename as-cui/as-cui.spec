@@ -29,11 +29,12 @@ Summary:      Accounting System (AS) Character/Command-Line User Interface (CUI)
 URL:          http://as.is.eu.cw.com/
 Vendor:       Thomas Lotterer
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      0.6.5
-Release:      20030227
+Release:      20040203
 
 #   list of sources
 Source0:      http://as.is.eu.cw.com/source/as-cui-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://as.is.eu.cw.com/source/as-cui-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-curses >= 20021125, perl-xml, perl-parse >= 20021016, perl-crypto >= 20021030
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-curses >= 20021125, perl-xml, perl-parse >= 20021016, perl-crypto >= 20021030
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     Accounting System (AS) is the Cable & Wireless time tracking and
     Accounting system. AS CUI is the character and command-line user
     interface for Unix.
+
+%track
+    prog as-cui = {
+        version   = 0.6.5
+        url       = http://as.is.eu.cw.com/source/
+        regex     = as-cui-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Subnet Mask Calculation Tool
 URL:          http://www.laffeycomputer.com/whatmask.html
 Vendor:       Joe Laffey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.2
-Release:      20031205
+Release:      20040203
 
 #   list of sources
 Source0:      http://moog.laffeycomputer.com:8080/whatmask-%{version}.tar.gz
@@ -41,14 +42,21 @@ Source0:      http://moog.laffeycomputer.com:8080/whatmask-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Whatmask is a small program that helps in calculating network
     address parameters.
+
+%track
+    prog whatmask = {
+        version   = 1.2
+        url       = http://www.laffeycomputer.com/whatmask.html
+        regex     = whatmask-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -35,11 +35,12 @@ Summary:      Perl Modules for use with Compression
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Zlib-%{V_compress_zlib}.tar.gz
@@ -50,8 +51,8 @@ Source3:      http://www.cpan.org/modules/by-module/IO/IO-Zlib-%{V_io_zlib}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, perl, perl-openpkg >= 20040126
-PreReq:       OpenPKG, openpkg >= 20030708, perl, perl-openpkg >= 20040126
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
 BuildPreReq:  bzip2, zlib, lzo
 PreReq:       bzip2, zlib, lzo
 AutoReq:      no
@@ -63,6 +64,28 @@ AutoReqProv:  no
     - Compress::LZO (%{V_compress_lzo})
     - Compress::Bzip2 (%{V_compress_bzip2})
     - IO::Zlib (%{V_io_zlib})
+
+%track
+    prog perl-comp:Compress-Bzip2 = {
+        version   = 1.00
+        url       = http://www.cpan.org/modules/by-module/Compress/
+        regex     = Compress-Bzip2-(__VER__)\.tar\.gz
+    }
+    prog perl-comp:Compress-LZO = {
+        version   = 1.08
+        url       = http://www.cpan.org/modules/by-module/Compress/
+        regex     = Compress-LZO-(__VER__)\.tar\.gz
+    }
+    prog perl-comp:Compress-Zlib = {
+        version   = 1.33
+        url       = http://www.cpan.org/modules/by-module/Compress/
+        regex     = Compress-Zlib-(__VER__)\.tar\.gz
+    }
+    prog perl-comp:IO-Zlib = {
+        version   = 1.01
+        url       = http://www.cpan.org/modules/by-module/IO/
+        regex     = IO-Zlib-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

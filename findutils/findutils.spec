@@ -29,11 +29,12 @@ Summary:      GNU Find Utilities
 URL:          http://www.gnu.org/software/findutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      4.1.20
-Release:      20040130
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
@@ -42,13 +43,20 @@ Source1:      rc.findutils
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909, coreutils
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, coreutils
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     The GNU set of find utilities: find, locate, updatedb and xargs.
+
+%track
+    prog findutils = {
+        version   = 4.1.20
+        url       = ftp://alpha.gnu.org/gnu/findutils/
+        regex     = findutils-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -33,11 +33,12 @@ Summary:      The Gtk Image Library
 URL:          http://www.gnome.org/
 Vendor:       Carsten Haitzler
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030831
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/imlib/%{V_major}/imlib-%{version}.tar.gz
@@ -45,13 +46,22 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/imlib/%{V_major}/imlib-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, glib, gtk, tiff, jpeg, png, giflib, make
-PreReq:       OpenPKG, openpkg >= 20030708, glib, gtk, tiff, jpeg, png, giflib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib, gtk, tiff, jpeg, png, giflib, make
+PreReq:       OpenPKG, openpkg >= 20040130, glib, gtk, tiff, jpeg, png, giflib
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     The image library for Gtk.
+
+%track
+    prog imlib = {
+        version   = 1.9.14
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/imlib/
+        regex     = (\d+\.\d+)\b
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/imlib/__NEWVER__/
+        regex     = imlib-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

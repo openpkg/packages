@@ -29,11 +29,12 @@ Summary:      Draw Boxes around Text
 URL:          http://boxes.thomasjensen.com/
 Vendor:       Thomas Jensen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.0.1
-Release:      20030111
+Release:      20040203
 
 #   list of sources
 Source0:      http://boxes.thomasjensen.com/download/boxes-%{version}.src.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://boxes.thomasjensen.com/download/boxes-%{version}.src.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make, bison, flex
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, bison, flex
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     on any side, boxes can also be used to create regional comments
     in any programming language. With the help of an editor macro or
     mapping, damaged boxes can easily be repaired.
+
+%track
+    prog boxes = {
+        version   = 1.0.1
+        url       = http://boxes.thomasjensen.com/download/
+        regex     = boxes-(__VER__)\.src\.tar.gz
+    }
 
 %prep
     %setup -q

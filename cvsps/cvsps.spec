@@ -29,11 +29,12 @@ Summary:      CVS Patchset Utility
 URL:          http://www.cobite.com/cvsps/
 Vendor:       David Mansfield
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      2.0rc1
-Release:      20030909
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cobite.com/cvsps/cvsps-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       cvsps.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, zlib
-PreReq:       OpenPKG, openpkg >= 20030909, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, zlib
+PreReq:       OpenPKG, openpkg >= 20040130, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     to seeing the big picture of the evolution of a CVS project. While
     CVS tracks revision information, it is often difficult to see what
     changes were committed "atomically" to the repository.
+
+%track
+    prog cvsps = {
+        version   = 2.0rc1
+        url       = http://www.cobite.com/cvsps/
+        regex     = cvsps-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

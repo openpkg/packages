@@ -33,11 +33,12 @@ Summary:      CORBA Interface Definition Language (IDL) Library
 URL:          http://www.libidl.org/
 Vendor:       Andrew T. Veliath
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040121
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz
@@ -45,8 +46,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{v
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021218, glib2 >= 2.2.0, pkgconfig, flex, bison
-PreReq:       OpenPKG, openpkg >= 20021218, glib2 >= 2.2.0
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2 >= 2.2.0, pkgconfig, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, glib2 >= 2.2.0
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,15 @@ AutoReqProv:  no
     libIDL is a library for creating trees of CORBA Interface Definition
     Language (IDL) files, which is a specification for defining portable
     interfaces.
+
+%track
+    prog libidl = {
+        version   = 0.8.3
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/
+        regex     = (\d+\.\d+(\.\d+)*)\b
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/__NEWVER__/
+        regex     = libIDL-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n libIDL-%{version}

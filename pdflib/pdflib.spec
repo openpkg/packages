@@ -33,11 +33,12 @@ Summary:      Library for Generating PDF Documents
 URL:          http://www.pdflib.com/
 Vendor:       PDFlib GmbH
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Graphics
 License:      PDFlib
 Version:      %{V_long}
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.pdflib.com/products/pdflib/download/%{V_comp}src/PDFlib-Lite-%{V_long}-Unix-src.tar.gz
@@ -45,8 +46,8 @@ Source0:      http://www.pdflib.com/products/pdflib/download/%{V_comp}src/PDFlib
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     PDFlib is the premier software component if you want to generate PDF
     on your server, convert text and graphics, or implement PDF output
     in your own products.
+
+%track
+    prog pdflib = {
+        version   = 5.0.3
+        url       = http://www.pdflib.com/products/pdflib/download-source.html
+        regex     = PDFlib-Lite-(__VER__)-Unix-src\.tar\.gz
+    }
 
 %prep
     %setup -q -n PDFlib-Lite-%{V_long}-Unix-src

@@ -42,11 +42,12 @@ Summary:      Perl Modules for use with the Kolab server
 URL:          http://kolab.kde.org
 Vendor:       Code Fusion
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      GPL/Artistic
-Version:      20040129
-Release:      20040129
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STEPHANB/Kolab-%{V_kolab}.tar.gz
@@ -64,13 +65,70 @@ Source10:     http://www.cpan.org/authors/id/S/ST/STEPHANB/Kolab-Mailer-%{V_kola
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030606, perl, perl-openpkg >= 20040126
-PreReq:       OpenPKG, openpkg >= 20030606, perl, perl-openpkg >= 20040126, perl-db, perl-mail, perl-ldap
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-db, perl-mail, perl-ldap
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Perl modules for use with the Kolab server
+
+%track
+    prog perl-util:Kolab = {
+        version   = 0.9
+        url       = http://www.cpan.org/authors/id/S/ST/STEPHANB/
+        regex     = Kolab-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Kolab-Conf = {
+        version   = 0.9
+        url       = http://www.cpan.org/authors/id/S/ST/STEPHANB/
+        regex     = Kolab-Conf-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Kolab-Cyrus = {
+        version   = 0.9
+        url       = http://www.cpan.org/authors/id/S/ST/STEPHANB/
+        regex     = Kolab-Cyrus-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Kolab-DirServ = {
+        version   = 0.9
+        url       = http://www.cpan.org/authors/id/S/ST/STEPHANB/
+        regex     = Kolab-DirServ-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Kolab-LDAP = {
+        version   = 0.9
+        url       = http://www.cpan.org/authors/id/S/ST/STEPHANB/
+        regex     = Kolab-LDAP-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Kolab-LDAP-Backend = {
+        version   = 0.9
+        url       = http://www.cpan.org/authors/id/S/ST/STEPHANB/
+        regex     = Kolab-LDAP-Backend-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Kolab-LDAP-Backend-ad = {
+        version   = 0.9
+        url       = http://www.cpan.org/authors/id/S/ST/STEPHANB/
+        regex     = Kolab-LDAP-Backend-ad-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Kolab-LDAP-Backend-dirservd = {
+        version   = 0.91
+        url       = http://www.cpan.org/authors/id/S/ST/STEPHANB/
+        regex     = Kolab-LDAP-Backend-dirservd-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Kolab-LDAP-Backend-slurpd = {
+        version   = 0.9
+        url       = http://www.cpan.org/authors/id/S/ST/STEPHANB/
+        regex     = Kolab-LDAP-Backend-slurpd-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Kolab-Mailer = {
+        version   = 0.9
+        url       = http://www.cpan.org/authors/id/S/ST/STEPHANB/
+        regex     = Kolab-Mailer-(__VER__)\.tar\.gz
+    }
+    prog perl-util:Kolab-Util = {
+        version   = 0.9
+        url       = http://www.cpan.org/authors/id/S/ST/STEPHANB/
+        regex     = Kolab-Util-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

@@ -29,11 +29,12 @@ Summary:      Mail to HTML Conversion Tool
 URL:          http://www.mhonarc.org/
 Vendor:       Earl Hood
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      2.6.8
-Release:      20030817
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.mhonarc.org/tar/MHonArc-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.mhonarc.org/tar/MHonArc-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     MHonArc is a Perl mail-to-HTML converter. MHonArc provides HTML mail
     archiving with index, mail thread linking, etc; plus other capabilities
     including support for MIME and powerful user customization features.
+
+%track
+    prog mhonarc = {
+        version   = 2.6.8
+        url       = http://www.mhonarc.org/tar/
+        regex     = MHonArc-(__VER__).tar.gz
+    }
 
 %prep
     %setup -q -n MHonArc-%{version}

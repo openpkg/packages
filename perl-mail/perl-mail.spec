@@ -44,11 +44,12 @@ Summary:      Perl Modules for use with email
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040128
-Release:      20040128
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
@@ -68,8 +69,8 @@ Source12:     http://www.cpan.org/modules/by-module/Mail/Mail-Sender-%{V_mail_se
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, perl-openpkg >= 20040126, perl-ds, perl-util >= 20031204
-PreReq:       OpenPKG, openpkg >= 20021230, perl, perl-openpkg >= 20040126, perl-ds, perl-util >= 20031204
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-ds, perl-util >= 20031204
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-ds, perl-util >= 20031204
 AutoReq:      no
 AutoReqProv:  no
 
@@ -87,6 +88,73 @@ AutoReqProv:  no
     - Mail::Sendmail (%{V_mail_sendmail})
     - Mail::XXX (%{V_mailtools})
     - User::Identity (%{V_user_identity})
+
+%track
+    prog perl-mail:Mail-Box = {
+        version   = 2.053
+        url       = http://www.cpan.org/modules/by-module/Mail/
+        regex     = Mail-Box-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:Mail-IMAPClient = {
+        version   = 2.2.9
+        url       = http://www.cpan.org/modules/by-module/Mail/
+        regex     = Mail-IMAPClient-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:Mail-Mbox-MessageParser = {
+        version   = 1.13
+        url       = http://www.cpan.org/modules/by-module/Mail/
+        regex     = Mail-Mbox-MessageParser-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:Mail-MboxParser = {
+        version   = 0.44
+        url       = http://www.cpan.org/modules/by-module/Mail/
+        regex     = Mail-MboxParser-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:Mail-Sender = {
+        version   = 0.8.10
+        url       = http://www.cpan.org/modules/by-module/Mail/
+        regex     = Mail-Sender-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:Mail-Sendmail = {
+        version   = 0.79
+        url       = http://www.cpan.org/modules/by-module/Mail/
+        regex     = Mail-Sendmail-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:MailTools = {
+        version   = 1.60
+        url       = http://www.cpan.org/modules/by-module/Mail/
+        regex     = MailTools-(\d+\.\d\d)\.tar\.gz
+    }
+    prog perl-mail:MIME-Base64 = {
+        version   = 3.00
+        url       = http://www.cpan.org/modules/by-module/MIME/
+        regex     = MIME-Base64-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:MIME-Explode = {
+        version   = 0.29
+        url       = http://www.cpan.org/modules/by-module/MIME/
+        regex     = MIME-Explode-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:MIME-Lite = {
+        version   = 3.01
+        url       = http://www.cpan.org/modules/by-module/MIME/
+        regex     = MIME-Lite-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:MIME-tools = {
+        version   = 5.411
+        url       = http://www.cpan.org/modules/by-module/MIME/
+        regex     = MIME-tools-(\d+\.\d+)\.tar\.gz
+    }
+    prog perl-mail:MIME-Types = {
+        version   = 1.12
+        url       = http://www.cpan.org/modules/by-module/MIME/
+        regex     = MIME-Types-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:User-Identity = {
+        version   = 0.07
+        url       = http://www.cpan.org/modules/by-module/User/
+        regex     = User-Identity-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0  -q -c

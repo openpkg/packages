@@ -29,11 +29,12 @@ Summary:      Exception Handling Library
 URL:          http://www.ossp.org/pkg/lib/ex/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      1.0.2
-Release:      20030731
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/ex/ex-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       ex.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,6 +60,13 @@ AutoReqProv:  no
     routine. All intermediate routines no longer have to make sure that
     the exceptional return codes from sub-routines are correctly passed
     back to the parent.
+
+%track
+    prog ex = {
+        version   = 1.0.2
+        url       = ftp://ftp.ossp.org/pkg/lib/ex/
+        regex     = ex-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Address Resolution Protocol (ARP) Reply Daemon
 URL:          http://www.citi.umich.edu/u/provos/honeyd/
 Vendor:       Niels Provos, Dug Song
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20040124
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +48,8 @@ Patch0:       arpd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, libdnet, libpcap, libevent, gcc
-PreReq:       OpenPKG, openpkg >= 20030718, libdnet, libpcap, libevent
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libdnet, libpcap, libevent, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, libdnet, libpcap, libevent
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -65,6 +66,14 @@ AutoReqProv:  no
     or after a hard timeout, and is relinquished if the real owner shows
     up. This enables a single host to claim all unassigned addresses on
     a LAN for network monitoring or simulation.
+
+%track
+    prog arpd = {
+        comment   = "rse: website hidden behind form because of law issues"
+        version   = 0.2
+        url       = http://www.citi.umich.edu/u/provos/honeyd/
+        regex     = arpd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n arpd

@@ -29,11 +29,12 @@ Summary:      GNU Diff Utilities
 URL:          http://www.gnu.org/software/diffutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      2.8.4
-Release:      20030124
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz
@@ -42,13 +43,20 @@ Patch0:       diffutils.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, texinfo, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, texinfo, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     The GNU set of diff utilities: cmp, diff, diff3 and sdiff.
+
+%track
+    prog diffutils = {
+        version   = 2.8.4
+        url       = ftp://alpha.gnu.org/gnu/diffutils/
+        regex     = diffutils-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

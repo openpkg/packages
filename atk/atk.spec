@@ -34,11 +34,12 @@ Summary:      The Gtk Accessability Toolkit
 URL:          http://www.gtk.org/
 Vendor:       The Gtk Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_atk}
-Release:      20031116
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/atk-%{V_atk}.tar.gz
@@ -47,8 +48,8 @@ Patch0:       atk.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib2 >= %{V_glib_major}, make
-PreReq:       OpenPKG, openpkg >= 20020206, X11, glib2 >= %{V_glib_major}
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, glib2 >= %{V_glib_major}, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11, glib2 >= %{V_glib_major}
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,6 +58,15 @@ AutoReqProv:  no
     supporting the ATK interfaces, an application or toolkit can be used
     with such tools as screen readers, magnifiers, and alternative input
     devices.
+
+%track
+    prog atk = {
+        version   = 1.2.4
+        url       = ftp://ftp.gtk.org/pub/gtk/
+        regex     = (v2\.[246])
+        url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
+        regex     = atk-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n atk-%{version}

@@ -29,11 +29,12 @@ Summary:      Universally Unique Identifier (UUID)
 URL:          http://www.ossp.org/pkg/lib/uuid/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.4
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,6 +62,13 @@ AutoReqProv:  no
     authority. UUIDs are intended as unique identifiers for both mass
     tagging objects with an extremely short lifetime and to reliably
     identifying very persistent objects across a network.
+
+%track
+    prog uuid = {
+        version   = 0.9.4
+        url       = ftp://ftp.ossp.org/pkg/lib/uuid/
+        regex     = uuid-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

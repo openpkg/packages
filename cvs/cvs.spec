@@ -33,11 +33,12 @@ Summary:      Concurrent Versions Systems (CVS)
 URL:          http://www.cvshome.org/
 Vendor:       B. Berliner, D.D. Zuhn, J. Polk
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20031220
+Release:      20040203
 
 #   package options
 %option       with_fsl         yes
@@ -55,8 +56,8 @@ Patch1:       cvs.patch.rse
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, patch
-PreReq:       OpenPKG, openpkg >= 20030718, perl, patch
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, patch
+PreReq:       OpenPKG, openpkg >= 20040130, perl, patch
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -81,6 +82,18 @@ AutoReqProv:  no
     Ralf S. Engelschall <rse@engelschall.com> (-DRSE_PATCHES). This
     means that (still undocumented) extra functionality is available.
 %endif
+
+%track
+    prog cvs = {
+        version   = 1.12.5
+        url       = http://ccvs.cvshome.org/servlets/ProjectDownloadList
+        regex     = cvs-(__VER__)\.tar\.bz2
+    }
+    prog cvs:cvslock = {
+        version   = 0.2
+        url       = ftp://riemann.iam.uni-bonn.de/pub/users/roessler/cvslock/
+        regex     = cvslock-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

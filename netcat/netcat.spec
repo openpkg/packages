@@ -29,11 +29,12 @@ Summary:      TCP/IP Swiss Army Knife
 URL:          http://www.atstake.com/research/tools/#network_utilities
 Vendor:       @stake Research
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Network
 License:      no restrictions
 Version:      1.10
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.atstake.com/research/tools/nc110.tgz
@@ -42,8 +43,8 @@ Source1:      nc.1
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     debugging and exploration tool, since it can create almost any kind of
     connection you would need and has several interesting built-in
     capabilities.
+
+%track
+    prog netcat = {
+        version   = 110
+        url       = http://www.atstake.com/research/tools/network_utilities/
+        regex     = nc(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -c /netcat-%{version}

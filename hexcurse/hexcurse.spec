@@ -29,11 +29,12 @@ Summary:      Binary Hexadecimal Editor
 URL:          http://jewfish.net/description.php?title=HexCurse
 Vendor:       Jewfish.net
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      1.55
-Release:      20031223
+Release:      20040203
 
 #   list of sources
 Source0:      http://jewfish.net/downloads/hexcurse-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://jewfish.net/downloads/hexcurse-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, ncurses, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
      searching, hex and decimal address output, jumping to specified
      locations in the file, an "undo" command, "bolded" modifications,
      and quick keyboard shortcuts to commands.
+
+%track
+    prog hexcurse = {
+        version   = 1.55
+        url       = http://jewfish.net/downloads/
+        regex     = hexcurse-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

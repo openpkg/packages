@@ -29,7 +29,8 @@ Summary:      Multi-purpose Application-Level Network Gateway
 URL:          http://www.delegate.org/
 Vendor:       Yutaka Sato
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Network
 License:      Freely distributable
 Version:      8.9.1
@@ -43,8 +44,8 @@ Source2:      delegated.cf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,6 +58,14 @@ AutoReqProv:  no
     servers into a single server view with aliasing and filtering.
     Besides proxy, DeleGate can be used as a simple origin server for
     some protocols (HTTP, FTP and NNTP).
+
+%track
+    prog delegate = {
+        comment   = "rse: just FYI: server hates fw & requires valid email"
+        version   = 8.9.1
+        url       = ftp://ftp.delegate.org/pub/DeleGate/
+        regex     = delegate(__VER__)\.tar\.(gz|bz2)
+    }
 
 %prep
     %setup -q -n delegate%{version}

@@ -29,11 +29,12 @@ Summary:      Microsoft Word document conversion library
 URL:          http://www.wvware.com/
 Vendor:       The wvWare Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Converter
 License:      GPL
 Version:      1.0.0
-Release:      20030913
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, tetex
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, tetex
 BuildPreReq:  imagemagick, zlib, png, libwmf, glib, libxml, libiconv
 PreReq:       imagemagick, zlib, png, libwmf, glib, libxml, libiconv
 AutoReq:      no
@@ -53,6 +54,13 @@ AutoReqProv:  no
     and parse Word 2000, 97, 95 and 6 file formats (these are the file formats
     known internally as Word 9, 8, 7 and 6). There is some support for reading
     earlier formats as well: Word 2 docs are converted to plain text.
+
+%track
+    prog wv = {
+        version   = 1.0.0
+        url       = http://prdownloads.sourceforge.net/wvware/
+        regex     = wv-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Source Revision Control System
 URL:          http://subversion.tigris.org/
 Vendor:       Tigris
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        SCM
 License:      Apache/BSD
 Version:      0.37.0
-Release:      20040202
+Release:      20040203
 
 #   package options
 %option       with_cvs2svn  no
@@ -46,8 +47,8 @@ Source2:      rc.subversion
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030709, diffutils, make
-PreReq:       OpenPKG, openpkg >= 20030709, diffutils
+BuildPreReq:  OpenPKG, openpkg >= 20040130, diffutils, make
+PreReq:       OpenPKG, openpkg >= 20040130, diffutils
 BuildPreReq:  libxml, db, openssl, zlib
 PreReq:       libxml, db, openssl, zlib
 %if "%{with_cvs2svn}" == "yes"
@@ -61,6 +62,13 @@ AutoReqProv:  no
     replacement for CVS. Currently this package provides the Subversion
     client and svnserve server. The Apache+WebDAV/DeltaV based
     mod_dav_svn server is not included.
+
+%track
+    prog subversion = {
+        version   = 0.37.0
+        url       = http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=260
+        regex     = subversion-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

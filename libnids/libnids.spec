@@ -29,11 +29,12 @@ Summary:      Network Intrusion Detection System Library
 URL:          http://libnids.sourceforge.net/
 Vendor:       Rafal Wojtczuk
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.18
-Release:      20031018
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libnids/libnids-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/libnids/libnids-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, libnet, libpcap, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030909, libnet, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libnet, libpcap, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, libnet, libpcap
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     Detection System. It emulates the IP stack of Linux 2.0.x. Libnids
     offers IP defragmentation, TCP stream assembly and TCP port scan
     detection.
+
+%track
+    prog libnids = {
+        version   = 1.18
+        url       = http://prdownloads.sourceforge.net/libnids/
+        regex     = libnids-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

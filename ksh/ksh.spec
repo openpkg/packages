@@ -34,11 +34,12 @@ Summary:      The Original AT&T Korn Shell
 URL:          http://www.kornshell.com/
 Vendor:       David G. Korn, AT&T Bell Labs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Shell
 License:      AT&T
 Version:      %{V_pkg}
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
@@ -47,8 +48,8 @@ Source1:      http://www.research.att.com/~gsf/download/tgz/INIT.%{V_init}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 Provides:     KSH
@@ -62,6 +63,18 @@ Conflicts:    pdksh
     implemented. This is Ksh93 which is intended to conform to the Shell
     Language Standard developed by the IEEE POSIX 1003.2 Shell and
     Utilities Language Committee.
+
+%track
+    prog ksh = {
+        version   = 2003-07-24
+        url       = http://www.research.att.com/~gsf/cgi-bin/download.cgi?action=list&name=ast-ksh
+        regex     = ast-ksh\.([\d-]+)\.tgz
+    }
+    prog ksh:init = {
+        version   = 2003-07-24
+        url       = http://www.research.att.com/~gsf/cgi-bin/download.cgi?action=list&name=INIT
+        regex     = INIT\.([\d-]+)\.tgz
+    }
 
 %prep
     %setup0 -q -c -n ksh-%{version}

@@ -29,11 +29,12 @@ Summary:      Wine Is Not an Emulator (WINE)
 URL:          http://www.winehq.org/
 Vendor:       Bob Amstadt, Alexandre Julliard et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      20040121
-Release:      20040123
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/ALPHA/wine/development/Wine-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       wine.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, xpm, perl, gcc, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030909, X11, xpm, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, xpm, perl, gcc, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, X11, xpm, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,6 +60,13 @@ AutoReqProv:  no
     original Windows implementation unnecessary. Wine is still under
     heavy development, but many people find it already useful in running
     a growing number of Windows applications.
+
+%track
+    prog wine = {
+        version   = 20040121
+        url       = http://www.ibiblio.org/pub/Linux/ALPHA/wine/development/
+        regex     = Wine-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Personal HomePage (PHP)
 URL:          http://www.php.net/
 Vendor:       The PHP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      5.0.0b3
-Release:      20040124
+Release:      20040203
 
 #   package options
 %option       with_calendar      no
@@ -95,8 +96,8 @@ Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030708, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, MTA
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -213,6 +214,13 @@ AutoReqProv:  no
     line ("#!%{l_prefix}/bin/php") of stand-alone PHP based programs
     and for use in the "shebang" line ("#!%{l_prefix}/cgi/php") of
     stand-alone webserver-independent CGI scripts.
+
+%track
+    prog php5 = {
+        version   = 5.0.0b3
+        url       = http://www.php.net/downloads.php
+        regex     = php-(5.\d+\.\d+(b\d+)?)\.tar\.gz
+    }
 
 %prep
     %setup -q -n php-%{version}

@@ -29,11 +29,12 @@ Summary:      Local Mail Filtering and Delivering Tool
 URL:          http://www.procmail.org/
 Vendor:       Stephen R. van den Berg
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      3.22
-Release:      20030723
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +49,8 @@ Patch0:       procmail.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -65,6 +66,13 @@ AutoReqProv:  no
     arrival (e.g. to generate different chimes on your workstation for
     different types of mail) or selectively forward certain incoming
     mail automatically to someone.
+
+%track
+    prog procmail = {
+        version   = 3.22
+        url       = ftp://ftp.procmail.org/pub/procmail/
+        regex     = procmail-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Java Source to Bytecode Compiler
 URL:          http://www10.software.ibm.com/developerworks/opensource/jikes/
 Vendor:       IBM
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      IBMPL
 Version:      1.19
-Release:      20040201
+Release:      20040203
 
 #   list of sources
 Source0:      http://oss.software.ibm.com/pub/jikes/%{version}/jikes-%{version}.tar.bz2
@@ -42,8 +43,8 @@ Patch0:       jikes.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libiconv
 PreReq:       libiconv
 AutoReq:      no
@@ -54,6 +55,15 @@ AutoReqProv:  no
     defined in The Java Language Specification into the bytecoded
     instruction set and binary format defined in The Java Virtual
     Machine Specification.
+
+%track
+    prog jikes = {
+        version   = 1.19
+        url       = http://oss.software.ibm.com/pub/jikes/
+        regex     = (__VER__)/
+        url       = http://oss.software.ibm.com/pub/jikes/__NEWVER__/
+        regex     = jikes-(__NEWVER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

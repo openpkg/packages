@@ -36,11 +36,12 @@ Summary:      PostgreSQL Database
 URL:          http://www.postgresql.org/
 Vendor:       PostgreSQL Group
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20040126
+Release:      20040203
 
 #   package options
 %option       with_cxx      no
@@ -62,8 +63,8 @@ Patch0:       postgresql.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc, flex, bison, gzip
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, flex, bison, gzip
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  readline, zlib, openssl, getopt
 PreReq:       readline, zlib, openssl, getopt
 %if "%{with_perl}" == "yes"
@@ -86,6 +87,35 @@ AutoReqProv:  no
     almost all SQL constructs, including subselects, transactions,
     and user-defined types and functions. It is the most advanced
     open-source database available anywhere.
+
+%track
+    prog postgresql = {
+        version   = 7.4.1
+        url       = ftp://ftp.postgresql.org/pub/source/
+        regex     = v(\d+\.\d+(\.\d+)*)(?!beta)
+        url       = ftp://ftp.postgresql.org/pub/source/v__NEWVER__/
+        regex     = postgresql-(\d+\.\d+(\.\d+)*)\.tar\.gz
+    }
+    prog postgresql:libpq++ = {
+        version   = 4.0
+        url       = ftp://gborg.postgresql.org/pub/libpqpp/stable/
+        regex     = libpq\+\+-(__VER__)\.tar\.gz
+    }
+    prog postgresql:libpqxx = {
+        version   = 2.1.3
+        url       = ftp://gborg.postgresql.org/pub/libpqxx/stable/
+        regex     = libpqxx-(__VER__)\.tar\.gz
+    }
+    prog postgresql:pgperl = {
+        version   = 2.0.2
+        url       = ftp://gborg.postgresql.org/pub/pgperl/stable/
+        regex     = pgperl-(__VER__)\.tar\.gz
+    }
+    prog postgresql:psqlodbc = {
+        version   = 07.03.0200
+        url       = ftp://ftp.postgresql.org/pub/odbc/versions/src/
+        regex     = psqlodbc-(\d{2}\.\d{2}\.\d{4})\.tar\.gz
+    }
 
 %prep
     %setup0 -q

@@ -29,11 +29,12 @@ Summary:      IP Route Tracing Tool
 URL:          ftp://ftp.ee.lbl.gov/
 Vendor:       LBL
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Network
 License:      BSD
 Version:      1.4a12
-Release:      20030717
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ee.lbl.gov/traceroute-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.ee.lbl.gov/traceroute-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     packets) can be difficult. Traceroute utilizes the IP protocol `time
     to live' field and attempts to elicit an ICMP TIME_EXCEEDED response
     from each gateway along the path to some host.
+
+%track
+    prog traceroute = {
+        version   = 1.4a12
+        url       = ftp://ftp.ee.lbl.gov/
+        regex     = traceroute-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

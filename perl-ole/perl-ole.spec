@@ -35,11 +35,12 @@ Summary:      Perl Modules for use with OLE Documents
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage-%{V_ole_storage}.tar.gz
@@ -50,8 +51,8 @@ Source3:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-Pars
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, perl-parse, perl-util
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, perl-parse, perl-util
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-parse, perl-util
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-parse, perl-util
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,6 +62,28 @@ AutoReqProv:  no
     - OLE::Storage::Light (%{V_ole_storage_light})
     - Spreadsheet::WriteExcel (%{V_spreadsheet_writeexcel})
     - Spreadsheet::ParseExcel (%{V_spreadsheet_parseexcel})
+
+%track
+    prog perl-ole:OLE-Storage = {
+        version   = 0.386
+        url       = http://www.cpan.org/modules/by-module/OLE/
+        regex     = OLE-Storage-(__VER__)\.tar\.gz
+    }
+    prog perl-ole:OLE-Storage-Lite = {
+        version   = 0.11
+        url       = http://www.cpan.org/modules/by-module/OLE/
+        regex     = OLE-Storage_Lite-(__VER__)\.tar\.gz
+    }
+    prog perl-ole:Spreadsheet-ParseExcel = {
+        version   = 0.2602
+        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        regex     = Spreadsheet-ParseExcel-(__VER__)\.tar\.gz
+    }
+    prog perl-ole:Spreadsheet-WriteExcel = {
+        version   = 0.42
+        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        regex     = Spreadsheet-WriteExcel-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

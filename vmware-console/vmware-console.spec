@@ -33,11 +33,12 @@ Summary:      VMWare GSX/ESX Remote Console
 URL:          http://www.vmware.com/
 Vendor:       VMWare, Inc.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      Commercial
 Version:      %{V_version}.%{V_built}
-Release:      20040107
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.vmware.com/::/VMware-console-%{V_version}-%{V_built}.tar.gz
@@ -50,14 +51,22 @@ Source4:      vmware-console.so
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     This is the Linux/X11 based remote console for VMWare GSX/ESX Server
     virtual machines. It can be used under Linux/ix86 and FreeBSD/ix86.
+
+%track
+    prog vmware-console = {
+        disabled
+        version   = 2.5.1-6192
+        url       = http://www.vmware.com/
+        regex     = vmware-console-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n vmware-console-distrib

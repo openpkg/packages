@@ -29,11 +29,12 @@ Summary:      Option Parsing Library
 URL:          ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.1.x/
 Vendor:       Eric Troja
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      LGPL
 Version:      1.7
-Release:      20030708
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.1.x/popt-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.1.x/popt-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, bison, gcc
-PreReq:       OpenPKG, openpkg >= 20030708
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  gettext
 PreReq:       gettext
 AutoReq:      no
@@ -54,6 +55,13 @@ AutoReqProv:  no
     reentrant; it can parse arbitrary argv[] style arrays; it allows
     users to alias command line arguments; it provides convience
     functions for parsing strings into argv[] style arrays, etc.
+
+%track
+    prog popt = {
+        version   = 1.7
+        url       = ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.1.x/
+        regex     = popt-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

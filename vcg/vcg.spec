@@ -34,11 +34,12 @@ Summary:      Visualization of Compiler Graphs
 URL:          http://rw4.cs.uni-sb.de/users/sander/html/gsvcg1.html
 Vendor:       Georg Sander
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030708
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cs.uni-sb.de/pub/graphics/vcg/vcg.%{V_vendor}.tgz
@@ -46,8 +47,8 @@ Source0:      ftp://ftp.cs.uni-sb.de/pub/graphics/vcg/vcg.%{V_vendor}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030708, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,13 @@ AutoReqProv:  no
     compatible to GRL, the language of the Edge tool, but contains many
     extensions. The VCG tool allows folding of dynamically or statically
     specified regions of the graph.
+
+%track
+    prog vcg = {
+        version   = 1.30.r3.17
+        url       = ftp://ftp:openpkg@ftp.cs.uni-sb.de/pub/graphics/vcg/
+        regex     = vcg.(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -n vcg.%{V_major}

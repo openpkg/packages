@@ -29,11 +29,12 @@ Summary:      Flexible web log rotation tool
 URL:          http://www.cronolog.org/
 Vendor:       Andrew Ford
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Web
 License:      GPL
 Version:      1.6.2
-Release:      20030417
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cronolog.org/download/cronolog-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.cronolog.org/download/cronolog-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
 
     Cronolog is intended to be used in conjunction with a web server, such
     as Apache to split the access log into daily or monthly logs.
+
+%track
+    prog cronolog = {
+        version   = 1.6.2
+        url       = http://www.cronolog.org/download/
+        regex     = cronolog-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

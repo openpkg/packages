@@ -29,11 +29,12 @@ Summary:      Ragel State Machine Compiler
 URL:          http://www.essemage.com/ragel/
 Vendor:       Adrian Thurston
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Compiler
 License:      GPL
 Version:      3.0
-Release:      20040122
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.essemage.com/ragel/ragel-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.essemage.com/ragel/ragel-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, gcc, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,13 @@ AutoReqProv:  no
     how to compile your finite state machines. Ragel also understands
     operators that insert function calls into machines and operators
     that control any non-determinism in machines.
+
+%track
+    prog ragel = {
+        version   = 3.0
+        url       = http://www.essemage.com/ragel/
+        regex     = ragel-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

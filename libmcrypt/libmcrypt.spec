@@ -29,11 +29,12 @@ Summary:      Cryptography Algorithm Library
 URL:          http://mcrypt.sourceforge.net/
 Vendor:       Nikos Mavroyanopoulos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      2.5.7
-Release:      20030917
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mcrypt/libmcrypt-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       libmcrypt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     RIJNDAEL-256, SERPENT, CAST-128 (known as CAST5), CAST-256, ARCFOUR
     and WAKE. Block algorithms can be used in: CBC, ECB, CFB and OFB (8
     bit and n bit, where n is the size of the algorithm's block length).
+
+%track
+    prog libmcrypt = {
+        version   = 2.5.7
+        url       = http://prdownloads.sourceforge.net/mcrypt/
+        regex     = libmcrypt-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

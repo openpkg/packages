@@ -29,11 +29,12 @@ Summary:      PCAP Navigation Library
 URL:          http://netdude.sourceforge.net/
 Vendor:       Christian Kreibich
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      0.4
-Release:      20031111
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/libpcapnav-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/netdude/libpcapnav-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, libpcap
-PreReq:       OpenPKG, openpkg >= 20030103, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcap
+PreReq:       OpenPKG, openpkg >= 20040130, libpcap
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     as closely as possible to a packet with a given timestamp, and then
     read packets from there. In addition, the API provides convenience
     functions for manipulating timeval structures.
+
+%track
+    prog libpcapnav = {
+        version   = 0.4
+        url       = http://prdownloads.sourceforge.net/netdude/
+        regex     = libpcapnav-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Windows Metafile Format (WMF) conversion library
 URL:          http://www.wvware.com/libwmf.html
 Vendor:       Francis James Franklin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      0.2.8.2
-Release:      20031127
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
-PreReq:       OpenPKG, openpkg >= 20020206, X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
+PreReq:       OpenPKG, openpkg >= 20040130, X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     e.g., an X window or converting them to more standard/open file
     formats such as, e.g., the W3C's XML-based Scaleable Vector Graphic
     (SVG) format.
+
+%track
+    prog libwmf = {
+        version   = 0.2.8.2
+        url       = http://prdownloads.sourceforge.net/wvware/
+        regex     = libwmf-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

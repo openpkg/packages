@@ -33,11 +33,12 @@ Summary:      ICMP ECHO_REQUEST tool for batch operations
 URL:          http://www.fping.com/
 Vendor:       Thomas Dzubin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      Open Source
 Version:      %{V_here}
-Release:      20030912
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.fping.com/download/fping-%{V_real}.tar.gz
@@ -45,8 +46,8 @@ Source0:      http://www.fping.com/download/fping-%{V_real}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,6 +65,13 @@ AutoReqProv:  no
 
     Unlike ping(8), fping is meant to be used in scripts and its output
     is easy to parse.
+
+%track
+    prog fping = {
+        version   = 2.4b2_to
+        url       = http://www.fping.com/download/
+        regex     = fping-(\d+\.\w+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n fping-%{V_real}

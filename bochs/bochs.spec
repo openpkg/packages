@@ -29,11 +29,12 @@ Summary:      IA-32 Emulator
 URL:          http://bochs.sourceforge.net/
 Vendor:       Kevin Lawton
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Misc
 License:      LGPL
 Version:      2.1
-Release:      20040127
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       bochs.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021218, X11, gcc, gzip
-PreReq:       OpenPKG, openpkg >= 20021218, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, gzip
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     then run most Operating Systems inside the emulation including
     Linux, Windows, DOS, and others. This package also contains a
     pre-configured FreeDOS 8h1 image to demonstrate Bochs in action.
+
+%track
+    prog bochs = {
+        version   = 2.1
+        url       = http://prdownloads.sourceforge.net/bochs/
+        regex     = bochs-(\d+\.\d+(\.\d+)?)\.tar\.gz
+    }
 
 %prep
     %setup0 -q

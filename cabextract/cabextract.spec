@@ -29,11 +29,12 @@ Summary:      Extraction Tool for Microsoft CAB Format Files
 URL:          http://www.kyz.uklinux.net/cabextract.php
 Vendor:       Stuart Caie
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      0.6
-Release:      20031221
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.kyz.uklinux.net/downloads/cabextract-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      http://www.kyz.uklinux.net/downloads/cabextract-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Cabextract is an extraction tool for Microsoft cabinet (.CAB) files.
+
+%track
+    prog cabextract = {
+        version   = 0.6
+        url       = http://www.kyz.uklinux.net/cabextract.php
+        regex     = cabextract-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Perforce Jam
 URL:          http://www.perforce.com/jam/jam.html
 Vendor:       Perforce Software, Inc.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Development
 License:      Freely distributable
 Version:      2.5
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.perforce.com/pub/jam/jam-%{version}.tar
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.perforce.com/pub/jam/jam-%{version}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, bison
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     declare header or object files. The built-in Jam rule "Main" handles
     header file dependencies and object files both automatically and
     on-the-fly.
+
+%track
+    prog jam = {
+        version   = 2.5
+        url       = ftp://ftp.perforce.com/pub/jam/
+        regex     = jam-(__VER__)\.tar
+    }
 
 %prep
     %setup -q

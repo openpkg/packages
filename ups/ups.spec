@@ -31,11 +31,12 @@ Summary:      Debugger for C/C++
 URL:          http://www.concerto.demon.co.uk/UPS/
 Vendor:       Ian Edwards
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Development
 License:      GPL
 Version:      3.37
-Release:      20020225
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.concerto.demon.co.uk/UPS/src/ups-%{version}.tar.gz
@@ -43,8 +44,8 @@ Source0:      http://www.concerto.demon.co.uk/UPS/src/ups-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, flex
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,14 @@ AutoReqProv:  no
     runs native on some versions of UNIX® (e.g. BSD/OS, FreeBSD, Linux, MIPS
     Magnum 3000, Sony NEWS (MIPS), SunOS & Solaris, and Ultrix 3.x,4.2 on
     DECstation), on others it can be built as a front end to GNU gdb.
+
+%track
+    prog ups = {
+        comment   = "rse: broken on FreeBSD >= 4.5-STABLE because ptrace' PT_READ_U missing"
+        version   = 3.37
+        url       = http://www.concerto.demon.co.uk/UPS/src/
+        regex     = ups-((\d{1,2}\.)*\d{1,2})\.tar\.gz
+    }
 
 %prep
     %setup -q

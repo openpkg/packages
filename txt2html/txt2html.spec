@@ -29,11 +29,12 @@ Summary:      Text to HTML Converter
 URL:          http://txt2html.sourceforge.net/
 Vendor:       Seth Golub & Kathryn Andersen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL/Artistic
 Version:      2.21
-Release:      20040131
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/txt2html/txt2html-%{version}.tar.gz
@@ -41,14 +42,21 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/txt2html/txt2html-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     txt2html and its underlying HTML::TextToHTML Perl module convert
     plain text files into HTML.
+
+%track
+    prog txt2html = {
+        version   = 2.21
+        url       = http://prdownloads.sourceforge.net/txt2html/
+        regex     = txt2html-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

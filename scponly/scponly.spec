@@ -29,11 +29,12 @@ Summary:      Secure Shell (SSH) Wrapper for SCP/SFTP Access Only
 URL:          http://www.sublimation.org/scponly/
 Vendor:       Joe Boyle
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      3.9
-Release:      20031231
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -46,8 +47,8 @@ Source2:      fsl.scponly
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030718, openssh
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, openssh
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -60,6 +61,13 @@ AutoReqProv:  no
     access to remote users to both read and write local files via
     SCP and SFTP only and without providing any remote execution
     privileges.
+
+%track
+    prog scponly = {
+        version   = 3.9
+        url       = http://www.sublimation.org/scponly/
+        regex     = scponly-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q

@@ -33,11 +33,12 @@ Summary:      S-Lang based Text Terminal Widget Toolkit
 URL:          ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/
 Vendor:       Eric Troan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Terminal
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/newt-%{V_major}-%{V_minor}.src.rpm
@@ -47,8 +48,8 @@ Patch0:       newt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, slang, popt
-PreReq:       OpenPKG, openpkg >= 20030103, slang
+BuildPreReq:  OpenPKG, openpkg >= 20040130, slang, popt
+PreReq:       OpenPKG, openpkg >= 20040130, slang
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,13 @@ AutoReqProv:  no
     Linux. Newt is not event driven but easy to use. Windows must be
     created and destroyed as a stack (in other words, all Newt windows
     behave as modal dialogs).
+
+%track
+    prog newt = {
+        version   = 0.51.6-2
+        url       = ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/
+        regex     = newt-(__VER__)\.src\.rpm
+    }
 
 %prep
     #   unpack and patch distribution

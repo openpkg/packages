@@ -33,11 +33,12 @@ Summary:      Jabber Daemon
 URL:          http://jabberd.jabberstudio.org/
 Vendor:       Jabber Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      http://jabberd.jabberstudio.org/%{V_major}/dist/jabberd-%{version}.tar.gz
@@ -47,8 +48,8 @@ Patch0:       jabberd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  pth, openssl
 PreReq:       pth, openssl
 AutoReq:      no
@@ -57,6 +58,13 @@ AutoReqProv:  no
 %description
     JabberD is the original server implementation for the Jabber instant
     messaging platform.
+
+%track
+    prog jabberd:jabber = {
+        version   = 1.4.3
+        url       = http://jabberd.jabberstudio.org/1.4/
+        regex     = jabberd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

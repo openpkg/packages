@@ -29,11 +29,12 @@ Summary:      TENEX C-Shell
 URL:          http://www.tcsh.org/
 Vendor:       Christos Zoulas, William Joy et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Shell
 License:      BSD
 Version:      6.12.00
-Release:      20030716
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/tcsh/tcsh-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.astron.com/pub/tcsh/tcsh-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020416
-PreReq:       OpenPKG, openpkg >= 20020416
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     processor. It includes a command-line editor, programmable word
     completion, spelling correction, a history mechanism, job control
     and a C-like syntax.
+
+%track
+    prog tcsh = {
+        version   = 6.12.00
+        url       = ftp://ftp.astron.com/pub/tcsh/
+        regex     = tcsh-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n tcsh-%{version}

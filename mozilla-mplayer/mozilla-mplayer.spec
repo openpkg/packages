@@ -33,11 +33,12 @@ Summary:      Mozilla MPlayer Plugin
 URL:          http://mplayerplug-in.sourceforge.net/
 Vendor:       Kevin DeKorte
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040121
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{V_dist}.tar.gz
@@ -46,8 +47,8 @@ Patch0:       mozilla-mplayer.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030927, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20030927, X11, mozilla, mplayer
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11, mozilla, mplayer
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     This is the MPLayer Plugin for the Mozilla web browser. It allows
     embedded playing of Windows Media, Quicktime and MPEG video format
     files.
+
+%track
+    prog mozilla-mplayer = {
+        version   = 1.2
+        url       = http://prdownloads.sourceforge.net/mplayerplug-in/
+        regex     = mplayerplug-in-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n mplayerplug-in

@@ -29,11 +29,12 @@ Summary:      Distributing C Compiler Framework
 URL:          http://distcc.samba.org/
 Vendor:       Martin Pool
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.12.1
-Release:      20040126
+Release:      20040203
 
 #   package option
 %option       with_x11 no
@@ -46,8 +47,8 @@ Patch0:       distcc.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, gtk2
 PreReq:       X11, gtk2
@@ -64,6 +65,13 @@ AutoReqProv:  no
     filesystem, have synchronized clocks, or to have the same libraries
     or header files installed. They can even have different processors
     or operating systems, if cross-compilers are installed.
+
+%track
+    prog distcc = {
+        version   = 2.12.1
+        url       = http://distcc.samba.org/download.html
+        regex     = distcc-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Simple DirectMedia Layer
 URL:          http://www.libsdl.org/
 Vendor:       Sam Lantinga
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      LGPL
 Version:      1.2.6
-Release:      20030917
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.libsdl.org/release/SDL-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       sdl.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     library designed to provide fast access to the graphics framebuffer
     and audio device. It is used by MPEG playback software, emulators,
     and many popular games.
+
+%track
+    prog sdl = {
+        version   = 1.2.6
+        url       = http://www.libsdl.org/release/
+        regex     = SDL-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n SDL-%{version}

@@ -29,11 +29,12 @@ Summary:      PNG Image Format with Lossless Compression
 URL:          http://www.libpng.org/pub/png/
 Vendor:       Greg Roelofs
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Graphics
 License:      BSD
 Version:      1.2.5
-Release:      20030115
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       png.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, zlib
-PreReq:       OpenPKG, openpkg >= 20020206, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib
+PreReq:       OpenPKG, openpkg >= 20040130, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     The Portable Network Graphics (PNG) format is a new image format
     with lossless compression. It was invented to replace the GIF
     format.
+
+%track
+    prog png = {
+        version   = 1.2.5
+        url       = http://prdownloads.sourceforge.net/libpng/
+        regex     = libpng-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n libpng-%{version}

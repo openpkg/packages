@@ -29,11 +29,12 @@ Summary:      X11 Pass Phrase Dialog for OpenSSH
 URL:          http://www.pobox.com/~jmknoble/software/x11-ssh-askpass/
 Vendor:       Jim Knoble
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      1.2.4.1
-Release:      20030731
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.pobox.com/~jmknoble/software/x11-ssh-askpass/x11-ssh-askpass-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.pobox.com/~jmknoble/software/x11-ssh-askpass/x11-ssh-as
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     ssh-askpass is a lightweight passphrase dialog for OpenSSH or other
     variants of SSH. It uses only the stock X11 libraries (libX11,
     libXt) for its user interface.
+
+%track
+    prog x11-ssh-askpass = {
+        version   = 1.2.4.1
+        url       = http://www.pobox.com/~jmknoble/software/x11-ssh-askpass/
+        regex     = x11-ssh-askpass-(1\.[\d.]+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n x11-ssh-askpass-%{version}

@@ -29,11 +29,12 @@ Summary:      Real-Time Logfile Parsing Tool
 URL:          http://www.cert.dfn.de/eng/logsurf/
 Vendor:       Wolfgang Ley, Uwe Ellermann
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Security
 License:      MIT
 Version:      1.5b
-Release:      20030717
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cert.dfn.de/pub/tools/audit/logsurfer/logsurfer-%{version}.tar.gz
@@ -42,12 +43,19 @@ Source1:      logsurfer.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
+
+%track
+    prog logsurfer = {
+        version   = 1.5b
+        url       = ftp://ftp.cert.dfn.de/pub/tools/audit/logsurfer/
+        regex     = logsurfer-(__VER__)\.tar
+    }
 
 %prep
     %setup -q

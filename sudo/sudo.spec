@@ -29,11 +29,12 @@ Summary:      Flexible Switch User Command
 URL:          http://www.sudo.ws/
 Vendor:       Todd Miller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        System
 License:      BSD
 Version:      1.6.7p5
-Release:      20031002
+Release:      20040203
 
 #   package options
 %option       with_fsl    yes
@@ -47,8 +48,8 @@ Source2:      fsl.sudo
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -64,6 +65,13 @@ AutoReqProv:  no
     Sudo (superuser do) allows a system administrator to give certain
     users (or groups of users) the ability to run some (or all) commands
     as root or another user while logging the commands and arguments.
+
+%track
+    prog sudo = {
+        version   = 1.6.7p5
+        url       = ftp://ftp.courtesan.com/pub/sudo/
+        regex     = sudo-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

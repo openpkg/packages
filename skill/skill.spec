@@ -29,11 +29,12 @@ Summary:      Super-Kill
 URL:          ftp://fast.cs.utah.edu/pub/skill/
 Vendor:       Jeff Forys
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        System
 License:      BSD
 Version:      4.1.1
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://fast.cs.utah.edu/pub/skill/skill-%{version}.tgz
@@ -41,8 +42,8 @@ Source0:      ftp://fast.cs.utah.edu/pub/skill/skill-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     It is similar to kill(1) and renice(8), however the command line is
     completely order independent. There are also verbose, search, and
     interactive modes of operation.
+
+%track
+    prog skill = {
+        version   = 4.1.1
+        url       = ftp://fast.cs.utah.edu/pub/skill/
+        regex     = skill-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q

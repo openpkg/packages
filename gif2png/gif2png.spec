@@ -29,11 +29,12 @@ Summary:      GIF to PNG Image Conversion Tool
 URL:          http://www.catb.org/~esr/gif2png/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      2.5.1
-Release:      20031230
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
 AutoReq:      no
@@ -54,6 +55,13 @@ AutoReqProv:  no
     The conversion preserves all graphic information, including
     transparency, perfectly. The gif2png program can even recover data
     from corrupted GIFs.
+
+%track
+    prog gif2png = {
+        version   = 2.5.1
+        url       = http://www.catb.org/~esr/gif2png/
+        regex     = gif2png-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      PostScript Poster Printing Utility
 URL:          http://printing.kde.org/downloads/
 Vendor:       Jos van Eijndhoven
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      20020826
-Release:      20030115
+Release:      20040203
 
 #   list of sources
 Source0:      http://printing.kde.org/downloads/poster.tar.bz2
@@ -41,8 +42,8 @@ Source0:      http://printing.kde.org/downloads/poster.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,15 @@ AutoReqProv:  no
     (e.g. A1) by resizing and splitting a single-page Encapsulated
     PostScript picture it into pieces that can be printed on small paper
     sheets (e.g. A4).
+
+%track
+    prog poster = {
+        disabled
+        comment   = "non-versioned tarball"
+        version   = 20020826
+        url       = http://printing.kde.org/downloads/
+        regex     = poster\.tar\.gz
+    }
 
 %prep
     %setup -q -n poster

@@ -29,11 +29,12 @@ Summary:      HTTP/HTTPS Reverse Proxy
 URL:          http://www.apsis.ch/pound/
 Vendor:       APSIS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.6
-Release:      20031201
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +49,8 @@ Source4:      fsl.pound
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  pcre, openssl, openssl::with_threads = yes
 PreReq:       pcre, openssl, openssl::with_threads = yes
 BuildPreReq:  pth, pth::with_pthread = yes
@@ -67,6 +68,13 @@ AutoReqProv:  no
     distributing the load among several Web-servers and to allow for a
     convenient SSL wrapper for those Web servers that do not offer it
     natively.
+
+%track
+    prog pound = {
+        version   = 1.6
+        url       = http://www.apsis.ch/pound/
+        regex     = Pound-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -n Pound-%{version}

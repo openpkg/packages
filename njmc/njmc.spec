@@ -29,11 +29,12 @@ Summary:      New Jersey Machine-Code Toolkit
 URL:          http://www.eecs.harvard.edu/~nr/toolkit/
 Vendor:       M. Fernández & N. Ramsey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      0.5
-Release:      20030614
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.eecs.harvard.edu/~nr/toolkit/base.tar.gz
@@ -43,8 +44,8 @@ Patch0:       njmc.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, icon
-PreReq:       OpenPKG, openpkg >= 20020206, icon
+BuildPreReq:  OpenPKG, openpkg >= 20040130, icon
+PreReq:       OpenPKG, openpkg >= 20040130, icon
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,15 @@ AutoReqProv:  no
     The toolkit lets programmers encode and decode machine instructions
     symbolically. Encoding and decoding are automated based on compact
     specifications.
+
+%track
+    prog njmc = {
+        disabled
+        comment   = "rse: non-versioned distribution file only"
+        version   = 0.5
+        url       = http://www.eecs.harvard.edu/~nr/toolkit/
+        regex     = base\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

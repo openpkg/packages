@@ -29,11 +29,12 @@ Summary:      LALR(1) Parser Generator
 URL:          http://www.hwaci.com/sw/lemon/
 Vendor:       D. Richard Hipp
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      1.0
-Release:      20030718
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.hwaci.com/sw/lemon/lemon.c
@@ -44,8 +45,8 @@ Patch0:       lemon.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,15 @@ AutoReqProv:  no
     The Lemon program is an LALR(1) parser generator. It takes a context
     free grammar and converts it into a subroutine that will parse a
     file using that grammar.
+
+%track
+    prog lemon = {
+        disabled
+        comment   = "rse: non-versioned distribution files only"
+        version   = 1.0
+        url       = http://www.hwaci.com/sw/lemon/
+        regex     = lemon.c
+    }
 
 %prep
     %setup -T -c -n lemon-%{version}

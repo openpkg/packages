@@ -29,11 +29,12 @@ Summary:      A MIME-capable Berkeley Mail
 URL:          http://omnibus.ruf.uni-freiburg.de/~gritter/
 Vendor:       BSD, Gunnar Ritter
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      10.6
-Release:      20031115
+Release:      20040203
 
 #   list of sources
 Source0:      http://omnibus.ruf.uni-freiburg.de/~gritter/archive/nail/nail-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://omnibus.ruf.uni-freiburg.de/~gritter/archive/nail/nail-%{ve
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, MTA
-PreReq:       OpenPKG, openpkg >= 20020206, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, MTA
+PreReq:       OpenPKG, openpkg >= 20040130, MTA
 BuildPreReq:  openssl
 PreReq:       openssl
 AutoReq:      no
@@ -55,6 +56,13 @@ AutoReqProv:  no
     system environments, nail is Unicode/UTF-8 capable. It further
     contains some minor enhancements like the ability to set a From:
     Address.
+
+%track
+    prog nail = {
+        version   = 10.6
+        url       = http://omnibus.ruf.uni-freiburg.de/~gritter/
+        regex     = nail-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Interactive Drawing Tool
 URL:          http://www.xfig.org/
 Vendor:       Brian V. Smith et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/xfig.%{version}.code_only.tar.gz
@@ -43,8 +44,8 @@ Patch0:       xfig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, X11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030717, X11, transfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11, transfig
 BuildPreReq:  zlib, jpeg, png, xpm, xaw3d
 PreReq:       zlib, jpeg, png, xpm, xaw3d
 AutoReq:      no
@@ -56,6 +57,13 @@ AutoReqProv:  no
     graphics can be saved, printed on PostScript printers or converted
     to a variety of other formats (e.g., X11 bitmaps, Encapsulated
     PostScript, LaTeX).
+
+%track
+    prog xfig = {
+        version   = 3.2.4
+        url       = http://www.xfig.org/xfigdist/
+        regex     = xfig\.(__VER__)\.code_only\.tar\.gz
+    }
 
 %prep
     %setup -q -n xfig.%{version}

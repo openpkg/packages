@@ -33,11 +33,12 @@ Summary:      Sophos Anti-Virus
 URL:          http://www.sophos.com/products/sav/
 Vendor:       Sophos Plc.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      Commercial/Free-Trial
 Version:      %{V_engine}+%{V_ides}
-Release:      20040127
+Release:      20040203
 
 #   list of sources
 Source0:      http://downloads.sophos.com/dp/full/freebsd.elf.tar.Z
@@ -55,14 +56,22 @@ Source7:      sweep.mk
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20031117, gcc
-PreReq:       OpenPKG, openpkg >= 20031117, curl, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, curl, infozip
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     This is the free-trail version of the Sophos Anti-Virus virus
     scanner for Unix.
+
+%track
+    prog sav:ides = {
+        comment   = "thl: vcheck url for tracking only; download url see spec, look for vdl-...dat in tarball"
+        version   = 378
+        url       = http://www.sophos.com/downloads/ide/
+        regex     = (__VER__)_ides.zip
+    }
 
 %prep
     %setup -q -T -c

@@ -29,11 +29,12 @@ Summary:      Execute Commands On Directory Change
 URL:          http://swapoff.org/OnDir
 Vendor:       Alec Thomas
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      0.2.2
-Release:      20040201
+Release:      20040203
 
 #   package options
 %option       with_localrc  no
@@ -45,14 +46,21 @@ Source1:      ondir.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     OnDir executes shell run-commands on enter and on leave of
     particular directories.
+
+%track
+    prog ondir = {
+        version   = 0.2.2
+        url       = http://swapoff.org/OnDir
+        regex     = ondir-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Old GNU C/C++ Compiler (2.95)
 URL:          http://gcc.gnu.org/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      2.95.3
-Release:      20030909
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
@@ -42,8 +43,8 @@ Patch0:       gcc2.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,15 @@ AutoReqProv:  no
     The GNU Compiler Collection (GCC) provides C and C++ compilers.
     This is an old version of GCC. Do not use it unless you have a good
     reason.
+
+%track
+    prog gcc2 = {
+        version   = 2.95.3
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/
+        regex     = (gcc-2\.(.*))
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/__NEWVER__/
+        regex     = gcc-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q -n gcc-%{version}

@@ -29,11 +29,12 @@ Summary:      Character Translation Library
 URL:          http://www.gnu.org/software/libiconv/
 Vendor:       Bruno Haible
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Converter
 License:      LGPL
 Version:      1.9.2
-Release:      20040123
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     A character translation library providing the POSIX iconv(3) function.
+
+%track
+    prog libiconv = {
+        version   = 1.9.2
+        url       = ftp://ftp.gnu.org/pub/gnu/libiconv/
+        regex     = libiconv-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

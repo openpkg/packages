@@ -29,11 +29,12 @@ Summary:      GNU Binary Utilities
 URL:          http://sources.redhat.com/binutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Utility
 License:      GPL
 Version:      2.14
-Release:      20030909
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -42,8 +43,8 @@ Patch0:       binutils.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,6 +60,13 @@ AutoReqProv:  no
     the section sizes of an object or archive file), strings (lists
     printable strings from files), strip (discards symbols) and gprof
     (displays profiling information).
+
+%track
+    prog binutils = {
+        version   = 2.14
+        url       = ftp://sources.redhat.com/pub/binutils/releases/
+        regex     = binutils-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      System Monitoring Tool
 URL:          http://www.sysmon.org/
 Vendor:       Jared Mauch
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.91.20
-Release:      20031010
+Release:      20040203
 
 #   package options
 %option       with_snmp no
@@ -48,8 +49,8 @@ Source3:      fsl.sysmon
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, MTA, flex
-PreReq:       OpenPKG, openpkg >= 20030718, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, MTA, flex
+PreReq:       OpenPKG, openpkg >= 20040130, MTA
 BuildPreReq:  ncurses, openssl
 PreReq:       ncurses, openssl
 %if "%{with_snmp}" == "yes"
@@ -67,6 +68,13 @@ AutoReqProv:  no
     Sysmon is a network monitoring tool designed to provide high
     performance and accurate network monitoring. Currently supported
     protocols include SMTP, IMAP, HTTP, TCP, UDP, NNTP, and PING tests.
+
+%track
+    prog sysmon = {
+        version   = 0.91.20
+        url       = ftp://puck.nether.net/pub/jared/
+        regex     = sysmon-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

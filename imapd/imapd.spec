@@ -29,11 +29,12 @@ Summary:      Cyrus IMAP Server
 URL:          http://asg.web.cmu.edu/cyrus/imapd/
 Vendor:       Carnegie Mellon University
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      2.2.3
-Release:      20040202
+Release:      20040203
 
 #   package options
 %option       with_fsl    yes
@@ -51,8 +52,8 @@ Patch1:       imapd.patch.group
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, perl-openpkg >= 20040126, make
-PreReq:       OpenPKG, openpkg >= 20030909, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, make
+PreReq:       OpenPKG, openpkg >= 20040130, perl, MTA
 BuildPreReq:  sasl, db >= 4.1.24, openssl
 PreReq:       sasl, db >= 4.1.24, openssl
 %if "%{with_fsl}" == "yes"
@@ -69,6 +70,13 @@ AutoReqProv:  no
     in. The mailbox database is stored in parts of the filesystem that are
     private to the Cyrus IMAP system. All user access to mail is through
     the IMAP, POP3, or KPOP protocols.
+
+%track
+    prog imapd = {
+        version   = 2.2.3
+        url       = ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/
+        regex     = cyrus-imapd-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n cyrus-imapd-%{version}

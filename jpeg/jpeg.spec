@@ -29,11 +29,12 @@ Summary:      Joint Photographic Experts Group (JPEG) Image Library
 URL:          http://www.ijg.org/
 Vendor:       IJG
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      6b
-Release:      20020206
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.uu.net/graphics/jpeg/jpegsrc.v%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.uu.net/graphics/jpeg/jpegsrc.v%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     JPEG (pronounced "jay-peg") is a standardized image compression
     mechanism. JPEG stands for Joint Photographic Experts Group, the
     original name of the committee that wrote the standard.
+
+%track
+    prog jpegsrc = {
+        version   = v6b
+        url       = ftp://ftp.uu.net/graphics/jpeg/
+        regex     = jpegsrc.(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

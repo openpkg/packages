@@ -33,11 +33,12 @@ Summary:      The IMAP Library
 URL:          http://www.washington.edu/imap/
 Vendor:       University of Washington
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20040128
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
@@ -45,13 +46,20 @@ Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, openssl, gcc
-PreReq:       OpenPKG, openpkg >= 20030909, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, openssl, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, openssl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     The IMAP library provides a C API for IMAP client access.
+
+%track
+    prog imap = {
+        version   = 2004.RC6
+        url       = ftp://ftp.cac.washington.edu/imap/
+        regex     = imap-(__VER__)\.tar\.Z
+    }
 
 %prep
     %setup -q -n imap-%{V_real}

@@ -33,11 +33,12 @@ Summary:      The GNU EMACS Text Editor (X11/Lucid Version)
 URL:          http://www.xemacs.org/
 Vendor:       Richard Stallmann et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20031119
+Release:      20040203
 
 #   package options
 %option       with_gtk      yes
@@ -50,8 +51,8 @@ Source1:      ftp://ftp.xemacs.org/pub/xemacs/packages/xemacs-sumo-%{V_sumo}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make
-PreReq:       OpenPKG, openpkg >= 20030103, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  ncurses, jpeg, png, zlib, tiff, db, xpm
 PreReq:       ncurses, jpeg, png, zlib, tiff, db, xpm
 %if "%{with_gtk}" == "yes"
@@ -66,6 +67,18 @@ AutoReqProv:  no
 
 %description
     The popular GNU EMACS text editor (X11/Lucid Version).
+
+%track
+    prog xemacs = {
+        version   = 21.4.14
+        url       = ftp://ftp.xemacs.org/pub/xemacs/stable/
+        regex     = xemacs-(__VER__)\.tar\.gz
+    }
+    prog xemacs:sumo = {
+        version   = 2003-11-13
+        url       = ftp://ftp.xemacs.org/pub/xemacs/packages/
+        regex     = xemacs-sumo-([\d-]+)\.tar\.bz2
+    }
 
 %prep
     %setup -q

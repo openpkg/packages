@@ -29,11 +29,12 @@ Summary:      RIPE Whois Tool
 URL:          http://www.ripe.net/ripencc/pub-services/db/
 Vendor:       RIPE NCC
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      RIPE NCC
 Version:      3.1.1
-Release:      20031128
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/tools/ripe-whois-%{version}v6.tar.gz
@@ -41,14 +42,21 @@ Source0:      ftp://ftp.ripe.net/tools/ripe-whois-%{version}v6.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     This is the RIPE NCC version of a command line Whois tool which
     allows you to query the RIPE Whois server (whois.ripe.net).
+
+%track
+    prog ripe-whois = {
+        version   = 3.1.1v6
+        url       = ftp://ftp.ripe.net/tools/
+        regex     = ripe-whois-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n whois-%{version}v6

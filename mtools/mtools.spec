@@ -29,11 +29,12 @@ Summary:      Access MS-DOS disks from Unix without mounting
 URL:          http://mtools.linux.lu/
 Vendor:       Alain Knaff
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        System
 License:      GPL
 Version:      3.9.9
-Release:      20030303
+Release:      20040203
 
 #   list of sources
 Source0:      http://mtools.linux.lu/mtools-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://mtools.linux.lu/mtools-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, texinfo, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, texinfo, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     without mounting them. It supports Win'95 style long file names,
     OS/2 Xdf disks and 2m disks (store up to 1992k on a high density 3
     1/2 disk).
+
+%track
+    prog mtools = {
+        version   = 3.9.9
+        url       = http://mtools.linux.lu/
+        regex     = mtools-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

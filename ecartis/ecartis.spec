@@ -34,11 +34,12 @@ Summary:      Ecartis Mailing List Manager
 URL:          http://www.ecartis.org/
 Vendor:       Noderunner Computing
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_here}
-Release:      20031229
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ecartis.org/pub/ecartis/snapshots/tar/ecartis-%{V_main}-snap%{V_snap}.tar.gz
@@ -50,8 +51,8 @@ Patch0:       ecartis.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030716, gcc
-PreReq:       OpenPKG, openpkg >= 20030716, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, MTA
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,6 +62,13 @@ AutoReqProv:  no
     includes anti-spam hooks, ability to strip down MIME messages and
     remove their attachments, virtual hosts, just to name a few).
     Ecartis was formerly known as Listar.
+
+%track
+    prog ecartis = {
+        version   = 1.0.0-snap20031228
+        url       = ftp://ftp.ecartis.org/pub/ecartis/snapshots/tar
+        regex     = ecartis-((\d+\.)*\d+(-snap\d{8})?)\.tar\.gz
+    }
 
 %prep
     %setup -q -n ecartis-%{V_main}

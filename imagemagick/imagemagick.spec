@@ -38,11 +38,12 @@ Summary:      Graphic Image Conversion Tool
 URL:          http://www.imagemagick.org/
 Vendor:       John Cristy
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040126
+Release:      20040203
 
 #   package options
 %option       with_perl   no
@@ -54,8 +55,8 @@ Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  tiff, jpeg, bzip2, zlib, png, freetype
 PreReq:       tiff, jpeg, bzip2, zlib, png, freetype
 %if "%{with_perl}" == "yes"
@@ -79,6 +80,13 @@ AutoReqProv:  no
     and save your completed work in the same or differing image format.
     Image processing operations are available from the command line, as
     well as through C, C++, and PERL-based programming interfaces.
+
+%track
+    prog imagemagick = {
+        version   = 5.5.7-15
+        url       = ftp://ftp.imagemagick.org/pub/ImageMagick/
+        regex     = ImageMagick-(\d+\.\d+\.\d+(-\d+)?)\.tar\.gz
+    }
 
 %prep
     %setup -q -n ImageMagick-%{V_major}

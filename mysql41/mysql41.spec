@@ -35,11 +35,12 @@ Summary:      Fast Relational Database Management System
 URL:          http://www.mysql.com/
 Vendor:       MySQL AB
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040121
+Release:      20040203
 
 #   package options
 %option       with_bdb       yes
@@ -55,8 +56,8 @@ Patch0:       mysql41.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20030909, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -74,6 +75,13 @@ Provides:     mysql = %{version}-%{release}
     NOTICE: This package contains the new and forthcoming MySQL 4.1
     version. Please use the "mysql" package, containing the current
     stable MySQL 4.0 version.
+
+%track
+    prog mysql41 = {
+        version   = 4.1.1-alpha
+        url       = http://www.mysql.com/downloads/mysql-4.1.html
+        regex     = mysql-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n mysql-%{V_mysql}

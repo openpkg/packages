@@ -39,11 +39,12 @@ Summary:      Perl Modules for Date/Time Handling
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
@@ -57,8 +58,8 @@ Source6:      http://www.cpan.org/modules/by-authors/id/MUIR/modules/Time-module
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, perl-ds
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, perl-ds
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-ds
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, perl-ds
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,6 +72,38 @@ AutoReqProv:  no
     - Class::Date (%{V_class_date})
     - Benchmark::Timer (%{V_benchmark_timer})
     - Time::Modules (%{V_time_modules})
+
+%track
+    prog perl-time:Benchmark-Timer = {
+        version   = 0.5
+        url       = http://www.cpan.org/modules/by-module/Benchmark/
+        regex     = Benchmark-Timer-(__VER__)\.tar\.gz
+    }
+    prog perl-time:Class-Date = {
+        version   = 1.1.7
+        url       = http://hacks.dlux.hu/Class-Date/download/
+        regex     = Class-Date-(__VER__)\.tar\.gz
+    }
+    prog perl-time:Date-Calc = {
+        version   = 5.3
+        url       = http://www.cpan.org/modules/by-module/Date/
+        regex     = Date-Calc-(__VER__)\.tar\.gz
+    }
+    prog perl-time:DateManip = {
+        version   = 5.42a
+        url       = http://www.cpan.org/modules/by-module/Date/
+        regex     = DateManip-(__VER__)\.tar\.gz
+    }
+    prog perl-time:Time-modules = {
+        version   = 2003.1126
+        url       = http://www.cpan.org/modules/by-authors/id/MUIR/modules/
+        regex     = Time-modules-(__VER__)\.tar\.gz
+    }
+    prog perl-time:TimeDate = {
+        version   = 1.1301
+        url       = http://www.cpan.org/modules/by-module/Date/
+        regex     = TimeDate-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0  -q -c

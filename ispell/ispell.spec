@@ -33,11 +33,12 @@ Summary:      Interactive Spell Checker
 URL:          http://fmg-www.cs.ucla.edu/geoff/ispell.html
 Vendor:       R.E. Gorin, Pace Willisson, Geoff Kuenning
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Text
 License:      BSD
 Version:      %{V_ispell}
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz
@@ -49,8 +50,8 @@ Patch0:       ispell.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make, bison, perl
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, bison, perl
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,18 @@ AutoReqProv:  no
     possible corrections when it can figure them out. Compared to UNIX
     spell, it is faster and much easier to use. Ispell can also handle
     languages other than English.
+
+%track
+    prog ispell = {
+        version   = 3.2.06
+        url       = http://fmg-www.cs.ucla.edu/geoff/tars/
+        regex     = ispell-(__VER__)\.tar\.gz
+    }
+    prog ispell:igerman98 = {
+        version   = 20030222
+        url       = http://lisa.goe.net/~bjacke/igerman98/dict/
+        regex     = igerman98-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Powerful project making make program
 URL:          http://apollo.backplane.com/xmake/
 Vendor:       Matt Dillon
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Development
 License:      no restrictions
 Version:      1.06
-Release:      20030116
+Release:      20040203
 
 #   list of sources
 Source0:      http://apollo.backplane.com/xmake/xmake-%{version}.tgz
@@ -41,8 +42,8 @@ Source0:      http://apollo.backplane.com/xmake/xmake-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     to allow you to easily construct multiple complex dependancies without
     getting screwed by default rulesets. xmake contains a number of features
     specifically designed to trivialize the construction of compilation rules.
+
+%track
+    prog xmake = {
+        version   = 1.06
+        url       = http://apollo.backplane.com/xmake/
+        regex     = xmake-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -n xmake

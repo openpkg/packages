@@ -29,11 +29,12 @@ Summary:      Optical Character Recognition program
 URL:          http://jocr.sourceforge.net/
 Vendor:       Joerg Schulenburg
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      0.38
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/jocr/gocr-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/jocr/gocr-%{version}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, netpbm, transfig, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030103, X11, netpbm, transfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, netpbm, transfig, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, X11, netpbm, transfig
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     GOCR, also known as JOCR, is an optical character recognition
     program. It reads images in many formats (PNM, PBM, PGM, PPM, some
     PCX and TGA image files or PNM from stdin) and outputs a text file.
+
+%track
+    prog gocr = {
+        version   = 0.38
+        url       = http://jocr.sourceforge.net/download.html
+        regex     = gocr-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Apache Jakarta Tomcat
 URL:          http://jakarta.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      4.1.29
-Release:      20031217
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.apache.org/dist/jakarta/tomcat-4/v%{version}/bin/jakarta-tomcat-%{version}.tar.gz
@@ -42,8 +43,8 @@ Source1:      rc.tomcat4
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718, JRE
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, JRE
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    tomcat
@@ -52,6 +53,15 @@ Conflicts:    tomcat
     Apache Jakarta Tomcat %{version} is a complete rewrite of Jserv and
     supplies the functionality of both a Servlet API 2.3 and a JSP 1.2
     compliant container.
+
+%track
+    prog tomcat4 = {
+        version   = 4.1.29
+        url       = http://www.apache.org/dist/jakarta/tomcat-4/
+        regex     = (v\d+\.\d+\.\d+)
+        url       = http://www.apache.org/dist/jakarta/tomcat-4/__NEWVER__/bin/
+        regex     = jakarta-tomcat-(\d+\.\d+\.\d+).tar.gz
+    }
 
 %prep
     %setup -q -n jakarta-tomcat-%{version}

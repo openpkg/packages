@@ -29,11 +29,12 @@ Summary:      X Mulitmedia System
 URL:          http://www.xmms.org/
 Vendor:       Peter Alm
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      1.2.9
-Release:      20040129
+Release:      20040203
 
 #   list of sources
 Source0:      http://xmms.org/files/1.2.x/xmms-%{version}.tar.bz2
@@ -43,10 +44,10 @@ Patch0:       xmms.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, gtk, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gtk, libiconv
 BuildPreReq:  infozip, glib, glib::with_threads = yes
 BuildPreReq:  libxml, libmikmod, vorbis-libs
-PreReq:       OpenPKG, openpkg >= 20030708, X11, gtk, libiconv
+PreReq:       OpenPKG, openpkg >= 20040130, X11, gtk, libiconv
 PreReq:       infozip, glib, glib::with_threads = yes
 PreReq:       libxml, libmikmod, vorbis-libs
 AutoReq:      no
@@ -55,6 +56,13 @@ AutoReqProv:  no
 %description
     The X Multimedia System (XMMS) is a cross-platform Multimedia player
     for Unix/X11 resembling the look & feel of the popular WinAmp.
+
+%track
+    prog xmms = {
+        version   = 1.2.9
+        url       = http://xmms.org/download.php
+        regex     = xmms-(\d+\.\d+\.\d+)\.tar\.bz2
+    }
 
 %prep
     %setup -q

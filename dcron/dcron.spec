@@ -33,11 +33,12 @@ Summary:      Dillon's Cron Daemon
 URL:          http://apollo.backplane.com/FreeSrc/
 Vendor:       Matthew Dillon
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031020
+Release:      20040203
 
 #   list of sources
 Source0:      http://apollo.backplane.com/FreeSrc/dcron%{V_major}%{V_minor}.tgz
@@ -47,8 +48,8 @@ Patch0:       dcron.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718, MTA, vim
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, MTA, vim
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,6 +57,13 @@ AutoReqProv:  no
     A multiuser cron written from scratch, dcron is follows concepts of
     vixie-cron but has significant differences. Less attention is paid
     to feature development in favor of usability and reliability.
+
+%track
+    prog dcron = {
+        version   = 2.3.3
+        url       = http://www.ibiblio.org/pub/Linux/system/daemons/cron/
+        regex     = dcron-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n dcron

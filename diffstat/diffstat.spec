@@ -29,11 +29,12 @@ Summary:      Difference File Statistics
 URL:          http://invisible-island.net/diffstat/diffstat.html
 Vendor:       Thomas E. Dickey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.34
-Release:      20031110
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://invisible-island.net/diffstat/diffstat-%{version}.tgz
@@ -41,8 +42,8 @@ Source0:      ftp://invisible-island.net/diffstat/diffstat-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     diffstat reads the output of diff and displays a histogram of the
     insertions, deletions, and modifications per-file. It is useful for
     reviewing large, complex patch files.
+
+%track
+    prog diffstat = {
+        version   = 1.34
+        url       = ftp://invisible-island.net/diffstat/
+        regex     = diffstat-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q

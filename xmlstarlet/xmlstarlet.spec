@@ -29,11 +29,12 @@ Summary:      XML Command Line Toolkit
 URL:          http://xmlstar.sourceforge.net/
 Vendor:       Mikhail Grushinskiy
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        SGML
 License:      GPL
 Version:      0.7.0
-Release:      20031108
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{ve
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libxml, libxslt, libiconv
 PreReq:       libxml, libxslt, libiconv
 AutoReq:      no
@@ -54,6 +55,13 @@ AutoReqProv:  no
     using simple set of shell commands in similar way it is done for
     plain text files using UNIX grep, sed, awk, diff, patch, join, etc
     commands.
+
+%track
+    prog xmlstarlet = {
+        version   = 0.7.0
+        url       = http://prdownloads.sourceforge.net/xmlstar/
+        regex     = xmlstarlet-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

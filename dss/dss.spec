@@ -29,11 +29,12 @@ Summary:      Darwin Streaming Server
 URL:          http://developer.apple.com/darwin/projects/streaming/
 Vendor:       Apple Computer, Incorporated
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Video
 License:      APSL
 Version:      5.0
-Release:      20040128
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/release/DarwinStreamingSrc%{version}.zip
@@ -43,8 +44,8 @@ Source1:      rc.dss
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20031127, perl, infozip, make, gcc, sed
-PreReq:       OpenPKG, openpkg >= 20031127, perl, perl-ssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, infozip, make, gcc, sed
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-ssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     to send streaming QuickTime data to clients across the Internet
     using the industry standard RTP and RTSP protocols. It is based on
     the same code as Apple's QuickTime Streaming Server.
+
+%track
+    prog dss = {
+        version   = 5.0
+        url       = http://developer.apple.com/darwin/projects/streaming/
+        regex     = DarwinStreamingSrc(__VER__)\.zip
+    }
 
 %prep
     #   bunch of crap to handle zip format

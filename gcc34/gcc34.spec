@@ -34,11 +34,12 @@ Summary:      GNU Compiler Collection
 URL:          http://gcc.gnu.org/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20040128
+Release:      20040203
 
 #   package options
 %option       with_cxx       yes
@@ -54,8 +55,8 @@ Patch0:       gcc34.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make, flex, bison, texinfo
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, texinfo
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.13
 PreReq:       binutils >= 2.13
@@ -69,6 +70,15 @@ Provides:     gcc = %{version}-%{release}
 %description
     The GNU Compiler Collection (GCC) provides a standard conforming and
     highly portable ISO C and ISO C++ compiler.
+
+%track
+    prog gcc34 = {
+        version   = 3.4-20040128
+        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
+        regex     = (\d+\.\d+-\d{8})
+        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/__NEWVER__/
+        regex     = gcc-(\d+\.\d+-\d{8})\.tar\.bz2
+    }
 
 %prep
     %setup -q -n gcc-%{V_full}-%{V_snap}

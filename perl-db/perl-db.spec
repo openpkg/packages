@@ -34,11 +34,12 @@ Summary:      Perl Modules for use with Berkeley-DB
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040126
-Release:      20040126
+Version:      20040203
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/BerkeleyDB/BerkeleyDB-%{V_berkeleydb}.tar.gz
@@ -48,8 +49,8 @@ Source2:      http://www.cpan.org/modules/by-module/DB_File/DB_File-Lock-%{V_db_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, db >= 4.1.24
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg >= 20040126, db >= 4.1.24
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, db >= 4.1.24
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 20040126, db >= 4.1.24
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +59,23 @@ AutoReqProv:  no
     - BerkeleyDB (%{V_berkeleydb})
     - DB_File (%{V_db_file})
     - DB_File::Lock (%{V_db_file_lock})
+
+%track
+    prog perl-db:BerkeleyDB = {
+        version   = 0.25
+        url       = http://www.cpan.org/modules/by-module/BerkeleyDB/
+        regex     = BerkeleyDB-(__VER__)\.tar\.gz
+    }
+    prog perl-db:DB_File = {
+        version   = 1.808
+        url       = http://www.cpan.org/modules/by-module/DB_File/
+        regex     = DB_File-(__VER__)\.tar\.gz
+    }
+    prog perl-db:DB_File-Lock = {
+        version   = 0.05
+        url       = http://www.cpan.org/modules/by-module/DB_File/
+        regex     = DB_File-Lock-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c

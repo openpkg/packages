@@ -29,11 +29,12 @@ Summary:      SMB/CIFS Server
 URL:          http://www.samba.org/
 Vendor:       Andrew Tridgell
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      3.0.1
-Release:      20040128
+Release:      20040203
 
 #   package options
 %option       with_pam  no
@@ -48,8 +49,8 @@ Source3:      rc.samba
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_pam}" == "yes"
@@ -63,6 +64,13 @@ Provides:     samba
 %description
     Samba is an open source software suite that provides seamless file
     and print services to SMB/CIFS clients.
+
+%track
+    prog samba3 = {
+        version   = 3.0.1
+        url       = http://download.samba.org/samba/ftp/
+        regex     = samba-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n samba-%{version}

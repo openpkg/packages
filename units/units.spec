@@ -29,11 +29,12 @@ Summary:      Unit Conversion Tool
 URL:          http://www.gnu.org/software/units/
 Vendor:       Adrian Mariano
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.80
-Release:      20030718
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020717
-PreReq:       OpenPKG, openpkg >= 20020717
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,13 @@ AutoReqProv:  no
     multiplicative scale changes. For example, it cannot convert Celsius
     to Fahrenheit but it can convert temperature differences between those
     temperature scales.
+
+%track
+    prog units = {
+        version   = 1.80
+        url       = ftp://ftp.gnu.org/gnu/units/
+        regex     = units-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

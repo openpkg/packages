@@ -29,11 +29,12 @@ Summary:      Networking Library
 URL:          http://www.gnetlibrary.org/
 Vendor:       David Helder
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      1.1.9
-Release:      20030731
+Release:      20040203
 
 #   package options
 %option       with_threads no
@@ -44,8 +45,8 @@ Source0:      http://www.gnetlibrary.org/src/gnet-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, glib
-PreReq:       OpenPKG, openpkg >= 20030103, glib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib
+PreReq:       OpenPKG, openpkg >= 20040130, glib
 %if "%{with_threads}" == "yes"
 BuildPreReq:  glib::with_threads = yes
 PreReq:       glib::with_threads = yes
@@ -60,6 +61,13 @@ AutoReqProv:  no
     GNet is a simple network library. It is written in C,
     object-oriented, and built upon GLib. It is intended to be small,
     fast, easy-to-use, and easy to port.
+
+%track
+    prog gnet = {
+        version   = 2.0.4
+        url       = http://www.gnetlibrary.org/src/
+        regex     = gnet-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

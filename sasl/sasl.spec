@@ -29,11 +29,12 @@ Summary:      Simple Authentication and Security Layer (SASL)
 URL:          http://asg.web.cmu.edu/sasl/
 Vendor:       Cyrus Project, CMU
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.17
-Release:      20040128
+Release:      20040203
 
 #   package options
 %option       with_fsl    yes
@@ -52,8 +53,8 @@ Patch0:       sasl.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  db >= 4.1.24, openssl
 PreReq:       db >= 4.1.24, openssl
 %if "%{with_fsl}" == "yes"
@@ -83,6 +84,13 @@ AutoReqProv:  no
     protection of subsequent protocol interactions. If its use is
     negotiated, a security layer is inserted between the protocol and
     the connection.
+
+%track
+    prog sasl = {
+        version   = 2.1.17
+        url       = ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/
+        regex     = cyrus-sasl-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n cyrus-sasl-%{version}

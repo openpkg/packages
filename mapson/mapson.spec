@@ -29,11 +29,12 @@ Summary:      The mapSoN Spam Filter
 URL:          http://mapson.sourceforge.net/
 Vendor:       Peter Simons
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      2.4
-Release:      20031221
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       mapson.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, gcc, make
-PreReq:       OpenPKG, openpkg >= 20021204, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, MTA
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     mapSoN is a simple but effective Spam filter for Unix, that is
     installed via the system's .forward mechanism. It prevents UCE by
     verifying the sender through a requested reply.
+
+%track
+    prog mapson = {
+        version   = 2.4
+        url       = http://prdownloads.sourceforge.net/mapson/
+        regex     = mapson-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

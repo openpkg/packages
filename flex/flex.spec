@@ -34,11 +34,12 @@ Summary:      Fast Lexical Analyzer Generator
 URL:          http://www.gnu.org/software/flex/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20030730
+Release:      20040203
 
 #   package options
 %option       with_beta  no
@@ -51,8 +52,8 @@ Patch0:       flex.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, bison, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,6 +66,19 @@ AutoReqProv:  no
     linked with the -lfl library to produce an executable. When the executable
     is run, it analyzes its input for occurrences of the regular expressions.
     Whenever it finds one, it executes the corresponding C code.
+
+%track
+    prog flex:release = {
+        version   = 2.5.4a
+        url       = ftp://ftp.gnu.org/non-gnu/flex/
+        regex     = flex-(__VER__)\.tar\.gz
+    }
+    prog flex:beta = {
+        comment   = "see also http://astro.temple.edu/~john43/flex/"
+        version   = 2.5.31
+        url       = http://prdownloads.sourceforge.net/lex/
+        regex     = flex-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup0 -q -c -n flex-%{version}

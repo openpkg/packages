@@ -29,11 +29,12 @@ Summary:      Accounting System (AS) Graphical User Interface (GUI)
 URL:          http://as.is.eu.cw.com/
 Vendor:       Michael Schloh von Bennewitz
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      0.7.5
-Release:      20031120
+Release:      20040203
 
 #   package options
 %option       with_mico    yes
@@ -45,8 +46,8 @@ Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11
-PreReq:       OpenPKG, openpkg >= 20020206, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  qt >= 3.2.3-20031120, pkgconfig, make
 %if "%{with_mico}" == "yes"
 BuildPreReq:  mico
@@ -60,6 +61,13 @@ AutoReqProv:  no
 %description
     Accounting System (AS) is the Cable & Wireless time tracking and
     accounting system. AS GUI is the graphical user interface client.
+
+%track
+    prog as-gui = {
+        version   = 0.7.5
+        url       = http://as.is.eu.cw.com/source/
+        regex     = as-gui-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n as-gui-%{version}

@@ -29,11 +29,12 @@ Summary:      Lunar Phase Calendar
 URL:          http://pcal.sourceforge.net/
 Vendor:       Andrew Rogers et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Misc
 License:      Open Source
 Version:      1.2
-Release:      20040201
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pcal/lcal-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      http://osdn.dl.sourceforge.net/pcal/lcal-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     LCal produces nice looking Postscript Lunar Phase Calendars for printing.
+
+%track
+    prog lcal = {
+        version   = 1.2
+        url       = http://prdownloads.sourceforge.net/pcal/
+        regex     = lcal-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

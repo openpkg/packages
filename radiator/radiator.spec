@@ -29,11 +29,12 @@ Summary:      RADIUS Server
 URL:          http://www.open.com.au/radiator/
 Vendor:       Open System Consultants Pty Ltd
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      Commercial
 Version:      3.7.1
-Release:      20031216
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.open.com.au/radiator/downloads/dl.cgi/Radiator-%{version}.tgz
@@ -47,8 +48,8 @@ Source4:      rc.radiator
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-crypto, perl-ssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-crypto, perl-ssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,6 +62,15 @@ AutoReqProv:  no
     a wide range of ISP billing packages such as Emerald, Platypus,
     Rodopi, Hawk-i, Interbiller98, Freeside etc, your legacy user
     database etc, etc
+
+%track
+    prog radiator = {
+        disabled
+        comment   = "rse: radiator is a commercial product, no public download possible"
+        version   = 3.7.1
+        url       = http://www.open.com.au/radiator/
+        regex     = radiator-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n Radiator-%{version}

@@ -29,11 +29,12 @@ Summary:      TCP/UDP Port Forwarding Daemon
 URL:          http://portfwd.sourceforge.net/
 Vendor:       Everton da Silva Marques
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.26
-Release:      20031231
+Release:      20040203
 
 #   package options
 %option       with_fsl yes
@@ -48,8 +49,8 @@ Patch0:       portfwd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, make, flex
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -63,6 +64,13 @@ AutoReqProv:  no
     for FTP forwarding, transparent proxy, DNS on demand, simple
     round-robin load-balacing, external destination selectors and other
     minor features.
+
+%track
+    prog portfwd = {
+        version   = 0.26
+        url       = http://prdownloads.sourceforge.net/portfwd/
+        regex     = portfwd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

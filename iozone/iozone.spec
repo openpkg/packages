@@ -33,11 +33,12 @@ Summary:      Filesystem Benchmark
 URL:          http://www.iozone.org/
 Vendor:       William D. Norcott
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Benchmark
 License:      Open Source
 Version:      %{V_logic}
-Release:      20031216
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar
@@ -45,8 +46,8 @@ Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,13 @@ AutoReqProv:  no
     IOzone is a filesystem benchmark tool. The benchmark generates and
     measures a variety of file operations. Iozone has been ported to
     many machines and runs under many operating systems.
+
+%track
+    prog iozone = {
+        version   = 3_217
+        url       = http://www.iozone.org/src/current/
+        regex     = iozone(__VER__)\.tar
+    }
 
 %prep
     %setup -q -c

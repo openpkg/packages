@@ -29,11 +29,12 @@ Summary:      Network Time Protocol (NTP) Daemon
 URL:          http://www.ntp.org/
 Vendor:       David L. Mills
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      4.2.0
-Release:      20040128
+Release:      20040203
 
 #   package options
 %option       with_fsl     yes
@@ -51,8 +52,8 @@ Patch0:       ntp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -76,6 +77,13 @@ AutoReqProv:  no
     accuracy and reliability. Some configurations include cryptographic
     authentication to prevent accidental or malicious protocol attacks
     and some provide automatic server discovery using IP multicast.
+
+%track
+    prog ntp = {
+        version   = 4.2.0
+        url       = ftp://ftp.udel.edu/pub/ntp/ntp4/
+        regex     = ntp-(\d+\.\d+\.[0-6]?[0-9][a-z]?(-rc\d+)?)\.tar\.gz
+    }
 
 %prep
     %setup -q

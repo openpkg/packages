@@ -33,11 +33,12 @@ Summary:      C Source Manual Page Extraction Tool
 URL:          ftp://ftp.research.canon.com.au/pub/misc/c2man/
 Vendor:       Graham Stoney
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_here}
-Release:      20030417
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.research.canon.com.au/pub/misc/c2man/c2man-%{V_real}.tar.gz
@@ -45,8 +46,8 @@ Source0:      ftp://ftp.research.canon.com.au/pub/misc/c2man/c2man-%{V_real}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, flex, bison
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,6 +60,14 @@ AutoReqProv:  no
     rigid function-comment syntax or requiring that the programmer learn
     and use a typesetting language. Acceptable documentation can often be
     generated from existing code with no modifications.
+
+%track
+    prog c2man = {
+        comment   = "thl: ftp server is very slow; curl cannot connect at all"
+        version   = 2.0@42
+        url       = ftp://ftp.research.canon.com.au/pub/misc/c2man/
+        regex     = c2man-([\d.@]+)\.tar\.gz
+    }
 
 %prep
     %setup -q -c %{V_here}

@@ -33,11 +33,12 @@ Summary:      CRM114 Discriminator
 URL:          http://crm114.sourceforge.net/
 Vendor:       William S. Yerazunis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031220
+Release:      20040203
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.src.tar.gz
@@ -45,8 +46,8 @@ Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.src.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, tre, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103, tre
+BuildPreReq:  OpenPKG, openpkg >= 20040130, tre, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, tre
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,6 +60,13 @@ AutoReqProv:  no
     Chain Rule evaluator, or by other means. Accuracy of the SBPH/BCR
     classifier has been seen in excess of 99 per cent, for 1/4 megabyte
     of learning text. In other words, CRM114 learns, and it learns fast.
+
+%track
+    prog crm114 = {
+        version   = 20031219-RC12
+        url       = http://crm114.sourceforge.net/
+        regex     = crm114-(__VER__)\.src\.tar\.gz
+    }
 
 %prep
     %setup -q -n crm114-%{V_dist}.src

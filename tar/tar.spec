@@ -29,11 +29,12 @@ Summary:      Un-/Packing of TAR Archive Files
 URL:          http://www.gnu.org/software/tar/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [CORE]
+Distribution: OpenPKG
+Class:        CORE
 Group:        Archiver
 License:      GPL
 Version:      1.13.92
-Release:      20040107
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz
@@ -43,8 +44,8 @@ Patch0:       tar.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,14 @@ AutoReqProv:  no
     archive file in tar format, called a tarfile. A tarfile is often
     a magnetic tape, but can be a floppy diskette or any regular disk
     file.
+
+%track
+    prog tar = {
+        comment   = "rse: 1.13.90 generates broken Makefile (LIB_CLOCK_GETTIME)"
+        version   = 1.13.92
+        url       = ftp://alpha.gnu.org/gnu/tar/
+        regex     = tar-(\d+\.\d+\d.(2\d|9[1-9]))\.tar\.gz
+    }
 
 %prep
     %setup -q

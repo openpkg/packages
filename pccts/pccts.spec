@@ -29,11 +29,12 @@ Summary:      Purdue Compiler-Compiler Tool Set
 URL:          http://www.polhode.com/pccts.html
 Vendor:       Terence J. Parr
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      1.33mr33
-Release:      20030731
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.polhode.com/pccts133mr.zip
@@ -43,8 +44,8 @@ Patch0:       pccts.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, infozip
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -52,6 +53,15 @@ AutoReqProv:  no
     PCCTS (Purdue Compiler-Compiler Tool Set) is recursive-descent
     parser generator supporting LL(k>=1) grammars and arbitrary
     lookahead with backtracking.
+
+%track
+    prog pccts = {
+        disabled
+        comment   = "rse: non-versioned distribution file only"
+        version   = 1.33mr33
+        url       = http://www.polhode.com/pccts.html
+        regex     = pccts(__VERSION)\.zip
+    }
 
 %prep
     %setup -T -c

@@ -29,11 +29,12 @@ Summary:      X/Y/Z-Modem File Transfer Implementation
 URL:          http://www.ohse.de/uwe/software/lrzsz.html
 Vendor:       Uwe Ohse
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      0.12.20
-Release:      20020206
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.ohse.de/uwe/releases/lrzsz-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       lrzsz.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     lrzsz is a Unix communication package providing the XMODEM, YMODEM
     ZMODEM file transfer protocols. It is a heavily rehacked version of
     the last public domain release of Omen Technologies' rzsz package,
+
+%track
+    prog lrzsz = {
+        version   = 0.12.20
+        url       = http://www.ohse.de/uwe/software/lrzsz.html
+        regex     = lrzsz-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Simple SMTP MTA
 URL:          ftp://metalab.unc.edu/pub/Linux/system/mail/mta/
 Vendor:       Matt Ryan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      2.48
-Release:      20030723
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +49,8 @@ Patch0:       ssmtp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -66,6 +67,13 @@ Conflicts:    exim, postfix, sendmail
     the like). This program accepts mail and sends it to the mailhub,
     optionally replacing the domain in the From: line with a different
     one.
+
+%track
+    prog ssmtp = {
+        version   = 2.48
+        url       = ftp://metalab.unc.edu/pub/Linux/system/mail/mta/
+        regex     = ssmtp-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -33,11 +33,12 @@ Summary:      HTML Hyperlink Checker
 URL:          http://linkchecker.sf.net/
 Vendor:       Bastian Kleineidam
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Misc
 License:      GPL
 Version:      %{V_linkchecker}
-Release:      20040201
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz
@@ -46,13 +47,25 @@ Source1:      http://osdn.dl.sourceforge.net/sourceforge/pydns/pydns-%{V_pydns}.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, python, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, python
+BuildPreReq:  OpenPKG, openpkg >= 20040130, python, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, python
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     LinkChecker checks your HTML documents for broken links.
+
+%track
+    prog linkchecker = {
+        version   = 1.12.0
+        url       = http://prdownloads.sourceforge.net/linkchecker/
+        regex     = linkchecker-(__VER__)\.tar\.gz
+    }
+    prog linkchecker:pydns = {
+        version   = 2.3.0
+        url       = http://prdownloads.sourceforge.net/pydns/
+        regex     = pydns-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -c

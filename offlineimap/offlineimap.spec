@@ -29,11 +29,12 @@ Summary:      Offline IMAP Client
 URL:          http://gopher.quux.org:70/devel/offlineimap
 Vendor:       John Goerzen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.0.0
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://gopher.quux.org:70/devel/offlineimap/offlineimap_%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://gopher.quux.org:70/devel/offlineimap/offlineimap_%{version}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, python
-PreReq:       OpenPKG, openpkg >= 20030103, python
+BuildPreReq:  OpenPKG, openpkg >= 20040130, python
+PreReq:       OpenPKG, openpkg >= 20040130, python
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
      OfflineIMAP is also useful if you want to use a mail reader that
      does not have IMAP support, has poor IMAP support, or does not pro-
      vide disconnected operation.
+
+%track
+    prog offlineimap = {
+        version   = 4.0.0
+        url       = http://gopher.quux.org:70/devel/offlineimap
+        regex     = offlineimap_(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n offlineimap

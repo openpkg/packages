@@ -33,11 +33,12 @@ Summary:      LDAP Adminstration GUI
 URL:          http://biot.com/gq/
 Vendor:       B. Vermeulen & P. Stamfest
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031115
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gqclient/gq-%{V_dist}.tar.gz
@@ -45,14 +46,21 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/gqclient/gq-%{V_dist}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, glib, gtk, openldap, openssl, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20030103, X11, glib, gtk, openldap, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, glib, gtk, openldap, openssl, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20040130, X11, glib, gtk, openldap, openssl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     GQ is a Graphical User Interface (GUI) based Lightweight Directory
     Access Protocol (LDAP) client.
+
+%track
+    prog gq = {
+        version   = 1.0beta1
+        url       = http://prdownloads.sourceforge.net/gqclient/
+        regex     = gq-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n gq-%{V_dist}

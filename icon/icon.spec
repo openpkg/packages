@@ -33,11 +33,12 @@ Summary:      Icon Programming Language
 URL:          http://www.cs.arizona.edu/icon/
 Vendor:       Univerity Of Arizona
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_here}
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.cs.arizona.edu/icon/packages/unix/icon.v%{V_real}src.tgz
@@ -46,8 +47,8 @@ Patch0:       icon.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,6 +58,13 @@ AutoReqProv:  no
     character strings. Icon is an imperative, procedural language with
     a syntax reminiscent of C and Pascal, but with semantics at a much
     higher level.
+
+%track
+    prog icon = {
+        version   = 942
+        url       = ftp://ftp.cs.arizona.edu/icon/packages/unix/
+        regex     = icon.v(__VER__)src.tgz
+    }
 
 %prep
     %setup -q -n icon.v%{V_real}src

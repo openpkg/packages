@@ -29,11 +29,12 @@ Summary:      The New Hacker's Dictionary aka Jargon File
 URL:          http://www.catb.org/~esr/jargon/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Misc
 License:      PD
 Version:      4.4.7
-Release:      20031230
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/jargon/jargon-%{version}.tar.gz
@@ -42,8 +43,8 @@ Source1:      jargon.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717, w3m, gawk
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, w3m, gawk
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     The New Hacker's Dictionary aka "Jargon File" is a comprehensive
     compendium of hacker slang illuminating many aspects of hackish
     tradition, folklore, and humor.
+
+%track
+    prog jargon = {
+        version   = 4.4.7
+        url       = http://www.catb.org/~esr/jargon/download.html
+        regex     = jargon-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

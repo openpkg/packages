@@ -29,11 +29,12 @@ Summary:      GNU Internet Utilities
 URL:          http://www.gnu.org/software/inetutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.4.2
-Release:      20030912
+Release:      20040203
 
 #   package options
 %option       with_fsl     yes
@@ -46,8 +47,8 @@ Patch0:       inetutils.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -61,6 +62,13 @@ AutoReqProv:  no
 
     Please note that specific to this OpenPKG version only a subset of
     the original GNU Internet Utilities is provided.
+
+%track
+    prog inetutils = {
+        version   = 1.4.2
+        url       = ftp://ftp.gnu.org/gnu/inetutils/
+        regex     = inetutils-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

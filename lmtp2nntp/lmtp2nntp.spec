@@ -29,11 +29,12 @@ Summary:      Mail to News Gateway
 URL:          http://www.ossp.org/pkg/tool/lmtp2nntp/
 Vendor:       Thomas Lotterer
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.2.0
-Release:      20030731
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/lmtp2nntp/lmtp2nntp-%{version}.tar.gz
@@ -44,8 +45,8 @@ Patch0:       lmtp2nntp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +61,13 @@ AutoReqProv:  no
     For this the program returns proper delivery status notification which
     indicates successful completed action, persistent transient failure or
     permanent failure.
+
+%track
+    prog lmtp2nntp = {
+        version   = 1.2.0
+        url       = ftp://ftp.ossp.org/pkg/tool/lmtp2nntp/
+        regex     = lmtp2nntp-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

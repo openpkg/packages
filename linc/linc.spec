@@ -33,11 +33,12 @@ Summary:      GNOME/ORBit Networking Library
 URL:          http://www.linc.org/
 Vendor:       E. Lee, M. Meeks, M. McLouglin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030514
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{version}.tar.gz
@@ -45,8 +46,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021218, glib2 >= 2.2.0, openssl, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20021218, glib2 >= 2.2.0, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2 >= 2.2.0, openssl, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20040130, glib2 >= 2.2.0, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -54,6 +55,15 @@ AutoReqProv:  no
     linc is a library that eases the task of writing networked servers
     & clients. It takes care of connection initiation and maintainance,
     and the details of various transports.
+
+%track
+    prog linc = {
+        version   = 1.1.1
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/linc/
+        regex     = (\d\.\d+(\.\d+)*)\b
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/linc/__NEWVER__/
+        regex     = linc-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Text Indexing and Searching Toolkit
 URL:          http://webglimpse.net/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Text
 License:      Non-Profit
 Version:      4.17.4
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030108, make, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20030108
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,14 @@ AutoReqProv:  no
     allows you to search through all your files very quickly. It can be
     used by individuals for their personal file systems as well as by
     organizations for large data collections.
+
+%track
+    prog glimpse = {
+        comment   = "rse: website still does not show latest version"
+        version   = 4.17.4
+        url       = http://webglimpse.net/download.php
+        regex     = glimpse-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

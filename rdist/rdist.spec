@@ -34,11 +34,12 @@ Summary:      Remote File Distribution
 URL:          http://www.magnicomp.com/rdist/
 Vendor:       MagniComp
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}
-Release:      20040126
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -52,8 +53,8 @@ Patch0:       rdist.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc, bison
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, bison
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -65,6 +66,13 @@ AutoReqProv:  no
     RDist maintains identical copies of files over multiple hosts.
     It preserves the owner, group, mode, and mtime of files if
     possible and can update programs that are executing.
+
+%track
+    prog rdist = {
+        version   = 7.0.0-alpha10
+        url       = ftp://ftp.rge.com/pub/admin/rdist/
+        regex     = rdist-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n rdist-%{V_base}-%{V_pl}

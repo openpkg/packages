@@ -29,11 +29,12 @@ Summary:      Command Line Progression Bar
 URL:          http://clpbar.sourceforge.net/
 Vendor:       Michael Peek
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      1.08
-Release:      20040109
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clpbar/bar-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       bar.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     of bytes transfered, the speed of the transfer, and if the size of
     the data stream is known it will display the ETA, percent complete,
     and a progress bar.
+
+%track
+    prog bar = {
+        version   = 1.08
+        url       = http://prdownloads.sourceforge.net/clpbar/
+        regex     = bar-(\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Network Diagnostic Tool
 URL:          http://www.bitwizard.nl/mtr/
 Vendor:       BitWizard B.V.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.54
-Release:      20030704
+Release:      20040203
 
 #   package options
 %option       with_x11   no
@@ -45,8 +46,8 @@ Patch0:       mtr.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, ncurses
-PreReq:       OpenPKG, openpkg >= 20030103, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses
+PreReq:       OpenPKG, openpkg >= 20040130, ncurses
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, gtk
 PreReq:       X11, gtk
@@ -57,6 +58,13 @@ AutoReqProv:  no
 %description
     mtr combines the functionality of the traceroute(8) and ping(8)
     programs in a single network diagnostic tool.
+
+%track
+    prog mtr = {
+        version   = 0.54
+        url       = ftp://ftp.bitwizard.nl/mtr/
+        regex     = mtr-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

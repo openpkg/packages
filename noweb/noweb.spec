@@ -29,11 +29,12 @@ Summary:      Literate Programming Tool
 URL:          http://www.eecs.harvard.edu/~nr/noweb/
 Vendor:       Norman Ramsey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      2.10c
-Release:      20030728
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.eecs.harvard.edu/pub/nr/noweb-%{version}.tgz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.eecs.harvard.edu/pub/nr/noweb-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, icon
-PreReq:       OpenPKG, openpkg >= 20020206, icon
+BuildPreReq:  OpenPKG, openpkg >= 20040130, icon
+PreReq:       OpenPKG, openpkg >= 20040130, icon
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     additional page explains how to customize its LaTeX output. Noweb
     works ``out of the box'' with any programming language, and supports
     TeX, LaTeX, HTML, and troff back ends.
+
+%track
+    prog noweb = {
+        version   = 2.10c
+        url       = ftp://ftp.eecs.harvard.edu/pub/nr/
+        regex     = noweb-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -c

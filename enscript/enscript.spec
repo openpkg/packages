@@ -29,11 +29,12 @@ Summary:      ASCII to PostScript Converter
 URL:          http://people.ssh.com/mtr/genscript/
 Vendor:       Markku Rossi
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Converter
 License:      GPL
 Version:      1.6.1
-Release:      20040124
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/enscript/enscript-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/pub/gnu/enscript/enscript-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030103, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,6 +54,13 @@ AutoReqProv:  no
     it to file. Enscript can be easily extended to handle different
     output media and it has many options that can be used to
     customize printouts.
+
+%track
+    prog enscript = {
+        version   = 1.6.1
+        url       = ftp://ftp.gnu.org/pub/gnu/enscript/
+        regex     = enscript-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

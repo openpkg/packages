@@ -29,11 +29,12 @@ Summary:      Extracting Tool for RAR Format Files
 URL:          http://www.rarlab.com/
 Vendor:       Eugene Roshal
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Archiver
 License:      freely distributable
 Version:      3.3.6
-Release:      20040130
+Release:      20040203
 
 #   list of sources
 Source0:      http://files10.rarlab.com/rar/unrarsrc-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       unrar.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     The unRAR utility is a program for extracting, testing and viewing the
     contents of archives created with the RAR archiver, version 1.50 and
     above.
+
+%track
+    prog unrar = {
+        version   = 3.3.6
+        url       = http://www.rarlab.com/rar_add.htm
+        regex     = unrarsrc-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n unrar

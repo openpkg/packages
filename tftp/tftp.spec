@@ -29,11 +29,12 @@ Summary:      TFTP Client and Server
 URL:          http://www.kernel.org/pub/software/network/tftp/
 Vendor:       H. Peter Anvin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.36
-Release:      20040116
+Release:      20040203
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +49,8 @@ Patch0:       tftp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -60,6 +61,13 @@ AutoReqProv:  no
 %description
     This is a portable client and server for the Trivial File Transfer
     Protocol (TFTP).
+
+%track
+    prog tftp = {
+        version   = 0.36
+        url       = http://www.kernel.org/pub/software/network/tftp/
+        regex     = tftp-hpa-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n tftp-hpa-%{version}

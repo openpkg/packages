@@ -29,11 +29,12 @@ Summary:      Perl Source Code Indenter and Reformatter
 URL:          http://perltidy.sourceforge.net/
 Vendor:       Steve Hancock
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      20031021
-Release:      20031023
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/perltidy/Perl-Tidy-%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/perltidy/Perl-Tidy-%{ve
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -50,6 +51,13 @@ AutoReqProv:  no
     Perltidy reads a perl script and writes an indented, reformatted
     script. The default formatting tries to follow the recommendations
     in perlstyle(1).
+
+%track
+    prog perltidy = {
+        version   = 20031021
+        url       = http://prdownloads.sourceforge.net/perltidy/
+        regex     = Perl-Tidy-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n Perl-Tidy-%{version}

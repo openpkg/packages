@@ -35,11 +35,12 @@ Summary:      Interactive Spell Checker
 URL:          http://aspell.net/
 Vendor:       Kevin Atkinson
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20040126
+Release:      20040203
 
 #   package options
 %option       with_perl  no
@@ -54,8 +55,8 @@ Patch0:       aspell.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc, ncurses
-PreReq:       OpenPKG, openpkg >= 20030708, ncurses, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, ncurses
+PreReq:       OpenPKG, openpkg >= 20040130, ncurses, perl
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg >= 20040126
 PreReq:       perl, perl-openpkg >= 20040126
@@ -73,6 +74,28 @@ AutoReqProv:  no
     other technical enhancements over Ispell such as using shared memory
     for dictionaries and intelligently handling personal dictionaries
     when more than one Aspell process is open at once.
+
+%track
+    prog aspell:aspell = {
+        version   = 0.50.4.1
+        url       = http://aspell.net/
+        regex     = aspell-(__VER__)\.tar\.gz
+    }
+    prog aspell:aspell-de = {
+        version   = 0.50-2
+        url       = ftp://ftp.gnu.org/gnu/aspell/dict/de/
+        regex     = aspell-de-(__VER__)\.tar\.bz2
+    }
+    prog aspell:aspell-en = {
+        version   = 0.51-0
+        url       = ftp://ftp.gnu.org/gnu/aspell/dict/en/
+        regex     = aspell-en-(__VER__)\.tar\.bz2
+    }
+    prog aspell:aspell-perl = {
+        version   = 0.04
+        url       = http://www.cpan.org/modules/by-module/Text/
+        regex     = Text-Aspell-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c

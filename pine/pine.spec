@@ -33,11 +33,12 @@ Summary:      Programm for Internet News & Email (PINE)
 URL:          http://www.washington.edu/pine/
 Vendor:       University of Washington
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Mail
 License:      Free but restricted
 Version:      %{V_here}
-Release:      20040126
+Release:      20040203
 
 #   package options
 %option       with_ssl  no
@@ -51,8 +52,8 @@ Source2:      pine.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, MTA, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030909, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, MTA, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, MTA
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -71,6 +72,13 @@ AutoReqProv:  no
     originally designed for inexperienced email users, Pine has evolved
     to support many advanced features, and an ever-growing number of
     configuration and personal-preference options.
+
+%track
+    prog pine = {
+        version   = 4.58
+        url       = ftp://ftp.cac.washington.edu/pine
+        regex     = pine(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q -n pine%{V_real}

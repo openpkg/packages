@@ -29,11 +29,12 @@ Summary:      TeX-based authoring system for producing hypertext
 URL:          http://www.cis.ohio-state.edu/~gurari/TeX4ht/
 Vendor:       Eitan M. Gurari
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Text
 License:      LPPL
 Version:      20030119
-Release:      20031128
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.cis.ohio-state.edu/~gurari/TeX4ht/ufiles.zip
@@ -44,8 +45,8 @@ Source3:      tex4ht.env
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, infozip
-PreReq:       OpenPKG, openpkg >= 20030717, tetex, ghostscript, imagemagick
+BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
+PreReq:       OpenPKG, openpkg >= 20040130, tetex, ghostscript, imagemagick
 AutoReq:      no
 AutoReqProv:  no
 

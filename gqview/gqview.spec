@@ -29,11 +29,12 @@ Summary:      Graphics File Browser Utility
 URL:          http://gqview.sourceforge.net/
 Vendor:       John Ellis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      1.3.8
-Release:      20040123
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gqview/gqview-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       gqview.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, png, gtk2, libiconv, gettext
-PreReq:       OpenPKG, openpkg >= 20030103, X11, png, gtk2, libiconv, gettext
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, png, gtk2, libiconv, gettext
+PreReq:       OpenPKG, openpkg >= 20040130, X11, png, gtk2, libiconv, gettext
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     GQview is an image viewer for Unix operating systems. It's key
     features include single click file viewing, external editor support,
     thumbnail preview and zoom features.
+
+%track
+    prog gqview = {
+        version   = 1.3.8
+        url       = http://gqview.sourceforge.net/view-down.html
+        regex     = gqview-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

@@ -29,11 +29,12 @@ Summary:      Compiler Construction System
 URL:          http://www.first.gmd.de/gentle/
 Vendor:       FIRST
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      97
-Release:      20030723
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.first.gmd.de/gentle/gentle-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       gentle.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,6 +56,13 @@ AutoReqProv:  no
     matching, smart traversal, simple unparsing for source-to-source
     translation, and optimal code selection for microprocessors. Gentle
     provides a uniform framework for all of these tasks.
+
+%track
+    prog gentle = {
+        version   = 97
+        url       = http://www.first.gmd.de/gentle/distribution.html
+        regex     = gentle-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

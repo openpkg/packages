@@ -29,11 +29,12 @@ Summary:      POSIX RegEx Library with Fuzzy Matching
 URL:          http://laurikari.net/tre/
 Vendor:       Ville Laurikari
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      0.6.4
-Release:      20040126
+Release:      20040203
 
 #   package options
 %option       with_agrep  no
@@ -44,8 +45,8 @@ Source0:      http://laurikari.net/tre/tre-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,6 +63,13 @@ AutoReqProv:  no
     length of the regex, but does not depend on the searched string.
     This quadratic behaviour occurs only on pathological cases which are
     probably very rare in practice.
+
+%track
+    prog tre = {
+        version   = 0.6.4
+        url       = http://laurikari.net/tre/download.html
+        regex     = tre-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q

@@ -31,11 +31,12 @@ Summary:      Anonymous Remailer
 URL:          http://mixmaster.sourceforge.net/
 Vendor:       Lance Cottrell & Ulf Möller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG
+Class:        JUNK
 Group:        Mail
 License:      GPL
 Version:      2.9.1
-Release:      20031109
+Release:      20040203
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
@@ -43,8 +44,8 @@ Source0:      http://osdn.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  ncurses, zlib, pcre, openssl
 PreReq:       ncurses, zlib, pcre, openssl
 AutoReq:      no
@@ -55,6 +56,13 @@ AutoReqProv:  no
     against traffic analysis and allow users to send email anonymously
     or pseudonymously. Mixmaster consists of both client and server
     installations.
+
+%track
+    prog mixmaster = {
+        version   = 2.9.1
+        url       = http://prdownloads.sourceforge.net/mixmaster/
+        regex     = mixmaster-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

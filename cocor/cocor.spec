@@ -33,11 +33,12 @@ Summary:      LL(1) Recursive-Descent Compiler-Compiler
 URL:          http://cs.ru.ac.za/homes/cspt/cocor.htm
 Vendor:       Hanspeter Mössenböck, Frankie Arzu
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Compiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20030717
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://cs.ru.ac.za/pub/coco/cocorc%{V_real}.tgz
@@ -48,8 +49,8 @@ Source3:      cocor.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, gcc
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,6 +66,13 @@ AutoReqProv:  no
     in order to get a running compiler. Coco/R can also be used to
     construct other syntax-based applications that have less of a
     "compiler" flavour.
+
+%track
+    prog cocor = {
+        version   = 17
+        url       = ftp://cs.ru.ac.za/pub/coco/
+        regex     = cocorc(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -c

@@ -29,11 +29,12 @@ Summary:      Extended Internet Daemon
 URL:          http://www.xinetd.org/
 Vendor:       Panos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.3.13
-Release:      20040202
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.xinetd.org/xinetd-%{version}.tar.gz
@@ -44,13 +45,20 @@ Patch0:       xinetd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     xinetd is a secure replacement for the standard Unix service inetd(8).
+
+%track
+    prog xinetd = {
+        version   = 2.3.13
+        url       = http://www.xinetd.org/
+        regex     = xinetd-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

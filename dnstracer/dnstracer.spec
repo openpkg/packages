@@ -29,11 +29,12 @@ Summary:      DNS Delegation Tracer
 URL:          http://www.mavetju.org/unix/general.php
 Vendor:       Edwin Groothuis
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        DNS
 License:      BSD
 Version:      1.7
-Release:      20030918
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dnstracer-%{version}.tar.gz
@@ -42,8 +43,8 @@ Patch0:       dnstracer.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     Dnstracer determines where a given Domain Name Server (DNS) gets its
     information from, and follows the chain of DNS servers back to the
     servers which know the data.
+
+%track
+    prog dnstracer = {
+        version   = 1.7
+        url       = http://www.mavetju.org/download/
+        regex     = dnstracer-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

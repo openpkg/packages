@@ -37,11 +37,12 @@ Summary:      Vi like Emacs
 URL:          http://invisible-island.net/vile/vile.html
 Vendor:       Jim Dickey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG
+Class:        EVAL
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
-Release:      20031222
+Release:      20040203
 
 #   package options
 %option       with_x11   no
@@ -56,8 +57,8 @@ Patch4:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch4}.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
@@ -69,6 +70,18 @@ AutoReqProv:  no
     found in Emacs and other editors. In addition, it has extended
     capabilities in many areas, including key rebinding and real X
     Window System support.
+
+%track
+    prog vile = {
+        version   = 9.4
+        url       = ftp://invisible-island.net/vile/
+        regex     = vile-(__VER__)\.tgz
+    }
+    prog vile:patches = {
+        version   = 9.4d
+        url       = ftp://invisible-island.net/vile/patches/
+        regex     = vile-(__VER__)\.patch\.gz
+    }
 
 %prep
     %setup -q -n vile-%{V_base}

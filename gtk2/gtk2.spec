@@ -36,11 +36,12 @@ Summary:      The Gtk Toolkit Library (%{V_gtk_major})
 URL:          http://www.gtk.org/
 Vendor:       The Gtk Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20031116
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
@@ -48,8 +49,8 @@ Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021218
-PreReq:       OpenPKG, openpkg >= 20021218
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  X11, png, jpeg, tiff, gettext, make
 PreReq:       X11, png, jpeg, tiff, gettext
 BuildPreReq:  glib2 >= %{V_glib_major}, pango >= %{V_pango_major}, atk >= %{V_atk_major}
@@ -62,6 +63,15 @@ AutoReqProv:  no
     interfaces. Offering a complete set of widgets, Gtk+ is suitable for
     projects ranging from small one-off projects to complete application
     suites.
+
+%track
+    prog gtk2 = {
+        version   = 2.2.4
+        url       = ftp://ftp.gtk.org/pub/gtk/
+        regex     = (v2\.[246])
+        url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
+        regex     = gtk\+-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n gtk+-%{version}

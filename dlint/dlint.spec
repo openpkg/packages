@@ -29,11 +29,12 @@ Summary:      A domain name server zone verification utility
 URL:          http://www.domtools.com/dns/dlint.shtml
 Vendor:       Paul A. Balyoz
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.4.0
-Release:      20040126
+Release:      20040203
 
 #   list of sources
 Source0:      http://www.domtools.com/pub/dlint%{version}.tar.gz
@@ -41,8 +42,8 @@ Source0:      http://www.domtools.com/pub/dlint%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103, bind, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, bind, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,6 +52,13 @@ AutoReqProv:  no
     it finds by displaying errors and warnings. Then it descends
     recursively to examine all zones below the given one (this can be
     disabled with a command line option).
+
+%track
+    prog dlint = {
+        version   = 1.4.0
+        url       = http://www.domtools.com/pub/
+        regex     = dlint(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n dlint%{version}

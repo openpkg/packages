@@ -29,11 +29,12 @@ Summary:      Character Set Conversion Tool
 URL:          http://www.gnu.org/software/recode/
 Vendor:       Francois Pinard
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG
+Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      3.6
-Release:      20020418
+Release:      20040203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/recode/recode-%{version}.tar.gz
@@ -41,13 +42,20 @@ Source0:      ftp://ftp.gnu.org/gnu/recode/recode-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Recode converts files between various character sets and surfaces.
+
+%track
+    prog recode = {
+        version   = 3.6
+        url       = ftp://ftp.gnu.org/gnu/recode/
+        regex     = recode-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
