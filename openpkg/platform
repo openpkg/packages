@@ -328,7 +328,7 @@ case "${UNAME}" in
         AP="${AC}"
         AT=`(/sbin/sysctl -n hw.model) 2>&1`
         case "${AT}" in
-            *"Pentium Pro"* | *"Cyrix 6x86MX"* | *"Pentium II"* | *"Pentium III"* | *"Pentium 4"* | *"Celeron"* ) AT="i686" ;;
+            *"Xeon"* | *"Pentium Pro"* | *"Cyrix 6x86MX"* | *"Pentium II"* | *"Pentium III"* | *"Pentium 4"* | *"Celeron"* ) AT="i686" ;;
             *"Pentium"* ) AT="i586" ;; *"i486[SD]X"* | *"Cyrix 486"* | *"Cyrix [56]x86"* | *"Blue Lightning" | *"Cyrix 486S/DX" ) AT="i486" ;;
             *"i386[SD]X"* | *"NexGen 586"* ) AT="i386" ;;
             * ) AT="${AP}" ;;
