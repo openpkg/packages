@@ -29,7 +29,7 @@ Summary:      Group Update (Newsgroups Subscription Manager)
 URL:          http://packages.debian.org/stable/news/gup.html
 Vendor:       Mark Delany
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [REL]
+Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      Public Domain
 Version:      0.5.7
