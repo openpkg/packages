@@ -79,8 +79,10 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/petidomo
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/petidomo
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/petidomo
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/petidomo \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 \
         /dev/null $RPM_BUILD_ROOT%{l_prefix}/var/petidomo/petidomo.log
     %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
@@ -96,7 +98,7 @@ AutoReqProv:  no
         %{l_files_std} \
         '%config %{l_prefix}/etc/petidomo/*' \
         '%attr(6755,%{l_musr},%{l_mgrp}) %{l_prefix}/bin/petidomo' \
-        '%config %{l_prefix}/etc/fsl/fsl.smtpfeed' \
+        '%config %{l_prefix}/etc/fsl/fsl.petidomo' \
         '%not %dir %{l_prefix}/etc/fsl'
 
 %files -f files
