@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20030723
+Release:      20030811
 
 #   build options
 %option       with_gui    no
@@ -74,7 +74,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n MPlayer-%{V_mplayer}
-    %patch -p1
+    %patch -p0
 
 %build
     #   configure programs

@@ -1,6 +1,5 @@
-diff -Naur MPlayer-0.90.orig/loader/module.c MPlayer-0.90/loader/module.c
---- MPlayer-0.90.orig/loader/module.c	2003-05-09 22:32:25.503966557 +0200
-+++ MPlayer-0.90/loader/module.c	2003-05-09 22:33:23.239737187 +0200
+--- loader/module.c	2003-05-09 22:32:25.503966557 +0200
++++ loader/module.c	2003-05-09 22:33:23.239737187 +0200
 @@ -40,8 +40,8 @@
  
  #ifdef EMU_QTX_API
@@ -178,9 +177,8 @@ diff -Naur MPlayer-0.90.orig/loader/module.c MPlayer-0.90/loader/module.c
  
  //  // mess with return address...
  //  reg->eax = 0x11223344;
-diff -Naur MPlayer-0.90.orig/loader/wrapper.h MPlayer-0.90/loader/wrapper.h
---- MPlayer-0.90.orig/loader/wrapper.h	2003-05-09 22:32:25.512549619 +0200
-+++ MPlayer-0.90/loader/wrapper.h	2003-05-09 22:33:04.632883306 +0200
+--- loader/wrapper.h	2003-05-09 22:32:25.512549619 +0200
++++ loader/wrapper.h	2003-05-09 22:33:04.632883306 +0200
 @@ -4,10 +4,10 @@
  #include <sys/types.h>
  
@@ -194,3 +192,14 @@ diff -Naur MPlayer-0.90.orig/loader/wrapper.h MPlayer-0.90/loader/wrapper.h
  
  extern wrapper_func_t report_entry, report_ret;
  
+--- loader/Makefile.orig	Mon Mar 10 17:21:18 2003
++++ loader/Makefile	Mon Aug 11 11:32:05 2003
+@@ -17,7 +17,7 @@
+ # Note: -D_FILE_OFFSET_BITS=32 is required to disable using mmap64(),
+ # as it's broken in glibc 2.1.2 (bad header) and 2.1.3 (bad code)
+ WARN_FLAGS = 
+-CFLAGS=-I. -I.. $(OPTFLAGS) -U_FILE_OFFSET_BITS $(EXTRA_INC) $(WARN_FLAGS) -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer
++CFLAGS=-I. -I.. $(OPTFLAGS) -U_FILE_OFFSET_BITS $(EXTRA_INC) $(WARN_FLAGS) -fno-omit-frame-pointer
+ #CFLAGS=-I. -I.. -O $(WARN_FLAGS) -g #-fno-omit-frame-pointer
+ 
+ all: libloader.a
