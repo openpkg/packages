@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Filesystem
 License:      GPL
-Version:      2.6.0
-Release:      20040324
+Version:      2.6.1
+Release:      20040427
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
@@ -78,6 +78,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --with-rsyncd-conf=%{l_prefix}/etc/rsync/rsync.conf \
         --disable-debug \
         --with-included-popt
 
