@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_arc     5.21j
+%define       V_arc     5.21k
 %define       V_nomarch 1.3
 
 #   package information
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      %{V_arc}
-Release:      20040702
+Release:      20041107
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/arc/arc-%{V_arc}.tar.gz
