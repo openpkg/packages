@@ -1,7 +1,8 @@
 
-2004
+2005
 ====
 
+20050202 fix DESTDIR not being passed to subdir make
 20050201 upgrade to cURL 7.13.0 (excluded in 2.2.3)
 20050131 apply three vendor bugfixes for GNU tar 1.15.1 (excluded in 2.2.3)
 20050124 upgrade from old config.guess/config.sub to newer versioned ones (excluded in 2.2.3)
@@ -10,6 +11,10 @@
 20050120 adjust copyright year in all messages to cover new year 2005
 20050113 add %{l_nil} macro (excluded in 2.2.3)
 20050113 upgrade to OSSP uuid 1.1.2 (excluded in 2.2.3)
+
+2004
+====
+
 20041225 upgrade to BeeCrypt 4.1.2 (excluded in 2.2.3)
 20041222 upgrade to GNU tar 1.15.1 (excluded in 2.2.3)
 20041220 upgrade to cURL 7.12.3 (excluded in 2.2.3)

@@ -833,7 +833,9 @@ Provides:     OpenPKG
 
     #   install RPM into installation hierarchy
     ( cd rpm-%{V_rpm}
-      ${l_make} AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" install
+      DESTDIR="$RPM_BUILD_ROOT"
+      export DESTDIR
+      ${l_make} install
     ) || exit $?
 
     #   display verbosity header
