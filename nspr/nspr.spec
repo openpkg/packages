@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      MPL
 Version:      4.2.2
-Release:      20030112
+Release:      20030114
 
 #   list of sources
 Source0:      http://download.mozilla.org/pub/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       nspr.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -61,7 +61,9 @@ AutoReqProv:  no
 %build
     cd mozilla/nsprpub
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-debug
