@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      4.2.1
-Release:      20040407
+Release:      20040413
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.gz
