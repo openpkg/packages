@@ -42,9 +42,9 @@ Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQLCC/m
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, gcc
-BuildPreReq:  MYSQL, qt
 PreReq:       OpenPKG, openpkg >= 20030103, X11
-PreReq:       MYSQL, qt
+BuildPreReq:  mysql, qt
+PreReq:       mysql, qt
 AutoReq:      no
 AutoReqProv:  no
 
