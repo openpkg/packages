@@ -37,7 +37,7 @@ Release:      20020514
 
 #   list of sources
 Source0:      http://curl.haxx.se/download/curl-%{version}.tar.bz2
-Patch0:       curl-%{version}.patch
+Patch0:       curl.patch
 
 #   build information
 Prefix:       %{l_prefix}
