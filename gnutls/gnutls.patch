@@ -9,16 +9,3 @@ Index: lib/defines.h
  # include <stdlib.h>
  # include <stdio.h>
  # include <ctype.h>
-Index: src/common.c
---- src/common.c.orig	2003-11-22 17:27:07.000000000 +0100
-+++ src/common.c	2003-11-29 12:46:16.000000000 +0100
-@@ -548,9 +548,6 @@
- 			if (strncasecmp(ciphers[i], "AES", 3) == 0)
- 				cipher_priority[j++] =
- 				    GNUTLS_CIPHER_AES_128_CBC;
--			if (strncasecmp(ciphers[i], "TWO", 3) == 0)
--				cipher_priority[j++] =
--				    GNUTLS_CIPHER_TWOFISH_128_CBC;
- 			if (strncasecmp(ciphers[i], "3DE", 3) == 0)
- 				cipher_priority[j++] =
- 				    GNUTLS_CIPHER_3DES_CBC;
