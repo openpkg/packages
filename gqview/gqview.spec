@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Graphics
 License:      GPL
-Version:      1.4.5
-Release:      20041016
+Version:      2.0.0
+Release:      20050227
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gqview/gqview-%{version}.tar.gz
