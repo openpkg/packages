@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_v2  2.8.15
-%define       V_v3  3.0.5
+%define       V_v3  3.0.6
 
 #   package information
 Name:         sqlite
@@ -106,7 +106,6 @@ AutoReqProv:  no
           %{l_shtool} subst \
               -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
               configure
-          chmod a+x install-sh
           %patch -p0
         ) || exit $?
     done
