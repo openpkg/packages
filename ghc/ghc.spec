@@ -26,7 +26,7 @@
 #   package version
 %define       V_boot   6.2.2
 %define       V_major  6.4
-%define       V_minor  20050304
+%define       V_minor  20050308
 
 #   package information
 Name:         ghc
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Language
 License:      X11-style
 Version:      %{V_major}.%{V_minor}
-Release:      20050306
+Release:      20050309
 
 #   list of sources
 Source0:      http://haskell.org/ghc/dist/stable/dist/ghc-%{version}-src.tar.bz2
