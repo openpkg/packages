@@ -53,13 +53,10 @@
 
     #   run the NTP daemon for continued synchronization
     if [ ".$ntp_mode" = .daemon ]; then
-        @l_prefix@/bin/ntpd \
-            -p @l_prefix@/var/ntp/ntpd.pid \
-            -f @l_prefix@/var/ntp/ntpd.drift \
-            -s @l_prefix@/var/ntp/ntpd.stat/
+        @l_prefix@/bin/ntpd
     fi
 
-%stop -u @l_susr@
+%stop -p 200 -u @l_susr@
     rcService ntp enable yes || exit 0
     rcService ntp active no  && exit 0
     ntp_signal TERM
