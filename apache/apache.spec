@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040910
+Release:      20040911
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -429,7 +429,7 @@ AutoReqProv:  no
     }
     prog apache:mod_macro = {
         disabled
-        comment   = "rse: permission denied on URL, no new URL available"
+        comment   = "rse: Apache 1.3 support stopped with version 1.1.2"
         version   = %{V_mod_macro}
         url       = http://www.cri.ensmp.fr/~coelho/mod_macro/
         regex     = mod_macro-(__VER__)\.tar\.gz
