@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      JOSL/GPL
 Version:      1.4.2
-Release:      20030811
+Release:      20030827
 
 #   list of sources
 Source0:      http://jabberd.jabberstudio.org/downloads/jabber-%{version}.tar.gz
@@ -62,6 +62,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;<ssl\.h>;<openssl/ssl.h>;' \
         jabberd/jabberd.h
+    %{l_shtool} subst \
+        -e 's;<err\.h>;<openssl/err.h>;' \
+        jabberd/mio_ssl.c
 
 %build
     CC="%{l_cc}" \
