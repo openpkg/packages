@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      GPL
 Version:      1.6
-Release:      20020821
+Release:      20020822
 
 #   list of sources
 Source0:      http://memphis.compilertools.net/memphis-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://memphis.compilertools.net/memphis-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
