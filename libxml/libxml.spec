@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        SGML
 License:      LGPL
-Version:      2.4.18
-Release:      20020319
+Version:      2.4.19
+Release:      20020326
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
