@@ -51,10 +51,10 @@ foreach $var (qw(
     _dbpath _rpmdir _srcrpmdir _tmppath
     _target
     l_prefix
-    l_fetch_mirror_0 l_fetch_mirror_1 l_fetch_mirror_2 l_fetch_mirror_3 l_fetch_mirror_4 
-    l_fetch_mirror_5 l_fetch_mirror_6 l_fetch_mirror_7 l_fetch_mirror_8 l_fetch_mirror_9 
-    l_fetch_backup_0 l_fetch_backup_1 l_fetch_backup_2 l_fetch_backup_3 l_fetch_backup_4 
-    l_fetch_backup_5 l_fetch_backup_6 l_fetch_backup_7 l_fetch_backup_8 l_fetch_backup_9 
+    l_fetch_mirror_0 l_fetch_mirror_1 l_fetch_mirror_2 l_fetch_mirror_3 l_fetch_mirror_4
+    l_fetch_mirror_5 l_fetch_mirror_6 l_fetch_mirror_7 l_fetch_mirror_8 l_fetch_mirror_9
+    l_fetch_backup_0 l_fetch_backup_1 l_fetch_backup_2 l_fetch_backup_3 l_fetch_backup_4
+    l_fetch_backup_5 l_fetch_backup_6 l_fetch_backup_7 l_fetch_backup_8 l_fetch_backup_9
     _httpproxy _httpport
     _ftpproxy _ftpport
 )) {
@@ -110,7 +110,7 @@ foreach $arg (@ARGV) {
         }
         else {
             $CFG->{OPT_ARG}->{$optname} = $arg;
-        } 
+        }
     }
     else {
         push(@{$CFG->{ARG}}, $arg);
@@ -146,7 +146,7 @@ sub fetch_url {
 
     #   make sure file URLs have a fully-qualified scheme.
     if ($src =~ m|^/.+|) {
-        $src = "file://$src" 
+        $src = "file://$src"
     }
 
     #   make sure only schemes curl(1) supports are used.
@@ -202,7 +202,7 @@ sub fetch_url {
             }
         }
     }
-     
+
     #   cleanup
     unlink("$dst.hdr");
 
@@ -238,7 +238,7 @@ sub op_stowaway {
             print "$file\n";
         }
     }
-    return 0; 
+    return 0;
 }
 
 ##  ______________________________________________________________________
@@ -249,7 +249,7 @@ sub op_stowaway {
 
 sub op_fetch {
     my ($CFG) = @_;
-    
+
     if ($#{$CFG->{ARG}} ne 0) {
         print STDERR "rpm: option --fetch requires an argument\n";
         return 1;

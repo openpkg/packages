@@ -57,7 +57,7 @@ sub cleanup_perform {
     }
 }
 
-#   exception handling support 
+#   exception handling support
 $SIG{__DIE__} = sub {
     my ($err) = @_;
     $err =~ s|\s+at\s+.*||s if (not $verbose);
@@ -93,7 +93,7 @@ sub fullpath {
     return $fullprog;
 }
 
-#   convert a subdirectory (a/b/c/) 
+#   convert a subdirectory (a/b/c/)
 #   into a corresponding reverse path (../../../)
 sub sub2rev {
     my ($sub) = @_;
@@ -164,13 +164,13 @@ if (not -d $tmpdir) {
         || die "cannot create temporary directory '$tmpdir'";
     &cleanup_remember("rmdir $tmpdir");
 }
-&verbose("-- $tmpdir"); 
+&verbose("-- $tmpdir");
 
 #   determine RPM program
 if (not -x $rpm) {
     $rpm = &fullpath($rpm);
 }
-my $rpmvers = `$rpm --version 2>/dev/null`; 
+my $rpmvers = `$rpm --version 2>/dev/null`;
 $rpmvers =~ s|^OpenPKG\s+RPM\s+([0-9.]+)\s*$|$1|s || die "program '$rpm' seems to be not RPM";
 &verbose("++ determining RPM program");
 &verbose("-- $rpm ($rpmvers)");
@@ -211,7 +211,7 @@ sub parseresponse {
 my $q = '';
 foreach my $t (qw(
     NAME SUMMARY URL VENDOR PACKAGER DISTRIBUTION GROUP LICENSE VERSION RELEASE
-    DESCRIPTION 
+    DESCRIPTION
 )) {
     $q .= "S-$t:<%{$t}>\n";
 }

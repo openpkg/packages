@@ -266,7 +266,7 @@ db_unbreak () {
 db_extend () {
     #   make sure all RPM database DB files are present
     verbose 2 "making sure RPM database contains all possible DB files"
-    for dbfile in $dbfiles; do 
+    for dbfile in $dbfiles; do
         eval `echo $dbfile | sed -e 's/^\(.*\):\(.*\)$/dbtype="\1"; dbfile="\2";/'`
         if [ ! -f $dbpath/$dbfile ]; then
             verbose 3 "creating DB file: $dbpath/$dbfile ($dbtype)"
@@ -328,7 +328,7 @@ db_fixate () {
     #   fix ownership and permissions of (especially newly created)
     #   RPM database files to make sure they are consistent
     verbose 2 "making sure RPM database files have consistent attributes"
-    for dbfile in $dbfiles; do 
+    for dbfile in $dbfiles; do
         eval `echo $dbfile | sed -e 's/^\(.*\):\(.*\)$/dbtype="\1"; dbfile="\2";/'`
         verbose 3 "fixating DB file: $dbpath/$dbfile ($dbtype)"
         chown $musr:$mgrp $dbpath/$dbfile 2>/dev/null || true
@@ -338,7 +338,7 @@ db_fixate () {
 
 db_list () {
     #   list all database files
-    for dbfile in $dbfiles; do 
+    for dbfile in $dbfiles; do
         eval `echo $dbfile | sed -e 's/^\(.*\):\(.*\)$/dbtype="\1"; dbfile="\2";/'`
         if [ $verbose -eq 0 ]; then
             echo "$dbfile"

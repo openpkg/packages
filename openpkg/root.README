@@ -1,4 +1,4 @@
-  
+
   This is @l_prefix@, an RPM-based OpenPKG software package hierarchy.
   This filesystem area contains software which was automatically
   installed through OpenPKG RPM packages from http://www.openpkg.org/.
@@ -16,9 +16,9 @@
 
   Use "eval `@l_prefix@/etc/rc --eval all env`" from within a user's
   Bourne (Again) Shell startup script (.profile or .bashrc) in
-  order to activate this hierarchy and all of its packages. 
+  order to activate this hierarchy and all of its packages.
 
-  In case of any questions or problems post to the OpenPKG project 
+  In case of any questions or problems post to the OpenPKG project
   user support mailing list <openpkg-users@openpkg.org>. For more
   details about OpenPKG visit http://www.openpkg.org/.
 

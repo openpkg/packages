@@ -1,4 +1,4 @@
-  
+
   This is @l_prefix@/local/, the manually-managed software package hierarchy
   inside the OpenPKG software hierarchy @l_prefix@. This filesystem area
   contains software which was manually installed under @l_prefix@/local/PKG/
@@ -8,9 +8,9 @@
 
   Use "eval `@l_prefix@/etc/rc --eval all env`" from within a user's
   Bourne (Again) Shell startup script (.profile or .bashrc) in
-  order to activate this hierarchy and all of its packages. 
+  order to activate this hierarchy and all of its packages.
 
-  In case of any questions or problems post to the OpenPKG project 
+  In case of any questions or problems post to the OpenPKG project
   user support mailing list <openpkg-users@openpkg.org>. For more
   details about OpenPKG visit http://www.openpkg.org/.
 

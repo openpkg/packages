@@ -44,7 +44,7 @@ rpm alias --restriction   --define "restriction yes" \
 rpm alias --norestriction --define "restriction no" \
     --POPTdesc=$"include %NoSource files in .src.rpm"
 
-#   RPM extension: "rpm --with[out] <name>" 
+#   RPM extension: "rpm --with[out] <name>"
 rpm alias --with --define "with_!#:+ yes" \
     --POPTdesc=$"set '%option <name> yes'" \
     --POPTargs=$"<name>"
@@ -74,7 +74,7 @@ rpm exec --db-fixate  rpmdb --fixate \
 
 #   RPM extension: "rpm --db-private ..."
 rpm alias --db-private --define "_rpmdb_private yes" \
-    --POPTdesc=$"operate RPM database in in Berkeley-DB DB_PRIVATE mode"
+    --POPTdesc=$"operate RPM database in Berkeley-DB DB_PRIVATE mode"
 
 #   RPM adjustment: "rpm --setperms ..."
 rpm alias --setperms -q --qf \

@@ -189,7 +189,7 @@ if [ ".$bs" = .1 ]; then
         [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9] )
             l_release="CURRENT"
             ;;
-        * ) 
+        * )
             l_release=`echo "${l_version}" |\
                 sed -e 's;^;#;' \
                     -e 's;^#\([0-9][0-9]*\.[0-9][0-9]*\)\.0$;\1-RELEASE;' \
@@ -309,10 +309,10 @@ fi
 prolog="$tmpdir/openpkg.boot.prolog.sh"
 cp /dev/null $prolog
 (
-  echo "_specdir=`pwd`" 
-  echo "_sourcedir=$distdir" 
-  echo "_tmppath=$tmpdir" 
-  echo "_builddir=$tmpdir" 
+  echo "_specdir=`pwd`"
+  echo "_sourcedir=$distdir"
+  echo "_tmppath=$tmpdir"
+  echo "_builddir=$tmpdir"
   echo "l_prefix=$prefix"
   echo "l_tag_fmt=\"$tag\""
   echo "l_buildroot=$tmpdir/$name-$version-root"
@@ -563,7 +563,7 @@ case "${l_version}" in
     [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9] )
         l_release="CURRENT"
         ;;
-    * ) 
+    * )
         l_release=`echo "${l_version}" |\
             sed -e 's;^;#;' \
                 -e 's;^#\([0-9][0-9]*\.[0-9][0-9]*\)\.0$;\1-RELEASE;' \

@@ -34,7 +34,7 @@ progvers="1.0.4"
 progdate="04-Aug-2001"
 
 #   root directory
-#   (if empty, .lsyncrc files provide default) 
+#   (if empty, .lsyncrc files provide default)
 root=""
 
 #   subdirectory where packages are physically installed
@@ -49,7 +49,7 @@ subdirs="bin,sbin,man,info,include,lib"
 ##
 
 #   default run-time modes
-nop=0  
+nop=0
 quiet=0
 trace=0
 help=''
@@ -139,7 +139,7 @@ fi
 #   make sure a root directory was found or specified
 if [ ".$root" = . ]; then
     echo "$progname:ERROR: no root directory specified!" 1>&2
-    echo "$progname:HINT: use --root=DIR option explicitly on command line" 1>&2 
+    echo "$progname:HINT: use --root=DIR option explicitly on command line" 1>&2
     echo "$progname:HINT: or implicitly inside an .lsyncrc file in your home" 1>&2
     echo "$progname:HINT: directory or in any parent directory." 1>&2
     exit 3
@@ -239,10 +239,10 @@ for subdir in `IFS=,; echo $subdirs`; do
         continue
     fi
 
-    #   
+    #
     #   PASS 1: remove dangling symbolic links in access layer
     #
-    
+
     #   iterate over all symlinks in the access layer subdir
     for link in . `ls "$root/$subdir/" | sed -e "s;^$root/$subdir/*;;g"`; do
         test ".$link" = ".." && continue

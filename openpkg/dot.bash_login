@@ -18,7 +18,7 @@ HISTFILESIZE=100
 export TMPDIR=/tmp
 export BLOCKSIZE=1024
 
-#   suck in the whole Bourne-Shell 
+#   suck in the whole Bourne-Shell
 #   environment of OpenPKG hierarchy
 eval `@l_prefix@/etc/rc --eval all env`
 

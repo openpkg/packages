@@ -68,9 +68,9 @@
 
 #   standard RPM target platform identification
 #   (defaults via %{_host*} macros; used internally for %ifarch/%ifnarch)
-%_target_cpu             %{_host_cpu}    
+%_target_cpu             %{_host_cpu}
 %_target_vendor          %{_host_vendor}
-%_target_os              %{_host_os}    
+%_target_os              %{_host_os}
 %_target_alias           %{_host_alias}
 %_target                 %{_host}
 
@@ -293,7 +293,7 @@
 %_repackage_name_fmt     %%{NAME}-%%{VERSION}-%%{RELEASE}.%%{ARCH}-%%{OS}-%{l_tag}.rpm
 %_solve_name_fmt         %{_solve_pkgsdir}/%%{NAME}-%%{VERSION}-%%{RELEASE}.%%{ARCH}-%%{OS}-%{l_tag}.rpm
 
-#   override the payload compression for the CPIO parts of an RPM 
+#   override the payload compression for the CPIO parts of an RPM
 #   (we use the equivalent of "bzip2 -9")
 %_source_payload         w9.bzdio
 %_binary_payload         w9.bzdio

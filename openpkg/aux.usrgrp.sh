@@ -108,7 +108,7 @@ if [ ".$sgrp" = . ]; then
 fi
 
 #   determine OpenPKG musr/mgrp
-if [ ".$musr" = . ]; then 
+if [ ".$musr" = . ]; then
     musr="$usr"
 fi
 if [ ".$musr" = . ]; then
@@ -134,7 +134,7 @@ if [ ".$mgrp" = . ]; then
 fi
 
 #   determine OpenPKG rusr/rgrp
-if [ ".$rusr" = . ]; then 
+if [ ".$rusr" = . ]; then
     rusr="${usr}-r"
 fi
 if [ ".$rusr" = ".-r" ]; then
@@ -160,7 +160,7 @@ if [ ".$rgrp" = . ]; then
 fi
 
 #   determine OpenPKG nusr/ngrp
-if [ ".$nusr" = . ]; then 
+if [ ".$nusr" = . ]; then
     nusr="${usr}-n"
 fi
 if [ ".$nusr" = ".-n" ]; then

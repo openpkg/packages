@@ -43,7 +43,7 @@ building packages. The following I<command>s are available:
 
 =over 4
 
-=item B<platform> 
+=item B<platform>
 
 This command outputs a unique platform id in the format
 "<architecture>-<system><release>". For instance, the output on a

@@ -51,7 +51,7 @@ installed in a sub-directory of a package hierarchy (located under
 I<root>/I<pkgdir>/) by managing symbolic links in an access layer
 (located under I<root>/) corresponding to package installation
 files (found in I<root>/I<pkgdir>/pkgname/subdir/) which need to be
-collected in global directories (located under I<root>/subdir/). 
+collected in global directories (located under I<root>/subdir/).
 
 The purpose of this is that individual packages can be installed and
 deinstalled seperately without interfering with other packages while

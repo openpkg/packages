@@ -65,7 +65,7 @@ echo "++ platform product:    $platform_prod"
 echo "++ platform technology: $platform_tech"
 echo "++ platform support:    [$support]"
 case "$support" in
-    no ) 
+    no )
         echo "ERROR: platform not supported" 1>&2
         exit 1
         ;;
@@ -108,12 +108,12 @@ fi
 #
 #   ...FIXME...
 
-# 
+#
 #   CHECK: available tools in $PATH
 #
 #   ...FIXME...
 
-# 
+#
 #   CHECK: available devices /dev/random, etc.
 #
 #   ...FIXME...

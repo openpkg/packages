@@ -38,7 +38,7 @@ if [ ".$1" = ".-h" -o ".$1" = ".--help" ]; then
     echo "This is $prog_name, version $prog_vers ($prog_date)"
     echo "Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>"
     echo ''
-    echo "Usage: $prog_name [<options>] [<cmd-name> [<cmd-options>] [<cmd-args>]]" 
+    echo "Usage: $prog_name [<options>] [<cmd-name> [<cmd-options>] [<cmd-args>]]"
     echo ''
     echo 'Available global <options>:'
     echo '  -d, --debug     enable internal debugging'
@@ -46,7 +46,7 @@ if [ ".$1" = ".-h" -o ".$1" = ".--help" ]; then
     echo '  -h, --help      display usage help page (this one)'
     echo ''
     echo 'Available <cmd-name> [<cmd-options>] [<cmd-args>]:'
-    echo '  platform' 
+    echo '  platform'
     echo '  mflags [-O] <tool>'
     echo '  cflags [-O] <tool>'
     echo '  cppflags [-p <prefix>] [<subdir> ...]'
@@ -320,7 +320,7 @@ DIFS=" ${TAB}${NL}"
 platform_machine=`(uname -m) 2>/dev/null` ||\
 platform_machine=`(uname -p) 2>/dev/null` ||\
 platform_machine='unknown'
-if [ ".$platform_machine" = ".Power Macintosh" ]; then      
+if [ ".$platform_machine" = ".Power Macintosh" ]; then
     platform_machine=`(uname -p) 2>/dev/null`
 fi
 platform_release=`(uname -r) 2>/dev/null` ||\
@@ -507,7 +507,7 @@ case $tool in
         fi
         echo "x$ldflags" | sed -e 's;^x;;' -e 's;^ *;;'
         ;;
- 
+
      files )
         #   if a Perl interpreter is available, we perform the operation
         #   with it because Perl is a magnitude (factor 10!) faster than
@@ -548,7 +548,7 @@ case $tool in
 
             #   read input file list
             my @L = ();
-            if ($#ARGV == -1 or ($#ARGV == 0 and $ARGV[0] eq "-")) { 
+            if ($#ARGV == -1 or ($#ARGV == 0 and $ARGV[0] eq "-")) {
                 #    read file list from stdin
                 while (<STDIN>) {
                     s/\n$//s;
@@ -576,7 +576,7 @@ case $tool in
                 #   move tags to end of entry for easier parsing
                 1 while ($l =~ s|^(%\S+) (.+)|$2 $1|);
 
-                #   use `:' as a dummy path for tag-only entries (like `%defattr') 
+                #   use `:' as a dummy path for tag-only entries (like `%defattr')
                 #   to avoid special cases in the later processing
                 if ($l =~ m|^%.+|) {
                     $l = ": $l";
@@ -690,7 +690,7 @@ case $tool in
                 print STDOUT join("\n", @L)."\n";
             }
             else {
-                open(FP, ">$opt_o"); 
+                open(FP, ">$opt_o");
                 print FP join("\n", @L)."\n";
                 close(FP);
             }
@@ -717,10 +717,10 @@ EOT
 
             #   remember the build root in a reasonable short variable ;)
             br="$opt_r"
-     
+
             #   make sure filename expansion is disabled per default
             set -f
-     
+
             #    read input file list
             L=''
             if [ $# -eq 0 ] || [ $# -eq 1 -a ".$1" = ".-" ]; then
@@ -733,7 +733,7 @@ EOT
                     L="$L$NL$arg"
                 done
             fi
-     
+
             #   PASS 1: PREPARATION AND SYNTACTICAL EXPANSION
             if [ ".$opt_v" = .yes ]; then
                 echo "rpmtool:files: pass 1 (preparation and syntactical expansions)" 1>&2
@@ -742,33 +742,33 @@ EOT
             OIFS="$IFS"; IFS="$NL"
             for l in $L; do
                 [ ".$l" = . ] && continue
-     
+
                 #   replace tabs with spaces, reduce multiple spaces to single
                 #   spaces, and remove leading and trailing spaces
                 l=`echo "$l" | sed -e "s;${TAB}; ;g" -e 's;  *; ;g' -e 's;^ *;;' -e 's; *$;;'`
-     
+
                 #   move tags to end of entry for easier parsing
                 while [ ".`echo \"$l\" | grep '^%[^ ]* .*'`" != . ]; do
                     l=`echo "$l" | sed -e 's;^\(%[^ ]*\) \(.*\);\2 \1;'`
                 done
-     
-                #   use `:' as a dummy path for tag-only entries (like `%defattr') 
+
+                #   use `:' as a dummy path for tag-only entries (like `%defattr')
                 #   to avoid special cases in the later processing
                 if [ ".`echo \"$l\" | grep '^%.*'`" != . ]; then
                     l=": $l"
                 fi
-     
+
                 #   split entry into path and optional tags
                 eval `echo ".$l" | sed -e 's;^\.\([^ ]*\)\(.*\)$;p="\1" t="\2";'`
-     
+
                 #   expand `{foo,bar,quux}' constructs in path (silent
                 #   assumtion to make life easier is that the constructs
                 #   occurs only once in a path!)
                 if [ ".`echo \".$p\" | grep '^\..*{[^}]*}.*$'`" != . ]; then
-     
+
                     #   split path into prolog, the set construct, and the epilog
                     eval `echo ".$p" | sed -e 's;^\.\(.*\){\([^}]*\)}\(.*\)$;pro="\1" set="\2" epi="\3";'`
-     
+
                     #   repeat prolog and epilog for all elements in set
                     OIFS2="$IFS"; IFS=","
                     for x in $set; do
@@ -782,7 +782,7 @@ EOT
             done
             L="$T"
             IFS="$OIFS"
-     
+
             #   PASS 2: FILESYSTEM-BASED EXPANSIONS
             if [ ".$opt_v" = .yes ]; then
                 echo "rpmtool:files: pass 2 (filesystem-based expansions)" 1>&2
@@ -791,10 +791,10 @@ EOT
             OIFS="$IFS"; IFS="$NL"
             for l in $L; do
                 [ ".$l" = . ] && continue
-     
+
                 #   split entry into path and optional tags
                 eval `echo ".$l" | sed -e 's;^\.\([^ ]*\)\(.*\)$;p="\1" t="\2";'`
-     
+
                 #   expand...
                 if [ -d "$br$p" -a ".`expr \".$t\" : '\..*%dir.*'`" = .0 ]; then
                     #   expand path because it is not tagged with %dir
@@ -815,7 +815,7 @@ EOT
             done
             IFS="$OIFS"
             L="$T"
-     
+
             #   PASS 3: DUPLICATION REMOVAL AND CLEANUP
             if [ ".$opt_v" = .yes ]; then
                 echo "rpmtool:files: pass 3 (duplication removal and cleanup)" 1>&2
@@ -824,10 +824,10 @@ EOT
             OIFS="$IFS"; IFS="$NL"
             for l in $L; do
                 [ ".$l" = . ] && continue
-     
+
                 #   split entry into path and optional tags
                 eval `echo ".$l" | sed -e 's;^\.\([^ ]*\)\(.*\)$;p="\1" t="\2";'`
-     
+
                 #   add %dir tag if entry is a directory, but still not
                 #   tagged as such (else RPM would again expand it recursively)
                 if [ -d "$br$p" ]; then
@@ -835,13 +835,13 @@ EOT
                         t="$t %dir"
                     fi
                 fi
-     
+
                 #   remove duplicate entries in already processed part
                 #   (but make sure we keep the entries with the dummy tags)
                 if [ ".$p" != ".:" ]; then
                     T=`echo "$T" | grep -v "^$p " | grep -v "^$p\$"`
                 fi
-     
+
                 #   keep entry only if no %not tag is present
                 #   (else all entries are removed)
                 if [ ".`expr \".$t\" : '\..*%not.*'`" = .0 ]; then
@@ -850,7 +850,7 @@ EOT
             done
             IFS="$OIFS"
             L="$T"
-     
+
             #   write out new file list
             if [ ".$opt_o" = . -o ".$opt_o" = ".-" ]; then
                 outcmd="cat"
@@ -865,7 +865,7 @@ EOT
                 -e 's; *:$;;' | eval $outcmd
         fi
         ;;
- 
+
     user )
         #   calling convention
         if [ ".$opt_a" = .no -a ".$opt_r" = .no ]; then
@@ -975,7 +975,7 @@ EOT
                     echo "${user}:*:${uid}:${user}" >>/etc/group
                     ;;
             esac
- 
+
         #   remove user
         elif [ ".$opt_r" = .yes ]; then
             case "$platform" in
@@ -990,7 +990,7 @@ EOT
                 echo "$msgprefix:Error: user $user does not exist" 1>&2
                 exit 1
             fi
- 
+
             #   remove entry from passwd database
             case "$platform" in
                 *:FreeBSD:[456].*:* | *:NetBSD:1.*:* )
@@ -1040,7 +1040,7 @@ EOT
             esac
         fi
         ;;
- 
+
     group )
         if [ ".$opt_a" = .no -a ".$opt_r" = .no ]; then
             echo "$msgprefix:Error: either -a or -r has to be given" 1>&2
@@ -1134,34 +1134,34 @@ EOT
         fi
         case "$platform" in
             *:FreeBSD:*:* | *:NetBSD:*:* )
-                cmd0="ps -ax -o pid" 
-                cmd1="ps -ax -o command" 
-                cmd2="ps -ax -o pid,command" 
-                cmd3="ps -ax -o pid,ppid" 
+                cmd0="ps -ax -o pid"
+                cmd1="ps -ax -o command"
+                cmd2="ps -ax -o pid,command"
+                cmd3="ps -ax -o pid,ppid"
                 ;;
             *:Linux:*:* | *:OSF1:5.*:* )
-                cmd0="ps axo pid" 
-                cmd1="ps axo cmd" 
-                cmd2="ps axo pid,cmd" 
-                cmd3="ps axo pid,ppid" 
+                cmd0="ps axo pid"
+                cmd1="ps axo cmd"
+                cmd2="ps axo pid,cmd"
+                cmd3="ps axo pid,ppid"
                 ;;
             *:SunOS:5.*:* )
-                cmd0="ps -ef -o pid" 
-                cmd1="ps -ef -o args" 
-                cmd2="ps -ef -o pid,args" 
-                cmd3="ps -ef -o pid,ppid" 
+                cmd0="ps -ef -o pid"
+                cmd1="ps -ef -o args"
+                cmd2="ps -ef -o pid,args"
+                cmd3="ps -ef -o pid,ppid"
                 ;;
             *:HP-UX:*:* )
-                cmd0="ps -ef" # FIXME 
+                cmd0="ps -ef" # FIXME
                 cmd1="ps -ef" # FIXME
                 cmd2="ps -ef" # FIXME
                 cmd3="ps -ef" # FIXME
                 ;;
             *:IRIX64:6.*:* )
-                cmd0="ps -ef -o pid" 
-                cmd1="ps -ef -o args" 
-                cmd2="ps -ef -o pid,args" 
-                cmd3="ps -ef -o pid,ppid" 
+                cmd0="ps -ef -o pid"
+                cmd1="ps -ef -o args"
+                cmd2="ps -ef -o pid,args"
+                cmd3="ps -ef -o pid,ppid"
                 ;;
             *:Darwin:*:* )
                 cmd0="ps -ax -opid"
@@ -1169,7 +1169,7 @@ EOT
                 cmd2="ps -ax -opid,command"
                 cmd3="ps -ax -opid,ppid"
         esac
-        #   try all signals in order   
+        #   try all signals in order
         i=$#
         for sig in "$@"; do
             #   check whether program is still running/active
@@ -1222,7 +1222,7 @@ EOT
                     done
                 done
             fi
-         
+
             #   perform optional delay
             i=`expr $i - 1`
             if [ $i -gt 0 ]; then
@@ -1333,7 +1333,7 @@ EOT
             error  ) title="Error--" ;;
             *      ) echo "$msgprefix:Error: invalid message type \`$opt_t'" 1>&2; exit 1 ;;
         esac
-        
+
         #   display message
         if [ ".$opt_r" != .yes ]; then
             echo . | awk '{ printf("\r"); }'
@@ -1355,7 +1355,7 @@ EOT
                   echo "Nevertheless, use it with great care in production environments."
                   echo "It might be unstable and break your environment."
                   echo "Only CORE and BASE class packages are production grade."
-                ) | sh $prog_path msg -r -t notice | sed -e 's;^;echo ";' -e 's;$;";' 
+                ) | sh $prog_path msg -r -t notice | sed -e 's;^;echo ";' -e 's;$;";'
                 echo "set -x"
                 ;;
             EVAL )
@@ -1365,7 +1365,7 @@ EOT
                   echo "Hence, do not use it in production environments."
                   echo "It might be unstable or incompletely packaged."
                   echo "Only CORE and BASE class packages are production grade."
-                ) | sh $prog_path msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";' 
+                ) | sh $prog_path msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";'
                 echo "set -x"
                 ;;
             JUNK )
@@ -1374,7 +1374,7 @@ EOT
                   echo "It is in development state and still not even ready for evaluation."
                   echo "Do not use it at all, as it is definitely unstable and incomplete."
                   echo "Only CORE and BASE class packages are production grade."
-                ) | sh $prog_path msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";' 
+                ) | sh $prog_path msg -r -t warn | sed -e 's;^;echo ";' -e 's;$;";'
                 echo "set -x"
                 ;;
         esac

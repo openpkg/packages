@@ -2,6 +2,7 @@
 2004
 ====
 
+20040127 fix typos and remove trailing whitespaces from source files
 20040124 add parallel build support in %{l_mflags} for HP/UX
 20040123 adjust copyright year in all messages to cover new year 2004
 20040123 upgrade to cURL 7.11.0
@@ -46,7 +47,7 @@
 20031027 port RPM to OpenDarwin 6.6.2
 20031027 try to cleanup glob(3) replacement hacks in RPM
 20031021 fix RPM GCC building on Unixware by using Linux i386 assembly specific stuff on Linux only.
-20031020 include "trigger argument passing patch" from RPM BugDB 
+20031020 include "trigger argument passing patch" from RPM BugDB
 20031020 make "rpm --setperms" and "rpm --setugids" more portable by using Bash
 20031020 finish porting to SCO UnixWare 7.1.3
 20031019 port mostly to SCO UnixWare 7.1.3 (only some libtool issues remaining)
@@ -60,7 +61,7 @@
 20031010 working off the aux.prereq.sh script for adjusted platform checks and additional disk space checks
 20031008 make sure RPM does not pick up headers of a vendor BeeCrypt package under RedHat Linux
 20031008 fix --makeproxy command after recent OpenPKG branding in "rpm --version" output
-20031006 add 'Provides: openpkg = 1.3.1-1.3.1' for easier mixing with OpenPKG 1.3 release packages 
+20031006 add 'Provides: openpkg = 1.3.1-1.3.1' for easier mixing with OpenPKG 1.3 release packages
 20031006 add OpenPKG branding to "rpm --version" output
 20031005 check availability of unpacking tools in .src.sh script
 20030929 upgrade to latest OSSP platform script to recognize even more platforms

@@ -46,7 +46,7 @@ done
 
 #   special "Nil UUID"
 UUID_NIL="00000000-0000-0000-0000-000000000000"
-    
+
 #   Query Dynamic Information
 do_query () {
     #   query RPM information

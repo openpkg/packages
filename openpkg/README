@@ -29,10 +29,10 @@
   make.patch .............. patch for GNU make
   bash.patch .............. patch for GNU bash
   beecrypt.patch .......... patch for BeeCrypt
-  rpm.patch.bugfix ........ patch for RPM (bugfixing parts) 
-  rpm.patch.feature ....... patch for RPM (new features parts) 
-  rpm.patch.porting ....... patch for RPM (portability enhancement parts) 
-  rpm.patch.regen ......... patch for RPM (re-generated files parts) 
+  rpm.patch.bugfix ........ patch for RPM (bugfixing parts)
+  rpm.patch.feature ....... patch for RPM (new features parts)
+  rpm.patch.porting ....... patch for RPM (portability enhancement parts)
+  rpm.patch.regen ......... patch for RPM (re-generated files parts)
 
   rpmpopt ................. replacements/extensions for RPM's POPT configuration
   rpmmacros ............... replacements/extensions for RPM's macros
@@ -43,7 +43,7 @@
   dot.bashrc .............. the source for installed <prefix>/.bashrc
   dot.bash_login .......... the source for installed <prefix>/.bash_login
   dot.lsyncrc ............. the source for installed <prefix>/local/.lsyncrc
-  
+
   rc ...................... the OpenPKG run-command handling script
   rc.func ................. the OpenPKG run-command function definitions
   rc.conf ................. the OpenPKG run-command configuration template
@@ -60,7 +60,7 @@
   aux.usrgrp.sh ........... user/group name/id determination script
   aux.prereq.sh ........... prerequisite checking script
   aux.wrapsrc.sh .......... wrapper script for generating openpkg-V-R.src.sh
-  aux.wrapbin.sh .......... wrapper script for generating openpkg-V-R.P-L.sh 
+  aux.wrapbin.sh .......... wrapper script for generating openpkg-V-R.P-L.sh
 
   shtool .................. the portable shell tool (GNU shtool)
   platform ................ the platform identification script (OSSP platform)
@@ -134,7 +134,7 @@
   uncompression tools, and finally wrapped into a self-extracting
   shell script by appending aux.wrapbin.sh (padded to 64KB for easier
   unpacking of the attached tarball) to its front.
-  
+
   The result is the binary bootstrap script openpkg-V-R.P-L.sh which
   can be used to install the target hierarchy from scratch without any
   pre-installed RPM. Nevetheless the installed target hierarchy looks

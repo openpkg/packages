@@ -53,7 +53,7 @@ rcMsg () {
 #   rcPath (manipulate colon-separated PATH-style variable)
 #
 #   Usage:       rcPath [-a] [-r] [-p] [-e] <var> <dir> [<dir> ...]
-#   Example:     rcPathAdd -a -e PATH /bin /sbin /usr/bin /usr/sbin /usr/ccs/bin
+#   Example:     rcPath -a -e PATH /bin /sbin /usr/bin /usr/sbin /usr/ccs/bin
 #   Description: removes (-r) or adds (-a) by appending or prepending
 #                (-p) one or more directories <dir> (optionally have
 #                to be existing if -e is given) to a colon-separated
@@ -115,7 +115,7 @@ rcPath () {
 #
 #   Usage:       rcTmp [-i] [-f [-n <name>]] [-k]
 #   Example:     rcTmp -i; tmpfile=`rcTmp -f -n tmp`; ...; rcTmp -k
-#   Description: 
+#   Description: ???
 #
 rcTmp () {
     local mode=""

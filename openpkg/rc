@@ -167,7 +167,7 @@ if [ ".$query" = .1 ]; then
     for var in $*; do
         eval "echo \${$var}"
     done
-    
+
     #   stop processing immediately
     exit 0
 fi
@@ -386,7 +386,7 @@ for cmd in $cmds; do
             fi
         fi
     done
-    
+
     #   if operating on all scripts, complain if a non-standard command
     #   was used and it was not found in any(!) script at all. The
     #   standard commands are accepted to perform no operation if no
@@ -395,7 +395,7 @@ for cmd in $cmds; do
         case "$cmd" in
             start|stop|monthly|weekly|daily|hourly|quarterly )
                 ;;
-            * ) 
+            * )
                 echo "openpkg:rc:ERROR: command \"$cmd\" not found in any script" 1>&2
                 rv=1
                 break
@@ -447,7 +447,7 @@ for cmd in $cmds; do
     verbose_pos=0
     for entry in `echo $list | tr ',' '\012' | sort -n`; do
         [ ".$entry" = . ] && continue
-        
+
         #   re-determine the script name, script and whether to print output
         eval `echo $entry | sed -e 's%^[0-9]*:\(.*\):\(.*\):\(.*\)$%s_name="\1"; s_user="\2"; s_output="\3";%'`
 
@@ -500,7 +500,7 @@ for cmd in $cmds; do
             #   prepare temporary files
             rm -f $tmpfile $outfile $errfile
             touch $tmpfile $outfile $errfile
-    
+
             #   generate: optionally enable shell debugging
             if [ ".$debug" = .1 ]; then
                 echo "set -x" >>$tmpfile
@@ -529,7 +529,7 @@ for cmd in $cmds; do
             #   generate: %common section and particular command section
             sed <$rcdir/rc.$s_name >>$tmpfile -e "1,/^%common/d" -e '/^%.*/,$d'
             sed <$rcdir/rc.$s_name >>$tmpfile -e "1,/^%$cmd/d" -e '/^%.*/,$d'
-             
+
             #   execute the generated script with GNU Bash
             if [ ".$user" != ".$s_user" ]; then
                 #   execute as different user
@@ -555,7 +555,7 @@ for cmd in $cmds; do
                   fi
                 ) 1>&2
 
-                #   enforce global return value   
+                #   enforce global return value
                 rv=1
             else
                 if [ ".$s_output" = .yes ]; then
@@ -610,7 +610,7 @@ for cmd in $cmds; do
         #   for --eval we cannot just print the resulting script because
         #   not all Bourne-Shell implementations like to "eval" large
         #   multi-line outputs. Hence we output a little one-liner which
-        #   "sources" the script instead and cleans up. 
+        #   "sources" the script instead and cleans up.
         case $SHELL in
             csh|*/csh|tcsh|*/tcsh )
                 echo "source $tmpfile; rm -rf $tmpdir 2>/dev/null || true"
