@@ -64,7 +64,7 @@ AutoReqProv:  no
     esac
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}"
+        CFLAGS="%{l_cflags -O}" \
         CS_LIBS="$libs"
 
 %install
