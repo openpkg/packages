@@ -34,10 +34,11 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.34
-Release:      20040207
+Release:      20040609
 
 #   list of sources
 Source0:      ftp://invisible-island.net/diffstat/diffstat-%{version}.tgz
+Patch0:       diffstat.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
