@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD-style
 Version:      2.3.0
-Release:      20040906
+Release:      20040907
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %{l_shtool} subst \
-        -e 's/#include "fakepcap.h";/#include "fakepcap.h"/' \
+        -e 's/\(#include "fakepcap\.h"\);/\1/' \
         tcpprep.c
 
 %build
