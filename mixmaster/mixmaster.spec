@@ -35,8 +35,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Mail
 License:      GPL
-Version:      2.9.1
-Release:      20040207
+Version:      3.0b1
+Release:      20040331
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
@@ -79,7 +79,7 @@ AutoReqProv:  no
         -e 's;^\(CC =\).*;\1 %{l_cc};' \
         -e 's;^\(OPT =\).*;\1 %{l_cflags -O};' \
         Makefile
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} mixmaster mpgp
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -88,11 +88,11 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/mixmaster \
         $RPM_BUILD_ROOT%{l_prefix}/var/mixmaster
     %{l_shtool} install -c -s -m 755 \
-        Src/mix $RPM_BUILD_ROOT%{l_prefix}/libexec/mixmaster/
+        Src/mixmaster Src/mpgp $RPM_BUILD_ROOT%{l_prefix}/libexec/mixmaster/
     %{l_shtool} install -c -m 644 \
         conf/* $RPM_BUILD_ROOT%{l_prefix}/libexec/mixmaster/
     %{l_shtool} install -c -m 644 \
-        mix.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        mixmaster.1 mpgp.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mixmaster'
