@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.0.9
-Release:      20040207
+Release:      20040609
 
 #   list of sources
 Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz
@@ -89,12 +89,12 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lpng -lz -lm" \
+    LIBS="%{l_ldflags} -lpng -lz -lm" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-perl=%{l_prefix}/bin/perl \
         --disable-nls
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
