@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Language
 License:      BSD
 Version:      %{V_new}
-Release:      20041031
+Release:      20041201
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lex/flex-%{V_new}.tar.gz
