@@ -43,6 +43,7 @@ Release:      20030110
 
 #   list of sources
 Source0:      http://www.mico.org/mico-%{version}.tar.gz
+Source1:      rc.mico
 Patch0:       mico.patch
 
 #   build information
