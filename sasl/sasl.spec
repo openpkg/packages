@@ -102,7 +102,7 @@ AutoReqProv:  no
         lib/server.c
 
     #   determine build flags
-    cflags="%{l_cflags -O} %{l_cppflags}"
+    cflags="%{l_cflags -O} `%{l_prefix}/bin/fsl-config --all --cflags` %{l_cppflags}"
     ldflags="%{l_ldflags} `%{l_prefix}/bin/fsl-config --all --ldflags`"
     libs="-ldb `%{l_prefix}/bin/fsl-config --all --libs`"
 %if "%{with_ldap}" == "yes"
