@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      BSD
-Version:      20030731
-Release:      20040207
+Version:      20040207
+Release:      20040209
 
 #   list of sources
 Source0:      http://cm.bell-labs.com/who/bwk/awk.tar.gz
