@@ -1,8 +1,10 @@
---- tftpd/tftpd.c.orig	2003-01-31 03:22:33.000000000 +0100
-+++ tftpd/tftpd.c	2003-04-11 09:19:35.000000000 +0200
-@@ -477,6 +477,22 @@
+Index: tftpd/tftpd.c
+diff -Nau tftpd/tftpd.c.orig tftpd/tftpd.c
+--- tftpd/tftpd.c.orig	2004-06-15 14:28:32 +0200
++++ tftpd/tftpd.c	2004-06-15 14:29:08 +0200
+@@ -502,6 +502,22 @@
+ #ifdef HAVE_SETSID
        setsid();
- #endif
  #endif
 +#ifdef PID_FILE
 +  /* Write PID file */
@@ -23,10 +25,11 @@
      }
    } else {
      /* 0 is our socket descriptor */
-
---- Makefile.dist	2003-07-28 09:32:28.000000000 +0200
-+++ Makefile	2003-07-28 09:34:55.000000000 +0200
-@@ -54,9 +54,9 @@
+Index: Makefile
+diff -Nau Makefile.orig Makefile
+--- Makefile.orig	2004-06-15 14:31:05 +0200
++++ Makefile	2004-06-15 14:31:11 +0200
+@@ -58,9 +58,9 @@
  # Adding "configure" to the dependencies serializes this with running
  # autoconf, because there are apparently race conditions between
  # autoconf and autoheader.
@@ -38,5 +41,71 @@
 +#	autoheader
  
  configure: configure.in aclocal.m4
- 	rm -f MCONFIG configure config.log acconfig.h config.cache
-
+ 	rm -rf MCONFIG configure config.log aconfig.h *.cache
+Index: configure
+diff -Nau configure.orig configure
+--- configure.orig	2004-06-13 23:13:46 +0200
++++ configure	2004-06-15 14:56:31 +0200
+@@ -11946,16 +11946,16 @@
+   test "$ac_cv_search_xmalloc" = "none required" || LIBS="$ac_cv_search_xmalloc $LIBS"
+ 
+ else
+-  LIBXTRA=true case $LIBOBJS in
++  LIBXTRA=true
++  case $LIBOBJS in
+     "xmalloc.$ac_objext"   | \
+   *" xmalloc.$ac_objext"   | \
+     "xmalloc.$ac_objext "* | \
+-  *" xmalloc.$ac_objext "*
+-fi
++  *" xmalloc.$ac_objext "*)
+  ;;
+   *) LIBOBJS="$LIBOBJS xmalloc.$ac_objext" ;;
+ esac
+-)
++fi
+ echo "$as_me:$LINENO: checking for library containing xstrdup" >&5
+ echo $ECHO_N "checking for library containing xstrdup... $ECHO_C" >&6
+ if test "${ac_cv_search_xstrdup+set}" = set; then
+@@ -12081,16 +12081,16 @@
+   test "$ac_cv_search_xstrdup" = "none required" || LIBS="$ac_cv_search_xstrdup $LIBS"
+ 
+ else
+-  LIBXTRA=true case $LIBOBJS in
++  LIBXTRA=true
++  case $LIBOBJS in
+     "xstrdup.$ac_objext"   | \
+   *" xstrdup.$ac_objext"   | \
+     "xstrdup.$ac_objext "* | \
+-  *" xstrdup.$ac_objext "*
+-fi
++  *" xstrdup.$ac_objext "*)
+  ;;
+   *) LIBOBJS="$LIBOBJS xstrdup.$ac_objext" ;;
+ esac
+-)
++fi
+ echo "$as_me:$LINENO: checking for library containing bsd_signal" >&5
+ echo $ECHO_N "checking for library containing bsd_signal... $ECHO_C" >&6
+ if test "${ac_cv_search_bsd_signal+set}" = set; then
+@@ -12216,16 +12216,16 @@
+   test "$ac_cv_search_bsd_signal" = "none required" || LIBS="$ac_cv_search_bsd_signal $LIBS"
+ 
+ else
+-  LIBXTRA=true case $LIBOBJS in
++  LIBXTRA=true
++  case $LIBOBJS in
+     "bsdsignal.$ac_objext"   | \
+   *" bsdsignal.$ac_objext"   | \
+     "bsdsignal.$ac_objext "* | \
+-  *" bsdsignal.$ac_objext "*
+-fi
++  *" bsdsignal.$ac_objext "*)
+  ;;
+   *) LIBOBJS="$LIBOBJS bsdsignal.$ac_objext" ;;
+ esac
+-)
++fi
+ if $LIBXTRA; then
+ 	XTRALIBS="$OBJROOT/lib/libxtra.a $XTRALIBS"
+ fi
