@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      4.2.1
-Release:      20040405
+Version:      4.3
+Release:      20040525
 
 #   package options
 %option       with_fsl   yes
@@ -46,6 +46,7 @@ Source1:      rc.monit
 Source2:      fsl.monit
 Source3:      monitrc
 Patch0:       monit.patch
+Patch1:       monit.patch.1
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,12 +78,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
+    %patch -p0 -P 0
     %{l_shtool} subst %{l_value -s -a} \
         files.c monit.1
     %{l_shtool} subst \
         -e 's;piddir=;dummy=;g' \
         configure
+    %patch -p0 -P 1
 
 %build
     cppflags=""
