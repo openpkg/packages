@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        GNU
 License:      GPL
-Version:      4.1.10
-Release:      20020721
+Version:      4.1.11
+Release:      20020725
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/fetish/fileutils-%{version}.tar.gz
