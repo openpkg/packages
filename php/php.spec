@@ -33,10 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PHP
 Version:      4.3.1
-Release:      20030307
-
-#   list of sources
-Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
+Release:      20030324
 
 #   package options (analog to apache.spec)
 %option       with_calendar   no
@@ -78,6 +75,9 @@ Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
 %undefine     with_zlib
 %define       with_zlib       yes
 %endif
+
+#   list of sources
+Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

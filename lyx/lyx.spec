@@ -39,12 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Print
 License:      GPL2
 Version:      %{V_lyx}
-Release:      20030320
-
-#   list of sources
-Source0:      ftp://ftp.lyx.org/pub/lyx/stable/lyx-%{V_lyx}.tar.gz
-Source1:      ftp://ncmir.ucsd.edu/pub/xforms/OpenSource/xforms-%{V_xforms}-release.tgz
-Patch0:       lyx.patch
+Release:      20030324
 
 #   package options
 %option       with_xforms yes
@@ -58,6 +53,11 @@ Patch0:       lyx.patch
 %undefine     with_qt
 %define       with_qt     yes
 %endif
+
+#   list of sources
+Source0:      ftp://ftp.lyx.org/pub/lyx/stable/lyx-%{V_lyx}.tar.gz
+Source1:      ftp://ncmir.ucsd.edu/pub/xforms/OpenSource/xforms-%{V_xforms}-release.tgz
+Patch0:       lyx.patch
 
 #   build information
 Prefix:       %{l_prefix}

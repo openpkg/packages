@@ -33,16 +33,16 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      BSD
 Version:      2.9
-Release:      20030305
+Release:      20030324
 
 #   list of sources
 Source0:      ftp://sunsite.org.uk/packages/mirror/mirror-%{version}.tar.gz
-Patch0:       mirror.patch
 Source1:      mirror-summary
 Source2:      mirror.defaults
 Source3:      Makefile
 Source4:      mm.config
 Source5:      mm.pkgs
+Patch0:       mirror.patch
 
 #   build information
 Prefix:       %{l_prefix}

@@ -33,14 +33,14 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      2.1.16
-Release:      20030321
+Release:      20030324
+
+#   package options
+%option       with_sasl no
 
 #   list of sources
 Source0:      ftp://ftp.openldap.org/pub/openldap/openldap-release/openldap-%{version}.tgz
 Source1:      rc.openldap
-
-#   package options
-%option       with_sasl no
 
 #   build information
 Prefix:       %{l_prefix}

@@ -37,17 +37,17 @@ License:      GPL
 Version:      2.9.7
 Release:      20030324
 
-#   list of sources
-Source0:      http://downloads.powerdns.com/releases/pdns-%{version}.tar.gz
-Source1:      rc.powerdns
-Source2:      fsl.powerdns
-Source3:      powerdnssetup
-
 #   package options
 %option       with_fsl   yes
 %option       with_pipe  no
 %option       with_mysql no
 %option       with_pgsql no
+
+#   list of sources
+Source0:      http://downloads.powerdns.com/releases/pdns-%{version}.tar.gz
+Source1:      rc.powerdns
+Source2:      fsl.powerdns
+Source3:      powerdnssetup
 
 #   build information
 Prefix:       %{l_prefix}

@@ -26,14 +26,14 @@
 #   package information
 Name:         gdb
 Summary:      GNU Debugger
-Group:        Development
 URL:          http://www.gnu.org/software/gdb/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
+Group:        Development
 License:      GPL
 Version:      5.3
-Release:      20030110
+Release:      20030324
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz

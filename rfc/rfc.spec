@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      PD
 Version:      3.2.3
-Release:      20030313
+Release:      20030324
 
 #   list of sources
 Source0:      http://www.dewn.com/rfc/rfc-%{version}.tar.gz
@@ -56,6 +56,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+
+%build
 
 %install
     rm -rf $RPM_BUILD_ROOT
