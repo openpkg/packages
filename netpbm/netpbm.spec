@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      MIT-style
-Version:      10.18.11
-Release:      20040329
+Version:      10.18.12
+Release:      20040408
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
-Patch0:       netpbm.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,7 +64,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     ( cat Makefile.config.in
