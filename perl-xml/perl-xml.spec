@@ -56,7 +56,7 @@
 %define       V_xml_xpath               1.13
 %define       V_xml_xpath_simple        0.05
 %define       V_xml_xsh                 1.8.2
-%define       V_xml_xslt                0.45
+%define       V_xml_xslt                0.47
 %define       V_xml_xupdate_libxml      0.5.0
 
 #   package information
@@ -69,8 +69,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL/Artistic
-Version:      20040207
-Release:      20040207
+Version:      20040216
+Release:      20040216
 
 #   package options
 %option       with_libxml            no
