@@ -235,11 +235,6 @@ DefaultType text/plain
     AddType application/x-httpd-php .php
 </IfModule>
 
-#   PHP3 support
-<IfModule mod_php3.c>
-    AddType application/x-httpd-php3 .php3
-</IfModule>
-
 #   suPHP support
 <IfModule mod_suphp.c>
     suPHP_Engine      on
