@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      1.12
-Release:      20040818
+Release:      20041008
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/tardy/tardy-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       tardy.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, groff
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib
 PreReq:       zlib
