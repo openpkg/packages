@@ -23,24 +23,28 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 2.60
+%define       V_minor 8
+
 #   package information
 Name:         ssmtp
-Summary:      Simple SMTP MTA
-URL:          ftp://metalab.unc.edu/pub/Linux/system/mail/mta/
+Summary:      Simple SMTP Send-Only MTA
+URL:          ftp://ftp.debian.org/debian/pool/main/s/ssmtp/
 Vendor:       Matt Ryan
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      2.48
-Release:      20040207
+Version:      %{V_major}.%{V_minor}
+Release:      20040507
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://metalab.unc.edu/pub/Linux/system/mail/mta/ssmtp-%{version}.tar.gz
+Source0:      ftp://ftp.debian.org/debian/pool/main/s/ssmtp/ssmtp_%{version}.tar.gz
 Source1:      ssmtp.conf
 Source2:      rc.ssmtp
 Source3:      fsl.ssmtp
@@ -71,15 +75,13 @@ Conflicts:    exim, postfix, sendmail
 %track
     prog ssmtp = {
         version   = %{version}
-        url       = ftp://metalab.unc.edu/pub/Linux/system/mail/mta/
-        regex     = ssmtp-(__VER__)\.tar\.gz
+        url       = ftp://ftp.debian.org/debian/pool/main/s/ssmtp/
+        regex     = ssmtp_(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
-    rm -rf RCS
+    %setup -q -n ssmtp-%{V_major}
     %patch -p0
-    rm -f config.cache
 
 %build
     CC="%{l_cc}" \
@@ -134,7 +136,7 @@ Conflicts:    exim, postfix, sendmail
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.ssmtp' \
-        '%config %{l_prefix}/etc/ssmtp/ssmtp.conf'
+        '%config %{l_prefix}/etc/ssmtp/ssmtp.*'
 
 %files -f files
 
