@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
-Version:      2.2.2
-Release:      20020308
+Version:      2.3.6
+Release:      20021022
 
 #   list of sources
 Source0:      http://belnet.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://belnet.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{v
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, X11, sdl, png, zlib
-PreReq:       OpenPKG, openpkg >= 20020206, make, X11, sdl, png, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, X11, sdl >= 1.2.5, png, zlib
+PreReq:       OpenPKG, openpkg >= 20020206, make, X11, sdl >= 1.2.5, png, zlib
 AutoReq:      no
 AutoReqProv:  no
 
