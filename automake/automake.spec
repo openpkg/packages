@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Development
 License:      GPL
-Version:      1.8.3b
-Release:      20040420
+Version:      1.8.4
+Release:      20040425
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/automake/automake-%{version}.tar.gz
