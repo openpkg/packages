@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      PD
 Version:      2.8.3
-Release:      20030604
+Release:      20030611
 
 #   package options
 %option       with_utf8            no
@@ -46,7 +46,7 @@ Source0:      http://www.hwaci.com/sw/sqlite/sqlite-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030114
+BuildPreReq:  OpenPKG, openpkg >= 20030114, make
 PreReq:       OpenPKG, openpkg >= 20030114
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline
