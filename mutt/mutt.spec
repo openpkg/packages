@@ -22,7 +22,7 @@
 ##  SUCH DAMAGE. 
 ##  
 
-%define       V_mutt   1.3.22.1
+%define       V_mutt   1.3.23
 
 #   package information
 Name:         mutt
@@ -34,7 +34,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      2
+Release:      0
 
 #   list of sources
 Source0:      ftp://ftp.mutt.org/pub/mutt/devel/mutt-%{V_mutt}i.tar.gz
