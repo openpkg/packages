@@ -34,7 +34,7 @@ Class:        BASE
 Group:        DNS
 License:      GPL
 Version:      4.6.14
-Release:      20040416
+Release:      20040601
 
 #   list of sources
 Source0:      http://www.linux.it/~md/software/whois_%{version}.tar.gz
@@ -59,6 +59,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;^OPTS=-O2;^OPTS=;' \
+        Makefile
 
 %build
     %{l_shtool} subst -e "s;perl;%{l_prefix}/bin/perl;" Makefile
