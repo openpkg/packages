@@ -78,6 +78,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/libexec/mirror
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/mirror
     %{l_rpmtool} subst 's;-g $(GRP);;' -- makefile
+    %{l_rpmtool} subst 's;install ;%{l_shtool} install ;g' -- makefile
     %{l_make} %{l_mflags} install \
         PLDIR=$RPM_BUILD_ROOT%{l_prefix}/libexec/mirror \
         BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
