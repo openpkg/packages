@@ -2,6 +2,7 @@
 2004
 ====
 
+20041210 fix system start/stop transfer script for FreeBSD 5
 20041125 port RPM to NetBSD 2.0 (pre-release)
 20041119 upgrade to BeeCrypt 4.1.1 (excluded in 2.2.2)
 20041118 upgrade to BeeCrypt 4.1.0 (excluded in 2.2.2)

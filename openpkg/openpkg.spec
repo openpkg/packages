@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20041125
+%define       V_openpkg  20041210
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1512,7 +1512,7 @@ Provides:     OpenPKG
         echo "openpkg:WARNING: (would require root-privileges)" 1>&2
     else
         case "$plid" in
-            FreeBSD/* )
+            FreeBSD/4.* )
                 if [ ! -f /etc/rc.d/${name}.sh ]; then
                     #   make sure /etc/rc.d exists
                     if [ ! -d /etc/rc.d ]; then
@@ -1550,6 +1550,40 @@ Provides:     OpenPKG
                       echo "esac"
                     ) >/etc/rc.d/${name}.sh
                     chmod 755 /etc/rc.d/${name}.sh
+                fi
+                ;;
+            FreeBSD/* )
+                if [ -f /etc/rc.d/${name}.sh ]; then
+                    #   remove old transfer script (for upgrading from FreeBSD 4 only)
+                    rm -f /etc/rc.d/${name}.sh >/dev/null 2>&1
+                fi
+                if [ ! -f /etc/rc.d/openpkg-${name} ]; then
+                    #   install transfer script
+                    rm -f /etc/rc.d/openpkg-${name} >/dev/null 2>&1
+                    ( echo "#!/bin/sh"
+                      echo "##"
+                      echo "##  ${name} -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
+                      echo "##"
+                      echo ""
+                      echo "#   PROVIDE: openpkg-${name}"
+                      echo "#   REQUIRE: LOGIN"
+                      echo ""
+                      echo "name=\"openpkg_${name}\""
+                      echo "start_cmd=\"openpkg_rc_all start\""
+                      echo "stop_cmd=\"openpkg_rc_all stop\""
+                      echo "restart_cmd=\"openpkg_rc_all stop start\""
+                      echo ""
+                      echo "openpkg_rc_all () {"
+                      echo "    if [ -f ${prefix}/etc/rc ]; then"
+                      echo "        ${prefix}/etc/rc all \"\$@\""
+                      echo "    fi"
+                      echo "}"
+                      echo ""
+                      echo "load_rc_config \$name"
+                      echo "run_rc_command \"\$1\""
+                      echo ""
+                    ) >/etc/rc.d/openpkg-${name}
+                    chmod 755 /etc/rc.d/openpkg-${name}
                 fi
                 ;;
             NetBSD/* )
@@ -2093,8 +2127,11 @@ Provides:     OpenPKG
         echo "openpkg:WARNING: (would require root-privileges)" 1>&2
     else
         case "$plid" in
-            FreeBSD/* )
+            FreeBSD/4.* )
                 rm -f /etc/rc.d/${name}.sh >/dev/null 2>&1
+                ;;
+            FreeBSD/* )
+                rm -f /etc/rc.d/openpkg-${name} >/dev/null 2>&1
                 ;;
             NetBSD/* )
                 rm -f /etc/rc.d/${name} >/dev/null 2>&1
