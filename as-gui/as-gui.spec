@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      0.7.6
-Release:      20040818
+Version:      0.7.7
+Release:      20040824
 
 #   package options
 %option       with_mico    yes
@@ -91,7 +91,7 @@ AutoReqProv:  no
 %if "%{with_esoap}" == "yes"
         --with-esoap=%{l_prefix} \
 %endif
-        --with-qtdir=%{l_prefix}
+        --with-qt=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
 %install
