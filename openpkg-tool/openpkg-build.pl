@@ -1108,7 +1108,11 @@ sub chose_source ($$$$$) {
                   $t->{'prefix'} eq $env->{config}->{prefix} &&
                   $cond->($v)
                 )
-            } map { [ $_, @{$vmap->{$_}} ] } @vers;
+            } map {
+                my($v) = $_;
+                my($l) = $vmap->{$_};
+                map { [ $v, $_ ] } @$l;
+            } @vers;
     return unless @recs;
 
     if (defined $select) {
