@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.4.2
-Release:      20040207
+Release:      20041129
 
 #   package options
 %option       with_fsl     yes
@@ -42,6 +42,10 @@ Release:      20040207
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/inetutils/inetutils-%{version}.tar.gz
+Source1:      setenv.h
+Source2:      setenv.c
+Source3:      unsetenv.h
+Source4:      unsetenv.c
 Patch0:       inetutils.patch
 
 #   build information
@@ -73,6 +77,10 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    cp -f %{SOURCE setenv.c} libinetutils/
+    cp -f %{SOURCE setenv.h} libinetutils/
+    cp -f %{SOURCE unsetenv.c} libinetutils/
+    cp -f %{SOURCE unsetenv.h} libinetutils/
 
 %build
     CC="%{l_cc}" \
