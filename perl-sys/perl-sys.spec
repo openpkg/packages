@@ -36,7 +36,7 @@
 %define       V_ipc_run             0.78
 %define       V_ipc_signal          1.00
 %define       V_ipc_filter          0.001
-%define       V_file_tail           0.98
+%define       V_file_tail           0.99.1
 %define       V_freezethaw          0.43
 %define       V_authen_sasl         2.08
 %define       V_weakref             0.01
@@ -59,7 +59,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041129
+Release:      20041202
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
