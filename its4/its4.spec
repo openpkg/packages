@@ -34,10 +34,10 @@ Class:        PLUS
 Group:        Development
 License:      OSS-style
 Version:      1.1.1
-Release:      20040207
+Release:      20040209
 
 #   list of sources
-Source0:      http://www.cigital.com/its4/-NO-DIRECT-URL-/its4-%{version}.tgz
+Source0:      http://www.cigital.com/its4/::/its4-%{version}.tgz
 Patch0:       its4.patch
 
 #   build information
