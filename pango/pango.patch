@@ -63,3 +63,39 @@ Index: pango/Makefile.in
  
  @PLATFORM_WIN32_TRUE@no_undefined = -no-undefined
  
+Index: pango/mini-fribidi/fribidi.c
+--- pango/mini-fribidi/fribidi.c.orig	2004-03-02 01:37:16.000000000 +0100
++++ pango/mini-fribidi/fribidi.c	2004-04-06 09:14:39.000000000 +0200
+@@ -455,7 +455,7 @@
+   while (pp)
+     {
+       fprintf (stderr, "%d:l%d(%s)[%d] ",
+-	       pp->pos, pp->len, fribidi_type_name (pp->type), pp->level);
++	       pp->pos, pp->len, _pango_fribidi_type_name (pp->type), pp->level);
+       pp = pp->next;
+     }
+   fprintf (stderr, "\n");
+Index: pango/mini-fribidi/fribidi_types.c
+--- pango/mini-fribidi/fribidi_types.c.orig	2003-11-20 06:34:45.000000000 +0100
++++ pango/mini-fribidi/fribidi_types.c	2004-04-06 09:15:15.000000000 +0200
+@@ -79,7 +79,7 @@
+ #endif
+ 
+ char *
+-fribidi_type_name (FriBidiCharType c)
++_pango_fribidi_type_name (FriBidiCharType c)
+ {
+ #define _FRIBIDI_CASE(type)	case FRIBIDI_TYPE_##type: return #type
+   switch (c)
+Index: pango/mini-fribidi/fribidi_types.h
+--- pango/mini-fribidi/fribidi_types.h.orig	2003-11-20 06:34:45.000000000 +0100
++++ pango/mini-fribidi/fribidi_types.h	2004-04-06 09:14:58.000000000 +0200
+@@ -31,7 +31,7 @@
+   typedef gint32 FriBidiMaskType;
+   typedef FriBidiMaskType FriBidiCharType;
+ 
+-  gchar *fribidi_type_name (FriBidiCharType c);
++  gchar *_pango_fribidi_type_name (FriBidiCharType c);
+ 
+ /* The following type is used by fribidi_utils */
+   typedef struct
