@@ -238,8 +238,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_musr@;%{l_rusr};g'     \
-        -e 's;@l_mgrp@;%{l_rgrp};g'     \
+        -e 's;@l_rusr@;%{l_rusr};g'     \
+        -e 's;@l_rgrp@;%{l_rgrp};g'     \
         %{SOURCE rc.rt} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
@@ -283,7 +283,8 @@ AutoReqProv:  no
         '%attr(640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/rt/config.pm' \
         '%attr(750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/rt/mason-data' \
         '%attr(750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/rt/mason-session' \
-        '%attr(750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/rt/log'
+        '%attr(750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/rt/log' \
+        '%attr(750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/rt/run'
 
 %files -f files
 
@@ -312,4 +313,5 @@ AutoReqProv:  no
         rm -f -r $RPM_INSTALL_PREFIX/var/rt/mason-data/*
         rm -f $RPM_INSTALL_PREFIX/var/rt/log/*
         rm -f $RPM_INSTALL_PREFIX/var/rt/run/apache.pid
+        rm -f $RPM_INSTALL_PREFIX/var/rt/run/ssl_scache
     fi
