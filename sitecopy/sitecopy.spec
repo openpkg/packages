@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      GPL
 Version:      0.13.1
-Release:      20030616
+Release:      20030617
 
 #   list of sources
 Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz
@@ -59,6 +59,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags libxml2}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lgetopt" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-ssl \
