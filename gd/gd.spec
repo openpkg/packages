@@ -40,8 +40,8 @@ Source0:      ftp://ftp.boutell.com/pub/boutell/gd/gd-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, png, zlib, jpeg
-PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, png, zlib, jpeg
+BuildPreReq:  OpenPKG, openpkg >= 0.9-20011025.0, png, zlib, jpeg, freetype
+PreReq:       OpenPKG, openpkg >= 0.9-20011025.0, png, zlib, jpeg, freetype
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,10 +64,10 @@ AutoReqProv:  no
 %build
     %{l_make} %{l_mflags} \
         COMPILER="%{l_cc}" \
-        CFLAGS="%{l_cflags -O} -DHAVE_LIBPNG -DHAVE_LIBJPEG" \
-        INCLUDEDIRS="-I. -I%{l_prefix}/include" \
+        CFLAGS="%{l_cflags -O} -DHAVE_LIBPNG -DHAVE_LIBJPEG -DHAVE_LIBFREETYPE" \
+        INCLUDEDIRS="-I. -I%{l_prefix}/include/freetype2 -I%{l_prefix}/include" \
         LIBDIRS="-L. -L%{l_prefix}/lib" \
-        LIBS="-lm -lgd -lpng -lz -ljpeg -lm" \
+        LIBS="-lm -lgd -lpng -lz -ljpeg -lfreetype -lm" \
         all
 
 %install
