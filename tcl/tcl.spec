@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20030719
+Release:      20030721
 
 #   package options
 %option       with_x11  no
@@ -102,7 +102,7 @@ AutoReqProv:  no
     #   install Tcl
     ( cd tcl%{V_major}.%{V_minor}.%{V_level}/unix
       %{l_shtool} subst \
-          -e 's;-L[^ ]*;-L%{l_prefix}/lib;g' \
+          -e 's;-L[^ ]*;%{l_ldflags};g' \
           -e "s;\\(TCL_BUILD_STUB_LIB_PATH=\\).*;\\1'%{l_prefix}/lib/libtclstub%{V_major}.%{V_minor}\${TCL_DBGX}.a';" \
           tclConfig.sh
       %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
@@ -129,7 +129,7 @@ AutoReqProv:  no
 %if "%{with_x11}" == "yes"
     ( cd tk%{V_major}.%{V_minor}.%{V_level}/unix
       %{l_shtool} subst \
-          -e 's;-L[^ ]*;-L%{l_prefix}/lib;g' \
+          -e 's;-L[^ ]*;%{l_ldflags};g' \
           -e "s;\\(TK_BUILD_STUB_LIB_PATH=\\).*;\\1'%{l_prefix}/lib/libtkstub%{V_major}.%{V_minor}.a';" \
           tkConfig.sh
       %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
