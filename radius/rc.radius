@@ -60,7 +60,6 @@
     rcService radius enable yes || exit 0
     rcService radius active no && exit 0
     @l_prefix@/sbin/radctl stop
-    rm $radius_pidfile
 
 %restart -u @l_susr@
     rcService radius enable yes || exit 0
