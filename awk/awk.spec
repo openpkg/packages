@@ -48,7 +48,7 @@ AutoReqProv:  no
 
 %description
     Awk is the one true implementation of the AWK programming language
-    from Brian Kernighan as of 13-Dec-2002.
+    from Brian Kernighan.
 
 %prep
     %setup -q -c
