@@ -56,10 +56,11 @@ Index: mono/mini/mini-x86.c
 diff -Nau mono/mini/mini-x86.c.orig mono/mini/mini-x86.c
 --- mono/mini/mini-x86.c.orig	2004-05-27 05:06:43 +0200
 +++ mono/mini/mini-x86.c	2004-06-16 20:17:58 +0200
-@@ -47,6 +47,32 @@
+@@ -47,6 +47,34 @@
  	return "unknown";
  }
  
++#ifndef signbit
 +union IEEEd2bits {
 +    double d;
 +    struct {
@@ -86,6 +87,7 @@ diff -Nau mono/mini/mini-x86.c.orig mono/mini/mini-x86.c
 +    return (u.bits.sign);
 +}
 +
++#endif /* signbit */
  /*
   * mono_arch_get_argument_info:
   * @csig:  a method signature
