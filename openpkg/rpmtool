@@ -54,6 +54,7 @@ if [ ".$1" = ".-h" -o ".$1" = ".--help" ]; then
     echo '  group  [-c] [-d] <groupname> <min-gid> [<username> ...]'
     echo '  signal [-v] [-t] [-n] [-c] [-d <delay>] [-p <pid>] [-m <pattern>] <sig> [<sig> ...]'
     echo '  config [-v] [-s] [-a] [-r] [-b <ext>] [-p <tagprefix>] [-t <tagname>] [-i <tagid>] <file>'
+    echo '  msg    [-b]'
     echo ''
     exit 0
 fi
@@ -151,7 +152,12 @@ case $tool in
         opt_i=""
         gen_tmpfile=yes
         ;;
-
+    msg )
+        str_usage="[-b]"
+        arg_spec="0="
+        opt_spec="b."
+        opt_b=no
+        ;;
     -* )
         echo "$prog_name:Error: unknown option \`$tool'" 2>&1
         echo "$prog_name:Hint:  run \`$0 -h' for usage" 2>&1
@@ -1146,6 +1152,19 @@ EOT
         if [ ".$opt_b" = . ]; then
             rm -f $configfile$ext
         fi
+        ;;
+
+    msg )
+        #   optionally beep before message
+        if [ ".$opt_b" = .yes ]; then
+            echo . | awk '{ printf("%c", 7); }'
+        fi
+        
+        #   display message
+        echo . | awk '{ printf("\r"); }'
+        echo "+-----------------------------------------------------------------------------+"
+        expand -8 | sed -e 's; *$;;' | awk '{ printf("| %-75s |\n", substr($0, 0, 75)); }'
+        echo "+-----------------------------------------------------------------------------+"
         ;;
 esac
 

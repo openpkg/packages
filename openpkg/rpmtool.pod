@@ -165,6 +165,11 @@ This adds (B<-a>) or removes (B<-r>) the user I<username> in the system database
 
 This adds (B<-a>) or removes (B<-r>) the group I<groupname> in the system database.
 
+=item B<msg> [B<-b>]
+
+This displays the contents of F<stdin> as a boxed message. If option
+B<-b> is given it additionally beeps once before displaying the box.
+
 =back
 
 =head1 HISTORY
