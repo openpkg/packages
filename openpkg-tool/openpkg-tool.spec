@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Bootstrapping
 License:      GPL
-Version:      20030115
-Release:      20030115
+Version:      20030116
+Release:      20030116
 
 #   list of sources
 Source0:      openpkg.sh
