@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      Shareware
-Version:      7.1
-Release:      20040207
+Version:      7.2
+Release:      20040316
 
 #   list of sources
-Source0:      http://www.sanface.com/archive/txt2pdf-%{version}.tar.gz
+Source0:      http://www.sanface.com/archive/txt2pdf.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
