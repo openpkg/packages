@@ -1,6 +1,6 @@
 Index: filter.c
 --- filter.c.orig	2003-03-25 17:39:08 +0100
-+++ filter.c	2004-07-17 16:21:59 +0200
++++ filter.c	2004-10-31 13:42:19 +0100
 @@ -158,10 +158,21 @@
  			int     r;
  
@@ -38,7 +38,7 @@ Index: filter.c
  }
 Index: flex.skl
 --- flex.skl.orig	2003-04-01 03:51:38 +0200
-+++ flex.skl	2004-07-17 16:26:35 +0200
++++ flex.skl	2004-10-31 13:42:19 +0100
 @@ -345,19 +345,19 @@
  %#        yyscan_t yyscanner;
  %#
@@ -130,7 +130,7 @@ Index: flex.skl
  
 Index: gen.c
 --- gen.c.orig	2003-03-30 21:58:44 +0200
-+++ gen.c	2004-07-17 16:21:59 +0200
++++ gen.c	2004-10-31 13:42:19 +0100
 @@ -1812,7 +1812,6 @@
  			if (yytext_is_array) {
  				if (!reentrant){
@@ -141,7 +141,7 @@ Index: gen.c
  			}
 Index: main.c
 --- main.c.orig	2003-04-01 03:51:38 +0200
-+++ main.c	2004-07-17 16:21:59 +0200
++++ main.c	2004-10-31 13:44:09 +0100
 @@ -1142,7 +1142,6 @@
  			break;
  
@@ -246,7 +246,7 @@ Index: main.c
              buf_m4_define( &m4defs_buf, "M4_YY_NO_SET_LLOC",0);
  			break;
  
-@@ -1547,7 +1524,6 @@
+@@ -1547,11 +1524,10 @@
  
  	if (reject){
          out_m4_define( "M4_YY_USES_REJECT", NULL);
@@ -254,6 +254,11 @@ Index: main.c
      }
  
  	if (!do_yywrap) {
+-		outn ("\n#define yywrap(n) 1");
++		outn ("\n#define yywrap() 1");
+ 		outn ("#define YY_SKIP_YYWRAP");
+ 	}
+ 
 @@ -1595,7 +1571,6 @@
  			outn ("#else");
  			outn (yy_stdinit);
@@ -264,7 +269,7 @@ Index: main.c
  		else {
 Index: scan.c
 --- scan.c.orig	2003-04-01 18:33:17 +0200
-+++ scan.c	2004-07-17 16:21:59 +0200
++++ scan.c	2004-10-31 13:42:20 +0100
 @@ -1,5 +1,6 @@
 +#line 2 "scan.c"
  
@@ -321,7 +326,7 @@ Index: scan.c
  case YY_STATE_EOF(CODEBLOCK):
 Index: scan.l
 --- scan.l.orig	2003-04-01 03:51:38 +0200
-+++ scan.l	2004-07-17 16:21:59 +0200
++++ scan.l	2004-10-31 13:42:19 +0100
 @@ -350,7 +350,7 @@
  	stack		ACTION_M4_IFDEF( "M4""_YY_STACK_USED", option_sense );
  	stdinit		do_stdinit = option_sense;
@@ -333,7 +338,7 @@ Index: scan.l
  	warn		nowarn = ! option_sense;
 Index: skel.c
 --- skel.c.orig	2003-04-01 18:33:08 +0200
-+++ skel.c	2004-07-17 16:27:02 +0200
++++ skel.c	2004-10-31 13:42:19 +0100
 @@ -404,19 +404,19 @@
    "%#        yyscan_t yyscanner;",
    "%#",
@@ -425,7 +430,7 @@ Index: skel.c
    "",
 Index: tables.c
 --- tables.c.orig	2002-11-27 15:43:24 +0100
-+++ tables.c	2004-07-17 16:21:59 +0200
++++ tables.c	2004-10-31 13:42:19 +0100
 @@ -86,7 +86,7 @@
  	th->th_magic = YYTBL_MAGIC;
  	th->th_hsize = 14 + strlen (version_str) + 1 + strlen (name) + 1;
