@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#FIXME: ms Unreproducible building by hand. Can this be a new gcc limitation?
 #   package information
 Name:         python
 Summary:      The Python Programming Language
