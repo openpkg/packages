@@ -148,31 +148,6 @@ Index: version.c
 
 -----------------------------------------------------------------------------
 
-Fix display handling of multi-line prompts.
-
-Index: lib/readline/display.c
---- lib/readline/display.c.orig	2004-05-28 04:57:51 +0200
-+++ lib/readline/display.c	2004-07-28 20:17:43 +0200
-@@ -351,14 +351,14 @@
-       local_prompt = expand_prompt (p, &prompt_visible_length,
- 				       &prompt_last_invisible,
- 				       (int *)NULL,
--				       (int *)NULL);
-+				       &prompt_physical_chars);
-       c = *t; *t = '\0';
-       /* The portion of the prompt string up to and including the
- 	 final newline is now null-terminated. */
-       local_prompt_prefix = expand_prompt (prompt, &prompt_prefix_length,
- 						   (int *)NULL,
- 						   &prompt_invis_chars_first_line,
--						   &prompt_physical_chars);
-+						   (int *)NULL);
-       *t = c;
-       return (prompt_prefix_length);
-     }
-
------------------------------------------------------------------------------
-
 Fix timezone handling for HPUX
 
 Index: lib/sh/strftime.c
@@ -200,37 +175,3 @@ Index: lib/sh/strftime.c
  			off = -zone.tz_minuteswest;
  #endif /* !HAVE_TZNAME */
 
------------------------------------------------------------------------------
-
-Fix segfault when accessing an unset array.
-http://lists.gnu.org/archive/html/bug-bash/2004-08/msg00026.html
-
-Index: arrayfunc.c
---- arrayfunc.c.orig	2003-12-19 06:03:09 +0100
-+++ arrayfunc.c	2004-08-11 15:17:03 +0200
-@@ -611,7 +611,7 @@
-   var = find_variable (t);
- 
-   free (t);
--  return var;
-+  return (var == 0 || invisible_p (var)) ? (SHELL_VAR *)0 : var;
- }
- 
- /* Return a string containing the elements in the array and subscript
-
------------------------------------------------------------------------------
-
-Fix nested brace vs. variable expansion.
-http://lists.gnu.org/archive/html/bug-bash/2004-08/msg00056.html
-
-Index: braces.c
---- braces.c.orig	2003-12-04 17:09:52 +0100
-+++ braces.c	2004-08-11 15:18:14 +0200
-@@ -402,6 +402,7 @@
- 	{
- 	  pass_next = 1;
- 	  i++;
-+	  level++;
- 	  continue;
- 	}
- #endif
