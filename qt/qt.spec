@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
-Version:      3.2.2
-Release:      20031107
+Version:      3.2.3
+Release:      20031115
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
