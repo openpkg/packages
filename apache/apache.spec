@@ -945,11 +945,20 @@ AutoReqProv:  no
     fi
 %endif
 
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} apache status 2>/dev/null`
+    [ ".$apache_active" = .yes ] && %{l_rc} apache restart
+    exit 0
+
 %preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} apache stop 2>/dev/null
+    rm -rf $RPM_INSTALL_PREFIX/var/apache/log/ >/dev/null 2>&1 || true
 %if "%{with_mod_auth_pam}" == "yes"
     #   remove PAM configuration entry
-    if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=apache
-    fi
+    $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=apache
 %endif
+    exit 0
 
