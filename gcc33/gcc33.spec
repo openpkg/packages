@@ -26,7 +26,7 @@
 #   package version
 %define       V_full         3.3.4
 %define       V_comp         33
-%define       V_ssp          3.3.2-2
+%define       V_ssp          3.3.2-3
 
 #   package information
 Name:         gcc33
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20040608
+Release:      20040909
 
 #   package options
 %option       with_cxx       yes
@@ -211,7 +211,7 @@ Provides:     gcc = %{version}-%{release}
 
     #   perform the standard installation procedure
     ( cd obj
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+      %{l_make} %{l_mflags} install INSTALL="%{l_shtool} install -c" DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
 
     #   cleanup installation tree
