@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        DNS
 License:      MIT-style
-Version:      2.1a2
-Release:      20020206
+Version:      2.1a3
+Release:      20020301
 
 #   list of sources
 Source0:      ftp://ftp.ee.lbl.gov/nslint-%{version}.tar.gz
