@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
-Version:      0.26rc2
-Release:      20020907
+Version:      0.26rc3
+Release:      20020922
 
 #   list of sources
 Source0:      http://telia.dl.sourceforge.net/sourceforge/portfwd/portfwd-%{version}.tar.gz
@@ -59,8 +59,9 @@ AutoReqProv:  no
     %setup -q
     rm -f config/install-sh
     rm -f config/missing
-    touch config/install-sh
-    touch config/missing
+    echo "#!/bin/sh" >config/install-sh
+    echo "#!/bin/sh" >config/missing
+    chmod a+x config/missing config/install-sh
 
 %build
     CC="%{l_cc}" \
