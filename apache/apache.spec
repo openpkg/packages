@@ -48,7 +48,7 @@
 %define       V_mod_perl           1.26
 %define       V_mod_php            4.0.6
 %define       V_mod_dav            1.0.2-1.3.6
-%define       V_mod_layout         3.0.1
+%define       V_mod_layout         3.0.3
 %define       V_mod_macro          1.1.1
 %define       V_mod_auth_pam       1.0a
 %define       V_mod_gzip           1.3.19.1a
