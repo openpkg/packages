@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      1.1
-Release:      20030728
+Release:      20030904
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
@@ -97,7 +97,7 @@ AutoReqProv:  no
         -e "s;%{l_prefix}/etc;$RPM_BUILD_ROOT%{l_prefix}/etc;g" \
         -e "s;%{l_prefix}/var;$RPM_BUILD_ROOT%{l_prefix}/var;g" \
         `find . -name Makefile -print`
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT raddbdir=%{l_prefix}/etc/radius/raddb/"
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.radius} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
@@ -110,4 +110,26 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%pre
+    #   before upgrade, save status and stop service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} radius status 2>/dev/null | tee %{l_tmpfile}`
+    %{l_rc} radius stop 2>/dev/null
+    exit 0
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restore status
+        eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
+        [ ".$radius_active" = .yes ] && %{l_rc} radius start
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} radius stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/radius/log/radius.* >/dev/null 2>&1 || true
+    exit 0
 
