@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.1.1
-Release:      20030117
+Release:      20030218
 
 #   package options
 %option       with_xft    no
@@ -125,6 +125,12 @@ AutoReqProv:  no
     #   copy mkspecs directory for later portable use of qmake
     cp -rp mkspecs $RPM_BUILD_ROOT%{l_prefix}/share/qt/
 
+    #   correct man suffix
+    for man in doc/man/man3/*.3qt; do
+        %{l_shtool} subst -e 's;\.3qt;.3;' $man
+        mv $man `echo $man | sed -e 's;\.3qt$;.3;'`
+    done
+
     %{l_shtool} install -c -m 644 \
         include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/qt/
     %{l_shtool} install -c -m 644 \
@@ -137,20 +143,12 @@ AutoReqProv:  no
         tools/linguist/phrasebooks/*.qph $RPM_BUILD_ROOT%{l_prefix}/share/qt/phrasebooks/
     %{l_shtool} install -c -m 644 \
         tools/designer/designer/images/* $RPM_BUILD_ROOT%{l_prefix}/share/qt/images/
-
-    ( cd lib && tar cf - * ) |\
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib && tar xf - )
-    ( cd doc/man/man3
-      for man in *.3qt; do
-          %{l_shtool} subst -e 's;\.3qt;.3;' $man
-          mv $man `echo $man | sed -e 's;\.3qt$;.3;'`
-      done
-      %{l_shtool} install -c -m 644 \
-          *.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
-      cd ../man1
-      %{l_shtool} install -c -m 644 \
-          *.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    )
+    %{l_shtool} install -c -m 644 \
+        lib/*.a lib/*.prl $RPM_BUILD_ROOT%{l_prefix}/lib
+    %{l_shtool} install -c -m 644 \
+        doc/man/man3/*.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
+    %{l_shtool} install -c -m 644 \
+        doc/man/man1/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
