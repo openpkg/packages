@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Meta
 License:      PD
-Version:      20030902
-Release:      20030902
+Version:      20040116
+Release:      20040116
 
 #   list of sources
 Source0:      rc.x11
@@ -76,7 +76,7 @@ Provides:     X11
         /usr/local/[xX]ree86/bin \
         /usr/athena/bin \
     ; do
-        if [ -f "$bindir/xmkmf" ]; then
+        if [ -f "$bindir/xmkmf" -o -f "$bindir/xset" ]; then
             x11_bindir="$bindir"
             break
         fi
