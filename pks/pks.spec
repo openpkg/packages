@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      0.9.6
-Release:      20030708
+Release:      20030709
 
 #   package options
 %option       with_fsl  yes
@@ -166,19 +166,19 @@ AutoReqProv:  no
             %{l_prefix}/var/pks/db add %{l_prefix}/etc/openpkg/openpkg.pgp" >/dev/null 2>&1
 
         #   activate in MTA configuration
-        mta_aliases_file=`%{l_prefix}/etc/rc --query mta_aliases_file`
-        mta_aliases_update=`%{l_prefix}/etc/rc --query mta_aliases_update`
-        if [ ".$mta_aliases_file" != . ]; then
+        aliases_file=`%{l_prefix}/etc/rc --query MTA_aliases_file`
+        aliases_update=`%{l_prefix}/etc/rc --query MTA_aliases_update`
+        if [ ".$aliases_file" != . ]; then
             ( echo "pks:             pks-request"
               echo "pks-request:     \"|%{l_prefix}/bin/pks-mail %{l_prefix}/etc/pks/pksd.conf\""
               echo "pks-daemon:      MAILER-DAEMON"
               echo "pks-admin:       postmaster"
               echo "pgp-public-keys: pks-request"
               echo "pgp:             pks-request"
-            ) | %{l_rpmtool} config -a -i "%{l_prefix}:pks" $mta_aliases_file
+            ) | %{l_rpmtool} config -a -i "%{l_prefix}:pks" $aliases_file
         fi
-        if [ ".$mta_aliases_update" != . ]; then
-            eval $mta_aliases_update
+        if [ ".$aliases_update" != . ]; then
+            eval $aliases_update
         fi
     fi
 
@@ -188,13 +188,13 @@ AutoReqProv:  no
         %{l_prefix}/etc/rc pks stop >/dev/null 2>&1 || true
 
         #   deactivate in MTA configuration
-        mta_aliases_file=`%{l_prefix}/etc/rc --query mta_aliases_file`
-        mta_aliases_update=`%{l_prefix}/etc/rc --query mta_aliases_update`
-        if [ ".$mta_aliases_file" != . ]; then
-            %{l_rpmtool} config -r -i "%{l_prefix}:pks" $mta_aliases_file
+        aliases_file=`%{l_prefix}/etc/rc --query MTA_aliases_file`
+        aliases_update=`%{l_prefix}/etc/rc --query MTA_aliases_update`
+        if [ ".$aliases_file" != . ]; then
+            %{l_rpmtool} config -r -i "%{l_prefix}:pks" $aliases_file
         fi
-        if [ ".$mta_aliases_update" != . ]; then
-            eval $mta_aliases_update
+        if [ ".$aliases_update" != . ]; then
+            eval $aliases_update
         fi
 
         #   remove generated files

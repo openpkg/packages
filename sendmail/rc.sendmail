@@ -24,9 +24,9 @@
 ##
 
 %config
-    mta_name="sendmail"
-    mta_aliases_file="@l_prefix@/etc/sendmail/t.aliases"
-    mta_aliases_update="cd @l_prefix@/etc/sendmail && make t.aliases.db"
+    MTA_name="sendmail"
+    MTA_aliases_file="@l_prefix@/etc/sendmail/t.aliases"
+    MTA_aliases_update="cd @l_prefix@/etc/sendmail && make t.aliases.db"
     sendmail_enable="yes"
     sendmail_flags_in="-bd"
     sendmail_flags_out="-q60s"

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      1.6.2.3
-Release:      20030707
+Release:      20030709
 
 #   list of sources
 Source0:      ossp-jitterbug-%{version}.tar.gz
@@ -113,8 +113,8 @@ AutoReqProv:  no
 %post
     if [ ".$1" = .1 ]; then
         #   add hook into MTA configuration
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query mta_aliases_file`
-        update_command=`$RPM_INSTALL_PREFIX/etc/rc --query mta_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
+        update_command=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             ( echo "bugdb: \"|$RPM_INSTALL_PREFIX/bin/jitterbug-mail bugdb-guest\""
               echo "owner-bugdb: postmaster"
@@ -141,8 +141,8 @@ AutoReqProv:  no
 %postun
     if [ ".$1" = .0 ]; then
         #   remove hook from MTA configuration
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query mta_aliases_file`
-        update_command=`$RPM_INSTALL_PREFIX/etc/rc --query mta_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
+        update_command=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                 -r -i "$RPM_INSTALL_PREFIX:jitterbug" $aliases_file

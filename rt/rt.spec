@@ -372,15 +372,15 @@ AutoReqProv:  no
 %post
     if [ $1 -eq 1 ]; then
         #   activate in MTA configuration
-        mta_aliases_file=`%{l_prefix}/etc/rc --query mta_aliases_file`
-        mta_aliases_update=`%{l_prefix}/etc/rc --query mta_aliases_update`
-        if [ ".$mta_aliases_file" != . ]; then
+        aliases_file=`%{l_prefix}/etc/rc --query MTA_aliases_file`
+        aliases_update=`%{l_prefix}/etc/rc --query MTA_aliases_update`
+        if [ ".$aliases_file" != . ]; then
             ( echo "rt:         \"|%{l_prefix}/bin/rt-mailgate --action correspond --queue general --url http://127.0.0.1:8380/\""
               echo "rt-comment: \"|%{l_prefix}/bin/rt-mailgate --action comment    --queue general --url http://127.0.0.1:8380/\""
-            ) | %{l_rpmtool} config -a -i "%{l_prefix}:rt" $mta_aliases_file
+            ) | %{l_rpmtool} config -a -i "%{l_prefix}:rt" $aliases_file
         fi
-        if [ ".$mta_aliases_update" != . ]; then
-            eval $mta_aliases_update
+        if [ ".$aliases_update" != . ]; then
+            eval $aliases_update
         fi
 
         #   display final hint after initial installation
@@ -405,13 +405,13 @@ AutoReqProv:  no
         $RPM_INSTALL_PREFIX/etc/rc rt stop
 
         #   deactivate in MTA configuration
-        mta_aliases_file=`%{l_prefix}/etc/rc --query mta_aliases_file`
-        mta_aliases_update=`%{l_prefix}/etc/rc --query mta_aliases_update`
-        if [ ".$mta_aliases_file" != . ]; then
-            %{l_rpmtool} config -r -i "%{l_prefix}:rt" $mta_aliases_file
+        aliases_file=`%{l_prefix}/etc/rc --query MTA_aliases_file`
+        aliases_update=`%{l_prefix}/etc/rc --query MTA_aliases_update`
+        if [ ".$aliases_file" != . ]; then
+            %{l_rpmtool} config -r -i "%{l_prefix}:rt" $aliases_file
         fi
-        if [ ".$mta_aliases_update" != . ]; then
-            eval $mta_aliases_update
+        if [ ".$aliases_update" != . ]; then
+            eval $aliases_update
         fi
 
         #   remove generated files
