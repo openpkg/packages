@@ -38,10 +38,11 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      %{V_mkisofs}
-Release:      20040207
+Release:      20040208
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{V_cdrtools}.tar.gz
+Patch0:       mkisofs.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,6 +67,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n cdrtools-%{V_cdrtools}
+    %patch -p0
 
 %build
     case "%{l_platform -t}" in
