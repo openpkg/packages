@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      2.1.2
-Release:      20040207
+Release:      20040211
 
 #   list of sources
 Source0:      http://spruce.sourceforge.net/gmime/sources/gmime-%{version}.tar.gz
@@ -74,6 +74,7 @@ AutoReqProv:  no
         --datadir=%{l_prefix}/share/gmime \
         --with-glib-prefix=%{l_prefix} \
         --with-libiconv-prefix=%{l_prefix} \
+        --disable-gtk-doc \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
