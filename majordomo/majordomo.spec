@@ -33,11 +33,12 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
-Release:      20021211
+Release:      20021219
 
 #   list of sources
 Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{version}.tar.gz
 Source1:      users.config
+Patch0:       majordomo.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
