@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Development
 License:      GPL
 Version:      1.6.3
-Release:      20020729
+Release:      20020816
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/automake/automake-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gnu.org/gnu/automake/automake-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, autoconf
+PreReq:       OpenPKG, openpkg >= 20020206, perl, autoconf
 AutoReq:      no
 AutoReqProv:  no
 
