@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      5.3
-Release:      20040209
+Version:      5.4
+Release:      20041221
 
 #   list of sources
 Source0:      ftp://anarres.cs.berkeley.edu/pub/ucblogo/ucblogo-%{version}.tar.gz
@@ -79,6 +79,11 @@ AutoReqProv:  no
         --with-x
 
     %{l_shtool} subst -e "s;^LIBLOC.*=.*$;LIBLOC=%{l_prefix}/lib/;" makefile
+    %{l_shtool} subst \
+        -e "/texi2html/s;-expand tex;;" \
+        -e "/texi2html/s;-split chapter;-split_chapter;" \
+        docs/makefile
+    mkdir -p docs/html
     %{l_make} %{l_mflags} logo
 
 %install
