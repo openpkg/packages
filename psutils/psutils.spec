@@ -79,6 +79,7 @@ AutoReqProv:  no
         SCRIPTDIR="$RPM_BUILD_ROOT%{l_prefix}/bin" \
         INCLUDEDIR="$RPM_BUILD_ROOT%{l_prefix}/share/psutils" \
         install
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

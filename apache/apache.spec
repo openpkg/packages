@@ -490,6 +490,9 @@ AutoReqProv:  no
         -e 's;@l_fsusr@;%{l_fsusr};g' -e 's;@l_fsgrp@;%{l_fsgrp};g'  \
         %{SOURCE rc.apache} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*  2> /dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* 2> /dev/null || true
+
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%attr(4755,root,%{l_fsgrp}) %{l_prefix}/sbin/suexec' \
