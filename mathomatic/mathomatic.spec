@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Algorithm
 License:      Open Source
-Version:      11.7
-Release:      20050127
+Version:      12.0
+Release:      20050207
 
 #   list of sources
 Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tgz
