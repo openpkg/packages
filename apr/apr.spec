@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      Apache
-Version:      1.1.0
-Release:      20050127
+Version:      1.1.1
+Release:      20050317
 
 #   list of sources
 Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
