@@ -39,11 +39,11 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20040203
+Release:      20040709
 
 #   list of sources
-Source0:      http://java.sun.com/j2se/::/j2sdkee-%{V_sunjava}-solsparc.sh
-Source1:      http://java.sun.com/j2se/::/j2sdkee-%{V_sunjava}-linux.tar.gz
+Source0:      http://java.sun.com/j2ee/::/j2sdkee-%{V_sunjava}-solsparc.sh
+Source1:      http://java.sun.com/j2ee/::/j2sdkee-%{V_sunjava}-linux.tar.gz
 Source2:      rc.j2ee
 %NoSource     0
 %NoSource     1
@@ -70,6 +70,15 @@ AutoReqProv:  no
     platform and technologies. It can be used as a J2EE development
     enviroment for applications prior to their deployment and
     distribution.
+
+%track
+    prog j2ee = {
+        disabled
+        comment   = "ms: no tracking possible"
+        version   = 1_3_1
+        url       = http://java.sun.com/j2ee/
+        regex     = j2sdkee-(__VER__)-solsparc.sh
+    }
 
 %prep
     %setup -q -T -c
