@@ -2,6 +2,8 @@
 2004
 ====
 
+20040421 POSIX compliance: replace "head -1" with "sed -e 'q'" and "tail -1" with "sed -n -e '$p'"
+
 20040418 **** RELEASE AS PART OF OPENPKG 2.0.2 ***
 20040418 port RPM to Tru64 5.1 (again) (excluded in 2.0.2)
 20040418 remove left-over object files from RPM distribution tarball before building

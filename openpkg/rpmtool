@@ -439,7 +439,7 @@ case $tool in
     cflags )
         tool="$1"
         isgcc=no
-        if [ ".`$tool --version 2>/dev/null | egrep '(2.[7-9]|3.[0-3])'`" != . ]; then
+        if [ ".`$tool --version 2>/dev/null | egrep '(2.[7-9]|3.[0-5])'`" != . ]; then
             isgcc=yes
         fi
         cflags=''

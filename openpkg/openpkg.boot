@@ -129,7 +129,7 @@ fi
 
 name="openpkg"
 spec="$name.spec"
-version=`grep V_openpkg $spec | head -1 | awk '{ printf("%s", $3); }'`
+version=`grep V_openpkg $spec | sed -e 'q' | awk '{ printf("%s", $3); }'`
 release="$version"
 
 ##
@@ -216,7 +216,7 @@ fi
 ##  determine distribution directory
 ##
 
-V_rpm=`grep V_rpm $spec | head -1 | awk '{ printf("%s", $3); }'`
+V_rpm=`grep V_rpm $spec | sed -e 'q' | awk '{ printf("%s", $3); }'`
 if [ -f "../../dst/openpkg/rpm-${V_rpm}.tar.gz" ]; then
     distdir="`cd ../../dst/openpkg; pwd`" # developer only
 else
@@ -454,7 +454,7 @@ echo "%l_prefix $prefix" >>$tmpdir/rpm.3
 
 #   use an own $HOME/.popt in order to make sure the "rpm"
 #   tool is able to execute its sub-tools "rpm<x>".
-V_rpm=`grep V_rpm $spec | head -1 | awk '{ printf("%s", $3); }'`
+V_rpm=`grep V_rpm $spec | sed -e 'q' | awk '{ printf("%s", $3); }'`
 sed <$RPM_BUILD_ROOT$prefix/lib/openpkg/rpmpopt >$tmpdir/.popt \
     -e "s;^\\(rpm.*exec.*\\)\\(rpm[bdieukvq]*\\);\\1$RPM_BUILD_ROOT$prefix/lib/openpkg/\\2;"
 

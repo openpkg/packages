@@ -77,7 +77,7 @@ for pkg in openpkg make binutils gcc perl openpkg-tools; do
                 -e "s;^X${pkg}-\\([0-9][^-]*\\)-\\([^-][^-]*\\)\\.src\\.rpm.*;\\2:\\1;" \
                 -e "s;^X${pkg}-\\([0-9][^-]*\\)-\\([^-][^-]*\\)\\.src\\.sh.*;\\2:\\1;" \
                 -e "s;^X.*;;" |\
-            sort -r | head -1 |\
+            sort -r | sed -e 'q' |\
             sed -e "s;^\\([^:]*\\):\\(.*\\);${pkg}-\\2-\\1;"`
         if [ ".$pkg_name" != . ]; then
             pkg_srpm="$url/$pkg_name.src.rpm"

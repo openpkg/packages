@@ -307,7 +307,7 @@ for cmd in $cmds; do
 
         #   parse global script options
         #   (currently unused in OpenPKG)
-        #shebangline=`head -1 $rcdir/rc.$s_name | grep "^#!rc"`
+        #shebangline=`sed -e 'q' $rcdir/rc.$s_name | grep "^#!rc"`
         #if [ ".$shebangline" != . ]; then
         #    shebangopts=`echo "$shebangline" | sed -e "s;^#!rc *;;"`
         #    set -- $shebangopts;

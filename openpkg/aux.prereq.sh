@@ -84,7 +84,7 @@ fi
 fs_free=""
 case "$platform_tech" in
     *-freebsd* | *-linux* | *-sunos* )
-       fs_free=`cd $fs_path && /bin/df -k . | tail -1  | awk '{ print $4; }'`
+       fs_free=`cd $fs_path && /bin/df -k . | sed -n -e '$p' | awk '{ print $4; }'`
        ;;
 esac
 if [ ".$fs_free" != . ]; then
