@@ -32,11 +32,11 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
-Version:      2.2
-Release:      20020206
+Version:      2.2.1
+Release:      20020411
 
 #   list of sources
-Source0:      http://download.sourceforge.net/python/Python-%{version}.tgz
+Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
