@@ -36,11 +36,11 @@ Distribution: OpenPKG [EXP]
 Group:        Development
 License:      GPL
 Version:      %{V_major}
-Release:      20020206
+Release:      20020529
 
 #   list of sources
 Source0:      http://belnet.dl.sourceforge.net/sourceforge/strace/strace_%{V_major}-%{V_minor}.tar.gz
-Patch0:       strace-%{V_major}.patch
+Patch0:       strace.patch
 
 #   build information
 Prefix:       %{l_prefix}

@@ -1,0 +1,88 @@
+--- src/updown.c.orig	Thu Jul  9 14:49:47 1998
++++ src/updown.c	Sun Dec 13 18:34:51 1998
+@@ -230,7 +230,7 @@
+   do_log(cmdline);   /* jl 22.06.97 */
+ 
+   if (P_PFULL(g) == 'N') {
+-    win = wopen(10, 7, 70, 13, BSINGLE, stdattr, mfcolor, mbcolor, 1, 0, 1);
++    win = wopen(5, 5, 74, 11, BSINGLE, stdattr, mfcolor, mbcolor, 1, 0, 1);
+     snprintf(title, sizeof(title), _("%.30s %s - Press CTRL-C to quit"), P_PNAME(g),
+ 	    what == 'U' ? _("upload") : _("download"));
+     wtitle(win, TMID, title);
+--- src/window.c.orig	Tue Aug 11 03:10:29 1998
++++ src/window.c	Tue Aug 11 03:07:12 1998
+@@ -104,7 +104,7 @@
+ 
+ int useattr = 1;
+ int dirflush = 1;
+-extern int LINES, COLS;
++int LINES, COLS;
+ int usecolor = 0;
+ WIN *stdwin;
+ char *_tptr = CNULL;
+--- src/windiv.c.orig	Mon Mar  2 14:28:51 1998
++++ src/windiv.c	Tue Aug 11 02:48:32 1998
+@@ -12,6 +12,7 @@
+  *
+  * hgk+jl 02.98 File selection window
+  */
++#include <sys/types.h>
+ #include <dirent.h>
+ #include <sys/stat.h>
+ #include "port.h"
+@@ -244,8 +245,14 @@
+ 
+       /* get regular files */
+       dirlist[nCnt].d_ino    = dirent->d_ino;
+-      dirlist[nCnt].d_off    = dirent->d_off;
+       dirlist[nCnt].d_reclen = dirent->d_reclen;
++#if (defined(BSD) && (BSD >= 199306))
++      dirlist[nCnt].d_type   = dirent->d_type;
++      dirlist[nCnt].d_namlen = dirent->d_namlen;
++#else
++      dirlist[nCnt].d_off    = dirent->d_off;
++#endif
++
+       strcpy(dirlist[nCnt].d_name, dirent->d_name );
+       nMaxWidth = max(nMaxWidth, strlen(dirent->d_name));
+       nCnt++;
+--- src/ascii-xfr.c.orig	Sun Mar  8 08:10:26 1998
++++ src/ascii-xfr.c	Sun Dec 13 21:55:16 1998
+@@ -14,6 +14,10 @@
+ #include <string.h>
+ #include <time.h>
+ #include <fcntl.h>
++#if (defined(__unix__) || defined(unix)) && !defined(USG)
++#include <sys/param.h>		/* get BSD definition if present */
++#endif
++
+ 
+ /*
+  *	Externals.
+--- src/sysdep1.c.orig	Wed Mar 15 08:45:03 2000
++++ src/sysdep1.c	Fri Nov 10 09:26:24 2000
+@@ -69 +69 @@
+-#if defined(TIOCM_RTS) && defined(TIOCMODG)
++#if defined(TIOCM_RTS) && defined(TIOCMGET)
+@@ -72 +72 @@
+-  ioctl(fd, TIOCMODG, &mcs);
++  ioctl(fd, TIOCMGET, &mcs);
+@@ -74 +74 @@
+-  ioctl(fd, TIOCMODS, &mcs);
++  ioctl(fd, TIOCMSET, &mcs);
+@@ -180 +180 @@
+-#ifdef TIOCMODG
++#ifdef TIOCMGET
+@@ -183 +183 @@
+-  ioctl(fd, TIOCMODG, &mcs);
++  ioctl(fd, TIOCMGET, &mcs);
+@@ -221,2 +221,2 @@
+-#ifdef TIOCMODG
+-  ioctl(fd, TIOCMODG, &m_word);
++#ifdef TIOCMGET
++  ioctl(fd, TIOCMGET, &m_word);
+@@ -243,2 +243,2 @@
+-#ifdef TIOCMODS
+-  ioctl(fd, TIOCMODS, &m_word);
++#ifdef TIOCMSET
++  ioctl(fd, TIOCMSET, &m_word);

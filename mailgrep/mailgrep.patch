@@ -1,0 +1,14 @@
+--- src/date.c.orig	Tue Aug  1 15:15:54 2000
++++ src/date.c	Mon Feb 19 12:20:57 2001
+@@ -193,9 +193,9 @@
+ 	    return 0;
+     if (offset) {
+ 	if (abs (offset) > 15)
+-	    result -= timezone + (offset / 100) * 60 * 60 + (offset % 100) * 60;
++	    result -= /* timezone + */ (offset / 100) * 60 * 60 + (offset % 100) * 60;
+ 	else
+-	    result -= timezone + offset * 60 * 60;
++	    result -= /* timezone + */ offset * 60 * 60;
+     }
+     chomp (r);
+     if (result_str)

@@ -33,11 +33,11 @@ Distribution: OpenPKG [EXP]
 Group:        System
 License:      GPL
 Version:      0.3.2
-Release:      20020206
+Release:      20020529
 
 #   list of sources
 Source0:      http://www.joat.ca/limo-%{version}.tar.gz
-Patch0:       limo-%{version}.patch
+Patch0:       limo.patch
 
 #   build information
 Prefix:       %{l_prefix}

@@ -33,13 +33,13 @@ Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
 Version:      6.0.7
-Release:      20020206
+Release:      20020529
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
 Source1:      amd.conf
 Source2:      rc.amd
-Patch0:       am-utils-%{version}.patch
+Patch0:       amd.patch
 
 #   build information
 Prefix:       %{l_prefix}

@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20020527
-%define       R_openpkg 20020527
+%define       V_openpkg 20020529
+%define       R_openpkg 20020529
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -70,10 +70,10 @@ Release:      %{R_openpkg}
 Source0:      README
 Source1:      openpkg.boot
 Source2:      ftp://ftp.rpm.org/pub/rpm/dist/rpm-%{V_rpm}.x/rpm-%{V_rpm}.tar.gz
-Source3:      rpm-%{V_rpm}.patch.bugfix
-Source4:      rpm-%{V_rpm}.patch.feature
-Source5:      rpm-%{V_rpm}.patch.porting
-Source6:      rpm-%{V_rpm}.patch.regen
+Source3:      rpm.patch.bugfix
+Source4:      rpm.patch.feature
+Source5:      rpm.patch.porting
+Source6:      rpm.patch.regen
 Source7:      http://www.sleepycat.com/update/%{V_db}/db-%{V_db}.tar.gz
 Source8:      ftp://sources.redhat.com/pub/bzip2/v102/bzip2-%{V_bzip2}.tar.gz
 Source9:      ftp://ftp.info-zip.org/pub/infozip/zlib/zlib-%{V_zlib}.tar.gz
@@ -106,7 +106,7 @@ Source35:     ftp://ftp.gnu.org/gnu/bash/bash-%{V_bash}.tar.gz
 Source36:     dot.bashrc
 Source37:     dot.bash_login
 Source38:     dot.lsyncrc
-Source39:     db-%{V_db}.patch
+Source39:     db.patch
 Source40:     rc.conf
 Source41:     aux.prereq.sh
 Source42:     aux.usrgrp.sh
@@ -307,16 +307,16 @@ Provides:     OpenPKG
   
     #   apply OpenPKG patches to RPM distribution tree
     ( cd rpm-%{V_rpm}
-      ${l_patch} -p0 <`SOURCE rpm-%{V_rpm}.patch.bugfix`
-      ${l_patch} -p0 <`SOURCE rpm-%{V_rpm}.patch.feature`
-      ${l_patch} -p0 <`SOURCE rpm-%{V_rpm}.patch.porting`
-      ${l_patch} -p0 <`SOURCE rpm-%{V_rpm}.patch.regen`
+      ${l_patch} -p0 <`SOURCE rpm.patch.bugfix`
+      ${l_patch} -p0 <`SOURCE rpm.patch.feature`
+      ${l_patch} -p0 <`SOURCE rpm.patch.porting`
+      ${l_patch} -p0 <`SOURCE rpm.patch.regen`
       touch aclocal.m4 configure
     )
 
     #   apply OpenPKG patches to DB distribution tree
     ( cd db-%{V_db}
-      ${l_patch} -p0 <`SOURCE db-%{V_db}.patch`
+      ${l_patch} -p0 <`SOURCE db.patch`
     )
 
     #   apply OpenPKG patches to cURL distribution tree

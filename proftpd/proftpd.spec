@@ -38,7 +38,7 @@ Distribution: OpenPKG [REL]
 Group:        FTP
 License:      GPL
 Version:      1.2.4
-Release:      20020312
+Release:      20020529
 
 #   list of sources
 Source0:      ftp://ftp.proftpd.net/distrib/source/proftpd-%{version}.tar.bz2
@@ -46,7 +46,7 @@ Source1:      proftpd.conf
 Source2:      proftpd.msg.goaway
 Source3:      proftpd.msg.login
 Source4:      rc.proftpd
-Patch0:       proftpd-%{version}.patch
+Patch0:       proftpd.patch
 
 #   build information
 Prefix:       %{l_prefix}

@@ -33,14 +33,14 @@ Distribution: OpenPKG [REL]
 Group:        Communication
 License:      GPL
 Version:      1.06.1
-Release:      20020206
+Release:      20020529
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
 Source1:      uucpd.tar.gz
 Source2:      etc.tar
 Source3:      rc.uucp
-Patch0:       uucp-%{version}.patch
+Patch0:       uucp.patch
 
 #   build information
 Prefix:       %{l_prefix}

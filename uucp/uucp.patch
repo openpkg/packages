@@ -10,7 +10,11 @@
 + *        require 8 characters, not 9)
 + *
   */
- /* $Log: uurate.c,v $
+ /* $Log: uucp.patch,v $
+ /* Revision 1.1  2002/05/29 19:56:16  rse
+ /* Finally rename all foo-X.Y.patch files to foo.patch in order
+ /* to allow us to preserve history in CVS for patch files.
+ /*
   * Revision 1.15  1994/04/07  21:47:11  kdburg
 @@ -302,6 +307,7 @@
    int sent, called = IN;

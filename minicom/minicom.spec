@@ -32,11 +32,11 @@ Distribution: OpenPKG [EXP]
 Group:        Communication
 License:      BSD
 Version:      1.83.1
-Release:      20020206
+Release:      20020529
 
 #   list of sources
 Source0:      http://www.clinet.fi/~walker/minicom-%{version}.src.tar.gz
-Patch0:       minicom-%{version}.patch
+Patch0:       minicom.patch
 
 #   build information
 Prefix:       %{l_prefix}

@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE. 
 ##  
 
+%define       V_here  3.6
+%define       V_minus 3-6
+%define       V_under 3_6
+
 #   package information
 Name:         gated
 Summary:      Routing Daemon
@@ -32,16 +36,16 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Net
 License:      GPL
-Version:      3.6
-Release:      20020206
+Version:      %{V_here}
+Release:      20020529
 
 #   list of sources
-Source0:      gated-3-6.tar.gz
+Source0:      gated-%{V_minus}.tar.gz
 Source1:      gated.8
 Source2:      gdc.8
 Source3:      rc.gated
 Source4:      gated.conf
-Patch0:       gated-3-6.patch
+Patch0:       gated.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,7 +62,7 @@ AutoReqProv:  no
     IGMP, etc.
 
 %prep
-    %setup -q -n gated-public-3_6
+    %setup -q -n gated-public-%{V_under}
     %patch -p0
 
 %build
