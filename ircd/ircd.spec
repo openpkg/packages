@@ -33,14 +33,14 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      BSD
-Version:      2.11.0
-Release:      20041104
+Version:      2.11.0b20
+Release:      20041207
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.irc.org/irc/server/irc%{version}.tgz
+Source0:      ftp://ftp.irc.org/irc/server/BETA/irc%{version}.tgz
 Source1:      rc.ircd
 Source2:      ircd.conf
 Source3:      fsl.ircd
@@ -70,7 +70,7 @@ AutoReqProv:  no
 %track
     prog ircd = {
         version   = %{version}
-        url       = ftp://ftp.irc.org/irc/server/
+        url       = ftp://ftp.irc.org/irc/server/BETA/
         regex     = irc(__VER__)\.tgz
     }
 
