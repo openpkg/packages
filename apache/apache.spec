@@ -69,7 +69,7 @@ Distribution: OpenPKG [EXP]
 Group:        Web
 License:      BSD-style
 Version:      %{V_apache}
-Release:      22
+Release:      23
 
 #   list of sources
 Source0:      http://httpd.apache.org/dist/httpd/apache_%{V_apache}.tar.gz
