@@ -29,7 +29,7 @@
 %define       V_term_inkey         1.02
 %define       V_term_size          0.2
 %define       V_term_query         2.0
-%define       V_term_vt102         0.79
+%define       V_term_vt102         0.80
 %define       V_term_ansiscreen    1.42
 %define       V_term_readline_gnu  1.14
 %define       V_term_readline_perl 1.0203
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040422
+Release:      20040426
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
