@@ -46,7 +46,7 @@
 %define       V_class_contract           1.14
 %define       V_class_declare            0.05
 %define       V_class_declare_attributes 0.03
-%define       V_class_trigger            0.08
+%define       V_class_trigger            0.09
 %define       V_class_whitehole          0.04
 %define       V_data_locations           5.4
 %define       V_data_swap                0.05
@@ -92,7 +92,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050215
+Release:      20050221
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
