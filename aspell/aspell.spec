@@ -24,7 +24,7 @@
 ##
 
 #   package version
-%define       V_aspell        0.60.1.1
+%define       V_aspell        0.60.2
 %define       V_aspell_en     6.0-0
 %define       V_aspell_de_new 20030222-1
 %define       V_aspell_de_old 2.1-1
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20041121
+Release:      20041219
 
 #   package options
 %option       with_perl  no
