@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      1.4.0
-Release:      20030626
+Release:      20030628
 
 #   list of sources
 Source0:      http://download.sourceforge.net/squirrelmail/squirrelmail-%{version}.tar.bz2
@@ -50,16 +50,17 @@ AutoReqProv:  no
 %description
     SquirrelMail is a standards-based webmail package written in
     PHP4. It includes built-in pure PHP support for the IMAP and
-    SMTP protocols, and all pages render in pure HTML 4.0 (with
-    no Javascript) for maximum compatibility across browsers. It
-    has very few requirements and is very easy to configure and
-    install. SquirrelMail has all the functionality you would
-    want from an email client, including strong MIME support,
-    address books, and folder manipulation.
+    SMTP protocols, and all pages render in pure HTML 4.0 (with no
+    Javascript) for maximum compatibility across browsers. It has
+    very few requirements and is very easy to configure and install.
+    SquirrelMail has all the functionality you would want from an email
+    client, including strong MIME support, address books, and folder
+    manipulation.
 
 %prep
     %setup -q
     rm -f plugins/make_archive.pl
+
     #   rearrange the documentation
     mv AUTHORS ChangeLog COPYING INSTALL README UPGRADE doc/
     mv ReleaseNotes doc/ReleaseNotes.txt
@@ -74,6 +75,7 @@ AutoReqProv:  no
     mv plugins/squirrelspell/doc/* doc/plugins/squirrelspell
     rm -f doc/plugins/squirrelspell/index.php
     rm -rf plugins/squirrelspell/doc
+
     #   fixup various files
     echo "left_refresh=300"                 >>data/default_pref
     echo "hour_format=1"                    >>data/default_pref
@@ -83,16 +85,19 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
     #   create directory structure
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/squirrelmail \
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/prefs \
         $RPM_BUILD_ROOT%{l_prefix}/var/squirrelmail/spool/attach
+
     #   install default_pref
     %{l_shtool} install -c -m 644 \
         data/default_pref \
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/prefs/
+
     #   install the config files
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
@@ -103,6 +108,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         config/config_local.php \
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/
+
     #   install the squirrelmail configuration perl script
     %{l_shtool} install -c -m 755 \
         -e 's;chdir($dir);chdir("%{l_prefix}/etc/squirrelmail");g' \
@@ -111,14 +117,17 @@ AutoReqProv:  no
         -e 's;config/config_local.php;config_local.php;g' \
         config/conf.pl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/squirrelconf
+
     #   install main index file to view in client browser
     %{l_shtool} install -c -m 644 \
         index.php \
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/
+
     #   copy over the rest, a lot of stuff
     for dir in class functions help images include locale plugins src themes; do
         cp -rp $dir $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/
     done
+
     #   replace false config paths throught
     %{l_shtool} subst \
         -e 's;SM_PATH \. \(.\)config/;\1%{l_prefix}/etc/squirrelmail/;g' \
@@ -131,6 +140,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/plugins/message_details/*.php \
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/plugins/squirrelspell/*.php \
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/src/*.php
+
     #   determine package ingredients and tag config files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
