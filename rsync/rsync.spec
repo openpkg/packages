@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Filesystem
 License:      GPL
-Version:      2.4.6
+Version:      2.5.0
 Release:      20011126.0
 
 #   list of sources
@@ -40,7 +40,7 @@ Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
 Source1:      rsyncd.conf
 Source2:      rsyncd.motd
 Source3:      rc.rsyncd
-Patch0:       rsync-2.4.6.patch-zlib
+Patch0:       rsync-2.5.0.patch-zlib
 
 #   build information
 Prefix:       %{l_prefix}
