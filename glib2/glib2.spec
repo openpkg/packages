@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20030614
+Release:      20030731
 
 #   package options
 %option       with_threads  no
@@ -49,9 +49,9 @@ Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_glib2_major}/glib-%{version}.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-BuildPreReq:  gettext, libiconv, pkgconfig >= 0.14.0
+BuildPreReq:  gettext, libiconv, pkgconfig >= 0.14.0, perl
 PreReq:       OpenPKG, openpkg >= 20020206
-PreReq:       gettext, libiconv, pkgconfig >= 0.14.0
+PreReq:       gettext, libiconv, pkgconfig >= 0.14.0, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -83,6 +83,8 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    PERL="%{l_prefix}/bin/perl" \
+    PERL_PATH="%{l_prefix}/bin/perl" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-libiconv=gnu \
