@@ -29,11 +29,11 @@ Summary:      Differential X Protocol Compressor
 URL:          http://www.vigor.nu/dxpc/
 Vendor:       Zachary Vonler
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        X11
 License:      BSD-style
 Version:      3.8.2
-Release:      20021204
+Release:      20030114
 
 #   list of sources
 Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tar.gz

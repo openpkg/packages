@@ -29,11 +29,11 @@ Summary:      The New Hacker's Dictionary aka Jargon File
 URL:          http://tuxedo.org/~esr/jargon/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      PD
 Version:      4.3.3
-Release:      20021224
+Release:      20030114
 
 #   list of sources
 Source0:      http://tuxedo.org/~esr/jargon/jargon-%{version}.tar.gz

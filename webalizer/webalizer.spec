@@ -33,11 +33,11 @@ Summary:      Graphical Web Statistics Program
 URL:          http://www.mrunix.net/webalizer/
 Vendor:       Bradford L. Barrett
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      GPL
 Version:      %{V_here}
-Release:      20021022
+Release:      20030114
 
 #   list of sources
 Source0:      ftp://ftp.mrunix.net/pub/webalizer/webalizer-%{V_real}-src.tgz

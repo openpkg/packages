@@ -40,11 +40,11 @@ Summary:      Graphical Realtime Network Protocol Analyzer
 URL:          http://www.ethereal.com/
 Vendor:       John Doe
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      GPL
 Version:      0.9.8
-Release:      20021208
+Release:      20030114
 
 #   list of sources
 Source0:      http://www.ethereal.com/distribution/ethereal-%{version}.tar.bz2

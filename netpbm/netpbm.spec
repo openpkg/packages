@@ -29,11 +29,11 @@ Summary:      Graphic Image Conversion Tool
 URL:          http://netpbm.sourceforge.net/
 Vendor:       Bryan Henderson et al
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      MIT-style
 Version:      10.11.4
-Release:      20030112
+Release:      20030114
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz

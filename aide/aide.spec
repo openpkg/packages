@@ -29,11 +29,11 @@ Summary:      Advanced Intrusion Detection Environment
 URL:          http://www.aide.org/
 Vendor:       R. Lehti & P. Virolainen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Security
 License:      GPL
 Version:      0.9
-Release:      20030112
+Release:      20030114
 
 #   list of sources
 Source0:      http://www.cs.tut.fi/~rammer/aide-0.9.tar.gz

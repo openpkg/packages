@@ -34,11 +34,11 @@ Summary:      Terminal Emulation for X11
 URL:          http://invisible-island.net/xterm/
 Vendor:       X Consortium, Thomas E. Dickey
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      X11
 Version:      %{V_whole}
-Release:      20021228
+Release:      20030114
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz

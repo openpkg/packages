@@ -29,7 +29,7 @@ Summary:      Cryptography Algorithm Utility
 URL:          http://mcrypt.hellug.gr/
 Vendor:       Nikos Mavroyanopoulos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      2.6.3

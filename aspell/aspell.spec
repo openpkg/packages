@@ -34,11 +34,11 @@ Summary:      Interactive Spell Checker
 URL:          http://aspell.net/
 Vendor:       Kevin Atkinson
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20030103
+Release:      20030114
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/aspell/aspell-%{V_aspell}.tar.gz

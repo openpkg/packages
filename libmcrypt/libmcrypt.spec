@@ -29,11 +29,11 @@ Summary:      Cryptography Algorithm Library
 URL:          http://mcrypt.hellug.gr/
 Vendor:       Nikos Mavroyanopoulos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      LGPL
 Version:      2.5.5
-Release:      20030104
+Release:      20030114
 
 #   list of sources
 Source0:      ftp://mcrypt.hellug.gr/pub/crypto/mcrypt/libmcrypt/libmcrypt-%{version}.tar.gz
