@@ -50,7 +50,7 @@ AutoReqProv:  no
     scponly is an alternative login shell for providing restricted
     access to remote users to both read and write local files via
     SCP and SFTP only and without providing any remote execution
-    priviledges.
+    privileges.
 
 %prep
     %setup -q

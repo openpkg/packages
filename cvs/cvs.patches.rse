@@ -4387,10 +4387,10 @@ diff -u -d -r1.1.1.7 server.c
 +    int len;
 +    int ns;
 +
-+    /* make sure we are running with root priviledges, because
++    /* make sure we are running with root privileges, because
 +       we need it later for chroot, switch_to_user, etc. */
 +    if (geteuid() != 0)
-+        error(1, 0, "root priviledges required for pserver operation");
++        error(1, 0, "root privileges required for pserver operation");
 +
 +    /* process "cvs pserverd" command options */
 +    optind = 0;
