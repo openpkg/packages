@@ -1,9 +1,9 @@
 The following patch adjust the RPM .spec syntax highlighting
 a little bit to better highlight OpenPKG RPM .spec files.
 
-Index: vim62/runtime/syntax/spec.vim
---- vim62/runtime/syntax/spec.vim.orig	2003-05-11 20:20:37.000000000 +0200
-+++ vim62/runtime/syntax/spec.vim	2004-02-02 16:43:25.000000000 +0100
+Index: vim63/runtime/syntax/spec.vim
+--- vim63/runtime/syntax/spec.vim.orig	2003-05-11 20:20:37.000000000 +0200
++++ vim63/runtime/syntax/spec.vim	2004-02-02 16:43:25.000000000 +0100
 @@ -83,7 +83,7 @@
  
  "One line macros - valid in all ScriptAreas
