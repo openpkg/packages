@@ -72,8 +72,8 @@ Index: MANIFEST
 -vdbemem.c
 -where.c
 Index: Makefile.PL
---- Makefile.PL.orig	2004-09-20 11:41:39 +0200
-+++ Makefile.PL	2004-09-24 10:44:37 +0200
+--- Makefile.PL.orig	2004-10-12 11:03:50 +0200
++++ Makefile.PL	2004-10-13 19:23:27 +0200
 @@ -7,34 +7,6 @@
  use ExtUtils::MakeMaker;
  use Config;
@@ -113,7 +113,7 @@ Index: Makefile.PL
      'VERSION_FROM'  => 'lib/DBD/SQLite.pm', # finds $VERSION
      'PREREQ_PM'     => {DBI => 1.21}, # e.g., Module::Name => 1.1
      'OBJECT'        => '$(O_FILES)',
--    'INC'           => '-I$(DBI_INSTARCH_DIR)',
+-    'INC'           => '-I. -I$(DBI_INSTARCH_DIR)',
      'OPTIMIZE'      => "-O2",
 +    'INC'           => '-I@l_prefix@/include -I$(DBI_INSTARCH_DIR)',
 +    'LIBS'          => ['-L@l_prefix@/lib -lsqlite3'],
