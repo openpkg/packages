@@ -848,22 +848,27 @@ sub simple_text_parser ($$$$$$) {
                     $mywith = $with;
                 }
 
-                $rec = {
-                    href      => (relurl($url, undef, $href))[0],
-                    name      => $name,
-                    version   => $version,
-                    release   => $release,
-                    depends   => depend_list(swith($bags,'bprereq',$mywith)),
-                    keeps     => depend_list(swith($bags,'prereq',$mywith)),
-                    conflicts => swith($bags,'conflicts',$mywith),
-                    source    => swith($bags,'source',$mywith),
-                    nosource  => swith($bags,'nosource',$mywith),
-                    desc      => $desc,
-                    platform  => $platform,
-                    prefix    => $prefix,
-                    OPTIONS   => $options,
-                    DEFOPTS   => { %$options }
+                eval {
+                    $rec = {
+                        href      => (relurl($url, undef, $href))[0],
+                        name      => $name,
+                        version   => $version,
+                        release   => $release,
+                        depends   => depend_list(swith($bags,'bprereq',$mywith)),
+                        keeps     => depend_list(swith($bags,'prereq',$mywith)),
+                        conflicts => swith($bags,'conflicts',$mywith),
+                        source    => swith($bags,'source',$mywith),
+                        nosource  => swith($bags,'nosource',$mywith),
+                        desc      => $desc,
+                        platform  => $platform,
+                        prefix    => $prefix,
+                        OPTIONS   => $options,
+                        DEFOPTS   => { %$options }
+                    };
                 };
+                if ($@) {
+                    die "ERROR: when reading entry '$name'\n".$@;
+                }
 
                 foreach (@provides) {
                     push(@{$map->{$_->{name}}->{vs($_)}}, $rec);
@@ -944,22 +949,27 @@ sub xml_parser ($$$$$$) {
             $mywith = $with;
         } 
 
-        $rec = {
-            href      => (relurl($url, undef, $href))[0],
-            name      => $name,
-            version   => $version,
-            release   => $release,
-            platform  => xel($_->{'Platform'}),
-            prefix    => xel($_->{'Prefixes'}),
-            depends   => depend_list(xwith($_->{'BuildPreReq'}, $mywith)),
-            keeps     => depend_list(xwith($_->{'PreReq'}, $mywith)),
-            conflicts => xwith($_->{'Conflicts'}, $mywith),
-            source    => xwith($_->{'Source'}, $mywith),
-            nosource  => xwith($_->{'NoSource'}, $mywith),
-            desc      => $desc,
-            OPTIONS   => $options,
-            DEFOPTS   => { %$options }
+        eval {
+            $rec = {
+                href      => (relurl($url, undef, $href))[0],
+                name      => $name,
+                version   => $version,
+                release   => $release,
+                platform  => xel($_->{'Platform'}),
+                prefix    => xel($_->{'Prefixes'}),
+                depends   => depend_list(xwith($_->{'BuildPreReq'}, $mywith)),
+                keeps     => depend_list(xwith($_->{'PreReq'}, $mywith)),
+                conflicts => xwith($_->{'Conflicts'}, $mywith),
+                source    => xwith($_->{'Source'}, $mywith),
+                nosource  => xwith($_->{'NoSource'}, $mywith),
+                desc      => $desc,
+                OPTIONS   => $options,
+                DEFOPTS   => { %$options }
+            };
         };
+        if ($@) {
+            die "ERROR: when reading entry '$name'\n".$@;
+        }
 
         foreach (@provides) {
             push(@{$map->{$_->{name}}->{vs($_)}}, $rec);
