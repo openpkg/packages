@@ -37,13 +37,16 @@ Distribution: OpenPKG [EVAL]
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20031128
+Release:      20031129
 
 #   list of sources
 Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{V_base}cnc%{V_rev}.tar.bz2
 Source1:      apt.conf
-Source2:      rpmpriorities
-Source3:      sources.list
+Source2:      sources.list
+Source3:      vendors.list
+Source4:      translate.list
+Source5:      rpmpriorities
+Source6:      preferences
 Patch0:       apt.patch
 
 #   build information
@@ -130,7 +133,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/apt/apt \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apt/apt.conf.d
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE apt.conf} %{SOURCE rpmpriorities} %{SOURCE sources.list} \
+        %{SOURCE apt.conf} \
+        %{SOURCE rpmpriorities} %{SOURCE preferences} \
+        %{SOURCE sources.list} %{SOURCE vendors.list} %{SOURCE translate.list} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apt/
 
     #   strip down installation

@@ -1,0 +1,9 @@
+//
+//  vendors.list -- APT vendor PGP key list
+//
+
+simple-key "openpkg" {
+    Fingerprint "6D96EFCFCF75328810DB40C2807593E063C4CB9F";
+    Name "OpenPKG <openpkg@openpkg.org>";
+};
+
