@@ -52,16 +52,15 @@ AutoReqProv:  no
     %setup -q 
 
 %build
-    %{l_rpmtool} subst                      \
-        's;^\(PERL =\).*;\1 %{l_prefix}/bin/perl;'  \
-        's;^\(CC =\).*;\1 %{l_prefix}/bin/gcc;'     \
-        's;^\(W_HOME =\).*;\1 %{l_prefix};'     \
-        's;^\(W_USER =\).*;\1 %{l_fsuid};'  \
+    %{l_rpmtool} subst \
+        's;^\(PERL =\).*;\1 %{l_prefix}/bin/perl;' \
+        's;^\(CC =\).*;\1 %{l_prefix}/bin/gcc;' \
+        's;^\(W_HOME =\).*;\1 %{l_prefix};' \
+        's;^\(W_USER =\).*;\1 %{l_fsuid};' \
         's;^\(W_GROUP =\).*;\1 %{l_fsgid};' \
         's;^\(W_SHELL =\).*;\1 %{l_prefix}/bin/bash;' \
-        's;^\(TMPDIR =\).*;\1 /tmp;' \
+        's;^\(TMPDIR =\).*;\1 %{l_prefix}/var/majordomo/tmp;' \
         -- Makefile
-cat Makefile
     %{l_make} %{l_mflags -O} wrapper
 
 %install
