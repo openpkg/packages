@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.7
-Release:      20030120
+Release:      20030222
 
 #   package options
 %option       with_pam  no
@@ -83,6 +83,11 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^\(rundir=@localstatedir@\)/proftpd;\1;' \
         Make.rules.in
+
+    #   write shutdown message file to OpenPKG instance, not outside
+    %{l_shtool} subst \
+        -e 's;\(#define SHUTMSG_PATH.*"\)\(/etc/\)\(shutmsg\)";\1%{l_prefix}\2%{name}/\3";' \
+        include/default_paths.h
 
     #   configure the ProFTPd source tree
     CC="%{l_cc}" \
