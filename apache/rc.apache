@@ -18,6 +18,17 @@
     apache_err_rotprolog="true"
     apache_err_rotepilog="true"
 
+%status -p 200 -u @l_susr@ -o
+    apache_usable="no"
+    apache_active="no"
+    @l_prefix@/sbin/apachectl configtest 2>/dev/null && apache_usable="yes"
+    ( eval `grep "^PIDFILE=" @l_prefix@/sbin/apachectl`
+      [ ".$PIDFILE" != . -a -f "$PIDFILE" ] && kill -0 `cat $PIDFILE`
+    ) && apache_active="yes"
+    echo "apache_enable=\"$apache_enable\""
+    echo "apache_usable=\"$apache_usable\""
+    echo "apache_active=\"$apache_active\""
+
 %start -p 200 -u @l_susr@
     opServiceEnabled apache || exit 0
     @l_prefix@/sbin/apachectl start
