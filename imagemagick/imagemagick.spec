@@ -32,8 +32,8 @@
 %endif
 
 #   package version
-%define       V_major 5.5.1
-%define       V_minor 6
+%define       V_major 5.5.2
+%define       V_minor 0
 %if "%{V_minor}" == "0"
 %define       V_dist  %{V_major}
 %else
@@ -50,7 +50,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20021111
+Release:      20021201
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.tar.gz
@@ -128,7 +128,7 @@ AutoReqProv:  no
 %if "%{with_perl}" == "yes"
       ( cd PerlMagick
         %{l_shtool} mkdir -f -p -m 755 \
-            $RPM_BUILD_ROOT%{l_prefix}/lib/perl5
+            $RPM_BUILD_ROOT%{l_prefix}/lib/perl
         %{l_shtool} subst \
             -e "s;-L%{l_prefix}/lib;-L$RPM_BUILD_ROOT%{l_prefix}/lib;g" \
             -e "s;-I%{l_prefix}/include;-I$RPM_BUILD_ROOT%{l_prefix}/include;g" \
@@ -160,8 +160,8 @@ AutoReqProv:  no
     eval `%{l_prefix}/bin/perl -V:installarchlib -V:installprivlib -V:installsitearch -V:installsitelib`
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/perl5' \
-        '%not %dir %{l_prefix}/lib/perl5/*' \
+        '%not %dir %{l_prefix}/lib/perl' \
+        '%not %dir %{l_prefix}/lib/perl/*' \
         "%not %dir $installarchlib" \
         "%not %dir $installprivlib" \
         "%not %dir $installsitearch" \
