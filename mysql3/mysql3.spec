@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030722
+Release:      20030801
 
 #   package options
 %option       with_berkeleydb  yes
@@ -54,8 +54,10 @@ Patch0:       mysql3.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, zlib
-PreReq:       OpenPKG, openpkg >= 20030718, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20030718, perl
+BuildPreReq:  zlib
+PreReq:       zlib
 AutoReq:      no
 AutoReqProv:  no
 Provides:     mysql = %{version}-%{release}
