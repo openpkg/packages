@@ -71,8 +71,6 @@ AutoReqProv:  no
     - File::Tail (%{V_file_tail})
     - FreezeThaw (%{V_freezethaw})
 
-    %options
-
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

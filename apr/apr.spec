@@ -51,8 +51,6 @@ AutoReqProv:  no
     and routines, forming a common system portability layer to as many
     operating systems as possible.
 
-    %options
-
 %prep
     %setup -q
 

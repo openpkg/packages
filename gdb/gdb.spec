@@ -51,8 +51,6 @@ AutoReqProv:  no
     is going on `inside' another program while it executes -- or what
     another program was doing at the moment it crashed.
 
-    %options
-
 %prep
     %setup -q
 

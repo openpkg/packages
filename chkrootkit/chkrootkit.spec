@@ -53,8 +53,6 @@ AutoReqProv:  no
     wtmpx deletions, checks for signs of LKM trojans, and performs
     quick and dirty strings replacement.
 
-    %options
-
 %prep
     %setup -q
 

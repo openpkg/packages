@@ -53,8 +53,6 @@ AutoReqProv:  no
     for low-ceremony development - it provides mechanisms for tracking
     changes and bugs without unnecessary restrictions.
 
-    %options
-
 %prep
     %setup -q
 

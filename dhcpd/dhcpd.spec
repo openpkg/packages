@@ -51,8 +51,6 @@ AutoReqProv:  no
 %description
     This is the ISC DHCP daemon reference implementation.
 
-    %options
-
 %prep
     %setup -q -n dhcp-%{version}
 

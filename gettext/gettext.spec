@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     Gettext is the GNU toolkit for National Language Support (NLS).
 
-    %options
-
 %prep
     %setup -q
 

@@ -62,8 +62,6 @@ AutoReqProv:  no
     IPaudit is built using the pcap packet capture library to read the network
     port from LBNL Network Research Group.
 
-    %options
-
 %prep
     %setup -q
     %patch -p0

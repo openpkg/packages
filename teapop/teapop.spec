@@ -54,8 +54,6 @@ Provides:     POP
     gaining world-wide recognition. With its' flexible virtual domain support,
     Teapop distinguishes itself from other POP3-servers.
 
-    %options
-
 %prep
     %setup -q
     #   Disabling check for PID file directory since it will be created later

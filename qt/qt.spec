@@ -62,8 +62,6 @@ AutoReqProv:  no
     similar to templates in C++, but with influences from component
     technology.
 
-    %options
-
 %prep
     %setup -q -n qt-x11-free-%{version}
 

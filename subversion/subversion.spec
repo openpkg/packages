@@ -56,8 +56,6 @@ AutoReqProv:  no
     Subversion is a new version control system that is a compelling
     replacement for CVS.
 
-    %options
-
 %prep
     %setup -q -n subversion-r%{V_built}
     %patch -p0

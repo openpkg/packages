@@ -61,8 +61,6 @@ AutoReqProv:  no
     little or no modifications. Furthermore, HEVEA customization is done
     by writing LaTeX code.
 
-    %options
-
 %prep
     %setup -q -n hevea-%{V_dist}
 

@@ -54,8 +54,6 @@ AutoReqProv:  no
     texinfo source file, you can create a menu-driven, on-line info file with
     nodes, menus, cross references, and indices.
 
-    %options
-
 %prep
     %setup -q
 

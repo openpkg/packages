@@ -57,8 +57,6 @@ AutoReqProv:  no
     attributes very precisely, and to script writers, who wish to avoid
     parsing ls output.
 
-    %options
-
 %prep
     %setup -q
     %patch -p0

@@ -50,8 +50,6 @@ AutoReqProv:  no
     This is a meta-package which provides a useful mini-framework for
     managing SGML/XML DTDs.
 
-    %options
-
 %prep
 
 %build

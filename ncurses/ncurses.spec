@@ -75,8 +75,6 @@ AutoReqProv:  no
     NCurses is the GNU re-implementation of the popular Curses
     terminal screen handling library.
 
-    %options
-
 %prep
     %setup -q -n ncurses-%{V_base}
     for patch in \

@@ -54,8 +54,6 @@ AutoReqProv:  no
     php, procmail, python, sed and vim. There are more than 20 supported
     programs.
 
-    %options
-
 %prep
     %setup -q
 

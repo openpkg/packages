@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     xaw3d is the most badly packaged program in the OpenPKG world.
 
-    %options
-
 %prep
     %setup -q -c
 

@@ -50,8 +50,6 @@ AutoReqProv:  no
     List Open Files (lsof) shows all currently open file descriptors of
     processes.
 
-    %options
-
 %prep
     %setup -q -n lsof_%{version}
     %{l_tar} xf lsof_%{version}_src.tar

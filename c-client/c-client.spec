@@ -53,8 +53,6 @@ AutoReqProv:  no
 %description
     The c-client library provides an API to access IMAP servers.
 
-    %options
-
 %prep
     %setup -q -n imap-%{V_real}
 

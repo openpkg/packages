@@ -58,8 +58,6 @@ AutoReqProv:  no
     and now LAME is the source code for a fully GPL'd MP3 encoder, with
     speed and quality to rival all commercial competitors.
 
-    %options
-
 %prep
     %setup -q
 

@@ -51,8 +51,6 @@ AutoReqProv:  no
     that works with automake and autoconf. It replaces the ubiquitous
     xxx-config scripts you may have seen with a single tool.
 
-    %options
-
 %prep
     %setup -q
 

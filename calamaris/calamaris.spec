@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     Calamaris parses the logfiles from Squid and generates a report.
 
-    %options
-
 %prep
     %setup -q
 

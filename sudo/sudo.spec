@@ -58,8 +58,6 @@ AutoReqProv:  no
     users (or groups of users) the ability to run some (or all) commands
     as root or another user while logging the commands and arguments.
 
-    %options
-
 %prep
     %setup -q
 

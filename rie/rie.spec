@@ -62,8 +62,6 @@ AutoReqProv:  no
      is called ECLR-attributed grammar, where EC stands for equivalence
      class.
 
-    %options
-
 %prep
     %setup -q
     chmod u+w src/Makefile.in

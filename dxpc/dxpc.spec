@@ -51,8 +51,6 @@ AutoReqProv:  no
     X11 applications run over low-bandwidth links (such as dialup PPP
     connections).
 
-    %options
-
 %prep
     %setup -q
 

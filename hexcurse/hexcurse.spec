@@ -53,8 +53,6 @@ AutoReqProv:  no
      locations in the file, an "undo" command, "bolded" modifications,
      and quick keyboard shortcuts to commands.
 
-    %options
-
 %prep
     %setup -q
 

@@ -54,8 +54,6 @@ AutoReqProv:  no
     The Curses Development Kit (CDK) is a C library providing 21 reusable
     NCurses widgets for implementing text based applications.
 
-    %options
-
 %prep
     %setup -q -n cdk-%{V_maj}-%{V_min}
 

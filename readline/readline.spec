@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     Readline is a full-featured text terminal line editing library.
 
-    %options
-
 %prep
     %setup -q
 

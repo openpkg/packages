@@ -73,8 +73,6 @@ AutoReqProv:  no
     language capability built in. It also works with Portable Document Format
     files (PDF), providing the same set of functionality as with PostScript.
 
-    %options
-
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

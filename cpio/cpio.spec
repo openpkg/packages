@@ -52,8 +52,6 @@ AutoReqProv:  no
     as their file name, owner, timestamps, and access permissions. The
     archive can be another file on the disk, a magnetic tape, or a pipe.
 
-    %options
-
 %prep
     %setup -q
 

@@ -50,8 +50,6 @@ AutoReqProv:  no
 %description
     The GNU set of terminal utilities: tabs and tput.
 
-    %options
-
 %prep
     %setup -q
     %patch -p0

@@ -54,8 +54,6 @@ AutoReqProv:  no
     application process, but each thread has its own individual program
     counter, run-time stack, signal mask and errno variable.
 
-    %options
-
 %prep
     %setup -q
 

@@ -55,8 +55,6 @@ AutoReqProv:  no
 %description
     Utility to seach in the index of the german magazine publisher Heise.
 
-    %options
-
 %prep
     %setup -T -c
     %{l_prefix}/bin/unzip -x %{SOURCE regpl%{V_vs}.zip}

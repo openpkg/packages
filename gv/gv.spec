@@ -55,8 +55,6 @@ AutoReqProv:  no
     Please note that gv is derived from Tim Theisen's ghostview
     version 1.5.
 
-    %options
-
 %prep
     %setup -q
     %patch -p1

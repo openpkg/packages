@@ -57,8 +57,6 @@ AutoReqProv:  no
     able to deal with other file types (PostScript, Texinfo, compressed,
     whatever...) provided you have the necessary tools.
 
-    %options
-
 %prep
     %setup -q -n a2ps-%{V_major}
 

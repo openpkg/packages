@@ -77,8 +77,6 @@ AutoReqProv:  no
     multi windows and buffers, syntax highlighting, com- mand line editing,
     filename completion, on-line help, and visual selection.
 
-    %options
-
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

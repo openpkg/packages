@@ -56,8 +56,6 @@ AutoReqProv:  no
     Dsh executes commands remotely via SSH on several different machines
     at the same time.
 
-    %options
-
 %prep
     %setup0 -q
     %setup1 -q -T -D -a 1

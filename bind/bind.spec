@@ -61,8 +61,6 @@ AutoReqProv:  no
     of the Domain Name System, including a Domain Name System server
     (named)
 
-    %options
-
 %prep
     %setup -q
 

@@ -69,8 +69,6 @@ AutoReqProv:  no
     negotiated, a security layer is inserted between the protocol and
     the connection.
 
-    %options
-
 %prep
     %setup -q -n cyrus-sasl-%{version}
     %{l_shtool} subst \

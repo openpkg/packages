@@ -58,8 +58,6 @@ AutoReqProv:  no
     using the Gtk+ widget toolkit as a test platform. Pango forms the
     core of text and font handling for Gtk+.
 
-    %options
-
 %prep
     %setup -q -n pango-%{version}
 

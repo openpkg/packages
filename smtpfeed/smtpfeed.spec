@@ -55,8 +55,6 @@ AutoReqProv:  no
     complete delivery a message to huge number of recipients. SMTPfeed
     is effective for delivery of large mailing lists.
 
-    %options
-
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

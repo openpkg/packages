@@ -66,8 +66,6 @@ AutoReqProv:  no
     construct other syntax-based applications that have less of a
     "compiler" flavour.
 
-    %options
-
 %prep
     %setup -q -c
 

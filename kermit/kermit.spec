@@ -57,8 +57,6 @@ AutoReqProv:  no
     translation, numeric and alphanumeric paging, and automation of
     communication tasks.
 
-    %options
-
 %prep
     %setup -q -c -n kermit-%{version}
 

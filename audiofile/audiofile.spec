@@ -53,8 +53,6 @@ AutoReqProv:  no
     NeXT/Sun .snd/.au, and Berkeley/IRCAM/CARL. Supported compression
     formats are currently G.711 mu-law and A-law and IMA and MS ADPCM.
 
-    %options
-
 %prep
     %setup -q
 

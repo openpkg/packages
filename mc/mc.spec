@@ -52,8 +52,6 @@ AutoReqProv:  no
     Commander's best features are its ability to FTP, view tar and zip
     files, and to poke into RPMs for specific files.
 
-    %options
-
 %prep
     %setup -q
 

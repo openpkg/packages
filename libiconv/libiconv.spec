@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     A character translation library providing the POSIX iconv(3) function.
 
-    %options
-
 %prep
     %setup -q
 

@@ -56,8 +56,6 @@ AutoReqProv:  no
     connection you would need and has several interesting built-in
     capabilities.
 
-    %options
-
 %prep
     %setup -q -c /%{name}-%{version}
     %{l_shtool} subst -e 's;#define HAVE_BIND;#undef HAVE_BIND;g' netcat.c

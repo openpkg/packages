@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     Sitecopy is a HTTP and DAV client.
 
-    %options
-
 %prep
     %setup -q
 

@@ -54,8 +54,6 @@ AutoReqProv:  no
     of the conference. potential problem and suggestions on how to fix
     the code.
 
-    %options
-
 %prep
     %setup -q -n its4
 

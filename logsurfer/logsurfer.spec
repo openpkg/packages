@@ -49,8 +49,6 @@ AutoReqProv:  no
 
 %description
 
-    %options
-
 %prep
     %setup -q
 

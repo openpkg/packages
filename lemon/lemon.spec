@@ -53,8 +53,6 @@ AutoReqProv:  no
     free grammar and converts it into a subroutine that will parse a
     file using that grammar.
 
-    %options
-
 %prep
     %setup -T -c -n lemon-%{version}
     cp %{SOURCE lemon.c} lemon.c

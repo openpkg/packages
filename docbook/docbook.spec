@@ -65,8 +65,6 @@ AutoReqProv:  no
     stylesheets. This package contains DTDs and stylesheets for
     SGML/DSSSL and XML/XSL only.
 
-    %options
-
 %prep
     rm -rf docbook-%{version}
     mkdir docbook-%{version}

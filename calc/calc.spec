@@ -56,8 +56,6 @@ AutoReqProv:  no
     In the simplest case, commands are simply expressions which are
     evaluated.
 
-    %options
-
 %prep
     %setup -q
 

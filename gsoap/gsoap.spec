@@ -50,8 +50,6 @@ AutoReqProv:  no
     The gSOAP toolkit provides a unique SOAP-to-C/C++ language binding for the
     development of SOAP Web Services and clients.
 
-    %options
-
 %prep
     %setup -q
 

@@ -56,8 +56,6 @@ AutoReqProv:  no
     shell or Perl) or via frontends that poll network devices and put a
     friendly user interface on it.
 
-    %options
-
 %prep
     %setup -q
 

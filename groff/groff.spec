@@ -50,8 +50,6 @@ AutoReqProv:  no
     Groff (GNU Troff) is a document processor which reads plain text
     mixed with formatting commands and produces formatted output.
 
-    %options
-
 %prep
     %setup -q
 

@@ -63,8 +63,6 @@ AutoReqProv:  no
     The Tool Command Language (TCL), optionally including the
     popular TCL Widget Toolkit (Tk).
 
-    %options
-
 %prep
     %setup0 -q -c -n tcl-%{V_major}.%{V_minor}.%{V_level}
     %setup1 -q -T -D -a 1

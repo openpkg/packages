@@ -52,8 +52,6 @@ AutoReqProv:  no
     OS/2 Xdf disks and 2m disks (store up to 1992k on a high density 3
     1/2 disk).
 
-    %options
-
 %prep
     %setup -q
 

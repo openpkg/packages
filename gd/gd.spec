@@ -56,8 +56,6 @@ Provides:     GD
     applications, where PNG and JPEG are two of the formats accepted for
     inline images by most browsers.
 
-    %options
-
 %prep
     %setup -q
 

@@ -71,8 +71,6 @@ AutoReqProv:  no
     xmltex (namespace-aware XML parser written in TeX) and Sebastian
     Rahtz' PassiveTeX (XML-FO rendering engine).
 
-    %options
-
 %prep
     %setup -q -n teTeX-%{V_base}
     %patch -p0

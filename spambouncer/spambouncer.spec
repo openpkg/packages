@@ -52,8 +52,6 @@ AutoReqProv:  no
     search the headers and text of your incoming email to see if it
     meets one or more conditions which indicate Spam mail.
 
-    %options
-
 %prep
     %setup -q -c spambouncer-%{version}
 

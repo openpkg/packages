@@ -56,8 +56,6 @@ AutoReqProv:  no
     number or name); add directory prefix (e.g. dot) and change file
     protections (e.g. from 600 to 644).
 
-    %options
-
 %prep
     %setup -q
     %patch -p0

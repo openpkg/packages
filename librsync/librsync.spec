@@ -55,8 +55,6 @@ AutoReqProv:  no
     but rather only a short ``signature'' of the old file and the
     complete contents of the new file.
 
-    %options
-
 %prep
     %setup -q
 

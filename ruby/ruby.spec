@@ -53,8 +53,6 @@ AutoReqProv:  no
     files and to do system management tasks (as in Perl). It is simple,
     straight-forward, extensible, and portable.
 
-    %options
-
 %prep
     %setup -q
     %patch -p0

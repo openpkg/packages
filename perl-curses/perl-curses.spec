@@ -70,8 +70,6 @@ AutoReqProv:  no
     - Curses::Forms (%{V_curses_forms})
     - Cdk (%{V_cdk_perl})
 
-    %options
-
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

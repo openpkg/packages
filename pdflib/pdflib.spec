@@ -52,8 +52,6 @@ AutoReqProv:  no
     your own products. With PDI (PDF import library) you process existing
     PDF documents.
 
-    %options
-
 %prep
     %setup -q
 

@@ -51,8 +51,6 @@ AutoReqProv:  no
     James Clark's SP suite. These tools are used to parse, validate, and normalize
     SGML and XML files.
 
-    %options
-
 %prep
     %setup -q -n OpenSP-%{version}
 

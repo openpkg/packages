@@ -56,8 +56,6 @@ AutoReqProv:  no
     public and can be used as a base for multi-platform XML applications.
     Sablotron is written in C++ and we try to keep it as portable as possible.
 
-    %options
-
 %prep
     %setup -q -n Sablot-%{version}
 

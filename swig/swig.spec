@@ -54,8 +54,6 @@ AutoReqProv:  no
     (wrappers) that scripting languages need to access the underlying
     C/C++ code.
 
-    %options
-
 %prep
     %setup -q -n SWIG-%{version}
 

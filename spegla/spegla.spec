@@ -57,8 +57,6 @@ AutoReqProv:  no
 %description
     Spegla is fast mirroring tool for the File Transfer Protocol (FTP).
 
-    %options
-
 %prep
     %setup -q
     %patch0 -p0

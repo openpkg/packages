@@ -52,8 +52,6 @@ AutoReqProv:  no
     on attributed grammars and predicate logic. It can be used for
     implementing compilers.
 
-    %options
-
 %prep
     %setup -q
 

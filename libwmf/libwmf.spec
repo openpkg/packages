@@ -53,8 +53,6 @@ AutoReqProv:  no
     formats such as, e.g., the W3C's XML-based Scaleable Vector Graphic
     (SVG) format.
 
-    %options
-
 %prep
     %setup -q
 

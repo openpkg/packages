@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     UnixODBC is a full-featured ODBC solution for Unix.
 
-    %options
-
 %prep
     %setup -q -n unixODBC-%{version}
 

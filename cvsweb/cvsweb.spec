@@ -52,8 +52,6 @@ AutoReqProv:  no
     file, as well as diffs between revisions and downloading the whole
     file.
 
-    %options
-
 %prep
     %setup -q
 

@@ -55,8 +55,6 @@ AutoReqProv:  no
      The encoder runs the other way around and encodes a binary file for
      submittal by mail or news.
 
-    %options
-
 %prep
     %setup -q
 

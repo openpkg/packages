@@ -55,8 +55,6 @@ AutoReqProv:  no
     match statements that process these data using tree pattern
     matching.
 
-    %options
-
 %prep
     %setup -q
     %{l_shtool} subst -e 's;cc;%{l_cc} %{l_cflags -O};' memphis/build

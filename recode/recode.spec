@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     Recode converts files between various character sets and surfaces.
 
-    %options
-
 %prep
     %setup -q
 

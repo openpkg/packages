@@ -60,8 +60,6 @@ AutoReqProv:  no
     third-party programs without the requirement to change the source code
     of the program.
 
-    %options
-
 %prep
     %setup -q
 

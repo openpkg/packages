@@ -68,8 +68,6 @@ AutoReqProv:  no
     output (null, fd, file, pipe, socket, syslog, smtp) channels which
     already cover mostly all use cases of logging.
 
-    %options
-
 %prep
     %setup -q
 

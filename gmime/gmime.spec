@@ -51,8 +51,6 @@ AutoReqProv:  no
     may be used for the creation and parsing of messages using the
     Multipurpose Internet Mail Extension (MIME).
 
-    %options
-
 %prep
     %setup -q
 

@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     FreeType is a full-featured rendering library for TrueType Fonts (TTF).
 
-    %options
-
 %prep
     %setup -q
 

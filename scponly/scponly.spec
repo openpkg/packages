@@ -52,8 +52,6 @@ AutoReqProv:  no
     SCP and SFTP only and without providing any remote execution
     priviledges.
 
-    %options
-
 %prep
     %setup -q
 

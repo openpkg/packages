@@ -59,8 +59,6 @@ AutoReqProv:  no
     the exceptional return codes from sub-routines are correctly passed
     back to the parent.
 
-    %options
-
 %prep
     %setup -q
 

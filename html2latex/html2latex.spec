@@ -50,8 +50,6 @@ AutoReqProv:  no
     HTML2LaTeX is converts a properly formatted HTML file into a properly
     formatted LaTeX file.
 
-    %options
-
 %prep
     %setup -q
 

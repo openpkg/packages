@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     The Gtk/Gdk pixel buffer library for reading images.
 
-    %options
-
 %prep
     %setup -q
 

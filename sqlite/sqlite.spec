@@ -70,8 +70,6 @@ AutoReqProv:  no
     a client library used to connect to a big database server. SQLite is
     the server. The SQLite library reads and writes directly to and from
     the database files on disk.
-
-    %options
     --define "with_utf8 %{with_utf8}"
     --define "with_assert %{with_assert}"
     --define "with_readline %{with_readline}"

@@ -60,8 +60,6 @@ AutoReqProv:  no
     This is the free-trail version of the NAI McAfee VirusScan 4
     command line virus scanner for Unix.
 
-    %options
-
 %prep
     rm -rf uvscan-%{version}
     mkdir uvscan-%{version}

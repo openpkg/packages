@@ -50,8 +50,6 @@ AutoReqProv:  no
     Flawfinder is a program that examines C language source codes
     looking for security weaknesses (``flaws'').
 
-    %options
-
 %prep
     %setup -q
 

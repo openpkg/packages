@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     Txt2man converts flat ASCII text to man page format.
 
-    %options
-
 %prep
     %setup -q
 

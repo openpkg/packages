@@ -57,8 +57,6 @@ AutoReqProv:  no
     for a lot of CPUs, and by a general emphasis on speed (instead of
     simplicity or elegance).
 
-    %options
-
 %prep
     %setup -q
 

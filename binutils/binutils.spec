@@ -63,8 +63,6 @@ AutoReqProv:  no
     an NLM. windres - A compiler for Windows resource files. gprof -
     Displays profiling information.
 
-    %options
-
 %prep
     %setup -q
     %patch -p0

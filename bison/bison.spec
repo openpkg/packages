@@ -65,8 +65,6 @@ AutoReqProv:  no
     with no change. Anyone familiar with yacc should be able to use bison with
     little trouble.
 
-    %options
-
 %prep
     %setup0 -q -c -n bison-%{V_release}
 %if "%{with_beta}" == "yes"

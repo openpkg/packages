@@ -52,8 +52,6 @@ AutoReqProv:  no
     also used by a number of programming language implementations that
     use C as intermediate code.
 
-    %options
-
 %prep
     %setup -q -n gc%{version}
 

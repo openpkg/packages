@@ -58,8 +58,6 @@ Conflicts:    sendmail, exim, postfix
     optionally replacing the domain in the From: line with a different
     one.
 
-    %options
-
 %prep
     %setup0 -q
     rm -rf RCS

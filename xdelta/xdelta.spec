@@ -51,8 +51,6 @@ AutoReqProv:  no
     and network transport. Using the Xdelta system, you can easily
     incorporate this functionality into your application.
 
-    %options
-
 %prep
     %setup -q
 

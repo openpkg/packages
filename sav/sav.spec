@@ -59,8 +59,6 @@ AutoReqProv:  no
     This is the free-trail version of the SOPHOS Anti-Virus
     command line virus scanner for Unix.
 
-    %options
-
 %prep
     rm -rf sav-%{version}
     mkdir sav-%{version}

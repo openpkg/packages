@@ -50,8 +50,6 @@ AutoReqProv:  no
     mkgallery generates an image gallery with thumbnails for the internet.
     All pages are HTML 4.0 and CSS compatible.
 
-    %options
-
 %prep
     %setup -q
 

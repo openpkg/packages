@@ -52,8 +52,6 @@ AutoReqProv:  no
     technique is required. This makes Accent much simpler to use than
     traditional systems such as Yacc.
 
-    %options
-
 %prep
     %setup -q
     %{l_shtool} subst -e 's;CC=cc;CC="%{l_cc} %{l_cflags -O}";' accent/build

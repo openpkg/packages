@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     MyODBC is a MySQL extension which interfaces to UnixODBC.
 
-    %options
-
 %prep
     %setup -q -n MyODBC-%{version}
 

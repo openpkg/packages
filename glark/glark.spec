@@ -54,8 +54,6 @@ AutoReqProv:  no
      does case-insensitive matches, and automatic exclusion of non-text
      files. It supports most options from the GNU version of grep.
 
-    %options
-
 %prep
     %setup -q
 

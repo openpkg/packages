@@ -54,8 +54,6 @@ AutoReqProv:  no
     proxies, cookies, user+password authentication, file transfer resume and a
     busload of other useful tricks.
 
-    %options
-
 %prep
     %setup -q
     %patch -p0

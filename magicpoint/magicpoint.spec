@@ -51,8 +51,6 @@ AutoReqProv:  no
     Magicpoint is an X11-based presentation tool which renders
     slides from a markup language based description.
 
-    %options
-
 %prep
     %setup -q
     %setup1 -q -T -D -a 1

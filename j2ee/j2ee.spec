@@ -68,8 +68,6 @@ AutoReqProv:  no
     enviroment for applications prior to their deployment and
     distribution.
 
-    %options
-
 %prep
     %setup -q -c %{name} -T
 

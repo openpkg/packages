@@ -58,8 +58,6 @@ AutoReqProv:  no
     in combination with flexible configuration parsing and supporting
     loosly-coupled DSO-based module architectures.
 
-    %options
-
 %prep
     %setup -q
 

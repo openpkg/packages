@@ -56,8 +56,6 @@ AutoReqProv:  no
     Python is also usable as an extension language for applications that
     need a programmable interface.
 
-    %options
-
 %prep
     %setup -q -n Python-%{version}
 

@@ -56,8 +56,6 @@ AutoReqProv:  no
     Storage Manager (TSM v5) software. It can be used to backup Solaris,
     Linux and FreeBSD machines to a TSM server.
 
-    %options
-
 %prep
     %setup -q -T -c -n tsmc-%{version}
 

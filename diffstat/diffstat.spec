@@ -51,8 +51,6 @@ AutoReqProv:  no
     insertions, deletions, and modifications per-file. It is useful for
     reviewing large, complex patch files.
 
-    %options
-
 %prep
     %setup -q
 

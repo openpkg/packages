@@ -51,8 +51,6 @@ AutoReqProv:  no
     Style Semantics and Specification Language -- an ISO standard for
     formatting SGML (and XML) documents.
 
-    %options
-
 %prep
     %setup -q
 

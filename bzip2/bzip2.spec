@@ -57,8 +57,6 @@ AutoReqProv:  no
     compressors), whilst being around twice as fast at compression and
     six times faster at decompression.
 
-    %options
-
 %prep
     %setup -q
 

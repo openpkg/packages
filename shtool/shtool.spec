@@ -55,8 +55,6 @@ AutoReqProv:  no
     various (usu- ally non-portable) tasks related to the building and
     installation of such packages.
 
-    %options
-
 %prep
     %setup -q
 

@@ -52,8 +52,6 @@ AutoReqProv:  no
     authentication, proxy support, SSL/TLS support, XML parsing, WebDAV
     resource manipulation, WebDAV metadata support, etc.
 
-    %options
-
 %prep
     %setup -q
 

@@ -56,8 +56,6 @@ AutoReqProv:  no
     provide a complete, cross-platform software distribution solution for your
     applications.
 
-    %options
-
 %prep
     %setup -q
 

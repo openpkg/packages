@@ -52,8 +52,6 @@ AutoReqProv:  no
     (move/copy), collection creation and deletion, and locking
     operations.
 
-    %options
-
 %prep
     %setup -q
 

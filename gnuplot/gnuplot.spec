@@ -53,8 +53,6 @@ AutoReqProv:  no
     accommodate many of the needs of today's scientists for graphic data
     representation.
 
-    %options
-
 %prep
     %setup -q
 

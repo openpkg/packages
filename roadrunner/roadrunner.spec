@@ -54,8 +54,6 @@ AutoReqProv:  no
     channels in which messages are transmitted. Messages on different
     channels are transmitted independently of each other.
 
-    %options
-
 %prep
     %setup -q
 

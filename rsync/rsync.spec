@@ -59,8 +59,6 @@ AutoReqProv:  no
     calculation of differences between two files normally requires local
     access to both files.
 
-    %options
-
 %prep
     #   unpack vendor sources
     %setup -q

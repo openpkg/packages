@@ -50,8 +50,6 @@ AutoReqProv:  no
      Vilistextum is an HTML to ASCII converter specifically programmed
      to get the best out of incorrect HTML.
 
-    %options
-
 %prep
     %setup -q
 

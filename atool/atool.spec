@@ -54,8 +54,6 @@ AutoReqProv:  no
     and then moving back the files if possible. aunpack also prevents
     local files from being overwritten by mistake.
 
-    %options
-
 %prep
     %setup -q
 

@@ -61,8 +61,6 @@ AutoReqProv:  no
     unshar may also process files containing concatenated shell
     archives.
 
-    %options
-
 %prep
     %setup -q
 

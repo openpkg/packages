@@ -50,8 +50,6 @@ AutoReqProv:  no
     txt2pdf is a very flexible conversion program which allows you to
     convert all text files to PDF format.
 
-    %options
-
 %prep
     %setup -q -n txt2pdf-%{version}
 

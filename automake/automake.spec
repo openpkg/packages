@@ -50,8 +50,6 @@ AutoReqProv:  no
     Automake is a tool for automatically generating Makefiles compliant
     with the GNU Coding Standards.
 
-    %options
-
 %prep
     %setup -q
 

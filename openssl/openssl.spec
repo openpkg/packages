@@ -55,8 +55,6 @@ AutoReqProv:  no
     communicate, plan, and develop the OpenSSL tookit and its related
     documentation.
 
-    %options
-
 %prep
     %setup -q
     %{l_shtool} subst -e 's;-m486;-march=i486;g' Configure

@@ -56,8 +56,6 @@ AutoReqProv:  no
     buffer for each virtual terminal and a copy-and-paste mechanism that
     allows moving text regions between windows.
 
-    %options
-
 %prep
     %setup -q
 

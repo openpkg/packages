@@ -50,8 +50,6 @@ AutoReqProv:  no
     LZO implements the fastest compression and decompression algorithms
     around.
 
-    %options
-
 %prep
     %setup -q
 

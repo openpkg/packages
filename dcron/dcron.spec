@@ -53,8 +53,6 @@ AutoReqProv:  no
     but with significant differences. Attention paid less to feature creep and
     more to usability and reliability.
 
-    %options
-
 %prep
     %setup -q
     %patch -p1

@@ -63,9 +63,6 @@ AutoReqProv:  no
     compare them for equality, read and write them on files in various
     formats and do manipulations like list concatenation.
 
-
-    %options
-
 %prep
     %setup -q -n kc-distr.V%{V_real}
 

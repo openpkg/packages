@@ -56,8 +56,6 @@ AutoReqProv:  no
     to commonly used inetd daemons like POP-2, POP-3 and IMAP servers
     without any changes in the programs' code.
 
-    %options
-
 %prep
     %setup -q
 

@@ -52,8 +52,6 @@ AutoReqProv:  no
 %description
     Various utilties for manipulating Postscript files.
 
-    %options
-
 %prep
     %setup -q -n psutils
 

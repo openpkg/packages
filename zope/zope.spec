@@ -53,8 +53,6 @@ AutoReqProv:  no
     portals. Zope makes it easy to build features such as site search,
     news, personalization, and e-commerce into your web applications.
 
-    %options
-
 %prep
     %setup -q -n Zope-%{version}-src
 

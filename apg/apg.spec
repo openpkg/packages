@@ -54,8 +54,6 @@ AutoReqProv:  no
     number generator, and 27 modes of password generation, including
     pronounceable password generation.
 
-    %options
-
 %prep
     %setup -q
 

@@ -55,8 +55,6 @@ AutoReqProv:  no
     further enhanced by Vadim Maslov of Siber Systems to support
     backtracking in order to better fit production environment.
 
-    %options
-
 %prep
     %setup -q -c
 

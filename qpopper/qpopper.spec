@@ -60,8 +60,6 @@ Provides:     POP
 %description
     Qualcom Popper is a full-featured POP3 daemon.
 
-    %options
-
 %prep
     %setup -q -n qpopper%{version}
     %patch -p0

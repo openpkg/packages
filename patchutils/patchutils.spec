@@ -68,8 +68,6 @@ AutoReqProv:  no
     containing several incremental patches can be split into individual
     incremental patches.
 
-    %options
-
 %prep
     %setup -q
 

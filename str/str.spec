@@ -53,8 +53,6 @@ AutoReqProv:  no
     of POSIX string(3), but its main intention is to provide a more
     convinient and compact API plus a more generalized functionality.
 
-    %options
-
 %prep
     %setup -q
 

@@ -52,8 +52,6 @@ AutoReqProv:  no
     available application with a functionality similar to CorelTrace or
     Adobe Streamline.
 
-    %options
-
 %prep
     %setup -q
 

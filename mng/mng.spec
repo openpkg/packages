@@ -51,8 +51,6 @@ AutoReqProv:  no
     Multiple-Image Network Graphics. MNG is the animation extension to
     the popular PNG image-format.
 
-    %options
-
 %prep
     %setup -q -n libmng-%{version}
 

@@ -55,8 +55,6 @@ AutoReqProv:  no
     translation, and optimal code selection for microprocessors. Gentle
     provides a uniform framework for all of these tasks.
 
-    %options
-
 %prep
     %setup -q
     %{l_shtool} subst -e 's;CC=cc;CC="%{l_cc} %{l_cflags -O}";' gentle/build

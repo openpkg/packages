@@ -55,8 +55,6 @@ AutoReqProv:  no
 %description
     Mirror is a batch client for mirroring FTP areas.
 
-    %options
-
 %prep
     %setup -q -c /%{name}-%{version}
     %patch -p0

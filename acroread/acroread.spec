@@ -54,8 +54,6 @@ AutoReqProv:  no
     This is the freely-available Adobe Acrobat Reader (v5) for the
     Adobe Portable Document Format (PDF).
 
-    %options
-
 %prep
     %setup -q -T -c -n acroread-%{version}
 

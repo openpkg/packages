@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     scli is a command line interface for a SNMP client.
 
-    %options
-
 %prep
     %setup -q
 

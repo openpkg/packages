@@ -51,8 +51,6 @@ AutoReqProv:  no
     named, or the file name - is given) for lines containing a match to the
     given PATTERN. By default, grep prints the matching lines.
 
-    %options
-
 %prep
     %setup -q
 

@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     MPack is a packing and unpacking tool for MIME messages.
 
-    %options
-
 %prep
     %setup -q -n mpack
 

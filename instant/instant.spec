@@ -53,8 +53,6 @@ AutoReqProv:  no
     Input to instant is the output of onsgmls (OpenJade), whose format
     is called Element Structure Information Set (ESIS).
 
-    %options
-
 %prep
     %setup -q
 

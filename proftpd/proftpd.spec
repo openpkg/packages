@@ -73,8 +73,6 @@ AutoReqProv:  no
     list of some of the sites ProFTPD powers -- many of them handling large
     volumes of traffic on a daily basis.
 
-    %options
-
 %prep
     %setup -q
 

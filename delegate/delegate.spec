@@ -56,8 +56,6 @@ AutoReqProv:  no
     Besides proxy, DeleGate can be used as a simple origin server for
     some protocols (HTTP, FTP and NNTP).
 
-    %options
-
 %prep
     %setup -q -n delegate%{version}
 

@@ -60,8 +60,6 @@ AutoReqProv:  no
     indicates successful completed action, persistent transient failure or
     permanent failure.
 
-    %options
-
 %prep
     %setup -q
 

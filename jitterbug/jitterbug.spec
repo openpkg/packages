@@ -52,8 +52,6 @@ AutoReqProv:  no
     developed by the Andrew Tridgell to handle bug tracking, problem
     reports and queries from Samba users.
 
-    %options
-
 %prep
     %setup -q -n ossp-jitterbug-%{version}
 

@@ -62,8 +62,6 @@ Provides:     JDK, JRE
     deploying, and running applets and applications in the Java
     programming language.
 
-    %options
-
 %prep
     %setup -q -c j2se14 -T
 

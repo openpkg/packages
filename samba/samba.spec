@@ -60,8 +60,6 @@ AutoReqProv:  no
     Samba is an open source software suite that provides seamless file
     and print services to SMB/CIFS clients.
 
-    %options
-
 %prep
     %setup -q
 

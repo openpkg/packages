@@ -53,8 +53,6 @@ AutoReqProv:  no
     corresponding IP addresses into a Berkeley-DB hash file. This hash
     file then can be used by the MTA to allow relaying access.
 
-    %options
-
 %prep
 
 %build

@@ -58,8 +58,6 @@ AutoReqProv:  no
     bytewise changes from a given base archive. gzip(1) and compress(1)
     archives are also handled on input and output.
 
-    %options
-
 %prep
     %setup0 -q -c -n pax-%{version}
     %setup1 -q -T -D -a 1

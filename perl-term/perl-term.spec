@@ -78,8 +78,6 @@ AutoReqProv:  no
     - IO::Tty (%{V_io_tty})
     - IO::Pty (%{V_io_tty})
 
-    %options
-
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

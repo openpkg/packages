@@ -61,8 +61,6 @@ AutoReqProv:  no
     protocols: RIP, OSPF, IS-IS, EGP, BGP, ICMP DVMRP MSDP, PIM-SM, DM,
     IGMP, etc.
 
-    %options
-
 %prep
     %setup -q -n gated-public-%{V_under}
     %patch -p0

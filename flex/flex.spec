@@ -65,8 +65,6 @@ AutoReqProv:  no
     is run, it analyzes its input for occurrences of the regular expressions.
     Whenever it finds one, it executes the corresponding C code.
 
-    %options
-
 %prep
     %setup0 -q -c -n flex-%{version}
 %if "%{with_beta}" == "yes"

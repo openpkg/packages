@@ -53,8 +53,6 @@ AutoReqProv:  no
     LDAP backend and wishing to have a suite of command line tools for
     doing the administration.
 
-    %options
-
 %prep
     %setup -q
     touch * */* # fix timestamps

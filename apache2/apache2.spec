@@ -62,8 +62,6 @@ AutoReqProv:  no
     is not a direct drop-in replacement. Use with great care and follow
     our recommendation to still not use it on production machines.
 
-    %options
-
 %prep
     %setup -q -n httpd-%{version}
 

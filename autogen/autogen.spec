@@ -59,8 +59,6 @@ AutoReqProv:  no
     AutoGen comes with an add-on package named AutoOpts that simplifies
     the maintenance and documentation of program options.
 
-    %options
-
 %prep
     %setup -q
     %patch -p0

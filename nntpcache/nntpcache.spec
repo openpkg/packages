@@ -57,8 +57,6 @@ AutoReqProv:  no
     logically inferred from the previously collated information, it is
     sent directly from the cache, without consulting the remote servers.
 
-    %options
-
 %prep
     %setup -q
     %{l_shtool} subst -e 's;test -e;test -f;g' Makefile* */Makefile*

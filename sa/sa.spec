@@ -61,8 +61,6 @@ AutoReqProv:  no
     (local, IPv4, and IPv6), type abstraction, I/O timeouts, I/O stream
     buffering and convenience I/O functions.
 
-    %options
-
 %prep
     %setup -q
 

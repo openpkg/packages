@@ -60,8 +60,6 @@ AutoReqProv:  no
     Language Standard developed by the IEEE POSIX 1003.2 Shell and
     Utilities Language Committee.
 
-    %options
-
 %prep
     %setup0 -q -c -n ksh-%{version}
     %setup1 -q -T -D -a 1

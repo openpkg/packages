@@ -53,8 +53,6 @@ AutoReqProv:  no
     compendium of hacker slang illuminating many aspects of hackish
     tradition, folklore, and humor.
 
-    %options
-
 %prep
     %setup -q
     cp %{SOURCE jarg.c} .

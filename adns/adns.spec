@@ -57,8 +57,6 @@ AutoReqProv:  no
     the various causes of failure properly; understands conventional
     resolv.conf.
 
-    %options
-
 %prep
     %setup -q
 

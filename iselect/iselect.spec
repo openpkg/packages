@@ -54,8 +54,6 @@ AutoReqProv:  no
    a pipeline filter (usually between grep and the final executing
    command).
 
-    %options
-
 %prep
     %setup -q
 

@@ -54,8 +54,6 @@ AutoReqProv:  no
     troff-level information that might have structural implications in
     SGML/XML comments.
 
-    %options
-
 %prep
     %setup -q
     chmod -R u+rw .

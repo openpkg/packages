@@ -61,8 +61,6 @@ AutoReqProv:  no
     high-level language, the outcome of an eight-year research project
     that went back to the beginning.
 
-    %options
-
 %prep
     %setup -q
 

@@ -65,8 +65,6 @@ AutoReqProv:  no
     protocol, bandwidth throttling, ratios, LDAP, XML and HTML reports,
     support for external programs to post-process uploads and more.
 
-    %options
-
 %prep
     %setup -q -n pure-ftpd-%{version}
 

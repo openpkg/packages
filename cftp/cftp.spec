@@ -49,8 +49,6 @@ AutoReqProv:  no
 %description
     CFTP is a full-screen interactive client for the FTP protocol.
 
-    %options
-
 %prep
     %setup -q
     %{l_shtool} subst -e 's;dirname(;mydirname(;g' *.[ch]

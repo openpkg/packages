@@ -53,8 +53,6 @@ AutoReqProv:  no
     use Suck. Suck does NOT use the NEWNEWS command, hated by many news
     server administrators.
 
-    %options
-
 %prep
     %setup -q
     %{l_shtool} subst -e 's;strnstr;disable_strnstr;g' killfile.c

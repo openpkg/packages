@@ -55,8 +55,6 @@ AutoReqProv:  no
     symbolically. Encoding and decoding are automated based on compact
     specifications.
 
-    %options
-
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1

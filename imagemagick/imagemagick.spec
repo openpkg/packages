@@ -78,8 +78,6 @@ AutoReqProv:  no
     Image processing operations are available from the command line, as
     well as through C, C++, and PERL-based programming interfaces.
 
-    %options
-
 %prep
     %setup -q -n ImageMagick-%{V_major}
     %{l_shtool} subst \
