@@ -1,0 +1,200 @@
+Index: unix/Makefile.gtk
+--- unix/Makefile.gtk.orig	2004-02-12 19:43:43.000000000 +0100
++++ unix/Makefile.gtk	2004-02-13 21:41:06.000000000 +0100
+@@ -78,9 +78,9 @@
+ 
+ # You can define this path to point at your tools if you need to
+ # TOOLPATH = /opt/gcc/bin
+-CC = $(TOOLPATH)cc
++CC = gcc
+ 
+-CFLAGS = -O2 -Wall -Werror -g -I. -I.. -I../charset `gtk-config --cflags`
++CFLAGS = -O2 -Wall -g -I. -I.. -I../charset `gtk-config --cflags`
+ XLDFLAGS = `gtk-config --libs`
+ ULDFLAGS =#
+ INSTALL=install
+@@ -149,13 +149,13 @@
+ 		settings.o signal.o slookup.o terminal.o toucs.o tree234.o \
+ 		utf8.o uxcfg.o uxmisc.o uxprint.o uxsel.o uxstore.o uxucs.o \
+ 		version.o wcwidth.o xenc.o xkeysym.o
+-	$(CC) $(XLDFLAGS) -o $@ be_none.o cmdline.o config.o dialog.o \
++	$(CC) -o $@ be_none.o cmdline.o config.o dialog.o \
+ 		fromucs.o gtkcols.o gtkdlg.o gtkpanel.o ldisc.o ldiscucs.o \
+ 		localenc.o logging.o macenc.o mimeenc.o misc.o pterm.o \
+ 		ptermm.o pty.o sbcs.o sbcsdat.o settings.o signal.o \
+ 		slookup.o terminal.o toucs.o tree234.o utf8.o uxcfg.o \
+ 		uxmisc.o uxprint.o uxsel.o uxstore.o uxucs.o version.o \
+-		wcwidth.o xenc.o xkeysym.o 
++		wcwidth.o xenc.o xkeysym.o $(XLDFLAGS)
+ 
+ putty: be_all.o cmdline.o config.o dialog.o fromucs.o gtkcols.o gtkdlg.o \
+ 		gtkpanel.o ldisc.o ldiscucs.o localenc.o logging.o macenc.o \
+@@ -168,7 +168,7 @@
+ 		uxmisc.o uxnet.o uxnoise.o uxprint.o uxproxy.o uxputty.o \
+ 		uxsel.o uxstore.o uxucs.o version.o wcwidth.o wildcard.o \
+ 		x11fwd.o xenc.o xkeysym.o
+-	$(CC) $(XLDFLAGS) -o $@ be_all.o cmdline.o config.o dialog.o \
++	$(CC) -o $@ be_all.o cmdline.o config.o dialog.o \
+ 		fromucs.o gtkcols.o gtkdlg.o gtkpanel.o ldisc.o ldiscucs.o \
+ 		localenc.o logging.o macenc.o mimeenc.o misc.o portfwd.o \
+ 		proxy.o pterm.o pty.o raw.o rlogin.o sbcs.o sbcsdat.o \
+@@ -178,7 +178,7 @@
+ 		sshzlib.o telnet.o terminal.o toucs.o tree234.o utf8.o \
+ 		ux_x11.o uxagentc.o uxcfg.o uxmisc.o uxnet.o uxnoise.o \
+ 		uxprint.o uxproxy.o uxputty.o uxsel.o uxstore.o uxucs.o \
+-		version.o wcwidth.o wildcard.o x11fwd.o xenc.o xkeysym.o 
++		version.o wcwidth.o wildcard.o x11fwd.o xenc.o xkeysym.o $(XLDFLAGS)
+ 
+ puttygen: cmdgen.o import.o misc.o sshaes.o sshbn.o sshdes.o sshdss.o \
+ 		sshdssg.o sshmd5.o sshprime.o sshpubk.o sshrand.o sshrsa.o \
+@@ -196,14 +196,14 @@
+ 		telnet.o terminal.o toucs.o tree234.o utf8.o uxcfg.o \
+ 		uxmisc.o uxnet.o uxprint.o uxproxy.o uxputty.o uxsel.o \
+ 		uxstore.o uxucs.o version.o wcwidth.o xenc.o xkeysym.o
+-	$(CC) $(XLDFLAGS) -o $@ be_nossh.o cmdline.o config.o dialog.o \
++	$(CC) -o $@ be_nossh.o cmdline.o config.o dialog.o \
+ 		fromucs.o gtkcols.o gtkdlg.o gtkpanel.o ldisc.o ldiscucs.o \
+ 		localenc.o logging.o macenc.o mimeenc.o misc.o proxy.o \
+ 		pterm.o pty.o raw.o rlogin.o sbcs.o sbcsdat.o settings.o \
+ 		signal.o slookup.o telnet.o terminal.o toucs.o tree234.o \
+ 		utf8.o uxcfg.o uxmisc.o uxnet.o uxprint.o uxproxy.o \
+ 		uxputty.o uxsel.o uxstore.o uxucs.o version.o wcwidth.o \
+-		xenc.o xkeysym.o 
++		xenc.o xkeysym.o $(XLDFLAGS)
+ 
+ be_all.o: ../be_all.c ../putty.h ../puttyps.h ../network.h ../misc.h \
+ 		../winstuff.h ../mac/macstuff.h ../unix/unix.h ../puttymem.h \
+@@ -560,7 +560,7 @@
+ version.o: FORCE;
+ # Hack to force version.o to be rebuilt always
+ FORCE:
+-	if test -z "$(VER)" && (cd ..; md5sum -c manifest); then \
++	if test -z "$(VER)"; then \
+ 		$(CC) $(COMPAT) $(FWHACK) $(XFLAGS) $(CFLAGS) `cat ../version.def` -c ../version.c; \
+ 	else \
+ 		$(CC) $(COMPAT) $(FWHACK) $(XFLAGS) $(CFLAGS) $(VER) -c ../version.c; \
+@@ -577,8 +577,6 @@
+ 	$(INSTALL_PROGRAM) -m 755 puttygen $(DESTDIR)$(bindir)/puttygen
+ 	$(INSTALL_PROGRAM) -m 755 puttytel $(DESTDIR)$(bindir)/puttytel
+ 	$(INSTALL_DATA) -m 644 plink.1 $(DESTDIR)$(man1dir)/plink.1
+-	$(INSTALL_DATA) -m 644 pscp.1 $(DESTDIR)$(man1dir)/pscp.1
+-	$(INSTALL_DATA) -m 644 psftp.1 $(DESTDIR)$(man1dir)/psftp.1
+ 	$(INSTALL_DATA) -m 644 pterm.1 $(DESTDIR)$(man1dir)/pterm.1
+ 	$(INSTALL_DATA) -m 644 putty.1 $(DESTDIR)$(man1dir)/putty.1
+ 	$(INSTALL_DATA) -m 644 puttygen.1 $(DESTDIR)$(man1dir)/puttygen.1
+Index: unix/pty.c
+--- unix/pty.c.orig	2003-05-11 14:28:53.000000000 +0200
++++ unix/pty.c	2004-02-13 21:38:36.000000000 +0100
+@@ -14,7 +14,12 @@
+ #define _XOPEN_SOURCE
+ #define _XOPEN_SOURCE_EXTENDED
+ #define _GNU_SOURCE
++#ifndef __FreeBSD__
+ #include <features.h>
++#else
++#define OMIT_UTMP
++#define BSD_PTYS
++#endif
+ 
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -32,6 +37,10 @@
+ #include <sys/ioctl.h>
+ #include <errno.h>
+ 
++#ifdef __FreeBSD__
++#include <sys/stat.h>
++#endif
++
+ #include "putty.h"
+ 
+ #ifndef FALSE
+@@ -567,9 +576,17 @@
+ 	ioctl(slavefd, TIOCSCTTY, 1);
+ 	pgrp = getpid();
+ 	tcsetpgrp(slavefd, pgrp);
++#ifdef __FreeBSD__
++	setpgrp( pgrp, -1 );
++#else
+ 	setpgrp();
++#endif
+ 	close(open(pty_name, O_WRONLY, 0));
++#ifdef __FreeBSD__
++	setpgrp( pgrp, -1 );
++#else
+ 	setpgrp();
++#endif
+ 	/* Close everything _else_, for tidiness. */
+ 	for (i = 3; i < 1024; i++)
+ 	    close(i);
+Index: unix/uxucs.c
+--- unix/uxucs.c.orig	2003-04-26 16:22:42.000000000 +0200
++++ unix/uxucs.c	2004-02-13 21:38:36.000000000 +0100
+@@ -12,6 +12,67 @@
+ #include "terminal.h"
+ #include "misc.h"
+ 
++#ifdef __FreeBSD__
++#include <osreldate.h>
++#if __FreeBSD_version <= 500000
++
++#include <errno.h>
++#include <rune.h>
++#include <limits.h>
++
++/*
++ * Emulate the ISO C mbrtowc() function in terms of the deprecated
++ * 4.4BSD sgetrune() function.
++ */
++size_t
++mbrtowc(wchar_t * __restrict pwc, const char * __restrict s,
++    size_t n, mbstate_t * __restrict ps __unused)
++{
++    const char *e;
++    rune_t r;
++
++    if (s == NULL) {
++        pwc = NULL;
++        s = "";
++        n = 1;
++    }
++    if ((r = sgetrune(s, n, &e)) == _INVALID_RUNE) {
++        if (n >= (size_t)MB_CUR_MAX) {
++            errno = EILSEQ;
++            return ((size_t)-1);
++        }
++        return ((size_t)-2);
++    }
++    if (pwc != NULL)
++        *pwc = (wchar_t)r;
++    return (r != 0 ? (size_t)(e - s) : 0);
++}
++
++/*
++ * Emulate the ISO C wcrtomb() function in terms of the deprecated
++ * 4.4BSD sputrune() function.
++ */
++size_t
++wcrtomb(char * __restrict s, wchar_t wc,
++    mbstate_t * __restrict ps __unused)
++{
++	char *e;
++	char buf[MB_LEN_MAX];
++
++	if (s == NULL) {
++		s = buf;
++		wc = L'\0';
++	}
++	sputrune(wc, s, MB_CUR_MAX, &e);
++	if (e == NULL) {
++		errno = EILSEQ;
++		return ((size_t)-1);
++	}
++	return ((size_t)(e - s));
++}
++#endif
++#endif
++
+ /*
+  * Unix Unicode-handling routines.
+  */
