@@ -42,7 +42,7 @@
 %define       V_mod_layout         3.2.1
 %define       V_mod_macro          1.1.2
 %define       V_mod_auth_pam       1.1.1
-%define       V_mod_auth_ldap      2.4.1
+%define       V_mod_auth_ldap      2.4.2
 %define       V_mod_gzip           1.3.19.1a
 %define       V_mod_fastcgi        2.4.2
 %define       V_mod_throttle       312
@@ -61,7 +61,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20031127
+Release:      20031128
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -787,7 +787,7 @@ AutoReqProv:  no
 
     #   optionally prepare mod_auth_ldap
 %if "%{with_mod_auth_ldap}" == "yes"
-    ( cd modauthldap
+    ( cd mod_auth_ldap
       cp mod_auth_ldap.c ../apache_%{V_apache}/src/modules/extra/
     ) || exit $?
 %endif
@@ -874,6 +874,13 @@ AutoReqProv:  no
       cflags="$cflags %{l_cppflags}"
       ldflags="$ldflags %{l_ldflags}"
       libs="$libs -lldap -llber -lssl -lcrypto"
+%if "%{with_mod_auth_ldap}" == "yes"
+      case "%{l_platform -t}" in
+          *-sunos* )
+              libs="$libs -lresolv"
+              ;;
+      esac
+%endif
 %endif
 %if "%{with_gdbm_ndbm}" == "yes"
       cflags="$cflags %{l_cppflags}"
