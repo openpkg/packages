@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20031107
+%define       V_openpkg  20031113
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1256,6 +1256,7 @@ Provides:     openpkg = 1.3.1-1.3.1
                         (grep -v '^+:' $file.bak; echo $entry; grep '^+:' $file.bak) >$file
                         rm -f $file.bak >/dev/null 2>&1
                         eval $update
+                        [ $? -ne 0 ] && exit $?
                         ;;
                 esac
             fi
