@@ -43,7 +43,7 @@
 %define       V_xml_xupdate_libxml   0.3.0
 %define       V_html_tagset          3.03
 %define       V_html_parser          3.26
-%define       V_html_tree            3.15
+%define       V_html_tree            3.16
 %define       V_rpc_xml              0.45
 %define       V_soap_lite            0.55
 %define       V_soap_lite_smartproxy 0.11
@@ -79,8 +79,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021120
-Release:      20021120
+Version:      20021124
+Release:      20021124
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/XML/XML-Parser-%{V_xml_parser}.tar.gz
