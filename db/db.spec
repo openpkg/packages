@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20030323
+Release:      20030605
 
 #   package options
 %option       with_compat no
@@ -50,7 +50,7 @@ Patch0:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.1
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -69,6 +69,10 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    mutex="no"
+    case "%{l_target}" in
+        ix86-* ) mutex="x86/gcc-assembly" ;;
+    esac
     cd build_unix
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -88,6 +92,7 @@ AutoReqProv:  no
 %else
         --disable-cxx \
 %endif
+        --with-mutex="$mutex" \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
