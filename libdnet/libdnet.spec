@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      1.8
-Release:      20040523
+Release:      20040625
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
@@ -73,6 +73,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
+        --disable-shared \
         --cache-file=./config.cache \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
