@@ -2,7 +2,7 @@
 ##  fsl.sasl -- OSSP fsl configuration for Cyrus SASL
 ##
 
-ident (sasl.*)/.+ q{
+ident .*(sasl.*)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: ",
         timezone=local
