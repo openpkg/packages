@@ -35,6 +35,10 @@
     sleep 2
     ${rt_apachectl} start
 
+%hourly -u @l_rusr@
+    opServiceEnabled rt || exit 0
+    find $rt_sessiondir -type f -amin +600 -exec rm '{}' \;
+
 %daily -u @l_rusr@
     opServiceEnabled rt || exit 0
     if [ ".$rt_log_files" != . ]; then
@@ -53,8 +57,4 @@
             -E "${rt_apachectl} restart; $rt_err_rotepilog" \
             $rt_err_files
     fi
-
-%hourly -u @l_rusr@
-    opServiceEnabled rt || exit 0
-    find $rt_sessiondir -type f -amin +600 -exec rm '{}' \;
 
