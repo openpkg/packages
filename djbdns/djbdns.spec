@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
 Version:      %{V_djbdns}
-Release:      20030722
+Release:      20030808
 
 #   list of sources
 Source0:      http://cr.yp.to/djbdns/djbdns-%{V_djbdns}.tar.gz

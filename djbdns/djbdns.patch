@@ -93,3 +93,14 @@
    finish();
    perm(0755);
  
+--- error.h.dist	2003-08-08 13:49:52.000000000 +0200
++++ error.h	2003-08-08 13:49:58.000000000 +0200
+@@ -1,7 +1,7 @@
+ #ifndef ERROR_H
+ #define ERROR_H
+ 
+-extern int errno;
++#include <errno.h>
+ 
+ extern int error_intr;
+ extern int error_nomem;
