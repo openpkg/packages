@@ -25,10 +25,10 @@
 
 #   package versions
 %define       V_gtk_perl           0.7009
-%define       V_extutils_depends   0.103
+%define       V_extutils_depends   0.104
 %define       V_extutils_pkgconfig 1.02
-%define       V_glib               1.011
-%define       V_gtk2               1.011
+%define       V_glib               1.012
+%define       V_gtk2               1.012
 
 #   package information
 Name:         perl-gtk
@@ -39,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031116
-Release:      20031116
+Version:      20031121
+Release:      20031121
 
 #   package options
 %option       with_gtk1          yes
