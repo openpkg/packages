@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        IRC
 License:      BSD
-Version:      20011210
-Release:      20020215
+Version:      20020310
+Release:      20020314
 
 #   list of sources
 Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
