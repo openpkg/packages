@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      GPL
 Version:      1.5
-Release:      20030628
+Release:      20031003
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/OpenSP-%{version}.tar.gz
@@ -68,6 +68,7 @@ AutoReqProv:  no
         --enable-default-catalog=%{l_prefix}/share/sgml/catalog \
         --enable-default-search-path=%{l_prefix}/share/sgml \
         --disable-shared \
+        --enable-http \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
