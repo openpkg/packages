@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20041001
+Release:      20041002
 
 #   package options
 %option       with_perl  no
@@ -55,7 +55,7 @@ Patch0:       aspell.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, perl, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, ncurses, perl
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg >= 5.8.3-20040126
