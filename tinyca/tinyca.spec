@@ -35,8 +35,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Misc
 License:      GPL
-Version:      0.6.2
-Release:      20040613
+Version:      0.6.3
+Release:      20040618
 
 #   list of sources
 Source0:      http://tinyca.sm-zone.net/tinyca-%{version}.tar.gz
