@@ -29,7 +29,7 @@
 %define       V_text_reform                  1.11
 %define       V_text_autoformat              1.12
 %define       V_text_quoted                  1.3
-%define       V_locale_maketext              1.06
+%define       V_locale_maketext              1.07
 
 #   package information
 Name:         perl-text
@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031202
-Release:      20031202
+Version:      20040112
+Release:      20040112
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Text/Text-Template-%{V_text_template}.tar.gz
