@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      MIT
-Version:      1.2.7
-Release:      20030409
+Version:      1.2.8
+Release:      20030410
 
 #   list of sources
 Source0:      http://www.mirrors.wiretapped.net/security/cryptography/apps/kerberos/krb5-mit/unix/krb5-%{version}.tar.gz
-Source1:      http://web.mit.edu/kerberos/www/advisories/2003-004-krb4_patchkit.tar.gz
 Patch0:       kerberos.patch
 
 #   build information
@@ -58,10 +57,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n krb5-%{version}
-    %setup -q -n krb5-%{version} -D -a 1
-    ( cd src
-      %{l_patch} -p0 <../2003-004-krb4_patchkit/patch.%{version}
-    ) || exit 1
     %patch -p1
 
 %build
