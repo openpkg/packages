@@ -1562,7 +1562,7 @@ Provides:     OpenPKG
                     rm -f /etc/rc.d/openpkg-${name} >/dev/null 2>&1
                     ( echo "#!/bin/sh"
                       echo "##"
-                      echo "##  ${name} -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
+                      echo "##  openpkg-${name} -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
                       echo "##"
                       echo ""
                       echo "# PROVIDE: openpkg-${name}"
