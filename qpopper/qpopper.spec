@@ -94,8 +94,6 @@ Conflicts:    teapop
     ./configure \
         --prefix=%{l_prefix} \
         --sbindir=%{l_prefix}/sbin \
-        --enable-cache-dir=%{l_prefix}/var/qpopper/cache \
-        --enable-spool-dir=%{l_prefix}/var/qpopper/spool \
         --enable-apop=%{l_prefix}/etc/qpopper/qpopper.auth \
         --enable-popuid=%{l_rusr} \
         --disable-bulldb \
