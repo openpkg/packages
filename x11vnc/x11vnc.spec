@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        X11
 License:      GPL
 Version:      0.6.2
-Release:      20040920
+Release:      20041021
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libvncserver/x11vnc-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog x11vnc = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/x11vnc/
+        url       = http://prdownloads.sourceforge.net/libvncserver/
         regex     = x11vnc-(__VER__)\.tar\.gz
     }
 
