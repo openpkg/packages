@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20030721
+Release:      20030722
 
 #   package options
 %option       with_xforms no
@@ -46,7 +46,7 @@ Release:      20030721
 Source0:      ftp://ftp.lyx.org/pub/lyx/stable/lyx-%{V_lyx}.tar.gz
 Source1:      http://savannah.nongnu.org/download/xforms/stable.pkg/%{V_xforms}/xforms-%{V_xforms}.tar.gz
 Patch0:       lyx.patch
-Patch1:       xforms.patch
+Patch1:       lyx.patch.xforms
 
 #   build information
 Prefix:       %{l_prefix}
