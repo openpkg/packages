@@ -1,0 +1,120 @@
+##
+##  transfig.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2002 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2002 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2002 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         transfig
+Summary:      Translate Fig Format Files
+URL:          http://www.xfig.org/
+Vendor:       Brian V. Smith et al.
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EVAL]
+Group:        XWindow
+License:      MIT-style
+Version:      3.2.4
+Release:      20030312
+
+#   list of sources
+Source0:      http://www.xfig.org/xfigdist/transfig.%{version}.tar.gz
+Patch0:       transfig.patch
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20021204, X11, gcc, make, zlib, jpeg, png, xpm
+PreReq:       OpenPKG, openpkg >= 20021204, X11
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Transfig is a batch utility for translating Fig input format files
+    (as produced by XFig) into various output formats.
+
+%prep
+    %setup -q -n transfig.%{version}
+    %patch -p0
+
+%build
+    #   configure package
+    %{l_shtool} subst \
+        -e 's;^\(NEED_STRERROR.*\)$;XCOMM \1;' \
+        -e 's;^\(XFIGLIBDIR =\).*$;\1 %{l_prefix}/lib/X11/xfig;' \
+        -e 's;^\(PNGLIBDIR =\).*$;\1 %{l_prefix}/lib;' \
+        -e 's;^\(PNGINC =\).*$;\1 -I%{l_prefix}/include/libpng;' \
+        -e 's;^\(XPMLIBDIR =\).*$;\1 %{l_prefix}/lib;' \
+        -e 's;^\(XPMINC =\).*$;\1 -I%{l_prefix}/include/X11;' \
+        -e 's;^XCOMM \(DA4 =.*\)$;\1;' \
+        -e 's;^XCOMM \(#define USEXPM.*\)$;\1;' \
+        -e 's;^\(#define I18N\)$;XCOMM \1;' \
+        fig2dev/Imakefile
+    %{l_shtool} subst \
+        -e 's;#ifdef USE_PNG;#if 1;' \
+        -e 's;#ifdef USE_XPM;#if 1;' \
+        -e 's;^\(INCLUDES = .*\);\1 -I%{l_prefix}/include/libpng -I%{l_prefix}/include/X11;' \
+        fig2dev/dev/Imakefile
+    %{l_shtool} subst \
+        -e 's;^XCOMM \(USELATEX2E = .*\)$;\1;' \
+        transfig/Imakefile
+    X11BINDIR=`%{l_prefix}/etc/rc --query x11_bindir`
+    export PATH="$PATH:$X11BINDIR"
+    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
+    %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
+    %{l_make} includes
+
+    #   build binaries
+    %{l_make} %{l_mflags}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+
+    #   manually install package
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/X11/xfig/bitmaps \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -s -m 755 \
+        fig2dev/fig2dev transfig/transfig \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 755 \
+        fig2dev/fig2ps2tex.sh.script \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/fig2ps2tex
+    %{l_shtool} install -c -m 755 \
+        fig2dev/pic2tpic.script \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/pic2tpic
+    %{l_shtool} install -c -m 644 \
+        fig2dev/bitmaps/* $RPM_BUILD_ROOT%{l_prefix}/lib/X11/xfig/bitmaps/
+    %{l_shtool} install -c -m 644 \
+        doc/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/lib/X11' \
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
