@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.8
-Release:      20030605
+Release:      20030606
 
 #   package options
 %option       with_mysql  no
@@ -50,8 +50,8 @@ Source4:      rc.proftpd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, ncurses, make
-PreReq:       OpenPKG, openpkg >= 20030103, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20030103, ncurses, getopt, make
+PreReq:       OpenPKG, openpkg >= 20030103, ncurses, getopt
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  MYSQL
 %endif
@@ -60,7 +60,7 @@ BuildPreReq:  PAM
 PreReq:       PAM
 %endif
 %if "%{with_pgsql}" == "yes"
-BuildPreReq:  postgresql
+BuildPreReq:  postgresql, openssl
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -83,6 +83,17 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    #   utils also require link with getopt
+    %{l_shtool} subst \
+        -e 's;\(\$(BUILD_FTPCOUNT_OBJS).*\);\1 %{l_ldflags} -lgetopt;g' \
+        -e 's;\(\$(BUILD_FTPSHUT_OBJS).*\);\1 %{l_ldflags} -lgetopt;g' \
+        -e 's;\(\$(BUILD_FTPTOP_OBJS).*\);\1 %{l_ldflags} -lgetopt;g' \
+        -e 's;\(\$(BUILD_FTPWHO_OBJS).*\);\1 %{l_ldflags} -lgetopt;g' \
+        Makefile.in
+    #   libpq also requires openssl
+    %{l_shtool} subst \
+        -e 's;-lpq;-lpq -lssl -lcrypto;g' \
+        contrib/mod_sql_postgres.c
 
 %build
     #   make non-standard "rundir" the same as standard "sysconfdir"
@@ -120,6 +131,7 @@ AutoReqProv:  no
 %else
     CPPFLAGS="%{l_cppflags ncurses}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lgetopt" \
 %endif
     ./configure \
         --prefix=%{l_prefix} \
@@ -128,6 +140,7 @@ AutoReqProv:  no
         --with-modules="$MOD" \
         --with-includes="$MOD_INC" \
         --with-libraries="$MOD_LIB" \
+        --without-getopt \
 %if "%{with_pam}" == "yes"
         --enable-auth-pam
 %else
