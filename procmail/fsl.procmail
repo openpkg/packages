@@ -1,0 +1,15 @@
+##
+##  fsl.procmail -- OSSP fsl configuration
+##
+
+ident (procmail)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/procmail/procmail.log",
+            append=1, perm=0644
+        )
+    }
+};
