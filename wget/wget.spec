@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Web
 License:      GPL
-Version:      1.8
-Release:      20011210
+Version:      1.8.1
+Release:      20011226
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
