@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      MIT-style
-Version:      0.9.6
-Release:      20041204
+Version:      0.9.7
+Release:      20041219
 
 #   package options
 %option       with_perl no
