@@ -39,11 +39,11 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20050209
+%define       V_openpkg  20050221
 
 #   the used software versions
 %define       V_rpm      4.2.1
-%define       V_zlib     1.2.1
+%define       V_zlib     1.2.2
 %define       V_bzip2    1.0.2
 %define       V_beecrypt 4.1.2
 %define       V_curl     7.13.0
@@ -80,7 +80,7 @@ Source7:      ftp://ftp.gnu.org/gnu/make/make-%{V_make}.tar.gz
 Source8:      ftp://sources.redhat.com/pub/bzip2/v102/bzip2-%{V_bzip2}.tar.gz
 Source9:      http://curl.haxx.se/download/curl-%{V_curl}.tar.gz
 Source10:     http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{V_beecrypt}.tar.gz
-Source11:     http://www.gzip.org/zlib/zlib-%{V_zlib}.tar.gz
+Source11:     http://www.zlib.net/zlib-%{V_zlib}.tar.gz
 Source12:     HISTORY
 Source13:     README
 Source14:     aux.prereq.sh
@@ -131,7 +131,6 @@ Source58:     tar.patch
 Source59:     uuid.8
 Source60:     uuid.pod
 Source61:     uuid.sh
-Source62:     zlib.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -207,7 +206,7 @@ Provides:     OpenPKG
     }
     prog openpkg:zlib = {
         version   = %{V_zlib}
-        url       = http://www.gzip.org/zlib/
+        url       = http://www.zlib.net/
         regex     = zlib-(__VER__)\.tar\.gz
     }
     prog openpkg:uuid = {
@@ -516,9 +515,6 @@ Provides:     OpenPKG
     set +x; VERBOSE "PREPARATION: Apply OpenPKG Patches to Distributions"; set -x
 
     #   apply OpenPKG patches to distribution trees
-    ( cd zlib-%{V_zlib}
-      ${l_patch} -p0 <`SOURCE zlib.patch`
-    ) || exit $?
     ( cd rpm-%{V_rpm}
       sed -e "s;@l_prefix@;%{l_prefix};g" <`SOURCE rpm.patch.bugfix`  | ${l_patch} -p0
       sed -e "s;@l_prefix@;%{l_prefix};g" <`SOURCE rpm.patch.feature` | ${l_patch} -p0
