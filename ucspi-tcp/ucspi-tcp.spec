@@ -38,6 +38,7 @@ Release:      20050301
 
 #   list of sources
 Source0:      http://cr.yp.to/ucspi-tcp/ucspi-tcp-%{version}.tar.gz
+Source1:      http://smarden.org/pape/djb/manpages/ucspi-tcp-%{version}-man-20020317.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %setup -q -D -T -a 1
 
 %build
     #   build programs
@@ -74,7 +76,8 @@ AutoReqProv:  no
     #   create installation hierarchy
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
 
     #   install programs
     %{l_shtool} install -c -s -m 755 \
@@ -84,6 +87,10 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         date@ finger@ http@ mconnect who@ tcpcat \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
+
+    #   install manual pages
+    %{l_shtool} install -c -m 644 \
+        ucspi-tcp-*-man/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

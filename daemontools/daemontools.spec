@@ -38,7 +38,8 @@ Release:      20050301
 
 #   list of sources
 Source0:      http://cr.yp.to/daemontools/daemontools-%{version}.tar.gz
-Source1:      rc.daemontools
+Source1:      http://smarden.org/pape/djb/manpages/daemontools-%{version}-man-20020131.tar.gz
+Source2:      rc.daemontools
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
+    %setup -q -D -T -a 1
 
 %build
     #   build programs
@@ -76,6 +78,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/var/daemontools/service
 
     #   install programs
@@ -87,6 +90,10 @@ AutoReqProv:  no
       %{l_shtool} install -c -m 755 \
           svscanboot $RPM_BUILD_ROOT%{l_prefix}/bin/
     ) || exit $?
+
+    #   install manual pages
+    %{l_shtool} install -c -m 644 \
+        daemontools-man/*.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
