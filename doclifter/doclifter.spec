@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
-Version:      1.0.3
-Release:      20030214
+Version:      1.0.4
+Release:      20030318
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/doclifter/doclifter-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.catb.org/~esr/doclifter/doclifter-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, python
+BuildPreReq:  OpenPKG, openpkg >= 20020206
 PreReq:       OpenPKG, openpkg >= 20020206, python
 AutoReq:      no
 AutoReqProv:  no
@@ -59,7 +59,6 @@ AutoReqProv:  no
     chmod -R u+rw .
 
 %build
-    #   no-op
 
 %install
     rm -rf $RPM_BUILD_ROOT
