@@ -45,7 +45,7 @@
 %define       V_rpm      4.2.1
 %define       V_zlib     1.2.1
 %define       V_bzip2    1.0.2
-%define       V_beecrypt 4.0.0
+%define       V_beecrypt 4.1.0
 %define       V_curl     7.12.2
 %define       V_make     3.80
 %define       V_gzip     1.3.5
