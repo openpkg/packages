@@ -36,7 +36,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      GPL
 Version:      1.5.0
-Release:      20031121
+Release:      20031127
 
 #   package options
 %option       with_fsl  yes

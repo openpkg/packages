@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}
-Release:      20031010
+Release:      20031127
 
 #   package options
 %option       with_fsl  yes

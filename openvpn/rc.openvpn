@@ -37,7 +37,7 @@
     rcService openvpn enable yes || exit 0
     rcService openvpn active no && exit 0
     openvpn_signal TERM
-    rm $openvpn_pidfile
+    rm -f $openvpn_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService openvpn enable yes || exit 0

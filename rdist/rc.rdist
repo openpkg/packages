@@ -37,7 +37,7 @@
     rcService rdist enable yes || exit 0
     rcService rdist active no && exit 0
     rdist_signal TERM
-    rm $rdist_pidfile
+    rm -f $rdist_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService rdist enable yes || exit 0

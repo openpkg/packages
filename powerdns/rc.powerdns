@@ -56,8 +56,8 @@
     rcService powerdns enable yes || exit 0
     rcService powerdns active no && exit 0
     powerdns_signal TERM
-    rm -f $powerdns_pidfile
-    rm -f $powerdns_sckfile
+    rm -f $powerdns_pidfile 2>/dev/null || true
+    rm -f $powerdns_sckfile 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService powerdns enable yes || exit 0

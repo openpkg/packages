@@ -49,7 +49,7 @@
     rcService nagios enable yes || exit 0
     rcService nagios active no && exit 0
     nagios_signal TERM
-    rm -f $nagios_pidfile
+    rm -f $nagios_pidfile 2>/dev/null || true
 
 %restart -u @l_musr@
     rcService nagios enable yes || exit 0
