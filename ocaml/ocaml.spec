@@ -33,10 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      LGPL+QPL
 Version:      3.06
-Release:      20030111
+Release:      20030528
 
 #   list of sources
-Source0:      ftp://ftp.inria.fr/lang/caml-light/ocaml-%{version}/ocaml-%{version}.tar.gz
+Source0:      http://caml.inria.fr/distrib/ocaml-%{version}/ocaml-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
