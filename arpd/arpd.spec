@@ -26,7 +26,7 @@
 #   package information
 Name:         arpd
 Summary:      Address Resolution Protocol (ARP) Reply Daemon
-URL:          http://www.citi.umich.edu/u/provos/honeyd/
+URL:          http://www.honeyd.org/tools.php
 Vendor:       Niels Provos, Dug Song
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20041010
+Release:      20041015
 
 #   package options
 %option       with_fsl  yes

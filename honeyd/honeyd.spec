@@ -26,7 +26,7 @@
 #   package information
 Name:         honeyd
 Summary:      Creates a Virtual Host on Network
-URL:          http://www.citi.umich.edu/u/provos/honeyd/
+URL:          http://www.honeyd.org/
 Vendor:       Niels Provos
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Security
 License:      BSD
 Version:      0.8b
-Release:      20040920
+Release:      20041015
 
 #   package options
 %option       with_fsl  yes
