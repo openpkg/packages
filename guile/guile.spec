@@ -54,17 +54,15 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    # GNUC on sparc requires -DSCM_DEBUG_TYPING_STRICTNESS=1
-    # Forte C on sparc breaks with -DSCM_DEBUG_TYPING_STRICTNESS=1
-    opt=""
+    opt="%{l_cflags -O}"
     case "%{l_target}" in
         *-solaris* )
-            opt="-DSCM_DEBUG_TYPING_STRICTNESS=1"
+            opt="%{l_cflags}"
             ;;
     esac
     CC="%{l_cc}" \
     LD="%{l_prefix}/bin/ld" \
-    CFLAGS="%{l_cflags -O} $opt" \
+    CFLAGS="$opt" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared \
