@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Development
 License:      GPL
-Version:      5.5.7
-Release:      20040207
+Version:      5.6.0
+Release:      20040226
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
