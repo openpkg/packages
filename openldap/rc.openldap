@@ -13,7 +13,7 @@
 
 %start -p 200 -u @l_susr@
     opServiceEnabled openldap || exit 0
-    @l_prefix@/libexec/slapd
+    @l_prefix@/libexec/openldap/slapd
 
 %stop -p 200 -u @l_susr@
     opServiceEnabled openldap || exit 0
@@ -23,7 +23,7 @@
     opServiceEnabled openldap || exit 0
     kill -INT `cat @l_prefix@/var/openldap/slapd.pid`
     sleep 2
-    @l_prefix@/libexec/slapd
+    @l_prefix@/libexec/openldap/slapd
 
 %daily -u @l_susr@
     opServiceEnabled openldap || exit 0
