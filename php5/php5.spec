@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      5.0.3
-Release:      20041216
+Release:      20050217
 
 #   package options
 %option       with_calendar      no
@@ -95,6 +95,7 @@ Release:      20041216
 #   list of sources
 Source0:      http://static.php.net/www.php.net/distributions/php-%{version}.tar.gz
 Source1:      php.ini
+Patch0:       php5.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -232,6 +233,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n php-%{version}
+    %patch -p0
     %{l_shtool} subst \
         -e 's;\(/include\)/freetype2;\1;' \
         configure \
