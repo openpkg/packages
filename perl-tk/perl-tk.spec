@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_tk                   804.025_beta8
+%define       V_tk                   804.025_beta9
 %define       V_tk_tiff              0.09
 %define       V_tk_jpeg              2.014
 %define       V_tk_png               2.005
@@ -51,7 +51,7 @@
 %define       V_tk_splashscreen      1.0
 %define       V_tk_task              1.1
 %define       V_tk_textansicolor     0.15
-%define       V_tk_treegraph         1.026
+%define       V_tk_treegraph         1.027
 %define       V_tk_workspace         1.75
 %define       V_tk_worldcanvas       1.2.7
 
@@ -64,8 +64,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031208
-Release:      20031208
+Version:      20031211
+Release:      20031211
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
