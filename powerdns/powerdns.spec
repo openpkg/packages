@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        DNS
 License:      GPL
 Version:      2.9.7
-Release:      20030324
+Release:      20030404
 
 #   package options
 %option       with_fsl   yes
@@ -68,6 +68,8 @@ PreReq:       postgresql
 %endif
 AutoReq:      no
 AutoReqProv:  no
+Provides:     DNS
+Conflicts:    bind, bind8
 
 %description
     The PowerDNS name server is a modern, advanced and high performance
