@@ -130,7 +130,7 @@ sub find_options ($$) {
     my($spec, $descr) = @_;
     my $evar = {};
     $descr =~ s/--define\s*'(\S+)\s*\%\{\1\}'/$evar->{$1} = '%{'.$1.'}', ''/sge; # before openpkg-20021230
-    $spec =~ s/^%option\s*(\S+)\s+\S+/$evar->{$1} = '%{'.$1.'}', ''/mge;         # after  openpkg-20021230
+    $spec =~ s/^%option\s+(\S+)\s+\S+/$evar->{$1} = '%{'.$1.'}', ''/mge;         # after  openpkg-20021230
     return $evar;
 }
 
