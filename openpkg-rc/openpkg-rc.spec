@@ -1,8 +1,8 @@
 ##
 ##  openpkg-rc.spec -- OpenPKG RPM Specification
-##  Copyright (c) 2000-2003 Cable & Wireless Deutschland GmbH
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -67,14 +67,16 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg-rc \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man5
+        $RPM_BUILD_ROOT%{l_prefix}/man/man5 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8
     %{l_shtool} install -s -c -m 755 \
         rc $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/openpkg-rc
     %{l_shtool} install -c -m 644 \
-        %{SOURCE rc.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg-rc/
+        %{SOURCE rc.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg-rc/rc.fixme
     %{l_shtool} install -c -m 644 \
-        rc.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/openpkg-rc.1
+        -e 's;RC 1;RC 8;g' \
+        -e 's;rc\(.*\)(1);rc\1(8);g' \
+        rc.1 $RPM_BUILD_ROOT%{l_prefix}/man/man8/rc.8
     %{l_shtool} install -c -m 644 \
         rc-sample.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
