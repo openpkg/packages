@@ -2,6 +2,7 @@
 2004
 ====
 
+20040210 use "<compat>" for "%l_tag_fmt" on upgrades to be more OpenPKG 1.3 compatible
 20040210 we more smart and accept not-existing "Class:" headers for compatibility.
 20040209 cleanup "rpmmacros" for consistent "%l_prefix" usage and fix "rpmtool not found" issue
 20040208 added version tracking for OSSP uuid

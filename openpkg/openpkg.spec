@@ -369,7 +369,7 @@ Provides:     openpkg = 1.3.1-1.3.1
     if [ ".%{?l_tag_fmt:set}" = .set ]; then
         tag="%{l_tag_fmt}"
     else
-        tag="<loc>"
+        tag="<compat>"
     fi
     echo "tag=\"$tag\"; export tag" >>.buildenv
 
