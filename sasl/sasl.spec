@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.15
-Release:      20031014
+Release:      20031110
 
 #   package options
 %option       with_fsl    yes
@@ -293,6 +293,12 @@ AutoReqProv:  no
     exit 0
 
 %post
+%if "%{with_pam}" == "yes"
+    if [ $1 -eq 1 ]; then
+        #   after install, add PAM configuration entry
+        $RPM_INSTALL_PREFIX/sbin/pamtool --add --smart --name=sasl
+    fi
+%endif
     if [ $1 -eq 2 ]; then
         #   after upgrade, restore status
         eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
@@ -305,5 +311,9 @@ AutoReqProv:  no
     [ $1 -eq 0 ] || exit 0
     %{l_rc} sasl stop 2>/dev/null
     rm -f $RPM_INSTALL_PREFIX/var/sasl/log/*.log* >/dev/null 2>&1 || true
+%if "%{with_pam}" == "yes"
+    #   remove PAM configuration entry
+    $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=sasl
+%endif
     exit 0
 
