@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      4.11
-Release:      20030707
+Release:      20030711
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
@@ -83,6 +83,9 @@ AutoReqProv:  no
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/com
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/cgi
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/aegis.cgi $RPM_BUILD_ROOT%{l_prefix}/cgi/
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/aegis.cgi.i
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%attr(4755,%{l_susr},%{l_sgrp}) %{l_prefix}/bin/aegis' \
         '%attr(4755,%{l_susr},%{l_sgrp}) %{l_prefix}/bin/aeimport'
