@@ -146,7 +146,8 @@ rcTmp () {
         fi
         return 0
     elif [ ".${mode}" = .file ]; then
-        return "${RC_TMPDIR}/${name:-tmp}"
+        echo "${RC_TMPDIR}/${name:-tmp}"
+        return 0
     elif [ ".${mode}" = .kill ]; then
         if [ ".${RC_TMPDIR}" = . ]; then
             rcMsg -e "rcTmp: no secure temporary directory known"
