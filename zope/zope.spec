@@ -31,7 +31,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Web
 License:      GPL
-Version:      2.4.1
+Version:      2.4.2
 Release:      %{l_branch}.0
 
 #   list of sources
