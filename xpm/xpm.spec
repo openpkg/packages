@@ -23,6 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
+# FIXME rse general problem: openwin's imake/xmkmf wants to use Workshop Compiler under Solaris
+
 #   package information
 Name:         xpm
 Summary:      XPM Image Format
