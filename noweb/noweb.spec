@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Text
 License:      GPL
-Version:      2.10b
-Release:      20020717
+Version:      2.10c
+Release:      20020718
 
 #   list of sources
 Source0:      ftp://ftp.eecs.harvard.edu/pub/nr/noweb-%{version}.tgz
@@ -65,6 +65,7 @@ AutoReqProv:  no
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
         LIBSRC=icon \
+        ICONC=icont \
         BIN=%{l_prefix}/bin \
         MAN=%{l_prefix}/man \
         LIB=%{l_prefix}/share/noweb \
@@ -81,6 +82,7 @@ AutoReqProv:  no
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
         LIBSRC=icon \
+        ICONC=icont \
         BIN=$RPM_BUILD_ROOT%{l_prefix}/bin \
         MAN=$RPM_BUILD_ROOT%{l_prefix}/man \
         LIB=$RPM_BUILD_ROOT%{l_prefix}/share/noweb \
