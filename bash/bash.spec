@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        Shell
 License:      GPL
 Version:      %{V_real}
-Release:      20030721
+Release:      20030725
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_real}.tar.gz
@@ -76,6 +76,7 @@ AutoReqProv:  no
     %patch6 -p0
 
 %build
+    #   configure package
     ( #   force disabled wide-character support
       echo "ac_cv_header_wchar_h=no"
       echo "ac_cv_header_wctype_h=no"
@@ -100,18 +101,29 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/etc/profile;%{l_prefix}/etc/bash/profile;' \
         doc/bash.1
+
+    #   build package
     %{l_make} %{l_mflags}
 
 %install
+    #   install package
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install \
+        prefix=$RPM_BUILD_ROOT%{l_prefix}
+
+    #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/bashbug.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/bashbug
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/bash
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/bash
+
+    #   install global configuration
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/bash
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE profile} $RPM_BUILD_ROOT%{l_prefix}/etc/bash/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/bash/profile'
@@ -123,6 +135,7 @@ AutoReqProv:  no
 
 %post
     if [ ".$1" = .1 ]; then
+        #   display note about login shell prerequisite
         if [ -f /etc/shells ]; then
             if [ ".`grep $RPM_INSTALL_PREFIX/bin/bash /etc/shells`" = . ]; then
                 ( echo "Hint: To use $RPM_INSTALL_PREFIX/bin/bash as the login"

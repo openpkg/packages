@@ -1,5 +1,5 @@
 ##
-##  @l_prefix@/etc/bash/profile -- Global Bash Profile
+##  @l_prefix@/etc/bash/profile -- Global GNU Bash Profile
 ##
 
 #   welcome and goodbye message ;)
@@ -90,7 +90,7 @@ root () {
     fi
 }
 
-#   suck in the Bourne-Shell environment of all OpenPKG packages
+#   load the Bourne-Shell environment of all installed OpenPKG packages
 eval `@l_prefix@/etc/rc --eval all env`
 
 #   path to user environment init script
