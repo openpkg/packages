@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040530
+Release:      20040608
 
 #   package options
 %option       with_bdb       yes
@@ -57,7 +57,7 @@ Patch0:       mysql41.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  zlib
 PreReq:       zlib
