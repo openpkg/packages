@@ -33,16 +33,18 @@ Distribution: OpenPKG
 Class:        PRIV
 Group:        Database
 License:      Commercial
-Version:      9.2.0.1
-Release:      20040413
+Version:      9.2.0
+Release:      20040525
 
 #   list of sources
-Source0:      http://www.oracle.com/::/oracle-barebone-%{version}.ix86-linux.cpio.bz2
-Source1:      http://www.oracle.com/::/oracle-barebone-%{version}.sparc64-solaris.cpio.bz2
-Source2:      oracle-barebone.txt
-Source3:      oracle-barebone.pl
+Source0:      http://www.oracle.com/::/oracle-barebone-%{version}.4.ix86-linux.cpio.bz2
+Source1:      http://www.oracle.com/::/oracle-barebone-%{version}.1.sun4u-sunos5.8.cpio.bz2
+Source2:      http://www.oracle.com/::/oracle-barebone-%{version}.1.sun4u-sunos5.9.cpio.bz2
+Source3:      oracle-barebone.txt
+Source4:      oracle-barebone.pl
 %NoSource     0
 %NoSource     1
+%NoSource     2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +56,7 @@ AutoReqProv:  no
 
 %description
     This is the Oracle Barebone distribution, containing the Oracle 9i
-    9.2.0.1 Client C API. It is a stripped down installation file set of
+    9.2.0.X Client C API. It is a stripped down installation file set of
     a standard Oracle 9i Client Run-Time installation.
 
 %track
@@ -67,6 +69,9 @@ AutoReqProv:  no
     }
 
 %prep
+    echo "%{l_platform -p}"
+    echo "%{l_platform -t}"
+    echo "%{l_platform -c}"
     %setup -T -D -c
 
 %build
@@ -78,11 +83,12 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/oracle-barebone
 
     #   unpack barebone distribution
-    #   (rpmlint workaround: %{SOURCE2} %{SOURCE3})
+    #   (rpmlint workaround: %{SOURCE3} %{SOURCE4})
     ( cd $RPM_BUILD_ROOT%{l_prefix}/libexec/oracle-barebone
       case "%{l_platform -t}" in
           i?86*-linux*  ) cpio="%{SOURCE0}" ;;
-          sun4*-sunos5* ) cpio="%{SOURCE1}" ;;
+          sun4*-sunos5.8* ) cpio="%{SOURCE1}" ;;
+          sun4*-sunos5.9* ) cpio="%{SOURCE2}" ;;
           * ) echo "Platform \"%{l_platform -t}\" not supported" 1>&2; exit 1 ;;
       esac
       #   unpack with vendor cpio(1)
@@ -121,6 +127,15 @@ AutoReqProv:  no
     ) >sqlplus
     %{l_shtool} install -c -m 755 \
         sqlplus $RPM_BUILD_ROOT%{l_prefix}/bin/
+    ( echo "#!/bin/sh"
+      echo "ORACLE_HOME=\"%{l_prefix}/libexec/oracle-barebone\""
+      echo "export ORACLE_HOME"
+      echo "LD_LIBRARY_PATH=\"%{l_prefix}/libexec/oracle-barebone/lib:/usr/lib\""
+      echo "export LD_LIBRARY_PATH"
+      echo "exec %{l_prefix}/libexec/oracle-barebone/bin/tnsping \${1+\"\$@\"}"
+    ) >tnsping
+    %{l_shtool} install -c -m 755 \
+        tnsping $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

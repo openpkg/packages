@@ -14,17 +14,20 @@ my @list = (qw(
     lib32
     rdbms/
     !rdbms/jlib/
+    !rdbms/admin/
+    !rdbms/install/
     network/mesg/
-    network
+    network/admin/
+    network/lib/
+    network/lib32/
     ocommon/
-    !ocommon/nls/lbuilder/jlib/
+    !ocommon/nls/lbuilder/
     bin/sqlplus
+    bin/tnsping
     bin
     sqlplus/
     oracore/zoneinfo/
     oracore
-    network/admin/
-    network/admin/samples/
 ));
 
 #   determine effective file list
@@ -57,9 +60,10 @@ foreach my $file (@list) {
      }
 }
 
+
 #  roll CPIO archives
 my $io = new IO::File
-    "| cpio -o 2>/dev/null" .
+    "| cpio -oL 2>/dev/null" .
     "| bzip2 -9 >oracle-barebone-$version.$platform.cpio.bz2";
 $io->print(join("\n", @files)."\n");
 $io->close();
