@@ -23,7 +23,7 @@
 ##  
 
 %define       V_one  1.3.1
-%define       V_two  2.0.4
+%define       V_two  2.0.5
 
 #   package information
 Name:         freetype
@@ -35,7 +35,7 @@ Distribution: OpenPKG [EXP]
 Group:        Graphics
 License:      GPL
 Version:      %{V_two}
-Release:      3
+Release:      0
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/pub/freetype1/freetype-%{V_one}.tar.gz
