@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
-Version:      0.6.3
-Release:      20031223
+Version:      0.6.4
+Release:      20040102
 
 #   package options
 %option       with_agrep  no
