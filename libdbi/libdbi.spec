@@ -111,6 +111,7 @@ AutoReqProv:  no
 %if "%{with_pgsql}" == "yes"
       LIBS="$LIBS -lssl -lcrypto -lcrypt"
 %endif
+      LIBS="$LIBS `pwd`/../libdbi-%{V_dbi}/src/.libs/libdbi.a"
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
