@@ -163,9 +163,10 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix} \
           --enable-max-features \
-          --without-x \
           --with-tlib=termcap \
-          --disable-gui
+          --enable-gui=auto \
+          --enable-gtk-check \
+          --enable-gnome-check
       %{l_make} %{l_mflags -O}
     )
 
