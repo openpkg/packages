@@ -33,7 +33,7 @@
 %define       V_kolab_ldap_backend_slurpd       1.01
 %define       V_kolab_ldap_backend_dirservd     1.01
 %define       V_kolab_cyrus                     1.01
-%define       V_kolab_conf                      1.02
+%define       V_kolab_conf                      1.03
 %define       V_kolab_dirserv                   1.01
 %define       V_kolab_mailer                    1.01
 
