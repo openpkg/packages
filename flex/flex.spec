@@ -31,7 +31,7 @@
 #   package versions
 %define       V_release        2.5.4a
 %define       V_release_maj    2.5.4
-%define       V_beta           2.5.15
+%define       V_beta           2.5.16
 
 #   package information
 Name:         flex
@@ -43,7 +43,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20020822
+Release:      20020829
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/non-gnu/flex/flex-%{V_release}.tar.gz
