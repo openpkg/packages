@@ -130,6 +130,7 @@ Release:      20040121
 %option       with_mod_php_mbregex      no
 %option       with_mod_php_mbstring     no
 %option       with_mod_php_pear         no
+%option       with_mod_php_exif         no
 
 #   package options (optional PHP3 specific settings; requires "with_mod_php3")
 %option       with_mod_php3_ftp         no
@@ -686,6 +687,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_snmp}" == "yes"
           --with-snmp=%{l_prefix} \
+%endif
+%if "%{with_mod_php_exif}" == "yes"
+          --with-exif \
 %endif
 %if "%{with_mod_php_pear}" == "yes"
           --enable-cli \
