@@ -195,10 +195,10 @@ Provides:     ORACLE
     l_oracle_libdir="%{with_oracle_libdir}"
     if [ ".$l_oracle_libdir" = .none ]; then
         for dir in $l_oracle_home/lib $l_oracle_home/*/lib; do
-            file=`find $dir -type f -name "libsqlplus.a" -print 2>/dev/null | head -1`
+            file=`find $dir -type f -name "sysliblist" -print 2>/dev/null | head -1`
             if [ ".$file" != . ]; then
                 if [ -f "$file" ]; then
-                    l_oracle_libdir=`echo $file | sed -e 's;/libsqlplus.a$;;'`
+                    l_oracle_libdir=`echo $file | sed -e 's;/sysliblist$;;'`
                     break
                 fi
             fi
@@ -216,8 +216,8 @@ Provides:     ORACLE
            ) | %{l_rpmtool} msg -b -t error
            exit 1
         fi
-        if [ ! -f "$l_oracle_libdir/libsqlplus.a" ]; then
-           ( echo "ORACLE C library directory \"$l_oracle_libdir\" does not contain \"libsqlplus.a\ header."
+        if [ ! -f "$l_oracle_libdir/sysliblist" ]; then
+           ( echo "ORACLE C library directory \"$l_oracle_libdir\" does not contain \"sysliblist\" file."
              echo "Please provide correct path with option with_oracle_libdir."
            ) | %{l_rpmtool} msg -b -t error
            exit 1
