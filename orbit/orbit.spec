@@ -37,6 +37,7 @@ Release:      20020702
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/stable/sources/ORBit/ORBit-%{version}.tar.gz
+Patch0:       orbit.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,6 +53,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n ORBit-%{version}
+    %patch -p0
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
