@@ -126,13 +126,28 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-%if "%{with_pam}" == "yes"
-        -e 's;@authmech@;pam;g' \
-%else
-        -e 's;@authmech@;getpwent;g' \
-%endif
+        -e 's;@l_susr@;%{l_susr};g' \
         %{SOURCE rc.sasl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+%if "%{with_pam}" == "yes"
+    %{l_shtool} subst -e 's;@authmech@;pam;g' \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/rc.sasl
+%else
+    case "%{l_target}" in
+        ix86-linux* )
+            %{l_shtool} subst -e 's;@authmech@;shadow;g' \
+                $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/rc.sasl
+        ;;
+        *-solaris* )
+            %{l_shtool} subst -e 's;@authmech@;shadow;g' \
+                $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/rc.sasl
+        ;;
+        * )
+            %{l_shtool} subst -e 's;@authmech@;getpwent;g' \
+                $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/rc.sasl
+        ;;
+    esac
+%endif
 %if "%{with_fsl}" == "yes"
       %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
       %{l_shtool} install -c -m 644 \
