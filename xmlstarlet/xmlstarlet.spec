@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        SGML
 License:      GPL
 Version:      1.0.0
-Release:      20050129
+Release:      20050208
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{version}.tar.gz
@@ -67,11 +67,14 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    CC="%{l_cc} %{l_cppflags}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    LIBS="-liconv -lgcrypt -lgpg-error" \
+    export CC="%{l_cc} %{l_cppflags}"
+    export CFLAGS="%{l_cflags -O} %{l_cppflags}"
+    export CPPFLAGS="%{l_cppflags}"
+    export LDFLAGS="%{l_ldflags}"
+    export LIBS="-liconv -lgcrypt -lgpg-error"
+    case "%{l_platform -t}" in
+        *-sunos* ) LIBS="$LIBS -lsocket -lnsl" ;;
+    esac
     ./configure \
         --prefix=%{l_prefix} \
         --with-libxml-prefix=%{l_prefix} \
