@@ -63,8 +63,8 @@ Patch2:       ftp://victor.teaser.fr/pub/lwa/postfix/postfix-%{V_whoson}-whoson.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, perl
-PreReq:       OpenPKG, openpkg >= 20030415, perl, procmail, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20030708, perl
+PreReq:       OpenPKG, openpkg >= 20030708, perl, procmail, perl-time
 BuildPreReq:  pcre, db
 PreReq:       pcre, db
 %if "%{with_fsl}" == "yes"
@@ -152,20 +152,20 @@ Conflicts:    sendmail, ssmtp, exim
     unset LD_LIBRARY_PATH || true
     CCARGS=""
     CCARGS="$CCARGS %{l_cflags -O}"
-    CCARGS="$CCARGS -I%{l_prefix}/include"
+    CCARGS="$CCARGS %{l_cppflags}"
     CCARGS="$CCARGS -DDEF_CONFIG_DIR=\\\"%{l_prefix}/etc/postfix\\\""
     AUXLIBS=""
-    AUXLIBS="$AUXLIBS -L%{l_prefix}/lib"
+    AUXLIBS="$AUXLIBS %{l_ldflags}"
     CCARGS="$CCARGS -DHAS_DB"
     AUXLIBS="$AUXLIBS -ldb"
     CCARGS="$CCARGS -DHAS_PCRE"
     AUXLIBS="$AUXLIBS -lpcre"
 %if "%{with_mysql}" == "yes"
-    CCARGS="$CCARGS -DHAS_MYSQL -I%{l_prefix}/include/mysql"
-    AUXLIBS="$AUXLIBS -L%{l_prefix}/lib/mysql -lmysqlclient -lz -lm"
+    CCARGS="$CCARGS -DHAS_MYSQL %{l_cppflags . -mysql}"
+    AUXLIBS="$AUXLIBS %{l_ldflags . -mysql} -lmysqlclient -lz -lm"
 %endif
 %if "%{with_sasl}" == "yes"
-    CCARGS="$CCARGS -DUSE_SASL_AUTH -I%{l_prefix}/include/sasl"
+    CCARGS="$CCARGS -DUSE_SASL_AUTH %{l_cppflags . -sasl}"
     AUXLIBS="$AUXLIBS -lsasl2 -lcrypt"
     if [ -f /usr/lib/libdl.so -o -f /usr/lib/libdl.a ]; then
         AUXLIBS="$AUXLIBS -ldl"

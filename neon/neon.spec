@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      LGPL
 Version:      0.24.0
-Release:      20030622
+Release:      20030708
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, libxml, openssl, zlib, libiconv
-PreReq:       OpenPKG, openpkg >= 20020206, libxml, openssl, zlib, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20030708, libxml, openssl, zlib, libiconv
+PreReq:       OpenPKG, openpkg >= 20030708, libxml, openssl, zlib, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,8 +58,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="-I%{l_prefix}/include -I%{l_prefix}/include/libxml2/libxml" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CPPFLAGS="%{l_cppflags libxml2/libxml}" \
+    LDFLAGS="%{l_ldflags}" \
     XML2_CONFIG="%{l_prefix}/bin/xml2-config" \
     ./configure \
         --prefix=%{l_prefix} \

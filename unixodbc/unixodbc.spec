@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      2.2.5
-Release:      20030227
+Release:      20030708
 
 #   list of sources
 Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030708, make, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20030708
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/unixodbc \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
 Version:      5.6.1
-Release:      20030409
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       perl.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc
-PreReq:       OpenPKG, openpkg >= 20021230, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc
+PreReq:       OpenPKG, openpkg >= 20030708, gcc
 AutoReq:      no
 AutoReqProv:  no
 Provides:     perl = %{version}-%{release}
@@ -78,7 +78,7 @@ Conflicts:    perl < %{version}, perl > %{version}
         -Dcc="%{l_cc}" -Doptimize="%{l_cflags -O}" \
         -Dlocincpth="%{l_prefix}/include" \
         -Dloclibpth="%{l_prefix}/lib" \
-        -Dldflags="-L%{l_prefix}/lib" \
+        -Dldflags="%{l_ldflags}" \
         -Dlibpth="%{l_prefix}/lib /lib /usr/lib /usr/ccs/lib" \
         -Dglibpth="%{l_prefix}/lib /lib /usr/lib /usr/ccs/lib" \
         -Dscriptdir="%{l_prefix}/bin" \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.10
-Release:      20030707
+Release:      20030708
 
 #   package options
 %option       with_ssl      no
@@ -47,8 +47,8 @@ Patch0:       mico.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030708
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -82,7 +82,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}"
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated"
 %if "%{with_qt}" == "yes"
-    CXXFLAGS="$CXXFLAGS -I%{l_prefix}/include/qt"
+    CXXFLAGS="$CXXFLAGS %{l_cppflags qt}"
 %endif
     CPPFLAGS="%{l_cppflags}"
     LDFLAGS="%{l_ldflags}"

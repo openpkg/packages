@@ -49,8 +49,8 @@ Patch1:       ircd.freebsd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415
-PreReq:       OpenPKG, openpkg >= 20030415
+BuildPreReq:  OpenPKG, openpkg >= 20030708
+PreReq:       OpenPKG, openpkg >= 20030708
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_fsl}" == "yes"
@@ -78,9 +78,9 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
-    CPPFLAGS="-I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib %{l_fsl_ldflags}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \

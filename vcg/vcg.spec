@@ -38,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030704
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://ftp.cs.uni-sb.de/pub/graphics/vcg/vcg.%{V_vendor}.tgz
@@ -46,8 +46,8 @@ Source0:      ftp://ftp.cs.uni-sb.de/pub/graphics/vcg/vcg.%{V_vendor}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030516, X11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030516, X11
+BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030708, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -76,8 +76,8 @@ AutoReqProv:  no
         -e 's;VCGNAME;vcg;' \
         -e 's;CFLAGSNAME;-c %{l_cflags -O};' \
         -e 's;CLINKFLAGSNAME;-o;' \
-        -e "s;ADDINCLUDEPATHNAME;-I%{l_prefix}/include -I${x11inc};" \
-        -e "s;ADDLIBPATHNAME;-L%{l_prefix}/lib -L${x11lib};" \
+        -e "s;ADDINCLUDEPATHNAME;%{l_cppflags} -I${x11inc};" \
+        -e "s;ADDLIBPATHNAME;%{l_ldflags} -L${x11lib};" \
         -e 's;ADDLIBSNAME;-lXext -lX11 -lm;' \
         -e 's;CCNAME;%{l_cc};' \
         -e 's;CCLINKNAME;%{l_cc};' \

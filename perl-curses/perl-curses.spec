@@ -41,7 +41,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
 Version:      20030427
-Release:      20030427
+Release:      20030708
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
@@ -55,8 +55,8 @@ Patch0:       perl-curses.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, ncurses, cdk, perl-term
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, ncurses, cdk, perl-term
+BuildPreReq:  OpenPKG, openpkg >= 20030708, perl, perl-openpkg, ncurses, cdk, perl-term
+PreReq:       OpenPKG, openpkg >= 20030708, perl, perl-openpkg, ncurses, cdk, perl-term
 AutoReq:      no
 AutoReqProv:  no
 
@@ -97,8 +97,8 @@ AutoReqProv:  no
           cp hints/c-$hint.h c-config.h
       fi
       %{l_shtool} subst \
-          -e 's:my $inc;:my $inc = "-I%{l_prefix}/include -I%{l_prefix}/include/ncurses";:' \
-          -e 's:my $libs;:my $libs = "-L%{l_prefix}/lib -lpanel -lmenu -lform -lncurses";:' \
+          -e 's:my $inc;:my $inc = "%{l_cppflags ncurses}";:' \
+          -e 's:my $libs;:my $libs = "%{l_ldflags} -lpanel -lmenu -lform -lncurses";:' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install PANELS MENUS FORMS
     )
@@ -118,9 +118,9 @@ AutoReqProv:  no
     #   build Cdk
     ( cd cdk-perl-%{V_cdk_perl}
       %{l_shtool} subst \
-          -e 's;-L/usr/local/lib;-L%{l_prefix}/lib;' \
-          -e 's;-I/usr/include/ncurses;-I%{l_prefix}/include/ncurses;' \
-          -e 's;-I/usr/local/include/cdk;-I%{l_prefix}/include/cdk;' \
+          -e 's;-L/usr/local/lib;%{l_ldflags};' \
+          -e 's;-I/usr/include/ncurses;%{l_cppflags ncurses};' \
+          -e 's;-I/usr/local/include/cdk;%{l_cppflags cdk};' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install
     )

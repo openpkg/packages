@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      BSD
 Version:      2.0
-Release:      20030707
+Release:      20030708
 
 #   list of sources
 Source0:      http://atrey.karlin.mff.cuni.cz/~clock/twibright/links/download/links-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://atrey.karlin.mff.cuni.cz/~clock/twibright/links/download/li
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030708
+PreReq:       OpenPKG, openpkg >= 20030708
 PreReq:       openssl
 AutoReq:      no
 AutoReqProv:  no
@@ -58,9 +58,9 @@ AutoReqProv:  no
         -e 's;/usr/local/openssl;%{l_prefix};' \
         configure
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
-    CPPFLAGS="-I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/links \

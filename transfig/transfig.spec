@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20030618
+Release:      20030708
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/transfig.%{version}.tar.gz
@@ -42,9 +42,9 @@ Patch0:       transfig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, X11, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, gcc, make
 BuildPreReq:  zlib, jpeg, png, xpm
-PreReq:       OpenPKG, openpkg >= 20021204, X11
+PreReq:       OpenPKG, openpkg >= 20030708, X11
 PreReq:       zlib, jpeg, png, xpm
 AutoReq:      no
 AutoReqProv:  no
@@ -63,9 +63,9 @@ AutoReqProv:  no
         -e 's;^\(NEED_STRERROR.*\)$;XCOMM \1;' \
         -e 's;^\(XFIGLIBDIR =\).*$;\1 %{l_prefix}/lib/X11/xfig;' \
         -e 's;^\(PNGLIBDIR =\).*$;\1 %{l_prefix}/lib;' \
-        -e 's;^\(PNGINC =\).*$;\1 -I%{l_prefix}/include/libpng -I%{l_prefix}/include;' \
+        -e 's;^\(PNGINC =\).*$;\1 %{l_cppflags . -libpng};' \
         -e 's;^\(XPMLIBDIR =\).*$;\1 %{l_prefix}/lib;' \
-        -e 's;^\(XPMINC =\).*$;\1 -I%{l_prefix}/include/X11;' \
+        -e 's;^\(XPMINC =\).*$;\1 %{l_cppflags . -X11};' \
         -e 's;^XCOMM \(DA4 =.*\)$;\1;' \
         -e 's;^XCOMM \(#define USEXPM.*\)$;\1;' \
         -e 's;^\(#define I18N\)$;XCOMM \1;' \
@@ -73,7 +73,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;#ifdef USE_PNG;#if 1;' \
         -e 's;#ifdef USE_XPM;#if 1;' \
-        -e 's;^\(INCLUDES = .*\);\1 -I%{l_prefix}/include/libpng -I%{l_prefix}/include -I%{l_prefix}/include/X11;' \
+        -e 's;^\(INCLUDES = .*\);\1 %{l_cppflags . -libpng +X11};' \
         fig2dev/dev/Imakefile
     %{l_shtool} subst \
         -e 's;^XCOMM \(USELATEX2E = .*\)$;\1;' \

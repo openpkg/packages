@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.7b
-Release:      20030530
+Release:      20030708
 
 #   package options
 %option       with_zlib     no
@@ -46,8 +46,8 @@ Source0:      ftp://ftp.openssl.org/source/openssl-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, make, gcc
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030708, perl, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030708
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,8 +64,8 @@ AutoReqProv:  no
     %setup -q
     %{l_shtool} subst \
         -e 's;-m486;-march=i486;g' \
-        -e 's;-DZLIB;-I%{l_prefix}/include -DZLIB;' \
-        -e 's;-lz;-L%{l_prefix}/lib -lz;' \
+        -e 's;-DZLIB;%{l_cppflags} -DZLIB;' \
+        -e 's;-lz;%{l_ldflags} -lz;' \
         Configure
     %{l_shtool} subst \
         -e 's;test "$OSTYPE" = msdosdjgpp;true;' \

@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030328
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/imlib/%{V_major}/imlib-%{version}.tar.gz
@@ -45,8 +45,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/imlib/%{V_major}/imlib-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, glib, gtk, tiff, jpeg, png, giflib, make
-PreReq:       OpenPKG, openpkg >= 20020206, glib, gtk, tiff, jpeg, png, giflib
+BuildPreReq:  OpenPKG, openpkg >= 20030708, glib, gtk, tiff, jpeg, png, giflib, make
+PreReq:       OpenPKG, openpkg >= 20030708, glib, gtk, tiff, jpeg, png, giflib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,9 +58,9 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CPPFLAGS="-I%{l_prefix}/include -I%{l_prefix}/include/tiff" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include -I%{l_prefix}/include/tiff" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CPPFLAGS="%{l_cppflags tiff}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags tiff}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/imlib \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      BSD
 Version:      4.03
-Release:      20030707
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/file/file-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.astron.com/pub/file/file-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021002, gcc, make
-PreReq:       OpenPKG, openpkg >= 20021002
+BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030708
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -63,7 +63,7 @@ AutoReqProv:  no
         -e 's;AUTOHEADER=autoheader;AUTOHEADER=true;' \
         configure
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \

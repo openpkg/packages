@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        SGML
 License:      LGPL
 Version:      2.5.8
-Release:      20030707
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, zlib, libiconv, make
-PreReq:       OpenPKG, openpkg >= 20020206, zlib, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20030708, zlib, libiconv, make
+PreReq:       OpenPKG, openpkg >= 20030708, zlib, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,9 +61,9 @@ AutoReqProv:  no
         -e 's;/etc/xml/catalog;%{l_prefix}/share/sgml/catalog.xml;g' \
         catalog.c xmlcatalog.c
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
-    CPPFLAGS="-I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     LIBS="-lz -liconv" \
     ./configure \
         --prefix=%{l_prefix} \

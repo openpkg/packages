@@ -44,8 +44,8 @@ Source0:      ftp://ftp.gnuplot.info/pub/gnuplot/gnuplot-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, png, zlib, readline, ncurses
-PreReq:       OpenPKG, openpkg >= 20020206, png, zlib, readline, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20030708, png, zlib, readline, ncurses
+PreReq:       OpenPKG, openpkg >= 20030708, png, zlib, readline, ncurses
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -66,8 +66,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="-I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --datadir=%{l_prefix}/share/gnuplot \

@@ -47,8 +47,8 @@ Source3:      fsl.exim
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030415, perl, gzip, tar
-PreReq:       OpenPKG, openpkg >= 20030415, perl, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20030708, perl, gzip, tar
+PreReq:       OpenPKG, openpkg >= 20030708, perl, gzip
 BuildPreReq:  openssl, db >= 4.1.24
 PreReq:       openssl, db >= 4.1.24
 %if "%{with_fsl}" == "yes"
@@ -90,11 +90,11 @@ Conflicts:    sendmail, postfix, ssmtp
       echo "INFO_DIRECTORY=%{l_prefix}/info"
       echo "SUPPORT_MOVE_FROZEN_MESSAGES=yes"
       echo "SUPPORT_TLS=yes"
-      echo "TLS_INCLUDE=-I%{l_prefix}/include"
-      echo "TLS_LIBS=-L%{l_prefix}/lib -lssl -lcrypto"
+      echo "TLS_INCLUDE=%{l_cppflags}"
+      echo "TLS_LIBS=%{l_ldflags} -lssl -lcrypto"
       echo "TRANSPORT_LMTP=yes"
-      echo "INCLUDE=-I%{l_prefix}/include"
-      echo "DBMLIB=-L%{l_prefix}/lib -ldb"
+      echo "INCLUDE=%{l_cppflags}"
+      echo "DBMLIB=%{l_ldflags} -ldb"
       echo "USE_DB=yes"
       echo "PERL_COMMAND=%{l_prefix}/bin/perl"
       echo "CHOWN_COMMAND=true"

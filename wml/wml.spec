@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      2.0.9
-Release:      20030707
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz
@@ -45,8 +45,8 @@ Source4:      configure.gd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030708, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20030708, perl
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
 AutoReq:      no
@@ -73,14 +73,14 @@ AutoReqProv:  no
     cp %{SOURCE configure.iselect} wml_aux/iselect/configure
     cp %{SOURCE configure.gd} wml_common/gd/configure
     %{l_shtool} subst \
-        -e 's;^\([	 ]\{1,\}.LIBS.[	 ]\{1,\}=>\).*$;\1 [\"-lm @LIBPNG@ -L%{l_prefix}/lib -lz\"],;' \
+        -e 's;^\([	 ]\{1,\}.LIBS.[	 ]\{1,\}=>\).*$;\1 [\"-lm @LIBPNG@ %{l_ldflags} -lz\"],;' \
         wml_common/gd/Makefile.PL.in
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="-I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     LIBS="-lpng -lz -lm" \
     ./configure \
         --prefix=%{l_prefix} \

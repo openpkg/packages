@@ -33,7 +33,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      GPL
 Version:      0.95
-Release:      20030707
+Release:      20030708
 
 #   list of sources
 Source0:      http://ipaudit.sourceforge.net/download/ipaudit-%{version}.tgz
@@ -42,8 +42,8 @@ Patch0:       ipaudit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030708
+PreReq:       OpenPKG, openpkg >= 20030708
 BuildPreReq:  libpcap
 PreReq:       libpcap
 AutoReq:      no
@@ -71,10 +71,10 @@ AutoReqProv:  no
 %build
     %{l_shtool} subst \
         -e 's;^\(MAKE=\).*$;\1%{l_make};' \
-        -e 's;^\(CIDIR=\).*$;\1-I%{l_prefix}/include;' \
+        -e 's;^\(CIDIR=\).*$;\1%{l_cppflags};' \
         Makefile
     %{l_shtool} subst \
-        -e 's;^\(CIDIR=\).*$;\1-I%{l_prefix}/include;' \
+        -e 's;^\(CIDIR=\).*$;\1%{l_cppflags};' \
         src/Makefile
     %{l_make} %{l_mflags -O}
 

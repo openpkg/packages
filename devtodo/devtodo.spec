@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      0.1.17
-Release:      20030707
+Release:      20030708
 
 #   list of sources
 Source0:      http://devtodo.sourceforge.net/?%{version}/devtodo-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       devtodo.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, make, gcc
-PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20030708, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030708
 BuildPreReq:  ncurses, readline
 PreReq:       ncurses, readline
 AutoReq:      no
@@ -61,9 +61,9 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
-    CXXFLAGS="%{l_cxxflags -O} -I%{l_prefix}/include -Wno-deprecated" \
-    LDFLAGS="-L%{l_prefix}/include" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    CXXFLAGS="%{l_cxxflags -O} %{l_cppflags} -Wno-deprecated" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/devtodo

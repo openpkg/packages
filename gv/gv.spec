@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.5.8
-Release:      20030509
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://ftpthep.physik.uni-mainz.de/pub/gv/unix/gv-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       gv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, xaw3d, ghostscript
-PreReq:       OpenPKG, openpkg >= 20020206, X11, xaw3d, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, xaw3d, ghostscript
+PreReq:       OpenPKG, openpkg >= 20030708, X11, xaw3d, ghostscript
 AutoReq:      no
 AutoReqProv:  no
 
@@ -72,8 +72,8 @@ AutoReqProv:  no
 
     #   make sure OpenPKG Xaw3d is found
     %{l_shtool} subst \
-        -e 's;^\(DEFINES[ 	]*=\)\(.*\);\1 -I%{l_prefix}/include \2;' \
-        -e 's;^\(SYS_LIBS_1[ 	]*=\)\(.*\);\1 -L%{l_prefix}/lib \2;' \
+        -e 's;^\(DEFINES[ 	]*=\)\(.*\);\1 %{l_cppflags} \2;' \
+        -e 's;^\(SYS_LIBS_1[ 	]*=\)\(.*\);\1 %{l_ldflags} \2;' \
         source/Imakefile
 
     #   generate Makefiles and build gv

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      3.28
-Release:      20030707
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.user.ps.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021120
-PreReq:       OpenPKG, openpkg >= 20021120
+BuildPreReq:  OpenPKG, openpkg >= 20030708
+PreReq:       OpenPKG, openpkg >= 20030708
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -74,10 +74,10 @@ AutoReqProv:  no
         OSUNIX=1 DEBUGGING=0 TRACING= \
         PDF_COMPRESSION=1 \
         ZLIB="%{l_prefix}/lib/libz.a" \
-        ZLIB_PATH="-I%{l_prefix}/include" \
+        ZLIB_PATH="%{l_cppflags}" \
         CHARIN=1 CHAROUT=1 \
         CC="%{l_cc}" \
-        COPTS="%{l_cflags -O} -I%{l_prefix}/include"
+        COPTS="%{l_cflags -O} %{l_cppflags}"
 
 %install
     rm -rf $RPM_BUILD_ROOT

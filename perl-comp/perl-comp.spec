@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
 Version:      20030707
-Release:      20030707
+Release:      20030708
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Zlib-%{V_compress_zlib}.tar.gz
@@ -50,8 +50,8 @@ Source3:      http://www.cpan.org/modules/by-module/IO/IO-Zlib-%{V_io_zlib}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-openpkg
+BuildPreReq:  OpenPKG, openpkg >= 20030708, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20030708, perl, perl-openpkg
 BuildPreReq:  bzip2, zlib, lzo
 PreReq:       bzip2, zlib, lzo
 AutoReq:      no
@@ -86,15 +86,15 @@ AutoReqProv:  no
     )
     ( cd Compress-LZO-%{V_compress_lzo}
       %{l_shtool} subst \
-          -e 's:^#\($LZO_INCLUDE[^=]*\)=.*:\1= "-I%{l_prefix}/include/lzo";:' \
-          -e 's:^#\($LZO_LIB[^=]*\)=.*:\1= "-L%{l_prefix}/lib";:' \
+          -e 's:^#\($LZO_INCLUDE[^=]*\)=.*:\1= "%{l_cppflags lzo}";:' \
+          -e 's:^#\($LZO_LIB[^=]*\)=.*:\1= "%{l_ldflags}";:' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install
     )
     ( cd Compress-Bzip2-%{V_compress_bzip2}
       %{l_shtool} subst \
-          -e 's:^#\($Bzip2_INCLUDE[^=]*\)=.*:\1= "-I%{l_prefix}/include";:' \
-          -e 's:^#\($Bzip2_LIB[^=]*\)=.*:\1= "-L%{l_prefix}/lib";:' \
+          -e 's:^#\($Bzip2_INCLUDE[^=]*\)=.*:\1= "%{l_cppflags}";:' \
+          -e 's:^#\($Bzip2_LIB[^=]*\)=.*:\1= "%{l_ldflags}";:' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install
     )

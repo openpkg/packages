@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030528
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.bz2
@@ -45,8 +45,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib, gtk, png, jpeg, tiff, make
-PreReq:       OpenPKG, openpkg >= 20020206, X11, glib, gtk, png, jpeg, tiff
+BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, glib, gtk, png, jpeg, tiff, make
+PreReq:       OpenPKG, openpkg >= 20030708, X11, glib, gtk, png, jpeg, tiff
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,7 +60,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags tiff glib}" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \

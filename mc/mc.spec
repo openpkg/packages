@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      4.6.0
-Release:      20030707
+Release:      20030708
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/mc-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/mc-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030708, make
+PreReq:       OpenPKG, openpkg >= 20030708
 BuildPreReq:  ncurses, glib
 PreReq:       ncurses, glib
 AutoReq:      no
@@ -59,9 +59,9 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include -I%{l_prefix}/include/ncurses" \
-    CPPFLAGS="-I%{l_prefix}/include -I%{l_prefix}/include/ncurses" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
+    CPPFLAGS="%{l_cppflags ncurses}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mc \

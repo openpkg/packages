@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20030704
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/aspell/aspell-%{V_aspell}.tar.gz
@@ -48,8 +48,8 @@ Source2:      ftp://ftp.gnu.org/gnu/aspell/dict/de/aspell-de-%{V_aspell_de}.tar.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, gcc, ncurses
-PreReq:       OpenPKG, openpkg >= 20021204, ncurses, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc, ncurses
+PreReq:       OpenPKG, openpkg >= 20030708, ncurses, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -81,7 +81,7 @@ AutoReqProv:  no
           --prefix=%{l_prefix} \
           --sysconfdir=%{l_prefix}/etc/aspell \
           --enable-curses-include=%{l_prefix}/include \
-          --enable-curses="-L%{l_prefix}/lib -lncurses" \
+          --enable-curses="%{l_ldflags} -lncurses" \
           --disable-shared
       %{l_make} %{l_mflags -O}
     )

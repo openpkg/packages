@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PHP
 Version:      4.3.2
-Release:      20030707
+Release:      20030708
 
 #   package options (analog to apache.spec)
 %option       with_calendar      no
@@ -84,8 +84,8 @@ Patch0:       php.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, sed, flex, bison
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc, sed, flex, bison
+PreReq:       OpenPKG, openpkg >= 20030708
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -194,8 +194,8 @@ AutoReqProv:  no
     ldflags=""
     libs=""
 %if "%{with_gdbm}" == "yes"
-    cflags="$cflags -I%{l_prefix}/include"
-    ldflags="$ldflags -L%{l_prefix}/lib"
+    cflags="$cflags %{l_cppflags}"
+    ldflags="$ldflags %{l_ldflags}"
     libs="$libs -lndbm -lgdbm"
 %endif
 %if "%{with_oci7}" == "yes" || "%{with_oci8}" == "yes"

@@ -65,7 +65,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
 Version:      20030609
-Release:      20030609
+Release:      20030708
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
@@ -102,8 +102,8 @@ Source29:     http://www.cpan.org/modules/by-module/Tk/Tk-WorldCanvas-%{V_tk_wor
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg, X11, tiff, jpeg, png, zlib
-PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg, X11, tiff, jpeg, png, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20030708, perl, perl-openpkg, X11, tiff, jpeg, png, zlib
+PreReq:       OpenPKG, openpkg >= 20030708, perl, perl-openpkg, X11, tiff, jpeg, png, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -188,8 +188,8 @@ AutoReqProv:  no
     #   build Tk::TIFF
     ( cd Tk-TIFF-%{V_tk_tiff}
       %{l_shtool} subst \
-          -e 's;-I/usr/local/include;-I%{l_prefix}/include/tiff -I%{l_prefix}/include;' \
-          -e 's;-L/usr/local/lib;-L%{l_prefix}/lib;' \
+          -e 's;-I/usr/local/include;%{l_cppflags . -tiff};' \
+          -e 's;-L/usr/local/lib;%{l_ldflags};' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install
     )
@@ -202,8 +202,8 @@ AutoReqProv:  no
     #   build Tk::PNG
     ( cd Tk-PNG-%{V_tk_png}
       %{l_shtool} subst \
-          -e 's;-I/usr/local/include;-I%{l_prefix}/include;' \
-          -e 's;-lpng -lz;-L%{l_prefix}/lib -lpng -lz;' \
+          -e 's;-I/usr/local/include;%{l_cppflags};' \
+          -e 's;-lpng -lz;%{l_ldflags} -lpng -lz;' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg install
     )

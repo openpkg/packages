@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Benchmark
 License:      GPL
 Version:      2.56
-Release:      20030707
+Release:      20030708
 
 #   list of sources
 Source0:      ftp://ftp.joedog.org/pub/siege/siege-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       siege.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030708, make
+PreReq:       OpenPKG, openpkg >= 20030708
 BuildPreReq:  openssl
 PreReq:       openssl
 AutoReq:      no
@@ -66,8 +66,8 @@ AutoReqProv:  no
         -e 's;^\(SIEGERC.*=\).*;\1 $(sysconfdir)/siegerc;' \
         doc/Makefile.in
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/siege \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
 Version:      0.70.1
-Release:      20030707
+Release:      20030708
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
@@ -42,8 +42,8 @@ Source1:      http://www.mame.net/zips/hsdat7.zip
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020206, X11
+BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030708, X11
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -70,16 +70,16 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} \
         -f makefile.unix \
         CC="%{l_cc}" \
-        CFLAGS="-I%{l_prefix}/include -I$x11_inc -pipe -O2 -funroll-loops -fstrength-reduce -fomit-frame-pointer -ffast-math" \
-        LDFLAGS="-L%{l_prefix}/lib -L$x11_lib" \
+        CFLAGS="%{l_cppflags} -I$x11_inc -pipe -O2 -funroll-loops -fstrength-reduce -fomit-frame-pointer -ffast-math" \
+        LDFLAGS="%{l_ldflags} -L$x11_lib" \
         PREFIX="%{l_prefix}" \
         XMAMEROOT="%{l_prefix}/etc/xmame" \
         ARCH="$os" \
         MY_CPU="$cpu" \
         X11INC="-I$x11_inc" \
         X11LIB="-L$x11_lib" \
-        LIBS="-L%{l_prefix}/lib" \
-        INCLUDE="-I%{l_prefix}/include"
+        LIBS="%{l_ldflags}" \
+        INCLUDE="%{l_cppflags}"
 
 %install
     rm -rf $RPM_BUILD_ROOT

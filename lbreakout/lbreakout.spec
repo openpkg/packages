@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
 Version:      2.4.1
-Release:      20030704
+Release:      20030708
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, X11, sdl >= 1.2.5, png, zlib
-PreReq:       OpenPKG, openpkg >= 20020206, X11, sdl >= 1.2.5, png, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20030708, make, X11, sdl >= 1.2.5, png, zlib
+PreReq:       OpenPKG, openpkg >= 20030708, X11, sdl >= 1.2.5, png, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,8 +64,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="-I%{l_prefix}/include" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     LIBS="-lz" \
     ./configure \
         --prefix=%{l_prefix} \

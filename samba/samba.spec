@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.8a
-Release:      20030707
+Release:      20030708
 
 #   package options
 %option       with_pam  no
@@ -47,8 +47,8 @@ Source3:      rc.samba
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030708
+PreReq:       OpenPKG, openpkg >= 20030708
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_pam}" == "yes"
@@ -69,8 +69,8 @@ AutoReqProv:  no
     ( cd source
       CC="%{l_cc}"
       CFLAGS="%{l_cflags -O}"
-      CPPFLAGS="-I%{l_prefix}/include -I%{l_prefix}/include/openssl"
-      LDFLAGS="-L%{l_prefix}/lib"
+      CPPFLAGS="%{l_cppflags openssl}"
+      LDFLAGS="%{l_ldflags}"
 %if "%{with_pam}" == "yes"
       CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/etc/rc --query pam_incdir`" \
       LDFLAGS="$LDFLAGS -L`%{l_prefix}/etc/rc --query pam_libdir`" \

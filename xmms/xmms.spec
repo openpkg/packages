@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      GPL
 Version:      1.2.7
-Release:      20030629
+Release:      20030708
 
 #   list of sources
 Source0:      http://xmms.org/files/1.2.x/xmms-%{version}.tar.bz2
@@ -42,10 +42,10 @@ Patch0:       xmms.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030114, X11
+BuildPreReq:  OpenPKG, openpkg >= 20030708, X11
 BuildPreReq:  gtk, glib, glib::with_threads = yes
 BuildPreReq:  libxml, libmikmod, vorbis-libs
-PreReq:       OpenPKG, openpkg >= 20030114, X11
+PreReq:       OpenPKG, openpkg >= 20030708, X11
 PreReq:       gtk, glib, glib::with_threads = yes
 PreReq:       libxml, libmikmod, vorbis-libs
 AutoReq:      no
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
-    CPPFLAGS="%{l_cppflags} -I%{l_prefix}/include/libxml2/libxml" \
+    CPPFLAGS="%{l_cppflags libxml2/libxml}" \
     LDFLAGS="%{l_ldflags}" \
     XML_CONFIG="%{l_prefix}/bin/xml2-config" \
     ./configure \
