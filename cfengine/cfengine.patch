@@ -1,6 +1,6 @@
 Index: doc/Makefile.in
---- doc/Makefile.in.orig	2004-02-09 22:17:57.000000000 +0100
-+++ doc/Makefile.in	2004-02-13 11:36:46.000000000 +0100
+--- doc/Makefile.in.orig	2004-04-09 23:16:46.000000000 +0200
++++ doc/Makefile.in	2004-04-14 10:04:19.000000000 +0200
 @@ -70,7 +70,7 @@
  docDATA_INSTALL = $(INSTALL_DATA)
  htmlDATA_INSTALL = $(INSTALL_DATA)
@@ -10,7 +10,7 @@ Index: doc/Makefile.in
  DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
  ACLOCAL = @ACLOCAL@
  AMDEP_FALSE = @AMDEP_FALSE@
-@@ -665,7 +665,7 @@
+@@ -667,7 +667,7 @@
  uninstall: uninstall-am
  
  install-am: all-am
@@ -19,14 +19,15 @@ Index: doc/Makefile.in
  
  installcheck: installcheck-am
  install-strip:
---- src/cfservd.c.orig	2003-05-15 09:25:34.000000000 +0200
-+++ src/cfservd.c	2003-07-24 15:21:29.000000000 +0200
-@@ -723,7 +723,7 @@
+Index: src/cfservd.c
+--- src/cfservd.c.orig	2004-04-11 09:34:50.000000000 +0200
++++ src/cfservd.c	2004-04-14 10:05:27.000000000 +0200
+@@ -761,7 +761,7 @@
        {
        Debug("Bound to address %s on %s=%d\n",sockaddr_ntop(ap->ai_addr),CLASSTEXT[VSYSTEMHARDCLASS],VSYSTEMHARDCLASS);
  
 -      if (VSYSTEMHARDCLASS == openbsd)
 +      if (VSYSTEMHARDCLASS == openbsd || VSYSTEMHARDCLASS == freebsd)
- 	 {
- 	 continue;  /* openbsd doesn't map ipv6 addresses */
- 	 }
+          {
+          continue;  /* openbsd doesn't map ipv6 addresses */
+          }
