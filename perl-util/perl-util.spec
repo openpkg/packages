@@ -34,6 +34,7 @@
 %define       V_params_validate          0.24
 %define       V_class_data_inheritable   0.02
 %define       V_exception_class          1.07
+%define       V_object_realize_later     0.10
 
 #   package information
 Name:         perl-util
@@ -44,8 +45,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021212
-Release:      20021212
+Version:      20021213
+Release:      20021213
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
@@ -58,6 +59,7 @@ Source6:      http://www.cpan.org/modules/by-module/Attribute/Attribute-Handlers
 Source7:      http://www.cpan.org/modules/by-module/Attribute/Params-Validate-%{V_params_validate}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/Class/Class-Data-Inheritable-%{V_class_data_inheritable}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/Exception/Exception-Class-%{V_exception_class}.tar.gz
+Source10:     http://www.cpan.org/modules/by-module/Object/Object-Realize-Later-%{V_object_realize_later}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,18 +81,20 @@ AutoReqProv:  no
     - Params::Validate            (%{V_params_validate})
     - Class::Data::Inheritable    (%{V_class_data_inheritable})
     - Exception::Class            (%{V_exception_class})
+    - Object::Realize::Later      (%{V_object_realize_later})
 
 %prep
-    %setup0 -q -c
-    %setup1 -q -T -D -a 1
-    %setup2 -q -T -D -a 2
-    %setup3 -q -T -D -a 3
-    %setup4 -q -T -D -a 4
-    %setup5 -q -T -D -a 5
-    %setup6 -q -T -D -a 6
-    %setup7 -q -T -D -a 7
-    %setup8 -q -T -D -a 8
-    %setup9 -q -T -D -a 9
+    %setup0  -q -c
+    %setup1  -q -T -D -a 1
+    %setup2  -q -T -D -a 2
+    %setup3  -q -T -D -a 3
+    %setup4  -q -T -D -a 4
+    %setup5  -q -T -D -a 5
+    %setup6  -q -T -D -a 6
+    %setup7  -q -T -D -a 7
+    %setup8  -q -T -D -a 8
+    %setup9  -q -T -D -a 9
+    %setup10 -q -T -D -a 10
 
 %build
 
@@ -109,6 +113,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE7}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE8}
     %{l_prefix}/bin/perl-openpkg install -d %{SOURCE9}
+    %{l_prefix}/bin/perl-openpkg install -d %{SOURCE10}
 
     #   perform common epilog operations
     %{l_prefix}/bin/perl-openpkg epilog
