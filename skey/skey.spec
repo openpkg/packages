@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      1.1.5
-Release:      20030626
+Release:      20030801
 
 #   list of sources
 Source0:      http://www.sparc.spb.su/Skey/skey-%{version}.tar.bz2
@@ -42,7 +42,7 @@ Source0:      http://www.sparc.spb.su/Skey/skey-%{version}.tar.bz2
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, make
-PreReq:       OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -51,11 +51,16 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;^\(all:.*\);\1 ${SCRIPTS};' \
+        -e 's;\(${INSTALL_SCRIPT} skeyprune.pl\);\1.out;' \
+        Makefile.in
 
 %build
     echo 'ac_cv_path_SENDMAIL=${ac_cv_path_SENDMAIL=false}' >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    PERL="%{l_prefix}/bin/perl" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/skey
