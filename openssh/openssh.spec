@@ -24,8 +24,8 @@
 ##
 
 #   package versions
-%define       V_base       3.6.1
-%define       V_portable   p2
+%define       V_base       3.7
+%define       V_portable   p1
 %define       V_chroot     3.6.1
 
 #   package information
@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20030729
+Release:      20030916
 
 #   package options
 %option       with_fsl     yes
