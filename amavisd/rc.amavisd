@@ -7,6 +7,21 @@
     amavisd_enable="$openpkg_rc_def"
     amavisd_config="@l_prefix@/etc/amavisd/amavisd.conf"
 
+%common
+    amavisd_pidfile="@l_prefix@/var/amavisd/amavisd.pid"
+    amavisd_signal () {
+        [ -f $amavisd_pidfile ] && kill -$1 `cat $amavisd_pidfile`
+    }
+
+%status -p 200 -u @l_susr@ -o
+    amavisd_usable="unknown"
+    amavisd_active="no"
+    rcService amavisd enable yes && \
+        amavisd_signal 0 && amavisd_active="yes"
+    echo "amavisd_enable=\"$amavisd_enable\""
+    echo "amavisd_usable=\"$amavisd_usable\""
+    echo "amavisd_active=\"$amavisd_active\""
+
 %start -p 200 -u @l_rusr@
     rcService amavisd enable yes || exit 0
     @l_prefix@/sbin/amavisd -c $amavisd_config
