@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Security
 License:      BSD
-Version:      0.8a
-Release:      20040415
+Version:      0.8b
+Release:      20040420
 
 #   package options
 %option       with_fsl  yes
