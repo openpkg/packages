@@ -31,8 +31,8 @@ Vendor:       John Cristy
 Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      GPL
-Version:      5.3.8.2
-Release:      2
+Version:      5.3.9
+Release:      0
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
     well as through C, C++, and PERL-based programming interfaces.
 
 %prep
-    %setup -q -n ImageMagick-5.3.8
+    %setup -q -n ImageMagick-%{version}
 
 %build
     CC="%{l_cc}" \
