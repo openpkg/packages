@@ -1,7 +1,6 @@
-Index: gtk/Makefile.in
---- gtk/Makefile.in.orig	2004-02-19 03:40:27.000000000 +0100
-+++ gtk/Makefile.in	2004-02-20 14:18:05.000000000 +0100
-@@ -488,11 +488,6 @@
+--- gtk/Makefile.in.orig	2004-03-29 10:48:43.000000000 +0200
++++ gtk/Makefile.in	2004-03-29 10:50:09.000000000 +0200
+@@ -511,11 +511,6 @@
  
  .SUFFIXES:
  .SUFFIXES: .c .lo .o .obj
@@ -13,7 +12,7 @@ Index: gtk/Makefile.in
  
  AR = ar
  
-@@ -680,7 +675,7 @@
+@@ -712,7 +707,7 @@
  	done
  check-am: all-am
  check: check-am
@@ -22,9 +21,8 @@ Index: gtk/Makefile.in
  
  installdirs:
  
-Index: gtk/main.c
---- gtk/main.c.orig	2004-02-18 01:02:10.000000000 +0100
-+++ gtk/main.c	2004-02-20 14:07:28.000000000 +0100
+--- gtk/main.c.orig	2004-03-29 10:49:21.000000000 +0200
++++ gtk/main.c	2004-03-29 10:49:24.000000000 +0200
 @@ -47,6 +47,7 @@
  
  #include <string.h>
