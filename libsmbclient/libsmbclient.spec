@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      3.0.4
-Release:      20040517
+Release:      20040608
 
 #   list of sources
 Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  openssl
-PreReq:       openssl
+BuildPreReq:  openssl, libiconv
+PreReq:       openssl, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
