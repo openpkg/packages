@@ -9,7 +9,7 @@ ident (dhcp-agent.*)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/dhcp-agent/dhcp-agent.log",
-            perm=0644
+            perm=0644, monitor=3600
         )
     }
 };

@@ -32,16 +32,19 @@
 
 %start -p 90 -u @l_susr@
     rcService dhcp_agent enable yes || exit 0
-    rcVarIsYes dhcp_agent_usable && \
+    rcService dhcp_agent active yes && exit 0
+    rcService dhcp_agent usable && \
     @l_prefix@/sbin/dhcp-client 2>/dev/null -i $dhcp_agent_interface
 
 %stop -p 90 -u @l_susr@
     rcService dhcp_agent enable yes || exit 0
-    rcVarIsYes dhcp_agent_usable && \
+    rcService dhcp_agent active no && exit 0
+    rcService dhcp_agent usable && \
     @l_prefix@/sbin/dhcp-client 2>/dev/null -k -i $dhcp_agent_interface
 
 %restart -p 90 -u @l_susr@
     rcService dhcp_agent enable yes || exit 0
+    rcService dhcp_agent active no && exit 0
     rc dhcp-agent stop
     sleep 2
     rc dhcp-agent start

@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Converter
 License:      MIT-style
 Version:      0.41
-Release:      20030918
+Release:      20031020
 
 #   package options
 %option       with_fsl  yes
@@ -145,4 +145,18 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} dhcp-agent status 2>/dev/null`
+    [ ".$dhcp-agent_active" = .yes ] && %{l_rc} dhcp-agent restart
+    exit 0
+
+%preun
+    #   before erase, stop service
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} dhcp-agent stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/dhcp-agent/*.log* >/dev/null 2>&1 || true
+    exit 0
 
