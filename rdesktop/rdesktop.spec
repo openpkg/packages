@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Terminal
 License:      GPL
-Version:      1.2.0
-Release:      20030707
+Version:      1.3.0
+Release:      20031029
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
     Unlike Citrix ICA, no server extensions are required.
 
 %prep
-    %setup -q
+    %setup -q -n rdesktop
     %patch -p0
 
 %build
