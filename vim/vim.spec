@@ -25,7 +25,7 @@
 
 %define       V_vl  6.0
 %define       V_vs  60
-%define       V_pl  129
+%define       V_pl  144
 
 #   package information
 Name:         vim
@@ -174,6 +174,21 @@ Patch125:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.126
 Patch126:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.127
 Patch127:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.128
 Patch128:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.129
+Patch129:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.130
+Patch130:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.131
+Patch131:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.132
+Patch132:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.133
+Patch133:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.134
+Patch134:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.135
+Patch135:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.136
+Patch136:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.137
+Patch137:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.138
+Patch138:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.139
+Patch139:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.140
+Patch140:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.141
+Patch141:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.142
+Patch142:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.143
+Patch143:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.144
 
 #   build information
 Prefix:       %{l_prefix}
@@ -326,6 +341,21 @@ AutoReqProv:  no
     %patch126 -p0
     %patch127 -p0
     %patch128 -p0
+    %patch129 -p0
+    %patch130 -p0
+    %patch131 -p0
+    %patch132 -p0
+    %patch133 -p0
+    #%patch134 -p0
+    %patch135 -p0
+    %patch136 -p0
+    %patch137 -p0
+    %patch138 -p0
+    %patch139 -p0
+    %patch140 -p0
+    %patch141 -p0
+    %patch142 -p0
+    %patch143 -p0
     #   prevent execution of autoconf
     touch src/auto/configure
 
