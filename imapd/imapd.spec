@@ -42,7 +42,7 @@ Patch0:       imapd.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, sasl, db3, openssl, make
-PreReq:       OpenPKG, openpkg >= 20020206, sasl, db3, openssl
+PreReq:       OpenPKG, openpkg >= 20020206, sasl, db3, MTA, openssl
 AutoReq:      no
 AutoReqProv:  no
 
