@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      1.0.6
-Release:      20040209
+Release:      20040210
 
 #   list of sources
 Source0:      http://www.zip.com.au/~erikd/libsndfile/libsndfile-%{version}.tar.gz
@@ -61,6 +61,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;#!/bin/sh;#!%{l_bash};g' \
+        src/create_symbols_file.sh
 
 %build
     CC="%{l_cc}" \
