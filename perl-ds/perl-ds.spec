@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_vector            6.1
+%define       V_vector            6.2
 %define       V_scalar            1.17
 %define       V_string            1.01
 %define       V_stringy           2.108
@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020517
-Release:      20020517
+Version:      20020917
+Release:      20020917
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_vector}.tar.gz
