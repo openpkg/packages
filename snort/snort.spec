@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      2.0.1
-Release:      20030723
+Version:      2.0.2
+Release:      20030918
 
 #   list of sources
 Source0:      http://www.snort.org/dl/snort-%{version}.tar.gz
