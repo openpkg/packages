@@ -34,8 +34,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Debugger
 License:      Development
-Version:      20030716
-Release:      20030718
+Version:      20030725
+Release:      20030727
 
 #   list of sources
 Source0:      http://developer.kde.org/~sewardj/valgrind-%{version}.tar.bz2
