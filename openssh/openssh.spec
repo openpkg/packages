@@ -38,13 +38,13 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20030103
+Release:      20030115
 
 #   package options
 %option       with_pam     no
 %option       with_pcre    no
 %option       with_skey    no
-%option       with_x11     %{l_test -p x11}
+%option       with_x11     no
 %option       with_chroot  no
 
 #   list of sources
