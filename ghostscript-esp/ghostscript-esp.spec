@@ -37,7 +37,10 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      %{V_espgs}
-Release:      20030606
+Release:      20030617
+
+#   package options
+%option       with_cups no
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/espgs/espgs-%{V_espgs}-source.tar.bz2
@@ -47,8 +50,16 @@ Source2:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/gnu/fonts/gnu-gs-fonts-
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, cups, make, gcc, glib, zlib, jpeg, png
-PreReq:       OpenPKG, openpkg >= 20030103, X11, cups
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, gcc
+BuildPreReq:  glib, zlib, jpeg, png
+%if "%{with_cpus}" == "yes"
+BuildPreReq:  cups
+%endif
+PreReq:       OpenPKG, openpkg >= 20030103, X11
+PreReq:       glib, zlib, jpeg, png
+%if "%{with_cpus}" == "yes"
+PreReq:       cups
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -77,7 +88,11 @@ AutoReqProv:  no
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
         --with-fontpath=%{l_prefix}/share/ghostscript/fonts \
+%if "%{with_cups}" == "yes"
         --enable-cups \
+%else
+        --disable-cups \
+%endif
         --with-ijs
     %{l_make} %{l_mflags -O}
 
