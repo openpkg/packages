@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.bind8 -- Run-Commands for BIND Daemon
+##  rc.bind8 -- Run-Commands
 ##
 
 %config
