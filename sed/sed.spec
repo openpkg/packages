@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      4.1
-Release:      20040627
+Release:      20040630
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
@@ -66,12 +66,20 @@ AutoReqProv:  no
     case "%{l_platform -t}" in
         *-sunos5.6) %{l_shtool} subst -e 's;ISPRINT;isprint;g' sed/execute.c ;;
     esac
+    ( echo "am_cv_func_iconv=no"
+      echo "am_cv_lib_iconv=no"
+      echo "ac_cv_header_libintl_h=no"
+      echo "ac_cv_header_locale_h=no"
+      echo "ac_cv_func_setlocale=no"
+    ) >config.cache
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --with-included-regex \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
