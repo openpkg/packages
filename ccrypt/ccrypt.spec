@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
-Version:      1.2
-Release:      20020206
+Version:      1.3
+Release:      20020927
 
 #   list of sources
 Source0:      http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/download/ccrypt-%{version}.tar.gz
