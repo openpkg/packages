@@ -9,6 +9,11 @@
     mta_aliases_update="true"
     exim_enable="yes"
     exim_flags="-bd -q30m"
+    exim_log_prolog="true"
+    exim_log_epilog="true"
+    exim_log_numfiles="10"
+    exim_log_minsize="1M"
+    exim_log_complevel="9"
 
 %start -p 200 -u @l_susr@
     opServiceEnabled exim || exit 0
@@ -39,4 +44,12 @@
 
 %daily -u @l_susr@
     opServiceEnabled exim || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${exim_log_numfiles} -s${exim_log_minsize} -d \
+        -z${exim_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${exim_log_prolog}" \
+        -E "${exim_log_epilog}" \
+        @l_prefix@/var/exim/exim.log
 

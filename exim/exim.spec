@@ -33,20 +33,28 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.20
-Release:      20030707
+Release:      20030708
+
+#   package options
+%option       with_fsl  yes
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/exim-%{version}.tar.bz2
 Source1:      exim-man.tar.gz
 Source2:      rc.exim
+Source3:      fsl.exim
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gzip, tar
-PreReq:       OpenPKG, openpkg >= 20020206, perl, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20030415, perl, gzip, tar
+PreReq:       OpenPKG, openpkg >= 20030415, perl, gzip
 BuildPreReq:  openssl, db >= 4.1.24
 PreReq:       openssl, db >= 4.1.24
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
@@ -70,6 +78,8 @@ Conflicts:    sendmail, postfix, ssmtp
     cp src/EDITME Local/Makefile
     ( echo "CC=%{l_cc}"
       echo "CFLAGS=%{l_cflags -O}"
+      echo "LDFLAGS=%{l_fsl_ldflags}"
+      echo "LIBS=%{l_fsl_libs}"
       echo "EXIM_UID=%{l_muid}"
       echo "EXIM_GID=%{l_mgid}"
       echo "EXIM_USER=%{l_nusr}"
@@ -117,6 +127,7 @@ Conflicts:    sendmail, postfix, ssmtp
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/exim \
+        $RPM_BUILD_ROOT%{l_prefix}/var/exim \
         $RPM_BUILD_ROOT%{l_prefix}/var/exim/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/exim/log \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8
@@ -150,13 +161,28 @@ Conflicts:    sendmail, postfix, ssmtp
     ) >$RPM_BUILD_ROOT%{l_prefix}/sbin/newaliases
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/sbin/newaliases
 
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
-        -e 's;@l_susr@;%{l_susr};g' \
         -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_susr@;%{l_susr};g' \
+        -e 's;@l_rusr@;%{l_rusr};g' \
+        -e 's;@l_rgrp@;%{l_rgrp};g' \
         %{SOURCE rc.exim} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
+    #   install OSSP fsl configuration
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE fsl.exim} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-         %{l_files_std} \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.exim' \
          '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/exim'
 
 %files -f files
