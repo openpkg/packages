@@ -26,17 +26,17 @@
 #   package information
 Name:         jargon
 Summary:      The New Hacker's Dictionary aka Jargon File
-URL:          http://tuxedo.org/~esr/jargon/
+URL:          http://www.catb.org/~esr/jargon/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      PD
 Version:      4.3.3
-Release:      20030114
+Release:      20030123
 
 #   list of sources
-Source0:      http://tuxedo.org/~esr/jargon/jargon-%{version}.tar.gz
+Source0:      http://www.catb.org/~esr/jargon/jargon-%{version}.tar.gz
 Source1:      http://www.tf.hut.fi/~krisku/soft/jarg.c
 Source2:      jargon.sh
 

@@ -26,17 +26,17 @@
 #   package information
 Name:         fetchmail
 Summary:      Batch client for POP and IMAP protocols
-URL:          http://www.tuxedo.org/~esr/fetchmail/
+URL:          http://www.catb.org/~esr/fetchmail/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      6.2.1
-Release:      20030114
+Release:      20030123
 
 #   list of sources
-Source0:      http://www.tuxedo.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
+Source0:      http://www.catb.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

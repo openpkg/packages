@@ -26,17 +26,17 @@
 #   package information
 Name:         doclifter
 Summary:      Roff/MAN to XML/DocBook Converter
-URL:          http://www.tuxedo.org/~esr/doclifter/
+URL:          http://www.catb.org/~esr/doclifter/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
 Version:      1.0.1
-Release:      20030117
+Release:      20030123
 
 #   list of sources
-Source0:      http://www.tuxedo.org/~esr/doclifter/doclifter-%{version}.tar.gz
+Source0:      http://www.catb.org/~esr/doclifter/doclifter-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

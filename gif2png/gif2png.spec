@@ -26,17 +26,17 @@
 #   package information
 Name:         gif2png
 Summary:      GIF to PNG Image Conversion Tool
-URL:          http://www.tuxedo.org/~esr/gif2png/
+URL:          http://www.catb.org/~esr/gif2png/
 Vendor:       Eric S. Raymond
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      2.4.6
-Release:      20030115
+Release:      20030123
 
 #   list of sources
-Source0:      http://www.tuxedo.org/~esr/gif2png/gif2png-%{version}.tar.gz
+Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
