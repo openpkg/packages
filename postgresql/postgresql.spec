@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20050220
+Release:      20050224
 
 #   package options
 %option       with_server   yes
@@ -66,6 +66,7 @@ Source6:      http://www2b.biglobe.ne.jp/~caco/pgpool/pgpool-%{V_pgpool}.tar.gz
 Source7:      rc.postgresql
 Source8:      pg_migrate
 Patch0:       postgresql.patch
+Patch1:       postgresql.patch.slony1
 
 #   build information
 Prefix:       %{l_prefix}
@@ -149,8 +150,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_slony1}" == "yes"
     %setup -q -T -D -a 5
-    delete from %s.sl_log_1
-    slony1-engine/src/slon/cleanup_thread.c
+    %patch -p0 -d slony1-%{V_slony1} -P 1
 %endif
 %if "%{with_pgpool}" == "yes"
     %setup -q -T -D -a 6
