@@ -314,8 +314,14 @@ for cmd in $cmds; do
         fi
     done
     if [ ".$list" = . -a ".$isall" = .1 ]; then
-        echo "openpkg:rc:ERROR: command \"$cmd\" not found in any script" 1>&2
-        exit 1
+        case "$cmd" in
+            start|stop|monthly|weekly|daily|hourly|quarterly )
+                ;;
+            * ) 
+                echo "openpkg:rc:ERROR: command \"$cmd\" not found in any script" 1>&2
+                exit 1
+                ;;
+        esac
     fi
 
     #   execute/print the scripts in order
