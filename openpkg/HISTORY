@@ -2,6 +2,7 @@
 2003
 ====
 
+20031124 upgrade to zlib 1.2.1
 20031121 rc manual page additions
 20031117 automatically check for %NoSource/%NoPatch integrity and package class in %prep
 20031113 stop processing if we cannot create the necessary user accounts

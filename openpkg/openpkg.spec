@@ -39,11 +39,11 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20031121
+%define       V_openpkg  20031124
 
 #   the used software versions
 %define       V_rpm      4.2.1
-%define       V_zlib     1.1.4
+%define       V_zlib     1.2.1
 %define       V_bzip2    1.0.2
 %define       V_beecrypt 3.1.0
 %define       V_curl     7.10.8
@@ -75,7 +75,7 @@ Source5:      rpm.patch.porting
 Source6:      rpm.patch.regen
 Source7:      http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{V_beecrypt}.tar.gz
 Source8:      ftp://sources.redhat.com/pub/bzip2/v102/bzip2-%{V_bzip2}.tar.gz
-Source9:      ftp://ftp.info-zip.org/pub/infozip/zlib/zlib-%{V_zlib}.tar.gz
+Source9:      http://www.gzip.org/zlib/zlib-%{V_zlib}.tar.gz
 Source10:     http://curl.haxx.se/download/curl-%{V_curl}.tar.gz
 Source11:     rpmpopt
 Source12:     rpmrc
