@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        SGML
 License:      LGPL
-Version:      2.6.9
-Release:      20040419
+Version:      2.6.10
+Release:      20040517
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
