@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      0.41
-Release:      20030103
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.inf.bme.hu/~pts/sam2p-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       sam2p.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, ghostscript, jpeg, gzip, infozip, make, gcc, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030103, ghostscript, jpeg, gzip, infozip, make, gcc, perl, bash
 PreReq:       OpenPKG, openpkg >= 20030103, ghostscript, jpeg, gzip, infozip
 AutoReq:      no
 AutoReqProv:  no
