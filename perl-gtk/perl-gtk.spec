@@ -35,8 +35,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030123
-Release:      20030123
+Version:      20030409
+Release:      20030409
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Gtk/Gtk-Perl-%{V_gtk_perl}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
     - Gtk-Perl (%{V_gtk_perl})
 
 %prep
-    %setup0 -q -c
+    %setup -q -c
 
 %build
 

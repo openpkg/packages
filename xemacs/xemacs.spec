@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20030408
+Release:      20030409
 
 #   package options
 %option       with_gtk      yes
@@ -64,7 +64,7 @@ AutoReqProv:  no
     The popular GNU EMACS text editor (X11/Lucid Version).
 
 %prep
-    %setup0 -q
+    %setup -q
 
 %build
     PACKAGE_PATH=""

@@ -36,7 +36,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
 Version:      20030127
-Release:      20030127
+Release:      20030409
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/perl-ldap-%{V_perl_ldap}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
     - Net::LDAP (%{V_perl_ldap})
 
 %prep
-    %setup0 -q -c
+    %setup -q -c
 
 %build
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      2.48
-Release:      20020821
+Release:      20030409
 
 #   list of sources
 Source0:      ftp://metalab.unc.edu/pub/Linux/system/mail/mta/ssmtp-%{version}.tar.gz
@@ -59,7 +59,7 @@ Conflicts:    sendmail, exim, postfix
     one.
 
 %prep
-    %setup0 -q
+    %setup -q
     rm -rf RCS
     %patch0 -p0
     rm config.cache

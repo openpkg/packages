@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.7
-Release:      20020821
+Release:      20030409
 
 #   list of sources
 Source0:      http://www.star.le.ac.uk/~tjg/rc/release/rc-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
     Bourne shell, but with a much cleaner syntax.
 
 %prep
-    %setup0 -q
+    %setup -q
 
 %build
     CC="%{l_cc}" \
