@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      4.5
-Release:      20040203
+Version:      4.5.1
+Release:      20040207
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/mailsync/mailsync_%{version}.orig.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/mailsync/mailsync-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +56,13 @@ AutoReqProv:  no
     and message deletions are propagated between the two mailboxes. If
     you're familiar with CVS, it's the same principle, except there's no
     opportunity for conflicts.
+
+%track
+    prog mailsync = {
+        version   = %{version}
+        url       = http://prdownloads.sourceforge.net/mailsync/
+        regex     = mailsync-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
