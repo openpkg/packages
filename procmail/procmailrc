@@ -2,6 +2,13 @@
 ##  procmailrc -- Global Procmail Configuration
 ##
 
+#   avoid security and permission issues as soon as possible
+DROPPRIVS=yes
+
+#   timeout handling; should be shorter than timeout of MTA
+LOCKTIMEOUT=300
+TIMEOUT=300
+
 #   make sure we can find programs
 PATH=@l_prefix@/bin:@l_prefix@/sbin:/bin:/sbin:/usr/bin:/usr/sbin
 
@@ -11,8 +18,11 @@ SENDMAIL=@l_prefix@/sbin/sendmail
 #   location of the folder directory
 MAILDIR=$HOME/.mail
 
+#   fallback delivery; leave empty to prefer bouncing
+#ORGMAIL=/var/mail/$LOGNAME
+ORGMAIL=
+
 #   location of the incoming mail folders
-ORGMAIL=/var/mail/$LOGNAME
 DEFAULT=$HOME/.mail/inbox
 
 #   logging configuration
@@ -34,5 +44,5 @@ IDENT=$1
 #   make sure the MAILDIR exists before delivering
 :0 Wic
 * ? test ! -d $MAILDIR
-| umask 077 && mkdir $MAILDIR && chown $LOGNAME $MAILDIR
+| umask 077 && mkdir $MAILDIR
 
