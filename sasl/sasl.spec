@@ -38,10 +38,11 @@ Distribution: OpenPKG [EXP]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.7
-Release:      20020810
+Release:      20020811
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-sasl-%{version}.tar.gz
+Source1:      rc.sasl
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n cyrus-sasl-%{version}
+    %{l_shtool} subst \
+        -e 's;^ *for dbname in ;for dbname in db ;' \
+        configure
 
 %build
     %{l_shtool} subst \
@@ -101,9 +105,20 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+%if "%{with_pam}" == "yes"
+        -e 's;@authmech@;pam;g' \
+%else
+        -e 's;@authmech@;getpwent;g' \
+%endif
+        %{SOURCE rc.sasl} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+    %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/sasl/saslauthd
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/sasl2 \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/sasl
+        $RPM_BUILD_ROOT%{l_prefix}/lib/sasl
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
