@@ -33,7 +33,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Converter
 License:      Public Domain
 Version:      0.5.8
-Release:      20020625
+Release:      20021122
 
 #   list of sources
 Source0:      ftp://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz
@@ -48,6 +48,8 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
+    GUP is a small mail robot for managing the USENET newsgroup
+    subscriptions of feeds in INN.
 
 %prep
     %setup -q -n gup-%{version}
