@@ -30,11 +30,11 @@ URL:          http://www.gnu.org/software/gmp/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Algorithm
 License:      LGPL
 Version:      4.1.4
-Release:      20040924
+Release:      20050216
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
