@@ -34,8 +34,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
-Version:      4.20
-Release:      20030723
+Version:      4.21
+Release:      20030814
 
 #   package options
 %option       with_fsl  yes
@@ -49,7 +49,7 @@ Source3:      fsl.exim
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, gzip, tar
+BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, gzip
 PreReq:       OpenPKG, openpkg >= 20030718, perl, gzip
 BuildPreReq:  openssl, db >= 4.1.24
 PreReq:       openssl, db >= 4.1.24
