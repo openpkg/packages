@@ -30,7 +30,7 @@ URL:          http://www.ossp.org/pkg/lib/cfg/
 Vendor:       The OSSP Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        System
 License:      MIT-style
 Version:      0.9.9
