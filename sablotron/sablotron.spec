@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        foo
 License:      Mozilla Public License 1.1
-Version:      0.90
-Release:      20020523
+Version:      0.95
+Release:      20020625
 
 #   list of sources
 Source0:      http://download-2.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz
