@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      LGPL/BSD
 Version:      1.0.4
-Release:      20041015
+Release:      20050301
 
 #   list of sources
 Source0:      http://www.libspf2.org/spf/libspf2-%{version}.tar.gz
@@ -57,6 +57,7 @@ AutoReqProv:  no
 
 %track
     prog libspf2 = {
+        comment   = "ms: 1.2.5 depends on res_nclose(3), missing in FreeBSD"
         version   = %{version}
         url       = http://www.libspf2.org/download.html
         regex     = libspf2-(__VER__)\.tar\.gz
