@@ -33,12 +33,13 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.9.15
-Release:      20030910
+Release:      20030919
 
 #   package options
-%option       with_zlib    no
-%option       with_openssl no
-%option       with_snmp    no
+%option       with_zlib    yes
+%option       with_adns    yes
+%option       with_snmp    yes
+%option       with_openssl yes
 
 #   list of sources
 Source0:      http://www.ethereal.com/distribution/ethereal-%{version}.tar.bz2
@@ -60,6 +61,10 @@ PreReq:       openssl
 %if "%{with_snmp}" == "yes"
 BuildPreReq:  snmp
 PreReq:       snmp
+%endif
+%if "%{with_adns}" == "yes"
+BuildPreReq:  adns
+PreReq:       adns
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -102,6 +107,11 @@ AutoReqProv:  no
         --with-ucdsnmp=%{l_prefix} \
 %else
         --without-ucdsnmp \
+%endif
+%if "%{with_adns}" == "yes"
+        --with-adns=%{l_prefix} \
+%else
+        --without-adns \
 %endif
         --disable-ipv6
     %{l_make} %{l_mflags -O}
