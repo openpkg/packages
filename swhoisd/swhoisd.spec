@@ -30,7 +30,7 @@ Vendor:       Dan Anderson
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Database
+Group:        Network
 License:      MIT-style
 Version:      3.0.5
 Release:      20050331
