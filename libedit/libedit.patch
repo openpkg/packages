@@ -1,0 +1,62 @@
+Index: Makefile.in
+--- Makefile.in.orig	2002-03-25 22:20:42.000000000 +0100
++++ Makefile.in	2004-02-01 11:37:31.000000000 +0100
+@@ -65,7 +65,7 @@
+ .SUFFIXES :
+ .SUFFIXES : .c .o .o_a .o_s
+ 
+-all :  lib_a lib_s
++all :  lib_a
+ 
+ lib_a : $(LIB_A)
+ lib_s : $(LIB_S)
+@@ -90,13 +90,13 @@
+ 		else \
+ 			echo "rm -f $(PREFIX)/include/$$i"; \
+ 			rm -f $(PREFIX)/include/$$i; \
+-			echo "ln -s $$f $(PREFIX)/include/$$i"; \
+-			ln -s $$f $(PREFIX)/include/$$i; \
++			echo "ln $$f $(PREFIX)/include/$$i"; \
++			ln $$f $(PREFIX)/include/$$i; \
+ 			f=; \
+ 		fi; \
+ 	done
+ 
+-install_lib : install_lib_a install_lib_s
++install_lib : install_lib_a
+ 
+ install_lib_common :
+ 	@for i in $(LIB_DIRS) ; do \
+@@ -113,8 +113,8 @@
+ 		else \
+ 			echo "rm -f $(PREFIX)/lib/$$i"; \
+ 			rm -f $(PREFIX)/lib/$$i; \
+-			echo "ln -s $$f $(PREFIX)/lib/$$i"; \
+-			ln -s $$f $(PREFIX)/lib/$$i; \
++			echo "ln $$f $(PREFIX)/lib/$$i"; \
++			ln $$f $(PREFIX)/lib/$$i; \
+ 			f=; \
+ 		fi; \
+ 	done
+@@ -128,8 +128,8 @@
+ 		else \
+ 			echo "rm -f $(PREFIX)/lib/$$i"; \
+ 			rm -f $(PREFIX)/lib/$$i; \
+-			echo "ln -s $$f $(PREFIX)/lib/$$i"; \
+-			ln -s $$f $(PREFIX)/lib/$$i; \
++			echo "ln $$f $(PREFIX)/lib/$$i"; \
++			ln $$f $(PREFIX)/lib/$$i; \
+ 			f=; \
+ 		fi; \
+ 	done
+@@ -150,8 +150,8 @@
+ 		else \
+ 			echo "rm -f $(PREFIX)/man/man3/$$i"; \
+ 			rm -f $(PREFIX)/man/man3/$$i; \
+-			echo "ln -s $$f $(PREFIX)/man/man3/$$i"; \
+-			ln -s $$f $(PREFIX)/man/man3/$$i; \
++			echo "ln $$f $(PREFIX)/man/man3/$$i"; \
++			ln $$f $(PREFIX)/man/man3/$$i; \
+ 			f=; \
+ 		fi; \
+ 	done
