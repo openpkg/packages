@@ -97,6 +97,7 @@ for url in "$@"; do
                     ftp.* ) url="ftp://$url" ;;
                     *.tar.gz | *.tgz ) url="ftpsearch:$url" ;;
                     *" "* ) url="google:$url" ;;
+                    [0-9]* ) url="rfc:$url" ;;
                     * ) url="leo:$url" ;;
                 esac
                 ;;
@@ -119,6 +120,16 @@ for url in "$@"; do
                 #   expand FTPSearch query
                 url=`echo "$url" | sed -e 's;^ftpsearch:;;' | sed -e 's; ;%20;g'`
                 url="http://www.alltheweb.com/search?advanced=1&cat=ftp&q=$url"
+                ;;
+            rfc:* )
+                #   expand Zvon.org RFC query
+                url=`echo "$url" | sed -e 's;^rfc:;;'`
+                url="http://zvon.org/tmRFC/RFC$url/Output/index.html"
+                ;;
+            whois:* )
+                #   expand Geektools.com WHOIS query
+                url=`echo "$url" | sed -e 's;^whois:;;'`
+                url="http://www.geektools.com/cgi-bin/proxy.cgi?query=$url"
                 ;;
             /* ) 
                 #   expand absolute filename into file URL
