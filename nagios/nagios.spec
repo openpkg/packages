@@ -96,7 +96,7 @@ AutoReqProv:  no
         GDLIBS="-lgd -lm -lpng -lz -ljpeg" \
         LOGDIR=%{l_prefix}/var/nagios \
         CFGDIR=%{l_prefix}/etc/nagios \
-        BINDIR=%{l__prefix}/bin \
+        BINDIR=%{l_prefix}/bin \
         CGIDIR=%{l_prefix}/cgi/nagios \
         HTMLDIR=%{l_prefix}/share/nagios
 

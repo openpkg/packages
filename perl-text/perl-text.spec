@@ -40,8 +40,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030721
-Release:      20030721
+Version:      20030722
+Release:      20030722
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Text/Text-Template-%{V_text_template}.tar.gz
@@ -66,7 +66,7 @@ AutoReqProv:  no
     - Text::Autoformat (%{V_text_autoformat})
     - Text::Quoted (%{V_text_quoted})
     - Text::Reform (%{V_text_reform})
-    - Locale::Maketext (%{V_locale_Maketext})
+    - Locale::Maketext (%{V_locale_maketext})
 
 %prep
     %setup0 -q -c
