@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20050314
+Release:      20050323
 
 #   build options
 %option       with_comp      no
@@ -113,7 +113,7 @@ Provides:     mutt
     prog mutt15:patch_sidebar = {
         version   = %{V_mutt_patches_sidebar}
         url       = http://thomer.com/mutt/
-        regex     = patch-(%{V_mutt}i.sidebar.__VER__).txt
+        regex     = patch-(.+?i.sidebar.__VER__)\.txt
     }
 
 %prep
