@@ -226,3 +226,15 @@ Index: source/smbd/uid.c
  		return False;
  	}
  
+Index: source/nsswitch/winbindd_util.c
+--- source/nsswitch/winbindd_util.c.orig	2004-07-20 18:28:01 +0200
++++ source/nsswitch/winbindd_util.c	2004-07-28 14:54:12 +0200
+@@ -680,7 +680,7 @@
+ {
+ 	if (_winbindd_priv_socket == -1) {
+ 		_winbindd_priv_socket = create_pipe_sock(
+-			get_winbind_priv_pipe_dir(), WINBINDD_SOCKET_NAME, 0750);
++			get_winbind_priv_pipe_dir(), WINBINDD_SOCKET_NAME, 0755);
+ 		DEBUG(10, ("open_winbindd_priv_socket: opened socket fd %d\n",
+ 			   _winbindd_priv_socket));
+ 	}

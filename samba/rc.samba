@@ -5,6 +5,7 @@
 
 %config
     samba_enable="$openpkg_rc_def"
+    samba_daemons="smbd nmbd"
     samba_log_prolog="true"
     samba_log_epilog="true"
     samba_log_numfiles="10"
@@ -12,23 +13,22 @@
     samba_log_complevel="9"
 
 %common
-    samba_smbd_pidfile="@l_prefix@/var/samba/run/smbd.pid"
-    samba_nmbd_pidfile="@l_prefix@/var/samba/run/nmbd.pid"
     samba_signal () {
-        [ -f $samba_smbd_pidfile ] \
-        && kill -$1 `cat $samba_smbd_pidfile`
-        local rc=$?
-
-        [ -f $samba_nmbd_pidfile ] \
-        && kill -$1 `cat $samba_nmbd_pidfile` \
-        && [ $rc -eq 0 ]
+        local retcode=0
+        local dAemons=
+        for dAemons in $samba_daemons; do
+            [ -f @l_prefix@/var/samba/run/${dAemons}.pid ] \
+            && kill -$1 `cat @l_prefix@/var/samba/run/${dAemons}.pid`
+            retcode=$(($retcode+$?))
+        done
+        return $retcode
     }
 
 %status -u @l_susr@ -o
     samba_usable="unknown"
     samba_active="no"
     rcService samba enable yes && \
-        samba_signal 0 && samba_active="yes"
+    samba_signal 0 && samba_active="yes"
     echo "samba_enable=\"$samba_enable\""
     echo "samba_usable=\"$samba_usable\""
     echo "samba_active=\"$samba_active\""
@@ -36,19 +36,30 @@
 %start -u @l_susr@
     rcService samba enable yes || exit 0
     rcService samba active yes && exit 0
-    @l_prefix@/sbin/smbd -D
-    @l_prefix@/sbin/nmbd -D
+    for dAemons in $samba_daemons; do
+        case $dAemons in
+            ?mbd)
+                @l_prefix@/sbin/$dAemons -D
+                ;;
+            winbindd)
+                @l_prefix@/sbin/$dAemons -B
+                ;;
+            *)
+                @l_prefix@/sbin/$dAemons
+                ;;
+        esac
+    done
 
 %stop -u @l_susr@
     rcService samba enable yes || exit 0
-    rcService samba active no  && exit 0
     samba_signal TERM
     sleep 2
-    rm -f $samba_smbd_pidfile $samba_nmbd_pidfile 2>/dev/null || true
+    for dAemons in $samba_daemons; do
+        rm -f @l_prefix@/var/samba/run/${dAemons}.pid
+    done
 
 %restart -u @l_susr@
     rcService samba enable yes || exit 0
-    rcService samba active no  && exit 0
     rc samba stop start
 
 %reload -u @l_susr@
@@ -58,12 +69,14 @@
 
 %daily -u @l_susr@
     rcService samba enable yes || exit 0
-
-    #   rotate logfile
+    Logfiles=
+    for dAemons in $samba_daemons; do
+        Logfiles="$Logfiles @l_prefix@/var/samba/run/log.$dAemons"
+    done
     shtool rotate -f \
         -n ${samba_log_numfiles} -s ${samba_log_minsize} -d \
         -z ${samba_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${samba_log_prolog}" \
         -E "${samba_log_epilog}; rc samba restart" \
-        @l_prefix@/var/samba/run/log.[sn]mbd
+        $Logfiles
 
