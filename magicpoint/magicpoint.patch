@@ -19,3 +19,14 @@
  
  /* SUPPRESS 530 */
  /* SUPPRESS 560 */
+--- image/new.c.orig	Mon Dec 28 09:23:13 1998
++++ image/new.c	Wed Jul  2 20:02:06 2003
+@@ -11,7 +11,7 @@
+ #include "copyright.h"
+ #include "image.h"
+ 
+-#include <malloc.h>
++#include <stdlib.h>
+ 
+ extern int _Xdebug;
+ extern void memoryExhausted(void);
