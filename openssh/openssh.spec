@@ -43,11 +43,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD
-Version:      3.2.3p1
-Release:      20020606
+Version:      3.3p1
+Release:      20020622
 
 #   list of sources
-Source0:      ftp://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
+Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
 Source1:      fakesyslog.tar.gz
 Source2:      rc.openssh
 Source3:      sshd_config
