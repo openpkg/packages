@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      XV
 Version:      3.10a
-Release:      20031202
+Release:      20040124
 
 #   list of sources
 Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.tar.gz
@@ -112,6 +112,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
 
     #   install package
+    CCOPTS="-O"
+    CCOPTS="$CCOPTS -I`%{l_prefix}/etc/rc --query x11_incdir`"
+    CCOPTS="$CCOPTS -L`%{l_prefix}/etc/rc --query x11_libdir`"
+    JPEGLIB=%{l_prefix}/lib/libjpeg.a
     %{l_make} %{l_mflags} install \
         BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
         LIBDIR=$RPM_BUILD_ROOT%{l_prefix}/share/xv \
