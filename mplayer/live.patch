@@ -1,3 +1,12 @@
+diff -Naur live.orig/config.solaris live/config.solaris
+--- live.orig/config.solaris	2003-08-07 09:52:11.000000000 +0200
++++ live/config.solaris	2003-08-13 18:31:12.542868000 +0200
+@@ -1,4 +1,4 @@
+-COMPILE_OPTS =		$(INCLUDES) -I. -O -DSOLARIS
++COMPILE_OPTS =		$(INCLUDES) -I. -O -DSOLARIS -DSOCKLEN_T=socklen_t
+ C =			c
+ C_COMPILER =		cc
+ C_FLAGS =		$(COMPILE_OPTS)
 diff -Naur live.orig/groupsock/Groupsock.cpp live/groupsock/Groupsock.cpp
 --- live.orig/groupsock/Groupsock.cpp	Thu Aug  7 09:52:09 2003
 +++ live/groupsock/Groupsock.cpp	Wed Aug 13 14:59:36 2003
