@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL
 Version:      2.02a
-Release:      20030728
+Release:      20030807
 
 #   package options
 %option       with_fsl  yes
@@ -85,7 +85,7 @@ AutoReqProv:  no
         --with-config="%{l_prefix}/etc/whoson/whoson.conf" \
         --enable-static \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
