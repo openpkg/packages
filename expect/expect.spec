@@ -33,8 +33,8 @@
 #   this in sync!
 
 #   package versions
-%define       V_expect_tar  5.39.0
-%define       V_expect_dir  5.39
+%define       V_expect_tar  5.40.0
+%define       V_expect_dir  5.40
 %define       V_tcl         8.4.5
 
 #   package information
@@ -47,7 +47,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_expect_tar}
-Release:      20031211
+Release:      20040131
 
 #   list of sources
 Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz
