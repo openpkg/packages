@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      LGPL
-Version:      1.8.2
-Release:      20021004
+Version:      1.8.3
+Release:      20021019
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdbm/gdbm-%{version}.tar.gz
