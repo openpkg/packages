@@ -36,7 +36,7 @@
 %define       V_exception_class          1.12
 %define       V_object_realize_later     0.10
 %define       V_class_container          0.10
-%define       V_cache_cache              1.01
+%define       V_cache_cache              1.02
 %define       V_startup                  0.103
 
 #   package information
@@ -48,8 +48,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030404
-Release:      20030404
+Version:      20030416
+Release:      20030416
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
