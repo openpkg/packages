@@ -1,0 +1,105 @@
+##
+##  libuuid.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         libuuid
+Summary:      Universally Unique Identifiers (UUID) Library
+URL:          http://e2fsprogs.sourceforge.net/
+Vendor:       Theodore Ts'o
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [EVAL]
+Group:        Text
+License:      LGPL
+Version:      1.34
+Release:      20040106
+
+#   list of sources
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{version}.tar.gz
+Patch0:       libuuid.patch
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20030103
+PreReq:       OpenPKG, openpkg >= 20030103
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    This is a library for generating DCE 1.1 compliant Universally
+    Unique Identifiers (UUID). It is extracted from the Linux e2fsprogs
+    package with which it is originally distributed.
+
+%prep
+    %setup -q -n e2fsprogs-%{version}
+    %patch -p0
+
+%build
+    ( cd lib/uuid
+      autoconf
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      ./configure \
+          --prefix=%{l_prefix}
+      %{l_make} %{l_mflags} libuuid.a
+      %{l_make} %{l_mflags} all
+    ) || exit $?
+    ( cd misc
+      %{l_cc} %{l_cflags -O} -I../lib \
+          -o uuidgen uuidgen.c ../lib/uuid/libuuid.a
+    ) || exit $?
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/include \
+        $RPM_BUILD_ROOT%{l_prefix}/lib \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man3
+    %{l_shtool} install -c -s -m 755 \
+        misc/uuidgen $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        -e 's;@E2FSPROGS_YEAR@;;' \
+        -e 's;@E2FSPROGS_MONTH@;;' \
+        -e 's;E2fsprogs version @E2FSPROGS_VERSION@;;' \
+        misc/uuidgen.1.in $RPM_BUILD_ROOT%{l_prefix}/man/man1/uuidgen.1
+    %{l_shtool} install -c -m 644 \
+        lib/uuid/uuid.h $RPM_BUILD_ROOT%{l_prefix}/include/
+    %{l_shtool} install -c -m 644 \
+        lib/uuid/libuuid.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+    %{l_shtool} install -c -m 644 \
+        -e 's;@E2FSPROGS_YEAR@;;' \
+        -e 's;@E2FSPROGS_MONTH@;;' \
+        -e 's;E2fsprogs version @E2FSPROGS_VERSION@;;' \
+        lib/uuid/*.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+

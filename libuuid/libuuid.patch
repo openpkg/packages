@@ -1,0 +1,105 @@
+Index: lib/uuid/configure.in
+--- lib/uuid/configure.in.orig	Sun Dec  7 18:11:38 2003
++++ lib/uuid/configure.in	Tue Jan  6 13:37:23 2004
+@@ -7,4 +7,31 @@
+ 
+ AC_CHECK_HEADERS(stdlib.h unistd.h sys/sockio.h net/if.h netinet/in.h)
+ AC_CHECK_FUNCS(srandom)
+-AC_OUTPUT(Makefile)
++
++dnl
++dnl Word sizes...
++dnl
++if test "$cross_compiling" = yes -a "$ac_cv_sizeof_long" = ""; then
++  # if cross-compiling, with no cached values, just assume something common. 
++  ac_cv_sizeof_short=2
++  ac_cv_sizeof_int=4
++  ac_cv_sizeof_long=4
++  ac_cv_sizeof_long_long=8
++  AC_MSG_WARN([Cross-compiling, so cannot check type sizes; assuming short=2, int=4, long=4, long long=8])
++fi
++AC_CHECK_SIZEOF(short)
++AC_CHECK_SIZEOF(int)
++AC_CHECK_SIZEOF(long)
++AC_CHECK_SIZEOF(long long)
++SIZEOF_SHORT=$ac_cv_sizeof_short
++SIZEOF_INT=$ac_cv_sizeof_int
++SIZEOF_LONG=$ac_cv_sizeof_long
++SIZEOF_LONG_LONG=$ac_cv_sizeof_long_long
++AC_SUBST(SIZEOF_SHORT)
++AC_SUBST(SIZEOF_INT)
++AC_SUBST(SIZEOF_LONG)
++AC_SUBST(SIZEOF_LONG_LONG)
++AC_C_BIGENDIAN
++
++AC_OUTPUT(Makefile uuid_types.h)
++
+Index: lib/uuid/Makefile.in
+--- lib/uuid/Makefile.in.orig	Sun Dec  7 18:11:38 2003
++++ lib/uuid/Makefile.in	Tue Jan  6 13:47:07 2004
+@@ -5,14 +5,17 @@
+ # This file can be redistributed under the terms of the GNU General
+ # Public License
+ 
++ALL_CFLAGS = @CFLAGS@ -I. -I..
++ALL_LDFLAGS = @LDFLAGS@
++LIBUUID = libuuid.a
++STATIC_LIBUUID = libuuid.a
++SUBSTITUTE = cp
++
+ srcdir = @srcdir@
+ top_srcdir = @top_srcdir@
+ VPATH = @srcdir@
+ top_builddir = ../..
+ my_dir = lib/uuid
+-INSTALL = @INSTALL@
+-
+-@MCONFIG@
+ 
+ all:: 
+ 
+@@ -66,26 +69,14 @@
+ BSDLIB_MYDIR = uuid
+ BSDLIB_INSTALL_DIR = $(root_libdir)
+ 
+-@MAKEFILE_LIBRARY@
+-@MAKEFILE_DLL@
+-@MAKEFILE_ELF@
+-@MAKEFILE_BSDLIB@
+-@MAKEFILE_PROFILE@
+-@MAKEFILE_CHECKER@
+-
+ .c.o:
+ 	$(CC) $(ALL_CFLAGS) -c $< -o $@
+-@PROFILE_CMT@	$(CC) $(ALL_CFLAGS) -g -pg -o profiled/$*.o -c $<
+-@CHECKER_CMT@	$(CC) $(ALL_CFLAGS) -checker -g -o checker/$*.o -c $<
+-@DLL_CMT@	(export JUMP_DIR=`pwd`/jump; $(CC) -B$(JUMP_PREFIX) $(ALL_CFLAGS) \
+-@DLL_CMT@		-o jump/$*.o -c $<)
+-@ELF_CMT@	$(CC) $(ALL_CFLAGS) -fPIC -o elfshared/$*.o -c $<
+-@BSDLIB_CMT@	$(CC) $(ALL_CFLAGS) -fpic -o pic/$*.o -c $<
+ 
+-all:: tst_uuid uuid_time $(SMANPAGES)
++libuuid.a: $(OBJS)
++	ar cr libuuid.a $(OBJS)
++	ranlib libuuid.a
+ 
+-$(top_builddir)/lib/uuid/uuid_types.h: $(srcdir)/uuid_types.h.in $(top_builddir)/config.status
+-	cd $(top_builddir); CONFIG_FILES=$(my_dir)/uuid_types.h ./config.status
++all:: tst_uuid uuid_time $(SMANPAGES)
+ 
+ tst_uuid.o: $(srcdir)/tst_uuid.c
+ 	$(CC) $(ALL_CFLAGS) -c $(srcdir)/tst_uuid.c -o tst_uuid.o
+@@ -161,13 +152,6 @@
+ mostlyclean:: clean
+ distclean:: clean
+ 	$(RM) -f .depend Makefile $(srcdir)/TAGS $(srcdir)/Makefile.in.old
+-
+-#
+-# Hack to parallel makes recognize dependencies correctly.
+-#
+-../../lib/libuuid.a: libuuid.a
+-../../lib/libuuid.so: image
+-../../lib/libuuid.dylib: image
+ 
+ # +++ Dependency line eater +++
+ # 
