@@ -1,4 +1,4 @@
-#!@l_prefix@/lib/openpkg/bash
+#!@l_prefix@/lib/openpkg/bash --norc --noprofile --posix
 ##
 ##  @l_prefix@/etc/rc -- Run-Command Handling for OpenPKG Hierarchy
 ##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
