@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
-Version:      0.97
-Release:      20020510
+Version:      2.0pre5
+Release:      20020528
 
 #   list of sources
-Source0:      http://artax.karlin.mff.cuni.cz/~mikulas/links/download/links-%{version}.tar.gz
+Source0:      http://atrey.karlin.mff.cuni.cz/~clock/twibright/links/download/links-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
