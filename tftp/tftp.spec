@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Networt
 License:      GPL
 Version:      0.34
-Release:      20030731
+Release:      20030909
 
 #   package options
 %option       with_fsl  yes
