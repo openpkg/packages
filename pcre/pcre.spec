@@ -27,13 +27,13 @@
 Name:         pcre
 Summary:      Perl Compatible Regular Expressions
 URL:          ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/
-Vendor:       Paul Hazel
+Vendor:       Philip Hazel
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Text
 License:      LGPL
-Version:      3.8
-Release:      20020206
+Version:      3.9
+Release:      20020215
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{version}.tar.gz
