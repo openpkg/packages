@@ -38,10 +38,11 @@ Class:        BASE
 Group:        Text
 License:      PD/BSD-style
 Version:      %{V_real}
-Release:      20040207
+Release:      20040417
 
 #   list of sources
 Source0:      http://www.nicemice.net/par/Par%{V_comp}.tar.gz
+Patch0:       par.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,10 +65,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n Par%{V_comp}
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags} -f protoMakefile \
-        CC="%{l_cc} -c" \
+        CC="%{l_cc} %{l_cflags -O} -c" \
         LINK1="%{l_cc}" LINK2="-o" \
         CFLAGS="%{l_cflags -O}"
 
