@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Archiver
 License:      GPL
 Version:      1.13.92
-Release:      20031213
+Release:      20040107
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz
@@ -60,9 +60,10 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
-    echo 'am_cv_lib_iconv=${am_cv_lib_iconv=no}' >config.cache
-    echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
+    ( echo 'am_cv_func_iconv=${am_cv_func_iconv=no}'
+      echo 'am_cv_lib_iconv=${am_cv_lib_iconv=no}'
+      echo 'am_cv_func_iconv=${am_cv_func_iconv=no}'
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
