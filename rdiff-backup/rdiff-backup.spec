@@ -29,11 +29,11 @@ Summary:      Remote Incremental Backup
 URL:          http://rdiff-backup.stanford.edu/
 Vendor:       Ben Escoto
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.11.1
-Release:      20021231
+Release:      20030114
 
 #   list of sources
 Source0:      http://rdiff-backup.stanford.edu/rdiff-backup-%{version}.tar.gz

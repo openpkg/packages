@@ -29,11 +29,11 @@ Summary:      Delta Compression of Octet Streams
 URL:          http://rproxy.samba.org/
 Vendor:       Martin Pool
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      LGPL
 Version:      0.9.5
-Release:      20020206
+Release:      20030114
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/rproxy/librsync-%{version}.tar.gz
