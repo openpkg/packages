@@ -122,13 +122,13 @@ sub conditional ($$) {
             die "FATAL: stack underflow in: $cond\n" if scalar(@s)<2;
             my($a) = pop @s;
             my($b) = pop @s;
-            push @s, $a && $b;
+            push @s, $a || $b;
         } elsif ($_ eq '!') {
             die "FATAL: stack underflow in: $cond\n" if scalar(@s)<1;
             my($a) = pop @s;
             push @s, !$a;
         } else {
-            push @s, $with->{$_} eq 'yes';
+            push @s, ($with->{$_} eq 'yes') ? 1 : 0;
         }
     }
     die "FATAL: stack underflow in: $cond\n" if scalar(@s)<1;
@@ -136,6 +136,21 @@ sub conditional ($$) {
 
     die "FATAL: stack not empty in: $cond\n" if scalar(@s)>0;
     return $res;
+}
+
+sub with_list ($$) {
+    my($bags,$with) = @_;
+    my($bag,$li);
+    my(@out);
+
+    foreach $bag (@$bags) {
+        next unless conditional($bag->{'cond'}, $with);
+        foreach $li (@{$bag->{'rdf:bag'}}) {
+            push @out, @{$li->{'rdf:li'}};
+        }
+    }
+
+    return \@out;
 }
 
 ##########################################################################
@@ -341,15 +356,16 @@ sub get_revdep ($) {
 sub parse_options ($) {
     my($l) = @_;
     $l = join("\n",@$l) if ref $l;
-    return unless $l =~ s/.*Options://;
+    return unless $l =~ s/.*Options//;
     my(%with) = $l =~ /--define\s*'(\S+)\s+(\S+?)'/g;
     return \%with;
 }
 
 sub override_options ($$$) {
     my($old, $new, $reg) = @_;
-    while (my ($k,$v) = each %$new) {
-        $old->{$k} = $v if exists $old->{$k} || $k =~ /^$reg$/;
+
+    foreach my $k (keys %$new) {
+        $old->{$k} = $new->{$k} if exists $old->{$k} || $k =~ /^$reg$/;
     }
 }
 
@@ -617,15 +633,9 @@ sub get_index ($$$) {
                 release  => $release,
                 platform => xel($_->{'Platform'}),
                 prefix   => xel($_->{'Prefixes'}),
-                depends  =>
-                    ( $_->{'BuildPreReq'}->[0]->{'rdf:bag'}->[0]->{'rdf:li'}
-                    || [] ),
-                keeps    =>
-                    ( $_->{'PreReq'}->[0]->{'rdf:bag'}->[0]->{'rdf:li'}
-                    || [] ),
-                conflicts =>
-                    ( $_->{'Conflicts'}->[0]->{'rdf:bag'}->[0]->{'rdf:li'}
-                    || [] ),
+                depends  => with_list($_->{'BuildPreReq'}, $with),
+                keeps    => with_list($_->{'PreReq'}, $with),
+                conflicts => with_list($_->{'Conflicts'}, $with),
                 desc     => xel($_->{'Description'})
             };
             $rec->{OPTIONS} = parse_options($rec->{desc});
@@ -1017,7 +1027,7 @@ sub make_dep ($$$$$$) {
                 }
                 push @deps, $t;
             } else {
-                print "# $target->{name} searches for a frood called '$_'\n";
+                print "# $target->{name} searches a frood called '$_'\n";
                 push(@{$env->{fatal}},vsn($target));
                 target_setstatus($target,'UNDEF',4);
                 push @$clist, $target;
@@ -1086,8 +1096,10 @@ sub build_list ($$) {
                 push @todo, '^'.quotemeta($_).'$';
             }
         }
-        $pattern = join('|',@todo);
-        @todo = grep(/$pattern/, keys %{$env->{repository}});
+        @todo = map {
+            my($p) = $_;
+            grep(/$p/, keys %{$env->{repository}})
+        } @todo;
     } else {
         @todo = grep {
                     my($n) = $_;
@@ -1095,7 +1107,6 @@ sub build_list ($$) {
                     grep { $_ ne '-' } keys %{$env->{installed}->{$n}}
                 } keys %{$env->{repository}};
     }
-
 
     #
     # chose sources for goals from repository
@@ -1429,8 +1440,7 @@ if ($opt_S) {
 } else {
     if (@{$env->{fatal}}) {
         die "FATAL errors occured while building:\n",
-            join ',',
-                @{$env->{fatal}},
+            join (',', @{$env->{fatal}}),
             "\n";
     }
 
