@@ -35,7 +35,7 @@ Distribution: OpenPKG [EXP]
 Group:        Cryptography
 License:      BSD
 Version:      %{V_openssh}
-Release:      9
+Release:      10
 
 #   list of sources
 Source0:      ftp://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-%{V_openssh}.tar.gz
