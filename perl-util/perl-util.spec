@@ -36,7 +36,7 @@
 %define       V_class_methodmaker        2.02
 %define       V_class_returnvalue        0.52
 %define       V_class_xpath              1.4
-%define       V_class_autouse            1.13
+%define       V_class_autouse            1.14
 %define       V_class_accessor           0.19
 %define       V_class_accessor_assert    1.21
 %define       V_class_accessor_chained   0.01
@@ -92,7 +92,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050111
+Release:      20050119
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
