@@ -33,11 +33,12 @@ Distribution: OpenPKG [CORE]
 Group:        Archiver
 License:      GPL
 Version:      1.13.25
-Release:      20030409
+Release:      20031007
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz
 Source1:      tar.1
+Patch0:       tar.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     echo 'am_cv_func_iconv=${am_cv_func_iconv=no}' >config.cache
