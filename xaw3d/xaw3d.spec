@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      1.5
-Release:      20030806
+Release:      20030807
 
 #   list of sources
 Source0:      ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/Xaw3d-%{version}.tar.gz
@@ -67,7 +67,7 @@ AutoReqProv:  no
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles
     %{l_make} includes
-    %{l_make}
+    %{l_make} EXTRA_DEFINES="-DARROW_SCROLLBAR -DUSEGRAY" EXTRA_INCLUDES="-I."
 
 %install
     rm -rf $RPM_BUILD_ROOT
