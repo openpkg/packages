@@ -47,8 +47,8 @@ Patch0:       pdflib.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, png, make
-PreReq:       OpenPKG, openpkg >= 20040130, png
+BuildPreReq:  OpenPKG, openpkg >= 20040130, png, zlib, jpeg, make
+PreReq:       OpenPKG, openpkg >= 20040130, png, zlib, jpeg
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,6 +67,8 @@ AutoReqProv:  no
 %prep
     %setup -q -n PDFlib-Lite-%{V_long}
     rm -rf libs/png
+    rm -rf libs/jpeg
+    rm -rf libs/flate
     %patch -p0
 
 %build
@@ -75,6 +77,10 @@ AutoReqProv:  no
     INSTALL="%{l_shtool} install -c" \
     PNGLIBINC="-I%{l_prefix}/include/libpng" \
     PNGLIBLINK="-lpng -lz" \
+    JPEGLIBINC="-I%{l_prefix}/include" \
+    JPEGLIBLINK="-ljpeg" \
+    FLATELIBINC="-I%{l_prefix}/include" \
+    FLATELIBLINK="-lz" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
