@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 0.93
-%define       V_minor pre3
+%define       V_minor %nil
 
 #   package information
 Name:         dia
@@ -37,11 +37,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      %{V_major}%{V_minor}
-Release:      20040414
+Version:      %{V_major}
+Release:      20040502
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{V_major}-%{V_minor}.tar.bz2
+Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{V_major}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %track
     prog dia = {
-        version   = %{V_major}-%{V_minor}
+        version   = %{V_major}
         url       = ftp://ftp.gnome.org/pub/gnome/sources/dia/
         regex     = (\d+\.\d+)
         url       = ftp://ftp.gnome.org/pub/gnome/sources/dia/__NEWVER__/
@@ -77,7 +77,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n dia-%{V_major}-%{V_minor}
+    %setup -q -n dia-%{V_major}
 
 %build
     %{l_shtool} subst \
