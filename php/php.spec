@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20041118
+Release:      20041130
 
 #   package options
 %option       with_bc                   no
@@ -481,7 +481,7 @@ AutoReqProv:  no
     #   install default configuration file
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/php
-    %{l_shtool} install -c -m 644 \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE php.ini} $RPM_BUILD_ROOT%{l_prefix}/etc/php/
 
     #   strip down installation

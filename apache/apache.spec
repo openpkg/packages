@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20041118
+Release:      20041130
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -1208,7 +1208,7 @@ AutoReqProv:  no
 
     #   optionally make PHP happy
 %if "%{with_mod_php}" == "yes"
-    %{l_shtool} install -c -m 644 \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE php.ini} $RPM_BUILD_ROOT%{l_prefix}/etc/apache/php.ini
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/php
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/php/build
