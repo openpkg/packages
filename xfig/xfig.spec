@@ -26,24 +26,24 @@
 #   package information
 Name:         xfig
 Summary:      Interactive Drawing Tool
-URL:          http://epb.lbl.gov/xfig/
-Vendor:       unknown
+URL:          http://www.xfig.org/
+Vendor:       Brian V. Smith et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        XWindow
-License:      unknown
+License:      MIT-style
 Version:      3.2.4
 Release:      20030312
 
 #   list of sources
-Source0:      ftp://epb.lbl.gov/xfig/xfig.%{version}.code_only.tar.gz
+Source0:      http://www.xfig.org/xfigdist/xfig.%{version}.code_only.tar.gz
 Source1:      xfig.sh
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20021204, X11, make, gcc, zlib, jpeg, png, xpm, xaw3d
-PreReq:       OpenPKG, openpkg >= 20021204, X11
+PreReq:       OpenPKG, openpkg >= 20021204, X11, transfig
 AutoReq:      no
 AutoReqProv:  no
 
