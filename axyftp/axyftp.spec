@@ -33,10 +33,10 @@ Distribution: OpenPKG [PLUS]
 Group:        FTP
 License:      Artistic
 Version:      0.5.1
-Release:      20030117
+Release:      20030223
 
 #   list of sources
-Source0:      ftp://ftp.wxftp.seul.org/pub/wxftp/%{version}/axyftp-%{version}.tar.gz
+Source0:      ftp://ftp.wxftp.seul.org/pub/wxftp/axyftp-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
