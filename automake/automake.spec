@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Development
 License:      GPL
 Version:      1.8.5
-Release:      20040517
+Release:      20040630
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/automake/automake-%{version}.tar.gz
@@ -74,7 +74,6 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/*-*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
