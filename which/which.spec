@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      2.16
-Release:      20040207
+Release:      20040210
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~carlo17/which/which-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      http://www.xs4all.nl/~carlo17/which/which-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
