@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Mail
 License:      Free but restricted
 Version:      %{V_here}
-Release:      20040511
+Release:      20040624
 
 #   package options
 %option       with_ssl  no
@@ -88,10 +88,13 @@ AutoReqProv:  no
     OS=""
     OS_DEP_FILE=""
     case "%{l_platform -t}" in
-        *-freebsd* ) OS="bsf"; OS_DEP_FILE="pine/osdep/os-bsf.h" ;;
-        *-linux*   ) OS="slx"; OS_DEP_FILE="pine/osdep/os-lnx.h" ;;
-        *-sunos5.* ) OS="gs5"; OS_DEP_FILE="pine/osdep/os-sol.h" ;;
+        *-freebsd*   ) OS="bsf"; OS_DEP_FILE="pine/osdep/os-bsf.h" ;;
+        *-hpux1[01]* ) OS="ghp"; OS_DEP_FILE="pine/osdep/os-ghp.h" ;;
+        *-linux*     ) OS="slx"; OS_DEP_FILE="pine/osdep/os-lnx.h" ;;
+        *-netbsd*    ) OS="neb"; OS_DEP_FILE="pine/osdep/os-neb.h" ;;
+        *-sunos5.*   ) OS="gs5"; OS_DEP_FILE="pine/osdep/os-sol.h" ;;
         *)
+            #   take a look at ./doc/pine-ports of the pine tarball
             echo "Sorry, unsupported architecture '%{l_platform -t}'" |\
                 %{l_rpmtool} msg -b -t error 1>&2
             exit 1
