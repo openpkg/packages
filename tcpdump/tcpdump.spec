@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      3.7.2
-Release:      20030227
+Release:      20030304
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
@@ -53,10 +53,11 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    %{l_shtool} subst -e 's;des_;DES_;g' configure
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/include -I%{l_prefix}/include/openssl" \
-    CPPFLAGS="-I%{l_prefix}/include -I%{l_prefix}/include/openssl" \
-    LDFLAGS="-L%{l_prefix}/lib" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags openssl} -DOPENSSL_DES_LIBDES_COMPATIBILITY" \
+    CPPFLAGS="%{l_cppflags openssl}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_shtool} subst -e 's;-I/usr/include;;' -e 's;-L/usr/lib;;' Makefile
