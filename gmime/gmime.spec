@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.0.5
-Release:      20020731
+Release:      20020821
 
 #   list of sources
 Source0:      http://spruce.sourceforge.net/gmime/sources/gmime-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://spruce.sourceforge.net/gmime/sources/gmime-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, glib, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20020206, glib, libiconv, gcc, make
 PreReq:       OpenPKG, openpkg >= 20020206, glib, libiconv
 AutoReq:      no
 AutoReqProv:  no
