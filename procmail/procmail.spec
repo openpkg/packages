@@ -33,11 +33,12 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      3.22
-Release:      20020206
+Release:      20030330
 
 #   list of sources
 Source0:      ftp://ftp.procmail.org/pub/procmail/procmail-%{version}.tar.gz
 Source1:      procmailrc
+Patch0:       procmail.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,6 +59,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
@@ -65,6 +67,7 @@ AutoReqProv:  no
         Makefile
     %{l_shtool} subst \
         -e 's;^/\*\(#define NO_fcntl_LOCK\);\1;' \
+        -e 's;^/\*\(#define LMTP\);\1;' \
         -e 's;\(#define.*ETCRC[^"]"\)[^"]*\(".*\);\1%{l_prefix}/etc/procmail/procmailrc\2;' \
         -e 's;\(#define.*ETCRCS[^"]"\)[^"]*\(".*\);\1%{l_prefix}/etc/procmail/\2;' \
         config.h
@@ -93,8 +96,11 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/procmail \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man5
-    %{l_shtool} install -c -s \
+    %{l_shtool} install -c -s -m 755 \
         new/procmail new/lockfile new/formail \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 755 \
+        new/mailstat \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         new/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
@@ -106,8 +112,8 @@ AutoReqProv:  no
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(6755,root,mail)       %{l_prefix}/bin/procmail' \
-        '%attr(2755,%{l_mgrp},mail) %{l_prefix}/bin/lockfile' \
+        '%attr(6755,%{l_susr},mail) %{l_prefix}/bin/procmail' \
+        '%attr(2755,%{l_mgrp},mail) %{l_prefix}/bin/lockfile'
 
 %files -f files
 
