@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      ASF
 Version:      2.0.47
-Release:      20031006
+Release:      20031014
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
@@ -47,7 +47,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, make, expat
 PreReq:       OpenPKG, openpkg >= 20030718, perl
 AutoReq:      no
 AutoReqProv:  no
-Conflicts:    apache
+Conflicts:    apache, apr
 
 %description
     The Apache Project is a collaborative software development effort
@@ -60,10 +60,10 @@ Conflicts:    apache
     of users have contributed ideas, code, and documentation to the
     project.
 
-    NOTICE: This is version 2.0 of Apache, a complete overhauled version
-    of the Apache HTTP server. It is mostly Apache 1.3 compatible, but
-    is not a direct drop-in replacement. Use with great care and follow
-    our recommendation to still not use it on production machines.
+    WARNING! This is version 2.0 of Apache, a completely overhauled version
+    of the Apache HTTP server. Although it is mostly Apache 1.3 compatible,
+    it is not a direct drop-in replacement. This software won't be released
+    by OpenPKG (it is EVAL) until it is fit for use on production machines.
 
 %prep
     %setup -q -n httpd-%{version}
@@ -100,4 +100,18 @@ Conflicts:    apache
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} apache2 status 2>/dev/null`
+    [ ".$apache2_active" = .yes ] && %{l_rc} apache2 restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} apache2 stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/apache2/log/*_log* >/dev/null 2>&1 || true
+    exit 0
 
