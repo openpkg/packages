@@ -19,7 +19,7 @@
     opServiceEnabled vrrpd || exit 0
     /usr/bin/killall vrrpd >/dev/null 2>&1
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     opServiceEnabled vrrpd || exit 0
 
     #   rotate logfile
