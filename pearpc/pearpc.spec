@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      0.3.1
-Release:      20040906
+Release:      20040910
 
 #   package options
 %option       with_x11  yes
@@ -121,6 +121,9 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/pearpc
     %{l_shtool} install -c -m 644 \
+        -e 's;\(prom_driver_graphic = "\)\(video.x\);\1%{l_prefix}/share/pearpc/\2;' \
+        -e 's;\(pci_ide0_master_image = "\).*$;\1%{l_prefix}/share/pearpc/darwin.img;' \
+        -e 's;\(nvram_file = "\)\(nvram\);\1%{l_prefix}/share/pearpc/\2;' \
         ppccfg.example $RPM_BUILD_ROOT%{l_prefix}/etc/pearpc/ppc.cfg
 
     #   determine installation files
