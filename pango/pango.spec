@@ -24,9 +24,9 @@
 ##
 
 #   package version
-%define       V_pango       1.4.1
-%define       V_glib_major  2.4
-%define       V_gtk_major   2.4
+%define       V_pango       1.8.0
+%define       V_glib_major  2.6
+%define       V_gtk_major   2.6
 
 #   package information
 Name:         pango
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20040920
+Release:      20041224
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.gz
@@ -49,8 +49,8 @@ Patch0:       pango.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc
-BuildPreReq:  glib2 >= %{V_glib_major}, libiconv, freetype, fontconfig, xft
 PreReq:       OpenPKG, openpkg >= 20040130, X11
+BuildPreReq:  glib2 >= %{V_glib_major}, libiconv, freetype, fontconfig, xft
 PreReq:       glib2 >= %{V_glib_major}, libiconv, freetype, fontconfig, xft
 AutoReq:      no
 AutoReqProv:  no
@@ -64,10 +64,9 @@ AutoReqProv:  no
 
 %track
     prog pango = {
-        comment   = "tho: 14.09.04: wait for availability of gtk/glib 2.6"
         version   = %{version}
         url       = ftp://ftp.gtk.org/pub/gtk/
-        regex     = (v2\.[24])
+        regex     = (v2\.[2468])
         url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
         regex     = pango-(__VER__)\.tar\.gz
     }
@@ -88,14 +87,15 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags} -I`%{l_rc} --query x11_incdir`" \
+    LDFLAGS="%{l_ldflags} -L`%{l_rc} --query x11_libdir`" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-html-dir="%{l_prefix}/share" \
+        --with-xml-catalog="%{l_prefix}/share/sgml/catalog.xml" \
         --disable-nls \
         --with-native-locale=no \
         --with-included-modules=yes \

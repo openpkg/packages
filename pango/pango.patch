@@ -1,71 +1,6 @@
-Index: examples/Makefile.in
---- examples/Makefile.in.orig	2003-10-24 05:43:19.000000000 +0200
-+++ examples/Makefile.in	2003-11-16 12:23:42.000000000 +0100
-@@ -254,6 +254,7 @@
- 
- pangoft2topgm_LDADD = \
- 	../pango/libpango-$(PANGO_API_VERSION).la	\
-+	../pango/libpangox-$(PANGO_API_VERSION).la	\
- 	../pango/libpangoft2-$(PANGO_API_VERSION).la	\
- 	$(FREETYPE_LIBS)
- 
-Index: pango.pc.in
---- pango.pc.in.orig	2003-07-24 21:36:50.000000000 +0200
-+++ pango.pc.in	2003-11-16 12:24:12.000000000 +0100
-@@ -10,5 +10,5 @@
- Version: @VERSION@
- Requires: glib-2.0,gobject-2.0,gmodule-2.0
- Libs: -L${libdir} -lpango-@PANGO_API_VERSION@
--Cflags: -I${includedir}/pango-1.0
-+Cflags: -I${includedir}/pango-1.0 -I${includedir}
- 
-Index: pangoft2.pc.in
---- pangoft2.pc.in.orig	2002-06-06 21:28:19.000000000 +0200
-+++ pangoft2.pc.in	2003-11-16 12:24:19.000000000 +0100
-@@ -8,5 +8,5 @@
- Version: @VERSION@
- Requires: pango
- Libs: -L${libdir} -lpangoft2-@PANGO_API_VERSION@ @PKGCONFIG_FREETYPE_LIBS@
--Cflags: -I${includedir}/pango-1.0 @FONTCONFIG_CFLAGS@ @FREETYPE_CFLAGS@
-+Cflags: -I${includedir}/pango-1.0 -I${includedir} @FONTCONFIG_CFLAGS@ @FREETYPE_CFLAGS@
- 
-Index: pangox.pc.in
---- pangox.pc.in.orig	2002-03-05 18:20:57.000000000 +0100
-+++ pangox.pc.in	2003-11-16 12:24:29.000000000 +0100
-@@ -8,5 +8,5 @@
- Version: @VERSION@
- Requires: pango
- Libs: -L${libdir} -lpangox-@PANGO_API_VERSION@ @PKGCONFIG_X_LIBS@
--Cflags: -I${includedir}/pango-1.0 @X_CFLAGS@
-+Cflags: -I${includedir}/pango-1.0 -I${includedir} @X_CFLAGS@
- 
-Index: pangoxft.pc.in
---- pangoxft.pc.in.orig	2002-06-04 18:14:16.000000000 +0200
-+++ pangoxft.pc.in	2004-04-06 08:48:29.000000000 +0200
-@@ -6,6 +6,6 @@
- Name: Pango Xft
- Description: Xft font support for Pango
- Version: @VERSION@
--Requires: pango
-+Requires: pango,pangoft2
- Libs: -L${libdir} -lpangoxft-@PANGO_API_VERSION@ @PKGCONFIG_XFT_LIBS@
--Cflags: -I${includedir}/pango-1.0 @XFT_CFLAGS@
-+Cflags: -I${includedir}/pango-1.0 -I${includedir} @XFT_CFLAGS@
-Index: pango/Makefile.in
---- pango/Makefile.in.orig	2003-10-24 05:56:54.000000000 +0200
-+++ pango/Makefile.in	2003-11-16 12:28:00.000000000 +0100
-@@ -274,7 +274,7 @@
- 
- BUILT_SOURCES = pango-enum-types.h pango-enum-types.c
- 
--pangoincludedir = $(includedir)/pango-1.0/pango
-+pangoincludedir = $(includedir)/pango-1.0
- 
- @PLATFORM_WIN32_TRUE@no_undefined = -no-undefined
- 
 Index: pango/mini-fribidi/fribidi.c
---- pango/mini-fribidi/fribidi.c.orig	2004-03-02 01:37:16.000000000 +0100
-+++ pango/mini-fribidi/fribidi.c	2004-04-06 09:14:39.000000000 +0200
+--- pango/mini-fribidi/fribidi.c.orig	2004-03-02 01:59:01 +0100
++++ pango/mini-fribidi/fribidi.c	2004-12-17 09:08:59 +0100
 @@ -455,7 +455,7 @@
    while (pp)
      {
@@ -76,10 +11,10 @@ Index: pango/mini-fribidi/fribidi.c
      }
    fprintf (stderr, "\n");
 Index: pango/mini-fribidi/fribidi_types.c
---- pango/mini-fribidi/fribidi_types.c.orig	2003-11-20 06:34:45.000000000 +0100
-+++ pango/mini-fribidi/fribidi_types.c	2004-04-06 09:15:15.000000000 +0200
-@@ -79,7 +79,7 @@
- #endif
+--- pango/mini-fribidi/fribidi_types.c.orig	2004-06-21 20:25:26 +0200
++++ pango/mini-fribidi/fribidi_types.c	2004-12-17 09:08:59 +0100
+@@ -77,7 +77,7 @@
+ };
  
  char *
 -fribidi_type_name (FriBidiCharType c)
@@ -88,8 +23,8 @@ Index: pango/mini-fribidi/fribidi_types.c
  #define _FRIBIDI_CASE(type)	case FRIBIDI_TYPE_##type: return #type
    switch (c)
 Index: pango/mini-fribidi/fribidi_types.h
---- pango/mini-fribidi/fribidi_types.h.orig	2003-11-20 06:34:45.000000000 +0100
-+++ pango/mini-fribidi/fribidi_types.h	2004-04-06 09:14:58.000000000 +0200
+--- pango/mini-fribidi/fribidi_types.h.orig	2003-11-20 06:34:45 +0100
++++ pango/mini-fribidi/fribidi_types.h	2004-12-17 09:08:59 +0100
 @@ -31,7 +31,7 @@
    typedef gint32 FriBidiMaskType;
    typedef FriBidiMaskType FriBidiCharType;
@@ -99,3 +34,83 @@ Index: pango/mini-fribidi/fribidi_types.h
  
  /* The following type is used by fribidi_utils */
    typedef struct
+Index: pango/Makefile.in
+--- pango/Makefile.in.orig	2004-12-16 17:44:43 +0100
++++ pango/Makefile.in	2004-12-17 09:08:59 +0100
+@@ -281,7 +281,7 @@
+ 
+ BUILT_SOURCES = pango-enum-types.h pango-enum-types.c
+ 
+-pangoincludedir = $(includedir)/pango-1.0/pango
++pangoincludedir = $(includedir)/pango-1.0
+ 
+ @PLATFORM_WIN32_TRUE@no_undefined = -no-undefined
+ 
+Index: examples/Makefile.in
+--- examples/Makefile.in.orig	2004-12-16 17:44:40 +0100
++++ examples/Makefile.in	2004-12-17 09:08:59 +0100
+@@ -263,6 +263,7 @@
+ 
+ pangoft2topgm_LDADD = \
+ 	../pango/libpango-$(PANGO_API_VERSION).la	\
++	../pango/libpangox-$(PANGO_API_VERSION).la	\
+ 	../pango/libpangoft2-$(PANGO_API_VERSION).la	\
+ 	$(FREETYPE_LIBS)
+ 
+Index: pango.pc.in
+--- pango.pc.in.orig	2004-06-21 18:10:31 +0200
++++ pango.pc.in	2004-12-17 09:09:29 +0100
+@@ -10,5 +10,5 @@
+ Version: @VERSION@
+ Requires: glib-2.0,gobject-2.0,gmodule-2.0
+ Libs: -L${libdir} -lpango-@PANGO_API_VERSION@ @PKGCONFIG_MATH_LIBS@
+-Cflags: -I${includedir}/pango-1.0
++Cflags: -I${includedir}/pango-1.0 -I${includedir}
+ 
+Index: pangoft2.pc.in
+--- pangoft2.pc.in.orig	2002-06-06 21:28:19 +0200
++++ pangoft2.pc.in	2004-12-17 09:08:59 +0100
+@@ -8,5 +8,5 @@
+ Version: @VERSION@
+ Requires: pango
+ Libs: -L${libdir} -lpangoft2-@PANGO_API_VERSION@ @PKGCONFIG_FREETYPE_LIBS@
+-Cflags: -I${includedir}/pango-1.0 @FONTCONFIG_CFLAGS@ @FREETYPE_CFLAGS@
++Cflags: -I${includedir}/pango-1.0 -I${includedir} @FONTCONFIG_CFLAGS@ @FREETYPE_CFLAGS@
+ 
+Index: pangox.pc.in
+--- pangox.pc.in.orig	2002-03-05 18:20:57 +0100
++++ pangox.pc.in	2004-12-17 09:08:59 +0100
+@@ -8,5 +8,5 @@
+ Version: @VERSION@
+ Requires: pango
+ Libs: -L${libdir} -lpangox-@PANGO_API_VERSION@ @PKGCONFIG_X_LIBS@
+-Cflags: -I${includedir}/pango-1.0 @X_CFLAGS@
++Cflags: -I${includedir}/pango-1.0 -I${includedir} @X_CFLAGS@
+ 
+Index: pangoxft.pc.in
+--- pangoxft.pc.in.orig	2002-06-04 18:14:16 +0200
++++ pangoxft.pc.in	2004-12-17 09:08:59 +0100
+@@ -6,6 +6,6 @@
+ Name: Pango Xft
+ Description: Xft font support for Pango
+ Version: @VERSION@
+-Requires: pango
++Requires: pango,pangoft2
+ Libs: -L${libdir} -lpangoxft-@PANGO_API_VERSION@ @PKGCONFIG_XFT_LIBS@
+-Cflags: -I${includedir}/pango-1.0 @XFT_CFLAGS@
++Cflags: -I${includedir}/pango-1.0 -I${includedir} @XFT_CFLAGS@
+Index: configure
+--- configure.orig	2004-12-16 17:44:47 +0100
++++ configure	2004-12-24 19:26:00 +0100
+@@ -21926,9 +21926,9 @@
+ indic_modules="indic-fc"
+ syriac_modules="syriac-fc"
+ thai_modules="thai-fc"
+-tibetan_modules="tibetan_fc"
++tibetan_modules="tibetan-fc"
+ 
+-all_modules="$arabic_modules,$basic_modules,$hangul_modules,$hebrew_modules,$indic_modules,$syriac_modules,$thai_modules,tibetan_modules"
++all_modules="$arabic_modules,$basic_modules,$hangul_modules,$hebrew_modules,$indic_modules,$syriac_modules,$thai_modules,$tibetan_modules"
+ 
+ included_modules=""
+ if test "x$with_included_modules" != xno || test "x$with_included_modules" = x ; then
