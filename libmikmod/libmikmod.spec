@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      LGPL
 Version:      3.1.10
-Release:      20030305
+Release:      20030702
 
 #   list of sources
 Source0:      http://www.mikmod.org/files/libmikmod/libmikmod-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.mikmod.org/files/libmikmod/libmikmod-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
