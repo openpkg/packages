@@ -9,12 +9,6 @@
 %common
     ripe_dbase_pidfile="@l_prefix@/var/ripe-dbase/whois_rip.pid"
     ripe_dbase_cfgfile="rip.config.sample"
-    ripe_dbase_basedir="@l_prefix@"
-    ripe_dbase_crashes=10
-    ripe_dbase_notify="myaddress@mailserver.net"
-    ripe_dbase_gliblibdir="`@l_prefix@/bin/glib-config --prefix`/lib"
-    ripe_dbase_mysqllibdir="@l_prefix@/lib/mysql"
-    ripe_dbase_librarypath="$ripe_dbase_mysqllibdir:$ripe_dbase_gliblibdir"
     ripe_dbase_signal () {
         [ -f $ripe_dbase_pidfile ] && kill -$1 `cat $ripe_dbase_pidfile`
     }
