@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      MIT-style
-Version:      1.5
-Release:      20030114
+Version:      1.6
+Release:      20030227
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
