@@ -47,6 +47,7 @@ Release:      20040910
 %option       with_bdb       yes
 %option       with_innodb    no
 %option       with_ssl       no
+%option       with_ndb       no
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
@@ -130,6 +131,10 @@ Provides:     mysql = %{version}-%{release}
         --with-openssl \
         --with-openssl-includes=%{l_prefix}/include \
         --with-openssl-libs=%{l_prefix}/lib \
+%endif
+%if "%{with_ndb}" == "yes"
+        --with-ndbcluster \
+        --with-ndb-shm \
 %endif
         --without-readline \
         --without-libedit \
