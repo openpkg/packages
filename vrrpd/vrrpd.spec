@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Network
 License:      BSD
 Version:      0.8.7
-Release:      20040706
+Release:      20040819
 
 #   package options
 %option       with_fsl  yes
@@ -84,6 +84,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e "s;^\\(LDADD=.*\\);\\1 %{l_fsl_ldflags} %{l_fsl_libs};" \
         Makefile
+    %{l_shtool} subst \
+        -e 's;<varargs\.h>;<stdarg.h>;' \
+        *.[ch]
     case "%{l_platform -t}" in
         *-freebsd* ) ;;
         * ) echo "Sorry, this package currently supports FreeBSD 4 only" |\
