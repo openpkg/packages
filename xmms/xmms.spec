@@ -29,7 +29,7 @@ Summary:      X Mulitmedia System
 URL:          http://www.xmms.org/
 Vendor:       Peter Alm
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Audio
 License:      GPL
 Version:      1.2.7
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.xmms.org/xmms/1.2.x/xmms-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030114, X11, gtk, glib, libxml, libmikmod
+BuildPreReq:  OpenPKG, openpkg >= 20030114, X11, gtk, glib, glib::with_threads = yes, libxml, libmikmod
 PreReq:       OpenPKG, openpkg >= 20030114, X11
 AutoReq:      no
 AutoReqProv:  no
