@@ -29,7 +29,7 @@
 %define       V_convert_ebcdic           0.06
 %define       V_convert_scalar           0.1e
 %define       V_convert_units            0.43
-%define       V_convert_uulib            0.31
+%define       V_convert_uulib            1.0
 %define       V_convert_tnef             0.17
 
 #   FIXME: thl: tarball directory structure does not match tarball name
@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031009
-Release:      20031009
+Version:      20031124
+Release:      20031124
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
