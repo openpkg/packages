@@ -26,17 +26,17 @@
 #   package information
 Name:         hexer
 Summary:      Vi-style Hexadecimal Binary Editor
-URL:          ftp://vieta.math.uni-sb.de/pub/misc/
+URL:          -
 Vendor:       Sascha Demetrio
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Editor
 License:      BSD
 Version:      0.1.4c
-Release:      20020206
+Release:      20020318
 
 #   list of sources
-Source0:      ftp://vieta.math.uni-sb.de/pub/misc/hexer-%{version}.tar.gz
+Source0:      ftp://ftp.netsw.org/system/tools/fileutils/edit/hexer-%{version}.tar.gz
 Patch0:       hexer-%{version}.patch
 
 #   build information
