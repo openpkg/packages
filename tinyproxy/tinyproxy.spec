@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      1.6.2
-Release:      20040108
+Release:      20040109
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tinyproxy/tinyproxy-%{version}.tar.gz
@@ -90,7 +90,7 @@ AutoReqProv:  no
     #   install default configuration
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/tinyproxy
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE tinyproxy.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/tinyproxy/
 
     #   install run-command script
