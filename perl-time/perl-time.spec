@@ -26,12 +26,11 @@
 #   versions of individual parts
 %define       V_perl               5.8.5
 %define       V_time_date          1.1301
-%define       V_time_hires         1.61
+%define       V_time_hires         1.63
 %define       V_time_local         1.10
 %define       V_date_manip         5.42a
 %define       V_date_calc          5.3
 %define       V_class_date         1.1.7
-%define       V_benchmark_timer    0.5
 %define       V_benchmark_timer    0.5
 %define       V_time_modules       2003.1126
 
@@ -46,7 +45,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040822
+Release:      20040903
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
@@ -55,8 +54,8 @@ Source2:      http://www.cpan.org/modules/by-module/Time/Time-Local-%{V_time_loc
 Source3:      http://www.cpan.org/modules/by-module/Date/DateManip-%{V_date_manip}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Date/Date-Calc-%{V_date_calc}.tar.gz
 Source5:      http://hacks.dlux.hu/Class-Date/download/Class-Date-%{V_class_date}.tar.gz
-Source6:      http://www.cpan.org/authors/id/A/AN/ANDREWHO/Benchmark-Timer-%{V_benchmark_timer}.tar.gz
-Source7:      http://www.cpan.org/modules/by-authors/id/MUIR/modules/Time-modules-%{V_time_modules}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/Benchmark/Benchmark-Timer-%{V_benchmark_timer}.tar.gz
+Source7:      http://www.cpan.org/modules/by-module/Time/Time-modules-%{V_time_modules}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -102,7 +101,7 @@ AutoReqProv:  no
     }
     prog perl-time:Time-modules = {
         version   = %{V_time_modules}
-        url       = http://www.cpan.org/modules/by-authors/id/MUIR/modules/
+        url       = http://www.cpan.org/modules/by-module/Time/
         regex     = Time-modules-(__VER__)\.tar\.gz
     }
     prog perl-time:Time-HiRes = {
