@@ -23,9 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_major 4.4.92
-%define       V_minor 1
-
 #   package information
 Name:         strace
 Summary:      System Call Tracing
@@ -35,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      GPL
-Version:      %{V_major}
-Release:      20030120
+Version:      4.4.94
+Release:      20030404
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/strace/strace_%{V_major}-%{V_minor}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/strace/strace-%{version}.tar.bz2
 Patch0:       strace.patch
 
 #   build information
@@ -61,7 +58,7 @@ AutoReqProv:  no
     conditions
 
 %prep
-    %setup -q -n strace-%{V_major}
+    %setup -q
     %patch -p0
 
 %build
