@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      2.2.9
+Version:      2.2.10
 Release:      20040416
 
 #   package options
