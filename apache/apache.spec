@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030604
+Release:      20030605
 
 #   package options (suexec related)
 %option       with_suexec             yes
@@ -442,6 +442,9 @@ AutoReqProv:  no
 %if "%{with_mod_php_imap}" == "yes"
       LIBS="$LIBS -lssl -lcrypto"
 %endif
+%if "%{with_mod_php_db}" == "yes"
+      LIBS="$LIBS -ldb"
+%endif
 %if "%{with_mod_php_oci7}" == "yes" || "%{with_mod_php_oci8}" == "yes"
       ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
       export ORACLE_HOME
@@ -469,7 +472,7 @@ AutoReqProv:  no
           --with-freetype-dir=%{l_prefix} \
 %endif
 %if "%{with_mod_php_db}" == "yes"
-          --with-db3=%{l_prefix} \
+          --with-db4=%{l_prefix} \
 %endif
 %if "%{with_mod_php_debug}" == "yes"
           --with-debug=yes \
