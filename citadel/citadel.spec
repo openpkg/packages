@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GNU
-Version:      6.27
-Release:      20041104
+Version:      6.28
+Release:      20041214
 
 #   package options
 %option       with_ical   no
