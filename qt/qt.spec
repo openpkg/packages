@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package option, soup denotes almost all GUI features
+#   package option, other switch denotes almost all GUI features
 %ifndef       with_freetype
 %define       with_freetype no
 %endif
@@ -37,11 +37,11 @@ Summary:      The Qt Toolkit
 URL:          http://www.trolltech.com/products/qt/x11.html
 Vendor:       TrollTech AS
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EXP]
+Distribution: OpenPKG [REL]
 Group:        X11
 License:      GPL
 Version:      3.0.4
-Release:      20020606
+Release:      20020611
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/qt/source/qt-x11-free-%{version}.tar.gz
@@ -49,8 +49,8 @@ Source0:      ftp://ftp.trolltech.com/qt/source/qt-x11-free-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, X11, jpeg, png, zlib
-PreReq:       OpenPKG, openpkg >= 20020206, X11, jpeg, png, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, X11
+PreReq:       OpenPKG, openpkg >= 20020206, X11
 %if "%{with_freetype}" == "yes"
 BuildPreReq:  freetype
 PreReq:       freetype
@@ -61,11 +61,11 @@ AutoReqProv:  no
 # FIXME Do we need PreReq to match BuildPreReq?
 %description
     Qt is a GUI (graphical user interface) software toolkit which simplifies
-    the task of writing and maintaining GUIs. Qt enables the developer to
+    the task of writing and maintaining GUIs, and allows the developer to
     create prototypes and feature-rich applications quickly. Offering C++
     library bindings, Qt enables development in an object-oriented
-    environment, and appeals to developers with portability in mind. Qt's
-    identical C++ library bindings allow for error-free recompiling on at
+    environment and appeals to developers with portability in mind. Qt's
+    portable C++ library bindings allow for error-free recompiling on at
     least the three major platforms Unix (and Linux), Apple Macintosh, and
     Microsoft Windows. Its API architecture is designed to reduce complexity
     and increase reliability through a signal and slot mechanism, which is
@@ -90,9 +90,10 @@ AutoReqProv:  no
             ;;
     esac
     echo "yes" | ./configure \
-        -platform $oscomp -prefix %{l_prefix} \
-        -release -shared -thread -stl -qt-gif \
-        -system-libpng -system-zlib -system-libjpeg \
+        -prefix %{l_prefix} -release \
+        -static -qt-gif -qt-zlib \
+        -platform $oscomp -thread -stl \
+        -qt-libpng -qt-libjpeg -qt-libmng \
         -no-nas-sound -no-tablet -no-xkb \
 %if "%{with_freetype}" == "yes"
         -xft \
