@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_perl            5.8.3
+%define       V_perl            5.8.4
 %define       V_arsperl         1.81
 %define       V_array_refelem   0.02
 %define       V_data_dumpxml    1.03
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_perl}
-Release:      20040318
+Release:      20040422
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ARS/ARSperl-%{V_arsperl}.tgz

@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl         5.8.3
+%define       V_perl         5.8.4
 %define       V_perl_ldap    0.31
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040318
+Release:      20040422
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/perl-ldap-%{V_perl_ldap}.tar.gz

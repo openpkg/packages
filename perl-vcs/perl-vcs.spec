@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl            5.8.3
+%define       V_perl            5.8.4
 %define       V_algorithm_diff  1.15
 %define       V_algorithm_merge 0.05
 %define       V_vcs             0.13
@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040419
+Release:      20040422
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Algorithm/Algorithm-Diff-%{V_algorithm_diff}.tar.gz

@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                            5.8.3
+%define       V_perl                            5.8.4
 %define       V_kolab                           0.9
 %define       V_kolab_util                      0.9
 %define       V_kolab_ldap                      0.9
@@ -48,7 +48,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040421
+Release:      20040422
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STEPHANB/Kolab-%{V_kolab}.tar.gz
