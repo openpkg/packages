@@ -189,7 +189,7 @@ Provides:     ORACLE
     #   determine ORACLE C library directory
     l_oracle_libdir="%{with_oracle_libdir}"
     if [ ".$l_oracle_libdir" = .none ]; then
-        for dir in $l_oracle_home/lib $l_oracle_home/*/lib; do
+        for dir in $l_oracle_home/lib32 $l_oracle_home/lib $l_oracle_home/*/lib32 $l_oracle_home/*/lib; do
             file=`find $dir -type f -name "sysliblist" -print 2>/dev/null | head -1`
             if [ ".$file" != . ]; then
                 if [ -f "$file" ]; then
