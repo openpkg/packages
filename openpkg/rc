@@ -281,7 +281,7 @@ for cmd in $cmds; do
             echo "set -x" >>$tmpfile
         fi
     fi
-    for entry in `echo $list | tr ',' '\012' | sort`; do
+    for entry in `echo $list | tr ',' '\012' | sort -n`; do
         test ".$entry" = . && continue
         eval `echo $entry | sed -e 's%^[0-9]*:\(.*\):\(.*\)$%s_name="\1"; s_user="\2"%'`
         if [ ".$verbose" = .1 ]; then
