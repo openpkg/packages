@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Database
 License:      LGPL
-Version:      1.0.44
-Release:      20030712
+Version:      1.0.45
+Release:      20030722
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
-Patch0:       rrdtool.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,7 +58,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   configure package
