@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL/Artistic
 Version:      2.52
-Release:      20030326
+Release:      20030327
 
 #   list of sources
 Source0:      http://www.spamassassin.org/released/Mail-SpamAssassin-%{version}.tar.gz
@@ -109,8 +109,9 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/spamassassin
 
-    #   strip binaries
+    #   strip installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
 
     #   generate file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
