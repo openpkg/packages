@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg 20030711
+%define       V_openpkg 20030714
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -700,6 +700,10 @@ Provides:     OpenPKG
         <`SOURCE rc.openpkg` \
         >$RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/rc.openpkg
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/rc.openpkg
+    ( echo "#!/bin/sh"
+      echo "exec %{l_prefix}/etc/rc \${1+\"\$@\"}"
+    ) >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rc
+    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rc
 
     #   hard-code RPM tool for installation hierarchy
     #   and adjust RPM configuration files
@@ -780,6 +784,7 @@ Provides:     OpenPKG
     %dir %{l_prefix}/info
     %dir %{l_prefix}/lib
     %dir %{l_prefix}/lib/openpkg
+    %{l_prefix}/lib/openpkg/rc
     %{l_prefix}/lib/openpkg/bash
     %{l_prefix}/lib/openpkg/bzip2
     %{l_prefix}/lib/openpkg/curl
