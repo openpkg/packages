@@ -34,11 +34,11 @@ URL:          http://aa-project.sourceforge.net/aalib/
 Vendor:       Jan Hubicka
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_dist}
-Release:      20040511
+Release:      20040525
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/aa-project/aalib-%{version}.tar.gz
