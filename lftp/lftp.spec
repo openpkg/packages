@@ -32,11 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
-Version:      2.6.3
-Release:      20021204
+Version:      2.6.4
+Release:      20021229
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lftp-%{version}.tar.bz2
+Patch0:       lftp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -47,12 +48,13 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    LFTP is an interactive FTP and HTTP client.
+    LFTP is a full-featured interactive FTP and HTTP command-line client.
 
     Options: none
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
