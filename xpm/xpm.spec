@@ -29,11 +29,11 @@ Summary:      XPM Image Format
 URL:          http://koala.ilog.fr/lehors/xpm.html
 Vendor:       Arnaud Le Hors
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      X11
 Version:      3.4k
-Release:      20030115
+Release:      20030117
 
 #   list of sources
 Source0:      http://koala.ilog.fr/ftp/pub/xpm/xpm-%{version}.tar.gz

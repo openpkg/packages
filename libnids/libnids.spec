@@ -29,11 +29,11 @@ Summary:      Network Intrusion Detection System Library
 URL:          http://www.packetfactory.net/Projects/Libnids/
 Vendor:       Rafal Wojtczuk
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      1.17
-Release:      20021009
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.packetfactory.net/Projects/Libnids/dist/libnids-%{version}rc1.tar.gz

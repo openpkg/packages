@@ -29,11 +29,11 @@ Summary:      A MIME-capable Berkeley Mail
 URL:          http://omnibus.ruf.uni-freiburg.de/~gritter/
 Vendor:       BSD, Gunnar Ritter
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      10.2
-Release:      20030111
+Release:      20030117
 
 #   list of sources
 Source0:      http://omnibus.ruf.uni-freiburg.de/~gritter/archive/nail/nail-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Simple Network Time Protocol Server/Client
 URL:          http://www.hpcf.cam.ac.uk/export/
 Vendor:       Nick Maclaren
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      OSS-style
 Version:      1.6
-Release:      20020606
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.hpcf.cam.ac.uk/export/msntp-%{version}.tar.gz

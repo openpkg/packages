@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
 Version:      1.0.1
-Release:      20020918
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.tuxedo.org/~esr/doclifter/doclifter-%{version}.tar.gz

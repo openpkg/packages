@@ -29,11 +29,11 @@ Summary:      PostgreSQL Reengineering Tool
 URL:          http://www.rbt.ca/autodoc/
 Vendor:       Rod Taylor
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      BSD
 Version:      1.01
-Release:      20021002
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.rbt.ca/autodoc/postgresql_autodoc-%{version}.tar.gz

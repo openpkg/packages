@@ -29,11 +29,11 @@ Summary:      The Gtk Image Library
 URL:          http://www.gnome.org/
 Vendor:       Carsten Haitzler
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      1.9.14
-Release:      20030114
+Release:      20030117
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/stable/sources/imlib/imlib-%{version}.tar.gz
