@@ -27,7 +27,7 @@
 %define       V_perl                      5.8.5
 %define       V_config_inifiles           2.38
 %define       V_config_general            2.27
-%define       V_config_simple             4.56
+%define       V_config_simple             4.57
 %define       V_parse_recdescent          1.94
 %define       V_parse_recdescent_faq      3.91
 %define       V_parse_recdescent_deparse  1.00
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041002
+Release:      20041018
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
