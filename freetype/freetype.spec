@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %build
     %{l_make} %{l_mflags} setup \
-        CFG="--prefix=$RPM_BUILD_ROOT%{l_prefix}" 
+        CFG="--prefix=$RPM_BUILD_ROOT%{l_prefix} --disable-shared" 
     %{l_make} %{l_mflags}
 
 %install
