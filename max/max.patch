@@ -32,3 +32,39 @@
      		tofile=substr(tofile, p+1, length(tofile)-p);
      		frompath="../" frompath;
      		i=p;
+--- src/mpp/mpp_cpplib.c.dist	Thu Jul 10 17:11:08 2003
++++ src/mpp/mpp_cpplib.c	Thu Jul 10 17:11:23 2003
+@@ -55,18 +55,17 @@
+ #include <ctype.h>
+ #include <stdio.h>
+ #include <signal.h>
++#include <time.h>		/* for __DATE__ and __TIME__ */
+ #ifdef __STDC__
+ #include <stdlib.h>
+ #endif
+ 
+ #ifndef VMS
+ #ifndef USG
+-#include <sys/time.h>		/* for __DATE__ and __TIME__ */
+ #include <sys/resource.h>
+ #else
+ #include <sys/param.h>			/* CYGNUS LOCAL: shebs -noquiet */
+ #include <sys/times.h>
+-#include <time.h>
+ #include <fcntl.h>
+ #endif /* USG */
+ #endif /* not VMS */
+--- src/bim/bim_attr.c.dist	Thu Jul 10 17:16:44 2003
++++ src/bim/bim_attr.c	Thu Jul 10 17:16:51 2003
+@@ -1286,11 +1286,7 @@
+ /* Speicherbereich fuer die alfabetische Liste der Sortennamen wieder freigeben. Diese Liste wird in-
+    zwischen vom List-Widget verwaltet. */
+ 
+-#ifndef linux
+   XtFree((char *) string_list);
+-#else
+-  #error "bug needs to be fixed"
+-#endif
+ 
+ /* Erzeugung der Menue-Button der Menueleiste gemaess der Liste 'menu_list' (s.o.). */
+ 

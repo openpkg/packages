@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      TUM Open-Source
 Version:      7.4.2
-Release:      20030709
+Release:      20030710
 
 #   list of sources
 Source0:      http://www2.informatik.tu-muenchen.de/pub/sw/max-%{version}.tar.gz
@@ -56,6 +56,10 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    #   avoid conflicts with standard library function index()
+    %{l_shtool} subst \
+        -e 's;\([^a-zA-Z0-9_]\)index\( *(\);\1Mindex\2;g' \
+        src/max/*.c src/max/*.h src/max/*.B src/max/*.m
 
 %build
     CC="%{l_cc}" \
