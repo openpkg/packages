@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        X11
 License:      Freeware
-Version:      20030805
-Release:      20030805
+Version:      20030814
+Release:      20030814
 
 #   list of sources
 Source0:      http://download.microsoft.com/download/excel2000/Xlviewer/2000/WIN98/EN-US/xlViewer.exe

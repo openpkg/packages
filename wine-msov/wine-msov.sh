@@ -102,7 +102,7 @@ if [ $# -eq 0 ]; then
 fi
 rc=0
 tmpfile=""
-for file in $*; do
+for file in "$@"; do
     #   support reading from stdin
     if [ ".$file" = ".-" ]; then
         tmpfile="/tmp/msov.$$.tmp"
@@ -112,7 +112,7 @@ for file in $*; do
     fi
 
     #   make sure file exists
-    if [ ! -f $file ]; then
+    if [ ! -f "$file" ]; then
         echo "msov:ERROR: file \"$file\" not found" 1>&2
         rc=1
         continue
