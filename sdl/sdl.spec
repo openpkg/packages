@@ -27,7 +27,7 @@
 Name:         sdl
 Summary:      Simple DirectMedia Layer
 URL:          http://www.libsdl.org/
-Vendor:       ?
+Vendor:       Sam Lantinga
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter
