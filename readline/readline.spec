@@ -43,6 +43,7 @@ Release:      20041002
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/readline/readline-%{V_real}.tar.gz
+Source1:      readline.pc
 Patch0:       readline.patch
 
 #   build information
@@ -74,20 +75,47 @@ AutoReqProv:  no
     %setup -q -n readline-%{V_real}
     %patch -p0
 
+    #   fix incorrect versioning
+    %{l_shtool} subst \
+        -e 's;5\.0-rc1;5.0;' \
+        configure
+
 %build
+    #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
+
+    #   build package
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install package
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   install pkg-config(1) configuration file
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
+    cp %{SOURCE readline.pc} readline.pc.in
+    export CONFIG_FILES="readline.pc"
+    export CONFIG_HEADERS=""
+    export CONFIG_LINKS=""
+    export CONFIG_COMMANDS=""
+    ./config.status
+    %{l_shtool} install -c -m 644 \
+        readline.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
 
