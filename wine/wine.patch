@@ -21,3 +21,15 @@
  y.tab.c y.tab.h: sql.y
  	$(YACC) -d -t $(SRCDIR)/sql.y
  
+Index: loader/kthread.c
+--- loader/kthread.c.orig	2003-11-09 02:25:23.000000000 +0100
++++ loader/kthread.c	2003-12-28 10:30:13.000000000 +0100
+@@ -300,7 +300,7 @@
+             "ret;\n"
+             "1:\n\t"                    /* parent -> caller thread */
+             "addl $8,%%esp" :
+-            : "r" (sp), "g" (SYS_rfork), "g" (RFPROC | RFMEM)
++            : "r" (sp), "g" (SYS_rfork), "g" (RFPROC | RFMEM | RFTHREAD)
+             : "eax", "edx");
+         return 0;
+     }
