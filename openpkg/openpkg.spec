@@ -878,7 +878,8 @@ Provides:     openpkg = 1.3.1-1.3.1
     chmod 644 $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/platform
 
     #   install overriding RPM configuration files
-    cat `SOURCE rpmpopt` \
+    sed -e "s:@l_prefix@:%{l_prefix}:g" \
+        <`SOURCE rpmpopt`
         >>$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmpopt
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE rpmrc` \

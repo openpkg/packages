@@ -71,6 +71,18 @@ rpm exec --db-fixate  rpmdb --fixate \
 rpm alias --db-private --define "_rpmdb_private yes" \
     --POPTdesc=$"operate RPM database in in Berkeley-DB DB_PRIVATE mode"
 
+#   RPM adjustment: "rpm --setperms ..."
+rpm alias --setperms -q --qf \
+    '[\[ -L %{FILENAMES:shescape} \] || chmod %7.7{FILEMODES:octal} %{FILENAMES:shescape}\n]' \
+    --pipe "grep -v '(none)' | sed 's/chmod .../chmod /' | @l_prefix@/lib/openpkg/bash" \
+    --POPTdesc=$"set permissions of files in a package"
+
+#   RPM adjustment: "rpm --setugids ..."
+rpm alias --setugids -q --qf \
+    '[do %{FILEUSERNAME:shescape} %{FILEGROUPNAME:shescape} %{FILENAMES:shescape}\n]' \
+    --pipe "(echo 'do () { chown -- \"$1\" \"$3\"; chgrp -- \"$2\" \"$3\"; }'; grep -v '(none)') | @l_prefix@/lib/openpkg/bash" \
+    --POPTdesc=$"set user/group ownership of files in a package"
+
 #   RPM adjustment: improved and cleaned up "rpm -i/--info"
 rpmq alias --info --qf '\
 Name:     %-25{NAME} Source RPM:   %{SOURCERPM}\n\
