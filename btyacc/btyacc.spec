@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      BSD
 Version:      %{V_here}
-Release:      20030115
+Release:      20030706
 
 #   list of sources
 Source0:      http://www.siber.com/btyacc/btyacc-%{V_real}.tar.gz
@@ -71,7 +71,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -s -m 755 \
         btyacc $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        manpage $RPM_BUILD_ROOT%{l_prefix}/bin/btyacc.1
+        manpage $RPM_BUILD_ROOT%{l_prefix}/man/man1/btyacc.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
