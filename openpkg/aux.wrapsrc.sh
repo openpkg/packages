@@ -34,6 +34,31 @@ LC_CTYPE=C
 export LC_CTYPE
 umask 022
 
+#   make sure all essential unpacking tools are available
+#   (the build tools are checked later from within openpkg.spec)
+for tool in /bin/sh uudecode mkdir cat tar rm chown chgrp sed; do
+    found=0
+    case $tool in
+        /* )
+            if [ -f $tool ]; then
+                found=1
+            fi
+            ;;
+        * )
+            for p in `IFS=:; echo $PATH`; do
+                if [ -f "$p/$tool" ]; then
+                    found=1
+                    break
+                fi
+            done
+            ;;
+    esac
+    if [ $found -eq 0 ]; then
+        echo "$me: unable to find bootstrap tool \"$tool\"" 1>&2
+        exit 1
+    fi
+done
+
 #   pre-parse command line options
 help=0
 prefix=''
@@ -79,6 +104,10 @@ fi
 #   extract the tarball
 echo "$me: extracting to $dir..."
 uudecode $me || exit 1
+if [ ! -f $tgz ]; then
+    echo "$me: failed to uudecode \"$me\" into tarball \"$tgz\"" 1>&2
+    exit 1
+fi
 rm -rf $dir >/dev/null 2>&1
 mkdir $dir || exit 1
 cat $tgz | (cd $dir; tar x${v}f - 2>/dev/null)
@@ -87,6 +116,10 @@ if [ ".$cusr" = .root ]; then
       chown -R -h $cusr . >/dev/null 2>&1 || true
       chgrp -R -h $cgrp . >/dev/null 2>&1 || true
     ) || exit 1
+fi
+if [ ! -f $dir/openpkg.boot ]; then
+    echo "$me: failed to unpack tarball \"$tgz\" into directory \"$dir\"" 1>&2
+    exit 1
 fi
 echo "$me: extraction done."
 
