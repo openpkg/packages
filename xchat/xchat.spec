@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040814
+Release:      20040816
 
 #   list of sources
 Source0:      http://www.xchat.org/files/source/%{V_major}/xchat-%{version}.tar.bz2
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gtk, openssl, libiconv
-PreReq:       gtk, openssl, libiconv
+BuildPreReq:  gtk2, openssl, libiconv
+PreReq:       gtk2, openssl, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
