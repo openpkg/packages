@@ -29,11 +29,11 @@ Summary:      MySQL Interface to UnixODBC
 URL:          http://www.mysql.com/downloads/api-myodbc.html
 Vendor:       MySQL AB
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      2.50.39
-Release:      20020822
+Release:      20020823
 
 #   list of sources
 Source0:      http://www.mysql.com/Downloads/MyODBC/MyODBC-%{version}.tar.gz
