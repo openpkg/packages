@@ -40,7 +40,7 @@
         ( @l_prefix@/sbin/smtpfeedd ${smtpfeed_bind}${smtpfeed_bind:+:}${smtpfeed_port:-2525} \
           @l_prefix@/sbin/smtpfeed ${smtpfeed_args} \
           </dev/null >/dev/null 2>&1 &
-          echo "$!" >${smtpfeed_pidfile}
+          echo $! >${smtpfeed_pidfile}
         ) </dev/null >/dev/null 2>&1
     }
     smtpfeed_stop () {

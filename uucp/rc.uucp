@@ -23,7 +23,7 @@
         ( @l_prefix@/sbin/uucpd ${uucp_bind}${uucp_bind:+:}${uucp_port:-uucp} \
           @l_prefix@/sbin/uucico ${uucp_flags} \
           </dev/null >/dev/null 2>&1 &
-          echo "$!" >$uucp_pidfile
+          echo $! >$uucp_pidfile
         ) </dev/null >/dev/null 2>&1
     }
 
