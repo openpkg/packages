@@ -2,6 +2,9 @@
 2003
 ====
 
+20030912 do not remove the builded sources in %clean to be consistent with other OpenPKG packages
+20030912 include all essential RPM C API headers in <prefix>/include/rpm/
+20030912 add file(1) magic* files to <prefix>/lib/openpkg/
 20030911 disable RPM internal support for unzip(1)'ing .zip files
 20030911 improve Linux detection in "platform" script
 20030909 remove one more GCC extensional feature (in RPM's file/file.h)

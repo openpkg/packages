@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20030911
+%define       V_openpkg  20030912
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -679,6 +679,8 @@ Provides:     OpenPKG
     VERBOSE "INSTALL: Install Additional Files"
 
     #   add additional development files
+    cp rpm-%{V_rpm}/misc/glob.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
+    cp rpm-%{V_rpm}/misc/libmisc.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmmisc.a
     cp zlib-%{V_zlib}/zlib.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
     cp zlib-%{V_zlib}/libz.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmz.a
     cp bzip2-%{V_bzip2}/bzlib.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
@@ -727,7 +729,7 @@ Provides:     OpenPKG
       l_cflags=""
       l_cppflags="-DOPENPKG -I${l_prefix}/include/rpm -I${l_prefix}/include"
       l_ldflags="-L${l_prefix}/lib"
-      l_libs="-lrpmbuild -lrpm -lrpmio -lrpmpopt -lrpmbeecrypt -lrpmdb -lrpmbz2 -lrpmz"
+      l_libs="-lrpmbuild -lrpm -lrpmio -lrpmpopt -lrpmmisc -lrpmbeecrypt -lrpmdb -lrpmbz2 -lrpmz"
       sed -e "s:@l_prefix@:%{l_prefix}:g" \
           -e "s:@l_cc@:$l_cc:g" \
           -e "s:@l_cflags@:$l_cflags:g" \
@@ -907,20 +909,37 @@ Provides:     OpenPKG
     %{l_prefix}/etc/openpkg/openpkg.pgp
     %dir %{l_prefix}/include
     %dir %{l_prefix}/include/rpm
+    %{l_prefix}/include/rpm/argv.h
     %{l_prefix}/include/rpm/beecrypt.h
     %{l_prefix}/include/rpm/bzlib.h
     %{l_prefix}/include/rpm/db.h
+    %{l_prefix}/include/rpm/fts.h
+    %{l_prefix}/include/rpm/glob.h
+    %{l_prefix}/include/rpm/hdrinline.h
     %{l_prefix}/include/rpm/header.h
     %{l_prefix}/include/rpm/misc.h
     %{l_prefix}/include/rpm/popt.h
+    %{l_prefix}/include/rpm/rpmal.h
     %{l_prefix}/include/rpm/rpmbuild.h
+    %{l_prefix}/include/rpm/rpmcli.h
+    %{l_prefix}/include/rpm/rpmdb.h
+    %{l_prefix}/include/rpm/rpmds.h
     %{l_prefix}/include/rpm/rpmerr.h
+    %{l_prefix}/include/rpm/rpmfc.h
+    %{l_prefix}/include/rpm/rpmfi.h
+    %{l_prefix}/include/rpm/rpmfile.h
+    %{l_prefix}/include/rpm/rpmhash.h
     %{l_prefix}/include/rpm/rpmio.h
     %{l_prefix}/include/rpm/rpmlib.h
     %{l_prefix}/include/rpm/rpmlog.h
     %{l_prefix}/include/rpm/rpmmacro.h
     %{l_prefix}/include/rpm/rpmmessages.h
+    %{l_prefix}/include/rpm/rpmpgp.h
+    %{l_prefix}/include/rpm/rpmps.h
     %{l_prefix}/include/rpm/rpmspec.h
+    %{l_prefix}/include/rpm/rpmsw.h
+    %{l_prefix}/include/rpm/rpmte.h
+    %{l_prefix}/include/rpm/rpmts.h
     %{l_prefix}/include/rpm/rpmurl.h
     %{l_prefix}/include/rpm/stringbuf.h
     %{l_prefix}/include/rpm/ugid.h
@@ -936,6 +955,10 @@ Provides:     OpenPKG
     %{l_prefix}/lib/openpkg/file
     %{l_prefix}/lib/openpkg/gzip
     %{l_prefix}/lib/openpkg/macros
+    %{l_prefix}/lib/openpkg/magic
+    %{l_prefix}/lib/openpkg/magic.mgc
+    %{l_prefix}/lib/openpkg/magic.mime
+    %{l_prefix}/lib/openpkg/magic.mime.mgc
     %{l_prefix}/lib/openpkg/mkproxyrpm.pl
     %{l_prefix}/lib/openpkg/patch
     %{l_prefix}/lib/openpkg/platform
@@ -964,6 +987,7 @@ Provides:     OpenPKG
     %{l_prefix}/lib/librpmbz2.a
     %{l_prefix}/lib/librpmdb.a
     %{l_prefix}/lib/librpmio.a
+    %{l_prefix}/lib/librpmmisc.a
     %{l_prefix}/lib/librpmpopt.a
     %{l_prefix}/lib/librpmz.a
     %dir %{l_prefix}/libexec
@@ -1033,7 +1057,6 @@ Provides:     OpenPKG
 
     #   cleanup after building
     rm -rf $RPM_BUILD_ROOT
-    rm -rf openpkg-%{version}
 
 %pre
     #   always performed for upgrades and because it doesn't harm!
