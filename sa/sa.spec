@@ -31,8 +31,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      MIT/X11-style
-Version:      0.9.1
-Release:      20020315
+Version:      0.9.2
+Release:      20021011
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/sa/sa-%{version}.tar.gz
