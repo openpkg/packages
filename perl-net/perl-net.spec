@@ -48,8 +48,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031110
-Release:      20031110
+Version:      20031202
+Release:      20031202
 
 #   package options
 %option       with_curl   no
@@ -78,6 +78,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20030114, perl, perl-openpkg
 PreReq:       OpenPKG, openpkg >= 20030114, perl, perl-openpkg
 %if "%{with_curl}" == "yes"
 BuildPreReq:  curl
+PreReq:       curl
 %endif
 AutoReq:      no
 AutoReqProv:  no
