@@ -817,13 +817,11 @@ sub simple_text_parser ($$$$$) {
                     defined $_->{with}
                 } @provides;
 
-                unless (grep($_->{name} eq $name, @provides)) {
-                    push(@provides, {
-                        name    => $name,
-                        version => $version,
-                        release => $release
-                    });
-                }
+                push(@provides, {
+                    name    => $name,
+                    version => $version,
+                    release => $release
+                });
 
                 $options = %options
                     ? { %options }
@@ -910,13 +908,11 @@ sub xml_parser ($$$$$) {
             defined $_->{with}
         } @provides;
 
-        unless (grep($_->{name} eq $name, @provides)) {
-            push(@provides, {
-                name    => $name,
-                version => $version,
-                release => $release
-            });
-        }
+        push(@provides, {
+            name    => $name,
+            version => $version,
+            release => $release
+        });
 
         $desc = xel($_->{'Description'});
         $options = %options

@@ -126,7 +126,8 @@ sub optesc ($) {
 sub vsub ($$) {
     my($var,$v) = @_;
 
-    $v =~ s/\%\{([^}]+)\}/exists $var->{$1} ? $var->{$1} : '%{'.$1.'}'/emg;
+    $v =~ s/\%\{([^}]+)\}/
+        exists $var->{$1} ? $var->{$1} : '%{'.$1.'}'/emg;
 
     return $v;
 }
@@ -197,7 +198,7 @@ sub package2data ($$) {
     my($s,$ovar) = @_;
     my(%evar,%var);
     my(@term, $term);
-    my(%attr);
+    my(%attr,%avar);
     my($l, $v, $cond, $d, $p);
     my($re,@defs);
 
@@ -251,7 +252,7 @@ sub package2data ($$) {
     %var  = ();
     $cond = '';
     foreach $l (split(/\n/, $s)) {
-        $v = vsub(\%var,$l);
+        $v = vsub(\%avar, vsub(\%var, $l));
 
         if (($p) = $v =~ /^\#if\s+(.*?)\s*$/) {
             #
@@ -360,6 +361,7 @@ sub package2data ($$) {
             # store attribute=value for current condition
             #
             push @{$attr{$1}->{$cond}}, commasep($1,$2);
+            $avar{lc($1)} = $2 if $cond eq '';
         }
     }
 
@@ -972,11 +974,15 @@ if (defined $opt_o) {
 
 xml_head($fh, $opt_r);
 foreach $prefix (@ARGV) {
-    die "FATAL: $prefix is not a directory\n" unless -d $prefix;
-    if ($opt_i) {
-        $list = list_rpmdir($prefix);
+    if (-d $prefix) {
+        if ($opt_i) {
+            $list = list_rpmdir($prefix);
+        } else {
+            $list = list_specdir($prefix);
+        }
     } else {
-        $list = list_specdir($prefix);
+        $list = [ $prefix ];
+        $prefix = dirname($prefix);
     }
     write_index($fh, $prefix, $opt_r, $opt_p, $list, $opt_C ? \%cache : undef);
 }
