@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        System
 License:      MIT-style
-Version:      1.1.0
-Release:      20030522
+Version:      1.2.0
+Release:      20030630
 
 #   package options
 %option       with_fsl_debuglogcode   no
