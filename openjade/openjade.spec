@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      GPL
 Version:      1.3.2
-Release:      20030117
+Release:      20030628
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/openjade-%{version}.tar.gz
@@ -94,11 +94,18 @@ AutoReqProv:  no
 
 %post
     if [ $1 -eq 1 ]; then
-        $RPM_INSTALL_PREFIX/bin/mkcatalog -q install openjade
+        $RPM_INSTALL_PREFIX/bin/sgmlcatalog \
+            -P "-//James Clark//DTD DSSSL Flow Object Tree//EN" \
+            -P "ISO/IEC 10179:1996//DTD DSSSL Architecture//EN" \
+            -P "-//James Clark//DTD DSSSL Style Sheet//EN" \
+            -P "-//OpenJade//DTD DSSSL Style Sheet//EN" \
+            -S "builtins.dsl"
+            -i openjade
     fi
 
 %preun
     if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/bin/mkcatalog -q deinstall openjade
+        $RPM_INSTALL_PREFIX/bin/sgmlcatalog \
+            -d openjade
     fi
 
