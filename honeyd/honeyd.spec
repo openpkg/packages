@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      BSD
 Version:      0.6a
-Release:      20031007
+Release:      20031009
 
 #   package options
 %option       with_fsl  yes
@@ -169,7 +169,7 @@ AutoReqProv:  no
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %attr(0750,%{l_susr},%{l_mgrp}) %{l_prefix}/var/honeyd' \
-        '%config %attr(0750,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/fsl/fsl.honeyd' \
+        '%config %{l_prefix}/etc/fsl/fsl.honeyd' \
         '%config %attr(0750,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/honeyd/honeyd.conf'
 
 %files -f files
