@@ -29,11 +29,11 @@ Summary:      PostScript Poster Printing Utility
 URL:          http://printing.kde.org/downloads/
 Vendor:       Jos van Eijndhoven
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      20020826
-Release:      20021012
+Release:      20030115
 
 #   list of sources
 Source0:      http://printing.kde.org/downloads/poster.tar.bz2

@@ -29,11 +29,11 @@ Summary:      Document Style Semantics and Specification Language (DSSSL) Proces
 URL:          http://openjade.sourceforge.net/
 Vendor:       James Clark
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      GPL
 Version:      1.3.2
-Release:      20030112
+Release:      20030115
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/openjade-%{version}.tar.gz

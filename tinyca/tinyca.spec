@@ -29,11 +29,11 @@ Summary:      Certificate Authority GUI
 URL:          http://tinyca.sm-zone.net/
 Vendor:       Stephan Martin
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      GPL
 Version:      0.4.4
-Release:      20021004
+Release:      20030115
 
 #   list of sources
 Source0:      http://tinyca.sm-zone.net/tinyca-%{version}.tar.gz

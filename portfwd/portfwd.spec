@@ -29,11 +29,11 @@ Summary:      TCP/UDP Port Forwarding Daemon
 URL:          http://portfwd.sf.net/
 Vendor:       Everton da Silva Marques
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.26rc3
-Release:      20021204
+Release:      20030115
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/portfwd/portfwd-%{version}.tar.gz

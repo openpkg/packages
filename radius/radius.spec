@@ -29,11 +29,11 @@ Summary:      GNU RADIUS Server
 URL:          http://www.gnu.org/software/radius/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.96.4
-Release:      20020903
+Release:      20030115
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/gnu-radius-%{version}.tar.gz

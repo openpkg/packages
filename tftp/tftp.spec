@@ -29,11 +29,11 @@ Summary:      TFTP Client and Server
 URL:          http://www.kernel.org/pub/software/network/tftp/
 Vendor:       John Doe
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Networtk
 License:      GPL
 Version:      0.32
-Release:      20030114
+Release:      20030115
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/network/tftp/tftp-hpa-%{version}.tar.gz
