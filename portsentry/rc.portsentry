@@ -16,9 +16,12 @@
     portsentry_udp_pidfile="@l_prefix@/var/portsentry/udp.pid"
     portsentry_signal () {
         [ -f $portsentry_tcp_pidfile ] \
-        && kill -$1 `cat $portsentry_tcp_pidfile` \
-        && [ -f $portsentry_udp_pidfile ] \
-        && kill -$1 `cat $portsentry_udp_pidfile`
+        && kill -$1 `cat $portsentry_tcp_pidfile`
+        local rc=$?
+
+        [ -f $portsentry_udp_pidfile ] \
+        && kill -$1 `cat $portsentry_udp_pidfile` \
+        && [ $rc -eq 0 ]
     }
 
 %status -p 200 -u @l_susr@ -o
