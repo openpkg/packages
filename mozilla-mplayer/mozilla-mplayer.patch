@@ -41,3 +41,12 @@ Index: Source/support.c
      }
  
      if (config == NULL) {
+Index: mplayerplug-in.types
+--- mplayerplug-in.types.orig	2003-09-30 22:41:49.000000000 +0200
++++ mplayerplug-in.types	2003-10-12 11:48:58.000000000 +0200
+@@ -31,4 +31,4 @@
+ audio/x-ms-wma:wma:Windows Media;
+ application/x-drm-v2:asx:Windows Media;
+ audio/wav:wav:Microsoft wave file;
+-audio/x-wav:wav:Microsoft wave file
++audio/x-wav:wav:Microsoft wave file;
