@@ -8,6 +8,11 @@
     tftp_listen="127.0.0.1:69"
     tftp_flags=""
     tftp_rootdir="@l_prefix@/pub"
+    tftp_log_prolog="true"
+    tftp_log_epilog="true"
+    tftp_log_numfiles="10"
+    tftp_log_minsize="1M"
+    tftp_log_complevel="9"
 
 %start -p 100 -u @l_susr@
     opServiceEnabled tftp || exit 0
@@ -27,3 +32,13 @@
         rm -f @l_prefix@/var/tftp/tftpd.pid >/dev/null 2>&1 || true
     fi
 
+%daily -u @l_susr@
+    opServiceEnabled tftp || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${tftp_log_numfiles} -s${tftp_log_minsize} -d \
+        -z${tftp_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${tftp_log_prolog}" \
+        -E "${tftp_log_epilog}" \
+        @l_prefix@/var/tftp/tftp.log
