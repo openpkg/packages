@@ -31,13 +31,13 @@
 Name:         linc
 Summary:      GNOME/ORBit Networking Library
 URL:          http://www.linc.org/
-Vendor:       John Doe
+Vendor:       E. Lee, M. Meeks, M. McLouglin
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030508
+Release:      20030514
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{version}.tar.gz

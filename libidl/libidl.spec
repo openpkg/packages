@@ -31,13 +31,13 @@
 Name:         libidl
 Summary:      CORBA Interface Definition Language (IDL) Library
 URL:          http://www.libidl.org/
-Vendor:       John Doe
+Vendor:       Andrew T. Veliath
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030508
+Release:      20030514
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz

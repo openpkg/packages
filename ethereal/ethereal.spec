@@ -27,13 +27,13 @@
 Name:         ethereal
 Summary:      Graphical Realtime Network Protocol Analyzer
 URL:          http://www.ethereal.com/
-Vendor:       John Doe
+Vendor:       Gerald Combs
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
-Group:        Misc
+Group:        Network
 License:      GPL
 Version:      0.9.12
-Release:      20030502
+Release:      20030514
 
 #   package options
 %option       with_zlib    no

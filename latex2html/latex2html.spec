@@ -31,13 +31,13 @@
 Name:         latex2html
 Summary:      LaTeX to HTML Conversion
 URL:          http://www.latex2html.org/
-Vendor:       John Doe
+Vendor:       Nikos Drakos
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        Misc
+Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20030127
+Release:      20030514
 
 #   list of sources
 Source0:      http://saftsack.fs.uni-bayreuth.de/~latex2ht/current/latex2html-%{V_dist}.tar.gz
