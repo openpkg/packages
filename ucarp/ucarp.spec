@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      Specific
 Version:      1.1
-Release:      20041105
+Release:      20041110
 
 #   package options
 %option       with_fsl  yes
@@ -50,7 +50,7 @@ Patch0:       ucarp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcap, libiconv, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcap, libiconv
 PreReq:       OpenPKG, openpkg >= 20040130, libpcap, libiconv
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
@@ -110,8 +110,8 @@ AutoReqProv:  no
 
     #   configure program
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} $DEFFLAGS" \
-    CPPFLAGS="%{l_cppflags}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags} $DEFFLAGS" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs} -lpcap $LIBFLAGS" \
     ./configure \
