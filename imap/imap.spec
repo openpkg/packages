@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20030530
+Release:      20030618
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
@@ -76,7 +76,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/include/imap \
         $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_shtool} install -c -m 644 \
-        c-client/*.h $RPM_BUILD_ROOT%{l_prefix}/include/imap/
+        c-client/*.h \
+        c-client/linkage.c \
+        $RPM_BUILD_ROOT%{l_prefix}/include/imap/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/imap/os_*.h
     %{l_shtool} install -c -m 644 c-client/c-client.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libimap.a
