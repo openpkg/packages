@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Algorithm
 License:      LGPL
 Version:      4.1.4
-Release:      20050216
+Release:      20050218
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
@@ -67,6 +67,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    rm -rf mpn/sparc*
 
 %build
     CC="%{l_cc}" \
