@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Compiler
 License:      Open Source
 Version:      19970812
-Release:      20040829
+Release:      20041006
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/iburg/iburg-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/iburg/iburg-%{version}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, bison
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -63,6 +63,8 @@ AutoReqProv:  no
     %setup -q -c
 
 %build
+    bison -y gram.y
+    mv y.tab.c gram.c
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
