@@ -31,8 +31,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        FTP
 License:      GPL
-Version:      0.99.2a
-Release:      1
+Version:      0.99.4
+Release:      0
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/pureftpd/pure-ftpd-%{version}.tar.gz
