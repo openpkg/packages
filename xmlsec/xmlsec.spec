@@ -34,7 +34,7 @@ Class:        BASE
 Group:        SGML
 License:      MIT
 Version:      1.2.6
-Release:      20041018
+Release:      20050301
 
 #   list of sources
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz
@@ -54,6 +54,7 @@ AutoReqProv:  no
 
 %track
     prog xmlsec = {
+        comment   = "ms: broken 1.2.7 depends on stray (uninstalled) mozilla SDK files"
         version   = %{version}
         url       = http://www.aleksey.com/xmlsec/download.html
         regex     = xmlsec1-(__VER__)\.tar\.gz
