@@ -25,7 +25,7 @@
 
 #   versions of individual parts
 %define       V_config_inifiles   2.27
-%define       V_config_general    2.02
+%define       V_config_general    2.03
 %define       V_config_simple     2.82
 %define       V_parse_recdescent  1.80
 %define       V_parse_lex         2.15
@@ -39,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020621
-Release:      20020621
+Version:      20020628
+Release:      20020628
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
