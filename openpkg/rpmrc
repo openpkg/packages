@@ -46,6 +46,13 @@ buildarchtranslate: i686:       ix86
 buildarchtranslate: athlon:     ix86
 buildarchtranslate: i86pc:      ix86
 buildarchtranslate: ia64:       ia64
+buildarch_compat:   i386:       ix86 noarch
+buildarch_compat:   i486:       ix86 noarch
+buildarch_compat:   i586:       ix86 noarch
+buildarch_compat:   i686:       ix86 noarch
+buildarch_compat:   athlon:     ix86 noarch
+buildarch_compat:   i86pc:      ix86 noarch
+buildarch_compat:   ia64:       ia64 ix86 noarch
 arch_canon:         ix86:       ix86 1
 arch_canon:         ia64:       ia64 9
 arch_compat:        i386:       ix86 noarch
@@ -62,6 +69,11 @@ buildarchtranslate: alphaev56:  alpha
 buildarchtranslate: alphapca56: alpha
 buildarchtranslate: alphaev6:   alpha
 buildarchtranslate: alphaev67:  alpha
+buildarch_compat:   alphaev5:   alpha noarch
+buildarch_compat:   alphaev56:  alpha noarch
+buildarch_compat:   alphapca56: alpha noarch
+buildarch_compat:   alphaev6:   alpha noarch
+buildarch_compat:   alphaev67:  alpha noarch
 arch_canon:         alpha:      alpha 2
 arch_compat:        alphaev5:   alpha noarch
 arch_compat:        alphaev56:  alpha noarch
@@ -74,6 +86,10 @@ buildarchtranslate: sun4c:      sparc
 buildarchtranslate: sun4d:      sparc
 buildarchtranslate: sun4m:      sparc
 buildarchtranslate: sun4u:      sparc64
+buildarch_compat:   sun4c:      sparc   noarch
+buildarch_compat:   sun4d:      sparc   noarch
+buildarch_compat:   sun4m:      sparc   noarch
+buildarch_compat:   sun4u:      sparc64 sparc noarch
 arch_canon:         sparc:      sparc   3
 arch_canon:         sparc64:    sparc64 3
 arch_compat:        sun4c:      sparc   noarch
@@ -83,6 +99,7 @@ arch_compat:        sun4u:      sparc64 sparc noarch
 
 #   PA-RISC
 buildarchtranslate: 9000/778:   hppa
+buildarch_compat:   9000/778:   hppa    noarch
 arch_canon:         hppa:       hppa    4
 arch_compat:        9000/778:   hppa    noarch
 
