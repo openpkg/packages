@@ -1,8 +1,7 @@
 ##
-##  as-gui.spec -- OpenPKG RPM Specification
-##  Copyright (c) 2000-2005 The OpenPKG Project <http://www.openpkg.org/>
-##  Copyright (c) 2000-2005 Ralf S. Engelschall <rse@engelschall.com>
-##  Copyright (c) 2000-2005 Cable & Wireless <http://www.cw.com/>
+##  as-gui.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -28,7 +27,7 @@ Name:         as-gui
 Summary:      Accounting System (AS) Graphical User Interface (GUI)
 URL:          http://as.is.eu.cw.com/
 Vendor:       Michael Schloh von Bennewitz
-Packager:     The OpenPKG Project
+Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
@@ -60,8 +59,8 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Accounting System (AS) is the Cable & Wireless time tracking and
-    accounting system. AS GUI is the graphical user interface client.
+    Accounting System (AS) is a time tracking and accounting system. AS
+    GUI is the graphical user interface client.
 
 %track
     prog as-gui = {

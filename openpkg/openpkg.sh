@@ -1,9 +1,8 @@
 #!@l_prefix@/lib/openpkg/bash
 ##
 ##  openpkg -- OpenPKG Tool Chain
-##  Copyright (c) 2000-2005 The OpenPKG Project <http://www.openpkg.org/>
-##  Copyright (c) 2000-2005 Ralf S. Engelschall <rse@engelschall.com>
-##  Copyright (c) 2000-2005 Cable & Wireless <http://www.cw.com/>
+##  Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -132,9 +131,8 @@ if [ ".${opt_help}" = .yes ]; then
     echo "This is ${release} <http://www.openpkg.org/>"
     echo "Cross-Platform Unix Software Packaging Facility"
     echo ""
-    echo "Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>"
-    echo "Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>"
-    echo "Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>"
+    echo "Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>"
+    echo "Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>"
     echo ""
     echo "The command \"${openpkg_prefix}/bin/openpkg\" is the official command-line"
     echo "execution frontend of the OpenPKG tool chain. Its usage is:"

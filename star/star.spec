@@ -1,8 +1,7 @@
 ##
-##  star.spec -- OpenPKG RPM Specification
-##  Copyright (c) 2000-2005 The OpenPKG Project <http://www.openpkg.org/>
-##  Copyright (c) 2000-2005 Ralf S. Engelschall <rse@engelschall.com>
-##  Copyright (c) 2000-2005 Cable & Wireless <http://www.cw.com/>
+##  star.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -32,7 +31,7 @@ Name:         star
 Summary:      Fast Tape Archiver (TAR)
 URL:          http://www.fokus.gmd.de/research/cc/glone/employees/joerg.schilling/private/star.html
 Vendor:       Jörg Schilling
-Packager:     The OpenPKG Project
+Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Archiver

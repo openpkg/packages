@@ -1,8 +1,7 @@
 ##
-##  as-cui.spec -- OpenPKG RPM Specification
-##  Copyright (c) 2000-2005 The OpenPKG Project <http://www.openpkg.org/>
-##  Copyright (c) 2000-2005 Ralf S. Engelschall <rse@engelschall.com>
-##  Copyright (c) 2000-2005 Cable & Wireless <http://www.cw.com/>
+##  as-cui.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -28,7 +27,7 @@ Name:         as-cui
 Summary:      Accounting System (AS) Character/Command-Line User Interface (CUI)
 URL:          http://as.is.eu.cw.com/
 Vendor:       Thomas Lotterer
-Packager:     The OpenPKG Project
+Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
@@ -48,9 +47,8 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Accounting System (AS) is the Cable & Wireless time tracking and
-    Accounting system. AS CUI is the character and command-line user
-    interface for Unix.
+    Accounting System (AS) is a time tracking and accounting system. AS
+    CUI is the character and command-line user interface for Unix.
 
 %track
     prog as-cui = {

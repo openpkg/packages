@@ -1,8 +1,7 @@
 ##
 ##  lsync.pod -- Access Layer Synchronization Tool (Manual Page)
-##  Copyright (c) 2000-2005 The OpenPKG Project <http://www.openpkg.org/>
-##  Copyright (c) 2000-2005 Ralf S. Engelschall <rse@engelschall.com>
-##  Copyright (c) 2000-2005 Cable & Wireless <http://www.cw.com/>
+##  Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -259,11 +258,11 @@ hence also very complex. Because of lack of documentation it was never
 released and so only used at sd&m and on all machines which were under
 control of Ralf S. Engelschall.
 
-For Cable & Wireless Deutschland GmbH, Munich, the old B<GenOPT>
-principle was again needed to manage the C</cw/local> area on their
-servers. For this in November 2000 the functionality of B<GenOPT> was
-revised, heavily stripped down and finally implemented from scratch. The
-result is the current B<openpkg lsync>.
+For Cable & Wireless, Munich, the old B<GenOPT> principle was again
+needed to manage the C</cw/local> area on their servers. For this in
+November 2000 the functionality of B<GenOPT> was revised, heavily
+stripped down and finally implemented from scratch. The result is the
+current B<openpkg lsync>.
 
 =head1 AUTHOR
 

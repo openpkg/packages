@@ -1,11 +1,8 @@
 #!@l_prefix@/bin/perl
-
 #
 # whois wrapper to filter out private objects and attributes
-#
 # Arnd Vehling, NetHead - 11/03/2004
-#
-# For Cable & Wireless Munic
+# For Cable & Wireless Munich
 #
 
   require 5.004;

@@ -1,8 +1,7 @@
 ##
-##  libedit.spec -- OpenPKG RPM Specification
-##  Copyright (c) 2000-2005 The OpenPKG Project <http://www.openpkg.org/>
-##  Copyright (c) 2000-2005 Ralf S. Engelschall <rse@engelschall.com>
-##  Copyright (c) 2000-2005 Cable & Wireless <http://www.cw.com/>
+##  libedit.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -28,7 +27,7 @@ Name:         libedit
 Summary:      Line Editing Library
 URL:          http://www.canonware.com/download/libedit/
 Vendor:       BSD
-Packager:     The OpenPKG Project
+Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Terminal
