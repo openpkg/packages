@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
-Version:      2.7.9
-Release:      20030324
+Version:      2.7.10
+Release:      20030328
 
 #   list of sources
 Source0:      ftp://ftp.rxvt.org/pub/rxvt/rxvt-%{version}.tar.gz
