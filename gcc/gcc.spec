@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
-Version:      3.2.2
-Release:      20030326
+Version:      3.2.3
+Release:      20030422
 
 #   package options
 %option       with_cxx       yes
