@@ -160,3 +160,16 @@ Index: DBD-Pg-1.31/Makefile.PL
      $POSTGRES_LIB     = "$ENV{POSTGRES_HOME}/lib";
  } else {
      $POSTGRES_INCLUDE = "$ENV{POSTGRES_INCLUDE}";
+Index: DBD-Pg-1.31/t/lib/App/Info/RDBMS/PostgreSQL.pm
+--- DBD-Pg-1.31/t/lib/App/Info/RDBMS/PostgreSQL.pm.orig	2003-08-15 02:08:05.000000000 +0200
++++ DBD-Pg-1.31/t/lib/App/Info/RDBMS/PostgreSQL.pm	2003-11-29 14:19:42.000000000 +0100
+@@ -251,6 +251,9 @@
+             @{$self}{qw(version major minor patch)} =
+               ($version, $x, $y, $z);
+ 				## Beta/devel/release candidate versions are treated as patch level "0"
++        } elsif ($version =~ /^(\d+)\.(\d+)$/) {
++            @{$self}{qw(version major minor patch)} =
++              ($version, $1, $2, 0);
+         } elsif ($version =~ /(\d+)\.(\d+)\w+\d+/) {
+             @{$self}{qw(version major minor patch)} =
+               ($version, $1, $2, 0);
