@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        SGML
 License:      LGPL
-Version:      1.0.27
-Release:      20030225
+Version:      1.0.28
+Release:      20030325
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, libxml
-PreReq:       OpenPKG, openpkg >= 20020206, libxml
+BuildPreReq:  OpenPKG, openpkg >= 20020206, libxml >= 2.5.5, make
+PreReq:       OpenPKG, openpkg >= 20020206, libxml >= 2.5.5
 AutoReq:      no
 AutoReqProv:  no
 
