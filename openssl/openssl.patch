@@ -9,3 +9,69 @@
  		{
  		next loop if (($p%$primes[$i]) == 0);
  		}
+
+-----------------------------------------------------------------------------
+
+Security Bugfixes
+OpenPKG-SA-2003.044-openssl
+http://www.openssl.org/news/secadv_20030930.txt
+CAN-2003-0543, CAN-2003-0544, CAN-2003-0545
+
+--- crypto/asn1/asn1_lib.c	Sun Sep 28 14:20:55 2003
++++ crypto/asn1/asn1_lib.c	Fri Sep 26 13:51:38 2003
+@@ -104,10 +104,12 @@
+ 			l<<=7L;
+ 			l|= *(p++)&0x7f;
+ 			if (--max == 0) goto err;
++			if (l > (INT_MAX >> 7L)) goto err;
+ 			}
+ 		l<<=7L;
+ 		l|= *(p++)&0x7f;
+ 		tag=(int)l;
++		if (--max == 0) goto err;
+ 		}
+ 	else
+ 		{ 
+--- crypto/asn1/tasn_dec.c	Sun Sep 28 14:20:55 2003
++++ crypto/asn1/tasn_dec.c	Fri Sep 26 13:51:38 2003
+@@ -691,6 +691,7 @@
+ 
+ int asn1_ex_c2i(ASN1_VALUE **pval, unsigned char *cont, int len, int utype, char *free_cont, const ASN1_ITEM *it)
+ {
++	ASN1_VALUE **opval = NULL;
+ 	ASN1_STRING *stmp;
+ 	ASN1_TYPE *typ = NULL;
+ 	int ret = 0;
+@@ -705,6 +706,7 @@
+ 			*pval = (ASN1_VALUE *)typ;
+ 		} else typ = (ASN1_TYPE *)*pval;
+ 		if(utype != typ->type) ASN1_TYPE_set(typ, utype, NULL);
++		opval = pval;
+ 		pval = (ASN1_VALUE **)&typ->value.ptr;
+ 	}
+ 	switch(utype) {
+@@ -796,7 +798,12 @@
+ 
+ 	ret = 1;
+ 	err:
+-	if(!ret) ASN1_TYPE_free(typ);
++	if(!ret)
++		{
++		ASN1_TYPE_free(typ);
++		if (opval)
++			*opval = NULL;
++		}
+ 	return ret;
+ }
+ 
+--- crypto/x509/x509_vfy.c	Sun Sep 28 14:20:55 2003
++++ crypto/x509/x509_vfy.c	Fri Sep 26 13:51:38 2003
+@@ -674,7 +674,7 @@
+ 				ok=(*cb)(0,ctx);
+ 				if (!ok) goto end;
+ 				}
+-			if (X509_verify(xs,pkey) <= 0)
++			else if (X509_verify(xs,pkey) <= 0)
+ 				/* XXX  For the final trusted self-signed cert,
+ 				 * this is a waste of time.  That check should
+ 				 * optional so that e.g. 'openssl x509' can be

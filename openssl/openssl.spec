@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.7b
-Release:      20030806
+Release:      20030930
 
 #   package options
 %option       with_zlib     no
