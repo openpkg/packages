@@ -125,7 +125,7 @@ AutoReqProv:  no
         --without-gssapi \
         --enable-encryption \
         --enable-server
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
     #   configure CVSlock utility
     ( cd cvslock-%{V_cvslock}
@@ -133,7 +133,7 @@ AutoReqProv:  no
       CFLAGS="%{l_cflags -O}" \
       ./configure \
           --prefix=%{l_prefix}
-      %{l_make} %{l_mflags -O}
+      %{l_make} %{l_mflags}
     ) || exit $?
 
 %install
