@@ -1,0 +1,35 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.bind8 -- Run-Commands for BIND Daemon
+##
+
+%config
+    bind8_enable="$openpkg_rc_def"
+    bind8_log_numfiles="5"
+    bind8_log_minsize="512K"
+    bind8_log_complevel="9"
+
+%start -p 100 -u @l_susr@
+    opServiceEnabled bind8 || exit 0
+    @l_prefix@/sbin/ndc start
+
+%stop -p 200 -u @l_susr@
+    opServiceEnabled bind8 || exit 0
+    @l_prefix@/sbin/ndc stop
+
+%restart -u @l_susr@
+    opServiceEnabled bind8 || exit 0
+    @l_prefix@/sbin/ndc restart
+
+%reload -u @l_susr@
+    opServiceEnabled bind8 || exit 0
+    @l_prefix@/sbin/ndc reload
+
+%daily -u @l_susr@
+    opServiceEnabled bind8 || exit 0
+    shtool rotate -f \
+        -n${bind8_log_numfiles} -s${bind8_log_minsize} \
+        -d -z${bind8_log_complevel} -o@l_musr@ -o@l_mgrp@ -m644 \
+        -E '@l_prefix@/sbin/ndc restart | grep -v "new pid is"' \
+        @l_prefix@/var/bind/named.log
+

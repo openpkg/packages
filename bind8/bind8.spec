@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      GPL
 Version:      8.4.1
-Release:      20030609
+Release:      20030710
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
@@ -43,8 +43,8 @@ Source3:      db.root.sh
 Source4:      db.localhost
 Source5:      db.127.0.0
 Source6:      named.conf
-Source7:      rc.bind
-Patch0:       bind.patch
+Source7:      rc.bind8
+Patch0:       bind8.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -126,7 +126,7 @@ Conflicts:    bind
         -e 's;@l_susr@;%{l_susr};g' \
         -e 's;@l_musr@;%{l_musr};g' \
         -e 's;@l_mgrp@;%{l_mgrp};g' \
-        %{SOURCE rc.bind} \
+        %{SOURCE rc.bind8} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install a reasonable default configuration
