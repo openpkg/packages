@@ -32,19 +32,18 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      0.96.4
-Release:      20030613
+Version:      1.0
+Release:      20030628
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/radius/gnu-radius-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
 Source1:      rc.radius
-Patch0:       radius.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, flex, bison, m4, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, flex, bison, m4, gcc
+PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,8 +55,7 @@ AutoReqProv:  no
     an authentication and accounting server and administrator tools.
 
 %prep
-    %setup -q -n gnu-radius-%{version}
-    %patch -p0
+    %setup -q
 
 %build
     CC="%{l_cc}" \
@@ -94,10 +92,11 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_susr@;%{l_susr};g' \
         %{SOURCE rc.radius} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/radius/raddb/.cvsignore
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/radius/raddb/\#users\#
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/security
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/xemacs
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
