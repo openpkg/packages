@@ -54,7 +54,7 @@ Distribution: OpenPKG [CORE]
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20020912
+Release:      20020916
 
 #   list of sources
 Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -101,9 +101,12 @@ AutoReqProv:  no
     terms of security and features, as well as removing all patented
     algorithms to separate libraries (OpenSSL).
 
-    Options: with_pam=%{with_pam} with_pcre=%{with_pcre}
-    Options: with_skey=%{with_skey} with_x11=%{with_x11}
-    Options: with_chroot=%{with_chroot}
+    Options: 
+    --define 'with_pam %{with_pam}'
+    --define 'with_pcre %{with_pcre}'
+    --define 'with_skey %{with_skey}'
+    --define 'with_x11 %{with_x11}'
+    --define 'with_chroot %{with_chroot}'
 
 %prep
     %setup0 -q -c
@@ -261,12 +264,12 @@ AutoReqProv:  no
 
     #   add PAM configuration entry
 %if "%{with_pam}" == "yes"
-    $RPM_INSTALL_PREFIX/sbin/pamtool -a -s -n "openssh"
+    $RPM_INSTALL_PREFIX/sbin/pamtool --add --smart --name=openssh
 %endif
 
 %preun
     #   remove PAM configuration entry
 %if "%{with_pam}" == "yes"
-    $RPM_INSTALL_PREFIX/sbin/pamtool -r -s -n "openssh"
+    $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=openssh
 %endif
 
