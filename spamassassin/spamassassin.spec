@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL/Artistic
 Version:      2.60
-Release:      20030925
+Release:      20030927
 
 #   package options
 %option       with_fsl  yes
@@ -88,12 +88,11 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     %{l_prefix}/bin/perl-openpkg install \
-        INST_PREFIX="%{l_prefix}" \
-        INST_SITELIB="$sitelib" \
-        INST_SYSCONFDIR="%{l_prefix}/etc/spamassassin" \
-        SYSCONFDIR="$RPM_BUILD_ROOT%{l_prefix}/etc/spamassassin" \
-        PKG_LOCAL_RULES_DIR="$RPM_BUILD_ROOT%{l_prefix}/etc/spamassassin" \
-        LOCAL_RULES_DIR="%{l_prefix}/etc/spamassassin"
+        DESTDIR="$RPM_BUILD_ROOT" \
+        PREFIX="%{l_prefix}" \
+        SYSCONFDIR="%{l_prefix}/etc/spamassassin" \
+        LOCALRULESDIR="%{l_prefix}/etc/spamassassin" \
+        LIB="$sitelib"
     %{l_make} %{l_mflags} install
     %{l_prefix}/bin/perl-openpkg epilog
 
