@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Language
 License:      GPL
 Version:      %{V_release}
-Release:      20040207
+Release:      20040212
 
 #   package options
 %option       with_beta  yes
@@ -51,8 +51,8 @@ Patch0:       bison.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, m4
-PreReq:       OpenPKG, openpkg >= 20040130, m4
+BuildPreReq:  OpenPKG, openpkg >= 20040212, make, m4
+PreReq:       OpenPKG, openpkg >= 20040212, m4
 AutoReq:      no
 AutoReqProv:  no
 
@@ -82,9 +82,7 @@ AutoReqProv:  no
     %setup -q -c -n bison-%{V_release}
 %if "%{with_beta}" == "yes"
     %setup -q -T -D -a 1
-    ( cd bison-%{V_beta}
-      %patch -p0
-    ) || exit $?
+    %patch -p0 -d bison-%{V_beta}
 %endif
 
 %build
