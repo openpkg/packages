@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
-Version:      1.30
-Release:      20020810
+Version:      1.31
+Release:      20020821
 
 #   list of sources
 Source0:      ftp://invisible-island.net/diffstat/diffstat-%{version}.tgz
