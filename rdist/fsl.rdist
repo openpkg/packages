@@ -1,0 +1,16 @@
+##
+##  fsl.rdist -- OSSP fsl configuration
+##
+
+ident (rdist)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/rdist/rdist.log",
+            append=1, perm=0644
+        )
+    }
+};
+

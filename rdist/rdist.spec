@@ -40,16 +40,25 @@ Distribution: OpenPKG [JUNK]
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}
-Release:      20030707
+Release:      20030708
+
+#   package options
+%option       with_fsl  yes
 
 #   list of sources
 Source0:      http://www.magnicomp.com/download/rdist/rdist-%{V_base}-%{V_pl}.tar.gz
+Source1:      rc.rdist
+Source2:      fsl.rdist
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, bison
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030415, make, gcc, bison
+PreReq:       OpenPKG, openpkg >= 20030415
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,6 +74,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    LDFLAGS="%{l_fsl_ldflags}" \
+    LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
@@ -72,23 +83,46 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-         $RPM_BUILD_ROOT%{l_prefix}/bin \
-         $RPM_BUILD_ROOT%{l_prefix}/sbin \
-         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-         $RPM_BUILD_ROOT%{l_prefix}/man/man8
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/var/rdist
     %{l_shtool} install -c -s -m 755 \
-         src/rdist \
-         $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/rdist \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -s -m 755 \
-         src/rdistd \
-         $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/rdistd \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
-         doc/rdist.man \
-         $RPM_BUILD_ROOT%{l_prefix}/man/man1/rdist.1
+        doc/rdist.man \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/rdist.1
     %{l_shtool} install -c -m 644 \
-         doc/rdistd.man \
-         $RPM_BUILD_ROOT%{l_prefix}/man/man8/rdistd.8
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+        doc/rdistd.man \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8/rdistd.8
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_susr@;%{l_susr};g' \
+        -e 's;@l_rusr@;%{l_rusr};g' \
+        -e 's;@l_rgrp@;%{l_rgrp};g' \
+        %{SOURCE rc.rdist} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install OSSP fsl configuration
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE fsl.rdist} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.rdist'
 
 %files -f files
 
