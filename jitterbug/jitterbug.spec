@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
 Version:      1.6.2.2
-Release:      20020206
+Release:      20020308
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/jitterbug/ossp-jitterbug-%{version}.tar.gz
@@ -100,6 +100,7 @@ AutoReqProv:  no
     )
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/jitterbug/*' \
         '%attr(04755,root,%{l_mgrp}) %{l_prefix}/bin/jitterbug-*'
 
 %files -f files
