@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20030813
+Release:      20030814
 
 #   build options
 %option       with_gui    no
@@ -77,9 +77,20 @@ AutoReqProv:  no
 
 %prep
     %setup0 -q -n MPlayer-%{V_mplayer}
-    %setup1 -q -n MPlayer-%{V_mplayer} -T -D -a 5
+    %setup5 -q -n MPlayer-%{V_mplayer} -T -D -a 5
     %patch0 -p0
     %patch1 -p0
+    %{l_shtool} subst \
+        -e 's;u_int\([0-9]*\)_t;uint\1_t;g' \
+        live/groupsock/include/NetAddress.hh \
+        live/groupsock/include/GroupEId.hh \
+        live/groupsock/include/Groupsock.hh \
+        live/groupsock/include/TunnelEncaps.hh \
+        live/liveMedia/include/MediaSession.hh \
+        live/liveMedia/include/RTPSource.hh \
+        live/liveMedia/include/RTSPClient.hh \
+        live/liveMedia/include/AC3AudioRTPSink.hh \
+        live/liveMedia/include/MPEG4GenericRTPSink.hh
 
 %build
     #   translate target names into qmake system types
