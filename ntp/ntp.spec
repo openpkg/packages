@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Network
 License:      BSD-style
-Version:      4.1.1a
-Release:      20020630
+Version:      4.1.1b
+Release:      20021026
 
 #   list of sources
 Source0:      ftp://ftp.udel.edu/pub/ntp/ntp4/ntp-%{version}.tar.gz
