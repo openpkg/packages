@@ -23,8 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       with_pcre    yes
-%define       with_skey    no
+%define       with_pcre           yes
+%define       with_skey           no
+%define       with_chroot         no
 
 #   package information
 Name:         openssh
@@ -36,7 +37,7 @@ Distribution: OpenPKG [REL]
 Group:        Cryptography
 License:      BSD
 Version:      3.0.2p1
-Release:      20020206
+Release:      20020307
 
 #   list of sources
 Source0:      ftp://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -45,6 +46,7 @@ Source2:      rc.openssh
 Source3:      sshd_config
 Source4:      ssh_config
 Source5:      ssh-askpass
+Patch0:       openssh-chroot.diff
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,6 +76,9 @@ AutoReqProv:  no
 %prep
     %setup0 -q -c -a 0
     %setup1 -q -T -D -a 1
+    %if "%{with_chroot}" == "yes"
+    %patch0 -p0
+    %endif
 
 %build
     #   build faked syslog(3) library
