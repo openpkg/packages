@@ -29,7 +29,7 @@
 %start -u @l_susr@
     rcService amd enable yes || exit 0
     rcService amd active yes && exit 0
-    @l_prefix@/sbin/amd -F @l_prefix@/etc/amd/amd.conf >/dev/null 2>&1
+    @l_prefix@/sbin/amd >/dev/null 2>&1
 
 %stop -u @l_susr@
     rcService amd enable yes || exit 0
@@ -50,8 +50,6 @@
 
 %daily -u @l_susr@
     rcService amd enable yes || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n ${amd_log_numfiles} -s ${amd_log_minsize} -d \
         -z ${amd_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
