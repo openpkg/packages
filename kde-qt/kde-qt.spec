@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      3.2.3
-Release:      20040206
+Release:      20040406
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
@@ -145,7 +145,7 @@ AutoReqProv:  no
         -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
         -no-nis -no-cups -no-nas-sound -no-xinerama \
         -xrender -no-xft -no-tablet -no-xkb \
-        -disable-opengl -disable-sql \
+        -disable-opengl -enable-sql \
         -no-exceptions -thread \
         -I$QTDIR/include \
         %{l_cppflags} %{l_ldflags} \
