@@ -102,7 +102,7 @@ AutoReqProv:  no
     #   strip down and adjust installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin/languages
-     %{l_shtool} install -c -m 644 \
+    %{l_shtool} install -c -m 644 \
         blib/lib/libparrot.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/blib
