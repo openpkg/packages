@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      1.2.9
-Release:      20030808
+Release:      20030814
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/vnc-tight/tightvnc-%{version}_unixsrc.tar.bz2
@@ -66,12 +66,13 @@ AutoReqProv:  no
         -e 's;^\(JPEG_LIB =\).*;\1 %{l_ldflags} -ljpeg;' \
         -e 's;-I/usr/include;;' \
         vncviewer/Imakefile
+    rm -f Makefile */Makefile
     PATH="$PATH:`%{l_prefix}/etc/rc --query x11_bindir`"
     x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
     imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
     %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
     %{l_make} includes
-    %{l_make} CC="%{l_cc}"
+    %{l_make} all CC="%{l_cc}"
 
 %install
     rm -rf $RPM_BUILD_ROOT
