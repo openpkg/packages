@@ -82,6 +82,9 @@ AutoReqProv:  no
     referenced packages ensures that all essential packages for working
     with RDBMS are available on a particular platform.
 
+    It references the following packages:
+    sqlite*, postgresql*, pgadmin*, mysql*, mysqlcc*, perl*, perl-dbi*
+
 %prep
 
 %build
