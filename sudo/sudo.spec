@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
-Version:      1.6.7p2
-Release:      20030403
+Version:      1.6.7p3
+Release:      20030407
 
 #   package options
 %option       with_pam    no
