@@ -2,6 +2,7 @@
 2004
 ====
 
+20040401 fix "openpkg install openpkg-tool" bootstrapping command
 20040324 fix %l_check_nosource: the output went directly into the shell scripts
 20040320 upgrade to cURL 7.11.1
 20040320 bump provide for 2.0.0-2.0.0
