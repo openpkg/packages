@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      3.7.1
-Release:      20050121
+Version:      3.7.2
+Release:      20050315
 
 #   package options
 %option       with_cxx  no
