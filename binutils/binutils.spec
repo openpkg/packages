@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Utility
 License:      GPL
-Version:      2.13.2
-Release:      20021229
+Version:      2.13.2.1
+Release:      20030102
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -42,8 +42,8 @@ Patch0:       binutils.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020826, make
-PreReq:       OpenPKG, openpkg >= 20020826
+BuildPreReq:  OpenPKG, openpkg >= 20021230, make
+PreReq:       OpenPKG, openpkg >= 20021230
 AutoReq:      no
 AutoReqProv:  no
 
