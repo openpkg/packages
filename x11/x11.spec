@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20040218
+Release:      20040324
 
 #   list of sources
 Source0:      rc.x11
@@ -152,23 +152,24 @@ Provides:     X11
     done
 
     #   make sure everything was found
-    if [ ".$x11_bindir" = . ] ||\
+    if [ ".$x11_bindir" != . ] ||\
        [ ".$x11_incdir" = . ] ||\
        [ ".$x11_libdir" = . ]; then
-       echo "************************************************************"
-       echo "**  ERROR: SOME X11 INFORMATION COULD NOT BE DETERMINED!!"
-       echo "**  ERROR: SOME X11 INFORMATION COULD NOT BE DETERMINED!!"
-       echo "**"
-       echo "**  We found out:"
-       echo "**    X11 Binary  Directory: ${x11_bindir}"
-       echo "**    X11 Include Directory: ${x11_incdir}"
-       echo "**    X11 Library Directory: ${x11_libdir}"
-       echo "**"
-       echo "**  Unfortunately, some information is missing here."
-       echo "**"
-       echo "**  ERROR: SOME X11 INFORMATION COULD NOT BE DETERMINED!!"
-       echo "**  ERROR: SOME X11 INFORMATION COULD NOT BE DETERMINED!!"
-       echo "************************************************************"
+       set +x
+       ( echo "ERROR: SOME X11 INFORMATION COULD NOT BE DETERMINED!!"
+         echo "ERROR: SOME X11 INFORMATION COULD NOT BE DETERMINED!!"
+         echo ""
+         echo "We found out:"
+         echo ""
+         echo "    X11 Binary  Directory: ${x11_bindir}"
+         echo "    X11 Include Directory: ${x11_incdir}"
+         echo "    X11 Library Directory: ${x11_libdir}"
+         echo ""
+         echo "Unfortunately, some information is missing here."
+         echo ""
+         echo "ERROR: SOME X11 INFORMATION COULD NOT BE DETERMINED!!"
+         echo "ERROR: SOME X11 INFORMATION COULD NOT BE DETERMINED!!"
+       ) | %{l_rpmtool} msg -b -t error
        exit 1
     fi
 
