@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      ASF
-Version:      2.0.45
-Release:      20030401
+Version:      2.0.46
+Release:      20030529
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
