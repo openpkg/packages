@@ -34,7 +34,7 @@
 %define       V_patch7 g
 %define       V_patch8 h
 %define       V_patch9 i
-%define       V_patchL %{V_patch8}
+%define       V_patchL %{V_patch9}
 
 #   package information
 Name:         vile
@@ -47,7 +47,7 @@ Class:        EVAL
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
-Release:      20040809
+Release:      20040810
 
 #   package options
 %option       with_x11   no
