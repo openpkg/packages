@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Compiler
 License:      Freeware
-Version:      1.3
-Release:      20040505
+Version:      1.3.1
+Release:      20040507
 
 #   list of sources
 Source0:      http://students.ceid.upatras.gr/~sxanth/lwc/lwc-%{version}.tar.bz2
