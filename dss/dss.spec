@@ -23,8 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package versions
-
 #   package information
 Name:         dss
 Summary:      Darwin Streaming Server
@@ -35,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      APSL
 Version:      5.0
-Release:      20031202
+Release:      20040128
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/release/DarwinStreamingSrc%{version}.zip

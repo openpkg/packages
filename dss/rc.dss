@@ -39,7 +39,7 @@
     rcService dss active yes && exit 0
     @l_prefix@/sbin/DarwinStreamingServer
     if rcVarIsYes dss_admin; then
-        rc dss startadmin
+        @l_prefix@/sbin/streamingadminserver
     fi
 
 %stop -u @l_susr@
@@ -47,7 +47,8 @@
     rcService dss active no && exit 0
     dss_signal TERM daemon
     if rcVarIsYes dss_admin; then
-        rc dss stopadmin
+        dss_signal TERM admin
+        rm -f $dss_admin_pidfile >/dev/null 2>&1 || true
     fi
 
 %restart -u @l_susr@
@@ -56,18 +57,4 @@
     rc dss stop
     sleep 2
     rc dss start
-
-%startadmin -u @l_musr@
-    rcService dss enable yes || exit 0
-    rcService dss active yes && exit 0
-    @l_prefix@/sbin/streamingadminserver
-
-%stopadmin -u @l_musr@
-    rcService dss enable yes || exit 0
-    rcService dss active no && exit 0
-    dss_signal TERM admin
-    rm -f $dss_admin_pidfile >/dev/null 2>&1 || true
-
-#   The %daily logfile rotation logic is handled by the DSS daemon itself.
-#   Modify the error_logfile_* variables in streamingserver.xml to adjust.
 

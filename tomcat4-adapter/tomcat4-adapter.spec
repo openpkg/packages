@@ -1,5 +1,5 @@
 ##
-##  tomcat-adapter4.spec -- OpenPKG RPM Specification
+##  tomcat4-adapter.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      4.1.29
-Release:      20040124
+Release:      20040128
 
 #   list of sources
 Source0:      http://www.apache.org/dist/jakarta/tomcat-4/v%{version}/src/jakarta-tomcat-connectors-%{version}-src.tar.gz

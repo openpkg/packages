@@ -1,5 +1,5 @@
 ##
-##  shiela.spec -- OpenPKG RPM Specification
+##  snmpdx.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      0.2.8
-Release:      20040126
+Release:      20040128
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz

@@ -1,5 +1,5 @@
 ##
-##  samba.spec -- OpenPKG RPM Specification
+##  samba3.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      GPL
 Version:      3.0.1
-Release:      20031216
+Release:      20040128
 
 #   package options
 %option       with_pam  no

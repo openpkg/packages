@@ -1,5 +1,5 @@
 ##
-##  bind.spec -- OpenPKG RPM Specification
+##  smlnj.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Languages
 License:      BSD-like
 Version:      110.44
-Release:      20040124
+Release:      20040128
 
 #   package options
 %option       with_x11  no
