@@ -33,7 +33,7 @@
 %define       V_term_ansiscreen    1.42
 %define       V_term_readline_gnu  1.15
 %define       V_term_readline_perl 1.0203
-%define       V_term_progressbar   2.08
+%define       V_term_progressbar   2.09
 %define       V_term_statusbar     1.18
 %define       V_io_tty             1.02
 %define       V_io_stty            .02
@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050312
+Release:      20050314
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
