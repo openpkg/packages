@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      2.2.8a
-Release:      20040401
+Release:      20040603
 
 #   package options
 %option       with_pam  no
@@ -45,6 +45,7 @@ Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.gz
 Source1:      smb.conf
 Source2:      smb.hosts
 Source3:      rc.samba
+Patch0:       samba.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -75,6 +76,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     cd source
