@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      1.1.1
-Release:      20040923
+Version:      1.1.2
+Release:      20041104
 
 #   list of sources
 Source0:      http://www.go-mono.com/archive/%{version}/mono-%{version}.tar.gz
