@@ -17,17 +17,15 @@ Index: Include/pyport.h
 Index: Modules/_bsddb.c
 --- Modules/_bsddb.c.orig	2004-09-04 03:36:59 +0200
 +++ Modules/_bsddb.c	2005-03-05 20:23:52 +0100
-@@ -97,8 +97,8 @@
+@@ -97,7 +97,7 @@
  #error "eek! DBVER can't handle minor versions > 9"
  #endif
  
 -#define PY_BSDDB_VERSION "4.2.9"
--static char *rcs_id = "$Id: _bsddb.c,v 1.38 2004/09/04 01:36:59 greg Exp $";
 +#define PY_BSDDB_VERSION "4.3.0"
-+static char *rcs_id = "$Id: _bsddb.c,v 1.38 2004/09/04 01:36:59 greg Exp $";
+ static char *rcs_id = "$Id: _bsddb.c,v 1.38 2004/09/04 01:36:59 greg Exp $";
  
  
- #ifdef WITH_THREAD
 @@ -176,13 +176,16 @@
  static PyObject* DBInvalidArgError;     /* EINVAL */
  static PyObject* DBAccessError;         /* EACCES */
