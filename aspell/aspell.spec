@@ -26,7 +26,7 @@
 #   package version
 %define       V_aspell      0.60
 %define       V_aspell_en   6.0-0
-%define       V_aspell_de   0.50-2
+%define       V_aspell_de   20030222-1
 %define       V_aspell_perl 0.04
 
 #   package information
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20041008
+Release:      20041104
 
 #   package options
 %option       with_perl  no
@@ -48,7 +48,7 @@ Release:      20041008
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/aspell/aspell-%{V_aspell}.tar.gz
 Source1:      ftp://ftp.gnu.org/gnu/aspell/dict/en/aspell6-en-%{V_aspell_en}.tar.bz2
-Source2:      ftp://ftp.gnu.org/gnu/aspell/dict/de/aspell-de-%{V_aspell_de}.tar.bz2
+Source2:      ftp://ftp.gnu.org/gnu/aspell/dict/de/aspell6-de-%{V_aspell_de}.tar.bz2
 Source3:      http://www.cpan.org/modules/by-module/Text/Text-Aspell-%{V_aspell_perl}.tar.gz
 Patch0:       aspell.patch
 
@@ -163,9 +163,9 @@ AutoReqProv:  no
     ) || exit $?
 
     #   install GNU aspell German (DE) dictionary
-    ( cd aspell-de-%{V_aspell_de}
+    ( cd aspell6-de-%{V_aspell_de}
       export DESTDIR="$RPM_BUILD_ROOT"
-      export WORD_LIST_COMPRESS="../word-list-compress"
+      export PREZIP="../prezip-bin"
       export ASPELL="../aspell"
       export ASPELL_FLAGS="--prefix=$RPM_BUILD_ROOT%{l_prefix}"
       ASPELL_FLAGS="$ASPELL_FLAGS --dict-dir=$RPM_BUILD_ROOT%{l_prefix}/lib/aspell"
