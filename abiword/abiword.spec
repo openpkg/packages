@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.0.2
-%define       V_dist 2.0.2
+%define       V_opkg 2.1.0
+%define       V_dist 2.1.0
 
 #   package information
 Name:         abiword
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031211
+Release:      20031228
 
 #   list of sources
 Source0:      http://download.sourceforge.net/sourceforge/abiword/abiword-%{V_dist}.tar.gz
@@ -51,6 +51,7 @@ Source7:      http://download.sourceforge.net/sourceforge/abiword/abispell-en-GB
 Source8:      http://download.sourceforge.net/sourceforge/abiword/abispell-en-GB.ppc.tar.gz
 Source9:      http://download.sourceforge.net/sourceforge/abiword/abispell-en-US.i386.tar.gz
 Source10:     http://download.sourceforge.net/sourceforge/abiword/abispell-en-US.ppc.tar.gz
+Patch0:       abiword.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,6 +75,7 @@ AutoReqProv:  no
 
 %prep
     %setup0 -q -n abiword-%{V_dist}
+    %patch0 -p0
     case "%{l_platform -t}" in
         sparc*-* )
             %setup2  -q -n abiword-%{V_dist} -T -D -a 2
@@ -93,10 +95,6 @@ AutoReqProv:  no
             exit 1
             ;;
     esac
-    %{l_shtool} subst \
-        -e 's;^\( *ICONV_CONST char\);//\1;' \
-        -e 's;\( *return iconv( cd, \);\1in;' \
-        abi/src/af/util/xp/ut_iconv.cpp
     %{l_shtool} subst \
         -e 's;^\(ABIWORD_APP_NAME=\)"AbiWord";\1"abiword";' \
         -e 's;^\(ABIWORD_APP_LIBDIR=\)"AbiWord";\1"abiword";' \
@@ -145,9 +143,6 @@ AutoReqProv:  no
         abi/src/af/xap/win/xap_Win32Dlg_FontChooser.cpp \
         abi/src/wp/ap/win/ap_Win32Dialog_Background.cpp \
         abi/src/wp/ap/xp/ap_EditMethods.cpp
-    %{l_shtool} subst \
-        -e 's;\(docdir.*share/\)AbiSuite-2.0/AbiWord/help;\1abiword/help;' \
-        abiword-docs/Makefile
     %{l_shtool} subst \
         -e 's;/@PACKAGE@;;' \
         abi/src/af/ev/qnx/GNUmakefile.in \
