@@ -31,7 +31,7 @@
 %define       V_dbd_sqlite     0.25
 %define       V_dbd_mysql      2.1026
 %define       V_dbd_pg         1.21
-%define       V_dbd_oracle     1.12
+%define       V_dbd_oracle     1.13
 
 #   package information
 Name:         perl-dbi
@@ -42,8 +42,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030308
-Release:      20030308
+Version:      20030314
+Release:      20030314
 
 #   package options
 %option       with_dbd_mysql   no
