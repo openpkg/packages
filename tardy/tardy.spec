@@ -29,11 +29,11 @@ Summary:      Tar File Post-Processor
 URL:          http://www.canb.auug.org.au/~millerp/tardy.html
 Vendor:       Peter Miller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Archiver
 License:      GPL
 Version:      1.11
-Release:      20021204
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.canb.auug.org.au/~millerp/tardy-%{version}.tar.gz
