@@ -49,7 +49,7 @@
 %define       V_curl     7.10.6
 %define       V_make     3.80
 %define       V_gzip     1.3.5
-%define       V_patch    2.5.4
+%define       V_patch    2.5.9
 %define       V_tar      1.13.25
 %define       V_bash     2.05b
 
@@ -98,7 +98,7 @@ Source28:     rpmx.sh
 Source29:     rpmx.pl
 Source30:     ftp://ftp.gnu.org/gnu/make/make-%{V_make}.tar.gz
 Source31:     ftp://alpha.gnu.org/gnu/gzip/gzip-%{V_gzip}.tar
-Source32:     ftp://ftp.gnu.org/gnu/patch/patch-%{V_patch}.tar.gz
+Source32:     ftp://alpha.gnu.org/gnu/patch/patch-%{V_patch}.tar.gz
 Source33:     rc.openpkg
 Source34:     ftp://ftp.gnu.org/gnu/tar/tar-%{V_tar}.tar.gz
 Source35:     ftp://ftp.gnu.org/gnu/bash/bash-%{V_bash}.tar.gz
@@ -117,6 +117,8 @@ Source47:     pod2man.sh
 Source48:     rc.8
 Source49:     rc.pod
 Source50:     platform
+Source51:     beecrypt.patch
+Source52:     bash.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -394,6 +396,12 @@ Provides:     OpenPKG
     ) || exit $?
     ( cd make-%{V_make}
       ${l_patch} -p0 <`SOURCE make.patch`
+    ) || exit $?
+    ( cd bash-%{V_bash}
+      ${l_patch} -p0 <`SOURCE bash.patch`
+    ) || exit $?
+    ( cd beecrypt-%{V_beecrypt}
+      ${l_patch} -p0 <`SOURCE beecrypt.patch`
     ) || exit $?
 
     #   display verbosity header

@@ -2,6 +2,8 @@
 2003
 ====
 
+20030904 apply new BeeCrypt and Bash patch files
+20030904 remove obsoleted patch files from CVS
 20030904 fix cut & paste typo in openpkg.spec related to VERBOSE function
 20030904 fix logic in previous owner/group patch
 20030903 patch RPM 4.2.1 so it does again (as 4.0.2) ignore file owner/group on .src.rpm installation.

@@ -20,18 +20,17 @@
   patch-2.5.4.tar.gz ...... untouched distribution tarball of the GNU patch tool
   bash-2.05b.tar.gz ....... untouched distribution tarball of the GNU bash tool
   tar-1.13.25.tar.gz ...... untouched distribution tarball of the GNU tar tool
-  curl-7.10.2.tar.gz ...... untouched distribution tarball of the cURL tool
-  curl.patch .............. patch for cURL tool
+  curl-7.10.6.tar.gz ...... untouched distribution tarball of the cURL tool
 
-  rpm-4.0.2.tar.gz ........ distribution tarball of the RPM tool
-  rpm-4.0.2.patch.bugfix .. patch for RPM (bugfixing parts) 
-  rpm-4.0.2.patch.feature . patch for RPM (new features parts) 
-  rpm-4.0.2.patch.porting . patch for RPM (portability enhancement parts) 
-  rpm-4.0.2.patch.regen ... patch for RPM (re-generated files parts) 
-  db-3.2.9.tar.gz ......... untouched distribution tarball of the Berkeley-DB library
-  db.patch ................ patch for Berkeley-DB library
   bzip2-1.0.2.tar.gz ...... untouched distribution tarball of the BZIP2 library
   zlib-1.1.4.tar.gz ....... untouched distribution tarball of the ZLIB library
+  beecrypt-3.1.0.tar.gz ... untouched distribution tarball of the BeeCrypt
+  beecrypt.patch .......... patch for BeeCrypt
+  rpm-4.2.1.tar.gz ........ distribution tarball of the RPM tool
+  rpm.patch.bugfix ........ patch for RPM (bugfixing parts) 
+  rpm.patch.feature ....... patch for RPM (new features parts) 
+  rpm.patch.porting ....... patch for RPM (portability enhancement parts) 
+  rpm.patch.regen ......... patch for RPM (re-generated files parts) 
 
   rpmpopt ................. extensions for RPM's popt configuration
   rpmrc ................... replacements for RPM's run-commands
@@ -59,6 +58,8 @@
   aux.wrapbin.sh .......... wrapper script for generating openpkg-X.X-X.YYY-YYYY-ZZ.sh 
   aux.usrgrp.sh ........... user/group name/id determination script
   aux.prereq.sh ........... prerequisite checking script
+
+  platform ................ platform identification script
 
   openpkg.pgp ............. the OpenPGP public key of "The OpenPKG Project"
 
