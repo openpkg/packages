@@ -33,11 +33,11 @@ Summary:      Kolab Groupware Server
 URL:          http://www.kolab.org/
 Vendor:       Erfrakon
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        KDE
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031126
+Release:      20031208
 
 #   list of sources
 Source0:      http://www.erfrakon.de/projects/kolab/download/kolab-server-1.0/src/kolab-%{V_major}-%{version}.src.rpm
@@ -69,6 +69,9 @@ AutoReqProv:  no
     echo %{SOURCE0}; pwd
     rpm2cpio <%{SOURCE0} | cpio -iv kolab-%{V_major}.tar.gz
     %{l_gzip} -c -d kolab-%{V_major}.tar.gz | %{l_tar} xf -
+    awk <slapd.conf.template \
+        '// { if ($1 == "pidfile") { print $0"\nreplica-pidfile @@@kolab_prefix@@@/var/openldap/slurpd.pid" } else print }' \
+        >slapd.conf.template.NEW && mv slapd.conf.template.NEW slapd.conf.template
     %{l_shtool} subst \
         -e 's;@@@kolab_prefix@@@;@l_prefix@;g' \
         -e 's;@@@l_\([mnrs]\)usr@@@;@l_\1usr@;g' \
