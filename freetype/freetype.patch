@@ -1,18 +1,18 @@
 Index: builds/unix/freetype-config.in
---- builds/unix/freetype-config.in.orig	2003-04-24 07:45:59.000000000 +0200
-+++ builds/unix/freetype-config.in	2003-11-10 09:15:43.000000000 +0100
-@@ -79,7 +79,7 @@
+--- builds/unix/freetype-config.in.orig	2004-04-17 20:58:43.000000000 +0200
++++ builds/unix/freetype-config.in	2004-04-22 09:10:11.000000000 +0200
+@@ -105,7 +105,7 @@
  fi
  
  if test "$echo_cflags" = "yes" ; then
-- cflags="-I@includedir@/freetype2"
-+ cflags="-I@includedir@"
-  if test "@includedir@" != "/usr/include" ; then
-   echo $cflags -I@includedir@
-  else
+-  cflags="-I$includedir/freetype2"
++  cflags="-I$includedir"
+   if test "$includedir" != "/usr/include" ; then
+     echo $cflags -I$includedir
+   else
 Index: builds/unix/freetype2.in
 --- builds/unix/freetype2.in.orig	2003-06-01 23:30:03.000000000 +0200
-+++ builds/unix/freetype2.in	2003-11-10 09:15:43.000000000 +0100
++++ builds/unix/freetype2.in	2004-04-22 09:04:34.000000000 +0200
 @@ -8,4 +8,4 @@
  Version: @ft_version@
  Requires:
@@ -21,7 +21,7 @@ Index: builds/unix/freetype2.in
 +Cflags: -I${includedir}
 Index: builds/unix/install.mk
 --- builds/unix/install.mk.orig	2003-11-09 09:37:13.000000000 +0100
-+++ builds/unix/install.mk	2003-11-10 09:16:36.000000000 +0100
++++ builds/unix/install.mk	2004-04-22 09:04:34.000000000 +0200
 @@ -26,33 +26,33 @@
  install: $(PROJECT_LIBRARY)
  	$(MKINSTALLDIRS) $(DESTDIR)$(libdir)                                 \
@@ -90,8 +90,8 @@ Index: builds/unix/install.mk
  	-$(DELETE) $(DESTDIR)$(bindir)/freetype-config
  	-$(DELETE) $(DESTDIR)$(datadir)/aclocal/freetype2.m4
 Index: include/freetype/freetype.h
---- include/freetype/freetype.h.orig	2003-11-09 09:38:13.000000000 +0100
-+++ include/freetype/freetype.h	2003-11-10 09:15:43.000000000 +0100
+--- include/freetype/freetype.h.orig	2004-04-13 23:08:17.000000000 +0200
++++ include/freetype/freetype.h	2004-04-22 09:04:34.000000000 +0200
 @@ -16,15 +16,6 @@
  /***************************************************************************/
  
@@ -108,24 +108,3 @@ Index: include/freetype/freetype.h
  #ifndef __FREETYPE_H__
  #define __FREETYPE_H__
  
-------------------------------------------------------------------------------
-
-Check for the "eexec" keyword in Type1 fonts.
-This fixes a potential hang when viewing certain PDF documents.
-See http://bugzilla.gnome.org/show_bug.cgi?id=129400 for details.
-
-Index: src/type1/t1load.c
---- src/type1/t1load.c	2003/12/12 15:38:39	1.88
-+++ src/type1/t1load.c	2003/12/22 11:35:36	1.89
-@@ -1527,6 +1527,11 @@
-         parser->root.cursor = cur2;
-       }
- 
-+      /* look for `eexec' */
-+      else if ( *cur == 'e' && cur + 5 < limit &&
-+                ft_strncmp( (char*)cur, "eexec", 5 ) == 0 )
-+        break;
-+
-       /* look for `closefile' which ends the eexec section */
-       else if ( *cur == 'c' && cur + 9 < limit &&
-                 ft_strncmp( (char*)cur, "closefile", 9 ) == 0 )
