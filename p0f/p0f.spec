@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      LGPL
-Version:      2.0.3
-Release:      20040207
+Version:      2.0.4
+Release:      20040711
 
 #   list of sources
 Source0:      http://lcamtuf.coredump.cx/p0f.tgz
