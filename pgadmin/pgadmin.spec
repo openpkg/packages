@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      Artistic
-Version:      1.0.0
-Release:      20031004
+Version:      1.0.1
+Release:      20031018
 
 #   list of sources
 Source0:      ftp://ftp.de.postgresql.org/mirror/postgresql/pgadmin3/release/src/pgadmin3-%{version}.tar.gz
