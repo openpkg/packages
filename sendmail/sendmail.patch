@@ -1,5 +1,5 @@
---- sendmail-8.12.0/sendmail/conf.c.orig	Tue Oct 16 11:24:13 2001
-+++ sendmail-8.12.0/sendmail/conf.c	Wed Oct 17 18:49:33 2001
+--- sendmail/conf.c.orig	Tue Oct 16 11:24:13 2001
++++ sendmail/conf.c	Wed Oct 17 18:49:33 2001
 @@ -470,6 +470,12 @@
  		ndbm_map_lookup, ndbm_map_store);
  #endif /* NDBM */
@@ -23,8 +23,8 @@
  #if NETINET
  	"NETINET",
  #endif /* NETINET */
---- sendmail-8.12.0/sendmail/map.c.orig	Tue Oct 16 11:22:26 2001
-+++ sendmail-8.12.0/sendmail/map.c	Thu Oct 18 09:34:53 2001
+--- sendmail/map.c.orig	Tue Oct 16 11:22:26 2001
++++ sendmail/map.c	Thu Oct 18 09:34:53 2001
 @@ -1822,12 +1822,443 @@
  }
  
