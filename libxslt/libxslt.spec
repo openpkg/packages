@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        SGML
 License:      LGPL
-Version:      1.1.10
-Release:      20040831
+Version:      1.1.11
+Release:      20040930
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
