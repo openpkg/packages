@@ -120,7 +120,7 @@ Conflicts:    mysql4
         *-solaris* ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
     esac
 
-    # only use system default path
+    #   only use system default path
     unset LD_LIBRARY_PATH || true
 
     #   configure source tree
