@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      4.0b6
-Release:      20040729
+Release:      20050215
 
 #   package options
 %option       with_fsl  yes
@@ -65,49 +65,51 @@ AutoReqProv:  no
 
 %track
     prog petidomo = {
-        comment   = "rse: 4.0b3 is broken"
         version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/tool/petidomo/
         regex     = petidomo-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -c
+    %setup -q
     %setup -q -T -D -a 1
 
 %build
-    #   build petidomo
-    ( cd petidomo-%{version}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-      LIBS="%{l_fsl_libs}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --sysconfdir=%{l_prefix}/etc/petidomo
-      %{l_make} %{l_mflags}
-    ) || exit $?
+    #   build program
+    %{l_shtool} subst \
+        -e 's;\./petidomo --masterconf=.*/petidomo\.conf;%{l_prefix}/bin/petidomo --masterconf=%{l_prefix}/etc/petidomo/petidomo.conf;g' \
+        petidomo-kickout
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+    LIBS="%{l_fsl_libs}" \
+    LEX="flex-old" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/petidomo
+    %{l_make} %{l_mflags}
 
 %install
+    #   install program
     rm -rf $RPM_BUILD_ROOT
-    ( cd petidomo-%{version}
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ) || exit $?
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/petidomo
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/petidomo
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/petidomo \
         $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo
+
+    #   install additional files
     %{l_shtool} install -c -m 644 \
         /dev/null $RPM_BUILD_ROOT%{l_prefix}/var/petidomo/petidomo.log
-    ( cd etc.petidomo
-      l_hostname=`%{l_shtool} echo -e '%h%d'`
-      %{l_shtool} install -c -m - \
-          -e "s;@l_hostname@;${l_hostname};g" %{l_value -s -a} \
-          * $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo/
-    ) || exit $?
+    l_hostname=`%{l_shtool} echo -e '%h%d'`
+    %{l_shtool} install -c -m - \
+        -e "s;@l_hostname@;${l_hostname};g" %{l_value -s -a} \
+        etc.petidomo/* $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo/
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -122,6 +124,7 @@ AutoReqProv:  no
         %{SOURCE fsl.petidomo} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
