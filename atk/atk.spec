@@ -38,15 +38,16 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      %{V_atk}
-Release:      20030612
+Release:      20031116
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/atk-%{V_atk}.tar.gz
+Patch0:       atk.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, X11, glib2 >= %{V_glib_major}
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib2 >= %{V_glib_major}, make
 PreReq:       OpenPKG, openpkg >= 20020206, X11, glib2 >= %{V_glib_major}
 AutoReq:      no
 AutoReqProv:  no
@@ -59,6 +60,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n atk-%{version}
+    %patch -p0
     %{l_shtool} subst \
         -e 's;/atk-1\.0;/atk;g' \
         -e 's;libatk-1\.0\.la;libatk.la;g' \
@@ -90,7 +92,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
