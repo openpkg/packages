@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Networtk
 License:      GPL
 Version:      0.32
-Release:      20030111
+Release:      20030114
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/network/tftp/tftp-hpa-%{version}.tar.gz
@@ -70,7 +70,9 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/tftp
-    %{l_make} %{l_mflags} install INSTALLROOT=$RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install \
+        INSTALL="%{l_shtool} install -c" \
+        INSTALLROOT=$RPM_BUILD_ROOT
     %{l_shtool} install -c -m 644 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_nusr@;%{l_nusr};g' \
