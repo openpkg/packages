@@ -28,11 +28,6 @@
 %define       V_tls          0.8.12-2.0.0.1-0.9.6h
 %define       V_pflogsumm    1.0.7
 
-#   package options
-%option       with_tls       no
-%option       with_sasl      no
-%option       with_mysql     no
-
 #   package information
 Name:         postfix
 Summary:      Mail Transfer Agent (MTA)
@@ -43,7 +38,12 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030102
+Release:      20030103
+
+#   package options
+%option       with_tls       no
+%option       with_sasl      no
+%option       with_mysql     no
 
 #   list of sources
 Source0:      ftp://ftp.porcupine.org/mirrors/postfix-release/official/postfix-%{V_postfix}.tar.gz
@@ -56,8 +56,8 @@ Source5:      rc.postfix
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, fsl
-PreReq:       OpenPKG, openpkg >= 20021230, perl, fsl, procmail, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20030103, perl, fsl
+PreReq:       OpenPKG, openpkg >= 20030103, perl, fsl, procmail, perl-time
 BuildPreReq:  db, pcre
 %if "%{with_tls}" == "yes"
 BuildPreReq:  openssl
@@ -87,8 +87,6 @@ Conflicts:    sendmail, ssmtp, exim
     o Optional STARTTLS support (see package options below)
     o Optional SASL2 authentication support (see package options below)
     o Optional MySQL support (see package options below)
-
-    %options -p10
 
 %prep
     #   unpack distribution files

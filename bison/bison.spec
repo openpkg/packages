@@ -23,9 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_beta        yes
-
 #   package versions
 %define       V_release        1.35
 %define       V_beta           1.875
@@ -40,7 +37,10 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_release}
-Release:      20030101
+Release:      20030103
+
+#   package options
+%option       with_beta  yes
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_release}.tar.gz
@@ -50,8 +50,8 @@ Patch0:       bison.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, make, m4
-PreReq:       OpenPKG, openpkg >= 20021230, m4
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, m4
+PreReq:       OpenPKG, openpkg >= 20030103, m4
 AutoReq:      no
 AutoReqProv:  no
 

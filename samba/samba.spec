@@ -23,9 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_pam  no
-
 #   package information
 Name:         samba
 Summary:      SMB/CIFS Server
@@ -36,7 +33,10 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.7a
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_pam  no
 
 #   list of sources
 Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.bz2
@@ -47,8 +47,8 @@ Source3:      rc.samba
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, openssl
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103, openssl
+PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM

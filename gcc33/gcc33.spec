@@ -29,12 +29,6 @@
 %define       V_snap_comp    20021230
 %define       V_snap_dash    2002-12-30
 
-#   package options
-%option       with_cxx       yes
-%option       with_optimize  yes
-%option       with_binutils  yes
-%option       with_threads   yes
-
 #   package information
 Name:         gcc33
 Summary:      GNU Compiler Collection (3.3)
@@ -45,7 +39,13 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_major}s%{V_snap_comp}
-Release:      20021231
+Release:      20030103
+
+#   package options
+%option       with_cxx       yes
+%option       with_optimize  yes
+%option       with_binutils  yes
+%option       with_threads   yes
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_snap_dash}/gcc-%{V_snap_comp}.tar.bz2
@@ -53,8 +53,8 @@ Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_snap_dash}/gcc-%{V_snap_co
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, make
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make
+PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.13
 PreReq:       binutils >= 2.13
@@ -65,8 +65,6 @@ AutoReqProv:  no
 %description
     The GNU Compiler Collection (GCC) provides a standard conforming and
     highly portable ISO C and ISO C++ compiler.
-
-    %options -p13
 
 %prep
     %setup -q -n gcc-%{V_snap_comp}

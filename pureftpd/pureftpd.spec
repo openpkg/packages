@@ -23,9 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_pam  no
-
 #   package information
 Name:         pureftpd
 Summary:      Alternative FTP Server
@@ -36,7 +33,10 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.1.0
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_pam  no
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/pureftpd/pure-ftpd-%{version}.tar.gz
@@ -45,8 +45,8 @@ Source1:      rc.pureftpd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, make
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make
+PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM

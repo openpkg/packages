@@ -24,8 +24,20 @@
 ##
 
 #   package version
-%define       V_major          3.23
-%define       V_minor          54a
+%define       V_major   3.23
+%define       V_minor   54a
+
+#   package information
+Name:         mysql
+Summary:      Fast Relational Database Management System
+URL:          http://www.mysql.com/
+Vendor:       MySQL AB
+Packager:     The OpenPKG Project
+Distribution: OpenPKG [BASE]
+Group:        Database
+License:      GPL
+Version:      %{V_major}.%{V_minor}
+Release:      20030103
 
 #   package options
 %option       with_berkeleydb  yes
@@ -48,18 +60,6 @@
 %define       mysqld     mysqld-max
 %endif
 
-#   package information
-Name:         mysql
-Summary:      Fast Relational Database Management System
-URL:          http://www.mysql.com/
-Vendor:       MySQL AB
-Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
-Group:        Database
-License:      GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20021231
-
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{version}.tar.gz
 Source1:      my.cnf
@@ -70,8 +70,8 @@ Patch0:       mysql.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
+PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
 
@@ -82,8 +82,6 @@ AutoReqProv:  no
     and ease of use. MySQL was originally developed because of the need for
     a SQL server that could handle very big databases with magnitude higher
     speed than what any database vendor could offer.
-
-    %options -p15
 
 %prep
     %setup -q

@@ -23,9 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_xft    no
-
 #   package information
 Name:         qt
 Summary:      The Qt Toolkit
@@ -36,7 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.1.1
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_xft    no
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.gz
@@ -44,8 +44,8 @@ Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20021230, X11
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20030103, X11
 AutoReq:      no
 AutoReqProv:  no
 

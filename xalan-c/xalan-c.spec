@@ -24,11 +24,8 @@
 ##
 
 #   package version
-%define       V_opkg             1.4
-%define       V_dist             1_4
-
-#   package options
-%option       with_threads       no
+%define       V_opkg    1.4
+%define       V_dist    1_4
 
 #   package information
 Name:         xalan-c
@@ -40,7 +37,10 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030102
+Release:      20030103
+
+#   package options
+%option       with_threads  no
 
 #   list of sources
 Source0:      http://xml.apache.org/dist/xalan-c/Xalan-C_%{V_dist}-src.tar.gz
@@ -49,8 +49,8 @@ Patch0:       xalan-c.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, autoconf, gcc, make, xerces-c >= 2.1.0
-PreReq:       OpenPKG, openpkg, xerces-c >= 2.1.0
+BuildPreReq:  OpenPKG, openpkg >= 20030103, autoconf, gcc, make, xerces-c >= 2.1.0
+PreReq:       OpenPKG, openpkg >= 20030103, xerces-c >= 2.1.0
 AutoReq:      no
 AutoReqProv:  no
 

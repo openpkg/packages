@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_perl   %{l_test -p perl}
-%option       with_x11    %{l_test -p x11}
-
 #   package version
 %define       V_major 5.5.3
 %define       V_minor 1
@@ -46,7 +42,11 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_perl   %{l_test -p perl}
+%option       with_x11    %{l_test -p x11}
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.tar.gz
@@ -54,8 +54,8 @@ Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, make, gcc, tiff, jpeg, bzip2, zlib, png, freetype
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, tiff, jpeg, bzip2, zlib, png, freetype
+PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl
 PreReq:       perl

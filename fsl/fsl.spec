@@ -23,9 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_fsl_debug   no
-
 #   package information
 Name:         fsl
 Summary:      Fake/Flexible Syslog Library
@@ -36,7 +33,10 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      MIT-style
 Version:      1.0.6
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_fsl_debug   no
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/fsl/fsl-%{version}.tar.gz
@@ -45,8 +45,8 @@ Source1:      fsl.default
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
+PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
 

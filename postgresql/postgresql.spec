@@ -27,12 +27,6 @@
 %define       V_postgresql  7.3.1
 %define       V_libpqxx     4.0
 
-#   package options
-%option       with_openssl  no
-%option       with_odbc     no
-%option       with_perl     no
-%option       with_tcl      no
-
 #   package information
 Name:         postgresql
 Summary:      PostgreSQL Database
@@ -43,7 +37,13 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_openssl  no
+%option       with_odbc     no
+%option       with_perl     no
+%option       with_tcl      no
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql}/postgresql-%{V_postgresql}.tar.gz
@@ -54,8 +54,8 @@ Source3:      pg_migrate
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, make, gcc, readline, flex, bison, zlib
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, readline, flex, bison, zlib
+PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_openssl}" == "yes"
 BuildPreReq:  openssl
 %endif
@@ -79,8 +79,6 @@ AutoReqProv:  no
     almost all SQL constructs, including subselects, transactions,
     and user-defined types and functions. It is the most advanced
     open-source database available anywhere.
-
-    %options -p12
 
 %prep
     %setup0 -q

@@ -28,9 +28,6 @@
 %define       V_vs  61
 %define       V_pl  270
 
-#   package options
-%option       with_x11  no
-
 #   package information
 Name:         vim
 Summary:      The Vi (Improved) Text Editor
@@ -42,6 +39,9 @@ Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
 Release:      20030103
+
+#   package options
+%option       with_x11  no
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src1.tar.gz
@@ -60,8 +60,8 @@ Patch2:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.101-200.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103
+PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, gtk
 PreReq:       X11, gtk

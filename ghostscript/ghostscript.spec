@@ -31,9 +31,6 @@
 %define       V_png        1.2.5
 %define       V_zlib       1.1.4
 
-#   package options
-%option       with_x11     %{l_test -p x11}
-
 #   package information
 Name:         ghostscript
 Summary:      Ghostscript, Postscript and PDF Rendering Engine
@@ -44,7 +41,10 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_x11     %{l_test -p x11}
 
 #   list of sources
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/gs%{V_mini}/ghostscript-%{V_real}.tar.bz2
@@ -57,8 +57,8 @@ Source5:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/fonts/ghostscript-
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
+PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11

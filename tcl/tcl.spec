@@ -28,9 +28,6 @@
 %define       V_minor  4
 %define       V_level  1
 
-#   package options
-%option       with_x11 %{l_test -p x11}
-
 #   package information
 Name:         tcl
 Summary:      Tool Command Language (TCL)
@@ -41,7 +38,10 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_x11 %{l_test -p x11}
 
 #   list of sources
 Source0:      ftp://ftp.scriptics.com/pub/tcl/tcl%{V_major}_%{V_minor}/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
@@ -50,8 +50,8 @@ Source1:      ftp://ftp.scriptics.com/pub/tcl/tcl%{V_major}_%{V_minor}/tk%{V_maj
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103
+PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11

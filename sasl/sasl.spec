@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_fsl    no
-%option       with_pam    no
-
 #   package information
 Name:         sasl
 Summary:      Simple Authentication and Security Layer
@@ -37,7 +33,11 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.10
-Release:      20021231
+Release:      20030103
+
+#   package options
+%option       with_fsl    no
+%option       with_pam    no
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-sasl-%{version}.tar.gz
@@ -47,8 +47,8 @@ Source2:      fsl.sasl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, db >= 4.1.24, openssl, gcc
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103, db >= 4.1.24, openssl, gcc
+PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

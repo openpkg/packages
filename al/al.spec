@@ -23,9 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_ex  no
-
 #   package information
 Name:         al
 Summary:      Assembly Line Library
@@ -36,7 +33,10 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.1
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_ex  no
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/al/al-%{version}.tar.gz
@@ -44,8 +44,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/al/al-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103
+PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_ex}" == "yes"
 BuildPreReq:  ex
 PreReq:       ex

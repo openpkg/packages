@@ -23,9 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_beta        yes
-
 #   package versions
 %define       V_release        2.5.4a
 %define       V_release_maj    2.5.4
@@ -41,7 +38,10 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      BSD
 Version:      %{V_release}
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_beta  yes
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/non-gnu/flex/flex-%{V_release}.tar.gz
@@ -50,8 +50,8 @@ Source1:      ftp://ftp.uncg.edu/people/wlestes/flex-%{V_beta}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, bison, make
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103, bison, make
+PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,11 +33,6 @@
 %define       V_dbd_pg         1.20
 %define       V_dbd_oracle     1.12
 
-#   package options
-%option       with_dbd_mysql   no
-%option       with_dbd_pg      no
-%option       with_dbd_oracle  no
-
 #   package information
 Name:         perl-dbi
 Summary:      Perl Modules for use with DBI API
@@ -49,6 +44,11 @@ Group:        Language
 License:      GPL/Artistic
 Version:      20030103
 Release:      20030103
+
+#   package options
+%option       with_dbd_mysql   no
+%option       with_dbd_pg      no
+%option       with_dbd_oracle  no
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBI/DBI-%{V_dbi}.tar.gz
@@ -63,8 +63,8 @@ Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl >= 5.8.0, perl-net
-PreReq:       OpenPKG, openpkg >= 20021230, perl >= 5.8.0, perl-net
+BuildPreReq:  OpenPKG, openpkg >= 20030103, perl >= 5.8.0, perl-net
+PreReq:       OpenPKG, openpkg >= 20030103, perl >= 5.8.0, perl-net
 %if "%{with_dbd_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -86,8 +86,6 @@ AutoReqProv:  no
     - DBD::mysql (%{V_dbd_mysql}) [%{with_dbd_mysql}]
     - DBD::Pg (%{V_dbd_pg}) [%{with_dbd_pg}]
     - DBD::Oracle (%{V_dbd_oracle}) [%{with_dbd_oracle}]
-
-    %options -p15
 
 %prep
     %setup0 -q -c

@@ -23,12 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_tls      no
-%option       with_sasl     no
-%option       with_milter   no
-%option       with_ldap     no
-
 #   package information
 Name:         sendmail
 Summary:      Mail Transfer Agent
@@ -39,7 +33,13 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      8.12.7
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_tls      no
+%option       with_sasl     no
+%option       with_milter   no
+%option       with_ldap     no
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{version}.tar.gz
@@ -51,8 +51,8 @@ Source4:      rc.sendmail
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, m4, fsl, tar, gcc, make, db >= 4.1.25
-PreReq:       OpenPKG, openpkg >= 20021230, m4, fsl, make, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030103, m4, fsl, tar, gcc, make, db >= 4.1.25
+PreReq:       OpenPKG, openpkg >= 20030103, m4, fsl, make, perl
 %if "%{with_tls}" == "yes"
 BuildPreReq:  openssl
 %endif
@@ -72,8 +72,6 @@ Conflicts:    ssmtp, exim, postfix
     contains features specific to the OpenPKG distribution including
     fsl(3) logging rather than syslog(3) and optional STARTTLS,
     SMTPAUTH, Milter and LDAP support.
-
-    %options -p11
 
 %prep
     #   unpack standard tarballs

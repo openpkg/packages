@@ -23,9 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_pam  no
-
 #   package information
 Name:         qpopper
 Summary:      POP3 Daemon
@@ -36,7 +33,10 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      4.0.4
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_pam  no
 
 #   list of sources
 Source0:      ftp://ftp.qualcomm.com/eudora/servers/unix/popper/qpopper%{version}.tar.gz
@@ -47,8 +47,8 @@ Patch0:       qpopper.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, MTA, openssl, fsl
-PreReq:       OpenPKG, openpkg >= 20021230, MTA, openssl, fsl
+BuildPreReq:  OpenPKG, openpkg >= 20030103, MTA, openssl, fsl
+PreReq:       OpenPKG, openpkg >= 20030103, MTA, openssl, fsl
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM

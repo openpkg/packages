@@ -23,9 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_pam    no
-
 #   package information
 Name:         sudo
 Summary:      Flexible Switch User Command
@@ -36,7 +33,10 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      BSD
 Version:      1.6.6
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_pam    no
 
 #   list of sources
 Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz
@@ -44,8 +44,8 @@ Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, MTA
-PreReq:       OpenPKG, openpkg >= 20021230, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030103, MTA
+PreReq:       OpenPKG, openpkg >= 20030103, MTA
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM

@@ -27,16 +27,6 @@
 %define       V_opkg             2.1.0
 %define       V_dist             2_1_0
 
-#   package options
-%option       with_pth           no
-%option       with_threads       no
-
-#   package option dependencies
-%if "%{with_pth}" == "yes"
-%undefine     with_threads
-%define       with_threads       yes
-%endif
-
 #   package information
 Name:         xerces-c
 Summary:      Validating XML parser
@@ -47,7 +37,17 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_pth           no
+%option       with_threads       no
+
+#   package option dependencies
+%if "%{with_pth}" == "yes"
+%undefine     with_threads
+%define       with_threads       yes
+%endif
 
 #   list of sources
 Source0:      http://xml.apache.org/dist/xerces-c/stable/xerces-c-src%{V_dist}.tar.gz
@@ -57,8 +57,8 @@ Patch1:       xerces-c-pth.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc, make, autoconf, libtool
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, autoconf, libtool
+PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_pth}" == "yes"
 BuildPreReq:  pth
 PreReq:       pth
@@ -68,8 +68,6 @@ AutoReqProv:  no
 
 %description
     Xerces-C++ is a validating XML parser written in a portable subset of C++.
-
-    %options -p12
 
 %prep
     %setup -q -n xerces-c-src%{V_dist}

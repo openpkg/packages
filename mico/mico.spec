@@ -23,12 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_ssl      no
-%option       with_qt       no
-%option       with_gtk      no
-%option       with_tcl      no
-
 #   package information
 Name:         mico
 Summary:      CORBA Toolkit
@@ -39,7 +33,13 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      2.3.7
-Release:      20030102
+Release:      20030103
+
+#   package options
+%option       with_ssl      no
+%option       with_qt       no
+%option       with_gtk      no
+%option       with_tcl      no
 
 #   list of sources
 Source0:      http://www.mico.org/mico-%{version}.tar.gz
@@ -48,8 +48,8 @@ Patch0:       mico.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc
+PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,8 +64,6 @@ AutoReqProv:  no
     - Only make use of widely available, free, non-proprietary tools
     - Only implement what is required for a CORBA compliant implementation
     - Provide a clear design even for implementation internals
-
-    %options -p8
 
 %prep
     %setup -q -n mico

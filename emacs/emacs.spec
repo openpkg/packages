@@ -23,17 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package options
-%option       with_x11       no
-%option       with_jpeg      no
-%option       with_png       no
-
-#   package option dependencies
-%if "%{with_jpeg}" == "yes" || "%{with_png}" == "yes"
-%undefine     with_x11
-%define       with_x11       yes
-%endif
-
 #   package information
 Name:         emacs
 Summary:      The GNU EMACS Text Editor
@@ -44,7 +33,18 @@ Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
 Version:      21.2
-Release:      20021230
+Release:      20030103
+
+#   package options
+%option       with_x11       %{l_test -p x11}
+%option       with_jpeg      no
+%option       with_png       no
+
+#   package option dependencies
+%if "%{with_jpeg}" == "yes" || "%{with_png}" == "yes"
+%undefine     with_x11
+%define       with_x11       yes
+%endif
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.gz
@@ -52,8 +52,8 @@ Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, make, texinfo
-PreReq:       OpenPKG, openpkg >= 20021230
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, texinfo
+PreReq:       OpenPKG, openpkg >= 20030103
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -69,8 +69,6 @@ AutoReqProv:  no
 
 %description
     The popular GNU EMACS text editor.
-
-    %options -p10
 
 %prep
     %setup -q
