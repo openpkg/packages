@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Converter
 License:      GPL
-Version:      0.13
-Release:      20031201
+Version:      0.13.1
+Release:      20031218
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
