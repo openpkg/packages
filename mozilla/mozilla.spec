@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
+%define       V_mozilla 1.3
+%define       V_libart  1.2.1
+
 #   package information
 Name:         mozilla
 Summary:      Graphical Internet Communication Frontend
@@ -32,16 +36,16 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
-Version:      1.2.1
-Release:      20030103
+Version:      1.3
+Release:      20030316
 
 #   package options
 %option       with_mailnews   no
 %option       with_composer   no
 
 #   list of sources
-Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
-Source1:      http://people.freebsd.org/~marcus/libart_lgpl-%{version}.tar.bz2
+Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{V_mozilla}/src/mozilla-source-%{V_mozilla}.tar.bz2
+Source1:      http://people.freebsd.org/~marcus/libart_lgpl-%{V_libart}.tar.bz2
 Source2:      mozilla.sh
 Source3:      mozilla.pod
 Patch0:       mozilla.patch
@@ -86,17 +90,27 @@ AutoReqProv:  no
     rm -rf build/package
 
 %build
+    #   determine X11 paths
+    x11_libdir=`%{l_prefix}/etc/rc --query x11_libdir`
+    x11_incdir=`%{l_prefix}/etc/rc --query x11_incdir`
+
+    #   determine build flags
+    CC="%{l_cc}"
+    CXX="%{l_cxx}"
+    CFLAGS="%{l_cflags} %{l_cppflags} -I${x11_incdir}"
+    CXXFLAGS="%{l_cxxflags} -Wno-deprecated %{l_cppflags}"
+    CPPFLAGS="%{l_cppflags} -I${x11_incdir}"
+    LDFLAGS="-L`pwd`/dist/bin -L`pwd`/dist/lib -L`pwd`/dist/lib/components"
+    LDFLAGS="$LDFLAGS %{l_ldflags} -L${x11_libdir}"
+    GLIB_CONFIG="%{l_prefix}/bin/glib-config"
+    GTK_CONFIG="%{l_prefix}/bin/gtk-config"
+    LIBIDL_CONFIG="%{l_prefix}/bin/libIDL-config"
+    MOZ_INTERNAL_LIBART_LGPL=1
+    export CC CXX CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
+    export GLIB_CONFIG GTK_CONFIG LIBIDL_CONFIG
+    export MOZ_INTERNAL_LIBART_LGPL
+
     #   configure source
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags} %{l_cppflags}" \
-    CXXFLAGS="%{l_cxxflags} -Wno-deprecated %{l_cppflags}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    GLIB_CONFIG="%{l_prefix}/bin/glib-config" \
-    GTK_CONFIG="%{l_prefix}/bin/gtk-config" \
-    LIBIDL_CONFIG="%{l_prefix}/bin/libIDL-config" \
-    MOZ_INTERNAL_LIBART_LGPL=1 \
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib/mozilla \
@@ -104,8 +118,10 @@ AutoReqProv:  no
         --with-x \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
-        --enable-toolkit-gtk \
         --enable-default-toolkit=gtk \
+        --enable-toolkit-gtk \
+        --disable-toolkit-qt \
+        --disable-toolkit-xlib \
         --with-gtk-prefix=%{l_prefix} \
         --with-glib-prefix=%{l_prefix} \
         --with-libIDL-prefix=%{l_prefix} \
@@ -145,7 +161,8 @@ AutoReqProv:  no
         --disable-cpp-rtti \
         --disable-optimize \
         --disable-xterm-updates \
-        --with-pthreads
+        --with-pthreads \
+        --disable-elf-dynstr-gc
 
     #   build program
     %{l_make} %{l_mflags}
