@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Converter
 License:      MIT-style
 Version:      0.41
-Release:      20030722
+Release:      20030725
 
 #   package options
 %option       with_fsl  yes
@@ -113,6 +113,11 @@ AutoReqProv:  no
     rm -rf  $RPM_BUILD_ROOT%{l_prefix}/etc/dhcp-agent/dhcp-server
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/dhcp-agent/dhcp-server
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/sbin/dhcp-server
+
+    #   remove fsl dependency from libtool files
+    %{l_shtool} subst \
+        -e 's;-lfsl *;;' \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
 
     #   post-adjust installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/dhclient-server
