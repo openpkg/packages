@@ -35,11 +35,11 @@ Summary:      File and Directory Integrity Checker
 URL:          http://www.tripwire.org/
 Vendor:       Tripwire, Inc
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20030126
+Release:      20030127
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tripwire/tripwire-%{V_vendor}.tar.gz
@@ -80,14 +80,14 @@ AutoReqProv:  no
             -e 's;stlport_gcc;stdc++;' \
             $f
     done
-    for f in src/*.pl; do
+    for f in *.pl; do
         %{l_shtool} subst \
             -e '1s;/usr/bin/perl;%{l_prefix}/bin/perl;' \
             $f
     done
     %{l_shtool} subst \
         -e 's;!(IS_SOLARIS && IS_IX86);0;' \
-        src/smtpmailmessage.cpp
+        tripwire/smtpmailmessage.cpp
     %{l_make} %{l_mflags -O} release \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
