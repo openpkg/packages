@@ -93,7 +93,11 @@ Provides:     POP
         --with-pam=qpopper \
 %endif
         --enable-home-dir-mail=.mail/inbox \
+%if "%{with_fsl}" == "yes"
+        --with-log-facility=LOG_USER \
+%else
         --with-log-facility=LOG_MAIL \
+%endif
         --enable-nonauth-file=%{l_prefix}/etc/qpopper/users.deny \
         --with-openssl=%{l_prefix} \
         --disable-nls
