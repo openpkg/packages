@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030202
+Release:      20030206
 
 #   package options (additionally used Apache modules; can be enabled without thinking)
 %option       with_mod_ssl            no
@@ -493,6 +493,7 @@ AutoReqProv:  no
 %if "%{with_mod_php_curl}" == "yes"
           --with-curl=%{l_prefix} \
 %endif
+          --disable-cli \
           --without-pear \
           --disable-shared \
           --enable-inline-optimization \
