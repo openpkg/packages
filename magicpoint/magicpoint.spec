@@ -27,7 +27,7 @@
 Name:         magicpoint
 Summary:      Slideset Presentation Tool
 URL:          http://www.mew.org/mgp/
-Vendor:       ??
+Vendor:       WIDE Project
 Packager:     rse@openpkg.org
 Distribution: OpenPKG [DEV]
 Group:        Graphics
