@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040518
+Release:      20040605
 
 #   package options
 %option       with_bdb       yes
@@ -191,12 +191,16 @@ AutoReqProv:  no
     #   make sure the database directory exists
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/mysql
 
+    #   directory for temporary tables
+    %{l_shtool} mkdir -f -p -m 700 $RPM_BUILD_ROOT%{l_prefix}/var/mysql/tmp
+
     #   determine the package files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/mysql/my.cnf' \
         '%config %{l_prefix}/etc/mysql/my.pwd' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql/tmp'
 
 %files -f files
 
