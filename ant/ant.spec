@@ -29,7 +29,7 @@
 #   package information
 Name:         ant
 Summary:      A Java based build tool
-URL:          http://jakarta.apache.org/ant/
+URL:          http://ant.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Development
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20041027
+Release:      20050404
 
 #   list of sources
 Source0:      http://www.apache.org/dist/ant/binaries/apache-ant-%{V_real}-bin.tar.bz2
