@@ -42,3 +42,18 @@ Index: Kwiki-Search-0.12/lib/Kwiki/Search.pm
  <input type="text" name="search_term" size="8" value="Search" onfocus="this.value=''" />
  <input type="hidden" name="action" value="search" />
  </form>
+Index: Kwiki-Diff-0.01/lib/Kwiki/Diff.pm
+--- Kwiki-Diff-0.01/lib/Kwiki/Diff.pm.orig	2004-08-25 18:01:20 +0200
++++ Kwiki-Diff-0.01/lib/Kwiki/Diff.pm	2005-01-11 21:21:16 +0100
+@@ -166,6 +166,11 @@
+ <img src="icons/gnome/image/diff.png" alt="Differences" />
+ <!-- END diff_button_icon.html -->
+ 
++__icons/crystal/template/diff_button_icon.html__
++<!-- BEGIN diff_button_icon.html -->
++<img src="icons/crystal/image/revisions.png" alt="Differences" />
++<!-- END diff_button_icon.html -->
++
+ __template/tt2/diff_controls.html__
+ <!-- BEGIN diff_controls.html -->
+ <a href="[% script_name %]?action=revisions&page_id=[% page_id %]&revision_id=[% revision_id %]" accesskey="r" title="Revision [% revision_id %]">
