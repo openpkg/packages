@@ -47,7 +47,7 @@
 %define       V_soap_lite_smartproxy 0.11
 %define       V_soap_payload         1.02
 %define       V_net_google           0.62
-%define       V_www_mechanize        1.04
+%define       V_www_mechanize        1.06
 %define       V_www_mechanize_cached 1.32
 %define       V_www_mechanize_formfi 0.05
 %define       V_www_mechanize_shell  0.36
@@ -74,7 +74,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041205
+Release:      20041209
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
