@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      ASF
 Version:      2.0.46
-Release:      20030703
+Release:      20030704
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
@@ -76,6 +76,7 @@ Conflicts:    apache
         --enable-layout=GNU \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/apache2 \
+        --libexecdir=%{l_prefix}/libexec/apache2 \
         --with-expat=%{l_prefix} \
         --with-mpm=prefork \
         --disable-shared
@@ -94,6 +95,7 @@ Conflicts:    apache
         %{SOURCE rc.apache2} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/envvars*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
