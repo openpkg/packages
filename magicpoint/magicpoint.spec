@@ -29,7 +29,7 @@ URL:          http://www.mew.org/mgp/
 Vendor:       ??
 Packager:     rse@openpkg.org
 Distribution: OpenPKG [DEV]
-Group:        Office
+Group:        Graphics
 License:      GPL
 Version:      1.09a
 Release:      %{l_branch}.0
