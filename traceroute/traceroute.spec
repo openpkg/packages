@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      BSD
 Version:      1.4a12
-Release:      20020206
+Release:      20030717
 
 #   list of sources
 Source0:      ftp://ftp.ee.lbl.gov/traceroute-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.ee.lbl.gov/traceroute-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,7 +75,7 @@ AutoReqProv:  no
         traceroute.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4711,root,%{l_mgrp}) %{l_prefix}/sbin/traceroute'
+        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/traceroute'
 
 %files -f files
 

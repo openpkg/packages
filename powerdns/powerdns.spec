@@ -173,7 +173,7 @@ Conflicts:    bind, bind8
         '%not %dir %{l_prefix}/etc/fsl' \
         '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/powerdns' \
         '%config %{l_prefix}/etc/fsl/fsl.powerdns' \
-        '%config %attr(0600,root,%{l_mgrp}) %{l_prefix}/etc/powerdns/*'
+        '%config %attr(0600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/powerdns/*'
 
 %files -f files
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      1.6.2.3
-Release:      20030709
+Release:      20030717
 
 #   list of sources
 Source0:      ossp-jitterbug-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      config.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103, MTA, apache, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717, MTA, apache, gzip
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -103,7 +103,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/jitterbug/*' \
-        '%attr(04755,root,%{l_mgrp}) %{l_prefix}/bin/jitterbug-*'
+        '%attr(04755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/jitterbug-*'
 
 %files -f files
 

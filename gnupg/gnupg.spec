@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Cryptography
 License:      GPL
 Version:      1.2.2
-Release:      20030707
+Release:      20030717
 
 #   package options
 %option       with_idea  no
@@ -45,8 +45,8 @@ Source1:      ftp://ftp.gnupg.dk/pub/contrib-dk/idea.c.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030717, make
+PreReq:       OpenPKG, openpkg >= 20030717
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -88,7 +88,7 @@ Provides:     OPENPGP
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/gpg'
+        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/gpg'
 
 %files -f files
 

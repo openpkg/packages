@@ -178,7 +178,7 @@ Conflicts:    sendmail, postfix, ssmtp
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.exim' \
-         '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/exim'
+         '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/exim'
 
 %files -f files
 

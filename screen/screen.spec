@@ -83,7 +83,7 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/screen' \
+        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/screen' \
         '%config %{l_prefix}/etc/screen/screenrc'
 
 %files -f files
