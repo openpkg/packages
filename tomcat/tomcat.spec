@@ -37,6 +37,7 @@ Release:      20011222
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version}/bin/jakarta-tomcat-%{version}.tar.gz
 Source1:      rc.tomcat
+Source2:      tomcat.patch
 
 #   build information
 Prefix:       %{l_prefix}
