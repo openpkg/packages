@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.1rc11
-Release:      20030219
+Release:      20030227
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{version}.tar.gz
@@ -74,6 +74,8 @@ AutoReqProv:  no
       echo 'VARDB        = %{l_prefix}/var/dhcpd'
       echo 'LIBDIR       = %{l_prefix}/lib'
       echo 'INCDIR       = %{l_prefix}/include/dhcpd'
+      echo 'INSTALL      = %{l_shtool} install -c'
+      echo 'MANINSTALL   = %{l_shtool} install -c'
     ) >>site.conf
     ./configure
     %{l_shtool} subst \
