@@ -27,3 +27,13 @@
  
  ! popup drawing/editing menu via wheel rotation.
  ! if Control is pressed, zoom in/zoom out via wheel rotation.
+--- Fig-color.ad.orig	2000-07-25 21:18:44.000000000 +0200
++++ Fig-color.ad	2003-04-28 14:16:43.000000000 +0200
+@@ -133,3 +133,7 @@
+ 
+ Fig*toggle*bottomShadowPixel:		gray80
+ Fig*toggle*topShadowPixel:		gray50
++
++! use a reasonable grid color (default is red)
++Fig.grid_color: gray60
++
