@@ -2,8 +2,8 @@
 2004
 ====
 
-20040217 added -t|--tar option to *.sh scripts for convinient extracting embedded tarball
-20040217 provide <prefix>/bin/rpm2cpio for convinience reasons
+20040217 added -t|--tar option to *.sh scripts for convenient extracting embedded tarball
+20040217 provide <prefix>/bin/rpm2cpio for convenience reasons
 20040216 change filesystem layout for final OpenPKG 2.0 namespace clean layout
 20040216 config.{guess,sub} scripts are no longer installed
 20040216 fixed --tag processing in bootstrapping situation

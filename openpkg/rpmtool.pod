@@ -133,7 +133,7 @@ positions for RPM.
 =item B<Syntactical Set Pattern>
 
 RPM supports simple wildcard patterns like C</path/*> or C</path/[a-z]>,
-etc. Sometimes it is convienient, to also have (in addition to character
+etc. Sometimes it is convenient, to also have (in addition to character
 sets) string sets like C</path/{foo,bar,quux}>. rpmtool(1) provides this
 by syntactically (without checking the filesystem) expanding those
 string sets.

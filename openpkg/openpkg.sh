@@ -70,7 +70,7 @@ if [ ! -f "$OPENPKG_PREFIX/bin/openpkg" ]; then
     exit 1
 fi
 
-#   allow convient all-in-one specification of OpenPKG Tool Chain locations
+#   allow convenient all-in-one specification of OpenPKG Tool Chain locations
 if [ ".$opt_tool" != . ]; then
     OPENPKG_TOOLS="$opt_tools"
 fi
