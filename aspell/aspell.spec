@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20041219
+Release:      20050125
 
 #   package options
 %option       with_perl  no
@@ -204,7 +204,12 @@ AutoReqProv:  no
     >perl-openpkg-files
 %endif
 
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
+    #   strip down installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 
