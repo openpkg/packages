@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      2.2.11
+Version:      2.2.12
 Release:      20050215
 
 #   package options
