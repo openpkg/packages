@@ -9,7 +9,7 @@
     bind_log_minsize="512K"
     bind_log_complevel="9"
 
-%start -p 200 -u root
+%start -p 100 -u root
     if opServiceEnabled bind; then
         @l_prefix@/sbin/ndc start
     fi
