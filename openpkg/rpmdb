@@ -317,9 +317,9 @@ db_operate () {
     #   (we have no package available, but removing and reimporting
     #   the OpenPKG OpenPGP key is a harmless thing and always possible)
     verbose 2 "performing read/write operation on RPM database"
-    rpm -q gpg-pubkey-63c4cb9f-3c591eda >/dev/null && \
+    rpm -q gpg-pubkey-63c4cb9f-3c591eda >/dev/null 2>&1 && \
         rpm -e gpg-pubkey-63c4cb9f-3c591eda --allmatches || true
-    rpm -q gpg-pubkey-63c4cb9f-3c591eda >/dev/null || \
+    rpm -q gpg-pubkey-63c4cb9f-3c591eda >/dev/null 2>&1 || \
         rpm --import $prefix/etc/openpkg/openpkg.pgp || true
     rpm -qa >/dev/null 2>&1
 }

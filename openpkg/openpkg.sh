@@ -239,15 +239,6 @@ if [ ".$cmd_path" = . ]; then
     exit 1
 fi
 
-#   execute command and save return code
-eval "$cmd_shell $cmd_path \${1+\"\$@\"}"
-rc=$?
-
-#   execution result check and graceful termination
-if [ $rc -ne 0 ]; then
-    echo "openpkg:ERROR: Command \"$cmd\" failed (return code was $rc)" 1>&2
-fi
-
-#   exit and pass cmd return code to caller
-exit $rc
+#   execute command
+eval "exec $cmd_shell $cmd_path \${1+\"\$@\"}"
 
