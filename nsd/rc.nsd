@@ -26,7 +26,7 @@
         @l_prefix@/sbin/nsdc reload
     fi
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     opServiceEnabled nsd || exit 0
 
     #   rotate logfile

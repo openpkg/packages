@@ -100,7 +100,8 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         -e 's;@l_susr@;%{l_susr};g' \
-        -e 's;@l_sgrp@;%{l_sgrp};g' \
+        -e 's;@l_rusr@;%{l_rusr};g' \
+        -e 's;@l_rgrp@;%{l_rgrp};g' \
         %{SOURCE rc.monit} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     %{l_shtool} mkdir -f -p -m 700 \
@@ -125,7 +126,7 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/fsl/fsl.%{name}' \
         '%config %attr(0600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/monit/*' \
         '%dir    %attr(0700,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/monit' \
-        '%dir    %attr(0700,%{l_susr},%{l_mgrp}) %{l_prefix}/var/monit'
+        '%dir    %attr(0770,%{l_musr},%{l_rgrp}) %{l_prefix}/var/monit'
 
 %files -f files
 

@@ -36,7 +36,7 @@
         kill -HUP `cat @l_prefix@/var/monit/monit.pid`
     fi
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     opServiceEnabled monit || exit 0
 
     #   rotate logfile
