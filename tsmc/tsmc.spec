@@ -33,7 +33,7 @@ Distribution: OpenPKG [PRIV]
 Group:        Converter
 License:      Commercial
 Version:      4.2.2.1
-Release:      20020808
+Release:      20020923
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/maintenance/client/v4r2/Linux86/v4221/IP22508_1.tar
@@ -89,12 +89,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/tsmc
 
     #   install execution wrapper
-    l_binsh="/bin/sh"
-    case "%{l_target}" in
-        *-freebsd* ) l_binsh="/compat/linux/bin/sh" ;;
-    esac
     %{l_shtool} install -c -m 755 \
-        -e "s;@l_binsh@;${l_binsh};g" \
         -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE dsmexec} $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/
 

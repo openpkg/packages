@@ -1,4 +1,4 @@
-#!@l_binsh@
+#!/bin/sh
 ##
 ##  TSM Run-Time Executable Wrapper Script
 ##
