@@ -33,15 +33,14 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.7
-Release:      20030117
+Release:      20030123
 
 #   package options
 %option       with_ssl      no
 %option       with_qt       no
 
 #   list of sources
-Source0:      http://www.mico.org/mico-%{version}.tar.gz
-Source1:      qtmico.cc
+Source0:      ftp://ftp.objectsecurity.com/pub/mico-gup-021211.tar.gz
 Source2:      rc.mico
 Patch0:       mico.patch
 
@@ -102,7 +101,6 @@ AutoReqProv:  no
 %endif
         --disable-mini-stl \
         --disable-shared
-    cp -f %{SOURCE qtmico.cc} auxdir/
     %{l_make} %{l_mflags}
 
 %install
