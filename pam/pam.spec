@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Meta
 License:      PD
-Version:      20011228
-Release:      20020206
+Version:      20020311
+Release:      20020311
 
 #   list of sources
 Source0:      pamtool
@@ -46,7 +46,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20020206
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
-Provides:     X11
+Provides:     PAM
 
 %description
     This is the information resource package for PAM.
