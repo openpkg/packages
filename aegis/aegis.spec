@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Text
 License:      GPL
-Version:      4.3
-Release:      20020417
+Version:      4.4
+Release:      20020513
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
