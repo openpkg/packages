@@ -86,6 +86,17 @@ AutoReqProv:  no
         LOCAL_RULES_DIR="%{l_prefix}/etc/spamassassin"
     %{l_prefix}/bin/perl-openpkg epilog
 
+    #   install default configuration
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/spamassassin
+    %{l_shtool} install -c -m 644 \
+        rules/* \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/spamassassin/
+    %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE local.cf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/spamassassin/
+
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -95,14 +106,6 @@ AutoReqProv:  no
         -e 's;@l_sgrp@;%{l_sgrp};g' \
         %{SOURCE rc.spamassassin} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-
-    #   install default configuration
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/spamassassin
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE local.cf} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/spamassassin/
 
     #   create directory for PID file
     %{l_shtool} mkdir -f -p -m 755 \
