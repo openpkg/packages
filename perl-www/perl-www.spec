@@ -46,7 +46,7 @@
 %define       V_cgi_gurumeditation   0.05
 %define       V_cgi_builder          1.26
 %define       V_cgi_builder_session  1.24
-%define       V_cgi_builder_htmltmpl 1.1
+%define       V_cgi_builder_htmltmpl 1.2
 %define       V_cgi_builder_tt2      0.03
 %define       V_fcgi                 0.67
 %define       V_rpc_xml              0.57
@@ -81,7 +81,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050303
+Release:      20050307
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
