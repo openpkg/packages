@@ -1,6 +1,6 @@
 #!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
-##  rc.nagios -- Run-Commands for nagios
+##  rc.nagios -- Run-Commands for Nagios
 ##
 
 %config
@@ -9,8 +9,7 @@
 
 %start -p 200
     opServiceEnabled nagios || exit 0
-        @l_prefix@/sbin/nagios -d @l_prefix@/etc/nagios/$nagios_cfg \
-           >/dev/null 2>&1
+    @l_prefix@/sbin/nagios -d @l_prefix@/etc/nagios/$nagios_cfg >/dev/null 2>&1
 
 %stop -p 200
     opServiceEnabled nagios || exit 0
@@ -24,9 +23,7 @@
         kill -TERM `cat @l_prefix@/var/nagios/nagios.lock`
         sleep 2
     fi
-    @l_prefix@/bin/nagios \
-        -d @l_prefix@/etc/nagios/$nagios_cfg \
-        >/dev/null 2>&1
+    @l_prefix@/bin/nagios -d @l_prefix@/etc/nagios/$nagios_cfg >/dev/null 2>&1
 
 %reload -u @l_susr@
     opServiceEnabled nagios || exit 0
