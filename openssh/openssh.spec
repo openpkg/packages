@@ -270,11 +270,19 @@ AutoReqProv:  no
     fi
 %endif
 
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} openssh status 2>/dev/null`
+    [ ".$openssh_active" = .yes ] && %{l_rc} openssh restart
+    exit 0
+
 %preun
-    #   remove PAM configuration entry
+    #   before erase, stop service, remove PAM configuraten entry and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} openssh stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/openssh/openssh.log* >/dev/null 2>&1 || true
 %if "%{with_pam}" == "yes"
-    if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=openssh
-    fi
+    $RPM_INSTALL_PREFIX/sbin/pamtool --remove --smart --name=openssh
 %endif
+    exit 0
 
