@@ -80,6 +80,7 @@ AutoReqProv:  no
     LIBS="$LIBS `%{l_prefix}/bin/pkg-config --libs-only-l --libs-only-other qt`" \
     ./configure \
         --prefix=%{l_prefix} \
+        --disable-threading \
         --disable-shared \
         --enable-static \
         --with-x \
