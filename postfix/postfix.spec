@@ -25,7 +25,7 @@
 #   FIXME: rse: with_spf/with_srs/with_whoson options broken after upgrade to Postfix 2.2
 
 #   package versions
-%define       V_postfix      2.2.1
+%define       V_postfix      2.2.2
 %define       V_spf          2.2.0-5
 %define       V_srs          2.1.4-1
 %define       V_pflogsumm    1.1.0
