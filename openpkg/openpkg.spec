@@ -543,7 +543,7 @@ Provides:     OpenPKG
       ACLOCAL=true
       AUTOCONF=true
       AUTOMAKE=true
-      AUTOHEADER=trued
+      AUTOHEADER=true
       MAKEINFO=true
       AMTAR=true
       export ACLOCAL AUTOMAKE AUTOHEADER MAKEINFO AMTAR
