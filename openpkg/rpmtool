@@ -319,7 +319,7 @@ case $tool in
         tool="$1"
         if [ ".$opt_m" = .yes ]; then
             isgmake=no
-            if [ ".`$tool -v 2>/dev/null | grep 'GNU Make'`" != . ]; then
+            if [ ".`$tool -v -f /dev/null 2>/dev/null | grep 'GNU Make'`" != . ]; then
                 isgmake=yes
             fi
             mflags=''
