@@ -48,7 +48,7 @@
     @l_prefix@/sbin/pflogsumm -d yesterday -h 10 -u 10 -i \
         --iso_date_time --problems_first --smtpd_stats --verbose_msg_detail \
         ${postfix_sum_flags} \
-        ${logfiles} >@l_prefix@/var/postfix/log/postfix.sum
+        ${logfiles} >@l_prefix@/var/postfix/log/postfix.sum 2>/dev/null
 
     #   rotate logfile
     shtool rotate -f \
