@@ -24,14 +24,17 @@
 
 %start -u @l_rusr@
     rcService amavisd enable yes || exit 0
+    rcService amavisd active yes && exit 0
     @l_prefix@/sbin/amavisd -c $amavisd_config
 
 %stop -u @l_rusr@
     rcService amavisd enable yes || exit 0
+    rcService amavisd active no && exit 0
     @l_prefix@/sbin/amavisd -c $amavisd_config stop
 
 %restart -u @l_rusr@
     rcService amavisd enable yes || exit 0
+    rcService amavisd active no && exit 0
     @l_prefix@/sbin/amavisd -c $amavisd_config stop
     @l_prefix@/sbin/amavisd -c $amavisd_config
 

@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20030829
+Release:      20030918
 
 #   package options
 %option       with_milter no
@@ -50,8 +50,8 @@ Source1:      rc.amavisd
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718, perl
-PreReq:       perl-net, perl-util, perl-mail, perl-time
+PreReq:       OpenPKG, openpkg >= 20030718, spamassassin
+PreReq:       perl, perl-net, perl-util, perl-mail, perl-time
 PreReq:       perl-sys, perl-comp, perl-conv
 %if "%{with_milter}" == "yes"
 BuildPreReq:  sendmail, sendmail::with_milter = yes
@@ -145,4 +145,25 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%pre
+    #   before upgrade, save status and stop service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} amavisd status 2>/dev/null | tee %{l_tmpfile}`
+    %{l_rc} amavisd stop 2>/dev/null
+    exit 0
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restore status
+        eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
+        [ ".$amavisd_active" = .yes ] && %{l_rc} amavisd start
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} amavisd stop 2>/dev/null
+    exit 0
 
