@@ -43,10 +43,10 @@ Patch0:       gift-openft.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gift, pkgconfig, db, zlib
-PreReq:       gift, pkgconfig, db, zlib
+BuildPreReq:  gift, db, zlib
+PreReq:       gift, db, zlib
 AutoReq:      no
 AutoReqProv:  no
 

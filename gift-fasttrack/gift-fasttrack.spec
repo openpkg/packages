@@ -42,10 +42,10 @@ Source0:      http://download.berlios.de/gift-fasttrack/giFT-FastTrack-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gift, pkgconfig
-PreReq:       gift, pkgconfig
+BuildPreReq:  gift
+PreReq:       gift
 AutoReq:      no
 AutoReqProv:  no
 
