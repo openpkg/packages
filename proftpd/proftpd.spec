@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.9rc1
-Release:      20030729
+Release:      20030806
 
 #   package options
 %option       with_ifsession  no
