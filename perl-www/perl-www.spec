@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_libwww_perl       5.66
+%define       V_libwww_perl       5.67
 %define       V_uri               1.22
 %define       V_cgi               2.89
 %define       V_cgi_application   2.6
@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021221
-Release:      20021221
+Version:      20030102
+Release:      20030102
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -60,8 +60,8 @@ Source8:      http://www.cpan.org/modules/by-module/CGI/CGI-Session-%{V_cgi_sess
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-crypto, perl-mail, perl-xml, perl-net
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-crypto, perl-mail, perl-xml, perl-net
+BuildPreReq:  OpenPKG, openpkg >= 20021230, perl >= 5.8.0, perl-crypto, perl-mail, perl-xml, perl-net
+PreReq:       OpenPKG, openpkg >= 20021230, perl >= 5.8.0, perl-crypto, perl-mail, perl-xml, perl-net
 AutoReq:      no
 AutoReqProv:  no
 
