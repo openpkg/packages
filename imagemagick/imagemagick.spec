@@ -67,6 +67,7 @@ AutoReqProv:  no
         --without-magick-plus-plus \
         --enable-lzw \
         --without-perl \
+        --without-threads \
         --without-x
     %{l_make} %{l_mflags -O}
 
