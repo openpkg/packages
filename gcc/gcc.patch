@@ -19,3 +19,12 @@
 +
  # Compile crtbeginS.o and crtendS.o with pic.
  CRTSTUFF_T_CFLAGS_S = -fPIC
+--- gcc/config/i386/sol2.h.dist Thu Feb 27 15:00:54 2003
++++ gcc/config/i386/sol2.h      Thu Feb 27 14:20:50 2003
+@@ -160,3 +160,5 @@
+ 
+ /* The Solaris assembler does not support .quad.  Do not use it.  */
+ #undef ASM_QUAD
++#undef DEFAULT_PCC_STRUCT_RETURN
++#define DEFAULT_PCC_STRUCT_RETURN 1
+

@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      3.2.2
-Release:      20030208
+Release:      20030227
 
 #   package options
 %option       with_cxx       yes
