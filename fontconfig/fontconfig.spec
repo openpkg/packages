@@ -33,10 +33,10 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      2.2.1
-Release:      20030820
+Release:      20030924
 
 #   list of sources
-Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
+Source0:      http://pdx.freedesktop.org/software/fontconfig/releases/fontconfig-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
