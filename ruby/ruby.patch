@@ -17,7 +17,7 @@ Index: configure
  	esix*|uxpds*) 	: ${LDSHARED="ld -G"}
  			rb_cv_dlopen=yes ;;
 -	osf*) 		: ${LDSHARED="ld -shared -expect_unresolved \"*\""}
-+	osf*) 		: ${LDSHARED="ld -shared -expect_unresolved -oldstyle_liblookup \"*\""}
++	osf*) 		: ${LDSHARED="ld -shared -expect_unresolved \"*\" -oldstyle_liblookup"}
  			rb_cv_dlopen=yes ;;
  	bsdi3*) 	case "$CC" in
  			*shlicc*)	: ${LDSHARED="$CC -r"}
