@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20040324
+Release:      20040327
 
 #   package options
 %option       with_cxx       yes
@@ -75,7 +75,7 @@ Provides:     gcc = %{version}-%{release}
     prog gcc34 = {
         version   = %{V_full}-%{V_snap}
         url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
-        regex     = (\d+\.\d+-\d{8})
+        regex     = (%{V_full}-\d{8})
         url       = ftp://gcc.gnu.org/pub/gcc/snapshots/__NEWVER__/
         regex     = gcc-(\d+\.\d+-\d{8})\.tar\.bz2
     }
