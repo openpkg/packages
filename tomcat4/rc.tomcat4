@@ -9,14 +9,14 @@
 
 %start -p 200 -u @l_rusr@
     if opServiceEnabled tomcat4; then
-        JAVA_HOME="$j2se_home"; export JAVA_HOME
+        JAVA_HOME="$java_home"; export JAVA_HOME
         CATALINA_HOME="$tomcat4_home"; export CATALINA_HOME
         $CATALINA_HOME/bin/startup.sh
     fi
 
 %restart -p 200 -u @l_rusr@
     if opServiceEnabled tomcat4; then
-        JAVA_HOME="$j2se_home"; export JAVA_HOME
+        JAVA_HOME="$java_home"; export JAVA_HOME
         CATALINA_HOME="$tomcat4_home"; export CATALINA_HOME
         $CATALINA_HOME/bin/shutdown.sh
         $CATALINA_HOME/bin/startup.sh
@@ -24,7 +24,7 @@
 
 %stop -p 200 -u @l_rusr@
     if opServiceEnabled tomcat4; then
-        JAVA_HOME="$j2se_home"; export JAVA_HOME
+        JAVA_HOME="$java_home"; export JAVA_HOME
         CATALINA_HOME="$tomcat4_home"; export CATALINA_HOME
         $CATALINA_HOME/bin/shutdown.sh
     fi
