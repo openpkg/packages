@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      1.0.5
+Version:      1.0.6
 Release:      20040212
 
 #   list of sources
