@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Web
 License:      MPL
 Version:      1.0.2
-Release:      20050324
+Release:      20050330
 
 #   package options
-%option       with_optimize   yes
+%option       with_optimize  yes
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/thunderbird/releases/%{version}/source/thunderbird-%{version}-source.tar.bz2
@@ -57,9 +57,15 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Firefox is a speedy, full-featured Web browser based on the Mozilla
-    codebase. It uses the Mozilla Gecko engine for rendering the Mozilla
-    Web content and XUL for presenting the GUI.
+    Setting a new standard for email software, Thunderbird is Mozilla
+    organizations' next generation standalone email and newsgroup
+    client. Lightweight, fast, and extensible, it can be used as a
+    companion to the Mozilla Firefox browser or simply by itself.
+
+    Furthermore, Thunderbird makes emailing safer, faster, and easier
+    than ever before with the industry's best implementations of
+    features such as intelligent spam filters, built-in RSS reader,
+    quick search, and much more.
 
 %track
     prog thunderbird = {
