@@ -35,7 +35,7 @@
         kill -HUP `cat @l_prefix@/var/arpd/arpd.pid`
     fi
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     opServiceEnabled arpd || exit 0
 
     #   rotate logfile

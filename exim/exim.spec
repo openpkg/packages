@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.20
-Release:      20030515
+Release:      20030624
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/exim-%{version}.tar.bz2
@@ -149,6 +149,7 @@ Conflicts:    sendmail, postfix, ssmtp
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/sbin/newaliases
 
     %{l_shtool} install -c -m 755 \
+        -e 's;@l_susr@;%{l_susr};g' \
         -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE rc.exim} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
