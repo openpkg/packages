@@ -23,6 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: default configuration is a little bit fat
+#   FIXME: rse: still not run-time tested
+#   FIXME: rse: either remove lib/freeradius/* modules are build as DSOs
+
 #   package version
 %define       V_real 1.0.0-pre3
 %define       V_here 1.0.0pre3
@@ -34,7 +38,7 @@ URL:          http://www.freeradius.org/
 Vendor:       The FreeRADIUS Server Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_here}
@@ -70,26 +74,27 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n freeradius-%{V_real}
-    %patch
+    %patch -p0
     %{l_shtool} subst \
         -e 's;\(LIBS *=.*  *-lldap\)";\1 -llber -lssl -lcrypto";' \
         src/modules/rlm_ldap/configure
 
 %build
+    #   configure package
     CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --localstatedir=${l_prefix}/var \
-        --sysconfdir=${l_prefix}/etc \
+        --libdir=%{l_prefix}/lib/freeradius \
+        --localstatedir=%{l_prefix}/var/freeradius \
+        --datadir=%{l_prefix}/share/freeradius \
+        --sysconfdir=%{l_prefix}/etc \
         --disable-shared \
         --enable-static \
-        --with-logdir=%{l_prefix}/var/freeradius/log \
-        --with-radacctdir=%{l_prefix}/var/freeradius/radacct \
+        --with-logdir=%{l_prefix}/var/freeradius \
+        --with-radacctdir=%{l_prefix}/var/freeradius \
         --with-raddbdir=%{l_prefix}/etc/freeradius \
         --without-threads \
         --with-openssl-includes=%{l_prefix}/include/openssl \
@@ -105,15 +110,38 @@ AutoReqProv:  no
         --without-rlm_sql \
         --without-rlm_sql_postgresql \
         --without-rlm_dbm \
-        --enable-strict-dependencies
-    #   --disable-ltdl-install
+        --enable-strict-dependencies \
+        --disable-ltdl-install
+
+    #   build package
     %{l_make} %{l_mflags}
 
 %install
+    #   install package
     rm -rf $RPM_BUILD_ROOT
-    R="$RPM_BUILD_ROOT" %{l_make} %{l_mflags} install
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/freeradius
+    %{l_make} %{l_mflags} install \
+        R=$RPM_BUILD_ROOT
+
+    #   strip down installation
+    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/freeradius/certs
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/etc/freeradius/*.sample
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/freeradius/doc
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/sbin/rc.radiusd
+
+    #   adjust default configuration
+    %{l_shtool} subst \
+        -e 's;^#user = nobody;user = %{l_rusr};' \
+        -e 's;^#group = nobody;group = %{l_rgrp};' \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/freeradius/radiusd.conf
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/freeradius/*' \
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/freeradius'
 
 %files -f files
 

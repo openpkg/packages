@@ -67,3 +67,36 @@ Index: src/modules/rlm_sql/drivers/Makefile.in
 +		[ -d $$mod ] || exit 0; (cd $$mod && $(MAKE) $(MFLAGS) $$what) || exit 1;\
  	done
  
+Index: Make.inc.in
+--- Make.inc.in.orig	2004-01-23 18:08:43 +0100
++++ Make.inc.in	2004-07-23 22:29:36 +0200
+@@ -14,7 +14,7 @@
+ sbindir		= @sbindir@
+ mandir		= @mandir@
+ datadir		= @datadir@
+-dictdir		= $(datadir)/freeradius
++dictdir		= $(datadir)
+ logdir		= @logdir@
+ raddbdir	= @raddbdir@
+ radacctdir	= @radacctdir@
+@@ -45,7 +45,7 @@
+ 
+ LOGDIR		= ${logdir}
+ RADDBDIR	= ${raddbdir}
+-RUNDIR		= ${localstatedir}/run/radiusd
++RUNDIR		= ${localstatedir}
+ SBINDIR		= ${sbindir}
+ RADIR		= ${radacctdir}
+ 
+Index: raddb/radiusd.conf.in
+--- raddb/radiusd.conf.in.orig	2004-05-13 22:10:19 +0200
++++ raddb/radiusd.conf.in	2004-07-23 22:35:48 +0200
+@@ -31,7 +31,7 @@
+ 
+ #  Location of config and logfiles.
+ confdir = ${raddbdir}
+-run_dir = ${localstatedir}/run/radiusd
++run_dir = ${localstatedir}
+ 
+ #
+ #  The logging messages for the server are appended to the
