@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      0.62.4
-Release:      20041125
+Release:      20041210
 
 #   package options
 %option       with_odbc    no
@@ -68,7 +68,7 @@ AutoReqProv:  no
     prog freetds = {
         version   = %{version}
         url       = ftp://ftp.metalab.unc.edu/pub/Linux/ALPHA/freetds/stable/
-        regex     = freetds-(__VER__)\.tar\.gz
+        regex     = freetds-(\d+\.\d+(\.\d+))\.tar\.gz
     }
 
 %prep
