@@ -33,13 +33,13 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Games
 License:      GPL
-Version:      0.83.1
-Release:      20040613
+Version:      0.84.1
+Release:      20040718
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
-Source1:      http://www.mame.net/zips/hsdat7.zip
-Source2:      http://fandemame.emu-france.com/files/history076b.zip
+Source1:      http://www.mameworld.net/highscore/uhsdat084.zip
+Source2:      http://www.arcade-history.com/download/history0_84b.zip
 Source3:      http://cheat.retrogames.com/cheat.zip
 Source4:      http://www.mame.net/roms/gridlee.zip
 Source5:      http://www.mame.net/roms/polyplay.zip
@@ -70,8 +70,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_prefix}/bin/unzip -x %{SOURCE hsdat7.zip}
-    %{l_prefix}/bin/unzip -x %{SOURCE history076b.zip}
+    %{l_prefix}/bin/unzip -x %{SOURCE uhsdat084.zip}
+    %{l_prefix}/bin/unzip -x %{SOURCE history0_84b.zip}
     %{l_prefix}/bin/unzip -x %{SOURCE cheat.zip}
 
 %build
