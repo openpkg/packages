@@ -164,13 +164,11 @@ Index: conf/mount/mount_linux.c
 Index: include/am_defs.h
 --- include/am_defs.h.orig	2005-02-04 23:22:22 +0100
 +++ include/am_defs.h	2005-02-04 23:22:23 +0100
-@@ -908,6 +908,9 @@
+@@ -908,6 +908,7 @@
   * Actions to take if <rpcsvc/nis.h> exists.
   */
  #ifdef HAVE_RPCSVC_NIS_H
-+#ifdef GROUP_OBJ
 +#undef GROUP_OBJ
-+#endif /* GROUP_OBJ */
  # include <rpcsvc/nis.h>
  #endif /* HAVE_RPCSVC_NIS_H */
  
