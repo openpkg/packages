@@ -46,6 +46,8 @@ Kwiki::Cache
 #Kwiki::PageTemplate
 #Kwiki::Comments
 #Kwiki::Infobox
+#Kwiki::Backlinks
+#Kwiki::FetchRSS
 
 #   Additional Text Block Formatters
 #   (Kwiki::MindMap requires Kwiki::ConfigBlocks and GraphViz)
