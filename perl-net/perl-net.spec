@@ -57,7 +57,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041018
+Release:      20041022
 
 #   package options
 %option       with_curl   no
@@ -230,7 +230,7 @@ AutoReqProv:  no
     }
     prog perl-net:Net-Packet = {
         version   = %{V_net_packet}
-        url       = http://www.cpan.org/authors/id/M/MA/MANU/
+        url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-Packet-(__VER__)\.tar\.gz
     }
     prog perl-net:Net-XMPP = {

@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041020
+Release:      20041022
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
@@ -151,45 +151,45 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/DBIx/
         regex     = DBIx-ContextualFetch-(__VER__)\.tar\.gz
     }
-    prog perl-dbi:Ima-DBI = {
+    prog perl-dbix:Ima-DBI = {
         version   = %{V_ima_dbi}
         url       = http://www.cpan.org/modules/by-authors/id/T/TM/TMTM/
         regex     = Ima-DBI-(__VER__)\.tar\.gz
     }
-    prog perl-dbi:Class-DBI = {
+    prog perl-dbix:Class-DBI = {
         version   = %{V_class_dbi}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-DBI-(__VER__)\.tar\.gz
     }
-    prog perl-dbi:Class-DBI-Plugin = {
+    prog perl-dbix:Class-DBI-Plugin = {
         version   = %{V_class_dbi_plugin}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-DBI-Plugin-(__VER__)\.tar\.gz
     }
-    prog perl-dbi:Class-DBI-Plugin-Type = {
+    prog perl-dbix:Class-DBI-Plugin-Type = {
         version   = %{V_class_dbi_plugin_type}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-DBI-Plugin-Type-(__VER__)\.tar\.gz
     }
-    prog perl-dbi:Class-DBI-Plugin-AbstractCount = {
+    prog perl-dbix:Class-DBI-Plugin-AbstractCount = {
         version   = %{V_class_dbi_plugin_abstractcount}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-DBI-Plugin-AbstractCount-(__VER__)\.tar\.gz
     }
-    prog perl-dbi:Class-DBI-Plugin-RetrieveAll = {
+    prog perl-dbix:Class-DBI-Plugin-RetrieveAll = {
         version   = %{V_class_dbi_plugin_retrieveall}
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-DBI-Plugin-RetrieveAll-(__VER__)\.tar\.gz
     }
-    prog perl-dbi:Class-DBI-AsForm = {
+    prog perl-dbix:Class-DBI-AsForm = {
         version   = %{V_class_dbi_asform}
         url       = http://www.cpan.org/modules/by-module/Class/
-        regex     = Class-AsForm-(__VER__)\.tar\.gz
+        regex     = Class-DBI-AsForm-(__VER__)\.tar\.gz
     }
-    prog perl-dbi:Class-DBI-View = {
+    prog perl-dbix:Class-DBI-View = {
         version   = %{V_class_dbi_view}
         url       = http://www.cpan.org/modules/by-module/Class/
-        regex     = Class-View-(__VER__)\.tar\.gz
+        regex     = Class-DBI-View-(__VER__)\.tar\.gz
     }
 
 %prep

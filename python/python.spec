@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.3.4
-Release:      20040615
+Release:      20041022
 
 #   list of sources
 Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tgz
@@ -64,7 +64,7 @@ AutoReqProv:  no
         url       = ftp://ftp.python.org/pub/python/
         regex     = (\d+\.\d+(\.\d+)*)
         url       = ftp://ftp.python.org/pub/python/__NEWVER__/
-        regex     = Python-(\d+\.\d+(\.\d+)*)\.tgz
+        regex     = Python-(__VER__)\.tgz
     }
 
 %prep
