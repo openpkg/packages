@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040508
+Release:      20040623
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
@@ -83,7 +83,7 @@ AutoReqProv:  no
     - Term::ReadLine::Gnu (%{V_term_readline_gnu})
     - Term::ReadLine::Perl (%{V_term_readline_perl})
     - IO::Tty (%{V_io_tty})
-    - IO::Pty (%{V_io_tty})
+    - IO:Pty
     - IO::Stty (%{V_io_stty})
 
 %track
