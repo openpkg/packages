@@ -26,14 +26,14 @@
 #   package information
 Name:         ripe-ipadm
 Summary:      IP Administration Tools Collection
-URL:          http://www.cw.com/de/
+URL:          http://ipweb.eu.cw.net/
 Vendor:       Cable & Wireless
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      Commercial
-Version:      0.6.13
+Version:      0.6.16
 Release:      20040623
 
 #   list of sources
