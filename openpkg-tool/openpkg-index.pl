@@ -760,11 +760,14 @@ EOFEOF
     if (defined $platform) {
         $a{'Platform'} = $platform;
     }
-    $a{'PreReq'} =~ s/^rpmlib\(.*$//mg;
     $a{'Description'} = [ $a{'Description'} ];
 
     foreach ('Conflicts', 'PreReq', 'Provides') {
-        $a{$_} = [ map { make_resource($_) } split(/\n+/, $a{$_}) ];
+        $a{$_} = [
+            map { make_resource($_) }
+            grep { !/^rpmlib\(/ }
+            split(/\n+/, $a{$_})
+        ];
     }
 
     return { map {
