@@ -74,7 +74,7 @@
    then
      echo "You can start the MySQL daemon with:"
 -    echo "cd @prefix@ ; $bindir/safe_mysqld &"
-+    echo "@l_prefix@/etc/rc mysql start"
++    echo "@l_prefix@/etc/rc mysql3 start"
      echo
 -    echo "You can test the MySQL daemon with the benchmarks in the 'sql-bench' directory:"
 -    echo "cd sql-bench ; run-all-tests"
