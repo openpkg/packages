@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Database
 License:      GPL
-Version:      7.2
-Release:      20020206
+Version:      7.2.1
+Release:      20020326
 
 #   list of sources
 Source0:      ftp://ftp.de.postgresql.org/mirror/postgresql/source/v7.2/postgresql-%{version}.tar.gz
