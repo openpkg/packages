@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040407
+%define       V_openpkg  20040408
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -630,9 +630,13 @@ Provides:     openpkg = 2.0.1-2.0.1
 
     #   build BeeCrypt library
     ( cd beecrypt-%{V_beecrypt}
+      ( echo 'ac_cv_have_dev_dsp=no'
+        echo 'ac_cv_have_dev_audio=no'
+      ) >config.cache
       CC="${l_cc}" \
       CFLAGS="-O" \
       ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --disable-threads \
         --disable-shared \

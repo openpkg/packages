@@ -2,6 +2,8 @@
 2004
 ====
 
+20040408 fixed internal OPENPKG_TOOLS variable processing in <prefix>/bin/openpkg frontend
+20040408 added workaround to BeeCrypt build to make sure /dev/audio and /dev/dsp are not used
 20040407 upgraded to GNU shtool 2.0b2
 20040406 upgraded to GNU tar 1.13.94
 
@@ -10,7 +12,7 @@
 20040403 fix tracking of GNU tar
 20040401 fix "openpkg install openpkg-tool" bootstrapping command
 20040324 fix %l_check_nosource: the output went directly into the shell scripts
-20040320 upgrade to cURL 7.11.1
+20040320 upgrade to cURL 7.11.1 (excluded in 2.0.1)
 20040320 bump provide for 2.0.0-2.0.0
 
 20040224 **** RELEASE AS PART OF OPENPKG 2.0.0 ***

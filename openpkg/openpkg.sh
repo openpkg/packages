@@ -75,10 +75,10 @@ if [ ".$opt_tool" != . ]; then
     OPENPKG_TOOLS="$opt_tools"
 fi
 if [ ".$OPENPKG_TOOLS" != . -a ".$OPENPKG_TOOLS_CMDPATH" = . ]; then
-    OPENPKG_TOOLS_CMDPATH="$OPENPKG_TOOLS/cmd"
+    OPENPKG_TOOLS_CMDPATH="$OPENPKG_TOOLS/cmd:@"
 fi
 if [ ".$OPENPKG_TOOLS" != . -a ".$OPENPKG_TOOLS_APIPATH" = . ]; then
-    OPENPKG_TOOLS_APIPATH="$OPENPKG_TOOLS/api"
+    OPENPKG_TOOLS_APIPATH="$OPENPKG_TOOLS/api:@"
 fi
 
 #   determine path to OpenPKG Tool Chain commands
