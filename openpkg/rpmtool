@@ -1,9 +1,9 @@
 #!@l_prefix@/lib/openpkg/bash
 ##
 ##  rpmtool -- RPM Auxiliary Tool
-##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
-##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
-##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>
+##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -36,7 +36,7 @@ if [ $# -eq 0 ]; then
 fi
 if [ ".$1" = ".-h" -o ".$1" = ".--help" ]; then
     echo "This is $prog_name, version $prog_vers ($prog_date)"
-    echo "Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>"
+    echo "Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>"
     echo ''
     echo "Usage: $prog_name [<options>] [<cmd-name> [<cmd-options>] [<cmd-args>]]" 
     echo ''

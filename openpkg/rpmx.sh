@@ -1,9 +1,9 @@
 #!@l_prefix@/lib/openpkg/bash
 ##
 ##  rpmx.sh -- RPM eXtension (Shell Wrapper)
-##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
-##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
-##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>
+##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
 ##
 
 #   root directory of RPM hierarchy
