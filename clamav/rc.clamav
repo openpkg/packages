@@ -54,7 +54,7 @@
 
 %daily -u @l_rusr@
     rcService clamav enable yes || exit 0
-    if [ ".$clamav_update" = .hourly ]; then
+    if [ ".$clamav_update" = .daily ]; then
         @l_prefix@/bin/freshclam
     fi
     shtool rotate -f \
@@ -72,7 +72,7 @@
 
 %weekly -u @l_rusr@
     rcService clamav enable yes || exit 0
-    if [ ".$clamav_update" = .hourly ]; then
+    if [ ".$clamav_update" = .weekly ]; then
         @l_prefix@/bin/freshclam
     fi
 
