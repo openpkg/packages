@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.2.12
-Release:      20050318
+Release:      20050322
 
 #   package options
 %option       with_fsl    yes
@@ -213,6 +213,8 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/imapd \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/var/imapd/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/imapd/tmp \
         $RPM_BUILD_ROOT%{l_prefix}/var/imapd/spool \
         $RPM_BUILD_ROOT%{l_prefix}/bin
 
@@ -276,6 +278,7 @@ AutoReqProv:  no
         '%dir %attr(0750,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/imapd' \
         '%dir %attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/imapd/*' \
         '%dir %attr(0770,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/imapd/*/*' \
+        '%dir %attr(0770,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/imapd/tmp' \
         '%dir %attr(0770,%{l_musr},%{l_rgrp}) %{l_prefix}/var/imapd/socket' \
         `cat perl-openpkg-files`
 
@@ -300,8 +303,10 @@ AutoReqProv:  no
     exit 0
 
 %preun
-    #   before erase, stop service and remove log files
+    #   before erase, stop service and remove log and temp files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} imapd stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/imapd/log/*.log >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/imapd/tmp >/dev/null 2>&1 || true
     exit 0
 
