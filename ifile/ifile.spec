@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
-Version:      1.2.1
-Release:      20030206
+Version:      1.3.0
+Release:      20030213
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/ifile/default.pkg/%{version}/ifile-%{version}.tar.gz
@@ -56,9 +56,6 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
