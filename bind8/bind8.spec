@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        DNS
 License:      GPL
 Version:      8.3.3
-Release:      20020628
+Release:      20020703
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
@@ -65,7 +65,7 @@ Conflicts:    bind
 %prep
     %setup0 -q -c -n bind8-%{version}
     %setup1 -q -T -D -a 1
-    #%patch0 -p0
+    %patch0 -p0
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
@@ -167,13 +167,13 @@ Conflicts:    bind
     rm -rf $RPM_BUILD_ROOT
 
 %pre
-    if [ $1 -gt 1 ]; then
+    if [ $1 -gt 1 -a -e $RPM_INSTALL_PREFIX/var/bind/ndc ]; then
         #   stop daemon before any upgrade
         $RPM_INSTALL_PREFIX/sbin/ndc stop >/dev/null 2>&1
     fi
 
 %preun
-    if [ $1 -eq 0 ]; then
+    if [ $1 -eq 0 -a -e $RPM_INSTALL_PREFIX/var/bind/ndc ]; then
         #   stop daemon before removing package
         $RPM_INSTALL_PREFIX/sbin/ndc stop >/dev/null 2>&1
         #   remove dynamically generated files
