@@ -30,11 +30,11 @@ URL:          http://www.tildeslash.com/monit/
 Vendor:       Jan-Henrik Haukeland et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        System
 License:      GPL
 Version:      4.4
-Release:      20040924
+Release:      20041011
 
 #   package options
 %option       with_fsl   yes

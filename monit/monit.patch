@@ -120,3 +120,15 @@ Index: sendmail.c
      }
      do_send(&S, ".\r\n");
      do_status(&S);
+Index: process/sysdep_LINUX.c
+--- process/sysdep_LINUX.c.orig	2004-09-11 21:07:35 +0200
++++ process/sysdep_LINUX.c	2004-10-11 17:17:45 +0200
+@@ -70,6 +70,8 @@
+ #include <glob.h>
+ #endif
+ 
++#include <errno.h>
++
+ #include "monitor.h"
+ #include "process.h"
+ #include "process_sysdep.h"
