@@ -31,11 +31,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        System
 License:      MIT/X11-style
-Version:      0.9.0
-Release:      20020206
+Version:      0.9.1
+Release:      20020308
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/ex/ex-%{version}.tar.gz
+Source0:      ftp://ftp.ossp.org/pkg/lib/ex/ex-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
