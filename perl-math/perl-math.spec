@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050210
+Release:      20050217
 
 #   package options
 %option       with_gmp    no
@@ -66,6 +66,7 @@ Source7:      http://www.cpan.org/modules/by-module/Math/Math-Algebra-Symbols-%{
 Source8:      http://www.cpan.org/modules/by-module/Math/Math-Combinatorics-%{V_math_combinatorics}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/Math/Math-Calc-Units-%{V_math_calc_units}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Math/Math-BaseCnv-%{V_math_basecnv}.tgz
+Patch0:       perl-math.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -168,6 +169,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
+    %patch -p0
 
 %build
 
