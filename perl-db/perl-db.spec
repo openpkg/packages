@@ -64,12 +64,12 @@ AutoReqProv:  no
     - BerkeleyDB (%{V_berkeleydb})
     - DB_File (%{V_db_file})
     - DB_File::Lock (%{V_db_file_lock})
-    - DBI::Shell
-    - DBD::ADO
-    - DBD::Proxy
-    - DBI::ProxyServer
-    - DBD::mysql
-    - DBD::oracle
+    - DBI::Shell (%{V_dbi})
+    - DBD::ADO (%{V_dbi})
+    - DBD::Proxy (%{V_dbi})
+    - DBI::ProxyServer (%{V_dbi})
+    - DBD::mysql (%{V_dbd_mysql})
+    - DBD::oracle (%{V_dbd_oracle})
 
 %prep
     %setup0  -q -c -n %{name}-%{version}
