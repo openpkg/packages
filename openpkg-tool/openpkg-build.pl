@@ -618,15 +618,12 @@ sub relurl ($$$) {
     } else {
         if (defined $fn) {
             $subfn = $fn;
-            $subfn =~ s/\/[^\/]*$//;
-            $subfn .= '/' unless $subfn =~ /\/$/;
-            $subfn .= $suburl;
+            $subfn =~ s/(\/)?\/*[^\/]*$/$1$suburl/;
             $suburl = $subfn;
         } else {
             $subfn = $url;
-            $subfn =~ s/\/[^\/]*$//;
-            $subfn .= '/' unless $subfn =~ /\/$/;
-            $suburl = "$subfn$suburl";
+            $subfn =~ s/(\/)?\/*[^\/]*$/$1$suburl/;
+            $suburl = $subfn;
             $subfn  = undef;
         }
     }
