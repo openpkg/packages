@@ -26,8 +26,8 @@
 
 #   program information
 prog_name="ssh-keyman"
-prog_vers="1.0.0"
-prog_date="05-May-2002"
+prog_vers="1.0.1"
+prog_date="31-May-2002"
 
 #   OpenSSH programs
 ssh_agent="@l_prefix@/bin/ssh-agent"
@@ -143,7 +143,7 @@ if [ ! -f $agentfile ]; then
     if [ ".$SSH_AUTH_SOCK" != . -a ".$SSH_AGENT_PID" != . ]; then
         ( echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK"
           echo "SSH_AGENT_PID=$SSH_AGENT_PID"
-        ) >$agentfile && chmod 700 $agentfile
+        ) >$agentfile && chmod 600 $agentfile
         echo "$prog_name:WARNING: valid agent information in your environment" 1>&2
         echo "$prog_name:WARNING: but no saved agent state file -- fixed" 1>&2
     fi
@@ -182,7 +182,7 @@ if [ ".$opt_s" = .yes ]; then
         fi
         ( echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK"
           echo "SSH_AGENT_PID=$SSH_AGENT_PID"
-        ) >$agentfile && chmod 700 $agentfile
+        ) >$agentfile && chmod 600 $agentfile
     fi
 fi
 

@@ -3,7 +3,6 @@
 ##
 
 Host localhost
-    Cipher                          blowfish
     Compression                     no
     ForwardX11                      yes
     KeepAlive                       yes
@@ -13,30 +12,32 @@ Host localhost
 #   the rule is "first matching is used")
 Host *
     BatchMode                       no
-    ChallengeResponseAuthentication yes
     CheckHostIP                     yes
+    Protocol                        1,2
+    HostKeyAlgorithms               ssh-rsa,ssh-dss
+    PreferredAuthentications        hostbased,publickey,keyboard-interactive,password
     Cipher                          3des
-    Ciphers                         3des-cbc,blowfish-cbc,aes128-cbc
+    Ciphers                         aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,arcfour,aes192-cbc,aes256-cbc
+    MACs                            hmac-sha1,hmac-md5,hmac-ripemd160,hmac-sha1-96,hmac-md5-96
     Compression                     yes
     CompressionLevel                4
     ConnectionAttempts              2
-    DSAAuthentication               yes
-    EscapeChar                      ~
-    FallBackToRsh                   no
-    ForwardAgent                    yes
-    ForwardX11                      no
-    GatewayPorts                    no
-    KeepAlive                       no
-    LogLevel                        INFO
-    MACs                            hmac-sha1,hmac-md5,hmac-ripemd160
-    NumberOfPasswordPrompts         2
-    PasswordAuthentication          yes
-    Protocol                        1,2
     PubkeyAuthentication            yes
+    DSAAuthentication               yes
     RSAAuthentication               yes
+    ChallengeResponseAuthentication yes
+    PasswordAuthentication          yes
+    NumberOfPasswordPrompts         2
     RhostsAuthentication            no
     RhostsRSAAuthentication         no
     StrictHostKeyChecking           no
     UsePrivilegedPort               no
     UseRsh                          no
+    FallBackToRsh                   no
+    EscapeChar                      ~
+    ForwardAgent                    yes
+    ForwardX11                      no
+    GatewayPorts                    no
+    KeepAlive                       no
+    LogLevel                        INFO
 

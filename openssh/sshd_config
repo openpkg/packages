@@ -7,7 +7,7 @@ ListenAddress            0.0.0.0
 
 Subsystem                sftp @l_prefix@/libexec/openssh/sftp-server
 
-Protocol                 1,2
+Protocol                 2,1
 HostKey                  @l_prefix@/etc/openssh/ssh_host_key
 HostDsaKey               @l_prefix@/etc/openssh/ssh_host_dsa_key
 ServerKeyBits            768
@@ -17,17 +17,18 @@ PidFile                  @l_prefix@/var/openssh/sshd.pid
 SyslogFacility           AUTH
 LogLevel                 INFO
 
-RhostsAuthentication     no
-RhostsRSAAuthentication  no
-PasswordAuthentication   yes
+PubkeyAuthentication     yes
 RSAAuthentication        yes
 DSAAuthentication        yes
+PasswordAuthentication   yes
+RhostsAuthentication     no
+RhostsRSAAuthentication  no
 
 StrictModes              yes
 IgnoreRhosts             yes
+KeepAlive                yes
 X11Forwarding            no
 GatewayPorts             no
-KeepAlive                yes
 
 LoginGraceTime           600
 MaxStartups              10:30:60
