@@ -139,3 +139,13 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%post
+    if [ $1 -eq 1 ]; then
+        ( echo "In order to use WINE, every user has to establish a reasonable"
+          echo "\$HOME/.wine/ folder containing at least the essential directory"
+          echo "structure of Windows on a classical C:\\ drive plus some initial"
+          echo "system registry. For this each WINE user should initially run:"
+          echo "\$ $RPM_INSTALL_PREFIX/bin/winesetup"
+        ) | %{l_rpmtool} msg -b
+    fi
+
