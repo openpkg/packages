@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      2.48
-Release:      20030530
+Release:      20030603
 
 #   list of sources
 Source0:      ftp://metalab.unc.edu/pub/Linux/system/mail/mta/ssmtp-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       ssmtp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030516, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030516
+BuildPreReq:  OpenPKG, openpkg >= 20030603, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030603
 AutoReq:      no
 AutoReqProv:  no
 Provides:     MTA
@@ -61,7 +61,7 @@ Conflicts:    sendmail, exim, postfix
 %prep
     %setup -q
     rm -rf RCS
-    %patch0 -p0
+    %patch -p0
     rm -f config.cache
 
 %build
