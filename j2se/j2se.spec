@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20040207
+Release:      20040219
 
 #   package options
 %option       with_native  yes
@@ -87,9 +87,14 @@ Conflicts:    j2se14
 
 %track
     prog j2se = {
-        version   = %{V_lnx_fsys}
+        version   = %{V_lnx_dist}
         url       = http://java.sun.com/j2se/1.3/download.html
         regex     = "Java 2 SDK, Standard Edition, v (1.3.1_\\d+)"
+    }
+    prog j2se::jsse = {
+        version   = %{V_jsse_dist}
+        url       = http://java.sun.com/products/jsse/
+        regex     = "JSSE (1\.0\.3_\\d+)"
     }
 
 %prep
@@ -168,7 +173,7 @@ Conflicts:    j2se14
     %{l_prefix}/bin/unzip %{SOURCE jsse-%{V_jsse_dist}-gl.zip}
     %{l_shtool} install -c -m 644 \
         jsse%{V_jsse_fsys}/lib/*.jar \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/lib/
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/jre/lib/ext/
 %endif
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
