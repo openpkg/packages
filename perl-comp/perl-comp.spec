@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040823
+Release:      20040825
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Zlib-%{V_compress_zlib}.tar.gz
@@ -99,16 +99,20 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
+    ( echo "BUILD_ZLIB = False"
+      echo "INCLUDE    = %{l_prefix}/include"
+      echo "LIB        = %{l_prefix}/lib"
+    ) >>Compress-Zlib-%{V_compress_zlib}/config.in
     ( cd Compress-LZO-%{V_compress_lzo}
       %{l_shtool} subst \
           -e 's:^#\($LZO_INCLUDE[^=]*\)=.*:\1= "%{l_cppflags lzo}";:' \
           -e 's:^#\($LZO_LIB[^=]*\)=.*:\1= "%{l_ldflags}";:' \
           Makefile.PL
     ) || exit $?
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE3}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE3} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
