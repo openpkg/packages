@@ -26,8 +26,8 @@
 #   package versions
 %define       V_major        3.3
 %define       V_short        33
-%define       V_snap_comp    20021230
-%define       V_snap_dash    2002-12-30
+%define       V_snap_comp    20030106
+%define       V_snap_dash    2003-01-06
 
 #   package information
 Name:         gcc33
@@ -39,7 +39,7 @@ Distribution: OpenPKG [CORE]
 Group:        Language
 License:      GPL
 Version:      %{V_major}s%{V_snap_comp}
-Release:      20030103
+Release:      20030107
 
 #   package options
 %option       with_cxx       yes
