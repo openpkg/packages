@@ -78,7 +78,7 @@ AutoReqProv:  no
 %build
     #   configure package
     #   kludge: determine whether vendor termcap, termlib or curses library exists
-    #   reason: some brean-dead platforms (like SuSE, etc) have no termcap library installed.
+    #   reason: some brain-dead platforms (like SuSE, etc) have no termcap library installed.
     termlib=""
     echo "int main(int argc, char *argv[]) { return 0; }" >dummy.c
     for lib in termcap termlib curses ncurses; do
