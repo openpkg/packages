@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_engine 2.18
-%define       V_ides   3.77a
+%define       V_ides   3.78
 
 #   package information
 Name:         sav
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      Commercial/Free-Trial
 Version:      %{V_engine}+%{V_ides}
-Release:      20040122
+Release:      20040126
 
 #   list of sources
 Source0:      http://downloads.sophos.com/dp/full/freebsd.elf.tar.Z
