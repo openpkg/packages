@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.1rc12
-Release:      20031019
+Release:      20031031
 
 #   package options
 %option       with_fsl  yes
@@ -63,6 +63,7 @@ AutoReqProv:  no
     %setup -q -n dhcp-%{version}
 
 %build
+    #   configure program
     ( echo 'CC           = %{l_cc}'
       echo 'CFLAGS       = %{l_cflags -O}'
 %if "%{with_fsl}" == "yes"
@@ -87,15 +88,21 @@ AutoReqProv:  no
       echo 'INSTALL      = %{l_shtool} install -c'
       echo 'MANINSTALL   = %{l_shtool} install -c'
     ) >>site.conf
+    %{l_shtool} subst \
+        -e 's; -Werror; ;' \
+        Makefile.conf
     ./configure
     %{l_shtool} subst \
         -e 's;^[^#]*\(#define[^_]*_PATH_DHCPD_PID[^"]*\).*;\1 "%{l_prefix}/var/dhcpd/dhcpd.pid";' \
         -e 's;^[^#]*\(#define[^_]*_PATH_DHCPD_DB[^"]*\).*;\1 "%{l_prefix}/var/dhcpd/dhcpd.leases";' \
         -e 's;^[^#]*\(#define[^_]*_PATH_DHCPD_CONF[^"]*\).*;\1 "%{l_prefix}/etc/dhcpd/dhcpd.conf";' \
         includes/site.h
+
+    #   build program
     %{l_make} %{l_mflags}
 
 %install
+    #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
@@ -104,9 +111,13 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/var/dhcpd
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   install default configuration
     %{l_shtool} install -c -m 644 \
         %{SOURCE dhcpd.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/dhcpd/dhcpd.conf
+
+    #   post-adjust and strip down installation
     chmod a-x $RPM_BUILD_ROOT%{l_prefix}/man/man*/*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/dhclient-script
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/dhclient-script.8
