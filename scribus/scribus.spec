@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   ms: Has JUNK status, because it lock up during runtime on FreeBSD.
+#   ms: Has JUNK status, because it locks up during a fcntl(2) on FreeBSD.
 
 #   package information
 Name:         scribus
@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Misc
 License:      GPL
 Version:      0.9.10
-Release:      20030522
+Release:      20030526
 
 #   list of sources
 Source0:      http://web2.altmuehlnet.de/fschmid/scribus-%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       scribus.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, qt, freetype, ghostscript
-PreReq:       OpenPKG, openpkg >= 20030103, qt, freetype, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20030103, qt, freetype, ghostscript, png, jpeg, tiff, zlib
+PreReq:       OpenPKG, openpkg >= 20030103, qt, freetype, ghostscript, png, jpeg, tiff, zlib
 AutoReq:      no
 AutoReqProv:  no
 
