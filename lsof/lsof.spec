@@ -68,9 +68,10 @@ AutoReqProv:  no
     cd lsof_%{version}_src
     case "%{l_platform -t}" in
         *-freebsd* ) platform="freebsd" ;;
-        *-linux* )   platform="linux"   ;;
+        *-linux*   ) platform="linux"   ;;
         *-sunos*   ) platform="solaris" ;;
-        *-netbsd*   ) platform="netbsd" ;;
+        *-netbsd*  ) platform="netbsd"  ;;
+        *-hpux*    ) platform="hpuxgcc" ;;
         * ) echo "Platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     PATH=/bin:/usr/bin:$PATH ./Configure -n $platform
@@ -87,9 +88,10 @@ AutoReqProv:  no
     setgid=""
     case "%{l_platform -t}" in
         *-freebsd* ) setgid="kmem" ;;
-        *-linux* )   setgid="kmem" ;;
+        *-linux*   ) setgid="kmem" ;;
         *-sunos*   ) setgid="sys"  ;;
-        *-netbsd*   ) setgid="kmem"  ;;
+        *-netbsd*  ) setgid="kmem" ;;
+        *-hpux*    ) setgid="sys"  ;;
     esac
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
