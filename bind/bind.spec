@@ -143,7 +143,7 @@ AutoReqProv:  no
     if [ $1 -eq 1 ]; then
         #   generate local rndc key
         ( echo "Generating RSA key for RNDC operation in $RPM_INSTALL_PREFIX/etc/bind/rndc.key."
-          echo "Please be patient, RSA key generation takes a non-deterministic amount of time."
+          echo "Please be patient, this takes a non-deterministic amount of time."
         ) | %{l_rpmtool} msg -b -t notice
         $RPM_INSTALL_PREFIX/sbin/rndc-confgen -a
         chown %{l_musr}:%{l_mgrp} $RPM_INSTALL_PREFIX/etc/bind/rndc.key
