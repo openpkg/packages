@@ -33,11 +33,12 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        SGML
 License:      LGPL
-Version:      1.1.7
-Release:      20040604
+Version:      1.1.8
+Release:      20040713
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
+Patch0:       libxslt.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +55,6 @@ AutoReqProv:  no
 
 %track
     prog libxslt = {
-        comment   = "rse: 1.1.8: multiple build problems related to exslt library"
         version   = %{version}
         url       = ftp://xmlsoft.org/
         regex     = libxslt-(__VER__)\.tar\.gz
@@ -62,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C\+\+ preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure

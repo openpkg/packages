@@ -1,0 +1,11 @@
+Index: libexslt/crypto.c
+--- libexslt/crypto.c.orig	2004-07-05 20:29:49 +0200
++++ libexslt/crypto.c	2004-07-13 19:54:56 +0200
+@@ -315,6 +315,7 @@
+ #define PLATFORM_MD5 GCRY_MD_MD5
+ #define PLATFORM_SHA1 GCRY_MD_SHA1
+ 
++#include <sys/types.h>
+ #include <sys/select.h>		/* needed by gcrypt.h 4 Jul 04 */
+ #include <gcrypt.h>
+ 
