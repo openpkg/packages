@@ -25,10 +25,6 @@
 
 #   FIXME: ms: still slightly broken due to video drivers/plugins failures?!
 
-#   package version
-%define       V_dist   1-rc5
-%define       V_opkg   1rc5
-
 #   package information
 Name:         xine-lib
 Summary:      Media Player Library
@@ -39,11 +35,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Video
 License:      GPL
-Version:      %{V_opkg}
-Release:      20041026
+Version:      1.0
+Release:      20050104
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/xine/xine-lib-%{V_dist}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/xine/xine-lib-%{version}.tar.gz
 Patch0:       xine-lib.patch
 
 #   build information
@@ -64,15 +60,15 @@ AutoReqProv:  no
 
 %track
     prog xine-lib = {
-        comment   = "ms: 1-rc6a: now PRIx32 is left undeclared"
-        version   = %{V_dist}
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/xine/
         regex     = xine-lib-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n xine-lib-%{V_dist}
+    %setup -q
     %patch -p0
+    touch aclocal.m4 config.h.in Makefile.in configure config.status
 
 %build
     CC="%{l_cc}" \
