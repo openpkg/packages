@@ -23,6 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
+# FIXME       ps     pari is not running with the last gcc(openpkg) version under 
+# FIXME       ps     freebsd 4.7 . 
+              
 %define       V_major 2.1
 %define       V_minor 4
 
