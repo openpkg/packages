@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      0.7.1
+Version:      0.7.2
 Release:      20030306
 
 #   package options
