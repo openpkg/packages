@@ -32,7 +32,7 @@ Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
 Version:      3.22
-Release:      3
+Release:      4
 
 #   list of sources
 Source0:      ftp://ftp.procmail.org/pub/procmail/procmail-%{version}.tar.gz
@@ -64,8 +64,8 @@ AutoReqProv:  no
         -- Makefile
     %{l_rpmtool} subst \
         's;^/\*\(#define NO_fcntl_LOCK\);\1;' \
-        's;\(#define.*ETCRC[^"]"\)[^"]*\(".*\);\1%{l_prefix}/etc/sendmail/procmailrc\2;' \
-        's;\(#define.*ETCRCS[^"]"\)[^"]*\(".*\);\1%{l_prefix}/etc/sendmail/\2;' \
+        's;\(#define.*ETCRC[^"]"\)[^"]*\(".*\);\1%{l_prefix}/etc/procmail/procmailrc\2;' \
+        's;\(#define.*ETCRCS[^"]"\)[^"]*\(".*\);\1%{l_prefix}/etc/procmail/\2;' \
         -- config.h
     ( unset LD_LIBRARY_PATH 2>/dev/null || true
       dirlist=""
