@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20031008
+%define       V_openpkg  20031010
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -343,6 +343,7 @@ Provides:     openpkg = 1.3.1-1.3.1
       ./configure \
           --cache-file=./config.cache
       ${l_make}
+      ( mv gzip ..; ${l_make} clean || true; mv ../gzip . ) || exit $?
     ) || exit $?
     l_gzip="`pwd`/gzip-%{V_gzip}/gzip"; export l_gzip
     echo "l_gzip=\"$l_gzip\"; export l_gzip" >>.buildenv

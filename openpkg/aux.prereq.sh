@@ -26,129 +26,100 @@
 ##  Usage: aux.prereq.sh source|binary
 ##
 
-mode=$1
+mode="$1"
 
-#   determine platform id
-platform=`sh ./shtool guessos`
+#   determine platform ids
+platform_prod=`sh ./platform -n -L -S "" -C "+" -F "%<ap>-%<sp>"`
+platform_tech=`sh ./platform -n -L -S "" -C "+" -F "%<at>-%<st>"`
 
 #
 #   CHECK: amount of platform support
 #
 support=no
-case $platform in
-    *-solaris* )
-       case $platform in
-           *-solaris2.[67] )
-               support=maybe
-               ;;
-           *-solaris2.[89] )
-               support=yes
-               ;;
-       esac
-       ;;
-    *-linux* ) 
-       if [ -f /etc/redhat-release ]; then
-           redhat=`cat /etc/redhat-release | sed -e 's;^.*\([0-9]\.[0-9]*\).*$;\1;'`
-           case "$redhat" in
-               7.[123] ) 
-                   support=maybe
-                   ;;
-               8.0 )
-                   support=yes
-                   ;;
-           esac
-       elif [ -f /etc/debian_version ]; then
-           debian=`cat /etc/debian_version`
-           case "$debian" in
-               2.2|3.0 ) 
-                   support=yes
-                   ;;
-           esac
-       elif [ -f /etc/gentoo-release ]; then
-           gentoo=`cat /etc/gentoo-release | sed -e 's;^.*version \([0-9]\..*\)$;\1;'`
-           case "$gentoo" in
-               1.4.2.* )
-                   support=maybe
-                   ;;
-           esac
-       fi
-       ;;
-    *-freebsd* )
-       case $platform in
-           *-freebsd4.[789] )
-               support=yes
-               ;;
-           *-freebsd5.0 )
-               support=yes
-               ;;
-           *-freebsd4.[0123456] )
-               support=maybe
-               ;;
-       esac
-       ;;
-    *-netbsd* )
-       support=maybe
-       ;;
-    *-osf* )
-       support=maybe
-       ;;
-    *-hpux* )
-       support=maybe
-       ;;
-    *-darwin* )
-       support=maybe
-       ;;
-    *-64-sgi-irix* )
-       support=maybe
-       ;;
+case "$platform_prod:$product_tech" in
+    #   platforms known to be fully supported
+    *-freebsd4.[789]:* | *-freebsd5.[01]:* |\
+    *-solaris2.6:* | *-solaris[89]:* |\
+    *-redhat9:* | *-suse8.2:* | *-debian2.2:* | *-debian3.0:* )
+        support=yes
+        ;;
+    #   platforms which are similar and so maybe supported
+    *-freebsd*:* | *-solaris*:* | *:*-linux* )
+        support=maybe
+        ;;
+    #   platforms which could be still or already support
+    *-unixware*:* | *-tru64*:* | *-hpux*:* | *-darwin*:* )
+        support=maybe
+        ;;
+    #   platforms which are known to be not supported
+    *:* )
+        support=no
+        ;;
 esac
-case $support in
-    yes   ) support="Congratulations: officially supported" ;;
-    maybe ) support="Good luck: unofficially supported" ;;
-    no    ) support="Sorry: not supported" ;;
+case "$support" in
+    yes   ) support="Congratulations, definitely supported" ;;
+    maybe ) support="Good luck, maybe supported" ;;
+    no    ) support="Sorry, not known to be supported" ;;
 esac
-echo "++ platform: $platform ($support)"
-case $support in
-    no ) exit 1 ;;
+echo "++ platform product:    $platform_prod"
+echo "++ platform technology: $platform_tech"
+echo "++ platform support:    [$support]"
+case "$support" in
+    no ) 
+        echo "ERROR: platform not supported" 1>&2
+        exit 1
+        ;;
 esac
 
 #
 #   CHECK: diskspace requirement
 #
-case $platform in
-    *-solaris* )
-       ;;
-    *-linux* ) 
-       ;;
-    *-freebsd* )
-       ;;
-    *-osf* )
+if [ ".$mode" = .source ]; then
+    fs_path="${TMPDIR-/tmp}"
+    fs_need=150000
+else
+    fs_path="" # FIXME
+    fs_need="" # FIXME
+fi
+fs_free=""
+case "$platform_tech" in
+    *-freebsd* | *-linux* | *-sunos* )
+       fs_free=`/bin/df -k /tmp | tail -1  | awk '{ print $4; }'`
        ;;
 esac
+if [ ".$fs_free" != . ]; then
+    if [ $fs_free -lt $fs_need ]; then
+        if [ ".$mode" = .source ]; then
+            echo "ERROR: temporary directory \"$fs_path\" has to reside on a partition" 1>&2
+            echo "       with at least $fs_need KB of free disk space. Set \$TMPDIR to" 1>&2
+            echo "       a directory on a partition with enough free disk space, please." 1>&2
+        else
+            echo "ERROR: installation directory \"$fs_path\" has to reside on a partition" 1>&2
+            echo "       with at least $fs_need KB of free disk space. Make \"$fs_path\" a" 1>&2
+            echo "       symbolic link to a directory on a partition with enough free" 1>&2
+            echo "       disk space, please." 1>&2
+        fi
+        exit 1
+    fi
+fi
 
 #
 #   CHECK: available vendor packages
 #
-case $platform in
-    *-solaris* )
-       ;;
-    *-linux* ) 
-       ;;
-    *-freebsd* )
-       ;;
-    *-osf* )
-       ;;
-esac
+#   ...FIXME...
 
 # 
 #   CHECK: available tools in $PATH
 #
+#   ...FIXME...
 
 # 
 #   CHECK: available devices /dev/random, etc.
 #
+#   ...FIXME...
 
 #
-#   CHECK: consistency check for /cw (symlink!)
+#   CHECK: consistency check for /prefix (symlink!)
 #
+#   ...FIXME...
 

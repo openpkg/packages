@@ -211,7 +211,7 @@ echo "++ distribution directory: $distdir"
 ##  perform prerequisite checks
 ##
 
-sh ./aux.prereq.sh source
+sh ./aux.prereq.sh source || exit $?
 
 ##
 ##  find reasonable run-time paths and tools
