@@ -1,14 +1,6 @@
 Index: abi/src/af/util/xp/ut_iconv.cpp
 --- abi/src/af/util/xp/ut_iconv.cpp.orig	2003-12-28 12:24:14.000000000 +0100
 +++ abi/src/af/util/xp/ut_iconv.cpp	2003-12-28 12:31:24.000000000 +0100
-@@ -49,6 +49,7 @@
- 
- /************************************************************************/
- /************************************************************************/
-+A
- 
- /* UGLY UGLY Iconv hack for operating systems with strange declartions
-    for iconv.  Why, oh why can't they all be the same? <sob> I will
 @@ -67,7 +68,7 @@
  #if defined (WIN32) || defined(__QNXNTO__) || defined(__CYGWIN__) ||  \
  (defined (__MACH__) && defined (__APPLE__)) || \
