@@ -80,8 +80,7 @@ PreReq:       postgresql
 %endif
 AutoReq:      no
 AutoReqProv:  no
-Provides:     DNS
-Conflicts:    bind8, powerdns
+Conflicts:    bind8
 
 %description
     Berkeley Internet Name Domain (BIND) is an implementation of
