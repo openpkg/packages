@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20021003
+Release:      20021006
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
@@ -62,6 +62,7 @@ AutoReqProv:  no
         *-freebsd*) os=bsf ;;
         *-linux*  ) os=slx ;;
         *-solaris*) os=gso ;;
+        *-irix*   ) os=gsg ;;
         *) echo "Unsupported platform %{l_target}" 1>&2; exit 1 ;;
     esac
     %{l_make} $os \
