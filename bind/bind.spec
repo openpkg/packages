@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20030909
+Release:      20030918
 
 #   package options
 %option       with_dlz_mysql      no
@@ -65,6 +65,7 @@ Source7:      named.conf
 Source8:      rndc.conf
 Source9:      rc.bind
 Source10:     http://osdn.dl.sourceforge.net/bind-dlz/DLZ-%{V_dlz}.tar.gz
+Patch0:       ftp://ftp.isc.org/isc/bind9/%{version}/patch.%{version}-P1
 
 #   build information
 Prefix:       %{l_prefix}
@@ -102,6 +103,7 @@ Conflicts:    bind8, powerdns
 
 %prep
     %setup -q
+    %patch -p1
 %if "%{with_dlz}" == "yes"
     %setup -q -T -D -a 10
     %{l_patch} -p1 <dlz.patch
