@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      AT&T
 Version:      %{V_here}
-Release:      20020628
+Release:      20020816
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
@@ -46,7 +46,7 @@ Source1:      http://www.research.att.com/~gsf/download/tgz/INIT.%{V_init}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
