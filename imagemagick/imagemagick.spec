@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 5.5.7
-%define       V_minor 6
+%define       V_minor 7
 %if "%{V_minor}" == "0"
 %define       V_dist  %{V_major}
 %else
