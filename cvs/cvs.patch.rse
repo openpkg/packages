@@ -2039,7 +2039,7 @@ RCS file: /v/ossp/pkg/tool/cvs/cvs/cvs/src/main.c,v
 retrieving revision 1.1.1.15
 diff -u -d -r1.1.1.15 main.c
 --- src/main.c	29 May 2004 04:49:51 -0000	1.1.1.15
-+++ src/main.c	13 Feb 2005 12:32:12 -0000
++++ src/main.c	13 Feb 2005 13:39:57 -0000
 @@ -25,6 +25,10 @@
  const char *program_path;
  const char *cvs_cmd_name;
@@ -2468,7 +2468,7 @@ diff -u -d -r1.1.1.15 main.c
      if (help)
      {
  	argc = -1;		/* some functions only check for this */
-@@ -730,6 +990,97 @@
+@@ -730,6 +990,116 @@
  		       CVSUMASK_ENV, cp);
  	}
  
@@ -2493,43 +2493,62 @@ diff -u -d -r1.1.1.15 main.c
 +        struct passwd *pw2;
 +        char *env;
 +
-+        /* fetch [e]uid/[e]gid (before chroot(2) call below!) */
++        /* fetch [e]uid/[e]gid */
 +        gid  = getgid();
 +        uid  = getuid();
 +        egid = getegid();
 +        euid = geteuid();
 +
-+        /* fetch passwd informations */
-+        pw1 = getpwuid(uid);
-+        pw2 = getpwuid(euid != uid ? euid : uid);
++        /* determine what is intended:
++           0. uid == 0                   --> error!
++           1. uid != 0, euid == 0        --> euid := uid  (for chroot operations)
++           2. uid != 0, euid != uid != 0 --> uid  := euid (for consistent permissions) */
++        if (uid == 0)
++            error(1, 0, "CVS server operating under root privileges not allowed");
++        if (euid == 0) {
++            /* fetch passwd informations */
++            pw2 = pw1 = getpwuid(uid);
 +
-+        /* optionally change to a different root directory */
 +#ifdef RSE_PATCH_CHROOT
-+        if (chrootdir != NULL) {
-+            if (euid != 0 && uid != 0)
-+                error(1, 0, "cannot chroot(2) because requires root permissions");
-+            if (chdir(chrootdir) == -1)
-+                error(1, errno, "cannot chdir(2)");
-+            if (chroot(chrootdir) == -1)
-+                error(1, errno, "cannot chroot(2)");
++            /* optionally chroot(2) */
++            if (chrootdir != NULL) {
++                if (chdir(chrootdir) == -1)
++                    error(1, errno, "cannot chdir(2) to directory \"%s\"", chrootdir);
++                if (chroot(chrootdir) == -1)
++                    error(1, errno, "cannot chroot(2) to directory \"%s\"", chrootdir);
++            }
++#endif
++
++            /* delete effective user and group id */
++#if defined(__hpux)
++            setuid(getuid());
++            setgid(getgid());
++#else
++            seteuid(getuid());
++            setegid(getgid());
++#endif
 +        }
++        else {
++            /* fetch passwd informations */
++            pw1 = getpwuid(uid);
++            pw2 = getpwuid(euid != uid ? euid : uid);
++
++            /* adjust group id */
++            if (gid != egid)
++                setgid(egid); /* upgrade real to effective gid */
++#if !defined(__hpux)
++            else
++                setegid(gid); /* downgrade effective to real gid */
 +#endif
 +
-+        /* adjust group id */
-+        if (gid != egid)
-+            setgid(egid); /* upgrade real to effective gid */
++            /* adjust user id */
++            if (uid != euid)
++                setuid(euid); /* upgrade real to effective uid */
 +#if !defined(__hpux)
-+        else
-+            setegid(gid); /* downgrade effective to real gid */
++            else
++                seteuid(uid); /* downgrade effective to real uid */
 +#endif
-+
-+        /* adjust user id */
-+        if (uid != euid)
-+            setuid(euid); /* upgrade real to effective uid */
-+#if !defined(__hpux)
-+        else
-+            seteuid(uid); /* downgrade effective to real uid */
-+#endif
++        }
 +
 +        /* still do not adjust umask */
 +        umask(0);
@@ -2566,7 +2585,7 @@ diff -u -d -r1.1.1.15 main.c
  #ifdef SERVER_SUPPORT
  
  # ifdef HAVE_KERBEROS
-@@ -746,6 +1097,21 @@
+@@ -746,6 +1116,21 @@
  	}
  # endif /* HAVE_KERBEROS */
  
@@ -2588,7 +2607,7 @@ diff -u -d -r1.1.1.15 main.c
  
  # if defined (AUTH_SERVER_SUPPORT) || defined (HAVE_GSSAPI)
  	if (strcmp (cvs_cmd_name, "pserver") == 0)
-@@ -770,6 +1136,10 @@
+@@ -770,6 +1155,10 @@
  
  #endif /* SERVER_SUPPORT */
  
@@ -2599,7 +2618,7 @@ diff -u -d -r1.1.1.15 main.c
  
  #ifdef SERVER_SUPPORT
  	if (server_active)
-@@ -832,8 +1202,12 @@
+@@ -832,8 +1221,12 @@
  	       in server mode, since the client will send the repository
  	       directory after the connection is made. */
  
@@ -2612,7 +2631,7 @@ diff -u -d -r1.1.1.15 main.c
  	{
  	    char *CVSADM_Root;
  	    
-@@ -889,6 +1263,54 @@
+@@ -889,6 +1282,54 @@
  		error (1, 0,
  		       "CVS/Root file (if any).");
  	    }
@@ -2667,7 +2686,7 @@ diff -u -d -r1.1.1.15 main.c
  	}
  
  	/* Here begins the big loop over unique cvsroot values.  We
-@@ -921,6 +1343,9 @@
+@@ -921,6 +1362,9 @@
  	   end of things.  */
  
  	while (
@@ -2677,7 +2696,7 @@ diff -u -d -r1.1.1.15 main.c
  #ifdef SERVER_SUPPORT
  	       server_active ||
  #endif
-@@ -932,8 +1357,12 @@
+@@ -932,8 +1376,12 @@
  	       in server mode, since the client will send the repository
  	       directory after the connection is made. */
  
@@ -2690,7 +2709,7 @@ diff -u -d -r1.1.1.15 main.c
  	    {
  		/* Now we're 100% sure that we have a valid CVSROOT
  		   variable.  Parse it to see if we're supposed to do
-@@ -966,7 +1395,12 @@
+@@ -966,7 +1414,12 @@
  		    {
  			save_errno = errno;
  			/* If this is "cvs init", the root need not exist yet.  */
@@ -2703,7 +2722,7 @@ diff -u -d -r1.1.1.15 main.c
  			{
  			    error (1, save_errno, "%s", path);
  			}
-@@ -1002,6 +1436,9 @@
+@@ -1002,6 +1455,9 @@
  	       read_cvsrc and other such places or vice versa.  That sort
  	       of thing probably needs more thought.  */
  	    if (1
@@ -2713,7 +2732,7 @@ diff -u -d -r1.1.1.15 main.c
  #ifdef SERVER_SUPPORT
  		&& !server_active
  #endif
-@@ -1032,7 +1469,31 @@
+@@ -1032,7 +1488,31 @@
  	    }
  #endif
  
@@ -2745,7 +2764,7 @@ diff -u -d -r1.1.1.15 main.c
  #ifdef SERVER_SUPPORT
  		/* Don't worry about lock_cleanup_setup when the server is
  		 * active since we can only go through this loop once in that
-@@ -1044,6 +1505,9 @@
+@@ -1044,6 +1524,9 @@
  		!current_parsed_root->isremote &&
  #endif
  		!lock_cleanup_setup)
@@ -2755,7 +2774,7 @@ diff -u -d -r1.1.1.15 main.c
  	    {
  		/* Set up to clean up any locks we might create on exit.  */
  		cleanup_register (Lock_Cleanup);
-@@ -1052,6 +1516,27 @@
+@@ -1052,6 +1535,27 @@
  
  	    /* Call our worker function.  */
  	    err = (*(cm->func)) (argc, argv);
@@ -2783,7 +2802,7 @@ diff -u -d -r1.1.1.15 main.c
  	
  	    /* Mark this root directory as done.  When the server is
                 active, current_root will be NULL -- don't try and
-@@ -1070,12 +1555,21 @@
+@@ -1070,12 +1574,21 @@
  	    dellist (&root_directories);
  #endif
  
