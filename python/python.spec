@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      2.3
-Release:      20030812
+Release:      20030829
 
 #   list of sources
 Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tgz
@@ -63,7 +63,14 @@ AutoReqProv:  no
         -e 's;\(SunOS.*case \)\$CC\( in\);\1gcc\2;' \
         configure
     %{l_shtool} subst \
-        -e 's;/usr/local;%{l_prefix};g' \
+        -e 's;add_dir_to_list(self\.compiler\.library_dirs, ./usr/local/lib.);;' \
+        -e 's;add_dir_to_list(self\.compiler\.include_dirs, ./usr/local/include.);;' \
+        -e 's;./usr/local/BerkeleyDB[0-9.]*/lib.,;;g' \
+        -e 's;./usr/local/BerkeleyDB[0-9.]*/include.,;;g' \
+        -e 's;./usr/local/lib.,;;g' \
+        -e 's;./usr/local/include/db[0-9]*.,;;g' \
+        -e 's;./usr/local/ssl/lib.,;;g' \
+        -e 's;./usr/local/ssl/include.,;;g' \
         setup.py
     %{l_shtool} subst \
         -e 's;altinstall bininstall maninstall;altinstall maninstall;' \
