@@ -48,10 +48,9 @@ AutoReqProv:  no
 
 %description
     SMTPfeed is an SMTP delivery agent which is called by an
-    LMTP-speaking MTA (like Sendmail or Postfix). It improves time
-    required to complete delivery a message to huge number of
-    recipients. SMTPfeed is effective for delivery of large mailing
-    lists.
+    LMTP-speaking MTA (like Sendmail). It improves time required to
+    complete delivery a message to huge number of recipients. SMTPfeed
+    is effective for delivery of large mailing lists.
 
 %prep
     %setup0 -q -c
