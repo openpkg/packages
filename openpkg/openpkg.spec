@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20030130
-%define       R_openpkg 20030130
+%define       V_openpkg 20030202
+%define       R_openpkg 20030202
 
 #   the used software versions
 %define       V_rpm     4.0.2
