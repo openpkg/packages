@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040318
+Release:      20040324
 
 #   package options
 %option       with_dbd_mysql   no
@@ -213,8 +213,8 @@ AutoReqProv:  no
               exit 1
               ;;
       esac
+      %{l_prefix}/bin/perl-openpkg configure build install
     ) || exit $?
-    %{l_prefix}/bin/perl-openpkg -d DBD-Oracle-%{V_dbd_oracle} configure build install
 %endif
 
 %if "%{with_dbd_odbc}" == "yes"
