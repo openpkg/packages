@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Web
 License:      BSD
-Version:      0.96
-Release:      20020206
+Version:      0.97
+Release:      20020510
 
 #   list of sources
 Source0:      http://artax.karlin.mff.cuni.cz/~mikulas/links/download/links-%{version}.tar.gz
