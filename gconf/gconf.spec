@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 2.8
-%define       V_minor 0
+%define       V_minor 0.1
 
 #   package information
 Name:         gconf
@@ -34,11 +34,11 @@ URL:          http://www.gnome.org/projects/gconf/
 Vendor:       The GNOME Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20041003
+Release:      20041011
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/GConf/%{V_major}/GConf-%{version}.tar.bz2
