@@ -23,6 +23,6 @@ ServerName tsm.example.com
    RetryPeriod         15
    MemoryEff           yes
 
-   VirtualMountPoint   @l_prefix@
-   Domain              @l_prefix@
+*  VirtualMountPoint   @l_prefix@
+*  Domain              @l_prefix@
 
