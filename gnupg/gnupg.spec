@@ -110,7 +110,7 @@ AutoReqProv:  no
         --enable-hkp \
         --disable-mailto \
         --disable-gnupg-iconv \
-        --with-included-gettext \
+        --without-included-gettext \
         --disable-nls
     %{l_make} %{l_mflags}
 
