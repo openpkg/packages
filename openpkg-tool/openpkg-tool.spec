@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Bootstrapping
 License:      GPL
-Version:      20021226
-Release:      20021226
+Version:      20021230
+Release:      20021230
 
 #   list of sources
 Source0:      openpkg.sh
@@ -46,15 +46,15 @@ Source5:      Makefile
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20021230
+PreReq:       OpenPKG, openpkg >= 20021230
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     The OpenPKG tool is a helper utility for managing an OpenPKG instance.
 
-    Options: none
+    %options
 
 %prep
 

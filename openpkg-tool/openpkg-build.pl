@@ -355,10 +355,12 @@ sub get_revdep ($) {
 
 sub parse_options ($) {
     my($l) = @_;
-    $l = join("\n",@$l) if ref $l;
-    return unless $l =~ s/.*Options//;
-    my(%with) = $l =~ /--define\s*'(\S+)\s+(\S+?)'/g;
-    return \%with;
+    $l = join("\n", @$l) if ref $l;
+    return if ($l !~ m/(--define|%option)/s);
+    my $with = {};
+    $l =~ s/--define\s*'(\S+)\s+(\S+?)'/$with->{$1} = $2, ''/ge; # before openpkg-20021230
+    $l =~ s/%option\s*(\S+)\s+(\S+)/$with->{$1} = $2, ''/ge;     # after  openpkg-20021230
+    return $with;
 }
 
 sub override_options ($$$) {
