@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog autogen = {
-        comment   = 'ms: 5.6.3 tarball broken (EOF encountered before unpacked)'
+        comment   = "ms: 5.6.3 tarball broken (EOF encountered before unpacked)"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/autogen/
         regex     = autogen-(__VER__)\.tar\.gz
