@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Utility
 License:      GPL
 Version:      2.15
-Release:      20040519
+Release:      20040528
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -75,7 +75,7 @@ AutoReqProv:  no
 %build
     #   configure package
     CC="%{l_cc}"; export CC
-    CFLAGS="%{l_cflags -O}"; export CFLAGS
+    CFLAGS="%{l_cflags}"; export CFLAGS
     case "%{l_platform -t}" in
         *-freebsd* ) CFLAGS="$CFLAGS -DOPENPKG_OS_FREEBSD" ;;
         *-linux*   ) CFLAGS="$CFLAGS -DOPENPKG_OS_LINUX"   ;;
