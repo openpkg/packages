@@ -95,8 +95,13 @@ AutoReqProv:  no
         -e 's;^ALL;#ALL;' \
         doc/minicom.users $RPM_BUILD_ROOT%{l_prefix}/etc/minicom/
     echo "root" >>$RPM_BUILD_ROOT%{l_prefix}/etc/minicom/minicom.users
+    ( echo "pu baudrate  9600"
+      echo "pu bits      8"
+      echo "pu parity    N"
+      echo "pu stopbits  1"
+    ) >minirc.dfl
     %{l_shtool} install -c -m 644 \
-        doc/minirc.dfl $RPM_BUILD_ROOT%{l_prefix}/etc/minicom/
+        minirc.dfl $RPM_BUILD_ROOT%{l_prefix}/etc/minicom/
 
     #   strip binaries
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
