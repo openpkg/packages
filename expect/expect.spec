@@ -33,8 +33,9 @@
 #   this in sync!
 
 #   package versions
-%define       V_expect  5.39
-%define       V_tcl     8.4.4
+%define       V_expect_tar  5.39.0
+%define       V_expect_dir  5.39
+%define       V_tcl         8.4.4
 
 #   package information
 Name:         expect
@@ -45,11 +46,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
-Version:      %{V_expect}
+Version:      %{V_expect_tar}
 Release:      20030911
 
 #   list of sources
-Source0:      http://expect.nist.gov/expect.tar.gz
+Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz
 Source1:      ftp://ftp.scriptics.com/pub/tcl/tcl8_4/tcl%{V_tcl}-src.tar.gz
 Patch0:       expect.patch
 
@@ -68,7 +69,7 @@ AutoReqProv:  no
     applications.
 
 %prep
-    %setup0 -q -c -n expect-%{version}
+    %setup0 -q -c
     %setup1 -q -T -D -a 1
     %patch0 -p0
 
@@ -83,7 +84,7 @@ AutoReqProv:  no
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
-    ( cd expect-%{V_expect}
+    ( cd expect-%{V_expect_dir}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
@@ -97,7 +98,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd expect-%{V_expect}
+    ( cd expect-%{V_expect_dir}
       %{l_shtool} mkdir -f -p -m 755 \
           $RPM_BUILD_ROOT%{l_prefix}/bin \
           $RPM_BUILD_ROOT%{l_prefix}/man/man1
