@@ -34,11 +34,11 @@ URL:          http://arc.sourceforge.net/
 Vendor:       Thom Henderson, Howard Chu
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      %{V_arc}
-Release:      20040528
+Release:      20040702
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/arc/arc-%{V_arc}.tar.gz

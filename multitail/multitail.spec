@@ -30,11 +30,11 @@ URL:          http://www.vanheusden.com/multitail/
 Vendor:       Folkert van Heusden
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      3.3.0
-Release:      20040618
+Release:      20040702
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz

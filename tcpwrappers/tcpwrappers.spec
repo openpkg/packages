@@ -30,11 +30,11 @@ URL:          http://www.web-insights.net/socket_wrappers/
 Vendor:       Wietse Venema, Steve Grubb
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      7.6k
-Release:      20040401
+Release:      20040702
 
 #   package options
 %option       with_private_namespace  no
