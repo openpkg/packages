@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040628
+Release:      20040707
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -1106,10 +1106,8 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_dav}" == "yes"
           --activate-module=src/modules/dav/libdav.a \
-          --enable-rule=EXPAT \
-%else
-          --disable-rule=EXPAT \
 %endif
+          --disable-rule=EXPAT \
 %if "%{with_shared_core}" == "yes"
           --enable-rule=SHARED_CORE \
 %endif

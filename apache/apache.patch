@@ -79,3 +79,28 @@ diff -u -r1.106 -r1.107
  
      }
 
+Index: Configure
+--- apache_1.3.31/src/Configure.orig	2004-04-09 19:01:50 +0200
++++ apache_1.3.31/src/Configure	2004-07-06 22:05:44 +0200
+@@ -1869,19 +1875,8 @@
+ fi
+ 
+ if [ "x$RULE_EXPAT" = "xyes" ]; then
+-    if ./helpers/TestCompile lib expat; then
+-        echo " + using system Expat"
+-        LIBS="$LIBS -lexpat"
+-    else
+-        if [ ! -d ./lib/expat-lite/ ]; then
+-            echo "ERROR: RULE_EXPAT set to \"yes\" but is not available."
+-	    exit 1
+-        fi
+-        echo " + using builtin Expat"
+-        EXPATLIB="lib/expat-lite/libexpat.a"
+-        APLIBDIRS="expat-lite $APLIBDIRS"
+-        CFLAGS="$CFLAGS -DUSE_EXPAT -I\$(SRCDIR)/lib/expat-lite"
+-    fi
++    echo " + using system Expat"
++    LIBS="$LIBS -lexpat"
+ fi
+ 
+ ####################################################################
