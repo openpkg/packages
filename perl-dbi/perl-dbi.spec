@@ -24,7 +24,7 @@
 ##  
 
 #   versions of individual parts
-%define       V_dbi            1.21
+%define       V_dbi            1.22
 %define       V_dbd_oracle     1.12
 %define       V_dbd_mysql      2.1017
 
