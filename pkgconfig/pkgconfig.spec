@@ -25,18 +25,18 @@
 #   package information
 Name:         pkgconfig
 Summary:      Package Configuration Tool
-URL:          http://www.freedesktop.org/software/pkgconfig/
+URL:          http://pkgconfig.freedesktop.org/
 Vendor:       Free Desktop Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
 Group:        Converter
 License:      GPL
-Version:      0.15.0
-Release:      20040207
+Version:      0.16.0
+Release:      20050327
 
 #   list of sources
-Source0:      http://www.freedesktop.org/software/pkgconfig/releases/pkgconfig-%{version}.tar.gz
+Source0:      http://pkgconfig.freedesktop.org/releases/pkgconfig-%{version}.tar.gz
 Patch0:       pkgconfig.patch
 
 #   build information
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog pkgconfig = {
         version   = %{version}
-        url       = http://www.freedesktop.org/software/pkgconfig/releases/
+        url       = http://pkgconfig.freedesktop.org/releases/
         regex     = pkgconfig-(__VER__)\.tar\.gz
     }
 
