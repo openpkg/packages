@@ -666,7 +666,16 @@ set +x
   echo "STEP to initially create the OpenPKG instance from scratch."
   echo "Hence, proceed now by running the following command:"
   echo ""
-  echo "    \$ sh openpkg-$v.$t.sh"
+  cusr=`(id -un) 2>/dev/null ||\
+        (id | sed -e 's;^[^(]*(\([^)]*\)).*;\1;') 2>/dev/null ||\
+        (whoami) 2>/dev/null ||\
+        (who am i | cut "-d " -f1) 2>/dev/null ||\
+        echo $LOGNAME`
+  if [ ".$musr.$rusr.$nusr" = ".$cusr.$cusr.$cusr" -o ".$cusr" = ".root" ]; then
+      echo "    \$ sh openpkg-$v.$t.sh"
+  else
+      echo "    \$ su root -c \"sh openpkg-$v.$t.sh\""
+  fi
 ) | sh $tmpdir/rpmtool msg -b -t info
 rm -f $tmpdir/rpmtool
 
