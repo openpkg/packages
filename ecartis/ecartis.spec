@@ -29,7 +29,7 @@
 
 #   package information
 Name:         ecartis
-Summary:      Ecartis Mailling List Manager
+Summary:      Ecartis Mailing List Manager
 URL:          http://www.ecartis.org/
 Vendor:       Noderunner Computing
 Packager:     The OpenPKG Project

@@ -1,0 +1,10 @@
+##
+##  @l_prefix@/etc/ecartis/banned - global Ecartis blacklist configuration
+##
+
+#
+#   Sample configuration
+#
+
+#.*@spamcentral.com
+

@@ -1,0 +1,25 @@
+##
+##  @l_prefix@/etc/ecartis/ecartis.aliases
+##
+
+#
+#   Include this configuration file into your MTA's configuration. For
+#   postfix the 'alias_maps' entry in @l_prefix@/etc/postfix/main.cf
+#   could look like this for example:
+#
+#       alias_maps = hash:@l_prefix@/etc/postfix/aliases,
+#                    hash:@l_prefix@/etc/ecartis/ecartis.aliases
+#
+#   Of course, after changes on this file the 'postalias' command
+#   should be executed at once.
+#
+#       # @l_prefix@/sbin/postalias @l_prefix@/etc/ecartis/ecartis.aliases
+#
+
+#
+#   Sample configuration
+#
+
+#ecartis:       "| @l_prefix@/libexec/ecartis/ecartis"
+#ecartis-owner: admin@example.com
+
