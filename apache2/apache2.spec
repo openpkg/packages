@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      2.0.49
-Release:      20040602
+Release:      20040608
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
@@ -74,9 +74,6 @@ Conflicts:    apache, apr
     %{l_shtool} subst \
         -e 's;^\(PROGRAM_LDADD.*\)$;\1 -liconv;' \
         Makefile.in support/Makefile.in
-    %{l_shtool} subst \
-        -e 's;^\(APRUTIL_LIBS.*\)$;\1 -liconv;' \
-        srclib/apr-util/Makefile
 
 %build
     CC="%{l_cc}" \
