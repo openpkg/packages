@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20031124
+Release:      20031125
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -121,6 +121,7 @@ Release:      20031124
 %option       with_mod_php_unixodbc     no
 %option       with_mod_php_mbregex      no
 %option       with_mod_php_mbstring     no
+%option       with_mod_php_pear         no
 
 #   package options (optional PHP3 specific settings; requires "with_mod_php3")
 %option       with_mod_php3_ftp         no
@@ -656,7 +657,11 @@ AutoReqProv:  no
           --with-snmp=%{l_prefix} \
 %endif
           --disable-cli \
+%if "%{with_mod_php_pear}" == "yes"
+          --with-pear \
+%else
           --without-pear \
+%endif
           --disable-shared \
           --enable-inline-optimization \
           --enable-track-vars
