@@ -36,7 +36,7 @@ Version:      1.2.0
 Release:      20020206
 
 #   list of sources
-Source0:      http://www.engelschall.com/sw/iselect/distrib/iselect-%{version}.tar.gz
+Source0:      ftp://ftp.engelschall.com/sw/iselect/iselect-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
