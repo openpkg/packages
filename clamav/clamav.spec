@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      0.71
-Release:      20040526
+Version:      0.72
+Release:      20040604
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
