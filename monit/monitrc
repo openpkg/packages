@@ -23,7 +23,7 @@ set logfile syslog
 #check mysql4 with pidfile @l_prefix@/var/mysql4/mysqld.pid
 #   start program = "@l_prefix@/etc/rc.d/rc.mysql4 start"
 #   stop  program = "@l_prefix@/etc/rc.d/rc.mysql4 stop"
-#   host 127.0.0.1 port 3306
-#   timeout(5, 5)
+#   if failed host 127.0.0.1 port 3306 type TCP then restart
+#   if 5 restarts within 5 cycles then timeout
 #   alert root@localhost
 

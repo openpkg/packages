@@ -77,11 +77,19 @@ AutoReqProv:  no
         configure
 
 %build
+    cppflags=""
+    libs=""
+    case "%{l_platform -t}" in
+        *-sunos5.6 )
+            cppflags="-Dsocklen_t=int"
+            libs="-lkstat"
+            ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags} $cppflags" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="%{l_fsl_libs}" \
+    LIBS="%{l_fsl_libs} $libs" \
     piddir="%{l_prefix}/var/monit" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -94,7 +102,9 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install \
+        DESTDIR="$RPM_BUILD_ROOT" \
+        INSTALL="%{l_shtool} install -c"
 
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
