@@ -62,7 +62,7 @@
     opServiceEnabled smtpfeed || exit 0
     shtool rotate -f \
         -n${smtpfeed_log_numfiles} -s${smtpfeed_log_minsize} -d \
-        -z${smtpfeed_log_complevel} -o@l_fsusr@ -o@l_fsgrp@ -m644 \
+        -z${smtpfeed_log_complevel} -o@l_fsusr@ -g@l_fsgrp@ -m644 \
         -P "$smtpfeed_log_prolog" \
         -E "$smtpfeed_log_epilog" \
         @l_prefix@/var/smtpfeed/smtpfeed.log
