@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20040211
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.bz2
@@ -78,6 +78,7 @@ AutoReqProv:  no
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
         --with-glib-prefix=%{l_prefix} \
         --with-gtk-prefix=%{l_prefix} \
+        --disable-gtk-doc \
         --enable-shared
     %{l_shtool} subst \
         -e 's;^\(GLIB_LIBS[^=]=\).*;\1;' \
