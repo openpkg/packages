@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      1.1.5
-Release:      20030801
+Release:      20031028
 
 #   list of sources
 Source0:      http://www.sparc.spb.su/Skey/skey-%{version}.tar.bz2
@@ -77,6 +77,8 @@ AutoReqProv:  no
     mv $RPM_BUILD_ROOT%{l_prefix}/man/man8/skeyprune.1 \
        $RPM_BUILD_ROOT%{l_prefix}/man/man1/skeyprune.1
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man8
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/sha1.h
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/rmd160.h
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
