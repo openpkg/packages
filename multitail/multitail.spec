@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
-Version:      1.9
-Release:      20030423
+Version:      2.4
+Release:      20030430
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -58,10 +58,14 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    libs="-lncurses"
+    case "%{l_target}" in
+        *-freebsd* | *-linux* ) libs="-lutil" ;;
+    esac
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
-        LDFLAGS="%{l_ldflags} -lncurses"
+        LDFLAGS="%{l_ldflags} $libs"
 
 %install
     rm -rf $RPM_BUILD_ROOT
