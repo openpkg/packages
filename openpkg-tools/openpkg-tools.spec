@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Bootstrapping
 License:      MIT
 Version:      0.8.18
-Release:      20040729
+Release:      20040813
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/openpkg-tools/openpkg-tools-%{version}.tar.gz
@@ -68,8 +68,8 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg-tools \
         $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg-tools
-    cp -rp cmd/* $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg-tools/
-    cp -rp api/* $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg-tools/
+    cp -r cmd/* $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg-tools/ || true
+    cp -r api/* $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg-tools/     || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
