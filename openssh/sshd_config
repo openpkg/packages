@@ -38,4 +38,5 @@ PermitRootLogin          yes
 PermitEmptyPasswords     no
 UseLogin                 no
 PrintMotd                yes
+PermitUserEnvironment    yes
 
