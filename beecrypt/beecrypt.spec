@@ -30,11 +30,11 @@ URL:          http://www.virtualunlimited.com/products/beecrypt/
 Vendor:       Virtual Unlimited, Inc.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      3.1.0
-Release:      20040207
+Release:      20040702
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{version}.tar.gz

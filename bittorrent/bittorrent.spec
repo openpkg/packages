@@ -30,11 +30,11 @@ URL:          http://bitconjurer.org/BitTorrent/
 Vendor:       Bram Cohen
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      3.4.2
-Release:      20040519
+Release:      20040702
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/bittorrent/BitTorrent-%{version}.tar.gz
