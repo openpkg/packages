@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      GPL
 Version:      2.44
-Release:      20030104
+Release:      20030107
 
 #   list of sources
 Source0:      http://www.red-bean.com/cvs2cl/cvs2cl.pl
@@ -47,7 +47,9 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    cvs2cl is the most badly packaged program in the OpenPKG world.
+    cvs2cl is a Perl script that does what you think it does: it produces a
+    GNU-style ChangeLog for CVS- controlled sources, by running "cvs log" and
+    parsing the output. Duplicate log messages get unified in the Right Way.
 
 %prep
     %setup -q -c -T
