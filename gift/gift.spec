@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.11.6
-Release:      20040701
+Release:      20040705
 
 #   package options
 %option       with_imagemagick  yes
@@ -48,7 +48,7 @@ Patch0:       gift.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  file
 PreReq:       file
