@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      0.5.0
-Release:      20021129
+Version:      0.5.1
+Release:      20021205
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/asgui/asgui-%{version}.tar.gz
