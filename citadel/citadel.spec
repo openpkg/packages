@@ -25,7 +25,7 @@
 
 #   package information
 Name:         citadel
-Summary:      Messaging and collaboration platform for BBS and groupware applications
+Summary:      Messaging and Collaboration Platform
 URL:          http://www.citadel.org/
 Vendor:       The Citadel development team
 Packager:     The OpenPKG Project
@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GNU
-Version:      6.28
-Release:      20041214
+Version:      6.29
+Release:      20050104
 
 #   package options
 %option       with_ical   no
