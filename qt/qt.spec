@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.3.3
-Release:      20040812
+Release:      20040820
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -103,7 +103,7 @@ AutoReqProv:  no
     #   correctly detect OpenPKG xrender and xft installations
     %{l_shtool} subst \
         -e 's;[^A-Za-z_]\(INCDIRS="\);\1%{l_prefix}/include ;g' \
-        -e 's;[^A-Za-z_]\(LIBDIRS="\);\1%{l_prefix}/lib ;g' \
+        -e 's;^\(LIBDIRS="\);\1%{l_prefix}/lib ;g' \
         config.tests/x11/xfreetype.test \
         config.tests/x11/xrender.test
     %{l_shtool} subst \
