@@ -23,9 +23,9 @@
 ##  SUCH DAMAGE. 
 ##  
 
-%define       V_major 3.0.4
-%define       V_short 3.0.4
-%define       V_long  3.0.4
+%define       V_major 3.1
+%define       V_short 3.1
+%define       V_long  3.1
 
 #   package information
 Name:         gcc
@@ -37,7 +37,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
 Version:      %{V_short}
-Release:      20020222
+Release:      20020517
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_long}/gcc-%{V_long}.tar.bz2
