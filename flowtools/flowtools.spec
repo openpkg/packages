@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20041218
+Release:      20041223
 
 #   package options
 %option       with_fsl   yes
@@ -121,11 +121,16 @@ AutoReqProv:  no
 
     #   build flow-extract addon
     ( cd flowextract-%{V_flowextract}
+      INCLUDES="-I../flow-tools-%{V_flowtools}/lib"
+      LIBS="-L../flow-tools-%{V_flowtools}/lib %{l_ldflags} -lft -lz"
+      case "%{l_platform -t}" in
+          *-sunos* ) LIBS="$LIBS -lsocket -lnsl" ;;
+      esac
       %{l_make} %{l_mflags} \
           CC="%{l_cc}" \
           FLAGS="%{l_cflags}" \
-          INCLUDES="-I../flow-tools-%{V_flowtools}/lib" \
-          LIBS="-L../flow-tools-%{V_flowtools}/lib %{l_ldflags} -lft -lz" \
+          INCLUDES="$INCLUDES" \
+          LIBS="$LIBS" \
           YACC="bison -y"
     ) || exit $?
 
