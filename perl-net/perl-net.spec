@@ -30,7 +30,7 @@
 %define       V_net_ext               1.011
 %define       V_libnet                1.19
 %define       V_net_netmask           1.9011
-%define       V_net_ftp_common        5.0
+%define       V_net_ftp_common        5.2
 %define       V_net_snmp              5.0.1
 %define       V_net_tftp              0.16
 %define       V_net_telnet            3.03
@@ -57,7 +57,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041015
+Release:      20041018
 
 #   package options
 %option       with_curl   no
@@ -148,12 +148,12 @@ AutoReqProv:  no
         url       = http://curl.haxx.se/libcurl/perl/
         regex     = Curl-easy-(__VER__)\.tar\.gz
     }
-    prog perl-net:net_netmask = {
+    prog perl-net:Net-Netmask = {
         version   = %{V_net_netmask}
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-Netmask-(__VER__)\.tar\.gz
     }
-    prog perl-net:net_ftp_common = {
+    prog perl-net:Net-Ftp-Common = {
         version   = %{V_net_ftp_common}
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-FTP-Common-(__VER__)\.tar\.gz
