@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Net
 License:      BSD
-Version:      4.2.1
-Release:      20020206
+Version:      4.2.3
+Release:      20020222
 
 #   list of sources
 Source0:      http://download.sourceforge.net/net-snmp/ucd-snmp-%{version}.tar.gz
