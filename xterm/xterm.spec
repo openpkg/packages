@@ -45,7 +45,6 @@ Release:      20030323
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/clts/xtermset-%{V_xtermset}.tar.gz
 Source2:      http://www.thrysoee.dk/xtermcontrol/xtermcontrol-%{V_xtermcontrol}.tar.gz
-Patch0:       xterm.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,8 +65,6 @@ AutoReqProv:  no
     %setup0 -q -c
     %setup1 -q -T -D -a 1
     %setup2 -q -T -D -a 2
-    cd xterm-%{V_xterm}
-    %patch0 -p0
 
 %build
     ( cd xterm-%{V_xterm}
