@@ -35,8 +35,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Graphics
 License:      GPL
-Version:      2.28c
-Release:      20031023
+Version:      2.30
+Release:      20031121
 
 #   list of sources
 Source0:      http://download.blender.org/source/blender-%{version}.tar.bz2
@@ -58,6 +58,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    #   FIXME: hack for 2.30 which lacked a few files
+    rm -f compile config.guess config.sub
+    %{l_prefix}/bin/automake -a -c || true
 
 %build
     CC="%{l_cc} -pthread" \
