@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      4.1.30
-Release:      20040907
+Release:      20040908
 
 #   package options
 %option       with_mod_webapp yes
