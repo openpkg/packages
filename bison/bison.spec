@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Language
 License:      GPL
 Version:      %{V_new}
-Release:      20050105
+Release:      20050209
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
@@ -95,7 +95,7 @@ AutoReqProv:  no
       CFLAGS="%{l_cflags -O}" \
       CONFIG_SHELL=/bin/sh \
       ./configure \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
           --disable-nls
       %{l_make} -f Makefile %{l_mflags}
     ) || exit $?
