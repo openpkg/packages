@@ -43,7 +43,7 @@ Patch0:       aegis.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, bison, groff
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, bison, groff, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  zlib, gettext, libiconv, uuid, curl
 PreReq:       zlib, gettext, libiconv, uuid, curl
