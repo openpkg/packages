@@ -1,0 +1,12 @@
+Index: swatch
+--- swatch.orig	2004-07-19 22:14:54 +0200
++++ swatch	2004-12-15 10:31:38 +0100
+@@ -205,7 +205,7 @@
+ The B<use=regex> option will cause throttling to be based on the regular
+ expression instead of the message.
+ 
+-You can also specify a perl compliant regular expression as the value for B,use>. The default is use="^\w{3}\s+\d{1,2}\s\d{2}:\d{2}:\d{2}\s+(.*)" causes the key to be the syslog message without the timestamp. This is most useful when throttling non-syslog created files.
++You can also specify a perl compliant regular expression as the value for B<use>. The default is use="^\w{3}\s+\d{1,2}\s\d{2}:\d{2}:\d{2}\s+(.*)" causes the key to be the syslog message without the timestamp. This is most useful when throttling non-syslog created files.
+ 
+ =item B<threshold events:seconds,[repeat=no|yes]>
+ 
