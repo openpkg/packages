@@ -106,6 +106,7 @@ Provides:     mysql = %{version}-%{release}
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
+    LDFLAGS="-L`pwd`/bdb/build_unix -L`pwd`/libmysql %{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mysql \
@@ -114,6 +115,7 @@ Provides:     mysql = %{version}-%{release}
         --with-unix-socket-path=%{l_prefix}/var/mysql/mysql.sock \
         --with-mysqld-user=%{l_musr} \
         --enable-thread-safe-client \
+        --with-comment="%{l_openpkg_release}" \
 %if "%{with_bdb}" == "yes"
         --with-berkeley-db \
 %endif
@@ -125,6 +127,9 @@ Provides:     mysql = %{version}-%{release}
         --with-openssl-includes=%{l_prefix}/include \
         --with-openssl-libs=%{l_prefix}/lib \
 %endif
+        --without-readline \
+        --without-libedit \
+        --with-vio \
         --with-named-z-libs=no \
         --with-low-memory \
         --disable-shared \
