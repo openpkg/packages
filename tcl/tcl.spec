@@ -46,6 +46,7 @@ Release:      20030722
 #   list of sources
 Source0:      ftp://ftp.scriptics.com/pub/tcl/tcl%{V_major}_%{V_minor}/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
 Source1:      ftp://ftp.scriptics.com/pub/tcl/tcl%{V_major}_%{V_minor}/tk%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
+Patch0:       tcl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,6 +67,7 @@ AutoReqProv:  no
 %prep
     %setup0 -q -c -n tcl-%{V_major}.%{V_minor}.%{V_level}
     %setup1 -q -T -D -a 1
+    %patch0
 
 %build
     #   build Tcl
