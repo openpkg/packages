@@ -29,7 +29,7 @@
 %define       V_dbd_anydata    0.05
 %define       V_dbd_sprite     0.40
 %define       V_dbd_sqlite     0.23
-%define       V_dbd_mysql      2.1021
+%define       V_dbd_mysql      2.1022
 %define       V_dbd_pg         1.20
 %define       V_dbd_oracle     1.12
 
@@ -47,8 +47,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021230
-Release:      20021230
+Version:      20030103
+Release:      20030103
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBI/DBI-%{V_dbi}.tar.gz
