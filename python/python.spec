@@ -28,12 +28,12 @@ Name:         python
 Summary:      The Python Programming Language
 URL:          http://www.python.org/
 Vendor:       Guido van Rossum
-Packager:     rse@openpkg.org
+Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      2.2.2
-Release:      20030114
+Release:      20030324
 
 #   list of sources
 Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tgz
@@ -59,6 +59,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n Python-%{version}
     %{l_shtool} subst -e 's;-O3;-O2;g' configure
+    %{l_shtool} subst -e 's;/usr/local;%{l_prefix};g' setup.py
 
 %build
     CC="%{l_cc}" \

@@ -32,10 +32,10 @@ URL:          http://www.powerdns.com/products/powerdns/
 Vendor:       PowerDNS.COM BV
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
-Group:        unknown
+Group:        DNS
 License:      GPL
 Version:      2.9.7
-Release:      20030320
+Release:      20030324
 
 #   list of sources
 Source0:      http://downloads.powerdns.com/releases/pdns-%{version}.tar.gz

@@ -25,7 +25,7 @@
 
 #   package information
 Name:         rxvt
-Summary:      ouR eXtended Virtual Terminal (RXVT)
+Summary:      Extended Virtual Terminal Emulation
 URL:          http://www.rxvt.org/
 Vendor:       Rob Nation et al.
 Packager:     The OpenPKG Project
@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      2.7.9
-Release:      20030114
+Release:      20030324
 
 #   list of sources
 Source0:      ftp://ftp.rxvt.org/pub/rxvt/rxvt-%{version}.tar.gz

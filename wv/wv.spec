@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
 Version:      0.7.4
-Release:      20030313
+Release:      20030324
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
@@ -50,7 +50,7 @@ AutoReqProv:  no
     Wv is a library which allows access to Microsoft Word files. It can load
     and parse Word 2000, 97, 95 and 6 file formats (these are the file formats
     known internally as Word 9, 8, 7 and 6). There is some support for reading
-    earlier formats as well: Word 2 docs are converted to plain text. 
+    earlier formats as well: Word 2 docs are converted to plain text.
 
 %prep
     %setup -q

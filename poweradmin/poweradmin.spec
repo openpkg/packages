@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      QPL
 Version:      1.2.4
-Release:      20030307
+Release:      20030324
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
@@ -95,10 +95,10 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         %{SOURCE poweradmin.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/poweradmin/
 
-    # move install script out of htdocs
+    #   move install script out of htdocs
     mv $dir/htdocs/install.php $dir/bin/
 
-    # move config file to etc/
+    #   move config file to etc/
     mv \
         $dir/htdocs/inc/config-block.inc.php \
         $RPM_BUILD_ROOT%{l_prefix}/etc/poweradmin/config.inc.php
