@@ -1,0 +1,87 @@
+##
+##  tar.spec -- OpenPKG RPM Specification 
+##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         tar
+Summary:      Un-/Packing of TAR Archive Files
+Group:        Archiver
+URL:          http://www.gnu.org/software/tar/
+Vendor:       Free Software Foundation
+Packager:     rse@openpkg.org
+Distribution: OpenPKG
+License:      GPL
+Version:      1.13.22
+Release:      2
+
+#   list of sources
+Source0:      ftp://alpha.gnu.org/gnu/tar/tar-%{version}.tar.gz
+Source1:      tar.1
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33
+PreReq:       OpenPKG, openpkg >= 0.9-33
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Tar is short for ``tape archiver'', so named for historical reasons;
+    the tar program creates, adds files to, or extracts files from an
+    archive file in tar format, called a tarfile. A tarfile is often
+    a magnetic tape, but can be a floppy diskette or any regular disk
+    file.
+
+%prep
+    %setup -q
+
+%build
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix}
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_rpmtool} subst -v \
+        "s;\\(prefix *= *\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
+        -- Makefile */Makefile
+    %{l_make} %{l_mflags} install
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE tar.1} \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+

@@ -32,7 +32,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      GPL
 Version:      4.0.3
-Release:      3
+Release:      4
 
 #   list of sources
 Source0:      ftp://ftp.qualcomm.com/eudora/servers/unix/popper/qpopper%{version}.tar.gz
@@ -41,8 +41,8 @@ Source1:      rc.qpopper
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-30, MTA
-PreReq:       OpenPKG, openpkg >= 0.9-30, MTA
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33, MTA
+PreReq:       OpenPKG, openpkg >= 0.9-33, MTA
 AutoReq:      no
 AutoReqProv:  no
 

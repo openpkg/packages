@@ -35,7 +35,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      GPL
 Version:      %{V_here}
-Release:      1
+Release:      2
 
 #   list of sources
 #Source0:     ftp://sourceware.cygnus.com/pub/automake/automake-%{V_real}.tar.gz
@@ -44,8 +44,8 @@ Source0:      ftp://ftp.gnu.org/gnu/automake/automake-%{V_real}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-30, perl
-PreReq:       OpenPKG, openpkg >= 0.9-30, perl
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33, perl
+PreReq:       OpenPKG, openpkg >= 0.9-33, perl
 AutoReq:      no
 AutoReqProv:  no
 

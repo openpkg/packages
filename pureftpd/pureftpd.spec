@@ -32,7 +32,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      GPL
 Version:      0.99.2a
-Release:      0
+Release:      1
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/pureftpd/pure-ftpd-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source1:      rc.pureftpd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-30
-PreReq:       OpenPKG, openpkg >= 0.9-30
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33
+PreReq:       OpenPKG, openpkg >= 0.9-33
 AutoReq:      no
 AutoReqProv:  no
 

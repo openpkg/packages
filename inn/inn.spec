@@ -32,7 +32,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      ISC
 Version:      2.3.2
-Release:      7
+Release:      8
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/inn/inn-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source2:      rc.inn
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-30, make, perl, db, openssl
-PreReq:       OpenPKG, openpkg >= 0.9-30, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33, make, perl, db, openssl
+PreReq:       OpenPKG, openpkg >= 0.9-33, perl, MTA
 AutoReq:      no
 AutoReqProv:  no
 

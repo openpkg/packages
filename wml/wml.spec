@@ -1,0 +1,82 @@
+##
+##  wml.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE. 
+##  
+
+#   package information
+Name:         wml
+Summary:      Website META Language
+Group:        Language
+URL:          http://www.engelschall.com/sw/wml/
+Vendor:       Ralf S. Engelschall
+Packager:     rse@openpkg.org
+Distribution: OpenPKG
+License:      GPL
+Version:      2.0.7
+Release:      2
+
+#   list of sources
+Source0:      ftp://ftp.engelschall.com/sw/wml/wml-%{version}.tar.gz
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33, perl
+PreReq:       OpenPKG, openpkg >= 0.9-33, perl
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    WML is a free and extensible Webdesigner's off-line HTML generation
+    toolkit for Unix, distributed under the GNU General Public License
+    (GPL v2). It is written in ANSI C and Perl 5, built via a GNU
+    Autoconf based source tree and runs out-of-the-box on all major Unix
+    derivates. It can be used free of charge both in educational and
+    commercial environments. WML consists of a control frontend driving
+    up to nine backends in a sequential pass-oriented filtering scheme.
+    Each backend provides one particular core language. For maximum
+    power WML additionally ships with a well-suited set of include files
+    which provide higher-level features built on top of the backends
+    core languages. While not trivial and idiot proof WML provides most
+    of the core features real hackers always wanted for HTML generation.
+
+%prep
+    %setup -q 
+
+%build
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --with-perl=%{l_prefix}/bin/perl
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+

@@ -32,7 +32,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      ISC/BSD
 Version:      3.0rc12
-Release:      1
+Release:      2
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source2:      rc.dhcpd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-30
-PreReq:       OpenPKG, openpkg >= 0.9-30
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33
+PreReq:       OpenPKG, openpkg >= 0.9-33
 AutoReq:      no
 AutoReqProv:  no
 

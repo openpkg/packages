@@ -1,0 +1,82 @@
+##
+##  netcat.spec -- OpenPKG RPM Specification 
+##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         netcat
+Summary:      TCP/IP Swiss Army Knife
+Group:        Net
+URL:          http://199.103.168.8:3529/web1/hak/netcat.html
+Vendor:       Avian Research
+Packager:     rse@openpkg.org
+Distribution: OpenPKG
+License:      no restrictions
+Version:      1.10
+Release:      2
+
+#   list of sources
+Source0:      ftp://avian.org/src/hacks/nc110.tgz
+Source1:      nc.1
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33
+PreReq:       OpenPKG, openpkg >= 0.9-33
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    A simple Unix utility which reads and writes data across network
+    connections using TCP or UDP protocol.  It is designed to be a reliable
+    "back-end" tool that can be used directly or easily driven by other
+    programs and scripts. At the same time it is a feature-rich network
+    debugging and exploration tool, since it can create almost any kind of
+    connection you would need and has several interesting built-in
+    capabilities.
+
+%prep
+    %setup -q -c /%{name}-%{version}
+
+%build
+    os=generic
+    case "%{l_target}" in
+        *-solaris* ) os=solaris ;;
+        *-linux*   ) os=linux   ;;
+        *-freebsd* ) os=freebsd ;;
+    esac
+    %{l_make} %{l_mflags} $os
+
+%install
+    test -d $RPM_BUILD_ROOT && rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -s -m 755 nc $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 %{SOURCE nc.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+

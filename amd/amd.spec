@@ -32,7 +32,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      BSD
 Version:      6.0.7
-Release:      4
+Release:      5
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       am-utils-%{version}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-30, flex
-PreReq:       OpenPKG, openpkg >= 0.9-30
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33, flex
+PreReq:       OpenPKG, openpkg >= 0.9-33
 AutoReq:      no
 AutoReqProv:  no
 

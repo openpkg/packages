@@ -36,7 +36,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      GPL
 Version:      %{V_short}
-Release:      4
+Release:      5
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/%{V_long}/gcc-%{V_long}.tar.bz2
@@ -44,8 +44,8 @@ Source0:      ftp://gcc.gnu.org/pub/gcc/releases/%{V_long}/gcc-%{V_long}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-30, make
-PreReq:       OpenPKG, openpkg >= 0.9-30
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33, make
+PreReq:       OpenPKG, openpkg >= 0.9-33
 AutoReq:      no
 AutoReqProv:  no
 

@@ -35,7 +35,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      GPL
 Version:      %{V_two}
-Release:      2
+Release:      3
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/pub/freetype1/freetype-%{V_one}.tar.gz
@@ -44,8 +44,8 @@ Source1:      ftp://ftp.freetype.org/pub/freetype2/freetype-%{V_two}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-30
-PreReq:       OpenPKG, openpkg >= 0.9-30
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33
+PreReq:       OpenPKG, openpkg >= 0.9-33
 AutoReq:      no
 AutoReqProv:  no
 

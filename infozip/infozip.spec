@@ -32,7 +32,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      BSD
 Version:      2.3
-Release:      1
+Release:      2
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip23.tar.gz
@@ -41,8 +41,8 @@ Source1:      ftp://ftp.info-zip.org/pub/infozip/src/unzip542.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-30
-PreReq:       OpenPKG, openpkg >= 0.9-30
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33
+PreReq:       OpenPKG, openpkg >= 0.9-33
 AutoReq:      no
 AutoReqProv:  no
 

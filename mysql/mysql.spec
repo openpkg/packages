@@ -1,0 +1,149 @@
+##
+##  mysql.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE. 
+##  
+
+%define       berkeleydb  yes
+%define       innobase    no
+%define       gemini      no
+
+#   package information
+Name:         mysql
+Summary:      Fast Relational Database Management System
+Group:        Database
+URL:          http://www.mysql.com/
+Vendor:       MySQL AB
+Packager:     rse@openpkg.org
+Distribution: OpenPKG
+License:      GPL
+Version:      3.23.42
+Release:      2
+
+#   list of sources
+Source0:      http://download.sourceforge.net/mysql/mysql-%{version}.tar.gz
+Source1:      my.cnf
+Source2:      rc.mysql
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33, gcc
+PreReq:       OpenPKG, openpkg >= 0.9-33
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    MySQL is a multi-user Relational Database Management System (RDBMS),
+    which is controlled through Structured Query Language (SQL) operating in
+    full multi-threading mode. The main goals of MySQL are speed, robustness
+    and ease of use. MySQL was originally developed because of the need for
+    a SQL server that could handle very big databases with magnitude higher
+    speed than what any database vendor could offer.
+
+%prep
+    %setup0 -q
+
+%build
+    #   determine additional configure options
+    case "%{l_target}" in
+        *-freebsd* ) opt="--with-client-ldflags=-all-static --with-mysqld-ldflags=-all-static" ;;
+        *-linux*   ) opt="--with-client-ldflags=-all-static --with-mysqld-ldflags=-all-static" ;;
+        *-solaris* ) opt="" ;; # static compiling doesn't work under Solaris because of missing libdl.a
+    esac
+
+    #   configure source tree
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
+    CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/mysql \
+        --localstatedir=%{l_prefix}/var/mysql \
+        --with-unix-socket-path=%{l_prefix}/var/mysql/mysql.sock \
+        --with-mysqld-user=%{l_fsusr} \
+        --enable-thread-safe-client \
+%if "%{berkeleydb}" == "yes"
+        --with-berkeley-db \
+%endif
+%if "%{innobase}" == "yes"
+        --with-innodb \
+%endif
+%if "%{gemini}" == "yes"
+        --with-gemini \
+%endif
+        --with-low-memory \
+        $opt
+
+    #   build source tree
+    %{l_make} %{l_mflags -O}
+    
+%install
+    rm -rf $RPM_BUILD_ROOT
+
+    #   perform standard installation procedure
+    %{l_make} %{l_mflags} install \
+        AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
+        DESTDIR=$RPM_BUILD_ROOT
+
+    #   KLUDGE: my_dir.h is not installed!
+    %{l_shtool} install -c -m 644 \
+        include/my_dir.h $RPM_BUILD_ROOT%{l_prefix}/include/mysql/
+
+    #   strip installation area
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/mysql-test
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/sql-bench
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/mysql/mysql-%{version}.spec
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/mysql/binary-configure
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2> /dev/null || true
+
+    #   install global configuration
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
+    %{l_shtool} install -c -m 644 \
+        -e "s;@l_prefix@;%{l_prefix};g" \
+        -e "s;@l_fsusr@;%{l_fsusr};g" \
+        %{SOURCE my.cnf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/mysql/
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 -e "s;@l_prefix@;%{l_prefix};g" \
+        %{SOURCE rc.mysql} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   make sure the database directory exists
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/mysql
+
+    #   determine the package files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/mysql/my.cnf'
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
+%post
+    $RPM_INSTALL_PREFIX/bin/mysql_install_db
+    chown -R %{l_fsusr}:%{l_fsgrp} $RPM_INSTALL_PREFIX/var/mysql/
+

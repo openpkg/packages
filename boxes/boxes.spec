@@ -1,0 +1,79 @@
+##
+##  boxes.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE. 
+##  
+
+#   package information
+Name:         boxes
+Summary:      Draw Boxes around Text
+Group:        Text
+URL:          http://www6.informatik.uni-erlangen.de/~tsjensen/boxes/
+Vendor:       Thomas Jensen
+Packager:     rse@openpkg.org
+Distribution: OpenPKG
+License:      GPL
+Version:      1.0.1
+Release:      2
+
+#   list of sources
+Source0:      http://www6.informatik.uni-erlangen.de/~tsjensen/software/boxes/download/boxes-%{version}.src.tar.gz
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33, gcc, make
+PreReq:       OpenPKG, openpkg >= 0.9-33, gcc, make
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Boxes is a text filter which can draw ASCII art boxes around its
+    input text. These boxes may also be removed, even if they have been
+    badly damaged by editing of the text inside. Since boxes may be open
+    on any side, boxes can also be used to create regional comments
+    in any programming language. With the help of an editor macro or
+    mapping, damaged boxes can easily be repaired.
+
+%prep
+    %setup -q
+    %{l_rpmtool} subst 's;-traditional;;' -- src/regexp/Makefile
+
+%build
+    PATH="%{l_prefix}/bin:$PATH"; export PATH
+    %{l_make} %{l_mflags}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -s -m 755 \
+        src/boxes $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        doc/boxes.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+

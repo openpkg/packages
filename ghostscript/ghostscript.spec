@@ -1,0 +1,98 @@
+##
+##  ghostscript.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE. 
+##  
+
+#   package information
+Name:         ghostscript
+Summary:      Ghostscript, Postscript and PDF Rendering Engine
+Group:        Graphics
+URL:          http://www.cs.wisc.edu/~ghost/
+Vendor:       Aladdin Enterprises
+Packager:     rse@openpkg.org
+Distribution: OpenPKG
+License:      Aladdin
+Version:      6.50
+Release:      2
+
+#   list of sources
+Source0:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-%{version}.tar.bz2
+Source1:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-%{version}jpeg.tar.gz
+Source2:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-%{version}libpng.tar.gz
+Source3:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-%{version}zlib.tar.gz
+Source4:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-fonts-std-6.0.tar.gz
+Source5:      ftp://ftp.cs.wisc.edu/pub/ghost/aladdin/ghostscript-fonts-other-6.0.tar.gz
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33
+PreReq:       OpenPKG, openpkg >= 0.9-33
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Ghostscript is an interpreter for the PostScript language and for
+    PDF.
+
+%prep
+    %setup0 -q -c
+    %setup1 -q -T -D -a 1
+    %setup2 -q -T -D -a 2
+    %setup3 -q -T -D -a 3
+    %setup4 -q -T -D -a 4
+    %setup5 -q -T -D -a 5
+    mv jpeg-6b      gs%{version}/jpeg
+    mv libpng-1.0.8 gs%{version}/libpng
+    mv zlib-1.1.3   gs%{version}/zlib
+
+%build
+    cd gs%{version}
+    %{l_rpmtool} subst \
+         "s;^STDLIBS=-lpthread -lm;STDLIBS=-lc_r -lm;" \
+         "s;^prefix = /usr/local;prefix = %{l_prefix};" \
+         "s;XINCLUDE=-I/usr/local/X/include;XINCLUDE=-I/usr/X11R6/include;" \
+         "s;XLIBDIRS=-L/usr/X11/lib;XLIBDIRS=-L/usr/X11R6/lib;" \
+         "s;CC=gcc;CC=%{l_cc};" \
+         "s;GCFLAGS=.*(-f.*)\$;GCFLAGS=\$1;" \
+     -- src/unix-gcc.mak
+    %{l_make} %{l_mflags} -f src/unix-gcc.mak
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    ( cd gs%{version}
+      %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
+      %{l_make} %{l_mflags} -f src/unix-gcc.mak install \
+          prefix=$RPM_BUILD_ROOT%{l_prefix}
+    )
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/ghostscript/fonts
+    %{l_shtool} install -c fonts/* \
+        $RPM_BUILD_ROOT%{l_prefix}/share/ghostscript/fonts/
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} 
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+

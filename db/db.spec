@@ -32,7 +32,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      GPL
 Version:      3.3.11
-Release:      2
+Release:      3
 
 #   list of sources
 Source0:      http://www.sleepycat.com/update/%{version}/db-%{version}.tar.gz
@@ -40,8 +40,8 @@ Source0:      http://www.sleepycat.com/update/%{version}/db-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-30
-PreReq:       OpenPKG, openpkg >= 0.9-30
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33
+PreReq:       OpenPKG, openpkg >= 0.9-33
 AutoReq:      no
 AutoReqProv:  no
 

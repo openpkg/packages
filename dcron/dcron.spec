@@ -32,7 +32,7 @@ Packager:     cs@openpkg.org
 Distribution: OpenPKG
 License:      GPL
 Version:      2.3.3
-Release:      3
+Release:      4
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/system/daemons/cron/dcron-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       dcron-%{version}.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-30
-PreReq:       OpenPKG, openpkg >= 0.9-30, MTA, vim
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33
+PreReq:       OpenPKG, openpkg >= 0.9-33, MTA, vim
 AutoReq:      no
 AutoReqProv:  no
 

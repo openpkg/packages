@@ -36,7 +36,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      Charityware
 Version:      %{V_vl}%{V_pl}
-Release:      2
+Release:      3
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unreleased/unix/vim-%{V_vl}%{V_pl}-src1.tar.gz
@@ -48,8 +48,8 @@ Source4:      rc.vim
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 0.9-30
-PreReq:       OpenPKG, openpkg >= 0.9-30
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33
+PreReq:       OpenPKG, openpkg >= 0.9-33
 AutoReq:      no
 AutoReqProv:  no
 

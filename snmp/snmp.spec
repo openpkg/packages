@@ -1,0 +1,88 @@
+##
+##  snmp.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE. 
+##  
+
+#   package information
+Name:         snmp
+Summary:      Simple Network Management Protocol (SNMP) Toolkit
+Group:        Net
+URL:          http://www.net-snmp.org/
+Vendor:       University of California Davis
+Packager:     rse@openpkg.org
+Distribution: OpenPKG
+License:      BSD
+Version:      4.2.1
+Release:      2
+
+#   list of sources
+Source0:      http://download.sourceforge.net/net-snmp/ucd-snmp-%{version}.tar.gz
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33, openssl, zlib, db
+PreReq:       OpenPKG, openpkg >= 0.9-33
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    This is a toolkit relating to the Simple Network Management Protocol
+    (SNMP), including: an extensible agent; an SNMP library; tools to
+    request or set information from SNMP agents; tools to generate and
+    handle SNMP traps; a version of the unix 'netstat' command using
+    SNMP; etc.
+
+%prep
+    %setup -q -n ucd-snmp-%{version}
+
+%build
+    ./configure \
+        --with-cc="%{l_cc}" \
+        --with-cflags="%{l_cflags -O}" \
+        --prefix=%{l_prefix} \
+        --with-persistent-directory=%{l_prefix}/var/snmp \
+        --with-openssl=%{l_prefix} \
+        --with-zlib=%{l_prefix} \
+        --with-db=%{l_prefix} \
+        --enable-silent-libtool \
+        --disable-shared \
+        --with-defaults
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_rpmtool} subst -v \
+        "s;^\\(prefix.*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};g" \
+        "s;^\\(exec_prefix.*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};g" \
+        "s;^\\(persistentdir.*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/var/snmp;g" \
+        -- `find . -type f -name Makefile -print`
+    %{l_make} %{l_mflags} install
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+

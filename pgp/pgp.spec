@@ -1,0 +1,97 @@
+##
+##  pgp.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2001 Cable & Wireless Deutschland GmbH
+##  Copyright (c) 2000-2001 Ralf S. Engelschall <rse@engelschall.com>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE. 
+##  
+
+%define       V_short 6.5
+%define       V_long  6.5.8
+%define       V_strip 658
+
+#   package information
+Name:         pgp
+Summary:      Preety Good Privacy
+Group:        Cryptography
+URL:          http://www.pgpi.org/
+Vendor:       Philip Zimmerman
+Packager:     rse@openpkg.org
+Distribution: OpenPKG
+License:      GPL
+Version:      %{V_long}
+Release:      3
+
+#   list of sources
+Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/%{V_long}/pgpsrc%{V_strip}unix.tar.gz
+Patch0:       pgpsrc%{V_strip}unix.patch
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 0.9-33
+PreReq:       OpenPKG, openpkg >= 0.9-33
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    ...
+
+%prep
+    rm -rf pgpsrc pgp-%{V_long}
+    %{l_gzip} -d -c %{SOURCE pgpsrc%{V_strip}unix.tar.gz} | %{l_tar} xf -
+    %{l_gzip} -d -c pgpsrc%{V_strip}unix.tar.gz | %{l_tar} xf -
+    mv pgpsrc pgp-%{V_long}
+    cd pgp-%{V_long}
+    %{l_patch} -p0 <%{SOURCE pgpsrc%{V_strip}unix.patch}
+
+%build
+    cd pgp-%{V_long}
+    ( cd libs/pfl
+      CC="%{l_cc}" CFLAGS="%{l_cflags -O}" ./configure
+      %{l_make} %{l_mflags} OPT=%{l_cflags -O} DEBUG=0
+    )
+    ( cd libs/pgpcdk
+      CC="%{l_cc}" CFLAGS="%{l_cflags -O}" ./configure
+      %{l_make} %{l_mflags} headers
+      %{l_make} %{l_mflags} OPT=%{l_cflags -O} DEBUG=0
+    )
+    ( cd clients/pgp/shared
+      CC="%{l_cc}" CFLAGS="%{l_cflags -O}" ./configure
+      %{l_make} %{l_mflags} OPT=%{l_cflags -O} DEBUG=0
+    )
+    ( cd clients/pgp/cmdline
+      CC="%{l_cc}" CFLAGS="%{l_cflags -O}" ./configure
+      %{l_make} %{l_mflags} OPT=%{l_cflags -O} DEBUG=0
+    )
+
+%install
+    exit 0
+    rm -rf $RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
