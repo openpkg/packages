@@ -39,15 +39,18 @@
 
 %start -u @l_susr@
     rcService samhain enable yes || exit 0
+    rcService samhain active yes && exit 0
     @l_prefix@/sbin/samhain -t check -D
 
 %stop -u @l_susr@
     rcService samhain enable yes || exit 0
+    rcService samhain active no && exit 0
     samhain_signal TERM
     samhain_wait
 
 %restart -u @l_susr@
     rcService samhain enable yes || exit 0
+    rcService samhain active no && exit 0
     rc samhain stop
     sleep 2
     rc samhain start
@@ -58,8 +61,8 @@
     #   rotate logfile
     shtool rotate -f \
         -n ${samhain_log_numfiles} -s ${samhain_log_minsize} -d \
-        -z ${samhain_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${samhain_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
         -P "${samhain_log_prolog}" \
-        -E "${samhain_log_epilog}" \
+        -E "${samhain_log_epilog} && rc samhain restart" \
         @l_prefix@/var/samhain/samhain.log
 

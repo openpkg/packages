@@ -2,7 +2,7 @@
 ##  fsl.samhain -- OSSP fsl configuration
 ##
 
-ident (Yule|Samhain)/.+ q{
+ident (samhain)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )

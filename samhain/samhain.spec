@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
-Version:      1.7.10
-Release:      20030728
+Version:      1.7.11
+Release:      20030905
 
 #   package options
 %option       with_fsl  yes
@@ -42,6 +42,7 @@ Release:      20030728
 Source0:      http://la-samhna.de/samhain/samhain-current.tar.gz
 Source1:      rc.samhain
 Source2:      fsl.samhain
+Patch0:       samhain.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c samhain-%{version}
     %{l_gzip} -d -c samhain-%{version}.tar.gz | %{l_tar} xf -
+    %patch -p0
 
 %build
     cd samhain-%{version}
