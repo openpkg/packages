@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.6.1
-Release:      20050216
+Release:      20050223
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gv/gv-%{version}.tar.gz
@@ -66,6 +66,17 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    needsetenv=no;
+    case "%{l_platform -t}" in
+        *-sunos5.[6-9] )
+            %{l_shtool} subst \
+                -e 's;@USE_SETENV_CODE_TRUE@;;g' \
+                -e 's;@USE_SETENV_CODE_FALSE@;#;g' \
+                Makefile.in \
+                src/Makefile.in \
+                doc/Makefile.in
+        ;;
+    esac
 
 %build
     CC="%{l_cc}" \
