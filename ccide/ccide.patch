@@ -1,0 +1,14 @@
+Index: ccidemain.c
+--- ccidemain.c.orig	2004-09-28 17:18:35 +0200
++++ ccidemain.c	2004-09-29 09:43:47 +0200
+@@ -465,7 +465,9 @@
+ #endif
+ 
+ 	free(lws);
+-	lws = strndup(s1,s-s1);       
++	lws = malloc(s-s1+1);
++	memcpy(lws, s1, s-s1);
++	lws[s-s1] = '\0';
+ 
+ }
+ 

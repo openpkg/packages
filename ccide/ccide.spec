@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major  0.0.8
-%define       V_minor  5
+%define       V_minor  8
 
 #   package information
 Name:         ccide
@@ -38,10 +38,11 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040919
+Release:      20040929
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/ccide/ccide-%{V_major}-%{V_minor}.tar.gz
+Patch0:       ccide.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n ccide-%{V_major}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
