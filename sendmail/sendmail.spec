@@ -134,6 +134,7 @@ Provides:     MTA
           echo "define(\`confSTFILE', \`sendmail.stat')dnl"
           echo "define(\`confUBINDIR', \`%{l_prefix}/bin')dnl"
           echo "define(\`confLNOPTS', \`-f')dnl"
+          echo "define(\`confFORCE_RMAIL', \`yes')dnl"
           echo "APPENDDEF(\`confENVDEF', \`-DPATCH_AUTONOMOUS')dnl"
           echo "APPENDDEF(\`confENVDEF', \`-D_PATH_SENDMAILCF=\\\"%{l_prefix}/etc/sendmail/sendmail.cf\\\"')dnl"
           echo "APPENDDEF(\`confENVDEF', \`-D_PATH_SENDMAILPID=\\\"%{l_prefix}/var/sendmail/sendmail.pid\\\"')dnl"
@@ -218,6 +219,8 @@ Provides:     MTA
           's;ln -s *;$(LN) $(LNOPTS) $(DESTDIR);' \
           -- Makefile */Makefile */*/Makefile
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+      mv $RPM_BUILD_ROOT%{l_prefix}/bin/rmail \
+         $RPM_BUILD_ROOT%{l_prefix}/sbin/rmail
       #   remember the Sendmail M4 stuff for re-configuration
       (%{l_tar} cf $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.tar cf)
       compress $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.tar
