@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL
-Version:      1.2a6
-Release:      20021217
+Version:      1.2a7
+Release:      20030204
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/lmtp2nntp/lmtp2nntp-%{version}.tar.gz
