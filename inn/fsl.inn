@@ -9,8 +9,8 @@
 #   news.notice  @l_prefix@/var/inn/log/news.notice
 ident (.+)/news q{
     prefix(
-      prefix="%b %d %H:%M:%S %N $1: ", 
-      timezone=local
+        prefix="%b %d %H:%M:%S %N $1: ", 
+        timezone=local
     ) 
     -> {
         critical: file(path="@l_prefix@/var/inn/log/news.crit",   append=1, perm=0644);
