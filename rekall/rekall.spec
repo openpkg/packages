@@ -81,7 +81,7 @@ AutoReqProv:  no
 
 %build
     %{l_shtool} subst \
-         -e 's;/usr/include/python${SYSPYVER}/;%{l_prefix}/include/python/;g' \
+        -e 's;/usr/include/python${SYSPYVER}/;%{l_prefix}/include/python/;g' \
         configure
     ( echo "ac_cv_have_kde=have_kde=no"
       echo "kde_cv_uic_plugins=yes"
