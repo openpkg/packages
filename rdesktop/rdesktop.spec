@@ -63,17 +63,27 @@ AutoReqProv:  no
         --with-openssl=%{l_prefix} \
         --with-x=`%{l_prefix}/etc/rc --query x11_libdir`/..
     %{l_make} %{l_mflags} \
-        CC="%{l_cc} %{l_cflags -O} %{l_cppflags}"
+        CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
+        KEYMAP_PATH=%{l_prefix}/share/rdesktop/keymaps/
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/rdesktop/keymaps
     %{l_shtool} install -c -s -m 755 \
         rdesktop $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         doc/rdesktop.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    for f in \
+        keymaps/?? \
+        keymaps/??-?? \
+        keymaps/common \
+        keymaps/modifiers ; do
+        %{l_shtool} install -c -m 644 \
+            $f $RPM_BUILD_ROOT%{l_prefix}/share/rdesktop/keymaps/
+    done
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
