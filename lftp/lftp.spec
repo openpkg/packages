@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      3.0.5
-Release:      20040603
+Version:      3.0.6
+Release:      20040613
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lftp-%{version}.tar.bz2
