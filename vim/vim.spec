@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.1
 %define       V_vs  61
-%define       V_pl  100
+%define       V_pl  111
 
 #   package options
 %ifndef       with_x11
@@ -43,7 +43,7 @@ Distribution: OpenPKG [REL]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20020621
+Release:      20020624
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src1.tar.gz
@@ -151,6 +151,17 @@ Patch97:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.097
 Patch98:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.098
 Patch99:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.099
 Patch100:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.100
+Patch101:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.101
+Patch102:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.102
+Patch103:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.103
+Patch104:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.104
+Patch105:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.105
+Patch106:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.106
+Patch107:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.107
+Patch108:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.108
+Patch109:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.109
+Patch110:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.110
+Patch111:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.111
 
 #   build information
 Prefix:       %{l_prefix}
