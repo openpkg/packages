@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20041028
+Release:      20050105
 
 #   package options
 %option       with_extobjs  no
