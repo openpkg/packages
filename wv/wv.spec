@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      GPL
-Version:      0.7.4
-Release:      20030324
+Version:      0.7.5
+Release:      20030401
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
@@ -58,6 +58,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
@@ -69,7 +70,7 @@ AutoReqProv:  no
         --with-libwmf=%{l_prefix} \
         --with-Magick=%{l_prefix} \
         --with-glib=%{l_prefix} \
-        --with-libxml2=%{l_prefix} \
+        --with-libxml2=libxml2 \
         --with-libiconv=%{l_prefix} \
         --enable-static \
         --disable-shared
