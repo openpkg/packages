@@ -177,7 +177,7 @@ AutoReqProv:  no
     prog perl-ds:Graph = {
         version   = %{V_graph}
         url       = http://www.cpan.org/modules/by-module/Graph/
-        regex     = Graph-(__VER__)\.tar\.gz
+        regex     = Graph-(\d+\.\d{2})\.tar\.gz
     }
     prog perl-ds:Graph-Simple = {
         version   = %{V_graph_simple}
