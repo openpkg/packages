@@ -75,8 +75,8 @@ AutoReqProv:  no
     status display (OSD), which is also used for displaying subtitles.
 
 %prep
-    %setup0 -q -n mplayer-%{V_mplayer}
-    %setup5 -q -n mplayer-%{V_mplayer} -T -D -a 5
+    %setup0 -q
+    %setup5 -q -T -D -a 5
     %patch0 -p0
     %{l_shtool} subst \
         -e 's;u_int\([0-9]*\)_t;uint\1_t;g' \
