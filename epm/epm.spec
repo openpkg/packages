@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      3.7
-Release:      20040812
+Release:      20041109
 
 #   list of sources
 Source0:      ftp://ftp.easysw.com/pub/epm/%{version}/epm-%{version}-source.tar.bz2
@@ -62,7 +62,7 @@ AutoReqProv:  no
         url       = ftp://ftp.easysw.com/pub/epm/
         regex     = (__VER__)
         url       = ftp://ftp.easysw.com/pub/epm/__NEWVER__/
-        regex     = epm-(\d+\.\d+(\.\d+)*)-source\.tar\.bz2
+        regex     = epm-(\d+(\.\d+)*)-source\.tar\.bz2
     }
 
 %prep
