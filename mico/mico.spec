@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.7
-Release:      20030107
+Release:      20030110
 
 #   package options
 %option       with_ssl      no
@@ -106,6 +106,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include/mico \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mico \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man5 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8
@@ -114,6 +116,11 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install \
         INSTDIR=$RPM_BUILD_ROOT%{l_prefix} \
         SHARED_INSTDIR=$RPM_BUILD_ROOT%{l_prefix}
+
+    #   install our own things
+    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_musr@;%{l_musr};g' -e 's;@l_mgrp@;%{l_mgrp};g' \
+        %{SOURCE rc.mico} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   cleanup installation files
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
