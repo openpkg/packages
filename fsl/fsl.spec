@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        System
 License:      MIT-style
-Version:      0.1.9
-Release:      20020727
+Version:      0.1.10
+Release:      20020729
 
 #   package options
 %ifndef       with_debug

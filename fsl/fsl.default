@@ -15,10 +15,10 @@ map info    info;
 map debug   debug;
 
 #   default logging specification
-ident default q{
+default (.+)/.+ q{
     debug: 
     prefix(
-        prefix="%b %d %H:%M:%S <%L> [%P]: ", 
+        prefix="%b %d %H:%M:%S <%L> $1[%P]: ", 
         timezone=local
     ) -> 
     file(
