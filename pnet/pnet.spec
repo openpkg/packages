@@ -29,11 +29,11 @@ Summary:      DotGNU Portable.NET
 URL:          http://www.dotgnu.org/
 Vendor:       Southern Storm Software
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
 Version:      0.6.2
-Release:      20040103
+Release:      20040126
 
 #   package options
 %option       with_threads no

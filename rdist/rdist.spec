@@ -34,11 +34,11 @@ Summary:      Remote File Distribution
 URL:          http://www.magnicomp.com/rdist/
 Vendor:       MagniComp
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}
-Release:      20031127
+Release:      20040126
 
 #   package options
 %option       with_fsl  yes

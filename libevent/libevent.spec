@@ -29,11 +29,11 @@ Summary:      Asynchronous Event Notification Library
 URL:          http://monkey.org/~provos/libevent/
 Vendor:       Dug Song
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD License
 Version:      0.7c
-Release:      20031026
+Release:      20040126
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{version}.tar.gz

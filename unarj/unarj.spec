@@ -33,11 +33,11 @@ Summary:      Unpacker for ARJ Format Files
 URL:          http://www.arjsoft.com/arj.htm
 Vendor:       ARJ Software
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Archiver
 License:      Open Source
 Version:      %{V_base}
-Release:      20040124
+Release:      20040126
 
 #   list of sources
 Source0:      http://http.us.debian.org/debian/pool/non-free/u/unarj/unarj_%{V_base}.orig.tar.gz

@@ -29,11 +29,11 @@ Summary:      OpenPKG Operating System Import
 URL:          http://cvs.openpkg.org/rlog?f=openpkg-src/openpkg-import/openpkg-import.spec
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
-Version:      20031027
-Release:      20031027
+Version:      20040126
+Release:      20040126
 
 #   package options
 %option       with_mta      no

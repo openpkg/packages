@@ -29,11 +29,11 @@ Summary:      GNU GLOBAL Source Code Tag System
 URL:          http://www.gnu.org/software/global/
 Vendor:       Tama Communications Corp.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      GPL
 Version:      4.6.1
-Release:      20031021
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/global/global-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      SNMP Command Line Interface
 URL:          http://www.ibr.cs.tu-bs.de/projects/scli/
 Vendor:       TU Braunschweig
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.2.12
-Release:      20030707
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.ibr.cs.tu-bs.de/pub/local/scli/scli-%{version}.tar.gz

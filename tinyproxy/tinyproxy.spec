@@ -29,11 +29,11 @@ Summary:      Tiny HTTP/HTTPS Proxy Daemon
 URL:          http://tinyproxy.sourceforge.net/
 Vendor:       S. Young & R.J. Kaes
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      1.6.2
-Release:      20040109
+Release:      20040126
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tinyproxy/tinyproxy-%{version}.tar.gz

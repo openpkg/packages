@@ -29,11 +29,11 @@ Summary:      POSIX RegEx Library with Fuzzy Matching
 URL:          http://laurikari.net/tre/
 Vendor:       Ville Laurikari
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      0.6.4
-Release:      20040102
+Release:      20040126
 
 #   package options
 %option       with_agrep  no

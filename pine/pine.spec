@@ -33,11 +33,11 @@ Summary:      Programm for Internet News & Email (PINE)
 URL:          http://www.washington.edu/pine/
 Vendor:       University of Washington
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      Free but restricted
 Version:      %{V_here}
-Release:      20031003
+Release:      20040126
 
 #   package options
 %option       with_ssl  no

@@ -33,11 +33,11 @@ Summary:      S-Lang based Text Terminal Widget Toolkit
 URL:          ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/
 Vendor:       Eric Troan
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Terminal
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031214
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/newt-%{V_major}-%{V_minor}.src.rpm

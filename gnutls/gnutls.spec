@@ -29,11 +29,11 @@ Summary:      GNU SSL/TLS Library
 URL:          http://www.gnutls.org/
 Vendor:       The GnuTLS Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      1.0.4
-Release:      20040105
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz

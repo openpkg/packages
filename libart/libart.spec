@@ -33,11 +33,11 @@ Summary:      A library for high-performance 2D graphics.
 URL:          http://www.levien.com/libart/
 Vendor:       Ralph Levien
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030924
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/%{V_major}/libart_lgpl-%{version}.tar.bz2

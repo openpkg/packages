@@ -29,11 +29,11 @@ Summary:      Offline IMAP Client
 URL:          http://gopher.quux.org:70/devel/offlineimap
 Vendor:       John Goerzen
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL
 Version:      4.0.0
-Release:      20040105
+Release:      20040126
 
 #   list of sources
 Source0:      http://gopher.quux.org:70/devel/offlineimap/offlineimap_%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Forensic Analysis Toolkit
 URL:          http://www.sleuthkit.org/
 Vendor:       Brian Carrier et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      1.67
-Release:      20040107
+Release:      20040126
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz

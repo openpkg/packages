@@ -29,11 +29,11 @@ Summary:      Naive Bayes Email Filter
 URL:          http://www.nongnu.org/ifile/
 Vendor:       Jason D. M. Rennie
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL
 Version:      1.3.3
-Release:      20030811
+Release:      20040126
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/ifile/default.pkg/%{version}/ifile-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Logfile Rotation Tool
 URL:          http://www.weird.com/~woods/projects/newsyslog.html
 Vendor:       Theodore Ts'o
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        System
 License:      BSD
 Version:      1.1
-Release:      20031102
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.weird.com/pub/local/newsyslog-%{version}.tar.gz

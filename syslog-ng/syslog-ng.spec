@@ -35,11 +35,11 @@ Summary:      Syslog Daemon
 URL:          http://www.balabit.com/products/syslog_ng/
 Vendor:       Balázs Scheidler
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20040123
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.balabit.com/downloads/syslog-ng/%{V_sl_major}/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz

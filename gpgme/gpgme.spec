@@ -29,11 +29,11 @@ Summary:      GnuPG Made Easy
 URL:          http://www.gnupg.org/gpgme.html
 Vendor:       Marcus Brinkmann
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      0.4.4
-Release:      20040113
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpgme/gpgme-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Sound Format File Library
 URL:          http://www.zip.com.au/~erikd/libsndfile/
 Vendor:       Erik de Castro Lopo
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Audio
 License:      LGPL
 Version:      1.0.5
-Release:      20030503
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.zip.com.au/~erikd/libsndfile/libsndfile-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Cryptography Library
 URL:          ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/
 Vendor:       Werner Koch et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      LGPL
 Version:      1.1.91
-Release:      20031220
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgcrypt/libgcrypt-%{version}.tar.gz

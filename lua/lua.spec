@@ -29,11 +29,11 @@ Summary:      LUA Programming Language
 URL:          http://www.lua.org/
 Vendor:       Tecgraf
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Language
 License:      MIT
 Version:      5.0.1
-Release:      20031203
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.lua.org/ftp/lua-%{version}.tar.gz

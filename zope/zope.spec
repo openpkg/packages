@@ -29,11 +29,11 @@ Summary:      Content Management System and Application Server
 URL:          http://www.zope.org/
 Vendor:       Zope Corporation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      Zope Public License
 Version:      2.6.3
-Release:      20040109
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.zope.org/Products/Zope/%{version}/Zope-%{version}-src.tgz

@@ -29,11 +29,11 @@ Summary:      Yet oneOther Documentation Language
 URL:          http://www.xs4all.nl/~jantien/yodl/
 Vendor:       K. Kubat
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      1.31.18
-Release:      20030808
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.lilypond.org/pub/yodl/development/yodl-%{version}.tar.gz

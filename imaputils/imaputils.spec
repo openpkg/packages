@@ -29,11 +29,11 @@ Summary:      Generic IMAP Utilities
 URL:          http://www.washington.edu/imap/
 Vendor:       University of Washington
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      2000
-Release:      20030923
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/mail/imap-utils.tar.Z

@@ -29,11 +29,11 @@ Summary:      Create Temporary File Name
 URL:          http://www.mktemp.org/
 Vendor:       Todd Miller
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        System
 License:      BSD
 Version:      1.5
-Release:      20030702
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.mktemp.org/pub/mktemp/mktemp-%{version}.tar.gz

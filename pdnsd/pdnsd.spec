@@ -29,11 +29,11 @@ Summary:      Proxy DNS Daemon
 URL:          http://www.phys.uu.nl/~rombouts/pdnsd/
 Vendor:       Thomas Moestl
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      GPL
 Version:      1.1.9
-Release:      20040124
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/pdnsd-%{version}-par.tar.gz
@@ -45,7 +45,7 @@ Patch0:       pdnsd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make
+BuildPreReq:  OpenPKG, openpkg >= 20030103, make, flex, bison
 PreReq:       OpenPKG, openpkg >= 20030103
 AutoReq:      no
 AutoReqProv:  no

@@ -29,11 +29,11 @@ Summary:      OpenPGP Library
 URL:          http://www.winpt.org/opencdk.html
 Vendor:       Timo Schulz
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      0.5.3
-Release:      20031129
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/opencdk/opencdk-%{version}.tar.gz

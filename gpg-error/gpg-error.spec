@@ -29,11 +29,11 @@ Summary:      GnuPG Error Library
 URL:          ftp://ftp.gnupg.org/gcrypt/alpha/libgpg-error/
 Vendor:       g10 Code GmbH
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      LGPL
 Version:      0.6
-Release:      20031229
+Release:      20040126
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgpg-error/libgpg-error-%{version}.tar.gz

@@ -29,11 +29,11 @@ Summary:      Interactive Drawing Tool
 URL:          http://www.xfig.org/
 Vendor:       Brian V. Smith et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20030808
+Release:      20040126
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/xfig.%{version}.code_only.tar.gz
