@@ -143,7 +143,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20021004
+Release:      20021005
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/apache_%{V_apache}.tar.gz
@@ -527,6 +527,7 @@ AutoReqProv:  no
 %if "%{with_mod_php_transsid}" == "yes"
           --enable-trans-sid \
 %endif
+          --without-pear \
           --disable-shared \
           --enable-inline-optimization \
           --enable-track-vars
