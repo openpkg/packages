@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Development
 License:      GPL
 Version:      1.5.14
-Release:      20050212
+Release:      20050308
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz
@@ -71,7 +71,8 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --disable-shared
+        --enable-static \
+        --enable-shared
 
     #   build package
     %{l_make} %{l_mflags}
@@ -84,6 +85,7 @@ AutoReqProv:  no
 
     #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libltdl.so*
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
