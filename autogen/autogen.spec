@@ -29,11 +29,11 @@ Summary:      Automated Text and Program Generation Tool
 URL:          http://www.gnu.org/software/autogen/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      GPL
 Version:      5.5.5
-Release:      20030624
+Release:      20030630
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
