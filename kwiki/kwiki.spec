@@ -62,7 +62,7 @@
 %define       V_kwiki_guestbook             0.13
 %define       V_kwiki_htmlblocks            0.11
 %define       V_kwiki_livesearch            0.06
-%define       V_kwiki_pagetemplate          0.03
+%define       V_kwiki_pagetemplate          0.04
 %define       V_kwiki_email                 0.02
 %define       V_kwiki_formatter_pod         0.11
 %define       V_kwiki_podblocks             0.11
@@ -99,7 +99,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050320
+Release:      20050328
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
