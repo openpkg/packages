@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}%{V_minor}
-Release:      20041003
+Release:      20041004
 
 #   package options
 %option       with_mysql  no
@@ -84,8 +84,8 @@ AutoReqProv:  no
 %track
     prog jabberd = {
         version   = %{version}
-        url       = http://jabberd.jabberstudio.org/2/
-        regex     = jabberd-(__VER__)\.tar\.gz
+        url       = http://www.jabberstudio.org/files/jabberd2/
+        regex     = jabberd-(\d+\.\d+(\.\d+|s\d+))\.tar\.gz
     }
 
 %prep
