@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040516
+Release:      20040526
 
 #   list of sources
 Source0:      http://spruce.sourceforge.net/gmime/sources/v%{V_major}/gmime-%{version}.tar.gz
@@ -46,7 +46,7 @@ Source0:      http://spruce.sourceforge.net/gmime/sources/v%{V_major}/gmime-%{ve
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2, libiconv, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2, libiconv, gcc, make, zlib
 PreReq:       OpenPKG, openpkg >= 20040130, glib2, libiconv
 AutoReq:      no
 AutoReqProv:  no
