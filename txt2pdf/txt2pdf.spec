@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      Shareware
-Version:      7.4
-Release:      20040609
+Version:      7.5
+Release:      20040903
 
 #   list of sources
-Source0:      http://www.sanface.com/archive/txt2pdf.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/txt2pdf/txt2pdf-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,8 +54,8 @@ AutoReqProv:  no
 %track
     prog txt2pdf = {
         version   = %{version}
-        url       = http://www.sanface.com/txt2pdf.html
-        regex     = "Version ((\\d+\\.)*\\d+)"
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/txt2pdf/
+        regex     = txt2pdf-(__VER__)\.tar\.gz
     }
 
 %prep
