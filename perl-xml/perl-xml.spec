@@ -66,6 +66,8 @@
 %define       V_xml_dumper              0.71
 %define       V_xml_mini                1.2.8
 %define       V_xml_smart               1.6.8
+%define       V_xml_stream              1.22
+%define       V_xml_dt                  0.33
 
 #   package information
 Name:         perl-xml
@@ -78,7 +80,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041009
+Release:      20041015
 
 #   package options
 %option       with_libxml            no
@@ -137,6 +139,8 @@ Source37:     http://www.cpan.org/modules/by-module/CSS/CSS-%{V_css}.tar.gz
 Source38:     http://www.cpan.org/modules/by-module/CSS/CSS-Tiny-%{V_css_tiny}.tar.gz
 Source39:     http://www.cpan.org/modules/by-module/HTML/HTML-Template-%{V_html_template}.tar.gz
 Source40:     http://www.cpan.org/modules/by-module/HTML/HTML-Template-Extension-%{V_html_template_extension}.tar.gz
+Source41:     http://www.cpan.org/modules/by-module/XML/XML-Stream-%{V_xml_stream}.tar.gz
+Source42:     http://www.cpan.org/modules/by-module/XML/XML-DT-%{V_xml_dt}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -201,6 +205,8 @@ AutoReqProv:  no
     - XML::Dumper (%{V_xml_dumper})
     - XML::Mini (%{V_xml_mini})
     - XML::Smart (%{V_xml_smart})
+    - XML::Stream (%{V_xml_stream})
+    - XML::DT (%{V_xml_dt})
     - HTML::Tagset (%{V_html_tagset})
     - HTML::Parser (%{V_html_parser})
     - HTML::Tree (%{V_html_tree})
@@ -408,6 +414,16 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-Smart-(__VER__)\.tar\.gz
     }
+    prog perl-xml:XML-Stream = {
+        version   = %{V_xml_stream}
+        url       = http://www.cpan.org/modules/by-module/XML/
+        regex     = XML-Stream-(__VER__)\.tar\.gz
+    }
+    prog perl-xml:XML-DT = {
+        version   = %{V_xml_dt}
+        url       = http://www.cpan.org/modules/by-module/XML/
+        regex     = XML-DT-(__VER__)\.tar\.gz
+    }
     prog perl-xml:CSS = {
         version   = %{V_css}
         url       = http://www.cpan.org/modules/by-module/CSS/
@@ -461,6 +477,8 @@ AutoReqProv:  no
     %setup -q -T -D -a 38
     %setup -q -T -D -a 39
     %setup -q -T -D -a 40
+    %setup -q -T -D -a 41
+    %setup -q -T -D -a 42
 
 %build
 
@@ -517,6 +535,10 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE38} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE39} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE40} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE41} configure build install
+%if "%{with_libxml}" == "yes"
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE42} configure build install
+%endif
 
     #   pre-activate the XML::SAX parsers
     eval `%{l_prefix}/bin/perl -V:installvendorlib`
