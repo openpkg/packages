@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        GNU
 License:      GPL
-Version:      2.0.22
-Release:      20020721
+Version:      2.1
+Release:      20020801
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/fetish/textutils-%{version}.tar.gz
