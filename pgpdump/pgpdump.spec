@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
 Version:      0.22
-Release:      20040123
+Release:      20040124
 
 #   list of sources
 Source0:      ftp://pgp.iijlab.net/pub/pgp/tools/pgpdump-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://pgp.iijlab.net/pub/pgp/tools/pgpdump-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, zlib, bzip2
+PreReq:       OpenPKG, openpkg >= 20030103, zlib, bzip2
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,12 +58,14 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}"
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O} \
        CC="%{l_cc}" \
-       CFLAGS="%{l_cflags -O}"
+       CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+       LIBS="%{l_ldflags} -lbz2 -lz"
 
 %install
     rm -rf $RPM_BUILD_ROOT
