@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      0.9.0
+Version:      0.9.1
 Release:      20041226
 
 #   list of sources
@@ -47,7 +47,7 @@ PreReq:       OpenPKG, openpkg >= 20040130
 PreReq:       perl, perl-time, perl-text, perl-net, perl-www
 PreReq:       cfg, cfg::with_perl = yes
 PreReq:       flowtools, flowtools::with_perl = yes
-PreReq:       rrdtool
+PreReq:       rrdtool, apache
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,17 +71,10 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/flow2rrd \
+        --localstatedir=%{l_prefix}/var/flow2rrd \
         --with-perl=%{l_prefix}/bin/perl \
         --with-pod2man=%{l_prefix}/bin/pod2man
     %{l_make} %{l_mflags}
-
-    #   adjust paths
-    %{l_shtool} subst \
-        -e 's;flow2rrd\.cfg;%{l_prefix}/etc/flow2rrd/flow2rrd.cfg;g' \
-        flow2rrd
-    %{l_shtool} subst \
-        -e 's;/var/tmp/flow2rrd.rrd;%{l_prefix}/var/flow2rrd/flow2rrd.rrd;' \
-        flow2rrd.cfg
 
     #   create storage wrapper for flow-capture(1)'s -R option
     ( echo "#!/bin/sh"
@@ -101,10 +94,6 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         flow2rrd-store $RPM_BUILD_ROOT%{l_prefix}/bin/
 
-    #   create directory of default RRD
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/flow2rrd
-
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
@@ -115,4 +104,31 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    if [ ".$1" = .1 ]; then
+        #   add hook to Apache configuration
+        apacheconf="$RPM_INSTALL_PREFIX/etc/apache/apache.conf"
+        if [ -f $apacheconf ]; then
+            ( echo "ScriptAlias /flow2rrd $RPM_INSTALL_PREFIX/bin/flow2rrd"
+            ) | $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                    -a -i "$RPM_INSTALL_PREFIX:flow2rrd" $apacheconf
+        fi
+    fi
+
+%preun
+    #   before erase, remove RRD
+    [ $1 -eq 0 ] || exit 0
+    rm -f  $RPM_INSTALL_PREFIX/var/flow2rrd/* >/dev/null 2>&1 || true
+    exit 0
+
+%postun
+    if [ ".$1" = .0 ]; then
+        #   remove hook from Apache configuration
+        apacheconf="$RPM_INSTALL_PREFIX/etc/apache/apache.conf"
+        if [ -f $apacheconf ]; then
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -r -i "$RPM_INSTALL_PREFIX:flow2rrd" $apacheconf
+        fi
+    fi
 
