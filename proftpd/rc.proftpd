@@ -3,23 +3,34 @@
 ##  rc.proftpd -- Run-Commands for ProFTPD
 ##
 
+%config
+    proftpd_enable="yes"
+
 %start -p 200 -u root
-    @l_prefix@/sbin/proftpd
+    if opServiceEnabled proftpd; then
+        @l_prefix@/sbin/proftpd
+    fi
 
 %stop -p 200 -u root
-    if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
-        kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
+    if opServiceEnabled proftpd; then
+        if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
+            kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
+        fi
     fi
 
 %restart -u root
-    if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
-        kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
-        sleep 2
+    if opServiceEnabled proftpd; then
+        if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
+            kill -TERM `cat @l_prefix@/var/proftpd/proftpd.pid`
+            sleep 2
+        fi
+        @l_prefix@/sbin/proftpd
     fi
-    @l_prefix@/sbin/proftpd
 
 %reload -u root
-    if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
-        kill -HUP `cat @l_prefix@/var/proftpd/proftpd.pid`
+    if opServiceEnabled proftpd; then
+        if [ -f @l_prefix@/var/proftpd/proftpd.pid ]; then
+            kill -HUP `cat @l_prefix@/var/proftpd/proftpd.pid`
+        fi
     fi
 
