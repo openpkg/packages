@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      1.4.0
-Release:      20041216
+Release:      20050110
 
 #   package options
 %option       with_idea  no
@@ -109,6 +109,7 @@ AutoReqProv:  no
         --enable-http \
         --enable-hkp \
         --disable-mailto \
+        --disable-gnupg-iconv \
         --with-included-gettext \
         --disable-nls
     %{l_make} %{l_mflags}
