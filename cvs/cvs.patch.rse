@@ -3544,10 +3544,10 @@ diff -u -d -r1.1.1.10 root.c
 Index: src/sanity.sh
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/sanity.sh,v
-retrieving revision 1.1.1.11
-diff -u -d -r1.1.1.11 sanity.sh
---- src/sanity.sh	9 Dec 2003 17:40:07 -0000	1.1.1.11
-+++ src/sanity.sh	11 Dec 2003 21:04:12 -0000
+retrieving revision 1.1.1.12
+diff -u -d -r1.1.1.12 sanity.sh
+--- src/sanity.sh	18 Dec 2003 17:40:36 -0000	1.1.1.12
++++ src/sanity.sh	20 Dec 2003 19:51:53 -0000
 @@ -391,6 +391,7 @@
  # "debugger"
  #set -x
@@ -3610,10 +3610,10 @@ diff -u -d -r1.1.1.11 sanity.sh
 Index: src/server.c
 ===================================================================
 RCS file: /e/ossp/pkg/tool/cvs/cvs/cvs/src/server.c,v
-retrieving revision 1.1.1.12
-diff -u -d -r1.1.1.12 server.c
---- src/server.c	9 Dec 2003 16:38:05 -0000	1.1.1.12
-+++ src/server.c	11 Dec 2003 21:04:13 -0000
+retrieving revision 1.1.1.13
+diff -u -d -r1.1.1.13 server.c
+--- src/server.c	18 Dec 2003 18:12:05 -0000	1.1.1.13
++++ src/server.c	20 Dec 2003 20:15:22 -0000
 @@ -112,6 +112,16 @@
  
  # endif /* AUTH_SERVER_SUPPORT */
@@ -3683,7 +3683,7 @@ diff -u -d -r1.1.1.12 server.c
    REQ_LINE("update", serve_update, RQ_ESSENTIAL),
    REQ_LINE("diff", serve_diff, 0),
    REQ_LINE("log", serve_log, 0),
-@@ -5194,8 +5228,13 @@
+@@ -5208,8 +5242,13 @@
      {
  	char *env;
  
@@ -3697,7 +3697,7 @@ diff -u -d -r1.1.1.12 server.c
  	(void) putenv (env);
  
  	env = xmalloc (sizeof "USER=" + strlen (username));
-@@ -5727,6 +5766,10 @@
+@@ -5741,6 +5780,10 @@
  	|| !strip_trailing_newlines (password))
  	error (1, 0, "Maximum line length exceeded during authentication.");
  
@@ -3708,7 +3708,7 @@ diff -u -d -r1.1.1.12 server.c
      /* ... and make sure the protocol ends on the right foot. */
      /* See above comment about error handling.  */
      getnline( &tmp, &tmp_allocated, PATH_MAX, stdin );
-@@ -6437,3 +6480,517 @@
+@@ -6451,3 +6494,517 @@
  	    cvs_output (text, 0);
      }
  }
@@ -4210,7 +4210,7 @@ diff -u -d -r1.1.1.12 server.c
 +    }
 +
 +    /* Switch to run as this user. */
-+    switch_to_user(host_user);
++    switch_to_user(username, host_user);
 +    free(tmp);
 +    free(repository);
 +    free(username);

@@ -24,7 +24,7 @@
 ##
 
 #   the involved versions
-%define       V_cvs       1.12.4
+%define       V_cvs       1.12.5
 %define       V_cvslock   0.2
 
 #   package information
@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20031211
+Release:      20031220
 
 #   package options
 %option       with_fsl         yes
