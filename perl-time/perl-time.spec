@@ -27,7 +27,7 @@
 %define       V_time_date          1.1301
 %define       V_time_hires         1.35
 %define       V_date_manip         5.40
-%define       V_date_calc          5.0
+%define       V_date_calc          5.1
 %define       V_class_date         1.1.1
 %define       V_benchmark_timer    0.5
 
