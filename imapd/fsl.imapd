@@ -110,7 +110,7 @@ ident (master)/.+ q{
     }
 };
 
-ident (cyr_expire|ctl_cyrusdb|tls_prune)/.+ q{
+ident (cyr_expire|ctl_cyrusdb|tls_prune|delprune)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )
@@ -122,7 +122,7 @@ ident (cyr_expire|ctl_cyrusdb|tls_prune)/.+ q{
     }
 };
 
-ident (lmtpunix)/.+ q{
+ident (lmtpunix|squatter)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )
