@@ -1,57 +1,32 @@
 Index: Makefile
---- Makefile.orig	2004-04-20 21:57:10.000000000 +0200
-+++ Makefile	2004-06-18 10:14:40.253031000 +0200
-@@ -14,12 +14,12 @@
+--- Makefile.orig	2005-03-16 01:42:32 +0100
++++ Makefile	2005-03-16 10:21:34 +0100
+@@ -14,13 +14,13 @@
  compile-static: no-perl-static mactime sorter file test
  
  no-perl:
 -	cd src/misc; make "CC=$(CC)" MAKELEVEL=
+-	cd src/imgtools; make "CC=$(CC)" MAKELEVEL=
 -	cd src/hashtools; make "CC=$(CC)" MAKELEVEL=
 -	cd src/fstools; make "CC=$(CC)" MAKELEVEL=
 -	cd src/mmtools; make "CC=$(CC)" MAKELEVEL=
 -	cd src/srchtools; make "CC=$(CC)" MAKELEVEL=
 -	cd src/disktools; make "CC=$(CC)" MAKELEVEL=
-+	cd src/misc; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/hashtools; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/fstools; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/mmtools; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/srchtools; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/disktools; make -e "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/misc; make "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/imgtools; make "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/hashtools; make "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/fstools; make "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/mmtools; make "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/srchtools; make "CC=$(CC)" OPT=-O MAKELEVEL=
++	cd src/disktools; make "CC=$(CC)" OPT=-O MAKELEVEL=
  
  no-perl-static:
  	cd src/misc; make "CC=$(CC)" OPT=-static MAKELEVEL=
-Index: src/mmtools/mm_tools.h
---- src/mmtools/mm_tools.h.orig	2004-07-30 07:22:58 +0200
-+++ src/mmtools/mm_tools.h	2004-08-02 10:42:54 +0200
-@@ -88,6 +88,14 @@
- #endif
- 
- #endif /* FREEBSD */
-+#if defined(FREEBSD2) || defined(FREEBSD3) || defined(FREEBSD4)
-+#   ifndef PRIx64
-+#      define PRIx64      "llx"   /* uint64_t */
-+#   endif
-+#   ifndef PRIu64
-+#      define PRIu64      "llu"   /* uint64_t */
-+#   endif
-+#endif /* FREEBSD */
- 
-  /*
-   * BSD/OS can handle filesystems > 2GB.
-@@ -107,6 +115,16 @@
- #include <inttypes.h>
- #endif
-
-+/*
-+ * NetBSD
-+ *
-+ */
-+#if defined(NETBSD16)
-+#define SUPPORTED
-+#define STRTOUL		strtoul
-+#endif /* NETBSD */
-+
-+
- #if defined(DARWIN)
- #define SUPPORTED
- #define STRTOUL		strtoul
+Index: src/file/magic/Magdir/msdos
+--- src/file/magic/Magdir/msdos.orig	2005-03-16 01:42:29 +0100
++++ src/file/magic/Magdir/msdos	2005-03-25 09:38:32 +0100
+@@ -403,4 +403,3 @@
+ # as below. Unfortunately the following only prints out the first couple
+ # of characters instead of all the "description length"
+ # number of characters -- indicated by the ulelong at offset 60.
+->>(64.l)  lestring16 >0 Description: %15.15s
