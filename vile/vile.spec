@@ -42,7 +42,8 @@
 %define       V_patch16 p
 %define       V_patch17 q
 %define       V_patch18 r
-%define       V_patchL  %{V_patch18}
+%define       V_patch19 s
+%define       V_patchL  %{V_patch19}
 
 #   package information
 Name:         vile
@@ -55,7 +56,7 @@ Class:        EVAL
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
-Release:      20050323
+Release:      20050325
 
 #   package options
 %option       with_x11   no
@@ -81,6 +82,7 @@ Patch15:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch15}
 Patch16:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch16}.patch.gz
 Patch17:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch17}.patch.gz
 Patch18:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch18}.patch.gz
+Patch19:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch19}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -113,7 +115,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n vile-%{V_base}
-    %patch -p1 -P 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+    %patch -p1 -P 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
     %patch -p0 -P 0
     chmod u+w filters/sql-filt.l*
     %{l_shtool} subst \
@@ -142,7 +144,7 @@ AutoReqProv:  no
 %endif
         --without-iconv \
         --without-locale
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
