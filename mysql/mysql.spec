@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major   3.23
-%define       V_minor   55
+%define       V_minor   56
 
 #   package information
 Name:         mysql
@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030211
+Release:      20030318
 
 #   package options
 %option       with_berkeleydb  yes
@@ -119,6 +119,9 @@ Conflicts:    mysql4
         *-linux*   ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
         *-solaris* ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
     esac
+
+    # only use system default path
+    unset LD_LIBRARY_PATH || true
 
     #   configure source tree
     CC="%{l_cc}" \
