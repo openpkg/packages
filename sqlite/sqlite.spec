@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      PD
 Version:      2.8.0
-Release:      20030217
+Release:      20030510
 
 #   package options
 %option       with_utf8            no
@@ -87,9 +87,10 @@ AutoReqProv:  no
     CFLAGS="$CFLAGS -DNDEBUG=1"
 %endif
 %if "%{with_readline}" == "yes"
-    CPPFLAGS="$CPPFLAGS %{l_cppflags readline}"
-    CFLAGS="$CFLAGS %{l_cppflags readline}"
-    LIBS="$LIBS -lreadline -ltermcap"
+    config_TARGET_READLINE_INC="%{l_cppflags readline}"
+    export config_TARGET_READLINE_INC
+    config_TARGET_READLINE_LIBS="%{l_ldflags} -lreadline -ltermcap"
+    export config_TARGET_READLINE_LIBS
 %endif
     ./configure \
         --prefix=%{l_prefix} \
