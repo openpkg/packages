@@ -35,11 +35,11 @@ Summary:      Mail Filter Identifying Spam
 URL:          http://www.spamassassin.org/
 Vendor:       Justin Mason
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL/Artistic
-Version:      2.52
-Release:      20030327
+Version:      2.53
+Release:      20030330
 
 #   list of sources
 Source0:      http://www.spamassassin.org/released/Mail-SpamAssassin-%{version}.tar.gz
