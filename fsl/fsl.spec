@@ -32,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        System
 License:      MIT-style
-Version:      0.1.7
+Version:      0.1.8
 Release:      20020725
 
 #   package options
