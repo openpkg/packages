@@ -61,10 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;^\(ac_config_sub=\)$ac_aux_dir/;\1%{l_prefix}/libexec/config/;' \
-        -e 's;^\(ac_config_guess=\)$ac_aux_dir/;\1%{l_prefix}/libexec/config/;' \
-        configure
+    %{l_prefix}/bin/config install
 
 %build
     CC="%{l_cc}" \
