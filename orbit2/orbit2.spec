@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20041011
+Release:      20041015
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit%{V_major}/%{V_major}.%{V_minor}/ORBit%{V_major}-%{version}.tar.gz
@@ -47,7 +47,7 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit%{V_major}/%{V_major}.%
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2, libidl, linc >= 1.1.0, popt, pkgconfig, make, bison, flex
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2, libidl, linc >= 1.1.0, popt, pkgconfig, make, bison, flex, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, glib2, libidl, linc >= 1.1.0, popt
 AutoReq:      no
 AutoReqProv:  no

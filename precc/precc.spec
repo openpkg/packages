@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Compiler
 License:      Open Source
 Version:      2.51g
-Release:      20040726
+Release:      20041015
 
 #   list of sources
 Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
@@ -42,7 +42,7 @@ Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
