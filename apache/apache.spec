@@ -616,9 +616,14 @@ AutoReqProv:  no
 %if "%{with_mod_php_oci7}" == "yes" || "%{with_mod_php_oci8}" == "yes"
       ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
       export ORACLE_HOME
-      %{l_shtool} subst \
-          -e 's;OCI8_DIR/lib;OCI8_DIR/lib32;' \
-          configure
+      oracle_libdir="`%{l_prefix}/etc/rc --query oracle_libdir`"
+      case "$oracle_libdir" in
+          */lib32 )
+              %{l_shtool} subst \
+                  -e 's;OCI8_DIR/lib;OCI8_DIR/lib32;' \
+                  configure
+              ;;
+      esac
 %endif
 %if "%{with_mod_php_sendmail}" == "yes"
       PROG_SENDMAIL="%{l_prefix}/sbin/sendmail" \
