@@ -26,7 +26,7 @@
 #   package information
 Name:         mirror
 Summary:      Batch Client for FTP Mirroring
-URL:          http://sunsite.doc.ic.ac.uk/packages/mirror/
+URL:          http://sunsite.org.uk/packages/mirror/
 Vendor:       Lee McLoughlin
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
@@ -36,7 +36,7 @@ Version:      2.9
 Release:      20020529
 
 #   list of sources
-Source0:      ftp://sunsite.doc.ic.ac.uk/packages/mirror/mirror-%{version}.tar.gz
+Source0:      ftp://sunsite.org.uk/packages/mirror/mirror-%{version}.tar.gz
 Patch0:       mirror.patch
 Source1:      mirror-summary
 Source2:      mirror.defaults
