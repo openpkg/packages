@@ -57,8 +57,8 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    CC="/usr/bin/cc" \
-    CXX="/usr/bin/c++" \
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
