@@ -26,18 +26,18 @@
 #   package information
 Name:         smbc
 Summary:      SMB Text-Mode Client
-URL:          http://www.air.rzeszow.pl/smbc/smbc/
+URL:          http://smbc.airm.net/
 Vendor:       Rafal Michniewicz
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.9.0
-Release:      20040826
+Version:      1.0.0
+Release:      20040930
 
 #   list of sources
-Source0:      http://www.air.rzeszow.pl/smbc/smbc/%{version}/smbc-%{version}.tgz
+Source0:      http://smbc.airm.net/%{version}/smbc-%{version}.tgz
 Patch0:       smbc.patch
 
 #   build information
@@ -60,8 +60,8 @@ AutoReqProv:  no
 %track
     prog smbc = {
         version   = %{version}
-        url       = http://www.air.rzeszow.pl/smbc/smbc/en/index.php
-        regex     = smbc-(__VER__)
+        url       = http://smbc.airm.net/en/index.php
+        regex     = download\s+(__VER__)
     }
 
 %prep
@@ -75,7 +75,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --datadir=%{l_prefix}/share/smbc \
+        --datadir=%{l_prefix}/share \
         --with-libiconv-prefix=%{l_prefix} \
         --with-libintl-prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
@@ -84,10 +84,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    mv  $RPM_BUILD_ROOT%{l_prefix}/share/smbc/doc/sample.smbcrc \
-        $RPM_BUILD_ROOT%{l_prefix}/share/smbc/sample.smbcrc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/smbc/doc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/smbc/locale
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

@@ -1,12 +1,21 @@
 Index: src/smbc.c
---- src/smbc.c.orig	2004-08-10 13:15:01 +0200
-+++ src/smbc.c	2004-08-10 13:15:11 +0200
-@@ -1095,7 +1095,7 @@
+--- src/smbc.c.orig	2004-09-23 11:07:25 +0200
++++ src/smbc.c	2004-09-30 20:24:55 +0200
+@@ -23,6 +23,8 @@
+ #endif /* HAVE_STRINGS_H */
+ #endif /* not HAVE_STRING_H */
+ 
++#include <sys/types.h>
++#include <signal.h>
+ #include <sys/ioctl.h>
+ #include <libintl.h>
+ #include <sys/file.h>
+@@ -1342,7 +1344,7 @@
    int Rkey, Rsel, RmaxY, Rx6, Ri, RlFirst, RlSelect;
    TTdownload *RdownloadListTmp, *RdownloadListTmp2;
    int Rcut = 0;
 -  sighandler_t RpreviousAction;
 +  void (*RpreviousAction)();
  
-   void RpaintList(int Rfirst, int Rselect)
-   {
+   void 
+   RpaintList(int Rfirst, int Rselect)
