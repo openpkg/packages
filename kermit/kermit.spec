@@ -32,12 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Communication
 License:      GPL
-Version:      8.0.200
-Release:      20020206
+Version:      8.0.201
+Release:      20020318
 
 #   list of sources
-Source0:      ftp://kermit.columbia.edu/kermit/archive/cku197.tar.gz
-Source1:      ftp://kermit.columbia.edu/kermit/test/tar/cku200b04.tar.gz
+Source0:      ftp://kermit.columbia.edu/kermit/archives/cku201.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,13 +54,13 @@ AutoReqProv:  no
     communication tasks. 
 
 %prep
-    %setup0 -q -c -n kermit-%{version}
-    %setup1 -q -T -D -a 1
+    %setup -q -c -n kermit-%{version}
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
     %{l_shtool} subst \
-        -e 's;-g -O -Usun -DSVR4;-g -Usun -DSVR4;g' \
+        -e 's;-g -O;-g;g' \
+        -e 's;ln -s;ln;g' \
         makefile
     case "%{l_target}" in
         *-freebsd*    ) os="freebsd4"   ;;
@@ -70,13 +69,13 @@ AutoReqProv:  no
         *-solaris*    ) os="solaris2xg" ;;
         *-linux*      ) os="linux"      ;;
     esac
-    %{l_make} %{l_mflags -O} -f makefile \
+    %{l_make} %{l_mflags} -f makefile \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
         BINDIR=%{l_prefix}/bin \
         MANDIR=%{l_prefix}/man/man1 MANEXT=1 \
         INFODIR=%{l_prefix}/share/kermit \
-        $os manpage
+        $os
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -85,11 +84,11 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/share/kermit
     %{l_make} %{l_mflags} -f makefile \
-        BINDIR=%{l_prefix}/bin \
-        MANDIR=%{l_prefix}/man/man1 MANEXT=1 \
+        BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
+        MANDIR=$RPM_BUILD_ROOT%{l_prefix}/man/man1 MANEXT=1 \
         INFODIR=$RPM_BUILD_ROOT%{l_prefix}/share/kermit \
-        DESTDIR=$RPM_BUILD_ROOT \
         install
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/ckermit.ini
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
