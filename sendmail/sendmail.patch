@@ -1,6 +1,6 @@
 --- sendmail/conf.c.orig	Tue Oct 16 11:24:13 2001
 +++ sendmail/conf.c	Wed Oct 17 18:49:33 2001
-@@ -470,6 +470,12 @@
+@@ -504,6 +504,12 @@
  		ndbm_map_lookup, ndbm_map_store);
  #endif /* NDBM */
  
@@ -13,7 +13,7 @@
  #if NIS
  	MAPDEF("nis", NULL, MCF_ALIASOK,
  		map_parseargs, nis_map_open, null_map_close,
-@@ -5381,6 +5387,9 @@
+@@ -5675,6 +5681,9 @@
  #if NDBM
  	"NDBM",
  #endif /* NDBM */
@@ -25,7 +25,7 @@
  #endif /* NETINET */
 --- sendmail/map.c.orig	Tue Oct 16 11:22:26 2001
 +++ sendmail/map.c	Thu Oct 18 09:34:53 2001
-@@ -1822,12 +1822,443 @@
+@@ -1840,12 +1840,443 @@
  }
  
  #endif /* NDBM */
