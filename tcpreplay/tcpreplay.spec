@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      BSD-style
-Version:      2.2.2
-Release:      20040622
+Version:      2.3.0
+Release:      20040906
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
@@ -62,10 +62,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's/#include "fakepcap.h";/#include "fakepcap.h"/' \
+        tcpprep.c
 
 %build
     export CC="%{l_cc}"
-    #   FIXME: evil hack to workaround ld(1) segfaults
+    #   FIXME rse: evil hack to workaround ld(1) segfaults
     case "%{l_platform -t}" in
         *-freebsd4* ) CC="/usr/bin/gcc" ;;
     esac
