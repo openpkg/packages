@@ -64,6 +64,9 @@ AutoReqProv:  no
 %prep
     %setup -q -n glib-%{version}
     %{l_shtool} subst \
+        -e 's;\$export_dynamic_flag_spec;;g' \
+        configure
+    %{l_shtool} subst \
         -e 's;/glib-2\.0;/glib2;g' \
         -e 's;lib\(g[a-z]*\)-2\.0;lib\12;g' \
         Makefile.in \
@@ -72,7 +75,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/glib-2\.0;/glib2;g' \
         -e 's;-l\(g[a-z]*\)-2\.0;-l\12;g' \
-        -e 's;-Wl,--export-dynamic;;g' \
         *-2.0.pc.in
 
 %build
