@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      GPL
-Version:      3.0.0
-Release:      20031014
+Version:      3.0.1
+Release:      20031216
 
 #   package options
 %option       with_pam  no
