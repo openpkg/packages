@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20020602
+Release:      20020819
 
 #   list of sources
 Source0:      ftp://sunsite.informatik.rwth-aachen.de/pub/comp/tex/teTeX/1.0/distrib/sources/teTeX-src-%{V_src}.tar.gz
@@ -70,6 +70,9 @@ AutoReqProv:  no
     Lamport. The OpenPKG teTeX package also contains David Carlisle'
     xmltex (namespace-aware XML parser written in TeX) and Sebastian
     Rahtz' PassiveTeX (XML-FO rendering engine).
+
+    Options:
+    --define 'with_x11  %{with_x11}'
 
 %prep
     %setup -q -n teTeX-%{V_base}

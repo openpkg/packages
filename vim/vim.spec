@@ -43,7 +43,7 @@ Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20020818
+Release:      20020819
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src1.tar.gz
@@ -130,6 +130,9 @@ AutoReqProv:  no
     available in the traditional Vi. For example, Vim has multi level undo,
     multi windows and buffers, syntax highlighting, com- mand line editing,
     filename completion, on-line help, and visual selection.
+
+    Options:
+    --define 'with_x11  %{with_x11}'
 
 %prep
     %setup0 -q -c
