@@ -73,7 +73,7 @@ AutoReqProv:  no
         --enable-languages="c,c++" \
         --enable-threads \
         --disable-maintainer-mode \
-        --enable-shared \
+        --disable-shared \
         --disable-nls \
         $options
 
