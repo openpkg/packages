@@ -23,8 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: thl: fsl version requirement should disappear before release
-
 #   package information
 Name:         teapop
 Summary:      Teapop POP3-Server
@@ -34,7 +32,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
-Version:      0.3.5
+Version:      0.3.6
 Release:      20030721
 
 #   package options
