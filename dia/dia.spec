@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
-Version:      0.90
-Release:      20030104
+Version:      0.91
+Release:      20030603
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{version}/dia-%{version}.tar.gz
@@ -41,8 +41,12 @@ Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{version}/dia-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib, gtk, gdk-pixbuf, libiconv, libxml, zlib, popt
-PreReq:       OpenPKG, openpkg >= 20020206, X11, glib, gtk, gdk-pixbuf, libiconv, libxml, zlib, popt
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11
+BuildPreReq:  glib2, gtk2, pango, libart
+BuildPreReq:  libiconv, libxml, zlib, popt
+PreReq:       OpenPKG, openpkg >= 20020206, X11
+PreReq:       glib2, gtk2, pango, libart
+PreReq:       libiconv, libxml, zlib, popt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,19 +75,28 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/dia \
         --with-gtk-prefix=%{l_prefix} \
         --with-libiconv-prefix=%{l_prefix} \
         --with-gdk-pixbuf-prefix=%{l_prefix} \
         --disable-freetype \
         --disable-shared \
         --disable-nls \
-        --disable-gnome
+        --disable-gnome \
+        --enable-db2html \
+        --without-python \
+        --enable-shared \
+        --enable-static
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
+
+    #   FIXME - requires shared libxslt.so in /usr/lib
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/dia/libxslt_filter.*
+
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/dia/*.a
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnome
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/mime-info
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pixmaps
