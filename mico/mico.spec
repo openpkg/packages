@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.11
-Release:      20040207
+Release:      20040525
 
 #   package options
 %option       with_ssl      no
