@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Archiver
 License:      BSD-style
 Version:      2.10pl1
-Release:      20040527
+Release:      20041021
 
 #   list of sources
 Source0:      ftp://ftp.kiarchive.ru/pub/unix/arcers/zoo-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
     prog zoo = {
         version   = %{version}
         url       = ftp://ftp.kiarchive.ru/pub/unix/arcers/
-        regex     = zoo-(__VER__)\.tar\.gz
+        regex     = zoo-(\d+\.\d+(pl\d+)?)\.tar\.gz
     }
 
 %prep
