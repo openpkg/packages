@@ -69,8 +69,8 @@ Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-net
+PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-net
 %if "%{with_dbd_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
