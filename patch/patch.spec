@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [CORE]
 Group:        Utility
 License:      GPL
-Version:      2.5.8
-Release:      20030409
+Version:      2.5.9
+Release:      20030520
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/patch/patch-%{version}.tar.gz
