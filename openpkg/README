@@ -18,9 +18,9 @@
   make-3.80.tar.gz ........ untouched distribution tarball of the GNU make tool
   patch-2.5.9.tar.gz ...... untouched distribution tarball of the GNU patch tool
   bash-2.05b.tar.gz ....... untouched distribution tarball of the GNU bash tool
-  tar-1.13.25.tar.gz ...... untouched distribution tarball of the GNU tar tool
-  uuid-0.9.4.tar.gz ....... untouched distribution tarball of the OSSP uuid tool
-  curl-7.10.8.tar.gz ...... untouched distribution tarball of the cURL tool
+  tar-1.13.94.tar.gz ...... untouched distribution tarball of the GNU tar tool
+  uuid-1.0.0.tar.gz ....... untouched distribution tarball of the OSSP uuid tool
+  curl-7.11.2.tar.gz ...... untouched distribution tarball of the cURL tool
   bzip2-1.0.2.tar.gz ...... untouched distribution tarball of the BZIP2 library
   zlib-1.2.1.tar.gz ....... untouched distribution tarball of the ZLIB library
   beecrypt-3.1.0.tar.gz ... untouched distribution tarball of the BeeCrypt library
