@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_tool    1.28
+%define       V_tool    1.29
 %define       V_library 20050305
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        SGML
 License:      Open Source
 Version:      %{V_tool}
-Release:      20050305
+Release:      20050405
 
 #   list of sources
 Source0:      http://xml.resource.org/authoring/xml2rfc-%{V_tool}.tgz
