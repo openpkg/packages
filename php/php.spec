@@ -78,7 +78,6 @@ Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
 %define       with_zlib       yes
 %endif
 
-
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
@@ -153,6 +152,10 @@ AutoReqProv:  no
     features thrown in. The goal of the language is to allow web
     developers to write dynamically generated pages quickly.
 
+    This is the Command Line Interface (CLI) version, intended for
+    use in the "shebang" line ("#!@l_prefix@/bin/php") of stand-alone
+    webserver-independent CGI scripts.
+
 %prep
     %setup -q
 
@@ -166,8 +169,8 @@ AutoReqProv:  no
     libs="$libs -lndbm -lgdbm"
 %endif
 %if "%{with_oci7}" == "yes" || "%{with_oci8}" == "yes"
-      ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
-      export ORACLE_HOME
+    ORACLE_HOME="`%{l_prefix}/etc/rc --query oracle_home`"
+    export ORACLE_HOME
 %endif
     CC="%{l_cc}" \
     CFLAGS="$cflags" \
