@@ -26,7 +26,7 @@
 #   package information
 Name:         xsel
 Summary:      X11 Selection Buffer Command Line Utility
-URL:          http://www.xsel.org/
+URL:          http://www.niksula.cs.hut.fi/~vherva/xsel/
 Vendor:       Ralph Swick, Ville Herva
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -34,11 +34,10 @@ Class:        PLUS
 Group:        XWindow
 License:      X11
 Version:      0.04.1
-Release:      20040207
+Release:      20040920
 
 #   list of sources
-Source0:      http://www.niksula.cs.hut.fi/~vherva/xsel/xsel.c
-Source1:      http://www.niksula.cs.hut.fi/~vherva/xsel/xsel.man
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xsel/xsel-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,20 +54,18 @@ AutoReqProv:  no
 
 %track
     prog xsel = {
-        disabled
-        comment   = "rse: author does not provide versioned distribution files"
         version   = %{version}
-        url       = http://www.niksula.cs.hut.fi/~vherva/xsel/
-        regex     = xsel.c
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xsel/
+        regex     = xsel-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -c -T
+    %setup -q -c
 
 %build
     %{l_cc} \
         %{l_cflags -O} -I`%{l_prefix}/etc/rc --query x11_incdir` \
-        -o xsel %{SOURCE xsel.c} \
+        -o xsel xsel.c \
         %{l_ldflags} -L`%{l_prefix}/etc/rc --query x11_libdir` \
         -lX11 -lXt -lXmu -lXaw
 
@@ -80,7 +77,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -s -m 755 \
         xsel $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        %{SOURCE xsel.man} $RPM_BUILD_ROOT%{l_prefix}/man/man1/xsel.1
+        xsel.man $RPM_BUILD_ROOT%{l_prefix}/man/man1/xsel.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
