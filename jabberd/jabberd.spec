@@ -35,10 +35,11 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      JOSL/GPL
 Version:      1.4.2
-Release:      20030525
+Release:      20030701
 
 #   list of sources
 Source0:      http://jabberd.jabberstudio.org/downloads/jabber-%{version}.tar.gz
+Source1:      rc.jabberd
 
 #   build information
 Prefix:       %{l_prefix}
