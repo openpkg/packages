@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
-Version:      1.6.6
-Release:      20021213
+Version:      1.7.0
+Release:      20021222
 
 #   list of sources
 Source0:      http://la-samhna.de/samhain/samhain-current.tar.gz
@@ -48,11 +48,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-     Samhain is an open source file integrity and intrusion detection
-     system for Unix that uses cryptographic checksums of files to
-     detect modifications, and allows you to trace: what changes have
-     occured in your system, when these changes have occured, and who
-     was logged into the system at the respective time.
+    Samhain is an open source file integrity and intrusion detection
+    system for Unix that uses cryptographic checksums of files to
+    detect modifications, and allows you to trace: what changes have
+    occured in your system, when these changes have occured, and who
+    was logged into the system at the respective time.
 
     Options: none
 
