@@ -8,3 +8,13 @@
  
  #if defined(CLAMD_USE_SYSLOG) && !defined(C_AIX)
  #include <syslog.h>
+--- libclamav/zziplib/zzip-conf.h.orig	2004-02-07 21:41:08.000000000 +0100
++++ libclamav/zziplib/zzip-conf.h	2004-02-07 21:34:18.000000000 +0100
+@@ -64,6 +64,7 @@
+ #ifdef   ZZIP_ssize_t
+ #define _zzip_ssize_t ZZIP_ssize_t
+ #else
++#include <unistd.h>
+ #define _zzip_ssize_t ssize_t
+ #endif
+ #endif
