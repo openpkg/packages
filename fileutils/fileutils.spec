@@ -30,7 +30,7 @@ URL:          http://www.gnu.org/software/fileutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        GNU
+Group:        Utility
 License:      GPL
 Version:      4.1.11
 Release:      20020725

@@ -30,7 +30,7 @@ URL:          http://sources.redhat.com/binutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        GNU
+Group:        Utility
 License:      GPL
 Version:      2.12.1
 Release:      20020515

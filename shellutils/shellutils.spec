@@ -30,7 +30,7 @@ URL:          http://www.gnu.org/software/sh-utils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        GNU
+Group:        Utility
 License:      GPL
 Version:      2.0.14
 Release:      20020805
