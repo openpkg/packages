@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.11
-Release:      20040423
+Release:      20040424
 
 #   package options
 %option       with_fsl   yes
