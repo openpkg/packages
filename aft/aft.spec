@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE. 
 ##  
 
-%define       V_real 5078
-%define       V_here 5.078
+%define       V_real 5078b
+%define       V_here 5.078b
 
 #   package information
 Name:         aft
@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Text
 License:      GPL
 Version:      %{V_here}
-Release:      20020223
+Release:      20020318
 
 #   list of sources
 Source0:      http://www.maplefish.com/todd/aft%{V_real}.tar.gz
