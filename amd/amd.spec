@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        System
 License:      BSD
 Version:      6.0.7
-Release:      20020529
+Release:      20020604
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -72,6 +72,12 @@ AutoReqProv:  no
 
 %build
     PATH="%{l_prefix}/bin:$PATH"; export PATH
+    #   disable system LDAP support because it makes trouble (at least under Solaris 9)
+    ( echo "ac_cv_func_ldap_open=\${ac_cv_func_ldap_open='no'}"
+      echo "ac_cv_header_ldap_h=\${ac_cv_header_ldap_h='no'}"
+      echo "ac_cv_lib_ldap_ldap_open=\${ac_cv_lib_ldap_ldap_open='no'}"
+      echo "ac_cv_map_ldap=\${ac_cv_map_ldap='no'}"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
