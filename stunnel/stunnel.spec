@@ -23,8 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#FIXME: ms This is unreproducible by hand installing.
-#FIXME: ms It might need manual installation to go around DESTDIR problem
 #   package information
 Name:         stunnel
 Summary:      SSL/TLS Tunneling Tool
@@ -35,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      4.04
-Release:      20030112
+Release:      20030114
 
 #   list of sources
 Source0:      http://www.stunnel.org/download/stunnel/src/stunnel-%{version}.tar.gz
@@ -44,7 +42,7 @@ Source1:      stunnel.pem
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl, gcc, make
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
