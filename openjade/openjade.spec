@@ -84,7 +84,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         dsssl/* $RPM_BUILD_ROOT%{l_prefix}/share/sgml/openjade/
     echo 'CATALOG "openjade/catalog"' >$RPM_BUILD_ROOT%{l_prefix}/share/sgml/catalog
-    %{l_shtool} install -c -m 755 -e "s;@l_prefix@;%{l_prefix};g" \
+    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE mkcatalog} $RPM_BUILD_ROOT%{l_prefix}/bin/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/sgml/openjade/ChangeLog
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

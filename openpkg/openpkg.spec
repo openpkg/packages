@@ -532,10 +532,10 @@ Provides:     OpenPKG
       cp bash $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/bash
       strip $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/bash
     )
-    sed -e "s;@l_prefix@;%{l_prefix};g" \
+    sed -e 's;@l_prefix@;%{l_prefix};g' \
         <`SOURCE rpmx.sh` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmx.sh
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmx.sh
-    sed -e "s;@l_prefix@;%{l_prefix};g" \
+    sed -e 's;@l_prefix@;%{l_prefix};g' \
         <`SOURCE rpmx.pl` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmx.pl
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmx.pl
   

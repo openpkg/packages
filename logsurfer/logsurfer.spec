@@ -73,7 +73,7 @@ AutoReqProv:  no
         man/logsurfer.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 644 \
         man/logsurfer.conf.4 $RPM_BUILD_ROOT%{l_prefix}/man/man4/
-    %{l_shtool} install -c -m 644 -e "s;@l_prefix@;%{l_prefix};g" \
+    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE logsurfer.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/logsurfer/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

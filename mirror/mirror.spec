@@ -92,7 +92,7 @@ AutoReqProv:  no
         %{SOURCE mirror-summary} $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 %{SOURCE mirror.defaults} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mirror/mirror.defaults
-    %{l_shtool} install -c -m 644 -e "s;@l_prefix@;%{l_prefix};g" \
+    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE Makefile} \
         %{SOURCE mm.config} \
         %{SOURCE mm.pkgs} \

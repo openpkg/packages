@@ -121,9 +121,9 @@ AutoReqProv:  no
 
     #   extended installation with own stuff
     %{l_shtool} install -c -m 644 \
-        -e "s;@l_prefix@;%{l_prefix};g" \
-        -e "s;@l_npusr@;%{l_npusr};g" \
-        -e "s;@l_npgrp@;%{l_npgrp};g" \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_npusr@;%{l_npusr};g' \
+        -e 's;@l_npgrp@;%{l_npgrp};g' \
         %{SOURCE proftpd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/proftpd/
     %{l_shtool} install -c -m 644 \
         %{SOURCE proftpd.msg.goaway} \
@@ -136,7 +136,7 @@ AutoReqProv:  no
         %{SOURCE proftpd.msg.goaway} \
         $RPM_BUILD_ROOT%{l_prefix}/share/proftpd/.msg.goaway
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 -e "s;@l_prefix@;%{l_prefix};g" \
+    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE rc.proftpd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine the package ingredients

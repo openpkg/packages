@@ -103,7 +103,7 @@ AutoReqProv:  no
     )
     l_hostname=`%{l_shtool} echo -e %h%d`
     %{l_shtool} install -c -m 644 \
-        -e "s;@l_prefix@;%{l_prefix};g" \
+        -e 's;@l_prefix@;%{l_prefix};g' \
         -e "s;@l_hostname@;$l_hostname;g" \
         %{SOURCE smb.conf} \
         %{SOURCE smb.hosts} \

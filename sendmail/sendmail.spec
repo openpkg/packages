@@ -218,9 +218,9 @@ Provides:     MTA
           *-linux*)     l_ostype=linux    ;;
       esac
       %{l_shtool} install -c -m 644 \
-          -e "s;@l_prefix@;%{l_prefix};g" \
-          -e "s;@l_fsusr@;%{l_fsusr};g" \
-          -e "s;@l_fsgrp@;%{l_fsgrp};g" \
+          -e 's;@l_prefix@;%{l_prefix};g' \
+          -e 's;@l_fsusr@;%{l_fsusr};g' \
+          -e 's;@l_fsgrp@;%{l_fsgrp};g' \
           -e "s;@l_hostname@;${l_hostname};g" \
           -e "s;@l_domainname@;${l_domainname};g" \
           -e "s;@l_ostype@;${l_ostype};g" \

@@ -97,7 +97,7 @@ AutoReqProv:  no
       l_hostname=`%{l_shtool} echo -e '%h%d'`
       %{l_shtool} install -c -m - \
           -e "s;@l_hostname@;${l_hostname};g" \
-          -e "s;@l_prefix@;%{l_prefix};g" \
+          -e 's;@l_prefix@;%{l_prefix};g' \
           * $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo/
     )
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
