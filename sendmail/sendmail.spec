@@ -34,15 +34,17 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      8.13.3
-Release:      20050112
+Release:      20050209
 
 #   package options
-%option       with_fsl      yes
-%option       with_milter   yes
-%option       with_ssl      no
-%option       with_sasl     no
-%option       with_ldap     no
-%option       with_mysql    no
+%option       with_fsl       yes
+%option       with_milter    yes
+%option       with_ssl       no
+%option       with_sasl      no
+%option       with_ldap      no
+%option       with_mysql     no
+%option       with_ipv6      no
+%option       with_socketmap no
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{version}.tar.gz
@@ -202,6 +204,14 @@ Conflicts:    exim, postfix, ssmtp
         echo "APPENDDEF(\`confMAPDEF',\`-DMYSQLMAP')dnl"
         echo "APPENDDEF(\`confINCDIRS',\`%{l_cppflags mysql .}')dnl"
         echo "APPENDDEF(\`confLIBS',\`%{l_ldflags mysql .} -lmysqlclient -lz -lm')dnl"
+%endif
+%if "%{with_ipv6}" == "yes"
+        echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DNETINET6')dnl"
+        echo "APPENDDEF(\`conf_libmilter_ENVDEF', \`-DNETINET6')dnl"
+%endif
+        echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DPICKY_HELO_CHECK')dnl"
+%if "%{with_socketmap}" == "yes"
+        echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DSOCKETMAP')dnl"
 %endif
     ) >devtools/Site/site.config.m4
 
