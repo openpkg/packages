@@ -97,15 +97,6 @@ diff -Nau scribus/scribus.cpp.orig scribus/scribus.cpp
  #endif
  			formats += "EPS (*.eps *.EPS);;PDF (*.pdf *.PDF);;" + tr("All Files (*)");
  			formatD += " *.eps *.EPS *.pdf *.PDF";
-@@ -7308,7 +7308,7 @@
- 	typedef void (*sdem)(QWidget *d, ScribusApp *plug);
- 	sdem demo;
- 	QString pfad = PREL;
--	if (pda.Typ != 4)
-+	if (pda.Typ < 4)
- 	{
- 		pfad += "/lib/scribus/plugins/" + pda.Datei;
- 		mo = dlopen(pfad, RTLD_LAZY | RTLD_GLOBAL);
 @@ -7371,7 +7371,8 @@
  	*typ = (*demo1)();
  	*Zeig = mo;
@@ -116,3 +107,17 @@ diff -Nau scribus/scribus.cpp.orig scribus/scribus.cpp
  	else
  	{
  		dlerror();
+Index: scribus/templates/Makefile.in
+--- scribus/templates/Makefile.in.orig	2004-08-30 13:08:07 +0200
++++ scribus/templates/Makefile.in	2004-08-30 13:36:02 +0200
+@@ -383,8 +383,8 @@
+ 
+ 
+ install-data-local:
+-	$(mkinstalldirs) $(prefix)/share/scribus/templates/
+-	$(INSTALL_DATA) $(srcdir)/Readme $(prefix)/share/scribus/templates/Readme
++	$(mkinstalldirs) $(DESTDIR)$(prefix)/share/scribus/templates/
++	$(INSTALL_DATA) $(srcdir)/Readme $(DESTDIR)$(prefix)/share/scribus/templates/Readme
+ 
+ uninstall-local:
+ 	-rm -f $(prefix)/share/scribus/templates/Readme
