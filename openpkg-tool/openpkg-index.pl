@@ -683,6 +683,10 @@ sub rpm2data ($$) {
     my($q,$pipe,%a);
     my($t,$v);
 
+    unless (defined $platform) {
+        die "FATAL: indexing binary package '$fn' requires -p option\n";
+    }
+
     $q = <<EOFEOF;
 Name %{Name}
 Version %{Version}
@@ -753,7 +757,9 @@ EOFEOF
     if ($a{'SigMD5'} eq '(unknown type)') {
         delete $a{'SigMD5'};
     }
-    $a{'Platform'} = "$a{'Arch'}-$platform-$a{'Os'}";
+    if (defined $platform) {
+        $a{'Platform'} = $platform;
+    }
     $a{'PreReq'} =~ s/^rpmlib\(.*$//mg;
     $a{'Description'} = [ $a{'Description'} ];
 
@@ -924,7 +930,6 @@ if ($opt_C) {
 }
 
 $opt_r = 'OpenPKG-CURRENT/Source/' unless defined $opt_r;
-$opt_p = 'unknown' unless defined $opt_p;
 
 if (defined $opt_o) {
     $tmpo = $opt_o . '.tmp';

@@ -63,6 +63,7 @@ B<build>
 [B<-L>]
 [B<-W>]
 [B<-X>]
+[B<-K>]
 [B<-P> I<priv-cmd>]
 [B<-N> I<non-priv-cmd>]
 [B<-p> I<platform>]
@@ -97,12 +98,9 @@ The name of the resource stored in the index. The default is
 
 =item B<-p> I<platform>
 
-B<openpkg index> adds a platform attribute for binary RPMs. The
-attribute is built as I<%{arch}>C<->I<platform>C<->I<%{os}> where
-I<%{arch}> and I<%{os}> are taken from the RPM header and I<platform> is
-the value of the B<-p> option. The default value is "C<unknown>". This
-must be used to distinguish between platforms that support the same
-Architecture and OS name like various Linux distributions.
+B<openpkg index> adds a platform attribute for binary RPMs. This
+must be unique to correctly identify a specific architecture, OS
+and build environment.
 
 =item B<-C> I<cache.db>
 
@@ -275,20 +273,29 @@ results!>
 Ignore an installed XML parser module but use the internal
 simple text parser instead.
 
+=item B<-K>
+
+Keep packages that were installed temporarily during the build process.
+
 =item B<-P> I<priv-cmd>
 
 Command prefix to use for install commands that require elevated
-privileges. The most common tool for this is sudo(8).
+privileges. The most common tool for this is sudo(8). If I<priv-cmd>
+starts with a dash it will be run without the dash and the command
+line it should execute is passed as a single quoted string.
 
 =item B<-N> I<non-priv-cmd>
 
 Command prefix to use for install commands that do not require elevated
-privileges. The most common tool for this is sudo(8).
+privileges. The most common tool for this is sudo(8). If I<priv-cmd>
+starts with a dash it will be run without the dash and the command
+line it should execute is passed as a single quoted string.
 
 =item B<-p> I<platform>
 
 The platform string that is matched against the index for binary
-packages. Default is to use the I<%{_target_platform}> variable.
+packages. Default is an empty string so that no binary packages
+are matched.
 
 =item B<-D>I<var>=I<val>
 
