@@ -38,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20030827
+Release:      20031116
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.gz
@@ -48,9 +48,9 @@ Patch0:       pango.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20021218, X11, make, gcc
-BuildPreReq:  glib2 >= %{V_glib_major}, libiconv, freetype, fontconfig
+BuildPreReq:  glib2 >= %{V_glib_major}, libiconv, freetype, fontconfig, xft
 PreReq:       OpenPKG, openpkg >= 20021218, X11
-PreReq:       glib2 >= %{V_glib_major}, libiconv, freetype, fontconfig
+PreReq:       glib2 >= %{V_glib_major}, libiconv, freetype, fontconfig, xft
 AutoReq:      no
 AutoReqProv:  no
 
@@ -74,11 +74,6 @@ AutoReqProv:  no
         Makefile.in */Makefile.in */*/Makefile.in \
         pango\*.pc.in
 
-    #   hangul requires Xft2
-    %{l_shtool} subst \
-        -e 's;\$hangul_modules,;;' \
-        configure
-
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -89,10 +84,10 @@ AutoReqProv:  no
         --with-x \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
-        --with-html-dir="%{l_prefix}/share/pango" \
+        --with-html-dir="%{l_prefix}/share" \
         --disable-nls \
         --with-native-locale=no \
-        --with-included-modules=yes \
+        --with-included-modules=no \
         --enable-shm \
         --disable-debug \
         --disable-rebuilds \
@@ -109,8 +104,10 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.la
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.a
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pango
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/pango/pangox.aliases' \
         '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
