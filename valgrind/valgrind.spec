@@ -29,7 +29,7 @@ Summary:      A memory debugger
 URL:          http://developer.kde.org/~sewardj/
 Vendor:       Julian Seward
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [JUNK]
 Group:        Debugger
 License:      Development
 Version:      1.9.3
