@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      0.22
-Release:      20040207
+Version:      0.23
+Release:      20041028
 
 #   list of sources
 Source0:      ftp://pgp.iijlab.net/pub/pgp/tools/pgpdump-%{version}.tar.gz
