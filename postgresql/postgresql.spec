@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20050208
+Release:      20050216
 
 #   package options
 %option       with_server   yes
@@ -149,6 +149,8 @@ AutoReqProv:  no
 %endif
 %if "%{with_slony1}" == "yes"
     %setup -q -T -D -a 5
+    delete from %s.sl_log_1
+    slony1-engine/src/slon/cleanup_thread.c
 %endif
 %if "%{with_pgpool}" == "yes"
     %setup -q -T -D -a 6
