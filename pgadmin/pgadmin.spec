@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n pgadmin3-%{V_base}
-    %patch -p0
+    %patch -p1
 
 %build
     CC="%{l_cc}" \
