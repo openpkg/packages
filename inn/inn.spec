@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
 Version:      2.4.0
-Release:      20030821
+Release:      20031008
 
 #   package options
 %option       with_fsl  yes
@@ -78,7 +78,7 @@ AutoReqProv:  no
         -e "s;^#sourceaddress:.*;sourceaddress:          127.0.0.1;" \
         samples/inn.conf.in
     %{l_shtool} subst \
-        -e 's;\(ExtUtils::Embed.*ldopts.*tail -1\);\1 | sed -e "s/ -lc/ /";' \
+        -e 's;\(ExtUtils::Embed.*ldopts.*tail -1\);\1 | sed -e "s/ -lc\\$/ /" -e "s/ -lc / /";' \
         configure
 
     #   configure the source tree
