@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030701
+Release:      20030702
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -539,7 +539,7 @@ AutoReqProv:  no
           --with-dom-xslt=%{l_prefix} \
           --with-dom-exslt=%{l_prefix} \
 %endif
-%if "%{with_mod_php_dom}" == "yes"
+%if "%{with_mod_php_wddx}" == "yes"
           --enable-wddx \
 %endif
 %if "%{with_mod_php_bc}" == "yes"
