@@ -39,17 +39,15 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        X11
 License:      X11
-Version:      6.8.1
-Release:      20041207
+Version:      6.8.2
+Release:      20050226
 
 #   package options
 %option       with_static  yes
 %option       with_shared  no
 
 #   list of sources
-Source0:      ftp://www.x.org/pub/X11R%{version}/tars/X11R%{version}-src1.tar.gz
-Source1:      ftp://www.x.org/pub/X11R%{version}/tars/X11R%{version}-src2.tar.gz
-Source2:      ftp://www.x.org/pub/X11R%{version}/tars/X11R%{version}-src3.tar.gz
+Source0:      ftp://www.x.org/pub/X11R%{version}/src-single/X11R%{version}-src.tar.bz2
 Patch0:       xorg.patch
 
 #   build information
@@ -86,8 +84,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
-    %setup -q -D -T -a 1
-    %setup -q -D -T -a 2
     %patch -p0
 
 %build
