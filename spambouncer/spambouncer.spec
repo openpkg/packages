@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Mail
 License:      GPL
-Version:      1.5.20020717
-Release:      20020718
+Version:      1.5.20020811
+Release:      20020812
 
 #   list of sources
 Source0:      http://www.spambouncer.org/sb.tar.Z
