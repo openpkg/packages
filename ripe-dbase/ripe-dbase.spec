@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20031227
+Release:      20040122
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/ripe/dbase/software/ripe-dbase-%{version}.tar.gz
@@ -65,6 +65,7 @@ AutoReqProv:  no
     %setup -q
     %patch -p0
     %{l_shtool} subst \
+        -e 's;@topdir@/conf;@confdir@;g' \
         -e 's;^RIPADMIN sqlhost,3306,dbuser,dbpsw,RIPADMIN;RIPADMIN localhost,3306,root,pwd,RIPADMIN;' \
         -e 's;^UPDSOURCE SAMPLE sqlhost,3306,dbuser,dbpsw,SAMPLEDB whois.mydb.net,43001,43004;UPDSOURCE RIPE localhost,3306,root,pwd,RIPEDB localhost,43001,43004;' \
         conf/rip.config.sample.in
@@ -119,7 +120,13 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE ripe-dbase-setup.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/ripe-dbase-setup
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/ripe-dbase/*' \
+        '%config %attr(0775,%{l_musr},%{l_mgrp}) %{l_prefix}/var/ripe-dbase/tmp' \
+        '%config %attr(0775,%{l_musr},%{l_mgrp}) %{l_prefix}/var/ripe-dbase/log/upd' \
+        '%config %attr(0775,%{l_musr},%{l_mgrp}) %{l_prefix}/var/ripe-dbase/log/forw' \
+        '%config %attr(0775,%{l_musr},%{l_mgrp}) %{l_prefix}/var/ripe-dbase/log/ack'
 
 %files -f files
 
@@ -128,6 +135,11 @@ AutoReqProv:  no
 
 %post
     if [ $1 -eq 1 ]; then
+#   probably have to set some acls after the fact
+#   setfacl -m group:ripeadm:rwx $RPM_INSTALL_PREFIX/var/ripe-dbase/tmp \
+#                                $RPM_INSTALL_PREFIX/var/ripe-dbase/log/upd \
+#                                $RPM_INSTALL_PREFIX/var/ripe-dbase/log/forw \
+#                                $RPM_INSTALL_PREFIX/var/ripe-dbase/log/ack
         #   display final hints on initial installation
         ( echo "1. To complete this installation of the RIPE Whois server,"
           echo "   please change all 'pwd' text in the following files:"
