@@ -33,7 +33,7 @@ Distribution: OpenPKG [EXP]
 Group:        Network
 License:      Artistic
 Version:      1.2.1
-Release:      20020305
+Release:      20020527
 
 #   list of sources
 Source0:      http://www.tu-ilmenau.de/~gomar/stuff/vcheck/vcheck-%{version}.tar.gz
