@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Graphics
 License:      MIT-style
 Version:      10.18.17
-Release:      20041126
+Release:      20041209
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
@@ -42,7 +42,7 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, gcc, flex
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, gcc, flex, m4
 PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  tiff, jpeg, png, zlib
 PreReq:       tiff, jpeg, png, zlib
