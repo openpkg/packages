@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_real 1.24
-%define       V_comp 124
+%define       V_real 1.25
+%define       V_comp 125
 
 #   package information
 Name:         shsql
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_real}
-Release:      20040429
+Release:      20040517
 
 #   list of sources
 Source0:      http://quisp.sourceforge.net/download/quisp%{V_comp}.tar.gz
