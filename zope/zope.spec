@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      Zope Public License
-Version:      2.7.0
-Release:      20040616
+Version:      2.7.1
+Release:      20040622
 
 #   list of sources
 Source0:      http://zope.org/Products/Zope/%{version}/Zope-%{version}.tgz
@@ -69,7 +69,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n Zope-%{version}
+    %setup -q -n Zope-%{version}-0
 
 %build
     #   build package
