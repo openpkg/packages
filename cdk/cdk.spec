@@ -45,8 +45,8 @@ Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, ncurses
-PreReq:       OpenPKG, openpkg >= 20020206, make, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20020206, ncurses, make
+PreReq:       OpenPKG, openpkg >= 20020206, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
