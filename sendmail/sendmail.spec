@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.9
-Release:      20030715
+Release:      20030717
 
 #   package options
 %option       with_fsl      yes
@@ -54,8 +54,8 @@ Patch0:       sendmail.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, m4, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030710, m4, make, perl, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20030717, m4, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030717, m4, make, perl, procmail
 BuildPreReq:  db >= 4.1.25
 PreReq:       db >= 4.1.25
 %if "%{with_fsl}" == "yes"
@@ -256,9 +256,11 @@ Conflicts:    ssmtp, exim, postfix
           $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.README
       %{l_shtool} install -c -m 755 contrib/re-mqueue.pl \
           $RPM_BUILD_ROOT%{l_prefix}/sbin/re-mqueue
-      %{l_shtool} install -c -m 755 -e 's;^#!.*;#!%{l_prefix}/bin/perl;' \
+      %{l_shtool} install -c -m 755 \
+        -e 's;^#!.*;#!%{l_prefix}/bin/perl;' \
           contrib/qtool.pl $RPM_BUILD_ROOT%{l_prefix}/sbin/qtool
-      %{l_shtool} install -c -m 755 -e 's;^#!.*;#!%{l_prefix}/bin/perl;' \
+      %{l_shtool} install -c -m 755 \
+        -e 's;^#!.*;#!%{l_prefix}/bin/perl;' \
           contrib/qtool.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/qtool.8
     ) || exit $?
 
@@ -274,12 +276,7 @@ Conflicts:    ssmtp, exim, postfix
           *-solaris*)   l_ostype=solaris2 ;;
           *-linux*)     l_ostype=linux    ;;
       esac
-      %{l_shtool} install -c -m 644 \
-          -e 's;@l_prefix@;%{l_prefix};g' \
-          -e 's;@l_musr@;%{l_musr};g' \
-          -e 's;@l_mgrp@;%{l_mgrp};g' \
-          -e 's;@l_rusr@;%{l_rusr};g' \
-          -e 's;@l_rgrp@;%{l_rgrp};g' \
+      %{l_shtool} install -c -m 644 %{l_value -s -a} \
           -e "s;@l_hostname@;${l_hostname};g" \
           -e "s;@l_domainname@;${l_domainname};g" \
           -e "s;@l_ostype@;${l_ostype};g" \
@@ -288,11 +285,7 @@ Conflicts:    ssmtp, exim, postfix
 
     #   install the run-command script
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
-        -e 's;@l_musr@;%{l_musr};g' \
-        -e 's;@l_mgrp@;%{l_mgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.sendmail} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   create important files which have to be present from the beginning
@@ -307,8 +300,7 @@ Conflicts:    ssmtp, exim, postfix
 
     #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.sendmail} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 

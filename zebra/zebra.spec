@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      0.93b
-Release:      20030710
+Release:      20030717
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz
@@ -48,8 +48,8 @@ Patch0:       zebra.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030717, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20030717
 BuildPreReq:  readline
 PreReq:       readline
 AutoReq:      no
@@ -111,8 +111,7 @@ AutoReqProv:  no
 
     #   replace default configuration
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/zebra/*
-    %{l_shtool} install -c -m 600 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 600 %{l_value -s -a} \
         %{SOURCE zebra.conf} %{SOURCE vtysh.conf} \
         %{SOURCE ripd.conf} %{SOURCE ospfd.conf} %{SOURCE bgpd.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/zebra/
@@ -122,9 +121,7 @@ AutoReqProv:  no
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.zebra} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   make sure pid and log directory exists

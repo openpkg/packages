@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      5.00
-Release:      20030710
+Release:      20030717
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030717, perl
+PreReq:       OpenPKG, openpkg >= 20030717, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,7 +61,8 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -m 755 -e 's;#!/usr/bin/perl;#!%{l_prefix}/bin/perl;g' \
+    %{l_shtool} install -c -m 755 \
+        -e 's;#!/usr/bin/perl;#!%{l_prefix}/bin/perl;g' \
         grepmail $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         grepmail.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      381
-Release:      20030710
+Release:      20030717
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       less.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, ncurses
-PreReq:       OpenPKG, openpkg >= 20030710, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20030717, ncurses
+PreReq:       OpenPKG, openpkg >= 20030717, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -85,7 +85,7 @@ AutoReqProv:  no
        $RPM_BUILD_ROOT%{l_prefix}/man/man1/more.1
     %{l_shtool} install -c -m 755 %{SOURCE lesspipe} $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.less} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

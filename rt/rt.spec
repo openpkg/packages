@@ -49,7 +49,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030715
+Release:      20030717
 
 #   package options
 %option       with_color_primary   336699
@@ -93,11 +93,11 @@ Patch0:       rt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, perl, perl-openpkg >= 20030515
+BuildPreReq:  OpenPKG, openpkg >= 20030717, perl, perl-openpkg >= 20030717
 BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text, perl-apache
 BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www
 BuildPreReq:  apache, apache::with_mod_perl = yes
-PreReq:       OpenPKG, openpkg >= 20030710, perl
+PreReq:       OpenPKG, openpkg >= 20030717, perl
 PreReq:       perl-sys, perl-util, perl-ds, perl-text, perl-apache
 PreReq:       perl-dbi, perl-dbix, perl-mail, perl-www
 PreReq:       apache, apache::with_mod_perl = yes
@@ -138,8 +138,7 @@ AutoReqProv:  no
     #   patch RT distribution
     cd rt-%{V_real}
     %patch0 -p0
-    %{l_shtool} install -c -m 0644 \
-        -e 's;@l_prefix@;%{l_prefix};' \
+    %{l_shtool} install -c -m 0644 %{l_value -s -a} \
         %{SOURCE config.layout} .
     %{l_shtool} subst \
         -e 's;chown;true;g' \
@@ -285,8 +284,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin/rt-crontool \
         $RPM_BUILD_ROOT%{l_prefix}/bin/rt-mailgate \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/tools/
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rt-mailgate.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/rt-mailgate
 
@@ -310,35 +308,25 @@ AutoReqProv:  no
 %if "%{with_db_oracle}" == "yes"
     rt_db_dba=system
 %endif
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e "s;@rt_db_dba@;$rt_db_dba;g" \
         %{SOURCE rtsetup} %{SOURCE rtcleanup} %{SOURCE rtupgrade} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install OpenPKG run-command script
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
-        -e 's;@l_musr@;%{l_musr};g' \
-        -e 's;@l_mgrp@;%{l_mgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.rt} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install Apache "apachectl" wrapper
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rtapachectl} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/tools/
 
     #   install Apache configuration
     l_hostname=`%{l_shtool} echo -e %h`
     l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e "s;@l_hostname@;$l_hostname;g" \
         -e "s;@l_domainname@;$l_domainname;g" \
         %{SOURCE rtapache.conf} \

@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030710
+Release:      20030717
 
 #   list of sources
 Source0:      http://apollo.backplane.com/FreeSrc/dcron%{V_major}%{V_minor}.tgz
@@ -47,8 +47,8 @@ Patch0:       dcron.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710
-PreReq:       OpenPKG, openpkg >= 20030710, MTA, vim
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717, MTA, vim
 AutoReq:      no
 AutoReqProv:  no
 
@@ -85,8 +85,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -s -m 755 crond $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 crontab.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 644 crond.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
-    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};' \
-        -e 's;@l_susr@;%{l_susr};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.dcron} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \

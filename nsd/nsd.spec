@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        DNS
 License:      GPL
 Version:      1.2.1
-Release:      20030716
+Release:      20030717
 
 #   package option
 %option       with_fsl  yes
@@ -53,8 +53,8 @@ Source5:      fsl.nsd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, make
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030717, make
+PreReq:       OpenPKG, openpkg >= 20030717
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -124,27 +124,20 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/nsd/nsd.conf.sample
 
     #   install default configuration
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE nsd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/nsd/
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE nsd.zones} $RPM_BUILD_ROOT%{l_prefix}/etc/nsd/
     %{l_shtool} install -c -m 644 \
         %{SOURCE example.com} $RPM_BUILD_ROOT%{l_prefix}/etc/nsd/nsd.db/
 
     #   install run-command script
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.nsd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.nsd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 

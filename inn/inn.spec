@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      ISC
 Version:      2.4.0
-Release:      20030715
+Release:      20030717
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,8 @@ Patch0:       inn.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, gzip, make, perl, bison, flex
-PreReq:       OpenPKG, openpkg >= 20030710, gzip, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030717, gzip, make, perl, bison, flex
+PreReq:       OpenPKG, openpkg >= 20030717, gzip, perl, MTA
 BuildPreReq:  db, openssl
 PreReq:       db, openssl
 %if "%{with_fsl}" == "yes"
@@ -178,17 +178,13 @@ AutoReqProv:  no
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.inn} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.inn} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 

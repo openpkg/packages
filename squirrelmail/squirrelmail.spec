@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      1.4.1
-Release:      20030708
+Release:      20030717
 
 #   list of sources
 Source0:      http://download.sourceforge.net/squirrelmail/squirrelmail-%{version}.tar.bz2
@@ -42,8 +42,8 @@ Source1:      config.php
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103, IMAP, MTA, apache, apache::with_mod_php = yes
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717, IMAP, MTA, apache, apache::with_mod_php = yes
 AutoReq:      no
 AutoReqProv:  no
 
@@ -99,9 +99,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/prefs/
 
     #   install the config files
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e "s;@l_fqdm@;`%{l_shtool} echo -e %h%d`;g" \
+    l_fqdm=`%{l_shtool} echo -e %h%d`
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e "s;@l_fqdm@;${l_fqdm};g" \
         %{SOURCE config.php} \
         config/config_default.php \
         $RPM_BUILD_ROOT%{l_prefix}/etc/squirrelmail/

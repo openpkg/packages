@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD
 Version:      1.1p4
-Release:      20030713
+Release:      20030717
 
 #   package options
 %option       with_ipv6  no
@@ -49,8 +49,8 @@ Patch1:       http://www.imasy.or.jp/~ume/ipv6/spegla-1.1p4-ipv6-20020129.diff.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
 
@@ -98,17 +98,13 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/spegla/pkg
     %{l_shtool} install -c -s -m 755 \
         spegla $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE spegla-mirror} $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE spegla.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/spegla/
     %{l_shtool} install -c -m 644 \
         spegla.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE rc.spegla} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Print
 License:      GPL/LGPL with exceptions
 Version:      1.1.19
-Release:      20030710
+Release:      20030717
 
 #   package options
 %option       with_openssl   no
@@ -47,8 +47,8 @@ Patch0:       cups.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030717, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030717
 BuildPreReq:  zlib, jpeg, png, tiff
 PreReq:       zlib, jpeg, png, tiff
 %if "%{with_openssl}" == "yes"
@@ -127,18 +127,11 @@ AutoReqProv:  no
     #   create run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
-        -e 's;@l_sgrp@;%{l_sgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.cups} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   provide default configuration
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_sgrp@;%{l_sgrp};g' \
-        -e 's;@l_musr@;%{l_musr};g' \
-        -e 's;@l_mgrp@;%{l_mgrp};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE cupsd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/cups/
 
     #   strip installation

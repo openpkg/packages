@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      GPL
 Version:      1.5.20030223
-Release:      20030225
+Release:      20030717
 
 #   list of sources
 Source0:      http://www.spambouncer.org/sb.tar.Z
@@ -42,8 +42,8 @@ Source1:      spambouncer.rc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717, procmail
 AutoReq:      no
 AutoReqProv:  no
 
@@ -76,8 +76,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/spambouncer
     %{l_shtool} install -c -m 644 \
         * $RPM_BUILD_ROOT%{l_prefix}/share/spambouncer/
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE spambouncer.rc} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/spambouncer/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      LPPL
 Version:      20030119
-Release:      20030707
+Release:      20030717
 
 #   list of sources
 Source0:      http://www.cis.ohio-state.edu/~gurari/TeX4ht/ufiles.zip
@@ -44,8 +44,8 @@ Source3:      tex4ht.env
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, infozip
-PreReq:       OpenPKG, openpkg >= 20020206, tetex, ghostscript, imagemagick
+BuildPreReq:  OpenPKG, openpkg >= 20030717, infozip
+PreReq:       OpenPKG, openpkg >= 20030717, tetex, ghostscript, imagemagick
 AutoReq:      no
 AutoReqProv:  no
 
@@ -90,8 +90,7 @@ AutoReqProv:  no
     done
 
     #   install configuration file
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE tex4ht.env} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/tex4ht/
     ln -s ../../../../../etc/tex4ht/tex4ht.env \

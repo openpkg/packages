@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Filesystem
 License:      GPL
 Version:      0.60
-Release:      20030710
+Release:      20030717
 
 #   list of sources
 Source0:      http://www.clamav.org/stable/clamav-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       clamav.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, gcc, bzip2
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030717, gcc, bzip2
+PreReq:       OpenPKG, openpkg >= 20030717
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -106,10 +106,7 @@ AutoReqProv:  no
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.clamav} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   strip-down installation hierarchy

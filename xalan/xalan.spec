@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      Apache
 Version:      %{V_here}
-Release:      20030708
+Release:      20030717
 
 #   list of sources
 Source0:      http://xml.apache.org/dist/xalan-j/xalan-j_%{V_real}-bin.tar.gz
@@ -46,8 +46,8 @@ Source1:      xalan.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, JDK
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717, JDK
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,7 +71,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/xalan
-    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE xalan.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/xalan
     %{l_shtool} install -c -m 644 \
         bin/* $RPM_BUILD_ROOT%{l_prefix}/libexec/xalan/

@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030706
+Release:      20030717
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/integrit/integrit-%{version}.tar.gz
@@ -47,8 +47,8 @@ Patch0:       integrit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, texinfo, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030717, texinfo, gcc
+PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
 
@@ -101,7 +101,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/integrit \
         $RPM_BUILD_ROOT%{l_prefix}/share/integrit
-    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE integrit.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/integrit/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir

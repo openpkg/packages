@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.15
-Release:      20030716
+Release:      20030717
 
 #   package options
 %option       with_fsl    yes
@@ -52,8 +52,8 @@ Patch0:       sasl.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, gcc
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030717, gcc
+PreReq:       OpenPKG, openpkg >= 20030717
 BuildPreReq:  db >= 4.1.24, openssl
 PreReq:       db >= 4.1.24, openssl
 %if "%{with_fsl}" == "yes"
@@ -253,18 +253,13 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 \
-        -e "s;@l_authmech@;${l_authmech};g" \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+        -e "s;@l_authmech@;${l_authmech};g" %{l_value -s -a} \
         %{SOURCE rc.sasl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.sasl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 

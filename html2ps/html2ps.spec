@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.0b3
-Release:      20030704
+Release:      20030717
 
 #   list of sources
 Source0:      http://www.tdb.uu.se/~jan/html2ps-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      html2psrc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103, perl, perl-www, netpbm
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717, perl, perl-www, netpbm
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,8 +71,7 @@ AutoReqProv:  no
         html2ps $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         sample $RPM_BUILD_ROOT%{l_prefix}/etc/html2ps/html2psrc.sample
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE html2psrc} $RPM_BUILD_ROOT%{l_prefix}/etc/html2ps/
     %{l_shtool} install -c -m 644 \
         html2ps.html hyphen.tex \

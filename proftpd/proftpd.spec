@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.8
-Release:      20030710
+Release:      20030717
 
 #   package options
 %option       with_mysql  no
@@ -57,8 +57,8 @@ Patch0:       proftpd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, make
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030717, make
+PreReq:       OpenPKG, openpkg >= 20030717
 BuildPreReq:  ncurses, getopt
 PreReq:       ncurses, getopt
 %if "%{with_mysql}" == "yes"
@@ -212,10 +212,7 @@ AutoReqProv:  no
 %if "%{with_pam}" == "yes"
     l_pam=""
 %endif
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_nusr@;%{l_nusr};g' \
-        -e 's;@l_ngrp@;%{l_ngrp};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         -e "s;@l_pam@;${l_pam};g" \
         %{SOURCE proftpd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/proftpd/
     %{l_shtool} install -c -m 644 \
@@ -229,8 +226,7 @@ AutoReqProv:  no
         %{SOURCE proftpd.msg.goaway} \
         $RPM_BUILD_ROOT%{l_prefix}/share/proftpd/.msg.goaway
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' -e 's;@l_sgrp@;%{l_sgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.proftpd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine the package ingredients

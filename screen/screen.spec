@@ -33,7 +33,7 @@ Distribution: OpenPKG [CORE]
 Group:        Terminal
 License:      GPL
 Version:      3.9.15
-Release:      20030313
+Release:      20030717
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
 
@@ -76,7 +76,8 @@ AutoReqProv:  no
        $RPM_BUILD_ROOT%{l_prefix}/bin/screen
     mkdir $RPM_BUILD_ROOT%{l_prefix}/etc
     mkdir $RPM_BUILD_ROOT%{l_prefix}/etc/screen
-    %{l_shtool} install -c -m 644 -e 's;^#\(startup_message.off\);\1;' \
+    %{l_shtool} install -c -m 644 \
+        -e 's;^#\(startup_message.off\);\1;' \
         etc/etcscreenrc $RPM_BUILD_ROOT%{l_prefix}/etc/screen/screenrc
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

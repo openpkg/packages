@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GNU
 Version:      3.1.5
-Release:      20030707
+Release:      20030717
 
 #   list of sources
 Source0:      http://www.trends.net/~mu/mgv-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       mgv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030211, X11, make
-PreReq:       OpenPKG, openpkg >= 20030211, X11, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20030717, X11, make
+PreReq:       OpenPKG, openpkg >= 20030717, X11, ghostscript
 BuildPreReq:  MOTIF
 PreReq:       MOTIF
 AutoReq:      no
@@ -77,8 +77,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE mgv.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/mgv
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

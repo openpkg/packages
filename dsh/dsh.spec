@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Shell
 License:      GPL
 Version:      %{V_dsh}
-Release:      20030612
+Release:      20030717
 
 #   list of sources
 Source0:      http://www.netfort.gr.jp/~dancer/software/downloads/dsh-%{V_dsh}.tar.gz
@@ -47,8 +47,8 @@ Source2:      dsh.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230
-PreReq:       OpenPKG, openpkg >= 20021230, openssh
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717, openssh
 AutoReq:      no
 AutoReqProv:  no
 
@@ -103,8 +103,7 @@ AutoReqProv:  no
     #   add reasonable default configuration
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/dsh/group
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE dsh.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/dsh/
     echo "localhost" >conf
     %{l_shtool} install -c -m 644 \

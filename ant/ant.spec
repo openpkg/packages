@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20030710
+Release:      20030717
 
 #   list of sources
 Source0:      http://www.apache.org/dist/ant/binaries/apache-ant-%{V_real}-bin.tar.bz2
@@ -47,8 +47,8 @@ Source2:      rc.ant
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710
-PreReq:       OpenPKG, openpkg >= 20030710, JRE
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717, JRE
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,16 +75,15 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ant
     %{l_shtool} install -c -m 755 \
-        -e 's;/etc/ant.conf;@l_prefix@/etc/ant/ant.conf;' \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;/etc/ant.conf;%{l_prefix}/etc/ant/ant.conf;' \
         -e 's;^\(ANT_LIB="\)[^"]*\("\);\1%{l_prefix}/libexec/ant\2;' \
         -e 's;\r$;;' \
         bin/ant $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/
-    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE ant.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/ant/
-    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.ant} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

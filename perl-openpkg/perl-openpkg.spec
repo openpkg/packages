@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PD
 Version:      20030515
-Release:      20030515
+Release:      20030717
 
 #   list of sources
 Source0:      perl-openpkg.sh
@@ -41,8 +41,8 @@ Source0:      perl-openpkg.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, perl
-PreReq:       OpenPKG, openpkg >= 20030103, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030717, perl
+PreReq:       OpenPKG, openpkg >= 20030717, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,8 +60,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE perl-openpkg.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/perl-openpkg
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030714
+Release:      20030717
 
 #   package options
 %option       with_fsl       yes
@@ -63,8 +63,8 @@ Patch2:       ftp://victor.teaser.fr/pub/lwa/postfix/postfix-%{V_whoson}-whoson.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, perl
-PreReq:       OpenPKG, openpkg >= 20030710, perl, procmail, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20030717, perl
+PreReq:       OpenPKG, openpkg >= 20030717, perl, procmail, perl-time
 BuildPreReq:  pcre, db
 PreReq:       pcre, db
 %if "%{with_fsl}" == "yes"
@@ -243,14 +243,7 @@ Conflicts:    sendmail, ssmtp, exim
       done )
 
     #   install default configuration
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_musr@;%{l_musr};g' \
-        -e 's;@l_mgrp@;%{l_mgrp};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
-        -e 's;@l_nusr@;%{l_nusr};g' \
-        -e 's;@l_ngrp@;%{l_ngrp};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         etc/* $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/
 
     #   pre-create variable stuff
@@ -273,13 +266,7 @@ Conflicts:    sendmail, ssmtp, exim
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
-        -e 's;@l_musr@;%{l_musr};g' \
-        -e 's;@l_mgrp@;%{l_mgrp};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.postfix} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   adjust installation to avoid file name conflicts
@@ -288,8 +275,7 @@ Conflicts:    sendmail, ssmtp, exim
 
     #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.postfix} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 

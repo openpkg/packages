@@ -40,7 +40,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20030716
+Release:      20030717
 
 #   package options
 %option       with_cxx      no
@@ -61,8 +61,8 @@ Patch0:       postgresql.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, make, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030717, make, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20030717
 BuildPreReq:  readline, zlib, openssl, getopt
 PreReq:       readline, zlib, openssl, getopt
 %if "%{with_perl}" == "yes"
@@ -247,10 +247,7 @@ AutoReqProv:  no
     l_pguser="postgresql"
     l_pgpass="postgresql"
 %endif
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e "s;@l_pguser@;${l_pguser};g" \
         -e "s;@l_pgpass@;${l_pgpass};g" \
         %{SOURCE pg_migrate} \
@@ -290,10 +287,7 @@ AutoReqProv:  no
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.postgresql} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Meta
 License:      PD
 Version:      20030408
-Release:      20030710
+Release:      20030717
 
 #   package options
 %option       with_oracle_owner   none
@@ -48,8 +48,8 @@ Source0:      rc.oracle
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
 Provides:     ORACLE
@@ -227,8 +227,7 @@ Provides:     ORACLE
     #   install rc file
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e "s;@l_oracle_owner@;${l_oracle_owner};g" \
         -e "s;@l_oracle_base@;${l_oracle_base};g" \
         -e "s;@l_oracle_home@;${l_oracle_home};g" \

@@ -55,8 +55,8 @@ Patch0:       mysql.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030716, gcc, zlib
-PreReq:       OpenPKG, openpkg >= 20030716, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20030717, gcc, zlib
+PreReq:       OpenPKG, openpkg >= 20030717, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -155,9 +155,7 @@ AutoReqProv:  no
 
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         -e "s;@l_mysql_bdb_cache_size@;${l_mysql_bdb_cache_size};g" \
         -e "s;@l_mysql_bdb_log_buffer_size@;${l_mysql_bdb_log_buffer_size};g" \
         -e "s;@l_mysql_bdb_max_lock@;${l_mysql_bdb_max_lock};g" \
@@ -169,10 +167,7 @@ AutoReqProv:  no
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e "s;@l_mysqld@;${l_mysqld};g" \
         %{SOURCE rc.mysql} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 

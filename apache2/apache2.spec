@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      ASF
 Version:      2.0.47
-Release:      20030711
+Release:      20030717
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       apache2.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, perl, make, expat
-PreReq:       OpenPKG, openpkg >= 20030710, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030717, perl, make, expat
+PreReq:       OpenPKG, openpkg >= 20030717, perl
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    apache
@@ -87,11 +87,7 @@ Conflicts:    apache
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
-        -e 's;@l_musr@;%{l_musr};g' \
-        -e 's;@l_mgrp@;%{l_mgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.apache2} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

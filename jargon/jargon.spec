@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Misc
 License:      PD
 Version:      4.4.3
-Release:      20030716
+Release:      20030717
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/jargon/jargon-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      jargon.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021218
-PreReq:       OpenPKG, openpkg >= 20021218, w3m, gawk
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717, w3m, gawk
 AutoReq:      no
 AutoReqProv:  no
 
@@ -69,8 +69,7 @@ AutoReqProv:  no
     cp -r html/* $RPM_BUILD_ROOT%{l_prefix}/share/jargon/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/jargon/*-frame.html
 
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e 's;@l_awk@;%{l_awk};g' \
         %{SOURCE jargon.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/jargon
 

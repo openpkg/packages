@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20030710
+Release:      20030717
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/j2sdkee-%{V_sunjava}-solsparc.sh
@@ -50,8 +50,8 @@ Source2:      rc.j2ee
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, j2se, tar, gzip
-PreReq:       OpenPKG, openpkg >= 20030710, j2se
+BuildPreReq:  OpenPKG, openpkg >= 20030717, j2se, tar, gzip
+PreReq:       OpenPKG, openpkg >= 20030717, j2se
 AutoReq:      no
 AutoReqProv:  no
 
@@ -124,7 +124,7 @@ AutoReqProv:  no
     )
 
     #   install run-command script
-    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.j2ee} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Converter
 License:      Commercial
 Version:      5.1.6.2
-Release:      20030710
+Release:      20030717
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/v516/TIVsm-BA.i386.rpm
@@ -48,8 +48,8 @@ Source5:      rc.tsmc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
 
@@ -89,8 +89,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/tsmc
 
     #   install execution wrapper
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE dsmexec} $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/
 
     #   install binaries
@@ -120,8 +119,7 @@ AutoReqProv:  no
         * )          l_resutil="2" ;;
     esac
     %{l_shtool} install -c -m 755 \
-        -e "s;@resutil@;${l_resutil};g" \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e "s;@resutil@;${l_resutil};g" %{l_value -s -a} \
         %{SOURCE dsm.opt} %{SOURCE dsm.sys} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/
     mv $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/dsm.sys \
@@ -134,11 +132,7 @@ AutoReqProv:  no
        $RPM_BUILD_ROOT%{l_prefix}/libexec/tsmc/
 
     #   install run-command script
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
-        -e 's;@l_musr@;%{l_musr};g' \
-        -e 's;@l_mgrp@;%{l_mgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.tsmc} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 

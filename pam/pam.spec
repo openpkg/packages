@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Meta
 License:      PD
 Version:      20030715
-Release:      20030715
+Release:      20030717
 
 #   list of sources
 Source0:      pamtool
@@ -42,8 +42,8 @@ Source1:      rc.pam
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
 Provides:     PAM
@@ -142,16 +142,14 @@ Provides:     PAM
     #   install PAM tool
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e 's;@l_target@;%{l_target};g' \
         %{SOURCE pamtool} $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install rc file
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e "s;@pam_cfgloc@;${pam_cfgloc};g" \
         -e "s;@pam_modpfx@;${pam_modpfx};g" \
         -e "s;@pam_incdir@;${pam_incdir};g" \

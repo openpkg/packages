@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20030611
+Release:      20030717
 
 #   list of sources
 Source0:      ftp://cs.ru.ac.za/pub/coco/cocorc%{V_real}.tgz
@@ -48,8 +48,8 @@ Source3:      cocor.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030717, gcc
+PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
 
@@ -81,8 +81,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/cocor \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/share/cocor/frames
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE cocor.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/cocor
     %{l_shtool} install -c -s -m 755 \
         sources/cocor $RPM_BUILD_ROOT%{l_prefix}/libexec/cocor/

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.91.19
-Release:      20030714
+Release:      20030717
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,8 @@ Source3:      fsl.sysmon
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, MTA, flex
-PreReq:       OpenPKG, openpkg >= 20030710, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030717, MTA, flex
+PreReq:       OpenPKG, openpkg >= 20030717, MTA
 BuildPreReq:  ncurses, openssl
 PreReq:       ncurses, openssl
 %if "%{with_fsl}" == "yes"
@@ -96,23 +96,18 @@ AutoReqProv:  no
         docs/sysmon.conf.man $RPM_BUILD_ROOT%{l_prefix}/man/man5/sysmon.conf.5
     %{l_shtool} install -c -m 644 \
         docs/sysmon.man $RPM_BUILD_ROOT%{l_prefix}/man/man8/sysmon.8
-    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE sysmon.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/sysmon/
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.sysmon} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.sysmon} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 

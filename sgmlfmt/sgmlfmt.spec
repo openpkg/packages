@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SGML
 License:      BSD
 Version:      1.7
-Release:      20030605
+Release:      20030717
 
 #   list of sources
 Source0:      sgmlfmt-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      sgmlfmt-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, perl, openjade, instant, groff
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717, perl, openjade, instant, groff
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,7 +63,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/share/sgmlfmt
-    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         sgmlfmt $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         sgmlfmt.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/

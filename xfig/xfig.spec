@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      MIT-style
 Version:      3.2.4
-Release:      20030709
+Release:      20030717
 
 #   list of sources
 Source0:      http://www.xfig.org/xfigdist/xfig.%{version}.code_only.tar.gz
@@ -43,8 +43,8 @@ Patch0:       xfig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030709, X11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030709, X11, transfig
+BuildPreReq:  OpenPKG, openpkg >= 20030717, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030717, X11, transfig
 BuildPreReq:  zlib, jpeg, png, xpm, xaw3d
 PreReq:       zlib, jpeg, png, xpm, xaw3d
 AutoReq:      no
@@ -99,8 +99,7 @@ AutoReqProv:  no
     #   install shell wrapper script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE xfig.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/xfig
 

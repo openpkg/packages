@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      JOSL/GPL
 Version:      1.4.2
-Release:      20030710
+Release:      20030717
 
 #   list of sources
 Source0:      http://jabberd.jabberstudio.org/downloads/jabber-%{version}.tar.gz
@@ -44,8 +44,8 @@ Source1:      rc.jabberd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717
 BuildPreReq:  pth, openssl
 PreReq:       pth, openssl
 AutoReq:      no
@@ -96,9 +96,7 @@ AutoReqProv:  no
         dnsrv/dnsrv.so \
         dialback/dialback.so \
         $RPM_BUILD_ROOT%{l_prefix}/lib/jabberd/
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_nusr@;%{l_nusr};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.jabberd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

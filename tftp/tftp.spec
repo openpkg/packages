@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Networtk
 License:      GPL
 Version:      0.34
-Release:      20030714
+Release:      20030717
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +48,8 @@ Patch0:       tftp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030710
+BuildPreReq:  OpenPKG, openpkg >= 20030717, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030717
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -86,8 +86,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install \
         INSTALL="%{l_shtool} install -c" \
         INSTALLROOT=$RPM_BUILD_ROOT
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE tftpd.remap} $RPM_BUILD_ROOT%{l_prefix}/etc/tftp/
     mv $RPM_BUILD_ROOT%{l_prefix}/man/man8/in.tftpd.8 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8/tftpd.8
@@ -99,17 +98,12 @@ AutoReqProv:  no
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
-        -e 's;@l_nusr@;%{l_nusr};g' \
-        -e 's;@l_ngrp@;%{l_ngrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.tftp} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.tftp} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 

@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      APSL
 Version:      %{V_opkg}
-Release:      20030713
+Release:      20030717
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/source/DSS-%{V_dss}.src.tar.gz
@@ -48,8 +48,8 @@ Patch0:       dss.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, perl, make, gcc
-PreReq:       OpenPKG, openpkg >= 20030710, perl, perl-ssl
+BuildPreReq:  OpenPKG, openpkg >= 20030717, perl, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030717, perl, perl-ssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -267,9 +267,7 @@ AutoReqProv:  no
     )
 
     #   install run commands
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.dss} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 

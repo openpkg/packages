@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
 Version:      %{V_mozilla}
-Release:      20030715
+Release:      20030717
 
 #   package options
 %option       with_mailnews   no
@@ -53,8 +53,8 @@ Patch0:       mozilla.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, glib, gtk, orbit, libiconv, infozip, openssl, freetype, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20030103, X11, glib, gtk, orbit, libiconv, infozip, openssl, freetype, xsel
+BuildPreReq:  OpenPKG, openpkg >= 20030717, X11, glib, gtk, orbit, libiconv, infozip, openssl, freetype, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20030717, X11, glib, gtk, orbit, libiconv, infozip, openssl, freetype, xsel
 AutoReq:      no
 AutoReqProv:  no
 
@@ -210,7 +210,7 @@ AutoReqProv:  no
         (cd $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla && %{l_tar} -xf -)
 
     #   add startup convinience wrapper
-    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE mozilla.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/mozilla
     %{l_shtool} install -c -m 644 \
         mozilla.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/

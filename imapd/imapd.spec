@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      2.1.14
-Release:      20030714
+Release:      20030717
 
 #   package options
 %option       with_fsl         yes
@@ -51,8 +51,8 @@ Patch1:       vhosthack.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710, perl, perl-openpkg, make
-PreReq:       OpenPKG, openpkg >= 20030710, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030717, perl, perl-openpkg, make
+PreReq:       OpenPKG, openpkg >= 20030717, perl, MTA
 BuildPreReq:  sasl, db >= 4.1.24, openssl
 PreReq:       sasl, db >= 4.1.24, openssl
 %if "%{with_fsl}" == "yes"
@@ -98,9 +98,7 @@ Provides:     IMAP
         timsieved/actions.c
 
     #   adjust default config to install environment for use in mkimap install helper script
-    %{l_shtool} install -c -m 644 \
-        -e "s;@l_prefix@;$RPM_BUILD_ROOT%{l_prefix};g" \
-        -e "s;@l_rusr@;%{l_rusr};g" \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE imapd.conf} \
         imapd.conf-mkimap
     %{l_shtool} subst \
@@ -192,9 +190,7 @@ Provides:     IMAP
 
     l_hostname=`%{l_shtool} echo -e %h`
     l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         -e "s;@l_hostname@;$l_hostname;g" \
         -e "s;@l_domainname@;$l_domainname;g" \
         %{SOURCE cyrus.conf} \
@@ -202,11 +198,7 @@ Provides:     IMAP
         $RPM_BUILD_ROOT%{l_prefix}/etc/imapd/
 
     #   install the run command file
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_susr@;%{l_susr};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
-        -e 's;@l_rgrp@;%{l_rgrp};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.imapd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   use mkimap to create many directories for us
@@ -226,8 +218,7 @@ Provides:     IMAP
 
     #   install OSSP fsl configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.imapd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 

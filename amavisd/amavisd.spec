@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20030710
+Release:      20030717
 
 #   package options
 %option       with_milter no
@@ -51,8 +51,8 @@ Source1:      rc.amavisd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030710
-PreReq:       OpenPKG, openpkg >= 20030710, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717, perl
 PreReq:       perl-net, perl-util, perl-mail, perl-time
 PreReq:       perl-sys, perl-comp, perl-conv, spamassassin
 %if "%{with_milter}" == "yes"
@@ -134,9 +134,7 @@ AutoReqProv:  no
         RELEASE_NOTES \
         $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/
 
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_rusr@;%{l_rusr};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.amavisd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 

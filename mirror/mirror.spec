@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      BSD
 Version:      2.9
-Release:      20030707
+Release:      20030717
 
 #   list of sources
 Source0:      ftp://sunsite.org.uk/packages/mirror/mirror-%{version}.tar.gz
@@ -47,8 +47,8 @@ Patch0:       mirror.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030717, perl
+PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
 
@@ -87,11 +87,12 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin/mirror-unlink
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/pkgs_to_mmin \
         $RPM_BUILD_ROOT%{l_prefix}/bin/mirror-pkg2mmin
-    %{l_shtool} install -c -m 755 -e "s;/usr/bin/perl;%{l_prefix}/bin/perl;" \
+    %{l_shtool} install -c -m 755 \
+        -e "s;/usr/bin/perl;%{l_prefix}/bin/perl;" \
         %{SOURCE mirror-summary} $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 %{SOURCE mirror.defaults} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mirror/mirror.defaults
-    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE Makefile} \
         %{SOURCE mm.config} \
         %{SOURCE mm.pkgs} \

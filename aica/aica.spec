@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      AiCrypto
 Version:      0.81
-Release:      20030709
+Release:      20030717
 
 #   list of sources
 Source0:      http://mars.elcom.nitech.ac.jp/security/AiCA-%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       aica.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030108, gcc
-PreReq:       OpenPKG, openpkg >= 20030108
+BuildPreReq:  OpenPKG, openpkg >= 20030717, gcc
+PreReq:       OpenPKG, openpkg >= 20030717
 AutoReq:      no
 AutoReqProv:  no
 
@@ -126,8 +126,7 @@ AutoReqProv:  no
         bin/newca.sh $RPM_BUILD_ROOT%{l_prefix}/bin/newca
     %{l_shtool} install -c -m 644 \
         lib/lib*.a $RPM_BUILD_ROOT%{l_prefix}/lib/
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE aica.cnf} $RPM_BUILD_ROOT%{l_prefix}/etc/aica/
     %{l_shtool} install -c -m 644 \
         aicrypto/include/* aicrypto/aiconfig.h \

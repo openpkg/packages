@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.5.8
-Release:      20030708
+Release:      20030717
 
 #   list of sources
 Source0:      ftp://ftpthep.physik.uni-mainz.de/pub/gv/unix/gv-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       gv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, xaw3d, ghostscript
-PreReq:       OpenPKG, openpkg >= 20030708, X11, xaw3d, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20030717, X11, xaw3d, ghostscript
+PreReq:       OpenPKG, openpkg >= 20030717, X11, xaw3d, ghostscript
 AutoReq:      no
 AutoReqProv:  no
 
@@ -105,8 +105,7 @@ AutoReqProv:  no
         source/GV.ad $RPM_BUILD_ROOT%{l_prefix}/share/gv/GV.ad
 
     #   install executable wrapper
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE gv.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/gv
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

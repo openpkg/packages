@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.2.4
-Release:      20030709
+Release:      20030717
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version}/src/jakarta-tomcat-%{version}-src.tar.gz
@@ -42,8 +42,8 @@ Source1:      tomcat-adapter.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, JDK, apache, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20020206, JDK
+BuildPreReq:  OpenPKG, openpkg >= 20030717, JDK, apache, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20030717, JDK
 AutoReq:      no
 AutoReqProv:  no
 
@@ -85,8 +85,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/tomcat-adapter
 
     #   install config
-    %{l_shtool} install -c -m 644 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE tomcat-adapter.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/tomcat-adapter/
 

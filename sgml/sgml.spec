@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      PD
 Version:      20030707
-Release:      20030707
+Release:      20030717
 
 #   list of sources
 Source0:      mkcatalog
@@ -43,8 +43,8 @@ Source2:      catalog2xml
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, bash, sed
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717, bash, sed
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,13 +64,11 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/sgml
     %{l_shtool} install -c -m 644 \
         /dev/null $RPM_BUILD_ROOT%{l_prefix}/share/sgml/catalog
-    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_prefix@;%{l_prefix};' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE mkcatalog} \
         %{SOURCE catalog2xml} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/sgml/
-    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
-        -e 's;@l_prefix@;%{l_prefix};' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE sgmlcatalog} $RPM_BUILD_ROOT%{l_prefix}/bin/
     PREFIX=$RPM_BUILD_ROOT%{l_prefix} $RPM_BUILD_ROOT%{l_prefix}/bin/sgmlcatalog
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

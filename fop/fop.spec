@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
 Version:      0.20.4
-Release:      20021110
+Release:      20030717
 
 #   list of sources
 Source0:      http://xml.apache.org/dist/fop/fop-%{version}-bin.tar.gz
@@ -42,8 +42,8 @@ Source1:      fop.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206, JRE
+BuildPreReq:  OpenPKG, openpkg >= 20030717
+PreReq:       OpenPKG, openpkg >= 20030717, JRE
 AutoReq:      no
 AutoReqProv:  no
 
@@ -76,8 +76,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/fop/
     %{l_shtool} install -c -m 644 \
         conf/* $RPM_BUILD_ROOT%{l_prefix}/share/fop/conf/
-    %{l_shtool} install -c -m 755 \
-        -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE fop.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/fop
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
