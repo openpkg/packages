@@ -30,6 +30,7 @@ done
 if [ -d "$prefix/libexec/tsmc/lib" ]; then
     LD_LIBRARY_PATH="$prefix/libexec/tsmc/lib:${LD_LIBRARY_PATH}"
 fi
+export LD_LIBRARY_PATH
 
 exec $prefix/libexec/tsmc/$prog "$@"
 
