@@ -44,6 +44,7 @@ Source1:      http://smarden.org/pape/djb/manpages/djbdns-%{V_djbdns}-man-%{V_ma
 Source2:      rc.djbdns
 Source3:      djbdnssetup
 Source4:      djbdnsrunsvc
+Source5:      dnsroots.global
 Patch0:       djbdns.patch
 
 #   build information
@@ -108,7 +109,7 @@ AutoReqProv:  no
             $RPM_BUILD_ROOT%{l_prefix}/libexec/djbdns/bin/
     done
     %{l_shtool} install -c -m 644 \
-        dnsroots.global $RPM_BUILD_ROOT%{l_prefix}/etc/djbdns/
+        %{SOURCE dnsroots.global} $RPM_BUILD_ROOT%{l_prefix}/etc/djbdns/
     for i in 1 5 8; do
         for f in djbdns-man/*.$i; do
             %{l_shtool} install -c -m 644 \
