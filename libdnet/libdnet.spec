@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      MIT-style
-Version:      1.7
-Release:      20040207
+Version:      1.8
+Release:      20040523
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
-Patch0:       libdnet.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,7 +64,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     touch configure
 
 %build
