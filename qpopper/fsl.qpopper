@@ -2,7 +2,7 @@
 ##  fsl.qpopper -- OSSP fsl configuration for qpopper
 ##
 
-ident (qpopper)/.+ q{
+ident .*(qpopper/.+) q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     ) 

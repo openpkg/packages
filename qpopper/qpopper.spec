@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      4.0.4
-Release:      20030103
+Release:      20030226
 
 #   package options
 %option       with_pam  no
