@@ -36,7 +36,7 @@
 %define       V_apache             1.3.31
 %define       V_mod_ssl            2.8.18-1.3.31
 %define       V_mod_perl           1.29
-%define       V_mod_php            4.3.6
+%define       V_mod_php            4.3.7
 %define       V_mod_dav            1.0.3-1.3.6
 %define       V_mod_layout         3.2.1
 %define       V_mod_macro          1.1.2
@@ -50,7 +50,7 @@
 %define       V_mod_access_referer 1.0.2
 %define       V_mod_roaming        1.0.2
 %define       V_mod_relocate       1.0
-%define       V_mod_security       1.7.6
+%define       V_mod_security       1.8RC1
 %define       V_mod_dosevasive     1.9
 %define       V_suphp              0.5.1
 
@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040527
+Release:      20040603
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -179,7 +179,7 @@ Release:      20040527
 Source0:      http://www.apache.org/dist/httpd/apache_%{V_apache}.tar.gz
 Source1:      http://www.modssl.org/source/mod_ssl-%{V_mod_ssl}.tar.gz
 Source2:      http://perl.apache.org/dist/mod_perl-%{V_mod_perl}.tar.gz
-Source3:      http://www.php.net/distributions/php-%{V_mod_php}.tar.gz
+Source3:      http://static.php.net/www.php.net/distributions/php-%{V_mod_php}.tar.gz
 Source4:      http://www.webdav.org/mod_dav/mod_dav-%{V_mod_dav}.tar.gz
 Source5:      http://download.tangent.org/mod_layout-%{V_mod_layout}.tar.gz
 Source6:      http://www.cri.ensmp.fr/~coelho/mod_macro/mod_macro-%{V_mod_macro}.tar.gz
