@@ -37,7 +37,10 @@ Distribution: OpenPKG [EVAL]
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib}
-Release:      20030116
+Release:      20030131
+
+#   package options
+%option       with_threads  no
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/glib-%{V_glib}.tar.gz
@@ -67,8 +70,12 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --disable-debug \
-        --disable-threads \
-        --disable-shared
+        --disable-shared \
+%if "%{with_threads}" == "yes"
+        --enable-threads
+%else
+        --disable-threads
+%endif
     %{l_make} %{l_mflags -O}
 
 %install
