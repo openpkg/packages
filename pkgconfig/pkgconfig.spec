@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.16.0
-Release:      20050327
+Release:      20050330
 
 #   list of sources
 Source0:      http://pkgconfig.freedesktop.org/releases/pkgconfig-%{version}.tar.gz
@@ -64,8 +64,12 @@ AutoReqProv:  no
     %patch -p1
 
 %build
+    case "%{l_platform -t}" in
+        *-freebsd* ) libs="-pthread" ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    LIBS="$libs" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
