@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040715
+Release:      20041001
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/GConf/%{V_major}/GConf-%{version}.tar.bz2
@@ -49,8 +49,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  glib, gtk, orbit2
-PreReq:       glib, gtk, orbit2
+BuildPreReq:  glib, gtk, orbit2, libxml
+PreReq:       glib, gtk, orbit2, libxml
 AutoReq:      no
 AutoReqProv:  no
 
