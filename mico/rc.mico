@@ -31,7 +31,7 @@
         [ $rc_micod -eq 0 -a $rc_nsd -eq 0 ]
     }
 
-%status -u @l_susr@ -o
+%status -u @l_rusr@ -o
     mico_usable="unknown"
     mico_active="no"
     rcService mico enable yes && \

@@ -18,7 +18,7 @@
         [ -f $clamav_pidfile ] && kill -$1 `cat $clamav_pidfile`
     }
 
-%status -u @l_susr@ -o
+%status -u @l_rusr@ -o
     clamav_usable="unknown"
     clamav_active="no"
     rcService clamav enable yes && \
