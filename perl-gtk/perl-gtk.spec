@@ -28,7 +28,7 @@
 %define       V_extutils_depends   0.104
 %define       V_extutils_pkgconfig 1.02
 %define       V_glib               1.020
-%define       V_gtk2               1.021
+%define       V_gtk2               1.022
 
 #   package information
 Name:         perl-gtk
@@ -39,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031216
-Release:      20031216
+Version:      20040109
+Release:      20040109
 
 #   package options
 %option       with_gtk1          yes
@@ -63,8 +63,8 @@ BuildPreReq:  gtk, perl-xml
 PreReq:       gtk, perl-xml
 %endif
 %if "%{with_gtk2}" == "yes"
-BuildPreReq:  perl-xml >= 20030920, glib2, gtk2, pango, atk
-PreReq:       perl-xml >= 20030920, glib2, gtk2, pango, atk
+BuildPreReq:  perl-xml >= 20030920, glib2::with_threads = no, gtk2, pango, atk
+PreReq:       perl-xml >= 20030920, glib2::with_threads = no, gtk2, pango, atk
 %endif
 AutoReq:      no
 AutoReqProv:  no
