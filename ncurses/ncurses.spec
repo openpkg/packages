@@ -30,8 +30,9 @@
 %define       V_patch1  20040117
 %define       V_patch2  20040124
 %define       V_patch3  20040125
-%define       V_patchL  %{V_patch3}
-%define       V_patches 3
+%define       V_patch4  20040131
+%define       V_patchL  %{V_patch4}
+%define       V_patches 4
 
 #   package information
 Name:         ncurses
@@ -43,7 +44,7 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20040128
+Release:      20040201
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -51,6 +52,7 @@ Patch0:       ftp://invisible-island.net/ncurses/%{V_base}/patch-%{V_base}-%{V_p
 Patch1:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
 Patch2:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_temp}-%{V_patch2}.patch.gz
 Patch3:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
+Patch4:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch4}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
