@@ -8,10 +8,11 @@
     djbdns_runsvc="@l_prefix@/libexec/djbdns/bin/djbdnsrunsvc"
     djbdns_bin="@l_prefix@/libexec/djbdns/bin"
     djbdns_var="@l_prefix@/var/djbdns"
+    djbdns_progs="dnscache tinydns"
 
 %start -p 200 -u root
     opServiceEnabled djbdns || exit 0
-    for s in dnscache tinydns axfrdns ; do
+    for s in $djbdns_progs ; do
         if [ -d $djbdns_var/$s ]; then
             $djbdns_runsvc \
                 $djbdns_bin/$s \
@@ -22,7 +23,7 @@
 
 %stop -p 200 -u root
     opServiceEnabled djbdns || exit 0
-    for s in dnscache tinydns axfrdns ; do
+    for s in $djbdns_progs ; do
         if [ -f $djbdns_var/$s.pid ]; then
             pid=`cat $djbdns_var/$s.pid`
             if [ x"$pid" != x ]; then
