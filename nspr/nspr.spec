@@ -25,7 +25,7 @@
 
 #   package information
 Name:         nspr
-Summary:      Netscape Public Runtime
+Summary:      Netscape Portable Runtime
 URL:          http://www.mozilla.org/projects/nspr/
 Vendor:       Mozilla
 Packager:     The OpenPKG Project
