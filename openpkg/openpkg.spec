@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20040223
+%define       V_openpkg  20040224
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -885,11 +885,11 @@ Provides:     openpkg = 1.3.1-1.3.1
           echo '        (umask 022; mkdir $HOME/.openpkg >/dev/null 2>&1 || true)'
           echo '    fi'
           echo '    if [ -d $HOME/.openpkg ]; then'
-          echo "        if [ -f \$HOME/.openpkg/timestamp ] && \\"
-          echo '           [ ".`find $HOME/.openpkg -name timestamp -mtime -1 -print`" != . ]; then'
+          echo "        if [ -f \$HOME/.openpkg/warning ] && \\"
+          echo '           [ ".`find $HOME/.openpkg -name warning -mtime -1 -print`" != . ]; then'
           echo '            warn=no'
           echo '        else'
-          echo '            date >$HOME/.openpkg/timestamp 2>/dev/null || true'
+          echo '            date >$HOME/.openpkg/warning 2>/dev/null || true'
           echo '        fi'
           echo '    fi'
           echo 'fi'
