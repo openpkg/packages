@@ -23,24 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME, issues, suggestions, hints, porting
-#   based on work from Erfrakon,
-#   Martin Konold <martin.konold@erfrakon.de>
-#   Tassilo Erlewein <tassilo.erlewein@erfrakon.de>
-#   is with_mod_php_pear really needed in the apache module
-#   kolab should provide a tarball
-#   PreReqs need to be checked
-#   rename @@@kolab_prefix@@@ to ...
-#   kolab_bootstrap should either ensure dib is empty or should check if dib is already set up
-#   remove "unlink" fsl stuff from kolab_bootstrap
-#   replace "killall ... slapd" by "@l_prefix@/etc/rc openldap stop", make failing test connection to be sure it is down
-#   rework service stop/start in kolab_bootstrap to use rc
-#   revamp template config stuff to modify openpkg config by patching, search'n'replace, add/mod/del openpkg config etc.
-#   remove -f from hostname call in kolab and kolab_bootstrap
-#   correct libexec/slapd path
-#   verify semantic behind "chown root.root" in kolab
-#   add handling of rc.conf for openldap_url and sasl_authmech
-
 #   package version
 %define       V_major 1.0
 %define       V_minor 14
@@ -55,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        KDE
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20031123
+Release:      20031126
 
 #   list of sources
 Source0:      http://www.erfrakon.de/projects/kolab/download/kolab-server-1.0/src/kolab-%{V_major}-%{version}.src.rpm
@@ -71,7 +53,7 @@ PreReq:       proftpd >= 1.2.9-20031031, proftpd::with_ldap = yes
 PreReq:       gdbm >= 1.8.3-20030213, gdbm::with_ndbm = yes
 PreReq:       postfix >= 2.0.16-20031028, postfix::with_ldap = yes, postfix::with_sasl = yes, postfix::with_tls = yes
 PreReq:       imapd >= 2.1.16-20031120, imapd::with_group = yes, imapd::with_vhost = yes
-PreReq:       apache >= 1.3.29-20031104, apache::with_gdbm_ndbm = yes, apache::with_mod_auth_ldap = yes, apache::with_mod_dav = yes, apache::with_mod_php = yes, apache::with_mod_php_gdbm = yes, apache::with_mod_php_gettext = yes, apache::with_mod_php_imap = yes, apache::with_mod_php_openldap = yes, apache::with_mod_php_xml = yes, apache::with_mod_ssl = yes
+PreReq:       apache >= 1.3.29-20031124, apache::with_gdbm_ndbm = yes, apache::with_mod_auth_ldap = yes, apache::with_mod_dav = yes, apache::with_mod_php = yes, apache::with_mod_php_gdbm = yes, apache::with_mod_php_gettext = yes, apache::with_mod_php_imap = yes, apache::with_mod_php_openldap = yes, apache::with_mod_php_xml = yes, apache::with_mod_php_pear = yes, apache::with_mod_ssl = yes
 AutoReq:      no
 AutoReqProv:  no
 
