@@ -19,7 +19,7 @@ Index: include/am_defs.h
   * Actions to take if <malloc.h> exists.
   */
 -#ifdef HAVE_MALLOC_H
-+#if defined(HAVE_MALLOC_H) && !defined(__FreeBSD__)
++#if defined(HAVE_MALLOC_H) && !(defined(__FreeBSD__) || defined(__NetBSD__))
  # include <malloc.h>
  #endif /* HAVE_MALLOC_H */
  
@@ -46,7 +46,7 @@ Index: hlfsd/stubs.c
    } else if (eq_fh(argp, &slink)) {
  
 -#ifndef MNT2_NFS_OPT_SYMTTL
-+#if !defined(MNT2_NFS_OPT_SYMTTL) && !defined(__FreeBSD__) /* FIXME */
++#if !defined(MNT2_NFS_OPT_SYMTTL) && !(defined(__FreeBSD__) || defined(__NetBSD__))
      /*
       * This code is needed to defeat Solaris 2.4's (and newer) symlink
       * values cache.  It forces the last-modified time of the symlink to be
@@ -55,7 +55,7 @@ Index: hlfsd/stubs.c
  
      if (STREQ(argp->da_name, slinkname)) {
 -#ifndef MNT2_NFS_OPT_SYMTTL
-+#if !defined(MNT2_NFS_OPT_SYMTTL) && !defined(__FreeBSD__) /* FIXME */
++#if !defined(MNT2_NFS_OPT_SYMTTL) && !(defined(__FreeBSD__) || defined(__NetBSD__))
        /*
         * This code is needed to defeat Solaris 2.4's (and newer) symlink
         * values cache.  It forces the last-modified time of the symlink to be
