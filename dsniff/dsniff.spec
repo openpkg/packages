@@ -23,6 +23,22 @@
 ##  SUCH DAMAGE.
 ##
 
+##  FIXME: rse: this package is a very sensible one. It depends on
+##  FIXME: rse: particular versions of libnet and libnids and libnids
+##  FIXME: rse: in turn also depends on the particular libnet version.
+##  FIXME: rse: The below versions (plus the patches in dsniff.patch)
+##  FIXME: rse: are able to successfully build dsniff 2.3. Neither just
+##  FIXME: rse: dsniff 2.4b1, nor libnids 1.17rc1 nor libnet 1.1.0 alone
+##  FIXME: rse: can solve the problem. So, until dsniff 2.4 will support
+##  FIXME: rse: the version in our libnids and libnet packages, let's
+##  FIXME: rse: keep the local copies here. And do not blindly try to
+##  FIXME: rse: upgrade them!
+
+#   package versions
+%define       V_dsniff  2.3
+%define       V_libnet  1.0.2a
+%define       V_libnids 1.16
+
 #   package information
 Name:         dsniff
 Summary:      Tools for network auditing and penetration testing
@@ -32,11 +48,13 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      BSD-style
-Version:      2.3
-Release:      20030323
+Version:      %{V_dsniff}
+Release:      20030609
 
 #   list of sources
-Source0:      http://www.monkey.org/~dugsong/dsniff/dsniff-%{version}.tar.gz
+Source0:      http://www.monkey.org/~dugsong/dsniff/dsniff-%{V_dsniff}.tar.gz
+Source1:      http://www.packetfactory.net/libnet/dist/deprecated/libnet-%{V_libnet}.tar.gz
+Source2:      http://www.packetfactory.net/projects/libnids/dist/libnids-%{V_libnids}.tar.gz
 Patch0:       dsniff.patch
 
 #   build information
@@ -58,12 +76,46 @@ AutoReqProv:  no
     sessions by exploiting weak bindings in ad-hoc PKI.
 
 %prep
-    %setup -q
-    %patch -p0
+    %setup0 -q
+    %setup1 -q -T -D -a 1
+    %setup2 -q -T -D -a 2
+    %patch0 -p0
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    ( cd Libnet-%{V_libnet}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      ./configure \
+          --prefix=%{l_prefix}
+      %{l_make} %{l_mflags -O}
+    )
+    ( cd libnids-%{V_libnids}
+      PATH="`pwd`/../Libnet-%{V_libnet}:$PATH"
+      define="LIBNET_LIL_ENDIAN"
+      case "%{l_target}" in
+          sparc*-* ) define="LIBNET_BIG_ENDIAN" ;;
+          *68*-*   ) define="LIBNET_BIG_ENDIAN" ;;
+      esac
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O} -I`pwd`/src -I`pwd`/../Libnet-%{V_libnet}/include -D$define" \
+      LDFLAGS="-L`pwd`/src -L`pwd`/../Libnet-%{V_libnet}/lib %{l_ldflags}" \
+      ./configure \
+          --prefix=%{l_prefix}
+      %{l_make} %{l_mflags -O}
+    )
+    CC="%{l_cc}"
+    CFLAGS="%{l_cflags -O}"
+    CFLAGS="$CFLAGS -I`pwd`/Libnet-%{V_libnet}/include"
+    CFLAGS="$CFLAGS `./Libnet-%{V_libnet}/libnet-config --defines`"
+    CFLAGS="$CFLAGS -I`pwd`/Libnet-%{V_libnet}/include"
+    CFLAGS="$CFLAGS -I`pwd`/libnids-%{V_libnids}/src"
+    CFLAGS="$CFLAGS %{l_cppflags}"
+    LDFLAGS="-L`pwd`/Libnet-%{V_libnet}/lib"
+    LDFLAGS="$LDFLAGS -L`pwd`/libnids-%{V_libnids}/src"
+    LDFLAGS="$LDFLAGS %{l_ldflags}"
+    export CC
+    export CFLAGS
+    export LDFLAGS
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/share/dsniff \
