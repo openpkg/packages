@@ -8,7 +8,7 @@
 
 %start -p 200 -u @l_susr@
     if opServiceEnabled imapd; then
-        @l_prefix@/bin/master &
+        @l_prefix@/bin/cyrmaster &
         echo $! > @l_prefix@/var/imapd/imapd.pid
     fi
 
@@ -26,7 +26,7 @@
             kill -TERM `cat @l_prefix@/var/imapd/imapd.pid`
             sleep 2
         fi
-        @l_prefix@/bin/master &
+        @l_prefix@/bin/cyrmaster &
         echo $! > @l_prefix@/var/imapd/imapd.pid
     fi
 
