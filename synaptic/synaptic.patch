@@ -1,7 +1,7 @@
 Index: gtk/Makefile.in
 --- gtk/Makefile.in.orig	2003-12-02 08:20:00.000000000 +0100
 +++ gtk/Makefile.in	2004-01-04 10:03:44.000000000 +0100
-@@ -188,7 +188,7 @@
+@@ -190,7 +190,7 @@
  	${top_builddir}/common/libsynaptic.a\
  	-lapt-pkg @RPM_LIBS@ @DEB_LIBS@ \
  	@PACKAGE_LIBS@ @ZVT_LIBS@ @VTE_LIBS@ \
