@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
-Version:      3.0.1.6
-Release:      20030119
+Version:      3.1.1
+Release:      20030501
 
 #   list of sources
 Source0:      http://www.splint.org/downloads/splint-%{version}.src.tgz
