@@ -33,10 +33,10 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      1.1.5
-Release:      20020206
+Release:      20030626
 
 #   list of sources
-Source0:      http://www.sparc.spb.su/Skey/skey-%{version}.tar.gz
+Source0:      http://www.sparc.spb.su/Skey/skey-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
