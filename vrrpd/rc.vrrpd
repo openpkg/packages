@@ -33,7 +33,7 @@
 %stop -u @l_susr@
     rcService vrrpd enable yes || exit 0
     rcService vrrpd active no && exit 0
-        vrrpd_signal TERM
+    vrrpd_signal TERM
 
 %restart -u @l_susr@
     rcService vrrpd enable yes || exit 0
