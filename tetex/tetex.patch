@@ -1,0 +1,33 @@
+Index: texk/gsftopk/gsftopk.c
+diff -Nau texk/gsftopk/gsftopk.c.orig texk/gsftopk/gsftopk.c
+--- texk/gsftopk/gsftopk.c.orig	2005-03-15 13:05:16.817449597 +0100
++++ texk/gsftopk/gsftopk.c	2005-03-15 13:06:07.241499293 +0100
+@@ -417,7 +417,7 @@
+ Boolean		dosnames	= False;
+ Boolean		quiet		= False;
+ 
+-struct option {
++struct option_loc {
+ 	const char	*longname;
+ 	short		shortname;
+ 	Boolean		has_arg;
+@@ -425,7 +425,7 @@
+ 	int		value;
+ };
+ 
+-static	const struct option	options[]	= {
++static	const struct option_loc	options[]	= {
+ 		{"test",	't',	False,	&test,	True},
+ 		{"mapline",	0,	True,	&mapline, 0},
+ 		{"mapfile",	0,	True,	&mapfile, 0},
+@@ -2099,8 +2099,8 @@
+ 
+ 	argp = argv;
+ 	while (++argp < argv + argc && (*argp)[0] == '-') {
+-	    const struct option *opt_ptr;
+-	    const struct option *opt;
++	    const struct option_loc *opt_ptr;
++	    const struct option_loc *opt;
+ 	    char *arg = *argp + 1;
+ 
+ 	    if (*arg == '\0') --arg;	/* this will flag an error later */

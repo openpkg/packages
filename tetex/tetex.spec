@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20050207
+Release:      20050315
 
 #   package options
 %option       with_x11  no
@@ -49,6 +49,7 @@ Source0:      ftp://tug.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distri
 Source1:      ftp://tug.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-texmf-%{V_texmf}.tar.gz
 Source2:      http://www.tei-c.org.uk/Software/passivetex/passivetex.zip
 Source3:      ftp://tug.ctan.org/tex-archive/macros/xmltex/base.zip
+Patch0:       tetex.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,8 +57,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, infozip, flex, bison, png, zlib
 PreReq:       OpenPKG, openpkg >= 20040130, perl, png, zlib
 %if "%{with_x11}" == "yes"
-BuildPreReq:  X11
-PreReq:       X11
+BuildPreReq:  X11, xaw3d
+PreReq:       X11, xaw3d
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -89,6 +90,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n tetex-src-%{V_src}
+    %patch -p0
 
     #   teTeX requires the texmf stuff to be already in place
     #   for building and installing the source parts.
@@ -166,6 +168,7 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
         --datadir=$RPM_BUILD_ROOT%{l_prefix}/share \
@@ -175,6 +178,7 @@ AutoReqProv:  no
         --with-x \
         --with-x11 \
         --with-x11win \
+        --with-xdvi-x-toolkit=xaw3d \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
 %else
