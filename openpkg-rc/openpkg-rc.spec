@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Utility
 License:      GPL
-Version:      0.7.1
-Release:      20030709
+Version:      0.7.2
+Release:      20030711
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/rc/rc-%{version}.tar.gz
