@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
-Version:      0.9.7
-Release:      20020930
+Version:      0.9.8
+Release:      20021208
 
 #   list of sources
 Source0:      http://www.ethereal.com/distribution/ethereal-%{version}.tar.bz2
