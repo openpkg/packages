@@ -20,9 +20,3 @@
  	char c;
  	int err;
  
-@@ -128,4 +131,5 @@
- 
- 	free(the_license_key_str);
- 	GeoIP_delete(gi);
-+    return 0;
- }
