@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      0.993.1
-Release:      20041011
+Release:      20041018
 
 #   package options
 %option       with_fsl    yes
@@ -50,7 +50,7 @@ Patch0:       rbldnsd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
@@ -81,7 +81,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}  %{l_fsl_ldflags}" \
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure
 
