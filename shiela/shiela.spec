@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        SCM
 License:      GPL
-Version:      1.1.1
+Version:      1.1.2
 Release:      20040510
 
 #   list of sources
