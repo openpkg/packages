@@ -1,7 +1,7 @@
 diff -Naur mico.orig/Makefile mico/Makefile
---- mico.orig/Makefile	Sun Mar  3 21:44:27 2002
-+++ mico/Makefile	Tue Dec 24 00:58:41 2002
-@@ -62,7 +62,7 @@
+--- mico.orig/Makefile	Fri Feb 14 11:55:53 2003
++++ mico/Makefile	Fri Feb 14 14:15:35 2003
+@@ -72,7 +72,7 @@
  		$(IDIRCMD) $(SHARED_INSTDIR)/doc/mico; \
  		$(IMANCMD) doc/doc.ps $(SHARED_INSTDIR)/doc/mico/manual.ps; \
  	fi

@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        System
 License:      LGPL/GPL
-Version:      2.3.8
-Release:      20030124
+Version:      2.3.9
+Release:      20030214
 
 #   package options
 %option       with_ssl      no
@@ -111,6 +111,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include/mico \
+        $RPM_BUILD_ROOT%{l_prefix}/include/coss \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/var/mico \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
