@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Cryptography
 License:      GPL
-Version:      1.4.0
-Release:      20050110
+Version:      1.4.1
+Release:      20050315
 
 #   package options
 %option       with_idea  no
