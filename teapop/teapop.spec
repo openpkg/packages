@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      0.3.8
-Release:      20040608
+Release:      20040727
 
 #   package options
 %option       with_fsl yes
@@ -87,7 +87,7 @@ Conflicts:    qpopper
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags}" \
+    CFLAGS="%{l_cflags} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
