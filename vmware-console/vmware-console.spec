@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      Commercial
 Version:      %{V_version}.%{V_built}
-Release:      20031226
+Release:      20040107
 
 #   list of sources
 Source0:      http://www.vmware.com/::/VMware-console-%{V_version}-%{V_built}.tar.gz
