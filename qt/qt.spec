@@ -105,10 +105,12 @@ AutoReqProv:  no
         bin/linguist bin/lrelease bin/lupdate \
         bin/assistant bin/qtconfig bin/designer \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
+    # FIXME: The touch and rm should be removed, but for now they are
+    #        here due to a broken symbolic link in the Qt distribution
+    touch include/qt_windows.h
     %{l_shtool} install -c -m 644 \
         include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/qt/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/qt/qt_windows.h
-    touch $RPM_BUILD_ROOT%{l_prefix}/include/qt/qt_windows.h
     %{l_shtool} install -c -m 644 \
         include/private/*.h $RPM_BUILD_ROOT%{l_prefix}/include/qt/private/
     ( cd lib && tar cf - * ) |\
