@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      5.0.2
-Release:      20040309
+Release:      20050206
 
 #   list of sources
 Source0:      ftp://sunsite.unc.edu/pub/Linux/libs/graphics/t1lib-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      ftp://sunsite.unc.edu/pub/Linux/libs/graphics/t1lib-%{version}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make, config
 PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
@@ -64,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_prefix}/bin/config install ac-tools
 
 %build
     CC="%{l_cc}" \
