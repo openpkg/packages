@@ -23,10 +23,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_major 1.1.8b1
-%define       V_minor par8
-
 #   package information
 Name:         pdnsd
 Summary:      Proxy DNS Daemon
@@ -36,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        DNS
 License:      GPL
-Version:      %{V_major}%{V_minor}
-Release:      20040108
+Version:      1.1.9
+Release:      20040117
 
 #   list of sources
-Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/pdnsd-%{V_major}-%{V_minor}.tar.gz
+Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/pdnsd-%{version}-par.tar.gz
 Source1:      rc.pdnsd
 Source2:      fsl.pdnsd
 Source3:      pdnsd.conf
@@ -61,7 +57,7 @@ AutoReqProv:  no
     networking).
 
 %prep
-    %setup -q -n pdnsd-%{V_major}
+    %setup -q
     %patch -p0
 
 %build
