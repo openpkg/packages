@@ -97,11 +97,15 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man8/automount2amd.8
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/amd/*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
-    %{l_shtool} install -c -m 644 -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE amd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/amd/
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_susr@;%{l_susr};g' \
+        -e 's;@l_musr@;%{l_musr};g' \
         %{SOURCE rc.amd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/amd
