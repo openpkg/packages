@@ -51,7 +51,7 @@ Source3:      ftp://invisible-island.net/cdk/cdk-perl-%{V_cdk_perl}.tgz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, ncurses, cdk, perl-term
-PreReq:       OpenPKG, openpkg >= 20020206, perl, ncurses, cdk
+PreReq:       OpenPKG, openpkg >= 20020206, perl, ncurses, cdk, perl-term
 AutoReq:      no
 AutoReqProv:  no
 
