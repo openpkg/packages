@@ -11,31 +11,6 @@ Index: abi/src/af/util/xp/ut_iconv.cpp
  
  #define ICONV_CONST const
 
-Index: libpng/pngrtran.c
---- libpng/pngrtran.c.orig	Wed Oct  2 20:20:24 2002
-+++ libpng/pngrtran.c	Wed Jan 15 11:30:23 2003
-@@ -1965,8 +1965,8 @@
-          /* This changes the data from RRGGBB to RRGGBBXX */
-          if (flags & PNG_FLAG_FILLER_AFTER)
-          {
--            png_bytep sp = row + (png_size_t)row_width * 3;
--            png_bytep dp = sp  + (png_size_t)row_width;
-+            png_bytep sp = row + (png_size_t)row_width * 6;
-+            png_bytep dp = sp  + (png_size_t)row_width * 2;
-             for (i = 1; i < row_width; i++)
-             {
-                *(--dp) = hi_filler;
-@@ -1987,8 +1987,8 @@
-          /* This changes the data from RRGGBB to XXRRGGBB */
-          else
-          {
--            png_bytep sp = row + (png_size_t)row_width * 3;
--            png_bytep dp = sp  + (png_size_t)row_width;
-+            png_bytep sp = row + (png_size_t)row_width * 6;
-+            png_bytep dp = sp  + (png_size_t)row_width * 2;
-             for (i = 0; i < row_width; i++)
-             {
-                *(--dp) = *(--sp);
 
 Steve G <linux_4ever@yahoo.com>
 Libpng accesses memory that is out of bounds when creating an error message
@@ -52,7 +27,7 @@ Index: pngerror.c
 +          len = 63;
        buffer[iout++] = ':';
        buffer[iout++] = ' ';
--      png_memcpy(buffer+iout, error_message, 64);
+-      png_strncpy(buffer+iout, error_message, 63);
 -      buffer[iout+63] = 0;
 +      png_memcpy(buffer+iout, error_message, len);
 +      buffer[iout+len] = 0;

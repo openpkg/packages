@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      2.1.90
-Release:      20041013
+Version:      2.1.91
+Release:      20041022
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz
@@ -72,7 +72,6 @@ AutoReqProv:  no
 
 %track
     prog abiword = {
-        comment   = "ms: unexpected EOF in broken 2.1.90 tarball"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/abiword/
         regex     = abiword-(\d+\.\d+\.\d+(-\d+)?)\.tar\.gz
