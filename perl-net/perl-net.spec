@@ -45,6 +45,7 @@
 %define       V_net_packet            1.28
 %define       V_net_xmpp              1.0
 %define       V_net_jabber            2.0
+%define       V_net_patricia          1.010
 
 #   package information
 Name:         perl-net
@@ -57,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041203
+Release:      20041217
 
 #   package options
 %option       with_curl   no
@@ -84,6 +85,7 @@ Source16:     http://www.cpan.org/modules/by-module/Net/Net-Packet-%{V_net_packe
 Source17:     http://www.cpan.org/authors/id/M/MA/MANU/Net-IP-%{V_net_ip}.tar.gz
 Source18:     http://www.cpan.org/modules/by-module/Net/Net-XMPP-%{V_net_xmpp}.tar.gz
 Source19:     http://www.cpan.org/modules/by-module/Net/Net-Jabber-%{V_net_jabber}.tar.gz
+Source20:     http://www.cpan.org/modules/by-module/Net/Net-Patricia-%{V_net_patricia}.tar.gz
 Patch0:       perl-net.patch
 
 #   build information
@@ -141,6 +143,7 @@ AutoReqProv:  no
 %endif
     - Net::XMPP (%{V_net_xmpp})
     - Net::Jabber (%{V_net_jabber})
+    - Net::Patricia (%{V_net_patricia})
 
 %track
     prog perl-net:Curl-easy = {
@@ -243,6 +246,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-Jabber-(__VER__)\.tar\.gz
     }
+    prog perl-net:Net-Patricia = {
+        version   = %{V_net_patricia}
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-Patricia-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -265,6 +273,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 17
     %setup -q -T -D -a 18
     %setup -q -T -D -a 19
+    %setup -q -T -D -a 20
     sed <%{PATCH0} -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0 -b
 
 %build
@@ -296,6 +305,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE17} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE18} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE19} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE20} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
