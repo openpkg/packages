@@ -26,17 +26,17 @@
 #   package information
 Name:         devtodo
 Summary:      ToDo List Manager
-URL:          http://devtodo.sourceforge.net/
+URL:          http://swapoff.org/DevTodo
 Vendor:       Alec Thomas
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      0.1.17
-Release:      20030708
+Release:      20040201
 
 #   list of sources
-Source0:      http://devtodo.sourceforge.net/?%{version}/devtodo-%{version}.tar.gz
+Source0:      http://swapoff.org/files/devtodo/devtodo-%{version}.tar.gz
 Source1:      todo.bashrc
 Patch0:       devtodo.patch
 
