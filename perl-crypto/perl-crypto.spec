@@ -57,7 +57,7 @@
 %define       V_crypt_rijndael        0.05
 %define       V_crypt_twofish2        1.01
 %define       V_digest_crc            0.09
-%define       V_string_crc32          1.2
+%define       V_string_crc32          1.3
 %define       V_data_uuid             0.11
 
 #   package information
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050330
+Release:      20050406
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-%{V_digest}.tar.gz
