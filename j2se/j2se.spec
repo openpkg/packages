@@ -163,10 +163,6 @@ Provides:     JRE
           tnameserv; do
           ln -s ../libexec/j2se/bin/$bin .
       done
-      ( echo "#!/bin/sh"
-        echo "exec %{l_prefix}/libexec/j2se/bin/realpath \"\$@\""
-      ) >realpath
-      chmod 755 realpath
     )
 
     #   install run-command script
