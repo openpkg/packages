@@ -19,6 +19,8 @@ ServerName tsm.example.com
 
    SchedMode           prompted
    ResourceUtilization @resutil@
+*  Compression         yes
+*  Compressalways      no
 *  ChangingRetries     3
 *  MaxCmdRetries       3
 *  RetryPeriod         15
