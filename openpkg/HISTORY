@@ -2,6 +2,7 @@
 2003
 ====
 
+20031006 add OpenPKG branding to "rpm --version" output
 20031005 check availability of unpacking tools in .src.sh script
 20030929 upgrade to latest OSSP platform script to recognize even more platforms
 20030928 add partial UnixWare 7.1.x support to bootstrap; add IRIX, UnixWare and QNX support to "platform"
