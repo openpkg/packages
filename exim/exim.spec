@@ -106,7 +106,6 @@ Conflicts:    postfix, sendmail, ssmtp
         scripts/exim_install
 
 %build
-
     #   correctly specify missing realtime functions library
     EXTRALIBS="%{l_ldflags} -liconv"
     case "%{l_platform -t}" in
