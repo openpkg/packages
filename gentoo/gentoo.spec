@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      0.11.48
-Release:      20040416
+Version:      0.11.49
+Release:      20040503
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gentoo/gentoo-%{version}.tar.gz
