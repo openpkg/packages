@@ -12,15 +12,21 @@
 
 %stop -p 200 -u @l_susr@
     opServiceEnabled squid || exit 0
-    kill -TERM `cat @l_prefix@/var/squid/logs/squid.pid`
+    if [ -f @l_prefix@/var/squid/logs/squid.pid ]; then
+        kill -TERM `cat @l_prefix@/var/squid/logs/squid.pid`
+    fi
 
 %restart -u @l_susr@
     opServiceEnabled squid || exit 0
-    kill -TERM `cat @l_prefix@/var/squid/logs/squid.pid`
+    if [ -f @l_prefix@/var/squid/logs/squid.pid ]; then
+        kill -TERM `cat @l_prefix@/var/squid/logs/squid.pid`
+    fi
     sleep 2
     @l_prefix@/sbin/squid -D
 
 %reload -u @l_susr@
     opServiceEnabled squid || exit 0
-    kill -HUP `cat @l_prefix@/var/squid/logs/squid.pid`
+    if [ -f @l_prefix@/var/squid/logs/squid.pid ]; then
+        kill -HUP `cat @l_prefix@/var/squid/logs/squid.pid`
+    fi
 
