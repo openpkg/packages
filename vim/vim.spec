@@ -38,10 +38,14 @@ Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20030304
+Release:      20030307
 
 #   package options
-%option       with_x11  no
+%option       with_x11        no
+%option       with_features   normal
+%option       with_multibyte  no
+%option       with_perl       no
+%option       with_python     no
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src1.tar.gz
@@ -127,6 +131,14 @@ PreReq:       OpenPKG, openpkg >= 20030103
 BuildPreReq:  X11, gtk
 PreReq:       X11, gtk
 %endif
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl
+PreReq:       perl
+%endif
+%if "%{with_python}" == "yes"
+BuildPreReq:  python
+PreReq:       python
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -164,7 +176,6 @@ AutoReqProv:  no
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
-          --enable-max-features \
           --with-tlib=termcap \
 %if "%{with_x11}" == "yes"
           --with-x \
@@ -177,6 +188,28 @@ AutoReqProv:  no
 %else
           --without-x \
           --disable-gui \
+%endif
+%if "%{with_features}" == "huge"
+          --with-features=huge \
+%else
+%if "%{with_features}" == "big"
+          --with-features=big \
+%else
+%if "%{with_features}" == "small"
+          --with-features=small \
+%else
+          --with-features=normal \
+%endif
+%endif
+%endif
+%if "%{with_multibyte}" == "yes"
+           --enable-multibyte \
+%endif
+%if "%{with_perl}" == "yes"
+           --enable-perlinterp=%{l_prefix}/bin/perl \
+%endif
+%if "%{with_python}" == "yes"
+           --enable-pythoninterp=%{l_prefix}/bin/python \
 %endif
           --disable-nls
       %{l_make} %{l_mflags -O}
