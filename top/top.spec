@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        System
 License:      Freely Redistributable
 Version:      %{V_opkg}
-Release:      20040207
+Release:      20041022
 
 #   list of sources
-Source0:      http://www.spang.uk.eu.org/top/top-%{V_dist}.tar.gz
+Source0:      ftp://ftp.groupsys.com/pub/top/top-%{V_dist}.tar.gz
 Patch0:       top.patch
 
 #   build information
@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog top = {
         version   = %{V_dist}
-        url       = http://www.spang.uk.eu.org/top/
+        url       = ftp://ftp.groupsys.com/pub/top/
         regex     = top-(__VER__)\.tar\.gz
     }
 
