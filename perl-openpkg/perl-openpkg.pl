@@ -338,9 +338,9 @@ if (grep { $_ eq "configure" } @steps_run) {
     my $perl_args = " PERL=$perlwrap FULLPERL=$perlwrap";
     $perl_args .= " INSTALLDIRS=$CF->{perl_schema}";
     $perl_args .= " INSTALLMAN3DIR=none INSTALLSITEMAN3DIR=none INSTALLVENDORMAN3DIR=none";
-    $perl_args .= " PREFIX=$CF->{path_buildroot}$CF->{path_prefix}";
+    $perl_args .= " DESTDIR=$CF->{path_buildroot} PREFIX=$CF->{path_prefix}";
     if ($CF->{path_libdir} ne '') {
-        $perl_args .= " LIB=$CF->{path_buildroot}$CF->{path_libdir}";
+        $perl_args .= " LIB=$CF->{path_libdir}";
     }
     if ($#{@{$CF->{perl_args}}} >= 0) {
         my $user_args = join(" ", @{$CF->{perl_args}});
@@ -421,26 +421,23 @@ if (grep { $_ eq "fixate" } @steps_run) {
 
     #   determine RPM installation file list
     my @files = ();
-    if ($CF->{path_libdir} ne '') {
-        push(@files, '%not %dir '.$CF->{path_libdir});
-    }
-    else {
+    if ($CF->{path_libdir} eq '') {
         push(@files, '%not %dir '.$CF->{path_prefix}.'/lib/perl');
+        push(@files, '%not %dir '.$pcfg->{installarchlib}.'/auto');
+        push(@files, '%not %dir '.$pcfg->{installarchlib});
+        push(@files, '%not %dir '.$pcfg->{installprivlib}.'/auto');
+        push(@files, '%not %dir '.$pcfg->{installprivlib});
+        push(@files, '%not %dir '.$pcfg->{sitelib_stem});
+        push(@files, '%not %dir '.$pcfg->{installsitearch}.'/auto');
+        push(@files, '%not %dir '.$pcfg->{installsitearch});
+        push(@files, '%not %dir '.$pcfg->{installsitelib}.'/auto');
+        push(@files, '%not %dir '.$pcfg->{installsitelib});
+        push(@files, '%not %dir '.$pcfg->{vendorlib_stem});
+        push(@files, '%not %dir '.$pcfg->{installvendorarch}.'/auto');
+        push(@files, '%not %dir '.$pcfg->{installvendorarch});
+        push(@files, '%not %dir '.$pcfg->{installvendorlib}.'/auto');
+        push(@files, '%not %dir '.$pcfg->{installvendorlib});
     }
-    push(@files, '%not %dir '.$pcfg->{installarchlib}.'/auto');
-    push(@files, '%not %dir '.$pcfg->{installarchlib});
-    push(@files, '%not %dir '.$pcfg->{installprivlib}.'/auto');
-    push(@files, '%not %dir '.$pcfg->{installprivlib});
-    push(@files, '%not %dir '.$pcfg->{sitelib_stem});
-    push(@files, '%not %dir '.$pcfg->{installsitearch}.'/auto');
-    push(@files, '%not %dir '.$pcfg->{installsitearch});
-    push(@files, '%not %dir '.$pcfg->{installsitelib}.'/auto');
-    push(@files, '%not %dir '.$pcfg->{installsitelib});
-    push(@files, '%not %dir '.$pcfg->{vendorlib_stem});
-    push(@files, '%not %dir '.$pcfg->{installvendorarch}.'/auto');
-    push(@files, '%not %dir '.$pcfg->{installvendorarch});
-    push(@files, '%not %dir '.$pcfg->{installvendorlib}.'/auto');
-    push(@files, '%not %dir '.$pcfg->{installvendorlib});
 
     #   output RPM installation file list
     my $out;
