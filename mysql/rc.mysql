@@ -12,8 +12,9 @@
     mysql_log_numfiles="10"
     mysql_log_minsize="1M"
     mysql_log_complevel="9"
-    #
-    # same files as in my.cnf
+
+%common
+    #   same paths as in my.cnf
     mysql_pid_file=@l_prefix@/var/mysql/mysqld.pid
     mysql_log_err=@l_prefix@/var/mysql/mysqld.err
     mysql_log_common=@l_prefix@/var/mysql/common.log
@@ -52,7 +53,8 @@
         -P "${mysql_log_prolog}" \
         -E "@l_prefix@/bin/mysqladmin \
             --defaults-extra-file=${mysql_pwd_file} \
-            flush-logs ; ${mysql_log_epilog}" \
+            flush-logs; ${mysql_log_epilog}" \
         ${mysql_log_common} \
         ${mysql_log_update} \
         ${mysql_log_err}
+

@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030110
+Release:      20030116
 
 #   package options
 %option       with_berkeleydb  yes
@@ -66,7 +66,6 @@ Source1:      my.cnf
 Source2:      my.pwd
 Source3:      rc.mysql
 Patch0:       mysql.patch
-Patch1:       mysql-defaults.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -86,8 +85,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch0 -p0
-    %patch1 -p0
+    %patch -p0
 
 %build
     #   patch file search path
