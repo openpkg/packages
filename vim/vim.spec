@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.1
 %define       V_vs  61
-%define       V_pl  406
+%define       V_pl  409
 
 #   package information
 Name:         vim
@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20030316
+Release:      20030318
 
 #   package options
 %option       with_x11        no
@@ -63,6 +63,9 @@ Patch403:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.403
 Patch404:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.404
 Patch405:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.405
 Patch406:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.406
+Patch407:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.407
+Patch408:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.408
+Patch409:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.409
 
 #   build information
 Prefix:       %{l_prefix}
