@@ -1,27 +1,16 @@
-Index: config.guess
---- config.guess.orig	Thu Jan 30 23:32:36 2003
-+++ config.guess	Wed Feb  5 09:54:43 2003
-@@ -189,7 +189,7 @@
- 		release='-gnu'
- 		;;
- 	    *)
--		release=`echo ${UNAME_RELEASE}|sed -e 's/[-_].*/\./'`
-+		release=`echo ${UNAME_RELEASE}|sed -e 's/[-_].*//'`
- 		;;
- 	esac
- 	# Since CPU_TYPE-MANUFACTURER-KERNEL-OPERATING_SYSTEM:
 Index: gcc/config/i386/sol2.h
 --- gcc/config/i386/sol2.h.orig	2004-06-14 19:31:27 +0200
 +++ gcc/config/i386/sol2.h	2004-06-21 09:53:21 +0200
-@@ -66,6 +66,8 @@
- 
- /* The Solaris assembler does not support .quad.  Do not use it.  */
+@@ -69,6 +69,9 @@
  #undef ASM_QUAD
+ #endif
+ 
 +#undef DEFAULT_PCC_STRUCT_RETURN
 +#define DEFAULT_PCC_STRUCT_RETURN 1
- 
++
  /* The Solaris assembler wants a .local for non-exported aliases.  */
  #define ASM_OUTPUT_DEF_FROM_DECLS(FILE, DECL, TARGET)	\
+   do {							\
 Index: gcc/system.h
 --- gcc/system.h.orig	2003-08-23 20:03:05.000000000 +0200
 +++ gcc/system.h	2003-09-03 20:02:11.000000000 +0200
@@ -52,7 +41,7 @@ Index: libcpp/internal.h
 --- libcpp/internal.h.orig	2004-09-09 21:16:55 +0200
 +++ libcpp/internal.h	2004-09-27 20:04:43 +0200
 @@ -33,6 +33,7 @@
- #if defined HAVE_ICONV_H && defined HAVE_ICONV
+ #if HAVE_ICONV
  #include <iconv.h>
  #else
 +#undef  HAVE_ICONV
