@@ -24,7 +24,7 @@
 ##
 
 #   versions of individual parts
-%define       V_gd             2.041
+%define       V_gd             2.05
 %define       V_gdtextutil     0.83
 %define       V_gdbarcode      1.13
 %define       V_gdgraph        1.35
@@ -44,8 +44,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021116
-Release:      20021116
+Version:      20021125
+Release:      20021125
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz
