@@ -30,6 +30,7 @@ KeepAlive                yes
 X11Forwarding            no
 GatewayPorts             no
 
+UsePrivilegeSeparation   yes
 LoginGraceTime           600
 MaxStartups              10:30:60
 PermitRootLogin          yes
