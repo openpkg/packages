@@ -90,6 +90,7 @@ AutoReqProv:  no
     ( cd openssh-%{version}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O} -I%{l_prefix}/include" \
+      CPPFLAGS="-I%{l_prefix}/include" \
       LDFLAGS="-L%{l_prefix}/lib -L$fakesyslogdir" \
       LIBS="-lcrypt -lfakesyslog" \
       ./configure \
