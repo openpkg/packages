@@ -26,9 +26,9 @@
 #   versions of individual parts
 %define       V_text_template                1.44
 %define       V_text_wrapper                 1.000
-%define       V_text_autoformat              1.10
+%define       V_text_autoformat              1.11
 %define       V_text_quoted                  1.2
-%define       V_text_reform                  1.10
+%define       V_text_reform                  1.11
 
 #   package information
 Name:         perl-text
@@ -39,8 +39,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030430
-Release:      20030430
+Version:      20030508
+Release:      20030508
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Text/Text-Template-%{V_text_template}.tar.gz
