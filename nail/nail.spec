@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      BSD
-Version:      11.9
+Version:      11.10
 Release:      20041003
 
 #   list of sources
