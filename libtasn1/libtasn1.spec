@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Converter
 License:      LGPL
 Version:      0.2.13
-Release:      20041216
+Release:      20050125
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/libtasn1-%{version}.tar.gz
@@ -72,7 +72,10 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/share/aclocal'
 
 %files -f files
 
