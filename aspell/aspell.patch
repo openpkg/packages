@@ -10,16 +10,3 @@ Index: Makefile.in
  filterdir = ${pkglibdir}
  optdir = ${pkgdatadir}
  localedir = ${datadir}/locale
-Index: common/lock.hpp
---- common/lock.hpp.orig	2004-06-02 14:53:33 +0200
-+++ common/lock.hpp	2004-10-01 22:45:51 +0200
-@@ -16,7 +16,9 @@
- #define DISTRIBNET_LOCK__HPP
- 
- #include "settings.h"
-+#ifdef USE_POSIX_MUTEX
- #include <pthread.h>
-+#endif
- 
- namespace acommon {
- 
