@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.2.1
-Release:      20030915
+Release:      20030918
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -50,8 +50,8 @@ Source0:      ftp://ftp.planetmirror.com.au/pub/trolltech/qt/source/qt-x11-free-
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, freetype, gcc, sed
-PreReq:       OpenPKG, openpkg >= 20030103, X11, freetype
+BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, freetype, gcc, sed
+PreReq:       OpenPKG, openpkg >= 20030909, X11, freetype
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql
 PreReq:       postgresql
@@ -114,7 +114,7 @@ AutoReqProv:  no
         *-freebsd* ) oscomp="freebsd-g++"  ;;
         *-linux*   ) oscomp="linux-g++"    ;;
         *-sunos* ) oscomp="solaris-g++"  ;;
-        * ) echo "platform %{l_target} not supported" 2>&1; exit 1 ;;
+        * ) echo "platform %{l_platform -t} not supported" 2>&1; exit 1 ;;
     esac
 
     #   put in proper search paths for dynamic libraries

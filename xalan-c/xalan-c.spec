@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030803
+Release:      20030918
 
 #   package options
 %option       with_threads  no
@@ -87,7 +87,7 @@ AutoReqProv:  no
       cf="";
       lf="";
 %if "%{with_threads}" == "yes"
-      case "%{l_target}" in
+      case "%{l_platform -t}" in
         *-freebsd*)     pf=LINUX
                         cf="-pthread"
                         lf=""
@@ -100,7 +100,7 @@ AutoReqProv:  no
                         cf="-pthread"
                         lf=""
                         ;;
-        *-solaris*)     pf=LINUX
+        *-sunos*)       pf=LINUX
                         cf=""
                         lf="-lpthread -lsocket -lnsl"
                         ;;
@@ -110,7 +110,7 @@ AutoReqProv:  no
                         ;;
       esac ;
 %else
-      case "%{l_target}" in
+      case "%{l_platform -t}" in
         *-freebsd*)     pf=LINUX
                         cf=""
                         lf=""
@@ -123,7 +123,7 @@ AutoReqProv:  no
                         cf=""
                         lf=""
                         ;;
-        *-solaris*)     pf=LINUX
+        *-sunos*)       pf=LINUX
                         cf=""
                         lf="-lsocket -lnsl"
                         ;;

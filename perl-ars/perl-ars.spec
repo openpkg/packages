@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Commercial
-Version:      20030909
-Release:      20030909
+Version:      20030918
+Release:      20030918
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ARS/ARSperl-%{V_arsperl}.tgz
@@ -54,8 +54,8 @@ Source5:      ftp://ftp.openpkg.org/sources/DST/perl-ars/ars-c-api-lnx.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030108, perl, perl-openpkg, perl-xml
-PreReq:       OpenPKG, openpkg >= 20030108, perl, perl-openpkg, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, perl-openpkg, perl-xml
+PreReq:       OpenPKG, openpkg >= 20030909, perl, perl-openpkg, perl-xml
 AutoReq:      no
 AutoReqProv:  no
 
@@ -83,10 +83,10 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg prolog
 
     #   build and install ARSperl
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-linux*   ) api="%{SOURCE ars-c-api-lnx.tar.gz}" ;;
-        *-solaris* ) api="%{SOURCE ars-c-api-sol.tar.gz}" ;;
-        * ) echo "ERROR: sorry, platform \"%{l_target}\" not supported" 1>&2; exit 1 ;;
+        *-sunos*   ) api="%{SOURCE ars-c-api-sol.tar.gz}" ;;
+        * ) echo "ERROR: sorry, platform \"%{l_platform -t}\" not supported" 1>&2; exit 1 ;;
     esac
     ( cd ARSperl-%{V_arsperl}
       %{l_gzip} -c -d $api | %{l_tar} xf -

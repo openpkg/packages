@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030723
+Release:      20030918
 
 #   package options
 %option       with_pth           no
@@ -58,8 +58,8 @@ Patch1:       xerces-c.patch.pth
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, autoconf
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, make, autoconf
+PreReq:       OpenPKG, openpkg >= 20030909
 %if "%{with_pth}" == "yes"
 BuildPreReq:  pth
 PreReq:       pth
@@ -100,10 +100,10 @@ AutoReqProv:  no
 %else
       bsdpt=pthread
 %endif
-      case "%{l_target}" in
+      case "%{l_platform -t}" in
           *-freebsd*)    os=freebsd; pt=$bsdpt  ;;
           *-linux*)      os=linux;   pt=pthread ;;
-          *-solaris*)    os=solaris; pt=pthread ;;
+          *-sunos*)      os=solaris; pt=pthread ;;
           *-irix*)       os=irix;    pt=sproc   ;;
           *-hpux-10.*)   os=hp-10;   pt=none    ;;
           *-hpux-11.*)   os=hp-11;   pt=none    ;;
@@ -112,10 +112,10 @@ AutoReqProv:  no
 %else
       os="freebsd"
       pt="none"
-      case "%{l_target}" in
+      case "%{l_platform -t}" in
           *-freebsd*)    os=freebsd ;;
           *-linux*)      os=linux   ;;
-          *-solaris*)    os=solaris ;;
+          *-sunos*)      os=solaris ;;
           *-irix*)       os=irix    ;;
           *-hpux-10.*)   os=hp-10   ;;
           *-hpux-11.*)   os=hp-11   ;;

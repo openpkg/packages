@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.2.4
-Release:      20030717
+Release:      20030918
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat/release/v%{version}/src/jakarta-tomcat-%{version}-src.tar.gz
@@ -42,8 +42,8 @@ Source1:      tomcat-adapter.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, JDK, apache, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20030717, JDK
+BuildPreReq:  OpenPKG, openpkg >= 20030909, JDK, apache, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20030909, JDK
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,10 +57,10 @@ AutoReqProv:  no
 %build
     #   determine platform dependent things
     opts=""; subdir=""
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd*) opts="-DFREEBSD";          subdir=freebsd ;;
         *-linux*)   opts="-DLINUX";            subdir=linux   ;;
-        *-solaris*) opts="-DSOLARIS -lposix4"; subdir=solaris ;;
+        *-sunos*)   opts="-DSOLARIS -lposix4"; subdir=solaris ;;
     esac
 
     #   create installation tree

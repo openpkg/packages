@@ -31,7 +31,7 @@ progdate="11-Mar-2002"
 
 #   the OpenPKG instance information
 l_prefix="@l_prefix@"
-l_target="@l_target@"
+l_platform="@l_platform@"
 
 #   default parameters
 verbose=no
@@ -117,7 +117,7 @@ if [ ".$add" = .yes ]; then
     #
 
     #   determine platform specific PAM entries
-    ( case "$l_target" in
+    ( case "$l_platform" in
           *-freebsd* ) 
               echo "auth     sufficient ${pam_modpfx}pam_skey.so"
               echo "auth     required   ${pam_modpfx}pam_unix.so try_first_pass"
@@ -133,7 +133,7 @@ if [ ".$add" = .yes ]; then
               echo "session  required   ${pam_modpfx}pam_unix_session.so" 
               echo "session  required   ${pam_modpfx}pam_limits.so"
               ;;
-          *-solaris* ) 
+          *-sunos* ) 
               echo "auth     required   ${pam_modpfx}pam_unix.so try_first_pass"
               echo "account  required   ${pam_modpfx}pam_unix.so"
               echo "password required   ${pam_modpfx}pam_unix.so" 

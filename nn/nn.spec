@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        News
 License:      BSD-style
 Version:      6.6.5
-Release:      20030617
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.nndev.org/pub/nn-6.6/nn-%{version}.tar.Z
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.nndev.org/pub/nn-6.6/nn-%{version}.tar.Z
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
+PreReq:       OpenPKG, openpkg >= 20030909, MTA
 AutoReq:      no
 AutoReqProv:  no
 
@@ -55,10 +55,10 @@ AutoReqProv:  no
 
 %build
     S="template"; M="template"
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) S="freebsd"; M="i80386" ;;
         *-linux*   ) S="linux";   M="i80386" ;;
-        *-solaris* ) S="sunos5";  M="sparc"  ;;
+        *-sunos*   ) S="sunos5";  M="sparc"  ;;
     esac
     %{l_shtool} install -c -m 644 \
         -e "s;s-sunos5.h;s-${S}.h;" \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Network
 License:      GPL
 Version:      3.45
-Release:      20030917
+Release:      20030918
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz
@@ -41,8 +41,8 @@ Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, make, gcc, flex, bison, getopt
-PreReq:       OpenPKG, openpkg >= 20030103, getopt
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make, gcc, flex, bison, getopt
+PreReq:       OpenPKG, openpkg >= 20030909, getopt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,8 +65,8 @@ AutoReqProv:  no
 
 %build
     cppflags=""
-    case "%{l_target}" in
-        *-solaris2.6 ) cppflags="-D_XPG4_2" ;;
+    case "%{l_platform -t}" in
+        *-sunos5.6 ) cppflags="-D_XPG4_2" ;;
     esac
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \

@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20030731
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/%{V_long}/pgpsrc%{V_strip}unix.tar.gz
@@ -47,8 +47,8 @@ Patch0:       pgp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021120, make, gcc
-PreReq:       OpenPKG, openpkg >= 20021120
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -81,7 +81,7 @@ AutoReqProv:  no
     ) || exit $?
     ( cd clients/pgp/cmdline
       CFLAGS="%{l_cflags -O}"
-      case "%{l_target}" in
+      case "%{l_platform -t}" in
           *-freebsd* ) CFLAGS="$CFLAGS -pthread" ;;
       esac
       CC="%{l_cc}" CFLAGS="$CFLAGS" LIBS="$LIBS" ./configure

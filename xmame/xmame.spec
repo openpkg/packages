@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
 Version:      0.74.1
-Release:      20030916
+Release:      20030918
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
@@ -48,8 +48,8 @@ Source7:      xmamerc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030708, X11, gcc, make, infozip
-PreReq:       OpenPKG, openpkg >= 20030708, X11
+BuildPreReq:  OpenPKG, openpkg >= 20030909, X11, gcc, make, infozip
+PreReq:       OpenPKG, openpkg >= 20030909, X11
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
@@ -70,10 +70,10 @@ AutoReqProv:  no
     #   configure and build package
     os=""
     cpu=""
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) os="freebsd"; cpu="i386" ;;
         *-linux*   ) os="linux";   cpu="i386" ;;
-        *-solaris* ) os="solaris"; cpu="risc" ;;
+        *-sunos*   ) os="solaris"; cpu="risc" ;;
     esac
     x11_inc=`%{l_prefix}/etc/rc --query x11_incdir`
     x11_lib=`%{l_prefix}/etc/rc --query x11_libdir`

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      GPL
 Version:      1.7.11
-Release:      20030910
+Release:      20030918
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,8 @@ Patch0:       samhain.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -71,7 +71,7 @@ AutoReqProv:  no
 %build
     cd samhain-%{version}
     enable_static=""
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* | *-linux* ) enable_static="--enable-static" ;;
     esac
     CC="%{l_cc}" \
@@ -104,11 +104,11 @@ AutoReqProv:  no
           DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
     chmod -R a+r $RPM_BUILD_ROOT%{l_prefix}/man
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) rc="samhainrc.freebsd" ;;
         *-linux*   ) rc="samhainrc.linux"   ;;
-        *-solaris* ) rc="samhainrc.solaris" ;;
-        * ) echo "ERROR: platform \"%{l_target}\" not supported" 1>&2; exit 1 ;;
+        *-sunos*   ) rc="samhainrc.solaris" ;;
+        * ) echo "ERROR: platform \"%{l_platform -t}\" not supported" 1>&2; exit 1 ;;
     esac
     %{l_shtool} install -c -m 644 \
         samhain-%{version}/$rc \

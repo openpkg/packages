@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      Commercial/Free-Trail
 Version:      %{V_engine}+%{V_ides}
-Release:      20030910
+Release:      20030918
 
 #   list of sources
 Source0:      http://downloads.sophos.com/dp/full/freebsd.elf.tar.Z
@@ -73,7 +73,7 @@ AutoReqProv:  no
         *-freebsd* ) engine="%{SOURCE freebsd.elf.tar.Z}" ;;
         *-linux*   ) engine="%{SOURCE linux.intel.libc6.tar.Z}" ;;
         *-sunos*   ) engine="%{SOURCE solaris.sparc.tar.Z}" ;;
-        * ) echo "Sorry, platform %{l_target} not supported" 1>&2; exit 1 ;;
+        * ) echo "Sorry, platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     %{l_gzip} -d -c $engine | %{l_tar} xf -
 

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Security
 License:      Open Source
 Version:      1.1
-Release:      20030724
+Release:      20030918
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,8 @@ Patch0:       portsentry.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030909
+PreReq:       OpenPKG, openpkg >= 20030909
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -76,9 +76,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/usr/local/psionic/portsentry/;%{l_prefix}/etc/portsentry/;g' \
         portsentry.conf
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) os="freebsd" ;;
-        *-solaris* ) os="solaris" ;;
+        *-sunos*   ) os="solaris" ;;
         *-linux*   ) os="linux"   ;;
     esac
     %{l_make} %{l_mflags -O} \

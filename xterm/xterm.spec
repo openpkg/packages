@@ -39,7 +39,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      X11
 Version:      %{V_whole}
-Release:      20030908
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
@@ -49,8 +49,8 @@ Source2:      http://www.thrysoee.dk/xtermcontrol/xtermcontrol-%{V_xtermcontrol}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, X11
-PreReq:       OpenPKG, openpkg >= 20030717, X11
+BuildPreReq:  OpenPKG, openpkg >= 20030909, X11
+PreReq:       OpenPKG, openpkg >= 20030909, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,10 +75,10 @@ AutoReqProv:  no
 
 %build
     ( cd xterm-%{V_xterm}
-      case "%{l_target}" in
-          *-solaris* )
-          echo "ac_cv_func_XkbBell=no" >config.cache
-          ;;
+      case "%{l_platform -t}" in
+          *-sunos* )
+              echo "ac_cv_func_XkbBell=no" >config.cache
+              ;;
       esac
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Archiver
 License:      freely distributable
 Version:      3.2.3
-Release:      20030805
+Release:      20030918
 
 #   list of sources
 Source0:      http://files10.rarlab.com/rar/unrarsrc-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       unrar.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,9 +59,9 @@ AutoReqProv:  no
 %build
     cxxflags="-O2"
     defines="-DUNRAR"
-    case "%{l_target}" in
-        *86*-*   ) defines="$defines -DLITTLE_ENDIAN" ;;
-        sparc*-* ) defines="$defines -DBIG_ENDIAN" ;;
+    case "%{l_platform -p}" in
+        ix86-*   ) defines="$defines -DLITTLE_ENDIAN" ;;
+        sparc*-* ) defines="$defines -DBIG_ENDIAN"    ;;
     esac
     %{l_make} %{l_mflags -O} -f makefile.unix \
         CXX="%{l_prefix}/bin/g++" \

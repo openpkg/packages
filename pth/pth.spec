@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        System
 License:      GPL
 Version:      2.0.0
-Release:      20030731
+Release:      20030918
 
 #   package options
 %option       with_optimize no
@@ -45,8 +45,8 @@ Source0:      ftp://ftp.gnu.org/gnu/pth/pth-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20030909
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %build
     touch config.cache
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         alpha-freebsd5.[01] )
             #   FIXME: FreeBSD 5.0/5.1 makecontext(3) is broken on Alpha
             ( echo "ac_cv_func_makecontext=no"

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      1.1
-Release:      20030909
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      rc.radius
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make, flex, bison, m4, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make, flex, bison, m4, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,8 +56,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    case "%{l_target}" in
-        *-solaris2.6)
+    case "%{l_platform -t}" in
+        *-sunos5.6 )
             %{l_shtool} subst \
                 -e 's;socklen_t;int;g' \
                 radiusd/radiusd.c

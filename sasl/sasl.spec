@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      BSD
 Version:      2.1.15
-Release:      20030909
+Release:      20030918
 
 #   package options
 %option       with_fsl    yes
@@ -52,8 +52,8 @@ Patch0:       sasl.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 BuildPreReq:  db >= 4.1.24, openssl
 PreReq:       db >= 4.1.24, openssl
 %if "%{with_fsl}" == "yes"
@@ -245,9 +245,9 @@ AutoReqProv:  no
 %if "%{with_pam}" == "yes"
     l_authmech="pam"
 %else
-    case "%{l_target}" in
-        *-linux* | *-solaris* ) l_authmech="shadow"   ;;
-        *                     ) l_authmech="getpwent" ;;
+    case "%{l_platform -t}" in
+        *-linux* | *-sunos* ) l_authmech="shadow"   ;;
+        *                   ) l_authmech="getpwent" ;;
     esac
 %endif
     %{l_shtool} mkdir -f -p -m 755 \

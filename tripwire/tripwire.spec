@@ -41,7 +41,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20030721
+Release:      20030918
 
 #   package options
 %option       with_fsl  yes
@@ -58,8 +58,8 @@ Patch0:       tripwire.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030909, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20030909
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -76,12 +76,12 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) syspre="i386-unknown-freebsd" ;;
         *-linux*   ) syspre="i686-pc-linux"        ;;
-        *-solaris* ) syspre="sparc-solaris"        ;;
+        *-sunos*   ) syspre="sparc-sunos"          ;;
         *-netbsd*  ) syspre="i386-unknown-openbsd" ;;
-        *) echo "ERROR: Unsupport platform '%{l_target}'"; exit 1 ;;
+        *) echo "ERROR: Unsupport platform '%{l_platform -t}'"; exit 1 ;;
     esac
     cd src
     cp %{SOURCE sparc-solaris.inc} make_include/

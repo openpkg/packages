@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Meta
 License:      PD
-Version:      20030902
-Release:      20030902
+Version:      20030918
+Release:      20030918
 
 #   list of sources
 Source0:      pamtool
@@ -143,7 +143,7 @@ Provides:     PAM
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        -e 's;@l_target@;%{l_target};g' \
+        -e 's;@l_platform@;%{l_platform -t};g' \
         %{SOURCE pamtool} $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install rc file

@@ -54,8 +54,8 @@ Patch0:       sendmail.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, m4, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030718, m4, make, perl, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20030909, m4, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030909, m4, make, perl, procmail
 BuildPreReq:  db >= 4.1.25
 PreReq:       db >= 4.1.25
 %if "%{with_fsl}" == "yes"
@@ -271,11 +271,11 @@ Conflicts:    exim, postfix, ssmtp
       l_hostname=`%{l_shtool} echo -e %h`
       l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
       l_ostype=bsd4.4
-      case "%{l_target}" in
+      case "%{l_platform -t}" in
           *-freebsd4*)  l_ostype=freebsd4 ;;
           *-freebsd*)   l_ostype=bsd4.4   ;;
-          *-solaris2.8) l_ostype=solaris8 ;;
-          *-solaris*)   l_ostype=solaris2 ;;
+          *-sunos5.8)   l_ostype=solaris8 ;;
+          *-sunos*)     l_ostype=solaris2 ;;
           *-linux*)     l_ostype=linux    ;;
       esac
       %{l_shtool} install -c -m 644 %{l_value -s -a} \

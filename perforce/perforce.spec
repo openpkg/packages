@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        SCM
 License:      Commercial
 Version:      2003.1
-Release:      20030723
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/perforce/perforce-%{version}.tar.bz2
@@ -50,8 +50,8 @@ Source8:      rc.perforce
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030909
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -87,11 +87,11 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/perforce \
         $RPM_BUILD_ROOT%{l_prefix}/var/perforce/p4d.depot
     subdir="perforce-%{version}/bin"
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) subdir="$subdir.freebsd4"       ;;
         *-linux*   ) subdir="$subdir.linux22x86"     ;;
-        *-solaris* ) subdir="$subdir.solaris26sparc" ;;
-        * ) echo "platform %{l_target} not supported" 1>&2; exit 1 ;;
+        *-sunos*   ) subdir="$subdir.solaris26sparc" ;;
+        * ) echo "platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     ( cd $subdir
       %{l_shtool} install -c -m 755 \

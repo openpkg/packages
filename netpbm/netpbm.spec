@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      MIT-style
 Version:      10.11.12
-Release:      20030904
+Release:      20030918
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
@@ -41,8 +41,8 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021230, perl, make, gcc, flex
-PreReq:       OpenPKG, openpkg >= 20021230, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030909, perl, make, gcc, flex
+PreReq:       OpenPKG, openpkg >= 20030909, perl
 BuildPreReq:  tiff, jpeg, png, zlib
 PreReq:       tiff, jpeg, png, zlib
 AutoReq:      no
@@ -76,8 +76,8 @@ AutoReqProv:  no
       echo "PNGLIB = libpng.a"
       echo "ZHDR_DIR = %{l_prefix}/include"
       echo "ZLIB = libz.a"
-      case "%{l_target}" in
-          *-solaris* ) echo "NETWORKLD = -lsocket -lnsl" ;;
+      case "%{l_platform -t}" in
+          *-sunos* ) echo "NETWORKLD = -lsocket -lnsl" ;;
       esac
     ) >Makefile.config
     %{l_make} %{l_mflags} -f GNUmakefile

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Security
 License:      PD
 Version:      0.9.27
-Release:      20030724
+Release:      20030918
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +48,8 @@ Patch0:       prngd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -82,11 +82,11 @@ AutoReqProv:  no
     DEFS=""
     DEFS="$DEFS -DRANDSAVENAME=\\\"%{l_prefix}/var/prngd/prngd.seed\\\""
     DEFS="$DEFS -DCONFIGFILE=\\\"%{l_prefix}/etc/prngd/prngd.conf\\\""
-    case "%{l_target}" in
-       *-freebsd* ) ;;
-       *-linux*   ) ;;
-       *-solaris2.6* ) CFLAGS="$CFLAGS -DSOLARIS26"; LIBS="$SYSLIBS -lsocket -lnsl" ;;
-       *-solaris* ) CFLAGS="$CFLAGS -DSOLARIS"; LIBS="$SYSLIBS -lsocket -lnsl" ;;
+    case "%{l_platform -t}" in
+       *-freebsd*  ) ;;
+       *-linux*    ) ;;
+       *-sunos5.6* ) CFLAGS="$CFLAGS -DSOLARIS26"; LIBS="$SYSLIBS -lsocket -lnsl" ;;
+       *-sunos*    ) CFLAGS="$CFLAGS -DSOLARIS"; LIBS="$SYSLIBS -lsocket -lnsl" ;;
     esac
     %{l_make} %{l_mflags} \
         CC="$CC" CFLAGS="$CFLAGS" DEFS="$DEFS" LIBS="$LIBS"

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.26rc6
-Release:      20030903
+Release:      20030918
 
 #   package options
 %option       with_fsl yes
@@ -48,8 +48,8 @@ Patch0:       portfwd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, make, flex
-PreReq:       OpenPKG, openpkg >= 20030718
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc, make, flex
+PreReq:       OpenPKG, openpkg >= 20030909
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -85,8 +85,8 @@ AutoReqProv:  no
 %build
     #   configure package
     cppflags=""
-    case "%{l_target}" in
-        *-solaris2.6 ) cppflags="-Dsocklen_t=int" ;;
+    case "%{l_platform -t}" in
+        *-sunos5.6 ) cppflags="-Dsocklen_t=int" ;;
     esac
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \

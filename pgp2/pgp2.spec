@@ -38,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20030722
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/src/pgp%{V_strip}is.tar.gz
@@ -48,8 +48,8 @@ Patch0:       pgp2.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030516, gcc
-PreReq:       OpenPKG, openpkg >= 20030516
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
+PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
 
@@ -85,14 +85,14 @@ AutoReqProv:  no
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O} -fno-strength-reduce"
     CFLAGS="$CFLAGS -DUNIX -DPORTABLE"
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         sparc*     ) CFLAGS="$CFLAGS -DHIGHFIRST" ;;
         *[3456x]86*) CFLAGS="$CFLAGS -DIDEA32"    ;;
     esac
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) CFLAGS="$CFLAGS -DMAX_NAMELEN=255" ;;
         *-linux*   ) CFLAGS="$CFLAGS -DLINUX"           ;;
-        *-solaris* ) CFLAGS="$CFLAGS -DSOLARIS"         ;;
+        *-sunos*   ) CFLAGS="$CFLAGS -DSOLARIS"         ;;
     esac
     %{l_make} %{l_mflags} \
         CC="$CC" CFLAGS="$CFLAGS" pgp

@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      Commercial/Free-Trial
 Version:      %{V_engine}+%{V_datfiles}
-Release:      20030911
+Release:      20030918
 
 #   list of sources
 Source0:      ftp://ftp.nai.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
@@ -55,8 +55,8 @@ Source5:      rc.uvscan
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717, curl, tar
+BuildPreReq:  OpenPKG, openpkg >= 20030909
+PreReq:       OpenPKG, openpkg >= 20030909, curl, tar
 AutoReq:      no
 AutoReqProv:  no
 
@@ -69,11 +69,11 @@ AutoReqProv:  no
     %setup -q -c -T
 
     #   unpack platform-specific Engine
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) engine="%{SOURCE1}" ;;
         *-linux*   ) engine="%{SOURCE2}" ;;
-        *-solaris* ) engine="%{SOURCE3}" ;;
-        * ) echo "Sorry, platform %{l_target} not supported" 1>&2; exit 1 ;;
+        *-sunos*   ) engine="%{SOURCE3}" ;;
+        * ) echo "Sorry, platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     ( mkdir engine; cd engine
       %{l_gzip} -d -c $engine | %{l_tar} xf -
