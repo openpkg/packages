@@ -35,7 +35,7 @@
 %define       V_mime_explode            0.28
 %define       V_mime_lite               3.01
 %define       V_mime_tools              5.411
-%define       V_mime_types              1.09
+%define       V_mime_types              1.10
 %define       V_user_identity           0.07
 
 #   package information
@@ -47,8 +47,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20031204
-Release:      20031204
+Version:      20031218
+Release:      20031218
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
