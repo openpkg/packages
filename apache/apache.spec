@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20041027
+Release:      20041028
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -166,7 +166,7 @@ Release:      20041027
 %undefine     with_mod_php_gd
 %define       with_mod_php_gd           yes
 %endif
-%if "%{with_mod_php_mysql}" == "yes" || "%{with_mod_php_gd}" == "yes" || "%{with_mod_php_dom}" == "yes"
+%if "%{with_mod_php_mysql}" == "yes" || "%{with_mod_php_pdflib}" == "yes" || "%{with_mod_php_gd}" == "yes" || "%{with_mod_php_dom}" == "yes"
 %undefine     with_mod_php_zlib
 %define       with_mod_php_zlib         yes
 %endif
@@ -254,8 +254,8 @@ BuildPreReq:  db
 PreReq:       db
 %endif
 %if "%{with_mod_php_pdflib}" == "yes"
-BuildPreReq:  pdflib
-PreReq:       pdflib
+BuildPreReq:  pdflib, jpeg, png
+PreReq:       pdflib, jpeg, png
 %endif
 %if "%{with_mod_php_zlib}" == "yes"
 BuildPreReq:  zlib
@@ -669,7 +669,7 @@ AutoReqProv:  no
 %if "%{with_mod_ssl}" == "yes"
       CFLAGS="$CFLAGS -DEAPI"
 %endif
-%if "%{with_mod_php_gd}" == "yes" && "%{with_mod_php_pdflib}" != "yes"
+%if "%{with_mod_php_gd}" == "yes"
       LIBS="$LIBS -lpng -lz"
 %endif
 %if "%{with_mod_php_gettext}" == "yes" || "%{with_mod_php_mssql}" == "yes"
@@ -732,10 +732,8 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_gd}" == "yes"
           --with-gd=%{l_prefix} \
-%if "%{with_mod_php_pdflib}" != "yes"
           --with-jpeg-dir=%{l_prefix} \
           --with-png-dir=%{l_prefix} \
-%endif
 %endif
 %if "%{with_mod_php_freetype}" == "yes"
           --enable-gd-imgstrttf \
@@ -762,6 +760,8 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_pdflib}" == "yes"
           --with-pdflib=%{l_prefix} \
+          --with-jpeg-dir=%{l_prefix} \
+          --with-png-dir=%{l_prefix} \
 %endif
 %if "%{with_mod_php_ssl}" == "yes" || "%{with_mod_php_openldap}" == "yes"
           --with-openssl=%{l_prefix} \
