@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      GPL
 Version:      1.8.9
-Release:      20020819
+Release:      20020828
 
 #   list of sources
 Source0:      http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-%{version}.tar.gz
@@ -74,6 +74,7 @@ AutoReqProv:  no
         --with-jpeglibdir=%{l_prefix}/lib \
         --without-tcl \
         --without-tk \
+        --with-x \
         --disable-shared \
         --enable-static
     %{l_make} %{l_mflags}
