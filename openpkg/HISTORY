@@ -2,10 +2,12 @@
 2004
 ====
 
-20041222 upgrade to GNU tar 1.15.1
-20041220 upgrade to cURL 7.12.3
+20041225 upgrade to BeeCrypt 4.1.2 (excluded in 2.2.3)
+20041222 upgrade to GNU tar 1.15.1 (excluded in 2.2.3)
+20041220 upgrade to cURL 7.12.3 (excluded in 2.2.3)
 20041220 add "tool override" support for Debian-based Ubuntu Linux distribution
 
+20041211 **** RELEASE AS PART OF OPENPKG 2.2.2 ***
 20041211 fix system start/stop transfer script for FreeBSD 5 (II)
 20041210 fix system start/stop transfer script for FreeBSD 5
 20041125 port RPM to NetBSD 2.0 (pre-release)
