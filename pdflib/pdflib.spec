@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      PDFlib
 Version:      %{V_long}
-Release:      20050216
+Release:      20050218
 
 #   list of sources
 Source0:      http://www.pdflib.com/products/pdflib/download/%{V_comp}src/PDFlib-Lite-%{V_long}.tar.gz
@@ -47,7 +47,7 @@ Patch0:       pdflib.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, png, zlib, jpeg, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, png, zlib, jpeg, coreutils, make
 PreReq:       OpenPKG, openpkg >= 20040130, png, zlib, jpeg
 AutoReq:      no
 AutoReqProv:  no
@@ -72,6 +72,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    ECHO="%{l_prefix}/bin/gecho" \
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     INSTALL="%{l_shtool} install -c" \
