@@ -36,7 +36,7 @@ Class:        JUNK
 Group:        Converter
 License:      MIT-style
 Version:      0.41
-Release:      20040207
+Release:      20040402
 
 #   package options
 %option       with_fsl  yes
@@ -158,7 +158,7 @@ AutoReqProv:  no
     #   after upgrade, restart service
     [ $1 -eq 2 ] || exit 0
     eval `%{l_rc} dhcp-agent status 2>/dev/null`
-    [ ".$dhcp-agent_active" = .yes ] && %{l_rc} dhcp-agent restart
+    [ ".$dhcp_agent_active" = .yes ] && %{l_rc} dhcp-agent restart
     exit 0
 
 %preun

@@ -21,9 +21,9 @@
 %status -u @l_susr@ -o
     dhcp_agent_usable="no"
     dhcp_agent_active="no"
-    rcService dhcp_agent enable yes && \
+    rcService dhcp-agent enable yes && \
         [ ".$dhcp_agent_interface" != . ] && dhcp_agent_usable="yes"
-    rcService dhcp_agent enable yes && \
+    rcService dhcp-agent enable yes && \
         rcVarIsYes dhcp_agent_usable && \
         dhcp_agent_signal 0 && dhcp_agent_active="yes"
     echo "dhcp_agent_enable=\"$dhcp_agent_enable\""
@@ -31,31 +31,31 @@
     echo "dhcp_agent_active=\"$dhcp_agent_active\""
 
 %start -p 90 -u @l_susr@
-    rcService dhcp_agent enable yes || exit 0
-    rcService dhcp_agent active yes && exit 0
-    rcService dhcp_agent usable && \
+    rcService dhcp-agent enable yes || exit 0
+    rcService dhcp-agent active yes && exit 0
+    rcService dhcp-agent usable && \
     @l_prefix@/sbin/dhcp-client 2>/dev/null -i $dhcp_agent_interface
 
 %stop -p 90 -u @l_susr@
-    rcService dhcp_agent enable yes || exit 0
-    rcService dhcp_agent active no && exit 0
-    rcService dhcp_agent usable && \
+    rcService dhcp-agent enable yes || exit 0
+    rcService dhcp-agent active no && exit 0
+    rcService dhcp-agent usable && \
     @l_prefix@/sbin/dhcp-client 2>/dev/null -k -i $dhcp_agent_interface
 
 %restart -p 90 -u @l_susr@
-    rcService dhcp_agent enable yes || exit 0
-    rcService dhcp_agent active no && exit 0
+    rcService dhcp-agent enable yes || exit 0
+    rcService dhcp-agent active no && exit 0
     rc dhcp-agent stop
     sleep 2
     rc dhcp-agent start
 
 %reload -p 90 -u @l_susr@
-    rcService dhcp_agent enable yes || exit 0
-    rcVarIsYes dhcp_agent_usable && \
+    rcService dhcp-agent enable yes || exit 0
+    rcVarIsYes dhcp-agent_usable && \
     @l_prefix@/sbin/dhcp-client 2>/dev/null -c -i $dhcp_agent_interface
 
 %daily -u @l_susr@
-    rcService dhcp_agent enable yes || exit 0
+    rcService dhcp-agent enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \
