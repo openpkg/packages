@@ -37,6 +37,7 @@ Release:      20030710
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz
+Patch0:       gnutls.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +57,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     echo 'ac_cv_type_ptrdiff_t=yes' >config.cache
