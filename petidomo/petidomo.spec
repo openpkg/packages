@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      4.0b5
-Release:      20040310
+Version:      4.0b6
+Release:      20040319
 
 #   package options
 %option       with_fsl  yes

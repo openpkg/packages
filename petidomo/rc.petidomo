@@ -19,7 +19,7 @@
     done
     shtool rotate -f \
         -n ${petidomo_log_numfiles} -s ${petidomo_log_minsize} -d \
-        -z ${petidomo_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${petidomo_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
         -P "${petidomo_log_prolog}" \
         -E "${petidomo_log_epilog}" \
         @l_prefix@/var/petidomo/petidomo.log
