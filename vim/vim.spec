@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.1
 %define       V_vs  61
-%define       V_pl  320
+%define       V_pl  339
 
 #   package information
 Name:         vim
@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20030205
+Release:      20030217
 
 #   package options
 %option       with_x11  no
@@ -72,6 +72,27 @@ Patch317:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.317
 Patch318:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.318
 Patch319:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.319
 Patch320:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.320
+Patch321:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.321
+Patch323:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.322
+Patch323:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.323
+Patch324:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.324
+Patch325:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.325
+Patch326:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.326
+Patch327:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.327
+Patch328:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.328
+Patch329:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.329
+Patch330:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.330
+Patch331:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.331
+Patch332:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.332
+Patch333:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.333
+Patch334:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.334
+Patch335:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.335
+Patch336:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.336
+Patch337:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.337
+Patch338:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.338
+Patch339:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.339
+
+
 
 #   build information
 Prefix:       %{l_prefix}
