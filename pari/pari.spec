@@ -30,17 +30,17 @@
 #   package information
 Name:         pari
 Summary:      GP/PARI number-theory library
-URL:          http://www.parigp-home.de/
+URL:          http://pari.math.u-bordeaux.fr/
 Vendor:       Henri Cohen et al.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030731
+Release:      20031217
 
 #   list of sources
-Source0:      ftp://www.gn-50uma.de/gn/gn-50uma.de/pari-%{V_major}/pari-%{version}.tar.gz
+Source0:      http://pari.math.u-bordeaux.fr/download/pari-%{version}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
