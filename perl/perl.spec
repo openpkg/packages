@@ -32,7 +32,7 @@ Packager:     rse@openpkg.org
 Distribution: OpenPKG
 License:      Artistic or GPL
 Version:      5.6.1
-Release:      10
+Release:      11
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/CPAN/src/%{name}-%{version}.tar.gz
@@ -62,8 +62,8 @@ Source23:     http://www.cpan.org/modules/by-module/IPC/IPC-Shareable-0.60.tar.g
 Source24:     http://www.cpan.org/modules/by-module/Image/Image-Size-2.94.tar.gz
 Source25:     http://www.cpan.org/modules/by-module/Inline/Inline-0.43.tar.gz
 Source26:     http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-0.78.tar.gz
-Source27:     http://www.cpan.org/modules/by-module/Set/Set-Scalar-1.09.tar.gz
-Source28:     http://www.cpan.org/modules/by-module/Mail/MailTools-1.15.tar.gz
+Source27:     http://www.cpan.org/modules/by-module/Set/Set-Scalar-1.10.tar.gz
+Source28:     http://www.cpan.org/modules/by-module/Mail/MailTools-1.40.tar.gz
 Source29:     http://www.cpan.org/modules/by-module/Date/Date-Calc-4.3.tar.gz
 
 #   build information
@@ -127,7 +127,7 @@ AutoReqProv:  no
     for mod in \
         CGI.pm-3.02.tar.gz \
         Bit-Vector-6.0.tar.gz \
-        Set-Scalar-1.09.tar.gz \
+        Set-Scalar-1.10.tar.gz \
         TimeDate-1.10.tar.gz \
         DateManip-5.40.tar.gz \
         Config-IniFiles-2.21.tar.gz \
@@ -152,7 +152,7 @@ AutoReqProv:  no
         IPC-Shareable-0.60.tar.gz \
         Inline-0.43.tar.gz \
         Mail-Sendmail-0.78.tar.gz \
-        MailTools-1.15.tar.gz \
+        MailTools-1.40.tar.gz \
         Date-Calc-4.3.tar.gz; \
     do
         %{l_gzip} -dc $RPM_SOURCE_DIR/$mod | %{l_tar} xf -
