@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
-Version:      1.5.4
-Release:      20020821
+Version:      1.5.5
+Release:      20021025
 
 #   list of sources
 Source0:      http://telia.dl.sourceforge.net/sourceforge/glark/glark-%{version}.tar.gz
