@@ -19,7 +19,7 @@ export TMOUT=3600
 umask 022
 ulimit -c 16384
 if [ ".$PS1" != . ]; then
-    mesg y
+    mesg y 2>/dev/null
 fi
 
 #   history functionality
