@@ -183,7 +183,7 @@ AutoReqProv:  no
     ( echo ''
       echo '# dummy entry to make INN happy as long as'
       echo '# this server has no real newsfeeds configured.'
-      echo 'echo "dummy-feed:!*::'
+      echo 'dummy-feed:!*::'
       echo ''
     ) >>$RPM_BUILD_ROOT%{l_prefix}/etc/inn/newsfeeds
     ( echo ''
