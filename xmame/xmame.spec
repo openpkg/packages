@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
-Version:      0.67.2
-Release:      20030412
+Version:      0.68.1
+Release:      20030523
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
