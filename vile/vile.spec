@@ -26,7 +26,8 @@
 #   package version
 %define       V_base   9.4
 %define       V_patch1 a
-%define       V_patchL %{V_patch1}
+%define       V_patch2 b
+%define       V_patchL %{V_patch2}
 
 #   package information
 Name:         vile
@@ -38,7 +39,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
-Release:      20031009
+Release:      20031103
 
 #   package options
 %option       with_x11   no
@@ -46,6 +47,7 @@ Release:      20031009
 #   list of sources
 Source0:      ftp://invisible-island.net/vile/vile-%{V_base}.tgz
 Patch1:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch1}.patch.gz
+Patch2:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch2}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +69,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n vile-%{V_base}
     %patch -p1 -P 1
+    %patch -p1 -P 2
 
 %build
 %if "%{with_x11}" == "yes"
