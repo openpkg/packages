@@ -33,10 +33,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 License:      GPL
 Version:      5.3
-Release:      20021212
+Release:      20030110
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
+Patch0:       gdb.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,6 +54,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
