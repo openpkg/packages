@@ -1,6 +1,6 @@
-diff -Naur SDL-1.2.6.orig/src/joystick/bsd/SDL_sysjoystick.c SDL-1.2.6/src/joystick/bsd/SDL_sysjoystick.c
---- SDL-1.2.6.orig/src/joystick/bsd/SDL_sysjoystick.c	2003-08-30 21:13:05.000000000 +0200
-+++ SDL-1.2.6/src/joystick/bsd/SDL_sysjoystick.c	2003-09-17 13:52:47.000000000 +0200
+diff -Naur src/joystick/bsd/SDL_sysjoystick.c.orig src/joystick/bsd/SDL_sysjoystick.c
+--- src/joystick/bsd/SDL_sysjoystick.c.orig	2003-08-30 21:13:05.000000000 +0200
++++ src/joystick/bsd/SDL_sysjoystick.c	2003-09-17 13:52:47.000000000 +0200
 @@ -49,10 +49,10 @@
  
  #if defined(HAVE_USBHID_H)
