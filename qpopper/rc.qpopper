@@ -34,10 +34,8 @@
     fi
     @l_prefix@/sbin/qpopper ${qpopper_bind} -S -f @l_prefix@/etc/qpopper/qpopper.config
 
-%daily -u @l_rusr@
+%daily -u @l_susr@
     opServiceEnabled qpopper || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n${qpopper_log_numfiles} -s${qpopper_log_minsize} -d \
         -z${qpopper_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

@@ -31,10 +31,8 @@
     sleep 2
     @l_prefix@/sbin/saslauthd -a ${sasl_authmech} -n ${sasl_threads}
 
-%daily -u @l_rusr@
+%daily -u @l_susr@
     opServiceEnabled sasl || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n${sasl_log_numfiles} -s${sasl_log_minsize} -d \
         -z${sasl_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
