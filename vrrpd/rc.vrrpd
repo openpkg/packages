@@ -25,12 +25,12 @@
     echo "vrrpd_usable=\"$vrrpd_usable\""
     echo "vrrpd_active=\"$vrrpd_active\""
 
-%start -u @l_susr@
+%start -p 50 -u @l_susr@
     rcService vrrpd enable yes || exit 0
     rcService vrrpd active yes && exit 0
     @l_prefix@/sbin/vrrpd >/dev/null 2>&1
 
-%stop -u @l_susr@
+%stop -p 950 -u @l_susr@
     rcService vrrpd enable yes || exit 0
     rcService vrrpd active no && exit 0
     vrrpd_signal TERM
@@ -44,8 +44,6 @@
 
 %daily -u @l_susr@
     rcService vrrpd enable yes || exit 0
-
-    #   rotate logfiles
     shtool rotate -f \
         -n ${vrrpd_log_numfiles} -s ${vrrpd_log_minsize} -d \
         -z ${vrrpd_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
