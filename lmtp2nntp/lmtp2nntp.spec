@@ -33,12 +33,13 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      1.2.0
-Release:      20030723
+Release:      20030731
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/lmtp2nntp/lmtp2nntp-%{version}.tar.gz
 Source1:      rc.lmtp2nntp
 Source2:      lmtp2nntp.conf
+Patch0:       lmtp2nntp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
