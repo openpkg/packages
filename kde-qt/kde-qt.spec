@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      3.3.3
-Release:      20041002
+Release:      20041109
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
@@ -67,7 +67,7 @@ AutoReqProv:  no
     prog kde-qt = {
         version   = %{version}
         url       = ftp://ftp.trolltech.com/pub/qt/source/
-        regex     = qt-x11-free-(3\.2\.\d+)\.tar\.gz
+        regex     = qt-x11-free-(3\.3\.\d+)\.tar\.gz
     }
 
 %prep
