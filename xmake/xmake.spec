@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      no restrictions
-Version:      1.05
-Release:      20020206
+Version:      1.06
+Release:      20021208
 
 #   list of sources
 Source0:      http://apollo.backplane.com/xmake/xmake-%{version}.tgz
