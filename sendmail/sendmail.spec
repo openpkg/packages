@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.9
-Release:      20030628
+Release:      20030629
 
 #   package options
 %option       with_fsl      yes
@@ -117,6 +117,7 @@ Conflicts:    ssmtp, exim, postfix
         -e 's;\(define *SMRSH_CMDDIR *\).*;\1 "%{l_prefix}/var/sendmail/sm.bin";g' \
         -e 's;\(define *_PATH_SENDMAIL *\).*;\1 "%{l_prefix}/sbin/sendmail";g' \
         -e 's;\(include *<paths.h>.*\);\1\n#ifdef _PATH_SENDMAIL\n#undef _PATH_SENDMAIL\n#endif;g' \
+        -e '/undef *_PATH_SENDMAILPID/d' \
         include/sendmail/pathnames.h include/sm/conf.h
     )
 
