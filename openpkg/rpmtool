@@ -391,7 +391,7 @@ case $tool in
             echo "$mflags"
         elif [ ".$opt_c" = .yes ]; then
             isgcc=no
-            if [ ".`$tool --version 2>/dev/null | egrep '(2.[789]|3.[01])'`" != . ]; then
+            if [ ".`$tool --version 2>/dev/null | egrep '(2.[7-9]|3.[0-3])'`" != . ]; then
                 isgcc=yes
             fi
             cflags=''
