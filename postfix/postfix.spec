@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20030320
+Release:      20030402
 
 #   package options
 %option       with_tls       no
@@ -53,6 +53,7 @@ Source3:      etc.tar
 Source4:      fsl.postfix
 Source5:      rc.postfix
 Patch0:       pflogsumm.patch
+Patch1:       postfix.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -104,6 +105,9 @@ Conflicts:    sendmail, ssmtp, exim
 
     #   apply pflogsumm patch
     ( cd pflogsumm-%{V_pflogsumm}; %{l_patch} -p0 <%{SOURCE pflogsumm.patch} )
+
+    #   drop deprecated openldap API
+    %patch1
 
 %build
     #   configure Postfix (hard-core part I)
