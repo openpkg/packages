@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      2.0.24
+Version:      2.0.25
 Release:      20040525
 
 #   package options
