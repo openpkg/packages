@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      1.9.1
-Release:      20040924
+Release:      20041003
 
 #   list of sources
 Source0:      http://cran.r-mirror.de/src/base/R-%{version}.tgz
@@ -67,7 +67,7 @@ AutoReqProv:  no
 %track
     prog r = {
         version   = %{version}
-        url       = http://cran.r-mirror.de/
+        url       = http://cran.r-mirror.de/banner.shtml
         regex     = R-(__VER__)\.tgz
     }
 
