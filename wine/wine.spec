@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        X11
 License:      LGPL
 Version:      20030709
-Release:      20030717
+Release:      20030718
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/ALPHA/wine/development/Wine-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       wine.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, xpm, perl, gcc, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20030103, X11, xpm, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030117, X11, xpm, perl, gcc, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20030117, X11, xpm, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -98,13 +98,8 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/wine
     %{l_shtool} install -c -m 644 \
-        documentation/samples/* \
+        winedefault.reg documentation/samples/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/wine/
-
-    #   install default registry
-    %{l_shtool} install -c -m 644 \
-        winedefault.reg \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/wine/
 
     #   post-adjust installation
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/function_grep.pl \
@@ -126,15 +121,11 @@ AutoReqProv:  no
           echo "export LD_LIBRARY_PATH"
           echo "exec %{l_prefix}/libexec/wine/$prog \${1+\"\$@\"}"
         ) >$prog.sh && %{l_shtool} install -c -m 755 \
-            $prog.sh $RPM_BUILD_ROOT%{l_prefix}/libexec/wine/$prog
+            $prog.sh $RPM_BUILD_ROOT%{l_prefix}/bin/$prog
     done
 
-    #   install a utilities for setting up $HOME/.wine
-    %{l_shtool} install -c -m 755 \
-        -e 's;^\(BINDIST\)=no;\1=yes;' \
-        tools/wineinstall \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/wineinstall
-    %{l_shtool} install -c -m 755 \
+    #   install a utility for setting up $HOME/.wine
+    %{l_shtool} install -c -m 755 %{l_value -s l_prefix} \
         %{SOURCE winesetup.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/winesetup
 
