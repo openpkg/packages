@@ -34,7 +34,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      4.2.0
-Release:      20040413
+Release:      20040528
 
 #   package options
 %option       with_fsl     yes
@@ -52,7 +52,7 @@ Patch0:       ntp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
