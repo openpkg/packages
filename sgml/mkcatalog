@@ -191,19 +191,13 @@ proc_catalog () {
             esac
             ;;
         delete|deinstall)
-            #   if "deinstall or delete" and the temporary catalog is
-            #   not empty, install the catalog itself (in the case of being
-            #   empty, delete it).  ${l_bottom_p}=YES means that
+            #   if "deinstall or delete" install the temporary catalog
+            #   ${l_bottom_p}=YES means that
             #   ${l_upper_cat} can be deleted safely, otherwise not.
             case ${l_bottom_p} in
                 [Yy][Ee][Ss])
                     echo " - ${dtd_act} ${l_cat_line} line from ${l_upper_cat}"
-                    if [ ! -s ${TMPCAT} ]; then
-                        echo " - delete empty catalog ${l_upper_cat}"
-                        rm -f ${l_upper_abs_cat}
-                    else
-                        cp ${TMPCAT} ${l_upper_abs_cat} || exit 1
-                    fi
+                    cp ${TMPCAT} ${l_upper_abs_cat} || exit 1
                     ;;
                 *)  rm -f ${TMPCAT}
                     exit 0
