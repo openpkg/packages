@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20040513
+Release:      20040624
 
 #   package options
 %option       with_compat no
@@ -84,6 +84,9 @@ AutoReqProv:  no
     %patch -p0
     %patch -p0 -P 1
     %patch -p0 -P 2
+    %{l_shtool} subst \
+        -e 's;\($(ar) cr .*\);\1 _udivdi3.o;' \
+        dist/Makefile.in
 
 %build
     mutex="no"
@@ -97,6 +100,7 @@ AutoReqProv:  no
         *        ) mutex="UNIX/fcntl"         ;;
     esac
     cd build_unix
+    ar -vx `%{l_cc} -print-libgcc-file-name` _udivdi3.o
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
 %if "%{with_cxx}" == "yes"
