@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Cryptography
 License:      GPL
-Version:      1.0.7
-Release:      20020430
+Version:      1.2.0
+Release:      20020925
 
 #   list of sources
-Source0:      ftp://ftp.gnupg.org/pub/gcrypt/gnupg/gnupg-%{version}.tar.gz
+Source0:      ftp://ftp.gnupg.org/gcrypt/gnupg/gnupg-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
