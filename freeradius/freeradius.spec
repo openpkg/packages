@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_here}
-Release:      20041001
+Release:      20041006
 
 #   list of sources
 Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{V_real}.tar.gz
@@ -51,7 +51,7 @@ Patch0:       freeradius.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  make, gcc, perl, openssl, openldap, gdbm
 PreReq:       make, gcc, perl, openssl, openldap, gdbm
@@ -111,6 +111,8 @@ AutoReqProv:  no
         --without-rlm_sql_postgresql \
         --without-rlm_dbm \
         --enable-strict-dependencies \
+        --with-ltdl-lib=%{l_prefix}/lib \
+        --with-ltdl-include=%{l_prefix}/include \
         --disable-ltdl-install
 
     #   build package
