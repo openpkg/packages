@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20040720
+Release:      20040721
 
 #   package options
 %option       with_fsl   yes
@@ -79,6 +79,9 @@ PreReq:       fsl >= 1.3.0
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
+%if "%{with_ntlm}" == "yes"
+PreReq:       samba
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -101,6 +104,12 @@ AutoReqProv:  no
 %if "%{with_icap}" == "yes"
     %patch -p0 -P 0
     find . -name "*.orig" -print | xargs rm -f
+%endif
+%if "%{with_ntlm}" == "yes"
+    %{l_shtool} subst \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+        -e 's;wbinfo;%{l_prefix}/bin/wbinfo;' \
+        helpers/external_acl/wbinfo_group/wbinfo_group.pl
 %endif
 
 %build
