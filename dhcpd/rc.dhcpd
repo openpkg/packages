@@ -12,15 +12,21 @@
 
 %stop -p 200 -u @l_susr@
     opServiceEnabled dhcpd || exit 0
-    kill -TERM `cat @l_prefix@/var/dhcpd/dhcpd.pid`
+    if [ -f @l_prefix@/var/dhcpd/dhcpd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/dhcpd/dhcpd.pid`
+    fi
 
 %restart -u @l_susr@
     opServiceEnabled dhcpd || exit 0
-    kill -TERM `cat @l_prefix@/var/dhcpd/dhcpd.pid`
+    if [ -f @l_prefix@/var/dhcpd/dhcpd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/dhcpd/dhcpd.pid`
+    fi
     sleep 2
     @l_prefix@/sbin/dhcpd >/dev/null 2>&1
 
 %reload -u @l_susr@
     opServiceEnabled dhcpd || exit 0
-    kill -HUP `cat @l_prefix@/var/dhcpd/dhcpd.pid`
+    if [ -f @l_prefix@/var/dhcpd/dhcpd.pid ]; then
+        kill -HUP `cat @l_prefix@/var/dhcpd/dhcpd.pid`
+    fi
 
