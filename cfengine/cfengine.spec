@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.1.5
-Release:      20040414
+Release:      20040427
 
 #   package options
 %option       with_fsl  yes
@@ -132,4 +132,10 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   generate a public/private key pair for localhost
+    if [ ! -f $RPM_INSTALL_PREFIX/var/cfengine/ppkeys/localhost.priv ]; then
+        $RPM_INSTALL_PREFIX/sbin/cfkey
+    fi
 
