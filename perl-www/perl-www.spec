@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_libwww_perl       5.65
 %define       V_uri               1.22
-%define       V_cgi               2.88
+%define       V_cgi               2.89
 %define       V_cgi_application   2.6
 %define       V_cgi_formbuilder   2.07
 %define       V_cgi_formmagick    0.86
@@ -43,8 +43,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021014
-Release:      20021014
+Version:      20021017
+Release:      20021017
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
