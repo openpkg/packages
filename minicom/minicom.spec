@@ -32,7 +32,7 @@ Distribution: OpenPKG [BASE]
 Group:        Communication
 License:      BSD
 Version:      2.00.0
-Release:      20020622
+Release:      20021111
 
 #   list of sources
 Source0:      http://www.netsonic.fi/~walker/minicom-%{version}.src.tar.gz
@@ -105,6 +105,9 @@ AutoReqProv:  no
     echo "root" >>$RPM_BUILD_ROOT%{l_prefix}/etc/minicom/minicom.users
     %{l_shtool} install -c -m 644 \
         doc/minirc.dfl $RPM_BUILD_ROOT%{l_prefix}/etc/minicom/
+
+    #   strip binaries
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   determine installation files
     attr="4755,uucp,%{l_mgrp}"

@@ -33,7 +33,7 @@ Distribution: OpenPKG [PRIV]
 Group:        Text
 License:      Commercial/Non-Profit
 Version:      4.17.1
-Release:      20021011
+Release:      20021111
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
@@ -71,6 +71,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 644 *.1 */*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
