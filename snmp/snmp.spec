@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD
 Version:      5.0.6
-Release:      20021006
+Release:      20021022
 
 #   list of sources
 Source0:      http://telia.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://telia.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl, zlib, db
+BuildPreReq:  OpenPKG, openpkg >= 20020206, openssl, zlib, db >= 4.1.24
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no

@@ -45,7 +45,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      BSD
 Version:      8.12.6
-Release:      20021014
+Release:      20021022
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{version}.tar.gz
@@ -58,7 +58,7 @@ Patch0:       sendmail-db4.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, m4, fsl, tar, gcc, make, db, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, m4, fsl, tar, gcc, make, db >= 4.1.24, openssl
 PreReq:       OpenPKG, openpkg >= 20020206, m4, fsl, make, perl
 AutoReq:      no
 AutoReqProv:  no

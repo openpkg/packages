@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      4.10
-Release:      20021014
+Release:      20021022
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/exim-%{version}.tar.bz2
@@ -44,7 +44,7 @@ Patch0:       exim-db4.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gzip, openssl, db, tar
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gzip, openssl, db >= 4.1.24, tar
 PreReq:       OpenPKG, openpkg >= 20020206, perl, gzip
 AutoReq:      no
 AutoReqProv:  no
