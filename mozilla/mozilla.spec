@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.7.5
-Release:      20041227
+Release:      20041228
 
 #   package options
 %option       with_optimize   yes
@@ -78,8 +78,8 @@ AutoReqProv:  no
 
 %prep
     #   display a warning that this package is a beast
-    ( echo "This package requires about 540 MB of free disk space, 200 MB of RAM"
-      echo "and 70 minutes real-time to build on a Pentium-III 800Mhz class CPU."
+    ( echo "This package requires about 600 MB of free disk space, 250 MB of RAM"
+      echo "and 30 minutes real-time to build on a Pentium-4 3.2Ghz class CPU."
       echo "So be prepared and patient, please... ;-)"
     ) | %{l_rpmtool} msg -b -t notice
 
