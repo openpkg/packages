@@ -52,7 +52,7 @@ AutoReqProv:  no
     password generation including a standalone password generator,
     an RFC972 password generation server, and a client for the password
     generation server. These feature a built-in X9.17 random
-    number generator, and 27 modes of password generation, including
+    number generator, and 35 modes of password generation, including
     pronounceable password generation.
 
 %prep
