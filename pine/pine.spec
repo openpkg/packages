@@ -23,6 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
 %define       V_here    4.58L
 %define       V_real    4.58
 
@@ -36,7 +37,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Mail
 License:      Free but restricted
 Version:      %{V_here}
-Release:      20030915
+Release:      20030916
 
 #   package options
 %option       with_ssl  no
@@ -98,16 +99,18 @@ AutoReqProv:  no
     sh ./build clean
 
     #   build Pine
-    CC="%{l_cc}" \
-    EXTRACFLAGS="%{l_cflags -O}" \
-    EXTRALDFLAGS="%{l_ldflags}" \
+    sh ./build \
+        CC="%{l_cc}" \
+        EXTRACFLAGS="%{l_cflags -O}" \
+        EXTRALDFLAGS="%{l_ldflags}" \
+        NOLDAP \
 %if "%{with_ssl}" == "yes"
-    SSLDIR="%{l_prefix}" \
-    SSLTYPE="unix" \
-    sh ./build $OS
+        SSLDIR="%{l_prefix}" \
+        SSLTYPE="unix" \
 %else
-    sh ./build NOSSL $OS
+        NOSSL \
 %endif
+        $OS
 
 %install
     rm -rf $RPM_BUILD_ROOT
