@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      3.0.1.6
-Release:      20020820
+Release:      20020821
 
 #   list of sources
 Source0:      http://www.splint.org/downloads/splint-%{version}.src.tgz
@@ -41,7 +41,7 @@ Source0:      http://www.splint.org/downloads/splint-%{version}.src.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
