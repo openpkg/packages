@@ -1723,8 +1723,8 @@ sub find_proxy ($$) {
 # then map the result to --define command line arguments
 # suitable for rpm
 #
-sub make_defines ($$$) {
-    my($old, $new, $c) = @_;
+sub make_defines ($$$$) {
+    my($old, $new, $c, $rebuild) = @_;
     my($with);
 
     #
@@ -1737,7 +1737,7 @@ sub make_defines ($$$) {
     #
     if ($old) {
         $old = { %$old };
-        unless (override_options($old, $new, $c->{optreg})) {
+        if (!override_options($old, $new, $c->{optreg}) && !$rebuild) {
             return '';
         }
     } else {
@@ -1790,7 +1790,7 @@ sub print_list1 ($$$@$) {
         if ($uncond || !-f $bpkg ||
             !target_suitable(binary_target($_, $bpkg),$with)) {
 
-            $opt = make_defines($_->{OPTIONS}, $with, $c);
+            $opt = make_defines($_->{OPTIONS}, $with, $c, $_->{REBUILD});
 
             #
             # proxy packages are rebuilt from their maste
