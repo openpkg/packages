@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      Mozilla Public License 1.1
 Version:      0.95
-Release:      20020625
+Release:      20020814
 
 #   list of sources
 Source0:      http://download-2.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://download-2.gingerall.cz/download/sablot/Sablot-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, expat
+BuildPreReq:  OpenPKG, openpkg >= 20020206, expat, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
