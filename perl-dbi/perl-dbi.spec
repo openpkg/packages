@@ -34,15 +34,9 @@
 %define       V_dbd_oracle     1.12
 
 #   package options
-%ifndef       with_dbd_mysql
-%define       with_dbd_mysql   no
-%endif
-%ifndef       with_dbd_pg
-%define       with_dbd_pg      no
-%endif
-%ifndef       with_dbd_oracle
-%define       with_dbd_oracle  no
-%endif
+%option       with_dbd_mysql   no
+%option       with_dbd_pg      no
+%option       with_dbd_oracle  no
 
 #   package information
 Name:         perl-dbi
@@ -53,8 +47,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20021229
-Release:      20021229
+Version:      20021230
+Release:      20021230
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBI/DBI-%{V_dbi}.tar.gz
@@ -69,8 +63,8 @@ Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-net
-PreReq:       OpenPKG, openpkg >= 20020206, perl >= 5.8.0, perl-net
+BuildPreReq:  OpenPKG, openpkg >= 20021230, perl >= 5.8.0, perl-net
+PreReq:       OpenPKG, openpkg >= 20021230, perl >= 5.8.0, perl-net
 %if "%{with_dbd_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -93,10 +87,7 @@ AutoReqProv:  no
     - DBD::Pg (%{V_dbd_pg}) [%{with_dbd_pg}]
     - DBD::Oracle (%{V_dbd_oracle}) [%{with_dbd_oracle}]
 
-    Options:
-    --define 'with_dbd_mysql %{with_dbd_mysql}'
-    --define 'with_dbd_pg %{with_dbd_pg}'
-    --define 'with_dbd_oracle %{with_dbd_oracle}'
+    %options -p15
 
 %prep
     %setup0 -q -c
