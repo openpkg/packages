@@ -26,7 +26,7 @@
 #   package information
 Name:         tcl
 Summary:      Tool Command Language (TCL)
-URL:          http://www.tcltk.com/
+URL:          http://tcl.activestate.com/
 Vendor:       John Ousterhout
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
