@@ -38,16 +38,19 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20030203
+Release:      20030509
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.gz
+Patch0:       pango.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021218, X11, glib2 >= %{V_glib_major}, freetype, libiconv
-PreReq:       OpenPKG, openpkg >= 20021218, X11, glib2 >= %{V_glib_major}, freetype, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20021218, X11, glib2 >= %{V_glib_major}, libiconv
+BuildPreReq:  freetype, fontconfig
+PreReq:       OpenPKG, openpkg >= 20021218, X11, glib2 >= %{V_glib_major}, libiconv
+PreReq:       freetype, fontconfig
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,6 +63,15 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n pango-%{version}
+    %patch -p0
+    %{l_shtool} subst \
+        -e 's;/pango-1\.0;/pango;g' \
+        -e 's;lib\(p[a-zA-Z0-9]*\)-1.0;lib\1;g' \
+        -e 's;lib\(p[a-zA-Z0-9]*\)-\$(PANGO_API_VERSION);lib\1;g' \
+        -e 's;-@PANGO_API_VERSION@;;g' \
+        -e '/moduledir =/s;/\$(PANGO_MODULE_VERSION);;g' \
+        Makefile.in */Makefile.in */*/Makefile.in \
+        pango\*.pc.in
 
 %build
     CC="%{l_cc}" \
@@ -76,13 +88,18 @@ AutoReqProv:  no
         --enable-shm \
         --disable-debug \
         --disable-rebuilds \
-        --disable-shared
+        --enable-static
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so.*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.la
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.a
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
