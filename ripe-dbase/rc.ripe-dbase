@@ -52,3 +52,14 @@
     rcService ripe_dbase active no  && exit 0
     ripe_dbase_signal HUP
 
+%daily -u @l_susr@
+    rcService ripe_dbase enable yes || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n ${ripe_dbase_numfiles} -s ${ripe_dbase_minsize} -d \
+        -z ${ripe_dbase_complevel} -o @l_susr@ -g @l_sgrp@ -m 644 \
+        -P "${ripe_dbase_prolog}" \
+        -E "${ripe_dbase_log_epilog} && rc ripe_dbase restart" \
+        @l_prefix@/var/ripe-dbase/log/whois_rip.err.log
+
