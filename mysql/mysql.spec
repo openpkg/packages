@@ -23,19 +23,16 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major          3.23
+%define       V_minor          54a
+
 #   package options
-%ifndef       with_berkeleydb
-%define       with_berkeleydb  yes
-%endif
+%option       with_berkeleydb  yes
+%option       with_innobase    no
+%option       with_gemini      no
 
-%ifndef       with_innobase
-%define       with_innobase    no
-%endif
-
-%ifndef       with_gemini
-%define       with_gemini      no
-%endif
-
+#   package option decisions
 %if %{with_berkeleydb} == "yes"
 %define       mysql_bdb_cache_size        8M
 %define       mysql_bdb_log_buffer_size   32k
@@ -45,7 +42,6 @@
 %define       mysql_bdb_log_buffer_size   0
 %define       mysql_bdb_max_lock          0
 %endif
-
 %if %{with_berkeleydb} == "yes" || %{with_innobase} == "yes" || %{with_gemini} == "yes"
 %define       mysqld     mysqld
 %else
@@ -61,22 +57,21 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
-Version:      3.23.54a
-Release:      20021215
+Version:      %{V_major}.%{V_minor}
+Release:      20021230
 
 #   list of sources
-Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-3.23/mysql-%{version}.tar.gz
+Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{version}.tar.gz
 Source1:      my.cnf
 Source2:      my.pwd
 Source3:      rc.mysql
 Patch0:       mysql.patch
-Patch1:       mysql-initdb.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021204, gcc
-PreReq:       OpenPKG, openpkg >= 20021204
+BuildPreReq:  OpenPKG, openpkg >= 20021230, gcc
+PreReq:       OpenPKG, openpkg >= 20021230
 AutoReq:      no
 AutoReqProv:  no
 
@@ -88,15 +83,11 @@ AutoReqProv:  no
     a SQL server that could handle very big databases with magnitude higher
     speed than what any database vendor could offer.
 
-    Options:
-    --define 'with_berkeleydb  %{with_berkeleydb}'
-    --define 'with_innobase    %{with_innobase}'
-    --define 'with_gemini      %{with_gemini}'
+    %options -p15
 
 %prep
     %setup -q
-    %patch0 -p1
-    %patch1 -p1
+    %patch -p0
 
 %build
     #   determine additional configure options
@@ -154,11 +145,11 @@ AutoReqProv:  no
     #   strip installation area
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/mysql-test
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/sql-bench
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/mysql/mysql-%{version}.spec
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/mysql/binary-configure
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*     2> /dev/null || true
-    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/* 2> /dev/null || true
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/mysql-%{version}.spec
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/binary-configure
+    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/*     2>/dev/null || true
+    strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/* 2>/dev/null || true
 
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
@@ -198,14 +189,15 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
+    #   create initial database
     $RPM_INSTALL_PREFIX/bin/mysql_install_db
     chown %{l_rusr}:%{l_rgrp} \
         $RPM_INSTALL_PREFIX/etc/mysql/my.cnf \
         $RPM_INSTALL_PREFIX/etc/mysql/my.pwd
     chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mysql/
-    #   display information about next steps
     ( echo "The MySQL package includes automated maintenance procedures"
       echo "that require administrator access to the database. For this"
       echo "to work you must keep a copy (plain text) of the administrator"
       echo "account in '$RPM_INSTALL_PREFIX/etc/mysql/my.pwd'."
     ) | %{l_rpmtool} msg -b -t notice
+
