@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      2.0.7
-Release:      20040207
+Release:      20040403
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/ojnk/oidentd-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog oidentd = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/sourceforge/ojnk/
+        url       = http://prdownloads.sourceforge.net/ojnk/
         regex     = oidentd-(__VER__)\.tar\.gz
     }
 
