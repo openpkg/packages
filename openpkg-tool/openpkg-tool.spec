@@ -33,22 +33,23 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Bootstrapping
 License:      GPL
-Version:      20040205
-Release:      20040205
+Version:      20040217
+Release:      20040217
 
 #   list of sources
-Source0:      openpkg.sh
-Source1:      openpkg-index.pl
-Source2:      openpkg-build.pl
-Source3:      openpkg.pod
-Source4:      openpkg.1
-Source5:      Makefile
+Source0:      openpkg-index.pl
+Source1:      openpkg-index.pod
+Source2:      openpkg-index.1
+Source3:      openpkg-build.pl
+Source4:      openpkg-build.pod
+Source5:      openpkg-build.1
+Source6:      Makefile
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg
-PreReq:       OpenPKG, openpkg
+BuildPreReq:  OpenPKG, openpkg >= 20040217
+PreReq:       OpenPKG, openpkg >= 20040217
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,27 +67,26 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -m 755 \
-        -e 's;@openpkg_tool_prefix@;%{l_prefix};g' \
-        -e 's;@version@;%{version};g' \
-        %{SOURCE openpkg.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/openpkg
-    %{l_shtool} install -c -m 644 \
-        -e 's;XX-VERSION-XX;%{version};g' \
-        %{SOURCE openpkg.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE openpkg-index.pl} \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/index.pl
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE openpkg-build.pl} \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/build.pl
+    %{l_shtool} install -c -m 644 \
+        -e 's;XX-VERSION-XX;%{version};g' \
+        %{SOURCE openpkg-index.1} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/index.1
+    %{l_shtool} install -c -m 644 \
+        -e 's;XX-VERSION-XX;%{version};g' \
+        %{SOURCE openpkg-build.1} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/build.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/openpkg'
+        '%not %dir %{l_prefix}/libexec/openpkg'
 
 %files -f files
 

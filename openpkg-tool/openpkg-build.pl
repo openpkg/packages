@@ -155,7 +155,9 @@ sub conditional ($$) {
 
 my($RPM,$CURL,$PROG);
 
-$RPM = $opt_R || $env{''}->{'R'} || '@l_prefix@/bin/rpm';
+$RPM = $opt_R || $env{''}->{'R'} ||
+    ((-f "@l_prefix@/bin/openpkg" && -f "@l_prefix@/libexec/rpm") ?
+    "@l_prefix@/bin/openpkg rpm" : "@l_prefix@/bin/rpm");
 $RPM = (`which $RPM` =~ m{^(/.*)})[0] if ($RPM !~ m|^/|);
 die "FATAL: cannot locate rpm in path\n" unless $RPM =~ m{^/};
 
@@ -167,7 +169,7 @@ foreach my $env (sort { $a cmp $b } grep { $RPM =~ /^\Q$_\E/ } keys %env) {
 }
 
 $CURL = $RPM;
-$CURL =~ s/\/bin\/rpm$/\/lib\/openpkg\/curl/
+$CURL =~ s/\/bin\/(openpkg )?rpm$/\/lib\/openpkg\/curl/
     or die "FATAL: cannot deduce curl path from $RPM\n";
 
 ($PROG) = $0 =~ /(?:.*\/)?(.*)/;
@@ -1063,7 +1065,7 @@ sub open_index ($$) {
     $fetch = defined $fn ? $fn : $url;
 
     $bzip2 = $RPM;
-    $bzip2 =~ s/bin\/rpm$/lib\/openpkg\/bzip2/
+    $bzip2 =~ s/bin\/(openpkg )?rpm$/lib\/openpkg\/bzip2/
         or die "FATAL: cannot deduce bzip2 path from $RPM\n";
 
     $fetch !~ /\.bz2$/ || -x $bzip2

@@ -35,8 +35,10 @@ use FileHandle;
 use DirHandle;
 
 my $l_prefix = '@l_prefix@';
-my $RPM = "$l_prefix/bin/rpm";
-my $R2C = "$l_prefix/bin/rpm2cpio";
+my $RPM = ((-f "$l_prefix/bin/openpkg" && -f "$l_prefix/libexec/rpm") ?
+          "$l_prefix/bin/openpkg rpm" : "$l_prefix/bin/rpm");
+my $R2C = ((-f "$l_prefix/bin/openpkg" && -f "$l_prefix/libexec/rpm2cpio") ?
+          "$l_prefix/bin/openpkg rpm2cpio" : "$l_prefix/bin/rpm2cpio");
 my $BZ  = "$l_prefix/lib/openpkg/bzip2 -9";
 
 #########################################################################
@@ -935,7 +937,7 @@ my($prefix,$list,$fh,%cache,$tmpo);
 
 if ($#ARGV < 0) {
     print "openpkg:index:USAGE: $0 [-r resource] [-p platform] [-C cache.db] [-o index.rdf] [-c] [-i] dir ...\n";
-    die "\n";
+    exit(1);
 }
 
 if ($opt_C) {
