@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XWindow
 License:      MIT-style
 Version:      0.4.0
-Release:      20050309
+Release:      20050330
 
 #   package options
 %option       with_pdf   yes
