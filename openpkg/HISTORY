@@ -2,6 +2,7 @@
 2003
 ====
 
+20030606 correctly support "use_cxx" for setting the "c++" path
 20030604 fix "{s,m,r,r}{u,g}id" handling on initial bootstrapping via .src.sh.
 20030604 better support SuSE
 20030603 make sure 'shtool install -e ...' does not fail if file is not writeable due to permissions

@@ -139,24 +139,24 @@
 %l_bash                  %{l_prefix}/lib/openpkg/bash
 
 #   provide smart paths to tools
-%l_tool_locate()         %(if [ ".%{expand:%%{?use_%1}}" != . ]; then tool="%{expand:%%{use_%1}}"; elif [ -f "%{l_bindir}/%1" ]; then tool="%{l_bindir}/%1"; elif [ -f "%{l_prefix}/lib/openpkg/%1" ]; then tool="%{l_prefix}/lib/openpkg/%1"; else tool="%1"; fi; echo $tool)
-%l_gzip                  %{l_tool_locate gzip}
-%l_bzip2                 %{l_tool_locate bzip2}
-%l_tar                   %{l_tool_locate tar}
-%l_cc                    %{l_tool_locate cc}
-%l_cxx                   %{l_tool_locate c++}
-%l_make                  %{l_tool_locate make}
-%l_patch                 %{l_tool_locate patch}
-%l_sed                   %{l_tool_locate sed}
-%l_grep                  %{l_tool_locate grep}
-%l_awk                   %{l_tool_locate awk}
-%l_autoconf              %{l_tool_locate autoconf}
-%l_automake              %{l_tool_locate automake}
-%l_libtool               %{l_tool_locate libtool}
-%l_flex                  %{l_tool_locate flex}
-%l_bison                 %{l_tool_locate bison}
-%l_perl                  %{l_tool_locate perl}
-%l_xmkmf                 %{l_tool_locate xmkmf}
+%l_tool_locate()         %(if [ ".%{expand:%%{?use_%1}}" != . ]; then tool="%{expand:%%{use_%1}}"; elif [ -f "%{l_bindir}/%2" ]; then tool="%{l_bindir}/%2"; elif [ -f "%{l_prefix}/lib/openpkg/%2" ]; then tool="%{l_prefix}/lib/openpkg/%2"; else tool="%2"; fi; echo $tool)
+%l_gzip                  %{l_tool_locate gzip     gzip}
+%l_bzip2                 %{l_tool_locate bzip2    bzip2}
+%l_tar                   %{l_tool_locate tar      tar}
+%l_cc                    %{l_tool_locate cc       cc}
+%l_cxx                   %{l_tool_locate cxx      c++}
+%l_make                  %{l_tool_locate make     make}
+%l_patch                 %{l_tool_locate patch    patch}
+%l_sed                   %{l_tool_locate sed      sed}
+%l_grep                  %{l_tool_locate grep     grep}
+%l_awk                   %{l_tool_locate awk      awk}
+%l_autoconf              %{l_tool_locate autoconf autoconf}
+%l_automake              %{l_tool_locate automake automake}
+%l_libtool               %{l_tool_locate libtool  libtool}
+%l_flex                  %{l_tool_locate flex     flex}
+%l_bison                 %{l_tool_locate bison    bison}
+%l_perl                  %{l_tool_locate perl     perl}
+%l_xmkmf                 %{l_tool_locate xmkmf    xmkmf}
 
 #   tool options
 %l_mflags(O)             %(%{l_sane_env}; %{l_rpmtool} flags -m %{-O:-O} %{l_make})
