@@ -1,0 +1,11 @@
+Index: src/ui_fileops.h
+--- src/ui_fileops.h.orig	2003-10-04 01:49:22.000000000 +0200
++++ src/ui_fileops.h	2003-10-27 19:47:26.000000000 +0100
+@@ -13,6 +13,7 @@
+ #ifndef UI_FILEOPS_H
+ #define UI_FILEOPS_H
+ 
++#include <time.h>
+ 
+ #define CASE_SORT(a, b) ( (file_sort_case_sensitive) ? strcmp(a, b) : strcasecmp(a, b) )
+ 

@@ -37,6 +37,7 @@ Release:      20031027
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gqview/gqview-%{version}.tar.gz
+Patch0:       gqview.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,6 +54,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
