@@ -44,7 +44,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      GPL
 Version:      0.9.8
-Release:      20030114
+Release:      20030115
 
 #   list of sources
 Source0:      http://www.ethereal.com/distribution/ethereal-%{version}.tar.bz2
@@ -53,7 +53,7 @@ Patch0:       ethereal.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, glib, gtk, libpcap, gcc, make, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, glib, gtk, libpcap, gcc, make, perl, sed
 PreReq:       OpenPKG, openpkg >= 20020206, glib, gtk, libpcap
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
