@@ -34,8 +34,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [JUNK]
 Group:        Misc
 License:      GPL
-Version:      0.9.10
-Release:      20030526
+Version:      0.9.11
+Release:      20030616
 
 #   list of sources
 Source0:      http://web2.altmuehlnet.de/fschmid/scribus-%{version}.tar.gz
