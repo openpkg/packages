@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_emacs}
-Release:      20050217
+Release:      20050313
 
 #   package options
 %option       with_x11       no
@@ -111,7 +111,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n emacs-%{V_subdir}
 %if "%{with_leim}" == "yes"
-    %setup -q -T -D -b 1
+    %setup -q -n emacs-%{V_subdir} -T -D -b 1
 %endif
     %patch -p0
 
@@ -170,7 +170,12 @@ AutoReqProv:  no
         --with-x-toolkit=no \
         --without-x
 %endif
-    %{l_make} %{l_mflags -O}
+    cmd="%{l_make} %{l_mflags -O}"
+    if [ ".`uname -s`" = .Linux ] && %{l_shtool} path -s setarch; then
+        #   work-around conflicting Exec-shield security feature
+        cmd="setarch i386 $cmd"
+    fi
+    eval $cmd
 
 %install
     rm -rf $RPM_BUILD_ROOT
