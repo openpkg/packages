@@ -38,7 +38,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20040417
+Release:      20040504
 
 #   package options
 %option       with_dlz_mysql      no
