@@ -1,0 +1,12 @@
+##
+##  spambouncer.rc -- Spambouncer Procmail RC
+##
+
+#   provide reasonable defaults
+SBDIR=@l_prefix@/share/spambouncer
+FORMAIL=@l_prefix@/bin/formail
+VERBOSE=off
+
+#   pass-through to original spambouncer RC
+INCLUDERC=${SBDIR}/sb.rc
+
