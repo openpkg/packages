@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Games
 License:      GPL
-Version:      0.34
-Release:      20031216
+Version:      0.34b
+Release:      20031220
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gxmame/gxmame-%{version}.tar.gz
