@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Communication
 License:      BSD
 Version:      2.1
-Release:      20040207
+Release:      20040812
 
 #   list of sources
 Source0:      http://alioth.debian.org/download.php/123/minicom-%{version}.tar.gz
+Patch0:       minicom.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,12 +54,13 @@ AutoReqProv:  no
 %track
     prog minicom = {
         version   = %{version}
-        url       = http://alioth.debian.org/project/showfiles.php?group_id=31&release_id=57
+        url       = http://alioth.debian.org/project/showfiles.php?group_id=30018&release_id=96
         regex     = minicom-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
+    %patch -p0
     #   be compatible with non-gcc
     %{l_shtool} subst -e 's;-Wall -W;;' src/Makefile.in
 
