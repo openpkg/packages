@@ -487,9 +487,7 @@ AutoReqProv:  no
 %prep
     #   unpack Apache distribution
     %setup -q -c
-    cd apache_%{V_apache}
-    %patch -p1
-    cd ..
+    %patch -p0
     %{l_shtool} subst \
         -e 's;"Unix";"%{l_openpkg_release -F "OpenPKG/%%s"}";g' \
         apache_%{V_apache}/src/os/unix/os.h
