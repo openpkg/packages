@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.2
 %define       V_vs  62
-%define       V_pl  382
+%define       V_pl  386
 
 #   package information
 Name:         vim
@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20040319
+Release:      20040322
 
 #   package options
 %option       with_x11        no
@@ -437,6 +437,10 @@ Patch379:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.379
 Patch380:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.380
 Patch381:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.381
 Patch382:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.382
+Patch383:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.383
+Patch384:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.384
+Patch385:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.385
+Patch386:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.386
 
 #   build information
 Prefix:       %{l_prefix}
