@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_here 20040318
-%define       V_real 040318
+%define       V_here 20040514
+%define       V_real 040514
 
 #   package information
 Name:         tidy
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_here}
-Release:      20040508
+Release:      20040516
 
 #   list of sources
 Source0:      http://tidy.sourceforge.net/src/tidy_src_%{V_real}.tgz
