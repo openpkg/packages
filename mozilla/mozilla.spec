@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      MPL
-Version:      1.7.5
-Release:      20041228
+Version:      1.7.6
+Release:      20050323
 
 #   package options
 %option       with_optimize   yes
@@ -44,9 +44,8 @@ Release:      20041228
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla%{version}/source/mozilla-source-%{version}.tar.bz2
-Source1:      ftp://ftp.openpkg.org/sources/CPY/mozilla/mozilla-1.7.2-libart.tar.bz2
-Source2:      mozilla.sh
-Source3:      mozilla.pod
+Source1:      mozilla.sh
+Source2:      mozilla.pod
 Patch0:       mozilla.patch
 
 #   build information
@@ -55,9 +54,9 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, perl, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130, xsel, wmctrl
 BuildPreReq:  X11, glib, gtk, png, jpeg, orbit, libiconv
-BuildPreReq:  infozip, zlib, openssl, freetype
 PreReq:       X11, glib, gtk, png, jpeg, orbit, libiconv
-PreReq:       infozip, zlib, openssl, freetype
+BuildPreReq:  infozip, zlib, openssl, freetype, cairo, cairo::with_x11 = yes
+PreReq:       infozip, zlib, openssl, freetype, cairo, cairo::with_x11 = yes
 AutoReq:      no
 AutoReqProv:  no
 
@@ -85,7 +84,6 @@ AutoReqProv:  no
 
     #   extract source distribution
     %setup -q -n mozilla
-    %setup -q -n mozilla -T -D -b 1
 
     #   patch source distribution
     %patch -p0
@@ -143,7 +141,7 @@ AutoReqProv:  no
         --enable-crypto \
         --enable-chrome-format=jar \
         --enable-svg \
-        --enable-svg-renderer-libart \
+        --enable-svg-renderer-cairo \
         --enable-static \
         --enable-strip \
 %if "%{with_optimize}" == "yes"
