@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      MIT/X11-style
-Version:      1.0.2
-Release:      20040207
+Version:      1.0.3
+Release:      20040403
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/ex/ex-%{version}.tar.gz
-Patch0:       ex.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,7 +69,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
