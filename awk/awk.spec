@@ -32,11 +32,12 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      BSD
-Version:      20021213
-Release:      20030124
+Version:      20030314
+Release:      20030317
 
 #   list of sources
 Source0:      http://cm.bell-labs.com/who/bwk/awk.tar.gz
+Patch0:       awk.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,6 +53,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags} \
