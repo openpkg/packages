@@ -23,6 +23,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
+%define       V_main              4.1
+%define       V_giflib            4.1.0
+%define       V_libungif          4.1.1
+
 #   package information
 Name:         giflib
 Summary:      Graphics Interchange Format Library
@@ -33,12 +38,12 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Graphics
 License:      LGPL
-Version:      4.1.0
-Release:      20040207
+Version:      %{V_main}
+Release:      20040302
 
 #   list of sources
-Source0:      ftp://prtr-13.ucsc.edu/pub/libungif/giflib-%{version}.tar.gz
-Source1:      ftp://prtr-13.ucsc.edu/pub/libungif/libungif-%{version}.tar.gz
+Source0:      ftp://prtr-13.ucsc.edu/pub/libungif/giflib-%{V_giflib}.tar.gz
+Source1:      ftp://ftp.sourceforge.net/libungif/libungif-%{V_libungif}.tar.gz
 Source2:      ftp://ftp.gnu.org/gnu/libtool/libtool-1.3.5.tar.gz
 
 #   build information
@@ -60,15 +65,13 @@ AutoReqProv:  no
     prog giflib:giflib = {
         disabled
         comment   = "rse: URL valid according to homepage, but FTP server empty"
-        version   = %{version}
+        version   = %{V_giflib}
         url       = ftp://prtr-13.ucsc.edu/pub/libungif/
         regex     = giflib-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog giflib:libungif = {
-        disabled
-        comment   = "rse: URL valid according to homepage, but FTP server empty"
-        version   = %{version}
-        url       = ftp://prtr-13.ucsc.edu/pub/libungif/
+        version   = %{V_libungif}
+        url       = ftp://ftp.sourceforge.net/libungif/
         regex     = libungif-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
@@ -77,12 +80,11 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     for file in ltmain.sh ltconfig config.guess config.sub; do
-        cp libtool-*/$file giflib-%{version}/
-        cp libtool-*/$file libungif-%{version}/
+        cp libtool-*/$file giflib-%{V_giflib}/
     done
 
 %build
-    ( cd giflib-%{version}
+    ( cd giflib-%{V_giflib}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
@@ -91,7 +93,7 @@ AutoReqProv:  no
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
-    ( cd libungif-%{version}
+    ( cd libungif-%{V_libungif}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
@@ -103,10 +105,10 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd giflib-%{version}
+    ( cd giflib-%{V_giflib}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
-    ( cd libungif-%{version}
+    ( cd libungif-%{V_libungif}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin
