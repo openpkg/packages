@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      2.0.53
-Release:      20050208
+Release:      20050211
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -112,6 +112,9 @@ Conflicts:    apache
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
     export LIBS=""
+    case "%{l_platform -t}" in
+        *-sunos* ) LIBS="$LIBS -lrt" ;;
+    esac
 %if "%{with_mod_ldap}" == "yes"
     LIBS="$LIBS -lssl -lcrypto"
 %endif
