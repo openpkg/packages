@@ -34,11 +34,12 @@ Class:        PLUS
 Group:        Security
 License:      MIT
 Version:      1.5b
-Release:      20040207
+Release:      20041228
 
 #   list of sources
 Source0:      ftp://ftp.cert.dfn.de/pub/tools/audit/logsurfer/logsurfer-%{version}.tar.gz
 Source1:      logsurfer.conf
+Patch0:       logsurfer.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,6 +60,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
