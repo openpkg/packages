@@ -10,7 +10,7 @@
 %status -u @l_rusr@ -o
     inn_usable="unknown"
     inn_active="no"
-    @l_prefix@/bin/ctlinnd mode 2>/dev/null && inn_active="yes"
+    @l_prefix@/bin/ctlinnd mode >/dev/null 2>&1 && inn_active="yes"
     echo "inn_enable=\"$inn_enable\""
     echo "inn_usable=\"$inn_usable\""
     echo "inn_active=\"$inn_active\""
