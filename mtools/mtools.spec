@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      3.9.9
-Release:      20040303
+Version:      3.9.10
+Release:      20050303
 
 #   list of sources
 Source0:      http://mtools.linux.lu/mtools-%{version}.tar.gz
