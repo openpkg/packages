@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      GPL
 Version:      8.3.4
-Release:      20030328
+Release:      20030404
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
@@ -53,7 +53,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20011227, make, flex, bison, gcc
 PreReq:       OpenPKG, openpkg >= 20011227
 AutoReq:      no
 AutoReqProv:  no
-Conflicts:    bind
+Provides:     DNS
+Conflicts:    bind, powerdns
 
 %description
     Berkeley Internet Name Domain (BIND) is an implementation of
