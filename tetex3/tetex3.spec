@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_base    2.99.1.20041026
-%define       V_src     2.99.1.20041026
-%define       V_texmf   2.99.1.20041026
+%define       V_base    2.99.2.20041106
+%define       V_src     2.99.2.20041106
+%define       V_texmf   2.99.2.20041106
 
 #   package information
 Name:         tetex3
@@ -39,14 +39,14 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20041029
+Release:      20041108
 
 #   package options
 %option       with_x11  no
 
 #   list of sources
-Source0:      ftp://dante.ctan.org/pub/tex/systems/unix/teTeX-beta/tetex-src-beta-%{V_src}.tar.gz
-Source1:      ftp://dante.ctan.org/pub/tex/systems/unix/teTeX-beta/tetex-texmf-beta-%{V_texmf}.tar.gz
+Source0:      ftp://dante.ctan.org/pub/tex/systems/unix/teTeX-beta/tetex-src-%{V_src}-beta.tar.gz
+Source1:      ftp://dante.ctan.org/pub/tex/systems/unix/teTeX-beta/tetex-texmf-%{V_texmf}-beta.tar.gz
 Source2:      http://www.tei-c.org.uk/Software/passivetex/passivetex.zip
 Source3:      ftp://ftp.tex.ac.uk/tex-archive/macros/xmltex/base.zip
 
@@ -76,23 +76,23 @@ Conflicts:    tetex
     prog tetex3:tetex-src = {
         version   = %{V_src}
         url       = ftp://dante.ctan.org/pub/tex/systems/unix/teTeX-beta/
-        regex     = tetex-src-beta-(__VER__)\.tar\.gz
+        regex     = tetex-src-(__VER__)-beta\.tar\.gz
     }
     prog tetex3:tetex-texmf = {
         version   = %{V_texmf}
         url       = ftp://dante.ctan.org/pub/tex/systems/unix/teTeX-beta/
-        regex     = tetex-texmf-beta-(__VER__)\.tar\.gz
+        regex     = tetex-texmf-(__VER__)-beta\.tar\.gz
     }
 
 %prep
-    %setup -q -n tetex-src-beta-%{V_src}
+    %setup -q -n tetex-src-%{V_src}-beta
 
     #   teTeX requires the texmf stuff to be already in place
     #   for building and installing the source parts.
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/texmf
-    %{l_gzip} -d -c %{SOURCE tetex-texmf-beta-%{V_texmf}.tar.gz} |\
+    %{l_gzip} -d -c %{SOURCE tetex-texmf-%{V_texmf}-beta.tar.gz} |\
         ( umask 0 && cd $RPM_BUILD_ROOT%{l_prefix}/share/texmf && %{l_tar} xf - ) || exit $?
 
     #   add XMLTeX (XML parsing via TeX)
