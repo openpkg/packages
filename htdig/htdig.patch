@@ -171,3 +171,15 @@
  
  #if !defined(DBL_MAX) && defined(MAXFLOAT)
  # define DBL_MAX MAXFLOAT
+--- htsearch/htsearch.cc.orig	Fri Feb 23 01:31:35 2001
++++ htsearch/htsearch.cc	Fri Jun 13 09:09:20 2003
+@@ -315,8 +315,7 @@
+     String      doc_index = config["doc_index"];
+     if (access((char*)doc_index, R_OK) < 0)
+     {
+-        reportError(form("Unable to read document index file '%s'\nDid you run h
+-tmerge?",
++        reportError(form("Unable to read document index file '%s'\nDid you run htmerge?",
+                          doc_index.get()));
+     }     
+ 
