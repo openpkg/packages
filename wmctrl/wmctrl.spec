@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        X11
 License:      GPL
-Version:      1.06
-Release:      20050104
+Version:      1.07
+Release:      20050129
 
 #   list of sources
 Source0:      http://sweb.cz/tripie/utils/wmctrl/dist/wmctrl-%{version}.tar.gz
