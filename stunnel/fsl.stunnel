@@ -1,0 +1,15 @@
+##
+##  fsl.stunnel -- OSSP fsl configuration
+##
+
+ident (stunnel)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/stunnel/stunnel.log",
+            append=1, perm=0644
+        )
+    }
+};

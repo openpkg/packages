@@ -1,0 +1,23 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.stunnel -- Run-Commands
+##
+
+%config
+    stunnel_enable="yes"
+    stunnel_log_prolog="true"
+    stunnel_log_epilog="true"
+    stunnel_log_numfiles="10"
+    stunnel_log_minsize="1M"
+    stunnel_log_complevel="9"
+
+%daily -u @l_susr@
+    opServiceEnabled stunnel || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${stunnel_log_numfiles} -s${stunnel_log_minsize} -d \
+        -z${stunnel_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${stunnel_log_prolog}" \
+        -E "${stunnel_log_epilog}" \
+        @l_prefix@/var/stunnel/stunnel.log
