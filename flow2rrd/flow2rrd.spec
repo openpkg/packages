@@ -42,8 +42,12 @@ Source0:      ftp://ftp.ossp.org/pkg/tool/flow2rrd/flow2rrd-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
 PreReq:       OpenPKG, openpkg >= 20040130
+PreReq:       perl, perl-time, perl-text, perl-net, perl-www
+PreReq:       cfg, cfg::with_perl = yes
+PreReq:       flowtools, flowtools::with_perl = yes
+PreReq:       rrdtool
 AutoReq:      no
 AutoReqProv:  no
 
