@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_version  4.1.25
-%define       V_revision 0
+%define       V_revision 1
 
 #   package information
 Name:         db
@@ -37,10 +37,11 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20021226
+Release:      20030130
 
 #   list of sources
 Source0:      http://www.sleepycat.com/update/snapshot/db-%{V_version}.tar.gz
+Patch0:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.1
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n db-%{V_version}
+    %patch0 -p0
 
 %build
     cd build_unix
