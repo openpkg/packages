@@ -25,7 +25,7 @@
 
 #   package information
 Name:         memphis
-Summary:      Compiler Compiler for all Context-Free Languages
+Summary:      Tree Builder & Tree Walker Tool
 URL:          http://memphis.compilertools.net/
 Vendor:       GMD/FIRST
 Packager:     The OpenPKG Project
