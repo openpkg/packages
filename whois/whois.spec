@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        DNS
 License:      GPL
-Version:      4.5.26
-Release:      20020508
+Version:      4.5.28
+Release:      20020602
 
 #   list of sources
 Source0:      http://www.linux.it/~md/software/whois_%{version}.tar.gz
