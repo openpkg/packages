@@ -99,18 +99,15 @@
  /*
 --- src/video_out/video_out_sdl.c	2003-02-14 15:47:37.000000000 +0100
 +++ src/video_out/video_out_sdl.c	2003-05-08 14:28:24.000000000 +0200
-@@ -48,9 +48,9 @@
+@@ -48,7 +48,7 @@
  #include <inttypes.h>
  #include <math.h>
  #if defined (__FreeBSD__)
 -# include <SDL11/SDL.h>
 +# include <SDL.h>
  #else
--# include <SDL/SDL.h>
-+# include <SDL.h>
+ # include <SDL.h>
  #endif
-
- #define LOG_MODULE "video_out_sdl"
 --- src/video_out/libdha/libdha.h.orig       2004-03-29 12:47:54.000000000 +0200
 +++ src/video_out/libdha/libdha.h    2004-03-29 12:52:44.000000000 +0200
 @@ -16,10 +16,14 @@
@@ -311,14 +308,3 @@
  libxine_la_LIBADD = $(THREAD_LIBS) $(DYNAMIC_LD_LIBS) @INTLLIBS@ $(ZLIB_LIBS) \
  		-lm $(XINEUTILS_LIB) $(LIBICONV) $(FT2_LIBS)
  
---- src/libffmpeg/libavcodec/mpegvideo.h.orig	2004-04-29 15:17:42.000000000 +0200
-+++ src/libffmpeg/libavcodec/mpegvideo.h	2004-04-29 15:17:46.000000000 +0200
-@@ -901,7 +901,7 @@
- int ff_h263_resync(MpegEncContext *s);
- int ff_h263_get_gob_height(MpegEncContext *s);
- int ff_mpeg4_set_direct_mv(MpegEncContext *s, int mx, int my);
--inline int ff_h263_round_chroma(int x);
-+int ff_h263_round_chroma(int x);
- 
- 
- /* rv10.c */
