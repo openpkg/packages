@@ -24,6 +24,7 @@
 ##
 
 #   package versions
+%define       V_perl                        5.8.6
 %define       V_spoon                       0.21
 %define       V_kwiki                       0.37
 %define       V_kwiki_modperl               0.03
@@ -93,7 +94,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050131
+Release:      20050201
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
@@ -165,9 +166,9 @@ Patch0:       kwiki.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20040130, perl, apache
-BuildPreReq:  perl-sys, perl-parse, perl-text, perl-mail, perl-vcs, perl-gd, perl-xml
-PreReq:       perl-sys, perl-parse, perl-text, perl-mail, perl-vcs, perl-gd, perl-xml
+PreReq:       OpenPKG, openpkg >= 20040130, perl, apache, rcs
+BuildPreReq:  perl-sys >= %{V_perl}-20050121, perl-parse >= %{V_perl}-20050131, perl-text, perl-mail, perl-vcs, perl-gd, perl-xml
+PreReq:       perl-sys >= %{V_perl}-20050121, perl-parse >= %{V_perl}-20050131, perl-text, perl-mail, perl-vcs, perl-gd, perl-xml
 AutoReq:      no
 AutoReqProv:  no
 
