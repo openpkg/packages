@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      2.0.7
-Release:      20031102
+Release:      20031111
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/ojnk/oidentd-%{version}.tar.gz
@@ -63,9 +63,9 @@ AutoReqProv:  no
 %build
     #   configure program
     %{l_shtool} subst \
-        -e 's;/etc/oidentd\.conf;%{l_prefix}/etc/oident/oidentd.conf;' \
-        -e 's;/etc/oidentd_masq\.conf;%{l_prefix}/etc/oident/oidentd_masq.conf;' \
-        -e 's;/var/run/oidentd.pid;%{l_prefix}/var/oident/oidentd.pid;' \
+        -e 's;/etc/oidentd\.conf;%{l_prefix}/etc/oidentd/oidentd.conf;' \
+        -e 's;/etc/oidentd_masq\.conf;%{l_prefix}/etc/oidentd/oidentd_masq.conf;' \
+        -e 's;/var/run/oidentd.pid;%{l_prefix}/var/oidentd/oidentd.pid;' \
         src/oidentd.h
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
