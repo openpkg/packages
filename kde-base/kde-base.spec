@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_base}
-Release:      20040806
+Release:      20040807
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdebase-%{V_base}.tar.bz2
@@ -80,7 +80,7 @@ AutoReqProv:  no
         -e 's;-pedantic;;' \
         configure
 
-    #   adjust hard-coded paths
+    #   adjust hardcoded paths
     %{l_shtool} subst \
         -e 's;kde3\(/plugins/designer\);kde\1;g' \
         configure
@@ -90,17 +90,17 @@ AutoReqProv:  no
         -e 's;grep klineedit;grep -i klineedit;g' \
         configure
 
-    #   deactivate direct chown operations
+    #   deactivate unsafe chown root operations
     %{l_shtool} subst \
         -e 's;-m 4755 -o root;-m 4755;g' \
         configure
 
-    #   redirect back datadir based locations
+    #   redirect false datadir based locations
     %{l_shtool} subst -s \
-        -e 's;${prefix}/share/;${datadir};' \
+        -e 's;$(prefix)/share/;$(datadir);' \
         `find . -name Makefile.in -type f -print`
 
-    #   make sure KDE does search for binaries inside OpenPKG first
+    #   make sure KDE searches for binaries inside OpenPKG first
     %{l_shtool} subst -s \
         -e 's;\(kde_default_bindirs\)="[^"]*";\1="%{l_prefix}/libexec/kde %{l_prefix}/bin /bin /sbin /usr/bin /usr/sbin";' \
         configure
