@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      MIT-style
 Version:      2.4
-Release:      20020819
+Release:      20020821
 
 #   list of sources
 Source0:      http://www.sublimation.org/scponly/scponly-%{version}.tgz
@@ -41,7 +41,7 @@ Source0:      http://www.sublimation.org/scponly/scponly-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
