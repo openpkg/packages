@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Security
 License:      GPL
-Version:      2.2.1
-Release:      20041207
+Version:      2.2.2a
+Release:      20041211
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-libraries-%{version}.tar.gz
@@ -58,14 +58,14 @@ AutoReqProv:  no
     prog nessus-libs:libnasl = {
         version   = %{version}
         url       = ftp://ftp.nessus.org/pub/nessus/
-        regex     = (nessus-\d+\.\d+\.\d+)
+        regex     = (nessus-\d+\.\d+\.\d+[a-z]?)
         url       = ftp://ftp.nessus.org/pub/nessus/__NEWVER__/src/
         regex     = libnasl-(__VER__)\.tar\.gz
     }
     prog nessus-libs:nessus-libraries = {
         version   = %{version}
         url       = ftp://ftp.nessus.org/pub/nessus/
-        regex     = (nessus-\d+\.\d+\.\d+)
+        regex     = (nessus-\d+\.\d+\.\d+[a-z]?)
         url       = ftp://ftp.nessus.org/pub/nessus/__NEWVER__/src/
         regex     = nessus-libraries-(__VER__)\.tar\.gz
     }

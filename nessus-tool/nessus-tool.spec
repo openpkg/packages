@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Security
 License:      GPL
-Version:      2.2.1
-Release:      20041207
+Version:      2.2.2a
+Release:      20041211
 
 #   package options
 %option       with_fsl  yes
@@ -72,14 +72,14 @@ AutoReqProv:  no
     prog nessus-tool:nessus-core = {
         version   = %{version}
         url       = ftp://ftp.nessus.org/pub/nessus/
-        regex     = (nessus-\d+\.\d+\.\d+)
+        regex     = (nessus-\d+\.\d+\.\d+[a-z]?)
         url       = ftp://ftp.nessus.org/pub/nessus/__NEWVER__/src/
         regex     = nessus-core-(__VER__)\.tar\.gz
     }
     prog nessus-tool:nessus-plugins = {
         version   = %{version}
         url       = ftp://ftp.nessus.org/pub/nessus/
-        regex     = (nessus-\d+\.\d+\.\d+)
+        regex     = (nessus-\d+\.\d+\.\d+[a-z]?)
         url       = ftp://ftp.nessus.org/pub/nessus/__NEWVER__/src/
         regex     = nessus-core-(__VER__)\.tar\.gz
     }
