@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        XWindow
 License:      GPL
 Version:      3.2.1
-Release:      20030912
+Release:      20030915
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -110,10 +110,10 @@ AutoReqProv:  no
     #   and determine the target platform to build
     HOME=`pwd`
     QTDIR=`pwd`
-    case "%{l_target}" in
+    case "%{l_platform -t}" in
         *-freebsd* ) oscomp="freebsd-g++"  ;;
         *-linux*   ) oscomp="linux-g++"    ;;
-        *-solaris* ) oscomp="solaris-g++"  ;;
+        *-sunos* ) oscomp="solaris-g++"  ;;
         * ) echo "platform %{l_target} not supported" 2>&1; exit 1 ;;
     esac
 
