@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        DNS
 License:      ISC
 Version:      %{V_bind}
-Release:      20030819
+Release:      20030907
 
 #   package options
 %option       with_dlz_mysql      no
