@@ -33,7 +33,7 @@ Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
 Version:      1.4.1
-Release:      20020515
+Release:      20020810
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+PreReq:       OpenPKG, openpkg >= 20020206, libtool
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,6 +68,7 @@ AutoReqProv:  no
     mv $RPM_BUILD_ROOT%{l_prefix}/share/guile/%{version}/ice-9/and-let\*.scm \
        $RPM_BUILD_ROOT%{l_prefix}/share/guile/%{version}/ice-9/and-let.scm
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libltdl*
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
