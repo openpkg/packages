@@ -37,8 +37,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Graphics
 License:      GPL
-Version:      2.31a
-Release:      20040203
+Version:      2.32
+Release:      20040204
 
 #   list of sources
 Source0:      http://download.blender.org/source/blender-%{version}.tar.bz2
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog blender = {
-        version   = 2.31a
+        version   = %{version}
         url       = http://download.blender.org/source/
         regex     = blender-(__VER__)\.tar\.bz2
     }
