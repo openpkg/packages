@@ -33,11 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      4.5.1
-Release:      20040207
+Version:      5.2.1
+Release:      20040701
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/mailsync/mailsync-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/mailsync/mailsync_%{version}.orig.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +62,7 @@ AutoReqProv:  no
         comment   = "ms: 5.2 tarball is a almost empty file"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mailsync/
-        regex     = mailsync-(__VER__)\.tar\.gz
+        regex     = mailsync_(__VER__)\.orig\.tar\.gz
     }
 
 %prep
