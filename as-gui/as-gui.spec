@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Editor
 License:      GPL
-Version:      0.6.22
-Release:      20030228
+Version:      0.6.23
+Release:      20030305
 
 #   package options
 %option       with_mico    yes
@@ -66,6 +66,7 @@ BuildPreReq:  easysoap
 %build
     ./configure \
         --prefix=%{l_prefix} \
+        --datadir=%{l_prefix}/share/%{name} \
 %if "%{with_mico}" == "yes"
         --with-mico=%{l_prefix} \
 %endif
