@@ -20,12 +20,12 @@
     mysql_log_common=@l_prefix@/var/mysql/common.log
     mysql_log_update=@l_prefix@/var/mysql/update.log
 
-%status -u @l_susr@ -o
+%status -u @l_rusr@ -o
     mysql_usable="unknown"
     mysql_active="no"
     @l_prefix@/bin/mysqladmin \
         --defaults-extra-file=${mysql_pwd_file} \
-        ping 2>/dev/null && mysql_active="yes"
+        ping >/dev/null 2>&1 && mysql_active="yes"
     if [ $mysql_active = "no" -a -f $mysql_pid_file ] ; then
         kill -0 `cat $mysql_pid_file` && mysql_active="unknown"
     fi
@@ -35,6 +35,7 @@
 
 %start -p 400 -u @l_rusr@
     rcService mysql enable yes || exit 0
+    rcService mysql active yes && exit 0
     cd @l_prefix@
     @l_prefix@/bin/mysqld_safe >/dev/null 2>&1 \
         --mysqld=@l_mysqld@ \
@@ -43,30 +44,26 @@
 
 %stop -p 400 -u @l_rusr@
     rcService mysql enable yes || exit 0
+    rcService mysql active no  && exit 0
     @l_prefix@/bin/mysqladmin \
         --defaults-extra-file=${mysql_pwd_file} \
         shutdown
 
 %restart -p 400 -u @l_rusr@
     rcService mysql enable yes || exit 0
-    cd @l_prefix@
-    @l_prefix@/bin/mysqladmin \
-        --defaults-extra-file=${mysql_pwd_file} \
-        shutdown
-    @l_prefix@/bin/mysqld_safe >/dev/null 2>&1 \
-        --mysqld=@l_mysqld@ \
-        --pid-file="$mysql_pid_file" \
-        --err-log="$mysql_log_err" &
+    rcService mysql active no  && exit 0
+    rc mysql stop start
 
 %daily -u @l_rusr@
     rcService mysql enable yes || exit 0
+
+    #   rotate logfile
     shtool rotate -f \
         -n ${mysql_log_numfiles} -s ${mysql_log_minsize} -d \
-        -z ${mysql_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${mysql_log_complevel} -m 660 -o @l_rusr@ -g @l_rgrp@ \
         -P "${mysql_log_prolog}" \
-        -E "@l_prefix@/bin/mysqladmin \
-            --defaults-extra-file=${mysql_pwd_file} \
-            flush-logs; ${mysql_log_epilog}" \
+        -E "$mysql_log_epilog && @l_prefix@/bin/mysqladmin \
+            --defaults-extra-file=${mysql_pwd_file} flush-logs" \
         ${mysql_log_common} \
         ${mysql_log_update} \
         ${mysql_log_err}
