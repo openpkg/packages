@@ -1,5 +1,5 @@
 ##
-##  glib.spec -- OpenPKG RPM Specification
+##  glib2.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20031116
+Release:      20040128
 
 #   package options
 %option       with_threads  no

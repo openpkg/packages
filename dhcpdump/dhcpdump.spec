@@ -1,5 +1,5 @@
 ##
-##  dhcping.spec -- OpenPKG RPM Specification
+##  dhcpdump.spec -- OpenPKG RPM Specification
 ##  Copyright (c) 2000-2004 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2004 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2004 Cable & Wireless <http://www.cw.com/>
@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD
 Version:      1.6
-Release:      20031120
+Release:      20040128
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dhcpdump-%{version}.tar.gz
