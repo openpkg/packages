@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_dist   2.7.0f
+%define       V_dist   2.7.1
 %define       V_subdir 2.7
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      gSOAP and GPL
 Version:      %{V_dist}
-Release:      20050307
+Release:      20050405
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gsoap2/gsoap-%{V_dist}.tar.gz
