@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE. 
 ##  
 
-%define       V_real 2.54BETA31
-%define       V_here 2.54b31
+%define       V_real 2.54BETA32
+%define       V_here 2.54b32
 
 #   package information
 Name:         nmap
