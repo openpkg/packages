@@ -41,8 +41,9 @@
 %restart -u @l_susr@
     rcService amavisd enable yes || exit 0
     rcService amavisd active no && exit 0
-    @l_prefix@/sbin/amavisd -c $amavisd_cfgfile stop
-    @l_prefix@/sbin/amavisd -c $amavisd_cfgfile
+    rc amavisd stop
+    sleep 2
+    rc amavisd start
 
 %daily -u @l_susr@
     rcService amavisd enable yes || exit 0
@@ -51,12 +52,12 @@
     shtool rotate -f \
         -n ${amavisd_log_numfiles} -s 0 \
         -z ${amavisd_log_complevel} -m 640 -o @l_susr@ -g @l_rgrp@ \
-        @l_prefix@/var/amavisd/log/amavisd.sum
+        @l_prefix@/var/amavisd/amavisd.sum
 
     #   generate summary logfile
-    logfiles="@l_prefix@/var/amavisd/log/amavisd.log"
-    if [ -f "@l_prefix@/var/amavisd/log/amavisd.log.0" ]; then
-        logfiles="$logfiles @l_prefix@/var/amavisd/log/amavisd.log.0"
+    logfiles="@l_prefix@/var/amavisd/amavisd.log"
+    if [ -f "@l_prefix@/var/amavisd/amavisd.log.0" ]; then
+        logfiles="@l_prefix@/var/amavisd/amavisd.log.0 $logfiles"
     fi
     cat ${logfiles} | @l_prefix@/sbin/amavislogsumm \
         -d yesterday -R -B ${amavisd_sum_flags} \

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040422
+Release:      20040423
 
 #   package options
 %option       with_milter no
