@@ -462,9 +462,6 @@ Provides:     OpenPKG
         echo 'ac_cv_path_GMSGFMT=${ac_cv_path_GMSGFMT=no}'
         echo "ac_cv_path_MKDIR=%{l_prefix}/lib/openpkg/shtool mkdir -f -p -m 755}"
         echo "ac_cv_path___MKDIR=%{l_prefix}/lib/openpkg/shtool mkdir -f -p -m 755}"
-        case `sh ./config.guess` in
-            *-*-freebsd5* ) echo "ac_cv_header_machine_types_h=no" ;;
-        esac
       ) >config.cache
       case `sh ./config.guess` in
           *-*-linux* ) nlsopt="--disable-nls" ;;
