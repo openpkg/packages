@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20020614
-%define       R_openpkg 20020614
+%define       V_openpkg 20020616
+%define       R_openpkg 20020616
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -501,6 +501,12 @@ Provides:     OpenPKG
         rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/$file
     done
 
+    #   add additional development files
+    cp zlib-%{V_zlib}/zlib.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
+    cp zlib-%{V_zlib}/libz.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmz.a
+    cp db-%{V_db}/build_unix/db.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
+    cp db-%{V_db}/build_unix/libdb.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmdb.a
+
     #   post-adjust RPM installation (namespace-clean POPT inclusion)
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/libpopt.a \
        $RPM_BUILD_ROOT%{l_prefix}/lib/librpmpopt.a
@@ -677,6 +683,8 @@ Provides:     OpenPKG
     %{l_prefix}/include/rpm/rpmurl.h
     %{l_prefix}/include/rpm/stringbuf.h
     %{l_prefix}/include/rpm/ugid.h
+    %{l_prefix}/include/rpm/db.h
+    %{l_prefix}/include/rpm/zlib.h
     %dir %{l_prefix}/info
     %dir %{l_prefix}/lib
     %dir %{l_prefix}/lib/openpkg
@@ -709,6 +717,8 @@ Provides:     OpenPKG
     %{l_prefix}/lib/librpm.a
     %{l_prefix}/lib/librpmbuild.a
     %{l_prefix}/lib/librpmio.a
+    %{l_prefix}/lib/librpmz.a
+    %{l_prefix}/lib/librpmdb.a
     %dir %{l_prefix}/libexec
     %dir %{l_prefix}/man
     %dir %{l_prefix}/man/man1
