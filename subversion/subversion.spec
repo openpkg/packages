@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_dist   1.0.0-beta1
-%define       V_opkg   1.0.0b1
+%define       V_dist   1.0.0
+%define       V_opkg   1.0.0
 
 #   package information
 Name:         subversion
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20040221
+Release:      20040223
 
 #   package options
 %option       with_cvs2svn  no
