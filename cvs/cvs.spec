@@ -45,7 +45,7 @@ Distribution: OpenPKG [BASE]
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20020714
+Release:      20020819
 
 #   list of sources
 Source0:      http://www.cvshome.org/files/19/10/cvs-%{V_cvs}.tar.gz
@@ -79,6 +79,11 @@ AutoReqProv:  no
     (a tool for assembling a GNU ChangeLog file from "cvs log" output)
     and cvslock (an administration tool for manually locking a CVS
     repository area).
+
+    Options:
+    --define 'with_rse_patches               %{with_rse_patches}' \
+    --define 'with_rse_patch_cvsuser_caller  %{with_rse_patch_cvsuser_caller}'
+
 %if "%{with_rse_patches}" == "yes"
     This version of CVS has the large set of patches applied from
     Ralf S. Engelschall <rse@engelschall.com> (-DRSE_PATCHES). This
