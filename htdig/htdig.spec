@@ -37,6 +37,7 @@ Release:      20021213
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
+Patch0:       htdig.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,6 +60,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
