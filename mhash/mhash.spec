@@ -29,11 +29,11 @@ Summary:      Thread-safe hash library
 URL:          http://mhash.sf.net/
 Vendor:       Nikos Mavroyanopoulos
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [EVAL]
+Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      LGPL
 Version:      0.8.17
-Release:      20021025
+Release:      20030114
 
 #   list of sources
 Source0:      http://dl.sourceforge.net/sourceforge/%{name}/%{name}-%{version}.tar.gz
