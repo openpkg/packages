@@ -38,7 +38,7 @@
 %define       V_plrpc                 0.2016
 %define       V_curl_easy             1.35
 %define       V_net_imap_simple       0.93
-%define       V_net_bgp               0.03
+%define       V_net_bgp               0.04
 
 #   package information
 Name:         perl-net
@@ -49,8 +49,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030603
-Release:      20030603
+Version:      20030607
+Release:      20030607
 
 #   package options
 %option       with_curl   no
