@@ -36,7 +36,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Video
 License:      GPL
 Version:      1
-Release:      20030508
+Release:      20030509
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-lib-%{version}-beta11.tar.gz
@@ -74,7 +74,7 @@ AutoReqProv:  no
         --with-x \
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
-        --enable-static --enable-shared \
+        --enable-static --disable-shared \
         --with-libiconv-prefix=%{l_prefix} \
         --with-sdl-prefix=%{l_prefix} \
         --with-ogg-prefix=%{l_prefix} \
