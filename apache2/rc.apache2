@@ -18,6 +18,22 @@
     apache2_err_rotprolog="true"
     apache2_err_rotepilog="true"
 
+%common
+    apache2_pidfile="@l_prefix@/var/apache2/run/httpd.pid"
+    apache2_signal () {
+        [ -f $apache2_pidfile ] && kill -$1 `cat $apache2_pidfile`
+    }
+
+%status -p 200 -u @l_susr@ -o
+    apache2_usable="no"
+    apache2_active="no"
+    @l_prefix@/sbin/apachectl configtest 2>/dev/null && apache2_usable="yes"
+    rcService apache2 enable yes && \
+        apache2_signal 0 && apache2_active="yes"
+    echo "apache2_enable=\"$apache2_enable\""
+    echo "apache2_usable=\"$apache2_usable\""
+    echo "apache2_active=\"$apache2_active\""
+
 %start -p 200 -u @l_susr@
     rcService apache2 enable yes || exit 0
     @l_prefix@/sbin/apachectl start
