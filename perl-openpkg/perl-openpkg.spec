@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      PD
 Version:      %{V_perl}
-Release:      20040218
+Release:      20040318
 
 #   list of sources
 Source0:      perl-openpkg.pl
@@ -47,6 +47,7 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040217, perl >= %{V_perl}
 PreReq:       OpenPKG, openpkg >= 20040217, perl >= %{V_perl}
+PreReq:       gcc
 AutoReq:      no
 AutoReqProv:  no
 
