@@ -50,10 +50,7 @@ case $platform in
        if [ -f /etc/redhat-release ]; then
            redhat=`cat /etc/redhat-release | sed -e 's;^.*\([0-9]\.[0-9]*\).*$;\1;'`
            case "$redhat" in
-               7.2    )
-                   support=yes
-                   ;;
-               7.[13] ) 
+               7.[123] ) 
                    support=maybe 
                    ;;
            esac
@@ -68,13 +65,13 @@ case $platform in
        ;;
     *-freebsd* )
        case $platform in
-           *-freebsd4.[56] )
+           *-freebsd4.[789] )
                support=yes
                ;;
-           *-freebsd4.[01234789] )
-               support=maybe
-               ;;
            *-freebsd5.0 )
+               support=yes
+               ;;
+           *-freebsd4.[0123456] )
                support=maybe
                ;;
        esac
