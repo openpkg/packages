@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Networtk
 License:      GPL
-Version:      0.31
-Release:      20021024
+Version:      0.32
+Release:      20021108
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/network/tftp/tftp-hpa-%{version}.tar.gz
