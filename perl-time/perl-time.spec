@@ -134,7 +134,7 @@ AutoReqProv:  no
     )
 
     #   hack out the Date::Calc doc conflicts
-      rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man3/Carp::Clan.3
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man3/Carp::Clan.3
 
     #   strip down installation tree
     find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
