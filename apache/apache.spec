@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20040716
+Release:      20040725
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -210,7 +210,8 @@ Source25:     rc.apache
 Source26:     apache.sh
 Patch0:       apache.patch
 Patch1:       apache.patch.modowa
-Patch2:       http://www.hardened-php.net/hardened-php-%{V_mod_php}-%{V_mod_php_hardened}.patch.gz
+Patch2:       apache.patch.php
+Patch3:       http://www.hardened-php.net/hardened-php-%{V_mod_php}-%{V_mod_php_hardened}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -515,9 +516,10 @@ AutoReqProv:  no
           -e 's;^typedef short SHORT\;;;' \
           ext/mssql/php_mssql.h
 %endif
+      %patch -p0 -P 2
     ) || exit $?
 %if "%{with_mod_php_hardened}" == "yes"
-    %patch -p0 -P 2
+    %patch -p0 -P 3
 %endif
 %endif
 %if "%{with_mod_dav}" == "yes"
