@@ -8,7 +8,9 @@
 
 %start -p 200 -u root
     opServiceEnabled samhain || exit 0
+    #   FIXME
 
 %stop -p 200 -u root
     opServiceEnabled samhain || exit 0
+    #   FIXME
 

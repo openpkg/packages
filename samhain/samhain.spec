@@ -33,10 +33,11 @@ Distribution: OpenPKG [EXP]
 Group:        Converter
 License:      GPL
 Version:      1.5.5
-Release:      20020809
+Release:      20020810
 
 #   list of sources
 Source0:      http://la-samhna.de/samhain/samhain-current.tar.gz
+Source1:      rc.samhain
 
 #   build information
 Prefix:       %{l_prefix}
