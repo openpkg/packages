@@ -23,9 +23,9 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_here  20020628
-%define       V_init  2002-06-28
-%define       V_base  2002-06-28
+%define       V_here  20020922
+%define       V_init  2002-09-22
+%define       V_base  2002-09-22
 
 #   package information
 Name:         pax
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Filesystem
 License:      AT&T
 Version:      %{V_here}
-Release:      20020820
+Release:      20020927
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
