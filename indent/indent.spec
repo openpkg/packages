@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL
-Version:      2.2.7
-Release:      20020315
+Version:      2.2.8
+Release:      20020425
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz
@@ -56,6 +56,7 @@ AutoReqProv:  no
     %setup -q 
 
 %build
+    PATH="$PATH:."
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="-I%{l_prefix}/include" \
