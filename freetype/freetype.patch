@@ -1,6 +1,6 @@
 Index: builds/unix/freetype-config.in
 --- builds/unix/freetype-config.in.orig	2003-04-24 07:45:59.000000000 +0200
-+++ builds/unix/freetype-config.in	2003-11-07 19:50:30.000000000 +0100
++++ builds/unix/freetype-config.in	2003-11-10 09:15:43.000000000 +0100
 @@ -79,7 +79,7 @@
  fi
  
@@ -12,7 +12,7 @@ Index: builds/unix/freetype-config.in
   else
 Index: builds/unix/freetype2.in
 --- builds/unix/freetype2.in.orig	2003-06-01 23:30:03.000000000 +0200
-+++ builds/unix/freetype2.in	2003-11-07 19:50:46.000000000 +0100
++++ builds/unix/freetype2.in	2003-11-10 09:15:43.000000000 +0100
 @@ -8,4 +8,4 @@
  Version: @ft_version@
  Requires:
@@ -20,9 +20,9 @@ Index: builds/unix/freetype2.in
 -Cflags: -I${includedir}/freetype2
 +Cflags: -I${includedir}
 Index: builds/unix/install.mk
---- builds/unix/install.mk.orig	2003-06-09 06:46:27.000000000 +0200
-+++ builds/unix/install.mk	2003-11-07 19:51:34.000000000 +0100
-@@ -26,28 +26,28 @@
+--- builds/unix/install.mk.orig	2003-11-09 09:37:13.000000000 +0100
++++ builds/unix/install.mk	2003-11-10 09:16:36.000000000 +0100
+@@ -26,33 +26,33 @@
  install: $(PROJECT_LIBRARY)
  	$(MKINSTALLDIRS) $(DESTDIR)$(libdir)                                 \
                           $(DESTDIR)$(libdir)/pkgconfig                       \
@@ -58,7 +58,13 @@ Index: builds/unix/install.mk
          done
  	$(INSTALL_DATA) $(BUILD_DIR)/ft2unix.h \
            $(DESTDIR)$(includedir)/ft2build.h
-@@ -61,15 +61,15 @@
+ 	$(INSTALL_DATA) $(BUILD_DIR)/ftconfig.h \
+-          $(DESTDIR)$(includedir)/freetype2/freetype/config/ftconfig.h
++          $(DESTDIR)$(includedir)/freetype/config/ftconfig.h
+ 	$(INSTALL_SCRIPT) -m 755 $(OBJ_BUILD)/freetype-config \
+           $(DESTDIR)$(bindir)/freetype-config
+ 	$(INSTALL_SCRIPT) -m 644 $(BUILD_DIR)/freetype2.m4 \
+@@ -63,15 +63,15 @@
  
  uninstall:
  	-$(LIBTOOL) --mode=uninstall $(RM) $(DESTDIR)$(libdir)/$(LIBRARY).$A
@@ -84,8 +90,8 @@ Index: builds/unix/install.mk
  	-$(DELETE) $(DESTDIR)$(bindir)/freetype-config
  	-$(DELETE) $(DESTDIR)$(datadir)/aclocal/freetype2.m4
 Index: include/freetype/freetype.h
---- include/freetype/freetype.h.orig	2003-11-03 21:12:39.000000000 +0100
-+++ include/freetype/freetype.h	2003-11-07 19:49:05.000000000 +0100
+--- include/freetype/freetype.h.orig	2003-11-09 09:38:13.000000000 +0100
++++ include/freetype/freetype.h	2003-11-10 09:15:43.000000000 +0100
 @@ -16,15 +16,6 @@
  /***************************************************************************/
  
