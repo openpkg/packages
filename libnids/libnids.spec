@@ -29,11 +29,11 @@ Summary:      Network Intrusion Detection System Library
 URL:          http://www.packetfactory.net/Projects/Libnids/
 Vendor:       Rafal Wojtczuk
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      GPL
 Version:      1.16
-Release:      20020206
+Release:      20020822
 
 #   list of sources
 Source0:      http://www.packetfactory.net/Projects/Libnids/dist/libnids-%{version}.tar.gz
@@ -56,8 +56,13 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    define="LIBNET_LIL_ENDIAN"
+    case "%{l_target}" in
+        sparc*-* ) define="LIBNET_BIG_ENDIAN" ;;
+        *68*-*   ) define="LIBNET_BIG_ENDIAN" ;;
+    esac
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} -D$define" \
     ./configure \
         --prefix=%{l_prefix}
     #   do not use --with-libpcap=%{l_prefix} and
