@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.2.10
-Release:      20041124
+Release:      20050119
 
 #   package options
 %option       with_fsl    yes
@@ -203,6 +203,11 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         perl/sieve/scripts/sieveshell.pl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/sieveshell
+
+    #   install sieve command line compiler
+    %{l_shtool} install -c -m 755 \
+        sieve/sievec \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/sievec
 
     #   offer a sane configuration
     l_hostname=`%{l_shtool} echo -e %h`
