@@ -26,8 +26,8 @@
 #   FIXME: mlelstv: - does not build with newer xerces-c
 
 #   package version
-%define       V_opkg    1.5
-%define       V_dist    1_5
+%define       V_opkg    1.6
+%define       V_dist    1_6
 
 #   package information
 Name:         xalan-c
@@ -39,7 +39,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20030708
+Release:      20030803
 
 #   package options
 %option       with_threads  no
