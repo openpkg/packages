@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
-Version:      1.5
-Release:      20031113
+Version:      1.6
+Release:      20031201
 
 #   package options
 %option       with_fsl  yes
