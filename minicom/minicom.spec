@@ -26,17 +26,17 @@
 #   package information
 Name:         minicom
 Summary:      Serial Line Terminal Program
-URL:          http://www.netsonic.fi/~walker/minicom.html
+URL:          http://alioth.debian.org/projects/minicom/
 Vendor:       Jukka Lahtinen
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Communication
 License:      BSD
 Version:      2.00.0
-Release:      20021111
+Release:      20030412
 
 #   list of sources
-Source0:      http://www.netsonic.fi/~walker/minicom-%{version}.src.tar.gz
+Source0:      http://alioth.debian.org/download.php/6/minicom-%{version}.src.tar.gz
 Source1:      getopt.c
 Source2:      getopt.h
 
