@@ -34,7 +34,10 @@ Class:        EVAL
 Group:        Language
 License:      STLport
 Version:      5.0RC2
-Release:      20050303
+Release:      20050304
+
+#   package options
+%option       with_debug  yes
 
 #   list of sources
 Source0:      http://www.stlport.org/archive/STLport-%{version}.tar.gz
@@ -48,14 +51,14 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    STLport reimplements the classic SGI Standard Template Library,
-    introducing features like Debug mode and Safe STL. Importantly,
-    STLport is highly portable while adhering to standards and
+    STLport is a reimplementation of the classic SGI Standard Template
+    Library, introducing unique features like Debug mode and Safe STL.
+    It offers higher portability while complying with standards and
     retaining full functionality.
 
-    The Standard Template Library itself is a C++ library of
-    container classes, algorithms, and iterators providing many of
-    the basic algorithms and data structures of computer science.
+    The Standard Template Library is a C++ library of container classes,
+    algorithms, and iterators providing many of the basic algorithms and
+    data structures of computer science.
 
 %track
     prog stlport = {
@@ -74,21 +77,26 @@ AutoReqProv:  no
         src/num_put_float.cpp
 
 %build
-    cd build/lib && %{l_make} %{l_mflags} -f gcc.mak \
-        INSTALLDIR="%{l_prefix}" \
-        clean depend all-static
+    buildtargets="release-static"
+%if "%{with_debug}" == "yes"
+      buildtargets="$buildtargets dbg-static stldbg-static"
+%endif
+    cd build/lib && %{l_make} %{l_mflags} -f gcc.mak $buildtargets
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include
     ( cd build/lib
-      %{l_make} %{l_mflags} -f gcc.mak \
+      installtargets="install-release-static"
+%if "%{with_debug}" == "yes"
+      installtargets="$installtargets install-dbg-static install-stldbg-static"
+%endif
+      %{l_make} %{l_mflags} -f gcc.mak $installtargets \
           INSTALL="%{l_shtool} install -c" \
           INSTALL_LIB_DIR="$RPM_BUILD_ROOT%{l_prefix}/lib" \
           INSTALL_LIB_DIR_DBG="$RPM_BUILD_ROOT%{l_prefix}/lib" \
-          INSTALL_LIB_DIR_STLDBG="$RPM_BUILD_ROOT%{l_prefix}/lib" \
-          install-release-static install-dbg-static install-stldbg-static
+          INSTALL_LIB_DIR_STLDBG="$RPM_BUILD_ROOT%{l_prefix}/lib"
     ) || exit $?
     rm -rf stlport/BC50 stlport/config/new_compiler
     %{l_tar} cf - stlport | (cd $RPM_BUILD_ROOT%{l_prefix}/include && %{l_tar} xf -) || exit $?
