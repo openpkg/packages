@@ -1373,7 +1373,9 @@ sub make_dep ($$$$$$$) {
     push(@$list, $target);
 
     foreach (@{$target->{nosource}}) {
-        print "# ATTENTION: unpackaged source $_: $target->{source}->[$_]\n";
+        my($p) = $target->{source}->[$_];
+        $p =~ s/.*\///;
+        print "# ATTENTION: unpackaged source $_: $p\n";
     }
 
     #

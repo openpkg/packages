@@ -584,7 +584,7 @@ EOFEOF
             s/\Q%{name}\E/n($a,'Name')/esg;
             s/\Q%{version}\E/n($a,'Version')/esg;
             s/\Q%{release}\E/n($a,'Release')/esg;
-            s/.*\///;
+            #s/.*\///;
             $_;
         }
         map {
