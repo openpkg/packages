@@ -4,7 +4,7 @@
 ##
 
 %config
-	whoson_enable="yes"
+    whoson_enable="yes"
     whoson_log_prolog="true"
     whoson_log_epilog="true"
     whoson_log_numfiles="10"
@@ -12,30 +12,29 @@
     whoson_log_complevel="9"
 
 %common
-	whoson_pidfile="@l_prefix@/var/whoson/whoson.pid"
+    whoson_pidfile="@l_prefix@/var/whoson/whoson.pid"
 
 %start -p 200 -u @l_susr@
-	opServiceEnabled whoson || exit 0
+    opServiceEnabled whoson || exit 0
 	@l_prefix@/sbin/whosond >$whoson_pidfile
-	exit 0
+    exit 0
 
 %stop -p 200 -u @l_susr@
-	opServiceEnabled whoson || exit 0
+    opServiceEnabled whoson || exit 0
     kill -TERM `cat $whoson_pidfile`
     rm -f $whoson_pidfile
-	exit 0
+    exit 0
 
 %restart -u @l_susr@
-	opServiceEnabled whoson || exit 0
+    opServiceEnabled whoson || exit 0
     kill -TERM `cat $whoson_pidfile`
     sleep 2
     rm -f $whoson_pidfile
-	@l_prefix@/sbin/whosond
+	@l_prefix@/sbin/whosond >$whoson_pidfile
+    exit 0
 
-%daily -u @l_rusr@
+%daily -u @l_susr@
     opServiceEnabled whoson || exit 0
-
-    #   rotate logfile
     shtool rotate -f \
         -n${whoson_log_numfiles} -s${whoson_log_minsize} -d \
         -z${whoson_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
