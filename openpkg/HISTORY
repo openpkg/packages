@@ -2,6 +2,8 @@
 2004
 ====
 
+20040507 synchronize aux.prereq.sh platform checks with official list as of OpenPKG 2.0
+20040507 fix disk space detection in aux.prereq.sh script
 20040506 finally remove <prefix>/bin/{rpm,rpm2cpio} wrappers in preparation to OpenPKG 2.1
 20040505 rc: skip .snap (FreeBSD 5) and .snapshot (NetApp) directories in *.rpmxxx checking
 20040501 use better GCC detection in "rpmtool cflags" (taken over from "gcc" package)
