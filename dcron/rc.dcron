@@ -6,12 +6,12 @@
 %config
     dcron_enable="yes"
 
-%start -p 200 -u root
+%start -p 200 -u @l_susr@
     opServiceEnabled dcron || exit 0
     rm -f @l_prefix@/var/dcron/dcron.pid
     @l_prefix@/sbin/crond
 
-%stop -p 200 -u root
+%stop -p 200 -u @l_susr@
     opServiceEnabled dcron || exit 0
     if [ -f @l_prefix@/var/dcron/dcron.pid ]; then
         kill -TERM `cat @l_prefix@/var/dcron/dcron.pid`

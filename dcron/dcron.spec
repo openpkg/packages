@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030202
+Release:      20030329
 
 #   list of sources
 Source0:      http://apollo.backplane.com/FreeSrc/dcron%{V_major}%{V_minor}.tgz
@@ -86,10 +86,11 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 crontab.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 644 crond.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};' \
+        -e 's;@l_susr@;%{l_susr};g' \
         %{SOURCE rc.dcron} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,root,%{l_mgrp}) %{l_prefix}/bin/crontab'
+        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/crontab'
 
 %files -f files
 
