@@ -23,8 +23,8 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_real 5.05
-%define       V_comp 505
+%define       V_real 5.06
+%define       V_comp 506
 
 #   package information
 Name:         acroread
@@ -36,7 +36,7 @@ Distribution: OpenPKG [EXP]
 Group:        Print
 License:      Commercial
 Version:      %{V_real}
-Release:      20020613
+Release:      20020724
 
 #   list of sources
 Source0:      ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/linux-%{V_comp}.tar.gz
