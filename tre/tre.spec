@@ -32,15 +32,14 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Text
 License:      GPL
-Version:      0.6.2
-Release:      20031127
+Version:      0.6.3
+Release:      20031223
 
 #   package options
 %option       with_agrep  no
 
 #   list of sources
 Source0:      http://laurikari.net/tre/tre-%{version}.tar.bz2
-Patch0:       tre.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,7 +65,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
