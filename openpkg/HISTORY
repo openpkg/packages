@@ -2,6 +2,7 @@
 2003
 ====
 
+20031031 work-off aux.wrap{src,bin}.sh scripts and internal documentation in README
 20031029 switch from uncompressed binary tarball to compressed tarball in tarball encapsulation
 20031029 switch from uuencoded to raw tarballs for source/binary .sh files (30% space reduction)
 20031028 remove problematic INCPATH stuff in RPM configure which picks up external stuff

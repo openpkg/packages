@@ -1,6 +1,6 @@
 #!/bin/sh
 ##
-##  Shell-based package for OpenPKG BINARY bootstrap installation
+##  OpenPKG Binary Bootstrap Package (self-extracting shell script)
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>
@@ -24,56 +24,21 @@
 ##  SUCH DAMAGE.
 ##
 
-#   defaults
-me="$0"
-help=0
-verbose=0
-prefix='@l_prefix@'
-susr='@SUSR@'
-sgrp='@SGRP@'
-musr='@MUSR@'
-mgrp='@MGRP@'
-rusr='@RUSR@'
-rgrp='@RGRP@'
-nusr='@NUSR@'
-ngrp='@NGRP@'
-suid='@SUID@'
-sgid='@SGID@'
-muid='@MUID@'
-mgid='@MGID@'
-ruid='@RUID@'
-rgid='@RGID@'
-nuid='@NUID@'
-ngid='@NGID@'
+#   configuration
+l_me="$0"
+o_help=no
+o_version=no
+l_prefix='@l_prefix@'
+l_musr='@MUSR@'
+l_mgrp='@MGRP@'
+l_platform="@l_platform@"
+l_release="@l_release@"
+l_version="@l_version@"
 
 #   establish standard environment
 LC_CTYPE=C
 export LC_CTYPE
 umask 022
-
-#   make sure all essential unpacking tools are available
-for tool in sed mkdir dd tar chown chgrp; do
-    found=0
-    case $tool in
-        /* )
-            if [ -f $tool ]; then
-                found=1
-            fi
-            ;;
-        * )
-            for p in `IFS=:; echo $PATH`; do
-                if [ -f "$p/$tool" ]; then
-                    found=1
-                    break
-                fi
-            done
-            ;;
-    esac
-    if [ $found -eq 0 ]; then
-        echo "$me: unable to find tool \"$tool\"" 1>&2
-        exit 1
-    fi
-done
 
 #   parse command line options
 for opt
@@ -83,39 +48,81 @@ do
            *) arg='' ;;
     esac
     case $opt in
-        -h | --help    ) help=1      ;;
-        -v | --verbose ) verbose=1   ;;
-        --prefix=*     ) prefix=$arg ;;
-        *              ) help=1      ;;
+        -h | --help    ) o_help=yes     ;;
+        -v | --version ) o_version=yes  ;;
+        --prefix=*     ) l_prefix=$arg  ;;
+        *              ) o_help=yes     ;;
     esac
 done
-if [ ".$prefix" = . ]; then
-    help=1
+if [ ".$o_version" = .no -a ".$l_prefix" = . ]; then
+    o_help=yes
 fi
-if [ ".$help" = .1 ]; then
-    echo "Usage: sh $me [-h|--help] [-v|--verbose] [--prefix=<prefix>]" 2>&1
+if [ ".$o_help" = .yes ]; then
+    echo "Usage: sh $l_me [--prefix=<prefix>]" 2>&1
+    echo "       [-h|--help] [-v|--version]" 2>&1
     exit 1
 fi
+
+#   display version and copyright header
+echo "OpenPKG ${l_release} Binary Bootstrap Package, version ${l_version}"
+echo "Built for prefix ${l_prefix} on target platform ${l_platform}"
+if [ ".$o_version" = .yes ]; then
+    exit 0
+fi
+
+#   make sure all essential installation tools are available
+for tool in sed mkdir dd tar chown chgrp; do
+    found=no
+    case $tool in
+        /* )
+            if [ -f $tool ]; then
+                found=yes
+            fi
+            ;;
+        * )
+            for p in `IFS=:; echo $PATH`; do
+                if [ -f "$p/$tool" ]; then
+                    found=yes
+                    break
+                fi
+            done
+            ;;
+    esac
+    if [ ".$found" = .no ]; then
+        echo "$l_me:ERROR: unable to find installation tool \"$tool\"" 1>&2
+        exit 1
+    fi
+done
 
 #   determine current username
 cusr=`(id -un) 2>/dev/null ||\
       (id | sed -e 's;^[^(]*(\([^)]*\)).*;\1;') 2>/dev/null ||\
       (whoami) 2>/dev/null ||\
       (who am i | cut "-d " -f1) 2>/dev/null ||\
-      echo $LOGNAME`
+      echo ${LOGNAME-"NN"}`
 
-#   the reason of the following magic you certainly don't want to understand ;)
-echo "++ hooking into system environment"
-set -- 1
+#   running the embedded %pre script for hooking into the system environment
+echo "++ hooking OpenPKG instance into system environment"
+susr='@SUSR@'; sgrp='@SGRP@'
+musr='@MUSR@'; mgrp='@MGRP@'
+rusr='@RUSR@'; rgrp='@RGRP@'
+nusr='@NUSR@'; ngrp='@NGRP@'
+suid='@SUID@'; sgid='@SGID@'
+muid='@MUID@'; mgid='@MGID@'
+ruid='@RUID@'; rgid='@RGID@'
+nuid='@NUID@'; ngid='@NGID@'
+set -- 1 # emulate RPM's $1 when executing scripts
+#   ---- BEGIN EMBEDDED %pre SCRIPT ----
 @PRE@
+#   ---- END EMBEDDED %pre SCRIPT ----
 
 #   make sure prefix/root directory exists
 #   and has correct permissions and owner/group
-if [ ! -d $prefix ]; then
+if [ ! -d $l_prefix ]; then
     #   create prefix/root directory from scratch
-    echo "++ creating OpenPKG instance root $prefix"
+    echo "++ creating OpenPKG instance root directory \"$l_prefix\""
     d=''
-    for c in `IFS=/; echo $prefix`; do
+    for c in `IFS=/; echo $l_prefix`; do
         d="$d/$c"
         if [ ! -d $d ]; then
             mkdir $d || exit 1
@@ -128,35 +135,76 @@ if [ ! -d $prefix ]; then
     done
 else
     #   adjust already existing prefix/root directory
-    echo "++ fixating OpenPKG instance root $prefix"
-    chmod 755 $prefix || exit 1
-    if [ ".$cusr" = .root ]; then
-        chown $musr $prefix >/dev/null 2>&1 || true
-        chgrp $mgrp $prefix >/dev/null 2>&1 || true
-    fi
+    echo "++ fixating OpenPKG instance root directory \"$l_prefix\""
+    ( cd $l_prefix || exit 1
+      chmod 755 . || exit 1
+      if [ ".$cusr" = .root ]; then
+          chown $musr . >/dev/null 2>&1 || true
+          chgrp $mgrp . >/dev/null 2>&1 || true
+      fi
+    ) || exit 1
 fi
 
 #   extract and install binary distribution files
-echo "++ extracting binary distribution"
-dd if=$me bs=8192 skip=8 2>/dev/null |\
-    (cd $prefix; tar x${v}f - 2>/dev/null)
-echo "++ installing binary distribution"
-( cd $prefix || exit 1
-  ./openpkg.bzip2 -d -c openpkg.tar.bz2 | ./openpkg.tar x${v}f - 2>/dev/null
+echo "++ extracting OpenPKG binary distribution"
+dd if=$l_me bs=8192 skip=8 2>/dev/null |\
+    (cd $l_prefix; tar xf - 2>/dev/null)
+echo "++ installing OpenPKG binary distribution"
+( cd $l_prefix || exit 1
+  ./openpkg.bzip2 -d -c openpkg.tar.bz2 | ./openpkg.tar xf - 2>/dev/null
   rm -f openpkg.tar openpkg.bzip2 openpkg.tar.bz2 >/dev/null 2>&1 || true
 ) || exit 1
 
 #   fixate installation files
-echo "++ fixating OpenPKG installation files"
+echo "++ fixating OpenPKG instance filesystem hierarchy"
 ( echo 'fixate () {'
   echo '    chmod "$1" "$4"'
   echo '    chown "$2" "$4"'
   echo '    chgrp "$3" "$4"'
   echo '}'
-  $prefix/bin/rpm -qa \
+  $l_prefix/bin/rpm -qa \
       --qf '[fixate %7.7{FILEMODES:octal} %{FILEUSERNAME:shescape} %{FILEGROUPNAME:shescape} ::%{FILENAMES:shescape}\n]' |\
-      grep -v '(none)' | sed 's/^fixate .../fixate /' | sed -e "s; ::\\(.\\)@l_prefix@; \\1$prefix;"
+      grep -v '(none)' | sed 's/^fixate .../fixate /' | sed -e "s; ::\\(.\\)@l_prefix@; \\1$l_prefix;"
 ) | sh 2>/dev/null || true
+
+#   display final information
+( echo "Congratulations!"
+  echo ""
+  echo "You have successfully installed an OpenPKG ${l_release} instance"
+  echo "under prefix ${l_prefix} on target platform ${l_platform}."
+  echo ""
+  echo "Details about this installed OpenPKG instance you can easily"
+  echo "determine by running the following typical RPM query commands:"
+  echo ""
+  echo "    \$ ${l_prefix}/bin/rpm -qa"
+  echo "    \$ ${l_prefix}/bin/rpm -qi  openpkg"
+  echo "    \$ ${l_prefix}/bin/rpm -qlv openpkg"
+  echo ""
+  echo "The integrity of the whole OpenPKG instance you can check at any"
+  echo "time by running the RPM verify command:"
+  echo ""
+  echo "    \$ ${l_prefix}/bin/rpm -Va"
+  echo ""
+  echo "For installing software packages into this OpenPKG instance, just run"
+  echo "the following two RPM build commands for each package:"
+  echo ""
+  echo "    \$ ${l_prefix}/bin/rpm --rebuild /path/to/foo-*.src.rpm"
+  echo "    \$ ${l_prefix}/bin/rpm -Uvh ${l_prefix}/RPM/PKG/foo-*.rpm"
+  echo ""
+  echo "If you later want to remove a software package, just run:"
+  echo ""
+  echo "    \$ ${l_prefix}/bin/rpm -e foo"
+  echo ""
+  echo "For removing the whole OpenPKG instance under prefix ${l_prefix},"
+  echo "just remove every package. Once you finally removed the package"
+  echo "\"openpkg\", the whole OpenPKG instance will be unlinked from the"
+  echo "system and removed, too."
+  echo ""
+  echo "Thank you for flying OpenPKG..."
+  echo "                                        Ralf S. Engelschall"
+  echo "                                        The OpenPKG Project"
+  echo "                                        openpkg@openpkg.org"
+) | $l_prefix/lib/openpkg/rpmtool msg -b -t info
 
 #   die explicitly just before the shell would discover
 #   that we carry mega-bytes of data with us... ;-)

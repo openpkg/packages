@@ -1,6 +1,6 @@
 #!/bin/sh
 ##
-##  Shell-based package for OpenPKG SOURCE bootstrap procedure
+##  OpenPKG Source Bootstrap Package (self-extracting shell script)
 ##  Copyright (c) 2000-2003 The OpenPKG Project <http://www.openpkg.org/>
 ##  Copyright (c) 2000-2003 Ralf S. Engelschall <rse@engelschall.com>
 ##  Copyright (c) 2000-2003 Cable & Wireless <http://www.cw.com/>
@@ -24,43 +24,21 @@
 ##  SUCH DAMAGE.
 ##
 
-#   program parameters
-me="$0"
-dir='@DIR@'
+#   configuration
+l_me="$0"
+o_help=no
+o_version=no
+l_prefix=''
+l_dir='@l_dir@'
+l_release="@l_release@"
+l_version="@l_version@"
 
 #   establish standard environment
 LC_CTYPE=C
 export LC_CTYPE
 umask 022
 
-#   make sure all essential unpacking tools are available
-#   (the build tools are checked later from within openpkg.spec)
-for tool in /bin/sh mkdir cat tar rm chown chgrp sed dd; do
-    found=0
-    case $tool in
-        /* )
-            if [ -f $tool ]; then
-                found=1
-            fi
-            ;;
-        * )
-            for p in `IFS=:; echo $PATH`; do
-                if [ -f "$p/$tool" ]; then
-                    found=1
-                    break
-                fi
-            done
-            ;;
-    esac
-    if [ $found -eq 0 ]; then
-        echo "$me: unable to find bootstrap tool \"$tool\"" 1>&2
-        exit 1
-    fi
-done
-
 #   pre-parse command line options
-help=0
-prefix=''
 for opt
 do
     case $opt in
@@ -68,21 +46,54 @@ do
            *) arg='' ;;
     esac
     case $opt in
-        -h | --help          ) help=1      ;;
-        --prefix=*           ) prefix=$arg ;;
+        -h | --help     ) o_help=yes    ;;
+        -v | --version  ) o_version=yes ;;
+        --prefix=*      ) l_prefix=$arg ;;
     esac
 done
-if [ ".$prefix" = . ]; then
-    help=1
+if [ ".$o_version" = .no -a ".$l_prefix" = . ]; then
+    o_help=yes
 fi
-if [ ".$help" = .1 ]; then
-    echo "Usage: sh $me" 2>&1
-    echo "       --prefix=<prefix> [--user=<usr>] [--group=<grp>]" 2>&1
+if [ ".$o_help" = .yes ]; then
+    echo "Usage: sh $l_me --prefix=<prefix>" 2>&1
+    echo "       [--user=<usr>] [--group=<grp>]" 2>&1
     echo "       [--{s,m,r,n}usr=<usr>] [--{s,m,r,n}grp=<grp>]" 2>&1
     echo "       [--{s,m,r,n}uid=<uid>] [--{s,m,r,n}gid=<gid>]" 2>&1
-    echo "       [-h|--help] [-v|--verbose]" 2>&1
+    echo "       [-h|--help] [-v|--version]" 2>&1
     exit 1
 fi
+
+#   display version and copyright header
+echo "OpenPKG ${l_release} Source Bootstrap Package, version ${l_version}"
+if [ ".$o_version" = .yes ]; then
+    exit 0
+fi
+echo "Building for prefix ${l_prefix} on current platform"
+
+#   make sure all essential unpacking tools are available
+#   (the build tools are checked later from within openpkg.spec)
+for tool in /bin/sh mkdir cat tar rm chown chgrp sed dd; do
+    found=no
+    case $tool in
+        /* )
+            if [ -f $tool ]; then
+                found=yes
+            fi
+            ;;
+        * )
+            for p in `IFS=:; echo $PATH`; do
+                if [ -f "$p/$tool" ]; then
+                    found=yes
+                    break
+                fi
+            done
+            ;;
+    esac
+    if [ ".$found" = .no ]; then
+        echo "$l_me:ERROR: unable to find bootstrap tool \"$tool\"" 1>&2
+        exit 1
+    fi
+done
 
 #   determine current user/group
 cusr=`(id -un) 2>/dev/null ||\
@@ -100,34 +111,30 @@ if [ ".$cgrp" = . ]; then
     cgrp="$cusr"
 fi
 
-#   extract the tarball
-echo "$me: extracting to $dir..."
-rm -rf $dir >/dev/null 2>&1
-mkdir $dir || exit 1
-dd if=$me bs=8192 skip=8 2>/dev/null | (cd $dir; tar x${v}f - 2>/dev/null)
+#   extract the source distribution files
+echo "++ extracting OpenPKG source distribution"
+rm -rf $l_dir >/dev/null 2>&1
+mkdir $l_dir || exit 1
+dd if=$l_me bs=8192 skip=8 2>/dev/null | (cd $l_dir; tar xf - 2>/dev/null)
 if [ ".$cusr" = .root ]; then
-    ( cd $dir || exit 1
+    ( cd $l_dir || exit 1
       chown -R -h $cusr . >/dev/null 2>&1 || true
       chgrp -R -h $cgrp . >/dev/null 2>&1 || true
     ) || exit 1
 fi
-if [ ! -f $dir/openpkg.boot ]; then
-    echo "$me: failed to unpack into directory \"$dir\"" 1>&2
+if [ ! -f $l_dir/openpkg.boot ]; then
+    echo "$l_me:ERROR: failed to unpack into directory \"$l_dir\"" 1>&2
     exit 1
 fi
-echo "$me: extraction done."
 
 #   perform bootstrap procedure
-echo "$me: building for $prefix..."
-cd $dir || exit 1
-/bin/sh ./openpkg.boot "$@" || exit 1
-echo "$me: building done."
+echo "++ building OpenPKG binary distribution"
+( cd $l_dir || exit 1
+  ./openpkg.boot ${1+"$@"} || exit 1
+) || exit 1
 
 #   cleanup
-echo "$me: cleaning up..."
-cd ..
-rm -rf $dir >/dev/null 2>&1
-echo "$me: cleaned up."
+rm -rf $l_dir >/dev/null 2>&1
 
 #   die explicitly just before the shell would discover
 #   that we carry mega-bytes of data with us...

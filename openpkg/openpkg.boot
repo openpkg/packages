@@ -174,8 +174,23 @@ if [ ".$bs" = .1 ]; then
     ) >$tmpdir/.sh
     sh $tmpdir/.sh
     rm -f $tmpdir/.sh
+    l_version="$release"
+    case "${l_version}" in
+        [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9] )
+            l_release="CURRENT"
+            ;;
+        * ) 
+            l_release=`echo "${l_version}" |\
+                sed -e 's;^;#;' \
+                    -e 's;^#\([0-9][0-9]*\.[0-9][0-9]*\)\.0$;\1-RELEASE;' \
+                    -e 's;^#\([0-9][0-9]*\.[0-9][0-9]*\)\.[0-9][0-9]*$;\1-SOLID;' \
+                    -e 's;^#.*;UNKNOWN;'`
+            ;;
+    esac
     sed <$srcdir/aux.wrapsrc.sh >$tmpdir/openpkg.boot.tmp \
-        -e "s;@DIR@;$name-$version-$release.src;"
+        -e "s;@l_dir@;$name-$version-$release.src;" \
+        -e "s;@l_release@;$l_release;" \
+        -e "s;@l_version@;$l_version;"
     echo . | awk '{
         for (i = 0; i < 8192; i++) {
             printf("        ");
@@ -444,6 +459,7 @@ sed <`SOURCE rpmmacros` >$tmpdir/rpm.3 \
     -e "s;@LOC@;$loc;" \
     -e "s;^\\(%l_root_install *\\)@l_prefix@;\\1 $prefix;" \
     -e "s;^\\(%l_root_rpm *\\)@l_prefix@;\\1 $RPM_BUILD_ROOT$prefix;" \
+    -e "s;@l_prefix@;$RPM_BUILD_ROOT$prefix;" \
     -e "s;^\\(%_specdir *\\).*;\\1 `pwd`;" \
     -e "s;^\\(%_sourcedir *\\).*;\\1 $distdir;" \
     -e "s;^\\(%_builddir *\\).*;\\1 $tmpdir;" \
@@ -507,7 +523,7 @@ $tmpdir/rpm --install --justdb --force --noscripts --notriggers --ignoresize \
 ##  permanent location.
 
 v="$version-$release"
-t="`$tmpdir/rpm --eval '%{_target}'`-$loc"
+t="`$tmpdir/rpm --eval '%{l_platform -p}'`-$loc"
 
 #   find a reasonable destination directory for packages
 if [ -d ../PKG/BIN ]; then
@@ -559,6 +575,20 @@ cp -p $RPM_BUILD_ROOT$prefix/lib/openpkg/tar \
     $RPM_BUILD_ROOT$prefix/openpkg.tar
 cp -p $RPM_BUILD_ROOT$prefix/lib/openpkg/bzip2 \
     $RPM_BUILD_ROOT$prefix/openpkg.bzip2
+l_platform=`$tmpdir/rpm --eval '%{l_platform -p}'`
+l_version=`$tmpdir/rpm -q --qf '%{version}' openpkg`
+case "${l_version}" in
+    [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9] )
+        l_release="CURRENT"
+        ;;
+    * ) 
+        l_release=`echo "${l_version}" |\
+            sed -e 's;^;#;' \
+                -e 's;^#\([0-9][0-9]*\.[0-9][0-9]*\)\.0$;\1-RELEASE;' \
+                -e 's;^#\([0-9][0-9]*\.[0-9][0-9]*\)\.[0-9][0-9]*$;\1-SOLID;' \
+                -e 's;^#.*;UNKNOWN;'`
+        ;;
+esac
 cat $spec |\
     sed -e "/^%pre$/,/^%/ p" -e 'd' |\
     sed -e '/^%/d' -e 's/^ 	//' |\
@@ -578,6 +608,9 @@ sed <`SOURCE aux.wrapbin.sh` \
     -e "s;@RUID@;$ruid;" -e "s;@RGID@;$rgid;" \
     -e "s;@NUID@;$nuid;" -e "s;@NGID@;$ngid;" \
     -e "s;@l_prefix@;$prefix;" \
+    -e "s;@l_platform@;$l_platform;" \
+    -e "s;@l_release@;$l_release;" \
+    -e "s;@l_version@;$l_version;" \
     -e "/^@PRE@/r $tmpdir/rpm.pre" |\
     sed -e '/^@PRE@/d' >$tmpdir/openpkg.boot.tmp
 echo . | awk '{
@@ -596,13 +629,47 @@ rm -f $tmpdir/openpkg.boot.tmp
 
 #   cleanup
 echo "++ cleaning up"
+cp `SOURCE rpmtool` $tmpdir/rpmtool
 rm -rf $RPM_BUILD_ROOT
 rm -rf $tmpdir/$name-$version
 rm -f $tmpdir/rpm $tmpdir/rpm.[123] $tmpdir/.popt $tmpdir/rpm.pre
 rm -f $prolog
 
 #   final hint about results
-set +x
-echo "++ resulting files (placed into $dstdir):"
+echo "++ resulting OpenPKG bootstrap package files:"
 (cd $dstdir; ls -l openpkg-$v.$t.sh openpkg-$v.$t.rpm openpkg-$v.src.rpm)
+set +x
+( echo "You have successfully built the OpenPKG bootstrap packages from scratch"
+  echo "for prefix $prefix on target platform $l_platform. The input"
+  echo "was the OpenPKG Source Bootstrap Package in file:"
+  echo ""
+  echo "    openpkg-$v.src.sh"
+  echo ""
+  echo "The results are the following three files:"
+  echo ""
+  echo "    openpkg-$v.src.rpm"
+  echo "    openpkg-$v.$t.rpm"
+  echo "    openpkg-$v.$t.sh"
+  echo ""
+  echo "The first result file is the OpenPKG Source Package, containing just"
+  echo "the same contents than the OpenPKG Source Bootstrap Package, but now in"
+  echo "RPM format. Optionally use this after the installation of the OpenPKG"
+  echo "Binary Bootstrap Package if you want to rebuild from source again (but"
+  echo "then with RPM available)."
+  echo ""
+  echo "The second result file is the OpenPKG Binary Package, containing the"
+  echo "installation files in RPM format for the OpenPKG instance $prefix."
+  echo "Optionally use this after the installation of the OpenPKG Binary"
+  echo "Bootstrap Package if you want (usually for fixing something) to"
+  echo "reinstall (but then with RPM available)."
+  echo ""
+  echo "The third result file is the OpenPKG Binary Bootstrap Package,"
+  echo "containing the installation files as a self-extracting shell script for"
+  echo "the OpenPKG instance $prefix. Use this in YOUR NEXT STEP to initially"
+  echo "create the OpenPKG instance from scratch. Hence, proceed now by running"
+  echo "the following command:"
+  echo ""
+  echo "    \$ sh openpkg-$v.$t.sh"
+) | sh $tmpdir/rpmtool msg -b -t info
+rm -f $tmpdir/rpmtool
 
