@@ -33,7 +33,7 @@
     echo "openldap_usable=\"$openldap_usable\""
     echo "openldap_active=\"$openldap_active\""
 
-%start -u @l_susr@
+%start -p 300 -u @l_susr@
     rcService openldap enable yes || exit 0
     rcService openldap active yes && exit 0
     flags="$openldap_flags"
@@ -46,7 +46,7 @@
         @l_prefix@/libexec/openldap/slurpd
     fi
 
-%stop -u @l_susr@
+%stop -p 300 -u @l_susr@
     rcService openldap enable yes || exit 0
     rcService openldap active no  && exit 0
     openldap_slapd_signal INT

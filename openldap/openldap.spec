@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      2.1.23
-Release:      20031115
+Release:      20031122
 
 #   package options
 %option       with_fsl  yes
@@ -49,7 +49,7 @@ Patch0:       openldap.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20030718, make, gcc, libtool
 PreReq:       OpenPKG, openpkg >= 20030718
 BuildPreReq:  readline, openssl, db >= 4.1.24
 PreReq:       readline, openssl, db >= 4.1.24
