@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Web
 License:      GPL
 Version:      3.2.0b3
-Release:      20020206
+Release:      20020821
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, flex, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20020206, make, flex, zlib, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
@@ -61,9 +61,10 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    PATH="%{l_prefix}/bin:$PATH"; export PATH
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-config-dir=%{l_prefix}/etc/htdig \
