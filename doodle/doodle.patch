@@ -26,14 +26,15 @@ Index: src/doodle/tree.c
  #include <unistd.h>
  #include <fcntl.h>
 Index: src/doodle/Makefile.in
---- src/doodle/Makefile.in.orig	2004-08-13 17:32:05 +0200
-+++ src/doodle/Makefile.in	2004-08-14 11:38:56 +0200
-@@ -201,7 +201,7 @@
- check_PROGRAMS = testio$(EXEEXT) testtree$(EXEEXT)
+--- src/doodle/Makefile.in.orig	2004-09-09 19:19:46 +0200
++++ src/doodle/Makefile.in	2004-09-09 19:19:52 +0200
+@@ -63,8 +63,7 @@
+ libdoodle_la_OBJECTS = $(am_libdoodle_la_OBJECTS)
+ binPROGRAMS_INSTALL = $(INSTALL_PROGRAM)
  PROGRAMS = $(bin_PROGRAMS)
- 
--am_doodle_OBJECTS = doodle.$(OBJEXT) getopt1.$(OBJEXT) getopt.$(OBJEXT)
-+am_doodle_OBJECTS = doodle.$(OBJEXT) 
+-am_doodle_OBJECTS = doodle.$(OBJEXT) getopt1.$(OBJEXT) \
+-	getopt.$(OBJEXT)
++am_doodle_OBJECTS = doodle.$(OBJEXT)
  doodle_OBJECTS = $(am_doodle_OBJECTS)
  doodle_DEPENDENCIES = $(top_builddir)/src/doodle/libdoodle.la
- am_testio_OBJECTS = testio.$(OBJEXT)
+ am_proftree_OBJECTS = proftree.$(OBJEXT)

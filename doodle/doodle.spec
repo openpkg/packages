@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.3.0
-Release:      20040814
+Version:      0.4.0
+Release:      20040909
 
 #   list of sources
 Source0:      http://www.ovmj.org/doodle/download/doodle-%{version}.tar.gz
@@ -74,7 +74,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lgetopt" \
+    LIBS="-lgetopt -liconv" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-extractor=%{l_prefix} \
