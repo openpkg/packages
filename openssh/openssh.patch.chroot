@@ -1,7 +1,66 @@
+Index: scp.c
+--- scp.c.orig	2005-01-24 11:57:40 +0100
++++ scp.c	2005-03-12 07:46:54 +0100
+@@ -102,6 +102,11 @@
+ /* This is the program to execute for the secured connection. ("ssh" or -S) */
+ char *ssh_program = _PATH_SSH_PROGRAM;
+ 
++/* The directory to perform a chroot(2) to before operation (intended for server-side only) */
++#ifdef USE_CHROOT
++char *chrootdir  = NULL;
++#endif
++
+ /* This is used to store the pid of ssh_program */
+ pid_t do_cmd_pid = -1;
+ 
+@@ -229,7 +234,11 @@
+ 	addargs(&args, "-oClearAllForwardings yes");
+ 
+ 	fflag = tflag = 0;
++#ifdef USE_CHROOT
++	while ((ch = getopt(argc, argv, "dfl:prtvBCc:i:P:q1246S:o:F:R:")) != -1)
++#else
+ 	while ((ch = getopt(argc, argv, "dfl:prtvBCc:i:P:q1246S:o:F:")) != -1)
++#endif
+ 		switch (ch) {
+ 		/* User-visible flags. */
+ 		case '1':
+@@ -290,6 +299,11 @@
+ 			setmode(0, O_BINARY);
+ #endif
+ 			break;
++#ifdef USE_CHROOT
++		case 'R':
++			chrootdir = xstrdup(optarg);
++			break;
++#endif
+ 		default:
+ 			usage();
+ 		}
+@@ -305,6 +319,19 @@
+ 	remin = STDIN_FILENO;
+ 	remout = STDOUT_FILENO;
+ 
++#ifdef USE_CHROOT
++	if (chrootdir != NULL) {
++		if (geteuid() != 0)
++			fatal("chroot(2) not possible: euid %ld != 0", (long)geteuid());
++		if (chroot(chrootdir) == -1)
++			fatal("couldn't chroot(2) to directory \"%s\": %s", chrootdir, strerror(errno));
++		if (setuid(getuid()) == -1)
++			fatal("couldn't drop privileges with setuid(2): %s", strerror(errno));
++		if (chdir("/") == -1)
++			fatal("couldn't change to root directory: %s", strerror(errno));
++	}
++#endif
++
+ 	if (fflag) {
+ 		/* Follow "protocol", send data. */
+ 		(void) response();
 Index: session.c
---- session.c.orig	2004-02-23 14:01:27.000000000 +0100
-+++ session.c	2004-02-24 20:25:23.000000000 +0100
-@@ -1270,6 +1270,26 @@
+--- session.c.orig	2005-03-06 12:38:52 +0100
++++ session.c	2005-03-12 07:47:33 +0100
+@@ -1308,6 +1308,26 @@
  			exit(1);
  		}
  		endgrent();
@@ -25,13 +84,13 @@ Index: session.c
 +			}
 +		}
 +# endif /* USE_CHROOT */
- # ifdef USE_PAM
- 		/*
- 		 * PAM credentials may take the form of supplementary groups.
+ #ifdef GSSAPI
+ 		if (options.gss_authentication) {
+ 			temporarily_use_uid(pw);
 Index: sftp-server.c
---- sftp-server.c.orig	2004-02-23 23:19:15.000000000 +0100
-+++ sftp-server.c	2004-02-24 20:25:23.000000000 +0100
-@@ -1029,6 +1029,38 @@
+--- sftp-server.c.orig	2004-07-17 06:07:42 +0200
++++ sftp-server.c	2005-03-12 07:46:54 +0100
+@@ -1045,6 +1045,38 @@
  	log_init("sftp-server", SYSLOG_LEVEL_DEBUG1, SYSLOG_FACILITY_AUTH, 0);
  #endif
  
@@ -70,62 +129,3 @@ Index: sftp-server.c
  	in = dup(STDIN_FILENO);
  	out = dup(STDOUT_FILENO);
  
-Index: scp.c
---- scp.c.orig	2004-08-13 13:19:38 +0200
-+++ scp.c	2005-02-12 22:14:23 +0100
-@@ -102,6 +102,11 @@
- /* This is the program to execute for the secured connection. ("ssh" or -S) */
- char *ssh_program = _PATH_SSH_PROGRAM;
- 
-+/* The directory to perform a chroot(2) to before operation (intended for server-side only) */
-+#ifdef USE_CHROOT
-+char *chrootdir  = NULL;
-+#endif
-+
- /* This is used to store the pid of ssh_program */
- pid_t do_cmd_pid = -1;
- 
-@@ -227,7 +232,11 @@
- 	addargs(&args, "-oClearAllForwardings yes");
- 
- 	fflag = tflag = 0;
-+#ifdef USE_CHROOT
-+	while ((ch = getopt(argc, argv, "dfl:prtvBCc:i:P:q1246S:o:F:R:")) != -1)
-+#else
- 	while ((ch = getopt(argc, argv, "dfl:prtvBCc:i:P:q1246S:o:F:")) != -1)
-+#endif
- 		switch (ch) {
- 		/* User-visible flags. */
- 		case '1':
-@@ -288,6 +297,11 @@
- 			setmode(0, O_BINARY);
- #endif
- 			break;
-+#ifdef USE_CHROOT
-+		case 'R':
-+			chrootdir = xstrdup(optarg);
-+			break;
-+#endif
- 		default:
- 			usage();
- 		}
-@@ -303,6 +317,19 @@
- 	remin = STDIN_FILENO;
- 	remout = STDOUT_FILENO;
- 
-+#ifdef USE_CHROOT
-+	if (chrootdir != NULL) {
-+		if (geteuid() != 0)
-+			fatal("chroot(2) not possible: euid %ld != 0", (long)geteuid());
-+		if (chroot(chrootdir) == -1)
-+			fatal("couldn't chroot(2) to directory \"%s\": %s", chrootdir, strerror(errno));
-+		if (setuid(getuid()) == -1)
-+			fatal("couldn't drop privileges with setuid(2): %s", strerror(errno));
-+		if (chdir("/") == -1)
-+			fatal("couldn't change to root directory: %s", strerror(errno));
-+	}
-+#endif
-+
- 	if (fflag) {
- 		/* Follow "protocol", send data. */
- 		(void) response();

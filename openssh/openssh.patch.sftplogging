@@ -1,7 +1,7 @@
 Index: servconf.c
---- servconf.c.orig	2004-08-13 13:30:24 +0200
-+++ servconf.c	2004-08-17 19:57:16 +0200
-@@ -103,6 +103,15 @@
+--- servconf.c.orig	2005-03-01 11:24:33 +0100
++++ servconf.c	2005-03-12 07:50:20 +0100
+@@ -102,6 +102,15 @@
  	options->authorized_keys_file2 = NULL;
  	options->num_accept_env = 0;
  
@@ -17,7 +17,7 @@ Index: servconf.c
  	/* Needs to be accessable in many places */
  	use_privsep = -1;
  }
-@@ -231,6 +240,24 @@
+@@ -230,6 +239,24 @@
  	if (options->authorized_keys_file == NULL)
  		options->authorized_keys_file = _PATH_SSH_USER_PERMITTED_KEYS;
  
@@ -65,16 +65,16 @@ Index: servconf.c
  #ifdef USE_PAM
  	{ "usepam", sUsePAM },
  #else
-@@ -437,6 +473,8 @@
- 	char *cp, **charptr, *arg, *p;
+@@ -441,6 +477,8 @@
  	int *intptr, value, i, n;
  	ServerOpCodes opcode;
-+	unsigned int umaskvalue = 0;
-+	char *umaskptr;
+ 	u_short port;
++ 	unsigned int umaskvalue = 0;
++ 	char *umaskptr;
  
  	cp = line;
  	arg = strdelim(&cp);
-@@ -881,6 +919,58 @@
+@@ -902,6 +940,58 @@
  	case sBanner:
  		charptr = &options->banner;
  		goto parse_filename;
@@ -134,8 +134,8 @@ Index: servconf.c
  	 * These options can contain %X options expanded at
  	 * connect time, so that you can specify paths like:
 Index: servconf.h
---- servconf.h.orig	2004-06-25 05:33:20 +0200
-+++ servconf.h	2004-08-17 19:55:16 +0200
+--- servconf.h.orig	2005-01-20 00:57:56 +0100
++++ servconf.h	2005-03-12 07:49:44 +0100
 @@ -35,6 +35,19 @@
  #define	PERMIT_NO_PASSWD	2
  #define	PERMIT_YES		3
@@ -156,7 +156,7 @@ Index: servconf.h
  #define DEFAULT_AUTH_FAIL_MAX	6	/* Default for MaxAuthTries */
  
  typedef struct {
-@@ -133,6 +146,13 @@
+@@ -134,6 +147,13 @@
  	char   *authorized_keys_file;	/* File containing public keys */
  	char   *authorized_keys_file2;
  	int	use_pam;		/* Enable auth via PAM */
@@ -171,8 +171,8 @@ Index: servconf.h
  
  void	 initialize_server_options(ServerOptions *);
 Index: session.c
---- session.c.orig	2004-08-12 14:40:25 +0200
-+++ session.c	2004-08-17 19:54:21 +0200
+--- session.c.orig	2005-03-06 12:38:52 +0100
++++ session.c	2005-03-12 07:49:44 +0100
 @@ -112,6 +112,15 @@
  
  static int is_child = 0;
@@ -189,7 +189,7 @@ Index: session.c
  /* Name and directory of socket for authentication agent forwarding. */
  static char *auth_sock_name = NULL;
  static char *auth_sock_dir = NULL;
-@@ -974,6 +983,7 @@
+@@ -982,6 +991,7 @@
  	env = xmalloc(envsize * sizeof(char *));
  	env[0] = NULL;
  
@@ -197,7 +197,7 @@ Index: session.c
  #ifdef HAVE_CYGWIN
  	/*
  	 * The Windows environment contains some setting which are
-@@ -1118,6 +1128,67 @@
+@@ -1142,6 +1152,67 @@
  		child_set_env(&env, &envsize, SSH_AUTHSOCKET_ENV_NAME,
  		    auth_sock_name);
  
@@ -267,7 +267,7 @@ Index: session.c
  		snprintf(buf, sizeof buf, "%.200s/.ssh/environment",
 Index: sftp-server.8
 --- sftp-server.8.orig	2003-10-15 07:50:43 +0200
-+++ sftp-server.8	2004-08-17 19:54:21 +0200
++++ sftp-server.8	2005-03-12 07:49:44 +0100
 @@ -41,6 +41,20 @@
  .Cm Subsystem
  option.
@@ -291,7 +291,7 @@ Index: sftp-server.8
  .Sh SEE ALSO
 Index: sftp-server.c
 --- sftp-server.c.orig	2004-07-17 06:07:42 +0200
-+++ sftp-server.c	2004-08-17 19:56:22 +0200
++++ sftp-server.c	2005-03-12 07:49:44 +0100
 @@ -31,6 +31,13 @@
  #define get_string(lenp)		buffer_get_string(&iqueue, lenp);
  #define TRACE				debug
@@ -634,9 +634,9 @@ Index: sftp-server.c
  			} else if (len < 0) {
  				error("read error");
 Index: sshd_config.5
---- sshd_config.5.orig	2004-06-30 14:39:34 +0200
-+++ sshd_config.5	2004-08-17 19:54:21 +0200
-@@ -407,6 +407,10 @@
+--- sshd_config.5.orig	2005-03-01 11:24:34 +0100
++++ sshd_config.5	2005-03-12 07:49:44 +0100
+@@ -421,6 +421,10 @@
  DEBUG and DEBUG1 are equivalent.
  DEBUG2 and DEBUG3 each specify higher levels of debugging output.
  Logging with a DEBUG level violates the privacy of users and is not recommended.
@@ -647,7 +647,7 @@ Index: sshd_config.5
  .It Cm MACs
  Specifies the available MAC (message authentication code) algorithms.
  The MAC algorithm is used in protocol version 2
-@@ -567,6 +571,37 @@
+@@ -580,6 +584,37 @@
  .It Cm ServerKeyBits
  Defines the number of bits in the ephemeral protocol version 1 server key.
  The minimum value is 512, and the default is 768.
@@ -686,9 +686,9 @@ Index: sshd_config.5
  Specifies whether
  .Nm sshd
 Index: sshd_config
---- sshd_config.orig	2004-05-24 02:36:24 +0200
-+++ sshd_config	2004-08-17 19:54:21 +0200
-@@ -101,3 +101,14 @@
+--- sshd_config.orig	2005-01-20 00:57:56 +0100
++++ sshd_config	2005-03-12 07:49:44 +0100
+@@ -102,3 +102,14 @@
  
  # override default of no subsystems
  Subsystem	sftp	/usr/libexec/sftp-server
