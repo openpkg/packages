@@ -33,7 +33,7 @@
 %define       V_mldbm                      2.01
 %define       V_html_format                2.03
 %define       V_test_inline                0.15
-%define       V_locale_maketext_lexicon    0.32
+%define       V_locale_maketext_lexicon    0.33
 %define       V_locale_maketext_fuzzy      0.02
 %define       V_regexp_common              2.113
 %define       V_cache_cache                1.02
@@ -48,7 +48,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20031125
+Release:      20031209
 
 #   package options
 %option       with_color_primary   336699
