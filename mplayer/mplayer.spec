@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20040331
+Release:      20040518
 
 #   build options
 %option       with_gui    no
@@ -59,8 +59,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make, sed
 PreReq:       OpenPKG, openpkg >= 20040130, X11
-BuildPreReq:  zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo
-PreReq:       zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo
+BuildPreReq:  zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo, libsmbclient
+PreReq:       zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo, libsmbclient
 %if "%{with_gui}" == "yes"
 BuildPreReq:  glib, gtk
 PreReq:       glib, gtk
@@ -169,6 +169,7 @@ AutoReqProv:  no
         --enable-sdl \
         --enable-liblzo \
         --enable-x11 \
+        --enable-smb \
         --with-x11incdir=`%{l_prefix}/etc/rc --query x11_incdir` \
         --with-x11libdir=`%{l_prefix}/etc/rc --query x11_libdir` \
         --with-extraincdir=%{l_prefix}/include/:%{l_prefix}/include/lzo \
