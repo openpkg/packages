@@ -33,29 +33,29 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      LGPL
-Version:      1.0.8
-Release:      20040809
+Version:      1.0.9
+Release:      20050131
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libmng/libmng-%{version}.tar.gz
-Patch0:       mng.patch.bz2
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib, jpeg, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, zlib, jpeg
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  zlib, jpeg, lcms
+PreReq:       zlib, jpeg, lcms
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    libmng - library for reading, writing, displaying and examing
-    Multiple-Image Network Graphics. MNG is the animation extension to
-    the popular PNG image-format.
+    libmng is a library for reading, writing, displaying and examing
+    Multiple-Image Network Graphics (MNG). MNG is the animation
+    extension to the popular PNG image-format.
 
 %track
     prog mng = {
-        comment   = "rse: 1.0.6 as of 19-Oct-2003 had no pre-generated Autoconf/Automake files at all"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/libmng/
         regex     = libmng-(\d+\.\d+\.\d+)\.tar\.gz
@@ -63,30 +63,23 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n libmng-%{version}
-    #   FIXME: rse: remove the following lines later once MNG distribution
-    #   FIXME: rse: contains its pre-generated Autoconf stuff again!"
-    %patch -p1
-    ln -s makefiles/configure.in .
-    ln -s makefiles/acinclude.m4 .
-    ln -s makefiles/Makefile.am .
-    chmod a+x configure install-sh
 
 %build
-    AUTOCONF=true \
-    AUTOMAKE=true \
-    ACLOCAL=true \
-    MAKEINFO=true \
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --with-zlib=%{l_prefix} \
-        --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} \
+        -f makefiles/makefile.unix \
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O} %{l_cppflags} -DMNG_FULL_CMS"
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/include \
+        $RPM_BUILD_ROOT%{l_prefix}/lib
+    %{l_shtool} install -c -m 644 \
+        libmng.h libmng_conf.h libmng_types.h \
+        $RPM_BUILD_ROOT%{l_prefix}/include/
+    %{l_shtool} install -c -m 644 \
+        libmng.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
