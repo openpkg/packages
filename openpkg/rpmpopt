@@ -9,6 +9,8 @@ rpm     exec  --update     rpmx.sh --update
 rpm     exec  --fetch      rpmx.sh --fetch
 rpm     exec  --repo       rpmx.sh --repo
 rpm     exec  --smart      rpmx.sh --smart
+rpm     alias --restriction   --define "restriction yes"
+rpm     alias --norestriction --define "restriction no"
 
 #   override -i/--info display
 rpmq alias --info --qf '\
