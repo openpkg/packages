@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Networking
 License:      LGPL
-Version:      1.1.8
-Release:      20030209
+Version:      1.1.9
+Release:      20030430
 
 #   list of sources
 Source0:      http://www.gnetlibrary.org/src/gnet-%{version}.tar.gz
@@ -61,6 +61,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --disable-pthreads \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
