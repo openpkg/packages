@@ -27,6 +27,7 @@
 %define       V_compress_zlib        1.19
 %define       V_compress_lzo         1.08
 %define       V_compress_bzip2       1.00
+%define       V_io_zlib              1.01
 
 #   package information
 Name:         perl-comp
@@ -37,13 +38,14 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030123
-Release:      20030123
+Version:      20030130
+Release:      20030130
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Zlib-%{V_compress_zlib}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Compress/Compress-LZO-%{V_compress_lzo}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Compress/Compress-Bzip2-%{V_compress_bzip2}.tar.gz
+Source3:      http://www.cpan.org/modules/by-module/IO/IO-Zlib-%{V_io_zlib}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,11 +60,13 @@ AutoReqProv:  no
     - Compress::Zlib (%{V_compress_zlib})
     - Compress::LZO (%{V_compress_lzo})
     - Compress::Bzip2 (%{V_compress_bzip2})
+    - IO::Zlib (%{V_io_zlib})
 
 %prep
     %setup0 -q -c
     %setup1 -q -T -D -a 1
     %setup2 -q -T -D -a 2
+    %setup3 -q -T -D -a 3
 
 %build
 
@@ -90,6 +94,9 @@ AutoReqProv:  no
           -e 's:^#\($Bzip2_INCLUDE[^=]*\)=.*:\1= "-I%{l_prefix}/include";:' \
           -e 's:^#\($Bzip2_LIB[^=]*\)=.*:\1= "-L%{l_prefix}/lib";:' \
           Makefile.PL
+      %{l_prefix}/bin/perl-openpkg install
+    )
+    ( cd IO-Zlib-%{V_io_zlib}
       %{l_prefix}/bin/perl-openpkg install
     )
 
