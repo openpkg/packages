@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      1.4.1
-Release:      20030723
+Release:      20030728
 
 #   list of sources
 Source0:      http://download.sourceforge.net/squirrelmail/squirrelmail-%{version}.tar.bz2

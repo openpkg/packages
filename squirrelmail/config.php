@@ -161,8 +161,8 @@ $prefs_val_field = 'prefval';
 $no_list_for_subscribe = false;
 $smtp_auth_mech = 'login';
 $imap_auth_mech = 'login';
-$use_imap_tls = no;
-$use_smtp_tls = no;
+$use_imap_tls = false;
+$use_smtp_tls = false;
 $session_name = 'SQMSESSID';
 
 @include '@l_prefix@/share/squirrelmail/config_local.php';
