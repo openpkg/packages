@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      5.6.2
-Release:      20040623
+Release:      20040624
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
