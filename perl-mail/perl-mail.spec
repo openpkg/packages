@@ -32,7 +32,7 @@
 %define       V_mailtools               1.59
 %define       V_mail_box                2.048
 %define       V_mail_mboxparser         0.40
-%define       V_mail_mbox_messageparser 1.10
+%define       V_mail_mbox_messageparser 1.11
 %define       V_mail_sendmail           0.79
 %define       V_mail_sender             0.8.06
 
