@@ -46,8 +46,8 @@ Source1:      http://www.cpan.org/modules/by-module/Inline/Inline-%{V_inline}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-crypto, perl-parse, gcc
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-crypto, perl-parse
 AutoReq:      no
 AutoReqProv:  no
 
