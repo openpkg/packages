@@ -40,7 +40,7 @@ Distribution: OpenPKG [PLUS]
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20030610
+Release:      20030613
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
@@ -49,7 +49,7 @@ Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20021218, glib2 >= %{V_glib_major}
-BuildPreReq:  X11, png, jpeg, tiff, gettext
+BuildPreReq:  X11, png, jpeg, tiff, gettext, make
 BuildPreReq:  pango >= %{V_pango_major}, atk >= %{V_atk_major}
 PreReq:       OpenPKG, openpkg >= 20021218, glib2 >= %{V_glib_major}
 PreReq:       X11, png, jpeg, tiff, gettext
