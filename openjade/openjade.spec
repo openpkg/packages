@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      GPL
 Version:      1.3.2
-Release:      20030115
+Release:      20030116
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/openjade-%{version}.tar.gz
@@ -74,10 +74,11 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/share/sgml/openjade
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        datadir=$RPM_BUILD_ROOT%{l_prefix}/share/sgml/openjade
+    ( PATH=".:$PATH"
+      %{l_make} %{l_mflags} install \
+          prefix=$RPM_BUILD_ROOT%{l_prefix} \
+          exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+          datadir=$RPM_BUILD_ROOT%{l_prefix}/share/sgml/openjade )
     %{l_shtool} install -c -m 644 \
         dsssl/* $RPM_BUILD_ROOT%{l_prefix}/share/sgml/openjade/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/sgml/openjade/ChangeLog
